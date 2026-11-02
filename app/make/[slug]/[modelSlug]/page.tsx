@@ -3,16 +3,15 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import type { Prisma } from "@prisma/client";
-import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { toggleGarageItem } from "@/app/actions/garage";
 import { getMarketSummary } from "@/lib/market-intelligence";
 import { isNonVehicleImageUrl } from "@/lib/vehicle-images";
 import MarketPriceHistory from "@/components/market/MarketPriceHistory";
 import { isListingMatchForModel } from "@/lib/inventory/validate-listing-identity";
-import { getModelPageCatalogData } from "@/lib/model-catalog/model-page-data";
+import { getModelPageCatalogData, getModelPageRecommendedOffers } from "@/lib/model-catalog/model-page-data";
 import { isDisplayableModelImage, selectModelHeroImage } from "@/lib/model-catalog/model-display";
 import { absoluteUrl, buildPublicMetadata, humanizeSlug, safeJsonLd } from "@/lib/seo";
+import { ModelUserActions } from "@/components/garage/ModelUserActions";
 
 
 
@@ -47,6 +46,13 @@ type ModelPageProps = {
     modelSlug: string;
   }>;
 };
+
+export const revalidate = 900;
+export const dynamicParams = true;
+
+export function generateStaticParams() {
+  return [];
+}
 
 export async function generateMetadata({ params }: ModelPageProps): Promise<Metadata> {
   const { slug, modelSlug } = await params;
@@ -175,10 +181,7 @@ const modelListingPreviewSelect = {
 
 export default async function ModelPage({ params }: ModelPageProps) {
   const { slug, modelSlug } = await params;
-  const [session, catalogData] = await Promise.all([
-    auth(),
-    getModelPageCatalogData(slug, modelSlug),
-  ]);
+  const catalogData = await getModelPageCatalogData(slug, modelSlug);
 
   if (!catalogData) {
     const makeExists = await prisma.make.findUnique({
@@ -202,76 +205,9 @@ export default async function ModelPage({ params }: ModelPageProps) {
   }
 
   const { model, maintenanceRules } = catalogData;
-  const [market, recommendedOfferContexts, garageItem, claimedVehicle] = await Promise.all([
+  const [market, recommendedOfferContexts] = await Promise.all([
     getMarketSummary(model.id),
-    prisma.partOfferContext.findMany({
-      where: {
-        active: true,
-        fitmentConfidence: { in: ["EXACT_MATCH", "HIGH_CONFIDENCE"] },
-        modelPartComponent: {
-          modelId: model.id,
-          active: true,
-        },
-        offer: {
-          provider: "EBAY",
-          active: true,
-          affiliateUrl: { not: null },
-          availability: "AVAILABLE",
-          OR: [
-            { expiresAt: null },
-            { expiresAt: { gt: new Date() } },
-          ],
-        },
-      },
-      select: {
-        confidenceScore: true,
-        modelPartComponent: {
-          select: {
-            id: true,
-            componentType: {
-              select: {
-                name: true,
-                category: { select: { name: true } },
-              },
-            },
-          },
-        },
-        offer: {
-          select: {
-            id: true,
-            title: true,
-            imageUrl: true,
-            priceCents: true,
-            brandName: true,
-          },
-        },
-      },
-      orderBy: [
-        { confidenceScore: "desc" },
-        { offer: { priceCents: "asc" } },
-      ],
-      take: 16,
-    }),
-    session?.user
-      ? prisma.garageItem.findUnique({
-          where: {
-            userId_modelId: {
-              userId: session.user.id,
-              modelId: model.id,
-            },
-          },
-          select: { id: true },
-        })
-      : null,
-    session?.user
-      ? prisma.vehicle.findFirst({
-          where: {
-            modelId: model.id,
-            ownerId: session.user.id,
-          },
-          select: { vin: true },
-        })
-      : null,
+    getModelPageRecommendedOffers(model.id),
   ]);
   const seenRecommendedOfferIds = new Set<string>();
   const recommendedParts = recommendedOfferContexts.filter((context) => {
@@ -492,29 +428,11 @@ export default async function ModelPage({ params }: ModelPageProps) {
           ) : null}
         </div>
 
-        <aside className="vehicle-intelligence-actions model-intelligence-actions" aria-label="Model actions">
-          {session?.user?.id ? <form action={async () => {
-            "use server";
-            await toggleGarageItem(model.id);
-          }}>
-              <button
-                type="submit"
-              >
-                <span aria-hidden="true">♡</span>
-                {garageItem ? "Remove Dream Car" : "Add to Dream Garage"}
-              </button>
-          </form> : (
-            <Link href={`/login?returnTo=${encodeURIComponent(`/make/${slug}/${modelSlug}`)}`}>
-              <span aria-hidden="true">♡</span>Add to Dream Garage
-            </Link>
-          )}
-          {claimedVehicle ? (
-            <Link href={`/vehicle/${claimedVehicle.vin}`}><span aria-hidden="true">▣</span>View Passport</Link>
-          ) : (
-            <Link href={`/claim/${model.id}`}><span aria-hidden="true">▣</span>Claim This Car</Link>
-          )}
-          <Link href={partsHref}><span aria-hidden="true">⌘</span>View Parts</Link>
-        </aside>
+        <ModelUserActions
+          modelId={model.id}
+          returnPath={`/make/${slug}/${modelSlug}`}
+          partsHref={partsHref}
+        />
       </section>
 
       <section className="vehicle-intelligence-hero-stats model-intelligence-stat-strip" aria-label="Model stats">

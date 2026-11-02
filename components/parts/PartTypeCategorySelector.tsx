@@ -226,7 +226,12 @@ export function PartTypeCategorySelector({
       setSelectionComplete(true);
       const path = getPartTypeDetailPath(
         { makeSlug, modelSlug },
-        { systemSlug: activeSystem.slug, partTypeSlug: partType.componentType.slug, year, vehicleId },
+        {
+          systemSlug: activeSystem.slug,
+          partTypeSlug: partType.componentType.slug,
+          year,
+          vehicleId: vehicleId || new URLSearchParams(window.location.search).get("vehicleId"),
+        },
       );
       startNavigation(() => router.push(path, { scroll: false }));
     } catch (error) {

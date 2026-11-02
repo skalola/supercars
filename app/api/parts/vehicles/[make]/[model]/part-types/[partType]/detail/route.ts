@@ -16,6 +16,8 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
   const parsedYear = Number.parseInt(request.nextUrl.searchParams.get("year") || "", 10);
   const year = Number.isFinite(parsedYear) && parsedYear >= 1886 && parsedYear <= new Date().getFullYear() + 2 ? parsedYear : null;
   const vehicleId = cleanId(request.nextUrl.searchParams.get("vehicleId"));
+  const parsedOfferPage = Number.parseInt(request.nextUrl.searchParams.get("offerPage") || "1", 10);
+  const offerPage = Number.isFinite(parsedOfferPage) && parsedOfferPage > 0 ? parsedOfferPage : 1;
   const session = vehicleId ? await auth() : null;
   const result = await getVehiclePartTypeDetail({
     makeSlug,
@@ -25,6 +27,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     year,
     vehicleId,
     userId: session?.user?.id || null,
+    offerPage,
   });
   if (!result) return NextResponse.json({ error: "Vehicle part type mapping not found." }, { status: 404 });
   return NextResponse.json(result, {

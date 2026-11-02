@@ -374,6 +374,8 @@ model Vehicle {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([ownerId, status, createdAt])
 }
 
 model VehicleImage {
@@ -702,6 +704,8 @@ model Session {
   expires      DateTime
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expires])
 }
 
 model GarageItem {
@@ -1962,6 +1966,7 @@ model Listing {
   @@index([status, validationStatus, modelId])
   @@index([vehicleId, status])
   @@index([modelId, firstSeen])
+  @@index([sellerId, status, updatedAt])
 }
 
 model VinDiscovery {
@@ -2167,7 +2172,10 @@ model FulfillmentRequest {
   updatedAt DateTime @updatedAt
 
   @@index([requestType, status])
-  @@index([publicTransactionToken])
+  @@index([buyerId, updatedAt])
+  @@index([vehicleId])
+  @@index([listingId])
+  @@index([status, updatedAt])
 }
 
 model FulfillmentParty {
@@ -2191,6 +2199,7 @@ model FulfillmentParty {
   updatedAt DateTime @updatedAt
 
   @@index([fulfillmentRequestId])
+  @@index([userId, fulfillmentRequestId])
 }
 
 model FulfillmentPackage {
@@ -2224,7 +2233,7 @@ model FulfillmentEvent {
 
   createdAt DateTime @default(now())
 
-  @@index([fulfillmentRequestId])
+  @@index([fulfillmentRequestId, createdAt])
 }
 
 model FulfillmentFee {
@@ -2268,7 +2277,7 @@ model DepositIntent {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@index([fulfillmentRequestId])
+  @@index([fulfillmentRequestId, createdAt])
 }
 
 model PaymentWebhookEvent {

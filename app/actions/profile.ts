@@ -1,6 +1,6 @@
 "use server";
 
-import { auth } from "@/auth";
+import { auth, updateSession } from "@/auth";
 import { isUploadableImageFile, uploadPublicImage } from "@/lib/media/upload-storage";
 import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
@@ -32,27 +32,19 @@ export async function updateProfileAction(
   }
   const { name, username } = parsedProfile.data;
 
-  const [existing, currentUser] = await Promise.all([
-    prisma.user.findFirst({
-      where: {
-        username,
-        id: { not: userId },
-      },
-      select: { id: true },
-    }),
-    prisma.user.findUnique({
-      where: { id: userId },
-      select: { image: true },
-    }),
-  ]);
+  const existing = await prisma.user.findFirst({
+    where: {
+      username,
+      id: { not: userId },
+    },
+    select: { id: true },
+  });
 
   if (existing) {
     return { error: "That username is already taken." };
   }
 
-  if (!currentUser) redirect("/login");
-
-  let image = currentUser.image;
+  let image: string | undefined;
   if (isUploadableImageFile(profileImage)) {
     try {
       await enforceActionRateLimit({
@@ -71,12 +63,21 @@ export async function updateProfileAction(
     }
   }
 
-  await prisma.user.update({
+  const updatedUser = await prisma.user.update({
     where: { id: userId },
     data: {
       name,
       username,
-      image,
+      ...(image ? { image } : {}),
+    },
+    select: { name: true, username: true, image: true },
+  });
+
+  await updateSession({
+    user: {
+      name: updatedUser.name,
+      username: updatedUser.username,
+      image: updatedUser.image,
     },
   });
 

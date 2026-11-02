@@ -3,7 +3,7 @@ import { getCatalogMakeSummaries } from "@/lib/makes/catalog";
 import { compareCatalogLabels } from "@/lib/makes/catalog-order";
 import { getMakeMetadata } from "@/lib/makes/make-metadata";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 86_400;
 
 const regionOrder = ["Japan", "Europe", "United Kingdom", "United States", "Korea", "China", "Specialist / Tuner"];
 

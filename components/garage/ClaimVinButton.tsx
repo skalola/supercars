@@ -1,14 +1,18 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition, type FormEvent } from "react";
+import { useState, useSyncExternalStore, useTransition, type FormEvent } from "react";
 import { createPortal } from "react-dom";
 import { claimVehicleByVin } from "@/app/actions/claim";
+import {
+  NAV_SESSION_EVENT,
+  readCachedNavigationSession,
+} from "@/components/site/navigation-session-cache";
 
 type ClaimVinButtonProps = {
   label?: string;
   className?: string;
-  isSignedIn: boolean;
+  isSignedIn?: boolean;
   onOpen?: () => void;
   variant?: "hero" | "menu" | "empty";
 };
@@ -25,9 +29,15 @@ export function ClaimVinButton({
   const [vin, setVin] = useState("");
   const [error, setError] = useState("");
   const [isPending, startTransition] = useTransition();
+  const sessionSignedIn = useSyncExternalStore(
+    subscribeToNavigationSession,
+    getNavigationSignedInSnapshot,
+    () => false,
+  );
+  const effectiveSignedIn = typeof isSignedIn === "boolean" ? isSignedIn : sessionSignedIn;
 
   function openWorkflow() {
-    if (!isSignedIn) {
+    if (!effectiveSignedIn) {
       router.push("/login");
       return;
     }
@@ -102,4 +112,13 @@ export function ClaimVinButton({
       {modal && typeof document !== "undefined" ? createPortal(modal, document.body) : null}
     </>
   );
+}
+
+function subscribeToNavigationSession(onStoreChange: () => void) {
+  window.addEventListener(NAV_SESSION_EVENT, onStoreChange);
+  return () => window.removeEventListener(NAV_SESSION_EVENT, onStoreChange);
+}
+
+function getNavigationSignedInSnapshot() {
+  return Boolean(readCachedNavigationSession()?.state.isSignedIn);
 }

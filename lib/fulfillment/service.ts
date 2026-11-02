@@ -113,14 +113,40 @@ const feeSettlementSelect = {
 
 const transactionDetailEventSelect = {
   id: true,
-  fulfillmentRequestId: true,
   previousStatus: true,
   newStatus: true,
   actorType: true,
-  actorId: true,
-  note: true,
-  metadata: true,
   createdAt: true,
+};
+
+const transactionDetailPartySelect = {
+  id: true,
+  userId: true,
+  partyType: true,
+  name: true,
+  companyName: true,
+  address: true,
+};
+
+const transactionDetailFeeSelect = {
+  id: true,
+  feeType: true,
+  amount: true,
+  status: true,
+};
+
+const transactionDetailVehicleSelect = {
+  id: true,
+  ownerId: true,
+  year: true,
+  trim: true,
+  vin: true,
+  model: {
+    select: {
+      name: true,
+      make: { select: { name: true } },
+    },
+  },
 };
 
 const transactionListRequestSelect = {
@@ -234,11 +260,10 @@ const transactionDetailRequestSelect = {
   createdAt: true,
   updatedAt: true,
   parties: {
-    select: transactionPartySelect,
+    select: transactionDetailPartySelect,
   },
   packages: {
     select: {
-      id: true,
       title: true,
       description: true,
       scope: true,
@@ -248,10 +273,10 @@ const transactionDetailRequestSelect = {
   events: {
     select: transactionDetailEventSelect,
     orderBy: { createdAt: "desc" as const },
-    take: 100,
+    take: 30,
   },
   fees: {
-    select: transactionFeeSelect,
+    select: transactionDetailFeeSelect,
     take: 10,
   },
   depositIntents: {
@@ -259,13 +284,11 @@ const transactionDetailRequestSelect = {
     take: 10,
   },
   vehicle: {
-    select: transactionVehicleSelect,
+    select: transactionDetailVehicleSelect,
   },
   listing: {
     select: {
-      id: true,
       sellerId: true,
-      askingPrice: true,
     },
   },
 };
@@ -1531,7 +1554,6 @@ export async function getFulfillmentByIdForUser(idOrToken: string, userId?: stri
               model: req.vehicle.model.name,
               trim: req.vehicle.trim,
               vin: req.vehicle.vin,
-              image: req.vehicle.photos[0]?.filePath || null,
             }
           : null,
         requestSummary: {
@@ -1581,7 +1603,6 @@ export async function getFulfillmentByIdForUser(idOrToken: string, userId?: stri
             model: req.vehicle.model.name,
             trim: req.vehicle.trim,
             vin: req.vehicle.vin,
-            image: req.vehicle.photos[0]?.filePath || null,
           }
         : null,
       package: {
@@ -2248,13 +2269,9 @@ function sanitizeScopedValue(value: unknown, blockedKeys: Set<string>): unknown 
 function sanitizeUserFacingEvents(
   events: Array<{
     id: string;
-    fulfillmentRequestId: string;
     previousStatus: string | null;
     newStatus: string;
     actorType: string;
-    actorId: string | null;
-    note: string | null;
-    metadata: string | null;
     createdAt: Date;
   }>
 ) {

@@ -338,7 +338,7 @@ export async function createClubInviteAction(formData: FormData) {
     bucketKey: clubId,
   });
 
-  const [club, membership, user] = await Promise.all([
+  const [club, membership] = await Promise.all([
     prisma.carClub.findFirst({
       where: {
         id: clubId,
@@ -350,14 +350,10 @@ export async function createClubInviteAction(formData: FormData) {
       where: { clubId_userId: { clubId, userId } },
       select: { status: true },
     }),
-    prisma.user.findUnique({
-      where: { id: userId },
-      select: { role: true },
-    }),
   ]);
 
   if (!club) throw new Error("Club not found.");
-  if (membership?.status !== ACTIVE_MEMBER_STATUS && user?.role !== "ADMIN") {
+  if (membership?.status !== ACTIVE_MEMBER_STATUS && session.user.role !== "ADMIN") {
     throw new Error("Only active club members can invite drivers.");
   }
 

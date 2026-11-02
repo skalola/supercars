@@ -3,8 +3,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { auth } from "@/auth";
-import { PartDetailBuildActions, type PartDetailFitmentOption, type PartDetailGarageCar } from "@/components/parts/PartDetailBuildActions";
+import type { PartDetailFitmentOption } from "@/components/parts/PartDetailBuildActions";
+import { PartDetailBuildActionsSession } from "@/components/parts/PartDetailBuildActionsSession";
 import { PartDetailGallery, type PartDetailGalleryImage } from "@/components/parts/PartDetailGallery";
 import { isAffiliateTrackingReady, isSafeOutboundUrl } from "@/lib/parts/affiliate-tracking";
 import { getPartDetailPath } from "@/lib/parts/routes";
@@ -19,8 +19,13 @@ type PartDetailPageProps = {
     brandSlug: string;
     partSlug: string;
   }>;
-  searchParams?: Promise<{ vehicleId?: string | string[] }>;
 };
+
+export const revalidate = 3600;
+
+export function generateStaticParams() {
+  return [];
+}
 
 export async function generateMetadata({ params }: PartDetailPageProps): Promise<Metadata> {
   const { brandSlug, partSlug } = await params;
@@ -178,17 +183,9 @@ const relatedPartSelect = {
 
 type RelatedPart = Prisma.PerformancePartGetPayload<{ select: typeof relatedPartSelect }>;
 
-export default async function PartDetailPage({ params, searchParams }: PartDetailPageProps) {
+export default async function PartDetailPage({ params }: PartDetailPageProps) {
   const { brandSlug, partSlug } = await params;
-  const query = await searchParams;
-  const requestedVehicleId = typeof query?.vehicleId === "string" ? query.vehicleId : undefined;
-  const session = await auth();
-  const userId = session?.user?.id as string | undefined;
-
-  const [part, garageCars] = await Promise.all([
-    getPublicPartDetail(brandSlug, partSlug),
-    getClaimedGarageCars(userId),
-  ]);
+  const part = await getPublicPartDetail(brandSlug, partSlug);
 
   if (!part || !auditPerformancePartTrust(part).publicEligible) notFound();
 
@@ -231,7 +228,7 @@ export default async function PartDetailPage({ params, searchParams }: PartDetai
       : "No safe outbound URL captured";
   const retailerHref = hasRetailerLink ? `/out/parts/${part.id}?source=/parts/${part.brand.slug}/${part.slug}` : null;
   const primaryOfferHref = bestOffer
-    ? `/out/parts/offers/${bestOffer.id}?source=/parts/${part.brand.slug}/${part.slug}${requestedVehicleId ? `&vehicleId=${encodeURIComponent(requestedVehicleId)}` : ""}`
+    ? `/out/parts/offers/${bestOffer.id}?source=/parts/${part.brand.slug}/${part.slug}`
     : null;
   const productJsonLd = {
     "@context": "https://schema.org",
@@ -283,10 +280,9 @@ export default async function PartDetailPage({ params, searchParams }: PartDetai
             <StatTile label="Peak Torque" value={formatGain(part.estimatedTorqueGain, "TQ")} />
           </div>
 
-          <PartDetailBuildActions
+          <PartDetailBuildActionsSession
             partId={part.id}
             partName={part.name}
-            garageCars={garageCars}
             fitmentOptions={fitmentOptions}
             compatibleMakeIds={compatibleMakeIds}
             compatibleModelIds={compatibleModelIds}
@@ -454,7 +450,7 @@ export default async function PartDetailPage({ params, searchParams }: PartDetai
                 <div className="part-detail-offer-action">
                   <strong>{formatOfferPrice(offer.priceCents, offer.currency)}</strong>
                   <a
-                    href={`/out/parts/offers/${offer.id}?source=/parts/${part.brand.slug}/${part.slug}${requestedVehicleId ? `&vehicleId=${encodeURIComponent(requestedVehicleId)}` : ""}`}
+                    href={`/out/parts/offers/${offer.id}?source=/parts/${part.brand.slug}/${part.slug}`}
                     target="_blank"
                     rel="nofollow sponsored"
                   >
@@ -574,58 +570,6 @@ function buildPartGalleryImages(input: {
   }
 
   return images;
-}
-
-async function getClaimedGarageCars(userId: string | undefined): Promise<PartDetailGarageCar[]> {
-  if (!userId) return [];
-
-  const vehicles = await prisma.vehicle.findMany({
-    where: {
-      ownerId: userId,
-      status: "CLAIMED",
-    },
-    select: {
-      id: true,
-      vin: true,
-      year: true,
-      trim: true,
-      modelId: true,
-      photos: {
-        orderBy: [{ displayOrder: "asc" }, { createdAt: "asc" }],
-        select: { filePath: true },
-        take: 1,
-      },
-      images: {
-        orderBy: [{ isPrimary: "desc" }, { createdAt: "asc" }],
-        select: { url: true },
-        take: 1,
-      },
-      model: {
-        select: {
-          name: true,
-          makeId: true,
-          make: { select: { name: true } },
-          images: {
-            orderBy: [{ type: "asc" }, { createdAt: "asc" }],
-            select: { url: true },
-            take: 1,
-          },
-        },
-      },
-    },
-    orderBy: [{ year: "desc" }, { createdAt: "desc" }],
-    take: 25,
-  });
-
-  return vehicles.map((vehicle) => ({
-    id: vehicle.id,
-    vin: vehicle.vin,
-    label: [vehicle.year, vehicle.model.make.name, vehicle.model.name, vehicle.trim].filter(Boolean).join(" "),
-    detail: `VIN ${vehicle.vin.slice(-6)}`,
-    makeId: vehicle.model.makeId,
-    modelId: vehicle.modelId,
-    imageUrl: vehicle.photos[0]?.filePath || vehicle.images[0]?.url || vehicle.model.images[0]?.url || null,
-  }));
 }
 
 const getPublicPartDetail = unstable_cache(

@@ -5,10 +5,13 @@ type ProcessMeetLifecycleOptions = {
   now?: Date;
   reminderWindowHours?: number;
   batchSize?: number;
+  maxBatches?: number;
 };
 
 const DEFAULT_MEET_REMINDER_BATCH_SIZE = 100;
 const MAX_MEET_REMINDER_BATCH_SIZE = 250;
+const DEFAULT_MAX_MEET_REMINDER_BATCHES = 2;
+const MAX_MEET_REMINDER_BATCHES = 4;
 
 export async function processMeetLifecycle(options: ProcessMeetLifecycleOptions = {}) {
   const now = options.now ?? new Date();
@@ -18,11 +21,16 @@ export async function processMeetLifecycle(options: ProcessMeetLifecycleOptions 
     MAX_MEET_REMINDER_BATCH_SIZE,
     Math.max(1, Math.floor(options.batchSize ?? DEFAULT_MEET_REMINDER_BATCH_SIZE)),
   );
+  const maxBatches = Math.min(
+    MAX_MEET_REMINDER_BATCHES,
+    Math.max(1, Math.floor(options.maxBatches ?? DEFAULT_MAX_MEET_REMINDER_BATCHES)),
+  );
   let cursor: string | undefined;
   let reminderCount = 0;
   let batches = 0;
+  let lastBatchFilled = false;
 
-  while (true) {
+  while (batches < maxBatches) {
     const reminderCandidates = await getMeetReminderBatch({
       now,
       reminderWindowEnd,
@@ -32,6 +40,7 @@ export async function processMeetLifecycle(options: ProcessMeetLifecycleOptions 
     if (reminderCandidates.length === 0) break;
 
     batches++;
+    lastBatchFilled = reminderCandidates.length === batchSize;
     const existingReminderKeys = await getExistingReminderKeys(reminderCandidates);
     const pendingReminders = reminderCandidates
       .filter((candidate) => !existingReminderKeys.has(`${candidate.meetId}:${candidate.userId}`))
@@ -61,6 +70,8 @@ export async function processMeetLifecycle(options: ProcessMeetLifecycleOptions 
     reminderWindowEnd,
     batches,
     batchSize,
+    maxBatches,
+    reminderBudgetExhausted: batches === maxBatches && lastBatchFilled,
   };
 }
 

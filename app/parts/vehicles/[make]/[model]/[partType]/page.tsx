@@ -1,37 +1,31 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { auth } from "@/auth";
 import { reportServerError } from "@/lib/observability/error-reporting";
-import { PartOfferList } from "@/components/parts/PartOfferList";
 import { PartTypeCategorySelector } from "@/components/parts/PartTypeCategorySelector";
-import { PartsVehicleHero } from "@/components/parts/PartsVehicleHero";
 import { PartsWorkspaceShell } from "@/components/parts/PartsWorkspaceShell";
+import { VehiclePartOfferBrowser } from "@/components/parts/VehiclePartOfferBrowser";
+import { VehiclePartHeroSession } from "@/components/parts/VehiclePartHeroSession";
 import { getVehiclePartTypeDetail } from "@/lib/parts/part-detail-service";
 import { getPartsEngineeringRecommendation } from "@/lib/parts/engineering-recommendation-service";
 import { getApplicablePartSystems, getApplicablePartTypes, getPartTaxonomySearchIndex } from "@/lib/parts/vehicle-parts-service";
 
 type PageProps = {
   params: Promise<{ make: string; model: string; partType: string }>;
-  searchParams: Promise<{ system?: string | string[]; year?: string | string[]; vehicleId?: string | string[]; offerPage?: string | string[] }>;
 };
 
-export default async function VehiclePartTypePage({ params, searchParams }: PageProps) {
+export const revalidate = 3600;
+
+export function generateStaticParams() {
+  return [];
+}
+
+export default async function VehiclePartTypePage({ params }: PageProps) {
   const values = await params;
-  const query = await searchParams;
-  const session = await auth();
-  const systemSlug = single(query.system);
-  const year = parseYear(single(query.year));
-  const vehicleId = single(query.vehicleId);
-  const offerPage = parsePage(single(query.offerPage));
   const detail = await getVehiclePartTypeDetail({
     makeSlug: values.make,
     modelSlug: values.model,
     partTypeSlug: values.partType,
-    systemSlug,
-    year,
-    vehicleId,
-    offerPage,
-    userId: session?.user?.id || null,
+    offerPage: 1,
   });
   if (!detail) notFound();
 
@@ -46,8 +40,6 @@ export default async function VehiclePartTypePage({ params, searchParams }: Page
     getPartsEngineeringRecommendation({
       makeSlug: detail.vehicle.make.slug,
       modelSlug: detail.vehicle.model.slug,
-      vehicleId: detail.vehicle.exactOwnedVehicle ? detail.vehicle.id : null,
-      userId: session?.user?.id || null,
       excludeComponentTypeId: detail.partType.id,
     }).catch((error) => {
       reportServerError(error, {
@@ -63,13 +55,47 @@ export default async function VehiclePartTypePage({ params, searchParams }: Page
   const backParams = new URLSearchParams({ make: detail.vehicle.make.slug, model: detail.vehicle.model.slug });
   const changeVehicleParams = new URLSearchParams(backParams);
   changeVehicleParams.set("selectVehicle", "1");
-  const vehicleDetailPath = detail.vehicle.exactOwnedVehicle && detail.vehicle.vin
-    ? `/vehicle/${detail.vehicle.vin}`
-    : `/make/${detail.vehicle.make.slug}/${detail.vehicle.model.slug}`;
-  const offerPageParams = new URLSearchParams();
-  offerPageParams.set("system", detail.partType.system.slug);
-  if (detail.vehicle.year) offerPageParams.set("year", String(detail.vehicle.year));
-  if (detail.vehicle.exactOwnedVehicle && detail.vehicle.id) offerPageParams.set("vehicleId", detail.vehicle.id);
+  const vehicleDetailPath = `/make/${detail.vehicle.make.slug}/${detail.vehicle.model.slug}`;
+  const initialVehicle = {
+    year: detail.vehicle.year,
+    makeName: detail.vehicle.make.name,
+    makeSlug: detail.vehicle.make.slug,
+    makeLogoUrl: detail.vehicle.make.logoUrl,
+    modelName: detail.vehicle.model.name,
+    modelSlug: detail.vehicle.model.slug,
+    variant: detail.vehicle.variant,
+    imageUrl: detail.vehicle.imageUrl,
+    engine: detail.vehicle.engine,
+    horsepower: detail.performance.currentBuild.horsepowerMax,
+    torque: detail.performance.currentBuild.torqueMax,
+    weight: detail.performance.stock.weight,
+    drivetrain: detail.vehicle.drivetrain,
+    transmission: detail.vehicle.transmission,
+    aspiration: getAspiration(detail.vehicle.engine),
+    buildStage: detail.compatibility.label,
+    detailPath: vehicleDetailPath,
+    exactOwnedVehicle: false,
+  };
+  const initialAccent = {
+    title: detail.partType.name,
+    horsepowerGain: formatGainRange(detail.performance.selectedPartImpact.horsepowerGainMin, detail.performance.selectedPartImpact.horsepowerGainMax, "HP"),
+    torqueGain: formatGainRange(detail.performance.selectedPartImpact.torqueGainMin, detail.performance.selectedPartImpact.torqueGainMax, "LB-FT"),
+    evidence: detail.performance.selectedPartImpact.suppressedToPreventDoubleCount
+      ? "Already represented in this build"
+      : detail.performance.selectedPartImpact.confidence
+        ? `${detail.performance.selectedPartImpact.confidence} evidence`
+        : "Gain not documented",
+    documented: detail.performance.selectedPartImpact.numericalEvidenceAvailable
+      && !detail.performance.selectedPartImpact.suppressedToPreventDoubleCount,
+  };
+  const initialRecommendation = engineeringRecommendation ?? (detail.buildGuidance.nextUpgrade ? {
+    title: detail.buildGuidance.nextUpgrade.name,
+    summary: detail.buildGuidance.nextUpgrade.reason,
+    href: detail.buildGuidance.nextUpgrade.href,
+  } : {
+    title: "Build your passport",
+    summary: "Add installed modifications so the next balanced upgrade can be identified.",
+  });
 
   return (
     <PartsWorkspaceShell
@@ -85,48 +111,16 @@ export default async function VehiclePartTypePage({ params, searchParams }: Page
         <strong>{detail.partType.name}</strong>
       </nav>
 
-      <PartsVehicleHero
-        vehicle={{
-          year: detail.vehicle.year,
-          makeName: detail.vehicle.make.name,
-          makeSlug: detail.vehicle.make.slug,
-          makeLogoUrl: detail.vehicle.make.logoUrl,
-          modelName: detail.vehicle.model.name,
-          modelSlug: detail.vehicle.model.slug,
-          variant: detail.vehicle.variant,
-          imageUrl: detail.vehicle.imageUrl,
-          engine: detail.vehicle.engine,
-          horsepower: detail.performance.currentBuild.horsepowerMax,
-          torque: detail.performance.currentBuild.torqueMax,
-          weight: detail.performance.stock.weight,
-          drivetrain: detail.vehicle.drivetrain,
-          transmission: detail.vehicle.transmission,
-          aspiration: getAspiration(detail.vehicle.engine),
-          buildStage: detail.compatibility.label,
-          detailPath: vehicleDetailPath,
-          exactOwnedVehicle: detail.vehicle.exactOwnedVehicle,
-        }}
-        performanceAccent={{
-          title: detail.partType.name,
-          horsepowerGain: formatGainRange(detail.performance.selectedPartImpact.horsepowerGainMin, detail.performance.selectedPartImpact.horsepowerGainMax, "HP"),
-          torqueGain: formatGainRange(detail.performance.selectedPartImpact.torqueGainMin, detail.performance.selectedPartImpact.torqueGainMax, "LB-FT"),
-          evidence: detail.performance.selectedPartImpact.suppressedToPreventDoubleCount
-            ? "Already represented in this build"
-            : detail.performance.selectedPartImpact.confidence
-              ? `${detail.performance.selectedPartImpact.confidence} evidence`
-              : "Gain not documented",
-          documented: detail.performance.selectedPartImpact.numericalEvidenceAvailable
-            && !detail.performance.selectedPartImpact.suppressedToPreventDoubleCount,
-        }}
-        recommendationSummary={engineeringRecommendation ?? (detail.buildGuidance.nextUpgrade ? {
-          title: detail.buildGuidance.nextUpgrade.name,
-          summary: detail.buildGuidance.nextUpgrade.reason,
-          href: detail.buildGuidance.nextUpgrade.href,
-        } : {
-          title: "Build your passport",
-          summary: "Add installed modifications so the next balanced upgrade can be identified.",
-        })}
-        changeVehicleControl={<Link className="parts-vehicle-change-action" href={`/parts?${changeVehicleParams}`}>Change vehicle</Link>}
+      <VehiclePartHeroSession
+        makeSlug={detail.vehicle.make.slug}
+        modelSlug={detail.vehicle.model.slug}
+        partTypeSlug={detail.partType.slug}
+        systemSlug={detail.partType.system.slug}
+        year={detail.vehicle.year}
+        initialVehicle={initialVehicle}
+        initialAccent={initialAccent}
+        initialRecommendation={initialRecommendation}
+        changeVehicleHref={`/parts?${changeVehicleParams}`}
       />
 
       <PartTypeCategorySelector
@@ -138,43 +132,25 @@ export default async function VehiclePartTypePage({ params, searchParams }: Page
         makeSlug={detail.vehicle.make.slug}
         modelSlug={detail.vehicle.model.slug}
         year={detail.vehicle.year}
-        vehicleId={detail.vehicle.exactOwnedVehicle ? detail.vehicle.id : null}
+        vehicleId={null}
       />
 
       <section className="part-type-available-section">
-        <header>
-          <div><span>Purchase Sources</span><h2>Available At</h2></div>
-          <p>{detail.offerSummary.productCount.toLocaleString()} products on page {detail.offerSummary.pagination.page.toLocaleString()}</p>
-        </header>
-        {detail.availableAt.length === 0 ? (
-          <div className="part-type-no-offers"><strong>No qualified eBay matches right now</strong><p>We searched for this vehicle and component without finding a safe match. Availability refreshes automatically as supplier products change.</p></div>
-        ) : (
-          <PartOfferList products={detail.availableAt} systemSlug={detail.partType.system.slug} />
-        )}
-        {detail.offerSummary.pagination.hasPrevious || detail.offerSummary.pagination.hasMore ? (
-          <nav className="parts-pagination part-offer-pagination" aria-label="Available parts pages">
-            {detail.offerSummary.pagination.hasPrevious ? (
-              <Link href={offerPageHref(offerPageParams, detail.offerSummary.pagination.page - 1)} scroll={false}>Previous</Link>
-            ) : <span className="is-disabled" aria-disabled="true">Previous</span>}
-            <span>Page {detail.offerSummary.pagination.page.toLocaleString()}</span>
-            {detail.offerSummary.pagination.hasMore ? (
-              <Link href={offerPageHref(offerPageParams, detail.offerSummary.pagination.page + 1)} scroll={false}>Next</Link>
-            ) : <span className="is-disabled" aria-disabled="true">Next</span>}
-          </nav>
-        ) : null}
+        <VehiclePartOfferBrowser
+          makeSlug={detail.vehicle.make.slug}
+          modelSlug={detail.vehicle.model.slug}
+          partTypeSlug={detail.partType.slug}
+          systemSlug={detail.partType.system.slug}
+          year={detail.vehicle.year}
+          initialProducts={detail.availableAt}
+          initialPagination={detail.offerSummary.pagination}
+          initialProductCount={detail.offerSummary.productCount}
+        />
         <p className="part-type-affiliate-disclosure">SUPERCAR DASH may earn a commission from qualifying purchases through partner links.</p>
       </section>
     </PartsWorkspaceShell>
   );
 }
 
-function single(value?: string | string[]) { return Array.isArray(value) ? value[0] : value; }
-function parseYear(value?: string) { const year = Number.parseInt(value || "", 10); return Number.isFinite(year) ? year : null; }
-function parsePage(value?: string) { const page = Number.parseInt(value || "1", 10); return Number.isFinite(page) && page > 0 ? page : 1; }
-function offerPageHref(baseParams: URLSearchParams, page: number) {
-  const params = new URLSearchParams(baseParams);
-  if (page > 1) params.set("offerPage", String(page));
-  return `?${params.toString()}`;
-}
 function formatGainRange(min: number | null, max: number | null, suffix: string) { if (min == null || max == null) return "Not documented"; return min === max ? `+${min} ${suffix}` : `+${min}–${max} ${suffix}`; }
 function getAspiration(engine?: string | null) { if (!engine) return null; return /turbo|supercharg/i.test(engine) ? "Forced Induction" : "Naturally Aspirated"; }

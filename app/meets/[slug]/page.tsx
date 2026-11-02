@@ -1,19 +1,18 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { auth } from "@/auth";
-import { addMeetPhotoAction, manageMeetRsvpAction, updateHostedMeetAction } from "@/app/actions/meets";
-import { HostCancelMeetForm } from "@/components/meets/HostCancelMeetForm";
-import { getCatalogMakeOptions } from "@/lib/makes/catalog";
+import { MeetHostCancel, MeetHostTools, MeetPhotoUpload, MeetPrivateLocation } from "@/components/meets/MeetViewerControls";
 import { projectContiguousUsToPercent } from "@/lib/maps/us-projection";
-import { getMeetTypeBadgeClass, MEET_TYPE_OPTIONS, normalizeMeetType } from "@/lib/meets/meet-types";
-import { prisma } from "@/lib/prisma";
+import { getMeetTypeBadgeClass, normalizeMeetType } from "@/lib/meets/meet-types";
 import { absoluteUrl, buildPublicMetadata, privateMetadata, safeJsonLd, SITE_NAME } from "@/lib/seo";
 import { CountryMapGraphic } from "../CountryMapGraphic";
 import { getMeetBySlug } from "../meet-data";
-import { AllowedMakesDropdown } from "../AllowedMakesDropdown";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
+
+export function generateStaticParams() {
+  return [];
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -32,117 +31,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function MeetDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [meet, session, makeOptions] = await Promise.all([getMeetBySlug(slug), auth(), getCatalogMakeOptions()]);
+  const meet = await getMeetBySlug(slug);
 
   if (!meet) {
     notFound();
   }
 
-  const garageVehicles = session?.user?.id
-    ? await prisma.vehicle.findMany({
-        where: { ownerId: session.user.id as string, status: "CLAIMED" },
-        select: {
-          id: true,
-          year: true,
-          model: {
-            select: {
-              name: true,
-              make: {
-                select: {
-                  name: true,
-                },
-              },
-            },
-          },
-        },
-        orderBy: { createdAt: "desc" },
-        take: 50,
-      }).catch(() => [])
-    : [];
-  const viewerUserId = session?.user?.id as string | undefined;
-  const isHost = Boolean(meet.id && viewerUserId && meet.hostUserId === viewerUserId);
-  const privateMeetContext = meet.id && viewerUserId
-    ? await prisma.meet.findUnique({
-        where: { id: meet.id },
-        select: {
-          id: true,
-          title: true,
-          type: true,
-          startsAt: true,
-          capacity: true,
-          city: true,
-          state: true,
-          locationName: true,
-          locationDetail: true,
-          exactAddress: true,
-          description: true,
-          visibility: true,
-          allowedMakes: true,
-          clubId: true,
-          hostId: true,
-          rsvps: {
-            where: isHost ? { status: { not: "CANCELLED" } } : { userId: viewerUserId, status: { in: ["GOING", "MAYBE", "WAITLISTED"] } },
-            select: {
-              id: true,
-              userId: true,
-              status: true,
-              user: { select: { name: true, username: true, email: true } },
-              vehicle: {
-                select: {
-                  year: true,
-                  model: {
-                    select: {
-                      name: true,
-                      make: {
-                        select: {
-                          name: true,
-                        },
-                      },
-                    },
-                  },
-                },
-              },
-            },
-            orderBy: { createdAt: "asc" },
-            take: isHost ? 250 : 1,
-          },
-        },
-      }).catch(() => null)
-    : null;
-  const canViewExactAddress = Boolean(
-    privateMeetContext?.exactAddress &&
-      viewerUserId &&
-      (privateMeetContext.hostId === viewerUserId || privateMeetContext.rsvps.some((rsvp) => rsvp.userId === viewerUserId))
-  );
-  const displayedLocationDetail = canViewExactAddress && privateMeetContext?.exactAddress
-    ? privateMeetContext.exactAddress
-    : meet.locationDetail;
   const mapPoint = meet.latitude !== null && meet.longitude !== null
     ? projectContiguousUsToPercent(meet.latitude, meet.longitude)
     : { x: meet.mapX, y: meet.mapY };
-  const hostableClubs = isHost && viewerUserId
-    ? await prisma.carClub.findMany({
-        where: {
-          status: "ACTIVE",
-          OR: [
-            { creatorId: viewerUserId },
-            {
-              members: {
-                some: {
-                  userId: viewerUserId,
-                  status: "ACTIVE",
-                  role: { in: ["OWNER", "MODERATOR"] },
-                },
-              },
-            },
-          ],
-        },
-        orderBy: { name: "asc" },
-        select: { id: true, name: true, city: true, state: true },
-      }).catch(() => [])
-    : [];
-  const attendeeRows = isHost ? privateMeetContext?.rsvps || [] : [];
-  const attendeeCsv = buildRosterCsv(attendeeRows);
   const eventJsonLd = meet.status === "Invite Only" ? null : {
     "@context": "https://schema.org",
     "@type": "Event",
@@ -202,9 +99,7 @@ export default async function MeetDetailPage({ params }: { params: Promise<{ slu
           <p>
             {meet.city}, {meet.state}
           </p>
-          {isHost ? (
-            <HostCancelMeetForm meetId={meet.id || ""} meetTitle={meet.title} />
-          ) : null}
+          {meet.id ? <MeetHostCancel slug={meet.slug} meetId={meet.id} meetTitle={meet.title} /> : null}
         </aside>
       </section>
 
@@ -223,12 +118,7 @@ export default async function MeetDetailPage({ params }: { params: Promise<{ slu
               />
             </CountryMapGraphic>
           </div>
-          <p>{displayedLocationDetail}</p>
-          {privateMeetContext?.exactAddress ? (
-            <p className="meet-private-note">
-              {canViewExactAddress ? "Exact address visible to host and active RSVPs." : "Exact address unlocks after RSVP approval."}
-            </p>
-          ) : null}
+          <MeetPrivateLocation slug={meet.slug} publicLocation={meet.locationDetail} />
           <div className="meet-info-grid">
             <div>
               <span>Host</span>
@@ -271,130 +161,7 @@ export default async function MeetDetailPage({ params }: { params: Promise<{ slu
           </div>
         </article>
 
-        {isHost && privateMeetContext ? (
-          <article id="host-tools" className="meet-host-tools-panel">
-            <div className="meets-panel-title">
-              <span>Host Console</span>
-              <strong>Edit Meet</strong>
-            </div>
-
-            <form action={updateHostedMeetAction} className="meet-host-form is-compact">
-              <input type="hidden" name="meetId" value={privateMeetContext.id} />
-              <div className="meet-host-grid">
-                <label>
-                  <span>Event Name</span>
-                  <input name="title" defaultValue={privateMeetContext.title} required />
-                </label>
-                <label>
-                  <span>Format</span>
-                  <select name="type" defaultValue={normalizeMeetType(privateMeetContext.type)}>
-                    {MEET_TYPE_OPTIONS.map((type) => (
-                      <option key={type} value={type}>{type}</option>
-                    ))}
-                  </select>
-                </label>
-                <label>
-                  <span>Date & Time</span>
-                  <input name="startsAt" type="datetime-local" defaultValue={formatDateTimeLocal(privateMeetContext.startsAt)} required />
-                </label>
-                <label>
-                  <span>Capacity</span>
-                  <input name="capacity" type="number" min="1" defaultValue={privateMeetContext.capacity || ""} />
-                </label>
-                <label>
-                  <span>City</span>
-                  <input name="city" defaultValue={privateMeetContext.city} required />
-                </label>
-                <label>
-                  <span>State</span>
-                  <input name="state" defaultValue={privateMeetContext.state} maxLength={2} required />
-                </label>
-                <label>
-                  <span>Location Name</span>
-                  <input name="locationName" defaultValue={privateMeetContext.locationName} required />
-                </label>
-                <label>
-                  <span>Location Privacy</span>
-                  <select name="visibility" defaultValue={privateMeetContext.visibility}>
-                    <option value="PUBLIC">Public</option>
-                    <option value="INVITE_ONLY">Invite Only</option>
-                  </select>
-                </label>
-                <label>
-                  <span>Club</span>
-                  <select name="clubId" defaultValue={privateMeetContext.clubId || ""}>
-                    <option value="">No club attached</option>
-                    {hostableClubs.map((club) => (
-                      <option key={club.id} value={club.id}>
-                        {club.name} · {club.city}, {club.state}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </div>
-              <label>
-                <span>Public Location Note</span>
-                <input name="locationDetail" defaultValue={privateMeetContext.locationDetail || ""} />
-              </label>
-              <label>
-                <span>Exact Address</span>
-                <input name="exactAddress" defaultValue={privateMeetContext.exactAddress || ""} />
-              </label>
-              <label>
-                <span>Description</span>
-                <textarea name="description" rows={4} defaultValue={privateMeetContext.description || ""} />
-              </label>
-              <AllowedMakesDropdown
-                makes={makeOptions}
-                defaultSelectedNames={parseAllowedMakes(privateMeetContext.allowedMakes)}
-              />
-              <div className="meet-host-actions">
-                <button type="submit">Save Changes</button>
-              </div>
-            </form>
-
-            <div id="attendees" className="meet-attendee-panel">
-              <div className="meets-panel-title">
-                <span>Roster</span>
-                <strong>Attendee Management</strong>
-              </div>
-              {attendeeRows.length > 0 ? (
-                <>
-                  <a
-                    className="meets-secondary-button"
-                    href={`data:text/csv;charset=utf-8,${encodeURIComponent(attendeeCsv)}`}
-                    download={`${meet.slug}-roster.csv`}
-                  >
-                    Export Roster
-                  </a>
-                  <div className="meet-attendee-list">
-                    {attendeeRows.map((rsvp) => (
-                      <div key={rsvp.id} className="meet-attendee-row">
-                        <div>
-                          <strong>{rsvp.user.name || rsvp.user.username || rsvp.user.email || "Member"}</strong>
-                          <span>
-                            {rsvp.vehicle
-                              ? `${rsvp.vehicle.year} ${rsvp.vehicle.model.make.name} ${rsvp.vehicle.model.name}`
-                              : "No vehicle selected"}
-                          </span>
-                        </div>
-                        <span className="meet-attendee-status">{formatStatus(rsvp.status)}</span>
-                        <form action={manageMeetRsvpAction}>
-                          <input type="hidden" name="rsvpId" value={rsvp.id} />
-                          <button type="submit" name="action" value="GOING">Approve</button>
-                          <button type="submit" name="action" value="WAITLISTED">Waitlist</button>
-                          <button type="submit" name="action" value="REMOVE">Remove</button>
-                        </form>
-                      </div>
-                    ))}
-                  </div>
-                </>
-              ) : (
-                <p className="meet-empty-note">No attendees yet.</p>
-              )}
-            </div>
-          </article>
-        ) : null}
+        <MeetHostTools slug={meet.slug} />
 
         <article id="photos" className="meet-photos-panel">
           <div className="meets-panel-title">
@@ -425,78 +192,9 @@ export default async function MeetDetailPage({ params }: { params: Promise<{ slu
             </p>
           )}
 
-          {meet.id && session?.user?.id && meet.status === "Completed" ? (
-            <form action={addMeetPhotoAction} className="meet-photo-form">
-              <input type="hidden" name="meetId" value={meet.id} />
-              <label>
-                <span>Upload Photo</span>
-                <input type="file" name="photoFile" accept="image/jpeg,image/png,image/webp" />
-              </label>
-              <label>
-                <span>Vehicle</span>
-                <select name="vehicleId" defaultValue="">
-                  <option value="">No vehicle tag</option>
-                  {garageVehicles.map((vehicle) => (
-                    <option key={vehicle.id} value={vehicle.id}>
-                      {vehicle.year} {vehicle.model.make.name} {vehicle.model.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="meet-photo-caption-field">
-                <span>Caption</span>
-                <input name="caption" maxLength={180} placeholder="Optional event note" />
-              </label>
-              <label className="meet-photo-url-field">
-                <span>Photo URL</span>
-                <input type="url" name="photoUrl" placeholder="Optional fallback URL" />
-              </label>
-              <button type="submit">Add Photo</button>
-            </form>
-          ) : null}
+          {meet.id ? <MeetPhotoUpload slug={meet.slug} meetId={meet.id} completed={meet.status === "Completed"} /> : null}
         </article>
       </section>
     </main>
   );
-}
-
-function formatDateTimeLocal(date: Date) {
-  const pad = (value: number) => String(value).padStart(2, "0");
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
-}
-
-function parseAllowedMakes(value: string) {
-  try {
-    const parsed = JSON.parse(value);
-    return Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === "string") : [];
-  } catch {
-    return ["Ferrari", "Lamborghini", "McLaren"];
-  }
-}
-
-function formatStatus(status: string) {
-  return status
-    .split("_")
-    .map((part) => part.charAt(0) + part.slice(1).toLowerCase())
-    .join(" ");
-}
-
-function buildRosterCsv(rows: Array<{
-  status: string;
-  user: { name: string | null; username: string | null; email: string | null };
-  vehicle: { year: number | null; model: { name: string; make: { name: string } } } | null;
-}>) {
-  const header = ["Name", "Username", "Email", "Status", "Vehicle"];
-  const lines = rows.map((row) => [
-    row.user.name || "",
-    row.user.username || "",
-    row.user.email || "",
-    formatStatus(row.status),
-    row.vehicle ? `${row.vehicle.year || ""} ${row.vehicle.model.make.name} ${row.vehicle.model.name}`.trim() : "",
-  ]);
-  return [header, ...lines].map((line) => line.map(csvCell).join(",")).join("\n");
-}
-
-function csvCell(value: string) {
-  return `"${value.replace(/"/g, '""')}"`;
 }

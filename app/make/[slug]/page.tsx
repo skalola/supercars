@@ -1,11 +1,19 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getCatalogMakeWithModels } from "@/lib/makes/catalog";
+import { getCatalogMakeSummaries, getCatalogMakeWithModels } from "@/lib/makes/catalog";
 import { buildPublicMetadata, humanizeSlug } from "@/lib/seo";
 
 type MakePageProps = {
   params: Promise<{ slug: string }>;
 };
+
+export const revalidate = 86_400;
+export const dynamicParams = true;
+
+export async function generateStaticParams() {
+  const makes = await getCatalogMakeSummaries();
+  return makes.map((make) => ({ slug: make.slug }));
+}
 
 export async function generateMetadata({ params }: MakePageProps): Promise<Metadata> {
   const { slug } = await params;

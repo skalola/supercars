@@ -36,6 +36,7 @@ export default async function HostMeetPage({ searchParams }: { searchParams?: Pr
       },
       orderBy: { name: "asc" },
       select: { id: true, slug: true, name: true, city: true, state: true },
+      take: 100,
     }).catch(() => []),
   ]);
   const selectedClubId = hostableClubs.find((club) => club.slug === resolvedSearchParams.club || club.id === resolvedSearchParams.club)?.id || "";

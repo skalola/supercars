@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { del, get, put } from "@vercel/blob";
+import sharp from "sharp";
 
 const IMAGE_TYPES = new Map([
   ["image/jpeg", "jpg"],
@@ -14,6 +15,8 @@ const PUBLIC_FILE_TYPES = new Set([
 ]);
 
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
+const MAX_PUBLIC_IMAGE_DIMENSION = 2048;
+const PUBLIC_IMAGE_QUALITY = 84;
 const MAX_PUBLIC_FILE_BYTES = 12 * 1024 * 1024;
 const PRIVATE_BLOB_PREFIX = "private-blob:";
 const PRIVATE_LOCAL_PREFIX = "private-local:";
@@ -25,7 +28,8 @@ type UploadImageInput = {
 
 export async function uploadPublicImage({ file, folder }: UploadImageInput) {
   validateImageFile(file);
-  return uploadPublicFile({ file, folder, maxBytes: MAX_IMAGE_BYTES });
+  const optimizedFile = await optimizePublicImage(file);
+  return uploadPublicFile({ file: optimizedFile, folder, maxBytes: MAX_IMAGE_BYTES });
 }
 
 export async function uploadPublicFile({
@@ -176,6 +180,27 @@ function validateImageFile(file: File) {
   if (!IMAGE_TYPES.has(file.type)) {
     throw new Error("Upload a JPG, PNG, or WebP image.");
   }
+}
+
+async function optimizePublicImage(file: File) {
+  const source = Buffer.from(await file.arrayBuffer());
+  const output = await sharp(source, { failOn: "none" })
+    .rotate()
+    .resize({
+      width: MAX_PUBLIC_IMAGE_DIMENSION,
+      height: MAX_PUBLIC_IMAGE_DIMENSION,
+      fit: "inside",
+      withoutEnlargement: true,
+    })
+    .webp({ quality: PUBLIC_IMAGE_QUALITY, effort: 4 })
+    .toBuffer();
+
+  if (output.byteLength > MAX_IMAGE_BYTES) {
+    throw new Error("The optimized image is still larger than 8 MB. Choose a smaller photo.");
+  }
+
+  const baseName = file.name.replace(/\.[^.]+$/, "") || "image";
+  return new File([output], `${baseName}.webp`, { type: "image/webp", lastModified: Date.now() });
 }
 
 function validatePublicFile(file: File, maxBytes: number) {

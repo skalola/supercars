@@ -2,9 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { SiteHeader, type SiteHeaderProps } from "@/components/site/SiteHeader";
-import { NAV_SESSION_KEY } from "@/components/site/navigation-session-cache";
+import {
+  NAV_SESSION_KEY,
+  notifyNavigationSession,
+  readCachedNavigationSession,
+} from "@/components/site/navigation-session-cache";
 
-const NAV_SESSION_TTL_MS = 5 * 60 * 1000;
+const SIGNED_IN_NAV_SESSION_TTL_MS = 30 * 60 * 1000;
+const SIGNED_OUT_NAV_SESSION_TTL_MS = 2 * 60 * 1000;
 
 type CachedNavigation = {
   cachedAt: number;
@@ -29,7 +34,10 @@ export function SiteHeaderSession() {
     const cached = readCachedNavigation();
 
     if (cached) {
-      queueMicrotask(() => setNavigation(cached));
+      queueMicrotask(() => {
+        setNavigation(cached);
+        notifyNavigationSession(cached);
+      });
       return () => controller.abort();
     }
 
@@ -57,6 +65,7 @@ export function SiteHeaderSession() {
 
         setNavigation(nextState);
         writeCachedNavigation(nextState);
+        notifyNavigationSession(nextState);
       })
       .catch((error) => {
         if (error instanceof DOMException && error.name === "AbortError") return;
@@ -71,10 +80,12 @@ export function SiteHeaderSession() {
 
 function readCachedNavigation() {
   try {
-    const value = window.sessionStorage.getItem(NAV_SESSION_KEY);
-    if (!value) return null;
-    const cached = JSON.parse(value) as CachedNavigation;
-    if (!cached.cachedAt || Date.now() - cached.cachedAt > NAV_SESSION_TTL_MS) {
+    const cached = readCachedNavigationSession() as CachedNavigation | null;
+    if (!cached) return null;
+    const ttl = cached.state?.isSignedIn
+      ? SIGNED_IN_NAV_SESSION_TTL_MS
+      : SIGNED_OUT_NAV_SESSION_TTL_MS;
+    if (!cached.cachedAt || Date.now() - cached.cachedAt > ttl) {
       window.sessionStorage.removeItem(NAV_SESSION_KEY);
       return null;
     }

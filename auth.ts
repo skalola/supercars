@@ -13,6 +13,7 @@ const credentialUserSelect = {
   name: true,
   image: true,
   role: true,
+  username: true,
 };
 
 const accountCredentialProvider = Credentials({
@@ -54,6 +55,7 @@ const accountCredentialProvider = Credentials({
       name: user.name,
       image: user.image,
       role: user.role || "USER",
+      username: user.username,
     };
   },
 });
@@ -106,6 +108,7 @@ const testCredentialProviders = testCredentialsEnabled
             name: user.name,
             image: user.image,
             role: user.role || "ADMIN",
+            username: user.username,
           };
         },
       }),
@@ -143,6 +146,7 @@ const testCredentialProviders = testCredentialsEnabled
             name: user.name,
             image: user.image,
             role: user.role || "USER",
+            username: user.username,
           };
         },
       }),
@@ -162,7 +166,7 @@ const sharedSessionCookie = process.env.NODE_ENV === "production"
     }
   : undefined;
 
-export const { handlers: { GET, POST }, auth, signIn, signOut } = NextAuth({
+export const { handlers: { GET, POST }, auth, signIn, signOut, unstable_update: updateSession } = NextAuth({
   adapter: PrismaAdapter(prisma),
   session: {
     strategy: "jwt",
@@ -174,10 +178,22 @@ export const { handlers: { GET, POST }, auth, signIn, signOut } = NextAuth({
     ...testCredentialProviders,
   ],
   callbacks: {
-    jwt: ({ token, user }) => {
+    jwt: ({ token, user, trigger, session }) => {
       if (user) {
         token.id = user.id;
         token.role = "role" in user ? user.role : "USER";
+        token.username = "username" in user ? user.username : null;
+      }
+      if (trigger === "update" && session?.user) {
+        if (typeof session.user.name === "string" || session.user.name === null) {
+          token.name = session.user.name;
+        }
+        if (typeof session.user.image === "string" || session.user.image === null) {
+          token.picture = session.user.image;
+        }
+        if (typeof session.user.username === "string" || session.user.username === null) {
+          token.username = session.user.username;
+        }
       }
       return token;
     },
@@ -185,6 +201,7 @@ export const { handlers: { GET, POST }, auth, signIn, signOut } = NextAuth({
       if (session.user) {
         session.user.id = (token.id as string) || user?.id;
         session.user.role = (token.role as string) || "USER";
+        session.user.username = (token.username as string | null | undefined) ?? null;
       }
       return session;
     },

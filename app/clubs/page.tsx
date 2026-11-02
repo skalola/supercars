@@ -1,25 +1,23 @@
 import { unstable_cache } from "next/cache";
-import { headers } from "next/headers";
 import { createCarClubAction } from "@/app/actions/clubs";
-import { getMakerSiteCatalog } from "@/lib/maker-sites/catalog";
-import { getMakerSiteConfig, getMakerSlugFromHostname } from "@/lib/maker-sites/config";
+import { MAKER_SITE_CONFIGS } from "@/lib/maker-sites/config";
 import { getCatalogMakeOptions } from "@/lib/makes/catalog";
 import { prisma } from "@/lib/prisma";
 import ClubLocationFields from "./ClubLocationFields";
 import ClubLogoCropField from "./ClubLogoCropField";
 import ClubModelSelector from "./ClubModelSelector";
 import ClubDirectoryList, { type PublicClubListItem } from "./ClubDirectoryList";
+import ClubsHero from "./ClubsHero";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export default async function ClubsPage() {
-  const makerHeroPromise = getMakerClubsHero();
   const clubsPromise = getPublicClubs();
   const makeOptionsPromise = getCatalogMakeOptions();
-  const [clubs, makeOptions, makerHero] = await Promise.all([
+  const [clubs, makeOptions, makerHeroes] = await Promise.all([
     clubsPromise,
     makeOptionsPromise,
-    makerHeroPromise,
+    getMakerClubHeroes(),
   ]);
 
   const publicClubs: PublicClubListItem[] = clubs.map((club) => {
@@ -42,22 +40,7 @@ export default async function ClubsPage() {
 
   return (
     <main className="clubs-shell">
-      <section
-        className="clubs-hero"
-        style={makerHero?.imageUrl ? {
-          backgroundImage: `linear-gradient(90deg, rgba(0,0,0,.9), rgba(0,0,0,.3)), url("${makerHero.imageUrl}")`,
-        } : undefined}
-      >
-        <div>
-          <span>{makerHero ? `${makerHero.makeName} Owner Clubs` : "Owner Clubs"}</span>
-          <h1>Find your driver circle.</h1>
-          <p>Build model-led car clubs, connect them to meets, and let verified garages become the social layer of SUPERCAR DASH.</p>
-          <div className="clubs-hero-actions">
-            <a href="#create-club" className="meets-primary-button">Start a Club</a>
-            <a href="#club-grid" className="meets-secondary-button">Browse Clubs</a>
-          </div>
-        </div>
-      </section>
+      <ClubsHero heroes={makerHeroes} />
 
       <section className="clubs-layout">
         <section className="club-list-section" aria-label="Existing clubs">
@@ -101,25 +84,28 @@ export default async function ClubsPage() {
   );
 }
 
-async function getMakerClubsHero() {
-  const requestHeaders = await headers();
-  const makeSlug = getMakerSlugFromHostname(
-    requestHeaders.get("x-forwarded-host") || requestHeaders.get("host") || "",
-  );
-  if (!makeSlug) return null;
-
-  const config = getMakerSiteConfig(makeSlug);
-  if (!config?.enabled) return null;
-
-  const make = await getMakerSiteCatalog(makeSlug);
-  if (!make) return null;
-
-  const flagship = make.models.find((model) => model.slug === config.flagshipModelSlug) ?? make.models[0];
-  return {
-    makeName: make.name,
-    imageUrl: flagship?.images[0]?.url ?? null,
-  };
-}
+const getMakerClubHeroes = unstable_cache(
+  async () => {
+    const enabled = MAKER_SITE_CONFIGS.filter((config) => config.enabled);
+    const models = await prisma.model.findMany({
+      where: {
+        make: { slug: { in: enabled.map((config) => config.slug) } },
+        slug: { in: enabled.map((config) => config.flagshipModelSlug) },
+      },
+      select: {
+        slug: true,
+        make: { select: { name: true, slug: true } },
+        images: { select: { url: true }, orderBy: [{ type: "asc" }, { createdAt: "asc" }], take: 1 },
+      },
+    });
+    return enabled.map((config) => {
+      const model = models.find((candidate) => candidate.make.slug === config.slug && candidate.slug === config.flagshipModelSlug);
+      return { makeSlug: config.slug, makeName: config.displayName, imageUrl: model?.images[0]?.url ?? null };
+    });
+  },
+  ["club-maker-heroes-v1"],
+  { revalidate: 86_400, tags: ["model-catalog"] },
+);
 
 const getPublicClubs = unstable_cache(
   async () => prisma.carClub.findMany({

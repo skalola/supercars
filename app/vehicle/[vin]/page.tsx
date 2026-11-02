@@ -4,14 +4,11 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@prisma/client";
-import { auth } from "@/auth";
 import { getMarketSummary } from "@/lib/market-intelligence";
 import { getApplicableMaintenanceRules } from "@/lib/maintenance/applicability";
 import MarketPriceHistory from "@/components/market/MarketPriceHistory";
-import PurchaseWizard from "@/components/market/PurchaseWizard";
-import OwnerSaleControls from "@/components/market/OwnerSaleControls";
 import type { VehicleGalleryImage } from "@/components/market/VehiclePhotoGallery";
-import { AddToFavoritesButton } from "@/components/garage/AddToFavoritesButton";
+import { VehicleUserStateProvider } from "@/components/garage/VehicleUserState";
 import { getVehicleHeroImage, isNonVehicleImageUrl } from "@/lib/vehicle-images";
 import { calculateModifiedPerformance } from "@/lib/parts/performance";
 import { rankBuildAwarePartRecommendations } from "@/lib/parts/recommendations";
@@ -19,41 +16,32 @@ import {
   getExplicitCompatibilityScopeForVehicle,
   getExplicitPartCompatibilityWhereForVehicle,
 } from "@/lib/parts/compatibility";
-import ServiceBookingActionButton from "./ServiceBookingActionButton";
-import ServiceBookingModule from "./ServiceBookingModule";
-import AddServiceRecordButton from "./AddServiceRecordButton";
-import type { CSSProperties } from "react";
+import { cache, Suspense, type CSSProperties } from "react";
 import { absoluteUrl, buildPublicMetadata, privateMetadata, safeJsonLd } from "@/lib/seo";
+import { VehicleUserActions } from "./VehicleUserActions";
+import { VehicleOwnerServiceAction } from "./VehicleOwnerServiceAction";
+import { VehicleStatusAlert } from "./VehicleStatusAlert";
 
 type VehiclePageProps = {
   params: Promise<{ vin: string }>;
-  searchParams?: Promise<{ success?: string }>;
 };
+
+export const revalidate = 900;
+export const dynamicParams = true;
+
+export function generateStaticParams() {
+  return [];
+}
 
 export async function generateMetadata({ params }: VehiclePageProps): Promise<Metadata> {
   const { vin } = await params;
-  const vehicle = await prisma.vehicle.findUnique({
-    where: { vin },
-    select: {
-      year: true,
-      trim: true,
-      mileage: true,
-      inventoryStatus: true,
-      model: {
-        select: {
-          name: true,
-          make: { select: { name: true } },
-          images: { where: { reviewStatus: { notIn: ["NEEDS_REVIEW", "REJECTED"] } }, select: { url: true }, orderBy: [{ type: "asc" }, { createdAt: "asc" }], take: 1 },
-        },
-      },
-      images: { where: { validationStatus: "VALID" }, select: { url: true }, orderBy: [{ isPrimary: "desc" }, { createdAt: "asc" }], take: 1 },
-      photos: { select: { filePath: true }, orderBy: [{ isHero: "desc" }, { displayOrder: "asc" }, { createdAt: "asc" }], take: 1 },
-      listings: { where: { status: "ACTIVE", validationStatus: "VALID", sellerId: { not: null } }, select: { imageUrl: true, askingPrice: true, price: true }, take: 1 },
-    },
-  });
+  const vehicle = await getVehiclePageVehicle(vin);
   if (!vehicle || ["REMOVED", "NEEDS_REVIEW", "ADMIN_TEST"].includes(vehicle.inventoryStatus || "")) return privateMetadata;
   const name = [vehicle.year, vehicle.model.make.name, vehicle.model.name, vehicle.trim].filter(Boolean).join(" ");
-  const listing = vehicle.listings[0];
+  const listing = await prisma.listing.findFirst({
+    where: { vehicleId: vehicle.id, status: "ACTIVE", validationStatus: "VALID", sellerId: { not: null } },
+    select: { imageUrl: true, askingPrice: true, price: true },
+  });
   const price = listing?.askingPrice || listing?.price;
   const details = [
     vehicle.mileage != null ? `${vehicle.mileage.toLocaleString()} miles` : null,
@@ -236,15 +224,14 @@ type VehiclePageVehicle = Prisma.VehicleGetPayload<{ select: typeof vehiclePageS
 type VehiclePageModelImage = VehiclePageVehicle["model"]["images"][number];
 type VehiclePageServiceRecord = VehiclePageVehicle["serviceRecords"][number];
 type VehiclePageMaintenanceRule = Prisma.MaintenanceRuleGetPayload<{ select: typeof vehiclePageMaintenanceRuleSelect }>;
-export default async function VehiclePage({ params, searchParams }: VehiclePageProps) {
+const getVehiclePageVehicle = cache((vin: string) => prisma.vehicle.findUnique({
+  where: { vin },
+  select: vehiclePageSelect,
+}));
+
+export default async function VehiclePage({ params }: VehiclePageProps) {
   const { vin } = await params;
-  const [session, vehicle] = await Promise.all([
-    auth(),
-    prisma.vehicle.findUnique({
-      where: { vin },
-      select: vehiclePageSelect,
-    }),
-  ]);
+  const vehicle = await getVehiclePageVehicle(vin);
 
   if (!vehicle || vehicle.inventoryStatus === "REMOVED" || vehicle.inventoryStatus === "NEEDS_REVIEW") {
     return (
@@ -254,8 +241,7 @@ export default async function VehiclePage({ params, searchParams }: VehiclePageP
     );
   }
 
-  const isAdmin = session?.user?.role === "ADMIN";
-  if (vehicle.inventoryStatus === "ADMIN_TEST" && !isAdmin) {
+  if (vehicle.inventoryStatus === "ADMIN_TEST") {
     return (
       <main className="page-shell">
         <h1>Vehicle not found</h1>
@@ -263,35 +249,18 @@ export default async function VehiclePage({ params, searchParams }: VehiclePageP
     );
   }
 
-  const isAdminTestFixture = vehicle.inventoryStatus === "ADMIN_TEST";
-  const isOwner = !!(
-    (session?.user?.id && vehicle.ownerId === session.user.id && vehicle.status === "CLAIMED") ||
-    (isAdmin && isAdminTestFixture)
-  );
-
   const installedCatalogPartIds = new Set<string>(
     (vehicle.installedParts || [])
       .map((installedPart) => installedPart.partId)
       .filter((partId): partId is string => Boolean(partId))
   );
-  const [maintenanceRules, market, savedFavorite, rawRecommendedParts, listings] = await Promise.all([
+  const [maintenanceRules, market, rawRecommendedParts, listings] = await Promise.all([
     getApplicableMaintenanceRules(prisma, {
       makeId: vehicle.model.makeId,
       modelId: vehicle.modelId,
       year: vehicle.year,
     }, vehiclePageMaintenanceRuleSelect),
     getMarketSummary(vehicle.modelId),
-    session?.user?.id
-      ? prisma.garageItem.findUnique({
-          where: {
-            userId_modelId: {
-              userId: session.user.id as string,
-              modelId: vehicle.modelId,
-            },
-          },
-          select: { id: true },
-        })
-      : null,
     prisma.performancePart.findMany({
       where: {
         status: "ACTIVE",
@@ -364,7 +333,7 @@ export default async function VehiclePage({ params, searchParams }: VehiclePageP
         vehicleId: vehicle.id,
         sellerId: { not: null },
         status: "ACTIVE",
-        validationStatus: { in: isAdmin ? ["VALID", "ADMIN_TEST"] : ["VALID"] },
+        validationStatus: "VALID",
         priceStatus: { not: "PRICE_INVALID" },
         OR: [
           { askingPrice: { gte: 10000 } },
@@ -484,7 +453,6 @@ export default async function VehiclePage({ params, searchParams }: VehiclePageP
   // Owner-entered passport mileage is the freshest value; imported vehicle mileage is the fallback.
   const currentMileage = vehicle.profile?.currentMileage ?? vehicle.mileage ?? null;
 
-  const { success: successParam } = (await searchParams) || {};
   let resolvedHeroImage = getVehicleHeroImage(vehicle);
 
   const activeListing = [...listings]
@@ -583,19 +551,13 @@ export default async function VehiclePage({ params, searchParams }: VehiclePageP
   };
 
   return (
+    <VehicleUserStateProvider vin={vehicle.vin}>
       <main className="vehicle-intelligence-shell">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(vehicleJsonLd) }} />
-        {isOwner ? (
-          <ServiceBookingModule
-            vin={vehicle.vin}
-            makeName={vehicle.model.make.name}
-            defaultRule={firstMaintenanceRule}
-          />
-        ) : null}
         <section className={`vehicle-intelligence-hero${hasOwnerPhotos ? " has-owner-photo" : ""}`} style={heroStyle}>
           <div className="vehicle-intelligence-hero-shade" aria-hidden="true" />
           <div className="vehicle-intelligence-hero-copy">
-            <span className="vehicle-intelligence-kicker">{isOwner ? "Claimed Garage" : isForSale ? "Market Listing" : "Vehicle Passport"}</span>
+            <span className="vehicle-intelligence-kicker">{vehicle.status === "CLAIMED" ? "Claimed Garage" : isForSale ? "Market Listing" : "Vehicle Passport"}</span>
             <h1>{vehicleTitle}</h1>
             <div className="vehicle-intelligence-meta">
               {isForSale ? <span className="is-sale">For Sale</span> : null}
@@ -630,48 +592,28 @@ export default async function VehiclePage({ params, searchParams }: VehiclePageP
             ) : null}
           </div>
 
-          <aside className="vehicle-intelligence-actions" aria-label="Vehicle actions">
-            {isOwner ? (
-              <>
-                <Link href={`/vehicle/${vehicle.vin}/edit`}><span aria-hidden="true">✎</span>Edit Passport</Link>
-                <ServiceBookingActionButton vin={vehicle.vin} />
-                <Link href={`/vehicle/${vehicle.vin}/edit`}><span aria-hidden="true">＋</span>Add Mod</Link>
-                <Link href={matchingPartsHref}><span aria-hidden="true">⌘</span>View Parts</Link>
-                <OwnerSaleControls vin={vin} isForSale={isForSale} askingPrice={askingPrice} />
-              </>
-            ) : isForSale && activeListing ? (
-              <>
-                <PurchaseWizard
-                  vin={vehicle.vin}
-                  year={vehicle.year}
-                  make={vehicle.model.make.name}
-                  model={vehicle.model.name}
-                  askingPrice={askingPrice || 0}
-                  mileage={vehicle.profile?.currentMileage || vehicle.mileage}
-                  color={vehicle.profile?.exteriorColor || vehicle.color}
-                  listingId={activeListing.id}
-                  originalListingUrl={originalListingUrl}
-                  listedByLabel={localSeller ? localSellerLabel : null}
-                  listedByHref={localSeller ? localSellerHref : null}
-                />
-                <AddToFavoritesButton modelId={vehicle.modelId} initialSaved={Boolean(savedFavorite)} />
-              </>
-            ) : (
-              <>
-                <AddToFavoritesButton modelId={vehicle.modelId} initialSaved={Boolean(savedFavorite)} />
-                <Link href={matchingPartsHref}>View Parts</Link>
-              </>
-            )}
-          </aside>
+          <VehicleUserActions
+            vin={vehicle.vin}
+            modelId={vehicle.modelId}
+            year={vehicle.year}
+            make={vehicle.model.make.name}
+            model={vehicle.model.name}
+            mileage={vehicle.profile?.currentMileage ?? vehicle.mileage}
+            color={vehicle.profile?.exteriorColor || vehicle.color}
+            matchingPartsHref={matchingPartsHref}
+            listing={activeListing ? {
+              id: activeListing.id,
+              askingPrice: askingPrice || 0,
+              originalListingUrl,
+              listedByLabel: localSeller ? localSellerLabel : null,
+              listedByHref: localSeller ? localSellerHref : null,
+            } : null}
+            defaultRule={firstMaintenanceRule}
+          />
 
         </section>
 
-        {successParam === "listed" ? (
-          <div className="vehicle-intelligence-alert">Vehicle successfully listed for sale.</div>
-        ) : null}
-        {successParam === "removed" ? (
-          <div className="vehicle-intelligence-alert">Listing removed successfully.</div>
-        ) : null}
+        <Suspense fallback={null}><VehicleStatusAlert /></Suspense>
 
         <section className="vehicle-intelligence-dashboard">
           <div className="vehicle-intelligence-main-column">
@@ -743,7 +685,7 @@ export default async function VehiclePage({ params, searchParams }: VehiclePageP
                 <span>Service Records</span>
                 <div className="vehicle-intelligence-service-heading-actions">
                   <strong>{serviceRecordCount.toLocaleString()} record{serviceRecordCount === 1 ? "" : "s"}</strong>
-                  {isOwner ? <AddServiceRecordButton vin={vehicle.vin} /> : null}
+                  <VehicleOwnerServiceAction vin={vehicle.vin} />
                 </div>
               </div>
               <div className="vehicle-intelligence-record-list">
@@ -935,6 +877,7 @@ export default async function VehiclePage({ params, searchParams }: VehiclePageP
           </aside>
         </section>
       </main>
+    </VehicleUserStateProvider>
     );
 }
 

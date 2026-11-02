@@ -118,4 +118,45 @@ export const getModelPageCatalogData = unstable_cache(
   { revalidate: 86_400, tags: ["make-model-catalog", "model-page-catalog"] },
 );
 
+export const getModelPageRecommendedOffers = unstable_cache(
+  async (modelId: string) => prisma.partOfferContext.findMany({
+    where: {
+      active: true,
+      fitmentConfidence: { in: ["EXACT_MATCH", "HIGH_CONFIDENCE"] },
+      modelPartComponent: { modelId, active: true },
+      offer: {
+        provider: "EBAY",
+        active: true,
+        affiliateUrl: { not: null },
+        availability: "AVAILABLE",
+        OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }],
+      },
+    },
+    select: {
+      confidenceScore: true,
+      modelPartComponent: {
+        select: {
+          id: true,
+          componentType: {
+            select: { name: true, category: { select: { name: true } } },
+          },
+        },
+      },
+      offer: {
+        select: {
+          id: true,
+          title: true,
+          imageUrl: true,
+          priceCents: true,
+          brandName: true,
+        },
+      },
+    },
+    orderBy: [{ confidenceScore: "desc" }, { offer: { priceCents: "asc" } }],
+    take: 16,
+  }),
+  ["model-page-recommended-offers-v1"],
+  { revalidate: 3_600, tags: ["parts-catalog", "part-offers"] },
+);
+
 export type ModelPageCatalogData = NonNullable<Awaited<ReturnType<typeof getModelPageCatalogData>>>;

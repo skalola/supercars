@@ -4,9 +4,18 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import { getMakerSiteCatalog } from "@/lib/maker-sites/catalog";
-import { getMakerSiteConfig } from "@/lib/maker-sites/config";
+import { getMakerSiteConfig, MAKER_SITE_CONFIGS } from "@/lib/maker-sites/config";
 
 type MakerSitePageProps = { params: Promise<{ makeSlug: string }> };
+
+export const revalidate = 86_400;
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return MAKER_SITE_CONFIGS
+    .filter((config) => config.enabled)
+    .map((config) => ({ makeSlug: config.slug }));
+}
 
 export async function generateMetadata({ params }: MakerSitePageProps): Promise<Metadata> {
   const { makeSlug } = await params;

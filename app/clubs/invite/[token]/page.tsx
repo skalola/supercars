@@ -16,18 +16,30 @@ export default async function ClubInvitePage({ params }: { params: Promise<{ tok
     auth(),
     prisma.carClub.findFirst({
       where: { id: invite.clubId, status: "ACTIVE" },
-      include: {
-        creator: { select: { name: true, username: true, image: true } },
-        members: { where: { status: "ACTIVE" }, select: { id: true } },
+      select: {
+        name: true,
+        logoUrl: true,
+        city: true,
+        state: true,
+        creator: { select: { name: true, username: true } },
+        _count: { select: { members: { where: { status: "ACTIVE" } } } },
         models: {
           take: 4,
-          include: { model: { include: { make: true, images: { take: 1 } } } },
+          select: {
+            model: {
+              select: {
+                name: true,
+                make: { select: { name: true, logoUrl: true } },
+                images: { select: { url: true }, take: 1 },
+              },
+            },
+          },
         },
       },
     }),
     prisma.user.findUnique({
       where: { id: invite.inviterId },
-      select: { name: true, username: true, image: true },
+      select: { name: true, username: true },
     }),
   ]);
 
@@ -52,7 +64,7 @@ export default async function ClubInvitePage({ params }: { params: Promise<{ tok
               <strong>{club.name}</strong>
               <span>{[club.city, club.state].filter(Boolean).join(", ") || "Location pending"}</span>
             </div>
-            <em>{club.members.length.toLocaleString()} members</em>
+            <em>{club._count.members.toLocaleString()} members</em>
           </div>
           {modelLabels.length ? (
             <div className="club-invite-models">

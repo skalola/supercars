@@ -2,20 +2,17 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Prisma } from "@prisma/client";
-import { auth } from "@/auth";
-import { leaveClubAction, manageClubMemberAction, requestJoinClubAction, updateClubModelsAction, updateClubProfileAction } from "@/app/actions/clubs";
-import { getCatalogMakeOptions } from "@/lib/makes/catalog";
 import { getMeetTypeBadgeClass, normalizeMeetType } from "@/lib/meets/meet-types";
 import { prisma } from "@/lib/prisma";
 import { absoluteUrl, buildPublicMetadata, privateMetadata, safeJsonLd } from "@/lib/seo";
-import ClubConfirmButton from "../ClubConfirmButton";
-import ClubEditModal from "../ClubEditModal";
-import ClubInviteLink from "../ClubInviteLink";
-import ClubLogoCropField from "../ClubLogoCropField";
-import ClubModelSelector from "../ClubModelSelector";
+import { ClubMemberControls, ClubViewerActions } from "../ClubViewerControls";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 const DEFAULT_CLUB_LOGO = "/images/supercar-dash-wordmark.svg";
+
+export function generateStaticParams() {
+  return [];
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -49,13 +46,13 @@ function getClubDetailSelect(now = new Date()) {
   status: true,
   creator: { select: { id: true, name: true, username: true, image: true } },
   members: {
-    where: { status: { in: ["ACTIVE", "PENDING"] } },
+    where: { status: "ACTIVE" },
     select: {
       id: true,
       userId: true,
       role: true,
       status: true,
-      user: { select: { id: true, name: true, username: true, image: true, email: true } },
+      user: { select: { id: true, name: true, username: true, image: true } },
     },
     orderBy: [{ status: "asc" }, { joinedAt: "asc" }, { createdAt: "asc" }],
   },
@@ -97,13 +94,7 @@ function getClubDetailSelect(now = new Date()) {
 
 export default async function ClubDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [club, session] = await Promise.all([
-    prisma.carClub.findUnique({
-      where: { slug },
-      select: getClubDetailSelect(),
-    }),
-    auth(),
-  ]);
+  const club = await prisma.carClub.findUnique({ where: { slug }, select: getClubDetailSelect() });
 
   if (!club || club.status !== "ACTIVE") {
     notFound();
@@ -127,21 +118,11 @@ export default async function ClubDetailPage({ params }: { params: Promise<{ slu
     } : undefined,
   } : null;
 
-  const viewerUserId = session?.user?.id as string | undefined;
-  const viewerMembership = viewerUserId ? club.members.find((member) => member.userId === viewerUserId) : null;
-  const isAdmin = session?.user?.role === "ADMIN";
-  const canModerate = Boolean(
-    isAdmin ||
-      (viewerMembership?.status === "ACTIVE" && ["OWNER", "MODERATOR"].includes(viewerMembership.role)),
-  );
-  const canInviteMembers = Boolean(isAdmin || viewerMembership?.status === "ACTIVE");
-  const activeMembers = club.members.filter((member) => member.status === "ACTIVE");
-  const pendingMembers = club.members.filter((member) => member.status === "PENDING");
+  const activeMembers = club.members;
   const memberUserIds = activeMembers.map((member) => member.userId);
-  const [fastest, mostModified, makeOptions] = await Promise.all([
+  const [fastest, mostModified] = await Promise.all([
     getFastestClubCar(memberUserIds),
     getMostModifiedClubCar(memberUserIds),
-    canModerate ? getCatalogMakeOptions() : Promise.resolve(null),
   ]);
   const nextMeet = club.meets[0] ?? null;
   const creatorName = club.creator.name || club.creator.username || "SUPERCAR DASH Member";
@@ -176,28 +157,7 @@ export default async function ClubDetailPage({ params }: { params: Promise<{ slu
             </div>
           </div>
           <p>{club.description || "A SUPERCAR DASH driver club connected to model pages, public meets, and member garages."}</p>
-          <div className="club-detail-actions">
-            {viewerUserId ? (
-              viewerMembership?.status === "ACTIVE" && club.creatorId !== viewerUserId ? (
-                <form action={leaveClubAction}>
-                  <input type="hidden" name="clubId" value={club.id} />
-                  <button type="submit" className="meets-secondary-button">Leave Club</button>
-                </form>
-              ) : viewerMembership?.status === "PENDING" ? (
-                <span className="club-status-pill">Request Pending</span>
-              ) : viewerMembership?.status === "ACTIVE" ? (
-                null
-              ) : (
-                <form action={requestJoinClubAction}>
-                  <input type="hidden" name="clubId" value={club.id} />
-                  <button type="submit" className="meets-primary-button">Join Club</button>
-                </form>
-              )
-            ) : (
-              <Link href="/login" className="meets-primary-button">Sign In to Join</Link>
-            )}
-            <Link href={`/meets/host?club=${club.slug}`} className="meets-secondary-button">Host a Meet</Link>
-          </div>
+          <ClubViewerActions clubId={club.id} slug={club.slug} />
         </div>
       </section>
 
@@ -270,13 +230,7 @@ export default async function ClubDetailPage({ params }: { params: Promise<{ slu
               <em className="club-member-count">{activeMembers.length}</em>
             </strong>
           </div>
-          {canInviteMembers ? (
-            <ClubInviteLink
-              clubId={club.id}
-              clubName={club.name}
-              inviterName={userLabel(session?.user?.name, session?.user?.email)}
-            />
-          ) : null}
+          <ClubMemberControls clubId={club.id} clubName={club.name} slug={club.slug} />
           <div className="club-member-grid">
             {activeMembers.map((member) => (
               <Link key={member.id} href={member.user.username ? `/garage/${member.user.username}` : "/garage"} className="club-member-card">
@@ -288,121 +242,6 @@ export default async function ClubDetailPage({ params }: { params: Promise<{ slu
               </Link>
             ))}
           </div>
-          {pendingMembers.length > 0 && canModerate ? (
-            <p className="club-widget-note">{pendingMembers.length} pending {pendingMembers.length === 1 ? "request" : "requests"}</p>
-          ) : null}
-          {canModerate && makeOptions ? (
-            <ClubEditModal>
-              <form action={updateClubProfileAction} className="club-form">
-                <input type="hidden" name="clubId" value={club.id} />
-                <div className="meets-panel-title">
-                  <span>Club Profile</span>
-                  <strong>Edit Details</strong>
-                </div>
-                <label>
-                  <span>Club Name</span>
-                  <input name="name" defaultValue={club.name} required />
-                </label>
-                <div className="club-form-grid">
-                  <label>
-                    <span>City</span>
-                    <input name="city" defaultValue={club.city || ""} required />
-                  </label>
-                  <label>
-                    <span>State</span>
-                    <input name="state" defaultValue={club.state || ""} maxLength={2} required />
-                  </label>
-                </div>
-                <label>
-                  <span>Visibility</span>
-                  <select name="visibility" defaultValue={club.visibility}>
-                    <option value="PUBLIC">Public</option>
-                    <option value="PRIVATE">Private Approval</option>
-                  </select>
-                </label>
-                <ClubLogoCropField initialLogoUrl={club.logoUrl} />
-                <label>
-                  <span>Description</span>
-                  <textarea name="description" rows={4} defaultValue={club.description || ""} />
-                </label>
-                <button type="submit">Save Club</button>
-              </form>
-
-              <form action={updateClubModelsAction} className="club-form">
-                <input type="hidden" name="clubId" value={club.id} />
-                <div className="meets-panel-title">
-                  <span>Model Links</span>
-                  <strong>Edit Makes & Models</strong>
-                </div>
-                <ClubModelSelector
-                  makes={makeOptions}
-                  initialModels={club.models.map(({ model }) => ({
-                    id: model.id,
-                    name: model.name,
-                    makeId: model.makeId,
-                  }))}
-                  initialModelIds={club.models.map(({ modelId }) => modelId)}
-                />
-                <button type="submit">Save Models</button>
-              </form>
-
-              <section className="club-edit-section">
-                <div className="meets-panel-title">
-                  <span>Members</span>
-                  <strong>Requests & Roles</strong>
-                </div>
-                {pendingMembers.length > 0 ? (
-                  <div className="club-moderation-list">
-                    {pendingMembers.map((member) => (
-                      <div key={member.id} className="club-moderation-row">
-                        <div>
-                          <strong>{member.user.name || member.user.username || member.user.email || "Member"}</strong>
-                          <span>Pending approval</span>
-                        </div>
-                        <form action={manageClubMemberAction}>
-                          <input type="hidden" name="memberId" value={member.id} />
-                          <button type="submit" name="action" value="APPROVE">Approve</button>
-                          <ClubConfirmButton name="action" value="DECLINE" message="Decline this club request?">
-                            Decline
-                          </ClubConfirmButton>
-                        </form>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="meet-empty-note">No pending requests.</p>
-                )}
-
-                <div className="club-moderation-list">
-                  {activeMembers
-                    .filter((member) => member.userId !== club.creatorId)
-                    .map((member) => (
-                      <div key={member.id} className="club-moderation-row">
-                        <div>
-                          <strong>{member.user.name || member.user.username || member.user.email || "Member"}</strong>
-                          <span>{member.role}</span>
-                        </div>
-                        <form action={manageClubMemberAction}>
-                          <input type="hidden" name="memberId" value={member.id} />
-                          {member.role === "MODERATOR" ? (
-                            <ClubConfirmButton name="action" value="DEMOTE" message="Demote this moderator to member?">
-                              Demote
-                            </ClubConfirmButton>
-                          ) : (
-                            <ClubConfirmButton name="action" value="PROMOTE" message="Promote this member to moderator?">
-                              Promote
-                            </ClubConfirmButton>
-                          )}
-                          <ClubConfirmButton name="action" value="REMOVE" message="Remove this member from the club?">
-                            Remove
-                          </ClubConfirmButton>
-                        </form>
-                      </div>
-                    ))}
-                </div>
-              </section>
-            </ClubEditModal>
-          ) : null}
         </aside>
       </section>
     </main>
@@ -482,8 +321,4 @@ function formatMeetDate(date: Date) {
     day: "numeric",
     year: "numeric",
   }).format(date);
-}
-
-function userLabel(name?: string | null, email?: string | null) {
-  return name || email || "A SUPERCAR DASH member";
 }

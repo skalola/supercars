@@ -2,9 +2,14 @@
 
 /* eslint-disable @next/next/no-img-element */
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { getMakerSiteConfig, getMakerSlugFromHostname } from "@/lib/maker-sites/config";
+import {
+  NAV_SESSION_EVENT,
+  readCachedNavigationSession,
+} from "@/components/site/navigation-session-cache";
 import { getPartSystemsApiPath } from "@/lib/parts/parts-api";
 import type { PartsStorePage, PartsStoreSummary } from "@/lib/parts/storefront";
 import {
@@ -86,11 +91,21 @@ export function PartsTuningShop({
   initialSelectorOpen = false,
 }: PartsTuningShopProps) {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const requestedMakeSlug = searchParams.get("make")?.trim() ?? "";
+  const requestedModelSlug = searchParams.get("model")?.trim() ?? "";
+  const requestedVehicleId = searchParams.get("vehicleId")?.trim() ?? "";
+  const requestedMake = fitmentMakes.find((make) => make.slug === requestedMakeSlug);
+  const requestedModel = fitmentModels.find((model) => (
+    model.slug === requestedModelSlug && (!requestedMake || model.makeId === requestedMake.id)
+  ));
+  const [availableGarageCars, setAvailableGarageCars] = useState(garageCars);
+  const garageRequestStarted = useRef(false);
   const orderedCategories = useMemo(() => sortCategories(categories), [categories]);
-  const initialGarageCar = garageCars.find((car) => car.id === initialGarageCarId) ?? null;
+  const initialGarageCar = availableGarageCars.find((car) => car.id === initialGarageCarId) ?? null;
   const [activeGarageCarId, setActiveGarageCarId] = useState(initialGarageCar?.id ?? "");
-  const [activeMakeId, setActiveMakeId] = useState(initialMakeId || initialGarageCar?.makeId || "");
-  const [activeModelId, setActiveModelId] = useState(initialModelId || initialGarageCar?.modelId || "");
+  const [activeMakeId, setActiveMakeId] = useState(initialMakeId || requestedMake?.id || requestedModel?.makeId || initialGarageCar?.makeId || "");
+  const [activeModelId, setActiveModelId] = useState(initialModelId || requestedModel?.id || initialGarageCar?.modelId || "");
   const [activeCategoryId, setActiveCategoryId] = useState("");
   const [activeBrandId, setActiveBrandId] = useState("");
   const [categoryCounts, setCategoryCounts] = useState<Record<string, number>>({});
@@ -102,10 +117,12 @@ export function PartsTuningShop({
   const [taxonomySearchIndex, setTaxonomySearchIndex] = useState<PartTaxonomySearchItem[]>([]);
   const [catalogVehicle, setCatalogVehicle] = useState<PartsVehicleSummary | null>(null);
   const [engineeringRecommendation, setEngineeringRecommendation] = useState<PartsEngineeringRecommendationSummary | null>(null);
-  const [selectorOpen, setSelectorOpen] = useState(initialSelectorOpen || (!initialGarageCar && !initialModelId));
+  const [selectorOpen, setSelectorOpen] = useState(
+    initialSelectorOpen || searchParams.get("selectVehicle") === "1" || (!initialGarageCar && !initialModelId && !requestedModel),
+  );
   const [partsLoading, setPartsLoading] = useState(false);
   const [loadError, setLoadError] = useState("");
-  const selectedGarageCar = garageCars.find((car) => car.id === activeGarageCarId) ?? null;
+  const selectedGarageCar = availableGarageCars.find((car) => car.id === activeGarageCarId) ?? null;
   const selectedMake = useMemo(() => fitmentMakes.find((make) => make.id === activeMakeId)
     ?? (selectedGarageCar?.makeSlug && selectedGarageCar.makeName ? {
       id: selectedGarageCar.makeId,
@@ -125,13 +142,62 @@ export function PartsTuningShop({
   const hasResolvedVehicleSelection = Boolean(selectedMake && selectedModel);
 
   useEffect(() => {
+    function loadGarageCars() {
+      if (garageRequestStarted.current) return;
+      garageRequestStarted.current = true;
+      fetch("/api/account/garage-cars", { credentials: "same-origin", cache: "no-store" })
+        .then(readJson<{ garageCars: PartsGarageCarRow[] }>)
+        .then(({ garageCars: nextCars }) => {
+          setAvailableGarageCars(nextCars);
+          if (!requestedVehicleId) return;
+          const requestedCar = nextCars.find((car) => car.id === `claimed:${requestedVehicleId}`);
+          if (!requestedCar) return;
+          setActiveGarageCarId(requestedCar.id);
+          setActiveMakeId(requestedCar.makeId);
+          setActiveModelId(requestedCar.modelId);
+          setSelectorOpen(false);
+        })
+        .catch(() => {
+          // The public catalog remains available if private garage data cannot load.
+        });
+    }
+
+    const cachedSession = readCachedNavigationSession();
+    if (cachedSession?.state.isSignedIn) loadGarageCars();
+
+    function handleSession(event: Event) {
+      const state = (event as CustomEvent<{ isSignedIn: boolean }>).detail;
+      if (state?.isSignedIn) loadGarageCars();
+    }
+    window.addEventListener(NAV_SESSION_EVENT, handleSession);
+    return () => window.removeEventListener(NAV_SESSION_EVENT, handleSession);
+  }, [requestedVehicleId]);
+
+  useEffect(() => {
+    if (requestedMakeSlug || requestedModelSlug || requestedVehicleId || activeMakeId || activeModelId) return;
+    const makerSlug = getMakerSlugFromHostname(window.location.hostname);
+    if (!makerSlug) return;
+    const makerConfig = getMakerSiteConfig(makerSlug);
+    const make = fitmentMakes.find((candidate) => candidate.slug === makerSlug);
+    const model = fitmentModels.find((candidate) => (
+      candidate.makeId === make?.id && candidate.slug === makerConfig?.flagshipModelSlug
+    ));
+    if (!make || !model) return;
+    queueMicrotask(() => {
+      setActiveMakeId(make.id);
+      setActiveModelId(model.id);
+      setSelectorOpen(false);
+    });
+  }, [activeMakeId, activeModelId, fitmentMakes, fitmentModels, requestedMakeSlug, requestedModelSlug, requestedVehicleId]);
+
+  useEffect(() => {
     if (!selectedMake || !selectedModel) return;
 
     const controller = new AbortController();
     const ownedVehicleId = selectedGarageCar?.id.startsWith("claimed:") ? selectedGarageCar.id.slice("claimed:".length) : null;
     fetch(getPartSystemsApiPath({ makeSlug: selectedMake.slug, modelSlug: selectedModel.slug }, { vehicleId: ownedVehicleId }), {
       signal: controller.signal,
-      cache: "no-cache",
+      cache: ownedVehicleId ? "no-store" : "force-cache",
     })
       .then(readJson<{ vehicle: PartsVehicleSummary; systems: PartSystem[]; searchIndex: PartTaxonomySearchItem[]; recommendation: PartsEngineeringRecommendationSummary | null }>)
       .then((result) => {
@@ -293,7 +359,7 @@ export function PartsTuningShop({
               <strong>Choose from your garage or browse by make and model</strong>
             </div>
             <VehicleSelector
-              garageCars={garageCars}
+              garageCars={availableGarageCars}
               activeGarageCarId={activeGarageCarId}
               activeMakeId={activeMakeId}
               activeModelId={activeModelId}
@@ -302,7 +368,7 @@ export function PartsTuningShop({
               onGarageCarChange={(garageCarId) => {
                 prepareVehicleChange();
                 setActiveGarageCarId(garageCarId);
-                const car = garageCars.find((item) => item.id === garageCarId);
+                const car = availableGarageCars.find((item) => item.id === garageCarId);
                 setActiveMakeId(car?.makeId ?? "");
                 setActiveModelId(car?.modelId ?? "");
                 if (car) {

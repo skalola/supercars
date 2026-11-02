@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@prisma/client";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import { unstable_cache } from "next/cache";
 import VehicleEditorForm from "./VehicleEditorForm";
 import { getManualPartBrandOptions, getManualPartTypeGroups } from "@/lib/parts/manual-part-options";
 
@@ -14,8 +15,6 @@ const vehicleEditSelect = {
   id: true,
   vin: true,
   year: true,
-  ownerId: true,
-  status: true,
   mileage: true,
   engineHP: true,
   model: {
@@ -126,36 +125,18 @@ export default async function VehicleEditPage({ params }: EditPageProps) {
   const { vin } = await params;
   const session = await auth();
   const userId = session?.user?.id;
+  if (!userId) redirect(`/vehicle/${vin}`);
 
-  const vehicle = await prisma.vehicle.findUnique({
-    where: { vin },
+  const vehicle = await prisma.vehicle.findFirst({
+    where: { vin, ownerId: userId, status: "CLAIMED" },
     select: vehicleEditSelect,
   });
 
-  // Verify ownership
-  if (!vehicle || vehicle.ownerId !== userId || vehicle.status !== "CLAIMED") {
+  if (!vehicle) {
     redirect(`/vehicle/${vin}`);
   }
 
-  const [partCategories, partBrands] = await Promise.all([
-    prisma.partCategory.findMany({
-      where: { active: true },
-      select: {
-        id: true,
-        name: true,
-        slug: true,
-      },
-      orderBy: [
-        { displayOrder: "asc" },
-        { name: "asc" },
-      ],
-    }),
-    prisma.partBrand.findMany({
-      where: { active: true },
-      orderBy: { name: "asc" },
-      select: { name: true },
-    }),
-  ]);
+  const { partCategories, partBrands } = await getPassportPartOptions();
 
   const manualBrandOptions = getManualPartBrandOptions(partBrands.map((brand) => brand.name));
   const manualPartTypeGroups = getManualPartTypeGroups(partCategories);
@@ -197,3 +178,23 @@ export default async function VehicleEditPage({ params }: EditPageProps) {
     </main>
   );
 }
+
+const getPassportPartOptions = unstable_cache(
+  async () => {
+    const [partCategories, partBrands] = await Promise.all([
+      prisma.partCategory.findMany({
+        where: { active: true },
+        select: { id: true, name: true, slug: true },
+        orderBy: [{ displayOrder: "asc" }, { name: "asc" }],
+      }),
+      prisma.partBrand.findMany({
+        where: { active: true },
+        orderBy: { name: "asc" },
+        select: { name: true },
+      }),
+    ]);
+    return { partCategories, partBrands };
+  },
+  ["passport-part-editor-options-v1"],
+  { revalidate: 86_400, tags: ["parts-catalog"] },
+);

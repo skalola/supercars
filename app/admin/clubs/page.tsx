@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { adminDeleteClubAction, adminHideClubAction, adminTransferClubAction } from "@/app/actions/admin-clubs";
+import { adminDeleteClubAction, adminHideClubAction } from "@/app/actions/admin-clubs";
 import ClubConfirmButton from "@/app/clubs/ClubConfirmButton";
+import { AdminClubTransfer } from "@/components/admin/AdminClubTransfer";
 import { requireAdmin } from "@/lib/admin/auth";
 import { AdminPagination, parseAdminPage } from "@/components/admin/AdminPagination";
 import { prisma } from "@/lib/prisma";
@@ -8,7 +9,6 @@ import { prisma } from "@/lib/prisma";
 export const dynamic = "force-dynamic";
 
 const CLUBS_PAGE_SIZE = 24;
-const TRANSFER_MEMBER_LIMIT = 100;
 
 export default async function AdminClubsPage({
   searchParams,
@@ -29,17 +29,7 @@ export default async function AdminClubsPage({
       city: true,
       state: true,
       status: true,
-      creatorId: true,
       creator: { select: { id: true, name: true, username: true, email: true } },
-      members: {
-        where: { status: "ACTIVE" },
-        select: {
-          userId: true,
-          user: { select: { name: true, username: true, email: true } },
-        },
-        orderBy: { joinedAt: "asc" },
-        take: TRANSFER_MEMBER_LIMIT,
-      },
       _count: {
         select: {
           members: { where: { status: "ACTIVE" } },
@@ -96,23 +86,7 @@ export default async function AdminClubsPage({
               <strong>{club.creator.name || club.creator.username || club.creator.email || "Unknown"}</strong>
             </div>
 
-            <form action={adminTransferClubAction} className="admin-club-transfer">
-              <input type="hidden" name="clubId" value={club.id} />
-              <label>
-                <span>Transfer Owner</span>
-                <select name="userId" defaultValue="">
-                  <option value="">Choose active member</option>
-                  {club.members
-                    .filter((member) => member.userId !== club.creatorId)
-                    .map((member) => (
-                      <option key={member.userId} value={member.userId}>
-                        {member.user.name || member.user.username || member.user.email || "Member"}
-                      </option>
-                    ))}
-                </select>
-              </label>
-              <button type="submit">Transfer</button>
-            </form>
+            <AdminClubTransfer clubId={club.id} memberCount={club._count.members} />
 
             <div className="admin-club-actions">
               {club.status === "ACTIVE" ? (

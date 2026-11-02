@@ -32,12 +32,9 @@ export default async function AdminUsersPage({
       email: true,
       role: true,
       createdAt: true,
-      sessions: {
-        where: { expires: { gt: now } },
-        select: { id: true },
-      },
       _count: {
         select: {
+          sessions: { where: { expires: { gt: now } } },
           vehicles: true,
           listings: true,
           fulfillmentRequests: true,
@@ -55,7 +52,7 @@ export default async function AdminUsersPage({
     email: user.email,
     role: user.role,
     createdAt: formatDate(user.createdAt),
-    activeSessionCount: user.sessions.length,
+    activeSessionCount: user._count.sessions,
     vehicleCount: user._count.vehicles,
     listingCount: user._count.listings,
     fulfillmentCount: user._count.fulfillmentRequests,

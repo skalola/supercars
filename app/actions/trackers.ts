@@ -1,6 +1,5 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { trackerPreferenceInputSchema } from "@/lib/validation/community-inputs";
@@ -73,17 +72,6 @@ export async function toggleTrackerPreference(type: TrackerType, enabled: boolea
         },
       });
     }
-  }
-
-  const user = await prisma.user.findUnique({
-    where: { id: userId },
-    select: { username: true },
-  });
-
-  revalidatePath("/garage");
-  if (user?.username) {
-    revalidatePath(`/garage/${user.username}`);
-    revalidatePath(`/garage/${user.username}/trackers`);
   }
 
   return { ok: true, type, enabled };

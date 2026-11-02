@@ -1,8 +1,8 @@
 const HEIC_TYPES = new Set(["image/heic", "image/heif"]);
 const ACCEPTED_INPUT_TYPES = new Set(["image/jpeg", "image/png", ...HEIC_TYPES]);
 const MAX_SOURCE_BYTES = 30 * 1024 * 1024;
-const MAX_OUTPUT_BYTES = 8 * 1024 * 1024;
-const MAX_DIMENSION = 2400;
+const MAX_OUTPUT_BYTES = 5 * 1024 * 1024;
+const MAX_DIMENSION = 2048;
 
 export type PreparedVehiclePhoto = {
   file: File;
@@ -33,9 +33,9 @@ export async function prepareVehiclePhoto(file: File): Promise<PreparedVehiclePh
     source = Array.isArray(converted) ? converted[0] : converted;
   }
 
-  const output = await resizeAsJpeg(source, MAX_DIMENSION, 0.88);
+  const output = await resizeAsJpeg(source, MAX_DIMENSION, 0.84);
   if (output.size > MAX_OUTPUT_BYTES) {
-    throw new Error(`${file.name} could not be reduced below 8 MB. Choose a smaller photo.`);
+    throw new Error(`${file.name} could not be reduced below 5 MB. Choose a smaller photo.`);
   }
 
   const baseName = file.name.replace(/\.[^.]+$/, "") || "vehicle-photo";

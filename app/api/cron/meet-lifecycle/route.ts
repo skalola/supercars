@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { processMeetLifecycle } from "@/lib/meets/meet-lifecycle";
 import { isAuthorizedCronRequest } from "@/lib/security/cron-auth";
 import { pruneExpiredActionRateLimits } from "@/lib/security/action-rate-limit";
+import { getMeetLifecycleBudget } from "@/lib/operations/background-job-policy";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -13,8 +14,9 @@ export async function GET(request: NextRequest) {
   }
 
   const startedAt = new Date();
+  const budget = getMeetLifecycleBudget();
   const [result, prunedRateLimits] = await Promise.all([
-    processMeetLifecycle(),
+    processMeetLifecycle(budget),
     pruneExpiredActionRateLimits(),
   ]);
 
@@ -25,6 +27,8 @@ export async function GET(request: NextRequest) {
     reminderCount: result.reminderCount,
     completedCount: result.completedCount,
     reminderWindowEnd: result.reminderWindowEnd.toISOString(),
+    reminderBudget: budget,
+    reminderBudgetExhausted: result.reminderBudgetExhausted,
     prunedRateLimits,
   });
 }

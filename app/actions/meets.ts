@@ -25,6 +25,7 @@ export async function createMeetAction(formData: FormData) {
     redirect("/login");
   }
   const userId = session.user.id as string;
+  const username = session.user.username?.trim();
   await enforceActionRateLimit({
     actorId: userId,
     action: "MEET_CREATE",
@@ -81,7 +82,7 @@ export async function createMeetAction(formData: FormData) {
 
   revalidatePath("/meets");
   updateTag("public-meets");
-  revalidatePath(`/garage/${await getUsername(userId)}`);
+  if (username) revalidatePath(`/garage/${username}`);
   redirect(`/meets/${meet.slug}`);
 }
 
@@ -91,6 +92,7 @@ export async function rsvpMeetAction(formData: FormData) {
     redirect("/login");
   }
   const userId = session.user.id as string;
+  const username = session.user.username?.trim();
 
   const { meetId, vehicleId, status } = meetRsvpInputSchema.parse({
     meetId: readString(formData, "meetId"),
@@ -162,7 +164,6 @@ export async function rsvpMeetAction(formData: FormData) {
   updateTag("public-meets");
   revalidatePath(`/meets/${meet.slug}`);
   revalidatePath("/garage");
-  const username = await getUsername(userId);
   if (username) revalidatePath(`/garage/${username}`);
   redirect(`/meets/${meet.slug}`);
 }
@@ -174,6 +175,7 @@ export async function updateHostedMeetAction(formData: FormData) {
   }
 
   const userId = session.user.id as string;
+  const username = session.user.username?.trim();
   const rawMeetId = readString(formData, "meetId");
   await enforceActionRateLimit({
     actorId: userId,
@@ -244,7 +246,6 @@ export async function updateHostedMeetAction(formData: FormData) {
   updateTag("public-meets");
   revalidatePath(`/meets/${meet.slug}`);
   revalidatePath("/garage");
-  const username = await getUsername(userId);
   if (username) revalidatePath(`/garage/${username}`);
   redirect(`/meets/${meet.slug}`);
 }
@@ -256,6 +257,7 @@ export async function manageMeetRsvpAction(formData: FormData) {
   }
 
   const userId = session.user.id as string;
+  const username = session.user.username?.trim();
   const { rsvpId, action } = manageMeetRsvpInputSchema.parse({
     rsvpId: readString(formData, "rsvpId"),
     action: readString(formData, "action"),
@@ -310,7 +312,6 @@ export async function manageMeetRsvpAction(formData: FormData) {
   updateTag("public-meets");
   revalidatePath(`/meets/${rsvp.meet.slug}`);
   revalidatePath("/garage");
-  const username = await getUsername(userId);
   if (username) revalidatePath(`/garage/${username}`);
   redirect(`/meets/${rsvp.meet.slug}#attendees`);
 }
@@ -321,6 +322,7 @@ export async function cancelHostedMeetAction(formData: FormData) {
     redirect("/login");
   }
   const userId = session.user.id as string;
+  const username = session.user.username?.trim();
 
   const meetId = garageItemIdSchema.parse(readString(formData, "meetId"));
   await enforceActionRateLimit({
@@ -357,7 +359,6 @@ export async function cancelHostedMeetAction(formData: FormData) {
   updateTag("public-meets");
   revalidatePath(`/meets/${meet.slug}`);
   revalidatePath("/garage");
-  const username = await getUsername(userId);
   if (username) revalidatePath(`/garage/${username}`);
   redirect(`/meets/${meet.slug}`);
 }
@@ -369,6 +370,7 @@ export async function addMeetPhotoAction(formData: FormData) {
   }
 
   const userId = session.user.id as string;
+  const username = session.user.username?.trim();
   const photoFile = formData.get("photoFile");
   const photoInput = addMeetPhotoInputSchema.parse({
     meetId: readString(formData, "meetId"),
@@ -442,7 +444,6 @@ export async function addMeetPhotoAction(formData: FormData) {
   updateTag("public-meets");
   revalidatePath(`/meets/${meet.slug}`);
   revalidatePath("/garage");
-  const username = await getUsername(userId);
   if (username) revalidatePath(`/garage/${username}`);
   if (vehicleVin) revalidatePath(`/vehicle/${vehicleVin}`);
   redirect(`/meets/${meet.slug}#photos`);
@@ -555,11 +556,6 @@ async function promoteWaitlistIfSpace(meetId: string) {
     });
     await notifyMeetRsvp(meetId, rsvp.userId, "GOING");
   }
-}
-
-async function getUsername(userId: string) {
-  const user = await prisma.user.findUnique({ where: { id: userId }, select: { username: true } });
-  return user?.username || null;
 }
 
 function estimateMapX(state: string) {

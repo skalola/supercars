@@ -50,7 +50,7 @@ export default async function TransactionsPage({
             status: true,
             totalAmountCents: true,
             createdAt: true,
-            listing: { select: { title: true, images: { where: { validationStatus: "VALID" }, select: { url: true }, orderBy: [{ isPrimary: "desc" }, { displayOrder: "asc" }], take: 1 } } },
+            listing: { select: { title: true } },
             buyer: { select: { name: true, username: true } },
             seller: { select: { name: true, username: true } },
           },
