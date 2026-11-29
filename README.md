@@ -1,5 +1,9 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Product architecture
+
+Before adding intelligence services, enterprise endpoints, vehicle-history behavior, or manufacturer-specific features, read [`docs/automotive-intelligence-platform-architecture.md`](docs/automotive-intelligence-platform-architecture.md). It records the current-state audit, shared consumer/enterprise target architecture, privacy and evidence requirements, API contracts, cost controls, and ordered implementation roadmap.
+
 ## Getting Started
 
 First, run the development server:
