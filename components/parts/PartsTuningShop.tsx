@@ -9,12 +9,8 @@ import { getMakerSiteConfig, getMakerSlugFromHostname } from "@/lib/maker-sites/
 import { usePrivateViewer } from "@/components/site/use-private-viewer";
 import { getPartSystemsApiPath } from "@/lib/parts/parts-api";
 import type { PartsStorePage, PartsStoreSummary } from "@/lib/parts/storefront";
-import {
-  CategoryLineIcon,
-  type PartsBrandRow,
-  type PartsCategoryRow,
-  type PartsGarageCarRow,
-} from "./PartsStoreExplorer";
+import { CategoryLineIcon } from "./storefront/CategoryLineIcon";
+import type { PartsBrandRow, PartsCategoryRow, PartsGarageCarRow } from "./storefront/types";
 import { PartsVehicleHero, type PartsVehicleHeroVehicle } from "./PartsVehicleHero";
 import { PartTypeCategorySelector, type PartTaxonomySearchItem } from "./PartTypeCategorySelector";
 import { PartsWorkspaceShell } from "./PartsWorkspaceShell";

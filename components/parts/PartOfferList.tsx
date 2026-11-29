@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { useMemo, useState } from "react";
-import { CategoryLineIcon } from "./PartsStoreExplorer";
+import { CategoryLineIcon } from "./storefront/CategoryLineIcon";
 
 export type PartOfferProduct = {
   key: string;

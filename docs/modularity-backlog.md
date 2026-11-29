@@ -9,7 +9,7 @@ Captured on November 29, 2026:
 - 499 TypeScript and TSX production files under `app`, `components`, `lib`, and `modules`.
 - 128 files import Prisma directly.
 - 59 of those imports are in the delivery layer: 19 actions, 16 route handlers, 18 pages, one component, and five other app files.
-- 28 files exceed 500 lines. The passport action controller and part-detail route were removed from the large-file allowlist after their application and presentation boundaries were extracted.
+- 27 files exceed 500 lines. The passport action controller, part-detail route, and parts-store explorer were removed from the large-file allowlist after their application and presentation boundaries were extracted.
 - The original model and VIN route-page baseline was 426 lines each. Sprint 1 reduced them to 30 and 45 lines respectively by introducing application loaders and workspace renderers.
 
 The machine-readable values and existing large-file allowlist live in `docs/modularity-baseline.json`. `tests/modular-architecture.test.ts` rejects regressions automatically.

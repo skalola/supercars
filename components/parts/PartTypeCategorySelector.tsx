@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { CategoryLineIcon } from "@/components/parts/PartsStoreExplorer";
+import { CategoryLineIcon } from "@/components/parts/storefront/CategoryLineIcon";
 import { getPartOffersApiPath, getPartTypeDetailPath, getPartTypesApiPath } from "@/lib/parts/parts-api";
 
 type PartSystem = {

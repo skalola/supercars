@@ -22,7 +22,6 @@
     "lib/payments/payment-service.ts",
     "components/admin/AdminPartsClient.tsx",
     "components/admin/AdminPartnersClient.tsx",
-    "components/parts/PartsStoreExplorer.tsx",
     "components/admin/AdminOpsCenterClient.tsx",
     "lib/parts/ferrari-component-service.ts",
     "components/market/PurchaseWizard.tsx",

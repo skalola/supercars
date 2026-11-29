@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { getProductBadge, isCleanBrandLogo, sortShopCategories } from "../components/parts/storefront/presentation";
+import { readFileSync } from "node:fs";
 
 test("parts storefront category ordering follows the automotive system sequence", () => {
   const categories = [
@@ -24,4 +25,13 @@ test("product badges retain their established priority", () => {
   assert.equal(getProductBadge(5), "Top Rated");
   assert.equal(getProductBadge(3), "Hot");
   assert.equal(getProductBadge(1), "Featured");
+});
+
+test("parts storefront consumers use focused presentation modules", () => {
+  const offerList = readFileSync("components/parts/PartOfferList.tsx", "utf8");
+  const selector = readFileSync("components/parts/PartTypeCategorySelector.tsx", "utf8");
+  const tuningShop = readFileSync("components/parts/PartsTuningShop.tsx", "utf8");
+  assert.doesNotMatch(offerList, /from ["'].\/PartsStoreExplorer["']/);
+  assert.doesNotMatch(selector, /PartsStoreExplorer/);
+  assert.doesNotMatch(tuningShop, /from ["'].\/PartsStoreExplorer["']/);
 });
