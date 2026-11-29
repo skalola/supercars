@@ -23,6 +23,7 @@ import {
   isLikelyDetailVehicleImage,
   selectVehicleModelHeroImage,
 } from "../modules/vehicle-workspace/presentation/media";
+import { createModelHistorySummary } from "../modules/vehicle-workspace/presentation/model-history";
 import { projectServiceRecordRows } from "../modules/service-intelligence/presentation/service-records";
 import { projectMarketIntelligence } from "../modules/market-intelligence/presentation/market-summary";
 import { projectBuildPerformance, projectBuildSheet } from "../modules/parts-build/presentation/build-sheet";
@@ -160,11 +161,37 @@ test("vehicle media projection deduplicates sources and rejects detail shots for
 test("identity presentation stays outside model and VIN route markup", () => {
   const modelWorkspace = readFileSync(resolve("components/vehicle-workspace/ModelWorkspacePage.tsx"), "utf8");
   const vehicleWorkspace = readFileSync(resolve("components/vehicle-workspace/VehicleWorkspacePage.tsx"), "utf8");
-  assert.match(modelWorkspace, /<ModelFamilyTimeline/);
-  assert.match(modelWorkspace, /<PassportCard/);
+  assert.doesNotMatch(modelWorkspace, /<ModelFamilyTimeline|<PassportCard/);
+  assert.match(modelWorkspace, /<ModelHistoryCard/);
+  assert.match(modelWorkspace, /<ModelTechnicalSpecs/);
   assert.match(vehicleWorkspace, /<PassportCard/);
   assert.doesNotMatch(modelWorkspace, /className="vehicle-intelligence-passport-specs"/);
   assert.doesNotMatch(vehicleWorkspace, /className="vehicle-intelligence-passport-specs"/);
+});
+
+test("model history combines family context within a 400-character summary", () => {
+  const summary = createModelHistorySummary({
+    title: "Ferrari F430",
+    description: "The Ferrari F430 succeeded the 360 and introduced a new V8 platform. ".repeat(12),
+    family: [
+      { id: "base", name: "F430", years: "2004 - 2009", productionCount: null, description: null, current: true },
+      { id: "spider", name: "F430 Spider", years: "2005 - 2009", productionCount: null, description: null, current: false },
+      { id: "scuderia", name: "430 Scuderia", years: "2007 - 2009", productionCount: null, description: null, current: false },
+    ],
+  });
+
+  assert.ok(summary.length <= 400);
+  assert.match(summary, /model family also includes/);
+  assert.match(summary, /F430 Spider/);
+});
+
+test("model history rejects internal catalog seed copy", () => {
+  const summary = createModelHistorySummary({
+    title: "Nissan GT-R",
+    description: "Gran Turismo 7 official car list catalog seed for market intelligence, trackers, garage, and future inventory matching.",
+    family: [],
+  });
+  assert.equal(summary, "Nissan GT-R history is awaiting a verified source summary.");
 });
 
 test("model hero keeps one marque identity and removes secondary editorial metadata", () => {
@@ -172,6 +199,8 @@ test("model hero keeps one marque identity and removes secondary editorial metad
 
   assert.match(modelWorkspace, /className="model-intelligence-make-row"/);
   assert.match(modelWorkspace, /className="model-intelligence-title-model"/);
+  assert.match(modelWorkspace, /view\.heroHighlights/);
+  assert.doesNotMatch(modelWorkspace, /<VehicleWorkspaceStats/);
   assert.doesNotMatch(modelWorkspace, /model-intelligence-title-make|model-intelligence-image-credit|view\.heroMeta/);
   assert.doesNotMatch(modelWorkspace, /view\.model\.description \? <p>/);
 });

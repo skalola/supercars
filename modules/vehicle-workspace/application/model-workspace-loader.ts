@@ -5,6 +5,7 @@ import { projectMarketIntelligence } from "@/modules/market-intelligence/present
 import { createRecommendedPartCard } from "@/modules/parts-build/presentation/recommendations";
 import { getPublicModelPageRecord, getPublicModelPageSupportingData, publicMakeExists } from "./public-model-page-query";
 import { createPassportCardView, orderModelFamilyHistory } from "../presentation/identity";
+import { createModelHistorySummary } from "../presentation/model-history";
 import { formatEngineeringLabel, formatMaintenanceInterval, formatPartPrice, formatProductionCount, formatProductionYears } from "../presentation/formatters";
 
 export async function getModelWorkspaceMetadata(slug: string, modelSlug: string): Promise<Metadata> {
@@ -54,10 +55,14 @@ export async function loadModelWorkspace(slug: string, modelSlug: string) {
   const heroImageCreditUrl = heroImage?.attributionUrl || heroImage?.sourceUrl || null;
   const representativeProfile = model.engineeringProfiles[0] || null;
   const specs = [
-    ["Engine", model.spec?.engine], ["Displacement", model.spec?.displacement], ["Cylinders", model.spec?.cylinders],
-    ["Horsepower", model.spec?.horsepower], ["Torque", model.spec?.torque], ["Transmission", model.spec?.transmission],
-    ["Drivetrain", model.spec?.drivetrain], ["Top speed", model.spec?.topSpeed], ["0-60 mph", model.spec?.zeroToSixty],
-    ["Weight", model.spec?.weight], ["Fuel Type", representativeProfile?.fuelType], ["Vehicle Class", representativeProfile?.vehicleClass],
+    ["Engine", representativeProfile?.engineDescription || model.spec?.engine],
+    ["Displacement", representativeProfile?.displacementLiters ? `${representativeProfile.displacementLiters} L` : model.spec?.displacement],
+    ["Cylinders", representativeProfile?.cylinders ? String(representativeProfile.cylinders) : model.spec?.cylinders],
+    ["Horsepower", model.spec?.horsepower], ["Torque", model.spec?.torque],
+    ["Transmission", representativeProfile?.transmissionDescription || model.spec?.transmission],
+    ["Drivetrain", representativeProfile?.drivetrain !== "UNKNOWN" ? representativeProfile?.drivetrain : model.spec?.drivetrain],
+    ["Top speed", model.spec?.topSpeed], ["0-60 mph", model.spec?.zeroToSixty], ["Weight", model.spec?.weight],
+    ["Fuel Type", representativeProfile?.fuelType], ["Vehicle Class", representativeProfile?.vehicleClass],
     ["Aspiration", formatEngineeringLabel(representativeProfile?.aspiration)],
     ["Representative Spec Year", representativeProfile?.yearStart ? String(representativeProfile.yearStart) : null],
   ].filter((entry): entry is [string, string] => Boolean(entry[1]));
@@ -72,6 +77,22 @@ export async function loadModelWorkspace(slug: string, modelSlug: string) {
     id: rule.id, serviceName: rule.serviceName,
     intervalLabel: formatMaintenanceInterval(rule.intervalMiles, rule.intervalMonths), description: rule.description,
   }));
+  const family = orderModelFamilyHistory([
+    { id: model.id, name: model.name, years: productionYears, productionCount: model.productionCount, description: model.description, current: true },
+    ...model.variants.map((variant) => ({ id: variant.id, name: variant.name,
+      years: formatProductionYears(variant.productionStartYear, variant.productionEndYear), productionCount: variant.productionCount,
+      description: variant.description, current: false })),
+  ]);
+  const hasUsableHistory = Boolean(model.description && !/catalog seed|future inventory|trackers|garage|secondary tuner references|internal/i.test(model.description));
+  const historySource = hasUsableHistory && (model.metadataSource || model.metadataSourceUrl)
+    ? { label: model.metadataSource || "Source", href: model.metadataSourceUrl || null }
+    : null;
+  const technicalSources = Array.from(new Map((representativeProfile?.evidence || [])
+    .filter((evidence) => /EPA|NHTSA|manufacturer|official/i.test(evidence.sourceName))
+    .map((evidence) => [`${evidence.sourceName}:${evidence.sourceUrl || ""}`, {
+      label: evidence.sourceName,
+      href: evidence.sourceUrl || null,
+    }])).values()).slice(0, 3);
 
   return {
     status: "READY" as const,
@@ -83,6 +104,11 @@ export async function loadModelWorkspace(slug: string, modelSlug: string) {
       model: { name: model.name, slug: model.slug, description: model.description },
       hero: { image: heroImage, galleryImages, credit: heroImageCredit, creditUrl: heroImageCreditUrl },
       heroMeta: ["Model Passport", model.category, model.bodyStyle].filter((value): value is string => Boolean(value)),
+      heroHighlights: [
+        productionYears ? ["Production Years", productionYears] : null,
+        model.spec?.horsepower ? ["Horsepower", model.spec.horsepower] : null,
+        model.spec?.torque ? ["Torque", model.spec.torque] : null,
+      ].filter((entry): entry is [string, string] => Boolean(entry?.[1])),
       heroStats: [
         productionYears ? ["Production Years", productionYears] : null, ["Horsepower", model.spec?.horsepower],
         ["0-60 MPH", model.spec?.zeroToSixty], ["Top Speed", model.spec?.topSpeed],
@@ -97,12 +123,13 @@ export async function loadModelWorkspace(slug: string, modelSlug: string) {
         sourceLabel: model.metadataSource || model.metadataSourceUrl || heroImageCredit || null,
         sourceHref: model.metadataSourceUrl || heroImageCreditUrl || null,
       }),
-      family: orderModelFamilyHistory([
-        { id: model.id, name: model.name, years: productionYears, productionCount: model.productionCount, description: model.description, current: true },
-        ...model.variants.map((variant) => ({ id: variant.id, name: variant.name,
-          years: formatProductionYears(variant.productionStartYear, variant.productionEndYear), productionCount: variant.productionCount,
-          description: variant.description, current: false })),
-      ]),
+      family,
+      history: {
+        summary: createModelHistorySummary({ title, description: model.description, family }),
+        source: historySource,
+      },
+      technicalSpecs: specs.map(([label, value]) => ({ label, value })),
+      technicalSources,
       market: marketView,
       maintenanceRuleCount: maintenanceRules.length,
       maintenance,

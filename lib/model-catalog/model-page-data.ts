@@ -51,6 +51,14 @@ export const modelPageCatalogSelect = {
       drivetrain: true,
       transmissionDescription: true,
       confidence: true,
+      evidence: {
+        select: {
+          sourceName: true,
+          sourceUrl: true,
+          confidence: true,
+        },
+        take: 12,
+      },
     },
     orderBy: { yearStart: "desc" },
     take: 1,
@@ -114,7 +122,7 @@ export const getModelPageCatalogData = unstable_cache(
 
     return { model, maintenanceRules };
   },
-  ["model-page-catalog-data-v3"],
+  ["model-page-catalog-data-v4"],
   { revalidate: 86_400, tags: ["make-model-catalog", "model-page-catalog"] },
 );
 

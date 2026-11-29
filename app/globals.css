@@ -17668,6 +17668,37 @@ canvas {
   white-space: nowrap;
 }
 
+.model-intelligence-hero-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 4px;
+}
+
+.model-intelligence-hero-highlights > span {
+  display: grid;
+  gap: 2px;
+  min-width: 112px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(8, 8, 9, 0.7);
+}
+
+.model-intelligence-hero-highlights small {
+  color: rgba(255, 255, 255, 0.52);
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.model-intelligence-hero-highlights strong {
+  color: #ffffff;
+  font-size: 11px;
+  line-height: 1.15;
+}
+
 .model-intelligence-history-card p,
 .model-intelligence-status-card p,
 .model-intelligence-maintenance-card p,
@@ -17895,6 +17926,64 @@ canvas {
 
 .model-intelligence-history-card p {
   max-width: none;
+}
+
+.model-intelligence-technical-card {
+  grid-column: 1 / -1;
+}
+
+.model-intelligence-technical-specs {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+}
+
+.model-intelligence-technical-specs > div {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  min-height: 74px;
+  align-content: center;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.model-intelligence-technical-specs span,
+.model-intelligence-technical-sources > span {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.model-intelligence-technical-specs strong {
+  overflow-wrap: anywhere;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.model-intelligence-technical-sources {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.model-intelligence-technical-sources div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px 12px;
+}
+
+.model-intelligence-technical-sources a,
+.model-intelligence-technical-sources strong {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 11px;
+  text-decoration: none;
 }
 
 .model-intelligence-source-note {
