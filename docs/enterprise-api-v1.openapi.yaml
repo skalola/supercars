@@ -25,6 +25,22 @@ components:
             message: { type: string }
             retryable: { type: boolean }
 paths:
+  /intelligence/evaluate:
+    post:
+      summary: Evaluate service, mechanic, or parts intelligence with one vehicle context
+      security: [{ bearerApiKey: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              product: SERVICE
+              vehicle: { mode: VIN, vin: ZFFEW59A080159742 }
+              mileage: 20000
+      responses:
+        '200': { description: Evidence-backed evaluation or explicit abstention }
+        '403': { description: Scope, entitlement, manufacturer, or sandbox restriction }
+        '422': { description: Vehicle or required evaluation input could not be resolved }
   /vehicles/resolve:
     post:
       summary: Resolve a VIN or model identity

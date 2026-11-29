@@ -1,0 +1,122 @@
+import { getNextMaintenanceRecommendation } from "@/lib/maintenance/recommendations";
+import { applyMechanicRecommendationPolicy } from "@/modules/mechanic-intelligence/domain/recommendation-policy";
+import { evaluatePartFitment } from "@/modules/parts-intelligence/domain/fitment";
+import type { VehicleResolution, VehicleResolutionCandidate } from "@/modules/vehicle-resolution/domain/contracts";
+import { INTELLIGENCE_EVALUATION_VERSION, type IntelligenceEvaluation, type IntelligenceEvaluationRequest, type IntelligenceRepositories } from "../domain/contracts";
+import { hasCommercialBenchmarkGate } from "../domain/benchmark-gate";
+
+export async function evaluateCommercialIntelligence({
+  request,
+  resolution,
+  repositories,
+}: {
+  request: IntelligenceEvaluationRequest;
+  resolution: VehicleResolution;
+  repositories: IntelligenceRepositories;
+}): Promise<IntelligenceEvaluation | { error: "VEHICLE_NOT_RESOLVED" | "PART_ID_REQUIRED" | "PART_NOT_FOUND" }> {
+  const vehicle = resolution.candidate;
+  if (!vehicle) return { error: "VEHICLE_NOT_RESOLVED" };
+  if (!hasCommercialBenchmarkGate(request.product)) return base({
+    request, resolution, vehicle, disposition: "ABSTAIN", codes: ["BENCHMARK_GATE_NOT_MET"], recommendations: [], fitment: null,
+    evidence: [], unresolvedAttributes: ["independentlyValidatedBenchmark"],
+  });
+  if (request.product === "SERVICE") return evaluateService(request, resolution, vehicle, repositories);
+  if (request.product === "MECHANIC") return evaluateMechanic(request, resolution, vehicle, repositories);
+  if (!request.partId) return { error: "PART_ID_REQUIRED" };
+  const part = await repositories.fitmentPart(request.partId, vehicle);
+  if (!part) return { error: "PART_NOT_FOUND" };
+  const fitment = evaluatePartFitment({ vehicle, part });
+  const actionable = fitment.status === "VERIFIED_COMPATIBLE" || fitment.status === "CONDITIONALLY_COMPATIBLE";
+  return base({
+    request, resolution, vehicle,
+    disposition: actionable ? "ACTION" : fitment.status === "INCOMPATIBLE" ? "REJECT" : "ABSTAIN",
+    codes: [fitment.status], fitment, recommendations: [],
+    evidence: fitment.evidence.map((item) => ({
+      id: item.id, sourceType: "PART_MANUFACTURER" as const, sourceName: item.source,
+      sourceUrl: null, usageRights: "UNKNOWN" as const, verificationStatus: confidenceStatus(item.confidence), capturedAt: new Date(0),
+    })),
+    unresolvedAttributes: fitment.unresolvedAttributes,
+  });
+}
+
+async function evaluateService(request: IntelligenceEvaluationRequest, resolution: VehicleResolution, vehicle: VehicleResolutionCandidate, repositories: IntelligenceRepositories) {
+  if (request.mileage === undefined || request.mileage === null) return base({
+    request, resolution, vehicle, disposition: "ABSTAIN", codes: ["MILEAGE_REQUIRED"], recommendations: [], fitment: null,
+    evidence: [], unresolvedAttributes: ["mileage"],
+  });
+  const rules = (await repositories.maintenanceRules(vehicle)).filter((rule) =>
+    rule.evidence.usageRights === "PERMITTED"
+    && (rule.evidence.verificationStatus === "VERIFIED" || rule.evidence.verificationStatus === "REVIEWED"));
+  if (rules.length === 0) return base({
+    request, resolution, vehicle, disposition: "ABSTAIN", codes: ["INSUFFICIENT_MAINTENANCE_KNOWLEDGE"], recommendations: [], fitment: null,
+    evidence: [], unresolvedAttributes: ["maintenanceRules"],
+  });
+  const recommendations = rules.flatMap((rule) => {
+    const result = getNextMaintenanceRecommendation({ currentMileage: request.mileage!, rules: [rule], serviceRecords: request.serviceRecords ?? [] });
+    if (!result) return [];
+    return [{
+      code: result.status === "DUE" ? "MAINTENANCE_DUE" : result.status === "DUE_SOON" ? "MAINTENANCE_DUE_SOON" : "MAINTENANCE_UPCOMING",
+      kind: result.status === "DUE" ? "REQUIRED_MAINTENANCE" as const : "UPCOMING_MAINTENANCE" as const,
+      status: "ACTIONABLE" as const,
+      priority: normalizePriority(rule.priority),
+      title: rule.serviceName,
+      explanation: `${result.dueText}. ${rule.description ?? "Follow the cited maintenance guidance."}`,
+      confidence: mechanicConfidence(rule.evidence), evidenceIds: [rule.evidence.id], unresolvedAttributes: [], inspectionRuleIds: [], serviceProcedureIds: [], componentIds: [], relatedPartTypeIds: rule.relatedPartTypeIds,
+    }];
+  });
+  return base({
+    request, resolution, vehicle, disposition: recommendations.length ? "ACTION" : "ABSTAIN",
+    codes: recommendations.length ? recommendations.map((item) => item.code) : ["NO_APPLICABLE_SERVICE"],
+    recommendations, fitment: null, evidence: rules.map((rule) => rule.evidence), unresolvedAttributes: [],
+  });
+}
+
+async function evaluateMechanic(request: IntelligenceEvaluationRequest, resolution: VehicleResolution, vehicle: VehicleResolutionCandidate, repositories: IntelligenceRepositories) {
+  const symptoms = request.symptoms ?? [];
+  if (symptoms.length === 0) return base({
+    request, resolution, vehicle, disposition: "ABSTAIN", codes: ["SYMPTOM_OR_FINDING_REQUIRED"], recommendations: [], fitment: null,
+    evidence: [], unresolvedAttributes: ["symptoms"],
+  });
+  const proposed = await repositories.mechanicRecommendations(vehicle, symptoms);
+  const accepted = proposed.recommendations.flatMap((recommendation) => {
+    const decision = applyMechanicRecommendationPolicy({ recommendation, evidence: proposed.evidence, findings: request.findings ?? [] });
+    return decision.accepted ? [decision.recommendation] : [];
+  });
+  return base({
+    request, resolution, vehicle, disposition: accepted.length ? "ACTION" : "ABSTAIN",
+    codes: accepted.length ? accepted.map((item) => item.code) : ["INSUFFICIENT_MECHANICAL_KNOWLEDGE"],
+    recommendations: accepted, fitment: null, evidence: proposed.evidence,
+    unresolvedAttributes: accepted.length ? accepted.flatMap((item) => item.unresolvedAttributes) : ["verifiedInspectionKnowledge"],
+  });
+}
+
+function base(input: Omit<IntelligenceEvaluation, "contractVersion" | "product" | "warnings"> & { request: IntelligenceEvaluationRequest; resolution: VehicleResolution }): IntelligenceEvaluation {
+  return {
+    contractVersion: INTELLIGENCE_EVALUATION_VERSION,
+    product: input.request.product,
+    disposition: input.disposition,
+    vehicle: input.vehicle,
+    codes: [...new Set(input.codes)],
+    recommendations: input.recommendations,
+    fitment: input.fitment,
+    evidence: [...input.resolution.evidence, ...input.evidence],
+    warnings: input.disposition === "ABSTAIN" ? ["The available evidence does not support an actionable conclusion."] : [],
+    unresolvedAttributes: [...new Set([...input.resolution.unresolvedAttributes, ...input.unresolvedAttributes])],
+  };
+}
+
+function normalizePriority(value: string): "LOW" | "MEDIUM" | "HIGH" | "IMMEDIATE" {
+  if (value === "REQUIRED") return "HIGH";
+  if (value === "INSPECT") return "MEDIUM";
+  return "LOW";
+}
+
+function mechanicConfidence(evidence: import("@/modules/mechanic-intelligence/domain/contracts").MechanicEvidence) {
+  if (evidence.verificationStatus === "VERIFIED") return "VERIFIED" as const;
+  if (evidence.verificationStatus === "REVIEWED") return "MEDIUM" as const;
+  return "LOW" as const;
+}
+
+function confidenceStatus(value: string): "VERIFIED" | "REVIEWED" | "NEEDS_REVIEW" {
+  return /^(VERIFIED|CONFIRMED|HIGH|OEM)$/i.test(value) ? "VERIFIED" : value === "MEDIUM" ? "REVIEWED" : "NEEDS_REVIEW";
+}

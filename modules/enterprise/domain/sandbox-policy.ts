@@ -8,6 +8,7 @@ export const SANDBOX_VEHICLE_FIXTURES = [
 
 export const SANDBOX_MAX_REQUESTS_PER_WINDOW = 25;
 export const SANDBOX_MIN_WINDOW_SECONDS = 60 * 60;
+export const SANDBOX_PART_ID = "00000000-0000-4000-8000-000000000001";
 
 export function canResolveSandboxVehicle(environment: EnterpriseEnvironment, request: VehicleResolutionRequest) {
   if (environment === "live") return true;
