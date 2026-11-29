@@ -456,6 +456,8 @@ model EnterpriseOrganization {
   vehicleGrants        EnterpriseVehicleGrant[]
   auditEvents          EnterpriseAuditEvent[]
   billingSubscriptions EnterpriseBillingSubscription[]
+  integrationAdapters  EnterpriseIntegrationAdapter[]
+  batchRuns            EnterpriseBatchRun[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -490,6 +492,59 @@ model EnterpriseBillingSubscription {
   @@unique([organizationId, environment])
   @@index([providerCustomerId])
   @@index([status, currentPeriodEnd])
+}
+
+model EnterpriseIntegrationAdapter {
+  id                  String    @id @default(uuid())
+  organizationId      String
+  environment         String
+  workflow            String
+  name                String
+  status              String    @default("DRAFT")
+  webhookUrl          String?
+  webhookSigningKeyId String?
+  checkpoint          Json?
+  validatedAt         DateTime?
+  lastRunAt           DateTime?
+  lastSuccessAt       DateTime?
+  failureCount        Int       @default(0)
+
+  organization EnterpriseOrganization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  batchRuns    EnterpriseBatchRun[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([organizationId, environment, workflow])
+  @@index([status, workflow])
+}
+
+model EnterpriseBatchRun {
+  id             String    @id @default(uuid())
+  organizationId String
+  adapterId      String?
+  environment    String
+  workflow       String
+  idempotencyKey String
+  inputHash      String
+  status         String    @default("RUNNING")
+  inputCount     Int
+  processedCount Int       @default(0)
+  succeededCount Int       @default(0)
+  failedCount    Int       @default(0)
+  checkpoint     Json?
+  lastErrorCode  String?
+  completedAt    DateTime?
+
+  organization EnterpriseOrganization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  adapter      EnterpriseIntegrationAdapter? @relation(fields: [adapterId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([organizationId, environment, workflow, idempotencyKey])
+  @@index([organizationId, createdAt])
+  @@index([status, updatedAt])
 }
 
 model EnterpriseOrganizationMembership {

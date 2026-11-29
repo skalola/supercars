@@ -25,6 +25,26 @@ components:
             message: { type: string }
             retryable: { type: boolean }
 paths:
+  /batches/vehicle-resolution:
+    post:
+      summary: Run a bounded, checkpointed vehicle-resolution batch
+      security: [{ bearerApiKey: [] }]
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: { type: string, minLength: 1, maxLength: 128 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              items:
+                - { mode: VIN, vin: ZFFEW59A080159742 }
+      responses:
+        '200': { description: Current batch segment and cumulative checkpoint }
+        '403': { description: Scope, entitlement, fixture, manufacturer, or workflow restriction }
+        '409': { description: Completed batch or idempotency conflict }
   /intelligence/evaluate:
     post:
       summary: Evaluate service, mechanic, or parts intelligence with one vehicle context

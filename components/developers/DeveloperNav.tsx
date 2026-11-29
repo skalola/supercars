@@ -6,6 +6,7 @@ const links = [
   ["Playground", "/developers/playground"],
   ["Evaluation", "/developers/evaluate"],
   ["Pilots", "/developers/pilots"],
+  ["Integrations", "/developers/integrations"],
   ["Console", "/developers/console"],
 ] as const;
 

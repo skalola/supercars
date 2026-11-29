@@ -7,6 +7,7 @@ export const ENTERPRISE_PLANS: ReadonlyArray<EnterprisePlan> = [
     operations: [
       { operation: "vehicle.resolve", requestLimit: 10_000, windowSeconds: 2_592_000 },
       { operation: "maintenance.evaluate", requestLimit: 5_000, windowSeconds: 2_592_000 },
+      { operation: "vehicle.resolve.batch", requestLimit: 100, windowSeconds: 2_592_000 },
     ],
   },
   {
@@ -15,6 +16,7 @@ export const ENTERPRISE_PLANS: ReadonlyArray<EnterprisePlan> = [
     operations: [
       { operation: "vehicle.resolve", requestLimit: 25_000, windowSeconds: 2_592_000 },
       { operation: "fitment.evaluate", requestLimit: 25_000, windowSeconds: 2_592_000 },
+      { operation: "vehicle.resolve.batch", requestLimit: 500, windowSeconds: 2_592_000 },
     ],
   },
 ] as const;

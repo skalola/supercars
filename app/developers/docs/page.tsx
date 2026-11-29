@@ -9,7 +9,7 @@ export default function DeveloperDocsPage() {
   -d '{"mode":"VIN","vin":"${SANDBOX_VEHICLE_FIXTURES[0].vin}"}'`;
   return (
     <main className="developer-main developer-docs">
-      <aside className="developer-panel"><p className="developer-kicker">API v1</p><a href="#authentication">Authentication</a><a href="#resolution">Vehicle resolution</a><a href="#fitment">Fitment evaluation</a><a href="#orchestration">Intelligence evaluation</a><a href="#sandbox">Sandbox limits</a><a href="#errors">Errors and quotas</a></aside>
+      <aside className="developer-panel"><p className="developer-kicker">API v1</p><a href="#authentication">Authentication</a><a href="#resolution">Vehicle resolution</a><a href="#fitment">Fitment evaluation</a><a href="#orchestration">Intelligence evaluation</a><a href="#batch">Bounded batches</a><a href="#sandbox">Sandbox limits</a><a href="#errors">Errors and quotas</a></aside>
       <article className="developer-panel developer-prose">
         <h1>Enterprise API documentation</h1>
         <p>All authenticated responses use the same versioned envelope: request ID, data or structured error, evidence, warnings, unresolved attributes, and usage.</p>
@@ -22,6 +22,8 @@ export default function DeveloperDocsPage() {
         <p><code>POST /api/v1/fitment/evaluate</code> accepts a part UUID and vehicle identity. Results are verified, conditional, incompatible, or insufficient information. Missing positive records never become invented incompatibility.</p>
         <h2 id="orchestration">Intelligence evaluation</h2>
         <p><code>POST /api/v1/intelligence/evaluate</code> resolves the vehicle once and evaluates <code>SERVICE</code>, <code>MECHANIC</code>, or <code>PARTS</code>. Products without both action and abstention benchmark coverage return <code>BENCHMARK_GATE_NOT_MET</code> instead of an unvalidated recommendation.</p>
+        <h2 id="batch">Bounded batches and webhooks</h2>
+        <p><code>POST /api/v1/batches/vehicle-resolution</code> requires <code>batch:execute</code>, a validated organization adapter, an <code>Idempotency-Key</code>, and 1–10 vehicle inputs. Execution stops before eight seconds and returns a resumable checkpoint. Completed validated workflows may deliver a signed webhook only to an administrator-allowlisted HTTPS host.</p>
         <h2 id="sandbox">Sandbox limits</h2>
         <p>Test keys are deliberately low-volume and accept only these licensed demonstration identities:</p>
         <ul>{SANDBOX_VEHICLE_FIXTURES.map((fixture) => <li key={fixture.vin}><strong>{fixture.label}</strong> — <code>{fixture.vin}</code></li>)}</ul>
