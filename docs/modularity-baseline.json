@@ -3,7 +3,7 @@
   "typescriptSourceFiles": 499,
   "directPrismaImports": {
     "total": 128,
-    "actions": 21,
+    "actions": 20,
     "routes": 16,
     "pages": 19,
     "components": 1,

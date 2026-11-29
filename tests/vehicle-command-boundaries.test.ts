@@ -33,3 +33,23 @@ test("ownership and service persistence stay in infrastructure adapters", () => 
   assert.doesNotMatch(ownership, /@\/lib\/prisma|@prisma\/client/);
   assert.doesNotMatch(service, /@\/lib\/prisma|@prisma\/client/);
 });
+
+test("media actions delegate vehicle photos and private documents to commands", () => {
+  const source = readFileSync(resolve("app/actions/media.ts"), "utf8");
+  for (const command of [
+    "uploadPhotoToVehicle", "registerPhotoForVehicle", "removePhotoFromVehicle",
+    "makeVehiclePhotoHero", "reorderPhotosForVehicle", "uploadPrivateVehicleDocument",
+    "removePrivateVehicleDocument",
+  ]) assert.match(source, new RegExp(`${command}\\(`));
+  assert.doesNotMatch(source, /prisma\.(?:vehiclePhoto|vehicleDocument)/);
+});
+
+test("vehicle media application commands keep persistence in infrastructure adapters", () => {
+  for (const command of [
+    "modules/vehicle-media/application/vehicle-photo-commands.ts",
+    "modules/vehicle-documents/application/vehicle-document-commands.ts",
+  ]) {
+    const source = readFileSync(resolve(command), "utf8");
+    assert.doesNotMatch(source, /@\/lib\/prisma|@prisma\/client/);
+  }
+});
