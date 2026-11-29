@@ -10,6 +10,7 @@ import { PassportCard } from "./PassportCard";
 import { RecommendedPartsPanel } from "./RecommendedPartsPanel";
 import { ServiceRecordsPanel } from "./ServiceRecordsPanel";
 import { VehicleWorkspace, VehicleWorkspaceDashboard } from "./VehicleWorkspace";
+import { VehicleWorkspaceNavigation } from "./VehicleWorkspaceNavigation";
 
 export function VehicleWorkspacePage({ view, userActions, statusAlert, serviceActions }: {
   view: VehicleWorkspacePageView;
@@ -35,17 +36,31 @@ export function VehicleWorkspacePage({ view, userActions, statusAlert, serviceAc
       {userActions}
     </section>
     {statusAlert}
+    <VehicleWorkspaceNavigation basePath={`/vehicle/${view.vin}`} surface="vehicle">
     <VehicleWorkspaceDashboard>
-      <div className="vehicle-intelligence-main-column">
+      <div className="vehicle-intelligence-main-column" data-workspace-views="history market service">
+        <div data-workspace-widget="passport" data-workspace-views="history">
         <PassportCard view={view.passport} />
+        </div>
+        <div data-workspace-widget="market" data-workspace-views="market">
         <MarketIntelligencePanel modelId={view.modelId} view={view.market} inventoryHref={view.inventoryHref} />
+        </div>
+        <div data-workspace-widget="service-records" data-workspace-views="service">
         <ServiceRecordsPanel records={view.serviceRecords} actions={serviceActions} />
+        </div>
       </div>
-      <aside className="vehicle-intelligence-side-column">
+      <aside className="vehicle-intelligence-side-column" data-workspace-views="service build">
+        <div data-workspace-widget="maintenance" data-workspace-views="service">
         <MaintenancePanel {...view.maintenance} />
+        </div>
+        <div data-workspace-widget="build-sheet" data-workspace-views="build">
         <BuildSheetPanel rows={view.buildRows} performance={view.buildPerformance} />
+        </div>
+        <div data-workspace-widget="parts" data-workspace-views="build">
         <RecommendedPartsPanel title="Next Recommended Parts" browseHref={view.partsHref} browseLabel="View Parts Store" items={view.recommendedParts} variant="VEHICLE" emptyState={<p className="vehicle-intelligence-empty">No current verified eBay offers are available for the recommended upgrades.</p>} />
+        </div>
       </aside>
     </VehicleWorkspaceDashboard>
+    </VehicleWorkspaceNavigation>
   </VehicleWorkspace></VehicleUserStateProvider>;
 }

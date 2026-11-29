@@ -16,6 +16,24 @@ test.beforeEach(async ({ context, baseURL }) => {
   ));
 });
 
+test("model and VIN workspaces expose linkable local views", async ({ page }) => {
+  await page.goto("/make/lamborghini/gallardo");
+  const modelNavigation = page.getByRole("navigation", { name: "Vehicle workspace" });
+  await expect(modelNavigation.getByRole("link", { name: "Overview" })).toHaveAttribute("aria-current", "page");
+  await modelNavigation.getByRole("link", { name: "Market" }).click();
+  await expect(page).toHaveURL(/\/make\/lamborghini\/gallardo\?view=market$/);
+  await expect(page.locator('.vehicle-workspace-browser[data-active-view="market"]')).toBeVisible();
+  await expect(page.locator('[data-workspace-widget="market"]')).toBeVisible();
+  await expect(page.locator('[data-workspace-widget="parts"]')).toBeHidden();
+
+  await page.goto(`/vehicle/${OWNER_VIN}?view=service`);
+  const vehicleNavigation = page.getByRole("navigation", { name: "Vehicle workspace" });
+  await expect(vehicleNavigation.getByRole("link", { name: "Service" })).toHaveAttribute("aria-current", "page");
+  await expect(page.locator('[data-workspace-widget="service-records"]')).toBeVisible();
+  await expect(page.locator('[data-workspace-widget="maintenance"]')).toBeVisible();
+  await expect(page.locator('[data-workspace-widget="market"]')).toBeHidden();
+});
+
 test("removing a saved model preserves its separately claimed VIN and passport", async ({ page }) => {
   await signIn(page, USERS.member);
   let release!: () => void;

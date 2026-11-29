@@ -9,6 +9,7 @@ import { ModelFamilyTimeline, ModelHistoryCard } from "./ModelHistory";
 import { PassportCard } from "./PassportCard";
 import { RecommendedPartsPanel } from "./RecommendedPartsPanel";
 import { VehicleWorkspace, VehicleWorkspaceDashboard, VehicleWorkspaceStats } from "./VehicleWorkspace";
+import { VehicleWorkspaceNavigation } from "./VehicleWorkspaceNavigation";
 
 export function ModelWorkspacePage({ view }: { view: ModelWorkspaceView }) {
   return <VehicleWorkspace surface="model">
@@ -36,22 +37,32 @@ export function ModelWorkspacePage({ view }: { view: ModelWorkspaceView }) {
       <ModelUserActions modelId={view.id} returnPath={view.returnPath} partsHref={view.partsHref} />
     </section>
     <VehicleWorkspaceStats className="model-intelligence-stat-strip" aria-label="Model stats">{view.heroStats.map(([label, value]) => <article key={label}><span>{label}</span><strong>{value}</strong></article>)}</VehicleWorkspaceStats>
+    <VehicleWorkspaceNavigation basePath={view.returnPath} surface="model">
     <VehicleWorkspaceDashboard className="model-intelligence-dashboard">
-      <div className="vehicle-intelligence-main-column">
+      <div className="vehicle-intelligence-main-column" data-workspace-views="history market">
+        <div data-workspace-widget="history" data-workspace-views="history">
         {view.model.description ? <ModelHistoryCard makeName={view.make.name} description={view.model.description} /> : null}
         <ModelFamilyTimeline title={view.title} items={view.family} />
         <PassportCard view={view.passport} />
+        </div>
+        <div data-workspace-widget="market" data-workspace-views="market">
         <MarketIntelligencePanel modelId={view.id} view={view.market} className="model-intelligence-market-card" chartClassName="model-intelligence-market-chart" emptyState={<ModelEmptyState title="Market data is building" detail="SUPERCAR DASH needs source-backed listings or sold comps before this model gets a market range." actionHref="/makes" actionLabel="Explore Models" />} />
+        </div>
       </div>
-      <aside className="vehicle-intelligence-side-column">
+      <aside className="vehicle-intelligence-side-column" data-workspace-views="service build">
+        <div data-workspace-widget="maintenance" data-workspace-views="service">
         <section className="vehicle-intelligence-card model-intelligence-maintenance-card">
           <div className="vehicle-intelligence-card-heading"><span>Maintenance Intelligence</span><strong>{view.maintenanceRuleCount > 0 ? `${view.maintenanceRuleCount} rules` : "Model Guide"}</strong></div>
           {view.maintenance.length > 0 ? <div className="model-intelligence-rule-list">{view.maintenance.map((rule) => <article key={rule.id}><strong>{rule.serviceName}</strong><span>{rule.intervalLabel}</span>{rule.description ? <small>{rule.description}</small> : null}</article>)}</div>
             : <ModelEmptyState title="No model-specific rules yet" detail="Claim a VIN to personalize service timing, records, and shop routing for this model." actionHref={`/claim/${view.id}`} actionLabel="Claim This Car" />}
         </section>
+        </div>
+        <div data-workspace-widget="parts" data-workspace-views="build">
         <RecommendedPartsPanel title="Recommended Parts" browseHref={view.partsHref} browseLabel="View Parts" items={view.recommendedParts} variant="MODEL" emptyState={<ModelEmptyState title="Parts fitment is pending" detail="Open the parts store with this make and model selected to browse universal and compatible categories." actionHref={view.partsHref} actionLabel="View Parts Store" />} />
+        </div>
       </aside>
     </VehicleWorkspaceDashboard>
+    </VehicleWorkspaceNavigation>
   </VehicleWorkspace>;
 }
 
