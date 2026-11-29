@@ -13,6 +13,11 @@ import { isDisplayableModelImage, selectModelHeroImage } from "@/lib/model-catal
 import { absoluteUrl, buildPublicMetadata, humanizeSlug, safeJsonLd } from "@/lib/seo";
 import { ModelUserActions } from "@/components/garage/ModelUserActions";
 import {
+  VehicleWorkspace,
+  VehicleWorkspaceDashboard,
+  VehicleWorkspaceStats,
+} from "@/components/vehicle-workspace/VehicleWorkspace";
+import {
   formatEngineeringLabel,
   formatMaintenanceInterval,
   formatPartPrice,
@@ -319,7 +324,7 @@ export default async function ModelPage({ params }: ModelPageProps) {
   };
 
   return (
-    <main className="model-intelligence-shell">
+    <VehicleWorkspace surface="model">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(modelJsonLd) }} />
       <section className="model-intelligence-hero">
         <div className="vehicle-intelligence-hero-shade" aria-hidden="true" />
@@ -398,16 +403,16 @@ export default async function ModelPage({ params }: ModelPageProps) {
         />
       </section>
 
-      <section className="vehicle-intelligence-hero-stats model-intelligence-stat-strip" aria-label="Model stats">
+      <VehicleWorkspaceStats className="model-intelligence-stat-strip" aria-label="Model stats">
         {heroStats.map(([label, value]) => (
           <article key={label}>
             <span>{label}</span>
             <strong>{value}</strong>
           </article>
         ))}
-      </section>
+      </VehicleWorkspaceStats>
 
-      <section className="vehicle-intelligence-dashboard model-intelligence-dashboard">
+      <VehicleWorkspaceDashboard className="model-intelligence-dashboard">
         <div className="vehicle-intelligence-main-column">
           {model.description ? (
             <section className="vehicle-intelligence-card model-intelligence-history-card">
@@ -652,8 +657,8 @@ export default async function ModelPage({ params }: ModelPageProps) {
           </section>
 
         </aside>
-      </section>
+      </VehicleWorkspaceDashboard>
 
-    </main>
+    </VehicleWorkspace>
   );
 }

@@ -84,6 +84,26 @@ test("domain and presentation module layers cannot depend on framework or databa
   assert.deepEqual(violations, []);
 });
 
+test("vehicle pages compose the shared workspace instead of defining another page shell", () => {
+  const modelPage = readFileSync(resolve("app/make/[slug]/[modelSlug]/page.tsx"), "utf8");
+  const vehiclePage = readFileSync(resolve("app/vehicle/[vin]/page.tsx"), "utf8");
+  for (const source of [modelPage, vehiclePage]) {
+    assert.match(source, /<VehicleWorkspace surface=/);
+    assert.match(source, /<VehicleWorkspaceDashboard/);
+    assert.doesNotMatch(source, /<main className="(?:model|vehicle)-intelligence-shell"/);
+  }
+});
+
+test("site navigation keeps session behavior in its controller and content in focused views", () => {
+  const controller = readFileSync(resolve("components/site/SiteHeader.tsx"), "utf8");
+  const expectedViews = ["SiteBrand", "SiteMobileNavigation", "SitePrimaryNavigation", "SiteAccountNavigation"];
+  for (const view of expectedViews) assert.match(controller, new RegExp(`<${view}`));
+  assert.match(controller, /useSyncExternalStore/);
+  assert.match(controller, /handlePointerDown/);
+  assert.doesNotMatch(controller, /className="site-account-dropdown"/);
+  assert.doesNotMatch(controller, /className="site-mobile-nav/);
+});
+
 function sourceFiles(directory: string): string[] {
   return readdirSync(directory).flatMap((entry) => {
     const path = join(directory, entry);

@@ -35,7 +35,7 @@
     "node_modules",
     "prisma.config.ts",
     "db_counts*.ts",
-    ".next/types/* 2.ts",
-    ".next/dev/types/* 2.ts"
+    ".next/types/* *.ts",
+    ".next/dev/types/* *.ts"
   ]
 }

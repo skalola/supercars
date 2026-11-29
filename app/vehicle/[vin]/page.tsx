@@ -21,6 +21,10 @@ import { absoluteUrl, buildPublicMetadata, privateMetadata, safeJsonLd } from "@
 import { VehicleUserActions } from "./VehicleUserActions";
 import { VehicleOwnerServiceAction } from "./VehicleOwnerServiceAction";
 import { VehicleStatusAlert } from "./VehicleStatusAlert";
+import {
+  VehicleWorkspace,
+  VehicleWorkspaceDashboard,
+} from "@/components/vehicle-workspace/VehicleWorkspace";
 import { getMaintenanceHealth, getMaintenanceSummary } from "@/modules/maintenance/domain/maintenance-health";
 import {
   formatPartPrice,
@@ -556,7 +560,7 @@ export default async function VehiclePage({ params }: VehiclePageProps) {
 
   return (
     <VehicleUserStateProvider vin={vehicle.vin}>
-      <main className="vehicle-intelligence-shell">
+      <VehicleWorkspace surface="vehicle">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(vehicleJsonLd) }} />
         <section className={`vehicle-intelligence-hero${hasOwnerPhotos ? " has-owner-photo" : ""}`} style={heroStyle}>
           <div className="vehicle-intelligence-hero-shade" aria-hidden="true" />
@@ -619,7 +623,7 @@ export default async function VehiclePage({ params }: VehiclePageProps) {
 
         <Suspense fallback={null}><VehicleStatusAlert /></Suspense>
 
-        <section className="vehicle-intelligence-dashboard">
+        <VehicleWorkspaceDashboard>
           <div className="vehicle-intelligence-main-column">
             <section className="vehicle-intelligence-card vehicle-intelligence-passport-card">
               <div className="vehicle-intelligence-card-heading">
@@ -879,8 +883,8 @@ export default async function VehiclePage({ params }: VehiclePageProps) {
               )}
             </section>
           </aside>
-        </section>
-      </main>
+        </VehicleWorkspaceDashboard>
+      </VehicleWorkspace>
     </VehicleUserStateProvider>
     );
 }
