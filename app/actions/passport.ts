@@ -11,17 +11,21 @@ import {
 } from "@/lib/fulfillment/service-booking-package";
 import { getServiceBookingFeeCents } from "@/lib/payments/payment-service";
 import { isSupportedMake } from "@/lib/supported-makes";
-import { vinClaimSchema } from "@/lib/validation/transaction-inputs";
 import { serviceBookingInputSchema } from "@/lib/validation/owner-transaction-inputs";
 import {
-  completeMaintenanceInputSchema,
   deleteVehicleModificationInputSchema,
-  serviceRecordInputSchema,
   vehicleAwardInputSchema,
   vehicleInstalledPartInputSchema,
   vehicleModificationInputSchema,
   vehicleProfileInputSchema,
 } from "@/lib/validation/passport-inputs";
+import { requireClaimedVehicleOwner } from "@/modules/ownership/application/require-claimed-vehicle-owner";
+import {
+  completeVehicleMaintenance,
+  type CompleteVehicleMaintenanceInput,
+  recordVehicleService,
+  type RecordVehicleServiceInput,
+} from "@/modules/service-intelligence/application/service-history-commands";
 
 function safeRevalidatePath(vin: string) {
   try {
@@ -40,25 +44,7 @@ async function verifyOwnership(vin: string) {
     throw new Error("Unauthorized: Please sign in.");
   }
 
-  const validatedVin = vinClaimSchema.parse(vin);
-  const vehicle = await prisma.vehicle.findUnique({
-    where: { vin: validatedVin },
-    select: {
-      id: true,
-      ownerId: true,
-      status: true,
-    },
-  });
-
-  if (!vehicle) {
-    throw new Error("Vehicle not found.");
-  }
-
-  if (vehicle.ownerId !== userId || vehicle.status !== "CLAIMED") {
-    throw new Error("Unauthorized: You do not own this claimed vehicle.");
-  }
-
-  return { userId, vehicleId: vehicle.id };
+  return requireClaimedVehicleOwner(userId, vin);
 }
 
 export async function updateVehicleProfile(
@@ -267,68 +253,20 @@ export async function deleteVehicleModification(
 
 export async function addServiceRecord(
   vin: string,
-  data: {
-    serviceDate: string;
-    mileage?: number | null;
-    shopName?: string;
-    description?: string;
-    cost?: number | null;
-  }
+  data: RecordVehicleServiceInput,
 ) {
   const { vehicleId } = await verifyOwnership(vin);
-  const serviceInput = serviceRecordInputSchema.parse(data);
-
-  await prisma.serviceRecord.create({
-    data: {
-      vehicleId,
-      serviceDate: new Date(serviceInput.serviceDate),
-      mileage: serviceInput.mileage,
-      shopName: serviceInput.shopName,
-      description: serviceInput.description,
-      cost: serviceInput.cost,
-    },
-  });
+  await recordVehicleService(vehicleId, data);
 
   safeRevalidatePath(vin);
 }
 
 export async function completeMaintenanceItem(
   vin: string,
-  data: {
-    serviceName: string;
-    serviceDate: string;
-    mileage: number;
-    shopName?: string;
-    description?: string;
-    cost?: number | null;
-  }
+  data: CompleteVehicleMaintenanceInput,
 ) {
   const { vehicleId } = await verifyOwnership(vin);
-  const maintenanceInput = completeMaintenanceInputSchema.parse(data);
-  const dbDescription = `[${maintenanceInput.serviceName}] ${maintenanceInput.description || ""}`.trim();
-
-  await prisma.serviceRecord.create({
-    data: {
-      vehicleId,
-      serviceDate: new Date(maintenanceInput.serviceDate),
-      mileage: maintenanceInput.mileage,
-      shopName: maintenanceInput.shopName,
-      description: dbDescription,
-      cost: maintenanceInput.cost,
-    },
-  });
-
-  const profile = await prisma.vehicleProfile.findUnique({
-    where: { vehicleId },
-  });
-
-  if (!profile || profile.currentMileage === null || maintenanceInput.mileage > profile.currentMileage) {
-    await prisma.vehicleProfile.upsert({
-      where: { vehicleId },
-      update: { currentMileage: maintenanceInput.mileage },
-      create: { vehicleId, currentMileage: maintenanceInput.mileage },
-    });
-  }
+  await completeVehicleMaintenance(vehicleId, data);
 
   safeRevalidatePath(vin);
 }

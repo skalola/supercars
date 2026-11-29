@@ -9,7 +9,7 @@ Captured on November 29, 2026:
 - 499 TypeScript and TSX production files under `app`, `components`, `lib`, and `modules`.
 - 128 files import Prisma directly.
 - 62 of those imports are in the delivery layer: 21 actions, 16 route handlers, 19 pages, one component, and five other app files.
-- 30 files exceed 500 lines.
+- 29 files exceed 500 lines. The passport action controller was removed from the large-file allowlist after its ownership and service-history commands were extracted.
 - The original model and VIN route-page baseline was 426 lines each. Sprint 1 reduced them to 30 and 45 lines respectively by introducing application loaders and workspace renderers.
 
 The machine-readable values and existing large-file allowlist live in `docs/modularity-baseline.json`. `tests/modular-architecture.test.ts` rejects regressions automatically.
@@ -40,7 +40,7 @@ Next page / route / action controller
 | --- | --- | --- |
 | Model and VIN pages | `vehicle-workspace` application loaders and presentation page models | 1 |
 | Vehicle workspace navigation and eager panels | URL tabs, widget registry, and supporting-data query plans delivered | 2 |
-| Vehicle editor and passport actions | `vehicle-passport`, `ownership`, `service-history`, `documents`, `parts-build` | 3 |
+| Vehicle editor and passport actions | Ownership and service-history boundaries delivered; passport, documents, and parts-build remain | 3 |
 | Parts storefront and tuning UI | `parts-catalog`, `fitment`, `supplier-offers`, `affiliate-commerce` | 4 |
 | Garage tabs and owner summaries | `garage`, `ownership`, `trackers`, `owner-marketplace` | 5 |
 | Clubs, meets, RSVP, and moderation | `clubs`, `meets`, `invitations`, `rsvp`, `location-privacy` | 6 |

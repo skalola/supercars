@@ -45,7 +45,6 @@
     "app/actions/admin-parts.ts",
     "app/fulfillment/[token]/page.tsx",
     "lib/market-crawlers/dealer-registry.ts",
-    "app/actions/passport.ts",
     "lib/market-sources/connectors/inventory.connector.ts"
   ],
   "componentPrismaExceptions": [

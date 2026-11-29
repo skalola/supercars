@@ -1,0 +1,26 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
+test("passport and media actions share one claimed-owner authorization boundary", () => {
+  for (const action of ["passport.ts", "media.ts"]) {
+    const source = readFileSync(resolve("app/actions", action), "utf8");
+    assert.match(source, /requireClaimedVehicleOwner\(userId, vin\)/);
+    assert.doesNotMatch(source, /vinClaimSchema/);
+  }
+});
+
+test("passport actions delegate service writes to service intelligence commands", () => {
+  const source = readFileSync(resolve("app/actions/passport.ts"), "utf8");
+  assert.match(source, /recordVehicleService\(vehicleId, data\)/);
+  assert.match(source, /completeVehicleMaintenance\(vehicleId, data\)/);
+  assert.doesNotMatch(source, /prisma\.serviceRecord\.(?:create|update|delete)/);
+});
+
+test("ownership and service persistence stay in infrastructure adapters", () => {
+  const ownership = readFileSync(resolve("modules/ownership/application/require-claimed-vehicle-owner.ts"), "utf8");
+  const service = readFileSync(resolve("modules/service-intelligence/application/service-history-commands.ts"), "utf8");
+  assert.doesNotMatch(ownership, /@\/lib\/prisma|@prisma\/client/);
+  assert.doesNotMatch(service, /@\/lib\/prisma|@prisma\/client/);
+});

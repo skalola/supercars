@@ -5,7 +5,7 @@ import { deleteStoredFile, isUploadableImageFile, uploadPrivateFile, uploadPubli
 import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import { enforceActionRateLimit } from "@/lib/security/action-rate-limit";
-import { vinClaimSchema } from "@/lib/validation/transaction-inputs";
+import { requireClaimedVehicleOwner } from "@/modules/ownership/application/require-claimed-vehicle-owner";
 import {
   mediaRecordIdSchema,
   uploadedVehiclePhotoSchema,
@@ -31,25 +31,7 @@ async function verifyOwnership(vin: string) {
     throw new Error("Unauthorized: Please sign in.");
   }
 
-  const validatedVin = vinClaimSchema.parse(vin);
-  const vehicle = await prisma.vehicle.findUnique({
-    where: { vin: validatedVin },
-    select: {
-      id: true,
-      ownerId: true,
-      status: true,
-    },
-  });
-
-  if (!vehicle) {
-    throw new Error("Vehicle not found.");
-  }
-
-  if (vehicle.ownerId !== userId || vehicle.status !== "CLAIMED") {
-    throw new Error("Unauthorized: You do not own this claimed vehicle.");
-  }
-
-  return { userId, vehicleId: vehicle.id };
+  return requireClaimedVehicleOwner(userId, vin);
 }
 
 // ----------------------------------------------------
