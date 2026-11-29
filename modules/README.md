@@ -2,6 +2,8 @@
 
 The platform-level domain map, intelligence contracts, enterprise controls, and implementation order are defined in [`docs/automotive-intelligence-platform-architecture.md`](../docs/automotive-intelligence-platform-architecture.md). This file defines the code-level module rules used to implement that architecture.
 
+Mechanic intelligence uses the existing vehicle, maintenance, service, engineering, and parts domains through the mapping in [`docs/mechanic-intelligence-foundation-audit.md`](../docs/mechanic-intelligence-foundation-audit.md). Its pure domain contracts must remain usable without the SupercarDash frontend.
+
 Each domain module may expose four layers:
 
 - `domain`: pure policies, value objects, and calculations

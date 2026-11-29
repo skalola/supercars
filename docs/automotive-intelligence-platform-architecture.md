@@ -4,6 +4,8 @@
 
 Status: proposed implementation baseline, derived from the repository on 2026-11-29. This document governs the next development phase. It does not authorize production migrations, pricing, third-party data ingestion, or exposure of private vehicle history.
 
+The mechanic-domain P0 model map and safety rules are maintained in [`mechanic-intelligence-foundation-audit.md`](mechanic-intelligence-foundation-audit.md).
+
 ## Executive decision
 
 SupercarDash should remain a Next.js modular monolith backed by Prisma and Neon Postgres. The consumer product, manufacturer experiences, and enterprise API should call the same application services and privacy-safe projections. Existing capabilities should be extracted and extended incrementally; they should not be rebuilt as a second enterprise stack.
