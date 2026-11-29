@@ -1,6 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
 
-import Link from "next/link";
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@prisma/client";
@@ -28,7 +27,11 @@ import { PassportCard } from "@/components/vehicle-workspace/PassportCard";
 import { ServiceRecordsPanel } from "@/components/vehicle-workspace/ServiceRecordsPanel";
 import { MaintenancePanel } from "@/components/vehicle-workspace/MaintenancePanel";
 import { MarketIntelligencePanel } from "@/components/vehicle-workspace/MarketIntelligencePanel";
+import { BuildSheetPanel } from "@/components/vehicle-workspace/BuildSheetPanel";
+import { RecommendedPartsPanel } from "@/components/vehicle-workspace/RecommendedPartsPanel";
 import { projectMarketIntelligence } from "@/modules/market-intelligence/presentation/market-summary";
+import { projectBuildPerformance, projectBuildSheet } from "@/modules/parts-build/presentation/build-sheet";
+import { createRecommendedPartCard } from "@/modules/parts-build/presentation/recommendations";
 import { createPassportCardView } from "@/modules/vehicle-workspace/presentation/identity";
 import {
   createVehicleGallery,
@@ -452,7 +455,23 @@ export default async function VehiclePage({ params }: VehiclePageProps) {
     }))
     .filter((part) => Boolean(part.ebayOffer))
     .slice(0, 3);
-  const unlinkedModifications = (vehicle.modifications || []).filter((mod) => !mod.catalogInstall);
+  const recommendedPartCards = recommendedParts.map((part) => {
+    const fitment = part.compatibility.map(formatPartCompatibility).filter(Boolean);
+    const ebayOffer = part.ebayOffer!;
+    const displayPrice = ebayOffer.priceCents ?? part.retailPriceCents;
+    return createRecommendedPartCard({
+      id: part.id,
+      href: `/out/parts/offers/${ebayOffer.id}?source=vehicle-recommendation&vehicleId=${vehicle.id}`,
+      title: ebayOffer.title,
+      categoryLabel: part.category.name,
+      brandLabel: ebayOffer.brandName || part.brand.name,
+      imageUrl: ebayOffer.imageUrl || part.imageUrl,
+      detailLabel: [formatPartPrice(displayPrice), part.estimatedHpGain ? `+${part.estimatedHpGain.toLocaleString()} hp` : null, fitment[0]].filter(Boolean).join(" · "),
+      reason: part.recommendationReason,
+      ctaLabel: "View on eBay",
+      ariaLabel: `View ${ebayOffer.title} on eBay`,
+    });
+  });
 
   const priorityOrder: Record<string, number> = {
     REQUIRED: 1,
@@ -552,7 +571,8 @@ export default async function VehiclePage({ params }: VehiclePageProps) {
   const maintenanceHealth = getMaintenanceHealth(currentMileage, sortedRules, vehicle.serviceRecords);
   const serviceRecordRows = projectServiceRecordRows(vehicle.serviceRecords);
   const marketView = projectMarketIntelligence(market);
-  const installedPartCount = (vehicle.installedParts?.length ?? 0) + unlinkedModifications.length;
+  const buildSheetRows = projectBuildSheet(vehicle.installedParts, vehicle.modifications);
+  const buildPerformance = projectBuildPerformance(performanceSummary);
   const estimatedVehicleValue = market.range ? `$${market.range.averageAskingPrice.toLocaleString()}` : askingPrice ? `$${askingPrice.toLocaleString()}` : "Pending";
   const priceStatLabel = isForSale ? "List Price" : "Est. Value";
   const priceStatValue = isForSale && askingPrice ? `$${askingPrice.toLocaleString()}` : estimatedVehicleValue;
@@ -678,84 +698,16 @@ export default async function VehiclePage({ params }: VehiclePageProps) {
               health={maintenanceHealth}
             />
 
-            <section className="vehicle-intelligence-card">
-              <div className="vehicle-intelligence-card-heading">
-                <span>Mod List / Build Sheet</span>
-                <strong>{installedPartCount.toLocaleString()} logged</strong>
-              </div>
-              {installedPartCount > 0 ? (
-                <div className="vehicle-intelligence-mod-list">
-                  <div className="vehicle-intelligence-mod-header" aria-hidden="true">
-                    <span>Category</span>
-                    <span>Part / Brand</span>
-                    <span>Cost / Installed</span>
-                  </div>
-                  {vehicle.installedParts.map((installedPart) => {
-                    const label = installedPart.part?.name || installedPart.customName || "Owner-reported part";
-                    const brand = installedPart.part?.brand?.name || installedPart.customBrandName;
-                    const category = installedPart.part?.category?.name || installedPart.category?.name;
+            <BuildSheetPanel rows={buildSheetRows} performance={buildPerformance} />
 
-                    return (
-                      <article key={installedPart.id}>
-                        <span>{category || "Build"}</span>
-                        <strong>{[brand, label].filter(Boolean).join(" · ")}</strong>
-                        <small>{[installedPart.part?.retailPriceCents ? formatPartPrice(installedPart.part.retailPriceCents) : null, installedPart.installedDate || null].filter(Boolean).join(" · ") || "Pending"}</small>
-                      </article>
-                    );
-                  })}
-                  {unlinkedModifications.map((mod) => (
-                    <article key={mod.id}>
-                      <span>Manual</span>
-                      <strong>{[mod.brand, mod.name].filter(Boolean).join(" · ")}</strong>
-                      <small>{mod.installedDate || "Pending"}</small>
-                    </article>
-                  ))}
-                </div>
-              ) : (
-                <p className="vehicle-intelligence-empty">No parts or modifications logged yet.</p>
-              )}
-            </section>
-
-            <section className="vehicle-intelligence-card">
-              <div className="vehicle-intelligence-card-heading">
-                <span>Next Recommended Parts</span>
-                <Link href={matchingPartsHref}>View Parts Store</Link>
-              </div>
-              {recommendedParts.length === 0 ? (
-                <p className="vehicle-intelligence-empty">No current verified eBay offers are available for the recommended upgrades.</p>
-              ) : (
-                <div className="vehicle-intelligence-part-list">
-                  {recommendedParts.map((part) => {
-                    const fitment = part.compatibility.map(formatPartCompatibility).filter(Boolean);
-                    const ebayOffer = part.ebayOffer!;
-                    const ebayOfferHref = `/out/parts/offers/${ebayOffer.id}?source=vehicle-recommendation&vehicleId=${vehicle.id}`;
-                    const displayImage = ebayOffer.imageUrl || part.imageUrl;
-                    const displayPrice = ebayOffer.priceCents ?? part.retailPriceCents;
-                    return (
-                      <a
-                        key={part.id}
-                        href={ebayOfferHref}
-                        className="vehicle-intelligence-part-card-link"
-                        aria-label={`View ${ebayOffer.title} on eBay`}
-                        target="_blank"
-                        rel="sponsored noopener noreferrer"
-                      >
-                        <span className="vehicle-intelligence-part-media" aria-hidden="true">
-                          {displayImage ? <img src={displayImage} alt="" loading="lazy" /> : <div className="vehicle-intelligence-part-placeholder">{part.category.name}</div>}
-                        </span>
-                        <div>
-                          <span>{part.category.name} · {ebayOffer.brandName || part.brand.name}</span>
-                          <strong>{ebayOffer.title}</strong>
-                          <small>{[formatPartPrice(displayPrice), part.estimatedHpGain ? `+${part.estimatedHpGain.toLocaleString()} hp` : null, fitment[0]].filter(Boolean).join(" · ")}</small>
-                          <p className="vehicle-parts-recommendation-reason">{part.recommendationReason}</p>
-                          <span className="vehicle-intelligence-part-cta">View on eBay</span>
-                        </div>
-                      </a>
-                    );
-                  })}
-                </div>
-              )}
-            </section>
+            <RecommendedPartsPanel
+              title="Next Recommended Parts"
+              browseHref={matchingPartsHref}
+              browseLabel="View Parts Store"
+              items={recommendedPartCards}
+              variant="VEHICLE"
+              emptyState={<p className="vehicle-intelligence-empty">No current verified eBay offers are available for the recommended upgrades.</p>}
+            />
           </aside>
         </VehicleWorkspaceDashboard>
       </VehicleWorkspace>

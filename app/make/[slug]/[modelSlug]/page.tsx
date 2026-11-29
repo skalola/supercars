@@ -19,7 +19,9 @@ import {
 import { PassportCard } from "@/components/vehicle-workspace/PassportCard";
 import { ModelFamilyTimeline, ModelHistoryCard } from "@/components/vehicle-workspace/ModelHistory";
 import { MarketIntelligencePanel } from "@/components/vehicle-workspace/MarketIntelligencePanel";
+import { RecommendedPartsPanel } from "@/components/vehicle-workspace/RecommendedPartsPanel";
 import { projectMarketIntelligence } from "@/modules/market-intelligence/presentation/market-summary";
+import { createRecommendedPartCard } from "@/modules/parts-build/presentation/recommendations";
 import { createPassportCardView, orderModelFamilyHistory } from "@/modules/vehicle-workspace/presentation/identity";
 import {
   formatEngineeringLabel,
@@ -187,6 +189,21 @@ export default async function ModelPage({ params }: ModelPageProps) {
     seenRecommendedOfferIds.add(context.offer.id);
     return true;
   }).slice(0, 4);
+  const recommendedPartCards = recommendedParts.map(({ offer, modelPartComponent }) => {
+    const categoryName = modelPartComponent.componentType.category.name;
+    return createRecommendedPartCard({
+      id: offer.id,
+      href: `/out/parts/offers/${offer.id}?source=model-recommendation&componentContext=${modelPartComponent.id}`,
+      title: offer.title,
+      categoryLabel: categoryName,
+      brandLabel: offer.brandName || modelPartComponent.componentType.name,
+      imageUrl: offer.imageUrl,
+      detailLabel: formatPartPrice(offer.priceCents),
+      reason: null,
+      ctaLabel: "View on eBay",
+      ariaLabel: `View ${offer.title} on eBay`,
+    });
+  });
   const rawListings: Prisma.ListingGetPayload<{ select: typeof modelListingPreviewSelect }>[] = [];
 
   // Validate and filter listings to ensure they match current make and model
@@ -532,30 +549,13 @@ export default async function ModelPage({ params }: ModelPageProps) {
             )}
           </section>
 
-          <section className="vehicle-intelligence-card model-intelligence-parts-card">
-            <div className="vehicle-intelligence-card-heading">
-              <span>Recommended Parts</span>
-              <Link href={partsHref}>View Parts</Link>
-            </div>
-            {recommendedParts.length > 0 ? (
-              <div className="model-intelligence-part-list">
-                {recommendedParts.map((context) => {
-                  const { offer, modelPartComponent } = context;
-                  const categoryName = modelPartComponent.componentType.category.name;
-                  const href = `/out/parts/offers/${offer.id}?source=model-recommendation&componentContext=${modelPartComponent.id}`;
-                  return (
-                  <a key={offer.id} href={href} target="_blank" rel="sponsored noopener noreferrer" aria-label={`View ${offer.title} on eBay`}>
-                    {offer.imageUrl ? <img src={offer.imageUrl} alt="" loading="lazy" /> : <span>{categoryName}</span>}
-                    <div>
-                      <small>{categoryName} · {offer.brandName || modelPartComponent.componentType.name}</small>
-                      <strong>{offer.title}</strong>
-                      <em>{formatPartPrice(offer.priceCents)} · View on eBay</em>
-                    </div>
-                  </a>
-                  );
-                })}
-              </div>
-            ) : (
+          <RecommendedPartsPanel
+            title="Recommended Parts"
+            browseHref={partsHref}
+            browseLabel="View Parts"
+            items={recommendedPartCards}
+            variant="MODEL"
+            emptyState={(
               <ModelEmptyState
                 title="Parts fitment is pending"
                 detail="Open the parts store with this make and model selected to browse universal and compatible categories."
@@ -563,7 +563,7 @@ export default async function ModelPage({ params }: ModelPageProps) {
                 actionLabel="View Parts Store"
               />
             )}
-          </section>
+          />
 
         </aside>
       </VehicleWorkspaceDashboard>

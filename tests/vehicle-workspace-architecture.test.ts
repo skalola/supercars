@@ -25,6 +25,7 @@ import {
 } from "../modules/vehicle-workspace/presentation/media";
 import { projectServiceRecordRows } from "../modules/service-intelligence/presentation/service-records";
 import { projectMarketIntelligence } from "../modules/market-intelligence/presentation/market-summary";
+import { projectBuildPerformance, projectBuildSheet } from "../modules/parts-build/presentation/build-sheet";
 import {
   getMaintenanceHealth,
   getMaintenanceSummary,
@@ -229,6 +230,54 @@ test("model and VIN routes compose one market intelligence panel", () => {
     assert.doesNotMatch(source, /<MarketPriceHistory/);
     assert.doesNotMatch(source, /className="vehicle-intelligence-mini-stats"/);
   }
+});
+
+test("build sheet projection separates catalog parts from manual modifications", () => {
+  const rows = projectBuildSheet([
+    {
+      id: "installed-1",
+      installedDate: "2026-05-01",
+      part: {
+        name: "Sport Exhaust",
+        retailPriceCents: 450_000,
+        brand: { name: "Tubi" },
+        category: { name: "Exhaust" },
+      },
+    },
+  ], [
+    { id: "manual-1", name: "Alignment", brand: "Track Shop", installedDate: "2026-06-01", catalogInstall: null },
+    { id: "linked-1", name: "Linked duplicate", catalogInstall: { id: "installed-1" } },
+  ]);
+  assert.deepEqual(rows.map((row) => row.source), ["CATALOG", "MANUAL"]);
+  assert.equal(rows[0].partLabel, "Tubi · Sport Exhaust");
+  assert.equal(rows[0].detailLabel, "$4,500 · 2026-05-01");
+  assert.equal(rows[1].partLabel, "Track Shop · Alignment");
+});
+
+test("build performance projection keeps stock and modified values explicit", () => {
+  const performance = projectBuildPerformance({
+    stockHorsepower: 500,
+    modifiedHorsepower: 540,
+    stockTorque: 400,
+    modifiedTorque: 430,
+    hpGain: 40,
+    torqueGain: 30,
+  });
+  assert.equal(performance.stockHorsepowerLabel, "500 hp");
+  assert.equal(performance.currentHorsepowerLabel, "540 hp");
+  assert.equal(performance.horsepowerGainLabel, "+40 hp");
+});
+
+test("model and VIN routes compose reusable parts and build panels", () => {
+  const modelPage = readFileSync(resolve("app/make/[slug]/[modelSlug]/page.tsx"), "utf8");
+  const vehiclePage = readFileSync(resolve("app/vehicle/[vin]/page.tsx"), "utf8");
+  assert.match(modelPage, /<RecommendedPartsPanel/);
+  assert.match(vehiclePage, /<RecommendedPartsPanel/);
+  assert.match(vehiclePage, /<BuildSheetPanel/);
+  assert.doesNotMatch(modelPage, /className="model-intelligence-part-list"/);
+  assert.doesNotMatch(vehiclePage, /className="vehicle-intelligence-mod-list"/);
+  assert.match(modelPage, /source=model-recommendation&componentContext=/);
+  assert.match(vehiclePage, /source=vehicle-recommendation&vehicleId=/);
 });
 
 function sourceFiles(directory: string): string[] {
