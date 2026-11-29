@@ -22,7 +22,7 @@ export function VehicleWorkspaceNavigationClient({ basePath, children, surface }
     <nav className="vehicle-workspace-navigation" aria-label="Vehicle workspace">
       {getWorkspaceTabs(surface).map((tab) => <Link
         key={tab.view}
-        href={getWorkspaceViewHref(basePath, tab.view)}
+        href={getWorkspaceViewHref(basePath, tab.view, surface)}
         className={tab.view === activeView ? "is-active" : undefined}
         aria-current={tab.view === activeView ? "page" : undefined}
         scroll={false}

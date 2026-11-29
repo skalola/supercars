@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   getWorkspaceTabs,
   getWorkspaceViewHref,
+  parseWorkspaceView,
   type WorkspaceSurface,
 } from "@/modules/vehicle-workspace/presentation/workspace-tabs";
 import { VehicleWorkspaceNavigationClient } from "./VehicleWorkspaceNavigationClient";
@@ -22,13 +23,14 @@ function WorkspaceBrowser({ basePath, children, surface }: {
   children: ReactNode;
   surface: WorkspaceSurface;
 }) {
-  return <div className="vehicle-workspace-browser" data-active-view="overview">
+  const activeView = parseWorkspaceView(surface, null);
+  return <div className="vehicle-workspace-browser" data-active-view={activeView}>
     <nav className="vehicle-workspace-navigation" aria-label="Vehicle workspace">
       {getWorkspaceTabs(surface).map((tab) => <Link
         key={tab.view}
-        href={getWorkspaceViewHref(basePath, tab.view)}
-        className={tab.view === "overview" ? "is-active" : undefined}
-        aria-current={tab.view === "overview" ? "page" : undefined}
+        href={getWorkspaceViewHref(basePath, tab.view, surface)}
+        className={tab.view === activeView ? "is-active" : undefined}
+        aria-current={tab.view === activeView ? "page" : undefined}
         scroll={false}
       >{tab.label}</Link>)}
     </nav>

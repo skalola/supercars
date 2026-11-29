@@ -10,7 +10,6 @@ export type WorkspaceTab = {
 
 const tabsBySurface: Record<WorkspaceSurface, readonly WorkspaceTab[]> = {
   model: [
-    { view: "overview", label: "Overview" },
     { view: "history", label: "History & Specs" },
     { view: "service", label: "Maintenance" },
     { view: "market", label: "Market" },
@@ -30,9 +29,11 @@ export function getWorkspaceTabs(surface: WorkspaceSurface) {
 }
 
 export function parseWorkspaceView(surface: WorkspaceSurface, value: string | null | undefined): WorkspaceView {
-  return tabsBySurface[surface].some((tab) => tab.view === value) ? value as WorkspaceView : "overview";
+  return tabsBySurface[surface].some((tab) => tab.view === value)
+    ? value as WorkspaceView
+    : tabsBySurface[surface][0].view;
 }
 
-export function getWorkspaceViewHref(basePath: string, view: WorkspaceView) {
-  return view === "overview" ? basePath : `${basePath}?view=${view}`;
+export function getWorkspaceViewHref(basePath: string, view: WorkspaceView, surface: WorkspaceSurface = "vehicle") {
+  return view === tabsBySurface[surface][0].view ? basePath : `${basePath}?view=${view}`;
 }

@@ -17868,12 +17868,16 @@ canvas {
 }
 
 .model-intelligence-dashboard {
-  grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.55fr);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .model-intelligence-dashboard > .vehicle-intelligence-main-column {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   align-items: stretch;
+}
+
+.model-intelligence-dashboard > .vehicle-intelligence-side-column {
+  grid-column: 1 / -1;
 }
 
 .model-intelligence-history-card,
