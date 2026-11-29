@@ -1,0 +1,56 @@
+openapi: 3.1.0
+info:
+  title: SupercarDash Enterprise API
+  version: '2026-11-29'
+servers:
+  - url: https://supercardash.com/api/v1
+components:
+  securitySchemes:
+    bearerApiKey:
+      type: http
+      scheme: bearer
+      bearerFormat: scd_test.keyId.secret
+  schemas:
+    Error:
+      type: object
+      required: [requestId, apiVersion, error]
+      properties:
+        requestId: { type: string }
+        apiVersion: { const: '2026-11-29' }
+        error:
+          type: object
+          required: [code, message, retryable]
+          properties:
+            code: { type: string }
+            message: { type: string }
+            retryable: { type: boolean }
+paths:
+  /vehicles/resolve:
+    post:
+      summary: Resolve a VIN or model identity
+      security: [{ bearerApiKey: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            examples:
+              vin: { value: { mode: VIN, vin: ZFFEW59A080159742 } }
+              model: { value: { mode: MODEL, make: Ferrari, model: 458 Italia, year: 2012 } }
+      responses:
+        '200': { description: Versioned vehicle-resolution envelope }
+        '401': { description: Invalid API credential, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '429': { description: Quota exhausted, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /fitment/evaluate:
+    post:
+      summary: Evaluate evidence-backed part fitment
+      security: [{ bearerApiKey: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              partId: 9d51c535-5d27-4922-9a05-4ac642b6a006
+              vehicle: { mode: VIN, vin: ZFFEW59A080159742 }
+      responses:
+        '200': { description: Four-state fitment result in the common envelope }
+        '422': { description: Vehicle could not be resolved, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }

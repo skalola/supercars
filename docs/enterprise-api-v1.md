@@ -15,7 +15,12 @@ The manufacturer page and API use the same `projectPublicModelCatalogItem` prese
 
 ## Enterprise authorization scopes
 
-Only the public catalog is currently exposed. Future authenticated routes must authorize the resource-specific scope before loading data:
+The public catalog remains anonymous. The first authenticated commercial routes now authorize the resource-specific scope, entitlement, and quota before loading data:
+
+- `POST /api/v1/vehicles/resolve` requires `vehicle:resolve` and operation entitlement `vehicle.resolve`.
+- `POST /api/v1/fitment/evaluate` requires `fitment:evaluate` and operation entitlement `fitment.evaluate`.
+
+Both use `Authorization: Bearer scd_{test|live}.{keyId}.{secret}` and return a common versioned envelope with a bounded request ID, evidence, warnings, unresolved attributes, and usage metadata. VIN provider records are never returned. Manufacturer restrictions are applied after resolution and before commercial data is returned.
 
 | Scope | Permitted resource |
 | --- | --- |
@@ -23,6 +28,8 @@ Only the public catalog is currently exposed. Future authenticated routes must a
 | `market:read` | Public model-level market intelligence |
 | `maintenance:read` | Public model-level maintenance intelligence |
 | `parts:read` | Public compatible-parts catalog |
+| `vehicle:resolve` | Resolve a model identity or VIN to the reviewed catalog |
+| `fitment:evaluate` | Conservative evidence-backed part fitment evaluation |
 | `vehicle:read` | Explicitly authorized vehicle passport projection |
 | `vehicle-owner:read` | Owner data; requires a separate private projection and is never implied by `vehicle:read` |
 
@@ -37,16 +44,21 @@ API authentication does not replace vehicle authorization. A future VIN route mu
 - Deprecation is announced through documentation and `Deprecation` and `Sunset` response headers before removal.
 - Error responses retain the `{ error: { code, message } }` envelope within a version.
 
-No authenticated vehicle or owner endpoint should be released until credential storage, key rotation, tenant isolation, audit logging, rate limiting, and scope enforcement have regression coverage.
+No authenticated owner endpoint should be released until its separate vehicle grant and private projection have regression coverage.
 
 ## Authentication foundation status
 
-The server now has a pre-endpoint authentication boundary with:
+The server now has a durable authentication and commercial-control boundary with:
 
 - Strict `Bearer scd_{environment}.{keyId}.{secret}` parsing.
 - SHA-256 secret hashes and constant-time verification; plaintext secrets are not stored in configuration.
 - Active, expiration, and test/live environment checks that share one non-revealing `INVALID_API_KEY` response.
-- Tenant, manufacturer, and scope restrictions on the resulting principal.
+- Tenant, manufacturer, scope, entitlement, and quota restrictions on the resulting principal.
 - A sanitized audit-event contract that removes query strings and never contains credentials.
+- Atomic usage reservation in one aggregate row per organization, environment, operation, and quota window.
 
-Pilot clients can be represented in `ENTERPRISE_API_CLIENTS_JSON` using hashes only. No production client or secret is created by the application, and no endpoint consumes this configuration yet. Before enabling an authenticated endpoint, add a durable credential repository and rotation workflow, persistent audit sink, and bounded rate-limit enforcement. This staged approach adds no request-time database use while the enterprise API remains public-catalog-only.
+No production client or secret is created automatically. The additive enterprise-control migration must be validated on an isolated Neon branch before deployment, and credentials, entitlements, and quota policies must be provisioned explicitly. The APIs use narrow projections and hourly/windowed aggregate usage rows; they do not poll or create a usage event row for each request.
+
+## Fitment interpretation
+
+Fitment is one of four explicit states: `VERIFIED_COMPATIBLE`, `CONDITIONALLY_COMPATIBLE`, `INCOMPATIBLE`, or `INSUFFICIENT_INFORMATION`. A positive applicability record can support compatibility, but absence or mismatch in a non-exhaustive catalog never proves incompatibility. Only an explicit exclusion does. This prevents the API from converting incomplete supplier data into unsafe certainty.
