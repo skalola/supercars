@@ -19,6 +19,7 @@ export function HomepageVehicleLookup({ makes }: HomepageVehicleLookupProps) {
   const [modelId, setModelId] = useState("");
   const [models, setModels] = useState<ModelEditorOption[]>([]);
   const [isLoadingModels, setIsLoadingModels] = useState(false);
+  const [isLookingUpVin, setIsLookingUpVin] = useState(false);
   const [error, setError] = useState("");
   const orderedMakes = useMemo(() => sortCatalogLabels(makes), [makes]);
   const orderedModels = useMemo(() => sortCatalogLabels(models), [models]);
@@ -33,13 +34,9 @@ export function HomepageVehicleLookup({ makes }: HomepageVehicleLookupProps) {
   );
 
   useEffect(() => {
-    setModelId("");
-    setModels([]);
-    setError("");
     if (!makeId) return;
 
     const controller = new AbortController();
-    setIsLoadingModels(true);
     fetchCatalogModels([makeId], controller.signal)
       .then(setModels)
       .catch((fetchError) => {
@@ -54,7 +51,7 @@ export function HomepageVehicleLookup({ makes }: HomepageVehicleLookupProps) {
     return () => controller.abort();
   }, [makeId]);
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
 
@@ -63,7 +60,25 @@ export function HomepageVehicleLookup({ makes }: HomepageVehicleLookupProps) {
         setError("Enter a valid 17-character VIN without I, O, or Q.");
         return;
       }
-      router.push(`/vehicle/${vin}`);
+      setIsLookingUpVin(true);
+      try {
+        const response = await fetch("/api/vin/lookup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ vin }),
+        });
+        const result = await response.json() as { href?: string; error?: string };
+        if (!response.ok || !result.href) {
+          setError(result.error || "VIN lookup failed. Try again.");
+          return;
+        }
+        router.push(result.href);
+      } catch (lookupError) {
+        console.error("Unable to look up VIN", lookupError);
+        setError("VIN lookup is temporarily unavailable. Try again.");
+      } finally {
+        setIsLookingUpVin(false);
+      }
       return;
     }
 
@@ -104,7 +119,17 @@ export function HomepageVehicleLookup({ makes }: HomepageVehicleLookupProps) {
 
         <label>
           <span>Make</span>
-          <select value={makeId} onChange={(event) => setMakeId(event.target.value)}>
+          <select
+            value={makeId}
+            onChange={(event) => {
+              const nextMakeId = event.target.value;
+              setMakeId(nextMakeId);
+              setModelId("");
+              setModels([]);
+              setError("");
+              setIsLoadingModels(Boolean(nextMakeId));
+            }}
+          >
             <option value="">Select make</option>
             {orderedMakes.map((make) => <option key={make.id} value={make.id}>{make.name}</option>)}
           </select>
@@ -125,7 +150,9 @@ export function HomepageVehicleLookup({ makes }: HomepageVehicleLookupProps) {
           </select>
         </label>
 
-        <button type="submit">View vehicle</button>
+        <button type="submit" disabled={isLookingUpVin}>
+          {isLookingUpVin ? "Looking up VIN..." : "View vehicle"}
+        </button>
       </div>
 
       <div id="homepage-vehicle-lookup-help" className="homepage-vehicle-lookup-help" aria-live="polite">

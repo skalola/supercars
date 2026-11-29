@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { decodeVinWithNhtsa } from "../lib/vehicles/vin-decoder";
+import { getDecodedVinIdentity } from "../lib/vehicles/public-vin-lookup";
 
 test("VIN decoder returns the raw NHTSA record", async () => {
   let requestedUrl = "";
@@ -33,4 +34,23 @@ test("VIN decoder rejects malformed provider responses", async () => {
 
   assert.deepEqual(malformedJson, { ok: false, reason: "invalid_response" });
   assert.deepEqual(malformedRecord, { ok: false, reason: "invalid_response" });
+});
+
+test("VIN lookup accepts clean complete NHTSA identities", () => {
+  assert.deepEqual(getDecodedVinIdentity({
+    ErrorCode: "0",
+    Make: " HONDA ",
+    Model: " Accord ",
+    ModelYear: "2003",
+  }), { make: "HONDA", model: "Accord", year: 2003 });
+});
+
+test("VIN lookup rejects provider errors and incomplete identities", () => {
+  assert.equal(getDecodedVinIdentity({
+    ErrorCode: "1,14",
+    Make: "HONDA",
+    Model: "Accord",
+    ModelYear: "2003",
+  }), null);
+  assert.equal(getDecodedVinIdentity({ ErrorCode: "0", Make: "HONDA", ModelYear: "2003" }), null);
 });

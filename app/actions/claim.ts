@@ -9,6 +9,8 @@ import { vinClaimSchema } from "@/lib/validation/transaction-inputs";
 import { garageItemIdSchema } from "@/lib/validation/community-inputs";
 import { recordVehicleClaim } from "@/lib/vehicles/ownership-service";
 import { decodeVinWithNhtsa, type VinDecodeRecord } from "@/lib/vehicles/vin-decoder";
+import { findCatalogModel, vehicleNamesMatch } from "@/lib/vehicles/vin-catalog";
+import { projectVinVehicleData } from "@/lib/vehicles/vin-vehicle-data";
 
 export async function claimVehicle(
   modelId: string,
@@ -130,48 +132,6 @@ async function decodeVin(vin: string): Promise<VinDecodeRecord | null> {
   return result.ok ? result.record : null;
 }
 
-async function findCatalogModel(makeName: string, decodedModelName: string) {
-  const make = await prisma.make.findFirst({
-    where: {
-      name: { equals: makeName, mode: "insensitive" },
-    },
-    select: {
-      models: {
-        select: {
-          id: true,
-          name: true,
-        },
-      },
-    },
-  });
-  if (!make) return null;
-
-  const decoded = normalizeVehicleText(decodedModelName);
-  return (
-    make.models.find((model) => normalizeVehicleText(model.name) === decoded) ||
-    make.models.find((model) => {
-      const catalog = normalizeVehicleText(model.name);
-      return decoded.includes(catalog) || catalog.includes(decoded);
-    }) ||
-    null
-  );
-}
-
-function normalizeVehicleText(value: string) {
-  return value
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, " ")
-    .replace(/\b(spider|spyder|coupe|convertible|roadster|sedan|awd|rwd|fwd)\b/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function vehicleNamesMatch(left: string, right: string) {
-  const normalizedLeft = normalizeVehicleText(left);
-  const normalizedRight = normalizeVehicleText(right);
-  return normalizedLeft === normalizedRight || normalizedLeft.includes(normalizedRight) || normalizedRight.includes(normalizedLeft);
-}
-
 async function upsertClaimedVehicle({
   userId,
   modelId,
@@ -190,44 +150,7 @@ async function upsertClaimedVehicle({
     status: "CLAIMED",
     modelId,
     year,
-    color: decodedData.color,
-    mileage: null,
-    transmission: decodedData.TransmissionStyle,
-    drivetrain: decodedData.DriveType,
-    engine: decodedData.EngineModel,
-    bodyStyle: decodedData.BodyClass,
-    fuelType: decodedData.FuelTypePrimary,
-    manufacturer: decodedData.Manufacturer,
-    plantCountry: decodedData.PlantCountry,
-    trim: decodedData.Trim,
-    series: decodedData.Series,
-    vehicleType: decodedData.VehicleType,
-    doors: decodedData.Doors,
-    engineConfiguration: decodedData.EngineConfiguration,
-    engineCylinders: decodedData.EngineCylinders,
-    displacement: decodedData.DisplacementL,
-    turbo: decodedData.Turbo,
-    transmissionSpeeds: decodedData.TransmissionSpeeds,
-    plantCity: decodedData.PlantCity,
-    gvwr: decodedData.GVWR,
-    brakeSystem: decodedData.BrakeSystemType,
-    electrificationLevel: decodedData.ElectrificationLevel,
-    destinationMarket: decodedData.DestinationMarket,
-    engineHP: decodedData.EngineHP,
-    engineKW: decodedData.EngineKW,
-    engineManufacturer: decodedData.EngineManufacturer,
-    plantState: decodedData.PlantState,
-    abs: decodedData.ABS,
-    esc: decodedData.ESC,
-    tpms: decodedData.TPMS,
-    rearVisibilitySystem: decodedData.RearVisibilitySystem,
-    parkAssist: decodedData.ParkAssist,
-    adaptiveDrivingBeam: decodedData.AdaptiveDrivingBeam,
-    airBagLocFront: decodedData.AirBagLocFront,
-    airBagLocKnee: decodedData.AirBagLocKnee,
-    airBagLocSide: decodedData.AirBagLocSide,
-    pretensioner: decodedData.Pretensioner,
-    seatBeltsAll: decodedData.SeatBeltsAll,
+    ...projectVinVehicleData(decodedData),
   };
 
   const updated = await prisma.$transaction(async (tx) => {

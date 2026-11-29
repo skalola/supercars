@@ -37,8 +37,20 @@ test("homepage composes the shared vehicle lookup over the existing hero image",
 
 test("homepage lookup routes VIN and model selections to canonical vehicle pages", () => {
   const lookup = readFileSync(resolve("components/home/HomepageVehicleLookup.tsx"), "utf8");
-  assert.match(lookup, /router\.push\(`\/vehicle\/\$\{vin\}`\)/);
+  assert.match(lookup, /fetch\("\/api\/vin\/lookup"/);
+  assert.match(lookup, /router\.push\(result\.href\)/);
   assert.match(lookup, /router\.push\(`\/make\/\$\{selectedMake\.slug\}\/\$\{selectedModel\.slug\}`\)/);
   assert.match(lookup, /fetchCatalogModels\(\[makeId\]/);
   assert.match(lookup, /\^\[A-HJ-NPR-Z0-9\]\{17\}\$/);
+});
+
+test("public VIN lookup is rate limited and preserves unclaimed ownership", () => {
+  const route = readFileSync(resolve("app/api/vin/lookup/route.ts"), "utf8");
+  const service = readFileSync(resolve("lib/vehicles/public-vin-lookup.ts"), "utf8");
+
+  assert.match(route, /action: "public_vin_lookup"/);
+  assert.match(route, /hashRateLimitIdentifier/);
+  assert.match(service, /status: "UNCLAIMED"/);
+  assert.match(service, /ownerId: null/);
+  assert.doesNotMatch(service, /recordVehicleClaim/);
 });
