@@ -12,6 +12,13 @@ import { getModelPageCatalogData, getModelPageRecommendedOffers } from "@/lib/mo
 import { isDisplayableModelImage, selectModelHeroImage } from "@/lib/model-catalog/model-display";
 import { absoluteUrl, buildPublicMetadata, humanizeSlug, safeJsonLd } from "@/lib/seo";
 import { ModelUserActions } from "@/components/garage/ModelUserActions";
+import {
+  formatEngineeringLabel,
+  formatMaintenanceInterval,
+  formatPartPrice,
+  formatProductionCount,
+  formatProductionYears,
+} from "@/modules/vehicle-workspace/presentation/formatters";
 
 
 
@@ -61,7 +68,7 @@ export async function generateMetadata({ params }: ModelPageProps): Promise<Meta
   const modelName = catalogData?.model.name || humanizeSlug(modelSlug);
   const heroImage = catalogData ? getHeroImage(catalogData.model.images)?.url : null;
   const years = catalogData
-    ? formatYears(catalogData.model.productionStartYear, catalogData.model.productionEndYear)
+    ? formatProductionYears(catalogData.model.productionStartYear, catalogData.model.productionEndYear)
     : null;
 
   return buildPublicMetadata({
@@ -75,50 +82,6 @@ export async function generateMetadata({ params }: ModelPageProps): Promise<Meta
     image: heroImage,
     keywords: [`${makeName} ${modelName}`, `${modelName} price`, `${modelName} specs`, `${modelName} for sale`],
   });
-}
-
-function formatYears(startYear: number | null, endYear: number | null) {
-  if (!startYear) {
-    return null;
-  }
-
-  if (endYear === startYear) return String(startYear);
-  return endYear ? `${startYear} - ${endYear}` : `${startYear} - present`;
-}
-
-function formatCount(count: number | null) {
-  if (!count) {
-    return null;
-  }
-
-  return count.toLocaleString();
-}
-
-function formatMaintenanceInterval(intervalMiles: number | null, intervalMonths: number | null) {
-  const parts = [
-    intervalMiles ? `${intervalMiles.toLocaleString()} mi` : null,
-    intervalMonths ? `${intervalMonths.toLocaleString()} mo` : null,
-  ].filter(Boolean);
-
-  return parts.length > 0 ? parts.join(" / ") : "As needed";
-}
-
-function formatPartPrice(value: number | null) {
-  if (value === null) return "Price pending";
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 0,
-  }).format(value / 100);
-}
-
-function formatEngineeringLabel(value: string | null | undefined) {
-  if (!value || value === "UNKNOWN") return null;
-  return value
-    .toLowerCase()
-    .split("_")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
 }
 
 function ModelEmptyState({
@@ -286,7 +249,7 @@ export default async function ModelPage({ params }: ModelPageProps) {
           : "";
   const inventoryHref = `/inventory?make=${encodeURIComponent(model.make.slug)}&model=${encodeURIComponent(model.slug)}`;
   const partsHref = `/parts?make=${encodeURIComponent(model.make.slug)}&model=${encodeURIComponent(model.slug)}`;
-  const productionYears = formatYears(model.productionStartYear, model.productionEndYear);
+  const productionYears = formatProductionYears(model.productionStartYear, model.productionEndYear);
   const metadataSourceLabel = model.metadataSource || model.metadataSourceUrl || heroImageCredit || null;
   const metadataSourceHref = model.metadataSourceUrl || heroImageCreditUrl || null;
   const modelPassportFields = [
@@ -295,7 +258,7 @@ export default async function ModelPage({ params }: ModelPageProps) {
     ["Production Years", productionYears],
     ["Category", model.category],
     ["Body Style", model.bodyStyle],
-    ["Production Count", formatCount(model.productionCount)],
+    ["Production Count", formatProductionCount(model.productionCount)],
     ...specs,
   ].filter((entry): entry is [string, string] => Boolean(entry[1]));
   const heroMeta = [
@@ -328,7 +291,7 @@ export default async function ModelPage({ params }: ModelPageProps) {
     ...model.variants.map((variant) => ({
       id: variant.id,
       name: variant.name,
-      years: formatYears(variant.productionStartYear, variant.productionEndYear),
+      years: formatProductionYears(variant.productionStartYear, variant.productionEndYear),
       productionCount: variant.productionCount,
       description: variant.description,
       current: false,
