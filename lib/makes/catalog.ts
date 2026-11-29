@@ -22,6 +22,7 @@ export type ModelOption = {
 export type ModelEditorOption = {
   id: string;
   name: string;
+  slug?: string;
   makeId: string;
 };
 
@@ -87,6 +88,7 @@ export const getCatalogModelsByMakeIds = unstable_cache(
       select: {
         id: true,
         name: true,
+        slug: true,
         makeId: true,
       },
       orderBy: [

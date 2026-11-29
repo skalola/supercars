@@ -15,7 +15,6 @@ export const primaryNavigationLinks: NavigationLink[] = [
   { href: "/garage", label: "Garage" },
   { href: "/meets", label: "Meets" },
   { href: "/clubs", label: "Clubs" },
-  { href: "/parts", label: "Parts" },
 ];
 
 export const secondaryNavigationLinks: NavigationLink[] = [];

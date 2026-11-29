@@ -1,0 +1,133 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
+import type { MakeOption, ModelEditorOption } from "@/lib/makes/catalog";
+import { fetchCatalogModels } from "@/lib/makes/client";
+
+type HomepageVehicleLookupProps = {
+  makes: MakeOption[];
+};
+
+const VIN_PATTERN = /^[A-HJ-NPR-Z0-9]{17}$/;
+
+export function HomepageVehicleLookup({ makes }: HomepageVehicleLookupProps) {
+  const router = useRouter();
+  const [vin, setVin] = useState("");
+  const [makeId, setMakeId] = useState("");
+  const [modelId, setModelId] = useState("");
+  const [models, setModels] = useState<ModelEditorOption[]>([]);
+  const [isLoadingModels, setIsLoadingModels] = useState(false);
+  const [error, setError] = useState("");
+
+  const selectedMake = useMemo(
+    () => makes.find((make) => make.id === makeId) ?? null,
+    [makeId, makes],
+  );
+  const selectedModel = useMemo(
+    () => models.find((model) => model.id === modelId) ?? null,
+    [modelId, models],
+  );
+
+  useEffect(() => {
+    setModelId("");
+    setModels([]);
+    setError("");
+    if (!makeId) return;
+
+    const controller = new AbortController();
+    setIsLoadingModels(true);
+    fetchCatalogModels([makeId], controller.signal)
+      .then(setModels)
+      .catch((fetchError) => {
+        if (controller.signal.aborted) return;
+        console.error("Unable to load vehicle models", fetchError);
+        setError("Models are temporarily unavailable. Try again.");
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setIsLoadingModels(false);
+      });
+
+    return () => controller.abort();
+  }, [makeId]);
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError("");
+
+    if (vin) {
+      if (!VIN_PATTERN.test(vin)) {
+        setError("Enter a valid 17-character VIN without I, O, or Q.");
+        return;
+      }
+      router.push(`/vehicle/${vin}`);
+      return;
+    }
+
+    if (selectedMake && selectedModel?.slug) {
+      router.push(`/make/${selectedMake.slug}/${selectedModel.slug}`);
+      return;
+    }
+
+    setError("Enter a VIN or select both a make and model.");
+  }
+
+  return (
+    <form className="homepage-vehicle-lookup" onSubmit={submit}>
+      <div className="homepage-vehicle-lookup-heading">
+        <span>Find your vehicle</span>
+        <h1>Every car has a story.</h1>
+        <p>Open a VIN-specific vehicle page or explore intelligence for a make and model.</p>
+      </div>
+
+      <div className="homepage-vehicle-lookup-fields">
+        <label className="homepage-vehicle-lookup-vin">
+          <span>VIN lookup</span>
+          <input
+            value={vin}
+            onChange={(event) => {
+              setVin(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""));
+              setError("");
+            }}
+            placeholder="Enter 17-character VIN"
+            autoComplete="off"
+            inputMode="text"
+            maxLength={17}
+            aria-describedby="homepage-vehicle-lookup-help"
+          />
+        </label>
+
+        <span className="homepage-vehicle-lookup-or" aria-hidden="true">or</span>
+
+        <label>
+          <span>Make</span>
+          <select value={makeId} onChange={(event) => setMakeId(event.target.value)}>
+            <option value="">Select make</option>
+            {makes.map((make) => <option key={make.id} value={make.id}>{make.name}</option>)}
+          </select>
+        </label>
+
+        <label>
+          <span>Model</span>
+          <select
+            value={modelId}
+            onChange={(event) => {
+              setModelId(event.target.value);
+              setError("");
+            }}
+            disabled={!makeId || isLoadingModels}
+          >
+            <option value="">{isLoadingModels ? "Loading models..." : "Select model"}</option>
+            {models.map((model) => <option key={model.id} value={model.id}>{model.name}</option>)}
+          </select>
+        </label>
+
+        <button type="submit">View vehicle</button>
+      </div>
+
+      <div id="homepage-vehicle-lookup-help" className="homepage-vehicle-lookup-help" aria-live="polite">
+        {error || "VIN takes priority when both lookup methods are completed."}
+      </div>
+    </form>
+  );
+}
