@@ -448,19 +448,48 @@ model EnterpriseOrganization {
   partnerType       String
   manufacturerSlugs String[] @default([])
 
-  memberships   EnterpriseOrganizationMembership[]
-  credentials   EnterpriseApiCredential[]
-  entitlements  EnterpriseEntitlement[]
-  quotaPolicies EnterpriseQuotaPolicy[]
-  usageBuckets  EnterpriseUsageBucket[]
-  vehicleGrants EnterpriseVehicleGrant[]
-  auditEvents   EnterpriseAuditEvent[]
+  memberships          EnterpriseOrganizationMembership[]
+  credentials          EnterpriseApiCredential[]
+  entitlements         EnterpriseEntitlement[]
+  quotaPolicies        EnterpriseQuotaPolicy[]
+  usageBuckets         EnterpriseUsageBucket[]
+  vehicleGrants        EnterpriseVehicleGrant[]
+  auditEvents          EnterpriseAuditEvent[]
+  billingSubscriptions EnterpriseBillingSubscription[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@index([status, createdAt])
   @@index([partnerType, status])
+}
+
+model EnterpriseBillingSubscription {
+  id                     String    @id @default(uuid())
+  organizationId         String
+  environment            String
+  provider               String    @default("STRIPE")
+  providerCustomerId     String
+  providerSubscriptionId String?   @unique
+  providerPriceId        String?
+  planCode               String
+  status                 String    @default("INCOMPLETE")
+  overageMode            String    @default("BLOCK")
+  currentPeriodStart     DateTime?
+  currentPeriodEnd       DateTime?
+  cancelAtPeriodEnd      Boolean   @default(false)
+  lastProviderEventId    String?
+  lastProviderEventAt    DateTime?
+  reconciledAt           DateTime?
+
+  organization EnterpriseOrganization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([organizationId, environment])
+  @@index([providerCustomerId])
+  @@index([status, currentPeriodEnd])
 }
 
 model EnterpriseOrganizationMembership {

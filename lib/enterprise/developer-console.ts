@@ -37,6 +37,11 @@ export async function getDeveloperConsole(userId: string) {
             take: 24,
             select: { operation: true, environment: true, bucketStart: true, requestCount: true, errorCount: true },
           },
+          billingSubscriptions: {
+            orderBy: { createdAt: "asc" },
+            take: 2,
+            select: { id: true, environment: true, planCode: true, status: true, overageMode: true, currentPeriodEnd: true, cancelAtPeriodEnd: true },
+          },
         },
       },
     },

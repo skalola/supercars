@@ -34,6 +34,7 @@ export interface PaymentWebhookResult {
   eventType?: string;
   fulfillmentRequestId?: string | null;
   userPartOrderId?: string | null;
+  enterpriseOrganizationId?: string | null;
   alreadyProcessed?: boolean;
 }
 
@@ -560,6 +561,7 @@ export function getStripeWebhookConfigurationStatus() {
 type StripeWebhookEvent = {
   id?: string;
   type?: string;
+  created?: number;
   account?: string;
   data?: {
     object?: {
@@ -581,6 +583,11 @@ type StripeWebhookEvent = {
       payment_intent?: string;
       payment_status?: string;
       status?: string;
+      customer?: string;
+      current_period_start?: number;
+      current_period_end?: number;
+      cancel_at_period_end?: boolean;
+      items?: { data?: Array<{ price?: { id?: string } }> };
       reason?: string;
       customer_details?: { email?: string | null; name?: string | null } | null;
       shipping_details?: { name?: string | null; address?: Record<string, unknown> | null } | null;
@@ -593,6 +600,9 @@ type StripeWebhookEvent = {
         feeType?: string;
         userPartOrderId?: string;
         commerceType?: string;
+        supercarDashOrganizationId?: string;
+        supercarDashEnvironment?: string;
+        supercarDashPlanCode?: string;
       };
     };
   };
@@ -793,6 +803,12 @@ async function processStripeWebhookEvent(
 ): Promise<PaymentWebhookResult> {
   const eventType = event.type || "unknown";
   const object = event.data?.object;
+
+  if (eventType === "customer.subscription.created" || eventType === "customer.subscription.updated" || eventType === "customer.subscription.deleted") {
+    const { reconcileEnterpriseBillingEvent } = await import("@/lib/enterprise/enterprise-billing-reconciliation");
+    const reconciliation = await reconcileEnterpriseBillingEvent(event);
+    return { received: true, eventType, enterpriseOrganizationId: reconciliation?.organizationId || null };
+  }
 
   if (eventType === "account.updated" && object?.id) {
     const { syncSellerPaymentAccount } = await import("@/lib/payments/stripe-connect");
