@@ -19,7 +19,7 @@ test.beforeEach(async ({ context, baseURL }) => {
 test("model and VIN workspaces expose linkable local views", async ({ page }) => {
   await page.goto("/make/lamborghini/gallardo");
   const modelNavigation = page.getByRole("navigation", { name: "Vehicle workspace" });
-  await expect(modelNavigation.getByRole("link", { name: "Overview" })).toHaveAttribute("aria-current", "page");
+  await expect(modelNavigation.getByRole("link", { name: "History & Specs" })).toHaveAttribute("aria-current", "page");
   await modelNavigation.getByRole("link", { name: "Market" }).click();
   await expect(page).toHaveURL(/\/make\/lamborghini\/gallardo\?view=market$/);
   await expect(page.locator('.vehicle-workspace-browser[data-active-view="market"]')).toBeVisible();
