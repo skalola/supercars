@@ -2,12 +2,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
-import type { Prisma } from "@prisma/client";
-import { prisma } from "@/lib/prisma";
-import { getMarketSummary } from "@/lib/market-intelligence";
-import { isNonVehicleImageUrl } from "@/lib/vehicle-images";
-import { isListingMatchForModel } from "@/lib/inventory/validate-listing-identity";
-import { getModelPageCatalogData, getModelPageRecommendedOffers } from "@/lib/model-catalog/model-page-data";
 import { isDisplayableModelImage, selectModelHeroImage } from "@/lib/model-catalog/model-display";
 import { absoluteUrl, buildPublicMetadata, humanizeSlug, safeJsonLd } from "@/lib/seo";
 import { ModelUserActions } from "@/components/garage/ModelUserActions";
@@ -22,6 +16,11 @@ import { MarketIntelligencePanel } from "@/components/vehicle-workspace/MarketIn
 import { RecommendedPartsPanel } from "@/components/vehicle-workspace/RecommendedPartsPanel";
 import { projectMarketIntelligence } from "@/modules/market-intelligence/presentation/market-summary";
 import { createRecommendedPartCard } from "@/modules/parts-build/presentation/recommendations";
+import {
+  getPublicModelPageRecord,
+  getPublicModelPageSupportingData,
+  publicMakeExists,
+} from "@/modules/vehicle-workspace/application/public-model-page-query";
 import { createPassportCardView, orderModelFamilyHistory } from "@/modules/vehicle-workspace/presentation/identity";
 import {
   formatEngineeringLabel,
@@ -53,11 +52,6 @@ function getDisplayableModelImages(images: ModelImageRecord[]) {
   return images.filter(isDisplayableModelImage);
 }
 
-function getListingImage(listing: ModelListingPreview) {
-  if (listing.imageUrl && !isNonVehicleImageUrl(listing.imageUrl)) return listing.imageUrl;
-  return "/images/placeholder.jpg";
-}
-
 type ModelPageProps = {
   params: Promise<{
     slug: string;
@@ -74,7 +68,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: ModelPageProps): Promise<Metadata> {
   const { slug, modelSlug } = await params;
-  const catalogData = await getModelPageCatalogData(slug, modelSlug);
+  const catalogData = await getPublicModelPageRecord(slug, modelSlug);
   const makeName = catalogData?.model.make.name || humanizeSlug(slug);
   const modelName = catalogData?.model.name || humanizeSlug(modelSlug);
   const heroImage = catalogData ? getHeroImage(catalogData.model.images)?.url : null;
@@ -115,53 +109,12 @@ function ModelEmptyState({
   );
 }
 
-type ModelListingPreview = Prisma.ListingGetPayload<{
-  select: typeof modelListingPreviewSelect;
-}>;
-
-const modelListingPreviewSelect = {
-  id: true,
-  dealerName: true,
-  askingPrice: true,
-  price: true,
-  mileage: true,
-  url: true,
-  imageUrl: true,
-  createdAt: true,
-  validationStatus: true,
-  source: {
-    select: {
-      name: true,
-    },
-  },
-  vehicle: {
-    select: {
-      vin: true,
-      year: true,
-      vinIdentityStatus: true,
-      model: {
-        select: {
-          name: true,
-          make: {
-            select: {
-              name: true,
-            },
-          },
-        },
-      },
-    },
-  },
-} satisfies Prisma.ListingSelect;
-
 export default async function ModelPage({ params }: ModelPageProps) {
   const { slug, modelSlug } = await params;
-  const catalogData = await getModelPageCatalogData(slug, modelSlug);
+  const catalogData = await getPublicModelPageRecord(slug, modelSlug);
 
   if (!catalogData) {
-    const makeExists = await prisma.make.findUnique({
-      where: { slug },
-      select: { id: true },
-    });
+    const makeExists = await publicMakeExists(slug);
 
     return (
       <main className="garage-page-shell auth-page-shell">
@@ -179,10 +132,7 @@ export default async function ModelPage({ params }: ModelPageProps) {
   }
 
   const { model, maintenanceRules } = catalogData;
-  const [market, recommendedOfferContexts] = await Promise.all([
-    getMarketSummary(model.id),
-    getModelPageRecommendedOffers(model.id),
-  ]);
+  const { market, recommendedOfferContexts } = await getPublicModelPageSupportingData(model.id);
   const seenRecommendedOfferIds = new Set<string>();
   const recommendedParts = recommendedOfferContexts.filter((context) => {
     if (seenRecommendedOfferIds.has(context.offer.id)) return false;
@@ -204,39 +154,6 @@ export default async function ModelPage({ params }: ModelPageProps) {
       ariaLabel: `View ${offer.title} on eBay`,
     });
   });
-  const rawListings: Prisma.ListingGetPayload<{ select: typeof modelListingPreviewSelect }>[] = [];
-
-  // Validate and filter listings to ensure they match current make and model
-  const validListings = rawListings.filter((l) => isListingMatchForModel(l, model));
-
-  // Group active listings by vehicle VIN and choose the newest + lowest price
-  const groups = new Map<string, ModelListingPreview[]>();
-  for (const l of validListings) {
-    const vin = l.vehicle?.vin;
-    if (!vin) continue;
-    if (!groups.has(vin)) {
-      groups.set(vin, []);
-    }
-    groups.get(vin)!.push(l);
-  }
-
-  const dedupedListings: ModelListingPreview[] = [];
-  for (const list of groups.values()) {
-    list.sort((a, b) => {
-      const dateA = new Date(a.createdAt || 0).getTime();
-      const dateB = new Date(b.createdAt || 0).getTime();
-      if (dateB !== dateA) return dateB - dateA;
-      const priceA = a.askingPrice || a.price || Infinity;
-      const priceB = b.askingPrice || b.price || Infinity;
-      return priceA - priceB;
-    });
-    dedupedListings.push(list[0]);
-  }
-
-  const listings = dedupedListings.sort((a, b) => {
-    return new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime();
-  });
-
   const displayableModelImages = getDisplayableModelImages(model.images);
   const heroImage = getHeroImage(model.images);
   const galleryImages = displayableModelImages
@@ -273,7 +190,6 @@ export default async function ModelPage({ params }: ModelPageProps) {
         : model.name.length > 20
           ? "is-medium"
           : "";
-  const inventoryHref = `/inventory?make=${encodeURIComponent(model.make.slug)}&model=${encodeURIComponent(model.slug)}`;
   const partsHref = `/parts?make=${encodeURIComponent(model.make.slug)}&model=${encodeURIComponent(model.slug)}`;
   const productionYears = formatProductionYears(model.productionStartYear, model.productionEndYear);
   const metadataSourceLabel = model.metadataSource || model.metadataSourceUrl || heroImageCredit || null;
@@ -292,7 +208,6 @@ export default async function ModelPage({ params }: ModelPageProps) {
     model.category,
     model.bodyStyle,
   ].filter((value): value is string => Boolean(value));
-  const displayListings = listings.filter((listing) => getListingImage(listing) !== "/images/placeholder.jpg");
   const marketView = projectMarketIntelligence(market);
   const heroStats = [
     productionYears ? ["Production Years", productionYears] : null,
@@ -327,7 +242,6 @@ export default async function ModelPage({ params }: ModelPageProps) {
     sourceLabel: metadataSourceLabel,
     sourceHref: metadataSourceHref,
   });
-  const previewListings = displayListings.slice(0, 6);
   const modelMaintenanceRules = [...maintenanceRules].sort((a, b) => {
     const priority: Record<string, number> = { REQUIRED: 1, RECOMMENDED: 2, INSPECT: 3 };
     const priorityDelta = (priority[a.priority] || 99) - (priority[b.priority] || 99);
@@ -460,67 +374,6 @@ export default async function ModelPage({ params }: ModelPageProps) {
             )}
           />
 
-          {false ? <section className="vehicle-intelligence-card model-intelligence-inventory-card">
-            <div className="vehicle-intelligence-card-heading">
-              <span>Available Inventory</span>
-              <Link href={inventoryHref}>View Inventory</Link>
-            </div>
-            {previewListings.length === 0 ? (
-              <ModelEmptyState
-                title="No live inventory"
-                detail="Only VIN-backed listings with price, image, and source identity are shown here."
-                actionHref={inventoryHref}
-                actionLabel="Search Inventory"
-              />
-            ) : (
-              <div className="inventory-card-grid model-intelligence-inventory-grid">
-                {previewListings.map((lst) => {
-                  const image = getListingImage(lst);
-                  const price = lst.askingPrice || lst.price || null;
-                  const sourceLabel = lst.dealerName || lst.source?.name || "Source backed";
-                  const vehicleHref = `/vehicle/${lst.vehicle?.vin}`;
-                  return (
-                    <article key={lst.id} className="market-listing-card">
-                      <div>
-                        <Link className="market-listing-image" href={vehicleHref} aria-label={`View ${model.make.name} ${model.name}`}>
-                          <Image
-                            src={image}
-                            alt={`${lst.vehicle?.year ?? ""} ${model.make.name} ${model.name}`.trim()}
-                            fill
-                            sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw"
-                            unoptimized
-                          />
-                        </Link>
-                        <div className="market-listing-body">
-                          <div className="market-listing-meta-row">
-                            <span className="market-sale-pill">For Sale</span>
-                            {price !== null ? (
-                              <span className="market-listing-price">${price.toLocaleString()}</span>
-                            ) : null}
-                          </div>
-                          <h3>{lst.vehicle?.year ?? "Year"} {model.make.name} {model.name}</h3>
-                          <div className="market-listing-detail">
-                            {lst.mileage !== null ? `${lst.mileage.toLocaleString()} miles` : "Mileage unavailable"}
-                          </div>
-                          <div className="market-listing-detail">{sourceLabel}</div>
-                        </div>
-                      </div>
-                      <div className="market-listing-actions">
-                        {lst.url ? (
-                          <Link href={lst.url} target="_blank" rel="noreferrer" className="market-source-link">
-                            View original listing
-                          </Link>
-                        ) : null}
-                        <Link href={vehicleHref} className="market-card-button">
-                          View Vehicle
-                        </Link>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            )}
-          </section> : null}
         </div>
 
         <aside className="vehicle-intelligence-side-column">

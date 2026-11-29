@@ -1,20 +1,12 @@
 /* eslint-disable @next/next/no-img-element */
 
 import type { Metadata } from "next";
-import { prisma } from "@/lib/prisma";
-import type { Prisma } from "@prisma/client";
-import { getMarketSummary } from "@/lib/market-intelligence";
-import { getApplicableMaintenanceRules } from "@/lib/maintenance/applicability";
 import type { VehicleGalleryImage } from "@/components/market/VehiclePhotoGallery";
 import { VehicleUserStateProvider } from "@/components/garage/VehicleUserState";
 import { getVehicleHeroImage, isNonVehicleImageUrl } from "@/lib/vehicle-images";
 import { calculateModifiedPerformance } from "@/lib/parts/performance";
 import { rankBuildAwarePartRecommendations } from "@/lib/parts/recommendations";
-import {
-  getExplicitCompatibilityScopeForVehicle,
-  getExplicitPartCompatibilityWhereForVehicle,
-} from "@/lib/parts/compatibility";
-import { cache, Suspense, type CSSProperties } from "react";
+import { Suspense, type CSSProperties } from "react";
 import { absoluteUrl, buildPublicMetadata, privateMetadata, safeJsonLd } from "@/lib/seo";
 import { VehicleUserActions } from "./VehicleUserActions";
 import { VehicleOwnerServiceAction } from "./VehicleOwnerServiceAction";
@@ -41,6 +33,12 @@ import {
 import { projectServiceRecordRows } from "@/modules/service-intelligence/presentation/service-records";
 import { getMaintenanceHealth, getMaintenanceSummary } from "@/modules/maintenance/domain/maintenance-health";
 import {
+  getPublicVehicleMetadata,
+  getPublicVehiclePageRecord,
+  getPublicVehiclePageSupportingData,
+  getPublicVehicleRecommendationOffers,
+} from "@/modules/vehicle-workspace/application/public-vehicle-page-query";
+import {
   formatPartPrice,
   formatPartYearRange,
   formatPerformanceMetric,
@@ -59,13 +57,10 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: VehiclePageProps): Promise<Metadata> {
   const { vin } = await params;
-  const vehicle = await getVehiclePageVehicle(vin);
+  const vehicle = await getPublicVehiclePageRecord(vin);
   if (!vehicle || ["REMOVED", "NEEDS_REVIEW", "ADMIN_TEST"].includes(vehicle.inventoryStatus || "")) return privateMetadata;
   const name = [vehicle.year, vehicle.model.make.name, vehicle.model.name, vehicle.trim].filter(Boolean).join(" ");
-  const listing = await prisma.listing.findFirst({
-    where: { vehicleId: vehicle.id, status: "ACTIVE", validationStatus: "VALID", sellerId: { not: null } },
-    select: { imageUrl: true, askingPrice: true, price: true },
-  });
+  const listing = await getPublicVehicleMetadata(vehicle.id);
   const price = listing?.askingPrice || listing?.price;
   const details = [
     vehicle.mileage != null ? `${vehicle.mileage.toLocaleString()} miles` : null,
@@ -81,177 +76,9 @@ export async function generateMetadata({ params }: VehiclePageProps): Promise<Me
   });
 }
 
-const vehiclePageSelect = {
-  id: true,
-  vin: true,
-  modelId: true,
-  year: true,
-  trim: true,
-  color: true,
-  mileage: true,
-  engine: true,
-  turbo: true,
-  transmission: true,
-  drivetrain: true,
-  engineHP: true,
-  status: true,
-  ownerId: true,
-  inventoryStatus: true,
-  model: {
-    select: {
-      name: true,
-      slug: true,
-      makeId: true,
-      make: {
-        select: {
-          name: true,
-          slug: true,
-          logoUrl: true,
-        },
-      },
-      images: {
-        where: { reviewStatus: { notIn: ["NEEDS_REVIEW", "REJECTED"] } },
-        select: {
-          url: true,
-          type: true,
-          sourceName: true,
-          attribution: true,
-        },
-        orderBy: [{ type: "asc" }, { createdAt: "asc" }],
-        take: 8,
-      },
-      spec: {
-        select: {
-          engine: true,
-          horsepower: true,
-          torque: true,
-          transmission: true,
-          drivetrain: true,
-        },
-      },
-    },
-  },
-  images: {
-    select: {
-      id: true,
-      url: true,
-      alt: true,
-      isPrimary: true,
-      validationStatus: true,
-    },
-    orderBy: [{ isPrimary: "desc" }, { createdAt: "asc" }],
-    take: 12,
-  },
-  profile: {
-    select: {
-      exteriorColor: true,
-      currentMileage: true,
-    },
-  },
-  modifications: {
-    select: {
-      id: true,
-      name: true,
-      brand: true,
-      installedDate: true,
-      catalogInstall: {
-        select: { id: true },
-      },
-    },
-    orderBy: { createdAt: "desc" },
-    take: 24,
-  },
-  installedParts: {
-    select: {
-      id: true,
-      partId: true,
-      customName: true,
-      customBrandName: true,
-      installedDate: true,
-      hpGainOverride: true,
-      torqueGainOverride: true,
-      part: {
-        select: {
-          name: true,
-          retailPriceCents: true,
-          estimatedHpGain: true,
-          estimatedTorqueGain: true,
-          category: {
-            select: { name: true, slug: true },
-          },
-          brand: {
-            select: { name: true },
-          },
-        },
-      },
-      category: {
-        select: { name: true, slug: true },
-      },
-    },
-    orderBy: { createdAt: "desc" },
-    take: 24,
-  },
-  serviceRecords: {
-    select: {
-      id: true,
-      serviceDate: true,
-      mileage: true,
-      shopName: true,
-      description: true,
-      cost: true,
-    },
-    orderBy: { serviceDate: "desc" },
-    take: 24,
-  },
-      photos: {
-        select: {
-          id: true,
-          filePath: true,
-          caption: true,
-          isHero: true,
-        },
-    orderBy: [{ displayOrder: "asc" }, { createdAt: "asc" }],
-    take: 12,
-  },
-} satisfies Prisma.VehicleSelect;
-
-const vehiclePageListingSelect = {
-  id: true,
-  askingPrice: true,
-  price: true,
-  url: true,
-  imageUrl: true,
-  sellerId: true,
-  createdAt: true,
-  seller: {
-    select: {
-      name: true,
-      username: true,
-    },
-  },
-} satisfies Prisma.ListingSelect;
-
-const vehiclePageMaintenanceRuleSelect = {
-  id: true,
-  scope: true,
-  confidence: true,
-  modelId: true,
-  category: true,
-  serviceName: true,
-  description: true,
-  intervalMiles: true,
-  intervalMonths: true,
-  priority: true,
-} satisfies Prisma.MaintenanceRuleSelect;
-
-const getVehiclePageVehicle = cache((vin: string) => prisma.vehicle.findUnique({
-  where: { vin },
-  select: vehiclePageSelect,
-}));
-
 export default async function VehiclePage({ params }: VehiclePageProps) {
   const { vin } = await params;
-  const vehicle = await getVehiclePageVehicle(vin);
+  const vehicle = await getPublicVehiclePageRecord(vin);
 
   if (!vehicle || vehicle.inventoryStatus === "REMOVED" || vehicle.inventoryStatus === "NEEDS_REVIEW") {
     return (
@@ -274,101 +101,10 @@ export default async function VehiclePage({ params }: VehiclePageProps) {
       .map((installedPart) => installedPart.partId)
       .filter((partId): partId is string => Boolean(partId))
   );
-  const [maintenanceRules, market, rawRecommendedParts, listings] = await Promise.all([
-    getApplicableMaintenanceRules(prisma, {
-      makeId: vehicle.model.makeId,
-      modelId: vehicle.modelId,
-      year: vehicle.year,
-    }, vehiclePageMaintenanceRuleSelect),
-    getMarketSummary(vehicle.modelId),
-    prisma.performancePart.findMany({
-      where: {
-        status: "ACTIVE",
-        sourceUrl: { not: null },
-        sourceConfidence: "SOURCE_VERIFIED",
-        imageUrl: { not: null },
-        id: installedCatalogPartIds.size > 0 ? { notIn: Array.from(installedCatalogPartIds) } : undefined,
-        ...getExplicitPartCompatibilityWhereForVehicle(vehicle),
-      },
-      select: {
-        id: true,
-        componentTypeId: true,
-        name: true,
-        slug: true,
-        imageUrl: true,
-        retailPriceCents: true,
-        description: true,
-        estimatedHpGain: true,
-        estimatedTorqueGain: true,
-        gainBasis: true,
-        installComplexity: true,
-        category: {
-          select: {
-            name: true,
-            slug: true,
-          },
-        },
-        brand: {
-          select: {
-            name: true,
-            slug: true,
-          },
-        },
-        catalogNode: {
-          select: {
-            name: true,
-            slug: true,
-          },
-        },
-        compatibility: {
-          where: getExplicitCompatibilityScopeForVehicle(vehicle),
-          select: {
-            makeId: true,
-            modelId: true,
-            yearStart: true,
-            yearEnd: true,
-            trim: true,
-            engine: true,
-            notes: true,
-            make: {
-              select: { name: true },
-            },
-            model: {
-              select: { name: true },
-            },
-          },
-          orderBy: { createdAt: "asc" },
-          take: 2,
-        },
-      },
-      orderBy: [
-        { category: { displayOrder: "asc" } },
-        { brand: { name: "asc" } },
-        { name: "asc" },
-      ],
-      take: 24,
-    }),
-    prisma.listing.findMany({
-      where: {
-        vehicleId: vehicle.id,
-        sellerId: { not: null },
-        status: "ACTIVE",
-        validationStatus: "VALID",
-        priceStatus: { not: "PRICE_INVALID" },
-        OR: [
-          { askingPrice: { gte: 10000 } },
-          { price: { gte: 10000 } },
-        ],
-      },
-      select: vehiclePageListingSelect,
-      orderBy: [
-        { askingPrice: "asc" },
-        { price: "asc" },
-        { createdAt: "desc" },
-      ],
-      take: 3,
-    }),
-  ]);
+  const { maintenanceRules, market, rawRecommendedParts, listings } = await getPublicVehiclePageSupportingData(
+    vehicle,
+    Array.from(installedCatalogPartIds),
+  );
 
   const performanceSummary = calculateModifiedPerformance({
     stockHorsepower: vehicle.engineHP || vehicle.model.spec?.horsepower,
@@ -395,49 +131,11 @@ export default async function VehiclePage({ params }: VehiclePageProps) {
       .filter((id): id is string => Boolean(id)),
   )];
   const recommendationCategorySlugs = [...new Set(rankedRecommendedParts.map((part) => part.category.slug))];
-  const recommendationOfferContexts = recommendationComponentIds.length > 0 || recommendationCategorySlugs.length > 0
-    ? await prisma.partOfferContext.findMany({
-        where: {
-          active: true,
-          fitmentConfidence: { in: ["EXACT_MATCH", "HIGH_CONFIDENCE"] },
-          modelPartComponent: {
-            active: true,
-            modelId: vehicle.modelId,
-            OR: [
-              ...(recommendationComponentIds.length > 0 ? [{ componentTypeId: { in: recommendationComponentIds } }] : []),
-              ...(recommendationCategorySlugs.length > 0 ? [{ componentType: { category: { slug: { in: recommendationCategorySlugs } } } }] : []),
-            ],
-          },
-          offer: {
-            provider: "EBAY",
-            active: true,
-            affiliateUrl: { not: null },
-            availability: "AVAILABLE",
-            OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }],
-          },
-        },
-        select: {
-          confidenceScore: true,
-          modelPartComponent: {
-            select: {
-              componentTypeId: true,
-              componentType: { select: { category: { select: { slug: true } } } },
-            },
-          },
-          offer: {
-            select: {
-              id: true,
-              title: true,
-              priceCents: true,
-              imageUrl: true,
-              brandName: true,
-            },
-          },
-        },
-        orderBy: [{ confidenceScore: "desc" }, { offer: { priceCents: "asc" } }],
-        take: 100,
-      })
-    : [];
+  const recommendationOfferContexts = await getPublicVehicleRecommendationOffers(
+    vehicle.modelId,
+    recommendationComponentIds,
+    recommendationCategorySlugs,
+  );
   const ebayOfferByComponent = new Map<string, (typeof recommendationOfferContexts)[number]["offer"]>();
   const ebayOfferByCategory = new Map<string, (typeof recommendationOfferContexts)[number]["offer"]>();
   for (const context of recommendationOfferContexts) {

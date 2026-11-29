@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/auth";
-import { isCurrentAdmin } from "@/lib/auth/current-user";
-import { prisma } from "@/lib/prisma";
+import { getPrivateVehicleState } from "@/modules/vehicle-workspace/application/private-vehicle-state-query";
 
 export const runtime = "nodejs";
 
@@ -19,22 +18,14 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "A valid VIN is required." }, { status: 400 });
   }
 
-  const vehicle = await prisma.vehicle.findUnique({
-    where: { vin },
-    select: { ownerId: true, modelId: true, status: true, inventoryStatus: true },
+  const state = await getPrivateVehicleState(vin, {
+    userId: session.user.id,
+    sessionRole: session.user.role,
   });
-  if (!vehicle) return NextResponse.json({ error: "Vehicle not found." }, { status: 404 });
-
-  const isAdmin = session.user.role === "ADMIN" && await isCurrentAdmin(session.user.id);
-  const isOwner = (vehicle.ownerId === session.user.id && vehicle.status === "CLAIMED")
-    || (isAdmin && vehicle.inventoryStatus === "ADMIN_TEST");
-  const garageItem = await prisma.garageItem.findUnique({
-    where: { userId_modelId: { userId: session.user.id, modelId: vehicle.modelId } },
-    select: { id: true },
-  });
+  if (!state) return NextResponse.json({ error: "Vehicle not found." }, { status: 404 });
 
   return NextResponse.json(
-    { isOwner, isAdmin, saved: Boolean(garageItem) },
+    state,
     { headers: { "Cache-Control": "private, no-store" } },
   );
 }

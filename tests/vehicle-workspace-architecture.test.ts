@@ -280,6 +280,33 @@ test("model and VIN routes compose reusable parts and build panels", () => {
   assert.match(vehiclePage, /source=vehicle-recommendation&vehicleId=/);
 });
 
+test("model and VIN route controllers do not access Prisma directly", () => {
+  const modelPage = readFileSync(resolve("app/make/[slug]/[modelSlug]/page.tsx"), "utf8");
+  const vehiclePage = readFileSync(resolve("app/vehicle/[vin]/page.tsx"), "utf8");
+  for (const source of [modelPage, vehiclePage]) {
+    assert.doesNotMatch(source, /@\/lib\/prisma|@prisma\/client|\bprisma\./);
+  }
+  assert.match(modelPage, /getPublicModelPageRecord/);
+  assert.match(vehiclePage, /getPublicVehiclePageRecord/);
+  assert.match(vehiclePage, /getPublicVehiclePageSupportingData/);
+  for (const file of sourceFiles(resolve("modules/vehicle-workspace/application"))) {
+    const source = readFileSync(file, "utf8");
+    assert.doesNotMatch(source, /@\/lib\/prisma|@prisma\/client|\bprisma\./);
+  }
+});
+
+test("public VIN read model excludes owner identity", () => {
+  const repository = readFileSync(
+    resolve("modules/vehicle-workspace/infrastructure/public-vehicle-page-repository.ts"),
+    "utf8",
+  );
+  const ownerEndpoint = readFileSync(resolve("app/api/account/vehicle-state/route.ts"), "utf8");
+  assert.doesNotMatch(repository, /ownerId:\s*true/);
+  assert.match(ownerEndpoint, /getPrivateVehicleState/);
+  assert.doesNotMatch(ownerEndpoint, /@\/lib\/prisma|\bprisma\./);
+  assert.match(ownerEndpoint, /private, no-store/);
+});
+
 function sourceFiles(directory: string): string[] {
   return readdirSync(directory).flatMap((entry) => {
     const path = join(directory, entry);
