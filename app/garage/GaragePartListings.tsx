@@ -13,6 +13,7 @@ import {
 } from "@/app/actions/user-part-listings";
 import { prepareVehiclePhoto } from "@/lib/media/client-image-upload";
 import type { GaragePartListing } from "@/lib/parts/user-part-marketplace";
+import { sortCatalogLabels } from "@/lib/makes/catalog-order";
 
 export type GaragePartCatalogOptions = {
   makes: Array<{ id: string; name: string }>;
@@ -279,8 +280,8 @@ export default function GaragePartListings({
             </fieldset>
             <fieldset>
               <legend>Vehicle fitment</legend>
-              <label>Make<select required value={editor.makeId} onChange={(event) => { setModels([]); setEditor((current) => current ? { ...current, makeId: event.target.value, modelId: "" } : current); }}><option value="">Select make</option>{catalog.makes.map((make) => <option key={make.id} value={make.id}>{make.name}</option>)}</select></label>
-              <label>Model<select required disabled={!editor.makeId} value={editor.modelId} onChange={field("modelId")}><option value="">Select model</option>{models.map((model) => <option key={model.id} value={model.id}>{model.name}</option>)}</select></label>
+              <label>Make<select required value={editor.makeId} onChange={(event) => { setModels([]); setEditor((current) => current ? { ...current, makeId: event.target.value, modelId: "" } : current); }}><option value="">Select make</option>{sortCatalogLabels(catalog.makes).map((make) => <option key={make.id} value={make.id}>{make.name}</option>)}</select></label>
+              <label>Model<select required disabled={!editor.makeId} value={editor.modelId} onChange={field("modelId")}><option value="">Select model</option>{sortCatalogLabels(models).map((model) => <option key={model.id} value={model.id}>{model.name}</option>)}</select></label>
               <label>Start year<input type="number" min="1886" max="2100" value={editor.yearStart} onChange={field("yearStart")} placeholder="Optional" /></label>
               <label>End year<input type="number" min="1886" max="2100" value={editor.yearEnd} onChange={field("yearEnd")} placeholder="Optional" /></label>
               <label>Trim<input value={editor.trim} onChange={field("trim")} placeholder="Type-S, GT, Base..." /></label>

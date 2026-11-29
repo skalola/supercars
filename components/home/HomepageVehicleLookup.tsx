@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import type { MakeOption, ModelEditorOption } from "@/lib/makes/catalog";
 import { fetchCatalogModels } from "@/lib/makes/client";
+import { sortCatalogLabels } from "@/lib/makes/catalog-order";
 
 type HomepageVehicleLookupProps = {
   makes: MakeOption[];
@@ -19,14 +20,16 @@ export function HomepageVehicleLookup({ makes }: HomepageVehicleLookupProps) {
   const [models, setModels] = useState<ModelEditorOption[]>([]);
   const [isLoadingModels, setIsLoadingModels] = useState(false);
   const [error, setError] = useState("");
+  const orderedMakes = useMemo(() => sortCatalogLabels(makes), [makes]);
+  const orderedModels = useMemo(() => sortCatalogLabels(models), [models]);
 
   const selectedMake = useMemo(
-    () => makes.find((make) => make.id === makeId) ?? null,
-    [makeId, makes],
+    () => orderedMakes.find((make) => make.id === makeId) ?? null,
+    [makeId, orderedMakes],
   );
   const selectedModel = useMemo(
-    () => models.find((model) => model.id === modelId) ?? null,
-    [modelId, models],
+    () => orderedModels.find((model) => model.id === modelId) ?? null,
+    [modelId, orderedModels],
   );
 
   useEffect(() => {
@@ -103,7 +106,7 @@ export function HomepageVehicleLookup({ makes }: HomepageVehicleLookupProps) {
           <span>Make</span>
           <select value={makeId} onChange={(event) => setMakeId(event.target.value)}>
             <option value="">Select make</option>
-            {makes.map((make) => <option key={make.id} value={make.id}>{make.name}</option>)}
+            {orderedMakes.map((make) => <option key={make.id} value={make.id}>{make.name}</option>)}
           </select>
         </label>
 
@@ -118,7 +121,7 @@ export function HomepageVehicleLookup({ makes }: HomepageVehicleLookupProps) {
             disabled={!makeId || isLoadingModels}
           >
             <option value="">{isLoadingModels ? "Loading models..." : "Select model"}</option>
-            {models.map((model) => <option key={model.id} value={model.id}>{model.name}</option>)}
+            {orderedModels.map((model) => <option key={model.id} value={model.id}>{model.name}</option>)}
           </select>
         </label>
 

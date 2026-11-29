@@ -10,6 +10,7 @@ import { BrandFilterButton, CarSelector } from "./storefront/PartsStoreControls"
 import { CategoryLineIcon } from "./storefront/CategoryLineIcon";
 import { sortShopCategories } from "./storefront/presentation";
 import type { PartsBrandRow, PartsCategoryRow, PartsGarageCarRow } from "./storefront/types";
+import { sortCatalogLabels } from "@/lib/makes/catalog-order";
 
 export { PART_CATEGORY_ICON_BY_SLUG } from "@/lib/parts/category-icons";
 export { CategoryLineIcon } from "./storefront/CategoryLineIcon";
@@ -126,13 +127,13 @@ export function PartsStoreExplorer({
   }, [brands, catalogPage.brandCounts]);
 
   const makeOptions = useMemo(() => {
-    return fitmentMakes.map((make) => ({ ...make, count: 0 }));
+    return sortCatalogLabels(fitmentMakes.map((make) => ({ ...make, count: 0 })));
   }, [fitmentMakes]);
 
   const modelOptions = useMemo(() => {
-    return fitmentModels
+    return sortCatalogLabels(fitmentModels
       .filter((model) => !activeMakeId || model.makeId === activeMakeId)
-      .map((model) => ({ ...model, count: 0 }));
+      .map((model) => ({ ...model, count: 0 })));
   }, [activeMakeId, fitmentModels]);
 
   const catalogPartCount = Object.values(catalogPage.categoryCounts).reduce((sum, count) => sum + count, 0);

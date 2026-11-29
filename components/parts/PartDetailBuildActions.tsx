@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
 import { addVehicleInstalledPart } from "@/app/actions/passport";
+import { sortCatalogLabels } from "@/lib/makes/catalog-order";
 
 export type PartDetailGarageCar = {
   id: string;
@@ -56,7 +57,7 @@ export function PartDetailBuildActions({
     for (const option of fitmentOptions) {
       if (option.makeId && option.makeName) map.set(option.makeId, option.makeName);
     }
-    return Array.from(map, ([id, name]) => ({ id, name })).sort((a, b) => a.name.localeCompare(b.name));
+    return sortCatalogLabels(Array.from(map, ([id, name]) => ({ id, name })));
   }, [fitmentOptions]);
 
   const models = useMemo(() => {
@@ -66,7 +67,7 @@ export function PartDetailBuildActions({
         map.set(option.modelId, option.modelName);
       }
     }
-    return Array.from(map, ([id, name]) => ({ id, name })).sort((a, b) => a.name.localeCompare(b.name));
+    return sortCatalogLabels(Array.from(map, ([id, name]) => ({ id, name })));
   }, [fitmentOptions, selectedMakeId]);
 
   const garageFitmentStatus = useMemo(() => {

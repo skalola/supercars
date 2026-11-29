@@ -48,7 +48,7 @@ export const getCatalogMakeNames = unstable_cache(
     orderBy: { name: "asc" },
   });
 
-  return makes.map((make) => make.name.trim()).filter(Boolean);
+  return makes.map((make) => make.name.trim()).filter(Boolean).sort(compareCatalogNames);
   },
   ["catalog-make-names-v1"],
   { revalidate: 86_400, tags: ["make-model-catalog"] }
@@ -64,16 +64,13 @@ export const getCatalogMakeOptions = unstable_cache(
         region: true,
         logoUrl: true,
       },
-      orderBy: [
-        { region: "asc" },
-        { name: "asc" },
-      ],
+      orderBy: { name: "asc" },
     });
 
-    return makes.map((make): MakeOption => ({
+    return sortCatalogLabels(makes.map((make): MakeOption => ({
       ...make,
       name: make.name.trim(),
-    }));
+    })));
   },
   ["catalog-make-options-v1"],
   { revalidate: 86_400, tags: ["make-model-catalog"] }

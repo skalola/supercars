@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { MakeOption } from "@/lib/makes/catalog";
+import { sortCatalogLabels } from "@/lib/makes/catalog-order";
 
 export type DirectoryVendorType = "DEALER" | "SERVICE_SHOP" | "TRANSPORTER" | "INSURER";
 
@@ -148,7 +149,7 @@ export default function DirectoryTabs({
           <span>Make</span>
           <select value={makeFilter} onChange={(event) => updateFilters({ make: event.target.value })}>
             <option value="ALL">All makes</option>
-            {makeOptions.map((make) => (
+            {sortCatalogLabels(makeOptions).map((make) => (
               <option key={make.id} value={make.name}>{make.name}</option>
             ))}
           </select>

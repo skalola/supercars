@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { useMemo, useState } from "react";
 import type { MakeOption } from "@/lib/makes/catalog";
+import { compareCatalogNames } from "@/lib/makes/catalog-order";
 import { getMeetTypeBadgeClass, normalizeMeetType } from "@/lib/meets/meet-types";
 import { projectContiguousUsToPercent, type MapPoint } from "@/lib/maps/us-projection";
 import { CountryMapGraphic } from "./CountryMapGraphic";
@@ -30,7 +31,7 @@ export function MeetsMapExperience({ meetEvents, makeOptions }: MeetsMapExperien
     const makes = new Set<string>();
     makeOptions.forEach((make) => makes.add(make.name));
     meetEvents.forEach((meet) => meet.allowedMakes.forEach((make) => makes.add(make)));
-    return Array.from(makes).sort((a, b) => a.localeCompare(b));
+    return Array.from(makes).sort(compareCatalogNames);
   }, [makeOptions, meetEvents]);
 
   const meetsWithDistance = useMemo(

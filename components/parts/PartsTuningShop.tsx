@@ -16,6 +16,7 @@ import { PartTypeCategorySelector, type PartTaxonomySearchItem } from "./PartTyp
 import { PartsWorkspaceShell } from "./PartsWorkspaceShell";
 import { PartsStoreHero } from "./PartsStoreHero";
 import type { PartsEngineeringRecommendationSummary } from "@/lib/parts/engineering-recommendation-service";
+import { sortCatalogLabels } from "@/lib/makes/catalog-order";
 
 type PartsTuningShopProps = {
   categories: PartsCategoryRow[];
@@ -255,7 +256,7 @@ function PartsTuningShopView({
     return () => controller.abort();
   }, [activeBrandId, activeCategoryId, activeMakeId, activeModelId, hasResolvedVehicleSelection, page]);
 
-  const modelOptions = fitmentModels.filter((model) => !activeMakeId || model.makeId === activeMakeId);
+  const modelOptions = sortCatalogLabels(fitmentModels.filter((model) => !activeMakeId || model.makeId === activeMakeId));
   if (selectedModel && !modelOptions.some((model) => model.id === selectedModel.id)) {
     modelOptions.push(selectedModel);
     modelOptions.sort((left, right) => left.name.localeCompare(right.name));
@@ -346,7 +347,7 @@ function PartsTuningShopView({
               activeGarageCarId={activeGarageCarId}
               activeMakeId={activeMakeId}
               activeModelId={activeModelId}
-              makes={fitmentMakes}
+              makes={sortCatalogLabels(fitmentMakes)}
               models={modelOptions}
               onGarageCarChange={(garageCarId) => {
                 prepareVehicleChange();

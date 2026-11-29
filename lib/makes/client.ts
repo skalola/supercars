@@ -1,4 +1,5 @@
 import type { ModelEditorOption } from "@/lib/makes/catalog";
+import { sortCatalogLabels } from "@/lib/makes/catalog-order";
 
 export async function fetchCatalogModels(
   makeIds: string[],
@@ -15,5 +16,5 @@ export async function fetchCatalogModels(
   if (!response.ok) throw new Error("Unable to load models.");
 
   const payload = await response.json() as { models?: ModelEditorOption[] };
-  return Array.isArray(payload.models) ? payload.models : [];
+  return Array.isArray(payload.models) ? sortCatalogLabels(payload.models) : [];
 }

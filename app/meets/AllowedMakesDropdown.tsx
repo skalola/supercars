@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { sortCatalogLabels } from "@/lib/makes/catalog-order";
 
 type MakeOption = {
   id: string;
@@ -15,7 +16,7 @@ export function AllowedMakesDropdown({
   defaultSelectedNames?: string[];
 }) {
   const orderedMakes = useMemo(
-    () => [...makes].sort((left, right) => left.name.localeCompare(right.name)),
+    () => sortCatalogLabels(makes),
     [makes],
   );
   const defaultSelection = useMemo(() => {

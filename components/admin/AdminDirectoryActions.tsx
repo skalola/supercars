@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { addVendorAction } from "@/app/actions/admin-partner";
 import type { PartnerType } from "@/lib/fulfillment/partner-registry";
 import type { MakeOption } from "@/lib/makes/catalog";
+import { sortCatalogLabels } from "@/lib/makes/catalog-order";
 
 type VendorFormState = {
   name: string;
@@ -105,7 +106,7 @@ export function AdminDirectoryActions({ makeOptions }: { makeOptions: MakeOption
                 <span>Make</span>
                 <select value={form.makeSpecialization} onChange={(event) => updateForm("makeSpecialization", event.target.value)}>
                   <option value="ALL">All</option>
-                  {makeOptions.map((make) => (
+                  {sortCatalogLabels(makeOptions).map((make) => (
                     <option key={make.id} value={make.name}>
                       {make.name}
                     </option>

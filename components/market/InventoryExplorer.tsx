@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { isNonVehicleImageUrl } from "@/lib/vehicle-images";
+import { sortCatalogLabels } from "@/lib/makes/catalog-order";
 
 type MakeObj = {
   id: string;
@@ -87,11 +88,13 @@ export default function InventoryExplorer({
   const selectedYear = initialYear || "";
   const [minPrice, setMinPrice] = useState(initialMinPrice || "");
   const [maxPrice, setMaxPrice] = useState(initialMaxPrice || "");
+  const orderedMakes = useMemo(() => sortCatalogLabels(makes), [makes]);
+  const orderedModels = useMemo(() => sortCatalogLabels(models), [models]);
 
   // Dynamically filter models list based on selected make
   const filteredModels = useMemo(
-    () => (selectedMakeId ? models.filter((m) => m.makeId === selectedMakeId) : models),
-    [models, selectedMakeId]
+    () => orderedModels.filter((model) => !selectedMakeId || model.makeId === selectedMakeId),
+    [orderedModels, selectedMakeId]
   );
 
   const uniqueYears = useMemo(
@@ -179,7 +182,7 @@ export default function InventoryExplorer({
           <select
             value={selectedMakeId}
             onChange={(e) => {
-              const make = makes.find((m) => m.id === e.target.value);
+              const make = orderedMakes.find((m) => m.id === e.target.value);
               updateFilters({
                 make: make?.slug || null,
                 model: null,
@@ -187,7 +190,7 @@ export default function InventoryExplorer({
             }}
           >
             <option value="">All Makes</option>
-            {makes.map((m) => (
+            {orderedMakes.map((m) => (
               <option key={m.id} value={m.id}>{m.name}</option>
             ))}
           </select>

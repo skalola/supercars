@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useTransition } from "react";
 import { removeListingAction, unpublishListingAction } from "@/app/actions/admin-management";
+import { compareCatalogNames } from "@/lib/makes/catalog-order";
 
 export type AdminListingRow = {
   id: string;
@@ -50,7 +51,7 @@ export function AdminListingsTable({
   const [dateFilter, setDateFilter] = useState("");
 
   const makeOptions = useMemo(
-    () => Array.from(new Set(listings.map((listing) => listing.make))).sort((a, b) => a.localeCompare(b)),
+    () => Array.from(new Set(listings.map((listing) => listing.make))).sort(compareCatalogNames),
     [listings]
   );
   const modelOptions = useMemo(
@@ -59,7 +60,7 @@ export function AdminListingsTable({
         .filter((listing) => !makeFilter || listing.make === makeFilter)
         .map((listing) => listing.model)
         .filter((model, index, allModels) => allModels.indexOf(model) === index)
-        .sort((a, b) => a.localeCompare(b)),
+        .sort(compareCatalogNames),
     [listings, makeFilter]
   );
   const yearOptions = useMemo(

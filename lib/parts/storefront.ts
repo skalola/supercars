@@ -6,6 +6,7 @@ import type {
 } from "@/components/parts/PartsStoreExplorer";
 import { getPartDetailPath } from "@/lib/parts/routes";
 import { getCatalogNodePlaceholderUrl } from "@/lib/parts/visual-placeholders";
+import { sortCatalogLabels } from "@/lib/makes/catalog-order";
 import { prisma } from "@/lib/prisma";
 import { unstable_cache } from "next/cache";
 
@@ -156,8 +157,8 @@ export async function getPublicPartsStoreShell() {
   return {
     categoryRows,
     brandRows,
-    fitmentMakes: [...makeMap.values()].sort((a, b) => a.name.localeCompare(b.name)),
-    fitmentModels: [...modelMap.values()].sort((a, b) => a.name.localeCompare(b.name)),
+    fitmentMakes: sortCatalogLabels([...makeMap.values()]),
+    fitmentModels: sortCatalogLabels([...modelMap.values()]),
   };
 }
 
