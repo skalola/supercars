@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { garageAlertInputSchema, garageItemIdSchema } from "@/lib/validation/community-inputs";
+import { releaseVehicleOwnership } from "@/lib/vehicles/ownership-service";
 
 type GarageAlertType = "price" | "listing";
 
@@ -12,7 +13,6 @@ export async function toggleGarageItem(modelId: string) {
   if (!session?.user?.id) {
     return { ok: false, reason: "unauthenticated" };
   }
-
   const userId = session.user.id;
   modelId = garageItemIdSchema.parse(modelId);
 
@@ -31,17 +31,8 @@ export async function toggleGarageItem(modelId: string) {
       where: { id: existing.id },
     });
 
-    // Also handle ownership: remove association and reset status if they had a vehicle of this model
-    await prisma.vehicle.updateMany({
-      where: {
-        modelId,
-        ownerId: userId,
-      },
-      data: {
-        ownerId: null,
-        status: "UNCLAIMED",
-      },
-    });
+    // A saved model is a preference. Removing it must never transfer or release
+    // a VIN-backed vehicle owned by the same member.
   } else {
     const trackerPreference = await prisma.userTrackerPreference.findUnique({
       where: { userId },
@@ -137,12 +128,13 @@ export async function removeClaimedVehicle(vehicleId: string) {
   if (!session?.user?.id) {
     return { ok: false, reason: "unauthenticated" };
   }
+  const userId = session.user.id;
 
   vehicleId = garageItemIdSchema.parse(vehicleId);
   const vehicle = await prisma.vehicle.findFirst({
     where: {
       id: vehicleId,
-      ownerId: session.user.id as string,
+      ownerId: userId,
       status: "CLAIMED",
     },
     select: {
@@ -159,12 +151,17 @@ export async function removeClaimedVehicle(vehicleId: string) {
     return { ok: false, reason: "not_found" };
   }
 
-  await prisma.vehicle.update({
-    where: { id: vehicle.id },
-    data: {
-      ownerId: null,
-      status: "UNCLAIMED",
-    },
+  await prisma.$transaction(async (tx) => {
+    const released = await tx.vehicle.updateMany({
+      where: { id: vehicle.id, ownerId: userId, status: "CLAIMED" },
+      data: { ownerId: null, status: "UNCLAIMED" },
+    });
+    if (released.count !== 1) throw new Error("Vehicle ownership changed. Refresh and try again.");
+    await releaseVehicleOwnership(tx, {
+      vehicleId: vehicle.id,
+      ownerId: userId,
+      reason: "OWNER_RELEASED",
+    });
   });
 
   revalidatePath("/garage");

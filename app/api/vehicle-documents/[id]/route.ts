@@ -18,16 +18,16 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   const document = await prisma.vehicleDocument.findUnique({
     where: { id },
     select: {
+      ownerId: true,
       title: true,
       filePath: true,
-      vehicle: { select: { ownerId: true } },
     },
   });
 
   if (!document) {
     return NextResponse.json({ error: "Document not found" }, { status: 404 });
   }
-  if (document.vehicle.ownerId !== userId && !await isCurrentAdmin(userId)) {
+  if (document.ownerId !== userId && !await isCurrentAdmin(userId)) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 

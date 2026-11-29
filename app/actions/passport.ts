@@ -452,7 +452,7 @@ export async function createServiceBookingPackage(input: CreateServiceBookingInp
     shopName: resolvedShop?.name || bookingInput.shopName,
     shopEmail: resolvedShop?.email || null,
     notes: bookingInput.notes,
-    attachedDocumentCount: await prisma.vehicleDocument.count({ where: { vehicleId: vehicle.id } }),
+    attachedDocumentCount: await prisma.vehicleDocument.count({ where: { vehicleId: vehicle.id, ownerId: userId } }),
     depositAmount,
     termsAcceptedAt: new Date().toISOString(),
   });

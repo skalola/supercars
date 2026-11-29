@@ -355,6 +355,7 @@ model Vehicle {
   awards                 VehicleAward[]
   photos                 VehiclePhoto[]
   documents              VehicleDocument[]
+  ownerships             VehicleOwnership[]
   listings               Listing[]
   vinDiscovery           VinDiscovery?
   insuranceRequests      InsuranceRequest[]
@@ -410,6 +411,8 @@ model User {
   trackerAlertDeliveries  TrackerAlertDelivery[]
   garageItems             GarageItem[]
   vehicles                Vehicle[]
+  vehicleDocuments        VehicleDocument[]
+  vehicleOwnerships       VehicleOwnership[]
   listings                Listing[]
   purchases               Purchase[]
   insuranceRequests       InsuranceRequest[]
@@ -1838,12 +1841,34 @@ model VehiclePhoto {
 model VehicleDocument {
   id           String   @id @default(uuid())
   vehicleId    String
+  ownerId      String?
   title        String
   documentType String
   filePath     String
   createdAt    DateTime @default(now())
 
   vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  owner   User?   @relation(fields: [ownerId], references: [id], onDelete: SetNull)
+
+  @@index([vehicleId, ownerId, createdAt])
+  @@index([ownerId, createdAt])
+}
+
+model VehicleOwnership {
+  id        String    @id @default(uuid())
+  vehicleId String
+  ownerId   String
+  startedAt DateTime  @default(now())
+  endedAt   DateTime?
+  endReason String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  owner   User    @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+
+  @@index([vehicleId, endedAt])
+  @@index([ownerId, endedAt])
 }
 
 model MaintenanceRule {

@@ -89,8 +89,8 @@ export const getUpcomingMeetEvents = unstable_cache(async () => {
 
 export const getMeetBySlug = unstable_cache(async (slug: string) => {
   try {
-    const row = await prisma.meet.findUnique({
-      where: { slug },
+    const row = await prisma.meet.findFirst({
+      where: { slug, status: { in: ["PUBLISHED", "FULL", "COMPLETED"] } },
       select: meetSelect,
     });
     if (row) return serializeMeet(row);

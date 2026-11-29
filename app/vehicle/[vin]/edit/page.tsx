@@ -129,7 +129,13 @@ export default async function VehicleEditPage({ params }: EditPageProps) {
 
   const vehicle = await prisma.vehicle.findFirst({
     where: { vin, ownerId: userId, status: "CLAIMED" },
-    select: vehicleEditSelect,
+    select: {
+      ...vehicleEditSelect,
+      documents: {
+        ...vehicleEditSelect.documents,
+        where: { ownerId: userId },
+      },
+    },
   });
 
   if (!vehicle) {

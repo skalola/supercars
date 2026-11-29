@@ -9,6 +9,7 @@ import {
   getDealerPurchaseCheckoutKey,
   getDealerPurchaseDepositCents,
 } from "@/lib/payments/payment-service";
+import { getPurchaseListingIneligibility } from "@/lib/vehicles/listing-access-policy";
 
 export async function POST(request: NextRequest) {
   const contentType = request.headers.get("content-type") || "";
@@ -63,8 +64,13 @@ export async function POST(request: NextRequest) {
       publicTransactionToken: true,
       listing: {
         select: {
+          status: true,
+          validationStatus: true,
+          priceStatus: true,
+          sellerId: true,
           askingPrice: true,
           price: true,
+          vehicle: { select: { ownerId: true, status: true } },
         },
       },
       vehicle: {
@@ -99,6 +105,13 @@ export async function POST(request: NextRequest) {
 
   if (!requestRecord.listingId || !requestRecord.vehicle?.vin) {
     return NextResponse.json({ error: "Purchase request is missing VIN-backed listing context." }, { status: 400 });
+  }
+  if (!requestRecord.listing) {
+    return NextResponse.json({ error: "Purchase listing no longer exists." }, { status: 409 });
+  }
+  const listingIneligibility = getPurchaseListingIneligibility(requestRecord.listing);
+  if (listingIneligibility) {
+    return NextResponse.json({ error: listingIneligibility }, { status: 409 });
   }
 
   if (requestRecord.paymentStatus === "AUTHORIZED" || requestRecord.paymentStatus === "PAID") {

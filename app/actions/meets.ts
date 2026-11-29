@@ -11,6 +11,8 @@ import { normalizeMeetType } from "@/lib/meets/meet-types";
 import { isUploadableImageFile, uploadPublicImage } from "@/lib/media/upload-storage";
 import { enforceActionRateLimit } from "@/lib/security/action-rate-limit";
 import { garageItemIdSchema } from "@/lib/validation/community-inputs";
+import { isCurrentAdmin } from "@/lib/auth/current-user";
+import { canRsvpToMeet } from "@/lib/community/access-policy";
 import {
   addMeetPhotoInputSchema,
   createMeetInputSchema,
@@ -109,11 +111,35 @@ export async function rsvpMeetAction(formData: FormData) {
 
   const meet = await prisma.meet.findUnique({
     where: { id: meetId },
-    select: { id: true, slug: true, capacity: true, status: true },
+    select: { id: true, slug: true, capacity: true, status: true, visibility: true, hostId: true, clubId: true },
   });
 
   if (!meet || !["PUBLISHED", "FULL"].includes(meet.status)) {
     throw new Error("This meet is not accepting RSVPs.");
+  }
+
+  const [existingRsvp, clubMembership, isAdmin] = await Promise.all([
+    prisma.meetRsvp.findUnique({
+      where: { meetId_userId: { meetId, userId } },
+      select: { status: true },
+    }),
+    meet.visibility === "INVITE_ONLY" && meet.clubId
+      ? prisma.carClubMember.findUnique({
+          where: { clubId_userId: { clubId: meet.clubId, userId } },
+          select: { status: true },
+        })
+      : Promise.resolve(null),
+    session.user.role === "ADMIN" ? isCurrentAdmin(userId) : Promise.resolve(false),
+  ]);
+  if (!canRsvpToMeet({
+    visibility: meet.visibility,
+    hostId: meet.hostId,
+    rsvpStatus: existingRsvp?.status,
+    clubMembershipStatus: clubMembership?.status,
+    viewerId: userId,
+    isAdmin,
+  })) {
+    throw new Error("This invite-only meet is limited to invited club members.");
   }
 
   if (vehicleId) {
@@ -126,10 +152,6 @@ export async function rsvpMeetAction(formData: FormData) {
     }
   }
 
-  const existingRsvp = await prisma.meetRsvp.findUnique({
-    where: { meetId_userId: { meetId, userId } },
-    select: { status: true },
-  });
   const goingCount = await prisma.meetRsvp.count({
     where: { meetId, status: "GOING", userId: { not: userId } },
   });

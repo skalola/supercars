@@ -16,7 +16,7 @@ test.beforeEach(async ({ context, baseURL }) => {
   ));
 });
 
-test("model saving waits for viewer identity and refreshes the VIN link after a completed removal", async ({ page }) => {
+test("removing a saved model preserves its separately claimed VIN and passport", async ({ page }) => {
   await signIn(page, USERS.member);
   let release!: () => void;
   let captured!: () => void;
@@ -47,13 +47,14 @@ test("model saving waits for viewer identity and refreshes the VIN link after a 
     await expect(actions.getByRole("link", { name: "View Passport" })).toHaveAttribute("href", `/vehicle/${MEMBER_VIN}`);
     await save.click();
     await expect(save).toContainText("Add to Dream Garage");
-    await expect(actions.getByRole("link", { name: "View Passport" })).toBeHidden();
-    await expect(actions.getByRole("link", { name: "Claim This Car" })).toBeVisible();
+    await expect(actions.getByRole("link", { name: "View Passport" })).toHaveAttribute("href", `/vehicle/${MEMBER_VIN}`);
+    await expect(actions.getByRole("link", { name: "Claim This Car" })).toBeHidden();
+    const vehicle = await prisma.vehicle.findUnique({ where: { vin: MEMBER_VIN }, select: { ownerId: true, status: true } });
+    expect(vehicle).toEqual({ ownerId: USERS.member.id, status: "CLAIMED" });
     expect(viewerRequests).toBe(2);
   } finally {
     release();
-    // This regression exercises the real existing removal action in the
-    // disposable database, then restores the shared synthetic fixture.
+    // Restore the shared synthetic fixture after exercising the real action.
     await prisma.vehicle.update({ where: { vin: MEMBER_VIN }, data: { ownerId: USERS.member.id, status: "CLAIMED" } });
     await prisma.garageItem.upsert({
       where: { userId_modelId: { userId: USERS.member.id, modelId: "e2e-gallardo" } },

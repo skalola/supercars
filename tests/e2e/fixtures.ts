@@ -75,12 +75,13 @@ export async function seedE2eFixtures() {
       create: {
         id: PRIVATE_DOCUMENT_ID,
         vehicleId: "e2e-owner-vehicle",
+        ownerId: USERS.owner.id,
         title: "E2E owner-only inspection",
         documentType: "INSPECTION",
         // Forbidden requests must be rejected before attempting file storage.
         filePath: "private://e2e/owner-inspection.pdf",
       },
-      update: {},
+      update: { ownerId: USERS.owner.id },
     });
 
     await prisma.carClub.upsert({

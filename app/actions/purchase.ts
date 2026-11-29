@@ -17,6 +17,7 @@ import {
   dispatchTransportPackageEmail,
 } from "@/lib/fulfillment/transport-package";
 import { isSupportedMake } from "@/lib/supported-makes";
+import { getPurchaseListingIneligibility } from "@/lib/vehicles/listing-access-policy";
 import {
   dealerPurchaseInputSchema,
   insuranceQuoteInputSchema,
@@ -26,6 +27,7 @@ import {
 const packageVehicleSelect = {
   id: true,
   ownerId: true,
+  status: true,
   year: true,
   trim: true,
   vin: true,
@@ -51,6 +53,9 @@ const packageVehicleSelect = {
 
 const packageListingSelect = {
   id: true,
+  status: true,
+  validationStatus: true,
+  priceStatus: true,
   vehicleId: true,
   sellerId: true,
   askingPrice: true,
@@ -147,6 +152,9 @@ export async function createDealerPurchasePackage(
   if (!listing) {
     throw new Error("Listing not found.");
   }
+  const ineligibility = getPurchaseListingIneligibility(listing);
+  if (ineligibility) throw new Error(ineligibility);
+  if (listing.sellerId === userId) throw new Error("You cannot purchase your own listing.");
 
   const buyer = await prisma.user.findUnique({
     where: { id: userId },

@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { enforceActionRateLimit } from "@/lib/security/action-rate-limit";
 import { vinClaimSchema } from "@/lib/validation/transaction-inputs";
 import { garageItemIdSchema } from "@/lib/validation/community-inputs";
+import { recordVehicleClaim } from "@/lib/vehicles/ownership-service";
 
 export async function claimVehicle(
   modelId: string,
@@ -232,30 +233,41 @@ async function upsertClaimedVehicle({
     seatBeltsAll: decodedData.SeatBeltsAll,
   };
 
-  const updated = await prisma.vehicle.updateMany({
-    where: {
-      vin,
-      OR: [{ ownerId: null }, { ownerId: userId }],
-    },
-    data: vehicleData,
+  const updated = await prisma.$transaction(async (tx) => {
+    const result = await tx.vehicle.updateMany({
+      where: { vin, OR: [{ ownerId: null }, { ownerId: userId }] },
+      data: vehicleData,
+    });
+    if (result.count === 0) return false;
+    const vehicle = await tx.vehicle.findUnique({ where: { vin }, select: { id: true } });
+    if (!vehicle) throw new Error("Vehicle claim changed during processing.");
+    await recordVehicleClaim(tx, { vehicleId: vehicle.id, ownerId: userId });
+    return true;
   });
-  if (updated.count > 0) return;
+  if (updated) return;
 
   try {
-    await prisma.vehicle.create({ data: { vin, ...vehicleData } });
+    await prisma.$transaction(async (tx) => {
+      const vehicle = await tx.vehicle.create({ data: { vin, ...vehicleData }, select: { id: true } });
+      await recordVehicleClaim(tx, { vehicleId: vehicle.id, ownerId: userId });
+    });
     return;
   } catch (error) {
     if (!isUniqueConstraintError(error)) throw error;
   }
 
-  const retried = await prisma.vehicle.updateMany({
-    where: {
-      vin,
-      OR: [{ ownerId: null }, { ownerId: userId }],
-    },
-    data: vehicleData,
+  const retried = await prisma.$transaction(async (tx) => {
+    const result = await tx.vehicle.updateMany({
+      where: { vin, OR: [{ ownerId: null }, { ownerId: userId }] },
+      data: vehicleData,
+    });
+    if (result.count === 0) return false;
+    const vehicle = await tx.vehicle.findUnique({ where: { vin }, select: { id: true } });
+    if (!vehicle) return false;
+    await recordVehicleClaim(tx, { vehicleId: vehicle.id, ownerId: userId });
+    return true;
   });
-  if (retried.count === 0) {
+  if (!retried) {
     throw new Error("This vehicle is already claimed by another owner.");
   }
 }

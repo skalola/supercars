@@ -17,7 +17,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const meet = await getMeetBySlug(slug);
-  if (!meet || meet.status === "Invite Only" || meet.status === "Cancelled") return privateMetadata;
+  if (!meet || meet.status === "Cancelled") return privateMetadata;
 
   return buildPublicMetadata({
     title: `${meet.title} | ${meet.city}, ${meet.state}`,

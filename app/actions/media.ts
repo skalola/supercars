@@ -277,6 +277,7 @@ export async function uploadVehicleDocument(vin: string, formData: FormData) {
   await prisma.vehicleDocument.create({
     data: {
       vehicleId,
+      ownerId: userId,
       title: metadata.title,
       documentType: metadata.documentType,
       filePath: upload.url,
@@ -287,7 +288,7 @@ export async function uploadVehicleDocument(vin: string, formData: FormData) {
 }
 
 export async function deleteVehicleDocument(vin: string, docId: string) {
-  const { vehicleId } = await verifyOwnership(vin);
+  const { userId, vehicleId } = await verifyOwnership(vin);
   docId = mediaRecordIdSchema.parse(docId);
 
   const doc = await prisma.vehicleDocument.findUnique({
@@ -295,11 +296,12 @@ export async function deleteVehicleDocument(vin: string, docId: string) {
     select: {
       id: true,
       vehicleId: true,
+      ownerId: true,
       filePath: true,
     },
   });
 
-  if (!doc || doc.vehicleId !== vehicleId) {
+  if (!doc || doc.vehicleId !== vehicleId || doc.ownerId !== userId) {
     throw new Error("Document not found.");
   }
 

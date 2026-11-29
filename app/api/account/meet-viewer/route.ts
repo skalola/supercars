@@ -2,6 +2,8 @@ import { auth } from "@/auth";
 import { getCatalogMakeOptions } from "@/lib/makes/catalog";
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import { isCurrentAdmin } from "@/lib/auth/current-user";
+import { canViewMeet, canViewMeetAddress } from "@/lib/community/access-policy";
 
 export async function GET(request: Request) {
   const session = await auth();
@@ -12,7 +14,10 @@ export async function GET(request: Request) {
   const [meet, viewerRsvp] = await Promise.all([
     prisma.meet.findUnique({
       where: { slug },
-      select: { id: true, hostId: true, status: true, exactAddress: true },
+      select: {
+        id: true, hostId: true, status: true, visibility: true, exactAddress: true,
+        club: { select: { members: { where: { userId }, select: { status: true }, take: 1 } } },
+      },
     }),
     prisma.meetRsvp.findFirst({
       where: { userId, status: { not: "CANCELLED" }, meet: { slug } },
@@ -22,7 +27,22 @@ export async function GET(request: Request) {
   if (!meet) return NextResponse.json({ signedIn: true, exists: false }, { status: 404 });
 
   const isHost = meet.hostId === userId;
-  const canViewExactAddress = Boolean(meet.exactAddress && (isHost || viewerRsvp));
+  const isAdmin = session?.user?.role === "ADMIN" && await isCurrentAdmin(userId);
+  const canView = canViewMeet({
+    status: meet.status,
+    visibility: meet.visibility,
+    hostId: meet.hostId,
+    rsvpStatus: viewerRsvp?.status,
+    clubMembershipStatus: meet.club?.members[0]?.status,
+    viewer: { userId, isAdmin },
+  });
+  if (!canView) return NextResponse.json({ signedIn: true, exists: false }, { status: 404 });
+  const canViewExactAddress = Boolean(meet.exactAddress && canViewMeetAddress({
+    hostId: meet.hostId,
+    rsvpStatus: viewerRsvp?.status,
+    viewerId: userId,
+    isAdmin,
+  }));
   const [garageVehicles, hostDetail, hostableClubs, makeOptions] = await Promise.all([
     meet.status === "COMPLETED" ? prisma.vehicle.findMany({
       where: { ownerId: userId, status: "CLAIMED" },

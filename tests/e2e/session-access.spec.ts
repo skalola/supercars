@@ -236,6 +236,28 @@ test("anonymous and other-member requests cannot read private owner data or open
   await expect(page.getByRole("heading", { name: "Edit Passport", exact: true })).toBeHidden();
 });
 
+test("a new vehicle owner cannot inherit the previous owner's private documents", async ({ page }) => {
+  const prisma = fixtureDatabase();
+  try {
+    await prisma.vehicle.update({
+      where: { vin: OWNER_VIN },
+      data: { ownerId: USERS.member.id, status: "CLAIMED" },
+    });
+    await signIn(page, USERS.member);
+
+    expect((await page.request.get(`/api/vehicle-documents/${PRIVATE_DOCUMENT_ID}`)).status()).toBe(403);
+    await page.goto(`/vehicle/${OWNER_VIN}/edit`);
+    await expect(page.getByRole("heading", { name: "Edit Passport", exact: true })).toBeVisible();
+    await expect(page.getByText("E2E owner-only inspection", { exact: true })).toBeHidden();
+  } finally {
+    await prisma.vehicle.update({
+      where: { vin: OWNER_VIN },
+      data: { ownerId: USERS.owner.id, status: "CLAIMED" },
+    });
+    await prisma.$disconnect();
+  }
+});
+
 test("revoking an admin role denies the server route even when their JWT still says ADMIN", async ({ page }) => {
   const prisma = fixtureDatabase();
   try {
