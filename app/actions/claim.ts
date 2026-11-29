@@ -8,6 +8,7 @@ import { enforceActionRateLimit } from "@/lib/security/action-rate-limit";
 import { vinClaimSchema } from "@/lib/validation/transaction-inputs";
 import { garageItemIdSchema } from "@/lib/validation/community-inputs";
 import { recordVehicleClaim } from "@/lib/vehicles/ownership-service";
+import { decodeVinWithNhtsa, type VinDecodeRecord } from "@/lib/vehicles/vin-decoder";
 
 export async function claimVehicle(
   modelId: string,
@@ -124,13 +125,9 @@ export async function claimVehicleByVin(vinInput: string) {
   return { ok: true, href: "/garage" };
 }
 
-async function decodeVin(vin: string): Promise<Record<string, string | null | undefined> | null> {
-  const response = await fetch(`https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/${vin}?format=json`, {
-    cache: "no-store",
-  });
-  if (!response.ok) return null;
-  const data = await response.json();
-  return data.Results?.[0] ?? null;
+async function decodeVin(vin: string): Promise<VinDecodeRecord | null> {
+  const result = await decodeVinWithNhtsa(vin);
+  return result.ok ? result.record : null;
 }
 
 async function findCatalogModel(makeName: string, decodedModelName: string) {

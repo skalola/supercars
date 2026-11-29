@@ -6,23 +6,14 @@ import { prisma } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
 import { AdminPagination, parseAdminPage } from "@/components/admin/AdminPagination";
 import { AdminUserPartMarketplace } from "@/components/admin/AdminUserPartMarketplace";
+import {
+  countAffiliateClickRoutes,
+  getAdminPartWhere,
+  parseAffiliateClickRoute,
+  publicReadyPartWhere,
+} from "@/lib/admin/part-filters";
 
 const ADMIN_PARTS_PAGE_LIMIT = 50;
-
-const publicReadyPartWhere = {
-  status: "ACTIVE",
-  sourceUrl: { not: null },
-  sourceConfidence: "SOURCE_VERIFIED",
-  imageUrl: { not: null },
-  compatibility: {
-    some: {
-      OR: [
-        { makeId: { not: null } },
-        { modelId: { not: null } },
-      ],
-    },
-  },
-} satisfies Prisma.PerformancePartWhereInput;
 
 const adminPartSelect = {
   id: true,
@@ -333,25 +324,28 @@ export default async function AdminPartsPage({
   });
 
   const analyticsRows = await getAffiliateAnalyticsRows();
-  const clickRouteCounts = countClickRoutes(recentClicks);
-  const recentClickRows: AdminRecentAffiliateClickRow[] = recentClicks.map((click) => ({
-    id: click.id,
-    partName: click.part?.name || click.modelPartComponent?.componentType.name || "Component offer",
-    brandName: click.part?.brand.name || click.modelPartComponent?.model.make.name || "Marketplace",
-    categoryName: click.part?.category.name || click.modelPartComponent?.componentType.category.name || "Uncategorized",
-    affiliatePartnerName: click.affiliatePartner?.name ?? null,
-    routeType: getClickRouteType(click.sourcePath),
-    routeSource: getClickRouteSource(click.sourcePath),
-    sourcePath: click.sourcePath,
-    outboundUrl: click.outboundUrl,
-    userLabel: click.user?.name || click.user?.email || "Anonymous",
-    clickedAt: new Intl.DateTimeFormat("en-US", {
-      month: "short",
-      day: "numeric",
-      hour: "numeric",
-      minute: "2-digit",
-    }).format(click.createdAt),
-  }));
+  const clickRouteCounts = countAffiliateClickRoutes(recentClicks);
+  const recentClickRows: AdminRecentAffiliateClickRow[] = recentClicks.map((click) => {
+    const route = parseAffiliateClickRoute(click.sourcePath);
+    return {
+      id: click.id,
+      partName: click.part?.name || click.modelPartComponent?.componentType.name || "Component offer",
+      brandName: click.part?.brand.name || click.modelPartComponent?.model.make.name || "Marketplace",
+      categoryName: click.part?.category.name || click.modelPartComponent?.componentType.category.name || "Uncategorized",
+      affiliatePartnerName: click.affiliatePartner?.name ?? null,
+      routeType: route.type,
+      routeSource: route.source,
+      sourcePath: click.sourcePath,
+      outboundUrl: click.outboundUrl,
+      userLabel: click.user?.name || click.user?.email || "Anonymous",
+      clickedAt: new Intl.DateTimeFormat("en-US", {
+        month: "short",
+        day: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+      }).format(click.createdAt),
+    };
+  });
 
   const estimatedCommissionCents = analyticsRows.estimatedCommissionCents;
 
@@ -420,60 +414,6 @@ export default async function AdminPartsPage({
   );
 }
 
-type AdminPartFilters = {
-  search: string;
-  category: string;
-  brand: string;
-  status: string;
-  trust: string;
-};
-
-function getAdminPartWhere(filters: AdminPartFilters): Prisma.PerformancePartWhereInput {
-  const predicates: Prisma.PerformancePartWhereInput[] = [];
-  if (filters.category) predicates.push({ category: { name: filters.category } });
-  if (filters.brand) predicates.push({ brand: { name: filters.brand } });
-  if (filters.status) predicates.push({ status: filters.status });
-  if (filters.trust === "PUBLIC_READY") predicates.push(publicReadyPartWhere);
-  if (filters.trust === "NEEDS_REVIEW") predicates.push({ NOT: publicReadyPartWhere });
-  if (filters.search) {
-    predicates.push({
-      OR: [
-        { name: { contains: filters.search, mode: "insensitive" } },
-        { partNumber: { contains: filters.search, mode: "insensitive" } },
-        { category: { name: { contains: filters.search, mode: "insensitive" } } },
-        { brand: { name: { contains: filters.search, mode: "insensitive" } } },
-        { compatibility: { some: { make: { name: { contains: filters.search, mode: "insensitive" } } } } },
-        { compatibility: { some: { model: { name: { contains: filters.search, mode: "insensitive" } } } } },
-      ],
-    });
-  }
-  return predicates.length > 0 ? { AND: predicates } : {};
-}
-
-function countClickRoutes(clicks: Array<{ sourcePath: string | null }>) {
-  return clicks.reduce(
-    (counts, click) => {
-      const routeType = getClickRouteType(click.sourcePath);
-      if (routeType === "affiliate") counts.affiliate += 1;
-      if (routeType === "source") counts.source += 1;
-      return counts;
-    },
-    { affiliate: 0, source: 0 },
-  );
-}
-
-function getClickRouteType(sourcePath: string | null): "affiliate" | "source" | "unknown" {
-  if (sourcePath?.startsWith("affiliate:")) return "affiliate";
-  if (sourcePath?.startsWith("source:")) return "source";
-  return "unknown";
-}
-
-function getClickRouteSource(sourcePath: string | null) {
-  if (!sourcePath) return null;
-  if (sourcePath.startsWith("affiliate:")) return sourcePath.slice("affiliate:".length);
-  if (sourcePath.startsWith("source:")) return sourcePath.slice("source:".length);
-  return sourcePath;
-}
 
 async function getAffiliateAnalyticsRows() {
   type AnalyticsRow = {

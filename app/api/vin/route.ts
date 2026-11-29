@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { enforceActionRateLimit, isActionRateLimitError } from "@/lib/security/action-rate-limit";
 import { vinClaimSchema } from "@/lib/validation/transaction-inputs";
+import { decodeVinWithNhtsa } from "@/lib/vehicles/vin-decoder";
 
 export async function POST(request: Request) {
   try {
@@ -24,23 +25,22 @@ export async function POST(request: Request) {
       windowMs: 60 * 60 * 1000,
     });
 
-    const response = await fetch(`https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/${encodeURIComponent(vin)}?format=json`);
-    
-    if (!response.ok) {
-      return NextResponse.json({ error: "Failed to fetch VIN data" }, { status: response.status });
+    const result = await decodeVinWithNhtsa(vin);
+
+    if (!result.ok && result.reason === "upstream_error") {
+      return NextResponse.json({ error: "Failed to fetch VIN data" }, { status: result.status });
     }
-
-    const data = await response.json();
-    const results = data.Results?.[0];
-
-    if (!results) {
+    if (!result.ok && result.reason === "not_found") {
       return NextResponse.json({ valid: false, error: "VIN not found" }, { status: 404 });
+    }
+    if (!result.ok) {
+      throw new Error("NHTSA returned an invalid VIN decode response.");
     }
 
     // Return the full results object so the client/action can decide what to save
     return NextResponse.json({
       valid: true,
-      ...results,
+      ...result.record,
     });
   } catch (error) {
     if (isActionRateLimitError(error)) {
