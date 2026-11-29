@@ -6,7 +6,6 @@ import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { getMarketSummary } from "@/lib/market-intelligence";
 import { isNonVehicleImageUrl } from "@/lib/vehicle-images";
-import MarketPriceHistory from "@/components/market/MarketPriceHistory";
 import { isListingMatchForModel } from "@/lib/inventory/validate-listing-identity";
 import { getModelPageCatalogData, getModelPageRecommendedOffers } from "@/lib/model-catalog/model-page-data";
 import { isDisplayableModelImage, selectModelHeroImage } from "@/lib/model-catalog/model-display";
@@ -19,6 +18,8 @@ import {
 } from "@/components/vehicle-workspace/VehicleWorkspace";
 import { PassportCard } from "@/components/vehicle-workspace/PassportCard";
 import { ModelFamilyTimeline, ModelHistoryCard } from "@/components/vehicle-workspace/ModelHistory";
+import { MarketIntelligencePanel } from "@/components/vehicle-workspace/MarketIntelligencePanel";
+import { projectMarketIntelligence } from "@/modules/market-intelligence/presentation/market-summary";
 import { createPassportCardView, orderModelFamilyHistory } from "@/modules/vehicle-workspace/presentation/identity";
 import {
   formatEngineeringLabel,
@@ -275,17 +276,13 @@ export default async function ModelPage({ params }: ModelPageProps) {
     model.bodyStyle,
   ].filter((value): value is string => Boolean(value));
   const displayListings = listings.filter((listing) => getListingImage(listing) !== "/images/placeholder.jpg");
-  const displayMarketRange = market.range;
-  const displayMarketRangeLabel = displayMarketRange
-    ? `$${displayMarketRange.lowestPrice.toLocaleString()} - $${displayMarketRange.highestPrice.toLocaleString()}`
-    : null;
-  const marketHasDisplayData = Boolean(displayMarketRange || market.recentSales.salesCount > 0 || market.trend);
+  const marketView = projectMarketIntelligence(market);
   const heroStats = [
     productionYears ? ["Production Years", productionYears] : null,
     ["Horsepower", model.spec?.horsepower],
     ["0-60 MPH", model.spec?.zeroToSixty],
     ["Top Speed", model.spec?.topSpeed],
-    displayMarketRangeLabel ? ["Market Range", displayMarketRangeLabel] : null,
+    marketView.rangeLabel ? ["Market Range", marketView.rangeLabel] : null,
   ].filter((entry): entry is [string, string] => Boolean(entry?.[1]));
   const modelFamilyItems = orderModelFamilyHistory([
     {
@@ -431,45 +428,12 @@ export default async function ModelPage({ params }: ModelPageProps) {
 
           <PassportCard view={modelPassportView} />
 
-          <section className="vehicle-intelligence-card vehicle-intelligence-market-card model-intelligence-market-card">
-            <div className="vehicle-intelligence-card-heading">
-              <span>Market Intelligence</span>
-              <strong>{marketHasDisplayData ? "Source Backed" : "Pending"}</strong>
-            </div>
-            {marketHasDisplayData ? (
-              <>
-                <div className="vehicle-intelligence-mini-stats">
-                  {displayMarketRange ? (
-                    <>
-                      <article>
-                        <span>Market Range</span>
-                        <strong>{displayMarketRangeLabel}</strong>
-                      </article>
-                      <article>
-                        <span>Average Asking</span>
-                        <strong>${displayMarketRange.averageAskingPrice.toLocaleString()}</strong>
-                      </article>
-                    </>
-                  ) : null}
-                  <article>
-                    <span>Active Listings</span>
-                    <strong>{market.supply.activeListingCount.toLocaleString()}</strong>
-                  </article>
-                  <article>
-                    <span>Recent Sales</span>
-                    <strong>{market.recentSales.salesCount.toLocaleString()}</strong>
-                  </article>
-                </div>
-                <div className="vehicle-intelligence-market-chart model-intelligence-market-chart">
-                  <MarketPriceHistory modelId={model.id} compact />
-                </div>
-                <div className="vehicle-intelligence-source-row" aria-label="Market data sources">
-                  <span>Known Listings</span>
-                  <span>Sold Comps</span>
-                  <span>Price Trend</span>
-                </div>
-              </>
-            ) : (
+          <MarketIntelligencePanel
+            modelId={model.id}
+            view={marketView}
+            className="model-intelligence-market-card"
+            chartClassName="model-intelligence-market-chart"
+            emptyState={(
               <ModelEmptyState
                 title="Market data is building"
                 detail="SUPERCAR DASH needs source-backed listings or sold comps before this model gets a market range."
@@ -477,7 +441,7 @@ export default async function ModelPage({ params }: ModelPageProps) {
                 actionLabel="Explore Models"
               />
             )}
-          </section>
+          />
 
           {false ? <section className="vehicle-intelligence-card model-intelligence-inventory-card">
             <div className="vehicle-intelligence-card-heading">

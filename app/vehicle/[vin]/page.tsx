@@ -6,7 +6,6 @@ import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@prisma/client";
 import { getMarketSummary } from "@/lib/market-intelligence";
 import { getApplicableMaintenanceRules } from "@/lib/maintenance/applicability";
-import MarketPriceHistory from "@/components/market/MarketPriceHistory";
 import type { VehicleGalleryImage } from "@/components/market/VehiclePhotoGallery";
 import { VehicleUserStateProvider } from "@/components/garage/VehicleUserState";
 import { getVehicleHeroImage, isNonVehicleImageUrl } from "@/lib/vehicle-images";
@@ -28,6 +27,8 @@ import {
 import { PassportCard } from "@/components/vehicle-workspace/PassportCard";
 import { ServiceRecordsPanel } from "@/components/vehicle-workspace/ServiceRecordsPanel";
 import { MaintenancePanel } from "@/components/vehicle-workspace/MaintenancePanel";
+import { MarketIntelligencePanel } from "@/components/vehicle-workspace/MarketIntelligencePanel";
+import { projectMarketIntelligence } from "@/modules/market-intelligence/presentation/market-summary";
 import { createPassportCardView } from "@/modules/vehicle-workspace/presentation/identity";
 import {
   createVehicleGallery,
@@ -550,6 +551,7 @@ export default async function VehiclePage({ params }: VehiclePageProps) {
   const maintenanceSummary = getMaintenanceSummary(firstMaintenanceRule, currentMileage, vehicle.serviceRecords);
   const maintenanceHealth = getMaintenanceHealth(currentMileage, sortedRules, vehicle.serviceRecords);
   const serviceRecordRows = projectServiceRecordRows(vehicle.serviceRecords);
+  const marketView = projectMarketIntelligence(market);
   const installedPartCount = (vehicle.installedParts?.length ?? 0) + unlinkedModifications.length;
   const estimatedVehicleValue = market.range ? `$${market.range.averageAskingPrice.toLocaleString()}` : askingPrice ? `$${askingPrice.toLocaleString()}` : "Pending";
   const priceStatLabel = isForSale ? "List Price" : "Est. Value";
@@ -652,50 +654,11 @@ export default async function VehiclePage({ params }: VehiclePageProps) {
           <div className="vehicle-intelligence-main-column">
             <PassportCard view={vehiclePassportView} />
 
-            <section className="vehicle-intelligence-card vehicle-intelligence-market-card">
-              <div className="vehicle-intelligence-card-heading">
-                <span>Market Intelligence</span>
-                <strong>{market.hasData ? "Source Backed" : "Pending"}</strong>
-              </div>
-              {market.hasData ? (
-                <>
-                  <div className="vehicle-intelligence-mini-stats">
-                    {market.range ? (
-                      <>
-                        <article>
-                          <span>Average Asking</span>
-                          <strong>${market.range.averageAskingPrice.toLocaleString()}</strong>
-                        </article>
-                        <article>
-                          <span>Market Range</span>
-                          <strong>${market.range.lowestPrice.toLocaleString()} - ${market.range.highestPrice.toLocaleString()}</strong>
-                        </article>
-                      </>
-                    ) : null}
-                    <article>
-                      <span>Active Listings</span>
-                      <Link href={matchingInventoryHref}>
-                        <strong>{market.supply.activeListingCount.toLocaleString()}</strong>
-                      </Link>
-                    </article>
-                    <article>
-                      <span>Recent Sales</span>
-                      <strong>{market.recentSales.salesCount.toLocaleString()}</strong>
-                    </article>
-                  </div>
-                  <div className="vehicle-intelligence-market-chart">
-                    <MarketPriceHistory modelId={vehicle.modelId} compact />
-                  </div>
-                  <div className="vehicle-intelligence-source-row" aria-label="Market data sources">
-                    <span>Known Listings</span>
-                    <span>Sold Comps</span>
-                    <span>Price Trend</span>
-                  </div>
-                </>
-              ) : (
-                <p className="vehicle-intelligence-empty">No market data available yet.</p>
-              )}
-            </section>
+            <MarketIntelligencePanel
+              modelId={vehicle.modelId}
+              view={marketView}
+              inventoryHref={matchingInventoryHref}
+            />
 
             <ServiceRecordsPanel
               records={serviceRecordRows}

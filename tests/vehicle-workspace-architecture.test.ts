@@ -24,6 +24,7 @@ import {
   selectVehicleModelHeroImage,
 } from "../modules/vehicle-workspace/presentation/media";
 import { projectServiceRecordRows } from "../modules/service-intelligence/presentation/service-records";
+import { projectMarketIntelligence } from "../modules/market-intelligence/presentation/market-summary";
 import {
   getMaintenanceHealth,
   getMaintenanceSummary,
@@ -198,6 +199,36 @@ test("service booking uses direct React state instead of global browser events",
   assert.deepEqual(eventReferences, []);
   assert.match(booking, /onClick={openBooking}/);
   assert.doesNotMatch(booking, /window\.addEventListener|window\.dispatchEvent|CustomEvent/);
+});
+
+test("market summary projection exposes explicit current, stale, and pending states", () => {
+  const summary = {
+    range: { lowestPrice: 100_000, highestPrice: 140_000, averageAskingPrice: 120_000 },
+    supply: { activeListingCount: 4 },
+    recentSales: { salesCount: 2 },
+    trend: { label: "Increasing +2.0%" },
+    hasData: true,
+    refreshedAt: "2026-11-28T00:00:00.000Z",
+    isStale: false,
+  };
+  const current = projectMarketIntelligence(summary);
+  assert.equal(current.status, "CURRENT");
+  assert.equal(current.rangeLabel, "$100,000 - $140,000");
+  assert.equal(current.averageAskingLabel, "$120,000");
+  assert.equal(current.vehicleAdjustment, null);
+  assert.equal(projectMarketIntelligence({ ...summary, isStale: true }).status, "STALE");
+  assert.equal(projectMarketIntelligence({ ...summary, hasData: false, refreshedAt: null }).status, "PENDING");
+});
+
+test("model and VIN routes compose one market intelligence panel", () => {
+  const modelPage = readFileSync(resolve("app/make/[slug]/[modelSlug]/page.tsx"), "utf8");
+  const vehiclePage = readFileSync(resolve("app/vehicle/[vin]/page.tsx"), "utf8");
+  for (const source of [modelPage, vehiclePage]) {
+    assert.match(source, /projectMarketIntelligence\(market\)/);
+    assert.match(source, /<MarketIntelligencePanel/);
+    assert.doesNotMatch(source, /<MarketPriceHistory/);
+    assert.doesNotMatch(source, /className="vehicle-intelligence-mini-stats"/);
+  }
 });
 
 function sourceFiles(directory: string): string[] {
