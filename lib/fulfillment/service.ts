@@ -7,6 +7,7 @@
  */
 
 import { prisma } from "@/lib/prisma";
+import { isCurrentAdmin } from "@/lib/auth/current-user";
 import crypto from "crypto";
 import { isValidEmail, resolvePartnerContact } from "./partner-registry";
 import { sendFulfillmentEmail } from "@/lib/mail/mail-service";
@@ -1494,8 +1495,6 @@ export async function getFulfillmentByIdForUser(idOrToken: string, userId?: stri
     return { error: "UNAUTHORIZED", message: "Please sign in to view this transaction." };
   }
 
-  const isAdmin = userRole === "ADMIN";
-
   // Determine user role (BUYER vs SELLER/OWNER)
   const isSellerOrOwner =
     req.vehicle?.ownerId === userId ||
@@ -1505,6 +1504,11 @@ export async function getFulfillmentByIdForUser(idOrToken: string, userId?: stri
   const isBuyer =
     req.buyerId === userId ||
     req.parties.some((p) => p.userId === userId && p.partyType === "BUYER");
+
+  // Ordinary participants need no extra role query. An ADMIN hint or a request
+  // for an unrelated transaction must be confirmed against the current user row.
+  const needsAdminOverride = userRole === "ADMIN" || (!isBuyer && !isSellerOrOwner);
+  const isAdmin = needsAdminOverride && await isCurrentAdmin(userId);
 
   if (!isAdmin && !isBuyer && !isSellerOrOwner) {
     return { error: "FORBIDDEN", message: "You do not have access to this transaction." };

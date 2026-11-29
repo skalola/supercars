@@ -10,6 +10,9 @@
     "lint": "eslint",
     "lint:critical": "eslint auth.ts app/api/payments app/api/cron app/api/vehicle-documents app/api/vin app/fulfillment app/actions/admin.ts app/actions/admin-clubs.ts app/actions/admin-management.ts app/actions/admin-marketing.ts app/actions/admin-meets.ts app/actions/admin-partner.ts app/actions/admin-parts.ts app/actions/claim.ts app/actions/clubs.ts app/actions/garage.ts app/actions/listing.ts app/actions/media.ts app/actions/meets.ts app/actions/onboarding.ts app/actions/passport.ts app/actions/profile.ts app/actions/purchase.ts app/actions/trackers.ts app/claim/ClaimForm.tsx lib/payments lib/security lib/media lib/validation lib/observability lib/operations lib/clubs/invite-token.ts lib/fulfillment/service.ts lib/mail/mail-service.ts tests",
     "test": "tsx --test tests/*.test.ts",
+    "test:e2e:prepare": "node --import tsx tests/e2e/prepare.ts",
+    "test:e2e:build": "node --import tsx tests/e2e/build.ts",
+    "test:e2e": "playwright test",
     "test:fulfillment": "tsx --test tests/payment-integrity.test.ts",
     "lint:fulfillment": "eslint app/actions/admin.ts app/actions/admin-partner.ts app/admin app/api/payments app/fulfillment app/transactions components/admin components/transactions lib/admin.ts lib/admin lib/fulfillment lib/mail lib/payments scripts/process-fulfillment-expirations.ts scripts/seed-fulfillment-demo.ts scripts/seed-partner-registry.ts types/next-auth.d.ts scratch/test_sprint8a_real_email_delivery.ts scratch/test_sprint8b_payment_provider.ts scratch/test_sprint8c_end_to_end_fulfillment_qa.ts scratch/test_sprint8d_transaction_ux_scoping.ts scratch/test_sprint8e_expiration_operations.ts scratch/test_sprint8f_admin_financial_reconciliation.ts scratch/test_sprint8g_partner_package_scoping.ts scratch/test_sprint8h_partner_decision_confirmation.ts scratch/test_sprint8i_partner_decision_audit.ts",
     "db:usage-report": "tsx --env-file .env scripts/db-usage-report.ts",
@@ -149,7 +152,7 @@
     "cheerio": "^1.2.0",
     "csv-parse": "^7.0.3",
     "heic2any": "^0.0.4",
-    "next": "^16.4.4",
+    "next": "16.4.5",
     "next-auth": "^5.0.0-beta.32",
     "prisma": "^5.22.0",
     "react": "19.2.4",
@@ -159,6 +162,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^20.19.43",
     "@types/react": "^19",

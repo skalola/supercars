@@ -2,49 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { ClaimVinButton } from "@/components/garage/ClaimVinButton";
-import {
-  NAV_SESSION_EVENT,
-  readCachedNavigationSession,
-} from "@/components/site/navigation-session-cache";
+import { usePrivateViewer } from "@/components/site/use-private-viewer";
 import type { HomepageGarageVehicle, HomepageSummary } from "@/lib/garage/homepage-summary";
 
 export function HomepageGarageSummary({ initialSummary }: { initialSummary: HomepageSummary }) {
-  const [summary, setSummary] = useState(initialSummary);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    let requested = false;
-    const loadSignedInSummary = (isSignedIn: boolean) => {
-      if (!isSignedIn || requested) return;
-      requested = true;
-      fetch("/api/account/homepage-summary", {
-        credentials: "same-origin",
-        cache: "no-store",
-        signal: controller.signal,
-      })
-        .then((response) => response.ok ? response.json() as Promise<HomepageSummary> : null)
-        .then((result) => {
-          if (result) setSummary(result);
-        })
-        .catch((error) => {
-          if (!(error instanceof DOMException && error.name === "AbortError")) requested = false;
-        });
-    };
-
-    const cached = readCachedNavigationSession();
-    loadSignedInSummary(Boolean(cached?.state.isSignedIn));
-    const handleNavigation = (event: Event) => {
-      const detail = (event as CustomEvent<{ isSignedIn?: boolean }>).detail;
-      loadSignedInSummary(Boolean(detail?.isSignedIn));
-    };
-    window.addEventListener(NAV_SESSION_EVENT, handleNavigation);
-    return () => {
-      controller.abort();
-      window.removeEventListener(NAV_SESSION_EVENT, handleNavigation);
-    };
-  }, []);
+  const { data } = usePrivateViewer<HomepageSummary>("/api/account/homepage-summary");
+  const summary = data ?? initialSummary;
 
   return (
     <>

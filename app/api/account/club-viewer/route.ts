@@ -1,4 +1,5 @@
 import { auth } from "@/auth";
+import { isCurrentAdmin } from "@/lib/auth/current-user";
 import { getCatalogMakeOptions } from "@/lib/makes/catalog";
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
@@ -22,7 +23,7 @@ export async function GET(request: Request) {
   ]);
   if (!club) return NextResponse.json({ signedIn: true, exists: false }, { status: 404 });
 
-  const isAdmin = sessionUser?.role === "ADMIN";
+  const isAdmin = sessionUser?.role === "ADMIN" && await isCurrentAdmin(userId);
   const canModerate = Boolean(isAdmin || (membership?.status === "ACTIVE" && ["OWNER", "MODERATOR"].includes(membership.role)));
   const canInvite = Boolean(isAdmin || membership?.status === "ACTIVE");
   const [moderationClub, makeOptions] = canModerate ? await Promise.all([

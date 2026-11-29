@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { toggleGarageItem } from "@/app/actions/garage";
 import { useVehicleUserState } from "@/components/garage/VehicleUserState";
+import { getNavigationSessionSnapshot } from "@/components/site/navigation-session-cache";
 import PurchaseWizard from "@/components/market/PurchaseWizard";
 import OwnerSaleControls from "@/components/market/OwnerSaleControls";
 import ServiceBookingActionButton from "./ServiceBookingActionButton";
@@ -42,20 +43,32 @@ export function VehicleUserActions({
   defaultRule: { id: string; serviceName: string; description: string | null } | null;
 }) {
   const router = useRouter();
-  const { isOwner, saved, setSaved } = useVehicleUserState();
+  const { userId, isSignedIn, isReady, isOwner, saved, setSaved, refreshState } = useVehicleUserState();
   const [isPending, startTransition] = useTransition();
 
   function toggleFavorite() {
+    if (!isSignedIn) {
+      router.push(`/login?returnTo=${encodeURIComponent(`/vehicle/${vin}`)}`);
+      return;
+    }
+    if (!isReady || isPending || getNavigationSessionSnapshot()?.userId !== userId) return;
     const previous = saved;
     setSaved(!previous);
     startTransition(async () => {
-      const result = await toggleGarageItem(modelId);
-      if (!result.ok) {
+      try {
+        const result = await toggleGarageItem(modelId);
+        if (getNavigationSessionSnapshot()?.userId !== userId) return;
+        if (!result.ok) {
+          setSaved(previous);
+          if (result.reason === "unauthenticated") router.push(`/login?returnTo=${encodeURIComponent(`/vehicle/${vin}`)}`);
+          return;
+        }
+        setSaved(Boolean(result.saved));
+      } catch {
         setSaved(previous);
-        if (result.reason === "unauthenticated") router.push(`/login?returnTo=${encodeURIComponent(`/vehicle/${vin}`)}`);
-        return;
+      } finally {
+        refreshState();
       }
-      setSaved(Boolean(result.saved));
     });
   }
 
@@ -91,7 +104,7 @@ export function VehicleUserActions({
           listedByHref={listing.listedByHref}
         />
       ) : null}
-      <button type="button" className={`vehicle-favorite-button${saved ? " is-saved" : ""}`} onClick={toggleFavorite} disabled={isPending}>
+      <button type="button" className={`vehicle-favorite-button${saved ? " is-saved" : ""}`} onClick={toggleFavorite} disabled={isPending || (isSignedIn && !isReady)}>
         <span aria-hidden="true">{saved ? "✓" : "+"}</span>
         {saved ? "Saved" : "Add to favorites"}
       </button>

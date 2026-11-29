@@ -1,4 +1,5 @@
 import { auth } from "@/auth";
+import { isCurrentAdmin } from "@/lib/auth/current-user";
 import { readPrivateFile } from "@/lib/media/upload-storage";
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
@@ -9,7 +10,6 @@ export const dynamic = "force-dynamic";
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await auth();
   const userId = session?.user?.id;
-  const userRole = session?.user?.role;
   if (!userId) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -27,7 +27,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   if (!document) {
     return NextResponse.json({ error: "Document not found" }, { status: 404 });
   }
-  if (document.vehicle.ownerId !== userId && userRole !== "ADMIN") {
+  if (document.vehicle.ownerId !== userId && !await isCurrentAdmin(userId)) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 

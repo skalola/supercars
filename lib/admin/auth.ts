@@ -1,9 +1,12 @@
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
+import { isCurrentAdmin } from "@/lib/auth/current-user";
 
 export async function getAdminSession() {
   const session = await auth();
-  return session?.user?.role === "ADMIN" ? session : null;
+  if (!session?.user?.id || !await isCurrentAdmin(session.user.id)) return null;
+
+  return { ...session, user: { ...session.user, role: "ADMIN" } };
 }
 
 export async function requireAdmin() {

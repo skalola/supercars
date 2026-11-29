@@ -1,50 +1,45 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
-import {
-  NAV_SESSION_EVENT,
-  readCachedNavigationSession,
-} from "@/components/site/navigation-session-cache";
+import { createContext, useContext, type ReactNode } from "react";
+import { usePrivateViewer } from "@/components/site/use-private-viewer";
+
+type VehicleViewer = { isOwner: boolean; isAdmin: boolean; saved: boolean };
+const PUBLIC_VEHICLE_STATE: VehicleViewer = { isOwner: false, isAdmin: false, saved: false };
 
 type VehicleUserStateValue = {
+  userId: string | null;
   isSignedIn: boolean;
+  isReady: boolean;
   isOwner: boolean;
   isAdmin: boolean;
   saved: boolean;
   setSaved: (saved: boolean) => void;
+  refreshState: () => void;
 };
 
 const VehicleUserStateContext = createContext<VehicleUserStateValue>({
+  userId: null,
   isSignedIn: false,
+  isReady: false,
   isOwner: false,
   isAdmin: false,
   saved: false,
   setSaved: () => undefined,
+  refreshState: () => undefined,
 });
 
 export function VehicleUserStateProvider({ vin, children }: { vin: string; children: ReactNode }) {
-  const isSignedIn = useSyncExternalStore(subscribeToNavigationSession, getNavigationSignedInSnapshot, () => false);
-  const [state, setState] = useState({ isOwner: false, isAdmin: false, saved: false });
-
-  useEffect(() => {
-    if (!isSignedIn) return;
-    const controller = new AbortController();
-    fetch(`/api/account/vehicle-state?vin=${encodeURIComponent(vin)}`, {
-      credentials: "same-origin",
-      cache: "no-store",
-      signal: controller.signal,
-    })
-      .then((response) => response.ok ? response.json() as Promise<typeof state> : null)
-      .then((result) => { if (result) setState(result); })
-      .catch(() => undefined);
-    return () => controller.abort();
-  }, [isSignedIn, vin]);
+  const { data, userId, isSignedIn, isReady, setData, refresh } = usePrivateViewer<VehicleViewer>(`/api/account/vehicle-state?vin=${encodeURIComponent(vin)}`);
+  const state = data ?? PUBLIC_VEHICLE_STATE;
 
   return (
     <VehicleUserStateContext.Provider value={{
+      userId,
       isSignedIn,
+      isReady,
       ...state,
-      setSaved: (saved) => setState((current) => ({ ...current, saved })),
+      setSaved: (saved) => setData((current) => ({ ...current, saved })),
+      refreshState: refresh,
     }}>
       {children}
     </VehicleUserStateContext.Provider>
@@ -53,13 +48,4 @@ export function VehicleUserStateProvider({ vin, children }: { vin: string; child
 
 export function useVehicleUserState() {
   return useContext(VehicleUserStateContext);
-}
-
-function subscribeToNavigationSession(onStoreChange: () => void) {
-  window.addEventListener(NAV_SESSION_EVENT, onStoreChange);
-  return () => window.removeEventListener(NAV_SESSION_EVENT, onStoreChange);
-}
-
-function getNavigationSignedInSnapshot() {
-  return Boolean(readCachedNavigationSession()?.state.isSignedIn);
 }

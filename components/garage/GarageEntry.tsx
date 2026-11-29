@@ -3,48 +3,64 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useNavigationSession } from "@/components/site/use-navigation-session";
 import {
-  NAV_SESSION_EVENT,
-  readCachedNavigationSession,
+  getNavigationSessionSnapshot,
+  refreshNavigationSession,
+  subscribeNavigationSession,
 } from "@/components/site/navigation-session-cache";
-
-type NavigationState = {
-  isSignedIn: boolean;
-  garageHref?: string | null;
-};
 
 export function GarageEntry() {
   const router = useRouter();
-  const [resolved, setResolved] = useState(false);
+  const navigation = useNavigationSession();
+  const [waiting, setWaiting] = useState(true);
+  const [verified, setVerified] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    function resolveNavigation(state: NavigationState | undefined) {
-      if (!state) return;
-      if (state.isSignedIn && state.garageHref && state.garageHref !== "/garage") {
-        router.replace(state.garageHref);
-        return;
-      }
-      setResolved(true);
-    }
-
-    resolveNavigation(readCachedNavigationSession()?.state);
-    function handleSession(event: Event) {
-      resolveNavigation((event as CustomEvent<NavigationState>).detail);
-    }
-    window.addEventListener(NAV_SESSION_EVENT, handleSession);
-    const fallback = window.setTimeout(() => setResolved(true), 3_000);
+    let active = true;
+    const unsubscribe = subscribeNavigationSession(() => {
+      if (!active) return;
+      // Restoring sessionStorage never emits. A subsequent confirmed server
+      // reply can also finish a boot check deferred by an in-flight login action.
+      const confirmed = getNavigationSessionSnapshot();
+      setVerified(Boolean(confirmed));
+      if (confirmed) setWaiting(false);
+    });
+    // A stored display hint can belong to the account used before a login on
+    // another subdomain. Do not navigate until this mount verifies the cookie.
+    void refreshNavigationSession({ force: true }).then((confirmed) => {
+      if (!active) return;
+      setWaiting(false);
+      if (confirmed && getNavigationSessionSnapshot() === confirmed) setVerified(true);
+    });
     return () => {
-      window.removeEventListener(NAV_SESSION_EVENT, handleSession);
-      window.clearTimeout(fallback);
+      active = false;
+      unsubscribe();
     };
-  }, [router]);
+  }, [attempt]);
 
-  if (!resolved) {
+  useEffect(() => {
+    if (!verified || !navigation?.isSignedIn) return;
+    const destination = navigation.garageHref === "/garage" ? "/onboarding" : navigation.garageHref;
+    router.replace(destination);
+  }, [verified, navigation?.isSignedIn, navigation?.garageHref, router]);
+
+  if (!verified || !navigation || navigation.isSignedIn) {
     return (
-      <main className="garage-page-shell" aria-busy="true">
+      <main className="garage-page-shell" aria-busy={waiting}>
         <section className="garage-empty-hero">
           <div className="garage-page-eyebrow">Garage</div>
-          <h1>Opening Your Garage</h1>
+          <h1>{waiting ? "Opening Your Garage" : "Checking your session"}</h1>
+          {!waiting ? (
+            <button type="button" className="garage-primary-button" onClick={() => {
+              setWaiting(true);
+              setVerified(false);
+              setAttempt((current) => current + 1);
+            }}>
+              Try again
+            </button>
+          ) : null}
         </section>
       </main>
     );

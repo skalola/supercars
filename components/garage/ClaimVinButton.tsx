@@ -1,13 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useSyncExternalStore, useTransition, type FormEvent } from "react";
+import { useState, useTransition, type FormEvent } from "react";
 import { createPortal } from "react-dom";
 import { claimVehicleByVin } from "@/app/actions/claim";
-import {
-  NAV_SESSION_EVENT,
-  readCachedNavigationSession,
-} from "@/components/site/navigation-session-cache";
+import { getNavigationSessionSnapshot } from "@/components/site/navigation-session-cache";
+import { useNavigationSession } from "@/components/site/use-navigation-session";
 
 type ClaimVinButtonProps = {
   label?: string;
@@ -17,27 +15,27 @@ type ClaimVinButtonProps = {
   variant?: "hero" | "menu" | "empty";
 };
 
-export function ClaimVinButton({
+export function ClaimVinButton(props: ClaimVinButtonProps) {
+  const session = useNavigationSession();
+  const userId = session?.isSignedIn ? session.userId : null;
+  return <ClaimVinWorkflow key={userId ?? "public"} {...props} userId={userId} />;
+}
+
+function ClaimVinWorkflow({
   label = "Claim Your Car",
   className,
-  isSignedIn,
+  userId,
   onOpen,
   variant = "hero",
-}: ClaimVinButtonProps) {
+}: ClaimVinButtonProps & { userId: string | null }) {
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [vin, setVin] = useState("");
   const [error, setError] = useState("");
   const [isPending, startTransition] = useTransition();
-  const sessionSignedIn = useSyncExternalStore(
-    subscribeToNavigationSession,
-    getNavigationSignedInSnapshot,
-    () => false,
-  );
-  const effectiveSignedIn = typeof isSignedIn === "boolean" ? isSignedIn : sessionSignedIn;
 
   function openWorkflow() {
-    if (!effectiveSignedIn) {
+    if (!userId) {
       router.push("/login");
       return;
     }
@@ -51,6 +49,7 @@ export function ClaimVinButton({
     setError("");
     startTransition(async () => {
       const result = await claimVehicleByVin(vin);
+      if (getNavigationSessionSnapshot()?.userId !== userId) return;
       if (!result.ok) {
         if (result.reason === "unauthenticated") {
           router.push("/login");
@@ -112,13 +111,4 @@ export function ClaimVinButton({
       {modal && typeof document !== "undefined" ? createPortal(modal, document.body) : null}
     </>
   );
-}
-
-function subscribeToNavigationSession(onStoreChange: () => void) {
-  window.addEventListener(NAV_SESSION_EVENT, onStoreChange);
-  return () => window.removeEventListener(NAV_SESSION_EVENT, onStoreChange);
-}
-
-function getNavigationSignedInSnapshot() {
-  return Boolean(readCachedNavigationSession()?.state.isSignedIn);
 }

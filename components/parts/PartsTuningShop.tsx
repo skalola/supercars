@@ -6,10 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getMakerSiteConfig, getMakerSlugFromHostname } from "@/lib/maker-sites/config";
-import {
-  NAV_SESSION_EVENT,
-  readCachedNavigationSession,
-} from "@/components/site/navigation-session-cache";
+import { usePrivateViewer } from "@/components/site/use-private-viewer";
 import { getPartSystemsApiPath } from "@/lib/parts/parts-api";
 import type { PartsStorePage, PartsStoreSummary } from "@/lib/parts/storefront";
 import {
@@ -78,8 +75,15 @@ const EMPTY_PAGE: PartsStorePage = {
   categoryCounts: {},
   brandCounts: {},
 };
+const NO_GARAGE_CARS: PartsGarageCarRow[] = [];
 
-export function PartsTuningShop({
+export function PartsTuningShop(props: PartsTuningShopProps) {
+  const { data, userId } = usePrivateViewer<{ garageCars: PartsGarageCarRow[] }>("/api/account/garage-cars");
+  // Remount the private selections/recommendations when the confirmed account changes.
+  return <PartsTuningShopView key={userId ?? "public"} {...props} garageCars={data?.garageCars ?? NO_GARAGE_CARS} />;
+}
+
+function PartsTuningShopView({
   categories,
   brands,
   garageCars,
@@ -99,8 +103,8 @@ export function PartsTuningShop({
   const requestedModel = fitmentModels.find((model) => (
     model.slug === requestedModelSlug && (!requestedMake || model.makeId === requestedMake.id)
   ));
-  const [availableGarageCars, setAvailableGarageCars] = useState(garageCars);
-  const garageRequestStarted = useRef(false);
+  const availableGarageCars = garageCars;
+  const appliedGarageSelection = useRef("");
   const orderedCategories = useMemo(() => sortCategories(categories), [categories]);
   const initialGarageCar = availableGarageCars.find((car) => car.id === initialGarageCarId) ?? null;
   const [activeGarageCarId, setActiveGarageCarId] = useState(initialGarageCar?.id ?? "");
@@ -142,36 +146,19 @@ export function PartsTuningShop({
   const hasResolvedVehicleSelection = Boolean(selectedMake && selectedModel);
 
   useEffect(() => {
-    function loadGarageCars() {
-      if (garageRequestStarted.current) return;
-      garageRequestStarted.current = true;
-      fetch("/api/account/garage-cars", { credentials: "same-origin", cache: "no-store" })
-        .then(readJson<{ garageCars: PartsGarageCarRow[] }>)
-        .then(({ garageCars: nextCars }) => {
-          setAvailableGarageCars(nextCars);
-          if (!requestedVehicleId) return;
-          const requestedCar = nextCars.find((car) => car.id === `claimed:${requestedVehicleId}`);
-          if (!requestedCar) return;
-          setActiveGarageCarId(requestedCar.id);
-          setActiveMakeId(requestedCar.makeId);
-          setActiveModelId(requestedCar.modelId);
-          setSelectorOpen(false);
-        })
-        .catch(() => {
-          // The public catalog remains available if private garage data cannot load.
-        });
-    }
-
-    const cachedSession = readCachedNavigationSession();
-    if (cachedSession?.state.isSignedIn) loadGarageCars();
-
-    function handleSession(event: Event) {
-      const state = (event as CustomEvent<{ isSignedIn: boolean }>).detail;
-      if (state?.isSignedIn) loadGarageCars();
-    }
-    window.addEventListener(NAV_SESSION_EVENT, handleSession);
-    return () => window.removeEventListener(NAV_SESSION_EVENT, handleSession);
-  }, [requestedVehicleId]);
+    const requestedId = requestedVehicleId ? `claimed:${requestedVehicleId}` : initialGarageCarId;
+    if (!requestedId || appliedGarageSelection.current === requestedId) return;
+    const requestedCar = availableGarageCars.find((car) => car.id === requestedId);
+    if (!requestedCar) return;
+    appliedGarageSelection.current = requestedId;
+    // URL selection may resolve only after the authenticated garage request completes.
+    queueMicrotask(() => {
+      setActiveGarageCarId(requestedCar.id);
+      setActiveMakeId(requestedCar.makeId);
+      setActiveModelId(requestedCar.modelId);
+      setSelectorOpen(false);
+    });
+  }, [availableGarageCars, initialGarageCarId, requestedVehicleId]);
 
   useEffect(() => {
     if (requestedMakeSlug || requestedModelSlug || requestedVehicleId || activeMakeId || activeModelId) return;

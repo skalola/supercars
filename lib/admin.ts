@@ -1,9 +1,8 @@
-import { auth } from "@/auth";
+import { getAdminSession } from "@/lib/admin/auth";
 
 export async function requireAdmin() {
-  const session = await auth();
-  if (session?.user?.role !== "ADMIN") {
-    return null;
-  }
-  return session.user;
+  // Preserve this legacy helper's nullable-user return shape while sharing the
+  // same current-role authority check as administrative routes and actions.
+  const session = await getAdminSession();
+  return session?.user ?? null;
 }

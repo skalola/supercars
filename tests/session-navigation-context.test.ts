@@ -24,6 +24,8 @@ test("builds user navigation entirely from session claims", () => {
   } satisfies Session);
 
   assert.deepEqual(context, {
+    userId: "user-1",
+    expiresAt: "2099-01-01T00:00:00.000Z",
     isSignedIn: true,
     isAdmin: false,
     userLabel: "rsxshiv",
@@ -53,7 +55,7 @@ test("routes administrators to the command center without exposing an avatar", (
   assert.equal(context.profileImageUrl, null);
 });
 
-test("uses the unified garage when an existing session has no username claim", () => {
+test("signed-in users without a username enter onboarding instead of seeing the signed-out garage", () => {
   const context = getSessionNavigationContext({
     user: {
       id: "user-2",
@@ -65,7 +67,29 @@ test("uses the unified garage when an existing session has no username claim", (
   } satisfies Session);
 
   assert.equal(context.userLabel, "Existing User");
-  assert.equal(context.profileHref, "/garage");
-  assert.equal(context.garageHref, "/garage");
+  assert.equal(context.userId, "user-2");
+  assert.equal(context.profileHref, "/onboarding");
+  assert.equal(context.garageHref, "/onboarding");
   assert.equal(context.trackersHref, null);
+});
+
+test("anonymous navigation cannot retain an old identity or session expiry", () => {
+  assert.equal(signedOutSessionNavigation.userId, null);
+  assert.equal(signedOutSessionNavigation.expiresAt, null);
+  assert.equal(signedOutSessionNavigation.isSignedIn, false);
+});
+
+test("administrators retain dashboard access while their personal garage needs onboarding", () => {
+  const context = getSessionNavigationContext({
+    user: { id: "admin-new", role: "ADMIN", username: null, name: "Admin" },
+    expires: "2099-01-01T00:00:00.000Z",
+  } satisfies Session);
+
+  assert.equal(context.profileHref, "/admin");
+  assert.equal(context.garageHref, "/onboarding");
+  assert.equal(context.userId, "admin-new");
+});
+
+test("a malformed session without a user identity is treated as signed out", () => {
+  assert.deepEqual(getSessionNavigationContext({ expires: "2099-01-01T00:00:00.000Z" } as Session), signedOutSessionNavigation);
 });

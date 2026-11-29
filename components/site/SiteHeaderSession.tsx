@@ -1,107 +1,56 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { SiteHeader, type SiteHeaderProps } from "@/components/site/SiteHeader";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { signedOutSessionNavigation } from "@/lib/auth/session-context";
+import { useNavigationSession } from "@/components/site/use-navigation-session";
 import {
-  NAV_SESSION_KEY,
-  notifyNavigationSession,
-  readCachedNavigationSession,
+  clearCachedNavigationSession,
+  listenForNavigationSessionChanges,
+  refreshNavigationSession,
 } from "@/components/site/navigation-session-cache";
 
-const SIGNED_IN_NAV_SESSION_TTL_MS = 30 * 60 * 1000;
-const SIGNED_OUT_NAV_SESSION_TTL_MS = 2 * 60 * 1000;
-
-type CachedNavigation = {
-  cachedAt: number;
-  state: SiteHeaderProps;
-};
-
-const signedOutNavigation: SiteHeaderProps = {
-  isSignedIn: false,
-  isAdmin: false,
-  userLabel: "Profile",
-  profileHref: "/login",
-  garageHref: "/garage",
-  trackersHref: null,
-  profileImageUrl: null,
-};
-
 export function SiteHeaderSession() {
-  const [navigation, setNavigation] = useState<SiteHeaderProps>(signedOutNavigation);
+  const navigation = useNavigationSession();
+  const pathname = usePathname();
+  const previousPath = useRef(pathname);
 
   useEffect(() => {
-    const controller = new AbortController();
-    const cached = readCachedNavigation();
-
-    if (cached) {
-      queueMicrotask(() => {
-        setNavigation(cached);
-        notifyNavigationSession(cached);
-      });
-      return () => controller.abort();
-    }
-
-    fetch("/api/account/navigation", {
-      credentials: "same-origin",
-      cache: "no-store",
-      signal: controller.signal,
-    })
-      .then(async (response) => {
-        if (!response.ok) throw new Error(`Navigation session request failed (${response.status}).`);
-        return response.json() as Promise<Partial<SiteHeaderProps>>;
-      })
-      .then((result) => {
-        const nextState: SiteHeaderProps = result.isSignedIn
-          ? {
-              isSignedIn: true,
-              isAdmin: Boolean(result.isAdmin),
-              userLabel: result.userLabel || "Profile",
-              profileHref: result.profileHref || "/garage",
-              garageHref: result.garageHref || "/garage",
-              trackersHref: result.trackersHref || null,
-              profileImageUrl: result.profileImageUrl || null,
-            }
-          : signedOutNavigation;
-
-        setNavigation(nextState);
-        writeCachedNavigation(nextState);
-        notifyNavigationSession(nextState);
-      })
-      .catch((error) => {
-        if (error instanceof DOMException && error.name === "AbortError") return;
-        setNavigation(signedOutNavigation);
-      });
-
-    return () => controller.abort();
+    // One JWT-only request on a new document verifies any sessionStorage hint
+    // and forwards the renewed cookie. Mounted consumers share this request.
+    void refreshNavigationSession({ force: true });
+    const stopListening = listenForNavigationSessionChanges();
+    let focusTimeout: number | undefined;
+    const checkWhenVisible = () => {
+      if (document.visibilityState !== "visible") return;
+      // Shared login cookies cross maker subdomains; localStorage signals do not.
+      // Merge the paired focus/visibility events, then check the actual cookie
+      // even when this origin still has a fresh display hint. No polling.
+      window.clearTimeout(focusTimeout);
+      focusTimeout = window.setTimeout(() => {
+        focusTimeout = undefined;
+        void refreshNavigationSession({ force: true });
+      }, 150);
+    };
+    window.addEventListener("focus", checkWhenVisible);
+    document.addEventListener("visibilitychange", checkWhenVisible);
+    return () => {
+      window.clearTimeout(focusTimeout);
+      stopListening();
+      window.removeEventListener("focus", checkWhenVisible);
+      document.removeEventListener("visibilitychange", checkWhenVisible);
+    };
   }, []);
 
-  return <SiteHeader {...navigation} />;
-}
+  useEffect(() => {
+    const previous = previousPath.current;
+    previousPath.current = pathname;
+    if (previous === pathname) return;
+    const sessionActionFinished = previous === "/login" || previous === "/onboarding";
+    if (previous === "/onboarding") clearCachedNavigationSession();
+    void refreshNavigationSession({ force: sessionActionFinished });
+  }, [pathname]);
 
-function readCachedNavigation() {
-  try {
-    const cached = readCachedNavigationSession() as CachedNavigation | null;
-    if (!cached) return null;
-    const ttl = cached.state?.isSignedIn
-      ? SIGNED_IN_NAV_SESSION_TTL_MS
-      : SIGNED_OUT_NAV_SESSION_TTL_MS;
-    if (!cached.cachedAt || Date.now() - cached.cachedAt > ttl) {
-      window.sessionStorage.removeItem(NAV_SESSION_KEY);
-      return null;
-    }
-    return cached.state;
-  } catch {
-    return null;
-  }
-}
-
-function writeCachedNavigation(state: SiteHeaderProps) {
-  try {
-    window.sessionStorage.setItem(
-      NAV_SESSION_KEY,
-      JSON.stringify({ cachedAt: Date.now(), state } satisfies CachedNavigation),
-    );
-  } catch {
-    // Navigation still works when storage is unavailable.
-  }
+  return <SiteHeader {...(navigation ?? signedOutSessionNavigation)} />;
 }

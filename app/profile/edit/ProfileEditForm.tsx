@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useState } from "react";
 import Image from "next/image";
 import { updateProfileAction, type UpdateProfileState } from "@/app/actions/profile";
+import { broadcastNavigationSessionChange, clearCachedNavigationSession, refreshNavigationSession } from "@/components/site/navigation-session-cache";
 
 type ProfileEditFormProps = {
   user: {
@@ -16,7 +17,15 @@ type ProfileEditFormProps = {
 const initialState: UpdateProfileState = {};
 
 export function ProfileEditForm({ user }: ProfileEditFormProps) {
-  const [state, action, pending] = useActionState(updateProfileAction, initialState);
+  const [state, action, pending] = useActionState(async (previous: UpdateProfileState, formData: FormData) => {
+    const result = await updateProfileAction(previous, formData);
+    if (result.ok) {
+      clearCachedNavigationSession();
+      await refreshNavigationSession({ force: true });
+      broadcastNavigationSessionChange();
+    }
+    return result;
+  }, initialState);
   const [previewUrl, setPreviewUrl] = useState<string | null>(user.image);
 
   useEffect(() => {

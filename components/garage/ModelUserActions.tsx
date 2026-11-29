@@ -1,15 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore, useTransition } from "react";
+import { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { toggleGarageItem } from "@/app/actions/garage";
-import {
-  NAV_SESSION_EVENT,
-  readCachedNavigationSession,
-} from "@/components/site/navigation-session-cache";
+import { getNavigationSessionSnapshot } from "@/components/site/navigation-session-cache";
+import { usePrivateViewer } from "@/components/site/use-private-viewer";
 
 type ModelState = { saved: boolean; claimedVin: string | null };
+const PUBLIC_MODEL_STATE: ModelState = { saved: false, claimedVin: null };
 
 export function ModelUserActions({
   modelId,
@@ -21,51 +20,41 @@ export function ModelUserActions({
   partsHref: string;
 }) {
   const router = useRouter();
-  const [state, setState] = useState<ModelState>({ saved: false, claimedVin: null });
-  const isSignedIn = useSyncExternalStore(
-    subscribeToNavigationSession,
-    getNavigationSignedInSnapshot,
-    () => false,
-  );
+  const { data, userId, isSignedIn, isReady, setData, refresh } = usePrivateViewer<ModelState>(`/api/account/model-state?modelId=${encodeURIComponent(modelId)}`);
+  const state = data ?? PUBLIC_MODEL_STATE;
   const [isPending, startTransition] = useTransition();
-
-  useEffect(() => {
-    if (!isSignedIn) return;
-    const controller = new AbortController();
-    fetch(`/api/account/model-state?modelId=${encodeURIComponent(modelId)}`, {
-      credentials: "same-origin",
-      cache: "no-store",
-      signal: controller.signal,
-    })
-      .then((response) => response.ok ? response.json() as Promise<ModelState> : null)
-      .then((result) => { if (result) setState(result); })
-      .catch(() => undefined);
-    return () => {
-      controller.abort();
-    };
-  }, [isSignedIn, modelId]);
 
   function toggleSaved() {
     if (!isSignedIn) {
       router.push(`/login?returnTo=${encodeURIComponent(returnPath)}`);
       return;
     }
+    if (!isReady || isPending || getNavigationSessionSnapshot()?.userId !== userId) return;
     const previous = state.saved;
-    setState((current) => ({ ...current, saved: !current.saved }));
+    setData((current) => ({ ...current, saved: !previous }));
     startTransition(async () => {
-      const result = await toggleGarageItem(modelId);
-      if (!result.ok) {
-        setState((current) => ({ ...current, saved: previous }));
-        if (result.reason === "unauthenticated") router.push(`/login?returnTo=${encodeURIComponent(returnPath)}`);
-        return;
+      try {
+        const result = await toggleGarageItem(modelId);
+        if (getNavigationSessionSnapshot()?.userId !== userId) return;
+        if (!result.ok) {
+          setData((current) => ({ ...current, saved: previous }));
+          if (result.reason === "unauthenticated") router.push(`/login?returnTo=${encodeURIComponent(returnPath)}`);
+          return;
+        }
+        setData((current) => ({ ...current, saved: Boolean(result.saved) }));
+      } catch {
+        setData((current) => ({ ...current, saved: previous }));
+      } finally {
+        // Removing a saved model can also release its VIN. Re-read the actual
+        // ownership result instead of replacing verified fields with defaults.
+        refresh();
       }
-      setState((current) => ({ ...current, saved: Boolean(result.saved) }));
     });
   }
 
   return (
     <aside className="vehicle-intelligence-actions model-intelligence-actions" aria-label="Model actions">
-      <button type="button" onClick={toggleSaved} disabled={isPending}>
+      <button type="button" onClick={toggleSaved} disabled={isPending || (isSignedIn && !isReady)}>
         <span aria-hidden="true">{state.saved ? "✓" : "♡"}</span>
         {state.saved ? "Remove Dream Car" : "Add to Dream Garage"}
       </button>
@@ -77,13 +66,4 @@ export function ModelUserActions({
       <Link href={partsHref}><span aria-hidden="true">⌘</span>View Parts</Link>
     </aside>
   );
-}
-
-function subscribeToNavigationSession(onStoreChange: () => void) {
-  window.addEventListener(NAV_SESSION_EVENT, onStoreChange);
-  return () => window.removeEventListener(NAV_SESSION_EVENT, onStoreChange);
-}
-
-function getNavigationSignedInSnapshot() {
-  return Boolean(readCachedNavigationSession()?.state.isSignedIn);
 }

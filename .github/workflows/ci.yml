@@ -11,23 +11,25 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     services:
       postgres:
         image: postgres:17-alpine
         env:
           POSTGRES_USER: ci
           POSTGRES_PASSWORD: ci
-          POSTGRES_DB: ci
+          POSTGRES_DB: supercardash_e2e
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U ci -d ci"
+          --health-cmd "pg_isready -U ci -d supercardash_e2e"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
     env:
-      DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/ci
+      DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/supercardash_e2e
+      E2E_DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/supercardash_e2e
+      E2E_BASE_URL: http://127.0.0.1:3100
       AUTH_SECRET: ci-only-auth-secret-not-used-in-production
       NEXTAUTH_SECRET: ci-only-auth-secret-not-used-in-production
       NEXT_PUBLIC_APP_URL: http://localhost:3000
@@ -43,7 +45,15 @@ jobs:
       - run: npm ci
       - run: npm audit --audit-level=high
       - run: npx prisma validate
-      - run: npx prisma db push --skip-generate
+      - run: npm run test:e2e:prepare
       - run: npm run lint:critical
       - run: npm test
-      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e:build
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: session-access-browser-report
+          path: tests/e2e/.artifacts/
+          retention-days: 7

@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { addMeetPhotoAction, manageMeetRsvpAction, updateHostedMeetAction } from "@/app/actions/meets";
 import { AllowedMakesDropdown } from "@/app/meets/AllowedMakesDropdown";
 import { HostCancelMeetForm } from "@/components/meets/HostCancelMeetForm";
 import type { MakeOption } from "@/lib/makes/catalog";
 import { MEET_TYPE_OPTIONS, normalizeMeetType } from "@/lib/meets/meet-types";
-import { NAV_SESSION_EVENT, readCachedNavigationSession } from "@/components/site/navigation-session-cache";
+import { usePrivateViewer } from "@/components/site/use-private-viewer";
+import { PrivateViewerFormRefresh } from "@/components/site/PrivateViewerFormRefresh";
 
 type ViewerMeet = {
   id: string; title: string; type: string; startsAt: string; capacity: number | null; city: string; state: string;
@@ -27,7 +27,7 @@ type MeetViewerPayload = {
   host?: { meet: ViewerMeet; attendees: Attendee[]; hostableClubs: Array<{ id: string; name: string; city: string; state: string }>; makeOptions: MakeOption[] } | null;
 };
 
-const requests = new Map<string, Promise<MeetViewerPayload>>();
+const viewerUrl = (slug: string) => `/api/account/meet-viewer?${new URLSearchParams({ slug })}`;
 
 export function MeetHostCancel({ slug, meetId, meetTitle }: { slug: string; meetId: string; meetTitle: string }) {
   const viewer = useMeetViewer(slug);
@@ -54,6 +54,7 @@ export function MeetHostTools({ slug }: { slug: string }) {
     <article id="host-tools" className="meet-host-tools-panel">
       <div className="meets-panel-title"><span>Host Console</span><strong>Edit Meet</strong></div>
       <form action={updateHostedMeetAction} className="meet-host-form is-compact">
+        <PrivateViewerFormRefresh url={viewerUrl(slug)} />
         <input type="hidden" name="meetId" value={meet.id} />
         <div className="meet-host-grid">
           <label><span>Event Name</span><input name="title" defaultValue={meet.title} required /></label>
@@ -79,7 +80,7 @@ export function MeetHostTools({ slug }: { slug: string }) {
           <div className="meet-attendee-list">{host.attendees.map((rsvp) => <div key={rsvp.id} className="meet-attendee-row">
             <div><strong>{rsvp.user.name || rsvp.user.username || rsvp.user.email || "Member"}</strong><span>{rsvp.vehicle ? `${rsvp.vehicle.year || ""} ${rsvp.vehicle.model.make.name} ${rsvp.vehicle.model.name}`.trim() : "No vehicle selected"}</span></div>
             <span className="meet-attendee-status">{formatStatus(rsvp.status)}</span>
-            <form action={manageMeetRsvpAction}><input type="hidden" name="rsvpId" value={rsvp.id} /><button type="submit" name="action" value="GOING">Approve</button><button type="submit" name="action" value="WAITLISTED">Waitlist</button><button type="submit" name="action" value="REMOVE">Remove</button></form>
+            <form action={manageMeetRsvpAction}><PrivateViewerFormRefresh url={viewerUrl(slug)} /><input type="hidden" name="rsvpId" value={rsvp.id} /><button type="submit" name="action" value="GOING">Approve</button><button type="submit" name="action" value="WAITLISTED">Waitlist</button><button type="submit" name="action" value="REMOVE">Remove</button></form>
           </div>)}</div>
         </> : <p className="meet-empty-note">No attendees yet.</p>}
       </div>
@@ -91,6 +92,7 @@ export function MeetPhotoUpload({ slug, meetId, completed }: { slug: string; mee
   const viewer = useMeetViewer(slug);
   if (!completed || !viewer?.signedIn) return null;
   return <form action={addMeetPhotoAction} className="meet-photo-form">
+    <PrivateViewerFormRefresh url={viewerUrl(slug)} />
     <input type="hidden" name="meetId" value={meetId} />
     <label><span>Upload Photo</span><input type="file" name="photoFile" accept="image/jpeg,image/png,image/webp" /></label>
     <label><span>Vehicle</span><select name="vehicleId" defaultValue=""><option value="">No vehicle tag</option>{(viewer.garageVehicles || []).map((vehicle) => <option key={vehicle.id} value={vehicle.id}>{vehicle.year} {vehicle.model.make.name} {vehicle.model.name}</option>)}</select></label>
@@ -101,23 +103,7 @@ export function MeetPhotoUpload({ slug, meetId, completed }: { slug: string; mee
 }
 
 function useMeetViewer(slug: string) {
-  const [viewer, setViewer] = useState<MeetViewerPayload | null>(null);
-  useEffect(() => {
-    function load() {
-      let request = requests.get(slug);
-      if (!request) {
-        request = fetch(`/api/account/meet-viewer?${new URLSearchParams({ slug })}`, { credentials: "same-origin", cache: "no-store" })
-          .then(async (response) => response.ok ? response.json() as Promise<MeetViewerPayload> : { signedIn: true });
-        requests.set(slug, request);
-      }
-      request.then(setViewer).catch(() => setViewer({ signedIn: true }));
-    }
-    if (readCachedNavigationSession()?.state.isSignedIn) load();
-    function handleSession(event: Event) { if ((event as CustomEvent<{ isSignedIn: boolean }>).detail?.isSignedIn) load(); }
-    window.addEventListener(NAV_SESSION_EVENT, handleSession);
-    return () => window.removeEventListener(NAV_SESSION_EVENT, handleSession);
-  }, [slug]);
-  return viewer;
+  return usePrivateViewer<MeetViewerPayload>(viewerUrl(slug)).data;
 }
 
 function formatDateTimeLocal(value: string) { const date = new Date(value); const pad = (part: number) => String(part).padStart(2, "0"); return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`; }

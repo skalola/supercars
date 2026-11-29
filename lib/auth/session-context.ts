@@ -1,6 +1,8 @@
 import type { Session } from "next-auth";
 
 export type SessionNavigationContext = {
+  userId: string | null;
+  expiresAt: string | null;
   isSignedIn: boolean;
   isAdmin: boolean;
   userLabel: string;
@@ -11,6 +13,8 @@ export type SessionNavigationContext = {
 };
 
 export const signedOutSessionNavigation: SessionNavigationContext = {
+  userId: null,
+  expiresAt: null,
   isSignedIn: false,
   isAdmin: false,
   userLabel: "Profile",
@@ -26,9 +30,11 @@ export function getSessionNavigationContext(session: Session | null): SessionNav
 
   const username = normalizeUsername(user.username);
   const isAdmin = user.role === "ADMIN";
-  const garageHref = username ? `/garage/${encodeURIComponent(username)}` : "/garage";
+  const garageHref = username ? `/garage/${encodeURIComponent(username)}` : "/onboarding";
 
   return {
+    userId: user.id,
+    expiresAt: session?.expires || null,
     isSignedIn: true,
     isAdmin,
     userLabel: username || user.name || user.email || "Profile",

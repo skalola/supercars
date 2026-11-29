@@ -6,6 +6,7 @@ import { ensureDefaultClubMembership } from "@/lib/clubs/default-club";
 import { prisma } from "@/lib/prisma";
 import { enforceActionRateLimit, hashRateLimitIdentifier } from "@/lib/security/action-rate-limit";
 import { verifyPassword } from "@/lib/auth/password";
+import { getGoogleCredentials, getSharedSessionCookie } from "@/lib/auth/session-config";
 
 const credentialUserSelect = {
   id: true,
@@ -153,18 +154,7 @@ const testCredentialProviders = testCredentialsEnabled
     ]
   : [];
 
-const sharedSessionCookie = process.env.NODE_ENV === "production"
-  ? {
-      name: "__Secure-supercardash.session-token",
-      options: {
-        domain: ".supercardash.com",
-        httpOnly: true,
-        sameSite: "lax" as const,
-        path: "/",
-        secure: true,
-      },
-    }
-  : undefined;
+const sharedSessionCookie = getSharedSessionCookie(process.env);
 
 export const { handlers: { GET, POST }, auth, signIn, signOut, unstable_update: updateSession } = NextAuth({
   adapter: PrismaAdapter(prisma),
@@ -173,7 +163,7 @@ export const { handlers: { GET, POST }, auth, signIn, signOut, unstable_update: 
   },
   cookies: sharedSessionCookie ? { sessionToken: sharedSessionCookie } : undefined,
   providers: [
-    Google,
+    Google(getGoogleCredentials(process.env)),
     accountCredentialProvider,
     ...testCredentialProviders,
   ],

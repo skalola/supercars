@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { logoutAction } from "@/app/actions/auth-session";
 import { ClaimVinButton } from "@/components/garage/ClaimVinButton";
-import { clearCachedNavigationSession } from "@/components/site/navigation-session-cache";
+import { runSessionMutation } from "@/components/site/navigation-session-cache";
 import { MAKER_SITE_CONFIGS, getMakerSiteConfig, getMakerSlugFromHostname } from "@/lib/maker-sites/config";
 
 export type SiteHeaderProps = {
@@ -273,7 +273,7 @@ export function SiteHeader({ isSignedIn, isAdmin, userLabel, profileHref, garage
               <Link href="/transactions" className="site-account-link" role="menuitem" onClick={closeMenus}>
                 Transactions
               </Link>
-              <form action={logoutAction} onSubmit={clearCachedNavigationSession}>
+              <form action={() => runSessionMutation(logoutAction)}>
                 <button type="submit" className="site-account-button" role="menuitem">
                   Log out
                 </button>

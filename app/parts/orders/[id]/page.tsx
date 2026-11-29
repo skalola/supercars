@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { auth } from "@/auth";
+import { isCurrentAdmin } from "@/lib/auth/current-user";
 import { prisma } from "@/lib/prisma";
 import { databaseIdSchema } from "@/lib/validation/common-inputs";
 import UserPartOrderControls from "./UserPartOrderControls";
@@ -9,11 +10,12 @@ import UserPartOrderIssueControl from "./UserPartOrderIssueControl";
 export default async function UserPartOrderPage({ params }: { params: Promise<{ id: string }> }) {
   const session = await auth();
   const userId = session?.user?.id;
-  const isAdmin = session?.user?.role === "ADMIN";
   const { id } = await params;
   const orderId = databaseIdSchema.safeParse(id);
   if (!userId) redirect(`/login?returnTo=${encodeURIComponent(`/parts/orders/${id}`)}`);
   if (!orderId.success) notFound();
+
+  const isAdmin = await isCurrentAdmin(userId);
 
   const order = await prisma.userPartOrder.findFirst({
     where: isAdmin

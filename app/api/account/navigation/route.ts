@@ -4,10 +4,11 @@ import { getSessionNavigationContext } from "@/lib/auth/session-context";
 
 export const runtime = "nodejs";
 
-export async function GET() {
-  const session = await auth();
+// The wrapper forwards Auth.js's refreshed Set-Cookie to the browser. Calling
+// auth() and rebuilding the response here silently drops session renewal.
+export const GET = auth((request) => {
   return NextResponse.json(
-    getSessionNavigationContext(session),
+    getSessionNavigationContext(request.auth),
     { headers: { "Cache-Control": "private, no-store" } },
   );
-}
+});

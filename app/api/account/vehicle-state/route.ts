@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/auth";
+import { isCurrentAdmin } from "@/lib/auth/current-user";
 import { prisma } from "@/lib/prisma";
 
 export const runtime = "nodejs";
@@ -24,7 +25,7 @@ export async function GET(request: NextRequest) {
   });
   if (!vehicle) return NextResponse.json({ error: "Vehicle not found." }, { status: 404 });
 
-  const isAdmin = session.user.role === "ADMIN";
+  const isAdmin = session.user.role === "ADMIN" && await isCurrentAdmin(session.user.id);
   const isOwner = (vehicle.ownerId === session.user.id && vehicle.status === "CLAIMED")
     || (isAdmin && vehicle.inventoryStatus === "ADMIN_TEST");
   const garageItem = await prisma.garageItem.findUnique({

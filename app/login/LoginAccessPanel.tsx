@@ -2,7 +2,7 @@
 
 import { useActionState, useState } from "react";
 import type { AuthActionState } from "@/app/actions/auth-account";
-import { clearCachedNavigationSession } from "@/components/site/navigation-session-cache";
+import { runSessionMutation } from "@/components/site/navigation-session-cache";
 
 type AuthAction = (state: AuthActionState, formData: FormData) => Promise<AuthActionState>;
 
@@ -22,9 +22,9 @@ export default function LoginAccessPanel({
   googleAction,
 }: LoginAccessPanelProps) {
   const [mode, setMode] = useState<"signin" | "register">("signin");
-  const [signInState, submitSignIn, signInPending] = useActionState(signInAction, initialState);
+  const [signInState, submitSignIn, signInPending] = useActionState((state: AuthActionState, formData: FormData) => runSessionMutation(() => signInAction(state, formData)), initialState);
   const [registrationState, submitRegistration, registrationPending] = useActionState(
-    registrationAction,
+    (state: AuthActionState, formData: FormData) => runSessionMutation(() => registrationAction(state, formData)),
     initialState,
   );
   const isRegistering = mode === "register";
@@ -42,7 +42,7 @@ export default function LoginAccessPanel({
 
       <div className="auth-form-stack">
         {isRegistering ? (
-          <form action={submitRegistration} className="auth-form" key="register" onSubmit={clearCachedNavigationSession}>
+          <form action={submitRegistration} className="auth-form" key="register">
             <strong>Register</strong>
             <input type="hidden" name="returnTo" value={returnTo} />
             <input name="username" type="text" placeholder="Username" aria-label="Username" autoComplete="off" required />
@@ -75,7 +75,7 @@ export default function LoginAccessPanel({
             </button>
           </form>
         ) : (
-          <form action={submitSignIn} className="auth-form" key="signin" onSubmit={clearCachedNavigationSession}>
+          <form action={submitSignIn} className="auth-form" key="signin">
             <strong>Account login</strong>
             <input type="hidden" name="returnTo" value={returnTo} />
             <input
@@ -118,7 +118,7 @@ export default function LoginAccessPanel({
           <span>or</span>
           <span />
         </div>
-        <form action={googleAction} onSubmit={clearCachedNavigationSession}>
+        <form action={() => runSessionMutation(googleAction)}>
           <button type="submit" className="auth-google-button">
             Continue with Google
           </button>

@@ -3,6 +3,7 @@
 import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
+import { isCurrentAdmin } from "@/lib/auth/current-user";
 import { createClubInviteToken, verifyClubInviteToken } from "@/lib/clubs/invite-token";
 import { isUploadableImageFile, uploadPublicImage } from "@/lib/media/upload-storage";
 import { prisma } from "@/lib/prisma";
@@ -353,7 +354,7 @@ export async function createClubInviteAction(formData: FormData) {
   ]);
 
   if (!club) throw new Error("Club not found.");
-  if (membership?.status !== ACTIVE_MEMBER_STATUS && session.user.role !== "ADMIN") {
+  if (membership?.status !== ACTIVE_MEMBER_STATUS && !await isCurrentAdmin(userId)) {
     throw new Error("Only active club members can invite drivers.");
   }
 
@@ -415,14 +416,14 @@ export async function acceptClubInviteAction(formData: FormData) {
 }
 
 async function canModerateClub(clubId: string, userId: string) {
-  const [user, member] = await Promise.all([
-    prisma.user.findUnique({ where: { id: userId }, select: { role: true } }),
+  const [isAdmin, member] = await Promise.all([
+    isCurrentAdmin(userId),
     prisma.carClubMember.findUnique({
       where: { clubId_userId: { clubId, userId } },
       select: { role: true, status: true },
     }),
   ]);
-  if (user?.role === "ADMIN") return true;
+  if (isAdmin) return true;
   return Boolean(member?.status === ACTIVE_MEMBER_STATUS && ["OWNER", "MODERATOR"].includes(member.role));
 }
 

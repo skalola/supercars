@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import {
   leaveClubAction,
   manageClubMemberAction,
@@ -10,7 +9,8 @@ import {
   updateClubProfileAction,
 } from "@/app/actions/clubs";
 import type { MakeOption } from "@/lib/makes/catalog";
-import { NAV_SESSION_EVENT, readCachedNavigationSession } from "@/components/site/navigation-session-cache";
+import { usePrivateViewer } from "@/components/site/use-private-viewer";
+import { PrivateViewerFormRefresh } from "@/components/site/PrivateViewerFormRefresh";
 import ClubConfirmButton from "./ClubConfirmButton";
 import ClubEditModal from "./ClubEditModal";
 import ClubInviteLink from "./ClubInviteLink";
@@ -32,7 +32,7 @@ type ViewerPayload = {
   } | null;
 };
 
-const viewerRequests = new Map<string, Promise<ViewerPayload>>();
+const viewerUrl = (slug: string) => `/api/account/club-viewer?${new URLSearchParams({ slug })}`;
 
 export function ClubViewerActions({ clubId, slug }: { clubId: string; slug: string }) {
   const viewer = useClubViewer(slug);
@@ -40,11 +40,11 @@ export function ClubViewerActions({ clubId, slug }: { clubId: string; slug: stri
     <div className="club-detail-actions">
       {viewer?.signedIn ? (
         viewer.membership?.status === "ACTIVE" && !viewer.isCreator ? (
-          <form action={leaveClubAction}><input type="hidden" name="clubId" value={clubId} /><button type="submit" className="meets-secondary-button">Leave Club</button></form>
+          <form action={leaveClubAction}><PrivateViewerFormRefresh url={viewerUrl(slug)} /><input type="hidden" name="clubId" value={clubId} /><button type="submit" className="meets-secondary-button">Leave Club</button></form>
         ) : viewer.membership?.status === "PENDING" ? (
           <span className="club-status-pill">Request Pending</span>
         ) : viewer.membership?.status === "ACTIVE" ? null : (
-          <form action={requestJoinClubAction}><input type="hidden" name="clubId" value={clubId} /><button type="submit" className="meets-primary-button">Join Club</button></form>
+          <form action={requestJoinClubAction}><PrivateViewerFormRefresh url={viewerUrl(slug)} /><input type="hidden" name="clubId" value={clubId} /><button type="submit" className="meets-primary-button">Join Club</button></form>
         )
       ) : <Link href={`/login?returnTo=${encodeURIComponent(`/clubs/${slug}`)}`} className="meets-primary-button">Sign In to Join</Link>}
       <Link href={`/meets/host?club=${slug}`} className="meets-secondary-button">Host a Meet</Link>
@@ -65,6 +65,7 @@ export function ClubMemberControls({ clubId, clubName, slug }: { clubId: string;
       {moderation ? (
         <ClubEditModal>
           <form action={updateClubProfileAction} className="club-form">
+            <PrivateViewerFormRefresh url={viewerUrl(slug)} />
             <input type="hidden" name="clubId" value={clubId} />
             <div className="meets-panel-title"><span>Club Profile</span><strong>Edit Details</strong></div>
             <label><span>Club Name</span><input name="name" defaultValue={moderation.club.name} required /></label>
@@ -78,6 +79,7 @@ export function ClubMemberControls({ clubId, clubName, slug }: { clubId: string;
             <button type="submit">Save Club</button>
           </form>
           <form action={updateClubModelsAction} className="club-form">
+            <PrivateViewerFormRefresh url={viewerUrl(slug)} />
             <input type="hidden" name="clubId" value={clubId} />
             <div className="meets-panel-title"><span>Model Links</span><strong>Edit Makes & Models</strong></div>
             <ClubModelSelector makes={moderation.makeOptions} initialModels={moderation.models.map(({ model }) => model)} initialModelIds={moderation.models.map(({ modelId }) => modelId)} />
@@ -86,8 +88,8 @@ export function ClubMemberControls({ clubId, clubName, slug }: { clubId: string;
           <section className="club-edit-section">
             <div className="meets-panel-title"><span>Members</span><strong>Requests & Roles</strong></div>
             <div className="club-moderation-list">
-              {pending.map((member) => <MemberModerationRow key={member.id} member={member} pending />)}
-              {active.map((member) => <MemberModerationRow key={member.id} member={member} />)}
+              {pending.map((member) => <MemberModerationRow key={member.id} member={member} slug={slug} pending />)}
+              {active.map((member) => <MemberModerationRow key={member.id} member={member} slug={slug} />)}
             </div>
             {pending.length === 0 && active.length === 0 ? <p className="meet-empty-note">No membership actions pending.</p> : null}
           </section>
@@ -97,11 +99,12 @@ export function ClubMemberControls({ clubId, clubName, slug }: { clubId: string;
   );
 }
 
-function MemberModerationRow({ member, pending = false }: { member: NonNullable<ViewerPayload["moderation"]>["members"][number]; pending?: boolean }) {
+function MemberModerationRow({ member, slug, pending = false }: { member: NonNullable<ViewerPayload["moderation"]>["members"][number]; slug: string; pending?: boolean }) {
   return (
     <div className="club-moderation-row">
       <div><strong>{member.user.name || member.user.username || member.user.email || "Member"}</strong><span>{pending ? "Pending approval" : member.role}</span></div>
       <form action={manageClubMemberAction}>
+        <PrivateViewerFormRefresh url={viewerUrl(slug)} />
         <input type="hidden" name="memberId" value={member.id} />
         {pending ? <button type="submit" name="action" value="APPROVE">Approve</button> : null}
         <ClubConfirmButton name="action" value={pending ? "DECLINE" : member.role === "MODERATOR" ? "DEMOTE" : "PROMOTE"} message={pending ? "Decline this club request?" : member.role === "MODERATOR" ? "Demote this moderator to member?" : "Promote this member to moderator?"}>{pending ? "Decline" : member.role === "MODERATOR" ? "Demote" : "Promote"}</ClubConfirmButton>
@@ -112,21 +115,5 @@ function MemberModerationRow({ member, pending = false }: { member: NonNullable<
 }
 
 function useClubViewer(slug: string) {
-  const [viewer, setViewer] = useState<ViewerPayload | null>(null);
-  useEffect(() => {
-    function load() {
-      let request = viewerRequests.get(slug);
-      if (!request) {
-        request = fetch(`/api/account/club-viewer?${new URLSearchParams({ slug })}`, { credentials: "same-origin", cache: "no-store" })
-          .then(async (response) => response.ok ? response.json() as Promise<ViewerPayload> : { signedIn: true });
-        viewerRequests.set(slug, request);
-      }
-      request.then(setViewer).catch(() => setViewer({ signedIn: true }));
-    }
-    if (readCachedNavigationSession()?.state.isSignedIn) load();
-    function handleSession(event: Event) { if ((event as CustomEvent<{ isSignedIn: boolean }>).detail?.isSignedIn) load(); }
-    window.addEventListener(NAV_SESSION_EVENT, handleSession);
-    return () => window.removeEventListener(NAV_SESSION_EVENT, handleSession);
-  }, [slug]);
-  return viewer;
+  return usePrivateViewer<ViewerPayload>(viewerUrl(slug)).data;
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { Suspense } from "react";
 import GarageTabs, {
   type GarageClaimedVehicle,
   type GaragePreviousVehicle,
@@ -14,18 +14,13 @@ import GarageSupportRail, {
 import GarageShareMenu from "@/app/garage/GarageShareMenu";
 import type { GaragePartCatalogOptions } from "@/app/garage/GaragePartListings";
 import type { GaragePartListing } from "@/lib/parts/user-part-marketplace";
-import {
-  NAV_SESSION_EVENT,
-  readCachedNavigationSession,
-} from "@/components/site/navigation-session-cache";
+import { usePrivateViewer } from "@/components/site/use-private-viewer";
 
 type OwnerState = {
   isOwner: boolean;
   partListings?: GaragePartListing[];
   partCatalog?: GaragePartCatalogOptions | null;
 };
-
-const ownerRequests = new Map<string, Promise<OwnerState>>();
 
 type GarageOwnerExperienceProps = {
   username: string;
@@ -67,15 +62,17 @@ export function GarageOwnerDashboard({
 
   return (
     <section id="garage-collection" className="garage-dashboard-layout" aria-label="Garage dashboard">
-      <GarageTabs
-        key={owner.isOwner ? "owner" : "public"}
-        claimedVehicles={claimedVehicles}
-        savedVehicles={savedVehicles}
-        previousVehicles={previousVehicles}
-        partListings={partListings}
-        partCatalog={owner.isOwner ? owner.partCatalog ?? null : null}
-        isOwner={owner.isOwner}
-      />
+      <Suspense fallback={<div className="garage-collection-shell" aria-busy="true">Loading collection…</div>}>
+        <GarageTabs
+          key={owner.isOwner ? "owner" : "public"}
+          claimedVehicles={claimedVehicles}
+          savedVehicles={savedVehicles}
+          previousVehicles={previousVehicles}
+          partListings={partListings}
+          partCatalog={owner.isOwner ? owner.partCatalog ?? null : null}
+          isOwner={owner.isOwner}
+        />
+      </Suspense>
       <aside className="garage-support-grid" aria-label="Garage social summary">
         <GarageSupportRail
           serviceWatch={serviceWatch}
@@ -90,28 +87,6 @@ export function GarageOwnerDashboard({
 }
 
 function useGarageOwner(username: string) {
-  const [state, setState] = useState<OwnerState>({ isOwner: false });
-
-  useEffect(() => {
-    function loadOwnerState() {
-      let request = ownerRequests.get(username);
-      if (!request) {
-        request = fetch(`/api/account/garage-owner?${new URLSearchParams({ username })}`, {
-          credentials: "same-origin",
-          cache: "no-store",
-        }).then(async (response) => response.ok ? response.json() as Promise<OwnerState> : { isOwner: false });
-        ownerRequests.set(username, request);
-      }
-      request.then(setState).catch(() => setState({ isOwner: false }));
-    }
-
-    if (readCachedNavigationSession()?.state.isSignedIn) loadOwnerState();
-    function handleSession(event: Event) {
-      if ((event as CustomEvent<{ isSignedIn: boolean }>).detail?.isSignedIn) loadOwnerState();
-    }
-    window.addEventListener(NAV_SESSION_EVENT, handleSession);
-    return () => window.removeEventListener(NAV_SESSION_EVENT, handleSession);
-  }, [username]);
-
-  return state;
+  const { data } = usePrivateViewer<OwnerState>(`/api/account/garage-owner?${new URLSearchParams({ username })}`);
+  return data ?? { isOwner: false };
 }
