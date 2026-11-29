@@ -6,6 +6,7 @@ import { prismaVehicleCatalogResolver, nhtsaVinIdentityProvider } from "@/lib/ve
 import { resolveVehicle } from "@/modules/vehicle-resolution/application/resolve-vehicle";
 import { canAccessManufacturer } from "@/modules/enterprise/domain/api-client";
 import type { EnterprisePrincipal } from "@/modules/enterprise/domain/api-client";
+import { canResolveSandboxVehicle } from "@/modules/enterprise/domain/sandbox-policy";
 import { enterpriseError, enterpriseRequestId, enterpriseSuccess } from "@/modules/enterprise/presentation/api-response";
 
 const requestSchema = z.discriminatedUnion("mode", [
@@ -28,6 +29,14 @@ export async function POST(request: Request) {
       requestId, code: "INVALID_REQUEST", message: "The vehicle resolution request is invalid.",
       fieldIssues: parsed.error.issues.map((issue) => ({ field: issue.path.join("."), message: issue.message })),
     }), { status: 400 });
+  }
+  if (!canResolveSandboxVehicle(access.principal.environment, parsed.data)) {
+    await audit(request, requestId, access.principal, "DENIED", 403);
+    return NextResponse.json(enterpriseError({
+      requestId,
+      code: "SANDBOX_FIXTURE_REQUIRED",
+      message: "Test credentials are limited to the documented demonstration vehicles.",
+    }), { status: 403 });
   }
 
   const { resolution } = await resolveVehicle({

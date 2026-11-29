@@ -1,0 +1,26 @@
+import type { EnterpriseEnvironment } from "./api-client";
+import type { VehicleResolutionRequest } from "@/modules/vehicle-resolution/domain/contracts";
+
+export const SANDBOX_VEHICLE_FIXTURES = [
+  { vin: "ZFFEW59A080159742", make: "Ferrari", model: "F430", label: "2008 Ferrari F430" },
+  { vin: "19UNC1B07HY000821", make: "Acura", model: "NSX", label: "2017 Acura NSX" },
+] as const;
+
+export const SANDBOX_MAX_REQUESTS_PER_WINDOW = 25;
+export const SANDBOX_MIN_WINDOW_SECONDS = 60 * 60;
+
+export function canResolveSandboxVehicle(environment: EnterpriseEnvironment, request: VehicleResolutionRequest) {
+  if (environment === "live") return true;
+  if (request.mode === "VIN") {
+    const vin = request.vin.trim().toUpperCase();
+    return SANDBOX_VEHICLE_FIXTURES.some((fixture) => fixture.vin === vin);
+  }
+  const make = normalizeVehicleIdentity(request.make);
+  const model = normalizeVehicleIdentity(request.model);
+  return SANDBOX_VEHICLE_FIXTURES.some((fixture) =>
+    normalizeVehicleIdentity(fixture.make) === make && normalizeVehicleIdentity(fixture.model) === model);
+}
+
+function normalizeVehicleIdentity(value: string) {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}

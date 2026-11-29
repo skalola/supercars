@@ -6,6 +6,7 @@ import { prismaEnterpriseApiClientRepository } from "@/lib/enterprise/prisma-con
 import type { EnterprisePrincipal } from "@/modules/enterprise/domain/api-client";
 import { evaluateEnterpriseCommercialAccess } from "@/modules/enterprise/domain/commercial-access";
 import type { EnterpriseUsageRepository } from "@/modules/enterprise/application/authorize-commercial-request";
+import { SANDBOX_MAX_REQUESTS_PER_WINDOW, SANDBOX_MIN_WINDOW_SECONDS } from "@/modules/enterprise/domain/sandbox-policy";
 
 export const enterpriseCommercialClients = prismaEnterpriseApiClientRepository;
 export const enterpriseCommercialSecretVerifier = verifyEnterpriseApiSecret;
@@ -34,7 +35,17 @@ export const prismaEnterpriseUsageRepository: EnterpriseUsageRepository = {
       ? { ...entitlementRow, environment: principal.environment, status: entitlementRow.status }
       : null;
     const quota = quotaRow && validQuotaStatus(quotaRow.status)
-      ? { ...quotaRow, environment: principal.environment, status: quotaRow.status }
+      ? {
+          ...quotaRow,
+          environment: principal.environment,
+          status: quotaRow.status,
+          windowSeconds: principal.environment === "test"
+            ? Math.max(quotaRow.windowSeconds, SANDBOX_MIN_WINDOW_SECONDS)
+            : quotaRow.windowSeconds,
+          requestLimit: principal.environment === "test"
+            ? Math.min(quotaRow.requestLimit, SANDBOX_MAX_REQUESTS_PER_WINDOW)
+            : quotaRow.requestLimit,
+        }
       : null;
     const access = evaluateEnterpriseCommercialAccess({
       organizationId: principal.tenantId,

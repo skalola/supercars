@@ -2,6 +2,13 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getMakerSlugFromHostname } from "@/lib/maker-sites/config";
 
 export function proxy(request: NextRequest) {
+  if (isDeveloperHostname(request.headers.get("host") || "")) {
+    const destination = request.nextUrl.clone();
+    destination.pathname = request.nextUrl.pathname === "/"
+      ? "/developers"
+      : `/developers${request.nextUrl.pathname}`;
+    return NextResponse.rewrite(destination);
+  }
   const makeSlug = getMakerSlugFromHostname(request.headers.get("host") || "");
   if (!makeSlug) return NextResponse.next();
 
@@ -26,8 +33,16 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/models/:path*", "/garage/:path*", "/login", "/api/auth/:path*"],
+  matcher: [
+    "/", "/docs", "/playground", "/console",
+    "/models/:path*", "/garage/:path*", "/login", "/api/auth/:path*",
+  ],
 };
+
+export function isDeveloperHostname(hostname: string) {
+  const normalized = hostname.toLowerCase().split(":")[0];
+  return normalized === "developers.supercardash.com" || normalized === "developers.localhost";
+}
 
 function isMainSiteRoute(pathname: string) {
   return pathname === "/garage"

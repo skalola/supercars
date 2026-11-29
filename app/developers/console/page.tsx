@@ -1,0 +1,32 @@
+import Link from "next/link";
+import { auth } from "@/auth";
+import { getDeveloperConsole } from "@/lib/enterprise/developer-console";
+
+export const dynamic = "force-dynamic";
+
+export default async function DeveloperConsolePage() {
+  const session = await auth();
+  const userId = session?.user?.id;
+  if (!userId) return (
+    <main className="developer-main"><section className="developer-heading"><p className="developer-kicker">Developer console</p><h1>Sign in to view your organization.</h1><p>Developer access uses the same secure SupercarDash account and shared subdomain session.</p><a className="developer-primary" href="https://supercardash.com/login">Sign in on SupercarDash</a></section></main>
+  );
+  const memberships = await getDeveloperConsole(userId);
+  if (memberships.length === 0) return (
+    <main className="developer-main"><section className="developer-heading"><p className="developer-kicker">Developer console</p><h1>No developer organization is assigned yet.</h1><p>Your consumer Garage remains separate. An organization administrator must add this account before keys or usage become visible.</p><Link href="/developers/docs">Explore the API documentation</Link></section></main>
+  );
+  return (
+    <main className="developer-main">
+      <section className="developer-heading"><p className="developer-kicker">Developer console</p><h1>Organizations, credentials, and bounded usage.</h1><p>Secret material is never displayed after credential creation.</p></section>
+      {memberships.map(({ role, organization }) => (
+        <section className="developer-console" key={organization.id}>
+          <header><div><p className="developer-kicker">{organization.partnerType}</p><h2>{organization.name}</h2></div><span>{role}</span></header>
+          <div className="developer-card-grid">
+            <article className="developer-card"><h3>Credentials</h3>{organization.credentials.length ? organization.credentials.map((credential) => <div className="developer-row" key={credential.id}><span><strong>{credential.name}</strong><small>{credential.environment} · …{credential.keyId.slice(-4)}</small></span><em>{credential.status}</em></div>) : <p className="developer-muted">No credentials provisioned.</p>}</article>
+            <article className="developer-card"><h3>Entitlements & quotas</h3>{organization.entitlements.map((entitlement) => { const quota = organization.quotaPolicies.find((item) => item.operation === entitlement.operation && item.environment === entitlement.environment); return <div className="developer-row" key={`${entitlement.environment}:${entitlement.operation}`}><span><strong>{entitlement.operation}</strong><small>{entitlement.environment}</small></span><em>{quota ? `${quota.requestLimit} / ${quota.windowSeconds}s` : "No quota"}</em></div>; })}</article>
+            <article className="developer-card"><h3>Recent usage windows</h3>{organization.usageBuckets.length ? organization.usageBuckets.map((bucket) => <div className="developer-row" key={`${bucket.environment}:${bucket.operation}:${bucket.bucketStart.toISOString()}`}><span><strong>{bucket.operation}</strong><small>{bucket.bucketStart.toLocaleString()}</small></span><em>{bucket.requestCount} requests</em></div>) : <p className="developer-muted">No metered requests yet.</p>}</article>
+          </div>
+        </section>
+      ))}
+    </main>
+  );
+}

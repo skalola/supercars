@@ -5,6 +5,7 @@ import { recordEnterpriseAudit } from "@/lib/enterprise/commercial-api-access";
 import { findEnterpriseFitmentPart } from "@/lib/parts/enterprise-fitment";
 import { prismaVehicleCatalogResolver, nhtsaVinIdentityProvider } from "@/lib/vehicles/vehicle-resolution-adapters";
 import { canAccessManufacturer } from "@/modules/enterprise/domain/api-client";
+import { canResolveSandboxVehicle } from "@/modules/enterprise/domain/sandbox-policy";
 import { enterpriseError, enterpriseRequestId, enterpriseSuccess } from "@/modules/enterprise/presentation/api-response";
 import { evaluatePartFitment } from "@/modules/parts-intelligence/domain/fitment";
 import { resolveVehicle } from "@/modules/vehicle-resolution/application/resolve-vehicle";
@@ -26,6 +27,14 @@ export async function POST(request: Request) {
       requestId, code: "INVALID_REQUEST", message: "The fitment request is invalid.",
       fieldIssues: parsed.error.issues.map((issue) => ({ field: issue.path.join("."), message: issue.message })),
     }), { status: 400 });
+  }
+  if (!canResolveSandboxVehicle(access.principal.environment, parsed.data.vehicle)) {
+    await audit(request, requestId, access.principal, "DENIED", 403);
+    return NextResponse.json(enterpriseError({
+      requestId,
+      code: "SANDBOX_FIXTURE_REQUIRED",
+      message: "Test credentials are limited to the documented demonstration vehicles.",
+    }), { status: 403 });
   }
 
   const { resolution } = await resolveVehicle({ request: parsed.data.vehicle, catalog: prismaVehicleCatalogResolver, vinProvider: nhtsaVinIdentityProvider });
