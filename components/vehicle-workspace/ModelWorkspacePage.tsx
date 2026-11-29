@@ -19,10 +19,7 @@ export function ModelWorkspacePage({ view }: { view: ModelWorkspaceView }) {
       <div className="vehicle-intelligence-hero-copy model-intelligence-hero-copy">
         <Link className="vehicle-intelligence-kicker model-back-link" href={`/make/${view.make.slug}`}>All {view.make.name} Models</Link>
         <div className="model-intelligence-make-row">{view.make.logoUrl ? <img src={view.make.logoUrl} alt="" loading="lazy" /> : null}<span>{view.make.name}</span></div>
-        <h1 className={view.titleDensity} aria-label={view.title}><span className="model-intelligence-title-make">{view.make.name}</span><span className="model-intelligence-title-model">{view.model.name}</span></h1>
-        <div className="vehicle-intelligence-meta">{view.heroMeta.map((value) => <span key={value}>{value}</span>)}</div>
-        {view.model.description ? <p>{view.model.description}</p> : null}
-        {view.hero.credit ? <small className="model-intelligence-image-credit">Image: {view.hero.creditUrl ? <Link href={view.hero.creditUrl} target="_blank" rel="noreferrer">{view.hero.credit}</Link> : view.hero.credit}</small> : null}
+        <h1 className={view.titleDensity} aria-label={view.title}><span className="model-intelligence-title-model">{view.model.name}</span></h1>
       </div>
       <div className="model-intelligence-hero-media">
         {view.hero.image ? <Image src={view.hero.image.url} alt="" fill sizes="(max-width: 980px) 100vw, 70vw" style={{ objectFit: "cover" }} priority unoptimized />

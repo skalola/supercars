@@ -167,6 +167,15 @@ test("identity presentation stays outside model and VIN route markup", () => {
   assert.doesNotMatch(vehicleWorkspace, /className="vehicle-intelligence-passport-specs"/);
 });
 
+test("model hero keeps one marque identity and removes secondary editorial metadata", () => {
+  const modelWorkspace = readFileSync(resolve("components/vehicle-workspace/ModelWorkspacePage.tsx"), "utf8");
+
+  assert.match(modelWorkspace, /className="model-intelligence-make-row"/);
+  assert.match(modelWorkspace, /className="model-intelligence-title-model"/);
+  assert.doesNotMatch(modelWorkspace, /model-intelligence-title-make|model-intelligence-image-credit|view\.heroMeta/);
+  assert.doesNotMatch(modelWorkspace, /view\.model\.description \? <p>/);
+});
+
 test("service record projection contains facts without maintenance recommendations", () => {
   const rows = projectServiceRecordRows([{
     id: "record-1",
