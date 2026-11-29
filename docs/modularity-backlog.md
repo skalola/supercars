@@ -39,7 +39,7 @@ Next page / route / action controller
 | Current hotspot | Target modules | Planned sprint |
 | --- | --- | --- |
 | Model and VIN pages | `vehicle-workspace` application loaders and presentation page models | 1 |
-| Vehicle workspace navigation and eager panels | URL tabs and widget registry delivered; selected-tab queries remain | 2 |
+| Vehicle workspace navigation and eager panels | URL tabs, widget registry, and supporting-data query plans delivered | 2 |
 | Vehicle editor and passport actions | `vehicle-passport`, `ownership`, `service-history`, `documents`, `parts-build` | 3 |
 | Parts storefront and tuning UI | `parts-catalog`, `fitment`, `supplier-offers`, `affiliate-commerce` | 4 |
 | Garage tabs and owner summaries | `garage`, `ownership`, `trackers`, `owner-marketplace` | 5 |
