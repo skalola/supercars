@@ -12,20 +12,27 @@ import {
 import { getServiceBookingFeeCents } from "@/lib/payments/payment-service";
 import { isSupportedMake } from "@/lib/supported-makes";
 import { serviceBookingInputSchema } from "@/lib/validation/owner-transaction-inputs";
-import {
-  deleteVehicleModificationInputSchema,
-  vehicleAwardInputSchema,
-  vehicleInstalledPartInputSchema,
-  vehicleModificationInputSchema,
-  vehicleProfileInputSchema,
-} from "@/lib/validation/passport-inputs";
 import { requireClaimedVehicleOwner } from "@/modules/ownership/application/require-claimed-vehicle-owner";
+import {
+  addCatalogPartToVehicle,
+  type AddVehicleInstalledPartInput,
+  addOwnerReportedModification,
+  type AddVehicleModificationInput,
+  deleteVehicleBuildItem,
+  type DeleteVehicleModificationInput,
+} from "@/modules/parts-build/application/vehicle-build-commands";
 import {
   completeVehicleMaintenance,
   type CompleteVehicleMaintenanceInput,
   recordVehicleService,
   type RecordVehicleServiceInput,
 } from "@/modules/service-intelligence/application/service-history-commands";
+import {
+  type AddVehicleAwardInput,
+  addVehiclePassportAward,
+  type UpdateVehicleProfileInput,
+  updateVehiclePassportProfile,
+} from "@/modules/vehicle-passport/application/passport-commands";
 
 function safeRevalidatePath(vin: string) {
   try {
@@ -49,204 +56,40 @@ async function verifyOwnership(vin: string) {
 
 export async function updateVehicleProfile(
   vin: string,
-  data: {
-    exteriorColor?: string;
-    interiorColor?: string;
-    currentMileage?: number | null;
-    ownerNotes?: string;
-  }
+  data: UpdateVehicleProfileInput,
 ) {
   const { vehicleId } = await verifyOwnership(vin);
-  const profileInput = vehicleProfileInputSchema.parse(data);
-
-  await prisma.$transaction([
-    prisma.vehicleProfile.upsert({
-      where: { vehicleId },
-      update: {
-        exteriorColor: profileInput.exteriorColor,
-        interiorColor: profileInput.interiorColor,
-        currentMileage: profileInput.currentMileage,
-        ownerNotes: profileInput.ownerNotes,
-      },
-      create: {
-        vehicleId,
-        exteriorColor: profileInput.exteriorColor,
-        interiorColor: profileInput.interiorColor,
-        currentMileage: profileInput.currentMileage,
-        ownerNotes: profileInput.ownerNotes,
-      },
-    }),
-    prisma.vehicle.update({
-      where: { id: vehicleId },
-      data: { mileage: profileInput.currentMileage },
-    }),
-  ]);
+  await updateVehiclePassportProfile(vehicleId, data);
 
   safeRevalidatePath(vin);
 }
 
 export async function addVehicleModification(
   vin: string,
-  data: {
-    name: string;
-    brand?: string;
-    description?: string;
-    installedDate?: string;
-    categoryId?: string | null;
-    hpGainOverride?: number | null;
-    torqueGainOverride?: number | null;
-  }
+  data: AddVehicleModificationInput,
 ) {
   const { userId, vehicleId } = await verifyOwnership(vin);
-  const modificationInput = vehicleModificationInputSchema.parse(data);
-
-  await prisma.$transaction(async (tx) => {
-    const modification = await tx.vehicleModification.create({
-      data: {
-        vehicleId,
-        name: modificationInput.name,
-        brand: modificationInput.brand,
-        description: modificationInput.description,
-        installedDate: modificationInput.installedDate,
-      },
-    });
-
-    await tx.vehicleInstalledPart.create({
-      data: {
-        vehicleId,
-        userId,
-        legacyModificationId: modification.id,
-        categoryId: modificationInput.categoryId,
-        customName: modificationInput.name,
-        customBrandName: modificationInput.brand,
-        installedDate: modificationInput.installedDate,
-        notes: modificationInput.description,
-        hpGainOverride: modificationInput.hpGainOverride,
-        torqueGainOverride: modificationInput.torqueGainOverride,
-        verificationStatus: "OWNER_REPORTED",
-      },
-    });
-  });
+  await addOwnerReportedModification(userId, vehicleId, data);
 
   safeRevalidatePath(vin);
 }
 
 export async function addVehicleInstalledPart(
   vin: string,
-  data: {
-    partId: string;
-    installedDate?: string;
-    notes?: string;
-    hpGainOverride?: number | null;
-    torqueGainOverride?: number | null;
-  }
+  data: AddVehicleInstalledPartInput,
 ) {
   const { userId, vehicleId } = await verifyOwnership(vin);
-  const installedPartInput = vehicleInstalledPartInputSchema.parse(data);
-
-  const part = await prisma.performancePart.findUnique({
-    where: { id: installedPartInput.partId },
-    select: {
-      id: true,
-      name: true,
-      description: true,
-      categoryId: true,
-      componentTypeId: true,
-      status: true,
-      brand: { select: { name: true } },
-      category: { select: { name: true } },
-    },
-  });
-
-  if (!part || part.status === "INACTIVE") {
-    throw new Error("Catalog part is unavailable.");
-  }
-
-  const existingInstall = await prisma.vehicleInstalledPart.findFirst({
-    where: {
-      vehicleId,
-      partId: part.id,
-      installStatus: "INSTALLED",
-    },
-    select: { id: true },
-  });
-
-  if (existingInstall) {
-    throw new Error("This part is already installed on the vehicle.");
-  }
-
-  await prisma.$transaction(async (tx) => {
-    const modification = await tx.vehicleModification.create({
-      data: {
-        vehicleId,
-        name: part.name,
-        brand: part.brand.name,
-        description: installedPartInput.notes || part.description || part.category.name,
-        installedDate: installedPartInput.installedDate,
-      },
-    });
-
-    await tx.vehicleInstalledPart.create({
-      data: {
-        vehicleId,
-        userId,
-        partId: part.id,
-        legacyModificationId: modification.id,
-        categoryId: part.categoryId,
-        componentTypeId: part.componentTypeId,
-        installedDate: installedPartInput.installedDate,
-        notes: installedPartInput.notes,
-        hpGainOverride: installedPartInput.hpGainOverride,
-        torqueGainOverride: installedPartInput.torqueGainOverride,
-        verificationStatus: "OWNER_REPORTED",
-      },
-    });
-  });
+  await addCatalogPartToVehicle(userId, vehicleId, data);
 
   safeRevalidatePath(vin);
 }
 
 export async function deleteVehicleModification(
   vin: string,
-  data: {
-    modificationId?: string | null;
-    installedPartId?: string | null;
-  }
+  data: DeleteVehicleModificationInput,
 ) {
   const { vehicleId } = await verifyOwnership(vin);
-  const { modificationId, installedPartId } = deleteVehicleModificationInputSchema.parse(data);
-
-  await prisma.$transaction(async (tx) => {
-    const installedPart = installedPartId
-      ? await tx.vehicleInstalledPart.findFirst({
-          where: { id: installedPartId, vehicleId },
-          select: { id: true, legacyModificationId: true },
-        })
-      : modificationId
-        ? await tx.vehicleInstalledPart.findFirst({
-            where: { legacyModificationId: modificationId, vehicleId },
-            select: { id: true, legacyModificationId: true },
-          })
-        : null;
-
-    const targetModificationId = modificationId || installedPart?.legacyModificationId || null;
-
-    if (installedPart) {
-      await tx.vehicleInstalledPart.delete({ where: { id: installedPart.id } });
-    }
-
-    if (targetModificationId) {
-      const deleted = await tx.vehicleModification.deleteMany({
-        where: { id: targetModificationId, vehicleId },
-      });
-
-      if (!installedPart && deleted.count === 0) {
-        throw new Error("Modification not found.");
-      }
-    } else if (!installedPart) {
-      throw new Error("Modification not found.");
-    }
-  });
+  await deleteVehicleBuildItem(vehicleId, data);
 
   safeRevalidatePath(vin);
 }
@@ -273,25 +116,10 @@ export async function completeMaintenanceItem(
 
 export async function addVehicleAward(
   vin: string,
-  data: {
-    title: string;
-    eventName?: string;
-    awardDate?: string;
-    description?: string;
-  }
+  data: AddVehicleAwardInput,
 ) {
   const { vehicleId } = await verifyOwnership(vin);
-  const awardInput = vehicleAwardInputSchema.parse(data);
-
-  await prisma.vehicleAward.create({
-    data: {
-      vehicleId,
-      title: awardInput.title,
-      eventName: awardInput.eventName,
-      awardDate: awardInput.awardDate ? new Date(awardInput.awardDate) : null,
-      description: awardInput.description,
-    },
-  });
+  await addVehiclePassportAward(vehicleId, data);
 
   safeRevalidatePath(vin);
 }

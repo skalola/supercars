@@ -18,6 +18,15 @@ test("passport actions delegate service writes to service intelligence commands"
   assert.doesNotMatch(source, /prisma\.serviceRecord\.(?:create|update|delete)/);
 });
 
+test("passport actions delegate profile, awards, and build mutations", () => {
+  const source = readFileSync(resolve("app/actions/passport.ts"), "utf8");
+  for (const command of [
+    "updateVehiclePassportProfile", "addVehiclePassportAward", "addOwnerReportedModification",
+    "addCatalogPartToVehicle", "deleteVehicleBuildItem",
+  ]) assert.match(source, new RegExp(`${command}\\(`));
+  assert.doesNotMatch(source, /prisma\.(?:vehicleProfile|vehicleAward|vehicleModification|vehicleInstalledPart|performancePart)/);
+});
+
 test("ownership and service persistence stay in infrastructure adapters", () => {
   const ownership = readFileSync(resolve("modules/ownership/application/require-claimed-vehicle-owner.ts"), "utf8");
   const service = readFileSync(resolve("modules/service-intelligence/application/service-history-commands.ts"), "utf8");

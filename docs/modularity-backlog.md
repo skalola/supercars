@@ -40,7 +40,7 @@ Next page / route / action controller
 | --- | --- | --- |
 | Model and VIN pages | `vehicle-workspace` application loaders and presentation page models | 1 |
 | Vehicle workspace navigation and eager panels | URL tabs, widget registry, and supporting-data query plans delivered | 2 |
-| Vehicle editor and passport actions | Ownership and service-history boundaries delivered; passport, documents, and parts-build remain | 3 |
+| Vehicle editor and passport actions | Ownership, service-history, passport profile, awards, and parts-build commands delivered; documents and booking remain | 3 |
 | Parts storefront and tuning UI | `parts-catalog`, `fitment`, `supplier-offers`, `affiliate-commerce` | 4 |
 | Garage tabs and owner summaries | `garage`, `ownership`, `trackers`, `owner-marketplace` | 5 |
 | Clubs, meets, RSVP, and moderation | `clubs`, `meets`, `invitations`, `rsvp`, `location-privacy` | 6 |
