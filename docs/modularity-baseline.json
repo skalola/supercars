@@ -1,0 +1,54 @@
+{
+  "capturedAt": "2026-11-29",
+  "typescriptSourceFiles": 499,
+  "directPrismaImports": {
+    "total": 128,
+    "actions": 21,
+    "routes": 16,
+    "pages": 19,
+    "components": 1,
+    "lib": 63,
+    "modules": 3,
+    "otherAppFiles": 5
+  },
+  "vehiclePageLineLimits": {
+    "app/make/[slug]/[modelSlug]/page.tsx": 426,
+    "app/vehicle/[vin]/page.tsx": 426
+  },
+  "largeFileThreshold": 500,
+  "largeFiles": [
+    "lib/fulfillment/service.ts",
+    "app/vehicle/[vin]/edit/VehicleEditorForm.tsx",
+    "lib/payments/payment-service.ts",
+    "components/admin/AdminPartsClient.tsx",
+    "components/admin/AdminPartnersClient.tsx",
+    "components/parts/PartsStoreExplorer.tsx",
+    "app/parts/[brandSlug]/[partSlug]/page.tsx",
+    "components/admin/AdminOpsCenterClient.tsx",
+    "lib/parts/ferrari-component-service.ts",
+    "components/market/PurchaseWizard.tsx",
+    "lib/market-crawlers/sources/public-page-source.ts",
+    "lib/admin/fulfillment-ops.ts",
+    "app/transactions/[id]/page.tsx",
+    "lib/market-crawlers/crawler-engine.ts",
+    "components/parts/PartsTuningShop.tsx",
+    "app/actions/purchase.ts",
+    "app/garage/GarageTabs.tsx",
+    "lib/ebay/browse.server.ts",
+    "components/transactions/TransactionCenterClient.tsx",
+    "lib/parts/part-detail-service.ts",
+    "app/actions/meets.ts",
+    "lib/fulfillment/partner-registry.ts",
+    "app/garage/GaragePartListings.tsx",
+    "app/admin/parts/page.tsx",
+    "app/admin/overview/page.tsx",
+    "app/actions/admin-parts.ts",
+    "app/fulfillment/[token]/page.tsx",
+    "lib/market-crawlers/dealer-registry.ts",
+    "app/actions/passport.ts",
+    "lib/market-sources/connectors/inventory.connector.ts"
+  ],
+  "componentPrismaExceptions": [
+    "components/admin/AdminUserPartMarketplace.tsx"
+  ]
+}
