@@ -15,6 +15,15 @@ import {
   formatProductionYears,
 } from "../modules/vehicle-workspace/presentation/formatters";
 import {
+  createPassportCardView,
+  orderModelFamilyHistory,
+} from "../modules/vehicle-workspace/presentation/identity";
+import {
+  createVehicleGallery,
+  isLikelyDetailVehicleImage,
+  selectVehicleModelHeroImage,
+} from "../modules/vehicle-workspace/presentation/media";
+import {
   getMaintenanceHealth,
   getMaintenanceSummary,
 } from "../modules/maintenance/domain/maintenance-health";
@@ -102,6 +111,57 @@ test("site navigation keeps session behavior in its controller and content in fo
   assert.match(controller, /handlePointerDown/);
   assert.doesNotMatch(controller, /className="site-account-dropdown"/);
   assert.doesNotMatch(controller, /className="site-mobile-nav/);
+});
+
+test("model and VIN passports share a projection while omitting unknown fields", () => {
+  const model = createPassportCardView({
+    kind: "MODEL",
+    status: "Reviewed",
+    logoUrl: "/ferrari.svg",
+    fields: [["Make", "Ferrari"], ["Production", null]],
+    sourceLabel: "Ferrari Media",
+    sourceHref: "https://example.com/source",
+  });
+  const vehicle = createPassportCardView({ kind: "VIN", status: "Verified", fields: [["VIN", "ZFFTEST"]] });
+  assert.equal(model.title, "Model Passport");
+  assert.deepEqual(model.fields, [{ label: "Make", value: "Ferrari" }]);
+  assert.deepEqual(model.source, { label: "Ferrari Media", href: "https://example.com/source" });
+  assert.equal(vehicle.title, "Vehicle Passport");
+  assert.equal(vehicle.source, null);
+});
+
+test("model family history is deterministic and keeps the current model first", () => {
+  const items = orderModelFamilyHistory([
+    { id: "late", name: "Late", years: "2000 - 2005", productionCount: null, description: null, current: false },
+    { id: "current", name: "Current", years: null, productionCount: null, description: null, current: true },
+    { id: "early", name: "Early", years: "1990 - 1995", productionCount: null, description: null, current: false },
+  ]);
+  assert.deepEqual(items.map((item) => item.id), ["current", "early", "late"]);
+});
+
+test("vehicle media projection deduplicates sources and rejects detail shots for heroes", () => {
+  const gallery = createVehicleGallery({
+    title: "1990 Ferrari Test",
+    heroUrl: "/hero.jpg",
+    ownerPhotos: [{ id: "owner", src: "/hero.jpg" }, { id: "owner-2", src: "/owner.jpg", caption: "Delivery" }],
+    listingImageUrl: "/listing.jpg",
+  });
+  assert.deepEqual(gallery.map((image) => image.src), ["/hero.jpg", "/owner.jpg", "/listing.jpg"]);
+  assert.equal(isLikelyDetailVehicleImage("engine close-up"), true);
+  assert.equal(selectVehicleModelHeroImage([
+    { url: "/engine.jpg", type: "detail" },
+    { url: "/official-side-profile.jpg", type: "hero", sourceName: "Manufacturer" },
+  ], () => false), "/official-side-profile.jpg");
+});
+
+test("identity presentation stays outside model and VIN route markup", () => {
+  const modelPage = readFileSync(resolve("app/make/[slug]/[modelSlug]/page.tsx"), "utf8");
+  const vehiclePage = readFileSync(resolve("app/vehicle/[vin]/page.tsx"), "utf8");
+  assert.match(modelPage, /<ModelFamilyTimeline/);
+  assert.match(modelPage, /<PassportCard/);
+  assert.match(vehiclePage, /<PassportCard/);
+  assert.doesNotMatch(modelPage, /className="vehicle-intelligence-passport-specs"/);
+  assert.doesNotMatch(vehiclePage, /className="vehicle-intelligence-passport-specs"/);
 });
 
 function sourceFiles(directory: string): string[] {

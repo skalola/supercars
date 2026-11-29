@@ -31,6 +31,28 @@ export type VehiclePassportView = {
   specifications: ReadonlyArray<{ label: string; value: string }>;
 };
 
+export type PassportFieldView = {
+  label: string;
+  value: string;
+};
+
+export type PassportCardView = {
+  title: "Model Passport" | "Vehicle Passport";
+  status: string;
+  logoUrl: string | null;
+  fields: ReadonlyArray<PassportFieldView>;
+  source: { label: string; href: string | null } | null;
+};
+
+export type ModelFamilyHistoryItemView = {
+  id: string;
+  name: string;
+  years: string | null;
+  productionCount: number | null;
+  description: string | null;
+  current: boolean;
+};
+
 export type ServiceRecordView = {
   id: string;
   serviceDate: string;

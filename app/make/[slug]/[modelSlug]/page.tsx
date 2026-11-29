@@ -17,6 +17,9 @@ import {
   VehicleWorkspaceDashboard,
   VehicleWorkspaceStats,
 } from "@/components/vehicle-workspace/VehicleWorkspace";
+import { PassportCard } from "@/components/vehicle-workspace/PassportCard";
+import { ModelFamilyTimeline, ModelHistoryCard } from "@/components/vehicle-workspace/ModelHistory";
+import { createPassportCardView, orderModelFamilyHistory } from "@/modules/vehicle-workspace/presentation/identity";
 import {
   formatEngineeringLabel,
   formatMaintenanceInterval,
@@ -284,7 +287,7 @@ export default async function ModelPage({ params }: ModelPageProps) {
     ["Top Speed", model.spec?.topSpeed],
     displayMarketRangeLabel ? ["Market Range", displayMarketRangeLabel] : null,
   ].filter((entry): entry is [string, string] => Boolean(entry?.[1]));
-  const modelFamilyItems = [
+  const modelFamilyItems = orderModelFamilyHistory([
     {
       id: model.id,
       name: model.name,
@@ -301,7 +304,15 @@ export default async function ModelPage({ params }: ModelPageProps) {
       description: variant.description,
       current: false,
     })),
-  ];
+  ]);
+  const modelPassportView = createPassportCardView({
+    kind: "MODEL",
+    status: model.metadataStatus === "REVIEWED" ? "Reviewed" : "Cataloged",
+    logoUrl: model.make.logoUrl,
+    fields: modelPassportFields,
+    sourceLabel: metadataSourceLabel,
+    sourceHref: metadataSourceHref,
+  });
   const previewListings = displayListings.slice(0, 6);
   const modelMaintenanceRules = [...maintenanceRules].sort((a, b) => {
     const priority: Record<string, number> = { REQUIRED: 1, RECOMMENDED: 2, INSPECT: 3 };
@@ -414,77 +425,11 @@ export default async function ModelPage({ params }: ModelPageProps) {
 
       <VehicleWorkspaceDashboard className="model-intelligence-dashboard">
         <div className="vehicle-intelligence-main-column">
-          {model.description ? (
-            <section className="vehicle-intelligence-card model-intelligence-history-card">
-              <div className="vehicle-intelligence-card-heading">
-                <span>History</span>
-                <strong>{model.make.name}</strong>
-              </div>
-              <p>{model.description}</p>
-            </section>
-          ) : null}
+          {model.description ? <ModelHistoryCard makeName={model.make.name} description={model.description} /> : null}
 
-          <section className="vehicle-intelligence-card model-intelligence-variants-card">
-            <div className="vehicle-intelligence-card-heading">
-              <span>Model Family</span>
-              <strong>{modelFamilyItems.length.toLocaleString()} cataloged</strong>
-            </div>
-            <div className="model-intelligence-family-track" aria-label={`${modelTitle} family timeline`}>
-              {modelFamilyItems.map((item, index) => (
-                <article key={item.id} className={item.current ? "is-current" : undefined}>
-                  <div>
-                    <span>{item.current ? "Current View" : `Variant ${index}`}</span>
-                    <strong>{item.name}</strong>
-                  </div>
-                  {item.years || item.productionCount ? (
-                    <dl>
-                      {item.years ? (
-                        <div>
-                          <dt>Years</dt>
-                          <dd>{item.years}</dd>
-                        </div>
-                      ) : null}
-                      {item.productionCount ? (
-                        <div>
-                          <dt>Production</dt>
-                          <dd>{item.productionCount.toLocaleString()}</dd>
-                        </div>
-                      ) : null}
-                    </dl>
-                  ) : null}
-                  {item.description ? <p>{item.description}</p> : null}
-                </article>
-              ))}
-            </div>
-          </section>
+          <ModelFamilyTimeline title={modelTitle} items={modelFamilyItems} />
 
-          <section className="vehicle-intelligence-card vehicle-intelligence-passport-card">
-            <div className="vehicle-intelligence-card-heading">
-              <span>Model Passport</span>
-              <strong>{model.metadataStatus === "REVIEWED" ? "Reviewed" : "Cataloged"}</strong>
-            </div>
-            {model.make.logoUrl ? <img className="vehicle-intelligence-passport-watermark" src={model.make.logoUrl} alt="" loading="lazy" /> : null}
-            <div className="vehicle-intelligence-spec-grid vehicle-intelligence-passport-specs">
-              {modelPassportFields.map(([label, value]) => (
-                <div key={label}>
-                  <span>{label}</span>
-                  <strong>{value}</strong>
-                </div>
-              ))}
-            </div>
-            {metadataSourceLabel ? (
-              <div className="model-intelligence-source-note">
-                <span>Model Data Source</span>
-                {metadataSourceHref ? (
-                  <Link href={metadataSourceHref} target="_blank" rel="noreferrer">
-                    {metadataSourceLabel}
-                  </Link>
-                ) : (
-                  <strong>{metadataSourceLabel}</strong>
-                )}
-              </div>
-            ) : null}
-          </section>
+          <PassportCard view={modelPassportView} />
 
           <section className="vehicle-intelligence-card vehicle-intelligence-market-card model-intelligence-market-card">
             <div className="vehicle-intelligence-card-heading">

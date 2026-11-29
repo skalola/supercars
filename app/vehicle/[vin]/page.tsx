@@ -25,6 +25,13 @@ import {
   VehicleWorkspace,
   VehicleWorkspaceDashboard,
 } from "@/components/vehicle-workspace/VehicleWorkspace";
+import { PassportCard } from "@/components/vehicle-workspace/PassportCard";
+import { createPassportCardView } from "@/modules/vehicle-workspace/presentation/identity";
+import {
+  createVehicleGallery,
+  isLikelyDetailVehicleImage,
+  selectVehicleModelHeroImage,
+} from "@/modules/vehicle-workspace/presentation/media";
 import { getMaintenanceHealth, getMaintenanceSummary } from "@/modules/maintenance/domain/maintenance-health";
 import {
   formatPartPrice,
@@ -230,8 +237,6 @@ const vehiclePageMaintenanceRuleSelect = {
   priority: true,
 } satisfies Prisma.MaintenanceRuleSelect;
 
-type VehiclePageVehicle = Prisma.VehicleGetPayload<{ select: typeof vehiclePageSelect }>;
-type VehiclePageModelImage = VehiclePageVehicle["model"]["images"][number];
 const getVehiclePageVehicle = cache((vin: string) => prisma.vehicle.findUnique({
   where: { vin },
   select: vehiclePageSelect,
@@ -478,16 +483,16 @@ export default async function VehiclePage({ params }: VehiclePageProps) {
       image.validationStatus !== "IMAGE_UNVERIFIED" &&
       image.validationStatus !== "IMAGE_MISMATCH" &&
       !isNonVehicleImageUrl(image.url) &&
-      !isLikelyDetailHeroImage([image.url, image.alt].filter(Boolean).join(" "))
+      !isLikelyDetailVehicleImage([image.url, image.alt].filter(Boolean).join(" "))
   );
-  const modelHeroImage = getBestModelHeroImage(vehicle.model.images);
+  const modelHeroImage = selectVehicleModelHeroImage(vehicle.model.images, isNonVehicleImageUrl);
   if (!hasOwnerPhotos) {
     const primaryImportedHero = validImportedVehicleImages.find((image) => image.isPrimary)?.url || validImportedVehicleImages[0]?.url || null;
     if (validImportedVehicleImages.length >= 3 && primaryImportedHero) {
       resolvedHeroImage = primaryImportedHero;
     } else if (modelHeroImage) {
       resolvedHeroImage = modelHeroImage;
-    } else if (activeListing?.imageUrl && !isLikelyDetailHeroImage(activeListing.imageUrl)) {
+    } else if (activeListing?.imageUrl && !isLikelyDetailVehicleImage(activeListing.imageUrl)) {
       resolvedHeroImage = activeListing.imageUrl;
     }
   }
@@ -502,12 +507,25 @@ export default async function VehiclePage({ params }: VehiclePageProps) {
     : activeListing?.url || listings.find((listing) => !listing.sellerId && listing.url)?.url || null;
   const matchingInventoryHref = `/inventory?make=${encodeURIComponent(vehicle.model.make.slug)}&model=${encodeURIComponent(vehicle.model.slug)}`;
   const matchingPartsHref = `/parts?make=${encodeURIComponent(vehicle.model.make.slug)}&model=${encodeURIComponent(vehicle.model.slug)}&vehicleId=${encodeURIComponent(vehicle.id)}`;
-  const galleryImages = buildVehicleGalleryImages(vehicle, resolvedHeroImage, activeListing?.imageUrl || null);
+  const vehicleTitle = `${vehicle.year} ${vehicle.model.make.name} ${vehicle.model.name}`;
+  const galleryImages: VehicleGalleryImage[] = createVehicleGallery({
+    title: vehicleTitle,
+    heroUrl: resolvedHeroImage,
+    ownerPhotos: vehicle.photos.map((photo) => ({
+      id: `owner-photo-${photo.id}`,
+      src: photo.filePath,
+      alt: photo.caption,
+      caption: photo.caption,
+    })),
+    importedImages: vehicle.images
+      .filter((image) => image.validationStatus !== "IMAGE_UNVERIFIED" && image.validationStatus !== "IMAGE_MISMATCH" && !isNonVehicleImageUrl(image.url))
+      .map((image) => ({ id: `imported-image-${image.id}`, src: image.url, alt: image.alt })),
+    listingImageUrl: activeListing?.imageUrl,
+  });
   const heroStyle = resolvedHeroImage
     ? ({ "--vehicle-passport-hero-image": `url("${resolvedHeroImage}")` } as CSSProperties)
     : undefined;
-  const vehicleTitle = `${vehicle.year} ${vehicle.model.make.name} ${vehicle.model.name}`;
-  const primaryPassportFields = [
+  const primaryPassportFields: ReadonlyArray<readonly [string, string | number | null | undefined]> = [
     ["VIN", vehicle.vin],
     ["Year", vehicle.year],
     ["Make", vehicle.model.make.name],
@@ -518,7 +536,13 @@ export default async function VehiclePage({ params }: VehiclePageProps) {
     ["Engine", vehicle.engine || vehicle.model.spec?.engine],
     ["Exterior Color", vehicle.profile?.exteriorColor || vehicle.color],
     ["Mileage", currentMileage !== null && currentMileage !== undefined ? `${currentMileage.toLocaleString()} mi` : null],
-  ].filter(([, value]) => value !== null && value !== undefined && value !== "");
+  ];
+  const vehiclePassportView = createPassportCardView({
+    kind: "VIN",
+    status: vehicle.status === "CLAIMED" ? "Verified" : "Decoded",
+    logoUrl: vehicle.model.make.logoUrl,
+    fields: primaryPassportFields,
+  });
   const firstMaintenanceRule = sortedRules[0] ?? null;
   const maintenanceSummary = getMaintenanceSummary(firstMaintenanceRule, currentMileage, vehicle.serviceRecords);
   const maintenanceHealth = getMaintenanceHealth(currentMileage, sortedRules, vehicle.serviceRecords);
@@ -625,23 +649,7 @@ export default async function VehiclePage({ params }: VehiclePageProps) {
 
         <VehicleWorkspaceDashboard>
           <div className="vehicle-intelligence-main-column">
-            <section className="vehicle-intelligence-card vehicle-intelligence-passport-card">
-              <div className="vehicle-intelligence-card-heading">
-                <span>Vehicle Passport</span>
-                <strong>{vehicle.status === "CLAIMED" ? "Verified" : "Decoded"}</strong>
-              </div>
-              {vehicle.model.make.logoUrl ? (
-                <img className="vehicle-intelligence-passport-watermark" src={vehicle.model.make.logoUrl} alt="" loading="lazy" />
-              ) : null}
-              <div className="vehicle-intelligence-spec-grid vehicle-intelligence-passport-specs">
-                {primaryPassportFields.map(([label, value]) => (
-                  <div key={label}>
-                    <span>{label}</span>
-                    <strong>{value}</strong>
-                  </div>
-                ))}
-              </div>
-            </section>
+            <PassportCard view={vehiclePassportView} />
 
             <section className="vehicle-intelligence-card vehicle-intelligence-market-card">
               <div className="vehicle-intelligence-card-heading">
@@ -887,80 +895,6 @@ export default async function VehiclePage({ params }: VehiclePageProps) {
       </VehicleWorkspace>
     </VehicleUserStateProvider>
     );
-}
-
-function buildVehicleGalleryImages(
-  vehicle: VehiclePageVehicle,
-  resolvedHeroImage: string | null,
-  activeListingImageUrl: string | null,
-): VehicleGalleryImage[] {
-  const seen = new Set<string>();
-  const gallery: VehicleGalleryImage[] = [];
-
-  const addImage = (input: { id: string; src?: string | null; alt: string; caption?: string | null }) => {
-    const src = input.src?.trim();
-    if (!src || seen.has(src)) return;
-    seen.add(src);
-    gallery.push({ id: input.id, src, alt: input.alt, caption: input.caption });
-  };
-
-  addImage({
-    id: "resolved-hero",
-    src: resolvedHeroImage,
-    alt: `${vehicle.year} ${vehicle.model.make.name} ${vehicle.model.name}`,
-  });
-
-  for (const photo of vehicle.photos || []) {
-    addImage({
-      id: `owner-photo-${photo.id}`,
-      src: photo.filePath,
-      alt: photo.caption || `${vehicle.year} ${vehicle.model.make.name} ${vehicle.model.name}`,
-      caption: photo.caption,
-    });
-  }
-
-  const validImportedImages = (vehicle.images || []).filter(
-    (image) => image.validationStatus !== "IMAGE_UNVERIFIED" && image.validationStatus !== "IMAGE_MISMATCH" && !isNonVehicleImageUrl(image.url)
-  );
-
-  for (const image of validImportedImages) {
-    addImage({
-      id: `imported-image-${image.id}`,
-      src: image.url,
-      alt: image.alt || `${vehicle.year} ${vehicle.model.make.name} ${vehicle.model.name}`,
-    });
-  }
-
-  addImage({
-    id: "active-listing-image",
-    src: activeListingImageUrl,
-    alt: `${vehicle.year} ${vehicle.model.make.name} ${vehicle.model.name}`,
-  });
-
-  return gallery;
-}
-
-function isLikelyDetailHeroImage(value: string | null | undefined) {
-  if (!value) return false;
-  return /interior|wheel|rim|tire|tyre|engine|seat|dashboard|steering|badge|emblem|logo|detail|close.?up|carfax|autocheck/i.test(value);
-}
-
-function getBestModelHeroImage(images: VehiclePageModelImage[] | null | undefined) {
-  if (!images || images.length === 0) return null;
-
-  const scoredImages = images
-    .filter((image) => image?.url && !isNonVehicleImageUrl(image.url))
-    .map((image) => {
-      const text = [image.url, image.type, image.sourceName, image.attribution].filter(Boolean).join(" ");
-      let score = image.type === "hero" ? 40 : 0;
-      if (/exterior|side|profile|three.?quarter|front|rear|studio|press|official|media/i.test(text)) score += 18;
-      if (/flickr|wikimedia|wikipedia|manufacturer|official/i.test(text)) score += 8;
-      if (isLikelyDetailHeroImage(text)) score -= 60;
-      return { image, score };
-    })
-    .sort((a, b) => b.score - a.score);
-
-  return scoredImages[0]?.image.url || null;
 }
 
 function formatPartCompatibility(partCompatibility: {
