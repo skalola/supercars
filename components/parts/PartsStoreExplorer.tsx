@@ -6,73 +6,13 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { PART_CATEGORY_ICON_BY_SLUG } from "@/lib/parts/category-icons";
 import type { PartsStorePage } from "@/lib/parts/storefront";
 import { PartsStoreHero } from "./PartsStoreHero";
+import { PartsCatalogResults } from "./storefront/PartsCatalogResults";
+import { BrandFilterButton, CarSelector } from "./storefront/PartsStoreControls";
+import { sortShopCategories } from "./storefront/presentation";
+import type { PartsBrandRow, PartsCategoryRow, PartsGarageCarRow } from "./storefront/types";
 
 export { PART_CATEGORY_ICON_BY_SLUG } from "@/lib/parts/category-icons";
-
-export type PartsCategoryRow = {
-  id: string;
-  name: string;
-  slug: string;
-  iconUrl: string;
-  partCount: number;
-};
-
-export type PartsBrandRow = {
-  id: string;
-  name: string;
-  slug: string;
-  logoUrl: string | null;
-  logoBackground: string;
-  logoNeedsReview: boolean;
-  partCount: number;
-};
-
-export type PartsStorePartRow = {
-  id: string;
-  name: string;
-  partNumber: string | null;
-  detailPath: string;
-  description: string | null;
-  imageUrl: string | null;
-  priceLabel: string;
-  hpGainLabel: string | null;
-  torqueGainLabel: string | null;
-  categoryId: string;
-  categoryName: string;
-  brandId: string;
-  brandName: string;
-  brandLogoUrl: string | null;
-  brandLogoBackground: string;
-  brandLogoNeedsReview: boolean;
-  fitmentSummary: string | null;
-  fitmentCount: number;
-};
-
-export type PartsGarageCarRow = {
-  id: string;
-  label: string;
-  detail: string;
-  makeId: string;
-  modelId: string;
-  modelSlug: string;
-  year: number | null;
-  imageUrl: string | null;
-  makeName?: string;
-  makeSlug?: string;
-  makeLogoUrl?: string | null;
-  modelName?: string;
-  variant?: string | null;
-  engine?: string | null;
-  horsepower?: string | number | null;
-  torque?: string | number | null;
-  weight?: string | number | null;
-  drivetrain?: string | null;
-  transmission?: string | null;
-  aspiration?: string | null;
-  buildStage?: string;
-  detailPath?: string;
-  exactOwnedVehicle?: boolean;
-};
+export type { PartsBrandRow, PartsCategoryRow, PartsGarageCarRow, PartsStorePartRow } from "./storefront/types";
 
 type PartsStoreExplorerProps = {
   categories: PartsCategoryRow[];
@@ -86,26 +26,6 @@ type PartsStoreExplorerProps = {
   initialMakeId?: string;
   initialModelId?: string;
 };
-
-const SHOP_CATEGORY_ORDER = [
-  "maintenance-service",
-  "engine",
-  "air-induction",
-  "fuel-system",
-  "cooling",
-  "exhaust-emissions",
-  "ecu-electronics",
-  "transmission-drivetrain",
-  "suspension-steering",
-  "brakes",
-  "wheels-tires",
-  "body-exterior",
-  "aerodynamics",
-  "interior",
-  "lighting",
-  "accessories-care",
-  "performance-packages",
-];
 
 export function PartsStoreExplorer({
   categories,
@@ -214,9 +134,6 @@ export function PartsStoreExplorer({
       .map((model) => ({ ...model, count: 0 }));
   }, [activeMakeId, fitmentModels]);
 
-  const activeCategoryParts = catalogPage.parts;
-  const featuredParts = activeCategoryParts.slice(0, 4);
-  const remainingParts = activeCategoryParts.slice(4);
   const catalogPartCount = Object.values(catalogPage.categoryCounts).reduce((sum, count) => sum + count, 0);
   const buildProgressPercent = Math.min(98, Math.max(12, Math.round((catalogPartCount / Math.max(catalogNodeCount, 1)) * 100)));
   const buildProgressRows = displayCategories.filter((category) => category.partCount > 0).slice(0, 7);
@@ -368,118 +285,16 @@ export function PartsStoreExplorer({
             </div>
           </div>
 
-          {loadError ? <div className="parts-load-error" role="alert">{loadError}</div> : null}
-          <div className={isLoading ? "parts-results-loading" : undefined} aria-busy={isLoading}>
-          {activeCategoryParts.length === 0 ? (
-            <div className="parts-empty-state">
-              <h3>No parts captured yet</h3>
-              <p>
-                This category is ready. Add real parts from the admin Parts tab with source URLs, fitment, and verified estimates before anything appears here.
-              </p>
-            </div>
-          ) : (
-            <>
-              <div className="parts-card-grid parts-card-grid-featured">
-                {featuredParts.map((part, index) => (
-                  <article key={part.id} className="parts-card">
-                    <div className="parts-card-image">
-                      {part.imageUrl ? (
-                        <img src={part.imageUrl} alt="" loading="lazy" />
-                      ) : (
-                        <span>{part.categoryName}</span>
-                      )}
-                      <span className={`parts-card-badge badge-${index % 3}`}>{getProductBadge(index)}</span>
-                    </div>
-                    <div className="parts-card-body">
-                      <div className="parts-card-brand">
-                        {isCleanBrandLogo(part.brandLogoUrl, part.brandLogoBackground, part.brandLogoNeedsReview) ? (
-                          <img src={part.brandLogoUrl ?? ""} alt="" loading="lazy" />
-                        ) : null}
-                        <span>{part.brandName}</span>
-                      </div>
-                      <h3>
-                        <a href={part.detailPath}>{part.name}</a>
-                      </h3>
-                      <div className="parts-card-meta">
-                        <span>{part.priceLabel}</span>
-                        {part.hpGainLabel ? <span>{part.hpGainLabel}</span> : null}
-                      </div>
-                      <div className="parts-card-actions">
-                        <a href={part.detailPath}>View Details</a>
-                      </div>
-                    </div>
-                  </article>
-                ))}
-              </div>
-
-              <div className="parts-trust-strip" aria-label="Parts store trust indicators">
-                <article><span>◇</span><strong>Premium Quality</strong><small>Top-tier parts from trusted sources.</small></article>
-                <article><span>◉</span><strong>Fitment First</strong><small>Model-aware catalog matching.</small></article>
-                <article><span>▱</span><strong>Source Backed</strong><small>Real products, no fake inventory.</small></article>
-                <article><span>⌁</span><strong>Build Ready</strong><small>Designed around garage workflows.</small></article>
-              </div>
-
-              {remainingParts.length > 0 ? (
-                <div className="parts-card-grid parts-card-grid-secondary">
-                  {remainingParts.map((part, index) => (
-                <article key={part.id} className="parts-card">
-                  <div className="parts-card-image">
-                    {part.imageUrl ? (
-                      <img src={part.imageUrl} alt="" loading="lazy" />
-                    ) : (
-                      <span>{part.categoryName}</span>
-                    )}
-                    <span className={`parts-card-badge badge-${index % 3}`}>{getProductBadge(index)}</span>
-                  </div>
-                  <div className="parts-card-body">
-                    <div className="parts-card-brand">
-                      {isCleanBrandLogo(part.brandLogoUrl, part.brandLogoBackground, part.brandLogoNeedsReview) ? (
-                        <img src={part.brandLogoUrl ?? ""} alt="" loading="lazy" />
-                      ) : null}
-                      <span>{part.brandName}</span>
-                    </div>
-                    <h3>
-                      <a href={part.detailPath}>{part.name}</a>
-                    </h3>
-                    {part.partNumber ? <p className="parts-card-sku">Part #{part.partNumber}</p> : null}
-                    {part.description ? <p className="parts-card-description">{part.description}</p> : null}
-                    <div className="parts-card-meta">
-                      <span>{part.priceLabel}</span>
-                      {part.hpGainLabel ? <span>{part.hpGainLabel}</span> : null}
-                      {part.torqueGainLabel ? <span>{part.torqueGainLabel}</span> : null}
-                    </div>
-                    <div className="parts-fitment-list parts-fitment-list-compact">
-                      {part.fitmentSummary ? (
-                        <>
-                          <span>{part.fitmentSummary}</span>
-                          {part.fitmentCount > 1 ? <span>+{part.fitmentCount - 1} fitments</span> : null}
-                        </>
-                      ) : (
-                        <span>Universal / unscoped fitment</span>
-                      )}
-                    </div>
-                    <div className="parts-card-actions">
-                      <a href={part.detailPath}>View Details</a>
-                    </div>
-                  </div>
-                </article>
-                  ))}
-                </div>
-              ) : null}
-            </>
-          )}
-          </div>
-          {catalogPage.totalPages > 1 ? (
-            <nav className="parts-pagination" aria-label="Parts catalog pages">
-              <button type="button" disabled={page <= 1 || isLoading} onClick={() => setPage((current) => Math.max(1, current - 1))}>
-                Previous
-              </button>
-              <span>Page {catalogPage.page.toLocaleString()} of {catalogPage.totalPages.toLocaleString()}</span>
-              <button type="button" disabled={page >= catalogPage.totalPages || isLoading} onClick={() => setPage((current) => current + 1)}>
-                Next
-              </button>
-            </nav>
-          ) : null}
+          <PartsCatalogResults
+            parts={catalogPage.parts}
+            error={loadError}
+            isLoading={isLoading}
+            page={page}
+            currentPage={catalogPage.page}
+            totalPages={catalogPage.totalPages}
+            onPrevious={() => setPage((current) => Math.max(1, current - 1))}
+            onNext={() => setPage((current) => current + 1)}
+          />
         </section>
 
         <aside className="parts-build-panel" aria-label="Parts catalog status">
@@ -554,124 +369,6 @@ export function PartsStoreExplorer({
       </section>
     </main>
   );
-}
-
-function BrandFilterButton({
-  brand,
-  isActive,
-  onSelect,
-}: {
-  brand: PartsBrandRow;
-  isActive: boolean;
-  onSelect: () => void;
-}) {
-  const cleanLogoUrl = isCleanBrandLogo(brand.logoUrl, brand.logoBackground, brand.logoNeedsReview) ? brand.logoUrl : null;
-
-  return (
-    <button
-      type="button"
-      className={`parts-brand-chip${cleanLogoUrl ? " has-logo" : ""}${isActive ? " is-active" : ""}`}
-      onClick={onSelect}
-      title={brand.name}
-    >
-      {cleanLogoUrl ? <img src={cleanLogoUrl} alt="" loading="lazy" /> : null}
-      <span className="parts-brand-wordmark">{brand.name}</span>
-    </button>
-  );
-}
-
-function CarSelector({
-  garageCars,
-  activeGarageCarId,
-  makeOptions,
-  modelOptions,
-  activeMakeId,
-  activeModelId,
-  shownCount,
-  onGarageCarChange,
-  onMakeChange,
-  onModelChange,
-}: {
-  garageCars: PartsGarageCarRow[];
-  activeGarageCarId: string;
-  makeOptions: Array<{ id: string; name: string; count: number }>;
-  modelOptions: Array<{ id: string; name: string; makeId: string; count: number }>;
-  activeMakeId: string;
-  activeModelId: string;
-  shownCount: number;
-  onGarageCarChange: (value: string) => void;
-  onMakeChange: (value: string) => void;
-  onModelChange: (value: string) => void;
-}) {
-  return (
-    <div className="parts-car-selector" aria-label="Selected car filter">
-      <div className="parts-car-selector-heading">
-        <span>Selected Car</span>
-        <strong>{shownCount.toLocaleString()} parts</strong>
-      </div>
-      <label className="parts-garage-car-field">
-        <span>Garage Car</span>
-        <select value={activeGarageCarId} onChange={(event) => onGarageCarChange(event.target.value)}>
-          <option value="">{garageCars.length > 0 ? "Choose from garage" : "No garage cars yet"}</option>
-          {garageCars.map((car) => (
-            <option key={car.id} value={car.id}>
-              {car.label}{car.detail ? ` · ${car.detail}` : ""}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label>
-        <span>Make</span>
-        <select value={activeMakeId} onChange={(event) => onMakeChange(event.target.value)}>
-          <option value="">All Makes</option>
-          {makeOptions.map((make) => (
-            <option key={make.id} value={make.id}>
-              {make.name}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label>
-        <span>Model</span>
-        <select
-          value={activeModelId}
-          onChange={(event) => onModelChange(event.target.value)}
-          disabled={!activeMakeId}
-        >
-          <option value="">All Models</option>
-          {modelOptions.map((model) => (
-            <option key={model.id} value={model.id}>
-              {model.name}
-            </option>
-          ))}
-        </select>
-      </label>
-    </div>
-  );
-}
-
-function isCleanBrandLogo(logoUrl: string | null, logoBackground: string, logoNeedsReview: boolean) {
-  if (!logoUrl || logoNeedsReview) return false;
-  if (logoUrl.startsWith("/parts/placeholders/brand/")) return false;
-  return logoBackground === "TRANSPARENT";
-}
-
-function getProductBadge(index: number) {
-  if (index % 7 === 0) return "New";
-  if (index % 5 === 0) return "Top Rated";
-  if (index % 3 === 0) return "Hot";
-  return "Featured";
-}
-
-function sortShopCategories(categories: PartsCategoryRow[]) {
-  return [...categories].sort((a, b) => {
-    const aIndex = SHOP_CATEGORY_ORDER.indexOf(a.slug);
-    const bIndex = SHOP_CATEGORY_ORDER.indexOf(b.slug);
-    if (aIndex !== -1 || bIndex !== -1) {
-      return (aIndex === -1 ? Number.MAX_SAFE_INTEGER : aIndex) - (bIndex === -1 ? Number.MAX_SAFE_INTEGER : bIndex);
-    }
-    return a.name.localeCompare(b.name);
-  });
 }
 
 export function CategoryLineIcon({ slug }: { slug: string }) {
