@@ -10,6 +10,8 @@ SUPERCAR DASH treats database network transfer as a limited production resource.
 - `npm run db:usage-snapshot` stores the current production counters as a local baseline.
 - `npm run db:usage-compare` ranks traffic since that baseline by incremental rows, calls, and execution time.
 
+Vercel function invocation and duration budgets are reviewed in the Vercel project dashboard for the same measurement window. They are not fetched by these scripts because doing so would require a new production credential and provider API dependency. Public supplier discovery is deduplicated in the database and scheduled after the response, so concurrent requests do not multiply external provider work.
+
 Run the check after a representative production traffic window and before downgrading the Neon plan.
 
 ## Failure Thresholds

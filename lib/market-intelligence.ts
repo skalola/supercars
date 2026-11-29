@@ -60,7 +60,11 @@ export type MarketSummary = {
   askingVsSold: AskingVsSold;
   trend: MarketTrend | null;
   hasData: boolean;
+  refreshedAt: Date | null;
+  isStale: boolean;
 };
+
+const MARKET_SUMMARY_STALE_MS = 24 * 60 * 60 * 1000;
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -96,6 +100,7 @@ async function getMarketModelSummaryRow(modelId: string) {
       trendDirection: true,
       trendChangePercent: true,
       trendSnapshotCount: true,
+      refreshedAt: true,
     },
   });
 }
@@ -348,39 +353,43 @@ export const getMarketSummary = unstable_cache(
       },
       trend,
       hasData: summary.activeListingCount > 0 || summary.recentSalesCount > 0,
+      refreshedAt: summary.refreshedAt,
+      isStale: Date.now() - summary.refreshedAt.getTime() >= MARKET_SUMMARY_STALE_MS,
     };
   }
 
-  const [recentSales, trend] = await Promise.all([
-    calculateRecentSales(modelId, 90),
-    calculateMarketTrend(modelId, 12),
-  ]);
-  const range: MarketRange | null = null;
-  const supply = { activeListingCount: 0 };
-  const averageAskingPrice: number | null = null;
-  const averageSoldPrice = recentSales.averageSalePrice;
-  const difference = averageAskingPrice !== null && averageSoldPrice !== null
-    ? averageSoldPrice - averageAskingPrice
-    : null;
-  const askingVsSold: AskingVsSold = {
-    averageAskingPrice,
-    averageSoldPrice,
-    difference: difference === null ? null : Math.round(difference),
-    differencePercent: difference === null || averageAskingPrice === null || averageAskingPrice === 0
-      ? null
-      : Math.round((difference / averageAskingPrice) * 1000) / 10,
-  };
-
-  const hasData =
-    range !== null ||
-    supply.activeListingCount > 0 ||
-    recentSales.salesCount > 0;
-
-  return { modelId, range, supply, recentSales, askingVsSold, trend, hasData };
+  // Summary generation is an explicit bounded operation. Public page reads do
+  // not fall back to repeated raw aggregation when a model has no summary row.
+  return buildEmptyMarketSummary(modelId);
   },
   ["market-summary-v2"],
   { revalidate: 900, tags: ["market-intelligence"] }
 );
+
+export function buildEmptyMarketSummary(modelId: string): MarketSummary {
+  return {
+    modelId,
+    range: null,
+    supply: { activeListingCount: 0 },
+    recentSales: {
+      salesCount: 0,
+      averageSalePrice: null,
+      medianSalePrice: null,
+      averageMileage: null,
+      periodDays: 90,
+    },
+    askingVsSold: {
+      averageAskingPrice: null,
+      averageSoldPrice: null,
+      difference: null,
+      differencePercent: null,
+    },
+    trend: null,
+    hasData: false,
+    refreshedAt: null,
+    isStale: true,
+  };
+}
 
 // ─── 7. Historical Sales Price History ───────────────────────────────────────
 

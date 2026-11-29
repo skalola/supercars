@@ -1,8 +1,10 @@
 import { after, NextRequest, NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
 import { auth } from "@/auth";
 import { partDiscoveryRequestSchema } from "@/lib/parts/discovery-contract";
 import { resolvePartDiscoveryContext } from "@/lib/parts/discovery-context";
 import { getAvailableOffers } from "@/lib/parts/vehicle-parts-service";
+import { isOfferRefreshDue } from "@/lib/parts/offer-refresh-policy";
 import {
   enforceActionRateLimit,
   hashRateLimitIdentifier,
@@ -17,7 +19,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
 
   const result = await getAvailableOffers({ ...context, cacheOnly: true });
   if (!result) return NextResponse.json({ error: "Vehicle part type mapping not found." }, { status: 404 });
-  return NextResponse.json(result, { headers: cacheHeaders(result.offers.length) });
+  return NextResponse.json(result, { headers: publicCacheHeaders(result.offers.length) });
 }
 
 export async function POST(request: NextRequest, { params }: RouteParams) {
@@ -55,22 +57,19 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       year: parsed.data.year ?? null,
       page: 1,
     };
-    let result = await getAvailableOffers({ ...offerContext, cacheOnly: true });
+    const result = await getAvailableOffers({ ...offerContext, cacheOnly: true });
     if (!result) return NextResponse.json({ error: "Part discovery context could not be created." }, { status: 500 });
 
-    const lastSearchedAt = result.cache.lastSearchedAt ? new Date(result.cache.lastSearchedAt).getTime() : 0;
-    const stale = Date.now() - lastSearchedAt > result.cache.ttlSeconds * 1_000;
-    const needsImmediateDiscovery = result.offers.length === 0 && result.cache.status !== "RUNNING";
-    if (needsImmediateDiscovery || (stale && result.cache.status !== "RUNNING")) {
+    const refreshDue = isOfferRefreshDue({
+      status: result.cache.status,
+      lastSearchedAt: result.cache.lastSearchedAt,
+    });
+    if (refreshDue) {
       await enforceDiscoveryRateLimit(request);
-    }
-
-    if (needsImmediateDiscovery) {
-      result = await getAvailableOffers({ ...offerContext, forceRefresh: true }) ?? result;
-    } else if (stale && result.cache.status !== "RUNNING") {
       after(async () => {
         try {
-          await getAvailableOffers({ ...offerContext, forceRefresh: true });
+          const refreshed = await getAvailableOffers({ ...offerContext, forceRefresh: true });
+          if (refreshed?.cache.refreshed) revalidateTag("part-offers", "max");
         } catch (error) {
           console.error("Background part offer refresh failed", { makeSlug, modelSlug, componentSlug, error });
         }
@@ -79,6 +78,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
 
     return NextResponse.json({
       ready: true,
+      refreshScheduled: refreshDue,
       offerCount: result.pagination.total,
       cache: result.cache,
       context: {
@@ -86,7 +86,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
         created: contextResult.created,
         applicability: contextResult.applicability,
       },
-    }, { headers: cacheHeaders(result.offers.length) });
+    }, { headers: mutationCacheHeaders() });
   } catch (error) {
     if (isActionRateLimitError(error)) {
       return NextResponse.json({ error: error.message }, { status: 429 });
@@ -134,12 +134,16 @@ function isSameOriginRequest(request: Request) {
   }
 }
 
-function cacheHeaders(offerCount: number) {
+function publicCacheHeaders(offerCount: number) {
   return {
     "Cache-Control": offerCount > 0
-      ? "private, max-age=0, stale-while-revalidate=300"
-      : "private, no-store, max-age=0",
+      ? "public, s-maxage=300, stale-while-revalidate=43200"
+      : "public, s-maxage=300, stale-while-revalidate=300",
   };
+}
+
+function mutationCacheHeaders() {
+  return { "Cache-Control": "private, no-store, max-age=0" };
 }
 
 function clean(value: string) {

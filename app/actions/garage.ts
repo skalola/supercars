@@ -56,7 +56,7 @@ export async function toggleGarageItem(modelId: string) {
   }
 
   revalidatePath("/garage");
-  revalidatePath("/make/[slug]/[modelSlug]");
+  revalidatePath("/make/[slug]/[modelSlug]", "page");
   return { ok: true, saved: !existing };
 }
 

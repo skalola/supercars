@@ -18,10 +18,12 @@ import { getPartTypeTitleConflict } from "@/lib/parts/offer-quality";
 import { isDisplayEligiblePartOffer } from "@/lib/parts/discovery-contract";
 import { selectModelHeroImage } from "@/lib/model-catalog/model-display";
 import { unstable_cache } from "next/cache";
+import {
+  COMPONENT_OFFER_TTL_MS,
+  getOfferRefreshTtlMs,
+  RUNNING_LOCK_TTL_MS,
+} from "@/lib/parts/offer-refresh-policy";
 
-const COMPONENT_OFFER_TTL_MS = 12 * 60 * 60 * 1000;
-const FAILED_RETRY_TTL_MS = 5 * 60 * 1000;
-const RUNNING_LOCK_TTL_MS = 2 * 60 * 1000;
 const COMPONENT_OFFER_PAGE_SIZE = 5;
 
 const getPartTaxonomySystemsCached = unstable_cache(
@@ -304,23 +306,29 @@ export async function getAvailableOffers(input: {
   const page = Math.max(1, Math.floor(input.page || 1));
   const pageSize = Math.min(100, Math.max(1, Math.floor(input.pageSize || COMPONENT_OFFER_PAGE_SIZE)));
   if (input.cacheOnly) return buildComponentOfferResponse(mapping, false, page, pageSize);
-  const retryMs = mapping.lastOfferSearchStatus === "RUNNING"
-    ? RUNNING_LOCK_TTL_MS
-    : ["FAILED", "API_ERROR", "ZERO_OFFERS", "SEARCH_EXHAUSTED", "LOW_CONFIDENCE_ONLY"].includes(mapping.lastOfferSearchStatus)
-      ? FAILED_RETRY_TTL_MS
-      : COMPONENT_OFFER_TTL_MS;
-  const cacheFresh = !input.forceRefresh && mapping.lastOfferSearchAt && mapping.lastOfferSearchAt > new Date(now.getTime() - retryMs);
-  if (cacheFresh || mapping.lastOfferSearchStatus === "RUNNING") {
+  const retryMs = getOfferRefreshTtlMs(mapping.lastOfferSearchStatus);
+  const refreshCutoff = new Date(now.getTime() - retryMs);
+  const lockCutoff = new Date(now.getTime() - RUNNING_LOCK_TTL_MS);
+  const activeLock = mapping.lastOfferSearchStatus === "RUNNING"
+    && Boolean(mapping.lastOfferSearchAt && mapping.lastOfferSearchAt > lockCutoff);
+  const cacheFresh = !input.forceRefresh
+    && Boolean(mapping.lastOfferSearchAt && mapping.lastOfferSearchAt > refreshCutoff);
+  if (cacheFresh || activeLock) {
     return buildComponentOfferResponse(mapping, false, page, pageSize);
   }
 
   const claim = await prisma.modelPartComponent.updateMany({
     where: {
       id: mapping.id,
-      ...(input.forceRefresh ? {} : {
+      ...(input.forceRefresh ? {
+        OR: [
+          { lastOfferSearchStatus: { not: "RUNNING" } },
+          { lastOfferSearchAt: { lt: lockCutoff } },
+        ],
+      } : {
         OR: [
           { lastOfferSearchAt: null },
-          { lastOfferSearchAt: { lt: new Date(now.getTime() - retryMs) } },
+          { lastOfferSearchAt: { lt: refreshCutoff } },
         ],
       }),
     },
