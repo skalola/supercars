@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { NavigationLink, NavigationMake } from "@/components/site/navigation-model";
+import type { NavigationLink, NavigationMake, NavigationModel } from "@/components/site/navigation-model";
 
 type SiteMobileNavigationProps = {
   isOpen: boolean;
@@ -8,8 +8,11 @@ type SiteMobileNavigationProps = {
   garageHref: string;
   myPartsHref: string;
   makerSiteActive: boolean;
+  makerSlug: string | null;
   links: NavigationLink[];
   makes: NavigationMake[];
+  models: NavigationModel[];
+  modelLoadState: "idle" | "loading" | "ready" | "error";
   resolveSharedHref: (href: string) => string;
   onToggle: () => void;
   onToggleMakes: () => void;
@@ -23,8 +26,11 @@ export function SiteMobileNavigation({
   garageHref,
   myPartsHref,
   makerSiteActive,
+  makerSlug,
   links,
   makes,
+  models,
+  modelLoadState,
   resolveSharedHref,
   onToggle,
   onToggleMakes,
@@ -54,19 +60,22 @@ export function SiteMobileNavigation({
             {link.label}
           </Link>
         ))}
-        {!makerSiteActive ? (
-          <>
+        <>
             <button type="button" className="site-mobile-makes-toggle" aria-expanded={isMakesOpen} aria-controls="site-mobile-makes" onClick={onToggleMakes}>
-              Makes
+              {makerSiteActive ? "Models" : "Makes"}
               <span aria-hidden="true" />
             </button>
             <div id="site-mobile-makes" className={`site-mobile-makes${isMakesOpen ? " is-open" : ""}`}>
-              {makes.map((maker) => (
+              {makerSiteActive ? models.map((model) => (
+                <Link key={model.slug} href={`/models/${model.slug}`} onClick={onNavigate}>{model.name}</Link>
+              )) : makes.map((maker) => (
                 <a key={maker.slug} href={`https://${maker.hostname}`} onClick={onNavigate}>{maker.displayName}</a>
               ))}
+              {makerSiteActive && modelLoadState === "loading" ? <span className="site-navigation-menu-status">Loading models…</span> : null}
+              {makerSiteActive && modelLoadState === "error" ? <span className="site-navigation-menu-status">Models unavailable</span> : null}
+              {makerSiteActive && modelLoadState === "ready" && makerSlug && models.length === 0 ? <span className="site-navigation-menu-status">No models available</span> : null}
             </div>
           </>
-        ) : null}
       </nav>
     </div>
   );

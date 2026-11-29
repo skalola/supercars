@@ -12,8 +12,20 @@ test("primary navigation keeps the requested garage, meets, clubs, and makes lay
   ]);
 
   const primaryNavigation = readFileSync(resolve("components/site/SitePrimaryNavigation.tsx"), "utf8");
-  assert.match(primaryNavigation, />\s*Makes\s*</);
+  assert.match(primaryNavigation, /makerSiteActive \? "Models" : "Makes"/);
   assert.match(primaryNavigation, /site-makes-dropdown/);
+  assert.match(primaryNavigation, /href=\{`\/models\/\$\{model\.slug\}`\}/);
+});
+
+test("manufacturer navigation lazily loads alphabetized models by subdomain make", () => {
+  const header = readFileSync(resolve("components/site/SiteHeader.tsx"), "utf8");
+  const catalogClient = readFileSync(resolve("lib/makes/client.ts"), "utf8");
+  const catalogRoute = readFileSync(resolve("app/api/catalog/models/route.ts"), "utf8");
+
+  assert.match(header, /fetchCatalogModelsByMakeSlug\(makerSlug\)/);
+  assert.match(header, /onPrepareModels=\{loadMakerModels\}/);
+  assert.match(catalogClient, /sortCatalogLabels\(payload\.models\)/);
+  assert.match(catalogRoute, /getCatalogMakeWithModels\(makeSlug\)/);
 });
 
 test("homepage composes the shared vehicle lookup over the existing hero image", () => {

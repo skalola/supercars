@@ -7,6 +7,8 @@ import { SiteMobileNavigation } from "@/components/site/SiteMobileNavigation";
 import { SitePrimaryNavigation } from "@/components/site/SitePrimaryNavigation";
 import { appendGarageTab, navigationMakes, primaryNavigationLinks, secondaryNavigationLinks } from "@/components/site/navigation-model";
 import { getMakerSiteConfig, getMakerSlugFromHostname } from "@/lib/maker-sites/config";
+import { fetchCatalogModelsByMakeSlug } from "@/lib/makes/client";
+import type { NavigationModel } from "@/components/site/navigation-model";
 
 export type SiteHeaderProps = {
   isSignedIn: boolean;
@@ -30,6 +32,8 @@ export function SiteHeader({ isSignedIn, isAdmin, userLabel, profileHref, garage
   const [isMakesOpen, setIsMakesOpen] = useState(false);
   const [isGarageOpen, setIsGarageOpen] = useState(false);
   const [isAccountOpen, setIsAccountOpen] = useState(false);
+  const [makerModels, setMakerModels] = useState<NavigationModel[]>([]);
+  const [modelLoadState, setModelLoadState] = useState<"idle" | "loading" | "ready" | "error">("idle");
   const makerSlug = useSyncExternalStore(subscribeToHostname, getCurrentMakerSlug, () => null);
   const makerSite = makerSlug ? getMakerSiteConfig(makerSlug) : null;
   const mainSiteOrigin = makerSite ? getMainSiteOrigin() : null;
@@ -69,6 +73,27 @@ export function SiteHeader({ isSignedIn, isAdmin, userLabel, profileHref, garage
   };
   const myPartsHref = appendGarageTab(garageHref, "partsForSale");
 
+  function loadMakerModels() {
+    if (!makerSlug || modelLoadState === "loading" || modelLoadState === "ready" || makerModels.length > 0) return;
+    setModelLoadState("loading");
+    fetchCatalogModelsByMakeSlug(makerSlug)
+      .then((models) => {
+        setMakerModels(models.flatMap((model) => model.slug ? [{ slug: model.slug, name: model.name }] : []));
+        setModelLoadState("ready");
+      })
+      .catch(() => setModelLoadState("error"));
+  }
+
+  function toggleDesktopVehicleMenu() {
+    if (!isMakesOpen) loadMakerModels();
+    setIsMakesOpen((open) => !open);
+  }
+
+  function toggleMobileVehicleMenu() {
+    if (!isMobileMakesOpen) loadMakerModels();
+    setIsMobileMakesOpen((open) => !open);
+  }
+
   return (
     <header className="site-header">
       <SiteBrand makerSite={makerSite} onNavigate={closeMenus} />
@@ -79,11 +104,14 @@ export function SiteHeader({ isSignedIn, isAdmin, userLabel, profileHref, garage
         garageHref={garageHref}
         myPartsHref={myPartsHref}
         makerSiteActive={Boolean(makerSite)}
+        makerSlug={makerSlug}
         links={[...primaryNavigationLinks, ...secondaryNavigationLinks]}
         makes={navigationMakes}
+        models={makerModels}
+        modelLoadState={modelLoadState}
         resolveSharedHref={resolveSharedHref}
         onToggle={() => setIsMobileOpen((open) => !open)}
-        onToggleMakes={() => setIsMobileMakesOpen((open) => !open)}
+        onToggleMakes={toggleMobileVehicleMenu}
         onNavigate={closeMenus}
       />
       <SitePrimaryNavigation
@@ -93,13 +121,17 @@ export function SiteHeader({ isSignedIn, isAdmin, userLabel, profileHref, garage
         garageHref={garageHref}
         myPartsHref={myPartsHref}
         makerSiteActive={Boolean(makerSite)}
+        makerSlug={makerSlug}
         links={primaryNavigationLinks}
         makes={navigationMakes}
+        models={makerModels}
+        modelLoadState={modelLoadState}
         garageRef={garageRef}
         makesRef={makesRef}
         resolveSharedHref={resolveSharedHref}
         onToggleGarage={() => setIsGarageOpen((open) => !open)}
-        onToggleMakes={() => setIsMakesOpen((open) => !open)}
+        onToggleMakes={toggleDesktopVehicleMenu}
+        onPrepareModels={loadMakerModels}
         onNavigate={closeMenus}
       />
       <SiteAccountNavigation

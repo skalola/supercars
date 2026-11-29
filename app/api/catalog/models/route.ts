@@ -1,9 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getCatalogModelsByMakeIds } from "@/lib/makes/catalog";
+import { getCatalogMakeWithModels, getCatalogModelsByMakeIds } from "@/lib/makes/catalog";
+import { getMakerSiteConfig } from "@/lib/maker-sites/config";
 
 const MAX_MAKES_PER_REQUEST = 100;
 
 export async function GET(request: NextRequest) {
+  const makeSlug = request.nextUrl.searchParams.get("makeSlug")?.trim().toLowerCase() || "";
+  if (makeSlug) {
+    if (!getMakerSiteConfig(makeSlug)) {
+      return NextResponse.json({ models: [] }, { headers: cacheHeaders() });
+    }
+    const make = await getCatalogMakeWithModels(makeSlug);
+    return NextResponse.json({ models: make?.models ?? [] }, { headers: cacheHeaders() });
+  }
+
   const makeIds = Array.from(new Set(
     request.nextUrl.searchParams
       .getAll("makeId")

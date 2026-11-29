@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { RefObject } from "react";
-import type { NavigationLink, NavigationMake } from "@/components/site/navigation-model";
+import type { NavigationLink, NavigationMake, NavigationModel } from "@/components/site/navigation-model";
 
 type SitePrimaryNavigationProps = {
   isSignedIn: boolean;
@@ -9,13 +9,17 @@ type SitePrimaryNavigationProps = {
   garageHref: string;
   myPartsHref: string;
   makerSiteActive: boolean;
+  makerSlug: string | null;
   links: NavigationLink[];
   makes: NavigationMake[];
+  models: NavigationModel[];
+  modelLoadState: "idle" | "loading" | "ready" | "error";
   garageRef: RefObject<HTMLDivElement | null>;
   makesRef: RefObject<HTMLDivElement | null>;
   resolveSharedHref: (href: string) => string;
   onToggleGarage: () => void;
   onToggleMakes: () => void;
+  onPrepareModels: () => void;
   onNavigate: () => void;
 };
 
@@ -26,13 +30,17 @@ export function SitePrimaryNavigation({
   garageHref,
   myPartsHref,
   makerSiteActive,
+  makerSlug,
   links,
   makes,
+  models,
+  modelLoadState,
   garageRef,
   makesRef,
   resolveSharedHref,
   onToggleGarage,
   onToggleMakes,
+  onPrepareModels,
   onNavigate,
 }: SitePrimaryNavigationProps) {
   return (
@@ -53,19 +61,22 @@ export function SitePrimaryNavigation({
           {link.label}
         </Link>
       ))}
-      {!makerSiteActive ? (
-        <div ref={makesRef} className={`site-makes-menu${isMakesOpen ? " is-open" : ""}`}>
-          <button type="button" className="site-nav-link site-makes-toggle" aria-haspopup="menu" aria-expanded={isMakesOpen} onClick={onToggleMakes}>
-            Makes
+      <div ref={makesRef} className={`site-makes-menu${isMakesOpen ? " is-open" : ""}`} onPointerEnter={makerSiteActive ? onPrepareModels : undefined}>
+          <button type="button" className="site-nav-link site-makes-toggle" aria-haspopup="menu" aria-expanded={isMakesOpen} onClick={onToggleMakes} onFocus={makerSiteActive ? onPrepareModels : undefined}>
+            {makerSiteActive ? "Models" : "Makes"}
             <span aria-hidden="true" />
           </button>
-          <div className="site-makes-dropdown" role="menu" aria-label="Vehicle makes">
-            {makes.map((maker) => (
+          <div className="site-makes-dropdown" role="menu" aria-label={makerSiteActive ? "Vehicle models" : "Vehicle makes"}>
+            {makerSiteActive ? models.map((model) => (
+              <Link key={model.slug} href={`/models/${model.slug}`} role="menuitem" onClick={onNavigate}>{model.name}</Link>
+            )) : makes.map((maker) => (
               <a key={maker.slug} href={`https://${maker.hostname}`} role="menuitem" onClick={onNavigate}>{maker.displayName}</a>
             ))}
+            {makerSiteActive && modelLoadState === "loading" ? <span className="site-navigation-menu-status">Loading models…</span> : null}
+            {makerSiteActive && modelLoadState === "error" ? <span className="site-navigation-menu-status">Models unavailable</span> : null}
+            {makerSiteActive && modelLoadState === "ready" && makerSlug && models.length === 0 ? <span className="site-navigation-menu-status">No models available</span> : null}
           </div>
         </div>
-      ) : null}
     </nav>
   );
 }

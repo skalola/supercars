@@ -18,3 +18,15 @@ export async function fetchCatalogModels(
   const payload = await response.json() as { models?: ModelEditorOption[] };
   return Array.isArray(payload.models) ? sortCatalogLabels(payload.models) : [];
 }
+
+export async function fetchCatalogModelsByMakeSlug(
+  makeSlug: string,
+  signal?: AbortSignal,
+): Promise<ModelEditorOption[]> {
+  const params = new URLSearchParams({ makeSlug });
+  const response = await fetch(`/api/catalog/models?${params.toString()}`, { signal });
+  if (!response.ok) throw new Error("Unable to load models.");
+
+  const payload = await response.json() as { models?: ModelEditorOption[] };
+  return Array.isArray(payload.models) ? sortCatalogLabels(payload.models) : [];
+}

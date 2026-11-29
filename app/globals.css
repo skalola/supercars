@@ -9116,7 +9116,9 @@ canvas {
   display: grid;
   grid-template-columns: repeat(2, minmax(130px, 1fr));
   width: 310px;
+  max-height: min(480px, 70vh);
   padding: 8px;
+  overflow-y: auto;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: rgba(9, 9, 10, 0.98);
@@ -9145,6 +9147,16 @@ canvas {
 .site-makes-dropdown a:focus-visible {
   background: rgba(255, 255, 255, 0.08);
   color: #ffffff;
+}
+
+.site-navigation-menu-status {
+  grid-column: 1 / -1;
+  padding: 12px 11px;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .site-makes-menu:hover .site-makes-dropdown,

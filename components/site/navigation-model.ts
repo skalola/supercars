@@ -11,6 +11,11 @@ export type NavigationMake = {
   displayName: string;
 };
 
+export type NavigationModel = {
+  slug: string;
+  name: string;
+};
+
 export const primaryNavigationLinks: NavigationLink[] = [
   { href: "/garage", label: "Garage" },
   { href: "/meets", label: "Meets" },
