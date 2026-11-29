@@ -20,3 +20,13 @@ test("part detail persistence and cache policy stay in their module layers", () 
   assert.match(query, /\["public-related-parts-v2"\]/);
   assert.match(query, /revalidate: 60 \* 60, tags: \["parts-catalog"\]/);
 });
+
+test("part detail route composes focused presentation sections", () => {
+  const page = readFileSync(resolve("app/parts/[brandSlug]/[partSlug]/page.tsx"), "utf8");
+  const view = readFileSync(resolve("components/parts/detail/PartDetailPageView.tsx"), "utf8");
+  assert.match(page, /<PartDetailPageView part={part} relatedParts={relatedParts} \/>/);
+  for (const section of ["PartDetailHero", "PartDetailDashboard", "PartDetailOffers", "PartDetailRecommendations"]) {
+    assert.match(view, new RegExp(`<${section}`));
+  }
+  assert.ok(page.split(/\r?\n/).length <= 60);
+});

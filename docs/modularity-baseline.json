@@ -23,7 +23,6 @@
     "components/admin/AdminPartsClient.tsx",
     "components/admin/AdminPartnersClient.tsx",
     "components/parts/PartsStoreExplorer.tsx",
-    "app/parts/[brandSlug]/[partSlug]/page.tsx",
     "components/admin/AdminOpsCenterClient.tsx",
     "lib/parts/ferrari-component-service.ts",
     "components/market/PurchaseWizard.tsx",
