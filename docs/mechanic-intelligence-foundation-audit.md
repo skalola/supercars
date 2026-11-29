@@ -1,5 +1,7 @@
 # Mechanic Intelligence Foundation Audit
 
+The authoritative-source, licensing, normalized knowledge-graph, importer, and validation plan is maintained in [`mechanic-intelligence-source-assessment.md`](mechanic-intelligence-source-assessment.md).
+
 ## Decision
 
 Mechanic Intelligence is an independent backend domain that composes existing vehicle, maintenance, service, parts, and engineering capabilities. It is not a new frontend recommendation engine and does not own supplier commerce, consumer pages, or enterprise transport.
