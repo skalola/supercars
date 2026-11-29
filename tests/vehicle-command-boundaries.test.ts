@@ -4,9 +4,21 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 test("passport and media actions share one claimed-owner authorization boundary", () => {
+  const boundary = readFileSync(
+    resolve("app/actions/claimed-vehicle-action-context.ts"),
+    "utf8",
+  );
+  assert.match(boundary, /requireClaimedVehicleOwner\(userId, vin\)/);
+  assert.match(boundary, /revalidatePath\(`\/vehicle\/\$\{vin\}`\)/);
+  assert.match(boundary, /revalidatePath\(`\/vehicle\/\$\{vin\}\/edit`\)/);
+  assert.match(boundary, /revalidatePath\("\/garage"\)/);
+
   for (const action of ["passport.ts", "media.ts"]) {
     const source = readFileSync(resolve("app/actions", action), "utf8");
-    assert.match(source, /requireClaimedVehicleOwner\(userId, vin\)/);
+    assert.match(source, /requireClaimedVehicleActionContext\(vin\)/);
+    assert.match(source, /revalidateClaimedVehiclePaths\(/);
+    assert.doesNotMatch(source, /requireClaimedVehicleOwner\(/);
+    assert.doesNotMatch(source, /revalidatePath\(/);
     assert.doesNotMatch(source, /vinClaimSchema/);
   }
 });

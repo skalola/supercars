@@ -1,5 +1,7 @@
 # SupercarDash Modular Platform Sprint Overview
 
+The current implementation and redundancy findings are tracked in [`modularity-redundancy-audit.md`](modularity-redundancy-audit.md).
+
 ## Objective
 
 Evolve SupercarDash into a modular monolith with reusable backend domains and frontend feature modules. Preserve the existing model pages, VIN passports, authentication, manufacturer subdomains, admin tools, Stripe, eBay, caching, and privacy controls while reducing large route and component files.
