@@ -1,12 +1,8 @@
 import { prisma } from "@/lib/prisma";
+import { normalizeVehicleIdentity } from "@/modules/vehicle-resolution/application/resolve-vehicle";
 
 export function normalizeVehicleText(value: string) {
-  return value
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, " ")
-    .replace(/\b(spider|spyder|coupe|convertible|roadster|sedan|awd|rwd|fwd)\b/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+  return normalizeVehicleIdentity(value);
 }
 
 export function vehicleNamesMatch(left: string, right: string) {
@@ -16,28 +12,47 @@ export function vehicleNamesMatch(left: string, right: string) {
 }
 
 export async function findCatalogModel(makeName: string, decodedModelName: string) {
+  const candidates = await findCatalogModelCandidates(makeName, decodedModelName);
+  const decoded = normalizeVehicleText(decodedModelName);
+  const exact = candidates.filter((model) => normalizeVehicleText(model.modelName) === decoded);
+  if (exact.length === 1) return { id: exact[0].modelId, name: exact[0].modelName };
+  return candidates.length === 1
+    ? { id: candidates[0].modelId, name: candidates[0].modelName }
+    : null;
+}
+
+export async function findCatalogModelCandidates(makeName: string, decodedModelName: string) {
   const make = await prisma.make.findFirst({
     where: {
       name: { equals: makeName, mode: "insensitive" },
     },
     select: {
+      id: true,
+      name: true,
+      slug: true,
       models: {
         select: {
           id: true,
           name: true,
+          slug: true,
         },
       },
     },
   });
-  if (!make) return null;
+  if (!make) return [];
 
   const decoded = normalizeVehicleText(decodedModelName);
-  return (
-    make.models.find((model) => normalizeVehicleText(model.name) === decoded) ||
-    make.models.find((model) => {
+  return make.models
+    .filter((model) => {
       const catalog = normalizeVehicleText(model.name);
-      return decoded.includes(catalog) || catalog.includes(decoded);
-    }) ||
-    null
-  );
+      return catalog === decoded || decoded.includes(catalog) || catalog.includes(decoded);
+    })
+    .map((model) => ({
+      makeId: make.id,
+      makeName: make.name,
+      makeSlug: make.slug,
+      modelId: model.id,
+      modelName: model.name,
+      modelSlug: model.slug,
+    }));
 }
