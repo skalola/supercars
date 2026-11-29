@@ -97,9 +97,9 @@ test("domain and presentation module layers cannot depend on framework or databa
 });
 
 test("vehicle pages compose the shared workspace instead of defining another page shell", () => {
-  const modelPage = readFileSync(resolve("app/make/[slug]/[modelSlug]/page.tsx"), "utf8");
-  const vehiclePage = readFileSync(resolve("app/vehicle/[vin]/page.tsx"), "utf8");
-  for (const source of [modelPage, vehiclePage]) {
+  const modelWorkspace = readFileSync(resolve("components/vehicle-workspace/ModelWorkspacePage.tsx"), "utf8");
+  const vehicleWorkspace = readFileSync(resolve("components/vehicle-workspace/VehicleWorkspacePage.tsx"), "utf8");
+  for (const source of [modelWorkspace, vehicleWorkspace]) {
     assert.match(source, /<VehicleWorkspace surface=/);
     assert.match(source, /<VehicleWorkspaceDashboard/);
     assert.doesNotMatch(source, /<main className="(?:model|vehicle)-intelligence-shell"/);
@@ -158,13 +158,13 @@ test("vehicle media projection deduplicates sources and rejects detail shots for
 });
 
 test("identity presentation stays outside model and VIN route markup", () => {
-  const modelPage = readFileSync(resolve("app/make/[slug]/[modelSlug]/page.tsx"), "utf8");
-  const vehiclePage = readFileSync(resolve("app/vehicle/[vin]/page.tsx"), "utf8");
-  assert.match(modelPage, /<ModelFamilyTimeline/);
-  assert.match(modelPage, /<PassportCard/);
-  assert.match(vehiclePage, /<PassportCard/);
-  assert.doesNotMatch(modelPage, /className="vehicle-intelligence-passport-specs"/);
-  assert.doesNotMatch(vehiclePage, /className="vehicle-intelligence-passport-specs"/);
+  const modelWorkspace = readFileSync(resolve("components/vehicle-workspace/ModelWorkspacePage.tsx"), "utf8");
+  const vehicleWorkspace = readFileSync(resolve("components/vehicle-workspace/VehicleWorkspacePage.tsx"), "utf8");
+  assert.match(modelWorkspace, /<ModelFamilyTimeline/);
+  assert.match(modelWorkspace, /<PassportCard/);
+  assert.match(vehicleWorkspace, /<PassportCard/);
+  assert.doesNotMatch(modelWorkspace, /className="vehicle-intelligence-passport-specs"/);
+  assert.doesNotMatch(vehicleWorkspace, /className="vehicle-intelligence-passport-specs"/);
 });
 
 test("service record projection contains facts without maintenance recommendations", () => {
@@ -184,11 +184,11 @@ test("service record projection contains facts without maintenance recommendatio
 });
 
 test("VIN route composes separate service and maintenance panels", () => {
-  const page = readFileSync(resolve("app/vehicle/[vin]/page.tsx"), "utf8");
-  assert.match(page, /<ServiceRecordsPanel/);
-  assert.match(page, /<MaintenancePanel/);
-  assert.doesNotMatch(page, /className="vehicle-intelligence-record-list"/);
-  assert.doesNotMatch(page, /className="vehicle-intelligence-health-row/);
+  const workspace = readFileSync(resolve("components/vehicle-workspace/VehicleWorkspacePage.tsx"), "utf8");
+  assert.match(workspace, /<ServiceRecordsPanel/);
+  assert.match(workspace, /<MaintenancePanel/);
+  assert.doesNotMatch(workspace, /className="vehicle-intelligence-record-list"/);
+  assert.doesNotMatch(workspace, /className="vehicle-intelligence-health-row/);
 });
 
 test("service booking uses direct React state instead of global browser events", () => {
@@ -222,14 +222,17 @@ test("market summary projection exposes explicit current, stale, and pending sta
 });
 
 test("model and VIN routes compose one market intelligence panel", () => {
-  const modelPage = readFileSync(resolve("app/make/[slug]/[modelSlug]/page.tsx"), "utf8");
-  const vehiclePage = readFileSync(resolve("app/vehicle/[vin]/page.tsx"), "utf8");
-  for (const source of [modelPage, vehiclePage]) {
-    assert.match(source, /projectMarketIntelligence\(market\)/);
+  const modelWorkspace = readFileSync(resolve("components/vehicle-workspace/ModelWorkspacePage.tsx"), "utf8");
+  const vehicleWorkspace = readFileSync(resolve("components/vehicle-workspace/VehicleWorkspacePage.tsx"), "utf8");
+  const modelLoader = readFileSync(resolve("modules/vehicle-workspace/application/model-workspace-loader.ts"), "utf8");
+  const vehicleLoader = readFileSync(resolve("modules/vehicle-workspace/application/vehicle-workspace-loader.ts"), "utf8");
+  for (const source of [modelWorkspace, vehicleWorkspace]) {
     assert.match(source, /<MarketIntelligencePanel/);
     assert.doesNotMatch(source, /<MarketPriceHistory/);
     assert.doesNotMatch(source, /className="vehicle-intelligence-mini-stats"/);
   }
+  assert.match(modelLoader, /projectMarketIntelligence\(market\)/);
+  assert.match(vehicleLoader, /projectMarketIntelligence\(market\)/);
 });
 
 test("build sheet projection separates catalog parts from manual modifications", () => {
@@ -269,15 +272,17 @@ test("build performance projection keeps stock and modified values explicit", ()
 });
 
 test("model and VIN routes compose reusable parts and build panels", () => {
-  const modelPage = readFileSync(resolve("app/make/[slug]/[modelSlug]/page.tsx"), "utf8");
-  const vehiclePage = readFileSync(resolve("app/vehicle/[vin]/page.tsx"), "utf8");
-  assert.match(modelPage, /<RecommendedPartsPanel/);
-  assert.match(vehiclePage, /<RecommendedPartsPanel/);
-  assert.match(vehiclePage, /<BuildSheetPanel/);
-  assert.doesNotMatch(modelPage, /className="model-intelligence-part-list"/);
-  assert.doesNotMatch(vehiclePage, /className="vehicle-intelligence-mod-list"/);
-  assert.match(modelPage, /source=model-recommendation&componentContext=/);
-  assert.match(vehiclePage, /source=vehicle-recommendation&vehicleId=/);
+  const modelWorkspace = readFileSync(resolve("components/vehicle-workspace/ModelWorkspacePage.tsx"), "utf8");
+  const vehicleWorkspace = readFileSync(resolve("components/vehicle-workspace/VehicleWorkspacePage.tsx"), "utf8");
+  const modelLoader = readFileSync(resolve("modules/vehicle-workspace/application/model-workspace-loader.ts"), "utf8");
+  const vehicleLoader = readFileSync(resolve("modules/vehicle-workspace/application/vehicle-workspace-loader.ts"), "utf8");
+  assert.match(modelWorkspace, /<RecommendedPartsPanel/);
+  assert.match(vehicleWorkspace, /<RecommendedPartsPanel/);
+  assert.match(vehicleWorkspace, /<BuildSheetPanel/);
+  assert.doesNotMatch(modelWorkspace, /className="model-intelligence-part-list"/);
+  assert.doesNotMatch(vehicleWorkspace, /className="vehicle-intelligence-mod-list"/);
+  assert.match(modelLoader, /source=model-recommendation&componentContext=/);
+  assert.match(vehicleLoader, /source=vehicle-recommendation&vehicleId=/);
 });
 
 test("model and VIN route controllers do not access Prisma directly", () => {
@@ -286,9 +291,8 @@ test("model and VIN route controllers do not access Prisma directly", () => {
   for (const source of [modelPage, vehiclePage]) {
     assert.doesNotMatch(source, /@\/lib\/prisma|@prisma\/client|\bprisma\./);
   }
-  assert.match(modelPage, /getPublicModelPageRecord/);
-  assert.match(vehiclePage, /getPublicVehiclePageRecord/);
-  assert.match(vehiclePage, /getPublicVehiclePageSupportingData/);
+  assert.match(modelPage, /loadModelWorkspace/);
+  assert.match(vehiclePage, /loadVehicleWorkspace/);
   for (const file of sourceFiles(resolve("modules/vehicle-workspace/application"))) {
     const source = readFileSync(file, "utf8");
     assert.doesNotMatch(source, /@\/lib\/prisma|@prisma\/client|\bprisma\./);

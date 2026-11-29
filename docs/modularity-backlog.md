@@ -10,7 +10,7 @@ Captured on November 29, 2026:
 - 128 files import Prisma directly.
 - 62 of those imports are in the delivery layer: 21 actions, 16 route handlers, 19 pages, one component, and five other app files.
 - 30 files exceed 500 lines.
-- The model and VIN route pages are each 426 lines.
+- The original model and VIN route-page baseline was 426 lines each. Sprint 1 reduced them to 30 and 45 lines respectively by introducing application loaders and workspace renderers.
 
 The machine-readable values and existing large-file allowlist live in `docs/modularity-baseline.json`. `tests/modular-architecture.test.ts` rejects regressions automatically.
 

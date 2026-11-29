@@ -12,8 +12,8 @@
     "otherAppFiles": 5
   },
   "vehiclePageLineLimits": {
-    "app/make/[slug]/[modelSlug]/page.tsx": 426,
-    "app/vehicle/[vin]/page.tsx": 426
+    "app/make/[slug]/[modelSlug]/page.tsx": 30,
+    "app/vehicle/[vin]/page.tsx": 45
   },
   "largeFileThreshold": 500,
   "largeFiles": [
