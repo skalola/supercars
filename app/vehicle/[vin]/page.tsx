@@ -26,12 +26,15 @@ import {
   VehicleWorkspaceDashboard,
 } from "@/components/vehicle-workspace/VehicleWorkspace";
 import { PassportCard } from "@/components/vehicle-workspace/PassportCard";
+import { ServiceRecordsPanel } from "@/components/vehicle-workspace/ServiceRecordsPanel";
+import { MaintenancePanel } from "@/components/vehicle-workspace/MaintenancePanel";
 import { createPassportCardView } from "@/modules/vehicle-workspace/presentation/identity";
 import {
   createVehicleGallery,
   isLikelyDetailVehicleImage,
   selectVehicleModelHeroImage,
 } from "@/modules/vehicle-workspace/presentation/media";
+import { projectServiceRecordRows } from "@/modules/service-intelligence/presentation/service-records";
 import { getMaintenanceHealth, getMaintenanceSummary } from "@/modules/maintenance/domain/maintenance-health";
 import {
   formatPartPrice,
@@ -546,14 +549,12 @@ export default async function VehiclePage({ params }: VehiclePageProps) {
   const firstMaintenanceRule = sortedRules[0] ?? null;
   const maintenanceSummary = getMaintenanceSummary(firstMaintenanceRule, currentMileage, vehicle.serviceRecords);
   const maintenanceHealth = getMaintenanceHealth(currentMileage, sortedRules, vehicle.serviceRecords);
-  const serviceRecordCount = vehicle.serviceRecords?.length ?? 0;
+  const serviceRecordRows = projectServiceRecordRows(vehicle.serviceRecords);
   const installedPartCount = (vehicle.installedParts?.length ?? 0) + unlinkedModifications.length;
   const estimatedVehicleValue = market.range ? `$${market.range.averageAskingPrice.toLocaleString()}` : askingPrice ? `$${askingPrice.toLocaleString()}` : "Pending";
   const priceStatLabel = isForSale ? "List Price" : "Est. Value";
   const priceStatValue = isForSale && askingPrice ? `$${askingPrice.toLocaleString()}` : estimatedVehicleValue;
   const galleryPreviewImages = galleryImages.length >= 3 ? galleryImages.slice(0, 5) : [];
-  const visibleServiceRecords = vehicle.serviceRecords.slice(0, 4);
-  const hiddenServiceRecords = vehicle.serviceRecords.slice(4);
   const vehicleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Vehicle",
@@ -696,121 +697,23 @@ export default async function VehiclePage({ params }: VehiclePageProps) {
               )}
             </section>
 
-            <section className="vehicle-intelligence-card vehicle-intelligence-service-card">
-              <div className="vehicle-intelligence-card-heading">
-                <span>Service Records</span>
-                <div className="vehicle-intelligence-service-heading-actions">
-                  <strong>{serviceRecordCount.toLocaleString()} record{serviceRecordCount === 1 ? "" : "s"}</strong>
-                  <VehicleOwnerServiceAction vin={vehicle.vin} />
-                </div>
-              </div>
-              <div className="vehicle-intelligence-record-list">
-                <div className="vehicle-intelligence-record-header" aria-hidden="true">
-                  <span>Date</span>
-                  <span>Mileage</span>
-                  <span>Shop</span>
-                  <span>Description</span>
-                  <span>Documents</span>
-                </div>
-                {serviceRecordCount > 0 ? (
-                  <>
-                  {visibleServiceRecords.map((record) => (
-                    <article key={record.id}>
-                      <time>{new Date(record.serviceDate).toLocaleDateString()}</time>
-                      <span>{record.mileage ? `${record.mileage.toLocaleString()} mi` : "Mileage pending"}</span>
-                      <span>{record.shopName || "Shop pending"}</span>
-                      <strong>{record.description || "Service record"}</strong>
-                      <span>{record.cost ? `$${record.cost.toLocaleString()}` : "Invoice"}</span>
-                    </article>
-                  ))}
-                  {hiddenServiceRecords.length > 0 ? (
-                    <details className="vehicle-intelligence-record-details">
-                      <div className="vehicle-intelligence-record-extra">
-                        {hiddenServiceRecords.map((record) => (
-                          <article key={record.id}>
-                            <time>{new Date(record.serviceDate).toLocaleDateString()}</time>
-                            <span>{record.mileage ? `${record.mileage.toLocaleString()} mi` : "Mileage pending"}</span>
-                            <span>{record.shopName || "Shop pending"}</span>
-                            <strong>{record.description || "Service record"}</strong>
-                            <span>{record.cost ? `$${record.cost.toLocaleString()}` : "Invoice"}</span>
-                          </article>
-                        ))}
-                      </div>
-                      <summary className="vehicle-intelligence-footer-link">
-                        <span className="vehicle-intelligence-record-show">View All Records</span>
-                        <span className="vehicle-intelligence-record-hide">Hide Records</span>
-                      </summary>
-                    </details>
-                  ) : null}
-                  </>
-                ) : (
-                  <p className="vehicle-intelligence-empty vehicle-intelligence-record-empty">No service records yet.</p>
-                )}
-              </div>
-            </section>
+            <ServiceRecordsPanel
+              records={serviceRecordRows}
+              actions={<VehicleOwnerServiceAction vin={vehicle.vin} />}
+            />
 
           </div>
 
           <aside className="vehicle-intelligence-side-column">
-            <section id="vehicle-maintenance" className="vehicle-intelligence-card vehicle-intelligence-maintenance-card">
-              <div className="vehicle-intelligence-card-heading">
-                <span>Maintenance Intelligence</span>
-              </div>
-              <div className={`vehicle-intelligence-health-row ${maintenanceHealth.tone === "pending" ? "is-pending-data" : ""}`}>
-                <div>
-                  <span>Next Recommended Service</span>
-                  <strong>{firstMaintenanceRule?.serviceName ?? "Recommendations pending"}</strong>
-                  <p>{firstMaintenanceRule?.description ?? (currentMileage === null || currentMileage === undefined ? "Add current mileage to personalize service timing." : "Service guidance is based on mileage and passport history.")}</p>
-                  <div className="vehicle-intelligence-due-row">
-                    <article>
-                      <span>Due At</span>
-                      <strong>{maintenanceSummary.dueAt}</strong>
-                    </article>
-                    <article>
-                      <span>Or By</span>
-                      <strong>{maintenanceSummary.orBy}</strong>
-                    </article>
-                  </div>
-                </div>
-                <div className="vehicle-intelligence-health-score">
-                  <div className={`vehicle-intelligence-health-ring is-${maintenanceHealth.tone}`}>
-                    <strong>{maintenanceHealth.score}</strong>
-                    <span>/100</span>
-                  </div>
-                  <small>{maintenanceHealth.label}</small>
-                </div>
-                {maintenanceHealth.tone === "pending" ? (
-                  <div className="vehicle-intelligence-checklist vehicle-intelligence-pending-state">
-                    <strong>Awaiting records</strong>
-                    <span>
-                      <i aria-hidden="true">•</i>
-                      <b>Add mileage</b>
-                      <em>Needed</em>
-                    </span>
-                    <span>
-                      <i aria-hidden="true">•</i>
-                      <b>Log service</b>
-                      <em>Pending</em>
-                    </span>
-                    <span>
-                      <i aria-hidden="true">•</i>
-                      <b>Upload docs</b>
-                      <em>Optional</em>
-                    </span>
-                  </div>
-                ) : (
-                  <div className="vehicle-intelligence-checklist">
-                    {maintenanceHealth.items.map((item) => (
-                      <span key={item.label} className={item.status === "Good" ? "is-complete" : item.status === "Due" ? "is-due" : ""}>
-                        <i aria-hidden="true">{item.status === "Good" ? "✓" : item.status === "Due" ? "!" : "•"}</i>
-                        <b>{item.label}</b>
-                        <em>{item.status}</em>
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </section>
+            <MaintenancePanel
+              serviceName={firstMaintenanceRule?.serviceName ?? "Recommendations pending"}
+              description={firstMaintenanceRule?.description ?? (currentMileage === null || currentMileage === undefined
+                ? "Add current mileage to personalize service timing."
+                : "Service guidance is based on mileage and passport history.")}
+              dueAt={maintenanceSummary.dueAt}
+              orBy={maintenanceSummary.orBy}
+              health={maintenanceHealth}
+            />
 
             <section className="vehicle-intelligence-card">
               <div className="vehicle-intelligence-card-heading">

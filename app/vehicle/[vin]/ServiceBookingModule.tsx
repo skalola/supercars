@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import Link from "next/link";
 import { createServiceBookingPackage } from "@/app/actions/passport";
 
@@ -114,17 +114,6 @@ export default function ServiceBookingModule({
     if (!userCoordinates) requestServiceLocation();
   }, [requestServiceLocation, userCoordinates]);
 
-  useEffect(() => {
-    const handleOpenServiceBooking = (event: Event) => {
-      const detail = (event as CustomEvent<{ vin?: string }>).detail;
-      if (detail?.vin && detail.vin !== vin) return;
-      openBooking();
-    };
-
-    window.addEventListener("supercars:open-service-booking", handleOpenServiceBooking);
-    return () => window.removeEventListener("supercars:open-service-booking", handleOpenServiceBooking);
-  }, [openBooking, vin]);
-
   async function submitBooking() {
     if (!acceptedTerms) {
       setError("Accept the Terms of Use and Privacy Policy to continue to payment.");
@@ -179,11 +168,15 @@ export default function ServiceBookingModule({
     }
   }
 
-  if (!open) return null;
-
   return (
-    <div className="vehicle-service-booking-backdrop" role="presentation">
-      <section className="vehicle-service-booking-modal" role="dialog" aria-modal="true" aria-labelledby="vehicle-service-booking-title">
+    <>
+      <button type="button" className="vehicle-intelligence-link-button" onClick={openBooking}>
+        <span aria-hidden="true">▣</span>
+        Book Service
+      </button>
+      {open ? (
+        <div className="vehicle-service-booking-backdrop" role="presentation">
+          <section className="vehicle-service-booking-modal" role="dialog" aria-modal="true" aria-labelledby="vehicle-service-booking-title">
         <header className="vehicle-service-booking-header">
           <div>
             <span>Service Booking</span>
@@ -293,7 +286,9 @@ export default function ServiceBookingModule({
             </div>
           </div>
         ) : null}
-      </section>
-    </div>
+          </section>
+        </div>
+      ) : null}
+    </>
   );
 }

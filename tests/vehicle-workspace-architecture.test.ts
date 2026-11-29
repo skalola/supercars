@@ -23,6 +23,7 @@ import {
   isLikelyDetailVehicleImage,
   selectVehicleModelHeroImage,
 } from "../modules/vehicle-workspace/presentation/media";
+import { projectServiceRecordRows } from "../modules/service-intelligence/presentation/service-records";
 import {
   getMaintenanceHealth,
   getMaintenanceSummary,
@@ -162,6 +163,41 @@ test("identity presentation stays outside model and VIN route markup", () => {
   assert.match(vehiclePage, /<PassportCard/);
   assert.doesNotMatch(modelPage, /className="vehicle-intelligence-passport-specs"/);
   assert.doesNotMatch(vehiclePage, /className="vehicle-intelligence-passport-specs"/);
+});
+
+test("service record projection contains facts without maintenance recommendations", () => {
+  const rows = projectServiceRecordRows([{
+    id: "record-1",
+    serviceDate: "2026-01-02T00:00:00.000Z",
+    mileage: 12_500,
+    shopName: "Independent Specialist",
+    description: "Oil and filter",
+    cost: 525,
+  }]);
+  assert.equal(rows[0].mileageLabel, "12,500 mi");
+  assert.equal(rows[0].shopLabel, "Independent Specialist");
+  assert.equal(rows[0].documentLabel, "$525");
+  assert.equal("dueAt" in rows[0], false);
+  assert.equal("health" in rows[0], false);
+});
+
+test("VIN route composes separate service and maintenance panels", () => {
+  const page = readFileSync(resolve("app/vehicle/[vin]/page.tsx"), "utf8");
+  assert.match(page, /<ServiceRecordsPanel/);
+  assert.match(page, /<MaintenancePanel/);
+  assert.doesNotMatch(page, /className="vehicle-intelligence-record-list"/);
+  assert.doesNotMatch(page, /className="vehicle-intelligence-health-row/);
+});
+
+test("service booking uses direct React state instead of global browser events", () => {
+  const vehicleDirectory = resolve("app/vehicle/[vin]");
+  const eventReferences = sourceFiles(vehicleDirectory).filter((file) =>
+    readFileSync(file, "utf8").includes("supercars:open-service-booking"),
+  );
+  const booking = readFileSync(resolve("app/vehicle/[vin]/ServiceBookingModule.tsx"), "utf8");
+  assert.deepEqual(eventReferences, []);
+  assert.match(booking, /onClick={openBooking}/);
+  assert.doesNotMatch(booking, /window\.addEventListener|window\.dispatchEvent|CustomEvent/);
 });
 
 function sourceFiles(directory: string): string[] {

@@ -71,3 +71,5 @@ export function getMaintenanceHealth(
   const label = tone === "pending" ? "Data Pending" : score >= 90 ? "Excellent" : tone === "good" ? "Good" : tone === "due" ? "Due Soon" : "Needs Attention";
   return { score, items, tone, label };
 }
+
+export type MaintenanceHealth = ReturnType<typeof getMaintenanceHealth>;

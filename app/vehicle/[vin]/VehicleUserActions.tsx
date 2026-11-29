@@ -8,7 +8,6 @@ import { useVehicleUserState } from "@/components/garage/VehicleUserState";
 import { getNavigationSessionSnapshot } from "@/components/site/navigation-session-cache";
 import PurchaseWizard from "@/components/market/PurchaseWizard";
 import OwnerSaleControls from "@/components/market/OwnerSaleControls";
-import ServiceBookingActionButton from "./ServiceBookingActionButton";
 import ServiceBookingModule from "./ServiceBookingModule";
 
 type ListingContext = {
@@ -74,16 +73,13 @@ export function VehicleUserActions({
 
   if (isOwner) {
     return (
-      <>
+      <aside className="vehicle-intelligence-actions" aria-label="Vehicle actions">
+        <Link href={`/vehicle/${vin}/edit`}><span aria-hidden="true">✎</span>Edit Passport</Link>
         <ServiceBookingModule vin={vin} makeName={make} defaultRule={defaultRule} />
-        <aside className="vehicle-intelligence-actions" aria-label="Vehicle actions">
-          <Link href={`/vehicle/${vin}/edit`}><span aria-hidden="true">✎</span>Edit Passport</Link>
-          <ServiceBookingActionButton vin={vin} />
-          <Link href={`/vehicle/${vin}/edit`}><span aria-hidden="true">＋</span>Add Mod</Link>
-          <Link href={matchingPartsHref}><span aria-hidden="true">⌘</span>View Parts</Link>
-          <OwnerSaleControls vin={vin} isForSale={Boolean(listing)} askingPrice={listing?.askingPrice ?? null} />
-        </aside>
-      </>
+        <Link href={`/vehicle/${vin}/edit`}><span aria-hidden="true">＋</span>Add Mod</Link>
+        <Link href={matchingPartsHref}><span aria-hidden="true">⌘</span>View Parts</Link>
+        <OwnerSaleControls vin={vin} isForSale={Boolean(listing)} askingPrice={listing?.askingPrice ?? null} />
+      </aside>
     );
   }
 
