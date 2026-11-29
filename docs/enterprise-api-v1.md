@@ -38,3 +38,15 @@ API authentication does not replace vehicle authorization. A future VIN route mu
 - Error responses retain the `{ error: { code, message } }` envelope within a version.
 
 No authenticated vehicle or owner endpoint should be released until credential storage, key rotation, tenant isolation, audit logging, rate limiting, and scope enforcement have regression coverage.
+
+## Authentication foundation status
+
+The server now has a pre-endpoint authentication boundary with:
+
+- Strict `Bearer scd_{environment}.{keyId}.{secret}` parsing.
+- SHA-256 secret hashes and constant-time verification; plaintext secrets are not stored in configuration.
+- Active, expiration, and test/live environment checks that share one non-revealing `INVALID_API_KEY` response.
+- Tenant, manufacturer, and scope restrictions on the resulting principal.
+- A sanitized audit-event contract that removes query strings and never contains credentials.
+
+Pilot clients can be represented in `ENTERPRISE_API_CLIENTS_JSON` using hashes only. No production client or secret is created by the application, and no endpoint consumes this configuration yet. Before enabling an authenticated endpoint, add a durable credential repository and rotation workflow, persistent audit sink, and bounded rate-limit enforcement. This staged approach adds no request-time database use while the enterprise API remains public-catalog-only.
