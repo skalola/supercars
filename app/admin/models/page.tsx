@@ -1,5 +1,6 @@
 import { requireAdmin } from "@/lib/admin/auth";
 import { getModelCatalogCoverage } from "@/lib/admin/model-catalog-coverage";
+import { projectCatalogReadiness } from "@/modules/vehicle-catalog/presentation/catalog-readiness";
 
 export default async function AdminModelsPage() {
   await requireAdmin();
@@ -26,10 +27,11 @@ export default async function AdminModelsPage() {
         </div>
         <div className="admin-table-shell">
           <table>
-            <thead><tr><th>Make</th><th>Models</th><th>Images</th><th>Specs</th><th>Descriptions</th><th>Variants</th><th>Maintenance</th><th>Review</th></tr></thead>
+            <thead><tr><th>Make</th><th>Readiness</th><th>Models</th><th>Images</th><th>Specs</th><th>Descriptions</th><th>Variants</th><th>Maintenance</th><th>Review</th></tr></thead>
             <tbody>{rows.map((row) => (
               <tr key={row.makeId}>
                 <td><strong>{row.makeName}</strong></td>
+                <td>{projectCatalogReadiness(row).statusLabel}</td>
                 <td>{row.modelCount}</td>
                 <td>{coverage(row.imageCount, row.modelCount)}</td>
                 <td>{coverage(row.completeCoreSpecCount, row.modelCount)}</td>

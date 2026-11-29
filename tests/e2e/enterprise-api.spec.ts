@@ -8,6 +8,7 @@ test("versioned manufacturer catalog exposes only the public white-label project
 
   const payload = await response.json();
   expect(payload.apiVersion).toBe("v1");
+  expect(payload.contract).toEqual({ visibility: "PUBLIC", scopes: ["catalog:read"] });
   expect(payload.manufacturer).toMatchObject({ name: "Ferrari", slug: "ferrari" });
   expect(payload.models).toEqual(expect.arrayContaining([
     expect.objectContaining({ name: "F40", slug: "f40" }),

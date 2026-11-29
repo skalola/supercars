@@ -1,4 +1,6 @@
 import type { MakerSiteConfig } from "@/lib/maker-sites/config";
+import { PUBLIC_ENTERPRISE_SCOPES } from "@/modules/enterprise/domain/access-scopes";
+import { projectPublicModelCatalogItem } from "@/modules/vehicle-catalog/presentation/public-model-catalog";
 
 export const ENTERPRISE_API_VERSION = "v1" as const;
 
@@ -24,6 +26,10 @@ export function buildManufacturerCatalogV1(
 ) {
   return {
     apiVersion: ENTERPRISE_API_VERSION,
+    contract: {
+      visibility: "PUBLIC" as const,
+      scopes: PUBLIC_ENTERPRISE_SCOPES,
+    },
     manufacturer: {
       name: catalog.name,
       slug: catalog.slug,
@@ -32,17 +38,7 @@ export function buildManufacturerCatalogV1(
       hostname: config.hostname,
       accent: config.accent,
     },
-    models: catalog.models.map((model) => ({
-      name: model.name,
-      slug: model.slug,
-      production: {
-        startYear: model.productionStartYear,
-        endYear: model.productionEndYear,
-      },
-      bodyStyle: model.bodyStyle,
-      category: model.category,
-      heroImageUrl: model.images[0]?.url ?? null,
-    })),
+    models: catalog.models.map(projectPublicModelCatalogItem),
   };
 }
 

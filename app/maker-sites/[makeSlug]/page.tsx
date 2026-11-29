@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import { getMakerSiteCatalog } from "@/lib/maker-sites/catalog";
 import { getMakerSiteConfig, MAKER_SITE_CONFIGS } from "@/lib/maker-sites/config";
+import { projectPublicModelCatalogItem, type PublicModelCatalogItem } from "@/modules/vehicle-catalog/presentation/public-model-catalog";
 
 type MakerSitePageProps = { params: Promise<{ makeSlug: string }> };
 
@@ -36,19 +37,20 @@ export default async function MakerSitePage({ params }: MakerSitePageProps) {
   const make = await getMakerSiteCatalog(makeSlug);
   if (!make) notFound();
 
-  const flagship = make.models.find((model) => model.slug === config.flagshipModelSlug) ?? make.models[0];
+  const models = make.models.map(projectPublicModelCatalogItem);
+  const flagship = models.find((model) => model.slug === config.flagshipModelSlug) ?? models[0];
   const currentYear = new Date().getFullYear();
-  const currentModels = make.models.filter((model) =>
-    Boolean(model.productionStartYear) && (!model.productionEndYear || model.productionEndYear >= currentYear - 2),
+  const currentModels = models.filter((model) =>
+    Boolean(model.production.startYear) && (!model.production.endYear || model.production.endYear >= currentYear - 2),
   );
-  const heritageModels = make.models.filter((model) => model.productionEndYear && model.productionEndYear < currentYear - 2);
-  const archiveModels = make.models.filter((model) => !model.productionStartYear && !model.productionEndYear);
+  const heritageModels = models.filter((model) => model.production.endYear && model.production.endYear < currentYear - 2);
+  const archiveModels = models.filter((model) => !model.production.startYear && !model.production.endYear);
   const style = { "--maker-accent": config.accent } as CSSProperties;
 
   return (
     <main className="maker-site" style={style}>
       <section className="maker-site-hero">
-        {flagship?.images[0]?.url ? <img src={flagship.images[0].url} alt={`${make.name} ${flagship.name}`} /> : null}
+        {flagship?.heroImageUrl ? <img src={flagship.heroImageUrl} alt={`${make.name} ${flagship.name}`} /> : null}
         <div className="maker-site-hero-shade" />
         <div className="maker-site-hero-copy">
           {make.logoUrl ? <img className="maker-site-logo" src={make.logoUrl} alt={`${make.name} logo`} /> : null}
@@ -75,7 +77,7 @@ export default async function MakerSitePage({ params }: MakerSitePageProps) {
   );
 }
 
-type ModelCard = NonNullable<Awaited<ReturnType<typeof getMakerSiteCatalog>>>["models"][number];
+type ModelCard = PublicModelCatalogItem;
 
 function ModelSection({ title, models }: { title: string; models: ModelCard[] }) {
   if (models.length === 0) return null;
@@ -84,9 +86,9 @@ function ModelSection({ title, models }: { title: string; models: ModelCard[] })
       <h3>{title}</h3>
       <div className="maker-site-model-grid">
         {models.map((model) => (
-          <Link key={model.id} href={`/models/${model.slug}`} className="maker-site-model-card">
+          <Link key={model.slug} href={`/models/${model.slug}`} className="maker-site-model-card">
             <span className="maker-site-model-copy">
-              <small>{formatYears(model.productionStartYear, model.productionEndYear)}</small>
+              <small>{model.productionLabel}</small>
               <strong>{model.name}</strong>
               <span>{model.category || model.bodyStyle || "Performance vehicle"}</span>
             </span>
@@ -95,10 +97,4 @@ function ModelSection({ title, models }: { title: string; models: ModelCard[] })
       </div>
     </section>
   );
-}
-
-function formatYears(start: number | null, end: number | null) {
-  if (!start) return "Model history";
-  if (!end) return `${start} - present`;
-  return start === end ? String(start) : `${start} - ${end}`;
 }

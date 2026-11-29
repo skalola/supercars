@@ -31,6 +31,7 @@ test("manufacturer API projection exposes stable public fields without internal 
 
   assert.deepEqual(response, {
     apiVersion: "v1",
+    contract: { visibility: "PUBLIC", scopes: ["catalog:read"] },
     manufacturer: {
       name: "Ferrari",
       slug: "ferrari",
@@ -43,6 +44,7 @@ test("manufacturer API projection exposes stable public fields without internal 
       name: "F80",
       slug: "f80",
       production: { startYear: 2025, endYear: null },
+      productionLabel: "2025 - present",
       bodyStyle: "Coupe",
       category: "Hypercar",
       heroImageUrl: "https://cdn.example/f80.jpg",
