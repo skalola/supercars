@@ -5,6 +5,10 @@ export const ENTERPRISE_SCOPES = [
   "parts:read",
   "vehicle:read",
   "vehicle-owner:read",
+  "vehicle:resolve",
+  "fitment:evaluate",
+  "mechanic:read",
+  "vehicle:event:write",
 ] as const;
 
 export type EnterpriseScope = typeof ENTERPRISE_SCOPES[number];
@@ -18,7 +22,11 @@ export type EnterpriseResource =
   | "MAINTENANCE_INTELLIGENCE"
   | "PARTS_CATALOG"
   | "VEHICLE_PASSPORT"
-  | "OWNER_DATA";
+  | "OWNER_DATA"
+  | "VEHICLE_RESOLUTION"
+  | "FITMENT_EVALUATION"
+  | "MECHANIC_INTELLIGENCE"
+  | "VEHICLE_EVENT_WRITE";
 
 const REQUIRED_SCOPE: Record<EnterpriseResource, EnterpriseScope> = {
   PUBLIC_CATALOG: "catalog:read",
@@ -27,6 +35,10 @@ const REQUIRED_SCOPE: Record<EnterpriseResource, EnterpriseScope> = {
   PARTS_CATALOG: "parts:read",
   VEHICLE_PASSPORT: "vehicle:read",
   OWNER_DATA: "vehicle-owner:read",
+  VEHICLE_RESOLUTION: "vehicle:resolve",
+  FITMENT_EVALUATION: "fitment:evaluate",
+  MECHANIC_INTELLIGENCE: "mechanic:read",
+  VEHICLE_EVENT_WRITE: "vehicle:event:write",
 };
 
 export function canAccessEnterpriseResource(

@@ -345,27 +345,28 @@ model Vehicle {
   status  String  @default("UNCLAIMED")
   ownerId String?
 
-  model                  Model                  @relation(fields: [modelId], references: [id])
-  owner                  User?                  @relation(fields: [ownerId], references: [id], onDelete: SetNull)
-  images                 VehicleImage[]
-  profile                VehicleProfile?
-  modifications          VehicleModification[]
-  installedParts         VehicleInstalledPart[]
-  serviceRecords         ServiceRecord[]
-  awards                 VehicleAward[]
-  photos                 VehiclePhoto[]
-  documents              VehicleDocument[]
-  ownerships             VehicleOwnership[]
-  listings               Listing[]
-  vinDiscovery           VinDiscovery?
-  insuranceRequests      InsuranceRequest[]
-  deliveryRequests       DeliveryRequest[]
-  fulfillmentRequests    FulfillmentRequest[]
-  trackerAlertDeliveries TrackerAlertDelivery[]
-  meetRsvps              MeetRsvp[]
-  meetPhotos             MeetPhoto[]
-  partAffiliateClicks    PartAffiliateClick[]
-  removedPartListings    UserPartListing[]
+  model                   Model                    @relation(fields: [modelId], references: [id])
+  owner                   User?                    @relation(fields: [ownerId], references: [id], onDelete: SetNull)
+  images                  VehicleImage[]
+  profile                 VehicleProfile?
+  modifications           VehicleModification[]
+  installedParts          VehicleInstalledPart[]
+  serviceRecords          ServiceRecord[]
+  awards                  VehicleAward[]
+  photos                  VehiclePhoto[]
+  documents               VehicleDocument[]
+  ownerships              VehicleOwnership[]
+  listings                Listing[]
+  vinDiscovery            VinDiscovery?
+  insuranceRequests       InsuranceRequest[]
+  deliveryRequests        DeliveryRequest[]
+  fulfillmentRequests     FulfillmentRequest[]
+  trackerAlertDeliveries  TrackerAlertDelivery[]
+  meetRsvps               MeetRsvp[]
+  meetPhotos              MeetPhoto[]
+  partAffiliateClicks     PartAffiliateClick[]
+  removedPartListings     UserPartListing[]
+  enterpriseVehicleGrants EnterpriseVehicleGrant[]
 
   mileageStatus             String? @default("COMPLETE")
   vinIdentityStatus         String? @default("VALID")
@@ -405,35 +406,208 @@ model User {
   passwordHash  String?
   role          String?   @default("USER")
 
-  accounts                Account[]
-  sessions                Session[]
-  trackerPreference       UserTrackerPreference?
-  trackerAlertDeliveries  TrackerAlertDelivery[]
-  garageItems             GarageItem[]
-  vehicles                Vehicle[]
-  vehicleDocuments        VehicleDocument[]
-  vehicleOwnerships       VehicleOwnership[]
-  listings                Listing[]
-  purchases               Purchase[]
-  insuranceRequests       InsuranceRequest[]
-  deliveryRequests        DeliveryRequest[]
-  fulfillmentRequests     FulfillmentRequest[]
-  hostedMeets             Meet[]
-  meetRsvps               MeetRsvp[]
-  meetPhotos              MeetPhoto[]
-  meetNotifications       MeetNotification[]
-  createdCarClubs         CarClub[]              @relation("CarClubCreator")
-  carClubMemberships      CarClubMember[]
-  vehicleInstalledParts   VehicleInstalledPart[]
-  partAffiliateClicks     PartAffiliateClick[]
-  sellerPaymentAccount    SellerPaymentAccount?
-  partListings            UserPartListing[]
-  purchasedPartOrders     UserPartOrder[]        @relation("UserPartOrderBuyer")
-  soldPartOrders          UserPartOrder[]        @relation("UserPartOrderSeller")
-  reportedPartOrderIssues UserPartOrderIssue[]   @relation("UserPartOrderIssueReporter")
+  accounts                     Account[]
+  sessions                     Session[]
+  trackerPreference            UserTrackerPreference?
+  trackerAlertDeliveries       TrackerAlertDelivery[]
+  garageItems                  GarageItem[]
+  vehicles                     Vehicle[]
+  vehicleDocuments             VehicleDocument[]
+  vehicleOwnerships            VehicleOwnership[]
+  listings                     Listing[]
+  purchases                    Purchase[]
+  insuranceRequests            InsuranceRequest[]
+  deliveryRequests             DeliveryRequest[]
+  fulfillmentRequests          FulfillmentRequest[]
+  hostedMeets                  Meet[]
+  meetRsvps                    MeetRsvp[]
+  meetPhotos                   MeetPhoto[]
+  meetNotifications            MeetNotification[]
+  createdCarClubs              CarClub[]                          @relation("CarClubCreator")
+  carClubMemberships           CarClubMember[]
+  vehicleInstalledParts        VehicleInstalledPart[]
+  partAffiliateClicks          PartAffiliateClick[]
+  sellerPaymentAccount         SellerPaymentAccount?
+  partListings                 UserPartListing[]
+  purchasedPartOrders          UserPartOrder[]                    @relation("UserPartOrderBuyer")
+  soldPartOrders               UserPartOrder[]                    @relation("UserPartOrderSeller")
+  reportedPartOrderIssues      UserPartOrderIssue[]               @relation("UserPartOrderIssueReporter")
+  enterpriseMemberships        EnterpriseOrganizationMembership[]
+  enterpriseCredentialsCreated EnterpriseApiCredential[]          @relation("EnterpriseCredentialCreator")
+  enterpriseAuditEvents        EnterpriseAuditEvent[]             @relation("EnterpriseAuditActor")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model EnterpriseOrganization {
+  id                String   @id @default(uuid())
+  slug              String   @unique
+  name              String
+  status            String   @default("ACTIVE")
+  partnerType       String
+  manufacturerSlugs String[] @default([])
+
+  memberships   EnterpriseOrganizationMembership[]
+  credentials   EnterpriseApiCredential[]
+  entitlements  EnterpriseEntitlement[]
+  quotaPolicies EnterpriseQuotaPolicy[]
+  usageBuckets  EnterpriseUsageBucket[]
+  vehicleGrants EnterpriseVehicleGrant[]
+  auditEvents   EnterpriseAuditEvent[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, createdAt])
+  @@index([partnerType, status])
+}
+
+model EnterpriseOrganizationMembership {
+  id             String @id @default(uuid())
+  organizationId String
+  userId         String
+  role           String @default("DEVELOPER")
+  status         String @default("ACTIVE")
+
+  organization EnterpriseOrganization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user         User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([organizationId, userId])
+  @@index([userId, status])
+  @@index([organizationId, status])
+}
+
+model EnterpriseApiCredential {
+  id                String    @id @default(uuid())
+  organizationId    String
+  createdById       String?
+  rotatedFromId     String?   @unique
+  keyId             String    @unique
+  name              String
+  environment       String
+  secretHash        String
+  scopes            String[]  @default([])
+  manufacturerSlugs String[]  @default([])
+  status            String    @default("ACTIVE")
+  expiresAt         DateTime?
+  lastUsedAt        DateTime?
+  revokedAt         DateTime?
+
+  organization EnterpriseOrganization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdBy    User?                    @relation("EnterpriseCredentialCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  rotatedFrom  EnterpriseApiCredential? @relation("EnterpriseCredentialRotation", fields: [rotatedFromId], references: [id], onDelete: SetNull)
+  rotatedTo    EnterpriseApiCredential? @relation("EnterpriseCredentialRotation")
+  auditEvents  EnterpriseAuditEvent[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([organizationId, environment, status])
+  @@index([status, expiresAt])
+}
+
+model EnterpriseEntitlement {
+  id             String    @id @default(uuid())
+  organizationId String
+  environment    String
+  operation      String
+  status         String    @default("ACTIVE")
+  startsAt       DateTime  @default(now())
+  endsAt         DateTime?
+
+  organization EnterpriseOrganization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([organizationId, environment, operation])
+  @@index([organizationId, status, endsAt])
+}
+
+model EnterpriseQuotaPolicy {
+  id             String @id @default(uuid())
+  organizationId String
+  environment    String
+  operation      String
+  windowSeconds  Int
+  requestLimit   Int
+  status         String @default("ACTIVE")
+
+  organization EnterpriseOrganization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([organizationId, environment, operation])
+  @@index([organizationId, status])
+}
+
+model EnterpriseUsageBucket {
+  id                  String   @id @default(uuid())
+  organizationId      String
+  environment         String
+  operation           String
+  bucketStart         DateTime
+  requestCount        Int      @default(0)
+  errorCount          Int      @default(0)
+  estimatedCostMicros BigInt   @default(0)
+
+  organization EnterpriseOrganization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([organizationId, environment, operation, bucketStart])
+  @@index([organizationId, bucketStart])
+}
+
+model EnterpriseVehicleGrant {
+  id             String    @id @default(uuid())
+  organizationId String
+  vehicleId      String
+  purpose        String
+  status         String    @default("ACTIVE")
+  expiresAt      DateTime?
+  revokedAt      DateTime?
+
+  organization EnterpriseOrganization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  vehicle      Vehicle                @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([organizationId, vehicleId, purpose])
+  @@index([organizationId, status, expiresAt])
+  @@index([vehicleId, status])
+}
+
+model EnterpriseAuditEvent {
+  id             String   @id @default(uuid())
+  organizationId String?
+  credentialId   String?
+  actorUserId    String?
+  requestId      String?
+  method         String
+  route          String
+  resource       String
+  requiredScope  String
+  outcome        String
+  status         Int
+  context        Json?
+  occurredAt     DateTime @default(now())
+
+  organization EnterpriseOrganization?  @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  credential   EnterpriseApiCredential? @relation(fields: [credentialId], references: [id], onDelete: SetNull)
+  actorUser    User?                    @relation("EnterpriseAuditActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, occurredAt])
+  @@index([credentialId, occurredAt])
+  @@index([outcome, occurredAt])
+  @@index([requestId])
 }
 
 model SellerPaymentAccount {
