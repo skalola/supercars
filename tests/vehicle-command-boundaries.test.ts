@@ -27,6 +27,15 @@ test("passport actions delegate profile, awards, and build mutations", () => {
   assert.doesNotMatch(source, /prisma\.(?:vehicleProfile|vehicleAward|vehicleModification|vehicleInstalledPart|performancePart)/);
 });
 
+test("passport actions delegate service booking orchestration", () => {
+  const source = readFileSync(resolve("app/actions/passport.ts"), "utf8");
+  assert.match(source, /createVehicleServiceBooking\(userId, input\)/);
+  assert.doesNotMatch(source, /@\/lib\/prisma|prisma\./);
+
+  const command = readFileSync(resolve("modules/service-booking/application/create-service-booking.ts"), "utf8");
+  assert.doesNotMatch(command, /@\/lib\/prisma|@prisma\/client/);
+});
+
 test("ownership and service persistence stay in infrastructure adapters", () => {
   const ownership = readFileSync(resolve("modules/ownership/application/require-claimed-vehicle-owner.ts"), "utf8");
   const service = readFileSync(resolve("modules/service-intelligence/application/service-history-commands.ts"), "utf8");
