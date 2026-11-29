@@ -11,6 +11,7 @@ export default function DeveloperLandingPage() {
         <div className="developer-actions">
           <Link className="developer-primary" href="/developers/playground">Test Intelligence</Link>
           <Link href="/developers/docs">Explore API Documentation</Link>
+          <Link href="/developers/pilots">Model a Pilot</Link>
           <Link href="/developers/console">Open Developer Console</Link>
         </div>
       </section>
