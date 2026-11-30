@@ -93,7 +93,7 @@ function planRequest(request: Record<string, unknown>, applications: Record<stri
   };
 }
 
-function applicationMatches(application: Record<string, unknown>, request: Record<string, unknown>) {
+export function applicationMatches(application: Record<string, unknown>, request: Record<string, unknown>) {
   if (!same(application.make, request.make) || !same(application.model, request.model) || !same(application.component, request.requestedComponent)) return false;
   const year = Number(request.year);
   return (!Number.isInteger(application.yearStart) || year >= Number(application.yearStart))
@@ -108,13 +108,13 @@ function positiveInteger(value: unknown) {
   return Number.isInteger(value) && Number(value) >= 1 && Number(value) <= 100;
 }
 
-function fresh(value: unknown, now: Date) {
+export function fresh(value: unknown, now: Date) {
   if (typeof value !== "string") return false;
   const checkedAt = new Date(value);
   return Number.isFinite(checkedAt.getTime()) && checkedAt <= now && now.getTime() - checkedAt.getTime() <= 24 * 60 * 60 * 1_000;
 }
 
-function same(left: unknown, right: unknown) {
+export function same(left: unknown, right: unknown) {
   return text(left)?.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() === text(right)?.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 }
 

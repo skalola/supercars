@@ -11,6 +11,8 @@ import { canAccessManufacturer, type EnterprisePrincipal } from "@/modules/enter
 import { reserveEnterpriseUsage } from "@/lib/enterprise/commercial-api-access";
 import { resolveVehicle } from "@/modules/vehicle-resolution/application/resolve-vehicle";
 import { nhtsaVinIdentityProvider, prismaVehicleCatalogResolver } from "@/lib/vehicles/vehicle-resolution-adapters";
+import { applyExplicitClarification, inferEnquiryVehicle } from "@/modules/demand-recovery/domain/enquiry-context";
+import { followUpFromSnapshot, inspectPartsDataset } from "@/modules/demand-recovery/domain/assistant-inspection";
 
 type Actor = { organizationId: string; actorUserId: string };
 type RunActor = { organizationId: string; actorUserId: string | null; credential?: EnterprisePrincipal };
@@ -27,20 +29,35 @@ export async function startEnquiryPilot(actorUserId: string) {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${slug}))`;
     const existing = await tx.enterpriseOrganization.findUnique({ where: { slug }, select: { id: true } });
     if (existing) return existing;
-    const records = [
-      { kind: "APPLICATION", externalId: "sample-application", productReference: "SAMPLE-001", component: "engine air filter", make: "Honda", model: "Civic", yearStart: 2020, yearEnd: 2020, requiredConfiguration: "factory airbox", evidenceReference: "sample-fitment" },
-      { kind: "INVENTORY", externalId: "sample-inventory", productReference: "SAMPLE-001", availableQuantity: 4, unitsPerPackage: 1, unitPriceMinor: 2400, currency: "USD", deliveryDays: 2, checkedAt: new Date().toISOString() },
-    ];
     return tx.enterpriseOrganization.create({
       data: {
         slug, name: "Parts pilot workspace", partnerType: "PARTS_RESELLER",
         memberships: { create: { userId: actorUserId, role: "DEVELOPER" } },
-        enquiryDatasetRevisions: { create: {
-          name: "Sample Civic air filter", classification: "SAMPLE", sourceReference: "SupercarDash synthetic walkthrough",
-          checksum: digest(records), recordCount: records.length, records,
-        } },
+        enquiryDatasetRevisions: { create: sampleDataset() },
       },
       select: { id: true },
+    });
+  });
+}
+
+function sampleDataset() {
+  const records = [
+    { kind: "APPLICATION", externalId: "sample-application", productReference: "SAMPLE-001", component: "engine air filter", make: "Honda", model: "Civic", yearStart: 2020, yearEnd: 2020, requiredConfiguration: "factory airbox", evidenceReference: "sample-fitment" },
+    { kind: "INVENTORY", externalId: "sample-inventory", productReference: "SAMPLE-001", availableQuantity: 4, unitsPerPackage: 1, unitPriceMinor: 2400, currency: "USD", deliveryDays: 2, checkedAt: new Date().toISOString() },
+  ];
+  return { name: "Sample Civic air filter", classification: "SAMPLE", sourceReference: "SupercarDash synthetic walkthrough", checksum: digest(records), recordCount: records.length, records };
+}
+
+export async function ensureEnquirySample(actor: Actor, refresh = false) {
+  await authorize(actor);
+  return prisma.$transaction(async (tx) => {
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`parts-sample-${actor.organizationId}`}))`;
+    const existing = await tx.enterpriseEnquiryDatasetRevision.findFirst({
+      where: { organizationId: actor.organizationId, classification: "SAMPLE" }, orderBy: { importedAt: "desc" }, select: { id: true, importedAt: true },
+    });
+    if (existing && (!refresh || Date.now() - existing.importedAt.getTime() < 86_400_000)) return { id: existing.id };
+    return tx.enterpriseEnquiryDatasetRevision.create({
+      data: { organizationId: actor.organizationId, ...sampleDataset() }, select: { id: true },
     });
   });
 }
@@ -95,6 +112,7 @@ async function executeEnquiry(actor: RunActor, rawInput: unknown, rawKey: unknow
   const key = partsEnquiryIdempotencyKeySchema.safeParse(rawKey);
   if (!parsed.success || !key.success) throw new RecoveryAgentRunError("ENQUIRY_INPUT_INVALID", 400);
   const input = parsed.data;
+  if (actor.credential && ("intent" in input || ("datasetRevisionId" in input && (input.task || input.productReference || input.configuration)))) throw new RecoveryAgentRunError("ENQUIRY_INPUT_INVALID", 400);
   const metering: { remaining: number | null; resetsAt: string | null } = { remaining: null, resetsAt: null };
   const reserveExecutionUnit = actor.credential ? async (tx: Prisma.TransactionClient, now: Date) => {
     const result = await reserveEnterpriseUsage(tx, actor.credential!, PARTS_ENQUIRY_OPERATION, now);
@@ -117,48 +135,74 @@ async function startEnquiry(actor: ExecutionActor, input: Extract<ReturnType<typ
   });
   if (!dataset || !Array.isArray(dataset.records)) throw new RecoveryAgentRunError("DATASET_NOT_FOUND", 404);
   restrictDataset(actor.credential, dataset.classification);
-  const { vehicle } = input;
-  let context: { vin?: string; make?: string; model?: string; year?: number } = vehicle.mode === "VIN" ? { vin: vehicle.vin } : { make: vehicle.make, model: vehicle.model, year: vehicle.year };
-  if (actor.credential && vehicle.mode === "VIN") {
+  const inspection = input.task === "CHECK_FITMENT" || input.task === "CHECK_STOCK" ? input.task : null;
+  if (inspection && !input.productReference) throw new RecoveryAgentRunError("PRODUCT_REFERENCE_REQUIRED", 422);
+  const vehicle = input.vehicle ?? (!actor.credential ? inferEnquiryVehicle(input.message, dataset.records) : null);
+  if (!vehicle && inspection !== "CHECK_STOCK") throw new RecoveryAgentRunError("VEHICLE_CONTEXT_REQUIRED", 422);
+  let context: { vin?: string; make?: string; model?: string; year?: number } = vehicle?.mode === "VIN" ? { vin: vehicle.vin } : { make: vehicle?.make, model: vehicle?.model, year: vehicle?.year };
+  if ((actor.credential || inspection === "CHECK_FITMENT") && vehicle?.mode === "VIN") {
     const { resolution } = await resolveVehicle({ request: vehicle, catalog: prismaVehicleCatalogResolver, vinProvider: nhtsaVinIdentityProvider });
     const candidate = resolution.candidate;
     if (!candidate) throw new RecoveryAgentRunError("VEHICLE_NOT_RESOLVED", resolution.status === "PROVIDER_UNAVAILABLE" ? 503 : 422);
-    requireManufacturer(actor.credential, candidate.makeSlug);
+    if (actor.credential) requireManufacturer(actor.credential, candidate.makeSlug);
     context = { vin: vehicle.vin, make: candidate.makeName, model: candidate.modelName, year: candidate.year ?? undefined };
-  } else if (actor.credential && vehicle.mode === "MODEL") {
+  } else if (actor.credential && vehicle?.mode === "MODEL") {
     requireManufacturer(actor.credential, makeSlug(vehicle.make));
   }
-  const source = { version: PARTNER_IMPORT_VERSION, records: [
-    { kind: "UNRESOLVED_REQUEST", externalId: digest([actor.organizationId, key]), requestText: input.message, ...context },
+  const source = { version: PARTNER_IMPORT_VERSION, ...(inspection ? { task: inspection, productReference: input.productReference } : {}), records: [
+    { kind: "UNRESOLVED_REQUEST", externalId: digest([actor.organizationId, key]), requestText: input.message, ...context, ...(inspection === "CHECK_FITMENT" && input.configuration ? { currentConfiguration: input.configuration } : {}) },
     ...dataset.records,
   ] };
   assertSourceSize(source);
   const { id, name, classification, sourceReference, checksum, recordCount, importedAt } = dataset;
   const datasetRevision = { id, name, classification, sourceReference, checksum, recordCount, importedAt };
-  const run = await runRecoveryAgent({ ...actor, idempotencyKey: key, source, turn: { datasetRevisionId: dataset.id, title: input.message.slice(0, 100), message: input.message, vehicle } });
+  const snapshot = inspection && input.productReference ? jsonObject(inspectPartsDataset({
+    task: inspection, productReference: input.productReference, records: dataset.records, vehicle: context, configuration: input.configuration,
+  })) : undefined;
+  const run = await runRecoveryAgent({ ...actor, idempotencyKey: key, source, snapshot, turn: { datasetRevisionId: dataset.id, title: input.message.slice(0, 100), message: input.message, vehicle: vehicle ?? { mode: "PRODUCT" } } });
   return { run, datasetRevision };
 }
 
 async function replyToEnquiry(actor: ExecutionActor, input: Extract<ReturnType<typeof partsEnquirySchema.parse>, { conversationId: string }>, key: string) {
   const parent = await prisma.enterpriseRecoveryAgentRun.findFirst({
     where: { organizationId: actor.organizationId, conversationId: input.conversationId, id: input.replyToRunId },
-    select: { input: true, conversation: { select: { credentialEnvironment: true, datasetRevision: { select: datasetSummary } } } },
+    select: { input: true, result: true, interpretation: true, conversation: { select: { vehicle: true, credentialEnvironment: true, datasetRevision: { select: datasetSummary } } } },
   });
   if (!parent?.conversation) throw new RecoveryAgentRunError("RUN_NOT_FOUND", 404);
   if (!isObject(parent.input) || !Array.isArray(parent.input.records)) throw new RecoveryAgentRunError("RUN_CONTEXT_INVALID", 409);
+  if (input.intent === "FOLLOW_UP") {
+    const explanation = isObject(parent.interpretation) ? parent.interpretation.explanation : null;
+    const run = await runRecoveryAgent({
+      ...actor, idempotencyKey: key, source: { version: PARTNER_IMPORT_VERSION, records: [] }, parentRunId: input.replyToRunId,
+      turn: { id: input.conversationId, message: input.message, intent: "FOLLOW_UP" },
+      snapshot: jsonObject(followUpFromSnapshot(input.message, parent.result, explanation)),
+    });
+    return { run, datasetRevision: parent.conversation.datasetRevision };
+  }
   if (actor.credential) {
+    if (parent.input.task) throw new RecoveryAgentRunError("RUN_NOT_FOUND", 404);
     restrictDataset(actor.credential, parent.conversation.datasetRevision.classification);
     if (parent.conversation.credentialEnvironment && parent.conversation.credentialEnvironment !== actor.credential.environment) throw new RecoveryAgentRunError("RUN_NOT_FOUND", 404);
     const previous = parent.input.records.find((row) => isObject(row) && row.kind === "UNRESOLVED_REQUEST");
     if (!isObject(previous) || typeof previous.make !== "string") throw new RecoveryAgentRunError("VEHICLE_NOT_RESOLVED", 422);
     requireManufacturer(actor.credential, makeSlug(previous.make));
   }
+  const facts = applyExplicitClarification(input.message, parent.result, parent.input.records);
   const records = parent.input.records.map((row) => isObject(row) && row.kind === "UNRESOLVED_REQUEST"
-    ? { ...row, requestText: `${String(row.requestText)}\nClarification answer: ${input.message}` }
+    ? { ...row, ...facts, requestText: `${String(row.requestText)}\nClarification answer: ${input.message}` }
     : row);
-  const source = { version: PARTNER_IMPORT_VERSION, records };
+  const inspection = parent.input.task === "CHECK_FITMENT" && typeof parent.input.productReference === "string";
+  const source = { version: PARTNER_IMPORT_VERSION, records, ...(inspection ? { task: "CHECK_FITMENT", productReference: parent.input.productReference } : {}) };
   assertSourceSize(source);
-  const run = await runRecoveryAgent({ ...actor, idempotencyKey: key, source, parentRunId: input.replyToRunId, turn: { id: input.conversationId, message: input.message } });
+  const vehicle = facts.year && isObject(parent.conversation.vehicle) && parent.conversation.vehicle.mode === "MODEL"
+    ? { ...parent.conversation.vehicle, year: facts.year } as Prisma.InputJsonObject : undefined;
+  const request = records.find((row) => isObject(row) && row.kind === "UNRESOLVED_REQUEST");
+  const snapshot = inspection && !actor.credential && isObject(request) ? jsonObject(inspectPartsDataset({
+    task: "CHECK_FITMENT", productReference: String(parent.input.productReference), records,
+    vehicle: { make: String(request.make), model: String(request.model), year: typeof request.year === "number" ? request.year : undefined },
+    configuration: typeof request.currentConfiguration === "string" ? request.currentConfiguration : undefined,
+  })) : undefined;
+  const run = await runRecoveryAgent({ ...actor, idempotencyKey: key, source, snapshot, parentRunId: input.replyToRunId, turn: { id: input.conversationId, message: input.message, vehicle } });
   return { run, datasetRevision: parent.conversation.datasetRevision };
 }
 
@@ -181,10 +225,12 @@ function enquiryResult(run: { id: string; conversationId: string | null; status:
   const interpretation = isObject(run.interpretation) ? run.interpretation : null;
   return {
     version: PARTS_ENQUIRY_VERSION, runId: run.id, conversationId: run.conversationId, executionState: run.status,
-    decisionState: decision?.status ?? null, summary: interpretation?.explanation ?? null,
+    decisionState: decision?.status ?? null, summary: isObject(run.result) ? run.result.summary ?? interpretation?.explanation ?? null : interpretation?.explanation ?? null,
+    task: isObject(run.result) ? run.result.task ?? null : null,
     component: interpretation?.requestedComponent ?? null, caseId: decision?.id ?? null, productReference: decision?.productReference ?? null,
     evidenceReferences: decision?.evidenceReferences ?? [], questions: decision?.questions ?? [], reasons: decision?.reasons ?? [],
     unresolvedConditions: interpretation?.unresolvedConditions ?? [],
+    qualification: isObject(run.result) && isObject(run.result.qualification) ? run.result.qualification : null,
     usage: { totalTokens: run.totalTokens, durationMs: run.durationMs }, error: run.lastErrorCode, retryAt: run.retryAt,
   };
 }
@@ -195,6 +241,10 @@ function assertSourceSize(source: unknown) {
 
 function digest(value: unknown) {
   return createHash("sha256").update(JSON.stringify(value)).digest("hex");
+}
+
+function jsonObject(value: unknown): Prisma.InputJsonObject {
+  return JSON.parse(JSON.stringify(value)) as Prisma.InputJsonObject;
 }
 
 function isObject(value: unknown): value is Record<string, unknown> {

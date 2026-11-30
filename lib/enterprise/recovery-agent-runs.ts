@@ -16,7 +16,7 @@ export class RecoveryAgentRunError extends Error {
 }
 
 type ConversationTurn = { message: string } & (
-  { id: string } | { datasetRevisionId: string; title: string; vehicle: Prisma.InputJsonValue }
+  { id: string; vehicle?: Prisma.InputJsonValue; intent?: "FOLLOW_UP" } | { datasetRevisionId: string; title: string; vehicle: Prisma.InputJsonValue }
 );
 type RecoveryRunInput = {
   organizationId: string;
@@ -27,12 +27,18 @@ type RecoveryRunInput = {
   parentRunId?: string;
   turn?: ConversationTurn;
   reserveExecutionUnit?: (tx: Prisma.TransactionClient, now: Date) => Promise<void>;
+  snapshot?: Prisma.InputJsonObject;
 };
 
 export async function runRecoveryAgent(input: RecoveryRunInput) {
   const idempotencyKey = input.idempotencyKey.trim();
   if (!idempotencyKey || idempotencyKey.length > 160) throw new RecoveryAgentRunError("IDEMPOTENCY_KEY_INVALID", 400);
   const source = asSource(input.source);
+  if (input.snapshot) {
+    if (!input.turn || !input.actorUserId || input.credential) throw new RecoveryAgentRunError("INSPECTION_NOT_ALLOWED", 403);
+    const run = await reserveRun({ ...input, idempotencyKey, inputHash: fingerprint({ source, turn: input.turn, parentRunId: input.parentRunId }), source, provider: "NONE", model: "DETERMINISTIC" });
+    return { ...run.value, replayed: run.replayed };
+  }
   const initialPreview = previewPartnerImport(source);
   if (!initialPreview.valid) throw Object.assign(new RecoveryAgentRunError("IMPORT_VALIDATION_FAILED", 422), { issues: initialPreview.issues });
   const requestRecords = source.records.filter((record): record is Record<string, unknown> => isRecord(record) && record.kind === "UNRESOLVED_REQUEST");
@@ -53,12 +59,27 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
     const current = await prisma.enterpriseRecoveryAgentRun.findUnique({ where: { id: run.value.id }, select: { cancelRequestedAt: true } });
     if (current?.cancelRequestedAt) return { ...await finishCancelled(run.value.id, providerResult), replayed: false };
     const saved = await persistRecoveryCases({ organizationId: input.organizationId, actorUserId: input.actorUserId, source: enrichedSource, cases });
+    const decision = cases[0];
+    const sourceRecords = enrichedSource.records.filter(isRecord);
+    const qualifiedRequest = sourceRecords.find((record) => record.kind === "UNRESOLVED_REQUEST");
+    const applications = sourceRecords.filter((record) => record.kind === "APPLICATION" && qualifiedRequest && sameVehicle(record, qualifiedRequest)
+      && normalize(record.component) === normalize(decision.requestedComponent)
+      && (!decision.productReference || record.productReference === decision.productReference)
+      && decision.evidenceReferences.includes(String(record.evidenceReference)))
+      .slice(0, 20).map((record) => pick(record, ["productReference", "component", "make", "model", "yearStart", "yearEnd", "requiredConfiguration", "evidenceReference"]));
+    const inventory = decision.productReference ? sourceRecords.find((record) => record.kind === "INVENTORY" && record.productReference === decision.productReference) : undefined;
+    const qualification = {
+      requestedQuantity: decision.requestedQuantity,
+      stock: inventory ? pick(inventory, ["availableQuantity", "unitsPerPackage", "checkedAt", "deliveryDays", "unitPriceMinor", "currency"]) : null,
+      applications,
+      proposedAction: decision.proposedAction,
+    };
     const usage = costUsage(providerResult.promptTokens, providerResult.completionTokens);
     const completed = await prisma.enterpriseRecoveryAgentRun.update({
       where: { id: run.value.id },
       data: {
         status: "COMPLETED", interpretation: providerResult.interpretation as unknown as Prisma.InputJsonValue,
-        result: { preview, cases: saved, execution: "BLOCKED" } as unknown as Prisma.InputJsonValue,
+        result: { preview, cases: saved, qualification, execution: "BLOCKED" } as unknown as Prisma.InputJsonValue,
         recoveryCaseId: saved[0]?.id, promptTokens: providerResult.promptTokens, completionTokens: providerResult.completionTokens, totalTokens: providerResult.totalTokens,
         reservedTokens: providerResult.totalTokens, providerRequests: providerResult.providerRequests, durationMs: providerResult.durationMs, providerRateLimit: providerResult.rateLimit,
         toolCalls: providerResult.interpretation.toolPlan.length, estimatedCostMicros: usage, completedAt: new Date(),
@@ -101,32 +122,42 @@ async function reserveRun(input: RecoveryRunInput & { inputHash: string; source:
       if (existing.inputHash !== input.inputHash) throw new RecoveryAgentRunError("IDEMPOTENCY_KEY_REUSED", 409);
       return { replayed: true as const, value: existing };
     }
-    const now = new Date(); const dayStart = new Date(now); dayStart.setUTCHours(0, 0, 0, 0); const minuteStart = new Date(now.getTime() - 60_000);
-    const [active, appDaily, organizationDaily, userDaily, minuteTokens, dailyTokens] = await Promise.all([
-      tx.enterpriseRecoveryAgentRun.count({ where: { status: { in: ACTIVE_STATUSES } } }),
-      tx.enterpriseRecoveryAgentRun.count({ where: { createdAt: { gte: dayStart }, OR: [{ reservedTokens: { gt: 0 } }, { status: { in: ACTIVE_STATUSES } }] } }),
-      tx.enterpriseRecoveryAgentRun.count({ where: { organizationId: input.organizationId, createdAt: { gte: dayStart }, OR: [{ reservedTokens: { gt: 0 } }, { status: { in: ACTIVE_STATUSES } }] } }),
-      tx.enterpriseRecoveryAgentRun.count({ where: { ...(input.credential ? { actorCredentialId: input.credential.id, organizationId: input.organizationId } : { actorUserId: input.actorUserId }), createdAt: { gte: dayStart }, OR: [{ reservedTokens: { gt: 0 } }, { status: { in: ACTIVE_STATUSES } }] } }),
-      tx.enterpriseRecoveryAgentRun.aggregate({ where: { createdAt: { gte: minuteStart } }, _sum: { reservedTokens: true } }),
-      tx.enterpriseRecoveryAgentRun.aggregate({ where: { createdAt: { gte: dayStart } }, _sum: { reservedTokens: true } }),
-    ]);
-    const runTokens = boundedNumber(process.env.RECOVERY_AI_MAX_RUN_TOKENS, 6_000, 1_000, 12_000);
-    if (active >= boundedNumber(process.env.RECOVERY_AI_MAX_CONCURRENT_RUNS, 1, 1, 5)) throw new RecoveryAgentRunError("CONCURRENCY_LIMIT_REACHED", 429, new Date(now.getTime() + 30_000));
-    if (appDaily >= boundedNumber(process.env.RECOVERY_AI_MAX_DAILY_RUNS, 20, 1, 100)) throw new RecoveryAgentRunError("DAILY_RUN_LIMIT_REACHED", 429, nextUtcDay(dayStart));
-    if (organizationDaily >= 10 || userDaily >= 5) throw new RecoveryAgentRunError("PROSPECT_DAILY_LIMIT_REACHED", 429, nextUtcDay(dayStart));
-    if ((minuteTokens._sum.reservedTokens ?? 0) + runTokens > boundedNumber(process.env.RECOVERY_AI_MAX_TOKENS_PER_MINUTE, 7_000, 1_000, 100_000)) throw new RecoveryAgentRunError("TOKEN_MINUTE_LIMIT_REACHED", 429, new Date(now.getTime() + 60_000));
-    if ((dailyTokens._sum.reservedTokens ?? 0) + runTokens > boundedNumber(process.env.RECOVERY_AI_MAX_TOKENS_PER_DAY, 150_000, 10_000, 1_000_000)) throw new RecoveryAgentRunError("TOKEN_DAILY_LIMIT_REACHED", 429, nextUtcDay(dayStart));
-    await input.reserveExecutionUnit?.(tx, now);
+    const now = new Date();
+    let runTokens = 0;
+    if (input.snapshot) {
+      const since = new Date(now.getTime() - 60 * 60 * 1_000);
+      const count = await tx.enterpriseRecoveryAgentRun.count({ where: { actorUserId: input.actorUserId, provider: "NONE", createdAt: { gte: since } } });
+      if (count >= 30) throw new RecoveryAgentRunError("ASSISTANT_READ_LIMIT", 429);
+    } else {
+      const dayStart = new Date(now); dayStart.setUTCHours(0, 0, 0, 0); const minuteStart = new Date(now.getTime() - 60_000);
+      const [active, appDaily, organizationDaily, userDaily, minuteTokens, dailyTokens] = await Promise.all([
+        tx.enterpriseRecoveryAgentRun.count({ where: { status: { in: ACTIVE_STATUSES } } }),
+        tx.enterpriseRecoveryAgentRun.count({ where: { createdAt: { gte: dayStart }, OR: [{ reservedTokens: { gt: 0 } }, { status: { in: ACTIVE_STATUSES } }] } }),
+        tx.enterpriseRecoveryAgentRun.count({ where: { organizationId: input.organizationId, createdAt: { gte: dayStart }, OR: [{ reservedTokens: { gt: 0 } }, { status: { in: ACTIVE_STATUSES } }] } }),
+        tx.enterpriseRecoveryAgentRun.count({ where: { ...(input.credential ? { actorCredentialId: input.credential.id, organizationId: input.organizationId } : { actorUserId: input.actorUserId }), createdAt: { gte: dayStart }, OR: [{ reservedTokens: { gt: 0 } }, { status: { in: ACTIVE_STATUSES } }] } }),
+        tx.enterpriseRecoveryAgentRun.aggregate({ where: { createdAt: { gte: minuteStart } }, _sum: { reservedTokens: true } }),
+        tx.enterpriseRecoveryAgentRun.aggregate({ where: { createdAt: { gte: dayStart } }, _sum: { reservedTokens: true } }),
+      ]);
+      runTokens = boundedNumber(process.env.RECOVERY_AI_MAX_RUN_TOKENS, 6_000, 1_000, 12_000);
+      if (active >= boundedNumber(process.env.RECOVERY_AI_MAX_CONCURRENT_RUNS, 1, 1, 5)) throw new RecoveryAgentRunError("CONCURRENCY_LIMIT_REACHED", 429, new Date(now.getTime() + 30_000));
+      if (appDaily >= boundedNumber(process.env.RECOVERY_AI_MAX_DAILY_RUNS, 20, 1, 100)) throw new RecoveryAgentRunError("DAILY_RUN_LIMIT_REACHED", 429, nextUtcDay(dayStart));
+      if (organizationDaily >= 10 || userDaily >= 5) throw new RecoveryAgentRunError("PROSPECT_DAILY_LIMIT_REACHED", 429, nextUtcDay(dayStart));
+      if ((minuteTokens._sum.reservedTokens ?? 0) + runTokens > boundedNumber(process.env.RECOVERY_AI_MAX_TOKENS_PER_MINUTE, 7_000, 1_000, 100_000)) throw new RecoveryAgentRunError("TOKEN_MINUTE_LIMIT_REACHED", 429, new Date(now.getTime() + 60_000));
+      if ((dailyTokens._sum.reservedTokens ?? 0) + runTokens > boundedNumber(process.env.RECOVERY_AI_MAX_TOKENS_PER_DAY, 150_000, 10_000, 1_000_000)) throw new RecoveryAgentRunError("TOKEN_DAILY_LIMIT_REACHED", 429, nextUtcDay(dayStart));
+      await input.reserveExecutionUnit?.(tx, now);
+    }
     let conversationId: string | undefined;
     if (input.turn && "id" in input.turn) {
       conversationId = input.turn.id;
       const latest = await tx.enterpriseRecoveryAgentRun.findFirst({
         where: { organizationId: input.organizationId, conversationId, status: { notIn: ["FAILED", "CANCELLED"] } },
         orderBy: [{ createdAt: "desc" }, { id: "desc" }],
-        select: { id: true, status: true, recoveryCase: { select: { status: true } } },
+        select: { id: true, status: true, result: true, recoveryCase: { select: { status: true } } },
       });
-      if (latest?.id !== input.parentRunId || latest?.status !== "COMPLETED" || latest.recoveryCase?.status !== "NEEDS_CLARIFICATION") throw new RecoveryAgentRunError("RUN_NOT_RESUMABLE", 409);
-      await tx.enterpriseEnquiryConversation.update({ where: { organizationId_id: { organizationId: input.organizationId, id: conversationId } }, data: { updatedAt: now } });
+      const latestCase = isRecord(latest?.result) && Array.isArray(latest.result.cases) ? latest.result.cases[0] : null;
+      const needsClarification = (latest?.recoveryCase?.status ?? (isRecord(latestCase) ? latestCase.status : null)) === "NEEDS_CLARIFICATION";
+      if (latest?.id !== input.parentRunId || latest?.status !== "COMPLETED" || (input.turn.intent === "FOLLOW_UP" ? needsClarification : !needsClarification)) throw new RecoveryAgentRunError("RUN_NOT_RESUMABLE", 409);
+      await tx.enterpriseEnquiryConversation.update({ where: { organizationId_id: { organizationId: input.organizationId, id: conversationId } }, data: { updatedAt: now, vehicle: input.turn.vehicle } });
     } else if (input.turn) {
       const { datasetRevisionId, title, vehicle } = input.turn;
       const conversation = await tx.enterpriseEnquiryConversation.create({
@@ -134,7 +165,7 @@ async function reserveRun(input: RecoveryRunInput & { inputHash: string; source:
       });
       conversationId = conversation.id;
     }
-    const value = await tx.enterpriseRecoveryAgentRun.create({ data: { organizationId: input.organizationId, actorUserId: input.actorUserId, actorCredentialId: input.credential?.id, parentRunId: input.parentRunId, conversationId, conversationMessage: input.turn?.message, idempotencyKey: input.idempotencyKey, inputHash: input.inputHash, provider: input.provider, model: input.model, input: input.source as unknown as Prisma.InputJsonValue, reservedTokens: runTokens, estimatedCostMicros: 0 }, select: runSelect });
+    const value = await tx.enterpriseRecoveryAgentRun.create({ data: { organizationId: input.organizationId, actorUserId: input.actorUserId, actorCredentialId: input.credential?.id, parentRunId: input.parentRunId, conversationId, conversationMessage: input.turn?.message, idempotencyKey: input.idempotencyKey, inputHash: input.inputHash, provider: input.provider, model: input.model, input: input.source as unknown as Prisma.InputJsonValue, reservedTokens: runTokens, ...(input.snapshot ? { status: "COMPLETED", result: input.snapshot, completedAt: now, totalTokens: 0, durationMs: 0 } : {}), estimatedCostMicros: 0 }, select: runSelect });
     return { replayed: false as const, value };
   });
 }

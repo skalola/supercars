@@ -19,14 +19,14 @@ export function DatasetIntake({ organizationId }: { organizationId: string }) {
   const [preview, setPreview] = useState<Preview | null>(null);
   const [issues, setIssues] = useState<PartnerImportIssue[]>([]);
   const [error, setError] = useState("");
-  const [saved, setSaved] = useState(false);
+  const [saved, setSaved] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
   function clearPreview() {
     setPreview(null);
     setIssues([]);
     setError("");
-    setSaved(false);
+    setSaved(null);
   }
 
   async function read(file: File | undefined, kind?: DatasetCsvKind) {
@@ -86,7 +86,9 @@ export function DatasetIntake({ organizationId }: { organizationId: string }) {
         setError("The server could not save this revision. Check the data and try again.");
         return;
       }
-      setSaved(true);
+      const revision = await response.json();
+      if (typeof revision.id !== "string") throw new Error("Revision ID unavailable.");
+      setSaved(revision.id);
       router.refresh();
     } catch { setError("Could not confirm the save."); }
     finally { setBusy(false); }
@@ -117,10 +119,10 @@ export function DatasetIntake({ organizationId }: { organizationId: string }) {
     {preview && <form onSubmit={save}>
       <p role="status">{preview.source.records.length} validated records. Review the preview before saving.</p>
       <details><summary>Preview mapped records</summary><pre>{JSON.stringify(preview.source.records, null, 2)}</pre></details>
-      <label>Revision name<input name="name" maxLength={120} required disabled={saved || busy} /></label>
-      <label>Source reference<input name="source" maxLength={160} required disabled={saved || busy} /></label>
-      <button disabled={saved || busy} type="submit">{busy ? "Saving…" : "Save revision"}</button>
+      <label>Revision name<input name="name" maxLength={120} required disabled={Boolean(saved) || busy} /></label>
+      <label>Source reference<input name="source" maxLength={160} required disabled={Boolean(saved) || busy} /></label>
+      <button disabled={Boolean(saved) || busy} type="submit">{busy ? "Saving…" : "Save revision"}</button>
     </form>}
-    {saved && <p role="status">Revision saved. <Link href="/developers/assistant">Open Assistant</Link></p>}
+    {saved && <p role="status">Revision saved. <Link href={`/developers/assistant?${new URLSearchParams({ organizationId, datasetRevisionId: saved })}`}>Open Assistant</Link></p>}
   </section>;
 }

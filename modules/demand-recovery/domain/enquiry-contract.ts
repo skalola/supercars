@@ -1,6 +1,8 @@
 import { z } from "zod";
 
 export const PARTS_ENQUIRY_VERSION = "1.0";
+export const PARTS_ASSISTANT_TASKS = ["FIND_PART", "CHECK_FITMENT", "CHECK_STOCK"] as const;
+export type PartsAssistantTask = typeof PARTS_ASSISTANT_TASKS[number];
 
 const reference = z.string().trim().min(1).max(160);
 const vehicle = z.discriminatedUnion("mode", [
@@ -15,8 +17,8 @@ const vehicle = z.discriminatedUnion("mode", [
 ]);
 
 export const partsEnquirySchema = z.union([
-  z.strictObject({ datasetRevisionId: reference, message: z.string().trim().min(1).max(1000), vehicle }),
-  z.strictObject({ conversationId: reference, replyToRunId: reference, message: z.string().trim().min(1).max(500) }),
+  z.strictObject({ datasetRevisionId: reference, message: z.string().trim().min(1).max(1000), vehicle: vehicle.optional(), task: z.enum(PARTS_ASSISTANT_TASKS).optional(), productReference: reference.optional(), configuration: z.string().trim().min(1).max(300).optional() }),
+  z.strictObject({ conversationId: reference, replyToRunId: reference, message: z.string().trim().min(1).max(500), intent: z.literal("FOLLOW_UP").optional() }),
 ]);
 
 export const partsEnquiryIdempotencyKeySchema = reference;
