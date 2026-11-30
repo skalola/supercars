@@ -43,3 +43,7 @@ Valid dry runs now produce isolated recovery-case previews. The deterministic pl
 ## Batch 4 completion
 
 Valid review outputs can be persisted as organization-isolated recovery cases without storing uploaded owner history or documents. Approval decisions are append-only, actor-attributed, and recorded with an action fingerprint plus an enterprise audit event. Only active organization owners, administrators, and explicit approvers may decide a case; developer members remain import users without approval authority. Approval records preserve `executionStatus: BLOCKED`; this batch cannot send messages, create quotes, place orders, or invoke external systems.
+
+## Batch 5 completion
+
+Approved cases accept one immutable, organization-scoped, partner-reported pilot outcome. Revenue attribution is optional, currency-specific, and accepted only for purchased outcomes. The Integration Center exposes 7-, 30-, and 90-day pilot measurements through one on-demand aggregate query; it does not poll or query until requested. Outcome recording and measurement remain audit-backed and cannot execute quotes, messages, orders, or webhooks.

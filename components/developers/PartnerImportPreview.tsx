@@ -4,12 +4,14 @@ import { useState } from "react";
 import type { PartnerImportPreview } from "@/modules/demand-recovery/domain/partner-import";
 import type { RecoveryCasePreview } from "@/modules/demand-recovery/domain/recovery-case-planner";
 
-type SavedCase = { id: string; requestReference: string; updatedAt: string; status: RecoveryCasePreview["status"] | "APPROVED" | "REJECTED" };
+type SavedCase = { id: string; requestReference: string; updatedAt: string; status: RecoveryCasePreview["status"] | "APPROVED" | "REJECTED" | `OUTCOME_${string}` };
+type PilotMetrics = { periodDays: number; casesCreated: number; approved: number; rejected: number; outcomesRecorded: number; purchased: number; unresolved: number; attributedRevenue: { currency: string; amountMinor: number }[] };
 
 export function PartnerImportPreview({ organizationId, canApprove, initialCases }: { organizationId: string; canApprove: boolean; initialCases: SavedCase[] }) {
   const [result, setResult] = useState<(PartnerImportPreview & { cases: RecoveryCasePreview[] }) | { error: string } | null>(null);
   const [payload, setPayload] = useState<Record<string, unknown> | null>(null);
   const [savedCases, setSavedCases] = useState<SavedCase[]>(initialCases);
+  const [metrics, setMetrics] = useState<PilotMetrics | null>(null);
   const [loading, setLoading] = useState(false);
 
   async function preview(file: File | undefined) {
@@ -45,6 +47,24 @@ export function PartnerImportPreview({ organizationId, canApprove, initialCases 
     } finally { setLoading(false); }
   }
 
+  async function recordOutcome(item: SavedCase, outcome: "PURCHASED" | "UNRESOLVED") {
+    setLoading(true);
+    try {
+      const response = await fetch(`/api/account/enterprise-recovery-cases/${item.id}/outcome`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ organizationId, outcome }) });
+      if (response.ok) setSavedCases((current) => current.map((entry) => entry.id === item.id ? { ...entry, status: `OUTCOME_${outcome}` } : entry));
+      else setResult({ error: (await response.json() as { error?: string }).error ?? "Outcome could not be recorded." });
+    } finally { setLoading(false); }
+  }
+
+  async function loadMetrics(period: "7d" | "30d" | "90d") {
+    setLoading(true);
+    try {
+      const response = await fetch(`/api/account/enterprise-recovery-metrics?organizationId=${encodeURIComponent(organizationId)}&period=${period}`);
+      if (response.ok) setMetrics(await response.json() as PilotMetrics);
+      else setResult({ error: (await response.json() as { error?: string }).error ?? "Metrics could not be loaded." });
+    } finally { setLoading(false); }
+  }
+
   function downloadTemplate() {
     const url = URL.createObjectURL(new Blob([JSON.stringify(buildImportTemplate(), null, 2)], { type: "application/json" }));
     const link = document.createElement("a");
@@ -65,7 +85,9 @@ export function PartnerImportPreview({ organizationId, canApprove, initialCases 
       <strong>{item.requestReference}</strong><span>{item.status.toLowerCase().replaceAll("_", " ")}</span>
       {item.status === "READY_FOR_APPROVAL" && canApprove && <p className="developer-case-actions"><button type="button" disabled={loading} onClick={() => void decide(item, "APPROVED")}>Approve draft preparation</button><button type="button" disabled={loading} onClick={() => void decide(item, "REJECTED")}>Reject</button></p>}
       {item.status === "READY_FOR_APPROVAL" && !canApprove && <p className="developer-muted">An organization owner, administrator, or approver must decide this case.</p>}
+      {item.status === "APPROVED" && canApprove && <p className="developer-case-actions"><button type="button" disabled={loading} onClick={() => void recordOutcome(item, "PURCHASED")}>Record purchased</button><button type="button" disabled={loading} onClick={() => void recordOutcome(item, "UNRESOLVED")}>Record unresolved</button></p>}
     </section>)}</div>}
+    <section className="developer-pilot-metrics"><h4>Pilot measurement</h4><p className="developer-muted">Loaded only on request. Outcomes are partner-reported; external execution remains blocked.</p><div className="developer-case-actions"><button type="button" disabled={loading} onClick={() => void loadMetrics("7d")}>7 days</button><button type="button" disabled={loading} onClick={() => void loadMetrics("30d")}>30 days</button><button type="button" disabled={loading} onClick={() => void loadMetrics("90d")}>90 days</button></div>{metrics && <dl><div><dt>Cases</dt><dd>{metrics.casesCreated}</dd></div><div><dt>Approved</dt><dd>{metrics.approved}</dd></div><div><dt>Outcomes</dt><dd>{metrics.outcomesRecorded}</dd></div><div><dt>Purchased</dt><dd>{metrics.purchased}</dd></div><div><dt>Unresolved</dt><dd>{metrics.unresolved}</dd></div></dl>}</section>
     {result && "cases" in result && result.cases.length > 0 && <div className="developer-case-reviews">{result.cases.map((item) => <section key={item.requestReference}>
       <strong>{item.requestReference}</strong><span>{item.status.toLowerCase().replaceAll("_", " ")}</span>
       <p>{item.reasons[0]}</p>

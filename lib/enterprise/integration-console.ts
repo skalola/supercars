@@ -21,7 +21,7 @@ export async function getIntegrationConsole(userId: string) {
           },
           recoveryCases: {
             orderBy: { updatedAt: "desc" }, take: 20,
-            select: { id: true, requestReference: true, status: true, updatedAt: true },
+            select: { id: true, requestReference: true, status: true, updatedAt: true, outcome: { select: { outcome: true } } },
           },
         },
       },

@@ -437,6 +437,7 @@ model User {
   enterpriseAuditEvents        EnterpriseAuditEvent[]             @relation("EnterpriseAuditActor")
   enterpriseRecoveryCases      EnterpriseRecoveryCase[]           @relation("EnterpriseRecoveryCaseCreator")
   enterpriseRecoveryApprovals  EnterpriseRecoveryApproval[]       @relation("EnterpriseRecoveryApprovalActor")
+  enterpriseRecoveryOutcomes   EnterpriseRecoveryOutcome[]        @relation("EnterpriseRecoveryOutcomeActor")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -462,6 +463,7 @@ model EnterpriseOrganization {
   batchRuns            EnterpriseBatchRun[]
   recoveryCases        EnterpriseRecoveryCase[]
   recoveryApprovals    EnterpriseRecoveryApproval[]
+  recoveryOutcomes     EnterpriseRecoveryOutcome[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -714,6 +716,7 @@ model EnterpriseRecoveryCase {
   organization EnterpriseOrganization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   createdBy    User?                        @relation("EnterpriseRecoveryCaseCreator", fields: [createdById], references: [id], onDelete: SetNull)
   approvals    EnterpriseRecoveryApproval[]
+  outcome      EnterpriseRecoveryOutcome?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -739,6 +742,26 @@ model EnterpriseRecoveryApproval {
 
   @@index([organizationId, occurredAt])
   @@index([recoveryCaseId, occurredAt])
+}
+
+model EnterpriseRecoveryOutcome {
+  id                String   @id @default(uuid())
+  organizationId    String
+  recoveryCaseId    String   @unique
+  actorUserId       String?
+  outcome           String
+  evidenceReference String?
+  revenueMinor      Int?
+  currency          String?
+  occurredAt        DateTime
+  recordedAt        DateTime @default(now())
+
+  organization EnterpriseOrganization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  recoveryCase EnterpriseRecoveryCase @relation(fields: [recoveryCaseId], references: [id], onDelete: Cascade)
+  actorUser    User?                  @relation("EnterpriseRecoveryOutcomeActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, occurredAt])
+  @@index([organizationId, outcome, occurredAt])
 }
 
 model SellerPaymentAccount {
