@@ -58,3 +58,14 @@ test("commercial routes use the shared gateway and do not access Prisma directly
     assert.doesNotMatch(source, /from ["']@\/lib\/prisma["']/);
   }
 });
+
+test("vehicle resolution GET describes the POST contract without invoking authorization", () => {
+  const source = readFileSync(resolve("app/api/v1/vehicles/resolve/route.ts"), "utf8");
+  const getHandler = source.slice(source.indexOf("export function GET"), source.indexOf("export async function POST"));
+
+  assert.match(getHandler, /method: "POST"/);
+  assert.match(getHandler, /endpoint: "\/api\/v1\/vehicles\/resolve"/);
+  assert.match(getHandler, /ZFFEW59A080159742/);
+  assert.match(getHandler, /https:\/\/developers\.supercardash\.com\/docs/);
+  assert.doesNotMatch(getHandler, /authorizeEnterpriseRoute|prisma/);
+});

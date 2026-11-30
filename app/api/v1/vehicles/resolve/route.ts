@@ -17,6 +17,19 @@ const requestSchema = z.discriminatedUnion("mode", [
   }).strict(),
 ]);
 
+export function GET() {
+  return NextResponse.json({
+    name: "SupercarDash Vehicle Resolution API",
+    endpoint: "/api/v1/vehicles/resolve",
+    method: "POST",
+    authentication: "Authorization: Bearer <API_KEY>",
+    contentType: "application/json",
+    example: { mode: "VIN", vin: "ZFFEW59A080159742" },
+    documentation: "https://developers.supercardash.com/docs",
+    playground: "https://developers.supercardash.com/playground",
+  });
+}
+
 export async function POST(request: Request) {
   const requestId = enterpriseRequestId(request.headers.get("x-request-id"));
   const access = await authorizeEnterpriseRoute({ request, requestId, resource: "VEHICLE_RESOLUTION", operation: "vehicle.resolve" });
