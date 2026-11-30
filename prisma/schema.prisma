@@ -440,6 +440,7 @@ model User {
   enterpriseRecoveryOutcomes   EnterpriseRecoveryOutcome[]        @relation("EnterpriseRecoveryOutcomeActor")
   enterpriseRecoveryDrafts     EnterpriseRecoveryDraftQuote[]     @relation("EnterpriseRecoveryDraftCreator")
   enterpriseDraftDecisions     EnterpriseRecoveryDraftDecision[]  @relation("EnterpriseRecoveryDraftDecisionActor")
+  enterpriseHandoffPackages    EnterpriseRecoveryHandoffPackage[] @relation("EnterpriseRecoveryHandoffActor")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -453,21 +454,22 @@ model EnterpriseOrganization {
   partnerType       String
   manufacturerSlugs String[] @default([])
 
-  memberships            EnterpriseOrganizationMembership[]
-  credentials            EnterpriseApiCredential[]
-  entitlements           EnterpriseEntitlement[]
-  quotaPolicies          EnterpriseQuotaPolicy[]
-  usageBuckets           EnterpriseUsageBucket[]
-  vehicleGrants          EnterpriseVehicleGrant[]
-  auditEvents            EnterpriseAuditEvent[]
-  billingSubscriptions   EnterpriseBillingSubscription[]
-  integrationAdapters    EnterpriseIntegrationAdapter[]
-  batchRuns              EnterpriseBatchRun[]
-  recoveryCases          EnterpriseRecoveryCase[]
-  recoveryApprovals      EnterpriseRecoveryApproval[]
-  recoveryOutcomes       EnterpriseRecoveryOutcome[]
-  recoveryDraftQuotes    EnterpriseRecoveryDraftQuote[]
-  recoveryDraftDecisions EnterpriseRecoveryDraftDecision[]
+  memberships             EnterpriseOrganizationMembership[]
+  credentials             EnterpriseApiCredential[]
+  entitlements            EnterpriseEntitlement[]
+  quotaPolicies           EnterpriseQuotaPolicy[]
+  usageBuckets            EnterpriseUsageBucket[]
+  vehicleGrants           EnterpriseVehicleGrant[]
+  auditEvents             EnterpriseAuditEvent[]
+  billingSubscriptions    EnterpriseBillingSubscription[]
+  integrationAdapters     EnterpriseIntegrationAdapter[]
+  batchRuns               EnterpriseBatchRun[]
+  recoveryCases           EnterpriseRecoveryCase[]
+  recoveryApprovals       EnterpriseRecoveryApproval[]
+  recoveryOutcomes        EnterpriseRecoveryOutcome[]
+  recoveryDraftQuotes     EnterpriseRecoveryDraftQuote[]
+  recoveryDraftDecisions  EnterpriseRecoveryDraftDecision[]
+  recoveryHandoffPackages EnterpriseRecoveryHandoffPackage[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -787,11 +789,12 @@ model EnterpriseRecoveryDraftQuote {
   status             String   @default("INTERNAL_DRAFT")
   executionStatus    String   @default("BLOCKED")
 
-  organization EnterpriseOrganization            @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  recoveryCase EnterpriseRecoveryCase            @relation(fields: [recoveryCaseId], references: [id], onDelete: Cascade)
-  approval     EnterpriseRecoveryApproval        @relation(fields: [approvalId], references: [id], onDelete: Restrict)
-  createdBy    User?                             @relation("EnterpriseRecoveryDraftCreator", fields: [createdById], references: [id], onDelete: SetNull)
-  decisions    EnterpriseRecoveryDraftDecision[]
+  organization   EnterpriseOrganization            @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  recoveryCase   EnterpriseRecoveryCase            @relation(fields: [recoveryCaseId], references: [id], onDelete: Cascade)
+  approval       EnterpriseRecoveryApproval        @relation(fields: [approvalId], references: [id], onDelete: Restrict)
+  createdBy      User?                             @relation("EnterpriseRecoveryDraftCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  decisions      EnterpriseRecoveryDraftDecision[]
+  handoffPackage EnterpriseRecoveryHandoffPackage?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -817,6 +820,26 @@ model EnterpriseRecoveryDraftDecision {
   @@unique([organizationId, idempotencyKey])
   @@index([draftQuoteId, occurredAt])
   @@index([organizationId, decision, occurredAt])
+}
+
+model EnterpriseRecoveryHandoffPackage {
+  id              String   @id @default(uuid())
+  organizationId  String
+  draftQuoteId    String   @unique
+  actorUserId     String?
+  idempotencyKey  String
+  artifactVersion String   @default("1.0.0")
+  artifactHash    String
+  status          String   @default("READY_FOR_MANUAL_HANDOFF")
+  executionStatus String   @default("BLOCKED")
+  createdAt       DateTime @default(now())
+
+  organization EnterpriseOrganization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  draftQuote   EnterpriseRecoveryDraftQuote @relation(fields: [draftQuoteId], references: [id], onDelete: Cascade)
+  actorUser    User?                        @relation("EnterpriseRecoveryHandoffActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@unique([organizationId, idempotencyKey])
+  @@index([organizationId, createdAt])
 }
 
 model SellerPaymentAccount {

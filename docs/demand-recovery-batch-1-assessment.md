@@ -55,3 +55,7 @@ An approved case can produce one organization-isolated internal draft only when 
 ## Batch 7 completion
 
 Internal drafts now support explicit release authorization and cancellation through organization-scoped idempotency keys. Release authorization fails after draft expiry, repeated matching decisions are safe replays, and conflicting reuse is rejected. Every decision is actor-attributed and audited. `RELEASE_AUTHORIZED` is an internal state only: customer delivery, messaging, webhooks, inventory reservation, ordering, and payments remain disabled.
+
+## Batch 8 completion
+
+Release-authorized drafts can now produce one immutable, organization-isolated manual handoff package. The JSON artifact contains only the reviewed quote fields and evidence references, carries a SHA-256 integrity hash, is protected by an organization-scoped idempotency key, and cannot be created after expiration. Package creation is actor-attributed and audited. It remains a manual download: customer delivery, email, webhooks, inventory reservation, ordering, and payments are not invoked.
