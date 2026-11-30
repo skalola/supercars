@@ -24,10 +24,6 @@ export async function getIntegrationConsole(userId: string) {
             orderBy: { updatedAt: "desc" }, take: 20,
             select: { id: true, requestReference: true, status: true, updatedAt: true, outcome: { select: { outcome: true } }, draftQuote: { select: { status: true, expiresAt: true, handoffPackage: { select: { id: true } } } } },
           },
-          recoveryAgentRuns: {
-            orderBy: { createdAt: "desc" }, take: 20,
-            select: { id: true, status: true, provider: true, model: true, promptTokens: true, completionTokens: true, totalTokens: true, toolCalls: true, providerRequests: true, durationMs: true, providerRateLimit: true, lastErrorCode: true, retryAt: true, createdAt: true, completedAt: true },
-          },
         },
       },
     },
