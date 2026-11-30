@@ -60,7 +60,7 @@ function planRequest(request: Record<string, unknown>, applications: Record<stri
   const selectedProductReference = text(request.selectedProductReference);
   const vehicleApplications = applications.filter((item) => (!selectedProductReference || item.productReference === selectedProductReference) && applicationMatches(item, request));
   if (vehicleApplications.length === 0) return { ...base, status: "UNSUPPORTED", reasons: [`No reviewed application record covers ${requestedComponent} for this make, model, and year.`], questions: [] };
-  const configurationMatches = vehicleApplications.filter((item) => !text(item.requiredConfiguration) || (currentConfiguration && same(item.requiredConfiguration, currentConfiguration)));
+  const configurationMatches = vehicleApplications.filter((item) => applicationConfigurationMatches(item.requiredConfiguration, currentConfiguration, request.vehicleVariant));
   if (configurationMatches.length === 0 && !currentConfiguration) {
     const requirements = [...new Set(vehicleApplications.map((item) => text(item.requiredConfiguration)).filter((item): item is string => Boolean(item)))];
     return { ...base, evidenceReferences: evidence(vehicleApplications), status: "NEEDS_CLARIFICATION", reasons: ["The application has a vehicle-configuration condition that is not confirmed."], questions: [`Confirm the current configuration relevant to ${requestedComponent}${requirements.length === 1 ? `: ${requirements[0]}` : "."}`] };
@@ -92,6 +92,12 @@ function planRequest(request: Record<string, unknown>, applications: Record<stri
     ...base, productReference, evidenceReferences, status: "READY_FOR_APPROVAL", reasons: ["Vehicle configuration, application evidence, and fresh inventory satisfy the preview checks."], questions: [],
     proposedAction: { type: "PREPARE_DRAFT_QUOTE", approval: "REQUIRED", execution: "BLOCKED", quantity: packageQuantity, requestedUnits: requestedQuantity, unitsPerPackage, suppliedUnits: packageQuantity * unitsPerPackage, price: amountMinor !== null && currency ? { amountMinor, currency } : null, inventoryCheckedAt: String(stock.checkedAt), deliveryDays: Number.isInteger(stock.deliveryDays) ? Number(stock.deliveryDays) : null },
   };
+}
+
+export function applicationConfigurationMatches(requirement: unknown, configuration: unknown, variant: unknown) {
+  if (!text(requirement)) return true;
+  const confirmed = text(configuration) ?? text(variant);
+  return Boolean(confirmed && same(requirement, confirmed));
 }
 
 export function applicationMatches(application: Record<string, unknown>, request: Record<string, unknown>) {

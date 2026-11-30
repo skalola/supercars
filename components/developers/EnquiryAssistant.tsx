@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import Link from "next/link";
 import { activateAssistantSample, manageAssistantConversation } from "@/app/developers/assistant/start-pilot";
-import { AssistantVehicleSelector } from "@/components/developers/AssistantVehicleSelector";
+import { AssistantVehicleSelector, vehicleLabel, type AssistantVehicle } from "@/components/developers/AssistantVehicleSelector";
 import type { PartsAssistantTask } from "@/modules/demand-recovery/domain/enquiry-contract";
 import { aiLimitMessages, type AiAllowance } from "@/modules/demand-recovery/domain/recovery-ai-quota";
 import { fresh } from "@/modules/demand-recovery/domain/recovery-case-planner";
@@ -43,7 +43,7 @@ type Result = {
 type Conversation = {
   id: string;
   title: string;
-  vehicle: { mode: "VIN"; vin: string } | { mode: "MODEL"; make: string; model: string; year?: number; variant?: string } | { mode: "PRODUCT" };
+  vehicle: { mode: "VIN"; vin: string; identity?: { make: string; model: string; year?: number; variant?: string | null } } | { mode: "MODEL"; make: string; model: string; year?: number; variant?: string } | { mode: "PRODUCT" };
   datasetRevision: { id: string; name: string; classification: string; sourceReference?: string };
   turns: { message: string; result: Result }[];
 };
@@ -58,6 +58,7 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
   const usage = usageUpdate && usageUpdate.resetsAt >= allowance.resetsAt ? usageUpdate : allowance;
   const [organizationId, setOrganizationId] = useState(initialOrganizationId ?? organizations[0].id);
   const organization = organizations.find(({ id }) => id === organizationId)!;
+  const [selectedVehicle, setSelectedVehicle] = useState<AssistantVehicle | null>(null);
   const [conversation, setConversation] = useState<Conversation | null>(null);
   const [opened, setOpened] = useState<Record<string, HistoryEntry[]>>({});
   const [historyMenu, setHistoryMenu] = useState<string | null>(null);
@@ -96,6 +97,7 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
     const controller = new AbortController();
     fetchConversation(org, id, controller.signal).then((saved) => {
       setOrganizationId(org);
+      setSelectedVehicle(null);
       setConversation(saved);
     }).catch(() => { if (!controller.signal.aborted) setError("Could not reopen the saved conversation."); });
     return () => controller.abort();
@@ -106,6 +108,7 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
     setError("");
     try {
       setConversation(await fetchConversation(organizationId, id));
+      setSelectedVehicle(null);
       setMessage("");
       setEvidence(null);
       setDrawer(false);
@@ -120,23 +123,15 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
     event.preventDefault();
     if (busy || !message.trim()) return;
     const fields = new FormData(event.currentTarget);
-    const make = fields.get("make");
-    const model = fields.get("model");
-    const vin = fields.get("vin");
-    if (!conversation && make && !model) {
-      setError("Select a model for the chosen make, or clear the make to use the vehicle in your message.");
-      return;
-    }
-    const vehicle = vin ? { mode: "VIN", vin } : make && model ? {
-      mode: "MODEL", make, model,
-      year: fields.get("year") ? Number(fields.get("year")) : undefined,
-      variant: fields.get("variant") || undefined,
-    } : undefined;
+    const vehicle = selectedVehicle?.mode === "VIN" ? { mode: "VIN", vin: selectedVehicle.vin }
+      : selectedVehicle ? { mode: "MODEL", make: selectedVehicle.make.name, model: selectedVehicle.model.name,
+        year: selectedVehicle.year, variant: selectedVehicle.variant }
+      : undefined;
     const payload = JSON.stringify(last && conversation
       ? { message, conversationId: conversation.id, replyToRunId: last.runId, ...(clarifying ? {} : { intent: "FOLLOW_UP" }) }
       : { message, ...(task ? { task } : {}), datasetRevisionId: conversation?.datasetRevision.id ?? fields.get("dataset"),
         ...(task === "CHECK_FITMENT" || task === "CHECK_STOCK" ? { productReference } : {}),
-        ...(fields.get("configuration") ? { configuration: fields.get("configuration") } : {}),
+        ...(task !== "CHECK_STOCK" && selectedVehicle?.configuration ? { configuration: selectedVehicle.configuration } : {}),
         vehicle: task === "CHECK_STOCK" ? undefined : vehicle });
     if (pending.current?.payload !== payload) pending.current = { payload, key: crypto.randomUUID() };
     setBusy(true);
@@ -155,7 +150,9 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
         const label = reason ? reason.toLowerCase().replaceAll("_", " ") : "request failed";
         const limitMessage = Object.hasOwn(aiLimitMessages, reason) ? aiLimitMessages[reason] : undefined;
         const detail = limitMessage ?? (reason === "VEHICLE_CONTEXT_REQUIRED"
-          ? "Which vehicle is this for? Add its year, make and model to the message, or open Vehicle details."
+          ? "Which vehicle is this for? Add its year, make and model to the message, or choose Add vehicle."
+          : reason === "VEHICLE_CONTEXT_CONFLICT" ? "Which vehicle should I use? Edit the selected vehicle or update the vehicle in your message."
+          : reason === "CONVERSATION_VEHICLE_CONFLICT" ? "Is this for a different vehicle? Start a new enquiry to keep the answers in this conversation tied to its original vehicle."
           : reason === "ENQUIRY_INTENT_REQUIRED" ? "Would you like price and stock, or vehicle compatibility? Add that to the enquiry."
           : reason === "ONE_PRODUCT_REFERENCE_REQUIRED" ? "Which part number should we check first?"
           : reason === "SELECT_LISTED_PRODUCT" ? "Choose one of the listed products to continue."
@@ -171,6 +168,7 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
       const saved = await fetchConversation(organizationId, result.conversationId);
       updateAddress(organizationId, saved.id);
       setConversation(saved);
+      setSelectedVehicle(null);
       if (saved.id !== conversation?.id) {
         setOpened((recent) => ({ ...recent, [organizationId]: [{ id: saved.id, title: saved.title, pinned: false, canManage: true }, ...(recent[organizationId] ?? [])].slice(0, 20) }));
       }
@@ -183,6 +181,7 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
 
   function reset() {
     setConversation(null);
+    setSelectedVehicle(null);
     setHistoryMenu(null);
     setEvidence(null);
     setDrawer(false);
@@ -293,8 +292,7 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
                 <article className="assistant-answer">
                   <strong>{result.decisionState === "NEEDS_CLARIFICATION" ? "Customer detail needed" : result.decisionState === "READY_FOR_APPROVAL" || result.qualification?.fitmentSupported || (result.task === "CHECK_STOCK" && !result.decisionState) ? "Options ready" : result.decisionState ? "Specialist review needed" : result.task ? taskOptions[result.task] : result.executionState.toLowerCase().replaceAll("_", " ")}</strong>
                   {result.summary && <p>{result.summary}</p>}
-                  {result.runId === last?.runId && <p className="developer-muted">{[
-                    conversation.vehicle.mode === "MODEL" ? [conversation.vehicle.year, conversation.vehicle.make, conversation.vehicle.model, conversation.vehicle.variant].filter(Boolean).join(" ") : conversation.vehicle.mode === "VIN" ? `VIN ending ${conversation.vehicle.vin.slice(-6)}` : null,
+                  {result.runId === last?.runId && (result.component || result.qualification?.position || result.qualification?.configuration) && <p className="developer-muted">{[
                     result.component, result.qualification?.position, result.qualification?.configuration ? `Supplied configuration: ${result.qualification.configuration}` : null,
                   ].filter(Boolean).join(" · ")}</p>}
                   {result.productReference && <p>Part {result.productReference}{result.qualification?.requestedQuantity ? ` · ${result.qualification.requestedQuantity} units requested` : ""}</p>}
@@ -316,7 +314,7 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
             {conversation && last?.executionState === "COMPLETED" && !last.task && conversation.vehicle.mode !== "PRODUCT" && <details>
               <summary>Use this in your application</summary>
               <p className="developer-muted">POST /api/v1/parts/enquiries with your API key and a new Idempotency-Key.</p>
-              <pre className="developer-api-example">{JSON.stringify({ datasetRevisionId: conversation.datasetRevision.id, message: conversation.turns[0]?.message, vehicle: conversation.vehicle }, null, 2)}</pre>
+              <pre className="developer-api-example">{JSON.stringify({ datasetRevisionId: conversation.datasetRevision.id, message: conversation.turns[0]?.message, vehicle: conversation.vehicle.mode === "VIN" ? { mode: "VIN", vin: conversation.vehicle.vin } : conversation.vehicle }, null, 2)}</pre>
             </details>}
           </div>
         </div>
@@ -343,8 +341,13 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
               </fieldset>
             </details>
             {(task === "CHECK_STOCK" || task === "CHECK_FITMENT") && <label>Product reference<input value={productReference} required maxLength={160} onChange={(event) => setProductReference(event.target.value)} /></label>}
-            {task !== "CHECK_STOCK" && <AssistantVehicleSelector fitment={task === "CHECK_FITMENT"} disabled={busy} />}
+
           </div>}
+          {!conversation && task !== "CHECK_STOCK" && <AssistantVehicleSelector vehicle={selectedVehicle} onChange={setSelectedVehicle} fitment={task === "CHECK_FITMENT"} disabled={busy} />}
+          {conversation && conversation.vehicle.mode !== "PRODUCT" && <p className="assistant-vehicle-saved">
+            <span aria-hidden="true">🚗</span> {conversation.vehicle.mode === "MODEL" ? vehicleLabel(conversation.vehicle)
+              : conversation.vehicle.identity ? vehicleLabel(conversation.vehicle.identity) : `VIN ending ${conversation.vehicle.vin.slice(-6)}`}
+          </p>}
           <div className="assistant-input">
             <textarea ref={composer} aria-label={clarifying ? "Your clarification" : "Ask about a part"} placeholder={clarifying ? "Paste the customer’s reply…" : "Paste a customer’s enquiry, VIN, or part number."} value={message} required maxLength={last ? 500 : 1000} onChange={(event) => setMessage(event.target.value)} onKeyDown={(event) => {
               if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
@@ -440,7 +443,7 @@ function ClarificationChoices({ result, onChoose }: { result: Result; onChoose: 
     </div>;
   }
   if (conditions.length && result.questions.some((question) => /configuration/i.test(question))) {
-    return <div className="assistant-quick-replies">
+    return <div role="group" aria-label="Confirm vehicle configuration" className="assistant-quick-replies">
       {conditions.slice(0, 5).map((condition) => <button className="assistant-secondary" key={condition} type="button" onClick={() => onChoose(condition)}>{condition}</button>)}
       <button className="assistant-secondary" type="button" onClick={() => onChoose("Not sure")}>Not sure</button>
     </div>;

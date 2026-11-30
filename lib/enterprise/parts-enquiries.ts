@@ -6,12 +6,13 @@ import { getPartnerImportMembership } from "@/lib/enterprise/partner-import-acce
 import { RecoveryAgentRunError, runRecoveryAgent } from "@/lib/enterprise/recovery-agent-runs";
 import { validateDatasetImport } from "@/modules/demand-recovery/domain/dataset-import";
 import { PARTNER_IMPORT_MAX_BYTES, PARTNER_IMPORT_VERSION } from "@/modules/demand-recovery/domain/partner-import";
-import { PARTS_ENQUIRY_VERSION, partsEnquiryIdempotencyKeySchema, partsEnquirySchema } from "@/modules/demand-recovery/domain/enquiry-contract";
+import { PARTS_ENQUIRY_VERSION, partsEnquiryIdempotencyKeySchema, partsEnquirySchema, enquiryVehicleSchema } from "@/modules/demand-recovery/domain/enquiry-contract";
 import { canAccessManufacturer, type EnterprisePrincipal } from "@/modules/enterprise/domain/api-client";
 import { reserveEnterpriseUsage } from "@/lib/enterprise/commercial-api-access";
+import { getDecodedVinIdentity } from "@/lib/vehicles/vin-identity";
 import { resolveVehicle } from "@/modules/vehicle-resolution/application/resolve-vehicle";
 import { nhtsaVinIdentityProvider, prismaVehicleCatalogResolver } from "@/lib/vehicles/vehicle-resolution-adapters";
-import { applyExplicitClarification, inferEnquiryVehicle } from "@/modules/demand-recovery/domain/enquiry-context";
+import { applyExplicitClarification, enquiryVehiclesConflict, inferEnquiryVehicle } from "@/modules/demand-recovery/domain/enquiry-context";
 import { followUpFromSnapshot, inspectPartsDataset } from "@/modules/demand-recovery/domain/assistant-inspection";
 import { explicitProductConfiguration, explicitStockQuantity, routeAdviserEnquiry } from "@/modules/demand-recovery/domain/adviser-intent";
 
@@ -208,15 +209,32 @@ async function startEnquiry(actor: ExecutionActor, original: Extract<ReturnType<
     : original;
   const inspection = input.task === "CHECK_FITMENT" || input.task === "CHECK_STOCK" ? input.task : null;
   if (inspection && !input.productReference) throw new RecoveryAgentRunError("PRODUCT_REFERENCE_REQUIRED", 422);
-  const vehicle = input.vehicle ?? (!actor.credential ? inferEnquiryVehicle(input.message, dataset.records) : null);
+  const inferred = !actor.credential && inspection !== "CHECK_STOCK" ? inferEnquiryVehicle(input.message, dataset.records) : null;
+  if (input.vehicle && inferred && await vehiclesConflict(input.vehicle, inferred)) {
+    throw new RecoveryAgentRunError("VEHICLE_CONTEXT_CONFLICT", 422);
+  }
+  let vehicle = input.vehicle ?? inferred;
+  if (vehicle?.mode === "MODEL" && !vehicle.year && inferred?.mode === "MODEL" && inferred.year) {
+    vehicle = { ...vehicle, year: inferred.year };
+  }
   if (!vehicle && !pendingRoute && inspection !== "CHECK_STOCK") throw new RecoveryAgentRunError("VEHICLE_CONTEXT_REQUIRED", 422);
-  let context: { vin?: string; make?: string; model?: string; year?: number } = vehicle?.mode === "VIN" ? { vin: vehicle.vin } : { make: vehicle?.make, model: vehicle?.model, year: vehicle?.year };
-  if ((actor.credential || inspection === "CHECK_FITMENT") && vehicle?.mode === "VIN") {
+  let context: { vin?: string; make?: string; model?: string; year?: number; vehicleVariant?: string } = vehicle?.mode === "VIN"
+    ? { vin: vehicle.vin } : { make: vehicle?.make, model: vehicle?.model, year: vehicle?.year, vehicleVariant: actor.credential ? undefined : vehicle?.variant };
+  let savedVehicle: Prisma.InputJsonObject = vehicle ?? { mode: "PRODUCT" };
+  if (vehicle?.mode === "VIN" && actor.credential) {
     const { resolution } = await resolveVehicle({ request: vehicle, catalog: prismaVehicleCatalogResolver, vinProvider: nhtsaVinIdentityProvider });
     const candidate = resolution.candidate;
     if (!candidate) throw new RecoveryAgentRunError("VEHICLE_NOT_RESOLVED", resolution.status === "PROVIDER_UNAVAILABLE" ? 503 : 422);
-    if (actor.credential) requireManufacturer(actor.credential, candidate.makeSlug);
+    requireManufacturer(actor.credential, candidate.makeSlug);
     context = { vin: vehicle.vin, make: candidate.makeName, model: candidate.modelName, year: candidate.year ?? undefined };
+  } else if (vehicle?.mode === "VIN" && inspection !== "CHECK_STOCK") {
+    const { fields, saved, unavailable } = await resolveAssistantVin(vehicle);
+    if (fields && saved) {
+      context = fields;
+      savedVehicle = saved;
+    } else if (inspection === "CHECK_FITMENT") {
+      throw new RecoveryAgentRunError("VEHICLE_NOT_RESOLVED", unavailable ? 503 : 422);
+    }
   } else if (actor.credential && vehicle?.mode === "MODEL") {
     requireManufacturer(actor.credential, makeSlug(vehicle.make));
   }
@@ -231,7 +249,7 @@ async function startEnquiry(actor: ExecutionActor, original: Extract<ReturnType<
     task: inspection, productReference: input.productReference, records: dataset.records, vehicle: context, configuration: input.configuration,
     requestedQuantity: inspection === "CHECK_STOCK" ? explicitStockQuantity(input.message, input.productReference) : undefined,
   })) : pendingRoute ? routingQuestion(pendingRoute) : undefined;
-  const run = await runRecoveryAgent({ ...actor, idempotencyKey: key, source, snapshot, turn: { datasetRevisionId: dataset.id, title: input.message.slice(0, 100), message: input.message, vehicle: vehicle ?? { mode: "PRODUCT" } } });
+  const run = await runRecoveryAgent({ ...actor, idempotencyKey: key, source, snapshot, turn: { datasetRevisionId: dataset.id, title: input.message.slice(0, 100), message: input.message, vehicle: savedVehicle } });
   return { run, datasetRevision };
 }
 
@@ -242,6 +260,12 @@ async function replyToEnquiry(actor: ExecutionActor, input: Extract<ReturnType<t
   });
   if (!parent?.conversation) throw new RecoveryAgentRunError("RUN_NOT_FOUND", 404);
   if (!isObject(parent.input) || !Array.isArray(parent.input.records)) throw new RecoveryAgentRunError("RUN_CONTEXT_INVALID", 409);
+  const supplied = !actor.credential ? inferEnquiryVehicle(input.message, parent.input.records) : null;
+  const stored = !actor.credential ? enquiryVehicleSchema.safeParse(isObject(parent.conversation.vehicle) && parent.conversation.vehicle.mode === "VIN"
+    ? { mode: "VIN", vin: parent.conversation.vehicle.vin } : parent.conversation.vehicle) : null;
+  if (stored?.success && supplied && await vehiclesConflict(stored.data, supplied)) {
+    throw new RecoveryAgentRunError("CONVERSATION_VEHICLE_CONFLICT", 422);
+  }
   if (parent.input.pendingRoute) {
     if (actor.credential || input.intent) throw new RecoveryAgentRunError("RUN_NOT_RESUMABLE", 409);
     const pending = parent.input.pendingRoute;
@@ -254,19 +278,42 @@ async function replyToEnquiry(actor: ExecutionActor, input: Extract<ReturnType<t
     if (!productReference) throw new RecoveryAgentRunError("SELECT_LISTED_PRODUCT", 422);
     const next = routeAdviserEnquiry(`${productReference} ${input.message}`, parent.input.records);
     const route = next.task === "CHECK_STOCK" || next.task === "CHECK_FITMENT" ? next.task : pending.requestedTask === "CHECK_FITMENT" ? "CHECK_FITMENT" : null;
-    const vehicle = inferEnquiryVehicle(input.message, parent.input.records) ?? inferEnquiryVehicle(String(existingRequest.requestText), parent.input.records);
-    const awaiting = !route || (route === "CHECK_FITMENT" && vehicle?.mode !== "MODEL");
+    const vehicle = stored?.success ? stored.data : supplied ?? inferEnquiryVehicle(String(existingRequest.requestText), parent.input.records);
+    const previousFields = {
+      make: typeof existingRequest.make === "string" ? existingRequest.make : undefined,
+      model: typeof existingRequest.model === "string" ? existingRequest.model : undefined,
+      year: typeof existingRequest.year === "number" ? existingRequest.year : undefined,
+      vehicleVariant: typeof existingRequest.vehicleVariant === "string" ? existingRequest.vehicleVariant : undefined,
+    };
+    let vehicleFields = previousFields;
+    let updatedVehicle: Prisma.InputJsonObject | undefined;
+    if (vehicle?.mode === "MODEL") {
+      const year = vehicle.year ?? (supplied?.mode === "MODEL" ? supplied.year : undefined) ?? previousFields.year;
+      vehicleFields = { make: vehicle.make, model: vehicle.model, year, vehicleVariant: vehicle.variant ?? previousFields.vehicleVariant };
+      updatedVehicle = { ...vehicle, year };
+    } else if (vehicle?.mode === "VIN" && !previousFields.make && route === "CHECK_FITMENT") {
+      const resolved = await resolveAssistantVin(vehicle);
+      if (resolved.fields) vehicleFields = { ...previousFields, ...resolved.fields };
+      updatedVehicle = resolved.saved;
+    }
+    const awaiting = !route || (route === "CHECK_FITMENT" && (!vehicleFields.make || !vehicleFields.model));
     const pendingRoute = { task: "CLARIFY_INTENT" as const, productReference, ...(route ? { requestedTask: route } : {}) };
-    const vehicleFields = vehicle?.mode === "MODEL" ? { make: vehicle.make, model: vehicle.model, year: vehicle.year } : {};
     const configuration = explicitProductConfiguration(input.message, parent.input.records, productReference)
-      ?? explicitProductConfiguration(String(existingRequest.requestText), parent.input.records, productReference);
+      ?? explicitProductConfiguration(String(existingRequest.requestText), parent.input.records, productReference)
+      ?? (typeof existingRequest.currentConfiguration === "string" ? existingRequest.currentConfiguration : undefined);
     const source = { version: PARTNER_IMPORT_VERSION, ...(awaiting ? { pendingRoute } : { task: route, productReference }), records: parent.input.records.map((row) =>
       row === existingRequest ? { ...existingRequest, ...vehicleFields, ...(configuration ? { currentConfiguration: configuration } : {}) } : row),
     };
     const snapshot = awaiting
       ? routingQuestion(pendingRoute, route === "CHECK_FITMENT" ? "What are the vehicle’s year, make, and model?" : undefined)
-      : jsonObject(inspectPartsDataset({ task: route, productReference, records: source.records, vehicle: vehicleFields, configuration, requestedQuantity: route === "CHECK_STOCK" ? explicitStockQuantity(String(existingRequest.requestText), productReference) : undefined }));
-    const run = await runRecoveryAgent({ ...actor, idempotencyKey: key, source, snapshot, parentRunId: input.replyToRunId, turn: { id: input.conversationId, message: input.message, vehicle: vehicle?.mode === "MODEL" ? vehicle : undefined } });
+      : jsonObject(inspectPartsDataset({
+        task: route, productReference, records: source.records, vehicle: vehicleFields, configuration,
+        requestedQuantity: route === "CHECK_STOCK" ? explicitStockQuantity(String(existingRequest.requestText), productReference) : undefined,
+      }));
+    const run = await runRecoveryAgent({
+      ...actor, idempotencyKey: key, source, snapshot, parentRunId: input.replyToRunId,
+      turn: { id: input.conversationId, message: input.message, vehicle: updatedVehicle },
+    });
     return { run, datasetRevision: parent.conversation.datasetRevision };
   }
   if (input.intent === "FOLLOW_UP") {
@@ -320,7 +367,7 @@ async function replyToEnquiry(actor: ExecutionActor, input: Extract<ReturnType<t
   const request = records.find((row) => isObject(row) && row.kind === "UNRESOLVED_REQUEST");
   const snapshot = inspection && !actor.credential && isObject(request) ? jsonObject(inspectPartsDataset({
     task: "CHECK_FITMENT", productReference: String(parent.input.productReference), records,
-    vehicle: { make: String(request.make), model: String(request.model), year: typeof request.year === "number" ? request.year : undefined },
+    vehicle: { make: String(request.make), model: String(request.model), year: typeof request.year === "number" ? request.year : undefined, vehicleVariant: typeof request.vehicleVariant === "string" ? request.vehicleVariant : undefined },
     configuration: typeof request.currentConfiguration === "string" ? request.currentConfiguration : undefined,
   })) : undefined;
   const run = await runRecoveryAgent({ ...actor, idempotencyKey: key, source, snapshot, parentRunId: input.replyToRunId, turn: { id: input.conversationId, message: input.message, vehicle } });
@@ -358,6 +405,30 @@ function enquiryResult(run: { id: string; conversationId: string | null; status:
 
 function assertSourceSize(source: unknown) {
   if (Buffer.byteLength(JSON.stringify(source), "utf8") > PARTNER_IMPORT_MAX_BYTES) throw new RecoveryAgentRunError("IMPORT_TOO_LARGE", 413);
+}
+
+async function resolveAssistantVin(vehicle: { mode: "VIN"; vin: string }) {
+  const { resolution, providerRecord } = await resolveVehicle({
+    request: vehicle, catalog: prismaVehicleCatalogResolver, vinProvider: nhtsaVinIdentityProvider,
+  });
+  const candidate = resolution.candidate;
+  const decoded = providerRecord && getDecodedVinIdentity(providerRecord);
+  const identity = candidate && resolution.status === "RESOLVED"
+    ? { make: candidate.makeName, model: candidate.modelName, year: candidate.year ?? undefined } : decoded;
+  return {
+    fields: identity ? { vin: vehicle.vin, ...identity } : undefined,
+    saved: identity ? { ...vehicle, identity: { ...identity, variant: providerRecord?.Trim?.trim() || null } } : undefined,
+    unavailable: resolution.status === "PROVIDER_UNAVAILABLE",
+  };
+}
+
+async function vehiclesConflict(left: NonNullable<ReturnType<typeof inferEnquiryVehicle>>, right: NonNullable<ReturnType<typeof inferEnquiryVehicle>>) {
+  if (left.mode === right.mode) return enquiryVehiclesConflict(left, right);
+  const vin = left.mode === "VIN" ? left : right.mode === "VIN" ? right : null;
+  const model = left.mode === "MODEL" ? left : right.mode === "MODEL" ? right : null;
+  if (!vin || !model) return false;
+  const decoded = await nhtsaVinIdentityProvider.decode(vin.vin);
+  return !decoded.ok || enquiryVehiclesConflict({ mode: "MODEL", make: decoded.identity.make, model: decoded.identity.model, year: decoded.identity.year ?? undefined }, model);
 }
 
 function digest(value: unknown) {

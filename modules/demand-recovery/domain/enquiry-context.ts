@@ -19,6 +19,13 @@ export function inferEnquiryVehicle(message: string, records: readonly unknown[]
   return { mode: "MODEL", ...candidates.get(matches[0])!, ...(years.length === 1 ? { year: Number(years[0]) } : {}) };
 }
 
+export function enquiryVehiclesConflict(left: Vehicle, right: Vehicle) {
+  if (left.mode === "VIN" && right.mode === "VIN") return left.vin !== right.vin;
+  if (left.mode !== "MODEL" || right.mode !== "MODEL") return false;
+  return normalize(left.make) !== normalize(right.make) || normalize(left.model) !== normalize(right.model)
+    || Boolean(left.year && right.year && left.year !== right.year);
+}
+
 export function applyExplicitClarification(answer: string, result: unknown, records: readonly unknown[]) {
   const snapshot = object(result) && Array.isArray(result.cases) ? result.cases[0] : null;
   const questions = object(snapshot) && Array.isArray(snapshot.questions) ? snapshot.questions : [];

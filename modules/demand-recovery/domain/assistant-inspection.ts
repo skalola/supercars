@@ -1,4 +1,4 @@
-import { applicationMatches, fresh, same } from "./recovery-case-planner";
+import { applicationConfigurationMatches, applicationMatches, fresh } from "./recovery-case-planner";
 
 export type InspectionTask = "CHECK_FITMENT" | "CHECK_STOCK";
 
@@ -6,7 +6,7 @@ export function inspectPartsDataset(input: {
   task: InspectionTask;
   productReference: string;
   records: readonly unknown[];
-  vehicle?: { make?: string; model?: string; year?: number };
+  vehicle?: { make?: string; model?: string; year?: number; vehicleVariant?: string };
   configuration?: string;
   requestedQuantity?: number;
   now?: Date;
@@ -18,7 +18,7 @@ export function inspectPartsDataset(input: {
   const matches = task === "CHECK_FITMENT" && Number.isInteger(vehicle?.year)
     ? applications.filter((row) => applicationMatches(row, { ...vehicle, requestedComponent: row.component }))
     : [];
-  const compatible = matches.filter((row) => !row.requiredConfiguration || (configuration && same(row.requiredConfiguration, configuration)));
+  const compatible = matches.filter((row) => applicationConfigurationMatches(row.requiredConfiguration, configuration, vehicle?.vehicleVariant));
   const stock = inventory ? {
     availableQuantity: inventory.availableQuantity, unitsPerPackage: inventory.unitsPerPackage, checkedAt: inventory.checkedAt,
     deliveryDays: inventory.deliveryDays, unitPriceMinor: inventory.unitPriceMinor, currency: inventory.currency,
