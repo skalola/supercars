@@ -51,6 +51,15 @@
 .developer-import-preview hr { border: 0; border-top: 1px solid var(--dev-line); margin: 1.5rem 0; }
 
 .developer-landing-actions { gap: .875rem; }
+.developer-nav-links a {
+  border-radius: var(--radius-sm);
+  padding: .45rem .65rem;
+}
+.developer-nav-links a[aria-current="page"] {
+  background: var(--dev-accent);
+  color: #fff;
+}
+.developer-nav-links a:focus-visible { outline-offset: -2px; }
 .developer-landing-actions a, .developer-workflow-cta { white-space: nowrap; }
 .developer-workflow-grid .developer-card { display: flex; flex-direction: column; align-items: flex-start; }
 .developer-workflow-grid h3 { margin: 0; }
