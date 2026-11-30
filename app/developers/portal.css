@@ -49,3 +49,17 @@
 .developer-vehicle-fields legend { color: var(--dev-muted); font-size: .875rem; margin-bottom: .5rem; padding: 0; }
 .developer-vehicle-fields label { margin: 0; }
 .developer-import-preview hr { border: 0; border-top: 1px solid var(--dev-line); margin: 1.5rem 0; }
+
+.developer-landing-actions { gap: .875rem; }
+.developer-landing-actions a, .developer-workflow-cta { white-space: nowrap; }
+.developer-workflow-grid .developer-card { display: flex; flex-direction: column; align-items: flex-start; }
+.developer-workflow-grid h3 { margin: 0; }
+.developer-workflow-grid p { margin: .5rem 0 .75rem; }
+.developer-workflow-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 2.75rem;
+  margin-top: auto;
+  font-weight: 700;
+}
