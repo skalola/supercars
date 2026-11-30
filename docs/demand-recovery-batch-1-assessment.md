@@ -71,3 +71,7 @@ Each organization can now define one audited recovery-pilot protocol with a boun
 ## Batch 11 completion
 
 Cohort-assigned recovery cases are now durably bound to the organization's ready, in-window pilot protocol. Case saving fails closed when the protocol is missing, draft, closed, scheduled, or expired. Once assigned, a case cannot switch cohorts, remove its cohort, or move to another protocol through re-import. Assignments are audited, and controlled comparison metrics count only cases and outcomes bound to the current protocol. These bounded checks run only during explicit case persistence; no polling or background workload was added.
+
+## Batch 12 completion
+
+The existing partner-reported outcome contract now distinguishes confirmed installation, return, and incorrect fitment. The same single on-demand aggregate reports those quality outcomes, observed fitment success using only installed and explicitly incorrect-fitment records, and average elapsed review time from case creation to approval decision. Cohort comparisons expose the quality counts without converting them into an accuracy or causal claim. No schema, polling, background workload, or external execution was added.

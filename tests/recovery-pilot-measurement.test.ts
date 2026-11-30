@@ -17,18 +17,21 @@ test("pilot outcome attribution rejects invented or malformed commercial values"
   assert.equal(parsePilotOutcome({ outcome: "PURCHASED", revenueMinor: 100 }, now), null);
   assert.equal(parsePilotOutcome({ outcome: "PURCHASED", occurredAt: "2026-12-01T00:00:00.000Z" }, now), null);
   assert.equal(parsePilotOutcome({ outcome: "RETURNED", contributionMinor: 100, currency: "USD" }, now), null);
+  assert.equal(parsePilotOutcome({ outcome: "INCORRECT_FITMENT", evidenceReference: "partner-return-44" }, now)?.outcome, "INCORRECT_FITMENT");
 });
 
 test("controlled comparison reports contribution per 1,000 without claiming causality", () => {
-  const comparison = buildControlledPilotComparison({ protocolStatus: "READY", minimumCompletedOutcomes: 30, baselineCases: 100, assistedCases: 100, baselineOutcomes: 30, assistedOutcomes: 30, baselinePurchased: 6, assistedPurchased: 9, contribution: [{ cohort: "BASELINE", currency: "USD", amountMinor: 20000 }, { cohort: "ASSISTED", currency: "USD", amountMinor: 35000 }] });
+  const comparison = buildControlledPilotComparison({ protocolStatus: "READY", minimumCompletedOutcomes: 30, baselineCases: 100, assistedCases: 100, baselineOutcomes: 30, assistedOutcomes: 30, baselinePurchased: 6, assistedPurchased: 9, baselineInstalled: 8, assistedInstalled: 12, baselineReturned: 2, assistedReturned: 1, baselineIncorrectFitment: 2, assistedIncorrectFitment: 0, contribution: [{ cohort: "BASELINE", currency: "USD", amountMinor: 20000 }, { cohort: "ASSISTED", currency: "USD", amountMinor: 35000 }] });
   assert.equal(comparison.status, "READY_FOR_CONTROLLED_REVIEW");
   assert.equal(comparison.baseline.completedContributionPer1000[0].amountMinor, 200000);
   assert.equal(comparison.assisted.completedContributionPer1000[0].amountMinor, 350000);
+  assert.equal(comparison.baseline.observedFitmentSuccessRate, 0.8);
+  assert.equal(comparison.assisted.observedFitmentSuccessRate, 1);
   assert.equal(comparison.causalClaim, "NOT_ESTABLISHED");
 });
 
 test("controlled comparison remains gated until its protocol is ready", () => {
-  const comparison = buildControlledPilotComparison({ protocolStatus: "DRAFT", minimumCompletedOutcomes: 30, baselineCases: 100, assistedCases: 100, baselineOutcomes: 100, assistedOutcomes: 100, baselinePurchased: 10, assistedPurchased: 20, contribution: [] });
+  const comparison = buildControlledPilotComparison({ protocolStatus: "DRAFT", minimumCompletedOutcomes: 30, baselineCases: 100, assistedCases: 100, baselineOutcomes: 100, assistedOutcomes: 100, baselinePurchased: 10, assistedPurchased: 20, baselineInstalled: 0, assistedInstalled: 0, baselineReturned: 0, assistedReturned: 0, baselineIncorrectFitment: 0, assistedIncorrectFitment: 0, contribution: [] });
   assert.equal(comparison.status, "PILOT_PROTOCOL_NOT_READY");
 });
 
@@ -37,4 +40,6 @@ test("pilot measurement uses one aggregate query and never invokes execution", (
   assert.equal((source.match(/\$queryRaw/g) ?? []).length, 1);
   assert.match(source, /externalExecution: "BLOCKED"/);
   assert.doesNotMatch(source, /fetch\(|webhook|quote\.create|order\.create/i);
+  assert.match(source, /averageReviewMinutes/);
+  assert.match(source, /INCORRECT_FITMENT/);
 });

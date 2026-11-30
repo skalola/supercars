@@ -5,8 +5,8 @@ import type { PartnerImportPreview } from "@/modules/demand-recovery/domain/part
 import type { RecoveryCasePreview } from "@/modules/demand-recovery/domain/recovery-case-planner";
 
 type SavedCase = { id: string; requestReference: string; updatedAt: string; status: RecoveryCasePreview["status"] | "APPROVED" | "REJECTED" | "INTERNAL_DRAFT" | "RELEASE_AUTHORIZED" | "HANDOFF_READY" | "CANCELLED" | "EXPIRED" | `OUTCOME_${string}` };
-type PilotCohortMetrics = { cases: number; outcomes: number; purchased: number; purchaseRate: number | null; completedContributionPer1000: { currency: string; amountMinor: number }[] };
-type PilotMetrics = { periodDays: number; casesCreated: number; approved: number; rejected: number; outcomesRecorded: number; purchased: number; unresolved: number; attributedRevenue: { currency: string; amountMinor: number }[]; controlledComparison: { status: string; minimumCompletedOutcomesPerCohort: number; baseline: PilotCohortMetrics; assisted: PilotCohortMetrics; causalClaim: "NOT_ESTABLISHED" } };
+type PilotCohortMetrics = { cases: number; outcomes: number; purchased: number; installed: number; returned: number; incorrectFitment: number; purchaseRate: number | null; observedFitmentSuccessRate: number | null; completedContributionPer1000: { currency: string; amountMinor: number }[] };
+type PilotMetrics = { periodDays: number; casesCreated: number; approved: number; rejected: number; decisionsRecorded: number; averageReviewMinutes: number | null; outcomesRecorded: number; purchased: number; installed: number; returned: number; incorrectFitment: number; unresolved: number; observedFitmentSuccessRate: number | null; attributedRevenue: { currency: string; amountMinor: number }[]; controlledComparison: { status: string; minimumCompletedOutcomesPerCohort: number; baseline: PilotCohortMetrics; assisted: PilotCohortMetrics; causalClaim: "NOT_ESTABLISHED" } };
 
 export function PartnerImportPreview({ organizationId, canApprove, initialCases }: { organizationId: string; canApprove: boolean; initialCases: SavedCase[] }) {
   const [result, setResult] = useState<(PartnerImportPreview & { cases: RecoveryCasePreview[] }) | { error: string } | null>(null);
@@ -48,7 +48,7 @@ export function PartnerImportPreview({ organizationId, canApprove, initialCases 
     } finally { setLoading(false); }
   }
 
-  async function recordOutcome(item: SavedCase, outcome: "PURCHASED" | "UNRESOLVED") {
+  async function recordOutcome(item: SavedCase, outcome: "PURCHASED" | "INSTALLED" | "RETURNED" | "INCORRECT_FITMENT" | "UNRESOLVED") {
     setLoading(true);
     try {
       const response = await fetch(`/api/account/enterprise-recovery-cases/${item.id}/outcome`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ organizationId, outcome }) });
@@ -117,13 +117,13 @@ export function PartnerImportPreview({ organizationId, canApprove, initialCases 
       <strong>{item.requestReference}</strong><span>{item.status.toLowerCase().replaceAll("_", " ")}</span>
       {item.status === "READY_FOR_APPROVAL" && canApprove && <p className="developer-case-actions"><button type="button" disabled={loading} onClick={() => void decide(item, "APPROVED")}>Approve draft preparation</button><button type="button" disabled={loading} onClick={() => void decide(item, "REJECTED")}>Reject</button></p>}
       {item.status === "READY_FOR_APPROVAL" && !canApprove && <p className="developer-muted">An organization owner, administrator, or approver must decide this case.</p>}
-      {(item.status === "APPROVED" || item.status === "INTERNAL_DRAFT" || item.status === "RELEASE_AUTHORIZED") && canApprove && <p className="developer-case-actions">{item.status === "APPROVED" && <button type="button" disabled={loading} onClick={() => void prepareDraft(item)}>Prepare internal draft</button>}{item.status === "INTERNAL_DRAFT" && <button type="button" disabled={loading} onClick={() => void decideDraft(item, "AUTHORIZE_RELEASE")}>Authorize release</button>}{item.status === "RELEASE_AUTHORIZED" && <button type="button" disabled={loading} onClick={() => void createManualHandoff(item)}>Create manual handoff</button>}{(item.status === "INTERNAL_DRAFT" || item.status === "RELEASE_AUTHORIZED") && <button type="button" disabled={loading} onClick={() => void decideDraft(item, "CANCEL")}>Cancel draft</button>}<button type="button" disabled={loading} onClick={() => void recordOutcome(item, "PURCHASED")}>Record purchased</button><button type="button" disabled={loading} onClick={() => void recordOutcome(item, "UNRESOLVED")}>Record unresolved</button></p>}
+      {(item.status === "APPROVED" || item.status === "INTERNAL_DRAFT" || item.status === "RELEASE_AUTHORIZED") && canApprove && <p className="developer-case-actions">{item.status === "APPROVED" && <button type="button" disabled={loading} onClick={() => void prepareDraft(item)}>Prepare internal draft</button>}{item.status === "INTERNAL_DRAFT" && <button type="button" disabled={loading} onClick={() => void decideDraft(item, "AUTHORIZE_RELEASE")}>Authorize release</button>}{item.status === "RELEASE_AUTHORIZED" && <button type="button" disabled={loading} onClick={() => void createManualHandoff(item)}>Create manual handoff</button>}{(item.status === "INTERNAL_DRAFT" || item.status === "RELEASE_AUTHORIZED") && <button type="button" disabled={loading} onClick={() => void decideDraft(item, "CANCEL")}>Cancel draft</button>}<OutcomeButtons item={item} loading={loading} recordOutcome={recordOutcome} /></p>}
       {item.status === "INTERNAL_DRAFT" && <p className="developer-warning">Internal draft prepared. Sending, ordering, reservation, and external execution remain blocked.</p>}
       {item.status === "RELEASE_AUTHORIZED" && <p className="developer-warning">Release is internally authorized, but customer delivery and all external execution remain disabled.</p>}
       {item.status === "HANDOFF_READY" && <p className="developer-warning">Manual handoff package created and audited. It has not been delivered, sent, ordered, reserved, or paid.</p>}
-      {item.status === "HANDOFF_READY" && canApprove && <p className="developer-case-actions"><button type="button" disabled={loading} onClick={() => void recordOutcome(item, "PURCHASED")}>Record purchased</button><button type="button" disabled={loading} onClick={() => void recordOutcome(item, "UNRESOLVED")}>Record unresolved</button></p>}
+      {item.status === "HANDOFF_READY" && canApprove && <p className="developer-case-actions"><OutcomeButtons item={item} loading={loading} recordOutcome={recordOutcome} /></p>}
     </section>)}</div>}
-    <section className="developer-pilot-metrics"><h4>Pilot measurement</h4><p className="developer-muted">Loaded only on request. Outcomes and cohorts are partner-reported; external execution remains blocked.</p><div className="developer-case-actions"><button type="button" disabled={loading} onClick={() => void loadMetrics("7d")}>7 days</button><button type="button" disabled={loading} onClick={() => void loadMetrics("30d")}>30 days</button><button type="button" disabled={loading} onClick={() => void loadMetrics("90d")}>90 days</button></div>{metrics && <><dl><div><dt>Cases</dt><dd>{metrics.casesCreated}</dd></div><div><dt>Approved</dt><dd>{metrics.approved}</dd></div><div><dt>Outcomes</dt><dd>{metrics.outcomesRecorded}</dd></div><div><dt>Purchased</dt><dd>{metrics.purchased}</dd></div><div><dt>Unresolved</dt><dd>{metrics.unresolved}</dd></div></dl><p className="developer-muted">Baseline: {metrics.controlledComparison.baseline.cases} cases / {metrics.controlledComparison.baseline.outcomes} outcomes. Assisted: {metrics.controlledComparison.assisted.cases} cases / {metrics.controlledComparison.assisted.outcomes} outcomes.</p><p className="developer-warning">Comparison: {metrics.controlledComparison.status.toLowerCase().replaceAll("_", " ")}. Causality is not established.</p></>}</section>
+    <section className="developer-pilot-metrics"><h4>Pilot measurement</h4><p className="developer-muted">Loaded only on request. Outcomes and cohorts are partner-reported; external execution remains blocked.</p><div className="developer-case-actions"><button type="button" disabled={loading} onClick={() => void loadMetrics("7d")}>7 days</button><button type="button" disabled={loading} onClick={() => void loadMetrics("30d")}>30 days</button><button type="button" disabled={loading} onClick={() => void loadMetrics("90d")}>90 days</button></div>{metrics && <><dl><div><dt>Cases</dt><dd>{metrics.casesCreated}</dd></div><div><dt>Approved</dt><dd>{metrics.approved}</dd></div><div><dt>Outcomes</dt><dd>{metrics.outcomesRecorded}</dd></div><div><dt>Installed</dt><dd>{metrics.installed}</dd></div><div><dt>Returned</dt><dd>{metrics.returned}</dd></div><div><dt>Incorrect fitment</dt><dd>{metrics.incorrectFitment}</dd></div><div><dt>Fitment success</dt><dd>{formatRate(metrics.observedFitmentSuccessRate)}</dd></div><div><dt>Avg. review</dt><dd>{formatMinutes(metrics.averageReviewMinutes)}</dd></div></dl><p className="developer-muted">Baseline: {metrics.controlledComparison.baseline.cases} cases / {metrics.controlledComparison.baseline.outcomes} outcomes / {metrics.controlledComparison.baseline.incorrectFitment} incorrect fitment. Assisted: {metrics.controlledComparison.assisted.cases} cases / {metrics.controlledComparison.assisted.outcomes} outcomes / {metrics.controlledComparison.assisted.incorrectFitment} incorrect fitment.</p><p className="developer-warning">Observed fitment success uses only installed and explicitly incorrect-fitment outcomes. Comparison: {metrics.controlledComparison.status.toLowerCase().replaceAll("_", " ")}. Causality is not established.</p></>}</section>
     {result && "cases" in result && result.cases.length > 0 && <div className="developer-case-reviews">{result.cases.map((item) => <section key={item.requestReference}>
       <strong>{item.requestReference}</strong><span>{item.status.toLowerCase().replaceAll("_", " ")}</span>
       <p>{item.reasons[0]}</p>
@@ -132,6 +132,20 @@ export function PartnerImportPreview({ organizationId, canApprove, initialCases 
     </section>)}</div>}
     {result && <details><summary>Technical preview</summary><pre>{JSON.stringify(result, null, 2)}</pre></details>}
   </article>;
+}
+
+type RecordableOutcome = "PURCHASED" | "INSTALLED" | "RETURNED" | "INCORRECT_FITMENT" | "UNRESOLVED";
+
+function OutcomeButtons({ item, loading, recordOutcome }: { item: SavedCase; loading: boolean; recordOutcome: (item: SavedCase, outcome: RecordableOutcome) => Promise<void> }) {
+  return <>{(["PURCHASED", "INSTALLED", "RETURNED", "INCORRECT_FITMENT", "UNRESOLVED"] as const).map((outcome) => <button key={outcome} type="button" disabled={loading} onClick={() => void recordOutcome(item, outcome)}>Record {outcome.toLowerCase().replaceAll("_", " ")}</button>)}</>;
+}
+
+function formatRate(value: number | null) {
+  return value === null ? "—" : `${Math.round(value * 100)}%`;
+}
+
+function formatMinutes(value: number | null) {
+  return value === null ? "—" : value < 60 ? `${Math.round(value)}m` : `${(value / 60).toFixed(1)}h`;
 }
 
 function downloadJson(value: unknown, filename: string) {

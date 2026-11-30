@@ -23,9 +23,11 @@ export async function recordRecoveryOutcome(input: { organizationId: string; rec
 
 type MetricsRow = {
   casesCreated: bigint; readyForApproval: bigint; approved: bigint; rejected: bigint;
-  outcomesRecorded: bigint; purchased: bigint; unresolved: bigint; attributedRevenue: unknown;
+  outcomesRecorded: bigint; purchased: bigint; installed: bigint; returned: bigint; incorrectFitment: bigint; unresolved: bigint; attributedRevenue: unknown;
+  decisionsRecorded: bigint; averageReviewMinutes: unknown;
   baselineCases: bigint; assistedCases: bigint; baselineOutcomes: bigint; assistedOutcomes: bigint;
-  baselinePurchased: bigint; assistedPurchased: bigint; contribution: unknown;
+  baselinePurchased: bigint; assistedPurchased: bigint; baselineInstalled: bigint; assistedInstalled: bigint;
+  baselineReturned: bigint; assistedReturned: bigint; baselineIncorrectFitment: bigint; assistedIncorrectFitment: bigint; contribution: unknown;
   protocolId: string | null; protocolStatus: string; minimumCompletedOutcomes: number;
 };
 
@@ -47,13 +49,27 @@ export async function getRecoveryPilotMetrics(organizationId: string, days: numb
     ), outcome_metrics AS (
       SELECT COUNT(*)::bigint AS "outcomesRecorded",
         COUNT(*) FILTER (WHERE outcome = 'PURCHASED')::bigint AS purchased,
+        COUNT(*) FILTER (WHERE outcome = 'INSTALLED')::bigint AS installed,
+        COUNT(*) FILTER (WHERE outcome = 'RETURNED')::bigint AS returned,
+        COUNT(*) FILTER (WHERE outcome = 'INCORRECT_FITMENT')::bigint AS "incorrectFitment",
         COUNT(*) FILTER (WHERE outcome = 'UNRESOLVED')::bigint AS unresolved,
         COUNT(*) FILTER (WHERE c."pilotCohort" = 'BASELINE' AND c."pilotProtocolId" = (SELECT "protocolId" FROM pilot_protocol))::bigint AS "baselineOutcomes",
         COUNT(*) FILTER (WHERE c."pilotCohort" = 'ASSISTED' AND c."pilotProtocolId" = (SELECT "protocolId" FROM pilot_protocol))::bigint AS "assistedOutcomes",
         COUNT(*) FILTER (WHERE c."pilotCohort" = 'BASELINE' AND c."pilotProtocolId" = (SELECT "protocolId" FROM pilot_protocol) AND o.outcome = 'PURCHASED')::bigint AS "baselinePurchased",
-        COUNT(*) FILTER (WHERE c."pilotCohort" = 'ASSISTED' AND c."pilotProtocolId" = (SELECT "protocolId" FROM pilot_protocol) AND o.outcome = 'PURCHASED')::bigint AS "assistedPurchased"
+        COUNT(*) FILTER (WHERE c."pilotCohort" = 'ASSISTED' AND c."pilotProtocolId" = (SELECT "protocolId" FROM pilot_protocol) AND o.outcome = 'PURCHASED')::bigint AS "assistedPurchased",
+        COUNT(*) FILTER (WHERE c."pilotCohort" = 'BASELINE' AND c."pilotProtocolId" = (SELECT "protocolId" FROM pilot_protocol) AND o.outcome = 'INSTALLED')::bigint AS "baselineInstalled",
+        COUNT(*) FILTER (WHERE c."pilotCohort" = 'ASSISTED' AND c."pilotProtocolId" = (SELECT "protocolId" FROM pilot_protocol) AND o.outcome = 'INSTALLED')::bigint AS "assistedInstalled",
+        COUNT(*) FILTER (WHERE c."pilotCohort" = 'BASELINE' AND c."pilotProtocolId" = (SELECT "protocolId" FROM pilot_protocol) AND o.outcome = 'RETURNED')::bigint AS "baselineReturned",
+        COUNT(*) FILTER (WHERE c."pilotCohort" = 'ASSISTED' AND c."pilotProtocolId" = (SELECT "protocolId" FROM pilot_protocol) AND o.outcome = 'RETURNED')::bigint AS "assistedReturned",
+        COUNT(*) FILTER (WHERE c."pilotCohort" = 'BASELINE' AND c."pilotProtocolId" = (SELECT "protocolId" FROM pilot_protocol) AND o.outcome = 'INCORRECT_FITMENT')::bigint AS "baselineIncorrectFitment",
+        COUNT(*) FILTER (WHERE c."pilotCohort" = 'ASSISTED' AND c."pilotProtocolId" = (SELECT "protocolId" FROM pilot_protocol) AND o.outcome = 'INCORRECT_FITMENT')::bigint AS "assistedIncorrectFitment"
       FROM "EnterpriseRecoveryOutcome" o JOIN "EnterpriseRecoveryCase" c ON c.id = o."recoveryCaseId"
       WHERE o."organizationId" = ${organizationId} AND o."occurredAt" >= ${since} AND c."createdAt" >= ${since}
+    ), decision_metrics AS (
+      SELECT COUNT(*)::bigint AS "decisionsRecorded",
+        AVG(EXTRACT(EPOCH FROM (a."occurredAt" - c."createdAt")) / 60.0) AS "averageReviewMinutes"
+      FROM "EnterpriseRecoveryApproval" a JOIN "EnterpriseRecoveryCase" c ON c.id = a."recoveryCaseId"
+      WHERE a."organizationId" = ${organizationId} AND a."occurredAt" >= ${since} AND c."createdAt" >= ${since}
     ), revenue AS (
       SELECT COALESCE(jsonb_agg(jsonb_build_object('currency', currency, 'amountMinor', amount)), '[]'::jsonb) AS totals
       FROM (SELECT currency, SUM("revenueMinor")::bigint AS amount FROM "EnterpriseRecoveryOutcome"
@@ -68,18 +84,30 @@ export async function getRecoveryPilotMetrics(organizationId: string, days: numb
           AND c."pilotProtocolId" = (SELECT "protocolId" FROM pilot_protocol)
         GROUP BY c."pilotCohort", o.currency ORDER BY c."pilotCohort", o.currency) grouped
     )
-    SELECT pilot_protocol.*, case_metrics.*, outcome_metrics.*, revenue.totals AS "attributedRevenue", contribution.totals AS contribution FROM pilot_protocol, case_metrics, outcome_metrics, revenue, contribution
+    SELECT pilot_protocol.*, case_metrics.*, outcome_metrics.*, decision_metrics.*, revenue.totals AS "attributedRevenue", contribution.totals AS contribution FROM pilot_protocol, case_metrics, outcome_metrics, decision_metrics, revenue, contribution
   `);
   const controlledComparison = buildControlledPilotComparison({
     protocolStatus: row.protocolStatus, minimumCompletedOutcomes: Number(row.minimumCompletedOutcomes),
     baselineCases: Number(row.baselineCases), assistedCases: Number(row.assistedCases), baselineOutcomes: Number(row.baselineOutcomes), assistedOutcomes: Number(row.assistedOutcomes),
-    baselinePurchased: Number(row.baselinePurchased), assistedPurchased: Number(row.assistedPurchased), contribution: normalizeContribution(row.contribution),
+    baselinePurchased: Number(row.baselinePurchased), assistedPurchased: Number(row.assistedPurchased), baselineInstalled: Number(row.baselineInstalled), assistedInstalled: Number(row.assistedInstalled),
+    baselineReturned: Number(row.baselineReturned), assistedReturned: Number(row.assistedReturned), baselineIncorrectFitment: Number(row.baselineIncorrectFitment), assistedIncorrectFitment: Number(row.assistedIncorrectFitment), contribution: normalizeContribution(row.contribution),
   });
   return {
     periodDays: days, generatedAt: now.toISOString(), casesCreated: Number(row.casesCreated), readyForApproval: Number(row.readyForApproval),
-    approved: Number(row.approved), rejected: Number(row.rejected), outcomesRecorded: Number(row.outcomesRecorded), purchased: Number(row.purchased),
-    unresolved: Number(row.unresolved), attributedRevenue: normalizeRevenue(row.attributedRevenue), controlledComparison, attribution: "PARTNER_REPORTED", externalExecution: "BLOCKED",
+    approved: Number(row.approved), rejected: Number(row.rejected), decisionsRecorded: Number(row.decisionsRecorded), averageReviewMinutes: nullableNumber(row.averageReviewMinutes),
+    outcomesRecorded: Number(row.outcomesRecorded), purchased: Number(row.purchased), installed: Number(row.installed), returned: Number(row.returned), incorrectFitment: Number(row.incorrectFitment),
+    unresolved: Number(row.unresolved), observedFitmentSuccessRate: ratio(Number(row.installed), Number(row.installed) + Number(row.incorrectFitment)), attributedRevenue: normalizeRevenue(row.attributedRevenue), controlledComparison, attribution: "PARTNER_REPORTED", externalExecution: "BLOCKED",
   };
+}
+
+function ratio(numerator: number, denominator: number) {
+  return denominator > 0 ? numerator / denominator : null;
+}
+
+function nullableNumber(value: unknown) {
+  if (value === null || value === undefined) return null;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : null;
 }
 
 function normalizeContribution(value: unknown) {

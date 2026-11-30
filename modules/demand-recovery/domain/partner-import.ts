@@ -79,7 +79,7 @@ function validateInventory(record: Record<string, unknown>, index: number, issue
 function validateOutcome(record: Record<string, unknown>, index: number, issues: PartnerImportIssue[]) {
   requiredText(record, "requestReference", index, issues, 120);
   requiredText(record, "occurredAt", index, issues, 40);
-  if (!["PURCHASED", "CANCELLED", "RETURNED", "INSTALLED", "UNRESOLVED"].includes(String(record.outcome))) issues.push({ index, field: "outcome", message: "Outcome is unsupported." });
+  if (!["PURCHASED", "CANCELLED", "UNAVAILABLE", "INSTALLED", "RETURNED", "INCORRECT_FITMENT", "UNRESOLVED"].includes(String(record.outcome))) issues.push({ index, field: "outcome", message: "Outcome is unsupported." });
 }
 
 function requiredText(record: Record<string, unknown>, field: string, index: number, issues: PartnerImportIssue[], max: number) {

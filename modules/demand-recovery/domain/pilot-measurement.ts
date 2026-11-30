@@ -1,4 +1,4 @@
-export const PILOT_OUTCOMES = ["PURCHASED", "CANCELLED", "UNAVAILABLE", "INSTALLED", "RETURNED", "UNRESOLVED"] as const;
+export const PILOT_OUTCOMES = ["PURCHASED", "CANCELLED", "UNAVAILABLE", "INSTALLED", "RETURNED", "INCORRECT_FITMENT", "UNRESOLVED"] as const;
 export type PilotOutcome = typeof PILOT_OUTCOMES[number];
 
 export function parsePilotPeriod(value: unknown) {
@@ -21,10 +21,11 @@ export function parsePilotOutcome(input: unknown, now = new Date()) {
   return { outcome: input.outcome as PilotOutcome, occurredAt, evidenceReference, revenueMinor, contributionMinor, currency: currency?.toUpperCase() ?? null };
 }
 
-export function buildControlledPilotComparison(input: { protocolStatus: string; minimumCompletedOutcomes: number; baselineCases: number; assistedCases: number; baselineOutcomes: number; assistedOutcomes: number; baselinePurchased: number; assistedPurchased: number; contribution: { cohort: string; currency: string; amountMinor: number }[] }) {
-  const cohort = (name: "BASELINE" | "ASSISTED", cases: number, outcomes: number, purchased: number) => ({
-    cases, outcomes, purchased,
+export function buildControlledPilotComparison(input: { protocolStatus: string; minimumCompletedOutcomes: number; baselineCases: number; assistedCases: number; baselineOutcomes: number; assistedOutcomes: number; baselinePurchased: number; assistedPurchased: number; baselineInstalled: number; assistedInstalled: number; baselineReturned: number; assistedReturned: number; baselineIncorrectFitment: number; assistedIncorrectFitment: number; contribution: { cohort: string; currency: string; amountMinor: number }[] }) {
+  const cohort = (name: "BASELINE" | "ASSISTED", cases: number, outcomes: number, purchased: number, installed: number, returned: number, incorrectFitment: number) => ({
+    cases, outcomes, purchased, installed, returned, incorrectFitment,
     purchaseRate: outcomes > 0 ? purchased / outcomes : null,
+    observedFitmentSuccessRate: installed + incorrectFitment > 0 ? installed / (installed + incorrectFitment) : null,
     completedContributionPer1000: input.contribution.filter((item) => item.cohort === name).map((item) => ({ currency: item.currency, amountMinor: cases > 0 ? Math.round(item.amountMinor * 1000 / cases) : 0 })),
   });
   return {
@@ -32,8 +33,8 @@ export function buildControlledPilotComparison(input: { protocolStatus: string; 
     protocolStatus: input.protocolStatus,
     status: !["READY", "CLOSED"].includes(input.protocolStatus) ? "PILOT_PROTOCOL_NOT_READY" : input.baselineOutcomes >= input.minimumCompletedOutcomes && input.assistedOutcomes >= input.minimumCompletedOutcomes ? "READY_FOR_CONTROLLED_REVIEW" : "INSUFFICIENT_COMPLETED_OUTCOMES",
     minimumCompletedOutcomesPerCohort: input.minimumCompletedOutcomes,
-    baseline: cohort("BASELINE", input.baselineCases, input.baselineOutcomes, input.baselinePurchased),
-    assisted: cohort("ASSISTED", input.assistedCases, input.assistedOutcomes, input.assistedPurchased),
+    baseline: cohort("BASELINE", input.baselineCases, input.baselineOutcomes, input.baselinePurchased, input.baselineInstalled, input.baselineReturned, input.baselineIncorrectFitment),
+    assisted: cohort("ASSISTED", input.assistedCases, input.assistedOutcomes, input.assistedPurchased, input.assistedInstalled, input.assistedReturned, input.assistedIncorrectFitment),
     causalClaim: "NOT_ESTABLISHED",
   } as const;
 }
