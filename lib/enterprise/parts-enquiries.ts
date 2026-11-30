@@ -73,7 +73,12 @@ export async function listEnquiryWorkspaces(actorUserId: string) {
       id: true, name: true, slug: true,
       enquiryDatasetRevisions: { take: 30, orderBy: [{ importedAt: "desc" }, { id: "desc" }], select: { id: true, name: true, classification: true } },
       auditEvents: { where: { resource: catalogActivation }, orderBy: [{ occurredAt: "desc" }, { id: "desc" }], take: 1, select: { requestId: true } },
-      enquiryConversations: { take: 20, orderBy: [{ updatedAt: "desc" }, { id: "desc" }], select: { id: true, title: true } },
+      enquiryConversations: {
+        where: { deletedAt: null },
+        take: 20,
+        orderBy: [{ pinnedAt: { sort: "desc", nulls: "last" } }, { updatedAt: "desc" }, { id: "desc" }],
+        select: { id: true, title: true, pinnedAt: true, creatorUserId: true },
+      },
     } } },
   });
   const missing = memberships.flatMap(({ organization }) => {
@@ -90,7 +95,27 @@ export async function listEnquiryWorkspaces(actorUserId: string) {
       if (revision) organization.enquiryDatasetRevisions.unshift({ id: revision.id, name: revision.name, classification: revision.classification });
     }
   }
-  return memberships;
+  return memberships.map(({ role, organization }) => ({
+    role,
+    organization: {
+      ...organization,
+      enquiryConversations: organization.enquiryConversations.map(({ creatorUserId, pinnedAt, ...conversation }) => ({
+        ...conversation, pinned: pinnedAt !== null, canManage: creatorUserId === actorUserId,
+      })),
+    },
+  }));
+}
+
+export async function updateEnquiryHistory(actor: Actor, id: string, action: "pin" | "unpin" | "delete") {
+  const now = new Date();
+  const updated = await prisma.enterpriseEnquiryConversation.updateMany({
+    where: {
+      id, organizationId: actor.organizationId, creatorUserId: actor.actorUserId, deletedAt: null,
+      organization: { status: "ACTIVE", memberships: { some: { userId: actor.actorUserId, status: "ACTIVE" } } },
+    },
+    data: { pinnedAt: action === "pin" ? now : null, deletedAt: action === "delete" ? now : undefined },
+  });
+  return updated.count === 1;
 }
 
 export async function activateCompanyCatalog(actor: Actor, datasetRevisionId: string) {
@@ -212,7 +237,7 @@ async function startEnquiry(actor: ExecutionActor, original: Extract<ReturnType<
 
 async function replyToEnquiry(actor: ExecutionActor, input: Extract<ReturnType<typeof partsEnquirySchema.parse>, { conversationId: string }>, key: string) {
   const parent = await prisma.enterpriseRecoveryAgentRun.findFirst({
-    where: { organizationId: actor.organizationId, conversationId: input.conversationId, id: input.replyToRunId },
+    where: { organizationId: actor.organizationId, conversationId: input.conversationId, id: input.replyToRunId, conversation: { deletedAt: null } },
     select: { input: true, result: true, interpretation: true, conversation: { select: { vehicle: true, credentialEnvironment: true, datasetRevision: { select: datasetSummary } } } },
   });
   if (!parent?.conversation) throw new RecoveryAgentRunError("RUN_NOT_FOUND", 404);
@@ -305,7 +330,7 @@ async function replyToEnquiry(actor: ExecutionActor, input: Extract<ReturnType<t
 export async function getEnquiryConversation(actor: Actor, conversationId: string) {
   await authorize(actor);
   const conversation = await prisma.enterpriseEnquiryConversation.findUnique({
-    where: { organizationId_id: { organizationId: actor.organizationId, id: conversationId } },
+    where: { organizationId_id: { organizationId: actor.organizationId, id: conversationId }, deletedAt: null },
     select: { id: true, title: true, vehicle: true, createdAt: true, updatedAt: true, datasetRevision: { select: datasetSummary },
       runs: { take: 30, orderBy: [{ createdAt: "desc" }, { id: "desc" }], select: { id: true, conversationId: true, conversationMessage: true, status: true, result: true, interpretation: true, totalTokens: true, durationMs: true, lastErrorCode: true, retryAt: true } },
     },

@@ -159,7 +159,11 @@ async function reserveRun(input: RecoveryRunInput & { inputHash: string; source:
       const latestCase = isRecord(latest?.result) && Array.isArray(latest.result.cases) ? latest.result.cases[0] : null;
       const needsClarification = (latest?.recoveryCase?.status ?? (isRecord(latestCase) ? latestCase.status : null)) === "NEEDS_CLARIFICATION";
       if (latest?.id !== input.parentRunId || latest?.status !== "COMPLETED" || (input.turn.intent === "FOLLOW_UP" ? needsClarification : !needsClarification)) throw new RecoveryAgentRunError("RUN_NOT_RESUMABLE", 409);
-      await tx.enterpriseEnquiryConversation.update({ where: { organizationId_id: { organizationId: input.organizationId, id: conversationId } }, data: { updatedAt: now, vehicle: input.turn.vehicle } });
+      const updated = await tx.enterpriseEnquiryConversation.updateMany({
+        where: { organizationId: input.organizationId, id: conversationId, deletedAt: null },
+        data: { updatedAt: now, vehicle: input.turn.vehicle },
+      });
+      if (!updated.count) throw new RecoveryAgentRunError("CONVERSATION_NOT_FOUND", 404);
     } else if (input.turn) {
       const { datasetRevisionId, title, vehicle } = input.turn;
       const conversation = await tx.enterpriseEnquiryConversation.create({

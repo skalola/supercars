@@ -70,8 +70,19 @@
 .assistant-brand a, .assistant-links a { color: var(--dev-text); }
 .assistant-history { flex: 1; min-height: 3rem; overflow: auto; }
 .assistant-history h2 { color: var(--dev-muted); font-size: .8rem; }
-.assistant-history button { display: block; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; border-radius: var(--radius-sm); padding: .55rem; }
-.assistant-history button[aria-current], .assistant-history button:hover { background: var(--dev-panel-soft); }
+.assistant-history-row { display: flex; align-items: center; gap: .2rem; }
+.assistant-history-row > svg { flex: none; margin-left: .35rem; color: var(--dev-muted); }
+.assistant-history button { border-radius: var(--radius-sm); padding: .55rem; }
+.assistant-history-title { flex: 1; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.assistant-history-options { display: grid; place-items: center; flex: none; min-width: 2.25rem; min-height: 2.25rem; }
+.assistant-history button[aria-current], .assistant-history button:hover, .assistant-history-options[aria-expanded="true"] { background: var(--dev-panel-soft); }
+.assistant-history-actions { display: flex; justify-content: flex-end; gap: .25rem; padding-bottom: .25rem; font-size: .82rem; }
+@media (hover: hover) and (pointer: fine) {
+  .assistant-history-options { opacity: 0; }
+  .assistant-history-item:hover .assistant-history-options,
+  .assistant-history-item:focus-within .assistant-history-options,
+  .assistant-history-options[aria-expanded="true"] { opacity: 1; }
+}
 .assistant-links { display: grid; gap: .55rem; font-size: .88rem; }
 .assistant-new, .assistant-secondary { display: inline-flex; align-items: center; gap: .45rem; border: 1px solid var(--dev-line); border-radius: var(--radius-sm); padding: .55rem .75rem; }
 .assistant-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; position: relative; }

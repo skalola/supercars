@@ -770,6 +770,8 @@ model EnterpriseEnquiryConversation {
   creatorUserId     String?
   creatorCredentialId String?
   credentialEnvironment String?
+  pinnedAt          DateTime?
+  deletedAt         DateTime?
   title             String
   vehicle           Json
   createdAt         DateTime @default(now())

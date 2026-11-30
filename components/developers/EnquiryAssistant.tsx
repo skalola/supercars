@@ -2,17 +2,19 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { activateAssistantSample } from "@/app/developers/assistant/start-pilot";
+import { activateAssistantSample, manageAssistantConversation } from "@/app/developers/assistant/start-pilot";
 import { AssistantVehicleSelector } from "@/components/developers/AssistantVehicleSelector";
 import type { PartsAssistantTask } from "@/modules/demand-recovery/domain/enquiry-contract";
 import { fresh } from "@/modules/demand-recovery/domain/recovery-case-planner";
 import { createAdviserReply } from "@/modules/demand-recovery/domain/adviser-reply";
 
+type HistoryEntry = { id: string; title: string; pinned: boolean; canManage: boolean };
+
 type Organization = {
   id: string;
   name: string;
   enquiryDatasetRevisions: { id: string; name: string; classification: string }[];
-  enquiryConversations: { id: string; title: string }[];
+  enquiryConversations: HistoryEntry[];
   auditEvents: { requestId: string | null }[];
 };
 type Result = {
@@ -52,7 +54,11 @@ export function EnquiryAssistant({ organizations, initialOrganizationId, initial
   const [organizationId, setOrganizationId] = useState(initialOrganizationId ?? organizations[0].id);
   const organization = organizations.find(({ id }) => id === organizationId)!;
   const [conversation, setConversation] = useState<Conversation | null>(null);
-  const [opened, setOpened] = useState<Record<string, { id: string; title: string }[]>>({});
+  const [opened, setOpened] = useState<Record<string, HistoryEntry[]>>({});
+  const [historyMenu, setHistoryMenu] = useState<string | null>(null);
+  const serverHistory = organization.enquiryConversations;
+  const localHistory = (opened[organizationId] ?? []).filter((entry) => !serverHistory.some(({ id }) => id === entry.id));
+  const history = [...serverHistory.filter(({ pinned }) => pinned), ...localHistory, ...serverHistory.filter(({ pinned }) => !pinned)].slice(0, 20);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [submitted, setSubmitted] = useState("");
@@ -152,7 +158,9 @@ export function EnquiryAssistant({ organizations, initialOrganizationId, initial
       const saved = await fetchConversation(organizationId, result.conversationId);
       updateAddress(organizationId, saved.id);
       setConversation(saved);
-      setOpened((recent) => ({ ...recent, [organizationId]: [{ id: saved.id, title: saved.title }, ...(recent[organizationId] ?? []).filter((entry) => entry.id !== saved.id)].slice(0, 20) }));
+      if (saved.id !== conversation?.id) {
+        setOpened((recent) => ({ ...recent, [organizationId]: [{ id: saved.id, title: saved.title, pinned: false, canManage: true }, ...(recent[organizationId] ?? [])].slice(0, 20) }));
+      }
       setMessage("");
       pending.current = null;
     } catch {
@@ -162,6 +170,7 @@ export function EnquiryAssistant({ organizations, initialOrganizationId, initial
 
   function reset() {
     setConversation(null);
+    setHistoryMenu(null);
     setEvidence(null);
     setDrawer(false);
     setAwayFromBottom(false);
@@ -172,6 +181,26 @@ export function EnquiryAssistant({ organizations, initialOrganizationId, initial
     pending.current = null;
     updateAddress();
     requestAnimationFrame(() => composer.current?.focus());
+  }
+
+  async function manageHistory(id: string, action: "pin" | "unpin" | "delete") {
+    if (action === "delete" && !window.confirm("Delete this conversation from the Assistant?")) return;
+    setBusy(true);
+    setError("");
+    // Clear the selected conversation's address before revalidation can reopen it.
+    const deletingCurrent = action === "delete" && conversation?.id === id;
+    if (deletingCurrent) updateAddress();
+    try {
+      if (!await manageAssistantConversation(organizationId, id, action)) throw new Error();
+      if (action === "delete") {
+        setOpened((recent) => ({ ...recent, [organizationId]: (recent[organizationId] ?? []).filter((entry) => entry.id !== id) }));
+        if (deletingCurrent) reset();
+      }
+      setHistoryMenu(null);
+    } catch {
+      if (deletingCurrent) updateAddress(organizationId, id);
+      setError("Could not update the saved conversation.");
+    } finally { setBusy(false); }
   }
 
   async function activateSample(refresh = false) {
@@ -192,8 +221,24 @@ export function EnquiryAssistant({ organizations, initialOrganizationId, initial
         <button className="assistant-new" type="button" disabled={busy} onClick={reset}>+ New enquiry</button>
         <div className="assistant-history">
           <h2>Recent conversations</h2>
-          {[...(opened[organizationId] ?? []), ...organization.enquiryConversations.filter((entry) => !opened[organizationId]?.some(({ id }) => id === entry.id))].slice(0, 20).map(({ id, title }) => (
-            <button key={id} type="button" aria-current={conversation?.id === id ? "true" : undefined} disabled={busy} onClick={() => void open(id)}>{title}</button>
+          {history.map(({ id, title, pinned, canManage }) => (
+            <div key={id} className="assistant-history-item" onKeyDown={(event) => {
+              if (event.key === "Escape" && historyMenu === id) {
+                setHistoryMenu(null);
+                event.currentTarget.querySelector<HTMLButtonElement>(".assistant-history-options")?.focus();
+                event.stopPropagation();
+              }
+            }}>
+              <div className="assistant-history-row">
+                {pinned && <svg width="14" height="14" viewBox="0 0 24 24" role="img" aria-label="Pinned" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 17v5M5 17h14v-2l-3-3V5l2-2H6l2 2v7l-3 3z" /></svg>}
+                <button className="assistant-history-title" type="button" aria-current={conversation?.id === id ? "true" : undefined} disabled={busy} onClick={() => { setHistoryMenu(null); void open(id); }}>{title}</button>
+                {canManage && <button className="assistant-history-options" type="button" aria-label={`Options for ${title}`} aria-expanded={historyMenu === id} disabled={busy} onClick={() => setHistoryMenu(historyMenu === id ? null : id)}><span aria-hidden="true">⋯</span></button>}
+              </div>
+              {canManage && historyMenu === id && <div className="assistant-history-actions">
+                <button type="button" disabled={busy} onClick={() => void manageHistory(id, pinned ? "unpin" : "pin")}>{pinned ? "Unpin" : "Pin"}</button>
+                <button type="button" disabled={busy} onClick={() => void manageHistory(id, "delete")}>Delete</button>
+              </div>}
+            </div>
           ))}
         </div>
         <nav className="assistant-links" aria-label="Developer tools">
