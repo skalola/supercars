@@ -25,6 +25,13 @@ test("partner preview rejects embedded private history and incomplete vehicle co
   assert.ok(preview.issues.some((issue) => issue.field === "vehicle"));
 });
 
+test("partner preview accepts only explicit controlled pilot cohorts", () => {
+  assert.equal(previewPartnerImport({ version: "1.0.0", records: [{ ...records[0], pilotCohort: "ASSISTED" }] }).valid, true);
+  const invalid = previewPartnerImport({ version: "1.0.0", records: [{ ...records[0], pilotCohort: "RANDOM" }] });
+  assert.equal(invalid.valid, false);
+  assert.ok(invalid.issues.some((issue) => issue.field === "pilotCohort"));
+});
+
 test("partner preview is capped and application ranges fail closed", () => {
   const tooMany = previewPartnerImport({ version: "1.0.0", records: Array.from({ length: PARTNER_IMPORT_MAX_RECORDS + 1 }, (_, index) => ({ ...records[0], externalId: `r${index}` })) });
   assert.equal(tooMany.valid, false);

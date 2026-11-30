@@ -4,6 +4,8 @@ export type RecoveryCaseStatus = "NEEDS_CLARIFICATION" | "UNSUPPORTED" | "INVENT
 
 export type RecoveryCasePreview = {
   requestReference: string;
+  pilotCohort: "BASELINE" | "ASSISTED" | null;
+  decisionContext: "FACTORY_IDENTITY_ONLY" | "CONFIRMED_CONFIGURATION";
   status: RecoveryCaseStatus;
   productReference: string | null;
   evidenceReferences: string[];
@@ -29,13 +31,14 @@ export function planRecoveryCases(input: unknown, now = new Date()): RecoveryCas
 }
 
 function planRequest(request: Record<string, unknown>, applications: Record<string, unknown>[], inventory: Record<string, unknown>[], now: Date): RecoveryCasePreview {
-  const base = { requestReference: String(request.externalId), productReference: null, evidenceReferences: [], proposedAction: null };
+  const currentConfiguration = text(request.currentConfiguration);
+  const pilotCohort: RecoveryCasePreview["pilotCohort"] = request.pilotCohort === "BASELINE" || request.pilotCohort === "ASSISTED" ? request.pilotCohort : null;
+  const base = { requestReference: String(request.externalId), pilotCohort, decisionContext: currentConfiguration ? "CONFIRMED_CONFIGURATION" as const : "FACTORY_IDENTITY_ONLY" as const, productReference: null, evidenceReferences: [], proposedAction: null };
   if (!text(request.make) || !text(request.model)) return {
     ...base, status: "NEEDS_CLARIFICATION", reasons: ["The request has not been resolved to a catalog make and model."],
     questions: ["Resolve the supplied VIN or provide the vehicle make and model before evaluating applications."],
   };
   const vehicleApplications = applications.filter((item) => applicationMatches(item, request));
-  const currentConfiguration = text(request.currentConfiguration);
   const application = vehicleApplications.find((item) => !text(item.requiredConfiguration) || same(item.requiredConfiguration, currentConfiguration)) ?? vehicleApplications[0];
   if (!application) return { ...base, status: "UNSUPPORTED", reasons: ["No reviewed application record covers this make and model."], questions: [] };
   const productReference = String(application.productReference);

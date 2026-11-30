@@ -13,10 +13,28 @@ export function parsePilotOutcome(input: unknown, now = new Date()) {
   if (evidenceReference === undefined) return null;
   const revenueMinor = input.revenueMinor === undefined || input.revenueMinor === null ? null : Number(input.revenueMinor);
   if (revenueMinor !== null && (!Number.isInteger(revenueMinor) || revenueMinor < 0 || revenueMinor > 2_000_000_000)) return null;
+  const contributionMinor = input.contributionMinor === undefined || input.contributionMinor === null ? null : Number(input.contributionMinor);
+  if (contributionMinor !== null && (!Number.isInteger(contributionMinor) || contributionMinor < 0 || contributionMinor > 2_000_000_000)) return null;
   const currency = boundedText(input.currency, 3);
-  if (currency === undefined || (revenueMinor !== null && (!currency || !/^[A-Za-z]{3}$/.test(currency)))) return null;
-  if (input.outcome !== "PURCHASED" && revenueMinor !== null) return null;
-  return { outcome: input.outcome as PilotOutcome, occurredAt, evidenceReference, revenueMinor, currency: currency?.toUpperCase() ?? null };
+  if (currency === undefined || ((revenueMinor !== null || contributionMinor !== null) && (!currency || !/^[A-Za-z]{3}$/.test(currency)))) return null;
+  if (input.outcome !== "PURCHASED" && (revenueMinor !== null || contributionMinor !== null)) return null;
+  return { outcome: input.outcome as PilotOutcome, occurredAt, evidenceReference, revenueMinor, contributionMinor, currency: currency?.toUpperCase() ?? null };
+}
+
+export function buildControlledPilotComparison(input: { baselineCases: number; assistedCases: number; baselineOutcomes: number; assistedOutcomes: number; baselinePurchased: number; assistedPurchased: number; contribution: { cohort: string; currency: string; amountMinor: number }[] }) {
+  const cohort = (name: "BASELINE" | "ASSISTED", cases: number, outcomes: number, purchased: number) => ({
+    cases, outcomes, purchased,
+    purchaseRate: outcomes > 0 ? purchased / outcomes : null,
+    completedContributionPer1000: input.contribution.filter((item) => item.cohort === name).map((item) => ({ currency: item.currency, amountMinor: cases > 0 ? Math.round(item.amountMinor * 1000 / cases) : 0 })),
+  });
+  return {
+    assignment: "PARTNER_ASSIGNED",
+    status: input.baselineOutcomes >= 30 && input.assistedOutcomes >= 30 ? "READY_FOR_CONTROLLED_REVIEW" : "INSUFFICIENT_COMPLETED_OUTCOMES",
+    minimumCompletedOutcomesPerCohort: 30,
+    baseline: cohort("BASELINE", input.baselineCases, input.baselineOutcomes, input.baselinePurchased),
+    assisted: cohort("ASSISTED", input.assistedCases, input.assistedOutcomes, input.assistedPurchased),
+    causalClaim: "NOT_ESTABLISHED",
+  } as const;
 }
 
 function boundedText(value: unknown, max: number) {

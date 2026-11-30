@@ -54,6 +54,7 @@ function validateRequest(record: Record<string, unknown>, index: number, issues:
   optionalText(record, "objective", index, issues, 300);
   optionalText(record, "currentConfiguration", index, issues, 300);
   optionalText(record, "vehicleHistoryReference", index, issues, 160);
+  if (record.pilotCohort !== undefined && !["BASELINE", "ASSISTED"].includes(String(record.pilotCohort))) issues.push({ index, field: "pilotCohort", message: "pilotCohort must be BASELINE or ASSISTED." });
   if (!hasVin && !(hasMake && hasModel)) issues.push({ index, field: "vehicle", message: "Supply a VIN or both make and model." });
 }
 

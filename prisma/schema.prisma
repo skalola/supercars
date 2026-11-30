@@ -714,6 +714,8 @@ model EnterpriseRecoveryCase {
   sourceFingerprint  String
   status             String
   productReference   String?
+  pilotCohort        String?
+  decisionContext    String   @default("FACTORY_IDENTITY_ONLY")
   evidenceReferences String[] @default([])
   reasons            Json
   questions          Json
@@ -730,6 +732,7 @@ model EnterpriseRecoveryCase {
 
   @@unique([organizationId, requestReference])
   @@index([organizationId, status, updatedAt])
+  @@index([organizationId, pilotCohort, createdAt])
 }
 
 model EnterpriseRecoveryApproval {
@@ -760,6 +763,7 @@ model EnterpriseRecoveryOutcome {
   outcome           String
   evidenceReference String?
   revenueMinor      Int?
+  contributionMinor Int?
   currency          String?
   occurredAt        DateTime
   recordedAt        DateTime @default(now())

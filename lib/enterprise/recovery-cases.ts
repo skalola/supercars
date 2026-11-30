@@ -13,6 +13,8 @@ export async function persistRecoveryCases(input: { organizationId: string; acto
       sourceFingerprint,
       status: item.status,
       productReference: item.productReference,
+      pilotCohort: item.pilotCohort,
+      decisionContext: item.decisionContext,
       evidenceReferences: item.evidenceReferences,
       reasons: item.reasons,
       questions: item.questions,
@@ -59,7 +61,7 @@ export async function recordRecoveryApproval(input: { organizationId: string; re
 }
 
 const recoveryCaseSelect = {
-  id: true, requestReference: true, status: true, productReference: true,
+  id: true, requestReference: true, status: true, productReference: true, pilotCohort: true, decisionContext: true,
   evidenceReferences: true, reasons: true, questions: true, proposedAction: true, updatedAt: true,
 } as const;
 
@@ -71,6 +73,8 @@ function caseData(input: { organizationId: string; actorUserId: string }, item: 
     sourceFingerprint,
     status: item.status,
     productReference: item.productReference,
+    pilotCohort: item.pilotCohort,
+    decisionContext: item.decisionContext,
     evidenceReferences: item.evidenceReferences,
     reasons: item.reasons,
     questions: item.questions,

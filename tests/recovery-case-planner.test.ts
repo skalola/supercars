@@ -14,16 +14,19 @@ test("review planner requests configuration instead of promoting VIN identity in
   const cases = planRecoveryCases(payload({ kind: "UNRESOLVED_REQUEST", externalId: "r1", requestText: "Need filters", vin: "ZFFEW59A080159742", make: "Ferrari", model: "F430", year: 2008 }), now);
   assert.equal(cases[0].status, "NEEDS_CLARIFICATION");
   assert.equal(cases[0].proposedAction, null);
+  assert.equal(cases[0].decisionContext, "FACTORY_IDENTITY_ONLY");
   assert.match(cases[0].questions[0], /factory airbox/i);
 });
 
 test("review planner prepares only a blocked approval proposal when evidence and inventory pass", () => {
-  const cases = planRecoveryCases(payload({ kind: "UNRESOLVED_REQUEST", externalId: "r1", requestText: "Need filters", make: "Ferrari", model: "F430", year: 2008, currentConfiguration: "Factory airbox installed" }), now);
+  const cases = planRecoveryCases(payload({ kind: "UNRESOLVED_REQUEST", externalId: "r1", requestText: "Need filters", make: "Ferrari", model: "F430", year: 2008, currentConfiguration: "Factory airbox installed", pilotCohort: "ASSISTED" }), now);
   assert.equal(cases[0].status, "READY_FOR_APPROVAL");
   assert.deepEqual(cases[0].evidenceReferences, ["reviewed-row-1"]);
   assert.equal(cases[0].proposedAction?.approval, "REQUIRED");
   assert.equal(cases[0].proposedAction?.execution, "BLOCKED");
   assert.equal(cases[0].proposedAction?.price, null);
+  assert.equal(cases[0].pilotCohort, "ASSISTED");
+  assert.equal(cases[0].decisionContext, "CONFIRMED_CONFIGURATION");
 });
 
 test("stale inventory and unsupported model years never produce a proposed action", () => {
