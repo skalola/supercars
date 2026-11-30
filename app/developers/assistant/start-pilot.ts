@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
-import { ensureEnquirySample, startEnquiryPilot, updateEnquiryHistory } from "@/lib/enterprise/parts-enquiries";
+import { ensureAutomotiveDemo, ensureEnquirySample, startEnquiryPilot, updateEnquiryHistory } from "@/lib/enterprise/parts-enquiries";
 
 export async function startPilot() {
   const session = await auth();
@@ -26,4 +26,11 @@ export async function manageAssistantConversation(organizationId: string, id: st
   const updated = await updateEnquiryHistory({ organizationId, actorUserId: session.user.id }, id, action);
   if (updated) revalidatePath("/developers/assistant");
   return updated;
+}
+
+
+export async function prepareAssistantDemo(organizationId: string) {
+  const session = await auth();
+  if (!session?.user?.id || typeof organizationId !== "string" || organizationId.length > 160) throw new Error("Demo workspace is unavailable.");
+  return (await ensureAutomotiveDemo({ actorUserId: session.user.id, organizationId })).id;
 }

@@ -15,7 +15,7 @@ export default async function DataPage({ searchParams }: { searchParams: Promise
       <nav className="assistant-links" aria-label="Workspace tools"><Link href="/developers/results">Results</Link><Link href="/developers/api">API</Link><Link href="/developers/console">Account & keys</Link></nav>
     </aside>}
     <div className={memberships.length ? "developer-setup-content" : undefined}>
-    <section className="developer-heading"><h1>Data</h1><p>Review dataset revisions available to the Parts Assistant.</p></section>
+    <section className="developer-heading"><h1>Data</h1><p>Review dataset revisions available to the SupercarDash AI.</p></section>
     {query.catalog && <p role="alert">The catalog could not be activated. Ask a workspace administrator to approve it.</p>}
     {memberships.map(({ organization, role }) => <section className="developer-card" key={organization.id}>
       <h2>{organization.name}</h2>

@@ -10,7 +10,7 @@ export function EnquiryPilotKey({ initiallyActive }: { initiallyActive: boolean 
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
 
-  async function mutate(action: "issue" | "revoke") {
+  async function mutate(action: "issue-ferrari" | "revoke") {
     setBusy(true);
     setNotice("");
     try {
@@ -20,8 +20,8 @@ export function EnquiryPilotKey({ initiallyActive }: { initiallyActive: boolean 
         if (result.error === "PILOT_KEY_ALREADY_ACTIVE") setActive(true);
         throw new Error("Could not update the pilot key.");
       }
-      setActive(action === "issue");
-      setIssued(action === "issue" ? result : null);
+      setActive(action === "issue-ferrari");
+      setIssued(action === "issue-ferrari" ? result : null);
       if (action === "revoke") setNotice("Pilot key revoked.");
       router.refresh();
     } catch {
@@ -31,8 +31,8 @@ export function EnquiryPilotKey({ initiallyActive }: { initiallyActive: boolean 
 
   return <div className="developer-panel">
     <h3>Parts pilot test key</h3>
-    <p className="developer-muted">Use the sample Civic dataset. The key expires in seven days.</p>
-    <button type="button" disabled={busy} onClick={() => void mutate(active ? "revoke" : "issue")}>{active ? "Revoke test key" : "Create test key"}</button>
+    <p className="developer-muted">New keys are scoped to the synthetic Ferrari demo and expire in seven days.</p>
+    <button type="button" disabled={busy} onClick={() => void mutate(active ? "revoke" : "issue-ferrari")}>{active ? "Revoke test key" : "Create test key"}</button>
     {notice && <p role="status">{notice}</p>}
     {issued && <>
       <p role="status">Copy the key now. It is shown once.</p>

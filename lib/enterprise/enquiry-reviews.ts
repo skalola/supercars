@@ -14,12 +14,12 @@ export async function listEnquiryReviewWorkspaces(actorUserId: string) {
   });
 }
 
-export async function listEnquiryReviews(actorUserId: string, organizationId: string) {
+export async function listEnquiryReviews(actorUserId: string, organizationId: string, classification?: "SAMPLE" | "CUSTOMER") {
   const membership = await getPartnerImportMembership(actorUserId, organizationId);
   if (!membership) return null;
   const canReviewAll = canApproveRecoveryCase(membership.role);
   const runs = await prisma.enterpriseRecoveryAgentRun.findMany({
-    where: { organizationId, conversationId: { not: null }, ...(canReviewAll ? {} : { actorUserId }) },
+    where: { organizationId, conversationId: { not: null }, ...(classification ? { conversation: { datasetRevision: { classification } } } : {}), ...(canReviewAll ? {} : { actorUserId }) },
     orderBy: [{ createdAt: "desc" }, { id: "desc" }],
     take: 25,
     select: {
@@ -44,7 +44,7 @@ export async function listEnquiryReviews(actorUserId: string, organizationId: st
     const note = object(assessment?.context)?.note;
     return {
       id: run.id, conversationId: run.conversationId, message: run.conversationMessage,
-      executionState: run.status, decisionState: string(decision?.status), summary: string(interpretation?.explanation),
+      executionState: run.status, decisionState: string(decision?.status), summary: string(result?.summary) ?? string(interpretation?.explanation),
       component: string(interpretation?.requestedComponent), product: string(decision?.productReference),
       evidence: strings(decision?.evidenceReferences), unresolved: strings(interpretation?.unresolvedConditions),
       questions: strings(decision?.questions), reasons: strings(decision?.reasons),

@@ -1,4 +1,5 @@
 import "server-only";
+import { AUTOMOTIVE_DEMO_SOURCE, automotiveDemoRecords, findDemoApplications } from "@/modules/demand-recovery/domain/automotive-demo";
 import { createHash } from "node:crypto";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
@@ -65,6 +66,27 @@ export async function ensureEnquirySample(actor: Actor, refresh = false) {
   });
 }
 
+export async function ensureAutomotiveDemo(actor: Actor) {
+  await authorize(actor);
+  return prisma.$transaction((tx) => prepareAutomotiveDemoRevision(tx, actor.organizationId));
+}
+
+export async function prepareAutomotiveDemoRevision(tx: Prisma.TransactionClient, organizationId: string) {
+  await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`automotive-demo-${organizationId}`}))`;
+  const now = new Date();
+  const existing = await tx.enterpriseEnquiryDatasetRevision.findFirst({
+    where: { organizationId: organizationId, classification: "SAMPLE", sourceReference: AUTOMOTIVE_DEMO_SOURCE, importedAt: { gte: new Date(now.getTime() - 3_600_000) } },
+    select: { id: true },
+  });
+  if (existing) return existing;
+  const records = automotiveDemoRecords(now);
+  return tx.enterpriseEnquiryDatasetRevision.create({
+    data: { organizationId: organizationId, name: "Ferrari 458 & 488 demo", classification: "SAMPLE", sourceReference: AUTOMOTIVE_DEMO_SOURCE,
+      checksum: digest(records), recordCount: records.length, records: jsonObject({ records }).records as Prisma.InputJsonArray },
+    select: { id: true },
+  });
+}
+
 export async function listEnquiryWorkspaces(actorUserId: string) {
   const memberships = await prisma.enterpriseOrganizationMembership.findMany({
     where: { userId: actorUserId, status: "ACTIVE", organization: { status: "ACTIVE" } },
@@ -72,7 +94,7 @@ export async function listEnquiryWorkspaces(actorUserId: string) {
     orderBy: { createdAt: "asc" },
     select: { role: true, organization: { select: {
       id: true, name: true, slug: true,
-      enquiryDatasetRevisions: { take: 30, orderBy: [{ importedAt: "desc" }, { id: "desc" }], select: { id: true, name: true, classification: true } },
+      enquiryDatasetRevisions: { take: 30, orderBy: [{ importedAt: "desc" }, { id: "desc" }], select: { id: true, name: true, classification: true, sourceReference: true } },
       auditEvents: { where: { resource: catalogActivation }, orderBy: [{ occurredAt: "desc" }, { id: "desc" }], take: 1, select: { requestId: true } },
       enquiryConversations: {
         where: { deletedAt: null },
@@ -88,12 +110,12 @@ export async function listEnquiryWorkspaces(actorUserId: string) {
   });
   if (missing.length) {
     const revisions = await prisma.enterpriseEnquiryDatasetRevision.findMany({
-      where: { classification: "CUSTOMER", OR: missing }, select: { id: true, organizationId: true, name: true, classification: true },
+      where: { classification: "CUSTOMER", OR: missing }, select: { id: true, organizationId: true, name: true, classification: true, sourceReference: true },
     });
     const byOrganization = new Map(revisions.map((revision) => [revision.organizationId, revision]));
     for (const { organization } of memberships) {
       const revision = byOrganization.get(organization.id);
-      if (revision) organization.enquiryDatasetRevisions.unshift({ id: revision.id, name: revision.name, classification: revision.classification });
+      if (revision) organization.enquiryDatasetRevisions.unshift({ id: revision.id, name: revision.name, classification: revision.classification, sourceReference: revision.sourceReference });
     }
   }
   return memberships.map(({ role, organization }) => ({
@@ -202,14 +224,16 @@ async function startEnquiry(actor: ExecutionActor, original: Extract<ReturnType<
   });
   if (!dataset || !Array.isArray(dataset.records)) throw new RecoveryAgentRunError("DATASET_NOT_FOUND", 404);
   restrictDataset(actor.credential, dataset.classification);
-  const routed = !actor.credential && !original.task ? routeAdviserEnquiry(original.message, dataset.records) : null;
+  const demoDataset = dataset.classification === "SAMPLE" && dataset.sourceReference === AUTOMOTIVE_DEMO_SOURCE;
+  if (actor.credential && demoDataset) requireManufacturer(actor.credential, "ferrari");
+  const routed = (!actor.credential || demoDataset) && !original.task ? routeAdviserEnquiry(original.message, dataset.records) : null;
   const pendingRoute = routed?.task === "CLARIFY_INTENT" || routed?.task === "CLARIFY_PRODUCT" ? routed : null;
   const input = routed?.task === "CHECK_STOCK" || routed?.task === "CHECK_FITMENT"
     ? { ...original, ...routed, configuration: original.configuration ?? explicitProductConfiguration(original.message, dataset.records, routed.productReference) }
     : original;
   const inspection = input.task === "CHECK_FITMENT" || input.task === "CHECK_STOCK" ? input.task : null;
   if (inspection && !input.productReference) throw new RecoveryAgentRunError("PRODUCT_REFERENCE_REQUIRED", 422);
-  const inferred = !actor.credential && inspection !== "CHECK_STOCK" ? inferEnquiryVehicle(input.message, dataset.records) : null;
+  const inferred = (!actor.credential || demoDataset) && inspection !== "CHECK_STOCK" ? inferEnquiryVehicle(input.message, dataset.records) : null;
   if (input.vehicle && inferred && await vehiclesConflict(input.vehicle, inferred)) {
     throw new RecoveryAgentRunError("VEHICLE_CONTEXT_CONFLICT", 422);
   }
@@ -245,10 +269,12 @@ async function startEnquiry(actor: ExecutionActor, original: Extract<ReturnType<
   assertSourceSize(source);
   const { id, name, classification, sourceReference, checksum, recordCount, importedAt } = dataset;
   const datasetRevision = { id, name, classification, sourceReference, checksum, recordCount, importedAt };
+  const demoDiscovery = demoDataset && !inspection && !pendingRoute
+    ? findDemoApplications(input.message, dataset.records, context) : null;
   const snapshot = inspection && input.productReference ? jsonObject(inspectPartsDataset({
     task: inspection, productReference: input.productReference, records: dataset.records, vehicle: context, configuration: input.configuration,
     requestedQuantity: inspection === "CHECK_STOCK" ? explicitStockQuantity(input.message, input.productReference) : undefined,
-  })) : pendingRoute ? routingQuestion(pendingRoute) : undefined;
+  })) : pendingRoute ? routingQuestion(pendingRoute) : demoDiscovery ? jsonObject(demoDiscovery) : undefined;
   const run = await runRecoveryAgent({ ...actor, idempotencyKey: key, source, snapshot, turn: { datasetRevisionId: dataset.id, title: input.message.slice(0, 100), message: input.message, vehicle: savedVehicle } });
   return { run, datasetRevision };
 }
@@ -365,11 +391,15 @@ async function replyToEnquiry(actor: ExecutionActor, input: Extract<ReturnType<t
   const vehicle = facts.year && isObject(parent.conversation.vehicle) && parent.conversation.vehicle.mode === "MODEL"
     ? { ...parent.conversation.vehicle, year: facts.year } as Prisma.InputJsonObject : undefined;
   const request = records.find((row) => isObject(row) && row.kind === "UNRESOLVED_REQUEST");
+  const demoDiscovery = !actor.credential && parent.conversation.datasetRevision.classification === "SAMPLE" && parent.conversation.datasetRevision.sourceReference === AUTOMOTIVE_DEMO_SOURCE && isObject(request)
+    ? findDemoApplications(String(request.requestText), records, {
+      make: String(request.make), model: String(request.model), year: typeof request.year === "number" ? request.year : undefined,
+    }, facts.currentConfiguration) : null;
   const snapshot = inspection && !actor.credential && isObject(request) ? jsonObject(inspectPartsDataset({
     task: "CHECK_FITMENT", productReference: String(parent.input.productReference), records,
     vehicle: { make: String(request.make), model: String(request.model), year: typeof request.year === "number" ? request.year : undefined, vehicleVariant: typeof request.vehicleVariant === "string" ? request.vehicleVariant : undefined },
     configuration: typeof request.currentConfiguration === "string" ? request.currentConfiguration : undefined,
-  })) : undefined;
+  })) : demoDiscovery ? jsonObject(demoDiscovery) : undefined;
   const run = await runRecoveryAgent({ ...actor, idempotencyKey: key, source, snapshot, parentRunId: input.replyToRunId, turn: { id: input.conversationId, message: input.message, vehicle } });
   return { run, datasetRevision: parent.conversation.datasetRevision };
 }

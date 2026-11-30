@@ -2,19 +2,19 @@ import "server-only";
 import { prisma } from "@/lib/prisma";
 import { enterpriseCredentialCrypto } from "@/lib/enterprise/prisma-control-plane";
 import { issueApiCredential } from "@/modules/enterprise/application/manage-api-credentials";
-import { enquiryPilotSlug, PARTS_ENQUIRY_OPERATION } from "./parts-enquiries";
+import { enquiryPilotSlug, PARTS_ENQUIRY_OPERATION, prepareAutomotiveDemoRevision } from "./parts-enquiries";
 import { RecoveryAgentRunError } from "./recovery-agent-runs";
 
 const scope = "parts:enquiry:execute";
 const credentialName = "Parts pilot test key";
 
-export async function issueEnquiryPilotKey(userId: string) {
+export async function issueEnquiryPilotKey(userId: string, demo: "civic" | "ferrari" = "civic") {
   return prisma.$transaction(async (tx) => {
     const slug = enquiryPilotSlug(userId);
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${slug}))`;
     const organization = await tx.enterpriseOrganization.findFirst({
       where: { slug, status: "ACTIVE", memberships: { some: { userId, status: "ACTIVE" } }, enquiryDatasetRevisions: { some: { classification: "SAMPLE" } } },
-      select: { id: true, enquiryDatasetRevisions: { where: { classification: "SAMPLE" }, orderBy: { importedAt: "desc" }, take: 1, select: { id: true } } },
+      select: { id: true, enquiryDatasetRevisions: { where: { classification: "SAMPLE", sourceReference: "SupercarDash synthetic walkthrough" }, orderBy: { importedAt: "desc" }, take: 1, select: { id: true } } },
     });
     if (!organization) throw new RecoveryAgentRunError("PILOT_WORKSPACE_REQUIRED", 403);
     const now = new Date();
@@ -34,15 +34,17 @@ export async function issueEnquiryPilotKey(userId: string) {
       create: { ...identity, requestLimit: 5, windowSeconds: 3_600 }, update: {}, select: { status: true },
     });
     if (quota.status !== "ACTIVE") throw new RecoveryAgentRunError("QUOTA_UNAVAILABLE", 503);
+    const revision = demo === "ferrari" ? await prepareAutomotiveDemoRevision(tx, organization.id) : organization.enquiryDatasetRevisions[0];
+    if (!revision) throw new RecoveryAgentRunError("DATASET_NOT_FOUND", 404);
     const issued = await issueApiCredential({
-      input: { organizationId: organization.id, createdById: userId, name: credentialName, environment: "test", scopes: [scope], manufacturerSlugs: ["honda"], expiresAt: new Date(now.getTime() + 7 * 86400_000) },
+      input: { organizationId: organization.id, createdById: userId, name: credentialName, environment: "test", scopes: [scope], manufacturerSlugs: [demo === "ferrari" ? "ferrari" : "honda"], expiresAt: new Date(now.getTime() + 7 * 86400_000) },
       repository: {
         create: (input) => tx.enterpriseApiCredential.create({ data: input, select: { id: true } }),
         rotate: async () => { throw new Error("Pilot keys must be revoked before issuing another."); },
       },
       ...enterpriseCredentialCrypto,
     });
-    return { ...issued, datasetRevisionId: organization.enquiryDatasetRevisions[0].id };
+    return { ...issued, datasetRevisionId: revision.id };
   });
 }
 

@@ -3,12 +3,13 @@ import { auth } from "@/auth";
 import { listEnquiryReviews, listEnquiryReviewWorkspaces } from "@/lib/enterprise/enquiry-reviews";
 import { submitEnquiryAssessment } from "./assess";
 
-export default async function ResultsPage({ searchParams }: { searchParams: Promise<{ organizationId?: string; review?: string }> }) {
-  const { organizationId, review } = await searchParams;
+export default async function ResultsPage({ searchParams }: { searchParams: Promise<{ organizationId?: string; review?: string; mode?: string }> }) {
+  const { organizationId, review, mode: requestedMode } = await searchParams;
   const session = await auth();
   const memberships = session?.user?.id ? await listEnquiryReviewWorkspaces(session.user.id) : [];
   const org = memberships.find(({ organization }) => organization.id === organizationId)?.organization ?? memberships[0]?.organization;
-  const runs = session?.user?.id && org ? await listEnquiryReviews(session.user.id, org.id) ?? [] : [];
+  const mode = requestedMode === "demo" ? "demo" : "company";
+  const runs = session?.user?.id && org ? await listEnquiryReviews(session.user.id, org.id, mode === "demo" ? "SAMPLE" : "CUSTOMER") ?? [] : [];
   const completed = runs.filter((run) => run.executionState === "COMPLETED");
   const reviewed = completed.filter((run) => run.assessment);
   const correct = reviewed.filter((run) => run.assessment?.rating === "CORRECT");
@@ -17,7 +18,12 @@ export default async function ResultsPage({ searchParams }: { searchParams: Prom
     <section className="developer-heading"><h1>Results</h1><p>Review enquiry decisions and evaluate a pilot.</p></section>
     {org && <section className="developer-console">
       <h2>{org.name}</h2>
+      <nav className="developer-actions" aria-label="Results dataset">
+        {(["company", "demo"] as const).map((source) => <Link key={source} aria-current={mode === source ? "page" : undefined}
+          href={`/developers/results?${new URLSearchParams({ organizationId: org.id, mode: source })}`}>{source === "company" ? "Company results" : "Demo results"}</Link>)}
+      </nav>
       {memberships.length > 1 && <form className="developer-panel" method="get">
+        <input type="hidden" name="mode" value={mode} />
         <label>Workspace<select name="organizationId" defaultValue={org.id}>{memberships.map(({ organization }) => <option key={organization.id} value={organization.id}>{organization.name}</option>)}</select></label>
         <button type="submit">View results</button>
       </form>}
@@ -25,6 +31,7 @@ export default async function ResultsPage({ searchParams }: { searchParams: Prom
       {review && review !== "saved" && <p role="alert" className="developer-warning">The assessment could not be saved.</p>}
       <p className="developer-muted">Latest {runs.length} runs · {completed.length} completed · {reviewed.length} of {completed.length} completed runs reviewed.</p>
       {reviewed.length > 0 && <p className="developer-muted">{correctResolutions} correct resolutions · {correct.length - correctResolutions} correct clarifications or abstentions · {reviewed.filter((run) => run.assessment?.rating === "INCORRECT").length} incorrect · {reviewed.filter((run) => run.assessment?.rating === "NOT_ASSESSABLE").length} not assessable.</p>}
+      {completed.length > 0 && <p className="developer-muted">{completed.filter((run) => run.evidence.length > 0).length} with recorded evidence · {completed.filter((run) => run.decisionState === "NEEDS_CLARIFICATION").length} needed clarification · {completed.filter((run) => run.decisionState === "UNSUPPORTED").length} unsupported.</p>}
       {runs.length === 0 && <p>No saved enquiry runs yet. <Link href="/developers/assistant">Open Assistant</Link></p>}
       <div className="developer-case-reviews">{runs.map((run) => <section key={run.id}>
         <h3>{run.message ?? "Parts enquiry"}</h3>
@@ -44,6 +51,7 @@ export default async function ResultsPage({ searchParams }: { searchParams: Prom
         </details>
         {run.executionState === "COMPLETED" && <form className="developer-panel" action={submitEnquiryAssessment}>
           <input type="hidden" name="organizationId" value={org.id} />
+          <input type="hidden" name="mode" value={mode} />
           <input type="hidden" name="runId" value={run.id} />
           <label>Assessment<select required name="rating" defaultValue={run.assessment?.rating ?? ""}><option value="" disabled>Select an assessment</option><option value="CORRECT">Correct</option><option value="INCORRECT">Incorrect</option><option value="NOT_ASSESSABLE">Not assessable</option></select></label>
           <label>Explanation or correction <textarea name="note" maxLength={500} defaultValue={run.assessment?.note ?? ""} /></label>

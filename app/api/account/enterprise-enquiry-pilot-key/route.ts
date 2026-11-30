@@ -10,10 +10,10 @@ export async function POST(request: Request) {
   const session = await auth();
   if (!session?.user?.id) return NextResponse.json({ error: "AUTHENTICATION_REQUIRED" }, { status: 401, headers });
   const raw = await request.text();
-  if (raw !== "issue" && raw !== "revoke") return NextResponse.json({ error: "INVALID_ACTION" }, { status: 400, headers });
+  if (raw !== "issue" && raw !== "issue-ferrari" && raw !== "revoke") return NextResponse.json({ error: "INVALID_ACTION" }, { status: 400, headers });
   try {
-    const result = raw === "issue" ? await issueEnquiryPilotKey(session.user.id) : await revokeEnquiryPilotKey(session.user.id);
-    return NextResponse.json(result, { status: raw === "issue" ? 201 : 200, headers });
+    const result = raw === "revoke" ? await revokeEnquiryPilotKey(session.user.id) : await issueEnquiryPilotKey(session.user.id, raw === "issue-ferrari" ? "ferrari" : "civic");
+    return NextResponse.json(result, { status: raw === "revoke" ? 200 : 201, headers });
   } catch (error) {
     if (error instanceof RecoveryAgentRunError) return NextResponse.json({ error: error.code }, { status: error.status, headers });
     throw error;

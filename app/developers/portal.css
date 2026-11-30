@@ -96,6 +96,14 @@
 .assistant-thread { padding: 1.25rem 1rem; overflow-wrap: anywhere; }
 .assistant-welcome { margin: clamp(1rem, 12vh, 7rem) auto 0; }
 .assistant-welcome h2 { font-size: clamp(1.5rem, 4vw, 2rem); }
+.assistant-welcome .assistant-quick-replies { margin-block: 1rem; }
+.assistant-welcome .assistant-quick-replies button { text-align: start; }
+.assistant-welcome > a, .assistant-thread > .assistant-quick-replies a { color: #ff5964; }
+.assistant-allowance { margin-top: .35rem; font-size: .76rem; }
+.assistant-allowance summary { width: fit-content; cursor: pointer; }
+.assistant-result-products { display: grid; gap: .4rem; list-style: none; padding: 0; }
+.assistant-result-products li { display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: .45rem 0; border-bottom: 1px solid var(--dev-line); }
+.assistant-result-products span { color: var(--dev-muted); }
 .assistant-welcome p, .assistant-starter span { color: var(--dev-muted); }
 .assistant-starter { display: grid; text-align: left; gap: .35rem; padding: .75rem; border: 1px solid var(--dev-line); border-radius: var(--radius-sm); }
 .assistant-starters { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); margin-block: 1rem; }

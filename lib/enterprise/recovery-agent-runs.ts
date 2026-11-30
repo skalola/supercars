@@ -37,8 +37,8 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
   if (!idempotencyKey || idempotencyKey.length > 160) throw new RecoveryAgentRunError("IDEMPOTENCY_KEY_INVALID", 400);
   const source = asSource(input.source);
   if (input.snapshot) {
-    if (!input.turn || !input.actorUserId || input.credential) throw new RecoveryAgentRunError("INSPECTION_NOT_ALLOWED", 403);
-    const run = await reserveRun({ ...input, idempotencyKey, inputHash: fingerprint({ source, turn: input.turn, parentRunId: input.parentRunId }), source, provider: "NONE", model: "DETERMINISTIC" });
+    if (!input.turn || (input.credential ? !input.reserveExecutionUnit : !input.actorUserId)) throw new RecoveryAgentRunError("INSPECTION_NOT_ALLOWED", 403);
+    const run = await reserveRun({ ...input, idempotencyKey, inputHash: fingerprint({ source, turn: input.turn, parentRunId: input.parentRunId, environment: input.credential?.environment }), source, provider: "NONE", model: "DETERMINISTIC" });
     return { ...run.value, replayed: run.replayed, allowance: undefined };
   }
   const initialPreview = previewPartnerImport(source);
@@ -155,11 +155,11 @@ async function reserveRun(input: RecoveryRunInput & { inputHash: string; source:
     let runTokens = 0;
     let siteAdminRun = false;
     let allowance: AiAllowance | undefined;
-    if (input.snapshot) {
+    if (input.snapshot && !input.credential) {
       const since = new Date(now.getTime() - 60 * 60 * 1_000);
       const count = await tx.enterpriseRecoveryAgentRun.count({ where: { actorUserId: input.actorUserId, provider: "NONE", createdAt: { gte: since } } });
       if (count >= 30) throw new RecoveryAgentRunError("ASSISTANT_READ_LIMIT", 429);
-    } else {
+    } else if (!input.snapshot) {
       siteAdminRun = !input.credential && await isCurrentAdmin(input.actorUserId, tx);
       const limits = recoveryAiLimits();
       const { start } = aiDay(now);
@@ -196,8 +196,8 @@ async function reserveRun(input: RecoveryRunInput & { inputHash: string; source:
       if (retryAt && retryAt > now) throw new RecoveryAgentRunError("PROVIDER_RATE_LIMITED", 429, retryAt, allowance);
       runTokens = limits.runTokens;
       if (hasUser) allowance = aiAllowance(siteAdminRun, usage.user + 1, now, limits);
-      await input.reserveExecutionUnit?.(tx, now);
     }
+    await input.reserveExecutionUnit?.(tx, now);
     let conversationId: string | undefined;
     if (input.turn && "id" in input.turn) {
       conversationId = input.turn.id;
