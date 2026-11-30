@@ -162,7 +162,13 @@ export function PartnerImportPreview({ organizationId, canApprove, initialCases 
     <h3>Analyze a parts enquiry</h3>
     <p className="developer-muted">Live analysis runs only when you submit. Fitment, inventory and approval checks remain deterministic.</p>
     <label>Parts enquiry<textarea maxLength={1000} value={enquiry} onChange={(event) => setEnquiry(event.target.value)} placeholder="I need two engine air filters for my 2008 Ferrari F430 with the factory airbox." /></label>
-    <div className="developer-case-actions"><label>VIN<input maxLength={17} value={vehicle.vin} onChange={(event) => setVehicle((current) => ({ ...current, vin: event.target.value }))} /></label><label>Make<input maxLength={100} value={vehicle.make} onChange={(event) => setVehicle((current) => ({ ...current, make: event.target.value }))} /></label><label>Model<input maxLength={140} value={vehicle.model} onChange={(event) => setVehicle((current) => ({ ...current, model: event.target.value }))} /></label><label>Year<input inputMode="numeric" maxLength={4} value={vehicle.year} onChange={(event) => setVehicle((current) => ({ ...current, year: event.target.value.replace(/\D/g, "") }))} /></label></div>
+    <fieldset className="developer-vehicle-fields">
+      <legend>Vehicle details</legend>
+      <label>VIN<input maxLength={17} value={vehicle.vin} onChange={(event) => setVehicle((current) => ({ ...current, vin: event.target.value }))} /></label>
+      <label>Make<input maxLength={100} value={vehicle.make} onChange={(event) => setVehicle((current) => ({ ...current, make: event.target.value }))} /></label>
+      <label>Model<input maxLength={140} value={vehicle.model} onChange={(event) => setVehicle((current) => ({ ...current, model: event.target.value }))} /></label>
+      <label>Year<input inputMode="numeric" maxLength={4} value={vehicle.year} onChange={(event) => setVehicle((current) => ({ ...current, year: event.target.value.replace(/\D/g, "") }))} /></label>
+    </fieldset>
     <button type="button" disabled={loading || !enquiry.trim() || (!vehicle.vin.trim() && !(vehicle.make.trim() && vehicle.model.trim()))} onClick={() => void analyzeEnquiry()}>{loading ? "Analyzing…" : "Analyze enquiry"}</button>
     <hr />
     <h3>Partner data dry run</h3>
