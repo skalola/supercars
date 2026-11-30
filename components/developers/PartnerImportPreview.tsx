@@ -13,6 +13,7 @@ export function PartnerImportPreview({ organizationId, canApprove, initialCases 
   const [payload, setPayload] = useState<Record<string, unknown> | null>(null);
   const [savedCases, setSavedCases] = useState<SavedCase[]>(initialCases);
   const [metrics, setMetrics] = useState<PilotMetrics | null>(null);
+  const [agentRun, setAgentRun] = useState<Record<string, unknown> | null>(null);
   const [loading, setLoading] = useState(false);
 
   async function preview(file: File | undefined) {
@@ -36,6 +37,21 @@ export function PartnerImportPreview({ organizationId, canApprove, initialCases 
       const data = await response.json() as { cases?: SavedCase[]; error?: string };
       if (!response.ok || !data.cases) setResult({ error: data.error ?? "Cases could not be saved." });
       else setSavedCases(data.cases);
+    } finally { setLoading(false); }
+  }
+
+  async function runAgent() {
+    if (!payload) return;
+    setLoading(true);
+    try {
+      const response = await fetch("/api/account/enterprise-recovery-agent-runs", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ organizationId, idempotencyKey: crypto.randomUUID(), source: payload }) });
+      const data = await response.json() as Record<string, unknown>;
+      setAgentRun(data);
+      if (!response.ok) setResult({ error: typeof data.error === "string" ? data.error : "The bounded agent run could not be completed." });
+      else if (typeof data.result === "object" && data.result) {
+        const result = data.result as { cases?: SavedCase[] };
+        if (result.cases) setSavedCases(result.cases);
+      }
     } finally { setLoading(false); }
   }
 
@@ -111,7 +127,8 @@ export function PartnerImportPreview({ organizationId, canApprove, initialCases 
     <p className="developer-muted">Validate up to 100 records before integration. Previewing does not store records or run actions.</p>
     <button type="button" onClick={downloadTemplate}>Download template</button>
     <label>JSON import file<input type="file" accept="application/json,.json" disabled={loading} onChange={(event) => void preview(event.target.files?.[0])} /></label>
-    {result && "valid" in result && result.valid && result.cases.length > 0 && <button type="button" disabled={loading} onClick={() => void saveCases()}>{loading ? "Working…" : "Save review cases"}</button>}
+    {result && "valid" in result && result.valid && result.cases.length > 0 && <p className="developer-case-actions"><button type="button" disabled={loading} onClick={() => void saveCases()}>{loading ? "Working…" : "Save review cases"}</button><button type="button" disabled={loading} onClick={() => void runAgent()}>Run bounded AI interpretation</button></p>}
+    {agentRun && <p className={agentRun.error ? "developer-warning" : "developer-success"}>{agentRun.error ? `Agent unavailable: ${String(agentRun.error).toLowerCase().replaceAll("_", " ")}.` : "Agent interpretation completed. Deterministic checks ran and external execution remains blocked."}</p>}
     {savedCases.length > 0 && <p className="developer-success">{savedCases.length} organization-isolated review case{savedCases.length === 1 ? "" : "s"}. External execution remains blocked.</p>}
     {savedCases.length > 0 && <div className="developer-case-reviews">{savedCases.map((item) => <section key={item.id}>
       <strong>{item.requestReference}</strong><span>{item.status.toLowerCase().replaceAll("_", " ")}</span>

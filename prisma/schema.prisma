@@ -442,6 +442,7 @@ model User {
   enterpriseDraftDecisions     EnterpriseRecoveryDraftDecision[]  @relation("EnterpriseRecoveryDraftDecisionActor")
   enterpriseHandoffPackages    EnterpriseRecoveryHandoffPackage[] @relation("EnterpriseRecoveryHandoffActor")
   enterprisePilotProtocols     EnterpriseRecoveryPilotProtocol[]  @relation("EnterpriseRecoveryPilotCreator")
+  enterpriseRecoveryAgentRuns  EnterpriseRecoveryAgentRun[]       @relation("EnterpriseRecoveryAgentRunActor")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -472,6 +473,7 @@ model EnterpriseOrganization {
   recoveryDraftDecisions  EnterpriseRecoveryDraftDecision[]
   recoveryHandoffPackages EnterpriseRecoveryHandoffPackage[]
   recoveryPilotProtocol   EnterpriseRecoveryPilotProtocol?
+  recoveryAgentRuns       EnterpriseRecoveryAgentRun[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -730,6 +732,7 @@ model EnterpriseRecoveryCase {
   outcome       EnterpriseRecoveryOutcome?
   draftQuote    EnterpriseRecoveryDraftQuote?
   pilotProtocol EnterpriseRecoveryPilotProtocol? @relation(fields: [pilotProtocolId], references: [id], onDelete: SetNull)
+  agentRuns     EnterpriseRecoveryAgentRun[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -738,6 +741,39 @@ model EnterpriseRecoveryCase {
   @@index([organizationId, status, updatedAt])
   @@index([organizationId, pilotCohort, createdAt])
   @@index([pilotProtocolId, pilotCohort, createdAt])
+}
+
+model EnterpriseRecoveryAgentRun {
+  id                  String    @id @default(uuid())
+  organizationId      String
+  actorUserId         String?
+  recoveryCaseId      String?
+  idempotencyKey      String
+  inputHash           String
+  status              String    @default("RUNNING")
+  provider            String
+  model               String
+  input               Json
+  interpretation      Json?
+  result              Json?
+  promptTokens        Int?
+  completionTokens    Int?
+  toolCalls           Int       @default(0)
+  estimatedCostMicros Int?
+  cancelRequestedAt   DateTime?
+  completedAt         DateTime?
+  lastErrorCode       String?
+
+  organization EnterpriseOrganization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  actorUser    User?                   @relation("EnterpriseRecoveryAgentRunActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+  recoveryCase EnterpriseRecoveryCase? @relation(fields: [recoveryCaseId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([organizationId, idempotencyKey])
+  @@index([organizationId, createdAt])
+  @@index([organizationId, status, updatedAt])
 }
 
 model EnterpriseRecoveryPilotProtocol {
