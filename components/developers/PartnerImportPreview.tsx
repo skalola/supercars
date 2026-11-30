@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { PartnerImportPreview } from "@/modules/demand-recovery/domain/partner-import";
 import type { RecoveryCasePreview } from "@/modules/demand-recovery/domain/recovery-case-planner";
 
-type SavedCase = { id: string; requestReference: string; updatedAt: string; status: RecoveryCasePreview["status"] | "APPROVED" | "REJECTED" | "INTERNAL_DRAFT" | `OUTCOME_${string}` };
+type SavedCase = { id: string; requestReference: string; updatedAt: string; status: RecoveryCasePreview["status"] | "APPROVED" | "REJECTED" | "INTERNAL_DRAFT" | "RELEASE_AUTHORIZED" | "CANCELLED" | "EXPIRED" | `OUTCOME_${string}` };
 type PilotMetrics = { periodDays: number; casesCreated: number; approved: number; rejected: number; outcomesRecorded: number; purchased: number; unresolved: number; attributedRevenue: { currency: string; amountMinor: number }[] };
 
 export function PartnerImportPreview({ organizationId, canApprove, initialCases }: { organizationId: string; canApprove: boolean; initialCases: SavedCase[] }) {
@@ -65,6 +65,15 @@ export function PartnerImportPreview({ organizationId, canApprove, initialCases 
     } finally { setLoading(false); }
   }
 
+  async function decideDraft(item: SavedCase, decision: "AUTHORIZE_RELEASE" | "CANCEL") {
+    setLoading(true);
+    try {
+      const response = await fetch(`/api/account/enterprise-recovery-cases/${item.id}/draft-decision`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ organizationId, decision, idempotencyKey: crypto.randomUUID() }) });
+      if (response.ok) setSavedCases((current) => current.map((entry) => entry.id === item.id ? { ...entry, status: decision === "AUTHORIZE_RELEASE" ? "RELEASE_AUTHORIZED" : "CANCELLED" } : entry));
+      else setResult({ error: (await response.json() as { error?: string }).error ?? "Draft decision could not be recorded." });
+    } finally { setLoading(false); }
+  }
+
   async function loadMetrics(period: "7d" | "30d" | "90d") {
     setLoading(true);
     try {
@@ -94,8 +103,9 @@ export function PartnerImportPreview({ organizationId, canApprove, initialCases 
       <strong>{item.requestReference}</strong><span>{item.status.toLowerCase().replaceAll("_", " ")}</span>
       {item.status === "READY_FOR_APPROVAL" && canApprove && <p className="developer-case-actions"><button type="button" disabled={loading} onClick={() => void decide(item, "APPROVED")}>Approve draft preparation</button><button type="button" disabled={loading} onClick={() => void decide(item, "REJECTED")}>Reject</button></p>}
       {item.status === "READY_FOR_APPROVAL" && !canApprove && <p className="developer-muted">An organization owner, administrator, or approver must decide this case.</p>}
-      {(item.status === "APPROVED" || item.status === "INTERNAL_DRAFT") && canApprove && <p className="developer-case-actions">{item.status === "APPROVED" && <button type="button" disabled={loading} onClick={() => void prepareDraft(item)}>Prepare internal draft</button>}<button type="button" disabled={loading} onClick={() => void recordOutcome(item, "PURCHASED")}>Record purchased</button><button type="button" disabled={loading} onClick={() => void recordOutcome(item, "UNRESOLVED")}>Record unresolved</button></p>}
+      {(item.status === "APPROVED" || item.status === "INTERNAL_DRAFT" || item.status === "RELEASE_AUTHORIZED") && canApprove && <p className="developer-case-actions">{item.status === "APPROVED" && <button type="button" disabled={loading} onClick={() => void prepareDraft(item)}>Prepare internal draft</button>}{item.status === "INTERNAL_DRAFT" && <button type="button" disabled={loading} onClick={() => void decideDraft(item, "AUTHORIZE_RELEASE")}>Authorize release</button>}{(item.status === "INTERNAL_DRAFT" || item.status === "RELEASE_AUTHORIZED") && <button type="button" disabled={loading} onClick={() => void decideDraft(item, "CANCEL")}>Cancel draft</button>}<button type="button" disabled={loading} onClick={() => void recordOutcome(item, "PURCHASED")}>Record purchased</button><button type="button" disabled={loading} onClick={() => void recordOutcome(item, "UNRESOLVED")}>Record unresolved</button></p>}
       {item.status === "INTERNAL_DRAFT" && <p className="developer-warning">Internal draft prepared. Sending, ordering, reservation, and external execution remain blocked.</p>}
+      {item.status === "RELEASE_AUTHORIZED" && <p className="developer-warning">Release is internally authorized, but customer delivery and all external execution remain disabled.</p>}
     </section>)}</div>}
     <section className="developer-pilot-metrics"><h4>Pilot measurement</h4><p className="developer-muted">Loaded only on request. Outcomes are partner-reported; external execution remains blocked.</p><div className="developer-case-actions"><button type="button" disabled={loading} onClick={() => void loadMetrics("7d")}>7 days</button><button type="button" disabled={loading} onClick={() => void loadMetrics("30d")}>30 days</button><button type="button" disabled={loading} onClick={() => void loadMetrics("90d")}>90 days</button></div>{metrics && <dl><div><dt>Cases</dt><dd>{metrics.casesCreated}</dd></div><div><dt>Approved</dt><dd>{metrics.approved}</dd></div><div><dt>Outcomes</dt><dd>{metrics.outcomesRecorded}</dd></div><div><dt>Purchased</dt><dd>{metrics.purchased}</dd></div><div><dt>Unresolved</dt><dd>{metrics.unresolved}</dd></div></dl>}</section>
     {result && "cases" in result && result.cases.length > 0 && <div className="developer-case-reviews">{result.cases.map((item) => <section key={item.requestReference}>

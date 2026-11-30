@@ -51,3 +51,7 @@ Approved cases accept one immutable, organization-scoped, partner-reported pilot
 ## Batch 6 completion
 
 An approved case can produce one organization-isolated internal draft only when the approved action fingerprint still matches, reviewed application evidence is present, explicit unit pricing is available, and inventory is no more than 24 hours old. The draft expires with the inventory evidence and remains `executionStatus: BLOCKED`. It cannot send a quote, contact a customer, reserve inventory, create an order, or call a webhook.
+
+## Batch 7 completion
+
+Internal drafts now support explicit release authorization and cancellation through organization-scoped idempotency keys. Release authorization fails after draft expiry, repeated matching decisions are safe replays, and conflicting reuse is rejected. Every decision is actor-attributed and audited. `RELEASE_AUTHORIZED` is an internal state only: customer delivery, messaging, webhooks, inventory reservation, ordering, and payments remain disabled.

@@ -439,6 +439,7 @@ model User {
   enterpriseRecoveryApprovals  EnterpriseRecoveryApproval[]       @relation("EnterpriseRecoveryApprovalActor")
   enterpriseRecoveryOutcomes   EnterpriseRecoveryOutcome[]        @relation("EnterpriseRecoveryOutcomeActor")
   enterpriseRecoveryDrafts     EnterpriseRecoveryDraftQuote[]     @relation("EnterpriseRecoveryDraftCreator")
+  enterpriseDraftDecisions     EnterpriseRecoveryDraftDecision[]  @relation("EnterpriseRecoveryDraftDecisionActor")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -452,20 +453,21 @@ model EnterpriseOrganization {
   partnerType       String
   manufacturerSlugs String[] @default([])
 
-  memberships          EnterpriseOrganizationMembership[]
-  credentials          EnterpriseApiCredential[]
-  entitlements         EnterpriseEntitlement[]
-  quotaPolicies        EnterpriseQuotaPolicy[]
-  usageBuckets         EnterpriseUsageBucket[]
-  vehicleGrants        EnterpriseVehicleGrant[]
-  auditEvents          EnterpriseAuditEvent[]
-  billingSubscriptions EnterpriseBillingSubscription[]
-  integrationAdapters  EnterpriseIntegrationAdapter[]
-  batchRuns            EnterpriseBatchRun[]
-  recoveryCases        EnterpriseRecoveryCase[]
-  recoveryApprovals    EnterpriseRecoveryApproval[]
-  recoveryOutcomes     EnterpriseRecoveryOutcome[]
-  recoveryDraftQuotes  EnterpriseRecoveryDraftQuote[]
+  memberships            EnterpriseOrganizationMembership[]
+  credentials            EnterpriseApiCredential[]
+  entitlements           EnterpriseEntitlement[]
+  quotaPolicies          EnterpriseQuotaPolicy[]
+  usageBuckets           EnterpriseUsageBucket[]
+  vehicleGrants          EnterpriseVehicleGrant[]
+  auditEvents            EnterpriseAuditEvent[]
+  billingSubscriptions   EnterpriseBillingSubscription[]
+  integrationAdapters    EnterpriseIntegrationAdapter[]
+  batchRuns              EnterpriseBatchRun[]
+  recoveryCases          EnterpriseRecoveryCase[]
+  recoveryApprovals      EnterpriseRecoveryApproval[]
+  recoveryOutcomes       EnterpriseRecoveryOutcome[]
+  recoveryDraftQuotes    EnterpriseRecoveryDraftQuote[]
+  recoveryDraftDecisions EnterpriseRecoveryDraftDecision[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -785,15 +787,36 @@ model EnterpriseRecoveryDraftQuote {
   status             String   @default("INTERNAL_DRAFT")
   executionStatus    String   @default("BLOCKED")
 
-  organization EnterpriseOrganization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  recoveryCase EnterpriseRecoveryCase     @relation(fields: [recoveryCaseId], references: [id], onDelete: Cascade)
-  approval     EnterpriseRecoveryApproval @relation(fields: [approvalId], references: [id], onDelete: Restrict)
-  createdBy    User?                      @relation("EnterpriseRecoveryDraftCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  organization EnterpriseOrganization            @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  recoveryCase EnterpriseRecoveryCase            @relation(fields: [recoveryCaseId], references: [id], onDelete: Cascade)
+  approval     EnterpriseRecoveryApproval        @relation(fields: [approvalId], references: [id], onDelete: Restrict)
+  createdBy    User?                             @relation("EnterpriseRecoveryDraftCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  decisions    EnterpriseRecoveryDraftDecision[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@index([organizationId, status, expiresAt])
+}
+
+model EnterpriseRecoveryDraftDecision {
+  id              String   @id @default(uuid())
+  organizationId  String
+  draftQuoteId    String
+  actorUserId     String?
+  idempotencyKey  String
+  decision        String
+  rationale       String?
+  executionStatus String   @default("BLOCKED")
+  occurredAt      DateTime @default(now())
+
+  organization EnterpriseOrganization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  draftQuote   EnterpriseRecoveryDraftQuote @relation(fields: [draftQuoteId], references: [id], onDelete: Cascade)
+  actorUser    User?                        @relation("EnterpriseRecoveryDraftDecisionActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@unique([organizationId, idempotencyKey])
+  @@index([draftQuoteId, occurredAt])
+  @@index([organizationId, decision, occurredAt])
 }
 
 model SellerPaymentAccount {
