@@ -441,6 +441,7 @@ model User {
   enterpriseRecoveryDrafts     EnterpriseRecoveryDraftQuote[]     @relation("EnterpriseRecoveryDraftCreator")
   enterpriseDraftDecisions     EnterpriseRecoveryDraftDecision[]  @relation("EnterpriseRecoveryDraftDecisionActor")
   enterpriseHandoffPackages    EnterpriseRecoveryHandoffPackage[] @relation("EnterpriseRecoveryHandoffActor")
+  enterprisePilotProtocols     EnterpriseRecoveryPilotProtocol[]  @relation("EnterpriseRecoveryPilotCreator")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -470,6 +471,7 @@ model EnterpriseOrganization {
   recoveryDraftQuotes     EnterpriseRecoveryDraftQuote[]
   recoveryDraftDecisions  EnterpriseRecoveryDraftDecision[]
   recoveryHandoffPackages EnterpriseRecoveryHandoffPackage[]
+  recoveryPilotProtocol   EnterpriseRecoveryPilotProtocol?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -733,6 +735,28 @@ model EnterpriseRecoveryCase {
   @@unique([organizationId, requestReference])
   @@index([organizationId, status, updatedAt])
   @@index([organizationId, pilotCohort, createdAt])
+}
+
+model EnterpriseRecoveryPilotProtocol {
+  id                       String   @id @default(uuid())
+  organizationId           String   @unique
+  createdById              String?
+  name                     String
+  productFamily            String
+  eligibilityDefinition    String
+  assignmentMethod         String   @default("PARTNER_ASSIGNED")
+  minimumCompletedOutcomes Int      @default(30)
+  startsAt                 DateTime
+  endsAt                   DateTime
+  status                   String   @default("DRAFT")
+
+  organization EnterpriseOrganization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdBy    User?                  @relation("EnterpriseRecoveryPilotCreator", fields: [createdById], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, startsAt, endsAt])
 }
 
 model EnterpriseRecoveryApproval {

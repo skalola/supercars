@@ -11,6 +11,7 @@ export async function getIntegrationConsole(userId: string) {
       organization: {
         select: {
           id: true, name: true,
+          recoveryPilotProtocol: { select: { id: true, name: true, productFamily: true, eligibilityDefinition: true, assignmentMethod: true, minimumCompletedOutcomes: true, startsAt: true, endsAt: true, status: true } },
           integrationAdapters: {
             orderBy: { createdAt: "asc" }, take: 20,
             select: { id: true, name: true, environment: true, workflow: true, status: true, validatedAt: true, lastRunAt: true, lastSuccessAt: true, failureCount: true, webhookUrl: true },

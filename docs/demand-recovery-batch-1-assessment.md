@@ -63,3 +63,7 @@ Release-authorized drafts can now produce one immutable, organization-isolated m
 ## Batch 9 completion
 
 Authorized imports now accept explicit partner-assigned `BASELINE` and `ASSISTED` pilot cohorts, while each case records whether its decision used factory identity alone or confirmed configuration. Purchased outcomes may include partner-reported completed contribution separately from revenue. The existing on-demand, single-query report now separates cohort cases, completed outcomes, purchases, and currency-specific contribution per 1,000 eligible cases. Comparisons remain descriptive, require at least 30 completed outcomes per cohort before controlled review, and explicitly state that causality is not established.
+
+## Batch 10 completion
+
+Each organization can now define one audited recovery-pilot protocol with a bounded product family, eligibility definition, partner-assigned cohort method, start and end dates, and a minimum completed-outcome threshold. The protocol follows an explicit `DRAFT` → `READY` → `CLOSED` lifecycle. The existing single-query report reads its threshold and refuses controlled-review readiness while the protocol is absent or still draft. Protocol changes do not activate billing, credentials, entitlements, adapters, external delivery, or execution.

@@ -26,12 +26,17 @@ type MetricsRow = {
   outcomesRecorded: bigint; purchased: bigint; unresolved: bigint; attributedRevenue: unknown;
   baselineCases: bigint; assistedCases: bigint; baselineOutcomes: bigint; assistedOutcomes: bigint;
   baselinePurchased: bigint; assistedPurchased: bigint; contribution: unknown;
+  protocolStatus: string; minimumCompletedOutcomes: number;
 };
 
 export async function getRecoveryPilotMetrics(organizationId: string, days: number, now = new Date()) {
   const since = new Date(now.getTime() - days * 86_400_000);
   const [row] = await prisma.$queryRaw<MetricsRow[]>(Prisma.sql`
-    WITH case_metrics AS (
+    WITH pilot_protocol AS (
+      SELECT COALESCE(MAX(status), 'NOT_CONFIGURED') AS "protocolStatus",
+        COALESCE(MAX("minimumCompletedOutcomes"), 30)::int AS "minimumCompletedOutcomes"
+      FROM "EnterpriseRecoveryPilotProtocol" WHERE "organizationId" = ${organizationId}
+    ), case_metrics AS (
       SELECT COUNT(*)::bigint AS "casesCreated",
         COUNT(*) FILTER (WHERE status = 'READY_FOR_APPROVAL')::bigint AS "readyForApproval",
         COUNT(*) FILTER (WHERE status = 'APPROVED')::bigint AS approved,
@@ -62,9 +67,10 @@ export async function getRecoveryPilotMetrics(organizationId: string, days: numb
           AND c."createdAt" >= ${since} AND o."contributionMinor" IS NOT NULL AND c."pilotCohort" IN ('BASELINE', 'ASSISTED')
         GROUP BY c."pilotCohort", o.currency ORDER BY c."pilotCohort", o.currency) grouped
     )
-    SELECT case_metrics.*, outcome_metrics.*, revenue.totals AS "attributedRevenue", contribution.totals AS contribution FROM case_metrics, outcome_metrics, revenue, contribution
+    SELECT pilot_protocol.*, case_metrics.*, outcome_metrics.*, revenue.totals AS "attributedRevenue", contribution.totals AS contribution FROM pilot_protocol, case_metrics, outcome_metrics, revenue, contribution
   `);
   const controlledComparison = buildControlledPilotComparison({
+    protocolStatus: row.protocolStatus, minimumCompletedOutcomes: Number(row.minimumCompletedOutcomes),
     baselineCases: Number(row.baselineCases), assistedCases: Number(row.assistedCases), baselineOutcomes: Number(row.baselineOutcomes), assistedOutcomes: Number(row.assistedOutcomes),
     baselinePurchased: Number(row.baselinePurchased), assistedPurchased: Number(row.assistedPurchased), contribution: normalizeContribution(row.contribution),
   });

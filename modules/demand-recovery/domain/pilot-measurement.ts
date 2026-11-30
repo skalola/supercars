@@ -21,7 +21,7 @@ export function parsePilotOutcome(input: unknown, now = new Date()) {
   return { outcome: input.outcome as PilotOutcome, occurredAt, evidenceReference, revenueMinor, contributionMinor, currency: currency?.toUpperCase() ?? null };
 }
 
-export function buildControlledPilotComparison(input: { baselineCases: number; assistedCases: number; baselineOutcomes: number; assistedOutcomes: number; baselinePurchased: number; assistedPurchased: number; contribution: { cohort: string; currency: string; amountMinor: number }[] }) {
+export function buildControlledPilotComparison(input: { protocolStatus: string; minimumCompletedOutcomes: number; baselineCases: number; assistedCases: number; baselineOutcomes: number; assistedOutcomes: number; baselinePurchased: number; assistedPurchased: number; contribution: { cohort: string; currency: string; amountMinor: number }[] }) {
   const cohort = (name: "BASELINE" | "ASSISTED", cases: number, outcomes: number, purchased: number) => ({
     cases, outcomes, purchased,
     purchaseRate: outcomes > 0 ? purchased / outcomes : null,
@@ -29,8 +29,9 @@ export function buildControlledPilotComparison(input: { baselineCases: number; a
   });
   return {
     assignment: "PARTNER_ASSIGNED",
-    status: input.baselineOutcomes >= 30 && input.assistedOutcomes >= 30 ? "READY_FOR_CONTROLLED_REVIEW" : "INSUFFICIENT_COMPLETED_OUTCOMES",
-    minimumCompletedOutcomesPerCohort: 30,
+    protocolStatus: input.protocolStatus,
+    status: !["READY", "CLOSED"].includes(input.protocolStatus) ? "PILOT_PROTOCOL_NOT_READY" : input.baselineOutcomes >= input.minimumCompletedOutcomes && input.assistedOutcomes >= input.minimumCompletedOutcomes ? "READY_FOR_CONTROLLED_REVIEW" : "INSUFFICIENT_COMPLETED_OUTCOMES",
+    minimumCompletedOutcomesPerCohort: input.minimumCompletedOutcomes,
     baseline: cohort("BASELINE", input.baselineCases, input.baselineOutcomes, input.baselinePurchased),
     assisted: cohort("ASSISTED", input.assistedCases, input.assistedOutcomes, input.assistedPurchased),
     causalClaim: "NOT_ESTABLISHED",

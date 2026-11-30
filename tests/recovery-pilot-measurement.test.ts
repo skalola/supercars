@@ -20,11 +20,16 @@ test("pilot outcome attribution rejects invented or malformed commercial values"
 });
 
 test("controlled comparison reports contribution per 1,000 without claiming causality", () => {
-  const comparison = buildControlledPilotComparison({ baselineCases: 100, assistedCases: 100, baselineOutcomes: 30, assistedOutcomes: 30, baselinePurchased: 6, assistedPurchased: 9, contribution: [{ cohort: "BASELINE", currency: "USD", amountMinor: 20000 }, { cohort: "ASSISTED", currency: "USD", amountMinor: 35000 }] });
+  const comparison = buildControlledPilotComparison({ protocolStatus: "READY", minimumCompletedOutcomes: 30, baselineCases: 100, assistedCases: 100, baselineOutcomes: 30, assistedOutcomes: 30, baselinePurchased: 6, assistedPurchased: 9, contribution: [{ cohort: "BASELINE", currency: "USD", amountMinor: 20000 }, { cohort: "ASSISTED", currency: "USD", amountMinor: 35000 }] });
   assert.equal(comparison.status, "READY_FOR_CONTROLLED_REVIEW");
   assert.equal(comparison.baseline.completedContributionPer1000[0].amountMinor, 200000);
   assert.equal(comparison.assisted.completedContributionPer1000[0].amountMinor, 350000);
   assert.equal(comparison.causalClaim, "NOT_ESTABLISHED");
+});
+
+test("controlled comparison remains gated until its protocol is ready", () => {
+  const comparison = buildControlledPilotComparison({ protocolStatus: "DRAFT", minimumCompletedOutcomes: 30, baselineCases: 100, assistedCases: 100, baselineOutcomes: 100, assistedOutcomes: 100, baselinePurchased: 10, assistedPurchased: 20, contribution: [] });
+  assert.equal(comparison.status, "PILOT_PROTOCOL_NOT_READY");
 });
 
 test("pilot measurement uses one aggregate query and never invokes execution", () => {
