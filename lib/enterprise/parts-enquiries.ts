@@ -11,6 +11,43 @@ import { PARTS_ENQUIRY_VERSION, partsEnquiryIdempotencyKeySchema, partsEnquirySc
 type Actor = { organizationId: string; actorUserId: string };
 const datasetSummary = { id: true, name: true, classification: true, sourceReference: true, checksum: true, recordCount: true, importedAt: true } as const;
 
+export async function startEnquiryPilot(actorUserId: string) {
+  const slug = `parts-pilot-${digest(actorUserId).slice(0, 32)}`;
+  return prisma.$transaction(async (tx) => {
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${slug}))`;
+    const existing = await tx.enterpriseOrganization.findUnique({ where: { slug }, select: { id: true } });
+    if (existing) return existing;
+    const records = [
+      { kind: "APPLICATION", externalId: "sample-application", productReference: "SAMPLE-001", component: "engine air filter", make: "Honda", model: "Civic", yearStart: 2020, yearEnd: 2020, requiredConfiguration: "factory airbox", evidenceReference: "sample-fitment" },
+      { kind: "INVENTORY", externalId: "sample-inventory", productReference: "SAMPLE-001", availableQuantity: 4, unitsPerPackage: 1, unitPriceMinor: 2400, currency: "USD", deliveryDays: 2, checkedAt: new Date().toISOString() },
+    ];
+    return tx.enterpriseOrganization.create({
+      data: {
+        slug, name: "Parts pilot workspace", partnerType: "PARTS_RESELLER",
+        memberships: { create: { userId: actorUserId, role: "DEVELOPER" } },
+        enquiryDatasetRevisions: { create: {
+          name: "Sample Civic air filter", classification: "SAMPLE", sourceReference: "SupercarDash synthetic walkthrough",
+          checksum: digest(records), recordCount: records.length, records,
+        } },
+      },
+      select: { id: true },
+    });
+  });
+}
+
+export async function listEnquiryWorkspaces(actorUserId: string) {
+  return prisma.enterpriseOrganizationMembership.findMany({
+    where: { userId: actorUserId, status: "ACTIVE", organization: { status: "ACTIVE" } },
+    take: 10,
+    orderBy: { createdAt: "asc" },
+    select: { organization: { select: {
+      id: true, name: true,
+      enquiryDatasetRevisions: { take: 30, orderBy: [{ importedAt: "desc" }, { id: "desc" }], select: { id: true, name: true, classification: true } },
+      enquiryConversations: { take: 20, orderBy: [{ updatedAt: "desc" }, { id: "desc" }], select: { id: true, title: true } },
+    } } },
+  });
+}
+
 async function authorize(actor: Actor) {
   if (!await getPartnerImportMembership(actor.actorUserId, actor.organizationId)) throw new RecoveryAgentRunError("ORGANIZATION_ACCESS_DENIED", 403);
 }

@@ -1,0 +1,27 @@
+import Link from "next/link";
+import { auth } from "@/auth";
+import { listEnquiryWorkspaces } from "@/lib/enterprise/parts-enquiries";
+import { EnquiryAssistant } from "@/components/developers/EnquiryAssistant";
+import { startPilot } from "./start-pilot";
+
+export default async function AssistantPage() {
+  const session = await auth();
+  const memberships = session?.user?.id ? await listEnquiryWorkspaces(session.user.id) : [];
+  return (
+    <main className="developer-main">
+      <section className="developer-heading">
+        <h1>Parts Assistant</h1>
+        <p>Ask about a part and review the fitment and inventory evidence.</p>
+      </section>
+      {memberships.length > 0 ? <EnquiryAssistant organizations={memberships.map(({ organization }) => organization)} />
+        : <section className="developer-card">
+          <p>{session?.user ? "An active developer organization is required to run an enquiry." : "Sign in to use your private workspace."}</p>
+          <div className="developer-actions">
+            {!session?.user && <a className="developer-primary" href="https://supercardash.com/login">Sign in</a>}
+            {session?.user?.id && <form action={startPilot}><button className="developer-primary" type="submit">Start pilot</button></form>}
+            <Link href="/developers#demand-recovery-demo">See sample walkthrough</Link>
+          </div>
+        </section>}
+    </main>
+  );
+}

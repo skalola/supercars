@@ -4,13 +4,10 @@ import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
 
 const links = [
-  ["Overview", null],
-  ["Documentation", "docs"],
-  ["Playground", "playground"],
-  ["Evaluation", "evaluate"],
-  ["Pilots", "pilots"],
-  ["Integrations", "integrations"],
-  ["Console", "console"],
+  ["Assistant", "assistant", ["assistant"]],
+  ["Data", "data", ["data"]],
+  ["Results", "results", ["results", "evaluate", "pilots"]],
+  ["API", "api", ["api", "docs", "playground", "integrations", "console"]],
 ] as const;
 
 export function DeveloperNav() {
@@ -23,8 +20,8 @@ export function DeveloperNav() {
         <small>Automotive intelligence</small>
       </Link>
       <div className="developer-nav-links">
-        {links.map(([label, segment]) => (
-          <Link key={label} href={segment ? `/developers/${segment}` : "/developers"} aria-current={activeSegment === segment ? "page" : undefined}>
+        {links.map(([label, segment, sections]) => (
+          <Link key={label} href={`/developers/${segment}`} aria-current={activeSegment === segment ? "page" : sections.some((section) => section === activeSegment) ? "location" : undefined}>
             {label}
           </Link>
         ))}

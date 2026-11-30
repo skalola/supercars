@@ -50,12 +50,31 @@
 .developer-vehicle-fields label { margin: 0; }
 .developer-import-preview hr { border: 0; border-top: 1px solid var(--dev-line); margin: 1.5rem 0; }
 
+.developer-assistant {
+  display: grid;
+  grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+.developer-assistant aside ul { list-style: none; padding: 0; }
+.developer-assistant aside button {
+  max-width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+  padding: .4rem;
+  color: var(--dev-text);
+}
+.developer-assistant article + article { margin-top: .75rem; }
+@media (max-width: 760px) {
+  .developer-assistant { grid-template-columns: minmax(0, 1fr); }
+}
+
 .developer-landing-actions { gap: .875rem; }
 .developer-nav-links a {
   border-radius: var(--radius-sm);
   padding: .45rem .65rem;
 }
-.developer-nav-links a[aria-current="page"] {
+.developer-nav-links a:is([aria-current="page"], [aria-current="location"]) {
   background: var(--dev-accent);
   color: #fff;
 }
