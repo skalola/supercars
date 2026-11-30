@@ -12,7 +12,7 @@ export type InternalDraftQuoteInput = {
 export function prepareInternalDraftQuote(productReference: unknown, evidenceReferences: unknown, proposedAction: unknown, now = new Date()): InternalDraftQuoteInput | null {
   if (!text(productReference) || !Array.isArray(evidenceReferences) || !evidenceReferences.length || !evidenceReferences.every((item) => Boolean(text(item))) || !isRecord(proposedAction)) return null;
   if (proposedAction.type !== "PREPARE_DRAFT_QUOTE" || proposedAction.approval !== "REQUIRED" || proposedAction.execution !== "BLOCKED") return null;
-  if (!Number.isInteger(proposedAction.quantity) || Number(proposedAction.quantity) < 1 || Number(proposedAction.quantity) > 2 || !isRecord(proposedAction.price)) return null;
+  if (!Number.isInteger(proposedAction.quantity) || Number(proposedAction.quantity) < 1 || Number(proposedAction.quantity) > 100 || !isRecord(proposedAction.price)) return null;
   const amountMinor = proposedAction.price.amountMinor;
   const currency = text(proposedAction.price.currency)?.toUpperCase();
   if (!Number.isInteger(amountMinor) || Number(amountMinor) < 1 || Number(amountMinor) > 2_000_000_000 || !currency || !/^[A-Z]{3}$/.test(currency)) return null;

@@ -4,6 +4,8 @@ export type RecoveryCaseStatus = "NEEDS_CLARIFICATION" | "UNSUPPORTED" | "INVENT
 
 export type RecoveryCasePreview = {
   requestReference: string;
+  requestedComponent: string | null;
+  requestedQuantity: number | null;
   pilotCohort: "BASELINE" | "ASSISTED" | null;
   decisionContext: "FACTORY_IDENTITY_ONLY" | "CONFIRMED_CONFIGURATION";
   status: RecoveryCaseStatus;
@@ -16,6 +18,9 @@ export type RecoveryCasePreview = {
     approval: "REQUIRED";
     execution: "BLOCKED";
     quantity: number;
+    requestedUnits: number;
+    unitsPerPackage: number;
+    suppliedUnits: number;
     price: null | { amountMinor: number; currency: string };
     inventoryCheckedAt: string;
     deliveryDays: number | null;
@@ -32,46 +37,75 @@ export function planRecoveryCases(input: unknown, now = new Date()): RecoveryCas
 
 function planRequest(request: Record<string, unknown>, applications: Record<string, unknown>[], inventory: Record<string, unknown>[], now: Date): RecoveryCasePreview {
   const currentConfiguration = text(request.currentConfiguration);
+  const requestedComponent = text(request.requestedComponent);
+  const requestedQuantity = positiveInteger(request.quantity) ? Number(request.quantity) : null;
   const pilotCohort: RecoveryCasePreview["pilotCohort"] = request.pilotCohort === "BASELINE" || request.pilotCohort === "ASSISTED" ? request.pilotCohort : null;
-  const base = { requestReference: String(request.externalId), pilotCohort, decisionContext: currentConfiguration ? "CONFIRMED_CONFIGURATION" as const : "FACTORY_IDENTITY_ONLY" as const, productReference: null, evidenceReferences: [], proposedAction: null };
+  const base = { requestReference: String(request.externalId), requestedComponent, requestedQuantity, pilotCohort, decisionContext: currentConfiguration ? "CONFIRMED_CONFIGURATION" as const : "FACTORY_IDENTITY_ONLY" as const, productReference: null, evidenceReferences: [], proposedAction: null };
   if (!text(request.make) || !text(request.model)) return {
     ...base, status: "NEEDS_CLARIFICATION", reasons: ["The request has not been resolved to a catalog make and model."],
     questions: ["Resolve the supplied VIN or provide the vehicle make and model before evaluating applications."],
   };
-  const vehicleApplications = applications.filter((item) => applicationMatches(item, request));
-  const application = vehicleApplications.find((item) => !text(item.requiredConfiguration) || same(item.requiredConfiguration, currentConfiguration)) ?? vehicleApplications[0];
-  if (!application) return { ...base, status: "UNSUPPORTED", reasons: ["No reviewed application record covers this make and model."], questions: [] };
-  const productReference = String(application.productReference);
-  const evidenceReferences = [String(application.evidenceReference)];
-  const requiredConfiguration = text(application.requiredConfiguration);
-  if (requiredConfiguration && (!currentConfiguration || !same(requiredConfiguration, currentConfiguration))) return {
-    ...base, productReference, evidenceReferences, status: "NEEDS_CLARIFICATION",
-    reasons: ["The application has a vehicle-configuration condition that is not confirmed."],
-    questions: [`Confirm whether the current vehicle configuration is: ${requiredConfiguration}`],
+  if (!Number.isInteger(request.year)) return {
+    ...base, status: "NEEDS_CLARIFICATION", reasons: ["The vehicle production year is required for application-range checks."],
+    questions: ["What is the vehicle production year?"],
   };
+  if (!requestedComponent) return {
+    ...base, status: "NEEDS_CLARIFICATION", reasons: ["The requested component has not been identified."],
+    questions: ["Which component does the customer need?"],
+  };
+  if (requestedQuantity === null) return {
+    ...base, status: "NEEDS_CLARIFICATION", reasons: ["The required unit quantity has not been confirmed."],
+    questions: ["How many individual units are required?"],
+  };
+  const vehicleApplications = applications.filter((item) => applicationMatches(item, request));
+  if (vehicleApplications.length === 0) return { ...base, status: "UNSUPPORTED", reasons: [`No reviewed application record covers ${requestedComponent} for this make, model, and year.`], questions: [] };
+  const configurationMatches = vehicleApplications.filter((item) => !text(item.requiredConfiguration) || (currentConfiguration && same(item.requiredConfiguration, currentConfiguration)));
+  if (configurationMatches.length === 0 && !currentConfiguration) {
+    const requirements = [...new Set(vehicleApplications.map((item) => text(item.requiredConfiguration)).filter((item): item is string => Boolean(item)))];
+    return { ...base, evidenceReferences: evidence(vehicleApplications), status: "NEEDS_CLARIFICATION", reasons: ["The application has a vehicle-configuration condition that is not confirmed."], questions: [`Confirm the current configuration relevant to ${requestedComponent}${requirements.length === 1 ? `: ${requirements[0]}` : "."}`] };
+  }
+  if (configurationMatches.length === 0) return { ...base, evidenceReferences: evidence(vehicleApplications), status: "UNSUPPORTED", reasons: ["The confirmed vehicle configuration does not satisfy a reviewed application."], questions: [] };
+  const productReferences = [...new Set(configurationMatches.map((item) => String(item.productReference)))];
+  if (productReferences.length !== 1) return { ...base, evidenceReferences: evidence(configurationMatches), status: "NEEDS_CLARIFICATION", reasons: ["Multiple reviewed products satisfy the supplied details, so array order cannot choose the quote candidate."], questions: ["Provide the product qualifier needed to select one reviewed application."] };
+  const application = configurationMatches[0];
+  const productReference = String(application.productReference);
+  const evidenceReferences = evidence(configurationMatches);
   const stock = inventory.find((item) => item.productReference === application.productReference);
   if (!stock || !fresh(stock.checkedAt, now)) return {
     ...base, productReference, evidenceReferences, status: "INVENTORY_REFRESH_REQUIRED",
     reasons: ["Current inventory and delivery constraints must be rechecked before preparing a draft."], questions: [],
   };
-  if (Number(stock.availableQuantity) < 1) return {
+  const unitsPerPackage = positiveInteger(stock.unitsPerPackage) ? Number(stock.unitsPerPackage) : null;
+  if (unitsPerPackage === null) return {
+    ...base, productReference, evidenceReferences, status: "UNSUPPORTED",
+    reasons: ["The product packaging quantity is missing or invalid."], questions: [],
+  };
+  const packageQuantity = Math.ceil(requestedQuantity / unitsPerPackage);
+  if (Number(stock.availableQuantity) < packageQuantity) return {
     ...base, productReference, evidenceReferences, status: "UNAVAILABLE",
-    reasons: ["The reviewed product is currently unavailable."], questions: [],
+    reasons: [`The reviewed product cannot supply ${requestedQuantity} requested units from current package inventory.`], questions: [],
   };
   const amountMinor = Number.isInteger(stock.unitPriceMinor) ? Number(stock.unitPriceMinor) : null;
   const currency = text(stock.currency)?.toUpperCase() ?? null;
   return {
     ...base, productReference, evidenceReferences, status: "READY_FOR_APPROVAL", reasons: ["Vehicle configuration, application evidence, and fresh inventory satisfy the preview checks."], questions: [],
-    proposedAction: { type: "PREPARE_DRAFT_QUOTE", approval: "REQUIRED", execution: "BLOCKED", quantity: Math.min(2, Number(stock.availableQuantity)), price: amountMinor !== null && currency ? { amountMinor, currency } : null, inventoryCheckedAt: String(stock.checkedAt), deliveryDays: Number.isInteger(stock.deliveryDays) ? Number(stock.deliveryDays) : null },
+    proposedAction: { type: "PREPARE_DRAFT_QUOTE", approval: "REQUIRED", execution: "BLOCKED", quantity: packageQuantity, requestedUnits: requestedQuantity, unitsPerPackage, suppliedUnits: packageQuantity * unitsPerPackage, price: amountMinor !== null && currency ? { amountMinor, currency } : null, inventoryCheckedAt: String(stock.checkedAt), deliveryDays: Number.isInteger(stock.deliveryDays) ? Number(stock.deliveryDays) : null },
   };
 }
 
 function applicationMatches(application: Record<string, unknown>, request: Record<string, unknown>) {
-  if (!same(application.make, request.make) || !same(application.model, request.model)) return false;
-  if (!Number.isInteger(request.year)) return true;
+  if (!same(application.make, request.make) || !same(application.model, request.model) || !same(application.component, request.requestedComponent)) return false;
   const year = Number(request.year);
   return (!Number.isInteger(application.yearStart) || year >= Number(application.yearStart))
     && (!Number.isInteger(application.yearEnd) || year <= Number(application.yearEnd));
+}
+
+function evidence(applications: Record<string, unknown>[]) {
+  return [...new Set(applications.map((item) => text(item.evidenceReference)).filter((item): item is string => Boolean(item)))];
+}
+
+function positiveInteger(value: unknown) {
+  return Number.isInteger(value) && Number(value) >= 1 && Number(value) <= 100;
 }
 
 function fresh(value: unknown, now: Date) {

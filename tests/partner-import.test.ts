@@ -3,9 +3,9 @@ import test from "node:test";
 import { PARTNER_IMPORT_MAX_RECORDS, previewPartnerImport } from "@/modules/demand-recovery/domain/partner-import";
 
 const records = [
-  { kind: "UNRESOLVED_REQUEST", externalId: "r1", requestText: "Need filters", vin: "ZFFEW59A080159742" },
-  { kind: "APPLICATION", externalId: "a1", productReference: "p1", make: "Ferrari", model: "F430", evidenceReference: "catalog-row-1" },
-  { kind: "INVENTORY", externalId: "i1", productReference: "p1", availableQuantity: 2, checkedAt: "2026-11-30T00:00:00.000Z" },
+  { kind: "UNRESOLVED_REQUEST", externalId: "r1", requestText: "Need filters", requestedComponent: "engine air filter", quantity: 2, vin: "ZFFEW59A080159742" },
+  { kind: "APPLICATION", externalId: "a1", productReference: "p1", component: "engine air filter", make: "Ferrari", model: "F430", evidenceReference: "catalog-row-1" },
+  { kind: "INVENTORY", externalId: "i1", productReference: "p1", availableQuantity: 2, unitsPerPackage: 1, checkedAt: "2026-11-30T00:00:00.000Z" },
   { kind: "OUTCOME", externalId: "o1", requestReference: "r1", outcome: "UNRESOLVED", occurredAt: "2026-11-30T00:00:00.000Z" },
 ];
 
@@ -16,6 +16,18 @@ test("partner preview validates all four bounded import contracts without execut
   assert.deepEqual(preview.counts, { UNRESOLVED_REQUEST: 1, APPLICATION: 1, INVENTORY: 1, OUTCOME: 1 });
   assert.equal(preview.action, "PREVIEW_ONLY");
   assert.equal(preview.privateHistoryAccess, "NOT_REQUESTED");
+});
+
+test("partner preview bounds explicit component, unit quantity, and packaging contracts", () => {
+  const invalid = previewPartnerImport({ version: "1.0.0", records: [
+    { ...records[0], quantity: 0 },
+    { ...records[1], component: "" },
+    { ...records[2], unitsPerPackage: 0 },
+  ] });
+  assert.equal(invalid.valid, false);
+  assert.ok(invalid.issues.some((issue) => issue.field === "quantity"));
+  assert.ok(invalid.issues.some((issue) => issue.field === "component"));
+  assert.ok(invalid.issues.some((issue) => issue.field === "unitsPerPackage"));
 });
 
 test("partner preview rejects embedded private history and incomplete vehicle context", () => {

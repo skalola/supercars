@@ -128,7 +128,7 @@ export function PartnerImportPreview({ organizationId, canApprove, initialCases 
       <strong>{item.requestReference}</strong><span>{item.status.toLowerCase().replaceAll("_", " ")}</span>
       <p>{item.reasons[0]}</p>
       {item.questions[0] && <p><b>Clarification:</b> {item.questions[0]}</p>}
-      {item.proposedAction && <p className="developer-warning">Proposed: prepare a {item.proposedAction.quantity}-item draft quote. Human approval required; execution is blocked.</p>}
+      {item.proposedAction && <p className="developer-warning">Proposed: prepare a {item.proposedAction.quantity}-package draft covering {item.proposedAction.suppliedUnits} units for {item.proposedAction.requestedUnits} requested. Human approval required; execution is blocked.</p>}
     </section>)}</div>}
     {result && <details><summary>Technical preview</summary><pre>{JSON.stringify(result, null, 2)}</pre></details>}
   </article>;
@@ -160,9 +160,9 @@ function downloadJson(value: unknown, filename: string) {
 function buildImportTemplate() {
   const timestamp = new Date().toISOString();
   return { version: "1.0.0", records: [
-    { kind: "UNRESOLVED_REQUEST", externalId: "request-001", requestText: "Customer needs replacement filters; current intake configuration is unknown.", vin: "ZFFEW59A080159742", make: "Ferrari", model: "F430", year: 2008, currentConfiguration: "Factory airbox installed", pilotCohort: "ASSISTED", objective: "Prepare a reviewable quote" },
-    { kind: "APPLICATION", externalId: "application-001", productReference: "partner-product-001", make: "Ferrari", model: "F430", yearStart: 2008, yearEnd: 2008, requiredConfiguration: "Factory airbox installed", evidenceReference: "partner-reviewed-application-001" },
-    { kind: "INVENTORY", externalId: "inventory-001", productReference: "partner-product-001", availableQuantity: 2, deliveryDays: 3, unitPriceMinor: 12900, currency: "USD", checkedAt: timestamp },
+    { kind: "UNRESOLVED_REQUEST", externalId: "request-001", requestText: "Customer needs two replacement engine air filters; current intake configuration is unknown.", requestedComponent: "engine air filter", quantity: 2, vin: "ZFFEW59A080159742", make: "Ferrari", model: "F430", year: 2008, currentConfiguration: "Factory airbox installed", pilotCohort: "ASSISTED", objective: "Prepare a reviewable quote" },
+    { kind: "APPLICATION", externalId: "application-001", productReference: "partner-product-001", component: "engine air filter", make: "Ferrari", model: "F430", yearStart: 2008, yearEnd: 2008, requiredConfiguration: "Factory airbox installed", evidenceReference: "partner-reviewed-application-001" },
+    { kind: "INVENTORY", externalId: "inventory-001", productReference: "partner-product-001", availableQuantity: 2, unitsPerPackage: 1, deliveryDays: 3, unitPriceMinor: 12900, currency: "USD", checkedAt: timestamp },
     { kind: "OUTCOME", externalId: "outcome-001", requestReference: "request-001", outcome: "UNRESOLVED", occurredAt: timestamp },
   ] };
 }

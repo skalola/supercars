@@ -52,6 +52,8 @@ function validateRequest(record: Record<string, unknown>, index: number, issues:
   const hasModel = optionalText(record, "model", index, issues, 140);
   optionalYear(record, "year", index, issues);
   optionalText(record, "objective", index, issues, 300);
+  optionalText(record, "requestedComponent", index, issues, 160);
+  if (record.quantity !== undefined) positiveInteger(record, "quantity", index, issues, 100);
   optionalText(record, "currentConfiguration", index, issues, 300);
   optionalText(record, "vehicleHistoryReference", index, issues, 160);
   if (record.pilotCohort !== undefined && !["BASELINE", "ASSISTED"].includes(String(record.pilotCohort))) issues.push({ index, field: "pilotCohort", message: "pilotCohort must be BASELINE or ASSISTED." });
@@ -59,7 +61,7 @@ function validateRequest(record: Record<string, unknown>, index: number, issues:
 }
 
 function validateApplication(record: Record<string, unknown>, index: number, issues: PartnerImportIssue[]) {
-  for (const field of ["productReference", "make", "model", "evidenceReference"] as const) requiredText(record, field, index, issues, 160);
+  for (const field of ["productReference", "component", "make", "model", "evidenceReference"] as const) requiredText(record, field, index, issues, 160);
   optionalText(record, "supersedesProductReference", index, issues, 160);
   optionalText(record, "requiredConfiguration", index, issues, 300);
   optionalYear(record, "yearStart", index, issues);
@@ -71,6 +73,7 @@ function validateInventory(record: Record<string, unknown>, index: number, issue
   requiredText(record, "productReference", index, issues, 160);
   requiredText(record, "checkedAt", index, issues, 40);
   nonNegativeInteger(record, "availableQuantity", index, issues);
+  positiveInteger(record, "unitsPerPackage", index, issues, 100);
   if (record.deliveryDays !== undefined) nonNegativeInteger(record, "deliveryDays", index, issues);
   if (record.unitPriceMinor !== undefined) nonNegativeInteger(record, "unitPriceMinor", index, issues);
   optionalText(record, "currency", index, issues, 3);
@@ -102,6 +105,11 @@ function optionalYear(record: Record<string, unknown>, field: string, index: num
 function nonNegativeInteger(record: Record<string, unknown>, field: string, index: number, issues: PartnerImportIssue[]) {
   const value = record[field];
   if (!Number.isInteger(value) || Number(value) < 0) issues.push({ index, field, message: `${field} must be a non-negative integer.` });
+}
+
+function positiveInteger(record: Record<string, unknown>, field: string, index: number, issues: PartnerImportIssue[], max: number) {
+  const value = record[field];
+  if (!Number.isInteger(value) || Number(value) < 1 || Number(value) > max) issues.push({ index, field, message: `${field} must be an integer from 1 to ${max}.` });
 }
 
 function result(recordCount: number, counts: Record<PartnerImportKind, number>, issues: PartnerImportIssue[]): PartnerImportPreview {
