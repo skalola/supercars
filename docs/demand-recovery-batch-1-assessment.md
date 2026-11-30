@@ -1,0 +1,33 @@
+# Demand Recovery Agent — Batch 1 Reuse and Gap Assessment
+
+Status: implemented bounded demonstration, 2026-11-30. This batch adds no schema, external action, private-record access, supplier claim, or AI-generated fitment fact.
+
+## Reusable foundations verified
+
+| Capability | Reuse | Batch 1 decision |
+| --- | --- | --- |
+| Vehicle resolution | Unified make/model and NHTSA VIN resolution with evidence and explicit unknowns | Reuse; VIN identity is not treated as current configuration |
+| Vehicle lifecycle | Owner-scoped service, modification, document, and workspace projections | Reuse later only through explicit enterprise vehicle grants |
+| Parts and fitment | Taxonomy, catalog, four-state fitment policy, offer adapters, and cached availability | Reuse structured checks; never replace application evidence with AI confidence |
+| Mechanic and maintenance | Evidence-gated recommendation and abstention policies | Reuse for inspection questions and companion-service checks |
+| Enterprise access | Organizations, memberships, reveal-once keys, scopes, entitlements, quotas, and audit | Reuse for authorized prospect imports and measured pilots |
+| Fulfillment and admin | Draft/approval patterns, transaction records, reconciliation, and administrative review | Reuse after approval rules are configured; no execution in Batch 1 |
+
+## Material gaps
+
+- No durable unresolved-request case, clarification, candidate, decision, or outcome model yet.
+- No authorized partner application/supersession importer for this workflow.
+- No normalized inventory, delivery-constraint, cancellation, return, or confirmed-installation feedback contract tied to recovery cases.
+- Private vehicle history requires a purpose-bound enterprise grant and a minimal projection; matching VINs must never grant access.
+- Pilot measurement must separate opportunities, reviewed decisions, completed transactions, and incremental contribution against a controlled baseline.
+- Commercial use still depends on written rights for supplier catalogs, OEM application data, and any branded materials.
+
+## Working bounded decision
+
+The public developer landing page contains a deterministic worked example using the existing permitted Ferrari VIN fixture and an explicitly synthetic component/application fixture. With factory VIN identity alone, the decision abstains and asks whether the factory airbox remains installed. When a synthetic reviewed history fact confirms that configuration, the system prepares a two-item draft for human review. It supplies no part number, price, availability, ROI, or external commitment.
+
+The same pure decision policy is unit tested for fail-closed behavior and demonstrates the planned controlled comparison: factory identity alone versus factory identity plus confirmed current configuration.
+
+## Next batch
+
+Define bounded partner-data contracts for unresolved requests, vehicle context, approved applications/supersessions, inventory constraints, and outcomes. Add an authorized small-file import with validation, tenant isolation, dry-run preview, and no automatic external actions.
