@@ -50,7 +50,9 @@ function validateRequest(record: Record<string, unknown>, index: number, issues:
   const hasVin = optionalText(record, "vin", index, issues, 32);
   const hasMake = optionalText(record, "make", index, issues, 100);
   const hasModel = optionalText(record, "model", index, issues, 140);
+  optionalYear(record, "year", index, issues);
   optionalText(record, "objective", index, issues, 300);
+  optionalText(record, "currentConfiguration", index, issues, 300);
   optionalText(record, "vehicleHistoryReference", index, issues, 160);
   if (!hasVin && !(hasMake && hasModel)) issues.push({ index, field: "vehicle", message: "Supply a VIN or both make and model." });
 }

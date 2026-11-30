@@ -35,3 +35,7 @@ Define bounded partner-data contracts for unresolved requests, vehicle context, 
 ## Batch 2 completion
 
 The Integration Center now provides an authenticated, organization-scoped JSON dry run for up to 100 records or 128 KiB. It validates unresolved requests, application/supersession references, inventory constraints, and outcomes. It returns only a preview summary and validation issues: no imported data is persisted, no private history is dereferenced, and no workflow or external action runs. Embedded owner history and documents fail validation.
+
+## Batch 3 completion
+
+Valid dry runs now produce isolated recovery-case previews. The deterministic planner requires resolved make/model context, production-year coverage, matching configuration conditions, reviewed application evidence, and inventory checked within 24 hours. It returns precise clarification, unsupported, refresh-required, unavailable, or ready-for-approval states. The only proposed action is preparing a draft quote; approval remains required and execution remains blocked. Cases and approvals are not persisted in this batch.
