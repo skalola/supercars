@@ -2,14 +2,15 @@
 
 type SiteBrandProps = {
   makerSite: { hostname: string; displayName: string } | null;
+  mainSiteHref?: string;
   onNavigate: () => void;
 };
 
-export function SiteBrand({ makerSite, onNavigate }: SiteBrandProps) {
+export function SiteBrand({ makerSite, mainSiteHref = makerSite ? "https://supercardash.com" : "/", onNavigate }: SiteBrandProps) {
   return (
     <div className="site-brand-lockup">
       <a
-        href={makerSite ? "https://supercardash.com" : "/"}
+        href={mainSiteHref}
         className="site-brand"
         aria-label="SUPERCAR DASH main site"
         onClick={onNavigate}

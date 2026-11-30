@@ -6,6 +6,7 @@ import { SiteBrand } from "@/components/site/SiteBrand";
 import { SiteMobileNavigation } from "@/components/site/SiteMobileNavigation";
 import { SitePrimaryNavigation } from "@/components/site/SitePrimaryNavigation";
 import { appendGarageTab, navigationMakes, primaryNavigationLinks, secondaryNavigationLinks } from "@/components/site/navigation-model";
+import { isDeveloperHostname } from "@/lib/developer-host";
 import { getMakerSiteConfig, getMakerSlugFromHostname } from "@/lib/maker-sites/config";
 import { fetchCatalogModelsByMakeSlug } from "@/lib/makes/client";
 import type { NavigationModel } from "@/components/site/navigation-model";
@@ -22,8 +23,8 @@ export type SiteHeaderProps = {
 
 const subscribeToHostname = () => () => undefined;
 
-function getCurrentMakerSlug() {
-  return getMakerSlugFromHostname(window.location.hostname);
+function getCurrentHostname() {
+  return window.location.hostname;
 }
 
 export function SiteHeader({ isSignedIn, isAdmin, userLabel, profileHref, garageHref, trackersHref, profileImageUrl }: SiteHeaderProps) {
@@ -34,7 +35,8 @@ export function SiteHeader({ isSignedIn, isAdmin, userLabel, profileHref, garage
   const [isAccountOpen, setIsAccountOpen] = useState(false);
   const [makerModels, setMakerModels] = useState<NavigationModel[]>([]);
   const [modelLoadState, setModelLoadState] = useState<"idle" | "loading" | "ready" | "error">("idle");
-  const makerSlug = useSyncExternalStore(subscribeToHostname, getCurrentMakerSlug, () => null);
+  const hostname = useSyncExternalStore(subscribeToHostname, getCurrentHostname, () => "");
+  const makerSlug = getMakerSlugFromHostname(hostname);
   const makerSite = makerSlug ? getMakerSiteConfig(makerSlug) : null;
   const mainSiteOrigin = makerSite ? getMainSiteOrigin() : null;
   const resolveSharedHref = (href: string) => mainSiteOrigin && href.startsWith("/") ? `${mainSiteOrigin}${href}` : href;
@@ -96,7 +98,7 @@ export function SiteHeader({ isSignedIn, isAdmin, userLabel, profileHref, garage
 
   return (
     <header className="site-header">
-      <SiteBrand makerSite={makerSite} onNavigate={closeMenus} />
+      <SiteBrand makerSite={makerSite} mainSiteHref={isDeveloperHostname(hostname) ? getMainSiteOrigin() : undefined} onNavigate={closeMenus} />
       <SiteMobileNavigation
         isOpen={isMobileOpen}
         isMakesOpen={isMobileMakesOpen}

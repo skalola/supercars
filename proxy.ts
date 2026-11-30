@@ -1,5 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { isDeveloperHostname } from "@/lib/developer-host";
 import { getMakerSlugFromHostname } from "@/lib/maker-sites/config";
+
+export { isDeveloperHostname };
 
 export function proxy(request: NextRequest) {
   if (isDeveloperHostname(request.headers.get("host") || "")) {
@@ -45,11 +48,6 @@ export const config = {
     "/models/:path*", "/garage/:path*", "/login", "/api/auth/:path*",
   ],
 };
-
-export function isDeveloperHostname(hostname: string) {
-  const normalized = hostname.toLowerCase().split(":")[0];
-  return normalized === "developers.supercardash.com" || normalized === "developers.localhost";
-}
 
 export function getCanonicalDeveloperPath(pathname: string) {
   if (pathname === "/developers" || pathname === "/developers/") return "/";
