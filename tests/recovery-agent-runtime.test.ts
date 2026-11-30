@@ -2,13 +2,20 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { parseAgentInterpretation, validateAgentInterpretation } from "@/modules/demand-recovery/domain/agent-interpretation";
+import { explicitEngineAirFilter, parseAgentInterpretation, validateAgentInterpretation } from "@/modules/demand-recovery/domain/agent-interpretation";
 
 const root = process.cwd();
 const provider = readFileSync(join(root, "lib/enterprise/recovery-agent-provider.ts"), "utf8");
 const runtime = readFileSync(join(root, "lib/enterprise/recovery-agent-runs.ts"), "utf8");
 const route = readFileSync(join(root, "app/api/account/enterprise-recovery-agent-runs/route.ts"), "utf8");
 const schema = readFileSync(join(root, "prisma/schema.prisma"), "utf8");
+
+test("an explicit engine air filter request survives missing model extraction", () => {
+  assert.equal(explicitEngineAirFilter("I need an engine air filter for a 2020 Honda Civic."), "engine air filter");
+  assert.equal(explicitEngineAirFilter("I need a cabin air filter for a 2020 Honda Civic."), null);
+  assert.equal(explicitEngineAirFilter("I need an engine air filter or a cabin air filter."), null);
+  assert.equal(explicitEngineAirFilter("What is the difference between an engine air filter and a cabin filter?"), null);
+});
 
 test("agent interpretation accepts only bounded approved read tools", () => {
   assert.deepEqual(validateAgentInterpretation({ requestedComponent: "engine air filter", position: null, quantity: 2, currentConfiguration: "factory airbox", qualifiers: ["factory airbox"], toolPlan: ["CHECK_APPLICATION", "CHECK_INVENTORY"], evidenceReferences: ["reviewed-row-1"], unresolvedConditions: [], explanation: "Explicit request details extracted." }), {

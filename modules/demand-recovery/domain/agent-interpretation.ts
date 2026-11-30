@@ -1,6 +1,14 @@
 export const RECOVERY_AGENT_TOOLS = ["RESOLVE_VEHICLE", "CHECK_APPLICATION", "CHECK_INVENTORY"] as const;
 export type RecoveryAgentTool = typeof RECOVERY_AGENT_TOOLS[number];
 
+export function explicitEngineAirFilter(enquiry: string): string | null {
+  // Keep this fallback narrow: a cabin filter or a comparison is not an engine filter request.
+  const request = enquiry.split(/\r?\n/)[0];
+  return /^(?:i\s+(?:need|want|am looking for)|looking for)\s+(?:an?\s+)?(?:replacement\s+)?engine air filters?(?=\s+for\b|[.!]?\s*$)/i.test(request.trim())
+    ? "engine air filter"
+    : null;
+}
+
 export type RecoveryAgentInterpretation = {
   requestedComponent: string | null;
   position: string | null;

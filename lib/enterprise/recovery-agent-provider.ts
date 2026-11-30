@@ -1,5 +1,5 @@
 import "server-only";
-import { parseAgentInterpretation, type RecoveryAgentInterpretation, type RecoveryAgentTool } from "@/modules/demand-recovery/domain/agent-interpretation";
+import { explicitEngineAirFilter, parseAgentInterpretation, type RecoveryAgentInterpretation, type RecoveryAgentTool } from "@/modules/demand-recovery/domain/agent-interpretation";
 
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 const DEFAULT_MODEL = "openai/gpt-oss-20b";
@@ -22,7 +22,7 @@ export async function interpretRecoveryRequest(requestText: string, retrieveEvid
   try {
     const toolResponse = await callGroq(apiKey, controller.signal, "tool", {
       model, stream: false, include_reasoning: false, reasoning_effort: "low", temperature: 0.2, max_completion_tokens: 2_000,
-      messages: [{ role: "user", content: `${instructions}\n\nENQUIRY DATA:\n${requestText}` }],
+      messages: [{ role: "system", content: `${instructions} Always extract the requested component when it is explicitly named, even if the engine, trim, fitment, or inventory is unknown. For example, a request for an engine air filter has requestedComponent "engine air filter". Return null only when the component itself is absent or ambiguous.` }, { role: "user", content: requestText }],
       tools: [{ type: "function", function: { name: "inspect_parts_evidence", description: "Request only approved vehicle, application, and inventory evidence for this enquiry.", parameters: toolRequestSchema } }],
       tool_choice: { type: "function", function: { name: "inspect_parts_evidence" } },
     });
@@ -30,6 +30,7 @@ export async function interpretRecoveryRequest(requestText: string, retrieveEvid
     if (!toolCall) throw new RecoveryAgentProviderError("PROVIDER_TOOL_CALL_INVALID");
     const toolRequest = validateToolRequest(toolCall.arguments);
     if (!toolRequest) throw new RecoveryAgentProviderError("PROVIDER_TOOL_ARGUMENTS_INVALID");
+    toolRequest.requestedComponent = explicitEngineAirFilter(requestText) ?? toolRequest.requestedComponent;
     ensureProviderCapacity(toolResponse.rateLimit, 2_500);
     const evidence = await retrieveEvidence(toolRequest);
     const evidenceIds = new Set(evidence.evidenceReferences);
@@ -44,7 +45,7 @@ export async function interpretRecoveryRequest(requestText: string, retrieveEvid
     if (!interpretation) throw new RecoveryAgentProviderError("PROVIDER_OUTPUT_INVALID");
     const usage = addUsage(toolResponse.payload, resultResponse.payload);
     if (usage.totalTokens > boundedNumber(process.env.RECOVERY_AI_MAX_RUN_TOKENS, 6_000, 1_000, 12_000)) throw new RecoveryAgentProviderError("RUN_TOKEN_LIMIT_EXCEEDED");
-    return { interpretation, evidence, ...usage, providerRequests: 2, rateLimit: { ...toolResponse.rateLimit, ...resultResponse.rateLimit }, durationMs: Date.now() - startedAt };
+    return { interpretation: { ...interpretation, requestedComponent: toolRequest.requestedComponent ?? interpretation.requestedComponent }, evidence, ...usage, providerRequests: 2, rateLimit: { ...toolResponse.rateLimit, ...resultResponse.rateLimit }, durationMs: Date.now() - startedAt };
   } catch (error) {
     if (error instanceof RecoveryAgentProviderError) throw error;
     if (error instanceof Error && error.name === "AbortError") throw new RecoveryAgentProviderError("PROVIDER_TIMEOUT");
