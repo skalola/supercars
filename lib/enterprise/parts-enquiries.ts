@@ -1,5 +1,5 @@
 import "server-only";
-import { continueEnquirySolution, prepareEnquirySolution, solutionSnapshot } from "./enquiry-solutions";
+import { continueEnquirySolution, prepareEnquirySolution, solutionSnapshot, unsupportedMaintenanceSnapshot } from "./enquiry-solutions";
 import { AUTOMOTIVE_DEMO_SOURCE, automotiveDemoRecords, isAutomotiveDemoSource } from "@/modules/demand-recovery/domain/automotive-demo";
 import { createHash } from "node:crypto";
 import { Prisma } from "@prisma/client";
@@ -283,7 +283,8 @@ async function startEnquiry(actor: ExecutionActor, original: Extract<ReturnType<
   const snapshot = inspection && input.productReference ? jsonObject(inspectPartsDataset({
     task: inspection, productReference: input.productReference, records: dataset.records, vehicle: context, configuration: input.configuration,
     requestedQuantity: inspection === "CHECK_STOCK" ? explicitStockQuantity(input.message, input.productReference) : undefined,
-  })) : pendingRoute ? routingQuestion(pendingRoute) : solutionContext ? solutionSnapshot(solutionContext, dataset.records, dataset.id) : undefined;
+  })) : pendingRoute ? routingQuestion(pendingRoute) : solutionContext ? solutionSnapshot(solutionContext, dataset.records, dataset.id) : structured ? unsupportedMaintenanceSnapshot(input.message) : undefined;
+  if (!snapshot) requireCompanyProviderApproval(classification, actor.organizationId);
   const run = await runRecoveryAgent({ ...actor, idempotencyKey: key, source, snapshot, turn: { datasetRevisionId: dataset.id, title: input.message.slice(0, 100), message: input.message, vehicle: savedVehicle } });
   return { run, datasetRevision };
 }
@@ -418,6 +419,7 @@ async function replyToEnquiry(actor: ExecutionActor, input: Extract<ReturnType<t
     vehicle: { make: String(request.make), model: String(request.model), year: typeof request.year === "number" ? request.year : undefined, vehicleVariant: typeof request.vehicleVariant === "string" ? request.vehicleVariant : undefined },
     configuration: typeof request.currentConfiguration === "string" ? request.currentConfiguration : undefined,
   })) : undefined;
+  if (!snapshot) requireCompanyProviderApproval(parent.conversation.datasetRevision.classification, actor.organizationId);
   const run = await runRecoveryAgent({ ...actor, idempotencyKey: key, source, snapshot, parentRunId: input.replyToRunId, turn: { id: input.conversationId, message: input.message, vehicle } });
   return { run, datasetRevision: parent.conversation.datasetRevision };
 }
@@ -487,4 +489,12 @@ function makeSlug(make: string) {
 
 function requireManufacturer(principal: EnterprisePrincipal, slug: string) {
   if (!slug || !canAccessManufacturer(principal, slug)) throw new RecoveryAgentRunError("MANUFACTURER_RESTRICTED", 403);
+}
+
+function requireCompanyProviderApproval(classification: string, organizationId: string) {
+  if (classification !== "CUSTOMER") return;
+  const approved = process.env.RECOVERY_AI_COMPANY_PROVIDER_ORGANIZATIONS?.split(",").map((item) => item.trim()) ?? [];
+  if (process.env.RECOVERY_AI_ALLOW_COMPANY_PROVIDER !== "true" || !approved.includes(organizationId)) {
+    throw new RecoveryAgentRunError("COMPANY_PROVIDER_NOT_APPROVED", 422);
+  }
 }

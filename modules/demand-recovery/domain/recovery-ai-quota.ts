@@ -1,8 +1,8 @@
 const settings = {
-  adminRuns: ["RECOVERY_AI_ADMIN_DAILY_RUNS", 30, 1, 100],
+  adminRuns: ["RECOVERY_AI_ADMIN_DAILY_RUNS", 50, 1, 100],
   userRuns: ["RECOVERY_AI_PROSPECT_USER_DAILY_RUNS", 10, 1, 100],
   workspaceRuns: ["RECOVERY_AI_PROSPECT_ORG_DAILY_RUNS", 20, 1, 100],
-  sharedRuns: ["RECOVERY_AI_MAX_DAILY_RUNS", 50, 1, 100],
+  sharedRuns: ["RECOVERY_AI_MAX_DAILY_RUNS", 80, 1, 100],
   adminTokens: ["RECOVERY_AI_ADMIN_POOL_TOKENS_PER_DAY", 90_000, 1_000, 1_000_000],
   dailyTokens: ["RECOVERY_AI_MAX_TOKENS_PER_DAY", 150_000, 10_000, 1_000_000],
   minuteTokens: ["RECOVERY_AI_MAX_TOKENS_PER_MINUTE", 7_000, 1_000, 100_000],
@@ -34,17 +34,19 @@ export function aiAllowance(admin: boolean, count: number, now: Date, limits = r
 
 export function aiQuotaBlock(input: {
   admin: boolean; hasUser: boolean; user: number; workspace: number; shared: number;
-  active: number; minute: number; daily: number; adminTokens: number; now: Date;
+  active: number; minute: number; daily: number; adminTokens: number; now: Date; plannedTokens?: number;
 }, limits = recoveryAiLimits()) {
   const reset = aiDay(input.now).reset;
+  const planned = input.plannedTokens ?? limits.runTokens;
   if (input.active >= limits.concurrentRuns) return { code: "CONCURRENCY_LIMIT_REACHED", retryAt: new Date(input.now.getTime() + 30_000) };
   if (input.shared >= limits.sharedRuns) return { code: "DAILY_RUN_LIMIT_REACHED", retryAt: reset };
   if (input.admin && input.user >= limits.adminRuns) return { code: "ADMIN_DAILY_RUN_LIMIT", retryAt: reset };
   if (!input.admin && input.hasUser && input.user >= limits.userRuns) return { code: "PROSPECT_USER_DAILY_RUN_LIMIT", retryAt: reset };
   if (!input.admin && input.workspace >= limits.workspaceRuns) return { code: "PROSPECT_ORG_DAILY_RUN_LIMIT", retryAt: reset };
-  if (input.daily + limits.runTokens > limits.dailyTokens) return { code: "TOKEN_DAILY_LIMIT_REACHED", retryAt: reset };
-  if (input.admin && input.adminTokens + limits.runTokens > limits.adminTokens) return { code: "ADMIN_TOKEN_POOL_LIMIT", retryAt: reset };
-  if (input.minute + limits.runTokens > limits.minuteTokens) return { code: "TOKEN_MINUTE_LIMIT_REACHED", retryAt: new Date(input.now.getTime() + 60_000) };
+  if (!planned) return null;
+  if (input.daily + planned > limits.dailyTokens) return { code: "TOKEN_DAILY_LIMIT_REACHED", retryAt: reset };
+  if (input.admin && input.adminTokens + planned > limits.adminTokens) return { code: "ADMIN_TOKEN_POOL_LIMIT", retryAt: reset };
+  if (input.minute + planned > limits.minuteTokens) return { code: "TOKEN_MINUTE_LIMIT_REACHED", retryAt: new Date(input.now.getTime() + 60_000) };
   return null;
 }
 
@@ -60,3 +62,14 @@ export const aiLimitMessages: Readonly<Record<string, string>> = {
   RUN_TOKEN_LIMIT_EXCEEDED: "This enquiry exceeds the AI token budget for a single run. Try a shorter request.",
   PROVIDER_RATE_LIMITED: "The AI provider has temporarily reached its capacity.",
 };
+
+export function rollingTokenRetry(used: readonly { at: Date; tokens: number }[], planned: number, capacity: number, now: Date) {
+  const window = used.filter(({ at }) => at.getTime() + 60_000 > now.getTime()).sort((a, b) => a.at.getTime() - b.at.getTime());
+  let charged = window.reduce((sum, entry) => sum + entry.tokens, 0);
+  if (charged + planned <= capacity) return null;
+  for (const entry of window) {
+    charged -= entry.tokens;
+    if (charged + planned <= capacity) return new Date(entry.at.getTime() + 60_000);
+  }
+  return null;
+}

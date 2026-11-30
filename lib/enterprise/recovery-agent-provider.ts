@@ -13,7 +13,8 @@ export class RecoveryAgentProviderError extends Error {
   constructor(public readonly code: string, message = code, public readonly retryAt: Date | null = null, public readonly usage?: ProviderUsage) { super(message); }
 }
 
-export async function interpretRecoveryRequest(requestText: string, retrieveEvidence: (request: RecoveryToolRequest) => Promise<RecoveryToolEvidence>, runTokenLimit: number): Promise<RecoveryAgentProviderResult> {
+export async function interpretRecoveryRequest(requestText: string, retrieveEvidence: (request: RecoveryToolRequest) => Promise<RecoveryToolEvidence>, runTokenLimit: number,
+  execution?: { reserve: (tokens: number) => Promise<void> }): Promise<RecoveryAgentProviderResult> {
   const apiKey = process.env.GROQ_API_KEY?.trim();
   const model = process.env.GROQ_MODEL?.trim() || DEFAULT_MODEL;
   if (!apiKey) throw new RecoveryAgentProviderError("PROVIDER_NOT_CONFIGURED");
@@ -33,6 +34,7 @@ export async function interpretRecoveryRequest(requestText: string, retrieveEvid
     const retryAt = groqRetryAt(usage.rateLimit, 1, promptBudget + maxCompletion, new Date());
     if (retryAt) throw new RecoveryAgentProviderError("PROVIDER_RATE_LIMITED", undefined, retryAt);
     const requestBody = JSON.stringify({ ...body, max_completion_tokens: maxCompletion });
+    await execution?.reserve(promptBudget + maxCompletion);
     usage.providerRequests++;
     usage.unknownUsage = true;
     const response = await fetch(GROQ_URL, { method: "POST", headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" }, signal: controller.signal, body: requestBody });
@@ -56,7 +58,7 @@ export async function interpretRecoveryRequest(requestText: string, retrieveEvid
   }
   try {
     const toolResponse = await call("tool", {
-      model, stream: false, include_reasoning: false, reasoning_effort: "low", temperature: 0.2, max_completion_tokens: 2_000,
+      model, stream: false, include_reasoning: false, reasoning_effort: "low", temperature: 0.2, max_completion_tokens: execution ? boundedNumber(process.env.RECOVERY_AI_EXTRACTION_MAX_COMPLETION_TOKENS, 850, 256, 2_000) : 2_000,
       messages: [{ role: "system", content: `${instructions} Always extract the requested component when it is explicitly named, even if the engine, trim, fitment, or inventory is unknown. For example, a request for an engine air filter has requestedComponent "engine air filter". Return null only when the component itself is absent or ambiguous.` }, { role: "user", content: requestText }],
       tools: [{ type: "function", function: { name: "inspect_parts_evidence", description: "Request only approved vehicle, application, and inventory evidence for this enquiry.", parameters: toolRequestSchema } }],
       tool_choice: { type: "function", function: { name: "inspect_parts_evidence" } },
@@ -66,10 +68,17 @@ export async function interpretRecoveryRequest(requestText: string, retrieveEvid
     const toolRequest = validateToolRequest(toolCall.arguments);
     if (!toolRequest) throw new RecoveryAgentProviderError("PROVIDER_TOOL_ARGUMENTS_INVALID");
     toolRequest.requestedComponent = explicitEngineAirFilter(requestText) ?? toolRequest.requestedComponent;
+    if (usage.totalTokens > runTokenLimit) throw new RecoveryAgentProviderError("RUN_TOKEN_LIMIT_EXCEEDED");
+    const evidence = await retrieveEvidence(toolRequest);
+    if (execution) return {
+      interpretation: {
+        ...toolRequest, evidenceReferences: evidence.evidenceReferences, unresolvedConditions: [],
+        explanation: "The enquiry was interpreted and evaluated against the available application records.",
+      },
+      evidence, ...usage, durationMs: Date.now() - startedAt,
+    };
     const retryAt = groqRetryAt(usage.rateLimit, 1, 1, new Date());
     if (retryAt) throw new RecoveryAgentProviderError("PROVIDER_RATE_LIMITED", undefined, retryAt);
-    if (usage.totalTokens >= runTokenLimit) throw new RecoveryAgentProviderError("RUN_TOKEN_LIMIT_EXCEEDED");
-    const evidence = await retrieveEvidence(toolRequest);
     const evidenceIds = new Set(evidence.evidenceReferences);
     const resultResponse = await call("interpretation", {
       model, stream: false, include_reasoning: false, reasoning_effort: "low", temperature: 0.1, max_completion_tokens: 1_500,

@@ -5,7 +5,8 @@ import { prisma } from "@/lib/prisma";
 import { isCurrentAdmin } from "@/lib/auth/current-user";
 import { aiAllowance, aiDay, aiQuotaBlock, recoveryAiLimits, type AiAllowance } from "@/modules/demand-recovery/domain/recovery-ai-quota";
 import { persistRecoveryCases } from "@/lib/enterprise/recovery-cases";
-import { groqRetryAt, interpretRecoveryRequest, RecoveryAgentProviderError, type ProviderUsage, type RecoveryToolRequest } from "@/lib/enterprise/recovery-agent-provider";
+import { reserveProviderCall } from "./recovery-provider-ledger";
+import { interpretRecoveryRequest, RecoveryAgentProviderError, type ProviderUsage, type RecoveryToolRequest } from "@/lib/enterprise/recovery-agent-provider";
 import { previewPartnerImport } from "@/modules/demand-recovery/domain/partner-import";
 import { explicitProductConfiguration } from "@/modules/demand-recovery/domain/adviser-intent";
 import { planRecoveryCases } from "@/modules/demand-recovery/domain/recovery-case-planner";
@@ -56,9 +57,13 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
   }
 
   let providerUsage: ProviderUsage | undefined;
+  let reserved = 0;
   try {
     const request = requestRecords[0];
-    const providerResult = await interpretRecoveryRequest(String(request.requestText), (toolRequest) => retrieveEvidence(source, request, toolRequest, !input.turn), run.value.reservedTokens);
+    const providerResult = await interpretRecoveryRequest(String(request.requestText).replace(/\b[A-HJ-NPR-Z0-9]{17}\b/gi, "[VIN supplied separately]"),
+      (toolRequest) => retrieveEvidence(source, request, toolRequest, !input.turn), recoveryAiLimits().runTokens, {
+        reserve: async (tokens) => { await reserveProviderCall(run.value.id, tokens); reserved = tokens; },
+      });
     providerUsage = providerResult;
     // For conversations, provider-extracted configuration is a hint. Application conditions
     // require a user-reported value independently matched against the authorized records.
@@ -73,7 +78,7 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
     if (!preview.valid) throw Object.assign(new RecoveryAgentRunError("INTERPRETATION_VALIDATION_FAILED", 422), { issues: preview.issues });
     const cases = planRecoveryCases(enrichedSource);
     const current = await prisma.enterpriseRecoveryAgentRun.findUnique({ where: { id: run.value.id }, select: { cancelRequestedAt: true } });
-    if (current?.cancelRequestedAt) return { ...await finishCancelled(run.value.id, providerResult), replayed: false, allowance: run.allowance };
+    if (current?.cancelRequestedAt) return { ...await finishCancelled(run.value.id, providerResult, reserved), replayed: false, allowance: run.allowance };
     const saved = await persistRecoveryCases({ organizationId: input.organizationId, actorUserId: input.actorUserId, source: enrichedSource, cases });
     const decision = cases[0];
     const sourceRecords = enrichedSource.records.filter(isRecord);
@@ -98,7 +103,7 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
       data: {
         status: "COMPLETED", interpretation: interpretation as unknown as Prisma.InputJsonValue,
         result: { preview, cases: saved, qualification, execution: "BLOCKED" } as unknown as Prisma.InputJsonValue,
-        recoveryCaseId: saved[0]?.id, ...settleUsage(providerResult, run.value.reservedTokens),
+        recoveryCaseId: saved[0]?.id, ...settleUsage(providerResult, reserved),
         toolCalls: providerResult.interpretation.toolPlan.length, completedAt: new Date(),
       }, select: runSelect,
     });
@@ -109,7 +114,7 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
     const usage = error instanceof RecoveryAgentProviderError ? error.usage : providerUsage;
     await prisma.enterpriseRecoveryAgentRun.update({
       where: { id: run.value.id },
-      data: { status: "FAILED", lastErrorCode: code, retryAt, ...settleUsage(usage, run.value.reservedTokens), completedAt: new Date() },
+      data: { status: "FAILED", lastErrorCode: code, retryAt, ...settleUsage(usage, reserved), completedAt: new Date() },
       select: { id: true },
     });
     const allowance = run.allowance && !usage?.providerRequests
@@ -155,13 +160,17 @@ export async function getAiAllowance(actorUserId: string) {
 async function reserveRun(input: RecoveryRunInput & { inputHash: string; source: Source; provider: string; model: string }) {
   return prisma.$transaction(async (tx) => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('recovery-agent-global'))`;
+    const now = new Date();
+    if (!input.snapshot) await tx.enterpriseRecoveryAgentRun.updateMany({
+      where: { provider: "GROQ", status: { in: ACTIVE_STATUSES }, updatedAt: { lt: new Date(now.getTime() - 120_000) } },
+      data: { status: "FAILED", lastErrorCode: "RUN_INTERRUPTED", completedAt: now },
+    });
     const existing = await tx.enterpriseRecoveryAgentRun.findUnique({ where: { organizationId_idempotencyKey: { organizationId: input.organizationId, idempotencyKey: input.idempotencyKey } }, select: runSelect });
     if (existing) {
       if (existing.inputHash !== input.inputHash) throw new RecoveryAgentRunError("IDEMPOTENCY_KEY_REUSED", 409);
       return { replayed: true as const, value: existing };
     }
-    const now = new Date();
-    let runTokens = 0;
+    const runTokens = 0;
     let siteAdminRun = false;
     let allowance: AiAllowance | undefined;
     if (input.snapshot && !input.credential) {
@@ -172,38 +181,23 @@ async function reserveRun(input: RecoveryRunInput & { inputHash: string; source:
       siteAdminRun = !input.credential && await isCurrentAdmin(input.actorUserId, tx);
       const limits = recoveryAiLimits();
       const { start } = aiDay(now);
-      const minuteStart = new Date(now.getTime() - 60_000);
       const [usage] = await tx.$queryRaw<{
-        active: number; shared: number; workspace: number; user: number; minute: number; daily: number; adminTokens: number; providerRetry: Date | null;
+        active: number; shared: number; workspace: number; user: number;
       }[]>`
         SELECT
           count(*) FILTER (WHERE "status" IN ('RUNNING', 'CANCEL_REQUESTED'))::int AS active,
           count(*) FILTER (WHERE "createdAt" >= ${start})::int AS shared,
           count(*) FILTER (WHERE "createdAt" >= ${start} AND NOT "siteAdminRun" AND "organizationId" = ${input.organizationId})::int AS workspace,
-          count(*) FILTER (WHERE "createdAt" >= ${start} AND "siteAdminRun" = ${siteAdminRun} AND "actorUserId" = ${input.actorUserId})::int AS "user",
-          coalesce(sum("reservedTokens") FILTER (WHERE "completedAt" >= ${minuteStart} OR "status" IN ('RUNNING', 'CANCEL_REQUESTED')), 0)::int AS minute,
-          coalesce(sum("reservedTokens") FILTER (WHERE "createdAt" >= ${start} OR "status" IN ('RUNNING', 'CANCEL_REQUESTED')), 0)::int AS daily,
-          coalesce(sum("reservedTokens") FILTER (WHERE ("createdAt" >= ${start} OR "status" IN ('RUNNING', 'CANCEL_REQUESTED')) AND "siteAdminRun"), 0)::int AS "adminTokens",
-          max("retryAt") FILTER (WHERE "lastErrorCode" = 'PROVIDER_RATE_LIMITED' AND "retryAt" > ${now}) AS "providerRetry"
+          count(*) FILTER (WHERE "createdAt" >= ${start} AND "siteAdminRun" = ${siteAdminRun} AND "actorUserId" = ${input.actorUserId})::int AS "user"
         FROM "EnterpriseRecoveryAgentRun"
         WHERE "provider" = 'GROQ'
-          AND ("createdAt" >= ${start} OR "completedAt" >= ${minuteStart} OR ("lastErrorCode" = 'PROVIDER_RATE_LIMITED' AND "retryAt" > ${now}) OR "status" IN ('RUNNING', 'CANCEL_REQUESTED'))
+          AND ("createdAt" >= ${start} OR "status" IN ('RUNNING', 'CANCEL_REQUESTED'))
           AND ("reservedTokens" > 0 OR "providerRequests" > 0 OR "status" IN ('RUNNING', 'CANCEL_REQUESTED'))
       `;
       const hasUser = Boolean(input.actorUserId && !input.credential);
       if (hasUser) allowance = aiAllowance(siteAdminRun, usage.user, now, limits);
-      const block = aiQuotaBlock({ ...usage, admin: siteAdminRun, hasUser, now }, limits);
+      const block = aiQuotaBlock({ ...usage, admin: siteAdminRun, hasUser, now, minute: 0, daily: 0, adminTokens: 0, plannedTokens: 0 }, limits);
       if (block) throw new RecoveryAgentRunError(block.code, 429, block.retryAt, allowance);
-      const latest = await tx.enterpriseRecoveryAgentRun.findFirst({
-        where: { provider: "GROQ", providerRequests: { gt: 0 }, completedAt: { gte: new Date(now.getTime() - 86_400_000) } },
-        orderBy: [{ completedAt: "desc" }, { id: "desc" }],
-        select: { completedAt: true, providerRateLimit: true },
-      });
-      const fromHeaders = latest?.completedAt && isRecord(latest.providerRateLimit)
-        ? groqRetryAt(latest.providerRateLimit, 2, limits.runTokens, latest.completedAt) : null;
-      const retryAt = [usage.providerRetry, fromHeaders].reduce<Date | null>((max, date) => date && (!max || date > max) ? date : max, null);
-      if (retryAt && retryAt > now) throw new RecoveryAgentRunError("PROVIDER_RATE_LIMITED", 429, retryAt, allowance);
-      runTokens = limits.runTokens;
       if (hasUser) allowance = aiAllowance(siteAdminRun, usage.user + 1, now, limits);
     }
     await input.reserveExecutionUnit?.(tx, now);
@@ -235,10 +229,10 @@ async function reserveRun(input: RecoveryRunInput & { inputHash: string; source:
   });
 }
 
-async function finishCancelled(id: string, usage: ProviderUsage) {
+async function finishCancelled(id: string, usage: ProviderUsage, reserved: number) {
   return prisma.enterpriseRecoveryAgentRun.update({
     where: { id },
-    data: { status: "CANCELLED", ...settleUsage(usage, 0), completedAt: new Date() },
+    data: { status: "CANCELLED", ...settleUsage(usage, reserved), completedAt: new Date() },
     select: runSelect,
   });
 }
@@ -251,7 +245,7 @@ export function settleUsage(usage: ProviderUsage | undefined, reservation: numbe
     promptTokens: usage?.promptTokens ?? null,
     completionTokens: usage?.completionTokens ?? null,
     totalTokens: usage?.totalTokens ?? null,
-    providerRateLimit: usage?.rateLimit,
+    providerRateLimit: usage ? { ...usage.rateLimit, applicationReservedTokens: reservation } : undefined,
     durationMs: usage?.durationMs,
     estimatedCostMicros: usage && !usage.unknownUsage ? costUsage(usage.promptTokens, usage.completionTokens) : null,
   };

@@ -155,6 +155,7 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
         const limitMessage = Object.hasOwn(aiLimitMessages, reason) ? aiLimitMessages[reason] : undefined;
         const detail = limitMessage ?? (reason === "VEHICLE_CONTEXT_REQUIRED"
           ? "Which vehicle is this for? Add its year, make and model to the message, or choose Add vehicle."
+          : reason === "COMPANY_PROVIDER_NOT_APPROVED" ? "Use an exact part number or catalog component. AI interpretation is unavailable for this company dataset."
           : reason === "VEHICLE_CONTEXT_CONFLICT" ? "Which vehicle should I use? Edit the selected vehicle or update the vehicle in your message."
           : reason === "CONVERSATION_VEHICLE_CONFLICT" ? "Is this for a different vehicle? Start a new enquiry to keep the answers in this conversation tied to its original vehicle."
           : reason === "ENQUIRY_INTENT_REQUIRED" ? "Would you like price and stock, or vehicle compatibility? Add that to the enquiry."
@@ -248,7 +249,7 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
         <nav className="assistant-links" aria-label="Developer tools">
           <Link href="/developers/data">Data</Link><Link href="/developers/results">Results</Link><Link href="/developers/api">API</Link>
           <Link href="/developers/console">Account & keys</Link><a href="https://supercardash.com/">Consumer site</a>
-          {usage.admin && <a href="https://supercardash.com/admin">Site admin</a>}
+          {usage.admin && <><a href="https://supercardash.com/admin">Site admin</a><a href="https://supercardash.com/admin/ai-usage">AI diagnostics</a></>}
         </nav>
         <details className="developer-muted assistant-allowance"><summary aria-live="polite">
             <strong>{usage.admin ? "Admin testing: " : ""}{usage.remaining} of {usage.limit} AI runs remaining{usage.admin ? "" : " today"}.</strong></summary>
@@ -266,7 +267,7 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
           <h1>SupercarDash AI</h1>
           {conversation ? <span>{conversation.datasetRevision.classification === "SAMPLE" ? "Demo" : "Company"} · {conversation.datasetRevision.name}</span>
             : <button className="assistant-secondary" type="button" disabled={busy} aria-label={demo ? "Switch to company mode" : "Switch to demo mode"} onClick={() => { setDemoMode(!demo); setDatasetId(""); }}>
-              {demo ? "Demo · Synthetic data" : selectedDataset ? `Company · ${selectedDataset.name}` : "Company mode"}
+              {demo ? "Demo catalog" : selectedDataset ? `Company catalog · ${selectedDataset.name}` : "Company mode"}
             </button>}
         </header>
         <div className="assistant-transcript" ref={transcript} onScroll={(event) => {
@@ -278,8 +279,14 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
               <h2>How can I help?</h2>
               <p>Find parts, check fitment and stock, or identify a vehicle.</p>
               {demo && <div className="assistant-quick-replies" aria-label="Example enquiries">
-                {(selectedDataset?.classification === "SAMPLE" && !isAutomotiveDemoSource(selectedDataset.sourceReference) && demoMode !== true ? ["Do you have two of SAMPLE-001?"] : automotiveDemoPrompts).map((prompt) =>
-                  <button key={prompt} className="assistant-secondary" type="button" onClick={() => { setMessage(prompt); composer.current?.focus(); }}>{prompt}</button>)}
+                {(selectedDataset?.classification === "SAMPLE" && !isAutomotiveDemoSource(selectedDataset.sourceReference) && demoMode !== true
+                  ? [{ label: "Check sample stock", prompt: "Do you have two of SAMPLE-001?" }]
+                  : [
+                    { label: "Build a parts basket", prompt: automotiveDemoPrompts[0] },
+                    { label: "Find replacement parts", prompt: "What engine air filter fits a 2018 Ferrari 488 GTB?" },
+                    { label: "Check part compatibility", prompt: automotiveDemoPrompts[7] },
+                  ]).map(({ label, prompt }) =>
+                  <button key={label} className="assistant-secondary" type="button" onClick={() => { setMessage(prompt); composer.current?.focus(); }}>{label}</button>)}
               </div>}
               {demo ? <Link href="/developers/data">Test with company data</Link>
                 : !selectedDataset && <Link href="/developers/data">Connect an approved company catalog</Link>}

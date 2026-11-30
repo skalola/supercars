@@ -64,7 +64,7 @@ function validateApplication(record: Record<string, unknown>, index: number, iss
   for (const field of ["productReference", "component", "make", "model", "evidenceReference"] as const) requiredText(record, field, index, issues, 160);
   optionalText(record, "supersedesProductReference", index, issues, 160);
   optionalText(record, "requiredConfiguration", index, issues, 300);
-  for (const field of ["requiredVariant", "requiredEngine", "requiredTransmission", "companionReference", "productName", "productBrand"] as const) {
+  for (const field of ["requiredVariant", "requiredEngine", "requiredTransmission", "companionReference", "productName", "productBrand", "productType"] as const) {
     optionalText(record, field, index, issues, 160);
   }
   if (record.fitmentDecision !== undefined && !["SUPPORTED", "EXCLUDED"].includes(String(record.fitmentDecision))) {

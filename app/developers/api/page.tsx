@@ -15,6 +15,21 @@ export default function ApiPage() {
       <p>Submit an enquiry using <code>POST /api/v1/parts/enquiries</code>. Include an authorized dataset revision, the enquiry message, and an optional vehicle. Use a new idempotency key for each new enquiry.</p>
       <p>Add <code>solutionVersion: &quot;1.0&quot;</code> to request structured requirements and baskets. To revise a basket, send a new idempotency key, the same solution version, the conversation ID, and the most recent run ID as <code>replyToRunId</code>.</p>
       <p>Use a test credential scoped to Ferrari for the synthetic 458 and 488 demo. Use a live credential and an approved company dataset for company enquiries.</p>
+      <details><summary>Retailer server integration</summary>
+        <p>Keep the credential on your server. Your end users use your interface and do not need a SupercarDash account. Keep the returned conversation and run IDs on your server, along with the idempotency key for each pending turn.</p>
+        <pre className="developer-api-example">{`POST https://supercardash.com/api/v1/parts/enquiries
+Authorization: Bearer <server-side credential>
+Idempotency-Key: <new key for this turn>
+Content-Type: application/json
+
+{
+  "solutionVersion": "1.0",
+  "datasetRevisionId": "<authorized revision>",
+  "message": "I need four front brake pads for a 2014 Ferrari 458 Italia. OEM only."
+}`}</pre>
+        <p>Read <code>data.solution.clarification</code> and <code>data.solution.requirements</code>. To answer the clarification, submit the same version with the returned <code>conversationId</code>, the latest <code>runId</code> as <code>replyToRunId</code>, and the customer’s answer as <code>message</code>. Use a new idempotency key for the answer. Use the original key if retrying the same turn.</p>
+        <p>When <code>data.solution.basket</code> is present, render its lines and available total in your own interface. A reviewable basket does not reserve stock or create an order.</p>
+      </details>
       <Link href="/developers/console">Manage credentials and access</Link>
     </section>
     <div className="developer-card-grid">{tools.map(([title, description, segment]) => (

@@ -64,7 +64,7 @@ export async function resolveVehicle<ProviderRecord = unknown>({
     variant: decoded.identity.variant,
   });
   const unresolved = decoded.identity.variant ? [] : ["variant"];
-  return candidateResult(
+  const resolved = candidateResult(
     "VIN",
     vin,
     candidates,
@@ -72,6 +72,8 @@ export async function resolveVehicle<ProviderRecord = unknown>({
     [decoded.evidence, catalog.evidence],
     decoded.record,
   );
+  if (resolved.resolution.candidate && decoded.identity.factoryAttributes) resolved.resolution.factoryAttributes = decoded.identity.factoryAttributes;
+  return resolved;
 }
 
 async function resolveCatalogCandidates({

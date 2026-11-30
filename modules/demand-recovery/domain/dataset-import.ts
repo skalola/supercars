@@ -1,6 +1,9 @@
 import { PARTNER_IMPORT_MAX_BYTES, PARTNER_IMPORT_MAX_RECORDS, PARTNER_IMPORT_VERSION, previewPartnerImport, type PartnerImportIssue } from "./partner-import";
 
-const applicationFields = ["externalId", "productReference", "component", "make", "model", "yearStart", "yearEnd", "requiredConfiguration", "supersedesProductReference", "evidenceReference"];
+export const applicationOptionalFields = ["yearStart", "yearEnd", "requiredConfiguration", "supersedesProductReference",
+  "requiredVariant", "requiredEngine", "requiredTransmission", "fitmentDecision", "companionReference", "companionRelationship",
+  "productName", "productBrand", "productType"] as const;
+const applicationFields = ["externalId", "productReference", "component", "make", "model", "evidenceReference", ...applicationOptionalFields];
 const inventoryFields = ["externalId", "productReference", "availableQuantity", "unitsPerPackage", "checkedAt", "deliveryDays", "unitPriceMinor", "currency"];
 
 export function validateDatasetImport(input: unknown) {

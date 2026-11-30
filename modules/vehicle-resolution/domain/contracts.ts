@@ -24,11 +24,18 @@ export type VehicleResolutionCandidate = {
   match: "EXACT" | "NORMALIZED_EXACT" | "PARTIAL";
 };
 
+export type FactoryAttributes = {
+  engine: string | null;
+  transmission: string | null;
+  drivetrain: string | null;
+  source: "NHTSA_VPIC";
+};
 export type VehicleResolution = {
   contractVersion: typeof VEHICLE_RESOLUTION_CONTRACT_VERSION;
   mode: VehicleResolutionRequest["mode"];
   status: "RESOLVED" | "AMBIGUOUS" | "INSUFFICIENT_DATA" | "UNSUPPORTED" | "PROVIDER_UNAVAILABLE";
   vin: string | null;
+  factoryAttributes?: FactoryAttributes;
   candidate: VehicleResolutionCandidate | null;
   candidates: VehicleResolutionCandidate[];
   unresolvedAttributes: string[];
@@ -42,6 +49,7 @@ export type VinProviderIdentity = {
   model: string;
   year: number;
   variant: string | null;
+  factoryAttributes?: FactoryAttributes;
 };
 
 export type VinProviderDecodeResult<ProviderRecord = unknown> =

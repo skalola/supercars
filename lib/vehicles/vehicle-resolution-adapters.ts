@@ -1,3 +1,4 @@
+import { readVpicFactoryAttributes } from "./vpic-factory-attributes";
 import type { VinDecodeRecord } from "@/lib/vehicles/vin-decoder";
 import { decodeVinWithNhtsa } from "@/lib/vehicles/vin-decoder";
 import { findCatalogModelCandidates } from "@/lib/vehicles/vin-catalog";
@@ -34,7 +35,7 @@ const uncachedNhtsaVinIdentityProvider: VinIdentityProvider<VinDecodeRecord> = {
     if (!identity) return { ok: false, reason: "INVALID" };
     return {
       ok: true,
-      identity: { ...identity, variant: decoded.record.Trim?.trim() || null },
+      identity: { ...identity, variant: decoded.record.Trim?.trim() || null, factoryAttributes: readVpicFactoryAttributes(decoded.record) },
       record: decoded.record,
       evidence: {
         id: "nhtsa-vpic-decode",

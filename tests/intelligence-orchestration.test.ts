@@ -32,8 +32,8 @@ test("service orchestration resolves deterministic maintenance with evidence", a
   const result = await evaluateCommercialIntelligence({ request: { product: "SERVICE", vehicle: { mode: "MODEL", make: "Example Motors", model: "Apex" }, mileage: 20_000 }, resolution, repositories: repositories() });
   assert.equal("error" in result, false);
   if (!("error" in result)) {
-    assert.equal(result.disposition, "ACTION");
-    assert.deepEqual(result.codes, ["MAINTENANCE_DUE"]);
+    assert.equal(result.disposition, "ABSTAIN");
+    assert.deepEqual(result.codes, ["MAINTENANCE_SCHEDULE_ONLY"]);
     assert.equal(result.evidence.some((item) => item.id === maintenanceEvidence.id), true);
   }
 });
@@ -70,7 +70,7 @@ test("comparison and downloadable summary keep measured differences explicit", a
   const result = await evaluateCommercialIntelligence({ request: { product: "SERVICE", vehicle: { mode: "MODEL", make: "Example Motors", model: "Apex" }, mileage: 20_000 }, resolution, repositories: repositories() });
   assert.equal("error" in result, false);
   if ("error" in result) return;
-  const baseline = { label: "Existing system", codes: ["MAINTENANCE_DUE", "UNSUPPORTED_EXTRA"], evidenceIds: [maintenanceEvidence.id] };
+  const baseline = { label: "Existing system", codes: ["MAINTENANCE_SCHEDULE_ONLY", "UNSUPPORTED_EXTRA"], evidenceIds: [maintenanceEvidence.id] };
   const comparison = compareIntelligenceEvaluation(result, baseline);
   assert.deepEqual(comparison.missingCodes, ["UNSUPPORTED_EXTRA"]);
   assert.equal(comparison.evidenceCoverage, 1);

@@ -1,10 +1,11 @@
 import { parse } from "csv-parse/browser/esm/sync";
+import { applicationOptionalFields } from "./dataset-import";
 import { PARTNER_IMPORT_MAX_BYTES, PARTNER_IMPORT_MAX_RECORDS } from "./partner-import";
 
 export const datasetCsvFields = {
   APPLICATION: {
     required: ["externalId", "productReference", "component", "make", "model", "evidenceReference"],
-    optional: ["yearStart", "yearEnd", "requiredConfiguration", "supersedesProductReference"],
+    optional: applicationOptionalFields,
   },
   INVENTORY: {
     required: ["externalId", "productReference", "availableQuantity", "unitsPerPackage", "checkedAt"],

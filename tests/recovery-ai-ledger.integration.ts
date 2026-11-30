@@ -51,7 +51,7 @@ test("the durable reservation isolates admins, credentials, retries, and determi
   await seed(prospect.id, false, 9);
   await seed(null, false, 10);
   await assert.rejects(execute(admin.id, "before-provider"), expectError("PROVIDER_NOT_CONFIGURED"));
-  assert.equal((await getAiAllowance(admin.id)).remaining, 24);
+  assert.equal((await getAiAllowance(admin.id)).remaining, 44);
   await assert.rejects(execute(prospect.id, "workspace-seat-20"), expectError("PROVIDER_NOT_CONFIGURED"));
   assert.equal((await getAiAllowance(prospect.id)).remaining, 1);
 
@@ -99,9 +99,15 @@ test("the durable reservation isolates admins, credentials, retries, and determi
   assert.equal(deterministic.reservedTokens, 0);
   assert.equal(fetch.mock.callCount(), 1);
 
-  await seed(admin.id, true, 1, 84_000);
+  await prisma.enterpriseRecoveryAgentRun.update({
+    where: { id: replay.id }, data: { reservedTokens: 1_267, totalTokens: 1_267, completedAt: new Date() },
+  });
+  await assert.rejects(execute(admin.id, "adjacent-call"), expectError("PROVIDER_TOOL_CALL_INVALID"));
+  assert.equal(fetch.mock.callCount(), 2, "actual usage leaves capacity for an immediately adjacent request");
+
+  await seed(admin.id, true, 1, 89_000);
   await assert.rejects(execute(admin.id, "admin-pool"), expectError("ADMIN_TOKEN_POOL_LIMIT"));
   await seed(null, false, 1, 60_000);
   await assert.rejects(execute(admin.id, "shared-token"), expectError("TOKEN_DAILY_LIMIT_REACHED"));
-  assert.equal(fetch.mock.callCount(), 1);
+  assert.equal(fetch.mock.callCount(), 2);
 });

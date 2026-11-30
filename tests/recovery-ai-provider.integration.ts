@@ -72,3 +72,21 @@ test("a run that never reaches Groq releases its reservation", () => {
   assert.equal(settleUsage(undefined, 6_000).reservedTokens, 0);
   assert.equal(settleUsage(undefined, 6_000).providerRequests, 0);
 });
+
+test("the application path reserves the planned call and does not send retrieved data back to Groq", async (t) => {
+  const oldKey = process.env.GROQ_API_KEY;
+  process.env.GROQ_API_KEY = "mock-only";
+  t.after(() => { if (oldKey === undefined) delete process.env.GROQ_API_KEY; else process.env.GROQ_API_KEY = oldKey; });
+  let reserved = 0;
+  const transport = t.mock.method(globalThis, "fetch", async (_url: Parameters<typeof fetch>[0], input?: RequestInit) => {
+    assert.ok(reserved > 1_000 && reserved < 4_000);
+    assert.doesNotMatch(String(input?.body), /authorized-internal-fixture/);
+    return Response.json(tool);
+  });
+  const result = await interpretRecoveryRequest("Need an engine air filter", async () => ({
+    records: ["authorized-internal-fixture"], evidenceReferences: ["fixture-reference"],
+  }), 6_000, { reserve: async (planned) => { reserved = planned; } });
+  assert.equal(transport.mock.callCount(), 1);
+  assert.deepEqual(result.interpretation.evidenceReferences, ["fixture-reference"]);
+  assert.equal(result.totalTokens, 100);
+});

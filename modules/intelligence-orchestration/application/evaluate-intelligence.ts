@@ -1,4 +1,4 @@
-import { getNextMaintenanceRecommendation } from "@/lib/maintenance/recommendations";
+import { evaluateMaintenanceTiming } from "../domain/maintenance-timing";
 import { applyMechanicRecommendationPolicy } from "@/modules/mechanic-intelligence/domain/recommendation-policy";
 import { evaluatePartFitment } from "@/modules/parts-intelligence/domain/fitment";
 import type { VehicleResolution, VehicleResolutionCandidate } from "@/modules/vehicle-resolution/domain/contracts";
@@ -40,10 +40,6 @@ export async function evaluateCommercialIntelligence({
 }
 
 async function evaluateService(request: IntelligenceEvaluationRequest, resolution: VehicleResolution, vehicle: VehicleResolutionCandidate, repositories: IntelligenceRepositories) {
-  if (request.mileage === undefined || request.mileage === null) return base({
-    request, resolution, vehicle, disposition: "ABSTAIN", codes: ["MILEAGE_REQUIRED"], recommendations: [], fitment: null,
-    evidence: [], unresolvedAttributes: ["mileage"],
-  });
   const rules = (await repositories.maintenanceRules(vehicle)).filter((rule) =>
     rule.evidence.usageRights === "PERMITTED"
     && (rule.evidence.verificationStatus === "VERIFIED" || rule.evidence.verificationStatus === "REVIEWED"));
@@ -52,20 +48,23 @@ async function evaluateService(request: IntelligenceEvaluationRequest, resolutio
     evidence: [], unresolvedAttributes: ["maintenanceRules"],
   });
   const recommendations = rules.flatMap((rule) => {
-    const result = getNextMaintenanceRecommendation({ currentMileage: request.mileage!, rules: [rule], serviceRecords: request.serviceRecords ?? [] });
-    if (!result) return [];
+    const timing = evaluateMaintenanceTiming(rule, { mileage: request.mileage, serviceRecords: request.serviceRecords ?? [], now: new Date() });
+    if (!timing.interval) return [];
+    const scheduleOnly = timing.status === "SCHEDULE_ONLY";
     return [{
-      code: result.status === "DUE" ? "MAINTENANCE_DUE" : result.status === "DUE_SOON" ? "MAINTENANCE_DUE_SOON" : "MAINTENANCE_UPCOMING",
-      kind: result.status === "DUE" ? "REQUIRED_MAINTENANCE" as const : "UPCOMING_MAINTENANCE" as const,
-      status: "ACTIONABLE" as const,
+      code: scheduleOnly ? "MAINTENANCE_SCHEDULE_ONLY" : timing.status === "DUE" ? "MAINTENANCE_DUE" : timing.status === "DUE_SOON" ? "MAINTENANCE_DUE_SOON" : "MAINTENANCE_UPCOMING",
+      kind: scheduleOnly ? "HISTORY_GAP" as const : timing.status === "DUE" ? "REQUIRED_MAINTENANCE" as const : "UPCOMING_MAINTENANCE" as const,
+      status: scheduleOnly ? "NEEDS_INFORMATION" as const : "ACTIONABLE" as const,
       priority: normalizePriority(rule.priority),
       title: rule.serviceName,
-      explanation: `${result.dueText}. ${rule.description ?? "Follow the cited maintenance guidance."}`,
-      confidence: mechanicConfidence(rule.evidence), evidenceIds: [rule.evidence.id], unresolvedAttributes: [], inspectionRuleIds: [], serviceProcedureIds: [], componentIds: [], relatedPartTypeIds: rule.relatedPartTypeIds,
+      explanation: scheduleOnly ? `Documented interval: ${timing.interval}. Previous service or mileage is unknown, so due status cannot be established.`
+        : `Documented interval: ${timing.interval}.`,
+      confidence: mechanicConfidence(rule.evidence), evidenceIds: [rule.evidence.id],
+      unresolvedAttributes: scheduleOnly ? ["serviceHistory"] : [], inspectionRuleIds: [], serviceProcedureIds: [], componentIds: [], relatedPartTypeIds: rule.relatedPartTypeIds,
     }];
   });
   return base({
-    request, resolution, vehicle, disposition: recommendations.length ? "ACTION" : "ABSTAIN",
+    request, resolution, vehicle, disposition: recommendations.some(({ status }) => status === "ACTIONABLE") ? "ACTION" : "ABSTAIN",
     codes: recommendations.length ? recommendations.map((item) => item.code) : ["NO_APPLICABLE_SERVICE"],
     recommendations, fitment: null, evidence: rules.map((rule) => rule.evidence), unresolvedAttributes: [],
   });

@@ -62,3 +62,11 @@ export function solutionSnapshot(context: SolutionContext, records: readonly unk
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
+
+export function unsupportedMaintenanceSnapshot(message: string): Prisma.InputJsonObject | undefined {
+  if (!/\b(?:maintenance (?:is due|schedule|plan)|scheduled service|service (?:is due|interval)|parts (?:are )?(?:required|needed) for (?:this|a|the) service)\b/i.test(message)) return undefined;
+  return {
+    summary: "No authorized maintenance schedule is available in this parts catalog. Use a reviewed schedule for this vehicle before deciding what is due or which parts are required.",
+    cases: [{ status: "UNSUPPORTED", reasons: [], evidenceReferences: [], questions: [] }],
+  };
+}
