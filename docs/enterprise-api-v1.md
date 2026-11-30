@@ -62,3 +62,33 @@ No production client or secret is created automatically. The additive enterprise
 ## Fitment interpretation
 
 Fitment is one of four explicit states: `VERIFIED_COMPATIBLE`, `CONDITIONALLY_COMPATIBLE`, `INCOMPATIBLE`, or `INSUFFICIENT_INFORMATION`. A positive applicability record can support compatibility, but absence or mismatch in a non-exhaustive catalog never proves incompatibility. Only an explicit exclusion does. This prevents the API from converting incomplete supplier data into unsafe certainty.
+## Parts enquiry pilot
+
+Use `POST /api/v1/parts/enquiries` with an authorized dataset revision. The credential needs `parts:enquiry:execute`, an active `parts.enquiry.execute` entitlement, and a quota policy. Test keys can use sample revisions. Live keys can use private customer revisions that belong to their organization.
+
+```sh
+curl --fail-with-body https://supercardash.com/api/v1/parts/enquiries \
+  -H "Authorization: Bearer $SCD_API_KEY" \
+  -H "Idempotency-Key: $SCD_ENQUIRY_KEY" \
+  -H 'Content-Type: application/json' \
+  --data "{"datasetRevisionId":"$SCD_DATASET_REVISION","message":"I need one engine air filter.","vehicle":{"mode":"MODEL","make":"Honda","model":"Civic","year":2020}}"
+```
+
+```js
+const response = await fetch("https://supercardash.com/api/v1/parts/enquiries", {
+  method: "POST",
+  headers: {
+    Authorization: `Bearer ${process.env.SCD_API_KEY}`,
+    "Content-Type": "application/json",
+    "Idempotency-Key": process.env.SCD_ENQUIRY_KEY,
+  },
+  body: JSON.stringify({
+    datasetRevisionId: process.env.SCD_DATASET_REVISION,
+    message: "I need one engine air filter.",
+    vehicle: { mode: "MODEL", make: "Honda", model: "Civic", year: 2020 },
+  }),
+});
+console.log(await response.json());
+```
+
+For a clarification, send `{ "conversationId": "...", "replyToRunId": "...", "message": "The factory airbox is installed." }` with a new key. Replay the same body with the same key to retrieve a run or result without another execution debit. A changed body with the same key returns HTTP 409.

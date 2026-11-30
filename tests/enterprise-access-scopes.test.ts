@@ -18,3 +18,8 @@ test("vehicle access never implies owner access", () => {
   assert.equal(canAccessEnterpriseResource(["vehicle:read"], "OWNER_DATA"), false);
   assert.equal(requiredEnterpriseScope("OWNER_DATA"), "vehicle-owner:read");
 });
+
+test("parts enquiry execution requires its own explicit scope", () => {
+  assert.equal(canAccessEnterpriseResource(["parts:read", "fitment:evaluate"], "PARTS_ENQUIRY_EXECUTION"), false);
+  assert.equal(canAccessEnterpriseResource(["parts:enquiry:execute"], "PARTS_ENQUIRY_EXECUTION"), true);
+});

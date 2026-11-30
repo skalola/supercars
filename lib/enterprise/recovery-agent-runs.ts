@@ -18,7 +18,16 @@ export class RecoveryAgentRunError extends Error {
 type ConversationTurn = { message: string } & (
   { id: string } | { datasetRevisionId: string; title: string; vehicle: Prisma.InputJsonValue }
 );
-type RecoveryRunInput = { organizationId: string; actorUserId: string; idempotencyKey: string; source: unknown; parentRunId?: string; turn?: ConversationTurn };
+type RecoveryRunInput = {
+  organizationId: string;
+  actorUserId: string | null;
+  credential?: { id: string; environment: "test" | "live" };
+  idempotencyKey: string;
+  source: unknown;
+  parentRunId?: string;
+  turn?: ConversationTurn;
+  reserveExecutionUnit?: (tx: Prisma.TransactionClient, now: Date) => Promise<void>;
+};
 
 export async function runRecoveryAgent(input: RecoveryRunInput) {
   const idempotencyKey = input.idempotencyKey.trim();
@@ -28,7 +37,7 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
   if (!initialPreview.valid) throw Object.assign(new RecoveryAgentRunError("IMPORT_VALIDATION_FAILED", 422), { issues: initialPreview.issues });
   const requestRecords = source.records.filter((record): record is Record<string, unknown> => isRecord(record) && record.kind === "UNRESOLVED_REQUEST");
   if (requestRecords.length !== 1) throw new RecoveryAgentRunError("ONE_UNRESOLVED_REQUEST_REQUIRED", 422);
-  const inputHash = fingerprint(input.turn ? { source, turn: input.turn, parentRunId: input.parentRunId } : source);
+  const inputHash = fingerprint(input.turn ? { source, turn: input.turn, parentRunId: input.parentRunId, environment: input.credential?.environment } : source);
   const provider = "GROQ";
   const model = process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-20b";
   const run = await reserveRun({ ...input, idempotencyKey, inputHash, source, provider, model });
@@ -97,7 +106,7 @@ async function reserveRun(input: RecoveryRunInput & { inputHash: string; source:
       tx.enterpriseRecoveryAgentRun.count({ where: { status: { in: ACTIVE_STATUSES } } }),
       tx.enterpriseRecoveryAgentRun.count({ where: { createdAt: { gte: dayStart }, OR: [{ reservedTokens: { gt: 0 } }, { status: { in: ACTIVE_STATUSES } }] } }),
       tx.enterpriseRecoveryAgentRun.count({ where: { organizationId: input.organizationId, createdAt: { gte: dayStart }, OR: [{ reservedTokens: { gt: 0 } }, { status: { in: ACTIVE_STATUSES } }] } }),
-      tx.enterpriseRecoveryAgentRun.count({ where: { actorUserId: input.actorUserId, createdAt: { gte: dayStart }, OR: [{ reservedTokens: { gt: 0 } }, { status: { in: ACTIVE_STATUSES } }] } }),
+      tx.enterpriseRecoveryAgentRun.count({ where: { ...(input.credential ? { actorCredentialId: input.credential.id, organizationId: input.organizationId } : { actorUserId: input.actorUserId }), createdAt: { gte: dayStart }, OR: [{ reservedTokens: { gt: 0 } }, { status: { in: ACTIVE_STATUSES } }] } }),
       tx.enterpriseRecoveryAgentRun.aggregate({ where: { createdAt: { gte: minuteStart } }, _sum: { reservedTokens: true } }),
       tx.enterpriseRecoveryAgentRun.aggregate({ where: { createdAt: { gte: dayStart } }, _sum: { reservedTokens: true } }),
     ]);
@@ -107,6 +116,7 @@ async function reserveRun(input: RecoveryRunInput & { inputHash: string; source:
     if (organizationDaily >= 10 || userDaily >= 5) throw new RecoveryAgentRunError("PROSPECT_DAILY_LIMIT_REACHED", 429, nextUtcDay(dayStart));
     if ((minuteTokens._sum.reservedTokens ?? 0) + runTokens > boundedNumber(process.env.RECOVERY_AI_MAX_TOKENS_PER_MINUTE, 7_000, 1_000, 100_000)) throw new RecoveryAgentRunError("TOKEN_MINUTE_LIMIT_REACHED", 429, new Date(now.getTime() + 60_000));
     if ((dailyTokens._sum.reservedTokens ?? 0) + runTokens > boundedNumber(process.env.RECOVERY_AI_MAX_TOKENS_PER_DAY, 150_000, 10_000, 1_000_000)) throw new RecoveryAgentRunError("TOKEN_DAILY_LIMIT_REACHED", 429, nextUtcDay(dayStart));
+    await input.reserveExecutionUnit?.(tx, now);
     let conversationId: string | undefined;
     if (input.turn && "id" in input.turn) {
       conversationId = input.turn.id;
@@ -120,11 +130,11 @@ async function reserveRun(input: RecoveryRunInput & { inputHash: string; source:
     } else if (input.turn) {
       const { datasetRevisionId, title, vehicle } = input.turn;
       const conversation = await tx.enterpriseEnquiryConversation.create({
-        data: { organizationId: input.organizationId, datasetRevisionId, creatorUserId: input.actorUserId, title, vehicle }, select: { id: true },
+        data: { organizationId: input.organizationId, datasetRevisionId, creatorUserId: input.actorUserId, creatorCredentialId: input.credential?.id, credentialEnvironment: input.credential?.environment, title, vehicle }, select: { id: true },
       });
       conversationId = conversation.id;
     }
-    const value = await tx.enterpriseRecoveryAgentRun.create({ data: { organizationId: input.organizationId, actorUserId: input.actorUserId, parentRunId: input.parentRunId, conversationId, conversationMessage: input.turn?.message, idempotencyKey: input.idempotencyKey, inputHash: input.inputHash, provider: input.provider, model: input.model, input: input.source as unknown as Prisma.InputJsonValue, reservedTokens: runTokens, estimatedCostMicros: 0 }, select: runSelect });
+    const value = await tx.enterpriseRecoveryAgentRun.create({ data: { organizationId: input.organizationId, actorUserId: input.actorUserId, actorCredentialId: input.credential?.id, parentRunId: input.parentRunId, conversationId, conversationMessage: input.turn?.message, idempotencyKey: input.idempotencyKey, inputHash: input.inputHash, provider: input.provider, model: input.model, input: input.source as unknown as Prisma.InputJsonValue, reservedTokens: runTokens, estimatedCostMicros: 0 }, select: runSelect });
     return { replayed: false as const, value };
   });
 }

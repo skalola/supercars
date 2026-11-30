@@ -3,8 +3,8 @@ export const ENTERPRISE_API_VERSION = "2026-11-29" as const;
 export type EnterpriseUsage = {
   operation: string;
   units: number;
-  remaining: number;
-  resetsAt: string;
+  remaining: number | null;
+  resetsAt: string | null;
 };
 
 export function enterpriseRequestId(value: string | null) {

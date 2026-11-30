@@ -10,6 +10,16 @@ const runtime = readFileSync(join(root, "lib/enterprise/recovery-agent-runs.ts")
 const route = readFileSync(join(root, "app/api/account/enterprise-recovery-agent-runs/route.ts"), "utf8");
 const schema = readFileSync(join(root, "prisma/schema.prisma"), "utf8");
 
+test("execution-unit reservation runs inside the idempotency transaction after replay detection", () => {
+  const reservation = runtime.slice(runtime.indexOf("async function reserveRun"), runtime.indexOf("async function finishCancelled"));
+  const lock = reservation.indexOf("pg_advisory_xact_lock");
+  const replay = reservation.indexOf("if (existing)");
+  const debit = reservation.indexOf("input.reserveExecutionUnit");
+  const create = reservation.indexOf("tx.enterpriseRecoveryAgentRun.create");
+  assert.ok(lock >= 0 && lock < replay && replay < debit && debit < create);
+  assert.match(reservation, /reserveExecutionUnit\?\.\(tx, now\)/);
+});
+
 test("an explicit engine air filter request survives missing model extraction", () => {
   assert.equal(explicitEngineAirFilter("I need an engine air filter for a 2020 Honda Civic."), "engine air filter");
   assert.equal(explicitEngineAirFilter("I need a cabin air filter for a 2020 Honda Civic."), null);

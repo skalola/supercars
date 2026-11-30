@@ -767,7 +767,9 @@ model EnterpriseEnquiryConversation {
   id                String   @id @default(uuid())
   organizationId    String
   datasetRevisionId String
-  creatorUserId     String
+  creatorUserId     String?
+  creatorCredentialId String?
+  credentialEnvironment String?
   title             String
   vehicle           Json
   createdAt         DateTime @default(now())
@@ -785,6 +787,7 @@ model EnterpriseRecoveryAgentRun {
   id                  String    @id @default(uuid())
   organizationId      String
   actorUserId         String?
+  actorCredentialId   String?
   recoveryCaseId      String?
   parentRunId         String?
   conversationId      String?

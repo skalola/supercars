@@ -11,6 +11,90 @@ components:
       scheme: bearer
       bearerFormat: scd_test.keyId.secret
   schemas:
+    PartsEnquiryInput:
+      oneOf:
+        - type: object
+          additionalProperties: false
+          required: [datasetRevisionId, message, vehicle]
+          properties:
+            datasetRevisionId: { type: string, minLength: 1, maxLength: 160 }
+            message: { type: string, minLength: 1, maxLength: 1000 }
+            vehicle:
+              oneOf:
+                - type: object
+                  additionalProperties: false
+                  required: [mode, vin]
+                  properties:
+                    mode: { const: VIN }
+                    vin: { type: string, pattern: '^[A-HJ-NPR-Z0-9]{17}$' }
+                - type: object
+                  additionalProperties: false
+                  required: [mode, make, model]
+                  properties:
+                    mode: { const: MODEL }
+                    make: { type: string, minLength: 1, maxLength: 100 }
+                    model: { type: string, minLength: 1, maxLength: 140 }
+                    year: { type: integer, minimum: 1886, maximum: 2200 }
+                    variant: { type: string, minLength: 1, maxLength: 160 }
+        - type: object
+          additionalProperties: false
+          required: [conversationId, replyToRunId, message]
+          properties:
+            conversationId: { type: string, minLength: 1, maxLength: 160 }
+            replyToRunId: { type: string, minLength: 1, maxLength: 160 }
+            message: { type: string, minLength: 1, maxLength: 500 }
+    PartsEnquiryResponse:
+      type: object
+      required: [requestId, apiVersion, data, usage, evidence, warnings, unresolvedAttributes]
+      properties:
+        requestId: { type: string }
+        apiVersion: { const: '2026-11-29' }
+        evidence: { type: array, items: {} }
+        warnings: { type: array, items: { type: string } }
+        unresolvedAttributes: { type: array, items: { type: string } }
+        usage:
+          type: object
+          required: [operation, units, remaining, resetsAt]
+          properties:
+            operation: { const: parts.enquiry.execute }
+            units: { type: integer, enum: [0, 1] }
+            remaining: { type: [integer, 'null'], minimum: 0 }
+            resetsAt: { type: [string, 'null'], format: date-time }
+        data:
+          type: object
+          required: [version, runId, conversationId, executionState, decisionState, datasetRevision, replayed]
+          properties:
+            version: { const: '1.0' }
+            runId: { type: string }
+            conversationId: { type: string }
+            executionState: { enum: [RUNNING, CANCEL_REQUESTED, CANCELLED, FAILED, COMPLETED] }
+            decisionState: { enum: [NEEDS_CLARIFICATION, UNSUPPORTED, INVENTORY_REFRESH_REQUIRED, UNAVAILABLE, READY_FOR_APPROVAL, null] }
+            summary: { type: [string, 'null'] }
+            component: { type: [string, 'null'] }
+            caseId: { type: [string, 'null'] }
+            productReference: { type: [string, 'null'] }
+            evidenceReferences: { type: array, items: { type: string } }
+            questions: { type: array, items: { type: string } }
+            reasons: { type: array, items: { type: string } }
+            unresolvedConditions: { type: array, items: { type: string } }
+            usage:
+              type: object
+              properties:
+                totalTokens: { type: [integer, 'null'] }
+                durationMs: { type: [integer, 'null'] }
+            error: { type: [string, 'null'] }
+            retryAt: { type: [string, 'null'], format: date-time }
+            datasetRevision:
+              type: object
+              properties:
+                id: { type: string }
+                name: { type: string }
+                classification: { enum: [SAMPLE, CUSTOMER] }
+                sourceReference: { type: string }
+                checksum: { type: string }
+                recordCount: { type: integer }
+                importedAt: { type: string, format: date-time }
+            replayed: { type: boolean }
     Error:
       type: object
       required: [requestId, apiVersion, error]
@@ -25,6 +109,26 @@ components:
             message: { type: string }
             retryable: { type: boolean }
 paths:
+  /parts/enquiries:
+    post:
+      summary: Qualify a parts enquiry or answer its clarification
+      description: Requires parts:enquiry:execute and the parts.enquiry.execute entitlement. Test credentials may use sample revisions only. Send the identical request and key to recover an existing result without a new execution debit.
+      security: [{ bearerApiKey: [] }]
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: { type: string, minLength: 1, maxLength: 160 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PartsEnquiryInput' }
+      responses:
+        '200': { description: Existing result, content: { application/json: { schema: { $ref: '#/components/schemas/PartsEnquiryResponse' } } } }
+        '201': { description: New run result, content: { application/json: { schema: { $ref: '#/components/schemas/PartsEnquiryResponse' } } } }
+        '202': { description: Existing run still in progress, content: { application/json: { schema: { $ref: '#/components/schemas/PartsEnquiryResponse' } } } }
+        default: { description: Structured request or execution error, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
   /batches/vehicle-resolution:
     post:
       summary: Run a bounded, checkpointed vehicle-resolution batch

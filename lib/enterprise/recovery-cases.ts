@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import type { RecoveryCasePreview } from "@/modules/demand-recovery/domain/recovery-case-planner";
 import { isPilotCohortAssignmentAllowed, isPilotProtocolActive } from "@/modules/demand-recovery/domain/pilot-protocol";
 
-export async function persistRecoveryCases(input: { organizationId: string; actorUserId: string; source: unknown; cases: RecoveryCasePreview[] }, now = new Date()) {
+export async function persistRecoveryCases(input: { organizationId: string; actorUserId: string | null; source: unknown; cases: RecoveryCasePreview[] }, now = new Date()) {
   const sourceFingerprint = fingerprint(input.source);
   return prisma.$transaction(async (tx) => {
     const hasPilotAssignments = input.cases.some((item) => item.pilotCohort !== null);
@@ -75,7 +75,7 @@ const recoveryCaseSelect = {
   evidenceReferences: true, reasons: true, questions: true, proposedAction: true, updatedAt: true,
 } as const;
 
-function caseData(input: { organizationId: string; actorUserId: string }, item: RecoveryCasePreview, sourceFingerprint: string, pilotProtocolId: string | null) {
+function caseData(input: { organizationId: string; actorUserId: string | null }, item: RecoveryCasePreview, sourceFingerprint: string, pilotProtocolId: string | null) {
   return {
     organizationId: input.organizationId,
     createdById: input.actorUserId,

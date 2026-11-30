@@ -7,12 +7,22 @@ import { RecoveryAgentRunError, runRecoveryAgent } from "@/lib/enterprise/recove
 import { validateDatasetImport } from "@/modules/demand-recovery/domain/dataset-import";
 import { PARTNER_IMPORT_MAX_BYTES, PARTNER_IMPORT_VERSION } from "@/modules/demand-recovery/domain/partner-import";
 import { PARTS_ENQUIRY_VERSION, partsEnquiryIdempotencyKeySchema, partsEnquirySchema } from "@/modules/demand-recovery/domain/enquiry-contract";
+import { canAccessManufacturer, type EnterprisePrincipal } from "@/modules/enterprise/domain/api-client";
+import { reserveEnterpriseUsage } from "@/lib/enterprise/commercial-api-access";
+import { resolveVehicle } from "@/modules/vehicle-resolution/application/resolve-vehicle";
+import { nhtsaVinIdentityProvider, prismaVehicleCatalogResolver } from "@/lib/vehicles/vehicle-resolution-adapters";
 
 type Actor = { organizationId: string; actorUserId: string };
+type RunActor = { organizationId: string; actorUserId: string | null; credential?: EnterprisePrincipal };
+export const PARTS_ENQUIRY_OPERATION = "parts.enquiry.execute";
 const datasetSummary = { id: true, name: true, classification: true, sourceReference: true, checksum: true, recordCount: true, importedAt: true } as const;
 
+export function enquiryPilotSlug(userId: string) {
+  return `parts-pilot-${digest(userId).slice(0, 32)}`;
+}
+
 export async function startEnquiryPilot(actorUserId: string) {
-  const slug = `parts-pilot-${digest(actorUserId).slice(0, 32)}`;
+  const slug = enquiryPilotSlug(actorUserId);
   return prisma.$transaction(async (tx) => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${slug}))`;
     const existing = await tx.enterpriseOrganization.findUnique({ where: { slug }, select: { id: true } });
@@ -67,23 +77,57 @@ export async function saveEnquiryDataset(actor: Actor, input: { name: string; so
 
 export async function executePartsEnquiry(actor: Actor, rawInput: unknown, rawKey: unknown) {
   await authorize(actor);
+  return executeEnquiry(actor, rawInput, rawKey);
+}
+
+export async function executeCommercialPartsEnquiry(principal: EnterprisePrincipal, rawInput: unknown, rawKey: unknown) {
+  const now = new Date();
+  const entitlement = await prisma.enterpriseEntitlement.findUnique({
+    where: { organizationId_environment_operation: { organizationId: principal.tenantId, environment: principal.environment, operation: PARTS_ENQUIRY_OPERATION } },
+    select: { status: true, startsAt: true, endsAt: true },
+  });
+  if (entitlement?.status !== "ACTIVE" || entitlement.startsAt > now || (entitlement.endsAt && entitlement.endsAt <= now)) throw new RecoveryAgentRunError("NOT_ENTITLED", 403);
+  return executeEnquiry({ organizationId: principal.tenantId, actorUserId: null, credential: principal }, rawInput, rawKey);
+}
+
+async function executeEnquiry(actor: RunActor, rawInput: unknown, rawKey: unknown) {
   const parsed = partsEnquirySchema.safeParse(rawInput);
   const key = partsEnquiryIdempotencyKeySchema.safeParse(rawKey);
   if (!parsed.success || !key.success) throw new RecoveryAgentRunError("ENQUIRY_INPUT_INVALID", 400);
   const input = parsed.data;
+  const metering: { remaining: number | null; resetsAt: string | null } = { remaining: null, resetsAt: null };
+  const reserveExecutionUnit = actor.credential ? async (tx: Prisma.TransactionClient, now: Date) => {
+    const result = await reserveEnterpriseUsage(tx, actor.credential!, PARTS_ENQUIRY_OPERATION, now);
+    if (!result.allowed) throw new RecoveryAgentRunError(result.code, result.code === "QUOTA_EXCEEDED" ? 429 : result.code === "NOT_ENTITLED" ? 403 : 503);
+    metering.remaining = result.remaining;
+    metering.resetsAt = result.resetsAt.toISOString();
+  } : undefined;
+  const runActor = { ...actor, reserveExecutionUnit };
   const { run, datasetRevision } = "conversationId" in input
-    ? await replyToEnquiry(actor, input, key.data)
-    : await startEnquiry(actor, input, key.data);
-  return { ...enquiryResult(run), datasetRevision, replayed: run.replayed };
+    ? await replyToEnquiry(runActor, input, key.data)
+    : await startEnquiry(runActor, input, key.data);
+  return { ...enquiryResult(run), datasetRevision, replayed: run.replayed, metering };
 }
 
-async function startEnquiry(actor: Actor, input: Extract<ReturnType<typeof partsEnquirySchema.parse>, { datasetRevisionId: string }>, key: string) {
+type ExecutionActor = RunActor & Pick<Parameters<typeof runRecoveryAgent>[0], "reserveExecutionUnit">;
+
+async function startEnquiry(actor: ExecutionActor, input: Extract<ReturnType<typeof partsEnquirySchema.parse>, { datasetRevisionId: string }>, key: string) {
   const dataset = await prisma.enterpriseEnquiryDatasetRevision.findUnique({
     where: { organizationId_id: { organizationId: actor.organizationId, id: input.datasetRevisionId } }, select: { ...datasetSummary, records: true },
   });
   if (!dataset || !Array.isArray(dataset.records)) throw new RecoveryAgentRunError("DATASET_NOT_FOUND", 404);
+  restrictDataset(actor.credential, dataset.classification);
   const { vehicle } = input;
-  const context = vehicle.mode === "VIN" ? { vin: vehicle.vin } : { make: vehicle.make, model: vehicle.model, year: vehicle.year };
+  let context: { vin?: string; make?: string; model?: string; year?: number } = vehicle.mode === "VIN" ? { vin: vehicle.vin } : { make: vehicle.make, model: vehicle.model, year: vehicle.year };
+  if (actor.credential && vehicle.mode === "VIN") {
+    const { resolution } = await resolveVehicle({ request: vehicle, catalog: prismaVehicleCatalogResolver, vinProvider: nhtsaVinIdentityProvider });
+    const candidate = resolution.candidate;
+    if (!candidate) throw new RecoveryAgentRunError("VEHICLE_NOT_RESOLVED", resolution.status === "PROVIDER_UNAVAILABLE" ? 503 : 422);
+    requireManufacturer(actor.credential, candidate.makeSlug);
+    context = { vin: vehicle.vin, make: candidate.makeName, model: candidate.modelName, year: candidate.year ?? undefined };
+  } else if (actor.credential && vehicle.mode === "MODEL") {
+    requireManufacturer(actor.credential, makeSlug(vehicle.make));
+  }
   const source = { version: PARTNER_IMPORT_VERSION, records: [
     { kind: "UNRESOLVED_REQUEST", externalId: digest([actor.organizationId, key]), requestText: input.message, ...context },
     ...dataset.records,
@@ -95,13 +139,20 @@ async function startEnquiry(actor: Actor, input: Extract<ReturnType<typeof parts
   return { run, datasetRevision };
 }
 
-async function replyToEnquiry(actor: Actor, input: Extract<ReturnType<typeof partsEnquirySchema.parse>, { conversationId: string }>, key: string) {
+async function replyToEnquiry(actor: ExecutionActor, input: Extract<ReturnType<typeof partsEnquirySchema.parse>, { conversationId: string }>, key: string) {
   const parent = await prisma.enterpriseRecoveryAgentRun.findFirst({
     where: { organizationId: actor.organizationId, conversationId: input.conversationId, id: input.replyToRunId },
-    select: { input: true, conversation: { select: { datasetRevision: { select: datasetSummary } } } },
+    select: { input: true, conversation: { select: { credentialEnvironment: true, datasetRevision: { select: datasetSummary } } } },
   });
   if (!parent?.conversation) throw new RecoveryAgentRunError("RUN_NOT_FOUND", 404);
   if (!isObject(parent.input) || !Array.isArray(parent.input.records)) throw new RecoveryAgentRunError("RUN_CONTEXT_INVALID", 409);
+  if (actor.credential) {
+    restrictDataset(actor.credential, parent.conversation.datasetRevision.classification);
+    if (parent.conversation.credentialEnvironment && parent.conversation.credentialEnvironment !== actor.credential.environment) throw new RecoveryAgentRunError("RUN_NOT_FOUND", 404);
+    const previous = parent.input.records.find((row) => isObject(row) && row.kind === "UNRESOLVED_REQUEST");
+    if (!isObject(previous) || typeof previous.make !== "string") throw new RecoveryAgentRunError("VEHICLE_NOT_RESOLVED", 422);
+    requireManufacturer(actor.credential, makeSlug(previous.make));
+  }
   const records = parent.input.records.map((row) => isObject(row) && row.kind === "UNRESOLVED_REQUEST"
     ? { ...row, requestText: `${String(row.requestText)}\nClarification answer: ${input.message}` }
     : row);
@@ -148,4 +199,16 @@ function digest(value: unknown) {
 
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function restrictDataset(principal: EnterprisePrincipal | undefined, classification: string) {
+  if (principal && classification !== (principal.environment === "test" ? "SAMPLE" : "CUSTOMER")) throw new RecoveryAgentRunError("DATASET_NOT_FOUND", 404);
+}
+
+function makeSlug(make: string) {
+  return make.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+function requireManufacturer(principal: EnterprisePrincipal, slug: string) {
+  if (!slug || !canAccessManufacturer(principal, slug)) throw new RecoveryAgentRunError("MANUFACTURER_RESTRICTED", 403);
 }

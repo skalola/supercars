@@ -11,74 +11,83 @@ import { SANDBOX_MAX_REQUESTS_PER_WINDOW, SANDBOX_MIN_WINDOW_SECONDS } from "@/m
 export const enterpriseCommercialClients = prismaEnterpriseApiClientRepository;
 export const enterpriseCommercialSecretVerifier = verifyEnterpriseApiSecret;
 
-export const prismaEnterpriseUsageRepository: EnterpriseUsageRepository = {
-  async reserve(principal, operation, now) {
-    const [entitlementRow, quotaRow] = await Promise.all([
-      prisma.enterpriseEntitlement.findUnique({
-        where: { organizationId_environment_operation: {
-          organizationId: principal.tenantId,
-          environment: principal.environment,
-          operation,
-        } },
-        select: { organizationId: true, environment: true, operation: true, status: true, startsAt: true, endsAt: true },
-      }),
-      prisma.enterpriseQuotaPolicy.findUnique({
-        where: { organizationId_environment_operation: {
-          organizationId: principal.tenantId,
-          environment: principal.environment,
-          operation,
-        } },
-        select: { organizationId: true, environment: true, operation: true, status: true, windowSeconds: true, requestLimit: true },
-      }),
-    ]);
-    const entitlement = entitlementRow && validEntitlementStatus(entitlementRow.status)
-      ? { ...entitlementRow, environment: principal.environment, status: entitlementRow.status }
-      : null;
-    const quota = quotaRow && validQuotaStatus(quotaRow.status)
-      ? {
-          ...quotaRow,
-          environment: principal.environment,
-          status: quotaRow.status,
-          windowSeconds: principal.environment === "test"
-            ? Math.max(quotaRow.windowSeconds, SANDBOX_MIN_WINDOW_SECONDS)
-            : quotaRow.windowSeconds,
-          requestLimit: principal.environment === "test"
-            ? Math.min(quotaRow.requestLimit, SANDBOX_MAX_REQUESTS_PER_WINDOW)
-            : quotaRow.requestLimit,
-        }
-      : null;
-    const access = evaluateEnterpriseCommercialAccess({
-      organizationId: principal.tenantId,
-      environment: principal.environment,
-      operation,
-      entitlement,
-      quota,
-      currentUsage: 0,
-      now,
-    });
-    if (!access.allowed) return access;
+const reserveUsage = (principal: EnterprisePrincipal, operation: string, now: Date) => reserveEnterpriseUsage(prisma, principal, operation, now);
 
-    const windowSeconds = quota!.windowSeconds;
-    const bucketMillis = windowSeconds * 1000;
-    const bucketStart = new Date(Math.floor(now.getTime() / bucketMillis) * bucketMillis);
-    const rows = await prisma.$queryRaw<Array<{ requestCount: number }>>(Prisma.sql`
-      INSERT INTO "EnterpriseUsageBucket"
-        ("id", "organizationId", "environment", "operation", "bucketStart", "requestCount", "createdAt", "updatedAt")
-      VALUES
-        (${crypto.randomUUID()}, ${principal.tenantId}, ${principal.environment}, ${operation}, ${bucketStart}, 1, NOW(), NOW())
-      ON CONFLICT ("organizationId", "environment", "operation", "bucketStart")
-      DO UPDATE SET "requestCount" = "EnterpriseUsageBucket"."requestCount" + 1, "updatedAt" = NOW()
-      WHERE "EnterpriseUsageBucket"."requestCount" < ${quota!.requestLimit}
-      RETURNING "requestCount"
-    `);
-    if (rows.length === 0) return { allowed: false, code: "QUOTA_EXCEEDED" };
-    return {
-      allowed: true,
-      remaining: quota!.requestLimit - rows[0].requestCount,
-      resetsAt: new Date(bucketStart.getTime() + bucketMillis),
-    };
-  },
-};
+export const prismaEnterpriseUsageRepository: EnterpriseUsageRepository = { reserve: reserveUsage };
+
+type UsageStore = Pick<Prisma.TransactionClient, "enterpriseEntitlement" | "enterpriseQuotaPolicy" | "$queryRaw">;
+
+export async function reserveEnterpriseUsage(
+  store: UsageStore,
+  principal: EnterprisePrincipal,
+  operation: string,
+  now: Date,
+): ReturnType<EnterpriseUsageRepository["reserve"]> {
+  const [entitlementRow, quotaRow] = await Promise.all([
+    store.enterpriseEntitlement.findUnique({
+      where: { organizationId_environment_operation: {
+        organizationId: principal.tenantId,
+        environment: principal.environment,
+        operation,
+      } },
+      select: { organizationId: true, environment: true, operation: true, status: true, startsAt: true, endsAt: true },
+    }),
+    store.enterpriseQuotaPolicy.findUnique({
+      where: { organizationId_environment_operation: {
+        organizationId: principal.tenantId,
+        environment: principal.environment,
+        operation,
+      } },
+      select: { organizationId: true, environment: true, operation: true, status: true, windowSeconds: true, requestLimit: true },
+    }),
+  ]);
+  const entitlement = entitlementRow && validEntitlementStatus(entitlementRow.status)
+    ? { ...entitlementRow, environment: principal.environment, status: entitlementRow.status }
+    : null;
+  const quota = quotaRow && validQuotaStatus(quotaRow.status)
+    ? {
+        ...quotaRow,
+        environment: principal.environment,
+        status: quotaRow.status,
+        windowSeconds: principal.environment === "test"
+          ? Math.max(quotaRow.windowSeconds, SANDBOX_MIN_WINDOW_SECONDS)
+          : quotaRow.windowSeconds,
+        requestLimit: principal.environment === "test"
+          ? Math.min(quotaRow.requestLimit, SANDBOX_MAX_REQUESTS_PER_WINDOW)
+          : quotaRow.requestLimit,
+      }
+    : null;
+  const access = evaluateEnterpriseCommercialAccess({
+    organizationId: principal.tenantId,
+    environment: principal.environment,
+    operation,
+    entitlement,
+    quota,
+    currentUsage: 0,
+    now,
+  });
+  if (!access.allowed) return access;
+
+  const windowSeconds = quota!.windowSeconds;
+  const bucketMillis = windowSeconds * 1000;
+  const bucketStart = new Date(Math.floor(now.getTime() / bucketMillis) * bucketMillis);
+  const rows = await store.$queryRaw<Array<{ requestCount: number }>>(Prisma.sql`
+    INSERT INTO "EnterpriseUsageBucket"
+      ("id", "organizationId", "environment", "operation", "bucketStart", "requestCount", "createdAt", "updatedAt")
+    VALUES
+      (${crypto.randomUUID()}, ${principal.tenantId}, ${principal.environment}, ${operation}, ${bucketStart}, 1, NOW(), NOW())
+    ON CONFLICT ("organizationId", "environment", "operation", "bucketStart")
+    DO UPDATE SET "requestCount" = "EnterpriseUsageBucket"."requestCount" + 1, "updatedAt" = NOW()
+    WHERE "EnterpriseUsageBucket"."requestCount" < ${quota!.requestLimit}
+    RETURNING "requestCount"
+  `);
+  if (rows.length === 0) return { allowed: false, code: "QUOTA_EXCEEDED" };
+  return {
+    allowed: true,
+    remaining: quota!.requestLimit - rows[0].requestCount,
+    resetsAt: new Date(bucketStart.getTime() + bucketMillis),
+  };
+}
 
 export async function recordEnterpriseAudit(input: {
   requestId: string;

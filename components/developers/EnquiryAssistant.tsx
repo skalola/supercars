@@ -23,6 +23,7 @@ type Result = {
 type Conversation = {
   id: string;
   title: string;
+  vehicle: { mode: "VIN"; vin: string } | { mode: "MODEL"; make: string; model: string; year?: number; variant?: string };
   datasetRevision: { id: string; name: string; classification: string };
   turns: { message: string; result: Result }[];
 };
@@ -133,6 +134,11 @@ export function EnquiryAssistant({ organizations }: { organizations: Organizatio
           </article>
         ))}
         {error && <p role="alert">{error}</p>}
+        {conversation && last?.executionState === "COMPLETED" && <details>
+          <summary>Use this in your application</summary>
+          <p className="developer-muted">POST /api/v1/parts/enquiries. Send your API key and a new Idempotency-Key with the request.</p>
+          <pre className="developer-api-example">{JSON.stringify({ datasetRevisionId: conversation.datasetRevision.id, message: conversation.turns[0]?.message, vehicle: conversation.vehicle }, null, 2)}</pre>
+        </details>}
         {(!last || last.decisionState === "NEEDS_CLARIFICATION") && <form onSubmit={submit}>
           {!conversation && <>
             <label>Dataset<select name="dataset" required defaultValue=""><option value="" disabled>Select a saved revision</option>{organization.enquiryDatasetRevisions.map(({ id, name, classification }) => <option key={id} value={id}>{name} ({classification === "SAMPLE" ? "sample" : "private"})</option>)}</select></label>
