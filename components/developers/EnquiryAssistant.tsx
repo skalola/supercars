@@ -404,6 +404,7 @@ function StockSummary({ stock }: { stock?: NonNullable<Result["qualification"]>[
   return <p className="assistant-stock">
     <strong>Stock:</strong> {stock.availableQuantity} {stock.availableQuantity === 1 ? "package" : "packages"} recorded
     {typeof stock.unitsPerPackage === "number" && ` · ${stock.unitsPerPackage} ${stock.unitsPerPackage === 1 ? "unit" : "units"} per package`}
+    {typeof stock.unitPriceMinor === "number" && ` · ${formatRecordedPrice(stock.unitPriceMinor, stock.currency)} per package`}
     {checkedLabel && ` · Checked ${checkedLabel}`}
     {!fresh(stock.checkedAt, new Date()) && <span className="assistant-stock-stale"> · Refresh needed</span>}
   </p>;
