@@ -31,3 +31,7 @@ The same pure decision policy is unit tested for fail-closed behavior and demons
 ## Next batch
 
 Define bounded partner-data contracts for unresolved requests, vehicle context, approved applications/supersessions, inventory constraints, and outcomes. Add an authorized small-file import with validation, tenant isolation, dry-run preview, and no automatic external actions.
+
+## Batch 2 completion
+
+The Integration Center now provides an authenticated, organization-scoped JSON dry run for up to 100 records or 128 KiB. It validates unresolved requests, application/supersession references, inventory constraints, and outcomes. It returns only a preview summary and validation issues: no imported data is persisted, no private history is dereferenced, and no workflow or external action runs. Embedded owner history and documents fail validation.
