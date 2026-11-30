@@ -474,6 +474,8 @@ model EnterpriseOrganization {
   recoveryHandoffPackages EnterpriseRecoveryHandoffPackage[]
   recoveryPilotProtocol   EnterpriseRecoveryPilotProtocol?
   recoveryAgentRuns       EnterpriseRecoveryAgentRun[]
+  enquiryDatasetRevisions EnterpriseEnquiryDatasetRevision[]
+  enquiryConversations    EnterpriseEnquiryConversation[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -743,12 +745,50 @@ model EnterpriseRecoveryCase {
   @@index([pilotProtocolId, pilotCohort, createdAt])
 }
 
+model EnterpriseEnquiryDatasetRevision {
+  id              String   @id @default(uuid())
+  organizationId  String
+  name            String
+  classification  String
+  sourceReference  String
+  checksum        String
+  recordCount     Int
+  records         Json
+  importedAt      DateTime @default(now())
+
+  organization  EnterpriseOrganization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  conversations EnterpriseEnquiryConversation[]
+
+  @@unique([organizationId, id])
+  @@index([organizationId, importedAt])
+}
+
+model EnterpriseEnquiryConversation {
+  id                String   @id @default(uuid())
+  organizationId    String
+  datasetRevisionId String
+  creatorUserId     String
+  title             String
+  vehicle           Json
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  organization   EnterpriseOrganization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  datasetRevision EnterpriseEnquiryDatasetRevision @relation(fields: [organizationId, datasetRevisionId], references: [organizationId, id], onDelete: NoAction, map: "EnterpriseEnquiryConversation_dataset_fkey")
+  runs           EnterpriseRecoveryAgentRun[]
+
+  @@unique([organizationId, id])
+  @@index([organizationId, updatedAt])
+}
+
 model EnterpriseRecoveryAgentRun {
   id                  String    @id @default(uuid())
   organizationId      String
   actorUserId         String?
   recoveryCaseId      String?
   parentRunId         String?
+  conversationId      String?
+  conversationMessage String?
   idempotencyKey      String
   inputHash           String
   status              String    @default("RUNNING")
@@ -776,6 +816,7 @@ model EnterpriseRecoveryAgentRun {
   recoveryCase EnterpriseRecoveryCase?      @relation(fields: [recoveryCaseId], references: [id], onDelete: SetNull)
   parentRun    EnterpriseRecoveryAgentRun?  @relation("RecoveryAgentRunResume", fields: [parentRunId], references: [id], onDelete: SetNull)
   resumedRuns  EnterpriseRecoveryAgentRun[] @relation("RecoveryAgentRunResume")
+  conversation EnterpriseEnquiryConversation? @relation(fields: [organizationId, conversationId], references: [organizationId, id], onDelete: Cascade, map: "EnterpriseRecoveryAgentRun_conversation_fkey")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -785,6 +826,7 @@ model EnterpriseRecoveryAgentRun {
   @@index([organizationId, status, updatedAt])
   @@index([actorUserId, createdAt])
   @@index([parentRunId, createdAt])
+  @@index([organizationId, conversationId, createdAt], map: "EnterpriseRecoveryAgentRun_organizationId_conversationId_create")
 }
 
 model EnterpriseRecoveryPilotProtocol {

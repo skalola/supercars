@@ -15,7 +15,12 @@ export class RecoveryAgentRunError extends Error {
   constructor(public readonly code: string, public readonly status: number, public readonly retryAt: Date | null = null) { super(code); }
 }
 
-export async function runRecoveryAgent(input: { organizationId: string; actorUserId: string; idempotencyKey: string; source: unknown; parentRunId?: string }) {
+type ConversationTurn = { message: string } & (
+  { id: string } | { datasetRevisionId: string; title: string; vehicle: Prisma.InputJsonValue }
+);
+type RecoveryRunInput = { organizationId: string; actorUserId: string; idempotencyKey: string; source: unknown; parentRunId?: string; turn?: ConversationTurn };
+
+export async function runRecoveryAgent(input: RecoveryRunInput) {
   const idempotencyKey = input.idempotencyKey.trim();
   if (!idempotencyKey || idempotencyKey.length > 160) throw new RecoveryAgentRunError("IDEMPOTENCY_KEY_INVALID", 400);
   const source = asSource(input.source);
@@ -23,7 +28,7 @@ export async function runRecoveryAgent(input: { organizationId: string; actorUse
   if (!initialPreview.valid) throw Object.assign(new RecoveryAgentRunError("IMPORT_VALIDATION_FAILED", 422), { issues: initialPreview.issues });
   const requestRecords = source.records.filter((record): record is Record<string, unknown> => isRecord(record) && record.kind === "UNRESOLVED_REQUEST");
   if (requestRecords.length !== 1) throw new RecoveryAgentRunError("ONE_UNRESOLVED_REQUEST_REQUIRED", 422);
-  const inputHash = fingerprint(source);
+  const inputHash = fingerprint(input.turn ? { source, turn: input.turn, parentRunId: input.parentRunId } : source);
   const provider = "GROQ";
   const model = process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-20b";
   const run = await reserveRun({ ...input, idempotencyKey, inputHash, source, provider, model });
@@ -31,7 +36,7 @@ export async function runRecoveryAgent(input: { organizationId: string; actorUse
 
   try {
     const request = requestRecords[0];
-    const providerResult = await interpretRecoveryRequest(String(request.requestText), (toolRequest) => retrieveEvidence(source, request, toolRequest));
+    const providerResult = await interpretRecoveryRequest(String(request.requestText), (toolRequest) => retrieveEvidence(source, request, toolRequest, !input.turn));
     const enrichedSource = applyInterpretation(source, request, providerResult.interpretation, providerResult.evidence.resolvedVehicle, providerResult.evidence.records);
     const preview = previewPartnerImport(enrichedSource);
     if (!preview.valid) throw Object.assign(new RecoveryAgentRunError("INTERPRETATION_VALIDATION_FAILED", 422), { issues: preview.issues });
@@ -64,7 +69,7 @@ export async function runRecoveryAgent(input: { organizationId: string; actorUse
 export async function resumeRecoveryAgent(input: { organizationId: string; actorUserId: string; parentRunId: string; idempotencyKey: string; answer: string }) {
   const answer = input.answer.trim();
   if (!answer || answer.length > 500) throw new RecoveryAgentRunError("CLARIFICATION_ANSWER_INVALID", 400);
-  const parent = await prisma.enterpriseRecoveryAgentRun.findFirst({ where: { id: input.parentRunId, organizationId: input.organizationId }, select: { id: true, input: true, recoveryCase: { select: { status: true } } } });
+  const parent = await prisma.enterpriseRecoveryAgentRun.findFirst({ where: { id: input.parentRunId, organizationId: input.organizationId, conversationId: null }, select: { id: true, input: true, recoveryCase: { select: { status: true } } } });
   if (!parent) throw new RecoveryAgentRunError("RUN_NOT_FOUND", 404);
   if (parent.recoveryCase?.status !== "NEEDS_CLARIFICATION") throw new RecoveryAgentRunError("RUN_NOT_RESUMABLE", 409);
   const source = asSource(parent.input);
@@ -79,7 +84,7 @@ export async function requestRecoveryAgentCancellation(input: { organizationId: 
   return prisma.enterpriseRecoveryAgentRun.update({ where: { id: run.id }, data: { status: "CANCEL_REQUESTED", cancelRequestedAt: new Date() }, select: { id: true, status: true } });
 }
 
-async function reserveRun(input: { organizationId: string; actorUserId: string; idempotencyKey: string; inputHash: string; source: Source; provider: string; model: string; parentRunId?: string }) {
+async function reserveRun(input: RecoveryRunInput & { inputHash: string; source: Source; provider: string; model: string }) {
   return prisma.$transaction(async (tx) => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('recovery-agent-global'))`;
     const existing = await tx.enterpriseRecoveryAgentRun.findUnique({ where: { organizationId_idempotencyKey: { organizationId: input.organizationId, idempotencyKey: input.idempotencyKey } }, select: runSelect });
@@ -102,7 +107,24 @@ async function reserveRun(input: { organizationId: string; actorUserId: string; 
     if (organizationDaily >= 10 || userDaily >= 5) throw new RecoveryAgentRunError("PROSPECT_DAILY_LIMIT_REACHED", 429, nextUtcDay(dayStart));
     if ((minuteTokens._sum.reservedTokens ?? 0) + runTokens > boundedNumber(process.env.RECOVERY_AI_MAX_TOKENS_PER_MINUTE, 7_000, 1_000, 100_000)) throw new RecoveryAgentRunError("TOKEN_MINUTE_LIMIT_REACHED", 429, new Date(now.getTime() + 60_000));
     if ((dailyTokens._sum.reservedTokens ?? 0) + runTokens > boundedNumber(process.env.RECOVERY_AI_MAX_TOKENS_PER_DAY, 150_000, 10_000, 1_000_000)) throw new RecoveryAgentRunError("TOKEN_DAILY_LIMIT_REACHED", 429, nextUtcDay(dayStart));
-    const value = await tx.enterpriseRecoveryAgentRun.create({ data: { organizationId: input.organizationId, actorUserId: input.actorUserId, parentRunId: input.parentRunId, idempotencyKey: input.idempotencyKey, inputHash: input.inputHash, provider: input.provider, model: input.model, input: input.source as unknown as Prisma.InputJsonValue, reservedTokens: runTokens, estimatedCostMicros: 0 }, select: runSelect });
+    let conversationId: string | undefined;
+    if (input.turn && "id" in input.turn) {
+      conversationId = input.turn.id;
+      const latest = await tx.enterpriseRecoveryAgentRun.findFirst({
+        where: { organizationId: input.organizationId, conversationId, status: { notIn: ["FAILED", "CANCELLED"] } },
+        orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+        select: { id: true, status: true, recoveryCase: { select: { status: true } } },
+      });
+      if (latest?.id !== input.parentRunId || latest?.status !== "COMPLETED" || latest.recoveryCase?.status !== "NEEDS_CLARIFICATION") throw new RecoveryAgentRunError("RUN_NOT_RESUMABLE", 409);
+      await tx.enterpriseEnquiryConversation.update({ where: { organizationId_id: { organizationId: input.organizationId, id: conversationId } }, data: { updatedAt: now } });
+    } else if (input.turn) {
+      const { datasetRevisionId, title, vehicle } = input.turn;
+      const conversation = await tx.enterpriseEnquiryConversation.create({
+        data: { organizationId: input.organizationId, datasetRevisionId, creatorUserId: input.actorUserId, title, vehicle }, select: { id: true },
+      });
+      conversationId = conversation.id;
+    }
+    const value = await tx.enterpriseRecoveryAgentRun.create({ data: { organizationId: input.organizationId, actorUserId: input.actorUserId, parentRunId: input.parentRunId, conversationId, conversationMessage: input.turn?.message, idempotencyKey: input.idempotencyKey, inputHash: input.inputHash, provider: input.provider, model: input.model, input: input.source as unknown as Prisma.InputJsonValue, reservedTokens: runTokens, estimatedCostMicros: 0 }, select: runSelect });
     return { replayed: false as const, value };
   });
 }
@@ -124,17 +146,22 @@ function costUsage(inputTokens: number | null, outputTokens: number | null) {
   if (inputTokens === null || outputTokens === null || inputRate === null || outputRate === null) return null;
   return Math.ceil((inputTokens * inputRate + outputTokens * outputRate) / 1_000_000);
 }
-async function retrieveEvidence(source: Source, request: Record<string, unknown>, toolRequest: RecoveryToolRequest) {
+async function retrieveEvidence(source: Source, request: Record<string, unknown>, toolRequest: RecoveryToolRequest, allowSharedCatalog: boolean) {
   const resolvedVehicle = await resolveRequestVehicle(request, toolRequest.toolPlan.includes("RESOLVE_VEHICLE"));
   const vehicleRequest = { ...request, make: request.make || resolvedVehicle?.make, model: request.model || resolvedVehicle?.model, year: request.year || resolvedVehicle?.year };
-  const component = normalize(toolRequest.requestedComponent || request.requestedComponent);
-  let applications = source.records.filter((record): record is Record<string, unknown> => isRecord(record) && record.kind === "APPLICATION" && (!component || normalize(record.component) === component) && sameVehicle(record, vehicleRequest));
-  if (!applications.length && component && typeof vehicleRequest.make === "string" && typeof vehicleRequest.model === "string") applications = await loadCatalogApplications(vehicleRequest, toolRequest.requestedComponent!);
+  const requestedComponent = typeof request.requestedComponent === "string" ? request.requestedComponent : toolRequest.requestedComponent;
+  const component = normalize(requestedComponent);
+  let applications = source.records.filter((record): record is Record<string, unknown> => isRecord(record) && record.kind === "APPLICATION" && Boolean(component) && normalize(record.component) === component && sameVehicle(record, vehicleRequest));
+  if (allowSharedCatalog && !applications.length && requestedComponent && toolRequest.toolPlan.includes("CHECK_APPLICATION") && typeof vehicleRequest.make === "string" && typeof vehicleRequest.model === "string") applications = await loadCatalogApplications(vehicleRequest, requestedComponent);
   const productReferences = new Set(applications.map((record) => String(record.productReference)));
   const inventory = source.records.filter((record): record is Record<string, unknown> => isRecord(record) && record.kind === "INVENTORY" && productReferences.has(String(record.productReference)));
-  const records = [...(toolRequest.toolPlan.includes("RESOLVE_VEHICLE") ? [pick(vehicleRequest, ["externalId", "vin", "make", "model", "year"])] : []), ...(toolRequest.toolPlan.includes("CHECK_APPLICATION") ? applications.map((record) => pick(record, ["externalId", "productReference", "component", "make", "model", "yearStart", "yearEnd", "requiredConfiguration", "evidenceReference"])) : []), ...(toolRequest.toolPlan.includes("CHECK_INVENTORY") ? inventory.map((record) => pick(record, ["externalId", "productReference", "availableQuantity", "unitsPerPackage", "checkedAt", "deliveryDays", "unitPriceMinor", "currency"])) : [])];
-  const evidenceReferences = applications.map((record) => String(record.evidenceReference)).filter(Boolean);
-  return { records: records.slice(0, 25), evidenceReferences: [...new Set(evidenceReferences)].slice(0, 20), ...(resolvedVehicle ? { resolvedVehicle } : {}) };
+  const records = [
+    ...(toolRequest.toolPlan.includes("RESOLVE_VEHICLE") ? [pick(vehicleRequest, ["externalId", "make", "model", "year"])] : []),
+    ...(toolRequest.toolPlan.includes("CHECK_APPLICATION") ? applications.map((record) => pick(record, ["kind", "externalId", "productReference", "component", "make", "model", "yearStart", "yearEnd", "requiredConfiguration", "supersedesProductReference", "evidenceReference"])) : []),
+    ...(toolRequest.toolPlan.includes("CHECK_INVENTORY") ? inventory.map((record) => pick(record, ["kind", "externalId", "productReference", "availableQuantity", "unitsPerPackage", "checkedAt", "deliveryDays", "unitPriceMinor", "currency"])) : []),
+  ].slice(0, 25);
+  const evidenceReferences = records.flatMap((record) => typeof record.evidenceReference === "string" ? [record.evidenceReference] : []);
+  return { records, evidenceReferences: [...new Set(evidenceReferences)].slice(0, 20), ...(resolvedVehicle ? { resolvedVehicle } : {}) };
 }
 async function loadCatalogApplications(request: Record<string, unknown>, component: string) {
   const year = Number.isInteger(request.year) ? Number(request.year) : null;
@@ -161,4 +188,4 @@ function fingerprint(value: unknown) { return crypto.createHash("sha256").update
 function optionalNonNegative(raw: string | undefined) { const value = Number(raw); return raw && Number.isFinite(value) && value >= 0 ? value : null; }
 function boundedNumber(raw: string | undefined, fallback: number, min: number, max: number) { const value = Number(raw); return Number.isFinite(value) ? Math.min(max, Math.max(min, Math.floor(value))) : fallback; }
 function isRecord(value: unknown): value is Record<string, unknown> { return Boolean(value && typeof value === "object" && !Array.isArray(value)); }
-const runSelect = { id: true, organizationId: true, recoveryCaseId: true, parentRunId: true, idempotencyKey: true, inputHash: true, status: true, provider: true, model: true, interpretation: true, result: true, promptTokens: true, completionTokens: true, totalTokens: true, reservedTokens: true, providerRequests: true, durationMs: true, providerRateLimit: true, toolCalls: true, estimatedCostMicros: true, retryAt: true, cancelRequestedAt: true, completedAt: true, lastErrorCode: true, createdAt: true, updatedAt: true } as const;
+const runSelect = { id: true, organizationId: true, recoveryCaseId: true, parentRunId: true, conversationId: true, idempotencyKey: true, inputHash: true, status: true, provider: true, model: true, interpretation: true, result: true, promptTokens: true, completionTokens: true, totalTokens: true, reservedTokens: true, providerRequests: true, durationMs: true, providerRateLimit: true, toolCalls: true, estimatedCostMicros: true, retryAt: true, cancelRequestedAt: true, completedAt: true, lastErrorCode: true, createdAt: true, updatedAt: true } as const;
