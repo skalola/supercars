@@ -1,3 +1,4 @@
+import { evaluateSolutionFitment, hasStructuredFitment } from "./parts-fitment";
 import { applicationConfigurationMatches, applicationMatches, fresh } from "./recovery-case-planner";
 
 export type InspectionTask = "CHECK_FITMENT" | "CHECK_STOCK";
@@ -18,7 +19,9 @@ export function inspectPartsDataset(input: {
   const matches = task === "CHECK_FITMENT" && Number.isInteger(vehicle?.year)
     ? applications.filter((row) => applicationMatches(row, { ...vehicle, requestedComponent: row.component }))
     : [];
-  const compatible = matches.filter((row) => applicationConfigurationMatches(row.requiredConfiguration, configuration, vehicle?.vehicleVariant));
+  const structured = matches.some(hasStructuredFitment) && vehicle ? evaluateSolutionFitment(matches, vehicle, configuration) : null;
+  const compatible = structured ? matches.filter((row) => structured.status === "SUPPORTED" && structured.evidence.includes(String(row.evidenceReference)))
+    : matches.filter((row) => applicationConfigurationMatches(row.requiredConfiguration, configuration, vehicle?.vehicleVariant));
   const stock = inventory ? {
     availableQuantity: inventory.availableQuantity, unitsPerPackage: inventory.unitsPerPackage, checkedAt: inventory.checkedAt,
     deliveryDays: inventory.deliveryDays, unitPriceMinor: inventory.unitPriceMinor, currency: inventory.currency,
@@ -44,13 +47,17 @@ export function inspectPartsDataset(input: {
     status = "NEEDS_CLARIFICATION";
     questions = ["What is the vehicle production year?"];
     summary = "The model year is needed to check the application range.";
-  } else if (!matches.length || (!compatible.length && configuration)) {
+  } else if (structured?.status === "INCOMPATIBLE" || structured?.status === "CONFLICTING") {
+    status = "UNSUPPORTED";
+    summary = structured.status === "INCOMPATIBLE" ? "A reviewed application explicitly excludes this vehicle or configuration."
+      : "The application records conflict. Specialist review is required.";
+  } else if (!matches.length || (!compatible.length && configuration && structured?.status !== "CONDITIONAL")) {
     status = "UNSUPPORTED";
     summary = "The selected dataset does not support this product for the supplied vehicle and configuration.";
   } else if (!compatible.length) {
     status = "NEEDS_CLARIFICATION";
     const conditions = [...new Set(matches.map((row) => row.requiredConfiguration).filter((value): value is string => typeof value === "string"))];
-    questions = conditions.length === 1 ? [`Can the customer confirm this configuration: ${conditions[0]}?`] : ["Which of the listed configurations does the vehicle have?"];
+    questions = structured?.conditions.length ? structured.conditions.map((condition) => `Can the customer confirm this requirement: ${condition}?`) : conditions.length === 1 ? [`Can the customer confirm this configuration: ${conditions[0]}?`] : ["Which of the listed configurations does the vehicle have?"];
     summary = "The vehicle matches an application, but its configuration condition still needs confirmation.";
   } else summary = "The dataset supports fitment for the supplied vehicle and configuration.";
   const evidence = (compatible.length ? compatible : matches).map((row) => ({
@@ -59,7 +66,7 @@ export function inspectPartsDataset(input: {
   return {
     task, summary,
     cases: [{ status, productReference, evidenceReferences: evidence.map((row) => row.evidenceReference), questions, reasons: [] }],
-    qualification: { requestedQuantity: requestedQuantity ?? null, configuration: task === "CHECK_FITMENT" ? configuration ?? null : null, stock, applications: evidence, proposedAction: null, fitmentSupported: task === "CHECK_FITMENT" && compatible.length > 0 },
+    qualification: { ...(structured ? { fitmentStatus: structured.status } : {}), requestedQuantity: requestedQuantity ?? null, configuration: task === "CHECK_FITMENT" ? configuration ?? null : null, stock, applications: evidence, proposedAction: null, fitmentSupported: task === "CHECK_FITMENT" && compatible.length > 0 },
   };
 }
 

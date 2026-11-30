@@ -20,11 +20,11 @@ type Cache = Map<string, unknown>;
 type CatalogResult<T> = { query: string; value?: T; failed?: boolean };
 const endpoint = "/api/catalog/models";
 
-export function AssistantVehicleSelector({ vehicle, onChange, disabled, fitment }: {
+export function AssistantVehicleSelector({ vehicle, onChange, disabled, fitment = false }: {
   vehicle: AssistantVehicle | null;
   onChange: (value: AssistantVehicle | null) => void;
   disabled: boolean;
-  fitment: boolean;
+  fitment?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);

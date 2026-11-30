@@ -28,7 +28,7 @@ export default async function AssistantPage({ searchParams }: { searchParams: Pr
         <p>Find parts, check fitment and stock, or identify a vehicle.</p>
       </section>
       <details className="developer-card">
-        <summary>{automotiveDemoPrompts[3]}</summary>
+        <summary>{automotiveDemoPrompts[4]}</summary>
         <p><strong>Walkthrough · Synthetic data</strong></p>
         <p>{example.summary}</p>
       </details>

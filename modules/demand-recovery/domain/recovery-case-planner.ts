@@ -1,3 +1,4 @@
+import { evaluateSolutionFitment, hasStructuredFitment } from "./parts-fitment";
 import { previewPartnerImport } from "./partner-import";
 
 export type RecoveryCaseStatus = "NEEDS_CLARIFICATION" | "UNSUPPORTED" | "INVENTORY_REFRESH_REQUIRED" | "UNAVAILABLE" | "READY_FOR_APPROVAL";
@@ -60,7 +61,18 @@ function planRequest(request: Record<string, unknown>, applications: Record<stri
   const selectedProductReference = text(request.selectedProductReference);
   const vehicleApplications = applications.filter((item) => (!selectedProductReference || item.productReference === selectedProductReference) && applicationMatches(item, request));
   if (vehicleApplications.length === 0) return { ...base, status: "UNSUPPORTED", reasons: [`No reviewed application record covers ${requestedComponent} for this make, model, and year.`], questions: [] };
-  const configurationMatches = vehicleApplications.filter((item) => applicationConfigurationMatches(item.requiredConfiguration, currentConfiguration, request.vehicleVariant));
+  const structuredByProduct = new Map([...new Set(vehicleApplications.map((item) => item.productReference))].map((reference) => {
+    const candidates = vehicleApplications.filter((item) => item.productReference === reference);
+    return [reference, candidates.some(hasStructuredFitment) ? evaluateSolutionFitment(candidates, {
+      make: text(request.make) ?? undefined, model: text(request.model) ?? undefined, year: Number(request.year),
+      vehicleVariant: text(request.vehicleVariant) ?? undefined,
+    }, currentConfiguration ?? undefined) : null] as const;
+  }));
+  const configurationMatches = vehicleApplications.filter((item) => {
+    const fitment = structuredByProduct.get(item.productReference);
+    return fitment ? fitment.status === "SUPPORTED" && fitment.evidence.includes(String(item.evidenceReference))
+      : applicationConfigurationMatches(item.requiredConfiguration, currentConfiguration, request.vehicleVariant);
+  });
   if (configurationMatches.length === 0 && !currentConfiguration) {
     const requirements = [...new Set(vehicleApplications.map((item) => text(item.requiredConfiguration)).filter((item): item is string => Boolean(item)))];
     return { ...base, evidenceReferences: evidence(vehicleApplications), status: "NEEDS_CLARIFICATION", reasons: ["The application has a vehicle-configuration condition that is not confirmed."], questions: [`Confirm the current configuration relevant to ${requestedComponent}${requirements.length === 1 ? `: ${requirements[0]}` : "."}`] };

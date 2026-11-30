@@ -64,6 +64,16 @@ function validateApplication(record: Record<string, unknown>, index: number, iss
   for (const field of ["productReference", "component", "make", "model", "evidenceReference"] as const) requiredText(record, field, index, issues, 160);
   optionalText(record, "supersedesProductReference", index, issues, 160);
   optionalText(record, "requiredConfiguration", index, issues, 300);
+  for (const field of ["requiredVariant", "requiredEngine", "requiredTransmission", "companionReference", "productName", "productBrand"] as const) {
+    optionalText(record, field, index, issues, 160);
+  }
+  if (record.fitmentDecision !== undefined && !["SUPPORTED", "EXCLUDED"].includes(String(record.fitmentDecision))) {
+    issues.push({ index, field: "fitmentDecision", message: "Use SUPPORTED or EXCLUDED." });
+  }
+  if ((record.companionReference !== undefined || record.companionRelationship !== undefined)
+    && (typeof record.companionReference !== "string" || !["REQUIRED", "OPTIONAL", "CONDITIONAL"].includes(String(record.companionRelationship)))) {
+    issues.push({ index, field: "companionRelationship", message: "A companion requires a catalog reference and a REQUIRED, OPTIONAL, or CONDITIONAL classification." });
+  }
   optionalYear(record, "yearStart", index, issues);
   optionalYear(record, "yearEnd", index, issues);
   if (typeof record.yearStart === "number" && typeof record.yearEnd === "number" && record.yearStart > record.yearEnd) issues.push({ index, field: "yearEnd", message: "yearEnd cannot precede yearStart." });

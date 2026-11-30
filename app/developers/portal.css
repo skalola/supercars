@@ -213,3 +213,10 @@
   margin-top: auto;
   font-weight: 700;
 }
+
+.assistant-parts-solution h3 { margin: .7rem 0 .15rem; font-size: 1rem; }
+.assistant-parts-solution h3:first-letter { text-transform: uppercase; }
+.assistant-parts-solution p { margin: .15rem 0; font-size: .85rem; }
+.assistant-parts-solution .assistant-result-products li { justify-content: space-between; align-items: start; }
+.assistant-basket { border: 1px solid var(--dev-line); border-radius: var(--radius-sm); margin: .75rem 0; padding: .65rem .8rem; }
+.assistant-basket ul { padding-inline-start: 1.2rem; }

@@ -17,8 +17,8 @@ export const enquiryVehicleSchema = z.discriminatedUnion("mode", [
 ]);
 
 export const partsEnquirySchema = z.union([
-  z.strictObject({ datasetRevisionId: reference, message: z.string().trim().min(1).max(1000), vehicle: enquiryVehicleSchema.optional(), task: z.enum(PARTS_ASSISTANT_TASKS).optional(), productReference: reference.optional(), configuration: z.string().trim().min(1).max(300).optional() }),
-  z.strictObject({ conversationId: reference, replyToRunId: reference, message: z.string().trim().min(1).max(500), intent: z.literal("FOLLOW_UP").optional() }),
+  z.strictObject({ datasetRevisionId: reference, message: z.string().trim().min(1).max(1000), vehicle: enquiryVehicleSchema.optional(), solutionVersion: z.literal("1.0").optional(), task: z.enum(PARTS_ASSISTANT_TASKS).optional(), productReference: reference.optional(), configuration: z.string().trim().min(1).max(300).optional() }),
+  z.strictObject({ conversationId: reference, replyToRunId: reference, message: z.string().trim().min(1).max(500), intent: z.literal("FOLLOW_UP").optional(), solutionVersion: z.literal("1.0").optional() }),
 ]);
 
 export const partsEnquiryIdempotencyKeySchema = reference;

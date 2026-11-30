@@ -4,12 +4,14 @@ import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } fro
 import Link from "next/link";
 import { prepareAssistantDemo, manageAssistantConversation } from "@/app/developers/assistant/start-pilot";
 import { AssistantVehicleSelector, vehicleLabel, type AssistantVehicle } from "@/components/developers/AssistantVehicleSelector";
+import { PartsSolutionView } from "./PartsSolutionView";
+import type { PartsSolution } from "@/modules/demand-recovery/domain/parts-solution";
 import type { PartsAssistantTask } from "@/modules/demand-recovery/domain/enquiry-contract";
 import { aiLimitMessages, type AiAllowance } from "@/modules/demand-recovery/domain/recovery-ai-quota";
 import { fresh } from "@/modules/demand-recovery/domain/recovery-case-planner";
 import { createAdviserReply } from "@/modules/demand-recovery/domain/adviser-reply";
 
-import { AUTOMOTIVE_DEMO_SOURCE, automotiveDemoPrompts } from "@/modules/demand-recovery/domain/automotive-demo";
+import { automotiveDemoPrompts, isAutomotiveDemoSource } from "@/modules/demand-recovery/domain/automotive-demo";
 
 type HistoryEntry = { id: string; title: string; pinned: boolean; canManage: boolean };
 
@@ -21,6 +23,7 @@ type Organization = {
   auditEvents: { requestId: string | null }[];
 };
 type Result = {
+  solution?: PartsSolution;
   runId: string;
   conversationId: string;
   executionState: string;
@@ -79,8 +82,6 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
   const selectedDataset = organization.enquiryDatasetRevisions.find(({ id }) => id === (datasetId || companyCatalogId));
   const demo = demoMode ?? (selectedDataset?.classification === "SAMPLE" || (!datasetId && !companyCatalogId));
   const selectedDatasetId = demoMode === true || demo && !selectedDataset ? demoRevisionId : selectedDataset?.id;
-  const [task, setTask] = useState<PartsAssistantTask | "">("");
-  const [productReference, setProductReference] = useState("");
   const [awayFromBottom, setAwayFromBottom] = useState(false);
   const [error, setError] = useState("");
   const pending = useRef<{ payload: string; key: string } | null>(null);
@@ -140,10 +141,7 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
       if (demo && !selectedDatasetId) setDemoRevisionId(revision);
       const payload = JSON.stringify(last && conversation
         ? { message, conversationId: conversation.id, replyToRunId: last.runId, ...(clarifying ? {} : { intent: "FOLLOW_UP" }) }
-        : { message, ...(task ? { task } : {}), datasetRevisionId: revision,
-          ...(task === "CHECK_FITMENT" || task === "CHECK_STOCK" ? { productReference } : {}),
-          ...(task !== "CHECK_STOCK" && selectedVehicle?.configuration ? { configuration: selectedVehicle.configuration } : {}),
-          vehicle: task === "CHECK_STOCK" ? undefined : vehicle });
+        : { message, datasetRevisionId: revision, vehicle });
       if (pending.current?.payload !== payload) pending.current = { payload, key: crypto.randomUUID() };
       const response = await fetch(`${endpoint}?${new URLSearchParams({ organizationId })}`, {
         method: "POST",
@@ -154,7 +152,7 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
       if (result.allowance) setUsageUpdate(result.allowance);
       if (!response.ok || result.executionState === "FAILED" || result.executionState === "CANCELLED") {
         const reason = typeof result.error === "string" ? result.error : "";
-                const limitMessage = Object.hasOwn(aiLimitMessages, reason) ? aiLimitMessages[reason] : undefined;
+        const limitMessage = Object.hasOwn(aiLimitMessages, reason) ? aiLimitMessages[reason] : undefined;
         const detail = limitMessage ?? (reason === "VEHICLE_CONTEXT_REQUIRED"
           ? "Which vehicle is this for? Add its year, make and model to the message, or choose Add vehicle."
           : reason === "VEHICLE_CONTEXT_CONFLICT" ? "Which vehicle should I use? Edit the selected vehicle or update the vehicle in your message."
@@ -178,7 +176,7 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
       if (saved.id !== conversation?.id) {
         setOpened((recent) => ({ ...recent, [organizationId]: [{ id: saved.id, title: saved.title, pinned: false, canManage: true }, ...(recent[organizationId] ?? [])].slice(0, 20) }));
       }
-      setMessage("");
+      setMessage((draft) => draft === message ? "" : draft);
       pending.current = null;
     } catch {
       setError("The request could not be confirmed. Submit the same message to recover it.");
@@ -193,8 +191,6 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
     setDrawer(false);
     setAwayFromBottom(false);
     setMessage("");
-    setTask("");
-    setProductReference("");
     setError("");
     pending.current = null;
     updateAddress();
@@ -254,6 +250,11 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
           <Link href="/developers/console">Account & keys</Link><a href="https://supercardash.com/">Consumer site</a>
           {usage.admin && <a href="https://supercardash.com/admin">Site admin</a>}
         </nav>
+        <details className="developer-muted assistant-allowance"><summary aria-live="polite">
+            <strong>{usage.admin ? "Admin testing: " : ""}{usage.remaining} of {usage.limit} AI runs remaining{usage.admin ? "" : " today"}.</strong></summary>
+            {localTime && <> Resets <time dateTime={usage.resetsAt}>{formatQuotaTime(usage.resetsAt)}</time>.</>}
+            {" "}An AI-backed clarification can use another run. Viewing or copying saved results uses none.
+          </details>
         {organizations.length === 1 ? <p className="assistant-context-label">{organization.name}</p> : <fieldset className="assistant-context-label assistant-choice-group" disabled={busy}>
           <legend>Workspace</legend>
           {organizations.map(({ id, name }) => <label key={id}><input type="radio" name="assistant-workspace" checked={organizationId === id} onChange={() => { setOrganizationId(id); setDatasetId(""); setDemoMode(undefined); setDemoRevisionId(undefined); reset(); }} />{name}</label>)}
@@ -277,7 +278,7 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
               <h2>How can I help?</h2>
               <p>Find parts, check fitment and stock, or identify a vehicle.</p>
               {demo && <div className="assistant-quick-replies" aria-label="Example enquiries">
-                {(selectedDataset?.classification === "SAMPLE" && selectedDataset.sourceReference !== AUTOMOTIVE_DEMO_SOURCE && demoMode !== true ? ["Do you have two of SAMPLE-001?"] : automotiveDemoPrompts).map((prompt) =>
+                {(selectedDataset?.classification === "SAMPLE" && !isAutomotiveDemoSource(selectedDataset.sourceReference) && demoMode !== true ? ["Do you have two of SAMPLE-001?"] : automotiveDemoPrompts).map((prompt) =>
                   <button key={prompt} className="assistant-secondary" type="button" onClick={() => { setMessage(prompt); composer.current?.focus(); }}>{prompt}</button>)}
               </div>}
               {demo ? <Link href="/developers/data">Test with company data</Link>
@@ -291,6 +292,7 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
                   {result.runId === last?.runId && (result.component || result.qualification?.position || result.qualification?.configuration) && <p className="developer-muted">{[
                     result.component, result.qualification?.position, result.qualification?.configuration ? `Supplied configuration: ${result.qualification.configuration}` : null,
                   ].filter(Boolean).join(" · ")}</p>}
+                  {result.solution && <PartsSolutionView solution={result.solution} onReply={result.runId === last?.runId ? (value) => { setMessage(value); composer.current?.focus(); } : undefined} />}
                   {result.productReference && <p>Part {result.productReference}{result.qualification?.requestedQuantity ? ` · ${result.qualification.requestedQuantity} units requested` : ""}</p>}
                   {result.productReference && <StockSummary stock={result.qualification?.stock} />}
                   {!result.productReference && Boolean(result.qualification?.applications.length) && <ul className="assistant-result-products">
@@ -299,7 +301,7 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
                   </ul>}
                   {result.qualification?.proposedAction && <p>{result.qualification.proposedAction.quantity} packages supply {result.qualification.proposedAction.suppliedUnits} units. Human review is required.</p>}
                   {[...result.reasons, ...result.questions].map((text, index) => <p key={index}>{text}</p>)}
-                  {result.runId === last?.runId && clarifying && <ClarificationChoices result={result} onChoose={(choice) => {
+                  {!result.solution && result.runId === last?.runId && clarifying && <ClarificationChoices result={result} onChoose={(choice) => {
                     setMessage(choice);
                     composer.current?.focus();
                   }} />}
@@ -319,17 +321,7 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
         {awayFromBottom && <button className="assistant-jump" type="button" onClick={() => setAwayFromBottom(false)}>Jump to latest</button>}
         <form className="assistant-composer" onSubmit={submit}>
           {error && <p className="developer-warning" role="alert">{error}</p>}
-          {!conversation && <div className="assistant-controls">
-            <details><summary>Enquiry settings</summary>
-              <fieldset className="assistant-choice-group" disabled={busy}><legend>Task override</legend>
-                <label><input type="radio" name="task-override" checked={!task} onChange={() => setTask("")} />Automatic</label>
-                {(Object.keys(taskOptions) as PartsAssistantTask[]).map((mode) => <label key={mode}><input type="radio" name="task-override" checked={task === mode} onChange={() => setTask(mode)} />{taskOptions[mode]}</label>)}
-              </fieldset>
-            </details>
-            {(task === "CHECK_STOCK" || task === "CHECK_FITMENT") && <label>Product reference<input value={productReference} required maxLength={160} onChange={(event) => setProductReference(event.target.value)} /></label>}
-
-          </div>}
-          {!conversation && task !== "CHECK_STOCK" && <AssistantVehicleSelector vehicle={selectedVehicle} onChange={setSelectedVehicle} fitment={task === "CHECK_FITMENT"} disabled={busy} />}
+          {!conversation && <AssistantVehicleSelector vehicle={selectedVehicle} onChange={setSelectedVehicle} disabled={busy} />}
           {conversation && conversation.vehicle.mode !== "PRODUCT" && <p className="assistant-vehicle-saved">
             <span aria-hidden="true">🚗</span> {conversation.vehicle.mode === "MODEL" ? vehicleLabel(conversation.vehicle)
               : conversation.vehicle.identity ? vehicleLabel(conversation.vehicle.identity) : `VIN ending ${conversation.vehicle.vin.slice(-6)}`}
@@ -343,11 +335,8 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
             }} />
             <button aria-label="Submit enquiry" type="submit" disabled={busy || !message.trim() || (!conversation && !selectedDatasetId && !demo)}>Send</button>
           </div>
-          <details className="developer-muted assistant-allowance"><summary aria-live="polite">
-            <strong>{usage.admin ? "Admin testing: " : ""}{usage.remaining} of {usage.limit} AI runs remaining{usage.admin ? "" : " today"}.</strong></summary>
-            {localTime && <> Resets <time dateTime={usage.resetsAt}>{formatQuotaTime(usage.resetsAt)}</time>.</>}
-            {" "}An AI-backed clarification can use another run. Viewing or copying saved results uses none.
-          </details>
+
+
 
         </form>
       </section>
