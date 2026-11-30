@@ -2,6 +2,15 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { partsEnquirySchema } from "../modules/demand-recovery/domain/enquiry-contract";
 import { validateDatasetImport } from "../modules/demand-recovery/domain/dataset-import";
+import { mapDatasetCsv, readDatasetCsv } from "../modules/demand-recovery/domain/dataset-csv";
+
+test("CSV mapping preserves quoted fields and leading zeros and does not convert blank stock to zero", () => {
+  const csv = readDatasetCsv('ID,SKU,Stock,Pack,As of\n001,"00042",,1,2026-11-30T12:00:00Z');
+  const mapped = mapDatasetCsv(csv, "INVENTORY", { externalId: "ID", productReference: "SKU", availableQuantity: "Stock", unitsPerPackage: "Pack", checkedAt: "As of" });
+  assert.deepEqual(mapped, [{ kind: "INVENTORY", externalId: "001", productReference: "00042", unitsPerPackage: 1, checkedAt: "2026-11-30T12:00:00Z" }]);
+  assert.equal(validateDatasetImport({ version: "1.0.0", records: mapped }).valid, false);
+  assert.throws(() => readDatasetCsv("ID,ID\na,b"), /unique/);
+});
 
 test("continuations cannot provide a replacement dataset or vehicle", () => {
   const reply = { conversationId: "conversation", replyToRunId: "run", message: "One unit." };
