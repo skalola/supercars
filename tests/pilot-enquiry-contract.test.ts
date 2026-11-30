@@ -6,7 +6,7 @@ import { mapDatasetCsv, readDatasetCsv } from "../modules/demand-recovery/domain
 import { applyExplicitClarification, inferEnquiryVehicle } from "../modules/demand-recovery/domain/enquiry-context";
 import { followUpFromSnapshot, inspectPartsDataset } from "../modules/demand-recovery/domain/assistant-inspection";
 
-test("fitment checks configuration independently of stock, and stock never produces a quote", () => {
+test("fitment displays recorded stock independently of compatibility, and stock never produces a quote", () => {
   const records = [
     { kind: "APPLICATION", productReference: "P-1", make: "Honda", model: "Civic", component: "air filter", yearStart: 2020, yearEnd: 2020, requiredConfiguration: "factory airbox", evidenceReference: "app-1" },
     { kind: "INVENTORY", productReference: "P-1", availableQuantity: 4, unitsPerPackage: 2, checkedAt: "2026-11-30T12:00:00Z" },
@@ -17,7 +17,7 @@ test("fitment checks configuration independently of stock, and stock never produ
   assert.deepEqual(applyExplicitClarification("factory airbox", fitment, records), { currentConfiguration: "factory airbox" });
   const supported = inspectPartsDataset({ ...args, task: "CHECK_FITMENT", configuration: "factory airbox" });
   assert.match(supported.summary, /supports fitment/);
-  assert.equal(supported.qualification.stock, null);
+  assert.equal(supported.qualification.stock?.availableQuantity, 4);
   const stock = inspectPartsDataset({ ...args, task: "CHECK_STOCK", now: new Date("2026-11-30T13:00:00Z") });
   assert.equal(stock.qualification.stock?.availableQuantity, 4);
   assert.equal(stock.qualification.proposedAction, null);

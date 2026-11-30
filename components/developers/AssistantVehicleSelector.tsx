@@ -10,7 +10,6 @@ const endpoint = "/api/catalog/models";
 
 export function AssistantVehicleSelector({ fitment, disabled }: { fitment: boolean; disabled: boolean }) {
   const [open, setOpen] = useState(false);
-  const [mode, setMode] = useState("MODEL");
   const [makes, setMakes] = useState<Loaded<Option[]> | null>(null);
   const [models, setModels] = useState<Loaded<Option[]> | null>(null);
   const [details, setDetails] = useState<Loaded<VehicleModelDetails> | null>(null);
@@ -40,22 +39,21 @@ export function AssistantVehicleSelector({ fitment, disabled }: { fitment: boole
   const chosenYear = year === "other" ? otherYear : year;
   const trims = chosenYear && data ? vehicleTrimOptions(data.variants, Number(chosenYear)) : [];
   const trim = trims.find(({ id }) => id === trimId);
-  const title = mode === "VIN" && vin.trim() ? `VIN · ${vin.trim().slice(-6)}` : mode === "MODEL" && model
+  const title = vin.trim() ? `VIN · ${vin.trim().slice(-6)}` : model
     ? [chosenYear, make?.name, model.name, trim?.name].filter(Boolean).join(" ") : "Vehicle details";
   const error = [makes, models, details].some((result) => result && "error" in result);
 
   return <details className="assistant-vehicle-selector" onToggle={(event) => { if (event.currentTarget.open) setOpen(true); }}>
     <summary>{title}</summary>
     <fieldset className="assistant-vehicle" disabled={disabled}>
-      <legend>Choose a vehicle or enter a VIN</legend>
-      <label>Lookup method<select aria-label="Lookup method" value={mode} onChange={(event) => setMode(event.target.value)}><option value="MODEL">Make and model</option><option value="VIN">VIN</option></select></label>
-      {mode === "VIN" ? <label>VIN<input name="vin" value={vin} maxLength={17} pattern="[A-HJ-NPR-Z0-9]{17}" title="Enter a 17-character VIN" autoCapitalize="characters" spellCheck={false} onChange={(event) => setVin(event.target.value.toUpperCase())} /></label>
-        : <div className="assistant-vehicle-fields">
+      <legend>Vehicle</legend>
+      <div className="assistant-vehicle-fields">
           <input type="hidden" name="make" value={make?.name ?? ""} />
           <input type="hidden" name="model" value={model?.name ?? ""} />
           <input type="hidden" name="variant" value={trim?.name ?? ""} />
           <label>Make<select aria-label="Make" value={makeId} disabled={!value(makes)} onChange={(event) => {
             setMakeId(event.target.value); setModelId(""); setYear(""); setTrimId(""); setModels(null); setDetails(null);
+            if (event.target.value) setVin("");
           }}><option value="">{makes ? "Select make" : "Loading makes…"}</option>{sortCatalogLabels(value(makes) ?? []).map(({ id, name }) => <option value={id} key={id}>{name}</option>)}</select></label>
           <label>Model<select aria-label="Model" value={modelId} disabled={!value(models)?.length} onChange={(event) => {
             setModelId(event.target.value); setYear(""); setTrimId(""); setDetails(null);
@@ -72,8 +70,13 @@ export function AssistantVehicleSelector({ fitment, disabled }: { fitment: boole
           </select></label>
           {year === "other" && <label>Unlisted year<input type="number" required min={1886} max={new Date().getFullYear() + 1} value={otherYear} onChange={(event) => { setOtherYear(event.target.value); setTrimId(""); }} /></label>}
           {yearOptions && !yearOptions.catalogBacked && <p className="developer-muted">Catalog years are unavailable. Select the model year you know.</p>}
-        </div>}
-      {error && mode === "MODEL" && <p role="status">Vehicle options could not load. <button type="button" className="assistant-secondary" onClick={() => setRetry((count) => count + 1)}>Retry</button></p>}
+      </div>
+      <label>Or enter a VIN<input name="vin" aria-label="VIN" value={vin} maxLength={17} pattern="[A-HJ-NPR-Z0-9]{17}" title="Enter a 17-character VIN" placeholder="17-character VIN" autoCapitalize="characters" spellCheck={false} onChange={(event) => {
+        const next = event.target.value.toUpperCase();
+        setVin(next);
+        if (next) { setMakeId(""); setModelId(""); setYear(""); setTrimId(""); setModels(null); setDetails(null); }
+      }} /></label>
+      {error && <p role="status">Vehicle options could not load. <button type="button" className="assistant-secondary" onClick={() => setRetry((count) => count + 1)}>Retry</button></p>}
       {fitment && <label>Confirmed configuration <span className="developer-muted">(if known)</span><input name="configuration" maxLength={300} placeholder="e.g. factory airbox" /></label>}
     </fieldset>
   </details>;

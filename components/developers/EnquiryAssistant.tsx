@@ -5,6 +5,7 @@ import Link from "next/link";
 import { activateAssistantSample } from "@/app/developers/assistant/start-pilot";
 import { AssistantVehicleSelector } from "@/components/developers/AssistantVehicleSelector";
 import type { PartsAssistantTask } from "@/modules/demand-recovery/domain/enquiry-contract";
+import { fresh } from "@/modules/demand-recovery/domain/recovery-case-planner";
 
 type Organization = {
   id: string;
@@ -57,6 +58,7 @@ export function EnquiryAssistant({ organizations, initialOrganizationId, initial
   const [drawer, setDrawer] = useState(false);
   const [evidence, setEvidence] = useState<Result | null>(null);
   const [datasetId, setDatasetId] = useState(initialDatasetId ?? "");
+  const selectedDatasetId = datasetId || organization.enquiryDatasetRevisions[0]?.id;
   const [task, setTask] = useState<PartsAssistantTask>("FIND_PART");
   const [productReference, setProductReference] = useState("");
   const [awayFromBottom, setAwayFromBottom] = useState(false);
@@ -193,7 +195,10 @@ export function EnquiryAssistant({ organizations, initialOrganizationId, initial
           <Link href="/developers/data">Data</Link><Link href="/developers/results">Results</Link><Link href="/developers/api">API</Link>
           <Link href="/developers/console">Account & keys</Link><a href="https://supercardash.com/">Consumer site</a>
         </nav>
-        <label className="assistant-context-label">Workspace<select disabled={busy} value={organizationId} onChange={(event) => { setOrganizationId(event.target.value); reset(); }}>{organizations.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}</select></label>
+        {organizations.length === 1 ? <p className="assistant-context-label">{organization.name}</p> : <fieldset className="assistant-context-label assistant-choice-group" disabled={busy}>
+          <legend>Workspace</legend>
+          {organizations.map(({ id, name }) => <label key={id}><input type="radio" name="assistant-workspace" checked={organizationId === id} onChange={() => { setOrganizationId(id); reset(); }} />{name}</label>)}
+        </fieldset>}
       </aside>
       <section className="assistant-main">
         <header className="assistant-header">
@@ -231,6 +236,7 @@ export function EnquiryAssistant({ organizations, initialOrganizationId, initial
                   <strong>{result.decisionState?.toLowerCase().replaceAll("_", " ") ?? (result.task ? taskOptions[result.task].label : result.executionState.toLowerCase().replaceAll("_", " "))}</strong>
                   {result.summary && <p>{result.summary}</p>}
                   {result.productReference && <p>Part {result.productReference}{result.qualification?.requestedQuantity ? ` · ${result.qualification.requestedQuantity} units requested` : ""}</p>}
+                  {result.productReference && <StockSummary stock={result.qualification?.stock} />}
                   {result.qualification?.proposedAction && <p>{result.qualification.proposedAction.quantity} packages supply {result.qualification.proposedAction.suppliedUnits} units. Human review is required.</p>}
                   {[...result.reasons, ...result.questions].map((text, index) => <p key={index}>{text}</p>)}
                   {(result.evidenceReferences.length > 0 || result.qualification?.stock) && <button className="assistant-secondary" type="button" onClick={() => setEvidence(result)}>View evidence</button>}
@@ -249,11 +255,17 @@ export function EnquiryAssistant({ organizations, initialOrganizationId, initial
         {awayFromBottom && <button className="assistant-jump" type="button" onClick={() => setAwayFromBottom(false)}>Jump to latest</button>}
         <form className="assistant-composer" onSubmit={submit}>
           {!conversation && <div className="assistant-controls">
-            <label>Task<select value={task} disabled={busy} onChange={(event) => setTask(event.target.value as PartsAssistantTask)}>{(Object.keys(taskOptions) as PartsAssistantTask[]).map((mode) => <option value={mode} key={mode}>{taskOptions[mode].label}</option>)}</select></label>
-            <label>Dataset<select name="dataset" required value={datasetId || organization.enquiryDatasetRevisions[0]?.id || ""} disabled={busy} onChange={(event) => setDatasetId(event.target.value)}>
-              <option value="" disabled>Select revision</option>
-              {organization.enquiryDatasetRevisions.map(({ id, name, classification }) => <option key={id} value={id}>{name} ({classification === "SAMPLE" ? "sample" : "private"})</option>)}
-            </select></label>
+            {organization.enquiryDatasetRevisions.length === 1 && <p className="assistant-dataset-label">
+              <input type="hidden" name="dataset" value={selectedDatasetId} />
+              {organization.enquiryDatasetRevisions[0].name}
+            </p>}
+            {organization.enquiryDatasetRevisions.length > 1 && <fieldset className="assistant-choice-group assistant-dataset-choices" disabled={busy}>
+              <legend>Dataset</legend>
+              {organization.enquiryDatasetRevisions.map(({ id, name, classification }) => <label key={id}>
+                <input type="radio" name="dataset" value={id} checked={selectedDatasetId === id} onChange={() => setDatasetId(id)} />
+                {name} <span className="developer-muted">({classification === "SAMPLE" ? "sample" : "private"})</span>
+              </label>)}
+            </fieldset>}
             {task !== "FIND_PART" && <label>Product reference<input value={productReference} required maxLength={160} onChange={(event) => setProductReference(event.target.value)} /></label>}
             {task !== "CHECK_STOCK" && <AssistantVehicleSelector fitment={task === "CHECK_FITMENT"} disabled={busy} />}
           </div>}
@@ -309,4 +321,16 @@ function formatRecordedPrice(amount: number, currency?: string) {
     return formatter.format(amount / 10 ** (formatter.resolvedOptions().maximumFractionDigits ?? 2));
   }
   return `${amount} minor units (currency unspecified)`;
+}
+
+function StockSummary({ stock }: { stock?: NonNullable<Result["qualification"]>["stock"] }) {
+  if (typeof stock?.availableQuantity !== "number") return <p className="assistant-stock"><strong>Stock:</strong> no count recorded</p>;
+  const checked = stock.checkedAt ? new Date(stock.checkedAt) : null;
+  const checkedLabel = checked && Number.isFinite(checked.getTime()) ? checked.toLocaleDateString() : null;
+  return <p className="assistant-stock">
+    <strong>Stock:</strong> {stock.availableQuantity} {stock.availableQuantity === 1 ? "package" : "packages"} recorded
+    {typeof stock.unitsPerPackage === "number" && ` · ${stock.unitsPerPackage} ${stock.unitsPerPackage === 1 ? "unit" : "units"} per package`}
+    {checkedLabel && ` · Checked ${checkedLabel}`}
+    {!fresh(stock.checkedAt, new Date()) && <span className="assistant-stock-stale"> · Refresh needed</span>}
+  </p>;
 }

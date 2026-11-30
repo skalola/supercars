@@ -18,7 +18,7 @@ export function inspectPartsDataset(input: {
     ? applications.filter((row) => applicationMatches(row, { ...vehicle, requestedComponent: row.component }))
     : [];
   const compatible = matches.filter((row) => !row.requiredConfiguration || (configuration && same(row.requiredConfiguration, configuration)));
-  const stock = task === "CHECK_STOCK" && inventory ? {
+  const stock = inventory ? {
     availableQuantity: inventory.availableQuantity, unitsPerPackage: inventory.unitsPerPackage, checkedAt: inventory.checkedAt,
     deliveryDays: inventory.deliveryDays, unitPriceMinor: inventory.unitPriceMinor, currency: inventory.currency,
   } : null;
@@ -44,7 +44,7 @@ export function inspectPartsDataset(input: {
     status = "NEEDS_CLARIFICATION";
     questions = ["Confirm the current configuration relevant to this product."];
     summary = "The vehicle matches an application, but its configuration condition still needs confirmation.";
-  } else summary = "The dataset supports fitment for the supplied vehicle and configuration. Stock was not checked.";
+  } else summary = "The dataset supports fitment for the supplied vehicle and configuration.";
   const evidence = (compatible.length ? compatible : matches).map((row) => ({
     productReference, evidenceReference: String(row.evidenceReference), requiredConfiguration: row.requiredConfiguration,
   }));
@@ -69,7 +69,7 @@ export function followUpFromSnapshot(message: string, snapshot: unknown, explana
       : "The saved result does not contain multiple supported product options to compare.";
   } else if (/\b(stock|quantity|packages?|units|available|price|delivery)\b/i.test(message)) {
     summary = draft ? `The saved draft needs ${draft.quantity} package(s) for ${draft.requestedUnits} requested unit(s). Human approval is required.`
-      : stock ? "The recorded stock and package size are shown in Evidence. An inventory record does not establish fitment or reserve stock."
+      : stock ? "The result shows the recorded stock and package size. An inventory record does not establish fitment or reserve stock."
         : "No package or inventory record was saved for this result.";
   } else if (/\b(explain|why|how|evidence|condition|fitment|fit|source)\b/i.test(message)) {
     const reasons = Array.isArray(decision.reasons) ? decision.reasons.filter((reason): reason is string => typeof reason === "string") : [];
