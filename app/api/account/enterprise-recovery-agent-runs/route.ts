@@ -17,7 +17,7 @@ export async function POST(request: Request) {
     const run = await runRecoveryAgent({ organizationId: body.organizationId, actorUserId: session.user.id, idempotencyKey: body.idempotencyKey, source: body.source });
     return NextResponse.json(run, { status: run.replayed ? 200 : 201 });
   } catch (error) {
-    if (error instanceof RecoveryAgentRunError) return NextResponse.json({ error: error.code, ...(hasIssues(error) ? { issues: error.issues } : {}) }, { status: error.status });
+    if (error instanceof RecoveryAgentRunError) return NextResponse.json({ error: error.code, retryAt: error.retryAt?.toISOString() ?? null, ...(hasIssues(error) ? { issues: error.issues } : {}) }, { status: error.status });
     throw error;
   }
 }

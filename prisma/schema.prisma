@@ -748,6 +748,7 @@ model EnterpriseRecoveryAgentRun {
   organizationId      String
   actorUserId         String?
   recoveryCaseId      String?
+  parentRunId         String?
   idempotencyKey      String
   inputHash           String
   status              String    @default("RUNNING")
@@ -759,14 +760,22 @@ model EnterpriseRecoveryAgentRun {
   promptTokens        Int?
   completionTokens    Int?
   toolCalls           Int       @default(0)
+  providerRequests    Int       @default(0)
+  durationMs          Int?
+  reservedTokens      Int       @default(0)
+  totalTokens         Int?
   estimatedCostMicros Int?
+  providerRateLimit   Json?
+  retryAt             DateTime?
   cancelRequestedAt   DateTime?
   completedAt         DateTime?
   lastErrorCode       String?
 
-  organization EnterpriseOrganization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  actorUser    User?                   @relation("EnterpriseRecoveryAgentRunActor", fields: [actorUserId], references: [id], onDelete: SetNull)
-  recoveryCase EnterpriseRecoveryCase? @relation(fields: [recoveryCaseId], references: [id], onDelete: SetNull)
+  organization EnterpriseOrganization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  actorUser    User?                        @relation("EnterpriseRecoveryAgentRunActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+  recoveryCase EnterpriseRecoveryCase?      @relation(fields: [recoveryCaseId], references: [id], onDelete: SetNull)
+  parentRun    EnterpriseRecoveryAgentRun?  @relation("RecoveryAgentRunResume", fields: [parentRunId], references: [id], onDelete: SetNull)
+  resumedRuns  EnterpriseRecoveryAgentRun[] @relation("RecoveryAgentRunResume")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -774,6 +783,8 @@ model EnterpriseRecoveryAgentRun {
   @@unique([organizationId, idempotencyKey])
   @@index([organizationId, createdAt])
   @@index([organizationId, status, updatedAt])
+  @@index([actorUserId, createdAt])
+  @@index([parentRunId, createdAt])
 }
 
 model EnterpriseRecoveryPilotProtocol {

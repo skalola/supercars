@@ -14,6 +14,9 @@ export function PartnerImportPreview({ organizationId, canApprove, initialCases 
   const [savedCases, setSavedCases] = useState<SavedCase[]>(initialCases);
   const [metrics, setMetrics] = useState<PilotMetrics | null>(null);
   const [agentRun, setAgentRun] = useState<Record<string, unknown> | null>(null);
+  const [clarificationAnswer, setClarificationAnswer] = useState("");
+  const [enquiry, setEnquiry] = useState("");
+  const [vehicle, setVehicle] = useState({ vin: "", make: "", model: "", year: "" });
   const [loading, setLoading] = useState(false);
 
   async function preview(file: File | undefined) {
@@ -51,6 +54,39 @@ export function PartnerImportPreview({ organizationId, canApprove, initialCases 
       else if (typeof data.result === "object" && data.result) {
         const result = data.result as { cases?: SavedCase[] };
         if (result.cases) setSavedCases(result.cases);
+      }
+    } finally { setLoading(false); }
+  }
+
+  async function analyzeEnquiry() {
+    if (!enquiry.trim() || (!vehicle.vin.trim() && !(vehicle.make.trim() && vehicle.model.trim()))) return;
+    const source = { version: "1.0.0", records: [{ kind: "UNRESOLVED_REQUEST", externalId: crypto.randomUUID(), requestText: enquiry.trim(), ...(vehicle.vin.trim() ? { vin: vehicle.vin.trim().toUpperCase() } : {}), ...(vehicle.make.trim() ? { make: vehicle.make.trim() } : {}), ...(vehicle.model.trim() ? { model: vehicle.model.trim() } : {}), ...(vehicle.year && Number.isInteger(Number(vehicle.year)) ? { year: Number(vehicle.year) } : {}) }] };
+    setPayload(source);
+    setLoading(true);
+    try {
+      const response = await fetch("/api/account/enterprise-recovery-agent-runs", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ organizationId, idempotencyKey: crypto.randomUUID(), source }) });
+      const data = await response.json() as Record<string, unknown>;
+      setAgentRun(data);
+      if (!response.ok) setResult({ error: typeof data.error === "string" ? data.error : "The enquiry could not be analyzed." });
+      else {
+        const result = data.result as { cases?: SavedCase[] } | undefined;
+        if (result?.cases) setSavedCases(result.cases);
+      }
+    } finally { setLoading(false); }
+  }
+
+  async function resumeAgent() {
+    if (!agentRun || typeof agentRun.id !== "string" || !clarificationAnswer.trim()) return;
+    setLoading(true);
+    try {
+      const response = await fetch(`/api/account/enterprise-recovery-agent-runs/${agentRun.id}/resume`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ organizationId, idempotencyKey: crypto.randomUUID(), answer: clarificationAnswer }) });
+      const data = await response.json() as Record<string, unknown>;
+      setAgentRun(data);
+      if (!response.ok) setResult({ error: typeof data.error === "string" ? data.error : "The clarification could not be processed." });
+      else {
+        setClarificationAnswer("");
+        const result = data.result as { cases?: SavedCase[] } | undefined;
+        if (result?.cases) setSavedCases(result.cases);
       }
     } finally { setLoading(false); }
   }
@@ -123,12 +159,19 @@ export function PartnerImportPreview({ organizationId, canApprove, initialCases 
   }
 
   return <article className="developer-card developer-import-preview">
+    <h3>Analyze a parts enquiry</h3>
+    <p className="developer-muted">Live analysis runs only when you submit. Fitment, inventory and approval checks remain deterministic.</p>
+    <label>Parts enquiry<textarea maxLength={1000} value={enquiry} onChange={(event) => setEnquiry(event.target.value)} placeholder="I need two engine air filters for my 2008 Ferrari F430 with the factory airbox." /></label>
+    <div className="developer-case-actions"><label>VIN<input maxLength={17} value={vehicle.vin} onChange={(event) => setVehicle((current) => ({ ...current, vin: event.target.value }))} /></label><label>Make<input maxLength={100} value={vehicle.make} onChange={(event) => setVehicle((current) => ({ ...current, make: event.target.value }))} /></label><label>Model<input maxLength={140} value={vehicle.model} onChange={(event) => setVehicle((current) => ({ ...current, model: event.target.value }))} /></label><label>Year<input inputMode="numeric" maxLength={4} value={vehicle.year} onChange={(event) => setVehicle((current) => ({ ...current, year: event.target.value.replace(/\D/g, "") }))} /></label></div>
+    <button type="button" disabled={loading || !enquiry.trim() || (!vehicle.vin.trim() && !(vehicle.make.trim() && vehicle.model.trim()))} onClick={() => void analyzeEnquiry()}>{loading ? "Analyzing…" : "Analyze enquiry"}</button>
+    <hr />
     <h3>Partner data dry run</h3>
     <p className="developer-muted">Validate up to 100 records before integration. Previewing does not store records or run actions.</p>
     <button type="button" onClick={downloadTemplate}>Download template</button>
     <label>JSON import file<input type="file" accept="application/json,.json" disabled={loading} onChange={(event) => void preview(event.target.files?.[0])} /></label>
     {result && "valid" in result && result.valid && result.cases.length > 0 && <p className="developer-case-actions"><button type="button" disabled={loading} onClick={() => void saveCases()}>{loading ? "Working…" : "Save review cases"}</button><button type="button" disabled={loading} onClick={() => void runAgent()}>Run bounded AI interpretation</button></p>}
     {agentRun && <p className={agentRun.error ? "developer-warning" : "developer-success"}>{agentRun.error ? `Agent unavailable: ${String(agentRun.error).toLowerCase().replaceAll("_", " ")}.` : "Agent interpretation completed. Deterministic checks ran and external execution remains blocked."}</p>}
+    {agentRun && !agentRun.error && <AgentRunResult run={agentRun} answer={clarificationAnswer} setAnswer={setClarificationAnswer} resume={resumeAgent} loading={loading} />}
     {savedCases.length > 0 && <p className="developer-success">{savedCases.length} organization-isolated review case{savedCases.length === 1 ? "" : "s"}. External execution remains blocked.</p>}
     {savedCases.length > 0 && <div className="developer-case-reviews">{savedCases.map((item) => <section key={item.id}>
       <strong>{item.requestReference}</strong><span>{item.status.toLowerCase().replaceAll("_", " ")}</span>
@@ -151,6 +194,24 @@ export function PartnerImportPreview({ organizationId, canApprove, initialCases 
   </article>;
 }
 
+function AgentRunResult({ run, answer, setAnswer, resume, loading }: { run: Record<string, unknown>; answer: string; setAnswer: (value: string) => void; resume: () => Promise<void>; loading: boolean }) {
+  const interpretation = isObject(run.interpretation) ? run.interpretation : {};
+  const result = isObject(run.result) ? run.result : {};
+  const cases = Array.isArray(result.cases) ? result.cases.filter(isObject) : [];
+  const current = cases[0];
+  const questions = current && Array.isArray(current.questions) ? current.questions.map(String) : [];
+  const evidence = Array.isArray(interpretation.evidenceReferences) ? interpretation.evidenceReferences.map(String) : [];
+  const unresolved = Array.isArray(interpretation.unresolvedConditions) ? interpretation.unresolvedConditions.map(String) : [];
+  return <section className="developer-case-reviews"><section>
+    <strong>{String(interpretation.requestedComponent ?? "Component needs clarification")}</strong><span>{current ? String(current.status).toLowerCase().replaceAll("_", " ") : "review required"}</span>
+    <p>{String(interpretation.explanation ?? "The agent returned a bounded interpretation for deterministic review.")}</p>
+    {Boolean(current?.productReference) && <p><b>Candidate:</b> {String(current?.productReference)}</p>}
+    {evidence.length > 0 && <p><b>Evidence:</b> {evidence.join(", ")}</p>}
+    {unresolved.length > 0 && <p><b>Unresolved:</b> {unresolved.join("; ")}</p>}
+    {questions.length > 0 && <label>{questions[0]}<textarea maxLength={500} value={answer} onChange={(event) => setAnswer(event.target.value)} /><button type="button" disabled={loading || !answer.trim()} onClick={() => void resume()}>Submit clarification</button></label>}
+  </section></section>;
+}
+
 type RecordableOutcome = "PURCHASED" | "INSTALLED" | "RETURNED" | "INCORRECT_FITMENT" | "UNRESOLVED";
 
 function OutcomeButtons({ item, loading, recordOutcome }: { item: SavedCase; loading: boolean; recordOutcome: (item: SavedCase, outcome: RecordableOutcome) => Promise<void> }) {
@@ -164,6 +225,8 @@ function formatRate(value: number | null) {
 function formatMinutes(value: number | null) {
   return value === null ? "—" : value < 60 ? `${Math.round(value)}m` : `${(value / 60).toFixed(1)}h`;
 }
+
+function isObject(value: unknown): value is Record<string, unknown> { return Boolean(value && typeof value === "object" && !Array.isArray(value)); }
 
 function downloadJson(value: unknown, filename: string) {
   const url = URL.createObjectURL(new Blob([JSON.stringify(value, null, 2)], { type: "application/json" }));
