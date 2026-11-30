@@ -35,7 +35,7 @@ export async function interpretRecoveryRequest(requestText: string, retrieveEvid
     const evidenceIds = new Set(evidence.evidenceReferences);
     const resultResponse = await callGroq(apiKey, controller.signal, "interpretation", {
       model, stream: false, include_reasoning: false, reasoning_effort: "low", temperature: 0.1, max_completion_tokens: 1_500,
-      messages: [{ role: "user", content: `${instructions}\nReturn the final validated interpretation. Reference only evidence IDs below. Missing evidence must remain unresolved.\n\nENQUIRY DATA:\n${requestText}\n\nVALIDATED TOOL REQUEST:\n${JSON.stringify(toolRequest)}\n\nRETRIEVED EVIDENCE:\n${JSON.stringify(evidence)}` }],
+      messages: [{ role: "system", content: `${instructions}\nCopy requestedComponent, position, quantity, currentConfiguration, qualifiers, and toolPlan from the validated tool request. Preserve null values. Return an empty evidenceReferences array when there are no retrieved evidence IDs. Otherwise cite only exact IDs from evidenceReferences. List at most 10 unresolved conditions, each at most 240 characters. Give a nonempty explanation under 600 characters. Missing evidence must remain unresolved.` }, { role: "user", content: `ENQUIRY DATA:\n${requestText}\n\nVALIDATED TOOL REQUEST:\n${JSON.stringify(toolRequest)}\n\nRETRIEVED EVIDENCE:\n${JSON.stringify(evidence)}` }],
       response_format: { type: "json_schema", json_schema: { name: "parts_enquiry_result", strict: true, schema: interpretationSchema } },
     });
     const content = readContent(resultResponse.payload);
