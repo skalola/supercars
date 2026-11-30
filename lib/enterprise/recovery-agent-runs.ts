@@ -7,6 +7,7 @@ import { aiAllowance, aiDay, aiQuotaBlock, recoveryAiLimits, type AiAllowance } 
 import { persistRecoveryCases } from "@/lib/enterprise/recovery-cases";
 import { groqRetryAt, interpretRecoveryRequest, RecoveryAgentProviderError, type ProviderUsage, type RecoveryToolRequest } from "@/lib/enterprise/recovery-agent-provider";
 import { previewPartnerImport } from "@/modules/demand-recovery/domain/partner-import";
+import { explicitProductConfiguration } from "@/modules/demand-recovery/domain/adviser-intent";
 import { planRecoveryCases } from "@/modules/demand-recovery/domain/recovery-case-planner";
 import { resolveVehicle } from "@/modules/vehicle-resolution/application/resolve-vehicle";
 import { nhtsaVinIdentityProvider, prismaVehicleCatalogResolver } from "@/lib/vehicles/vehicle-resolution-adapters";
@@ -59,7 +60,15 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
     const request = requestRecords[0];
     const providerResult = await interpretRecoveryRequest(String(request.requestText), (toolRequest) => retrieveEvidence(source, request, toolRequest, !input.turn), run.value.reservedTokens);
     providerUsage = providerResult;
-    const enrichedSource = applyInterpretation(source, request, providerResult.interpretation, providerResult.evidence.resolvedVehicle, providerResult.evidence.records);
+    // For conversations, provider-extracted configuration is a hint. Application conditions
+    // require a user-reported value independently matched against the authorized records.
+    const reportedText = String(request.requestText);
+    const explicitConfiguration = input.turn && !/\b(?:not|without|uncertain|unknown)\b/i.test(reportedText)
+      ? source.records.filter(isRecord).filter((record) => record.kind === "APPLICATION" && typeof record.productReference === "string")
+        .map((record) => explicitProductConfiguration(reportedText, [record], String(record.productReference))).find(Boolean)
+      : undefined;
+    const interpretation = input.turn ? { ...providerResult.interpretation, currentConfiguration: explicitConfiguration ?? null } : providerResult.interpretation;
+    const enrichedSource = applyInterpretation(source, request, interpretation, providerResult.evidence.resolvedVehicle, providerResult.evidence.records);
     const preview = previewPartnerImport(enrichedSource);
     if (!preview.valid) throw Object.assign(new RecoveryAgentRunError("INTERPRETATION_VALIDATION_FAILED", 422), { issues: preview.issues });
     const cases = planRecoveryCases(enrichedSource);
@@ -87,7 +96,7 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
     const completed = await prisma.enterpriseRecoveryAgentRun.update({
       where: { id: run.value.id },
       data: {
-        status: "COMPLETED", interpretation: providerResult.interpretation as unknown as Prisma.InputJsonValue,
+        status: "COMPLETED", interpretation: interpretation as unknown as Prisma.InputJsonValue,
         result: { preview, cases: saved, qualification, execution: "BLOCKED" } as unknown as Prisma.InputJsonValue,
         recoveryCaseId: saved[0]?.id, ...settleUsage(providerResult, run.value.reservedTokens),
         toolCalls: providerResult.interpretation.toolPlan.length, completedAt: new Date(),

@@ -295,7 +295,7 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
                   {result.solution && <PartsSolutionView solution={result.solution} onReply={result.runId === last?.runId ? (value) => { setMessage(value); composer.current?.focus(); } : undefined} />}
                   {result.productReference && <p>Part {result.productReference}{result.qualification?.requestedQuantity ? ` · ${result.qualification.requestedQuantity} units requested` : ""}</p>}
                   {result.productReference && <StockSummary stock={result.qualification?.stock} />}
-                  {!result.productReference && Boolean(result.qualification?.applications.length) && <ul className="assistant-result-products">
+                  {!result.solution && !result.productReference && Boolean(result.qualification?.applications.length) && <ul className="assistant-result-products">
                     {[...new Map(result.qualification?.applications.map((application) => [application.productReference, application])).values()].map((application) =>
                       <li key={application.productReference}><strong>{application.productReference}</strong>{application.productType && <span>{application.productType}</span>}{application.requiredConfiguration && <span>{application.requiredConfiguration}</span>}</li>)}
                   </ul>}

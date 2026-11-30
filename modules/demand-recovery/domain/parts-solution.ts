@@ -96,7 +96,7 @@ export function interpretSolutionRequest(message: string, records: readonly unkn
   const plain = normalizeComponent(message);
   const requests = names.map((component) => {
     const wordsInLabel = normalizeComponent(component);
-    const units = plain.match(new RegExp(`\\b(\\d{1,3}|${words.slice(1).join("|")}) ${wordsInLabel.replace(/^(front|rear) /, "(?:$1 )?")}\\b`))?.[1];
+    const units = plain.match(new RegExp(`\\b(\\d{1,3}|${words.slice(1).join("|")}) (?:replacement )?${wordsInLabel.replace(/^(front|rear) /, "(?:$1 )?")}\\b`))?.[1];
     return { component, quantity: quantity(units) };
   });
   const configuration = !/\b(?:not|without|uncertain|unknown)\b/i.test(message)

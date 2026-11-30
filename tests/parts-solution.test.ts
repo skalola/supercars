@@ -50,6 +50,6 @@ test("quoted injections cannot select arbitrary references or create actions", (
 test("engine intake element synonyms reuse a known catalog component without matching cabin filters", () => {
   const engine = { ...application, component: "engine air filter" };
   const cabin = { ...application, productReference: "002", component: "cabin air filter" };
-  const request = interpretSolutionRequest("I need one intake element for the engine", [engine, cabin], vehicle);
-  assert.deepEqual(request?.requests.map(({ component }) => component), ["engine air filter"]);
+  const request = interpretSolutionRequest("I need one replacement intake element for the engine", [engine, cabin], vehicle);
+  assert.deepEqual(request?.requests, [{ component: "engine air filter", quantity: 1 }]);
 });
