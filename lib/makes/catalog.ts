@@ -26,6 +26,24 @@ export type ModelEditorOption = {
   makeId: string;
 };
 
+export const getCatalogVehicleModelDetails = unstable_cache(
+  async (id: string) => prisma.model.findUnique({
+    where: { id },
+    select: {
+      years: true,
+      productionStartYear: true,
+      productionEndYear: true,
+      variants: {
+        take: 150,
+        orderBy: [{ name: "asc" }, { id: "asc" }],
+        select: { id: true, name: true, productionStartYear: true, productionEndYear: true },
+      },
+    },
+  }),
+  ["catalog-vehicle-model-details-v1"],
+  { revalidate: 86_400, tags: ["make-model-catalog"] },
+);
+
 export type CatalogMakeSummary = MakeOption & {
   modelCount: number;
   modelPreviewNames: string[];

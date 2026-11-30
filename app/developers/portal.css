@@ -100,7 +100,14 @@
 .assistant-controls label, .assistant-context-label, .assistant-vehicle label { display: grid; gap: .25rem; font-size: .8rem; color: var(--dev-muted); min-width: 0; }
 .assistant-controls :is(select, input), .assistant-context-label select, .assistant-vehicle input { max-width: 100%; background: var(--dev-panel); color: var(--dev-text); padding: .4rem; border: 1px solid var(--dev-line); border-radius: var(--radius-sm); }
 .assistant-controls summary { cursor: pointer; padding: .55rem; }
-.assistant-vehicle { display: flex; flex-wrap: wrap; gap: .4rem; }
+.assistant-vehicle-selector[open] { flex: 1 0 100%; min-width: 0; }
+.assistant-vehicle-selector summary { border: 1px solid var(--dev-line); border-radius: var(--radius-sm); }
+.assistant-vehicle { display: grid; gap: .65rem; min-inline-size: 0; margin: .5rem 0 0; padding: .65rem; border: 1px solid var(--dev-line); border-radius: var(--radius-sm); }
+.assistant-vehicle legend { color: var(--dev-muted); font-size: .8rem; padding-inline: .3rem; }
+.assistant-vehicle-fields { display: grid; gap: .5rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.assistant-vehicle-fields p { grid-column: 1 / -1; margin: 0; }
+.assistant-vehicle-fields select { min-width: 0; width: 100%; }
+@media (max-width: 620px) { .assistant-vehicle-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .assistant-menu, .assistant-scrim { display: none; }
 .assistant-jump { align-self: center; padding: .45rem .75rem; background: var(--dev-panel); border: 1px solid var(--dev-line); border-radius: 1rem; }
 .developer-api-example { max-width: 100%; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }

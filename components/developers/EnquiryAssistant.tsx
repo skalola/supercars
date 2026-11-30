@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { activateAssistantSample } from "@/app/developers/assistant/start-pilot";
+import { AssistantVehicleSelector } from "@/components/developers/AssistantVehicleSelector";
 import type { PartsAssistantTask } from "@/modules/demand-recovery/domain/enquiry-contract";
 
 type Organization = {
@@ -60,7 +61,6 @@ export function EnquiryAssistant({ organizations, initialOrganizationId, initial
   const [productReference, setProductReference] = useState("");
   const [awayFromBottom, setAwayFromBottom] = useState(false);
   const [error, setError] = useState("");
-  const [vehicleMode, setVehicleMode] = useState("MODEL");
   const pending = useRef<{ payload: string; key: string } | null>(null);
   const composer = useRef<HTMLTextAreaElement>(null);
   const transcript = useRef<HTMLDivElement>(null);
@@ -104,14 +104,24 @@ export function EnquiryAssistant({ organizations, initialOrganizationId, initial
     event.preventDefault();
     if (busy || !message.trim()) return;
     const fields = new FormData(event.currentTarget);
+    const make = fields.get("make");
+    const model = fields.get("model");
+    const vin = fields.get("vin");
+    if (!conversation && make && !model) {
+      setError("Select a model for the chosen make, or clear the make to use the vehicle in your message.");
+      return;
+    }
+    const vehicle = vin ? { mode: "VIN", vin } : make && model ? {
+      mode: "MODEL", make, model,
+      year: fields.get("year") ? Number(fields.get("year")) : undefined,
+      variant: fields.get("variant") || undefined,
+    } : undefined;
     const payload = JSON.stringify(last && conversation
       ? { message, conversationId: conversation.id, replyToRunId: last.runId, ...(clarifying ? {} : { intent: "FOLLOW_UP" }) }
       : { message, task, datasetRevisionId: conversation?.datasetRevision.id ?? fields.get("dataset"),
         ...(task === "FIND_PART" ? {} : { productReference }),
         ...(task === "CHECK_FITMENT" && fields.get("configuration") ? { configuration: fields.get("configuration") } : {}),
-        vehicle: task === "CHECK_STOCK" ? undefined : (vehicleMode === "VIN"
-        ? { mode: "VIN", vin: fields.get("vin") }
-        : fields.get("make") || fields.get("model") ? { mode: "MODEL", make: fields.get("make"), model: fields.get("model"), year: fields.get("year") ? Number(fields.get("year")) : undefined } : undefined) });
+        vehicle: task === "CHECK_STOCK" ? undefined : vehicle });
     if (pending.current?.payload !== payload) pending.current = { payload, key: crypto.randomUUID() };
     setBusy(true);
     setSubmitted(message.trim());
@@ -245,12 +255,7 @@ export function EnquiryAssistant({ organizations, initialOrganizationId, initial
               {organization.enquiryDatasetRevisions.map(({ id, name, classification }) => <option key={id} value={id}>{name} ({classification === "SAMPLE" ? "sample" : "private"})</option>)}
             </select></label>
             {task !== "FIND_PART" && <label>Product reference<input value={productReference} required maxLength={160} onChange={(event) => setProductReference(event.target.value)} /></label>}
-            {task !== "CHECK_STOCK" && <details><summary>Vehicle details</summary><div className="assistant-vehicle">
-              <label>Lookup<select value={vehicleMode} onChange={(event) => setVehicleMode(event.target.value)}><option value="MODEL">Make and model</option><option value="VIN">VIN</option></select></label>
-              {vehicleMode === "VIN" ? <label>VIN<input name="vin" maxLength={17} /></label>
-                : <><label>Make<input name="make" maxLength={100} /></label><label>Model<input name="model" maxLength={140} /></label><label>Year<input name="year" type="number" min={1886} max={2200} /></label></>}
-              {task === "CHECK_FITMENT" && <label>Confirmed configuration<input name="configuration" maxLength={300} /></label>}
-            </div></details>}
+            {task !== "CHECK_STOCK" && <AssistantVehicleSelector fitment={task === "CHECK_FITMENT"} disabled={busy} />}
           </div>}
           <div className="assistant-input">
             <textarea ref={composer} aria-label={clarifying ? "Your clarification" : "Ask about a part"} placeholder={clarifying ? "Answer the clarification…" : "Ask about a part…"} value={message} required maxLength={clarifying ? 500 : 1000} onChange={(event) => setMessage(event.target.value)} onKeyDown={(event) => {
