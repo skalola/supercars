@@ -57,7 +57,8 @@ function planRequest(request: Record<string, unknown>, applications: Record<stri
     ...base, status: "NEEDS_CLARIFICATION", reasons: ["The required unit quantity has not been confirmed."],
     questions: ["How many individual units are required?"],
   };
-  const vehicleApplications = applications.filter((item) => applicationMatches(item, request));
+  const selectedProductReference = text(request.selectedProductReference);
+  const vehicleApplications = applications.filter((item) => (!selectedProductReference || item.productReference === selectedProductReference) && applicationMatches(item, request));
   if (vehicleApplications.length === 0) return { ...base, status: "UNSUPPORTED", reasons: [`No reviewed application record covers ${requestedComponent} for this make, model, and year.`], questions: [] };
   const configurationMatches = vehicleApplications.filter((item) => !text(item.requiredConfiguration) || (currentConfiguration && same(item.requiredConfiguration, currentConfiguration)));
   if (configurationMatches.length === 0 && !currentConfiguration) {
@@ -66,7 +67,7 @@ function planRequest(request: Record<string, unknown>, applications: Record<stri
   }
   if (configurationMatches.length === 0) return { ...base, evidenceReferences: evidence(vehicleApplications), status: "UNSUPPORTED", reasons: ["The confirmed vehicle configuration does not satisfy a reviewed application."], questions: [] };
   const productReferences = [...new Set(configurationMatches.map((item) => String(item.productReference)))];
-  if (productReferences.length !== 1) return { ...base, evidenceReferences: evidence(configurationMatches), status: "NEEDS_CLARIFICATION", reasons: ["Multiple reviewed products satisfy the supplied details, so array order cannot choose the quote candidate."], questions: ["Provide the product qualifier needed to select one reviewed application."] };
+  if (productReferences.length !== 1) return { ...base, evidenceReferences: evidence(configurationMatches), status: "NEEDS_CLARIFICATION", reasons: ["More than one product matches the details supplied. Select the product the customer means."], questions: ["Which listed product should we check?"] };
   const application = configurationMatches[0];
   const productReference = String(application.productReference);
   const evidenceReferences = evidence(configurationMatches);

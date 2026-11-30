@@ -75,6 +75,8 @@
 .assistant-links { display: grid; gap: .55rem; font-size: .88rem; }
 .assistant-new, .assistant-secondary { display: inline-flex; align-items: center; gap: .45rem; border: 1px solid var(--dev-line); border-radius: var(--radius-sm); padding: .55rem .75rem; }
 .assistant-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; position: relative; }
+.developer-setup-content { min-width: 0; overflow: auto; padding: clamp(1rem, 3vw, 2rem); }
+.developer-setup-content > .developer-card + .developer-card { margin-top: 1rem; }
 .assistant-header { display: flex; align-items: center; gap: .75rem; min-height: 3.5rem; padding: .5rem 1rem; border-bottom: 1px solid var(--dev-line); }
 .assistant-header h1 { font-size: 1rem; margin: 0; white-space: nowrap; }
 .assistant-header span { font-size: .8rem; color: var(--dev-muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
@@ -105,6 +107,10 @@
 .assistant-stock { color: var(--dev-muted); font-size: .9rem; }
 .assistant-stock strong { color: var(--dev-text); }
 .assistant-stock-stale { color: #ffb873; }
+.assistant-quick-replies { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: .65rem; }
+.assistant-reply-draft { display: grid; justify-items: start; gap: .4rem; margin-top: 1rem; padding: .75rem; border: 1px solid var(--dev-line); border-radius: var(--radius-sm); }
+.assistant-reply-draft label { display: grid; gap: .35rem; width: 100%; }
+.assistant-reply-draft textarea { width: 100%; min-width: 0; box-sizing: border-box; background: var(--dev-panel); color: var(--dev-text); border: 1px solid var(--dev-line); border-radius: var(--radius-sm); padding: .55rem; font-size: 1rem; }
 .assistant-controls label, .assistant-context-label, .assistant-vehicle label { display: grid; gap: .25rem; font-size: .8rem; color: var(--dev-muted); min-width: 0; }
 .assistant-controls :is(select, input), .assistant-context-label select, .assistant-vehicle input { max-width: 100%; background: var(--dev-panel); color: var(--dev-text); padding: .4rem; border: 1px solid var(--dev-line); border-radius: var(--radius-sm); }
 .assistant-controls summary { cursor: pointer; padding: .55rem; }

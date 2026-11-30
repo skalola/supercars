@@ -70,6 +70,8 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
     const inventory = decision.productReference ? sourceRecords.find((record) => record.kind === "INVENTORY" && record.productReference === decision.productReference) : undefined;
     const qualification = {
       requestedQuantity: decision.requestedQuantity,
+      configuration: typeof qualifiedRequest?.currentConfiguration === "string" ? qualifiedRequest.currentConfiguration : null,
+      position: providerResult.interpretation.position,
       stock: inventory ? pick(inventory, ["availableQuantity", "unitsPerPackage", "checkedAt", "deliveryDays", "unitPriceMinor", "currency"]) : null,
       applications,
       proposedAction: decision.proposedAction,

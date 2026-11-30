@@ -6,12 +6,14 @@ import { activateAssistantSample } from "@/app/developers/assistant/start-pilot"
 import { AssistantVehicleSelector } from "@/components/developers/AssistantVehicleSelector";
 import type { PartsAssistantTask } from "@/modules/demand-recovery/domain/enquiry-contract";
 import { fresh } from "@/modules/demand-recovery/domain/recovery-case-planner";
+import { createAdviserReply } from "@/modules/demand-recovery/domain/adviser-reply";
 
 type Organization = {
   id: string;
   name: string;
   enquiryDatasetRevisions: { id: string; name: string; classification: string }[];
   enquiryConversations: { id: string; title: string }[];
+  auditEvents: { requestId: string | null }[];
 };
 type Result = {
   runId: string;
@@ -27,9 +29,12 @@ type Result = {
   evidenceReferences: string[];
   qualification?: {
     requestedQuantity: number | null;
+    configuration?: string | null;
+    position?: string | null;
     stock: { availableQuantity?: number; unitsPerPackage?: number; checkedAt?: string; unitPriceMinor?: number; currency?: string; deliveryDays?: number } | null;
     applications: { productReference: string; requiredConfiguration?: string; evidenceReference: string }[];
     proposedAction?: { quantity: number; suppliedUnits: number; approval: "REQUIRED" } | null;
+    fitmentSupported?: boolean;
   } | null;
 };
 type Conversation = {
@@ -41,11 +46,7 @@ type Conversation = {
 };
 
 const endpoint = "/api/account/enterprise-parts-enquiries";
-const taskOptions = {
-  FIND_PART: { label: "Find a part", description: "Find a supported option for a vehicle.", sample: "I need one engine air filter for a 2020 Honda Civic with the factory airbox." },
-  CHECK_FITMENT: { label: "Check fitment", description: "Check one product against vehicle and configuration evidence.", sample: "Does SAMPLE-001 fit a 2020 Honda Civic?" },
-  CHECK_STOCK: { label: "Check stock", description: "Review recorded availability and packaging.", sample: "What stock is recorded for SAMPLE-001?" },
-} satisfies Record<PartsAssistantTask, { label: string; description: string; sample: string }>;
+const taskOptions = { FIND_PART: "Find a part", CHECK_FITMENT: "Check fitment", CHECK_STOCK: "Check stock" } satisfies Record<PartsAssistantTask, string>;
 
 export function EnquiryAssistant({ organizations, initialOrganizationId, initialDatasetId }: { organizations: Organization[]; initialOrganizationId?: string; initialDatasetId?: string }) {
   const [organizationId, setOrganizationId] = useState(initialOrganizationId ?? organizations[0].id);
@@ -58,8 +59,10 @@ export function EnquiryAssistant({ organizations, initialOrganizationId, initial
   const [drawer, setDrawer] = useState(false);
   const [evidence, setEvidence] = useState<Result | null>(null);
   const [datasetId, setDatasetId] = useState(initialDatasetId ?? "");
-  const selectedDatasetId = datasetId || organization.enquiryDatasetRevisions[0]?.id;
-  const [task, setTask] = useState<PartsAssistantTask>("FIND_PART");
+  const companyCatalogId = organization.auditEvents[0]?.requestId;
+  const selectedDataset = organization.enquiryDatasetRevisions.find(({ id }) => id === (datasetId || companyCatalogId));
+  const selectedDatasetId = selectedDataset?.id;
+  const [task, setTask] = useState<PartsAssistantTask | "">("");
   const [productReference, setProductReference] = useState("");
   const [awayFromBottom, setAwayFromBottom] = useState(false);
   const [error, setError] = useState("");
@@ -120,9 +123,9 @@ export function EnquiryAssistant({ organizations, initialOrganizationId, initial
     } : undefined;
     const payload = JSON.stringify(last && conversation
       ? { message, conversationId: conversation.id, replyToRunId: last.runId, ...(clarifying ? {} : { intent: "FOLLOW_UP" }) }
-      : { message, task, datasetRevisionId: conversation?.datasetRevision.id ?? fields.get("dataset"),
-        ...(task === "FIND_PART" ? {} : { productReference }),
-        ...(task === "CHECK_FITMENT" && fields.get("configuration") ? { configuration: fields.get("configuration") } : {}),
+      : { message, ...(task ? { task } : {}), datasetRevisionId: conversation?.datasetRevision.id ?? fields.get("dataset"),
+        ...(task === "CHECK_FITMENT" || task === "CHECK_STOCK" ? { productReference } : {}),
+        ...(fields.get("configuration") ? { configuration: fields.get("configuration") } : {}),
         vehicle: task === "CHECK_STOCK" ? undefined : vehicle });
     if (pending.current?.payload !== payload) pending.current = { payload, key: crypto.randomUUID() };
     setBusy(true);
@@ -139,6 +142,9 @@ export function EnquiryAssistant({ organizations, initialOrganizationId, initial
         const label = typeof result.error === "string" ? result.error.toLowerCase().replaceAll("_", " ") : "request failed";
         setError(result.error === "VEHICLE_CONTEXT_REQUIRED"
           ? "Which vehicle is this for? Add its year, make and model to the message, or open Vehicle details."
+          : result.error === "ENQUIRY_INTENT_REQUIRED" ? "Would you like price and stock, or vehicle compatibility? Add that to the enquiry."
+          : result.error === "ONE_PRODUCT_REFERENCE_REQUIRED" ? "Which part number should we check first?"
+          : result.error === "SELECT_LISTED_PRODUCT" ? "Choose one of the listed products to continue."
           : `Could not complete the enquiry (${label}).${result.retryAt ? ` Try again after ${new Date(result.retryAt).toLocaleTimeString()}.` : ""}`);
         if (response.status < 500) pending.current = null;
         return;
@@ -160,8 +166,7 @@ export function EnquiryAssistant({ organizations, initialOrganizationId, initial
     setDrawer(false);
     setAwayFromBottom(false);
     setMessage("");
-    setDatasetId("");
-    setTask("FIND_PART");
+    setTask("");
     setProductReference("");
     setError("");
     pending.current = null;
@@ -184,7 +189,7 @@ export function EnquiryAssistant({ organizations, initialOrganizationId, initial
       {drawer && <button className="assistant-scrim" type="button" aria-label="Close conversation menu" onClick={() => setDrawer(false)} />}
       <aside className={drawer ? "assistant-sidebar is-open" : "assistant-sidebar"} id="assistant-sidebar" aria-label="Assistant workspace">
         <div className="assistant-brand"><Link href="/developers">SupercarDash</Link><button className="assistant-menu" type="button" aria-label="Close conversation menu" onClick={() => setDrawer(false)}>Close</button></div>
-        <button className="assistant-new" type="button" disabled={busy} onClick={reset}>+ New conversation</button>
+        <button className="assistant-new" type="button" disabled={busy} onClick={reset}>+ New enquiry</button>
         <div className="assistant-history">
           <h2>Recent conversations</h2>
           {[...(opened[organizationId] ?? []), ...organization.enquiryConversations.filter((entry) => !opened[organizationId]?.some(({ id }) => id === entry.id))].slice(0, 20).map(({ id, title }) => (
@@ -197,7 +202,7 @@ export function EnquiryAssistant({ organizations, initialOrganizationId, initial
         </nav>
         {organizations.length === 1 ? <p className="assistant-context-label">{organization.name}</p> : <fieldset className="assistant-context-label assistant-choice-group" disabled={busy}>
           <legend>Workspace</legend>
-          {organizations.map(({ id, name }) => <label key={id}><input type="radio" name="assistant-workspace" checked={organizationId === id} onChange={() => { setOrganizationId(id); reset(); }} />{name}</label>)}
+          {organizations.map(({ id, name }) => <label key={id}><input type="radio" name="assistant-workspace" checked={organizationId === id} onChange={() => { setOrganizationId(id); setDatasetId(""); reset(); }} />{name}</label>)}
         </fieldset>}
       </aside>
       <section className="assistant-main">
@@ -212,34 +217,40 @@ export function EnquiryAssistant({ organizations, initialOrganizationId, initial
         }}>
           <div className="assistant-thread">
             {!conversation && !submitted && <section className="assistant-welcome">
-              <h2>What part are you looking for?</h2>
-              <p>Ask about a part and include the vehicle details you know.</p>
-              <div className="developer-actions">
-                {!organization.enquiryDatasetRevisions.some((item) => item.classification === "SAMPLE") && <button className="developer-primary" type="button" disabled={busy} onClick={() => void activateSample()}>Try sample data</button>}
+              <h2>New customer enquiry</h2>
+              <p>Paste what the customer asked. Include any vehicle or part details they already gave you.</p>
+              {!selectedDataset && <div className="developer-actions">
+                {companyCatalogId && <p>Your company catalog is unavailable. Select an authorized revision or ask an administrator to activate one.</p>}
+                <button className="developer-primary" type="button" disabled={busy} onClick={() => void activateSample()}>Try sample data</button>
                 <Link href="/developers/data">Add my data</Link>
-              </div>
-              <div className="assistant-starters">{(Object.keys(taskOptions) as PartsAssistantTask[]).map((mode) => <button className="assistant-starter" type="button" key={mode} disabled={busy} aria-pressed={task === mode} onClick={() => {
-                setTask(mode);
-                const sample = organization.enquiryDatasetRevisions.find((item) => item.id === (datasetId || organization.enquiryDatasetRevisions[0]?.id) && item.classification === "SAMPLE");
-                if (sample) {
-                  setMessage(taskOptions[mode].sample);
-                  setProductReference(mode === "FIND_PART" ? "" : "SAMPLE-001");
-                }
-                composer.current?.focus();
-              }}><strong>{taskOptions[mode].label}</strong><span>{taskOptions[mode].description}</span></button>)}</div>
-              {organization.enquiryDatasetRevisions.some((item) => item.classification === "SAMPLE") && <button className="assistant-secondary" type="button" disabled={busy} onClick={() => void activateSample(true)}>Refresh sample inventory</button>}
+              </div>}
+              {selectedDataset?.classification === "SAMPLE" && <div className="developer-actions">
+                <button className="assistant-secondary" type="button" onClick={() => { setMessage("Do you have two of SAMPLE-001?"); composer.current?.focus(); }}>Try a sample enquiry</button>
+                <button className="assistant-secondary" type="button" disabled={busy} onClick={() => void activateSample(true)}>Refresh sample inventory</button>
+              </div>}
             </section>}
             {conversation?.turns.map(({ message, result }) => (
               <div className="assistant-turn" key={result.runId}>
                 <p className="assistant-user-message">{message}</p>
                 <article className="assistant-answer">
-                  <strong>{result.decisionState?.toLowerCase().replaceAll("_", " ") ?? (result.task ? taskOptions[result.task].label : result.executionState.toLowerCase().replaceAll("_", " "))}</strong>
+                  <strong>{result.decisionState === "NEEDS_CLARIFICATION" ? "Customer detail needed" : result.decisionState === "READY_FOR_APPROVAL" || result.qualification?.fitmentSupported || (result.task === "CHECK_STOCK" && !result.decisionState) ? "Options ready" : result.decisionState ? "Specialist review needed" : result.task ? taskOptions[result.task] : result.executionState.toLowerCase().replaceAll("_", " ")}</strong>
                   {result.summary && <p>{result.summary}</p>}
+                  {result.runId === last?.runId && <p className="developer-muted">{[
+                    conversation.vehicle.mode === "MODEL" ? [conversation.vehicle.year, conversation.vehicle.make, conversation.vehicle.model, conversation.vehicle.variant].filter(Boolean).join(" ") : conversation.vehicle.mode === "VIN" ? `VIN ending ${conversation.vehicle.vin.slice(-6)}` : null,
+                    result.component, result.qualification?.position, result.qualification?.configuration ? `Supplied configuration: ${result.qualification.configuration}` : null,
+                  ].filter(Boolean).join(" · ")}</p>}
                   {result.productReference && <p>Part {result.productReference}{result.qualification?.requestedQuantity ? ` · ${result.qualification.requestedQuantity} units requested` : ""}</p>}
                   {result.productReference && <StockSummary stock={result.qualification?.stock} />}
                   {result.qualification?.proposedAction && <p>{result.qualification.proposedAction.quantity} packages supply {result.qualification.proposedAction.suppliedUnits} units. Human review is required.</p>}
                   {[...result.reasons, ...result.questions].map((text, index) => <p key={index}>{text}</p>)}
+                  {result.runId === last?.runId && clarifying && <ClarificationChoices result={result} onChoose={(choice) => {
+                    setMessage(choice);
+                    composer.current?.focus();
+                  }} />}
                   {(result.evidenceReferences.length > 0 || result.qualification?.stock) && <button className="assistant-secondary" type="button" onClick={() => setEvidence(result)}>View evidence</button>}
+                  {result.runId === last?.runId && result.executionState === "COMPLETED" && <ReplyDraft
+                    draft={createAdviserReply(result, conversation.datasetRevision.classification === "SAMPLE")}
+                  />}
                 </article>
               </div>
             ))}
@@ -255,28 +266,35 @@ export function EnquiryAssistant({ organizations, initialOrganizationId, initial
         {awayFromBottom && <button className="assistant-jump" type="button" onClick={() => setAwayFromBottom(false)}>Jump to latest</button>}
         <form className="assistant-composer" onSubmit={submit}>
           {!conversation && <div className="assistant-controls">
-            {organization.enquiryDatasetRevisions.length === 1 && <p className="assistant-dataset-label">
-              <input type="hidden" name="dataset" value={selectedDatasetId} />
-              {organization.enquiryDatasetRevisions[0].name}
-            </p>}
-            {organization.enquiryDatasetRevisions.length > 1 && <fieldset className="assistant-choice-group assistant-dataset-choices" disabled={busy}>
-              <legend>Dataset</legend>
-              {organization.enquiryDatasetRevisions.map(({ id, name, classification }) => <label key={id}>
-                <input type="radio" name="dataset" value={id} checked={selectedDatasetId === id} onChange={() => setDatasetId(id)} />
-                {name} <span className="developer-muted">({classification === "SAMPLE" ? "sample" : "private"})</span>
-              </label>)}
-            </fieldset>}
-            {task !== "FIND_PART" && <label>Product reference<input value={productReference} required maxLength={160} onChange={(event) => setProductReference(event.target.value)} /></label>}
+            <input type="hidden" name="dataset" value={selectedDatasetId ?? ""} />
+            <p className="assistant-dataset-label">{selectedDataset ? `Using ${selectedDataset.name}${selectedDataset.classification === "SAMPLE" ? " · Sample data" : ""}` : "No company catalog selected"}</p>
+            {organization.enquiryDatasetRevisions.length > 0 && <details><summary>Change catalog</summary>
+              <fieldset className="assistant-choice-group assistant-dataset-choices" disabled={busy}>
+                <legend>Catalog revision</legend>
+                {companyCatalogId && <button type="button" className="assistant-secondary" onClick={() => setDatasetId("")}>Use company catalog</button>}
+                {organization.enquiryDatasetRevisions.map(({ id, name, classification }) => <label key={id}>
+                  <input type="radio" name="catalog-choice" checked={selectedDatasetId === id} onChange={() => setDatasetId(id)} />
+                  {name} <span className="developer-muted">({classification === "SAMPLE" ? "sample" : "private"})</span>
+                </label>)}
+              </fieldset>
+            </details>}
+            <details><summary>Advanced</summary>
+              <fieldset className="assistant-choice-group" disabled={busy}><legend>Task override</legend>
+                <label><input type="radio" name="task-override" checked={!task} onChange={() => setTask("")} />Automatic</label>
+                {(Object.keys(taskOptions) as PartsAssistantTask[]).map((mode) => <label key={mode}><input type="radio" name="task-override" checked={task === mode} onChange={() => setTask(mode)} />{taskOptions[mode]}</label>)}
+              </fieldset>
+            </details>
+            {(task === "CHECK_STOCK" || task === "CHECK_FITMENT") && <label>Product reference<input value={productReference} required maxLength={160} onChange={(event) => setProductReference(event.target.value)} /></label>}
             {task !== "CHECK_STOCK" && <AssistantVehicleSelector fitment={task === "CHECK_FITMENT"} disabled={busy} />}
           </div>}
           <div className="assistant-input">
-            <textarea ref={composer} aria-label={clarifying ? "Your clarification" : "Ask about a part"} placeholder={clarifying ? "Answer the clarification…" : "Ask about a part…"} value={message} required maxLength={clarifying ? 500 : 1000} onChange={(event) => setMessage(event.target.value)} onKeyDown={(event) => {
+            <textarea ref={composer} aria-label={clarifying ? "Your clarification" : "Ask about a part"} placeholder={clarifying ? "Paste the customer’s reply…" : "Paste a customer’s enquiry, VIN, or part number."} value={message} required maxLength={last ? 500 : 1000} onChange={(event) => setMessage(event.target.value)} onKeyDown={(event) => {
               if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
                 event.preventDefault();
                 event.currentTarget.form?.requestSubmit();
               }
             }} />
-            <button aria-label="Submit enquiry" type="submit" disabled={busy || !message.trim() || !organization.enquiryDatasetRevisions.length}>Send</button>
+            <button aria-label="Submit enquiry" type="submit" disabled={busy || !message.trim() || (!conversation && !selectedDatasetId)}>Send</button>
           </div>
           {conversation && !clarifying && <p className="developer-muted">Ask about this result, its evidence, packaging, or stock. Use New conversation to check another part.</p>}
         </form>
@@ -333,4 +351,48 @@ function StockSummary({ stock }: { stock?: NonNullable<Result["qualification"]>[
     {checkedLabel && ` · Checked ${checkedLabel}`}
     {!fresh(stock.checkedAt, new Date()) && <span className="assistant-stock-stale"> · Refresh needed</span>}
   </p>;
+}
+
+function ClarificationChoices({ result, onChoose }: { result: Result; onChoose: (choice: string) => void }) {
+  const applications = result.qualification?.applications ?? [];
+  const candidates = [...new Map(applications.map((row) => [row.productReference, row])).values()];
+  const conditions = [...new Set(applications.flatMap((row) => row.requiredConfiguration ? [row.requiredConfiguration] : []))];
+  if (result.questions.includes("Do you need price and stock, or vehicle compatibility?")) {
+    return <div className="assistant-quick-replies">
+      <button className="assistant-secondary" type="button" onClick={() => onChoose("Price and stock")}>Price and stock</button>
+      <button className="assistant-secondary" type="button" onClick={() => onChoose("Vehicle compatibility")}>Vehicle compatibility</button>
+    </div>;
+  }
+  if (result.questions.includes("Which listed product should we check?") && candidates.length > 0) {
+    const option = ({ productReference, requiredConfiguration }: typeof candidates[number]) => <button className="assistant-secondary" key={productReference} type="button" onClick={() => onChoose(productReference)}>
+      {productReference}{requiredConfiguration ? ` · ${requiredConfiguration}` : ""}
+    </button>;
+    return <div className="assistant-quick-replies">
+      {candidates.slice(0, 4).map(option)}
+      {candidates.length > 4 && <details><summary>More products</summary>{candidates.slice(4).map(option)}</details>}
+    </div>;
+  }
+  if (conditions.length && result.questions.some((question) => /configuration/i.test(question))) {
+    return <div className="assistant-quick-replies">
+      {conditions.slice(0, 5).map((condition) => <button className="assistant-secondary" key={condition} type="button" onClick={() => onChoose(condition)}>{condition}</button>)}
+      <button className="assistant-secondary" type="button" onClick={() => onChoose("Not sure")}>Not sure</button>
+    </div>;
+  }
+  return null;
+}
+
+function ReplyDraft({ draft }: { draft: ReturnType<typeof createAdviserReply> }) {
+  const [text, setText] = useState(draft.text);
+  const [notice, setNotice] = useState("");
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(text);
+      setNotice("Copied.");
+    } catch { setNotice("Select and copy the draft from the text field."); }
+  }
+  return <section className="assistant-reply-draft">
+    <label>Customer reply draft<textarea value={text} onChange={(event) => setText(event.target.value)} rows={4} /></label>
+    <button className="assistant-secondary" type="button" disabled={!text.trim()} onClick={() => void copy()}>{draft.action}</button>
+    <span role="status">{notice}</span>
+  </section>;
 }

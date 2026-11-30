@@ -16,6 +16,26 @@ const numericFields = new Set(["yearStart", "yearEnd", "availableQuantity", "uni
 export type DatasetCsvKind = keyof typeof datasetCsvFields;
 export type DatasetCsv = { headers: string[]; rows: string[][] };
 
+const columnAliases: Record<string, string[]> = {
+  externalId: ["row id", "record id", "source id"],
+  productReference: ["sku", "part number", "product code"],
+  availableQuantity: ["stock count", "quantity available", "on hand"],
+  unitsPerPackage: ["pack quantity", "pack size", "units per pack"],
+  checkedAt: ["stock updated", "last stock check", "inventory timestamp"],
+  unitPriceMinor: ["price minor units", "price cents", "package price cents"],
+  evidenceReference: ["evidence id", "application source", "source reference"],
+};
+
+export function suggestDatasetCsvMapping(csv: DatasetCsv, kind: DatasetCsvKind) {
+  const fields = datasetCsvFields[kind];
+  const normalize = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
+  return Object.fromEntries([...fields.required, ...fields.optional].map((field) => {
+    const options = [field, ...(columnAliases[field] ?? [])].map(normalize);
+    const matches = csv.headers.filter((header) => options.includes(normalize(header)));
+    return [field, matches.length === 1 ? matches[0] : ""];
+  }));
+}
+
 export function readDatasetCsv(text: string): DatasetCsv {
   if (new TextEncoder().encode(text).length > PARTNER_IMPORT_MAX_BYTES) throw new Error("CSV exceeds the import byte limit.");
   const [headers, ...rows] = parse(text, { bom: true, skip_empty_lines: true, trim: true, to: PARTNER_IMPORT_MAX_RECORDS + 1 }) as string[][];

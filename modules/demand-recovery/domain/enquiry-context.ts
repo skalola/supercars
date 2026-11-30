@@ -33,7 +33,7 @@ export function applyExplicitClarification(answer: string, result: unknown, reco
     const quantity = amount ? Number(amount) || words.indexOf(amount) + 1 : 0;
     if (quantity >= 1 && quantity <= 100) return { quantity };
   }
-  if (questions.some((question) => typeof question === "string" && question.startsWith("Confirm the current configuration relevant to"))) {
+  if (questions.some((question) => typeof question === "string" && /^(Confirm the current configuration relevant to|Can the customer confirm this configuration:|Which of the listed configurations)/.test(question))) {
     const matching = records.find((row) => object(row) && row.kind === "APPLICATION" && typeof row.requiredConfiguration === "string" && normalize(row.requiredConfiguration) === normalize(clean));
     if (object(matching) && typeof matching.requiredConfiguration === "string") return { currentConfiguration: matching.requiredConfiguration };
   }

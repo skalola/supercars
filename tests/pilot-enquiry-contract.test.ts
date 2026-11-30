@@ -5,6 +5,28 @@ import { validateDatasetImport } from "../modules/demand-recovery/domain/dataset
 import { mapDatasetCsv, readDatasetCsv } from "../modules/demand-recovery/domain/dataset-csv";
 import { applyExplicitClarification, inferEnquiryVehicle } from "../modules/demand-recovery/domain/enquiry-context";
 import { followUpFromSnapshot, inspectPartsDataset } from "../modules/demand-recovery/domain/assistant-inspection";
+import { explicitProductConfiguration, explicitStockQuantity, routeAdviserEnquiry } from "../modules/demand-recovery/domain/adviser-intent";
+import { createAdviserReply } from "../modules/demand-recovery/domain/adviser-reply";
+
+test("adviser routing preserves exact SKU strings and keeps a bare reference ambiguous", () => {
+  const records = [{ kind: "INVENTORY", productReference: "00042" }, { kind: "APPLICATION", productReference: "P-10", requiredConfiguration: "factory airbox" }];
+  assert.deepEqual(routeAdviserEnquiry("Do you have two of 00042?", records), { task: "CHECK_STOCK", productReference: "00042" });
+  assert.equal(explicitStockQuantity("Do you have two of 00042?", "00042"), 2);
+  assert.deepEqual(routeAdviserEnquiry("00042", records), { task: "CLARIFY_INTENT", productReference: "00042" });
+  assert.deepEqual(routeAdviserEnquiry("Does P-10 fit, and is it in stock?", records), { task: "CHECK_FITMENT", productReference: "P-10" });
+  assert.equal(routeAdviserEnquiry("Stock for P-100?", records).task, "FIND_PART");
+  assert.equal(explicitProductConfiguration("Does it fit with the factory airbox?", records, "P-10"), "factory airbox");
+  assert.equal(explicitProductConfiguration("Does it fit without the factory airbox?", records, "P-10"), undefined);
+});
+
+test("stock-only data validates and stale stock is excluded from customer-ready claims", () => {
+  const inventory = { kind: "INVENTORY", externalId: "0001", productReference: "00042", availableQuantity: 4, unitsPerPackage: 2, checkedAt: "2026-11-29T12:00:00Z", unitPriceMinor: 1200, currency: "USD" };
+  assert.equal(validateDatasetImport({ version: "1.0.0", records: [inventory] }).valid, true);
+  const reply = createAdviserReply({ decisionState: "INVENTORY_REFRESH_REQUIRED", task: "CHECK_STOCK", productReference: "00042", questions: [], qualification: { stock: inventory } }, false, new Date("2026-12-01"));
+  assert.equal(reply.action, "Copy handoff");
+  assert.match(reply.text, /still need to confirm current stock and pricing/);
+  assert.doesNotMatch(reply.text, /4 package|12\.00/);
+});
 
 test("fitment displays recorded stock independently of compatibility, and stock never produces a quote", () => {
   const records = [

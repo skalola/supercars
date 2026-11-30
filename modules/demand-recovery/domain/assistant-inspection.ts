@@ -8,9 +8,10 @@ export function inspectPartsDataset(input: {
   records: readonly unknown[];
   vehicle?: { make?: string; model?: string; year?: number };
   configuration?: string;
+  requestedQuantity?: number;
   now?: Date;
 }) {
-  const { task, productReference, vehicle, configuration, now = new Date() } = input;
+  const { task, productReference, vehicle, configuration, requestedQuantity, now = new Date() } = input;
   const productRecords = input.records.filter((row): row is Record<string, unknown> => isObject(row) && row.productReference === productReference);
   const applications = productRecords.filter((row) => row.kind === "APPLICATION");
   const inventory = productRecords.find((row) => row.kind === "INVENTORY");
@@ -32,6 +33,12 @@ export function inspectPartsDataset(input: {
     } else if (inventory.availableQuantity === 0) {
       status = "UNAVAILABLE";
       summary = "The current inventory record reports zero packages.";
+    } else if (requestedQuantity && typeof inventory.unitsPerPackage === "number" && typeof inventory.availableQuantity === "number") {
+      const packages = Math.ceil(requestedQuantity / inventory.unitsPerPackage);
+      if (packages > inventory.availableQuantity) {
+        status = "UNAVAILABLE";
+        summary = `The recorded stock cannot cover ${requestedQuantity} requested units.`;
+      } else summary = `${requestedQuantity} requested units need ${packages} package(s). The recorded stock covers that quantity; fitment has not been checked.`;
     } else summary = "The dataset contains a current inventory record. This check does not establish fitment or quote readiness.";
   } else if (!Number.isInteger(vehicle?.year)) {
     status = "NEEDS_CLARIFICATION";
@@ -42,7 +49,8 @@ export function inspectPartsDataset(input: {
     summary = "The selected dataset does not support this product for the supplied vehicle and configuration.";
   } else if (!compatible.length) {
     status = "NEEDS_CLARIFICATION";
-    questions = ["Confirm the current configuration relevant to this product."];
+    const conditions = [...new Set(matches.map((row) => row.requiredConfiguration).filter((value): value is string => typeof value === "string"))];
+    questions = conditions.length === 1 ? [`Can the customer confirm this configuration: ${conditions[0]}?`] : ["Which of the listed configurations does the vehicle have?"];
     summary = "The vehicle matches an application, but its configuration condition still needs confirmation.";
   } else summary = "The dataset supports fitment for the supplied vehicle and configuration.";
   const evidence = (compatible.length ? compatible : matches).map((row) => ({
@@ -51,7 +59,7 @@ export function inspectPartsDataset(input: {
   return {
     task, summary,
     cases: [{ status, productReference, evidenceReferences: evidence.map((row) => row.evidenceReference), questions, reasons: [] }],
-    qualification: { requestedQuantity: null, stock, applications: evidence, proposedAction: null },
+    qualification: { requestedQuantity: requestedQuantity ?? null, configuration: task === "CHECK_FITMENT" ? configuration ?? null : null, stock, applications: evidence, proposedAction: null, fitmentSupported: task === "CHECK_FITMENT" && compatible.length > 0 },
   };
 }
 

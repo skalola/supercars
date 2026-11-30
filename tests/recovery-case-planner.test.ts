@@ -55,7 +55,7 @@ test("planner never substitutes a different requested component or first matchin
   ] }, now);
   assert.equal(ambiguous[0].status, "NEEDS_CLARIFICATION");
   assert.equal(ambiguous[0].productReference, null);
-  assert.match(ambiguous[0].reasons[0], /array order cannot choose/i);
+  assert.deepEqual(ambiguous[0].questions, ["Which listed product should we check?"]);
 });
 
 test("planner asks for missing year and quantity instead of confirming fitment", () => {
@@ -65,6 +65,17 @@ test("planner asks for missing year and quantity instead of confirming fitment",
   const missingQuantity = planRecoveryCases(payload({ kind: "UNRESOLVED_REQUEST", externalId: "r4", requestText: "Need filters", requestedComponent: "engine air filter", make: "Ferrari", model: "F430", year: 2008 }), now);
   assert.equal(missingQuantity[0].status, "NEEDS_CLARIFICATION");
   assert.match(missingQuantity[0].questions[0], /how many/i);
+});
+
+test("a selected reference filters candidates without bypassing configuration requirements", () => {
+  const request = { kind: "UNRESOLVED_REQUEST", externalId: "selected", requestText: "Choose part p2", requestedComponent: "engine air filter", selectedProductReference: "p2", quantity: 2, make: "Ferrari", model: "F430", year: 2008 };
+  const rows = [application, { ...application, externalId: "a2", productReference: "p2", evidenceReference: "reviewed-row-2" }, inventory, { ...inventory, externalId: "i2", productReference: "p2" }];
+  const evaluate = (record: Record<string, unknown>) => planRecoveryCases({ version: "1.0.0", records: [record, ...rows] }, now)[0];
+  assert.equal(evaluate(request).status, "NEEDS_CLARIFICATION");
+  const resolved = evaluate({ ...request, currentConfiguration: "Factory airbox installed" });
+  assert.equal(resolved.status, "READY_FOR_APPROVAL");
+  assert.equal(resolved.productReference, "p2");
+  assert.deepEqual(resolved.evidenceReferences, ["reviewed-row-2"]);
 });
 
 test("planner derives quote packages from requested units and packaging", () => {

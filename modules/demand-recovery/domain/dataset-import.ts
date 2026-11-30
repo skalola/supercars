@@ -39,7 +39,8 @@ export function validateDatasetImport(input: unknown) {
     }
     return [{ kind: record.kind, ...values }];
   });
-  for (const [product, index] of inventory) if (!applications.has(product)) issues.push({ index, field: "productReference", message: "Inventory must reference a product with an application row." });
+  // A stock-only feed has no application claims. Mixed feeds still require matching references.
+  for (const [product, index] of inventory) if (applications.size && !applications.has(product)) issues.push({ index, field: "productReference", message: "Inventory must reference a product with an application row in a mixed dataset." });
   return issues.length ? { valid: false as const, issues } : { valid: true as const, source: { version: PARTNER_IMPORT_VERSION, records: normalized } };
 }
 
