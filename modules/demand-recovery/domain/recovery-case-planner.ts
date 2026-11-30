@@ -15,6 +15,8 @@ export type RecoveryCasePreview = {
     execution: "BLOCKED";
     quantity: number;
     price: null | { amountMinor: number; currency: string };
+    inventoryCheckedAt: string;
+    deliveryDays: number | null;
   };
 };
 
@@ -57,7 +59,7 @@ function planRequest(request: Record<string, unknown>, applications: Record<stri
   const currency = text(stock.currency)?.toUpperCase() ?? null;
   return {
     ...base, productReference, evidenceReferences, status: "READY_FOR_APPROVAL", reasons: ["Vehicle configuration, application evidence, and fresh inventory satisfy the preview checks."], questions: [],
-    proposedAction: { type: "PREPARE_DRAFT_QUOTE", approval: "REQUIRED", execution: "BLOCKED", quantity: Math.min(2, Number(stock.availableQuantity)), price: amountMinor !== null && currency ? { amountMinor, currency } : null },
+    proposedAction: { type: "PREPARE_DRAFT_QUOTE", approval: "REQUIRED", execution: "BLOCKED", quantity: Math.min(2, Number(stock.availableQuantity)), price: amountMinor !== null && currency ? { amountMinor, currency } : null, inventoryCheckedAt: String(stock.checkedAt), deliveryDays: Number.isInteger(stock.deliveryDays) ? Number(stock.deliveryDays) : null },
   };
 }
 

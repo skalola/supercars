@@ -47,3 +47,7 @@ Valid review outputs can be persisted as organization-isolated recovery cases wi
 ## Batch 5 completion
 
 Approved cases accept one immutable, organization-scoped, partner-reported pilot outcome. Revenue attribution is optional, currency-specific, and accepted only for purchased outcomes. The Integration Center exposes 7-, 30-, and 90-day pilot measurements through one on-demand aggregate query; it does not poll or query until requested. Outcome recording and measurement remain audit-backed and cannot execute quotes, messages, orders, or webhooks.
+
+## Batch 6 completion
+
+An approved case can produce one organization-isolated internal draft only when the approved action fingerprint still matches, reviewed application evidence is present, explicit unit pricing is available, and inventory is no more than 24 hours old. The draft expires with the inventory evidence and remains `executionStatus: BLOCKED`. It cannot send a quote, contact a customer, reserve inventory, create an order, or call a webhook.

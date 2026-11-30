@@ -438,6 +438,7 @@ model User {
   enterpriseRecoveryCases      EnterpriseRecoveryCase[]           @relation("EnterpriseRecoveryCaseCreator")
   enterpriseRecoveryApprovals  EnterpriseRecoveryApproval[]       @relation("EnterpriseRecoveryApprovalActor")
   enterpriseRecoveryOutcomes   EnterpriseRecoveryOutcome[]        @relation("EnterpriseRecoveryOutcomeActor")
+  enterpriseRecoveryDrafts     EnterpriseRecoveryDraftQuote[]     @relation("EnterpriseRecoveryDraftCreator")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -464,6 +465,7 @@ model EnterpriseOrganization {
   recoveryCases        EnterpriseRecoveryCase[]
   recoveryApprovals    EnterpriseRecoveryApproval[]
   recoveryOutcomes     EnterpriseRecoveryOutcome[]
+  recoveryDraftQuotes  EnterpriseRecoveryDraftQuote[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -713,10 +715,11 @@ model EnterpriseRecoveryCase {
   questions          Json
   proposedAction     Json?
 
-  organization EnterpriseOrganization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  createdBy    User?                        @relation("EnterpriseRecoveryCaseCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  organization EnterpriseOrganization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdBy    User?                         @relation("EnterpriseRecoveryCaseCreator", fields: [createdById], references: [id], onDelete: SetNull)
   approvals    EnterpriseRecoveryApproval[]
   outcome      EnterpriseRecoveryOutcome?
+  draftQuote   EnterpriseRecoveryDraftQuote?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -736,9 +739,10 @@ model EnterpriseRecoveryApproval {
   executionStatus   String   @default("BLOCKED")
   occurredAt        DateTime @default(now())
 
-  organization EnterpriseOrganization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  recoveryCase EnterpriseRecoveryCase @relation(fields: [recoveryCaseId], references: [id], onDelete: Cascade)
-  actorUser    User?                  @relation("EnterpriseRecoveryApprovalActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+  organization EnterpriseOrganization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  recoveryCase EnterpriseRecoveryCase        @relation(fields: [recoveryCaseId], references: [id], onDelete: Cascade)
+  actorUser    User?                         @relation("EnterpriseRecoveryApprovalActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+  draftQuote   EnterpriseRecoveryDraftQuote?
 
   @@index([organizationId, occurredAt])
   @@index([recoveryCaseId, occurredAt])
@@ -762,6 +766,34 @@ model EnterpriseRecoveryOutcome {
 
   @@index([organizationId, occurredAt])
   @@index([organizationId, outcome, occurredAt])
+}
+
+model EnterpriseRecoveryDraftQuote {
+  id                 String   @id @default(uuid())
+  organizationId     String
+  recoveryCaseId     String   @unique
+  createdById        String?
+  approvalId         String   @unique
+  productReference   String
+  evidenceReferences String[] @default([])
+  quantity           Int
+  unitPriceMinor     Int
+  currency           String
+  deliveryDays       Int?
+  inventoryCheckedAt DateTime
+  expiresAt          DateTime
+  status             String   @default("INTERNAL_DRAFT")
+  executionStatus    String   @default("BLOCKED")
+
+  organization EnterpriseOrganization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  recoveryCase EnterpriseRecoveryCase     @relation(fields: [recoveryCaseId], references: [id], onDelete: Cascade)
+  approval     EnterpriseRecoveryApproval @relation(fields: [approvalId], references: [id], onDelete: Restrict)
+  createdBy    User?                      @relation("EnterpriseRecoveryDraftCreator", fields: [createdById], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([organizationId, status, expiresAt])
 }
 
 model SellerPaymentAccount {
