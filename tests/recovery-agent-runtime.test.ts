@@ -28,7 +28,8 @@ test("Groq provider separates sequential tool use from strict structured output"
   assert.match(provider, /api\.groq\.com\/openai\/v1\/chat\/completions/);
   assert.match(provider, /GROQ_API_KEY/);
   assert.match(provider, /openai\/gpt-oss-20b/);
-  assert.match(provider, /parallel_tool_calls: false/);
+  assert.doesNotMatch(provider, /parallel_tool_calls/);
+  assert.match(provider, /message\.tool_calls\.length !== 1/);
   assert.match(provider, /include_reasoning: false/);
   assert.match(provider, /reasoning_effort: "low"/);
   assert.match(provider, /strict: true/);

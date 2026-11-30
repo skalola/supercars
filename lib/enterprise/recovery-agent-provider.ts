@@ -20,11 +20,11 @@ export async function interpretRecoveryRequest(requestText: string, retrieveEvid
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), boundedNumber(process.env.RECOVERY_AI_TIMEOUT_MS, 20_000, 2_000, 30_000));
   try {
-    const toolResponse = await callGroq(apiKey, controller.signal, {
+    const toolResponse = await callGroq(apiKey, controller.signal, "tool", {
       model, stream: false, include_reasoning: false, reasoning_effort: "low", temperature: 0.2, max_completion_tokens: 2_000,
       messages: [{ role: "user", content: `${instructions}\n\nENQUIRY DATA:\n${requestText}` }],
       tools: [{ type: "function", function: { name: "inspect_parts_evidence", description: "Request only approved vehicle, application, and inventory evidence for this enquiry.", parameters: toolRequestSchema } }],
-      tool_choice: { type: "function", function: { name: "inspect_parts_evidence" } }, parallel_tool_calls: false,
+      tool_choice: { type: "function", function: { name: "inspect_parts_evidence" } },
     });
     const toolCall = readSingleToolCall(toolResponse.payload);
     if (!toolCall) throw new RecoveryAgentProviderError("PROVIDER_TOOL_CALL_INVALID");
@@ -33,7 +33,7 @@ export async function interpretRecoveryRequest(requestText: string, retrieveEvid
     ensureProviderCapacity(toolResponse.rateLimit, 2_500);
     const evidence = await retrieveEvidence(toolRequest);
     const evidenceIds = new Set(evidence.evidenceReferences);
-    const resultResponse = await callGroq(apiKey, controller.signal, {
+    const resultResponse = await callGroq(apiKey, controller.signal, "interpretation", {
       model, stream: false, include_reasoning: false, reasoning_effort: "low", temperature: 0.1, max_completion_tokens: 1_500,
       messages: [{ role: "user", content: `${instructions}\nReturn the final validated interpretation. Reference only evidence IDs below. Missing evidence must remain unresolved.\n\nENQUIRY DATA:\n${requestText}\n\nVALIDATED TOOL REQUEST:\n${JSON.stringify(toolRequest)}\n\nRETRIEVED EVIDENCE:\n${JSON.stringify(evidence)}` }],
       response_format: { type: "json_schema", json_schema: { name: "parts_enquiry_result", strict: true, schema: interpretationSchema } },
@@ -52,10 +52,11 @@ export async function interpretRecoveryRequest(requestText: string, retrieveEvid
   } finally { clearTimeout(timeout); }
 }
 
-async function callGroq(apiKey: string, signal: AbortSignal, body: Record<string, unknown>) {
+async function callGroq(apiKey: string, signal: AbortSignal, stage: "tool" | "interpretation", body: Record<string, unknown>) {
   const response = await fetch(GROQ_URL, { method: "POST", headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" }, signal, body: JSON.stringify(body) });
   const rateLimit = readRateLimitHeaders(response.headers);
   if (!response.ok) {
+    console.warn("Recovery agent Groq request rejected", { stage, status: response.status });
     const retrySeconds = Number(response.headers.get("retry-after"));
     const retryAt = response.status === 429 ? new Date(Date.now() + (Number.isFinite(retrySeconds) ? retrySeconds : 60) * 1_000) : null;
     throw new RecoveryAgentProviderError(response.status === 429 ? "PROVIDER_RATE_LIMITED" : "PROVIDER_REQUEST_FAILED", `Groq returned ${response.status}.`, retryAt);
