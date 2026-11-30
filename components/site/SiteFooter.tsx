@@ -7,7 +7,10 @@ export function SiteFooter() {
         <div className="text-sm text-[var(--text-muted)]">
           &copy; {new Date().getFullYear()} Smartware Labs d/b/a SUPERCAR DASH. All rights reserved.
         </div>
-        <div className="flex gap-6 text-sm text-[var(--text-muted)]">
+        <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-[var(--text-muted)]">
+          <a href="https://developers.supercardash.com/" className="whitespace-nowrap hover:text-[var(--text-primary)] transition-colors">
+            Developer Portal
+          </a>
           <Link href="/legal/terms" className="hover:text-[var(--text-primary)] transition-colors">
             Terms of Use
           </Link>
