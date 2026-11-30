@@ -2,6 +2,7 @@ import Link from "next/link";
 import { auth } from "@/auth";
 import { getIntegrationConsole } from "@/lib/enterprise/integration-console";
 import { PartnerImportPreview } from "@/components/developers/PartnerImportPreview";
+import { canApproveRecoveryCase } from "@/modules/demand-recovery/domain/recovery-approval-policy";
 
 export const dynamic = "force-dynamic";
 
@@ -16,7 +17,7 @@ export default async function IntegrationCenterPage() {
       {memberships.map(({ role, organization }) => <section className="developer-console" key={organization.id}>
         <header><div><p className="developer-kicker">{role}</p><h2>{organization.name}</h2></div><span>{organization.integrationAdapters.length} adapters</span></header>
         <div className="developer-card-grid">
-          <PartnerImportPreview organizationId={organization.id} />
+          <PartnerImportPreview organizationId={organization.id} canApprove={canApproveRecoveryCase(role)} initialCases={organization.recoveryCases.map((item) => ({ ...item, updatedAt: item.updatedAt.toISOString(), status: item.status as "NEEDS_CLARIFICATION" | "UNSUPPORTED" | "INVENTORY_REFRESH_REQUIRED" | "UNAVAILABLE" | "READY_FOR_APPROVAL" | "APPROVED" | "REJECTED" }))} />
           <article className="developer-card"><h3>Adapters</h3>{organization.integrationAdapters.length ? organization.integrationAdapters.map((adapter) => <div className="developer-row" key={adapter.id}><span><strong>{adapter.name}</strong><small>{adapter.workflow} · {adapter.environment}{adapter.webhookUrl ? " · webhook configured" : ""}</small></span><em>{adapter.status}</em></div>) : <p className="developer-muted">No adapters configured.</p>}</article>
           <article className="developer-card"><h3>Recent bounded runs</h3>{organization.batchRuns.length ? organization.batchRuns.map((run) => <div className="developer-row" key={run.id}><span><strong>{run.workflow}</strong><small>{run.processedCount}/{run.inputCount} processed · {run.failedCount} failed</small></span><em>{run.status}</em></div>) : <p className="developer-muted">No batch runs recorded.</p>}</article>
         </div>

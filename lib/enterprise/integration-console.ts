@@ -19,6 +19,10 @@ export async function getIntegrationConsole(userId: string) {
             orderBy: { createdAt: "desc" }, take: 25,
             select: { id: true, environment: true, workflow: true, status: true, inputCount: true, processedCount: true, succeededCount: true, failedCount: true, createdAt: true, completedAt: true },
           },
+          recoveryCases: {
+            orderBy: { updatedAt: "desc" }, take: 20,
+            select: { id: true, requestReference: true, status: true, updatedAt: true },
+          },
         },
       },
     },

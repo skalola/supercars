@@ -435,6 +435,8 @@ model User {
   enterpriseMemberships        EnterpriseOrganizationMembership[]
   enterpriseCredentialsCreated EnterpriseApiCredential[]          @relation("EnterpriseCredentialCreator")
   enterpriseAuditEvents        EnterpriseAuditEvent[]             @relation("EnterpriseAuditActor")
+  enterpriseRecoveryCases      EnterpriseRecoveryCase[]           @relation("EnterpriseRecoveryCaseCreator")
+  enterpriseRecoveryApprovals  EnterpriseRecoveryApproval[]       @relation("EnterpriseRecoveryApprovalActor")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -458,6 +460,8 @@ model EnterpriseOrganization {
   billingSubscriptions EnterpriseBillingSubscription[]
   integrationAdapters  EnterpriseIntegrationAdapter[]
   batchRuns            EnterpriseBatchRun[]
+  recoveryCases        EnterpriseRecoveryCase[]
+  recoveryApprovals    EnterpriseRecoveryApproval[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -692,6 +696,49 @@ model EnterpriseAuditEvent {
   @@index([credentialId, occurredAt])
   @@index([outcome, occurredAt])
   @@index([requestId])
+}
+
+model EnterpriseRecoveryCase {
+  id                 String   @id @default(uuid())
+  organizationId     String
+  createdById        String?
+  requestReference   String
+  sourceFingerprint  String
+  status             String
+  productReference   String?
+  evidenceReferences String[] @default([])
+  reasons            Json
+  questions          Json
+  proposedAction     Json?
+
+  organization EnterpriseOrganization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdBy    User?                        @relation("EnterpriseRecoveryCaseCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  approvals    EnterpriseRecoveryApproval[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([organizationId, requestReference])
+  @@index([organizationId, status, updatedAt])
+}
+
+model EnterpriseRecoveryApproval {
+  id                String   @id @default(uuid())
+  organizationId    String
+  recoveryCaseId    String
+  actorUserId       String?
+  decision          String
+  rationale         String?
+  actionFingerprint String
+  executionStatus   String   @default("BLOCKED")
+  occurredAt        DateTime @default(now())
+
+  organization EnterpriseOrganization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  recoveryCase EnterpriseRecoveryCase @relation(fields: [recoveryCaseId], references: [id], onDelete: Cascade)
+  actorUser    User?                  @relation("EnterpriseRecoveryApprovalActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, occurredAt])
+  @@index([recoveryCaseId, occurredAt])
 }
 
 model SellerPaymentAccount {

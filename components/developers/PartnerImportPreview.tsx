@@ -4,8 +4,12 @@ import { useState } from "react";
 import type { PartnerImportPreview } from "@/modules/demand-recovery/domain/partner-import";
 import type { RecoveryCasePreview } from "@/modules/demand-recovery/domain/recovery-case-planner";
 
-export function PartnerImportPreview({ organizationId }: { organizationId: string }) {
+type SavedCase = { id: string; requestReference: string; updatedAt: string; status: RecoveryCasePreview["status"] | "APPROVED" | "REJECTED" };
+
+export function PartnerImportPreview({ organizationId, canApprove, initialCases }: { organizationId: string; canApprove: boolean; initialCases: SavedCase[] }) {
   const [result, setResult] = useState<(PartnerImportPreview & { cases: RecoveryCasePreview[] }) | { error: string } | null>(null);
+  const [payload, setPayload] = useState<Record<string, unknown> | null>(null);
+  const [savedCases, setSavedCases] = useState<SavedCase[]>(initialCases);
   const [loading, setLoading] = useState(false);
 
   async function preview(file: File | undefined) {
@@ -13,10 +17,32 @@ export function PartnerImportPreview({ organizationId }: { organizationId: strin
     setLoading(true);
     try {
       const parsed = JSON.parse(await file.text()) as Record<string, unknown>;
+      setPayload(parsed);
+      setSavedCases([]);
       const response = await fetch("/api/account/enterprise-import-preview", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...parsed, organizationId }) });
       setResult(await response.json());
     } catch { setResult({ error: "Select a valid JSON import file." }); }
     finally { setLoading(false); }
+  }
+
+  async function saveCases() {
+    if (!payload) return;
+    setLoading(true);
+    try {
+      const response = await fetch("/api/account/enterprise-recovery-cases", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...payload, organizationId }) });
+      const data = await response.json() as { cases?: SavedCase[]; error?: string };
+      if (!response.ok || !data.cases) setResult({ error: data.error ?? "Cases could not be saved." });
+      else setSavedCases(data.cases);
+    } finally { setLoading(false); }
+  }
+
+  async function decide(item: SavedCase, decision: "APPROVED" | "REJECTED") {
+    setLoading(true);
+    try {
+      const response = await fetch(`/api/account/enterprise-recovery-cases/${item.id}/approval`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ organizationId, decision }) });
+      if (response.ok) setSavedCases((current) => current.map((entry) => entry.id === item.id ? { ...entry, status: decision } : entry));
+      else setResult({ error: (await response.json() as { error?: string }).error ?? "Decision could not be recorded." });
+    } finally { setLoading(false); }
   }
 
   function downloadTemplate() {
@@ -33,6 +59,13 @@ export function PartnerImportPreview({ organizationId }: { organizationId: strin
     <p className="developer-muted">Validate up to 100 records before integration. Previewing does not store records or run actions.</p>
     <button type="button" onClick={downloadTemplate}>Download template</button>
     <label>JSON import file<input type="file" accept="application/json,.json" disabled={loading} onChange={(event) => void preview(event.target.files?.[0])} /></label>
+    {result && "valid" in result && result.valid && result.cases.length > 0 && <button type="button" disabled={loading} onClick={() => void saveCases()}>{loading ? "Working…" : "Save review cases"}</button>}
+    {savedCases.length > 0 && <p className="developer-success">{savedCases.length} organization-isolated review case{savedCases.length === 1 ? "" : "s"}. External execution remains blocked.</p>}
+    {savedCases.length > 0 && <div className="developer-case-reviews">{savedCases.map((item) => <section key={item.id}>
+      <strong>{item.requestReference}</strong><span>{item.status.toLowerCase().replaceAll("_", " ")}</span>
+      {item.status === "READY_FOR_APPROVAL" && canApprove && <p className="developer-case-actions"><button type="button" disabled={loading} onClick={() => void decide(item, "APPROVED")}>Approve draft preparation</button><button type="button" disabled={loading} onClick={() => void decide(item, "REJECTED")}>Reject</button></p>}
+      {item.status === "READY_FOR_APPROVAL" && !canApprove && <p className="developer-muted">An organization owner, administrator, or approver must decide this case.</p>}
+    </section>)}</div>}
     {result && "cases" in result && result.cases.length > 0 && <div className="developer-case-reviews">{result.cases.map((item) => <section key={item.requestReference}>
       <strong>{item.requestReference}</strong><span>{item.status.toLowerCase().replaceAll("_", " ")}</span>
       <p>{item.reasons[0]}</p>

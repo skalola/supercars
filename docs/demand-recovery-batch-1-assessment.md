@@ -39,3 +39,7 @@ The Integration Center now provides an authenticated, organization-scoped JSON d
 ## Batch 3 completion
 
 Valid dry runs now produce isolated recovery-case previews. The deterministic planner requires resolved make/model context, production-year coverage, matching configuration conditions, reviewed application evidence, and inventory checked within 24 hours. It returns precise clarification, unsupported, refresh-required, unavailable, or ready-for-approval states. The only proposed action is preparing a draft quote; approval remains required and execution remains blocked. Cases and approvals are not persisted in this batch.
+
+## Batch 4 completion
+
+Valid review outputs can be persisted as organization-isolated recovery cases without storing uploaded owner history or documents. Approval decisions are append-only, actor-attributed, and recorded with an action fingerprint plus an enterprise audit event. Only active organization owners, administrators, and explicit approvers may decide a case; developer members remain import users without approval authority. Approval records preserve `executionStatus: BLOCKED`; this batch cannot send messages, create quotes, place orders, or invoke external systems.
