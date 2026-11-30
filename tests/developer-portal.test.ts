@@ -9,13 +9,20 @@ import {
   SANDBOX_MIN_WINDOW_SECONDS,
   SANDBOX_VEHICLE_FIXTURES,
 } from "../modules/enterprise/domain/sandbox-policy";
-import { isDeveloperHostname } from "../proxy";
+import { getCanonicalDeveloperPath, isDeveloperHostname } from "../proxy";
 
 test("developer subdomain routing recognizes production and local hosts only", () => {
   assert.equal(isDeveloperHostname("developers.supercardash.com"), true);
   assert.equal(isDeveloperHostname("developers.localhost:3010"), true);
   assert.equal(isDeveloperHostname("ferrari.supercardash.com"), false);
   assert.equal(isDeveloperHostname("developers.supercardash.com.example.org"), false);
+});
+
+test("developer subdomain URLs remove the redundant developers prefix", () => {
+  assert.equal(getCanonicalDeveloperPath("/developers"), "/");
+  assert.equal(getCanonicalDeveloperPath("/developers/"), "/");
+  assert.equal(getCanonicalDeveloperPath("/developers/docs"), "/docs");
+  assert.equal(getCanonicalDeveloperPath("/playground"), "/playground");
 });
 
 test("partner experiences are configurable definitions rather than separate applications", () => {
