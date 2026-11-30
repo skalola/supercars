@@ -13,8 +13,13 @@ const links = [
 export function DeveloperNav() {
   return (
     <nav className="developer-nav" aria-label="Developer platform">
-      <Link className="developer-wordmark" href="/developers">SupercarDash <span>Developers</span></Link>
-      <div>{links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</div>
+      <Link className="developer-wordmark" href="/developers">
+        <span>Developer Platform</span>
+        <small>Automotive intelligence</small>
+      </Link>
+      <div className="developer-nav-links">
+        {links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
+      </div>
     </nav>
   );
 }
