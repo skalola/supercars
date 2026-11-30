@@ -157,17 +157,17 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
           ? "Which vehicle is this for? Add its year, make and model to the message, or choose Add vehicle."
           : reason === "COMPANY_PROVIDER_NOT_APPROVED" ? "Use an exact part number or catalog component. AI interpretation is unavailable for this company dataset."
           : reason === "VEHICLE_CONTEXT_CONFLICT" ? "Which vehicle should I use? Edit the selected vehicle or update the vehicle in your message."
-          : reason === "CONVERSATION_VEHICLE_CONFLICT" ? "Is this for a different vehicle? Start a new enquiry to keep the answers in this conversation tied to its original vehicle."
-          : reason === "ENQUIRY_INTENT_REQUIRED" ? "Would you like price and stock, or vehicle compatibility? Add that to the enquiry."
+          : reason === "CONVERSATION_VEHICLE_CONFLICT" ? "Is this for a different vehicle? Start a new inquiry to keep the answers in this conversation tied to its original vehicle."
+          : reason === "ENQUIRY_INTENT_REQUIRED" ? "Would you like price and stock, or vehicle compatibility? Add that to the inquiry."
           : reason === "ONE_PRODUCT_REFERENCE_REQUIRED" ? "Which part number should we check first?"
           : reason === "SELECT_LISTED_PRODUCT" ? "Choose one of the listed products to continue."
-          : "The enquiry could not be completed. Your draft is still here.");
+          : "The inquiry could not be completed. Your draft is still here.");
         setError(detail + (result.retryAt ? ` Try again after ${formatQuotaTime(result.retryAt)}.` : ""));
         if (response.status < 500 || result.runRecorded) pending.current = null;
         return;
       }
       if (result.executionState === "RUNNING" || result.executionState === "CANCEL_REQUESTED") {
-        setError("This enquiry is still being processed. Submit the same message to recover the result.");
+        setError("This inquiry is still being processed. Submit the same message to recover the result.");
         return;
       }
       const saved = await fetchConversation(organizationId, result.conversationId);
@@ -223,7 +223,7 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
       {drawer && <button className="assistant-scrim" type="button" aria-label="Close conversation menu" onClick={() => setDrawer(false)} />}
       <aside className={drawer ? "assistant-sidebar is-open" : "assistant-sidebar"} id="assistant-sidebar" aria-label="Assistant workspace">
         <div className="assistant-brand"><Link href="/developers">SupercarDash</Link><button className="assistant-menu" type="button" aria-label="Close conversation menu" onClick={() => setDrawer(false)}>Close</button></div>
-        <button className="assistant-new" type="button" disabled={busy} onClick={reset}>+ New enquiry</button>
+        <button className="assistant-new" type="button" disabled={busy} onClick={reset}>+ New inquiry</button>
         <div className="assistant-history">
           <h2>Recent conversations</h2>
           {history.map(({ id, title, pinned, canManage }) => (
@@ -278,7 +278,7 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
             {!conversation && !submitted && <section className="assistant-welcome">
               <h2>How can I help?</h2>
               <p>Find parts, check fitment and stock, or identify a vehicle.</p>
-              {demo && <div className="assistant-quick-replies" aria-label="Example enquiries">
+              {demo && <div className="assistant-quick-replies" aria-label="Example inquiries">
                 {(selectedDataset?.classification === "SAMPLE" && !isAutomotiveDemoSource(selectedDataset.sourceReference) && demoMode !== true
                   ? [{ label: "Check sample stock", prompt: "Do you have two of SAMPLE-001?" }]
                   : [
@@ -295,7 +295,7 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
               <div className="assistant-turn" key={result.runId}>
                 <p className="assistant-user-message">{message}</p>
                 <article className="assistant-answer">
-                  <strong>{authoritativeOutcome(result) || result.summary || (result.decisionState === "NEEDS_CLARIFICATION" ? "Customer detail needed" : result.decisionState === "READY_FOR_APPROVAL" || result.qualification?.fitmentSupported || (result.task === "CHECK_STOCK" && !result.decisionState) ? "Options ready" : result.decisionState ? "Specialist review needed" : result.task ? taskOptions[result.task] : result.executionState === "FAILED" ? "This enquiry could not be completed." : "Enquiry saved")}</strong>
+                  <strong>{authoritativeOutcome(result) || result.summary || (result.decisionState === "NEEDS_CLARIFICATION" ? "Customer detail needed" : result.decisionState === "READY_FOR_APPROVAL" || result.qualification?.fitmentSupported || (result.task === "CHECK_STOCK" && !result.decisionState) ? "Options ready" : result.decisionState ? "Specialist review needed" : result.task ? taskOptions[result.task] : result.executionState === "FAILED" ? "This inquiry could not be completed." : "Inquiry saved")}</strong>
                   {result.runId === last?.runId && (result.component || result.qualification?.position || result.qualification?.configuration) && <p className="developer-muted">{[
                     result.component, result.qualification?.position, result.qualification?.configuration ? `Supplied configuration: ${result.qualification.configuration}` : null,
                   ].filter(Boolean).join(" · ")}</p>}
@@ -319,7 +319,7 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
                 </article>
               </div>
             ))}
-            {submitted && <div className="assistant-turn"><p className="assistant-user-message">{submitted}</p><p className="assistant-answer" role="status">Analyzing enquiry…</p></div>}
+            {submitted && <div className="assistant-turn"><p className="assistant-user-message">{submitted}</p><p className="assistant-answer" role="status">Analyzing inquiry…</p></div>}
             {conversation && last?.executionState === "COMPLETED" && <div className="assistant-quick-replies">
               <Link href={`/developers/results?${new URLSearchParams({ organizationId, mode: conversation.datasetRevision.classification === "SAMPLE" ? "demo" : "company" })}`}>Review results</Link><Link href="/developers/api#parts-enquiries">Integrate through the API</Link>
             </div>}
@@ -334,20 +334,20 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
               : conversation.vehicle.identity ? vehicleLabel(conversation.vehicle.identity) : `VIN ending ${conversation.vehicle.vin.slice(-6)}`}
           </p>}
           <div className="assistant-input">
-            <textarea ref={composer} aria-label={clarifying ? "Your clarification" : "Ask about a part"} placeholder={clarifying ? "Paste the customer’s reply…" : "Paste a customer’s enquiry, VIN, or part number."} value={message} required maxLength={last ? 500 : 1000} onChange={(event) => setMessage(event.target.value)} onKeyDown={(event) => {
+            <textarea ref={composer} aria-label={clarifying ? "Your clarification" : "Ask about a part"} placeholder={clarifying ? "Paste the customer’s reply…" : "Paste a customer’s inquiry, VIN, or part number."} value={message} required maxLength={last ? 500 : 1000} onChange={(event) => setMessage(event.target.value)} onKeyDown={(event) => {
               if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
                 event.preventDefault();
                 event.currentTarget.form?.requestSubmit();
               }
             }} />
-            <button aria-label="Submit enquiry" type="submit" disabled={busy || !message.trim() || (!conversation && !selectedDatasetId && !demo)}>Send</button>
+            <button aria-label="Submit inquiry" type="submit" disabled={busy || !message.trim() || (!conversation && !selectedDatasetId && !demo)}>Send</button>
           </div>
 
 
 
         </form>
       </section>
-      {evidence && conversation && <aside className="assistant-evidence" aria-label="Enquiry evidence">
+      {evidence && conversation && <aside className="assistant-evidence" aria-label="Inquiry evidence">
         <div className="assistant-brand"><h2>Evidence</h2><button type="button" aria-label="Close evidence" onClick={() => setEvidence(null)}>Close</button></div>
         <p><strong>{conversation.datasetRevision.name}</strong></p>
         <p>{conversation.datasetRevision.sourceReference}</p>

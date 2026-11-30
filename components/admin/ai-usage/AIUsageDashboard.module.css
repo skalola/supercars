@@ -1,0 +1,36 @@
+.content {
+  display: grid;
+  gap: 1.5rem;
+  width: min(100%, 80rem);
+  min-width: 0;
+  margin-inline: auto;
+  padding: 1.25rem clamp(1rem, 4vw, 2.5rem) 2rem;
+}
+.content :is(h2, h3, p) { margin: 0; }
+.content header p, .sectionHeading span { color: var(--text-muted); }
+.capacity, .metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: .65rem;
+  margin: .65rem 0 0;
+}
+.capacity > div, .activity li, .provider {
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: .6rem;
+}
+.capacity > div { padding: .8rem; }
+.capacity dt, .metrics dt { color: var(--text-muted); font-size: .84rem; }
+.capacity dd, .metrics dd { margin: .2rem 0 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.capacity dd { font-size: 1.3rem; font-weight: 700; }
+.sectionHeading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .35rem; }
+.activity { display: grid; gap: .5rem; padding: 0; margin: .65rem 0 0; list-style: none; }
+.content summary { min-height: 44px; padding: .65rem .8rem; cursor: pointer; }
+.activity summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; align-items: center; gap: .55rem; overflow-wrap: anywhere; }
+.activity summary::after { content: "+"; font-weight: 700; }
+.activity details[open] summary::after { content: "−"; }
+.activity :is(.metrics, .reason), .provider .metrics { margin: 0; padding: .65rem .8rem; }
+.activity .reason { overflow-wrap: anywhere; }
+@media (max-width: 36rem) {
+  .activity summary { grid-template-columns: repeat(2, minmax(0, 1fr)) auto; font-size: .85rem; }
+  .activity summary::after { grid-area: 1 / 3 / 3 / 4; }
+}

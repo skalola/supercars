@@ -15,7 +15,7 @@ export default async function ResultsPage({ searchParams }: { searchParams: Prom
   const correct = reviewed.filter((run) => run.assessment?.rating === "CORRECT");
   const correctResolutions = correct.filter((run) => run.decisionState === "READY_FOR_APPROVAL").length;
   return <main className="developer-main">
-    <section className="developer-heading"><h1>Results</h1><p>Review enquiry decisions and evaluate a pilot.</p></section>
+    <section className="developer-heading"><h1>Results</h1><p>Review inquiry decisions and evaluate a pilot.</p></section>
     {org && <section className="developer-console">
       <h2>{org.name}</h2>
       <nav className="developer-actions" aria-label="Results dataset">
@@ -32,13 +32,13 @@ export default async function ResultsPage({ searchParams }: { searchParams: Prom
       <p className="developer-muted">Latest {runs.length} runs · {completed.length} completed · {reviewed.length} of {completed.length} completed runs reviewed.</p>
       {reviewed.length > 0 && <p className="developer-muted">{correctResolutions} correct resolutions · {correct.length - correctResolutions} correct clarifications or abstentions · {reviewed.filter((run) => run.assessment?.rating === "INCORRECT").length} incorrect · {reviewed.filter((run) => run.assessment?.rating === "NOT_ASSESSABLE").length} not assessable.</p>}
       {completed.length > 0 && <p className="developer-muted">{completed.filter((run) => run.evidence.length > 0).length} with recorded evidence · {completed.filter((run) => run.decisionState === "NEEDS_CLARIFICATION").length} needed clarification · {completed.filter((run) => run.decisionState === "UNSUPPORTED").length} unsupported.</p>}
-      {runs.length === 0 && <p>No saved enquiry runs yet. <Link href="/developers/assistant">Open Assistant</Link></p>}
+      {runs.length === 0 && <p>No saved inquiry runs yet. <Link href="/developers/assistant">Open Assistant</Link></p>}
       <div className="developer-case-reviews">{runs.map((run) => <section key={run.id}>
-        <h3>{run.message ?? "Parts enquiry"}</h3>
+        <h3>{run.message ?? "Parts inquiry"}</h3>
         <p>{label(run.decisionState ?? run.executionState)}</p>
         {run.summary && <p>{run.summary}</p>}
         {run.product && <p>Candidate: {run.product}</p>}
-        {run.vehicle && <p>Vehicle: {run.vehicle.mode === "VIN" ? "VIN enquiry" : [run.vehicle.year, run.vehicle.make, run.vehicle.model, run.vehicle.variant].filter((part) => typeof part === "string" || typeof part === "number").join(" ")}</p>}
+        {run.vehicle && <p>Vehicle: {run.vehicle.mode === "VIN" ? "VIN inquiry" : [run.vehicle.year, run.vehicle.make, run.vehicle.model, run.vehicle.variant].filter((part) => typeof part === "string" || typeof part === "number").join(" ")}</p>}
         {run.dataset && <p>Dataset: {run.dataset.name} · {run.dataset.classification === "SAMPLE" ? "Sample" : "Private"} · {run.dataset.sourceReference}</p>}
         <details>
           <summary>Evidence and run details</summary>
@@ -60,7 +60,7 @@ export default async function ResultsPage({ searchParams }: { searchParams: Prom
       </section>)}</div>
     </section>}
     <div className="developer-card-grid">
-      <article className="developer-card"><h2>Enquiry decisions</h2><Link href="/developers/assistant">Open saved conversations</Link></article>
+      <article className="developer-card"><h2>Inquiry decisions</h2><Link href="/developers/assistant">Open saved conversations</Link></article>
       <article className="developer-card"><h2>Evaluation</h2><Link href="/developers/evaluate">Compare API results</Link></article>
       <article className="developer-card"><h2>Pilots</h2><Link href="/developers/pilots">Open pilot tools</Link></article>
     </div>

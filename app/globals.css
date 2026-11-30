@@ -8879,6 +8879,25 @@ canvas {
   color: rgba(255, 255, 255, 0.72);
 }
 
+.site-footer-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: 2rem clamp(1rem, 4vw, 2rem);
+  font-size: .875rem;
+}
+.site-footer-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .25rem 1rem;
+}
+.site-footer-links a { display: flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
+@media (min-width: 52rem) {
+  .site-footer-layout { grid-template-columns: minmax(0, 1fr) minmax(0, auto); align-items: center; }
+  .site-footer-links { display: flex; flex-wrap: wrap; justify-content: end; }
+}
 .site-footer a,
 .site-footer div {
   color: rgba(255, 255, 255, 0.72);

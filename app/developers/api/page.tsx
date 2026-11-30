@@ -11,10 +11,10 @@ export default function ApiPage() {
   return <main className="developer-main">
     <section className="developer-heading"><h1>API</h1></section>
     <section id="parts-enquiries" className="developer-card">
-      <h2>Parts enquiries</h2>
-      <p>Submit an enquiry using <code>POST /api/v1/parts/enquiries</code>. Include an authorized dataset revision, the enquiry message, and an optional vehicle. Use a new idempotency key for each new enquiry.</p>
+      <h2>Parts inquiries</h2>
+      <p>Submit an inquiry using <code>POST /api/v1/parts/enquiries</code>. Include an authorized dataset revision, the inquiry message, and an optional vehicle. Use a new idempotency key for each new inquiry.</p>
       <p>Add <code>solutionVersion: &quot;1.0&quot;</code> to request structured requirements and baskets. To revise a basket, send a new idempotency key, the same solution version, the conversation ID, and the most recent run ID as <code>replyToRunId</code>.</p>
-      <p>Use a test credential scoped to Ferrari for the synthetic 458 and 488 demo. Use a live credential and an approved company dataset for company enquiries.</p>
+      <p>Use a test credential scoped to Ferrari for the synthetic 458 and 488 demo. Use a live credential and an approved company dataset for company inquiries.</p>
       <details><summary>Retailer server integration</summary>
         <p>Keep the credential on your server. Your end users use your interface and do not need a SupercarDash account. Keep the returned conversation and run IDs on your server, along with the idempotency key for each pending turn.</p>
         <pre className="developer-api-example">{`POST https://supercardash.com/api/v1/parts/enquiries

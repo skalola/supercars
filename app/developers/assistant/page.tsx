@@ -33,7 +33,7 @@ export default async function AssistantPage({ searchParams }: { searchParams: Pr
         <p>{example.summary}</p>
       </details>
       <div className="developer-actions">
-        {!session?.user && <a className="developer-primary" href="https://supercardash.com/login?returnTo=%2Fdevelopers%2Fassistant">Sign in to run an enquiry</a>}
+        {!session?.user && <a className="developer-primary" href="https://supercardash.com/login?returnTo=%2Fdevelopers%2Fassistant">Sign in to run an inquiry</a>}
         {session?.user?.id && <form action={startPilot}><button className="developer-primary" type="submit">Start demo</button></form>}
         <Link href="/developers/data">Test with company data</Link>
       </div>
