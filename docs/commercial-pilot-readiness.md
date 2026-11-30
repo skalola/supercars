@@ -45,3 +45,16 @@ node scripts/retailer-parts-pilot.mjs \
 ```
 
 For company use, supply the approved customer revision and documented vehicle facts. Keep the credential and identifiers on the server. Reuse the same idempotency key only for retries of the same submission. The example intentionally never reserves inventory or sends a quote.
+
+## Production verification — November 30, 2026
+
+The three concise demo starters rendered in production. The basket starter returned the expected $950 synthetic total without spending an AI run. Two consecutive live requests against the synthetic catalog completed three seconds apart, without a minute-limit rejection.
+
+| Synthetic enquiry | Expected and actual outcome | Provider calls | Planned tokens | Reported tokens | Recorded provider-path latency |
+| --- | --- | --- | --- | --- | --- |
+| Ignition leads for a 2018 Ferrari 488 GTB | Correctly withheld a recommendation because no reviewed application was present | 1 | 2,925 | 515 | 533 ms |
+| Bonnet hinge bushings for a 2018 Ferrari 488 GTB | Correctly withheld a recommendation because no reviewed application was present | 1 | 2,932 | 529 | 511 ms |
+
+The two live cases verify bounded execution and appropriate abstention. They do not measure positive real-world fitment accuracy, operating cost under load, or sustained throughput. The 1,500–2,500-token target is a planning range for ordinary, more involved enquiries. These two simple abstentions each used fewer than 550 reported tokens.
+
+The release required no database migration. The linked Vercel Production environment had no existing `RECOVERY_AI_*` overrides. Existing projects with legacy overrides should set `RECOVERY_AI_ADMIN_DAILY_RUNS=50` and `RECOVERY_AI_MAX_DAILY_RUNS=80`. Keep `RECOVERY_AI_MAX_TOKENS_PER_MINUTE=7000` and `RECOVERY_AI_MAX_CONCURRENT_RUNS=1`. Company fallback requires the explicit enable flag and an approved organization allowlist. Keep both disabled until the processing review is complete.
