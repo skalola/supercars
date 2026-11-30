@@ -32,6 +32,12 @@ function row(value: unknown): value is RecordRow {
 const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const boundedInteger = (value: unknown, min: number, max: number): value is number =>
   typeof value === "number" && Number.isSafeInteger(value) && value >= min && value <= max;
+function normalizeComponent(value: string) {
+  return normalize(value)
+    .replace(/\b(?:brake )?discs?\b/g, "brake rotors")
+    .replace(/\b(?:engine )?(?:air )?intake (?:filter )?elements?\b/g, "engine air filter");
+}
+
 const words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 
 function applications(records: readonly unknown[]) {
@@ -46,11 +52,11 @@ function quantity(raw: string | undefined) {
 }
 
 function componentNames(message: string, catalog: Application[]) {
-  const text = normalize(message).replace(/\b(?:brake )?discs?\b/g, "brake rotors");
+  const text = normalizeComponent(message);
   const position = [...new Set(text.match(/\b(?:front|rear)\b/g) ?? [])];
   const names = [...new Set(catalog.map(({ component }) => component))];
   return names.filter((name) => {
-    const full = normalize(name).replace(/\b(?:brake )?discs?\b/g, "brake rotors");
+    const full = normalizeComponent(name);
     const side = full.match(/^(front|rear) /)?.[1];
     if (side && position.length === 1 && position[0] !== side) return false;
     if (` ${text} `.includes(` ${full} `)) return true;
@@ -87,9 +93,9 @@ export function interpretSolutionRequest(message: string, records: readonly unkn
   const catalog = applications(records);
   const names = componentNames(message, catalog);
   if (!names.length || !vehicle.make || !vehicle.model) return null;
-  const plain = normalize(message).replace(/\b(?:brake )?discs?\b/g, "brake rotors");
+  const plain = normalizeComponent(message);
   const requests = names.map((component) => {
-    const wordsInLabel = normalize(component).replace(/\b(?:brake )?discs?\b/g, "brake rotors");
+    const wordsInLabel = normalizeComponent(component);
     const units = plain.match(new RegExp(`\\b(\\d{1,3}|${words.slice(1).join("|")}) ${wordsInLabel.replace(/^(front|rear) /, "(?:$1 )?")}\\b`))?.[1];
     return { component, quantity: quantity(units) };
   });

@@ -288,7 +288,7 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
               <div className="assistant-turn" key={result.runId}>
                 <p className="assistant-user-message">{message}</p>
                 <article className="assistant-answer">
-                  <strong>{result.summary || (result.decisionState === "NEEDS_CLARIFICATION" ? "Customer detail needed" : result.decisionState === "READY_FOR_APPROVAL" || result.qualification?.fitmentSupported || (result.task === "CHECK_STOCK" && !result.decisionState) ? "Options ready" : result.decisionState ? "Specialist review needed" : result.task ? taskOptions[result.task] : result.executionState === "FAILED" ? "This enquiry could not be completed." : "Enquiry saved")}</strong>
+                  <strong>{authoritativeOutcome(result) || result.summary || (result.decisionState === "NEEDS_CLARIFICATION" ? "Customer detail needed" : result.decisionState === "READY_FOR_APPROVAL" || result.qualification?.fitmentSupported || (result.task === "CHECK_STOCK" && !result.decisionState) ? "Options ready" : result.decisionState ? "Specialist review needed" : result.task ? taskOptions[result.task] : result.executionState === "FAILED" ? "This enquiry could not be completed." : "Enquiry saved")}</strong>
                   {result.runId === last?.runId && (result.component || result.qualification?.position || result.qualification?.configuration) && <p className="developer-muted">{[
                     result.component, result.qualification?.position, result.qualification?.configuration ? `Supplied configuration: ${result.qualification.configuration}` : null,
                   ].filter(Boolean).join(" · ")}</p>}
@@ -300,7 +300,7 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
                       <li key={application.productReference}><strong>{application.productReference}</strong>{application.productType && <span>{application.productType}</span>}{application.requiredConfiguration && <span>{application.requiredConfiguration}</span>}</li>)}
                   </ul>}
                   {result.qualification?.proposedAction && <p>{result.qualification.proposedAction.quantity} packages supply {result.qualification.proposedAction.suppliedUnits} units. Human review is required.</p>}
-                  {[...result.reasons, ...result.questions].map((text, index) => <p key={index}>{text}</p>)}
+                  {[...result.reasons, ...result.questions].filter((text) => text !== authoritativeOutcome(result)).map((text, index) => <p key={index}>{text}</p>)}
                   {!result.solution && result.runId === last?.runId && clarifying && <ClarificationChoices result={result} onChoose={(choice) => {
                     setMessage(choice);
                     composer.current?.focus();
@@ -372,6 +372,18 @@ function updateAddress(organizationId?: string, conversationId?: string) {
   const url = new URL(window.location.href);
   url.search = organizationId && conversationId ? new URLSearchParams({ organizationId, conversationId }).toString() : "";
   window.history.replaceState(null, "", url);
+}
+
+function authoritativeOutcome(result: Result) {
+  if (result.solution || result.task || !result.decisionState) return null;
+  switch (result.decisionState) {
+    case "UNSUPPORTED": return result.reasons[0] ?? "There is insufficient application evidence to recommend a part.";
+    case "NEEDS_CLARIFICATION": return result.questions[0] ?? "More information is required to check this application.";
+    case "READY_FOR_APPROVAL": return "The evidence supports a proposal for human review.";
+    case "UNAVAILABLE": return "Recorded availability cannot cover the request.";
+    case "INVENTORY_REFRESH_REQUIRED": return "The inventory needs to be rechecked.";
+    default: return null;
+  }
 }
 
 function formatQuotaTime(value: string) {
