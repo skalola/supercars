@@ -67,3 +67,7 @@ Authorized imports now accept explicit partner-assigned `BASELINE` and `ASSISTED
 ## Batch 10 completion
 
 Each organization can now define one audited recovery-pilot protocol with a bounded product family, eligibility definition, partner-assigned cohort method, start and end dates, and a minimum completed-outcome threshold. The protocol follows an explicit `DRAFT` → `READY` → `CLOSED` lifecycle. The existing single-query report reads its threshold and refuses controlled-review readiness while the protocol is absent or still draft. Protocol changes do not activate billing, credentials, entitlements, adapters, external delivery, or execution.
+
+## Batch 11 completion
+
+Cohort-assigned recovery cases are now durably bound to the organization's ready, in-window pilot protocol. Case saving fails closed when the protocol is missing, draft, closed, scheduled, or expired. Once assigned, a case cannot switch cohorts, remove its cohort, or move to another protocol through re-import. Assignments are audited, and controlled comparison metrics count only cases and outcomes bound to the current protocol. These bounded checks run only during explicit case persistence; no polling or background workload was added.

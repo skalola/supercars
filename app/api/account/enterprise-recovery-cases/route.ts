@@ -18,8 +18,14 @@ export async function POST(request: Request) {
   const preview = previewPartnerImport(body);
   if (!preview.valid) return NextResponse.json({ error: "IMPORT_VALIDATION_FAILED", issues: preview.issues }, { status: 422 });
   const cases = planRecoveryCases(body);
-  const saved = await persistRecoveryCases({ organizationId: body.organizationId, actorUserId: session.user.id, source: body, cases });
-  return NextResponse.json({ savedCount: saved.length, cases: saved, execution: "BLOCKED" });
+  try {
+    const saved = await persistRecoveryCases({ organizationId: body.organizationId, actorUserId: session.user.id, source: body, cases });
+    return NextResponse.json({ savedCount: saved.length, cases: saved, execution: "BLOCKED" });
+  } catch (error) {
+    const code = error instanceof Error && "code" in error ? String(error.code) : null;
+    if (["PILOT_PROTOCOL_NOT_ACTIVE", "PILOT_COHORT_IMMUTABLE"].includes(code ?? "")) return NextResponse.json({ error: code }, { status: 409 });
+    throw error;
+  }
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

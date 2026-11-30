@@ -26,14 +26,14 @@ type MetricsRow = {
   outcomesRecorded: bigint; purchased: bigint; unresolved: bigint; attributedRevenue: unknown;
   baselineCases: bigint; assistedCases: bigint; baselineOutcomes: bigint; assistedOutcomes: bigint;
   baselinePurchased: bigint; assistedPurchased: bigint; contribution: unknown;
-  protocolStatus: string; minimumCompletedOutcomes: number;
+  protocolId: string | null; protocolStatus: string; minimumCompletedOutcomes: number;
 };
 
 export async function getRecoveryPilotMetrics(organizationId: string, days: number, now = new Date()) {
   const since = new Date(now.getTime() - days * 86_400_000);
   const [row] = await prisma.$queryRaw<MetricsRow[]>(Prisma.sql`
     WITH pilot_protocol AS (
-      SELECT COALESCE(MAX(status), 'NOT_CONFIGURED') AS "protocolStatus",
+      SELECT MAX(id) AS "protocolId", COALESCE(MAX(status), 'NOT_CONFIGURED') AS "protocolStatus",
         COALESCE(MAX("minimumCompletedOutcomes"), 30)::int AS "minimumCompletedOutcomes"
       FROM "EnterpriseRecoveryPilotProtocol" WHERE "organizationId" = ${organizationId}
     ), case_metrics AS (
@@ -41,17 +41,17 @@ export async function getRecoveryPilotMetrics(organizationId: string, days: numb
         COUNT(*) FILTER (WHERE status = 'READY_FOR_APPROVAL')::bigint AS "readyForApproval",
         COUNT(*) FILTER (WHERE status = 'APPROVED')::bigint AS approved,
         COUNT(*) FILTER (WHERE status = 'REJECTED')::bigint AS rejected,
-        COUNT(*) FILTER (WHERE "pilotCohort" = 'BASELINE')::bigint AS "baselineCases",
-        COUNT(*) FILTER (WHERE "pilotCohort" = 'ASSISTED')::bigint AS "assistedCases"
+        COUNT(*) FILTER (WHERE "pilotCohort" = 'BASELINE' AND "pilotProtocolId" = (SELECT "protocolId" FROM pilot_protocol))::bigint AS "baselineCases",
+        COUNT(*) FILTER (WHERE "pilotCohort" = 'ASSISTED' AND "pilotProtocolId" = (SELECT "protocolId" FROM pilot_protocol))::bigint AS "assistedCases"
       FROM "EnterpriseRecoveryCase" WHERE "organizationId" = ${organizationId} AND "createdAt" >= ${since}
     ), outcome_metrics AS (
       SELECT COUNT(*)::bigint AS "outcomesRecorded",
         COUNT(*) FILTER (WHERE outcome = 'PURCHASED')::bigint AS purchased,
         COUNT(*) FILTER (WHERE outcome = 'UNRESOLVED')::bigint AS unresolved,
-        COUNT(*) FILTER (WHERE c."pilotCohort" = 'BASELINE')::bigint AS "baselineOutcomes",
-        COUNT(*) FILTER (WHERE c."pilotCohort" = 'ASSISTED')::bigint AS "assistedOutcomes",
-        COUNT(*) FILTER (WHERE c."pilotCohort" = 'BASELINE' AND o.outcome = 'PURCHASED')::bigint AS "baselinePurchased",
-        COUNT(*) FILTER (WHERE c."pilotCohort" = 'ASSISTED' AND o.outcome = 'PURCHASED')::bigint AS "assistedPurchased"
+        COUNT(*) FILTER (WHERE c."pilotCohort" = 'BASELINE' AND c."pilotProtocolId" = (SELECT "protocolId" FROM pilot_protocol))::bigint AS "baselineOutcomes",
+        COUNT(*) FILTER (WHERE c."pilotCohort" = 'ASSISTED' AND c."pilotProtocolId" = (SELECT "protocolId" FROM pilot_protocol))::bigint AS "assistedOutcomes",
+        COUNT(*) FILTER (WHERE c."pilotCohort" = 'BASELINE' AND c."pilotProtocolId" = (SELECT "protocolId" FROM pilot_protocol) AND o.outcome = 'PURCHASED')::bigint AS "baselinePurchased",
+        COUNT(*) FILTER (WHERE c."pilotCohort" = 'ASSISTED' AND c."pilotProtocolId" = (SELECT "protocolId" FROM pilot_protocol) AND o.outcome = 'PURCHASED')::bigint AS "assistedPurchased"
       FROM "EnterpriseRecoveryOutcome" o JOIN "EnterpriseRecoveryCase" c ON c.id = o."recoveryCaseId"
       WHERE o."organizationId" = ${organizationId} AND o."occurredAt" >= ${since} AND c."createdAt" >= ${since}
     ), revenue AS (
@@ -65,6 +65,7 @@ export async function getRecoveryPilotMetrics(organizationId: string, days: numb
         FROM "EnterpriseRecoveryOutcome" o JOIN "EnterpriseRecoveryCase" c ON c.id = o."recoveryCaseId"
         WHERE o."organizationId" = ${organizationId} AND o."occurredAt" >= ${since} AND o.outcome = 'PURCHASED'
           AND c."createdAt" >= ${since} AND o."contributionMinor" IS NOT NULL AND c."pilotCohort" IN ('BASELINE', 'ASSISTED')
+          AND c."pilotProtocolId" = (SELECT "protocolId" FROM pilot_protocol)
         GROUP BY c."pilotCohort", o.currency ORDER BY c."pilotCohort", o.currency) grouped
     )
     SELECT pilot_protocol.*, case_metrics.*, outcome_metrics.*, revenue.totals AS "attributedRevenue", contribution.totals AS contribution FROM pilot_protocol, case_metrics, outcome_metrics, revenue, contribution

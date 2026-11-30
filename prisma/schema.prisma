@@ -717,17 +717,19 @@ model EnterpriseRecoveryCase {
   status             String
   productReference   String?
   pilotCohort        String?
+  pilotProtocolId    String?
   decisionContext    String   @default("FACTORY_IDENTITY_ONLY")
   evidenceReferences String[] @default([])
   reasons            Json
   questions          Json
   proposedAction     Json?
 
-  organization EnterpriseOrganization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  createdBy    User?                         @relation("EnterpriseRecoveryCaseCreator", fields: [createdById], references: [id], onDelete: SetNull)
-  approvals    EnterpriseRecoveryApproval[]
-  outcome      EnterpriseRecoveryOutcome?
-  draftQuote   EnterpriseRecoveryDraftQuote?
+  organization  EnterpriseOrganization           @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdBy     User?                            @relation("EnterpriseRecoveryCaseCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  approvals     EnterpriseRecoveryApproval[]
+  outcome       EnterpriseRecoveryOutcome?
+  draftQuote    EnterpriseRecoveryDraftQuote?
+  pilotProtocol EnterpriseRecoveryPilotProtocol? @relation(fields: [pilotProtocolId], references: [id], onDelete: SetNull)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -735,6 +737,7 @@ model EnterpriseRecoveryCase {
   @@unique([organizationId, requestReference])
   @@index([organizationId, status, updatedAt])
   @@index([organizationId, pilotCohort, createdAt])
+  @@index([pilotProtocolId, pilotCohort, createdAt])
 }
 
 model EnterpriseRecoveryPilotProtocol {
@@ -750,8 +753,9 @@ model EnterpriseRecoveryPilotProtocol {
   endsAt                   DateTime
   status                   String   @default("DRAFT")
 
-  organization EnterpriseOrganization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  createdBy    User?                  @relation("EnterpriseRecoveryPilotCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  organization  EnterpriseOrganization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdBy     User?                    @relation("EnterpriseRecoveryPilotCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  recoveryCases EnterpriseRecoveryCase[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

@@ -20,3 +20,10 @@ test("approval persistence is audited and cannot execute an external action", ()
   assert.doesNotMatch(persistence, /fetch\(|webhook|quote\.create|order\.create/i);
   assert.match(approvalRoute, /canApproveRecoveryCase\(membership\.role\)/);
 });
+
+test("pilot cases bind to an active protocol and cohort reassignment is blocked", () => {
+  assert.match(schema, /pilotProtocolId\s+String\?/);
+  assert.match(persistence, /isPilotProtocolActive\(protocol, now\)/);
+  assert.match(persistence, /isPilotCohortAssignmentAllowed/);
+  assert.match(persistence, /cohortReassignment: "BLOCKED"/);
+});

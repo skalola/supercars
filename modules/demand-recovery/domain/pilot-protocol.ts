@@ -24,6 +24,14 @@ export function nextPilotProtocolStatus(current: string | null, action: PilotPro
   return null;
 }
 
+export function isPilotProtocolActive(protocol: { status: string; startsAt: Date; endsAt: Date } | null, now = new Date()) {
+  return Boolean(protocol && protocol.status === "READY" && protocol.startsAt <= now && protocol.endsAt >= now);
+}
+
+export function isPilotCohortAssignmentAllowed(current: { pilotCohort: string | null; pilotProtocolId: string | null } | undefined, nextCohort: string | null, nextProtocolId: string | null) {
+  return !current?.pilotCohort || (current.pilotCohort === nextCohort && current.pilotProtocolId === nextProtocolId);
+}
+
 function boundedText(value: unknown, min: number, max: number) {
   if (typeof value !== "string") return null;
   const result = value.trim();
