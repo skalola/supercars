@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import Link from "next/link";
 import { activateAssistantSample, manageAssistantConversation } from "@/app/developers/assistant/start-pilot";
 import { AssistantVehicleSelector } from "@/components/developers/AssistantVehicleSelector";
 import type { PartsAssistantTask } from "@/modules/demand-recovery/domain/enquiry-contract";
+import { aiLimitMessages, type AiAllowance } from "@/modules/demand-recovery/domain/recovery-ai-quota";
 import { fresh } from "@/modules/demand-recovery/domain/recovery-case-planner";
 import { createAdviserReply } from "@/modules/demand-recovery/domain/adviser-reply";
 
@@ -47,10 +48,14 @@ type Conversation = {
   turns: { message: string; result: Result }[];
 };
 
+const subscribeToLocalTime = () => () => undefined;
 const endpoint = "/api/account/enterprise-parts-enquiries";
 const taskOptions = { FIND_PART: "Find a part", CHECK_FITMENT: "Check fitment", CHECK_STOCK: "Check stock" } satisfies Record<PartsAssistantTask, string>;
 
-export function EnquiryAssistant({ organizations, initialOrganizationId, initialDatasetId }: { organizations: Organization[]; initialOrganizationId?: string; initialDatasetId?: string }) {
+export function EnquiryAssistant({ allowance, organizations, initialOrganizationId, initialDatasetId }: { allowance: AiAllowance; organizations: Organization[]; initialOrganizationId?: string; initialDatasetId?: string }) {
+  const [usageUpdate, setUsageUpdate] = useState<AiAllowance>();
+  const localTime = useSyncExternalStore(subscribeToLocalTime, () => true, () => false);
+  const usage = usageUpdate && usageUpdate.resetsAt >= allowance.resetsAt ? usageUpdate : allowance;
   const [organizationId, setOrganizationId] = useState(initialOrganizationId ?? organizations[0].id);
   const organization = organizations.find(({ id }) => id === organizationId)!;
   const [conversation, setConversation] = useState<Conversation | null>(null);
@@ -144,15 +149,23 @@ export function EnquiryAssistant({ organizations, initialOrganizationId, initial
         body: payload,
       });
       const result = await response.json();
-      if (!response.ok) {
-        const label = typeof result.error === "string" ? result.error.toLowerCase().replaceAll("_", " ") : "request failed";
-        setError(result.error === "VEHICLE_CONTEXT_REQUIRED"
+      if (result.allowance) setUsageUpdate(result.allowance);
+      if (!response.ok || result.executionState === "FAILED" || result.executionState === "CANCELLED") {
+        const reason = typeof result.error === "string" ? result.error : "";
+        const label = reason ? reason.toLowerCase().replaceAll("_", " ") : "request failed";
+        const limitMessage = Object.hasOwn(aiLimitMessages, reason) ? aiLimitMessages[reason] : undefined;
+        const detail = limitMessage ?? (reason === "VEHICLE_CONTEXT_REQUIRED"
           ? "Which vehicle is this for? Add its year, make and model to the message, or open Vehicle details."
-          : result.error === "ENQUIRY_INTENT_REQUIRED" ? "Would you like price and stock, or vehicle compatibility? Add that to the enquiry."
-          : result.error === "ONE_PRODUCT_REFERENCE_REQUIRED" ? "Which part number should we check first?"
-          : result.error === "SELECT_LISTED_PRODUCT" ? "Choose one of the listed products to continue."
-          : `Could not complete the enquiry (${label}).${result.retryAt ? ` Try again after ${new Date(result.retryAt).toLocaleTimeString()}.` : ""}`);
-        if (response.status < 500) pending.current = null;
+          : reason === "ENQUIRY_INTENT_REQUIRED" ? "Would you like price and stock, or vehicle compatibility? Add that to the enquiry."
+          : reason === "ONE_PRODUCT_REFERENCE_REQUIRED" ? "Which part number should we check first?"
+          : reason === "SELECT_LISTED_PRODUCT" ? "Choose one of the listed products to continue."
+          : `Could not complete the enquiry (${label}).`);
+        setError(detail + (result.retryAt ? ` Try again after ${formatQuotaTime(result.retryAt)}.` : ""));
+        if (response.status < 500 || result.runRecorded) pending.current = null;
+        return;
+      }
+      if (result.executionState === "RUNNING" || result.executionState === "CANCEL_REQUESTED") {
+        setError("This enquiry is still being processed. Submit the same message to recover the result.");
         return;
       }
       const saved = await fetchConversation(organizationId, result.conversationId);
@@ -300,7 +313,6 @@ export function EnquiryAssistant({ organizations, initialOrganizationId, initial
               </div>
             ))}
             {submitted && <div className="assistant-turn"><p className="assistant-user-message">{submitted}</p><p className="assistant-answer" role="status">Analyzing enquiry…</p></div>}
-            {error && <p className="developer-warning" role="alert">{error}</p>}
             {conversation && last?.executionState === "COMPLETED" && !last.task && conversation.vehicle.mode !== "PRODUCT" && <details>
               <summary>Use this in your application</summary>
               <p className="developer-muted">POST /api/v1/parts/enquiries with your API key and a new Idempotency-Key.</p>
@@ -310,6 +322,7 @@ export function EnquiryAssistant({ organizations, initialOrganizationId, initial
         </div>
         {awayFromBottom && <button className="assistant-jump" type="button" onClick={() => setAwayFromBottom(false)}>Jump to latest</button>}
         <form className="assistant-composer" onSubmit={submit}>
+          {error && <p className="developer-warning" role="alert">{error}</p>}
           {!conversation && <div className="assistant-controls">
             <input type="hidden" name="dataset" value={selectedDatasetId ?? ""} />
             <p className="assistant-dataset-label">{selectedDataset ? `Using ${selectedDataset.name}${selectedDataset.classification === "SAMPLE" ? " · Sample data" : ""}` : "No company catalog selected"}</p>
@@ -341,6 +354,11 @@ export function EnquiryAssistant({ organizations, initialOrganizationId, initial
             }} />
             <button aria-label="Submit enquiry" type="submit" disabled={busy || !message.trim() || (!conversation && !selectedDatasetId)}>Send</button>
           </div>
+          <p className="developer-muted assistant-allowance" aria-live="polite">
+            <strong>{usage.admin ? "Admin testing: " : ""}{usage.remaining} of {usage.limit} AI runs remaining{usage.admin ? "" : " today"}.</strong>
+            {localTime && <> Resets <time dateTime={usage.resetsAt}>{formatQuotaTime(usage.resetsAt)}</time>.</>}
+            {" "}An AI-backed clarification can use another run. Viewing or copying saved results uses none.
+          </p>
           {conversation && !clarifying && <p className="developer-muted">Ask about this result, its evidence, packaging, or stock. Use New conversation to check another part.</p>}
         </form>
       </section>
@@ -376,6 +394,10 @@ function updateAddress(organizationId?: string, conversationId?: string) {
   const url = new URL(window.location.href);
   url.search = organizationId && conversationId ? new URLSearchParams({ organizationId, conversationId }).toString() : "";
   window.history.replaceState(null, "", url);
+}
+
+function formatQuotaTime(value: string) {
+  return new Date(value).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
 }
 
 function formatRecordedPrice(amount: number, currency?: string) {

@@ -790,6 +790,7 @@ model EnterpriseRecoveryAgentRun {
   organizationId      String
   actorUserId         String?
   actorCredentialId   String?
+  siteAdminRun        Boolean   @default(false)
   recoveryCaseId      String?
   parentRunId         String?
   conversationId      String?

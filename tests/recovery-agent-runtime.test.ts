@@ -7,6 +7,7 @@ import { explicitEngineAirFilter, parseAgentInterpretation, validateAgentInterpr
 const root = process.cwd();
 const provider = readFileSync(join(root, "lib/enterprise/recovery-agent-provider.ts"), "utf8");
 const runtime = readFileSync(join(root, "lib/enterprise/recovery-agent-runs.ts"), "utf8");
+const quota = readFileSync(join(root, "modules/demand-recovery/domain/recovery-ai-quota.ts"), "utf8");
 const route = readFileSync(join(root, "app/api/account/enterprise-recovery-agent-runs/route.ts"), "utf8");
 const schema = readFileSync(join(root, "prisma/schema.prisma"), "utf8");
 
@@ -60,10 +61,10 @@ test("durable runtime is tenant scoped, idempotent, cancellable, and model calls
   assert.match(schema, /model EnterpriseRecoveryAgentRun/);
   assert.match(schema, /@@unique\(\[organizationId, idempotencyKey\]\)/);
   assert.match(route, /getPartnerImportMembership/);
-  assert.match(runtime, /CONCURRENCY_LIMIT_REACHED/);
-  assert.match(runtime, /DAILY_RUN_LIMIT_REACHED/);
-  assert.match(runtime, /TOKEN_MINUTE_LIMIT_REACHED/);
-  assert.match(runtime, /TOKEN_DAILY_LIMIT_REACHED/);
+  assert.match(quota, /CONCURRENCY_LIMIT_REACHED/);
+  assert.match(quota, /DAILY_RUN_LIMIT_REACHED/);
+  assert.match(quota, /TOKEN_MINUTE_LIMIT_REACHED/);
+  assert.match(quota, /TOKEN_DAILY_LIMIT_REACHED/);
   assert.match(runtime, /pg_advisory_xact_lock/);
   assert.match(runtime, /resumeRecoveryAgent/);
   assert.match(runtime, /cancelRequestedAt/);

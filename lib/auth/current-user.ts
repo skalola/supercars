@@ -1,3 +1,4 @@
+import type { Prisma } from "@prisma/client";
 import { cache } from "react";
 import { prisma } from "@/lib/prisma";
 
@@ -10,15 +11,17 @@ import { prisma } from "@/lib/prisma";
  * This module is also used by the fulfillment CLI, so it must remain importable
  * outside the React Server Components runtime.
  */
-export const getCurrentUserAuthority = cache(async (userId: string) => {
-  return prisma.user.findUnique({
+function readAuthority(userId: string, db: Pick<Prisma.TransactionClient, "user">) {
+  return db.user.findUnique({
     where: { id: userId },
     select: { id: true, role: true },
   });
-});
+}
 
-export async function isCurrentAdmin(userId: string | null | undefined): Promise<boolean> {
+export const getCurrentUserAuthority = cache((userId: string) => readAuthority(userId, prisma));
+
+export async function isCurrentAdmin(userId: string | null | undefined, tx?: Pick<Prisma.TransactionClient, "user">): Promise<boolean> {
   if (!userId) return false;
-  const user = await getCurrentUserAuthority(userId);
+  const user = await (tx ? readAuthority(userId, tx) : getCurrentUserAuthority(userId));
   return user?.role === "ADMIN";
 }

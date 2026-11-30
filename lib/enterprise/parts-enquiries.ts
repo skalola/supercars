@@ -190,7 +190,7 @@ async function executeEnquiry(actor: RunActor, rawInput: unknown, rawKey: unknow
   const { run, datasetRevision } = "conversationId" in input
     ? await replyToEnquiry(runActor, input, key.data)
     : await startEnquiry(runActor, input, key.data);
-  return { ...enquiryResult(run), datasetRevision, replayed: run.replayed, metering };
+  return { ...enquiryResult(run), datasetRevision, replayed: run.replayed, metering, allowance: run.allowance };
 }
 
 type ExecutionActor = RunActor & Pick<Parameters<typeof runRecoveryAgent>[0], "reserveExecutionUnit">;

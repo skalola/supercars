@@ -33,7 +33,13 @@ async function withActor(request: Request, action: (actor: { actorUserId: string
   try {
     return await action({ actorUserId: session.user.id, organizationId });
   } catch (error) {
-    if (error instanceof RecoveryAgentRunError) return NextResponse.json({ error: error.code, retryAt: error.retryAt?.toISOString() ?? null }, { status: error.status, headers });
+    if (error instanceof RecoveryAgentRunError) {
+      const responseHeaders = new Headers(headers);
+      if (error.retryAt) responseHeaders.set("Retry-After", String(Math.max(1, Math.ceil((error.retryAt.getTime() - Date.now()) / 1000))));
+      return NextResponse.json({
+        error: error.code, retryAt: error.retryAt?.toISOString() ?? null, allowance: error.allowance, runRecorded: error.runRecorded,
+      }, { status: error.status, headers: responseHeaders });
+    }
     throw error;
   }
 }

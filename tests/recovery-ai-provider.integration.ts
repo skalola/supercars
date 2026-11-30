@@ -1,0 +1,74 @@
+// Run with: node --conditions=react-server --import tsx --test tests/recovery-ai-provider.integration.ts
+import assert from "node:assert/strict";
+import test from "node:test";
+import { settleUsage } from "@/lib/enterprise/recovery-agent-runs";
+import { groqRetryAt, interpretRecoveryRequest, RecoveryAgentProviderError } from "@/lib/enterprise/recovery-agent-provider";
+
+const request = { requestedComponent: "engine air filter", position: null, quantity: 1, currentConfiguration: null, qualifiers: [], toolPlan: ["CHECK_APPLICATION"] };
+const usage = { prompt_tokens: 70, completion_tokens: 30, total_tokens: 100 };
+const tool = { usage, choices: [{ message: { tool_calls: [{ function: { name: "inspect_parts_evidence", arguments: JSON.stringify(request) } }] } }] };
+const interpretation = { ...request, evidenceReferences: [], unresolvedConditions: [], explanation: "No application evidence." };
+const reply = { usage, choices: [{ message: { content: JSON.stringify(interpretation) } }] };
+const inspect = async () => ({ records: [], evidenceReferences: [] });
+
+test("two provider calls reconcile their combined usage", async (t) => {
+  const originalKey = process.env.GROQ_API_KEY;
+  process.env.GROQ_API_KEY = "mock-only";
+  t.after(() => { if (originalKey === undefined) delete process.env.GROQ_API_KEY; else process.env.GROQ_API_KEY = originalKey; });
+  let calls = 0;
+  t.mock.method(globalThis, "fetch", async () => Response.json(++calls === 1 ? tool : reply));
+  const result = await interpretRecoveryRequest("Need an engine air filter", inspect, 6_000);
+  assert.equal(result.providerRequests, 2);
+  assert.equal(result.totalTokens, 200);
+  assert.equal(result.unknownUsage, false);
+});
+
+test("partial provider failures keep first-stage usage and honor Retry-After without retrying", async (t) => {
+  const originalKey = process.env.GROQ_API_KEY;
+  process.env.GROQ_API_KEY = "mock-only";
+  t.after(() => { if (originalKey === undefined) delete process.env.GROQ_API_KEY; else process.env.GROQ_API_KEY = originalKey; });
+  let calls = 0;
+  t.mock.method(globalThis, "fetch", async () => ++calls === 1 ? Response.json(tool) : Response.json({}, { status: 429, headers: { "retry-after": "90" } }));
+  await assert.rejects(interpretRecoveryRequest("Need an engine air filter", inspect, 6_000), (error: RecoveryAgentProviderError) => {
+    assert.equal(error.code, "PROVIDER_RATE_LIMITED");
+    assert.ok(error.retryAt && error.retryAt.getTime() >= Date.now() + 89_000);
+    assert.equal(error.usage?.providerRequests, 2);
+    assert.equal(error.usage?.totalTokens, 100);
+    assert.equal(error.usage?.unknownUsage, true);
+    const settled = settleUsage(error.usage, 6_000);
+    assert.equal(settled.totalTokens, 100);
+    assert.equal(settled.reservedTokens, 6_000);
+    return true;
+  });
+  assert.equal(calls, 2);
+});
+
+test("request and token headers can stop the second stage and retain known usage", async (t) => {
+  const originalKey = process.env.GROQ_API_KEY;
+  process.env.GROQ_API_KEY = "mock-only";
+  t.after(() => { if (originalKey === undefined) delete process.env.GROQ_API_KEY; else process.env.GROQ_API_KEY = originalKey; });
+  const fetch = t.mock.method(globalThis, "fetch", async () => Response.json(tool, {
+    headers: { "x-ratelimit-remaining-requests": "0", "x-ratelimit-reset-requests": "2m59.5s" },
+  }));
+  await assert.rejects(interpretRecoveryRequest("Need an engine air filter", inspect, 6_000), (error: RecoveryAgentProviderError) => {
+    assert.equal(error.code, "PROVIDER_RATE_LIMITED");
+    assert.equal(error.usage?.totalTokens, 100);
+    assert.equal(error.usage?.unknownUsage, false);
+    assert.equal(settleUsage(error.usage, 6_000).reservedTokens, 100);
+    assert.ok(error.retryAt && error.retryAt.getTime() >= Date.now() + 178_000);
+    return true;
+  });
+  assert.equal(fetch.mock.callCount(), 1);
+});
+
+test("provider cooldown honors HTTP-date Retry-After and fractional reset durations", () => {
+  const now = new Date("2026-11-30T12:00:00Z");
+  assert.equal(groqRetryAt({}, 2, 6_000, now, "Mon, 30 Nov 2026 12:02:00 GMT")?.toISOString(), "2026-11-30T12:02:00.000Z");
+  assert.equal(groqRetryAt({ "x-ratelimit-remaining-tokens": "4000", "x-ratelimit-reset-tokens": "7.66s" }, 2, 6_000, now)?.toISOString(), "2026-11-30T12:00:07.660Z");
+  assert.equal(groqRetryAt({}, 2, 6_000, now, null)?.toISOString(), "2026-11-30T12:01:00.000Z");
+});
+
+test("a run that never reaches Groq releases its reservation", () => {
+  assert.equal(settleUsage(undefined, 6_000).reservedTokens, 0);
+  assert.equal(settleUsage(undefined, 6_000).providerRequests, 0);
+});

@@ -1,18 +1,19 @@
 import Link from "next/link";
 import { auth } from "@/auth";
 import { listEnquiryWorkspaces } from "@/lib/enterprise/parts-enquiries";
+import { getAiAllowance } from "@/lib/enterprise/recovery-agent-runs";
 import { EnquiryAssistant } from "@/components/developers/EnquiryAssistant";
 import { startPilot } from "./start-pilot";
 
 export default async function AssistantPage({ searchParams }: { searchParams: Promise<{ organizationId?: string; datasetRevisionId?: string }> }) {
   const session = await auth();
   const memberships = session?.user?.id ? await listEnquiryWorkspaces(session.user.id) : [];
-  if (memberships.length) {
-    const query = await searchParams;
+  if (memberships.length && session?.user?.id) {
+    const [query, allowance] = await Promise.all([searchParams, getAiAllowance(session.user.id)]);
     const organizations = memberships.map(({ organization }) => organization);
     const selected = organizations.find(({ id }) => id === query.organizationId);
     const revision = selected?.enquiryDatasetRevisions.find(({ id }) => id === query.datasetRevisionId);
-    return <EnquiryAssistant organizations={organizations} initialOrganizationId={selected?.id} initialDatasetId={revision?.id} />;
+    return <EnquiryAssistant allowance={allowance} organizations={organizations} initialOrganizationId={selected?.id} initialDatasetId={revision?.id} />;
   }
   return (
     <main className="developer-main">

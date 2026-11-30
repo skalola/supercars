@@ -2,8 +2,10 @@ import "server-only";
 import crypto from "node:crypto";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { isCurrentAdmin } from "@/lib/auth/current-user";
+import { aiAllowance, aiDay, aiQuotaBlock, recoveryAiLimits, type AiAllowance } from "@/modules/demand-recovery/domain/recovery-ai-quota";
 import { persistRecoveryCases } from "@/lib/enterprise/recovery-cases";
-import { interpretRecoveryRequest, RecoveryAgentProviderError, type RecoveryToolRequest } from "@/lib/enterprise/recovery-agent-provider";
+import { groqRetryAt, interpretRecoveryRequest, RecoveryAgentProviderError, type ProviderUsage, type RecoveryToolRequest } from "@/lib/enterprise/recovery-agent-provider";
 import { previewPartnerImport } from "@/modules/demand-recovery/domain/partner-import";
 import { planRecoveryCases } from "@/modules/demand-recovery/domain/recovery-case-planner";
 import { resolveVehicle } from "@/modules/vehicle-resolution/application/resolve-vehicle";
@@ -12,7 +14,7 @@ import { nhtsaVinIdentityProvider, prismaVehicleCatalogResolver } from "@/lib/ve
 const ACTIVE_STATUSES = ["RUNNING", "CANCEL_REQUESTED"];
 
 export class RecoveryAgentRunError extends Error {
-  constructor(public readonly code: string, public readonly status: number, public readonly retryAt: Date | null = null) { super(code); }
+  constructor(public readonly code: string, public readonly status: number, public readonly retryAt: Date | null = null, public readonly allowance?: AiAllowance, public readonly runRecorded = false) { super(code); }
 }
 
 type ConversationTurn = { message: string } & (
@@ -37,7 +39,7 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
   if (input.snapshot) {
     if (!input.turn || !input.actorUserId || input.credential) throw new RecoveryAgentRunError("INSPECTION_NOT_ALLOWED", 403);
     const run = await reserveRun({ ...input, idempotencyKey, inputHash: fingerprint({ source, turn: input.turn, parentRunId: input.parentRunId }), source, provider: "NONE", model: "DETERMINISTIC" });
-    return { ...run.value, replayed: run.replayed };
+    return { ...run.value, replayed: run.replayed, allowance: undefined };
   }
   const initialPreview = previewPartnerImport(source);
   if (!initialPreview.valid) throw Object.assign(new RecoveryAgentRunError("IMPORT_VALIDATION_FAILED", 422), { issues: initialPreview.issues });
@@ -47,17 +49,22 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
   const provider = "GROQ";
   const model = process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-20b";
   const run = await reserveRun({ ...input, idempotencyKey, inputHash, source, provider, model });
-  if (run.replayed) return { ...run.value, replayed: true };
+  if (run.replayed) {
+    const allowance = input.actorUserId && !input.credential ? await getAiAllowance(input.actorUserId) : undefined;
+    return { ...run.value, replayed: true, allowance };
+  }
 
+  let providerUsage: ProviderUsage | undefined;
   try {
     const request = requestRecords[0];
-    const providerResult = await interpretRecoveryRequest(String(request.requestText), (toolRequest) => retrieveEvidence(source, request, toolRequest, !input.turn));
+    const providerResult = await interpretRecoveryRequest(String(request.requestText), (toolRequest) => retrieveEvidence(source, request, toolRequest, !input.turn), run.value.reservedTokens);
+    providerUsage = providerResult;
     const enrichedSource = applyInterpretation(source, request, providerResult.interpretation, providerResult.evidence.resolvedVehicle, providerResult.evidence.records);
     const preview = previewPartnerImport(enrichedSource);
     if (!preview.valid) throw Object.assign(new RecoveryAgentRunError("INTERPRETATION_VALIDATION_FAILED", 422), { issues: preview.issues });
     const cases = planRecoveryCases(enrichedSource);
     const current = await prisma.enterpriseRecoveryAgentRun.findUnique({ where: { id: run.value.id }, select: { cancelRequestedAt: true } });
-    if (current?.cancelRequestedAt) return { ...await finishCancelled(run.value.id, providerResult), replayed: false };
+    if (current?.cancelRequestedAt) return { ...await finishCancelled(run.value.id, providerResult), replayed: false, allowance: run.allowance };
     const saved = await persistRecoveryCases({ organizationId: input.organizationId, actorUserId: input.actorUserId, source: enrichedSource, cases });
     const decision = cases[0];
     const sourceRecords = enrichedSource.records.filter(isRecord);
@@ -76,24 +83,30 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
       applications,
       proposedAction: decision.proposedAction,
     };
-    const usage = costUsage(providerResult.promptTokens, providerResult.completionTokens);
+
     const completed = await prisma.enterpriseRecoveryAgentRun.update({
       where: { id: run.value.id },
       data: {
         status: "COMPLETED", interpretation: providerResult.interpretation as unknown as Prisma.InputJsonValue,
         result: { preview, cases: saved, qualification, execution: "BLOCKED" } as unknown as Prisma.InputJsonValue,
-        recoveryCaseId: saved[0]?.id, promptTokens: providerResult.promptTokens, completionTokens: providerResult.completionTokens, totalTokens: providerResult.totalTokens,
-        reservedTokens: providerResult.totalTokens, providerRequests: providerResult.providerRequests, durationMs: providerResult.durationMs, providerRateLimit: providerResult.rateLimit,
-        toolCalls: providerResult.interpretation.toolPlan.length, estimatedCostMicros: usage, completedAt: new Date(),
+        recoveryCaseId: saved[0]?.id, ...settleUsage(providerResult, run.value.reservedTokens),
+        toolCalls: providerResult.interpretation.toolPlan.length, completedAt: new Date(),
       }, select: runSelect,
     });
-    return { ...completed, replayed: false };
+    return { ...completed, replayed: false, allowance: run.allowance };
   } catch (error) {
     const code = error instanceof RecoveryAgentProviderError || error instanceof RecoveryAgentRunError ? error.code : error instanceof Error && "code" in error ? String(error.code) : "AGENT_RUN_FAILED";
     const retryAt = error instanceof RecoveryAgentProviderError ? error.retryAt : error instanceof RecoveryAgentRunError ? error.retryAt : null;
-    await prisma.enterpriseRecoveryAgentRun.update({ where: { id: run.value.id }, data: { status: "FAILED", lastErrorCode: code, retryAt, reservedTokens: code === "PROVIDER_NOT_CONFIGURED" ? 0 : undefined, completedAt: new Date() }, select: { id: true } });
-    if (error instanceof RecoveryAgentRunError) throw error;
-    if (error instanceof RecoveryAgentProviderError) throw new RecoveryAgentRunError(error.code, error.code === "PROVIDER_NOT_CONFIGURED" ? 503 : error.code === "PROVIDER_RATE_LIMITED" ? 429 : 502, error.retryAt);
+    const usage = error instanceof RecoveryAgentProviderError ? error.usage : providerUsage;
+    await prisma.enterpriseRecoveryAgentRun.update({
+      where: { id: run.value.id },
+      data: { status: "FAILED", lastErrorCode: code, retryAt, ...settleUsage(usage, run.value.reservedTokens), completedAt: new Date() },
+      select: { id: true },
+    });
+    const allowance = run.allowance && !usage?.providerRequests
+      ? { ...run.allowance, remaining: Math.min(run.allowance.limit, run.allowance.remaining + 1) } : run.allowance;
+    if (error instanceof RecoveryAgentRunError) throw Object.assign(new RecoveryAgentRunError(code, error.status, retryAt, allowance, true), "issues" in error ? { issues: error.issues } : {});
+    if (error instanceof RecoveryAgentProviderError) throw new RecoveryAgentRunError(code, code === "PROVIDER_NOT_CONFIGURED" ? 503 : code === "PROVIDER_RATE_LIMITED" ? 429 : 502, retryAt, allowance, true);
     throw error;
   }
 }
@@ -116,6 +129,20 @@ export async function requestRecoveryAgentCancellation(input: { organizationId: 
   return prisma.enterpriseRecoveryAgentRun.update({ where: { id: run.id }, data: { status: "CANCEL_REQUESTED", cancelRequestedAt: new Date() }, select: { id: true, status: true } });
 }
 
+const chargedAiRun: Prisma.EnterpriseRecoveryAgentRunWhereInput = {
+  provider: "GROQ",
+  OR: [{ reservedTokens: { gt: 0 } }, { providerRequests: { gt: 0 } }, { status: { in: ACTIVE_STATUSES } }],
+};
+
+export async function getAiAllowance(actorUserId: string) {
+  const now = new Date();
+  const admin = await isCurrentAdmin(actorUserId);
+  const count = await prisma.enterpriseRecoveryAgentRun.count({
+    where: { ...chargedAiRun, actorUserId, siteAdminRun: admin, createdAt: { gte: aiDay(now).start } },
+  });
+  return aiAllowance(admin, count, now);
+}
+
 async function reserveRun(input: RecoveryRunInput & { inputHash: string; source: Source; provider: string; model: string }) {
   return prisma.$transaction(async (tx) => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('recovery-agent-global'))`;
@@ -126,26 +153,49 @@ async function reserveRun(input: RecoveryRunInput & { inputHash: string; source:
     }
     const now = new Date();
     let runTokens = 0;
+    let siteAdminRun = false;
+    let allowance: AiAllowance | undefined;
     if (input.snapshot) {
       const since = new Date(now.getTime() - 60 * 60 * 1_000);
       const count = await tx.enterpriseRecoveryAgentRun.count({ where: { actorUserId: input.actorUserId, provider: "NONE", createdAt: { gte: since } } });
       if (count >= 30) throw new RecoveryAgentRunError("ASSISTANT_READ_LIMIT", 429);
     } else {
-      const dayStart = new Date(now); dayStart.setUTCHours(0, 0, 0, 0); const minuteStart = new Date(now.getTime() - 60_000);
-      const [active, appDaily, organizationDaily, userDaily, minuteTokens, dailyTokens] = await Promise.all([
-        tx.enterpriseRecoveryAgentRun.count({ where: { status: { in: ACTIVE_STATUSES } } }),
-        tx.enterpriseRecoveryAgentRun.count({ where: { createdAt: { gte: dayStart }, OR: [{ reservedTokens: { gt: 0 } }, { status: { in: ACTIVE_STATUSES } }] } }),
-        tx.enterpriseRecoveryAgentRun.count({ where: { organizationId: input.organizationId, createdAt: { gte: dayStart }, OR: [{ reservedTokens: { gt: 0 } }, { status: { in: ACTIVE_STATUSES } }] } }),
-        tx.enterpriseRecoveryAgentRun.count({ where: { ...(input.credential ? { actorCredentialId: input.credential.id, organizationId: input.organizationId } : { actorUserId: input.actorUserId }), createdAt: { gte: dayStart }, OR: [{ reservedTokens: { gt: 0 } }, { status: { in: ACTIVE_STATUSES } }] } }),
-        tx.enterpriseRecoveryAgentRun.aggregate({ where: { createdAt: { gte: minuteStart } }, _sum: { reservedTokens: true } }),
-        tx.enterpriseRecoveryAgentRun.aggregate({ where: { createdAt: { gte: dayStart } }, _sum: { reservedTokens: true } }),
-      ]);
-      runTokens = boundedNumber(process.env.RECOVERY_AI_MAX_RUN_TOKENS, 6_000, 1_000, 12_000);
-      if (active >= boundedNumber(process.env.RECOVERY_AI_MAX_CONCURRENT_RUNS, 1, 1, 5)) throw new RecoveryAgentRunError("CONCURRENCY_LIMIT_REACHED", 429, new Date(now.getTime() + 30_000));
-      if (appDaily >= boundedNumber(process.env.RECOVERY_AI_MAX_DAILY_RUNS, 20, 1, 100)) throw new RecoveryAgentRunError("DAILY_RUN_LIMIT_REACHED", 429, nextUtcDay(dayStart));
-      if (organizationDaily >= 10 || userDaily >= 5) throw new RecoveryAgentRunError("PROSPECT_DAILY_LIMIT_REACHED", 429, nextUtcDay(dayStart));
-      if ((minuteTokens._sum.reservedTokens ?? 0) + runTokens > boundedNumber(process.env.RECOVERY_AI_MAX_TOKENS_PER_MINUTE, 7_000, 1_000, 100_000)) throw new RecoveryAgentRunError("TOKEN_MINUTE_LIMIT_REACHED", 429, new Date(now.getTime() + 60_000));
-      if ((dailyTokens._sum.reservedTokens ?? 0) + runTokens > boundedNumber(process.env.RECOVERY_AI_MAX_TOKENS_PER_DAY, 150_000, 10_000, 1_000_000)) throw new RecoveryAgentRunError("TOKEN_DAILY_LIMIT_REACHED", 429, nextUtcDay(dayStart));
+      siteAdminRun = !input.credential && await isCurrentAdmin(input.actorUserId, tx);
+      const limits = recoveryAiLimits();
+      const { start } = aiDay(now);
+      const minuteStart = new Date(now.getTime() - 60_000);
+      const [usage] = await tx.$queryRaw<{
+        active: number; shared: number; workspace: number; user: number; minute: number; daily: number; adminTokens: number; providerRetry: Date | null;
+      }[]>`
+        SELECT
+          count(*) FILTER (WHERE "status" IN ('RUNNING', 'CANCEL_REQUESTED'))::int AS active,
+          count(*) FILTER (WHERE "createdAt" >= ${start})::int AS shared,
+          count(*) FILTER (WHERE "createdAt" >= ${start} AND NOT "siteAdminRun" AND "organizationId" = ${input.organizationId})::int AS workspace,
+          count(*) FILTER (WHERE "createdAt" >= ${start} AND "siteAdminRun" = ${siteAdminRun} AND "actorUserId" = ${input.actorUserId})::int AS "user",
+          coalesce(sum("reservedTokens") FILTER (WHERE "completedAt" >= ${minuteStart} OR "status" IN ('RUNNING', 'CANCEL_REQUESTED')), 0)::int AS minute,
+          coalesce(sum("reservedTokens") FILTER (WHERE "createdAt" >= ${start} OR "status" IN ('RUNNING', 'CANCEL_REQUESTED')), 0)::int AS daily,
+          coalesce(sum("reservedTokens") FILTER (WHERE ("createdAt" >= ${start} OR "status" IN ('RUNNING', 'CANCEL_REQUESTED')) AND "siteAdminRun"), 0)::int AS "adminTokens",
+          max("retryAt") FILTER (WHERE "lastErrorCode" = 'PROVIDER_RATE_LIMITED' AND "retryAt" > ${now}) AS "providerRetry"
+        FROM "EnterpriseRecoveryAgentRun"
+        WHERE "provider" = 'GROQ'
+          AND ("createdAt" >= ${start} OR "completedAt" >= ${minuteStart} OR ("lastErrorCode" = 'PROVIDER_RATE_LIMITED' AND "retryAt" > ${now}) OR "status" IN ('RUNNING', 'CANCEL_REQUESTED'))
+          AND ("reservedTokens" > 0 OR "providerRequests" > 0 OR "status" IN ('RUNNING', 'CANCEL_REQUESTED'))
+      `;
+      const hasUser = Boolean(input.actorUserId && !input.credential);
+      if (hasUser) allowance = aiAllowance(siteAdminRun, usage.user, now, limits);
+      const block = aiQuotaBlock({ ...usage, admin: siteAdminRun, hasUser, now }, limits);
+      if (block) throw new RecoveryAgentRunError(block.code, 429, block.retryAt, allowance);
+      const latest = await tx.enterpriseRecoveryAgentRun.findFirst({
+        where: { provider: "GROQ", providerRequests: { gt: 0 }, completedAt: { gte: new Date(now.getTime() - 86_400_000) } },
+        orderBy: [{ completedAt: "desc" }, { id: "desc" }],
+        select: { completedAt: true, providerRateLimit: true },
+      });
+      const fromHeaders = latest?.completedAt && isRecord(latest.providerRateLimit)
+        ? groqRetryAt(latest.providerRateLimit, 2, limits.runTokens, latest.completedAt) : null;
+      const retryAt = [usage.providerRetry, fromHeaders].reduce<Date | null>((max, date) => date && (!max || date > max) ? date : max, null);
+      if (retryAt && retryAt > now) throw new RecoveryAgentRunError("PROVIDER_RATE_LIMITED", 429, retryAt, allowance);
+      runTokens = limits.runTokens;
+      if (hasUser) allowance = aiAllowance(siteAdminRun, usage.user + 1, now, limits);
       await input.reserveExecutionUnit?.(tx, now);
     }
     let conversationId: string | undefined;
@@ -171,13 +221,31 @@ async function reserveRun(input: RecoveryRunInput & { inputHash: string; source:
       });
       conversationId = conversation.id;
     }
-    const value = await tx.enterpriseRecoveryAgentRun.create({ data: { organizationId: input.organizationId, actorUserId: input.actorUserId, actorCredentialId: input.credential?.id, parentRunId: input.parentRunId, conversationId, conversationMessage: input.turn?.message, idempotencyKey: input.idempotencyKey, inputHash: input.inputHash, provider: input.provider, model: input.model, input: input.source as unknown as Prisma.InputJsonValue, reservedTokens: runTokens, ...(input.snapshot ? { status: "COMPLETED", result: input.snapshot, completedAt: now, totalTokens: 0, durationMs: 0 } : {}), estimatedCostMicros: 0 }, select: runSelect });
-    return { replayed: false as const, value };
+    const value = await tx.enterpriseRecoveryAgentRun.create({ data: { organizationId: input.organizationId, actorUserId: input.actorUserId, actorCredentialId: input.credential?.id, siteAdminRun, parentRunId: input.parentRunId, conversationId, conversationMessage: input.turn?.message, idempotencyKey: input.idempotencyKey, inputHash: input.inputHash, provider: input.provider, model: input.model, input: input.source as unknown as Prisma.InputJsonValue, reservedTokens: runTokens, ...(input.snapshot ? { status: "COMPLETED", result: input.snapshot, completedAt: now, totalTokens: 0, durationMs: 0 } : {}), estimatedCostMicros: 0 }, select: runSelect });
+    return { replayed: false as const, value, allowance };
   });
 }
 
-async function finishCancelled(id: string, usage: { promptTokens: number; completionTokens: number; totalTokens: number; providerRequests: number; rateLimit: Record<string, string> }) {
-  return prisma.enterpriseRecoveryAgentRun.update({ where: { id }, data: { status: "CANCELLED", promptTokens: usage.promptTokens, completionTokens: usage.completionTokens, totalTokens: usage.totalTokens, reservedTokens: usage.totalTokens, providerRequests: usage.providerRequests, providerRateLimit: usage.rateLimit, estimatedCostMicros: 0, completedAt: new Date() }, select: runSelect });
+async function finishCancelled(id: string, usage: ProviderUsage) {
+  return prisma.enterpriseRecoveryAgentRun.update({
+    where: { id },
+    data: { status: "CANCELLED", ...settleUsage(usage, 0), completedAt: new Date() },
+    select: runSelect,
+  });
+}
+
+export function settleUsage(usage: ProviderUsage | undefined, reservation: number) {
+  const providerRequests = usage?.providerRequests ?? 0;
+  return {
+    providerRequests,
+    reservedTokens: !providerRequests ? 0 : usage?.unknownUsage ? Math.max(reservation, usage.totalTokens) : usage?.totalTokens ?? reservation,
+    promptTokens: usage?.promptTokens ?? null,
+    completionTokens: usage?.completionTokens ?? null,
+    totalTokens: usage?.totalTokens ?? null,
+    providerRateLimit: usage?.rateLimit,
+    durationMs: usage?.durationMs,
+    estimatedCostMicros: usage && !usage.unknownUsage ? costUsage(usage.promptTokens, usage.completionTokens) : null,
+  };
 }
 
 type Source = { version: unknown; records: unknown[]; [key: string]: unknown };
@@ -230,9 +298,7 @@ async function resolveRequestVehicle(request: Record<string, unknown>, enabled: 
 function sameVehicle(application: Record<string, unknown>, request: Record<string, unknown>) { return normalize(application.make) === normalize(request.make) && normalize(application.model) === normalize(request.model); }
 function pick(record: Record<string, unknown>, fields: string[]) { return Object.fromEntries(fields.filter((field) => record[field] !== undefined).map((field) => [field, record[field]])); }
 function normalize(value: unknown) { return typeof value === "string" ? value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() : ""; }
-function nextUtcDay(dayStart: Date) { return new Date(dayStart.getTime() + 24 * 60 * 60 * 1_000); }
 function fingerprint(value: unknown) { return crypto.createHash("sha256").update(JSON.stringify(value)).digest("hex"); }
 function optionalNonNegative(raw: string | undefined) { const value = Number(raw); return raw && Number.isFinite(value) && value >= 0 ? value : null; }
-function boundedNumber(raw: string | undefined, fallback: number, min: number, max: number) { const value = Number(raw); return Number.isFinite(value) ? Math.min(max, Math.max(min, Math.floor(value))) : fallback; }
 function isRecord(value: unknown): value is Record<string, unknown> { return Boolean(value && typeof value === "object" && !Array.isArray(value)); }
 const runSelect = { id: true, organizationId: true, recoveryCaseId: true, parentRunId: true, conversationId: true, idempotencyKey: true, inputHash: true, status: true, provider: true, model: true, interpretation: true, result: true, promptTokens: true, completionTokens: true, totalTokens: true, reservedTokens: true, providerRequests: true, durationMs: true, providerRateLimit: true, toolCalls: true, estimatedCostMicros: true, retryAt: true, cancelRequestedAt: true, completedAt: true, lastErrorCode: true, createdAt: true, updatedAt: true } as const;
