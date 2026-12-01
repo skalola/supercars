@@ -26,6 +26,6 @@ For agreed traffic validation, schedule bounded batches within the retailer’s 
 
 ## Exit evidence
 
-The retailer approves the workflow and reconciles the same shadow statement with SupercarDash. The independently reviewed held-out set contains zero unsupported positive fitment claims. Record authorization, service and data-processing decisions, observed useful resolution rate, latency, costs, and signed reviewer approval before advancing to the first paid cycle.
+The retailer approves the workflow and reconciles the same shadow statement with SupercarDash. The independently reviewed held-out set contains zero unsupported positive fitment claims. Record authorization, service and data-processing decisions, observed useful resolution rate, latency, costs, and signed reviewer approval before preparing the [first paid cycle](parts-first-paid-cycle.md).
 
 The repository's synthetic rehearsal exercises the live credential path on isolated data. It covers exact fitment, an explicit exclusion, clarification through a reviewed basket, stale stock, replay, tenant denial, quota enforcement, the company-provider gate, and shadow settlement. It supplies engineering evidence for the integration. Real-catalog accuracy and agreed-volume performance remain pending.

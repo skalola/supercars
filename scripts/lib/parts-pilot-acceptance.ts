@@ -105,7 +105,9 @@ export async function runPartsPilotAcceptance(manifest: z.infer<typeof partsPilo
   const completedTurns = primaryTurns.filter(({ completed }) => completed);
   const latencies = completedTurns.filter(({ replayed }) => !replayed).map((turn) => turn.elapsedMs).sort((a, b) => a - b);
   return {
-    mode: manifest.mode, executionId: config.executionId, requestedScenarios: manifest.scenarios.length, attemptedScenarios: reports.length,
+    mode: manifest.mode, executionId: config.executionId, datasetRevisionId: config.revision,
+    revisionChecksum: manifest.revisionChecksum ?? null,
+    requestedScenarios: manifest.scenarios.length, attemptedScenarios: reports.length,
     passingScenarios: reports.filter(({ turns }) => turns.every(({ failures }) => !failures.length)).length,
     unsupportedPositiveTurns: primaryTurns.filter(({ failures }) => failures.includes("UNREVIEWED_POSITIVE_FITMENT")).length,
     usefulResolutionTurns: primaryTurns.filter(({ pass, useful }) => pass && useful).length,
