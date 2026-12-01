@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
 
 const links = [
-  ["Assistant", "assistant", ["assistant"]],
+  ["Assistant", "assistant", ["assistant", "workflows"]],
   ["Data", "data", ["data"]],
   ["Results", "results", ["results", "evaluate", "pilots"]],
   ["API", "api", ["api", "docs", "playground", "integrations", "console", "billing"]],

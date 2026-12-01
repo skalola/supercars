@@ -1,0 +1,76 @@
+import { expect, test } from "@playwright/test";
+import { randomUUID } from "node:crypto";
+import { fixtureDatabase, PASSWORD, USERS } from "./fixtures";
+
+test.beforeEach(async ({ context, baseURL }) => {
+  const origin = new URL(baseURL!).origin;
+  await context.route("**/*", (route) => new URL(route.request().url()).origin === origin
+    ? route.continue() : route.abort());
+});
+
+test("the developer workflows fit mobile and show both service outcomes without a credential", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto("/developers/workflows");
+  await expect(page.getByRole("heading", { name: "Parts Maker sandbox" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Catalog setup" })).toHaveAttribute("href", "/developers/data");
+  await page.getByRole("link", { name: "Service Shop", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Synthetic inspection due" })).toBeVisible();
+  await page.getByRole("link", { name: /Acura NSX.*Missing service history/ }).click();
+  await expect(page.getByRole("heading", { name: "Service history needed" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Manufacturer Enterprise" })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
+});
+
+test("a signed-in shop can issue, use, and revoke a bounded maintenance-only sandbox key", async ({ page, baseURL }) => {
+  const db = fixtureDatabase();
+  const endpoint = "/api/account/service-shop-sandbox-key";
+  const origin = new URL(baseURL!).origin;
+  const tag = randomUUID();
+  const shop = { id: `e2e-shop-${tag}`, username: `e2e_shop_${tag.slice(0, 8)}`, email: `shop-${tag}@example.test` };
+  try {
+    const fixture = await db.user.findUniqueOrThrow({ where: { id: USERS.member.id }, select: { passwordHash: true } });
+    await db.user.create({ data: { ...shop, name: "E2E Service Shop", passwordHash: fixture.passwordHash } });
+    await db.model.upsert({
+      where: { makeId_slug: { makeId: "e2e-ferrari", slug: "f430" } },
+      create: { id: "e2e-service-f430", makeId: "e2e-ferrari", name: "F430", slug: "f430" }, update: {},
+    });
+    expect((await page.request.post(endpoint, { data: "issue", headers: { origin } })).status()).toBe(401);
+    await page.goto("/login?returnTo=%2Fdevelopers%2Fconsole%3Fworkflow%3Dservice-shop");
+    await page.getByRole("textbox", { name: "Username or email" }).fill(shop.username);
+    await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
+    await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    await expect(page).not.toHaveURL(/\/login(?:\?|$)/);
+    await page.goto("/developers/console?workflow=service-shop");
+    const panel = page.locator(".developer-panel").filter({ has: page.getByRole("heading", { name: "Service Shop test key" }) });
+    expect((await page.request.post(endpoint, { data: "issue", headers: { origin: "https://other.example" } })).status()).toBe(403);
+    await panel.getByRole("button", { name: "Create test key" }).click();
+    await expect(panel.getByLabel("Test key", { exact: true })).toBeVisible();
+    const key = await panel.getByLabel("Test key", { exact: true }).inputValue();
+    expect(key.startsWith("scd_test.")).toBe(true);
+    expect((await page.request.post(endpoint, { data: "issue", headers: { origin } })).status()).toBe(409);
+    const evaluate = (product: string, year = 2008) => page.request.post("/api/v1/intelligence/evaluate", {
+      headers: { Authorization: `Bearer ${key}` },
+      data: { product, vehicle: { mode: "MODEL", make: "Ferrari", model: "F430", year }, mileage: 32000,
+        serviceRecords: [{ mileage: 20000, description: "[Synthetic scheduled inspection]" }] },
+    });
+    const valid = await evaluate("SERVICE");
+    expect(valid.status()).toBe(200);
+    expect((await valid.json()).data.codes).toEqual(["MAINTENANCE_DUE"]);
+    const wrongScope = await evaluate("MECHANIC");
+    expect(wrongScope.status()).toBe(403);
+    expect((await wrongScope.json()).error.code).toBe("INSUFFICIENT_SCOPE");
+    expect((await evaluate("SERVICE", 2025)).status()).toBe(403);
+    for (let i = 0; i < 3; i++) expect((await evaluate("SERVICE")).status()).toBe(200);
+    expect((await evaluate("SERVICE")).status()).toBe(429);
+
+    await page.reload();
+    await expect(panel.getByLabel("Test key", { exact: true })).toHaveCount(0);
+    await panel.getByRole("button", { name: "Revoke test key" }).click();
+    await expect(panel.getByRole("button", { name: "Create test key" })).toBeVisible();
+    expect((await evaluate("SERVICE")).status()).toBe(401);
+  } finally {
+    await db.enterpriseOrganization.deleteMany({ where: { memberships: { some: { userId: shop.id } } } });
+    await db.user.deleteMany({ where: { id: shop.id } });
+    await db.$disconnect();
+  }
+});

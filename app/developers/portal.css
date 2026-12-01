@@ -184,3 +184,20 @@
 .assistant-parts-solution .assistant-result-products li { justify-content: space-between; align-items: start; }
 .assistant-basket { border: 1px solid var(--dev-line); border-radius: var(--radius-sm); margin: .75rem 0; padding: .65rem .8rem; }
 .assistant-basket ul { padding-inline-start: 1.2rem; }
+
+.developer-workflows { display: grid; gap: 1rem; }
+.developer-workflows .developer-heading { padding-bottom: 0; }
+.developer-workflow-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.developer-workflow-nav > a { display: inline-flex; align-items: center; min-height: 42px; padding: .45rem .7rem; border: 1px solid var(--dev-line); border-radius: var(--radius-sm); color: var(--dev-text); font-size: .875rem; font-weight: 710; text-decoration: none; }
+.developer-workflow-nav > a[aria-current="page"] { background: var(--dev-accent); border-color: var(--dev-accent); color: white; }
+.developer-workflow-nav > a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.developer-workflow-card { display: grid; gap: .85rem; min-width: 0; }
+.developer-workflow-card h2, .developer-workflow-plans h2 { font-size: 1.2rem; font-weight: 740; }
+.developer-workflow-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .5rem; }
+.developer-workflow-facts div { border-top: 1px solid var(--dev-line); padding-top: .45rem; }
+.developer-workflow-facts dt { color: var(--dev-muted); font-size: .8rem; }
+.developer-workflow-result { border-left: 3px solid var(--dev-accent); padding-left: .75rem; }
+.developer-workflow-plans { display: grid; gap: .85rem; padding-top: .5rem; }
+.developer-workflow-plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .75rem; }
+.developer-workflow-plan-grid ul { margin: .65rem 0 0; padding-left: 1rem; list-style: disc; }
+.developer-sandbox-key input { min-width: 0; width: 100%; }

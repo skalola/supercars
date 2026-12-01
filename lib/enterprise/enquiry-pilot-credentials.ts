@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { enterpriseCredentialCrypto } from "@/lib/enterprise/prisma-control-plane";
 import { issueApiCredential } from "@/modules/enterprise/application/manage-api-credentials";
 import { enquiryPilotSlug, PARTS_ENQUIRY_OPERATION, prepareAutomotiveDemoRevision } from "./parts-enquiries";
+import { ensurePilotSandboxOperation } from "./pilot-sandbox-operation";
 import { RecoveryAgentRunError } from "./recovery-agent-runs";
 
 const scope = "parts:enquiry:execute";
@@ -18,22 +19,14 @@ export async function issueEnquiryPilotKey(userId: string, demo: "civic" | "ferr
     });
     if (!organization) throw new RecoveryAgentRunError("PILOT_WORKSPACE_REQUIRED", 403);
     const now = new Date();
-    const identity = { organizationId: organization.id, environment: "test", operation: PARTS_ENQUIRY_OPERATION };
     const active = await tx.enterpriseApiCredential.findFirst({
       where: { organizationId: organization.id, createdById: userId, name: credentialName, environment: "test", status: "ACTIVE", expiresAt: { gt: now } },
       select: { id: true },
     });
     if (active) throw new RecoveryAgentRunError("PILOT_KEY_ALREADY_ACTIVE", 409);
-    const entitlement = await tx.enterpriseEntitlement.upsert({
-      where: { organizationId_environment_operation: identity }, create: { ...identity, startsAt: now }, update: {},
-      select: { status: true, startsAt: true, endsAt: true },
+    await ensurePilotSandboxOperation(tx, {
+      organizationId: organization.id, operation: PARTS_ENQUIRY_OPERATION, now, requestLimit: 5, windowSeconds: 3600,
     });
-    if (entitlement.status !== "ACTIVE" || entitlement.startsAt > now || (entitlement.endsAt && entitlement.endsAt <= now)) throw new RecoveryAgentRunError("NOT_ENTITLED", 403);
-    const quota = await tx.enterpriseQuotaPolicy.upsert({
-      where: { organizationId_environment_operation: identity },
-      create: { ...identity, requestLimit: 5, windowSeconds: 3_600 }, update: {}, select: { status: true },
-    });
-    if (quota.status !== "ACTIVE") throw new RecoveryAgentRunError("QUOTA_UNAVAILABLE", 503);
     const revision = demo === "ferrari" ? await prepareAutomotiveDemoRevision(tx, organization.id) : organization.enquiryDatasetRevisions[0];
     if (!revision) throw new RecoveryAgentRunError("DATASET_NOT_FOUND", 404);
     const issued = await issueApiCredential({

@@ -9,7 +9,7 @@ import { sandboxIntelligenceRepositories } from "@/modules/intelligence-orchestr
 import type { IntelligenceProduct } from "@/modules/intelligence-orchestration/domain/contracts";
 import { canAccessManufacturer, type EnterprisePrincipal } from "@/modules/enterprise/domain/api-client";
 import type { EnterpriseResource } from "@/modules/enterprise/domain/access-scopes";
-import { canResolveSandboxVehicle } from "@/modules/enterprise/domain/sandbox-policy";
+import { canEvaluateSandboxServiceVehicle, canResolveSandboxVehicle } from "@/modules/enterprise/domain/sandbox-policy";
 import { enterpriseError, enterpriseRequestId, enterpriseSuccess } from "@/modules/enterprise/presentation/api-response";
 import { resolveVehicle } from "@/modules/vehicle-resolution/application/resolve-vehicle";
 
@@ -44,7 +44,10 @@ export async function POST(request: Request) {
   const policy = productPolicy(parsed.data.product);
   const access = await authorizeEnterpriseRoute({ request, requestId, resource: policy.resource, operation: policy.operation });
   if (access instanceof Response) return access;
-  if (!canResolveSandboxVehicle(access.principal.environment, parsed.data.vehicle)) {
+  const sandboxVehicleAllowed = parsed.data.product === "SERVICE" && access.principal.environment === "test"
+    ? canEvaluateSandboxServiceVehicle(parsed.data.vehicle)
+    : canResolveSandboxVehicle(access.principal.environment, parsed.data.vehicle);
+  if (!sandboxVehicleAllowed) {
     await audit(request, requestId, access.principal, policy, "DENIED", 403);
     return NextResponse.json(enterpriseError({ requestId, code: "SANDBOX_FIXTURE_REQUIRED", message: "Test credentials are limited to documented demonstration vehicles." }), { status: 403 });
   }

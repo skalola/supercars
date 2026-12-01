@@ -11,7 +11,7 @@ export default function DeveloperLandingPage() {
         <p>Resolve vehicles, check fitment evidence, and flag missing details before quoting.</p>
         <div className="developer-actions developer-landing-actions">
           <Link className="developer-primary" href="#demand-recovery-demo">See demo</Link>
-          <Link href="/developers/playground">Test API</Link>
+          <Link href="/developers/workflows">Explore developer workflows</Link>
         </div>
       </section>
       <DemandRecoveryDemo />

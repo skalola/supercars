@@ -33,6 +33,25 @@ Content-Type: application/json
       </details>
       <Link href="/developers/console">Manage credentials and access</Link>
     </section>
+    <section className="developer-section" id="service-shop">
+      <h2>Service Shop integration</h2>
+      <p>Start with the Service Shop test key and a documented sandbox vehicle. Embed a service preview using the existing intelligence contract and the <code>maintenance:read</code> scope.</p>
+      <details><summary>Service assessment request</summary>
+        <pre className="developer-api-example">{`POST https://supercardash.com/api/v1/intelligence/evaluate
+Authorization: Bearer <server-side service key>
+Content-Type: application/json
+
+{
+  "product": "SERVICE",
+  "vehicle": { "mode": "MODEL", "make": "Ferrari", "model": "F430", "year": 2008 },
+  "mileage": 32000,
+  "serviceRecords": [{ "mileage": 20000, "description": "[Synthetic scheduled inspection]" }]
+}`}</pre>
+        <p>Render <code>data.recommendations</code> with its evidence and check <code>data.disposition</code>. When the result is <code>ABSTAIN</code>, keep any missing attributes visible and ask for the required service record.</p>
+        <p>Sandbox intervals are synthetic. Production schedules must pass source rights and coverage checks. Mechanic diagnosis remains gated.</p>
+      </details>
+      <div className="developer-workflow-nav"><Link href="/developers/workflows?workflow=service-shop">Preview Service Shop</Link><Link href="/developers/console?workflow=service-shop">Get a test key</Link></div>
+    </section>
     <section className="developer-section" id="parts-usage">
       <h2>Parts Inquiries usage</h2>
       <p>Read your organization’s draft usage statement with <code>GET /api/v1/parts/usage?month=YYYY-MM</code> and a live key with <code>parts:usage:read</code>. The month is UTC. Omitting it returns the current month.</p>

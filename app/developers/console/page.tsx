@@ -3,26 +3,39 @@ import { auth } from "@/auth";
 import { getDeveloperConsole } from "@/lib/enterprise/developer-console";
 import { enquiryPilotSlug } from "@/lib/enterprise/parts-enquiries";
 import { EnquiryPilotKey } from "@/components/developers/EnquiryPilotKey";
+import { SERVICE_SHOP_SANDBOX } from "@/modules/enterprise/domain/workspace-offers";
 
 export const dynamic = "force-dynamic";
 
-export default async function DeveloperConsolePage() {
-  const session = await auth();
+export default async function DeveloperConsolePage({ searchParams }: { searchParams: Promise<{ workflow?: string }> }) {
+  const [session, { workflow }] = await Promise.all([auth(), searchParams]);
   const userId = session?.user?.id;
+  const serviceShop = workflow === "service-shop";
+  const signIn = serviceShop ? "https://supercardash.com/login?returnTo=%2Fdevelopers%2Fconsole%3Fworkflow%3Dservice-shop" : "https://supercardash.com/login";
   if (!userId) return (
-    <main className="developer-main"><section className="developer-heading"><p className="developer-kicker">Developer console</p><h1>Sign in to view your organization.</h1><p>Developer access uses the same secure SupercarDash account and shared subdomain session.</p><a className="developer-primary" href="https://supercardash.com/login">Sign in on SupercarDash</a></section></main>
+    <main className="developer-main"><section className="developer-heading"><p className="developer-kicker">Developer console</p><h1>Sign in to view your organization.</h1><p>Developer access uses the same secure SupercarDash account and shared subdomain session.</p><a className="developer-primary" href={signIn}>Sign in on SupercarDash</a></section></main>
   );
   const memberships = await getDeveloperConsole(userId);
-  if (memberships.length === 0) return (
+  const personalSlug = enquiryPilotSlug(userId);
+  const hasPersonalWorkspace = memberships.some(({ organization }) => organization.slug === personalSlug);
+  const now = new Date();
+  if (memberships.length === 0 && !serviceShop) return (
     <main className="developer-main"><section className="developer-heading"><p className="developer-kicker">Developer console</p><h1>No developer organization is assigned yet.</h1><p>Your consumer Garage remains separate. An organization administrator must add this account before keys or usage become visible.</p><Link href="/developers/docs">Explore the API documentation</Link></section></main>
   );
   return (
     <main className="developer-main">
       <section className="developer-heading"><p className="developer-kicker">Developer console</p><h1>Organizations, credentials, and bounded usage.</h1><p>Secret material is never displayed after credential creation.</p></section>
+      {serviceShop && !hasPersonalWorkspace && <EnquiryPilotKey workflow="service" initiallyActive={false} />}
       {memberships.map(({ role, organization }) => (
         <section className="developer-console" key={organization.id}>
           <header><div><p className="developer-kicker">{organization.partnerType}</p><h2>{organization.name}</h2></div><span>{role}</span></header>
-          {organization.slug === enquiryPilotSlug(userId) && <EnquiryPilotKey initiallyActive={organization.credentials.some((credential) => credential.name === "Parts pilot test key" && credential.environment === "test" && credential.status === "ACTIVE" && Boolean(credential.expiresAt && credential.expiresAt > new Date()))} />}
+          {organization.slug === personalSlug && <EnquiryPilotKey
+            key={serviceShop ? "service" : "parts"}
+            workflow={serviceShop ? "service" : "parts"}
+            initiallyActive={organization.credentials.some((credential) =>
+              credential.name === (serviceShop ? SERVICE_SHOP_SANDBOX.credentialName : "Parts pilot test key") &&
+              credential.environment === "test" && credential.status === "ACTIVE" && Boolean(credential.expiresAt && credential.expiresAt > now))}
+          />}
           <div className="developer-actions"><Link href={`/developers/billing?${new URLSearchParams({ organizationId: organization.id })}`}>Parts Inquiries usage and billing</Link></div>
           <div className="developer-card-grid">
             <article className="developer-card"><h3>Credentials</h3>{organization.credentials.length ? organization.credentials.map((credential) => <div className="developer-row" key={credential.id}><span><strong>{credential.name}</strong><small>{credential.environment} · …{credential.keyId.slice(-4)}</small></span><em>{credential.status}</em></div>) : <p className="developer-muted">No credentials provisioned.</p>}</article>
@@ -32,6 +45,10 @@ export default async function DeveloperConsolePage() {
           </div>
         </section>
       ))}
+      <div className="developer-workflow-nav">
+        <Link href="/developers/console" aria-current={!serviceShop ? "page" : undefined}>Parts test key</Link>
+        <Link href="/developers/console?workflow=service-shop" aria-current={serviceShop ? "page" : undefined}>Service Shop test key</Link>
+      </div>
     </main>
   );
 }

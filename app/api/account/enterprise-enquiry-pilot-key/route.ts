@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
+import { hasSameCredentialOrigin } from "@/lib/security/credential-origin";
 import { issueEnquiryPilotKey, revokeEnquiryPilotKey } from "@/lib/enterprise/enquiry-pilot-credentials";
 import { RecoveryAgentRunError } from "@/lib/enterprise/recovery-agent-runs";
 
 const headers = { "Cache-Control": "private, no-store" };
 
 export async function POST(request: Request) {
-  if (request.headers.get("origin") !== new URL(request.url).origin) return NextResponse.json({ error: "ORIGIN_NOT_ALLOWED" }, { status: 403, headers });
+  if (!hasSameCredentialOrigin(request)) return NextResponse.json({ error: "ORIGIN_NOT_ALLOWED" }, { status: 403, headers });
   const session = await auth();
   if (!session?.user?.id) return NextResponse.json({ error: "AUTHENTICATION_REQUIRED" }, { status: 401, headers });
   const raw = await request.text();

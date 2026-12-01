@@ -66,7 +66,8 @@ async function evaluateService(request: IntelligenceEvaluationRequest, resolutio
   return base({
     request, resolution, vehicle, disposition: recommendations.some(({ status }) => status === "ACTIONABLE") ? "ACTION" : "ABSTAIN",
     codes: recommendations.length ? recommendations.map((item) => item.code) : ["NO_APPLICABLE_SERVICE"],
-    recommendations, fitment: null, evidence: rules.map((rule) => rule.evidence), unresolvedAttributes: [],
+    recommendations, fitment: null, evidence: rules.map((rule) => rule.evidence),
+    unresolvedAttributes: [...new Set(recommendations.flatMap((recommendation) => recommendation.unresolvedAttributes))],
   });
 }
 
