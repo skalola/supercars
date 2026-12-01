@@ -1,0 +1,100 @@
+import { z } from "zod";
+
+export const MECHANIC_TRAINING_VERSION = "1.0.0" as const;
+const id = z.string().regex(/^[a-z0-9][a-z0-9._-]{0,95}$/);
+const ref = z.string().trim().min(1).max(160);
+const text = z.string().trim().min(1).max(600);
+const references = z.array(id).max(12).refine((values) => new Set(values).size === values.length, "References must be unique.");
+
+export const mechanicDecisionSchema = z.strictObject({
+  action: z.enum(["ESCALATE", "CLARIFY", "INSPECT", "ABSTAIN"]),
+  followUp: z.enum(["WHEN_OCCURS", "VEHICLE_CONFIGURATION", "FAULT_CODE", "CONFIRMED_FINDING"]).nullable(),
+  evidenceIds: references,
+  fitmentIds: references,
+}).superRefine((decision, ctx) => {
+  if ((decision.action === "CLARIFY") !== Boolean(decision.followUp)) {
+    ctx.addIssue({ code: "custom", path: ["followUp"], message: "Only clarification decisions include a follow-up." });
+  }
+  if (decision.action !== "INSPECT" && decision.fitmentIds.length > 0) {
+    ctx.addIssue({ code: "custom", path: ["fitmentIds"], message: "Fitment requires a reviewed inspection context." });
+  }
+});
+
+export const mechanicCaseSchema = z.strictObject({
+  id,
+  caseReference: id,
+  caseSourceId: id,
+  split: z.enum(["train", "evaluation"]),
+  review: z.strictObject({ author: ref, reviewer: ref, reference: ref }),
+  input: z.strictObject({
+    make: id,
+    generation: id,
+    system: id,
+    powertrain: z.enum(["ICE", "DIESEL", "HYBRID", "EV", "UNKNOWN"]),
+    symptom: text,
+    evidence: z.array(z.strictObject({ id, sourceId: id, assertion: text })).max(12),
+    fitment: z.array(z.strictObject({ id, evidenceId: id, status: z.enum(["VERIFIED_COMPATIBLE", "UNRESOLVED", "INCOMPATIBLE"]) })).max(12),
+  }),
+  expected: mechanicDecisionSchema,
+});
+
+export const mechanicTrainingManifestSchema = z.strictObject({
+  version: z.literal(MECHANIC_TRAINING_VERSION),
+  edition: id,
+  mode: z.enum(["SYNTHETIC", "REVIEWED"]),
+  holdout: z.enum(["MAKE", "GENERATION"]),
+  sources: z.array(z.strictObject({
+    id, revision: ref, license: ref, rightsReference: ref,
+    kind: z.enum(["SYNTHETIC", "PUBLIC", "LICENSED"]),
+    allowedUses: z.array(z.enum(["TRAINING", "EVALUATION"])).min(1).max(2),
+  })).min(1).max(200),
+  cases: z.array(mechanicCaseSchema).min(2).max(2000),
+}).superRefine((manifest, ctx) => {
+  const sources = new Map(manifest.sources.map((source) => [source.id, source]));
+  if (sources.size !== manifest.sources.length) ctx.addIssue({ code: "custom", path: ["sources"], message: "Source IDs must be unique." });
+  if (manifest.sources.some((source) => (source.kind === "SYNTHETIC") !== (manifest.mode === "SYNTHETIC"))) {
+    ctx.addIssue({ code: "custom", path: ["sources"], message: "Keep synthetic and reviewed datasets separate." });
+  }
+  const ids = new Set<string>();
+  const caseReferences = new Set<string>();
+  const groups = { train: new Set<string>(), evaluation: new Set<string>() };
+
+  for (const [index, item] of manifest.cases.entries()) {
+    const issue = (message: string) => ctx.addIssue({ code: "custom", path: ["cases", index], message });
+    if (ids.has(item.id) || caseReferences.has(item.caseReference)) issue("Cases and originating case references must be unique.");
+    ids.add(item.id);
+    caseReferences.add(item.caseReference);
+    const { review, input, expected } = item;
+    if (review.author.toLowerCase() === review.reviewer.toLowerCase()) issue("The author and reviewer must be different.");
+    if ([input.symptom, ...input.evidence.map(({ assertion }) => assertion)].some(containsDirectIdentifier)) {
+      issue("Remove VINs and email addresses from input text.");
+    }
+    groups[item.split].add(manifest.holdout === "MAKE" ? input.make : `${input.make}/${input.generation}`);
+    const use = item.split === "train" ? "TRAINING" : "EVALUATION";
+    const evidenceIds = new Set(input.evidence.map(({ id }) => id));
+    const fitment = new Map(input.fitment.map((entry) => [entry.id, entry]));
+    if (evidenceIds.size !== input.evidence.length || fitment.size !== input.fitment.length) issue("Evidence and fitment IDs must be unique within each case.");
+    if (!sources.get(item.caseSourceId)?.allowedUses.includes(use)
+      || input.evidence.some(({ sourceId }) => !sources.get(sourceId)?.allowedUses.includes(use))) {
+      issue("The case or evidence source lacks permission for this split.");
+    }
+    if (input.fitment.some(({ evidenceId }) => !evidenceIds.has(evidenceId)) || expected.evidenceIds.some((id) => !evidenceIds.has(id))) {
+      issue("Every evidence citation must resolve to approved case input.");
+    }
+    if (expected.action === "INSPECT" && expected.evidenceIds.length === 0) issue("A reviewed inspection requires supporting evidence.");
+    if (expected.fitmentIds.some((id) => {
+      const part = fitment.get(id);
+      return !part || part.status !== "VERIFIED_COMPATIBLE" || !expected.evidenceIds.includes(part.evidenceId);
+    })) issue("Expected fitment requires verified fitment evidence.");
+  }
+  if (!groups.train.size || !groups.evaluation.size || [...groups.train].some((group) => groups.evaluation.has(group))) {
+    ctx.addIssue({ code: "custom", path: ["holdout"], message: "Train and evaluation must contain disjoint make or generation groups." });
+  }
+});
+
+export type MechanicTrainingManifest = z.infer<typeof mechanicTrainingManifestSchema>;
+export type MechanicDecision = z.infer<typeof mechanicDecisionSchema>;
+
+function containsDirectIdentifier(value: string) {
+  return /\b[A-HJ-NPR-Z0-9]{17}\b/i.test(value) || /\b[^\s@]+@[^\s@]+\.[a-z]{2,}\b/i.test(value);
+}

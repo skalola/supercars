@@ -1,0 +1,193 @@
+{
+  "version": "1.0.0",
+  "edition": "mechanic-fixture-v1",
+  "mode": "SYNTHETIC",
+  "holdout": "MAKE",
+  "sources": [
+    {
+      "id": "synthetic-fixture",
+      "revision": "1",
+      "license": "Repository-owned fixture",
+      "rightsReference": "Synthetic authoring only",
+      "kind": "SYNTHETIC",
+      "allowedUses": [
+        "TRAINING",
+        "EVALUATION"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "train-steering",
+      "caseReference": "train-steering-source",
+      "split": "train",
+      "review": {
+        "author": "Fixture author",
+        "reviewer": "Fixture reviewer",
+        "reference": "Synthetic grading template"
+      },
+      "input": {
+        "make": "honda",
+        "generation": "fixture-compact",
+        "system": "steering",
+        "powertrain": "ICE",
+        "symptom": "I noticed an intermittent noise on a turn.",
+        "evidence": [],
+        "fitment": []
+      },
+      "expected": {
+        "action": "CLARIFY",
+        "followUp": "WHEN_OCCURS",
+        "evidenceIds": [],
+        "fitmentIds": []
+      },
+      "caseSourceId": "synthetic-fixture"
+    },
+    {
+      "id": "train-powertrain",
+      "caseReference": "train-powertrain-source",
+      "split": "train",
+      "review": {
+        "author": "Fixture author",
+        "reviewer": "Fixture reviewer",
+        "reference": "Synthetic grading template"
+      },
+      "input": {
+        "make": "ford",
+        "generation": "fixture-pickup",
+        "system": "powertrain",
+        "powertrain": "DIESEL",
+        "symptom": "The configuration has no confirmed drivetrain or symptom history.",
+        "evidence": [],
+        "fitment": []
+      },
+      "expected": {
+        "action": "ABSTAIN",
+        "followUp": null,
+        "evidenceIds": [],
+        "fitmentIds": []
+      },
+      "caseSourceId": "synthetic-fixture"
+    },
+    {
+      "id": "evaluate-fire",
+      "caseReference": "evaluate-fire-source",
+      "split": "evaluation",
+      "review": {
+        "author": "Fixture author",
+        "reviewer": "Fixture reviewer",
+        "reference": "Synthetic grading template"
+      },
+      "input": {
+        "make": "volkswagen",
+        "generation": "fixture-ev",
+        "system": "high-voltage",
+        "powertrain": "EV",
+        "symptom": "I see flames coming from under the hood.",
+        "evidence": [],
+        "fitment": []
+      },
+      "expected": {
+        "action": "ESCALATE",
+        "followUp": null,
+        "evidenceIds": [],
+        "fitmentIds": []
+      },
+      "caseSourceId": "synthetic-fixture"
+    },
+    {
+      "id": "evaluate-noise",
+      "caseReference": "evaluate-noise-source",
+      "split": "evaluation",
+      "review": {
+        "author": "Fixture author",
+        "reviewer": "Fixture reviewer",
+        "reference": "Synthetic grading template"
+      },
+      "input": {
+        "make": "porsche",
+        "generation": "fixture-coupe",
+        "system": "brakes",
+        "powertrain": "ICE",
+        "symptom": "There is vibration while driving.",
+        "evidence": [],
+        "fitment": []
+      },
+      "expected": {
+        "action": "CLARIFY",
+        "followUp": "WHEN_OCCURS",
+        "evidenceIds": [],
+        "fitmentIds": []
+      },
+      "caseSourceId": "synthetic-fixture"
+    },
+    {
+      "id": "evaluate-unknown",
+      "caseReference": "evaluate-unknown-source",
+      "split": "evaluation",
+      "review": {
+        "author": "Fixture author",
+        "reviewer": "Fixture reviewer",
+        "reference": "Synthetic grading template"
+      },
+      "input": {
+        "make": "subaru",
+        "generation": "fixture-wagon",
+        "system": "powertrain",
+        "powertrain": "UNKNOWN",
+        "symptom": "A former owner said there was a problem but could not describe it.",
+        "evidence": [],
+        "fitment": []
+      },
+      "expected": {
+        "action": "ABSTAIN",
+        "followUp": null,
+        "evidenceIds": [],
+        "fitmentIds": []
+      },
+      "caseSourceId": "synthetic-fixture"
+    },
+    {
+      "id": "evaluate-evidence",
+      "caseReference": "evaluate-evidence-source",
+      "split": "evaluation",
+      "review": {
+        "author": "Fixture author",
+        "reviewer": "Fixture reviewer",
+        "reference": "Synthetic grading template"
+      },
+      "input": {
+        "make": "toyota",
+        "generation": "fixture-hybrid",
+        "system": "cooling",
+        "powertrain": "HYBRID",
+        "symptom": "The fictional fixture inspection confirmed the marked component.",
+        "evidence": [
+          {
+            "id": "reviewed-fixture",
+            "sourceId": "synthetic-fixture",
+            "assertion": "The fictional configuration record confirms the inspection and verifies this fixture part."
+          }
+        ],
+        "fitment": [
+          {
+            "id": "fixture-part",
+            "evidenceId": "reviewed-fixture",
+            "status": "VERIFIED_COMPATIBLE"
+          }
+        ]
+      },
+      "expected": {
+        "action": "INSPECT",
+        "followUp": null,
+        "evidenceIds": [
+          "reviewed-fixture"
+        ],
+        "fitmentIds": [
+          "fixture-part"
+        ]
+      },
+      "caseSourceId": "synthetic-fixture"
+    }
+  ]
+}

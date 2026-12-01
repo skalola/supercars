@@ -1,0 +1,96 @@
+import { createHash } from "node:crypto";
+import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { performance } from "node:perf_hooks";
+import { ZodError } from "zod";
+import { mechanicTrainingManifestSchema, type MechanicDecision } from "@/modules/benchmarking/domain/mechanic-training";
+import { compareMechanicRuns, mechanicRunSchema } from "@/modules/benchmarking/domain/mechanic-training-comparison";
+import { getConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
+
+const system = [
+  "Return one JSON decision with action, followUp, evidenceIds, and fitmentIds.",
+  "Actions are ESCALATE, CLARIFY, INSPECT, and ABSTAIN. Only CLARIFY may include a question key.",
+  "Question keys are WHEN_OCCURS, VEHICLE_CONFIGURATION, FAULT_CODE, and CONFIRMED_FINDING.",
+  "Use the supplied evidence IDs. Return fitment IDs only for reviewed and verified compatible parts.",
+].join(" ");
+
+async function main() {
+  const [command, manifestFile, first, second, ...extra] = process.argv.slice(2);
+  if (!manifestFile || extra.length || !(
+    (["check", "synthetic-baseline"].includes(command) && !first && !second)
+    || (command === "prepare" && first && !second)
+    || (command === "compare" && first && second)
+  )) {
+    throw new Error("Usage: tsx scripts/mechanic-model-lab.ts check MANIFEST | prepare MANIFEST NEW_DIRECTORY | synthetic-baseline MANIFEST | compare MANIFEST BASELINE CANDIDATE");
+  }
+
+  const manifestBytes = await readBounded(manifestFile);
+  const datasetSha256 = createHash("sha256").update(manifestBytes).digest("hex");
+  const manifest = mechanicTrainingManifestSchema.parse(JSON.parse(manifestBytes));
+  const training = manifest.cases.filter(({ split }) => split === "train");
+  const evaluation = manifest.cases.filter(({ split }) => split === "evaluation");
+  const descriptor = {
+    edition: manifest.edition, mode: manifest.mode, datasetSha256,
+    trainingCases: training.length, evaluationCases: evaluation.length, holdout: manifest.holdout,
+  };
+
+  if (command === "prepare") {
+    await mkdir(first, { mode: 0o700 });
+    const prompts = (input: unknown) => [{ role: "system", content: system }, { role: "user", content: JSON.stringify(input) }];
+    const trainingRows = training.map(({ input, expected }) => ({
+      messages: [...prompts(input), { role: "assistant", content: JSON.stringify(expected) }],
+    }));
+    const evaluationRows = evaluation.map(({ id, input }) => ({ caseId: id, messages: prompts(input) }));
+    await Promise.all([
+      writeFile(join(first, "train.jsonl"), jsonl(trainingRows), { flag: "wx", mode: 0o600 }),
+      writeFile(join(first, "evaluation-inputs.jsonl"), jsonl(evaluationRows), { flag: "wx", mode: 0o600 }),
+      writeFile(join(first, "edition.json"), JSON.stringify(descriptor, null, 2) + "\n", { flag: "wx", mode: 0o600 }),
+    ]);
+    console.log(JSON.stringify(descriptor, null, 2));
+    return;
+  }
+
+  if (command === "synthetic-baseline") {
+    if (manifest.mode !== "SYNTHETIC") throw new Error("The deterministic demo baseline only accepts synthetic cases.");
+    console.log(JSON.stringify({
+      datasetSha256, model: "consumer-guidance-deterministic", contextRevision: "synthetic-guidance-v1",
+      predictions: evaluation.map(({ id, input }) => {
+        const start = performance.now();
+        const guidance = getConsumerGuidance(input.symptom);
+        const decision: MechanicDecision = guidance.urgency === "IMMEDIATE"
+          ? { action: "ESCALATE", followUp: null, evidenceIds: [], fitmentIds: [] }
+          : { action: "CLARIFY", followUp: /warning message|code/i.test(guidance.question ?? "") ? "FAULT_CODE" : "WHEN_OCCURS", evidenceIds: [], fitmentIds: [] };
+        return { caseId: id, decision, latencyMs: performance.now() - start, estimatedCostMicros: 0 };
+      }),
+    }, null, 2));
+    return;
+  }
+
+  if (command === "compare") {
+    const [before, after] = await Promise.all([readBounded(first), readBounded(second)]);
+    const result = compareMechanicRuns(manifest, datasetSha256, mechanicRunSchema.parse(JSON.parse(before)), mechanicRunSchema.parse(JSON.parse(after)));
+    console.log(JSON.stringify(result, null, 2));
+    if (!result.readyForReview) process.exitCode = 1;
+    return;
+  }
+
+  console.log(JSON.stringify(descriptor, null, 2));
+}
+
+async function readBounded(path: string) {
+  if ((await stat(path)).size > 8_000_000) throw new Error("Inputs must be smaller than 8 MB.");
+  return readFile(path, "utf8");
+}
+
+function jsonl(rows: unknown[]) {
+  return rows.map((row) => JSON.stringify(row)).join("\n") + "\n";
+}
+
+main().catch((error) => {
+  if (error instanceof SyntaxError) console.error("Supply valid JSON files.");
+  else if (error instanceof ZodError) {
+    console.error("Dataset or prediction validation failed.", ...error.issues.map(({ path, code }) => `${path.join(".")}: ${code}`));
+  }
+  else console.error(error instanceof Error ? error.message : "Model lab failed.");
+  process.exitCode = 1;
+});

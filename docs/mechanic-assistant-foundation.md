@@ -52,3 +52,5 @@ The report runs the existing mechanic orchestration offline against six invented
 | Training separation | Dataset hashes and makes or model generations reserved for evaluation | Held-out examples stay out of training and prompt demonstrations. |
 
 Use a qualified mechanic who did not write the original rules. Obtain their sign-off on expected outcomes and separately record the approved test run. Independent review and licensed real-vehicle evidence remain pending. The current baseline has zero database queries and zero provider calls.
+
+The [model lab runbook](mechanic-training-and-evaluation.md) defines the separate training and held-out exports and the safeguards for comparing model outputs.
