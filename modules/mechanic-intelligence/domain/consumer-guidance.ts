@@ -1,3 +1,5 @@
+import { getDiagnosticCodeGuidance } from "./diagnostic-code-guidance";
+
 export const CONSUMER_GUIDANCE_LIMIT = 500;
 const recallSource = { label: "NHTSA recall lookup", href: "https://www.nhtsa.gov/recalls" };
 const fireSource = { label: "U.S. Fire Administration vehicle fire safety", href: "https://www.usfa.fema.gov/prevention/vehicle-fires/" };
@@ -7,6 +9,9 @@ export type ConsumerGuidance = {
   urgency: "IMMEDIATE" | "UNDETERMINED";
   title: string;
   detail: string;
+  topic?: "DIAGNOSTIC_CODE";
+  nextChecks?: readonly string[];
+  otherCodes?: readonly string[];
   question?: string;
   showParts?: boolean;
   sources: readonly { label: string; href: string }[];
@@ -16,7 +21,6 @@ const startingSymptom = /\b(?:won['’]t start|doesn['’]t start|no[- ]start|cr
 const noCrank = /\b(?:(?:won['’]t|doesn['’]t|didn['’]t|never) (?:crank|turn over)|no crank|(?:just|only) (?:a )?clicks?|clicks? (?:once|and (?:nothing|stays silent))|(?:single|rapid) click\w*|silent after the click)\b/i;
 const cranks = /\b(?:cranks?|turns? over) (?:normally|but (?:won['’]t|doesn['’]t) start)\b/i;
 const dashObservation = /\b(?:dash(?:board)?(?: lights?)?|headlights?)\b.{0,38}\b(dim\w*|flicker\w*|bright|normal|stay\w* on|go(?:es)? out|dead|off)\b/i;
-const diagnosticCode = /\b[PBCU][0-3][\dA-F]{3}\b/i;
 const partsRequest = /^(?:can you |please |help me )?(?:find|browse|look up|search for|shop for|buy)\s+(?:(?:me|an?|some|the|replacement)\s+)*(?:(?:[\w-]+\s+){0,5})(?:parts?|filters?|pads?|rotors?|wipers?|plugs?|belts?|batter(?:y|ies)|sensors?)\b/i;
 
 const topics: { match: RegExp; question: string }[] = [
@@ -28,7 +32,7 @@ const topics: { match: RegExp; question: string }[] = [
     question: "From a safe distance, where did you first notice the fluid, and were there any warning lights?" },
 ];
 
-export function getConsumerGuidance(symptom: string, followUp?: string): ConsumerGuidance {
+export function getConsumerGuidance(symptom: string, followUp?: string, vehicleSelected = false): ConsumerGuidance {
   const message = [symptom, followUp].filter(Boolean).join(". ");
   if (/\b(?:on fire|caught fire|flames|smoke (?:pouring |coming )?(?:from|out of) (?:under )?(?:the )?(?:hood|bonnet|dashboard|battery|engine bay))\b/i.test(message)) {
     return {
@@ -44,6 +48,9 @@ export function getConsumerGuidance(symptom: string, followUp?: string): Consume
       sources: [],
     };
   }
+
+  const codeGuidance = getDiagnosticCodeGuidance(symptom, followUp, vehicleSelected);
+  if (codeGuidance) return codeGuidance;
 
   if (startingSymptom.test(message)) {
     if (noCrank.test(message)) {
@@ -71,7 +78,7 @@ export function getConsumerGuidance(symptom: string, followUp?: string): Consume
       return {
         urgency: "UNDETERMINED", title: "The engine turns but doesn’t start",
         detail: "That changes what a shop should check first. It can use the warning messages and testing to narrow down why the engine turns without starting.",
-        question: diagnosticCode.test(message) || followUp ? undefined : "Did you see a warning message or have a fault code from that attempt?",
+        question: followUp ? undefined : "Did you see a warning message or have a fault code from that attempt?",
         sources: [startingSource],
       };
     }
@@ -82,14 +89,6 @@ export function getConsumerGuidance(symptom: string, followUp?: string): Consume
       sources: [],
     };
   }
-
-  const code = diagnosticCode.exec(message)?.[0].toUpperCase();
-  if (code) return {
-    urgency: "UNDETERMINED", title: `Use ${code} as a clue`,
-    detail: "Share the exact code and the conditions when it appeared with your mechanic. Use the vehicle’s service information and diagnostic tests to identify the cause before ordering a part.",
-    question: followUp ? undefined : "What were you doing when the warning first appeared, and what did the car do?",
-    sources: [],
-  };
 
   if (partsRequest.test(symptom) && !topics.some(({ match }) => match.test(message)) && !/\b(?:because|after|fix|problem|symptom|failed|failing|broken|smell)\b/i.test(message)) return {
     urgency: "UNDETERMINED", title: "Browse the parts catalog",

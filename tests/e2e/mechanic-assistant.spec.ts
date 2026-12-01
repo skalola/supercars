@@ -18,6 +18,10 @@ test("opens the free assistant from the homepage and completes a guided guest co
   await page.getByRole("button", { name: "Add vehicle" }).click();
   const dialog = page.getByRole("dialog", { name: "Vehicle" });
   await expect(dialog).toBeVisible();
+  expect(await dialog.evaluate((element) => element.matches(":modal"))).toBe(true);
+  const mobileBox = (await dialog.boundingBox())!;
+  expect(Math.abs(mobileBox.x + mobileBox.width / 2 - 160)).toBeLessThan(2);
+  expect(Math.abs(mobileBox.y + mobileBox.height / 2 - 370)).toBeLessThan(2);
   await dialog.getByRole("combobox", { name: "Make", exact: true }).fill("ferr");
   await dialog.getByRole("option", { name: "Ferrari", exact: true }).click();
   await dialog.getByRole("option", { name: "F40", exact: true }).click();
@@ -59,6 +63,14 @@ test("uses identity-only VIN lookup and prioritizes immediate safety guidance on
   await expect(page).toHaveURL(/\/mechanic$/);
   await page.getByRole("button", { name: "Add vehicle" }).click();
   const dialog = page.getByRole("dialog", { name: "Vehicle" });
+  await expect(dialog).toBeVisible();
+  const desktopBox = (await dialog.boundingBox())!;
+  expect(Math.abs(desktopBox.x + desktopBox.width / 2 - 640)).toBeLessThan(2);
+  expect(Math.abs(desktopBox.y + desktopBox.height / 2 - 450)).toBeLessThan(2);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Add vehicle" })).toBeFocused();
+  await page.getByRole("button", { name: "Add vehicle" }).click();
   await dialog.getByRole("button", { name: "Paste VIN" }).click();
   await dialog.getByRole("textbox", { name: "VIN", exact: true }).fill(OWNER_VIN);
   const pending = page.waitForResponse((response) => response.url().endsWith("/api/vin/lookup"));
@@ -84,6 +96,22 @@ test("uses identity-only VIN lookup and prioritizes immediate safety guidance on
   await page.getByRole("link", { name: "Ask the mechanic" }).click();
   await expect(page.getByRole("button", { name: "Edit vehicle: 1990 Ferrari F40" })).toBeVisible();
   expect(new URL(page.url()).search).not.toContain(OWNER_VIN);
+});
+
+test("answers an engine-code question with cited next checks and carries the code into a safety follow-up", async ({ page }) => {
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" }).fill("What does engine code P0302 mean?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("heading", { name: /P0302.*cylinder 2/i })).toBeVisible();
+  await expect(page.getByRole("list", { name: "What to check next" })).toContainText("freeze-frame data");
+  await page.getByText("Sources and references").click();
+  await expect(page.getByRole("link", { name: /GM misfire code reference/ })).toBeVisible();
+  await expect(page.getByText("Is the check-engine light steady or flashing?")).toBeVisible();
+  const input = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await input.fill("It’s flashing");
+  await input.press("Enter");
+  await expect(page.getByRole("heading", { name: /pull over safely/i })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
 
 test("Garage selection only applies to the signed-in viewer and disappears after logout", async ({ page }) => {

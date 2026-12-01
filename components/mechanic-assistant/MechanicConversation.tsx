@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useNavigationSession } from "@/components/site/use-navigation-session";
 import { AssistantVehicleSelector, type AssistantVehicle, type AssistantMakeOption } from "@/components/vehicles/AssistantVehicleSelector";
 import { CONSUMER_GUIDANCE_LIMIT, getConsumerGuidance, type ConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
+import { extractDiagnosticCodes } from "@/modules/mechanic-intelligence/domain/diagnostic-code-reference";
 import { GarageVehiclePicker } from "./GarageVehiclePicker";
 import { MechanicAssessment } from "./MechanicAssessment";
 import { MechanicPartsLink } from "./MechanicPartsLink";
@@ -29,11 +30,15 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
     event.preventDefault();
     const message = draft.trim();
     if (!message || message.length > CONSUMER_GUIDANCE_LIMIT) return;
-    const continuing = previous && (previous.guidance.question || previous.guidance.urgency === "IMMEDIATE");
+    const newCodeQuestion = previous?.guidance.topic === "DIAGNOSTIC_CODE" && extractDiagnosticCodes(message).length > 0
+      && !/\b(?:also|alongside|along with|as well|too)\b/i.test(message);
+    const continuing = previous && !newCodeQuestion
+      && (previous.guidance.question || previous.guidance.topic === "DIAGNOSTIC_CODE" || previous.guidance.urgency === "IMMEDIATE");
     const observations = continuing ? [
       previous.observations[0], ...previous.observations.slice(1).slice(-3), message,
     ] : [message];
-    const nextGuidance = getConsumerGuidance(observations[0], observations.slice(1).join(". ") || undefined);
+    const hasVehicleYear = Boolean(vehicle?.mode === "VIN" ? vehicle.identity.year : vehicle?.year);
+    const nextGuidance = getConsumerGuidance(observations[0], observations.slice(1).join(". ") || undefined, hasVehicleYear);
     const guidance = previous?.guidance.urgency === "IMMEDIATE" && nextGuidance.urgency !== "IMMEDIATE"
       ? previous.guidance : nextGuidance;
     setTurns((current) => [...current, { message, observations, guidance }]);
@@ -84,7 +89,7 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
         <div className={styles.composerActions}>
           <AssistantVehicleSelector vehicle={vehicle} lockedMake={lockedMake}
             onChange={(next) => setSelection({ vehicle: next, ownerId: next && vehicle ? selection.ownerId : null })}
-            disabled={false} vinAccess="PUBLIC"
+            disabled={false} vinAccess="PUBLIC" presentation="modal"
             renderVehicleSource={(close) => <GarageVehiclePicker makeSlug={lockedMake?.slug} onChoose={(next, ownerId) => {
               setSelection({ vehicle: next, ownerId });
               close();

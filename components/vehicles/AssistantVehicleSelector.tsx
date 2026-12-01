@@ -22,7 +22,7 @@ type Cache = Map<string, unknown>;
 type CatalogResult<T> = { query: string; value?: T; failed?: boolean };
 const endpoint = "/api/catalog/models";
 
-export function AssistantVehicleSelector({ vehicle, onChange, disabled, fitment = false, vinAccess = "ACCOUNT", lockedMake, renderVehicleSource }: {
+export function AssistantVehicleSelector({ vehicle, onChange, disabled, fitment = false, vinAccess = "ACCOUNT", lockedMake, renderVehicleSource, presentation = "anchored" }: {
   vehicle: AssistantVehicle | null;
   onChange: (value: AssistantVehicle | null) => void;
   disabled: boolean;
@@ -30,6 +30,7 @@ export function AssistantVehicleSelector({ vehicle, onChange, disabled, fitment 
   vinAccess?: "ACCOUNT" | "PUBLIC";
   lockedMake?: AssistantMakeOption;
   renderVehicleSource?: (close: () => void) => ReactNode;
+  presentation?: "anchored" | "modal";
 }) {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -51,19 +52,21 @@ export function AssistantVehicleSelector({ vehicle, onChange, disabled, fitment 
       onChange(null);
       requestAnimationFrame(() => trigger.current?.focus());
     }}>×</button>}
-    {open && <VehiclePanel active={vehicle} fitment={fitment} vinAccess={vinAccess} lockedMake={lockedMake} trigger={trigger} cache={cache} onClose={close} renderVehicleSource={renderVehicleSource}
+    {open && <VehiclePanel active={vehicle} fitment={fitment} vinAccess={vinAccess} lockedMake={lockedMake} trigger={trigger} cache={cache} onClose={close} renderVehicleSource={renderVehicleSource} presentation={presentation}
       onApply={(selection) => { onChange(selection); close(); }} />}
   </div>;
 }
 
-function VehiclePanel({ active, trigger, cache, fitment, vinAccess, lockedMake, onClose, onApply, renderVehicleSource }: {
+function VehiclePanel({ active, trigger, cache, fitment, vinAccess, lockedMake, onClose, onApply, renderVehicleSource, presentation }: {
   active: AssistantVehicle | null; trigger: RefObject<HTMLButtonElement | null>; cache: Cache; fitment: boolean; vinAccess: "ACCOUNT" | "PUBLIC";
   onClose: () => void; onApply: (selection: AssistantVehicle) => void;
   lockedMake?: AssistantMakeOption;
   renderVehicleSource?: (close: () => void) => ReactNode;
+  presentation: "anchored" | "modal";
 }) {
   const titleId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
+  const pressedBackdrop = useRef(false);
   const makeInput = useRef<HTMLInputElement>(null);
   const modelInput = useRef<HTMLInputElement>(null);
   const yearInput = useRef<HTMLInputElement>(null);
@@ -102,17 +105,19 @@ function VehiclePanel({ active, trigger, cache, fitment, vinAccess, lockedMake, 
     const panel = dialog.current;
     if (!panel) return;
     function position() {
-      const anchor = trigger.current?.getBoundingClientRect();
-      if (!anchor || !panel) return;
+      if (!panel) return;
       const viewport = window.visualViewport;
+      panel.style.setProperty("--vehicle-keyboard", `${Math.max(0, window.innerHeight - (viewport?.height ?? window.innerHeight) - (viewport?.offsetTop ?? 0))}px`);
+      panel.style.setProperty("--vehicle-viewport", `${viewport?.height ?? window.innerHeight}px`);
+      if (presentation === "modal") return;
+      const anchor = trigger.current?.getBoundingClientRect();
+      if (!anchor) return;
       panel.style.setProperty("--vehicle-left", `${Math.max(12, Math.min(anchor.left, window.innerWidth - panel.offsetWidth - 12))}px`);
       const below = window.innerHeight - anchor.bottom;
       const placeBelow = below > anchor.top;
       panel.style.setProperty("--vehicle-top", placeBelow ? `${anchor.bottom + 6}px` : "auto");
       panel.style.setProperty("--vehicle-bottom", placeBelow ? "auto" : `${Math.max(12, window.innerHeight - anchor.top + 6)}px`);
       panel.style.setProperty("--vehicle-space", `${Math.max(0, (placeBelow ? below : anchor.top) - 16)}px`);
-      panel.style.setProperty("--vehicle-keyboard", `${Math.max(0, window.innerHeight - (viewport?.height ?? window.innerHeight) - (viewport?.offsetTop ?? 0))}px`);
-      panel.style.setProperty("--vehicle-viewport", `${viewport?.height ?? window.innerHeight}px`);
     }
     panel.showModal();
     position();
@@ -126,7 +131,7 @@ function VehiclePanel({ active, trigger, cache, fitment, vinAccess, lockedMake, 
       window.visualViewport?.removeEventListener("scroll", position);
       lookup.current?.abort();
     };
-  }, [trigger]);
+  }, [presentation, trigger]);
 
   useEffect(() => {
     if (focusNext.current === "model" && models.value?.length && modelInput.current) {
@@ -192,9 +197,10 @@ function VehiclePanel({ active, trigger, cache, fitment, vinAccess, lockedMake, 
     ? selectedMake && model && validYear ? { mode, make: selectedMake, model, year: chosenYear, variant: variant || undefined, configuration: confirmedConfiguration } : null
     : decoded && parsedVin.success ? { mode, vin: parsedVin.data, identity: decoded, configuration: confirmedConfiguration } : null;
 
-  return <dialog ref={dialog} className="assistant-vehicle-panel" aria-labelledby={titleId}
+  return <dialog ref={dialog} className="assistant-vehicle-panel" data-presentation={presentation} aria-labelledby={titleId}
     onCancel={(event) => { event.preventDefault(); onClose(); }}
-    onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+    onPointerDown={(event) => { pressedBackdrop.current = event.target === event.currentTarget; }}
+    onClick={(event) => { if (pressedBackdrop.current && event.target === event.currentTarget) onClose(); }}>
     <div className="assistant-vehicle-frame">
       <header><h2 id={titleId}>Vehicle</h2><button type="button" autoFocus onClick={onClose}>Close</button></header>
       <div className="assistant-vehicle-paths" role="group" aria-label="Vehicle selection method">

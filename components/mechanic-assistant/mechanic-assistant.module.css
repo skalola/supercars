@@ -20,6 +20,9 @@
 .assessment[data-urgency="IMMEDIATE"] { border-inline-start: 3px solid #ff535f; padding-inline-start: .8rem; }
 .assessment h2, .question { font-weight: 700; }
 .assessment p { line-height: 1.6; }
+.checks { display: grid; gap: .35rem; padding-inline-start: 1.35rem; line-height: 1.5; }
+ol.checks { list-style: decimal; }
+ul.checks { list-style: disc; }
 .evidence { font-size: .85rem; }
 .evidence summary { width: fit-content; cursor: pointer; color: #d1d1d6; }
 .evidence ul { margin-block-start: .35rem; }

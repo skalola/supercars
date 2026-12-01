@@ -1,0 +1,84 @@
+type DiagnosticSource = { label: string; href: string };
+
+type DiagnosticReference = {
+  meaning: string;
+  explanation: string;
+  nextChecks: readonly string[];
+  sources: readonly DiagnosticSource[];
+  family: "MISFIRE" | "FUEL_TRIM" | "EVAP" | "CATALYST" | "BOOST";
+};
+
+// The references corroborate generic code meanings. Any bulletin procedure or
+// affected vehicle list belongs in the separately reviewed vehicle-rule store.
+const misfire = {
+  family: "MISFIRE",
+  explanation: "The engine computer saw uneven combustion. A fault code alone cannot tell which part or system caused it.",
+  nextChecks: [
+    "Save all the scan codes and any freeze-frame data, which records conditions such as engine speed and temperature when the fault was logged.",
+    "A shop can use the misfire pattern and vehicle-specific tests to check ignition, fuel delivery, or compression before replacing parts.",
+  ],
+  sources: [{ label: "GM misfire code reference (scope listed in bulletin)", href: "https://static.nhtsa.gov/odi/tsbs/2023/MC-10234141-0001.pdf" }],
+} satisfies Omit<DiagnosticReference, "meaning">;
+
+const fuelTrim = {
+  family: "FUEL_TRIM",
+  explanation: "The engine computer reached its fuel-correction limit on the indicated bank. An air leak or a fuel delivery issue can produce this reading.",
+  nextChecks: [
+    "Save the other codes and any freeze-frame data. Tell the shop if both banks set lean codes or if the problem is worse at idle.",
+    "Have the fuel-trim data and intake system checked before buying a sensor.",
+  ],
+  sources: [{ label: "Toyota fuel-trim code reference (scope listed in bulletin)", href: "https://static.nhtsa.gov/odi/tsbs/2019/MC-10170730-9999.pdf" },
+    { label: "GM intake-related lean-code example", href: "https://static.nhtsa.gov/odi/tsbs/2023/MC-10231421-0001.pdf" }],
+} satisfies Omit<DiagnosticReference, "meaning">;
+
+const evaporative = {
+  family: "EVAP",
+  explanation: "The fuel-vapor system failed its leak check. The code describes the monitor result. Finding the leak or another reason for the failed test takes a separate check.",
+  nextChecks: [
+    "Note whether the light came on soon after refueling and whether the vehicle has a screw-on cap or a capless filler.",
+    "If the code returns, ask a shop to check the filler seal and test the fuel-vapor system for leaks before ordering parts.",
+  ],
+  sources: [{ label: "Volkswagen EVAP code reference (vehicle-specific thresholds)", href: "https://static.nhtsa.gov/odi/tsbs/2014/MC-10073287-2280.pdf" }],
+} satisfies Omit<DiagnosticReference, "meaning">;
+
+const catalyst = {
+  family: "CATALYST",
+  explanation: "The catalyst monitor reported efficiency below its calibrated limit on the indicated bank. Further checks are needed before deciding whether the converter should be replaced.",
+  nextChecks: [
+    "Keep the complete code list. Share any misfire or fuel-mixture codes with the shop before it evaluates the catalyst monitor.",
+    "Have the shop check the service information for your exact engine and emissions configuration.",
+  ],
+  sources: [{ label: "Volkswagen catalyst-monitor reference (scope listed in bulletin)", href: "https://static.nhtsa.gov/odi/tsbs/2020/MC-10172979-0001.pdf" }],
+} satisfies Omit<DiagnosticReference, "meaning">;
+
+const references: Readonly<Record<string, DiagnosticReference>> = {
+  P0171: { ...fuelTrim, meaning: "Fuel mixture too lean on bank 1" },
+  P0174: { ...fuelTrim, meaning: "Fuel mixture too lean on bank 2" },
+  P0299: {
+    family: "BOOST",
+    meaning: "Boost pressure below target",
+    explanation: "The engine computer detected insufficient boost. A loss of pressure in the air path or a boost-control issue can produce this result.",
+    nextChecks: [
+      "Save the codes and note the driving conditions when power dropped.",
+      "Have the shop check the charge-air path and boost control using the procedure for your engine before considering a turbo replacement.",
+    ],
+    sources: [{ label: "Nissan boost-pressure diagnostic example (limited to listed vehicles)", href: "https://static.nhtsa.gov/odi/tsbs/2019/MC-10154687-9999.pdf#page=2" },
+      { label: "GM boost-control example (limited to listed vehicles)", href: "https://static.nhtsa.gov/odi/tsbs/2022/MC-10214237-9999.pdf" }],
+  },
+  P0420: { ...catalyst, meaning: "Catalyst efficiency below threshold on bank 1" },
+  P0430: { ...catalyst, meaning: "Catalyst efficiency below threshold on bank 2" },
+  P0442: { ...evaporative, meaning: "Small fuel-vapor system leak detected" },
+  P0455: { ...evaporative, meaning: "Large fuel-vapor leak or no purge flow detected" },
+  P0456: { ...evaporative, meaning: "Very small fuel-vapor system leak detected" },
+};
+
+export function extractDiagnosticCodes(message: string) {
+  return [...new Set(message.toUpperCase().match(/\b[PBCU][0-3][0-9A-F]{3}\b/g) ?? [])].slice(0, 8);
+}
+
+export function getDiagnosticCodeReference(code: string): DiagnosticReference | undefined {
+  if (code === "P0300") return { ...misfire, meaning: "Random or multiple-cylinder misfire detected" };
+  const cylinder = /^P030([1-8])$/.exec(code)?.[1];
+  if (cylinder) return { ...misfire, meaning: `Misfire detected in cylinder ${cylinder}` };
+  return Object.hasOwn(references, code) ? references[code] : undefined;
+}

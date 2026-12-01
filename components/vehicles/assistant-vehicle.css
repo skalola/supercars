@@ -39,3 +39,16 @@
 .assistant-vehicle-selector .assistant-secondary,
 .assistant-vehicle-frame .assistant-secondary { display: inline-flex; align-items: center; gap: .45rem; border: 1px solid var(--dev-line, #45454b); border-radius: var(--radius-sm); padding: .55rem .75rem; text-align: left; }
 .assistant-vehicle-apply { background: var(--dev-accent, #e20f1f); color: #fff; border-radius: var(--radius-sm); padding: .5rem .8rem; font-weight: 750; }
+
+.assistant-vehicle-panel[data-presentation="modal"] {
+  inset: 0 0 var(--vehicle-keyboard, 0px);
+  width: min(31rem, calc(100% - 1.5rem));
+  margin: auto;
+  height: min(calc(var(--vehicle-viewport, 100dvh) - 1.5rem), 32rem);
+  max-height: none;
+  border-radius: 1rem;
+}
+.assistant-vehicle-panel[data-presentation="modal"]::backdrop { background: rgb(0 0 0 / 62%); }
+.assistant-vehicle-panel[data-presentation="modal"] .assistant-vehicle-frame { height: 100%; }
+.assistant-vehicle-panel[data-presentation="modal"] .assistant-vehicle-body { flex: 1; }
+.assistant-vehicle-panel[data-presentation="modal"] .assistant-vehicle-frame > header { border-bottom: 1px solid var(--dev-line, #45454b); }
