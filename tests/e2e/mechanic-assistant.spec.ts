@@ -144,6 +144,36 @@ test("shows a bulletin for the matching market and skips it for a different mark
   await expect(bulletin).toHaveCount(0);
 });
 
+test("checks the selected VIN against the bulletin range without sending it to diagnostic code lookup", async ({ page }) => {
+  await page.route("**/api/vin/lookup", (route) => route.fulfill({ json: {
+    make: "Honda", model: "CR-V", year: 2023, makeSlug: "honda", modelSlug: "cr-v",
+  } }));
+  await page.route("**/api/catalog/diagnostic-codes?*", (route) => route.fulfill({ json: { entries: {} } }));
+  await page.setViewportSize({ width: 320, height: 740 });
+
+  const dialog = page.getByRole("dialog", { name: "Vehicle" });
+  const composer = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  const bulletin = page.getByRole("link", { name: /Honda bulletin 23-022/ });
+  for (const [serial, inRange] of [["000754", true], ["000755", false]] as const) {
+    await page.goto("/mechanic");
+    await page.getByRole("button", { name: "Add vehicle" }).click();
+    await dialog.getByRole("button", { name: "Paste VIN" }).click();
+    const vin = `2HKRS3AA0P0${serial}`;
+    await dialog.getByRole("textbox", { name: "VIN", exact: true }).fill(vin);
+    await dialog.getByRole("button", { name: "Look up", exact: true }).click();
+    await dialog.getByRole("button", { name: "Use vehicle" }).click();
+    const diagnosis = page.waitForRequest((request) => request.url().includes("/api/catalog/diagnostic-codes?"));
+    await composer.fill("U.S. market. Adaptive cruise cuts out. Scanner says B2A60-99.");
+    await composer.press("Enter");
+    const request = await diagnosis;
+    expect([...new URL(request.url()).searchParams.entries()]).toEqual([["code", "B2A60"], ["make", "honda"]]);
+    expect(request.postData()).toBeNull();
+    await expect(page.getByRole("heading", { name: /^B2A60-99/ })).toBeVisible();
+    await expect(bulletin).toHaveCount(inRange ? 1 : 0);
+    await expect(page.getByRole("log")).not.toContainText(vin);
+  }
+});
+
 test("looks up generic body and make-specific codes without sending the conversation", async ({ page }) => {
   await page.goto("/mechanic");
   const question = page.getByRole("textbox", { name: "What’s happening with your car?" });

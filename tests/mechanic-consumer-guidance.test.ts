@@ -99,12 +99,45 @@ test("distinguishes mismatched and missing OEM reference details", () => {
   assert.deepEqual(getConsumerGuidance(`${canyon} LGZ`).vehicleReferences?.[0]?.missingDetails, []);
   assert.deepEqual(getConsumerGuidance(`${canyon} engine code LWN`).vehicleReferences, []);
 
-  const miata = "2017 Mazda Miata. U.S. market, soft-top manual, grinds into 2nd.";
+  const miata = "2016 Mazda Miata. U.S. market, soft-top manual, grinds into 2nd.";
   assert.deepEqual(getConsumerGuidance(miata).vehicleReferences?.[0]?.missingDetails, ["build date"]);
   assert.deepEqual(getConsumerGuidance(`${miata} Built 2016-02-31.`).vehicleReferences?.[0]?.missingDetails, ["build date"]);
   assert.deepEqual(getConsumerGuidance(`${miata} Built 2016-09-05.`).vehicleReferences?.[0]?.missingDetails, []);
   assert.deepEqual(getConsumerGuidance(`${miata} Built 2016-09-06.`).vehicleReferences, []);
   assert.deepEqual(getConsumerGuidance(miata.replace("manual", "automatic")).vehicleReferences, []);
+});
+
+test("uses the 2017 MX-5 VIN cutoff and keeps contradictory build dates out", () => {
+  const miata = { makeSlug: "mazda", modelSlug: "mx-5", year: 2017 };
+  const symptom = "U.S. market, soft-top manual, grinds into 2nd.";
+  assert.deepEqual(getConsumerGuidance(symptom, undefined, miata).vehicleReferences?.[0]?.missingDetails, ["build date", "VIN range"]);
+  assert.deepEqual(getConsumerGuidance(`${symptom} Built 2016-09-05`, undefined, miata).vehicleReferences?.[0]?.missingDetails, ["VIN range"]);
+  const before = { ...miata, vin: "JM1NDAAA0H0121391" };
+  assert.deepEqual(getConsumerGuidance(symptom, undefined, before).vehicleReferences?.[0]?.missingDetails, []);
+  assert.deepEqual(getConsumerGuidance(`${symptom} Built 2016-09-06`, undefined, before).vehicleReferences, []);
+  for (const vin of ["JM1NDAAA0H0121392", "JM1NDAAA0G0121391", "JM1NBAAA0H0121391"]) {
+    assert.deepEqual(getConsumerGuidance(symptom, undefined, { ...miata, vin }).vehicleReferences, [], vin);
+  }
+});
+
+test("checks separate inclusive CR-V VIN ranges and the exact scanner suffix", () => {
+  const crv = { makeSlug: "honda", modelSlug: "cr-v", year: 2023 };
+  const symptom = "U.S. market. Adaptive cruise cuts out. Scanner says B2A60-99.";
+  assert.deepEqual(getConsumerGuidance(symptom, undefined, crv).vehicleReferences?.[0]?.missingDetails, ["VIN range"]);
+  assert.deepEqual(getConsumerGuidance(symptom, undefined, { ...crv, vin: "invalid" }).vehicleReferences?.[0]?.missingDetails, ["VIN range"]);
+  for (const vin of ["2HKRS3AA0P0000001", "2HKRS3AA0P0000754", "2HKRS3AA0P0300001", "5J6RS3AA0P0000008"]) {
+    const guidance = getConsumerGuidance(symptom, undefined, { ...crv, vin });
+    assert.deepEqual(guidance.vehicleReferences?.[0]?.missingDetails, [], vin);
+    assert.match(guidance.vehicleReferences?.[0]?.label ?? "", /Honda bulletin 23-022/);
+    assert.equal(guidance.showParts, undefined);
+    assert.ok(!JSON.stringify(guidance).includes(vin));
+  }
+  for (const vin of ["2HKRS3AA0P0000755", "2HKRS3AA0P0300943", "5J6RS3AA0P0000007", "5J6RS9AA0P0000008", "2HKRS3AA0R0000001"]) {
+    assert.deepEqual(getConsumerGuidance(symptom, undefined, { ...crv, vin }).vehicleReferences, [], vin);
+  }
+  for (const prompt of [symptom.replace("-99", "-96"), symptom.replace("-99", ""), symptom.replace("U.S.", "Canadian")]) {
+    assert.deepEqual(getConsumerGuidance(prompt, undefined, { ...crv, vin: "2HKRS3AA0P0000001" }).vehicleReferences, [], prompt);
+  }
 });
 
 test("uses the reviewed bulletin revision only in the indexed vehicle and symptom scope", () => {

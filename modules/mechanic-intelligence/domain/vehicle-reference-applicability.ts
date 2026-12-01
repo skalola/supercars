@@ -48,13 +48,13 @@ export function readVehicleReferenceFacts(message: string) {
   };
 }
 
-export function missingVehicleReferenceDetails(scope: VehicleReferenceScope, facts: ReturnType<typeof readVehicleReferenceFacts>) {
+export function missingVehicleReferenceDetails(scope: VehicleReferenceScope, facts: ReturnType<typeof readVehicleReferenceFacts>, vinRangeMatches = false) {
   const { markets, builtBefore } = scope;
   const checks: readonly (readonly [label: string, outcomes: readonly boolean[] | undefined])[] = [
     ["original market", markets && facts.markets.map((market) => markets.includes(market))],
     ["engine size", scope.engineLiters === undefined ? undefined : facts.engineLiters.map((liters) => liters === scope.engineLiters)],
     ["engine code", scope.engineCode ? facts.engineCode.map((code) => code === scope.engineCode) : undefined],
-    ["build date", builtBefore ? facts.builtBefore.map((date) => date < builtBefore) : undefined],
+    ["build date", builtBefore && (facts.builtBefore.length || !vinRangeMatches) ? facts.builtBefore.map((date) => date < builtBefore) : undefined],
     ["roof type", scope.body && facts.body.map((body) => body === scope.body)],
     ["transmission type", scope.transmission && facts.transmission.map((transmission) => transmission === scope.transmission)],
     ["EGR status during the misfire", scope.egrActive && facts.egrActive],

@@ -44,7 +44,7 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
     const observations = continuing ? [
       previous.observations[0], ...previous.observations.slice(1).slice(-3), message,
     ] : [message];
-    const identity = vehicle?.mode === "VIN" ? vehicle.identity
+    const identity = vehicle?.mode === "VIN" ? { ...vehicle.identity, vin: vehicle.vin }
       : vehicle ? { year: vehicle.year, makeSlug: vehicle.make.slug, modelSlug: vehicle.model.slug } : { makeSlug: lockedMake?.slug };
     const followUp = observations.slice(1).join(". ") || undefined;
     const nextGuidance = getConsumerGuidance(observations[0], followUp, identity);

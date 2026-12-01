@@ -1,9 +1,12 @@
+import { readDiagnosticCodeTokens } from "./diagnostic-code-reference";
 import { missingVehicleReferenceDetails, readVehicleReferenceFacts, type VehicleReferenceScope } from "./vehicle-reference-applicability";
+import { matchesVehicleReferenceVin, type VehicleReferenceVinRange } from "./vehicle-reference-vin-range";
 
 export type DiagnosticVehicleIdentity = {
   makeSlug?: string;
   modelSlug?: string;
   year?: number;
+  vin?: string;
 };
 
 type VehicleReference = {
@@ -17,6 +20,8 @@ type VehicleReference = {
   observation?: RegExp;
   excludes?: RegExp;
   scope?: VehicleReferenceScope;
+  vinRange?: VehicleReferenceVinRange;
+  codeDetail?: string;
   applicability: string;
   nextCheck?: string;
   label: string;
@@ -60,6 +65,21 @@ const references: readonly VehicleReference[] = [
     label: "Honda bulletin 20-100 — 2018 Odyssey P0430",
   },
   {
+    makeSlug: "honda", modelSlug: "cr-v", yearFrom: 2023, yearTo: 2023,
+    codes: ["B2A60"], codeDetail: "99", scope: unitedStates,
+    vinRange: {
+      modelYear: 2023, yearCode: "P", ranges: [
+        ["2HKRS3", 1, 754], ["2HKRS3", 300001, 300942],
+        ["2HKRS4", 100001, 104710], ["2HKRS4", 400002, 404073],
+        ["5J6RS3", 8, 247], ["5J6RS4", 1, 747],
+        ["7FARS3", 1, 972], ["7FARS4", 2, 1932], ["7FARW2", 400001, 400005],
+      ],
+    },
+    label: "Honda bulletin 23-022 — 2023 CR-V driver-assistance warning",
+    applicability: "Avoid relying on adaptive cruise control or collision-mitigation braking while the warning is active. Ask Honda to confirm the Driver Support System code and check the camera software.",
+    href: "https://static.nhtsa.gov/odi/tsbs/2023/MC-10232250-0001.pdf",
+  },
+  {
     makeSlug: "toyota", modelSlug: "prius", yearFrom: 2013, yearTo: 2015,
     codes: fourCylinderMisfireCodes,
     scope: unitedStates,
@@ -97,6 +117,8 @@ const references: readonly VehicleReference[] = [
     makeSlug: "mazda", modelSlug: "mx-5", yearFrom: 2016, yearTo: 2017,
     system: "transmission",
     scope: { ...unitedStates, builtBefore: "2016-09-06", body: "soft top", transmission: "manual" },
+    // Mazda publishes an H-series cutoff. Screen the 2016 model year by build date.
+    vinRange: { modelYear: 2017, yearCode: "H", ranges: [["JM1ND", 1, 121392 - 1]] },
     observation: /\b(?:grind\w*|hard shift\w*|hard to shift)\b[^.!?]{0,48}\b(?:second|third|2nd|3rd)\b|\b(?:second|third|2nd|3rd)\b[^.!?]{0,22}\bgrind\w*/i,
     excludes: /\b(?:automatic|rf|retractable fastback)\b/i,
     applicability: "For certain 2016–17 soft-top manual MX-5s built before September 6, 2016. Ask Mazda to check the VIN and production date before applying the bulletin.",
@@ -116,6 +138,7 @@ const references: readonly VehicleReference[] = [
 
 function normalizeModelSlug(make: string | undefined, model: string | undefined) {
   if (make === "mazda" && model && ["miata", "mx5", "mx-5-miata"].includes(model)) return "mx-5";
+  if (make === "honda" && model === "crv") return "cr-v";
   return model;
 }
 
@@ -154,9 +177,14 @@ export function findVehicleDiagnosticReferences(message: string, codes: readonly
   );
   if (!candidates.length) return [];
   const facts = readVehicleReferenceFacts(message);
-  return candidates.flatMap(({ label, href, applicability, nextCheck, scope }) => {
-    const missingDetails = missingVehicleReferenceDetails(scope ?? {}, facts);
+  return candidates.flatMap(({ label, href, applicability, nextCheck, scope, vinRange, codes: referenceCodes, codeDetail }) => {
+    if (codeDetail && !readDiagnosticCodeTokens(message).some(({ base, detail }) => referenceCodes?.includes(base) && detail === codeDetail)) return [];
+    const checkVin = vinRange?.modelYear === year;
+    const vinMatches = checkVin ? matchesVehicleReferenceVin(vinRange, selected?.vin) : undefined;
+    if (vinMatches === false) return [];
+    const missingDetails = missingVehicleReferenceDetails(scope ?? {}, facts, vinMatches);
     if (!missingDetails) return [];
+    if (checkVin && vinMatches === undefined) missingDetails.push("VIN range");
     return [{ label, href, applicability, missingDetails, nextCheck: missingDetails.length ? undefined : nextCheck }];
   });
 }
