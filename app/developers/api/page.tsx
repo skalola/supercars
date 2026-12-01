@@ -16,6 +16,7 @@ export default function ApiPage() {
       <p>Add <code>solutionVersion: &quot;1.0&quot;</code> to request structured requirements and baskets. To revise a basket, send a new idempotency key, the same solution version, the conversation ID, and the most recent run ID as <code>replyToRunId</code>.</p>
       <p>Use a test credential scoped to Ferrari for the synthetic 458 and 488 demo. Use a live credential and an approved company dataset for company inquiries.</p>
       <details><summary>Retailer server integration</summary>
+        <p>To rehearse in a separate retailer-branded site, run <code>node examples/retailer-embed/server.mjs</code> from the reference checkout with your sandbox credential and dataset revision in the server environment. Open <code>http://127.0.0.1:4176</code>.</p>
         <p>Keep the credential on your server. Your end users use your interface and do not need a SupercarDash account. Keep the returned conversation and run IDs on your server, along with the idempotency key for each pending turn.</p>
         <pre className="developer-api-example">{`POST https://supercardash.com/api/v1/parts/enquiries
 Authorization: Bearer <server-side credential>
