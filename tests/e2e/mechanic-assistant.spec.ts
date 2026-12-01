@@ -120,8 +120,28 @@ test("ranks a dual-bank lean check and shows the cited make-model bulletin", asy
   await page.getByRole("button", { name: "Send message" }).click();
   await expect(page.getByRole("list", { name: "What to check next" }).getByRole("listitem").first()).toContainText("compare fuel trims at idle");
   await expect(page.getByRole("link", { name: /GM bulletin 17-NA-391/ })).toBeVisible();
+  await expect(page.getByText("Possible match. Confirm the original market and engine code.")).toBeVisible();
   await expect(page.getByText(/verify the engine code before applying/i)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
+
+test("shows a bulletin for the matching market and skips it for a different market", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto("/mechanic");
+  const composer = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await composer.fill("2016 Honda Pilot, U.S. market, reporting P0430");
+  await composer.press("Enter");
+  const bulletin = page.getByRole("link", { name: /Honda bulletin 20-100/ });
+  await expect(bulletin).toBeVisible();
+  await expect(page.getByText(/verify VIN eligibility/)).toBeVisible();
+  await expect(page.getByText(/Possible match/)).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
+
+  await page.getByRole("button", { name: "New chat" }).click();
+  await composer.fill("2016 Honda Pilot, Canadian market, reporting P0430");
+  await composer.press("Enter");
+  await expect(page.getByRole("heading", { name: /^P0430/ })).toBeVisible();
+  await expect(bulletin).toHaveCount(0);
 });
 
 test("looks up generic body and make-specific codes without sending the conversation", async ({ page }) => {

@@ -72,7 +72,7 @@ test("ranks inspections using combinations of scan codes and observations", () =
 });
 
 test("surfaces model-specific bulletin links only within their scoped clues", () => {
-  assert.match(getConsumerGuidance("2017 Honda Civic shows P0302").vehicleReferences?.[0]?.label ?? "", /19-012/);
+  assert.match(getConsumerGuidance("2017 Honda Civic shows P0302").vehicleReferences?.[0]?.label ?? "", /19-033/);
   assert.deepEqual(getConsumerGuidance("2017 Honda Civic 2.0L shows P0302").vehicleReferences, []);
   assert.deepEqual(getConsumerGuidance("2020 Honda Civic shows P0302").vehicleReferences, []);
   const honda = { makeSlug: "honda", modelSlug: "civic", year: 2017 };
@@ -85,6 +85,44 @@ test("surfaces model-specific bulletin links only within their scoped clues", ()
   assert.match(getConsumerGuidance("2014 Toyota Prius with P0302 after a cold start").vehicleReferences?.[0]?.label ?? "", /T-SB-0147-16/);
   assert.deepEqual(getConsumerGuidance("2018 GMC Canyon P0171").vehicleReferences, []);
   assert.match(getConsumerGuidance("2018 GMC Canyon P0171 and P0174").vehicleReferences?.[0]?.label ?? "", /17-NA-391/);
+});
+
+test("distinguishes mismatched and missing OEM reference details", () => {
+  const civic = "2017 Honda Civic 1.5L P0302";
+  assert.deepEqual(getConsumerGuidance(civic).vehicleReferences?.[0]?.missingDetails, ["original market"]);
+  assert.deepEqual(getConsumerGuidance(`${civic} U.S.-market`).vehicleReferences?.[0]?.missingDetails, []);
+  assert.deepEqual(getConsumerGuidance(`${civic} Canadian-market`).vehicleReferences, []);
+  assert.deepEqual(getConsumerGuidance(`${civic} U.S. market or Canadian market`).vehicleReferences, []);
+
+  const canyon = "2018 GMC Canyon P0171 and P0174. Canadian market.";
+  assert.deepEqual(getConsumerGuidance(canyon).vehicleReferences?.[0]?.missingDetails, ["engine code"]);
+  assert.deepEqual(getConsumerGuidance(`${canyon} LGZ`).vehicleReferences?.[0]?.missingDetails, []);
+  assert.deepEqual(getConsumerGuidance(`${canyon} engine code LWN`).vehicleReferences, []);
+
+  const miata = "2017 Mazda Miata. U.S. market, soft-top manual, grinds into 2nd.";
+  assert.deepEqual(getConsumerGuidance(miata).vehicleReferences?.[0]?.missingDetails, ["build date"]);
+  assert.deepEqual(getConsumerGuidance(`${miata} Built 2016-02-31.`).vehicleReferences?.[0]?.missingDetails, ["build date"]);
+  assert.deepEqual(getConsumerGuidance(`${miata} Built 2016-09-05.`).vehicleReferences?.[0]?.missingDetails, []);
+  assert.deepEqual(getConsumerGuidance(`${miata} Built 2016-09-06.`).vehicleReferences, []);
+  assert.deepEqual(getConsumerGuidance(miata.replace("manual", "automatic")).vehicleReferences, []);
+});
+
+test("uses the reviewed bulletin revision only in the indexed vehicle and symptom scope", () => {
+  const pilot = getConsumerGuidance("2016 Honda Pilot, US market, reporting P0430");
+  assert.deepEqual(pilot.vehicleReferences?.map(({ label, href, missingDetails }) => [label, href, missingDetails]), [["Honda bulletin 20-100 — 2016–17 Pilot P0430", "https://static.nhtsa.gov/odi/tsbs/2021/MC-10187006-0001.pdf", []]]);
+  assert.match(pilot.vehicleReferences?.[0]?.applicability ?? "", /verify VIN eligibility/);
+  assert.equal(pilot.showParts, undefined);
+  assert.deepEqual(getConsumerGuidance("2018 Honda Pilot, US market, reporting P0430").vehicleReferences, []);
+  assert.match(getConsumerGuidance("2017 Honda Ridgeline P0430").vehicleReferences?.[0]?.label ?? "", /20-100/);
+  assert.match(getConsumerGuidance("2018 Honda Odyssey P0430").vehicleReferences?.[0]?.label ?? "", /20-100/);
+
+  const prius = "2014 Toyota Prius P0302 under light acceleration. Market: US. Engine 2ZR-FXE.";
+  assert.deepEqual(getConsumerGuidance(prius).vehicleReferences?.[0]?.missingDetails, ["EGR status during the misfire"]);
+  const scoped = getConsumerGuidance(`${prius} EGR was active.`);
+  assert.match(scoped.vehicleReferences?.[0]?.label ?? "", /T-SB-0116-15 Rev\. 1/);
+  assert.deepEqual(scoped.vehicleReferences?.[0]?.missingDetails, []);
+  assert.deepEqual(getConsumerGuidance(`${prius} EGR was closed.`).vehicleReferences, []);
+  assert.deepEqual(getConsumerGuidance(prius.replace("2ZR-FXE", "2ZR-FE")).vehicleReferences, []);
 });
 
 test("misfire follow-ups escalate flashing and withhold a parts suggestion from the code alone", () => {

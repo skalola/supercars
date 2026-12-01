@@ -1,3 +1,5 @@
+import { missingVehicleReferenceDetails, readVehicleReferenceFacts, type VehicleReferenceScope } from "./vehicle-reference-applicability";
+
 export type DiagnosticVehicleIdentity = {
   makeSlug?: string;
   modelSlug?: string;
@@ -14,15 +16,24 @@ type VehicleReference = {
   system?: string;
   observation?: RegExp;
   excludes?: RegExp;
+  scope?: VehicleReferenceScope;
   applicability: string;
   nextCheck?: string;
   label: string;
   href: string;
 };
-export type DiagnosticBulletinLink = Pick<VehicleReference, "label" | "href" | "applicability" | "nextCheck">;
+export type DiagnosticBulletinLink = Pick<VehicleReference, "label" | "href" | "applicability" | "nextCheck">
+  & { missingDetails: readonly string[] };
 
 const fourCylinderMisfireCodes = ["P0300", "P0301", "P0302", "P0303", "P0304"];
 const bothBanksLean = ["P0171", "P0174"];
+const unitedStates = { markets: ["US"] };
+const gmLeanScope = { markets: ["US", "CA", "MX"], engineCode: "LGZ" };
+const hondaCatalystReference = {
+  makeSlug: "honda", codes: ["P0430"], scope: unitedStates,
+  applicability: "Ask Honda to verify VIN eligibility and check the software history and test results before deciding whether a repair is needed.",
+  href: "https://static.nhtsa.gov/odi/tsbs/2021/MC-10187006-0001.pdf",
+};
 
 // Link metadata and applicability hints only. The publisher's document remains
 // authoritative for market, VIN, configuration, and service eligibility.
@@ -30,22 +41,46 @@ const references: readonly VehicleReference[] = [
   {
     makeSlug: "honda", modelSlug: "civic", yearFrom: 2016, yearTo: 2018,
     codes: [...fourCylinderMisfireCodes, "P0172"],
-    excludes: /\b(?:2\.0\s*(?:l|lit(?:er|re))?\b|type[- ]r)\b/i,
+    scope: { ...unitedStates, engineLiters: 1.5 },
+    excludes: /\b(?:2\.0|type[- ]r)\b/i,
     applicability: "U.S. Civic 1.5L. Ask Honda to check the VIN and software or campaign history before using this bulletin.",
-    label: "Honda bulletin 19-012 — 2016–18 Civic 1.5L",
-    href: "https://static.nhtsa.gov/odi/tsbs/2019/MC-10153446-0001.pdf",
+    label: "Honda bulletin 19-033 — 2016–18 Civic 1.5L",
+    href: "https://static.nhtsa.gov/odi/tsbs/2023/MC-10230496-0001.pdf",
+  },
+  {
+    ...hondaCatalystReference, modelSlug: "pilot", yearFrom: 2016, yearTo: 2017,
+    label: "Honda bulletin 20-100 — 2016–17 Pilot P0430",
+  },
+  {
+    ...hondaCatalystReference, modelSlug: "ridgeline", yearFrom: 2017, yearTo: 2017,
+    label: "Honda bulletin 20-100 — 2017 Ridgeline P0430",
+  },
+  {
+    ...hondaCatalystReference, modelSlug: "odyssey", yearFrom: 2018, yearTo: 2018,
+    label: "Honda bulletin 20-100 — 2018 Odyssey P0430",
   },
   {
     makeSlug: "toyota", modelSlug: "prius", yearFrom: 2013, yearTo: 2015,
     codes: fourCylinderMisfireCodes,
+    scope: unitedStates,
     observation: /\b(?:cold start|cold soak|first start(?: of the day)? after (?:a night|sitting))\b/i,
     applicability: "U.S. Prius with rough running or tapping after a cold soak. Ask Toyota to confirm the configuration and calibration before acting on this reference.",
     label: "Toyota bulletin T-SB-0147-16 — Prius cold-start misfire",
     href: "https://static.nhtsa.gov/odi/tsbs/2016/MC-10132859-9999.pdf",
   },
   {
+    makeSlug: "toyota", modelSlug: "prius", yearFrom: 2010, yearTo: 2015,
+    codes: fourCylinderMisfireCodes,
+    scope: { ...unitedStates, engineCode: "2ZR-FXE", egrActive: true },
+    observation: /\b(?:light|gentle) acceleration\b/i,
+    applicability: "For U.S. Prius vehicles with a 2ZR-FXE engine that misfire under light acceleration while exhaust gas recirculation is active. Ask Toyota to confirm those conditions.",
+    label: "Toyota bulletin T-SB-0116-15 Rev. 1 — Prius misfire under light acceleration",
+    href: "https://static.nhtsa.gov/odi/tsbs/2016/SB-10084369-5448.pdf",
+  },
+  {
     makeSlug: "chevrolet", modelSlug: "colorado", yearFrom: 2017, yearTo: 2020,
     codes: bothBanksLean, requiresAllCodes: true,
+    scope: gmLeanScope,
     applicability: "Colorado with the LGZ engine in the markets listed in the bulletin. Verify the engine code before applying the intake-leak guidance.",
     label: "GM bulletin 17-NA-391 — Colorado LGZ lean codes",
     href: "https://static.nhtsa.gov/odi/tsbs/2020/MC-10172780-9999.pdf",
@@ -53,6 +88,7 @@ const references: readonly VehicleReference[] = [
   {
     makeSlug: "gmc", modelSlug: "canyon", yearFrom: 2017, yearTo: 2020,
     codes: bothBanksLean, requiresAllCodes: true,
+    scope: gmLeanScope,
     applicability: "Canyon with the LGZ engine in the markets listed in the bulletin. Verify the engine code before applying the intake-leak guidance.",
     label: "GM bulletin 17-NA-391 — Canyon LGZ lean codes",
     href: "https://static.nhtsa.gov/odi/tsbs/2020/MC-10172780-9999.pdf",
@@ -60,6 +96,7 @@ const references: readonly VehicleReference[] = [
   {
     makeSlug: "mazda", modelSlug: "mx-5", yearFrom: 2016, yearTo: 2017,
     system: "transmission",
+    scope: { ...unitedStates, builtBefore: "2016-09-06", body: "soft top", transmission: "manual" },
     observation: /\b(?:grind\w*|hard shift\w*|hard to shift)\b[^.!?]{0,48}\b(?:second|third|2nd|3rd)\b|\b(?:second|third|2nd|3rd)\b[^.!?]{0,22}\bgrind\w*/i,
     excludes: /\b(?:automatic|rf|retractable fastback)\b/i,
     applicability: "For certain 2016–17 soft-top manual MX-5s built before September 6, 2016. Ask Mazda to check the VIN and production date before applying the bulletin.",
@@ -107,12 +144,19 @@ export function findVehicleDiagnosticReferences(message: string, codes: readonly
   const identity = stated ?? { ...selected, modelSlug: selectedModelSlug };
   if (!identity?.year || !identity.makeSlug || !identity.modelSlug) return [];
   const { year, makeSlug, modelSlug } = identity;
-  return references.filter((entry) => entry.makeSlug === makeSlug && entry.modelSlug === modelSlug
+  const candidates = references.filter((entry) => entry.makeSlug === makeSlug && entry.modelSlug === modelSlug
     && year >= entry.yearFrom && year <= entry.yearTo
     && !entry.excludes?.test(message)
     && (!entry.observation || entry.observation.test(message))
     && (entry.codes
       ? (entry.requiresAllCodes ? entry.codes.every((code) => codes.includes(code)) : entry.codes.some((code) => codes.includes(code)))
       : Boolean(entry.observation && symptomSystem && entry.system === symptomSystem)),
-  ).map(({ label, href, applicability, nextCheck }) => ({ label, href, applicability, nextCheck }));
+  );
+  if (!candidates.length) return [];
+  const facts = readVehicleReferenceFacts(message);
+  return candidates.flatMap(({ label, href, applicability, nextCheck, scope }) => {
+    const missingDetails = missingVehicleReferenceDetails(scope ?? {}, facts);
+    if (!missingDetails) return [];
+    return [{ label, href, applicability, missingDetails, nextCheck: missingDetails.length ? undefined : nextCheck }];
+  });
 }

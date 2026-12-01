@@ -2,6 +2,8 @@ import type { ConsumerGuidance } from "@/modules/mechanic-intelligence/domain/co
 import type { ReactNode } from "react";
 import styles from "./mechanic-assistant.module.css";
 
+const detailList = new Intl.ListFormat("en", { style: "long", type: "conjunction" });
+
 export function MechanicAssessment({ guidance, children }: { guidance: ConsumerGuidance; children?: ReactNode }) {
   return (
     <section className={styles.assessment} data-urgency={guidance.urgency} aria-label="Mechanic guidance">
@@ -13,8 +15,9 @@ export function MechanicAssessment({ guidance, children }: { guidance: ConsumerG
       {Boolean(guidance.nextChecks?.length) && <ol className={styles.checks} aria-label="What to check next">
         {guidance.nextChecks?.map((check) => <li key={check}>{check}</li>)}
       </ol>}
-      {guidance.vehicleReferences?.map(({ label, href, applicability }) => <div className={styles.evidence} key={href}>
+      {guidance.vehicleReferences?.map(({ label, href, applicability, missingDetails }) => <div className={styles.evidence} key={href}>
         <a href={href} target="_blank" rel="noreferrer">{label}</a>
+        {missingDetails.length > 0 && <p>Possible match. Confirm the {detailList.format(missingDetails)}.</p>}
         <p>{applicability}</p>
       </div>)}
       {guidance.question && <p className={styles.question}>{guidance.question}</p>}

@@ -4,7 +4,7 @@ import { getConsumerGuidance } from "@/modules/mechanic-intelligence/domain/cons
 
 // Original production prompts. These check triage behavior on simulated inputs.
 const scenarios = [
-  ["Civic cylinder misfire", "2017 Honda Civic 1.5L. It shakes at idle, code P0302, and the check-engine light is steady.", /Honda bulletin 19-012/],
+  ["Civic cylinder misfire", "2017 Honda Civic 1.5L. It shakes at idle, code P0302, and the check-engine light is steady.", /Honda bulletin 19-033/],
   ["Prius cold start", "2014 Toyota Prius. Rough idle on a cold start and P0300. It gets smoother after it warms up.", /T-SB-0147-16/],
   ["Colorado lean banks", "2018 Chevrolet Colorado. P0171 and P0174 are stored, and it runs rough at idle.", /compare fuel trims at idle/i],
   ["Outback brake noise", "2019 Subaru Outback. I hear a grinding sound when braking. The pedal feels normal.", /pads, rotors, and hardware/],
