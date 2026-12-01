@@ -6,6 +6,8 @@ The model lab validates an edition, produces separate training and held-out inpu
 
 Start from [the synthetic format example](../examples/mechanic-training/synthetic.json). Use a private workspace for reviewed cases and record approval for every source revision. Training and evaluation rights are independent. Use `caseSourceId` to document the rights for each scenario and a source ID for each assertion. Have a qualified mechanic who did not author the original case sign off on the expected action, escalation, evidence, follow-up, and fitment.
 
+The [independent review workflow](mechanic-case-review.md) generates an unlabeled reviewer packet and validates the returned decisions before building the edition.
+
 Keep customer records and VINs out of the files. The validator checks for common direct identifiers including VINs and email addresses. A human must check for other personal or confidential data. NHTSA campaign references can support offline retrieval and evaluation where permitted. OBDb, OEM manuals, and supplier catalogs require source-specific permission before their content enters a training edition. [Knowledge pipeline and source approval](mechanic-knowledge-pipeline.md)
 
 Select `MAKE` or `GENERATION` holdout. Assign whole groups to either training or evaluation and use a unique source case reference. Include independently reviewed positive inspections, unknown configurations, questions that require a particular clarification, equipment conflicts, verified fitment, and critical escalations. The release slice should span multiple manufacturers, vehicle systems, and powertrain families. Reviewers should look for near-duplicate cases and separate them before export.

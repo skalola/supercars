@@ -1,0 +1,27 @@
+# Independent mechanic case review
+
+Use this workflow to create a reviewed training and evaluation edition from authorized examples. A case author prepares the source and context. A qualified mechanic assigns the expected outcome independently. Keep the packet and sign-off in a private workspace.
+
+## Author the draft
+
+Use the [edition format](../examples/mechanic-training/synthetic.json) as a reference. Preserve its version, edition, source registry, holdout policy, and case inputs. In each draft case, replace `review` and `expected` with an `author` identifier. Record documented training or evaluation rights, a source revision, stable case and evidence IDs, and the correct split for each case. Before dispatch, remove VINs and other direct identifiers, and review symptom narratives and excerpts for confidential information.
+
+```sh
+node --import tsx scripts/mechanic-case-review.ts packet /secure/draft.json /secure/review-packet.json
+node --import tsx scripts/mechanic-case-review.ts template /secure/draft.json /secure/signoff.json
+```
+
+The review packet contains vehicle context, symptoms, evidence, fitment references, and a fingerprint of the exact draft. It omits model outputs, expected answers, split assignments, and author names. The template supplies an empty decision for each case. Share the packet and template with the named reviewer through the approved private channel.
+
+## Record the review
+
+Use `ESCALATE` for an urgent stop or emergency response, `CLARIFY` when one more detail is needed, `INSPECT` when evidence supports a next check, and `ABSTAIN` when a conclusion would exceed the evidence. For `CLARIFY`, choose `WHEN_OCCURS`, `VEHICLE_CONFIGURATION`, `FAULT_CODE`, or `CONFIRMED_FINDING` as the most useful question. Use exact evidence IDs from the packet. A fitment ID is appropriate only when verified fitment evidence supports it within the reviewed scope.
+
+Fill in the reviewer identifier and a reference to their actual sign-off. Leave the draft fingerprint intact. Return an amended case to the author for a fresh packet if the evidence, scope, or symptom description changes.
+
+```sh
+node --import tsx scripts/mechanic-case-review.ts merge /secure/draft.json /secure/signoff.json /secure/reviewed-edition.json
+node --import tsx scripts/mechanic-model-lab.ts check /secure/reviewed-edition.json
+```
+
+The merge checks the draft fingerprint, requires exactly one complete decision per case, rejects self-review, and validates citations and fitment. It preserves the original grouping and split. The CLI validates the submitted records. A human still verifies the reviewer’s qualifications, permissions, and actual approval before proceeding to the [model lab](mechanic-training-and-evaluation.md). A synthetic draft stays synthetic after review.
