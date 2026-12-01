@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import Link from "next/link";
 import { prepareAssistantDemo, manageAssistantConversation } from "@/app/developers/assistant/start-pilot";
-import { AssistantVehicleSelector, vehicleLabel, type AssistantVehicle } from "@/components/developers/AssistantVehicleSelector";
+import { AssistantVehicleSelector, vehicleLabel, type AssistantVehicle } from "@/components/vehicles/AssistantVehicleSelector";
 import { PartsSolutionView } from "./PartsSolutionView";
 import type { PartsSolution } from "@/modules/demand-recovery/domain/parts-solution";
 import type { PartsAssistantTask } from "@/modules/demand-recovery/domain/enquiry-contract";

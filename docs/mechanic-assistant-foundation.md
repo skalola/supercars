@@ -21,7 +21,9 @@ Sprint 1 establishes a reusable assistant architecture for every configured make
 | Evidence | Shared expandable source details | Evidence already authorized for this viewer and channel. |
 | Parts results | Shared verified-fitment card with existing parts presentation and offer links | Fitment references, refreshed availability, price, and optional supplier link. |
 
-Pages and layouts compose presentation. Data access and business rules stay server-side. Private source text, tenant policy, and weighting configuration stay outside client props. Frontend extraction and integration are Sprint 3 and 4 deliverables.
+Pages and layouts compose presentation. Data access and business rules stay server-side. Private source text, tenant policy, and weighting configuration stay outside client props.
+
+Sprint 3 adds the free consumer surface at `/mechanic`, linked from the home lookup and vehicle workspaces. Guest symptom intake and its follow-up stay in browser memory for the current page. The shared vehicle picker supports catalog search and a rate-limited VIN identity lookup that creates no vehicle record. Signed-in Garage choices use the existing private viewer session boundary. Parts browsing hands off the selected make and model to the existing catalog. The public flow supplies an observation prompt, explicit emergency guidance where applicable, or an inspection handoff. Vehicle-specific diagnosis and replacement recommendations remain gated pending independent review. Manufacturer profile integration is Sprint 4.
 
 ## Make-by-system coverage matrix
 

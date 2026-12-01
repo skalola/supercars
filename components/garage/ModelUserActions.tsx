@@ -64,6 +64,7 @@ export function ModelUserActions({
         <Link href={`/claim/${modelId}`}><span aria-hidden="true">▣</span>Claim This Car</Link>
       )}
       <Link href={partsHref}><span aria-hidden="true">⌘</span>View Parts</Link>
+      <Link href={`/mechanic?modelId=${encodeURIComponent(modelId)}`}>Ask the mechanic</Link>
     </aside>
   );
 }

@@ -30,6 +30,10 @@ export const getCatalogVehicleModelDetails = unstable_cache(
   async (id: string) => prisma.model.findUnique({
     where: { id },
     select: {
+      id: true,
+      name: true,
+      slug: true,
+      make: { select: { id: true, name: true, slug: true } },
       years: true,
       productionStartYear: true,
       productionEndYear: true,
@@ -40,7 +44,7 @@ export const getCatalogVehicleModelDetails = unstable_cache(
       },
     },
   }),
-  ["catalog-vehicle-model-details-v1"],
+  ["catalog-vehicle-model-details-v2"],
   { revalidate: 86_400, tags: ["make-model-catalog"] },
 );
 

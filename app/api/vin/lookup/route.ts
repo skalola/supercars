@@ -5,7 +5,7 @@ import {
   isActionRateLimitError,
 } from "@/lib/security/action-rate-limit";
 import { vinClaimSchema } from "@/lib/validation/transaction-inputs";
-import { lookupOrCreatePublicVehicle } from "@/lib/vehicles/public-vin-lookup";
+import { lookupOrCreatePublicVehicle, lookupPublicVinIdentity } from "@/lib/vehicles/public-vin-lookup";
 
 export async function POST(request: Request) {
   try {
@@ -23,6 +23,14 @@ export async function POST(request: Request) {
       limit: 20,
       windowMs: 60 * 60 * 1000,
     });
+
+    if (body?.identityOnly === true) {
+      const identity = await lookupPublicVinIdentity(parsedVin.data);
+      const headers = { "Cache-Control": "private, no-store" };
+      if (!identity.ok) return NextResponse.json({ error: identity.error }, { status: identity.status, headers });
+      const { ok, ...fields } = identity;
+      return NextResponse.json({ ...fields, ok }, { headers });
+    }
 
     const result = await lookupOrCreatePublicVehicle(parsedVin.data);
     if (result.ok) {

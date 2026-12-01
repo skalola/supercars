@@ -1,0 +1,32 @@
+.page { min-height: 64vh; background: #0a0a0c; color: #fff; padding: clamp(24px, 5vw, 64px) 16px; }
+.inner { max-width: 740px; margin: 0 auto; display: grid; gap: 1.25rem; }
+.back { color: #d1d1d6; width: fit-content; font-size: .875rem; text-decoration: underline; text-underline-offset: 4px; }
+.heading { display: grid; gap: .45rem; }
+.heading h1 { font-size: clamp(1.85rem, 5vw, 2.65rem); line-height: 1.12; font-weight: 760; }
+.heading p { color: #c5c5ca; max-width: 45ch; }
+.workspace { min-width: 0; display: grid; gap: 1rem; padding: clamp(12px, 3vw, 24px); border: 1px solid #3d3d44; border-radius: 12px; background: #151519; }
+.controls, .actions { display: flex; flex-wrap: wrap; align-items: start; gap: .65rem; }
+.controls > * { min-width: 0; max-width: 100%; }
+.garage { font-size: .875rem; }
+.garageSelect { display: grid; min-width: 0; gap: .3rem; }
+.garageSelect select, .composer textarea { min-width: 0; width: 100%; color: #fff; background: #090a0c; border: 1px solid #63636d; border-radius: 8px; padding: .6rem; }
+.garageSelect select { min-height: 44px; }
+.composer { display: grid; gap: .55rem; }
+.composer label { font-weight: 720; }
+.composer textarea { resize: vertical; }
+.primary, .secondary { display: inline-flex; align-items: center; width: fit-content; min-height: 44px; border-radius: 7px; padding: .5rem .8rem; font-size: .9rem; font-weight: 700; }
+.primary { color: #fff; background: #bf1422; }
+.primary:disabled, .secondary:disabled { opacity: .55; cursor: default; }
+.primary:hover:not(:disabled) { background: #d0212e; }
+.secondary { color: #fff; border: 1px solid #656570; background: #1d1d22; }
+.thread { display: grid; gap: .65rem; }
+.message { width: fit-content; max-width: 100%; margin-left: auto; border-radius: 8px; padding: .65rem .8rem; background: #27272f; white-space: pre-wrap; overflow-wrap: anywhere; }
+.assessment { display: grid; gap: .55rem; border-left: 3px solid #777781; padding: .65rem .8rem; background: #1d1d22; }
+.assessment[data-urgency="IMMEDIATE"] { border-left-color: #ff535f; }
+.assessment h2, .question { font-weight: 740; }
+.assessment p { line-height: 1.55; }
+.evidence summary { width: fit-content; cursor: pointer; color: #dadade; }
+.evidence a { color: #ff9da5; text-decoration: underline; }
+.page :is(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid #ff6673; outline-offset: 3px; }
+.homeCta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .55rem .9rem; color: #fff; background: #bf1422; border-radius: 7px; font-weight: 750; }
+.homeCta:focus-visible, .homeCta:hover { outline: 2px solid #fff; outline-offset: 3px; }

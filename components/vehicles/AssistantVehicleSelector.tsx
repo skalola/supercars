@@ -3,10 +3,11 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type RefObject } from "react";
 import { sortCatalogLabels } from "@/lib/makes/catalog-order";
 import { vehicleTrimOptions, vehicleYearOptions, type VehicleModelDetails } from "@/lib/makes/vehicle-selector-options";
+import "./assistant-vehicle.css";
 import { vinClaimSchema } from "@/lib/validation/transaction-inputs";
 
-type Option = { id: string; name: string };
-type Identity = { make: string; model: string; year?: number; variant?: string | null };
+type Option = { id: string; name: string; slug?: string };
+type Identity = { make: string; model: string; year?: number; variant?: string | null; makeSlug?: string; modelSlug?: string };
 export type AssistantVehicle = { mode: "MODEL"; make: Option; model: Option; year?: number; variant?: string; configuration?: string }
   | { mode: "VIN"; vin: string; identity: Identity; configuration?: string };
 
@@ -20,11 +21,12 @@ type Cache = Map<string, unknown>;
 type CatalogResult<T> = { query: string; value?: T; failed?: boolean };
 const endpoint = "/api/catalog/models";
 
-export function AssistantVehicleSelector({ vehicle, onChange, disabled, fitment = false }: {
+export function AssistantVehicleSelector({ vehicle, onChange, disabled, fitment = false, vinAccess = "ACCOUNT" }: {
   vehicle: AssistantVehicle | null;
   onChange: (value: AssistantVehicle | null) => void;
   disabled: boolean;
   fitment?: boolean;
+  vinAccess?: "ACCOUNT" | "PUBLIC";
 }) {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -46,13 +48,13 @@ export function AssistantVehicleSelector({ vehicle, onChange, disabled, fitment 
       onChange(null);
       requestAnimationFrame(() => trigger.current?.focus());
     }}>×</button>}
-    {open && <VehiclePanel active={vehicle} fitment={fitment} trigger={trigger} cache={cache} onClose={close}
+    {open && <VehiclePanel active={vehicle} fitment={fitment} vinAccess={vinAccess} trigger={trigger} cache={cache} onClose={close}
       onApply={(selection) => { onChange(selection); close(); }} />}
   </div>;
 }
 
-function VehiclePanel({ active, trigger, cache, fitment, onClose, onApply }: {
-  active: AssistantVehicle | null; trigger: RefObject<HTMLButtonElement | null>; cache: Cache; fitment: boolean;
+function VehiclePanel({ active, trigger, cache, fitment, vinAccess, onClose, onApply }: {
+  active: AssistantVehicle | null; trigger: RefObject<HTMLButtonElement | null>; cache: Cache; fitment: boolean; vinAccess: "ACCOUNT" | "PUBLIC";
   onClose: () => void; onApply: (selection: AssistantVehicle) => void;
 }) {
   const titleId = useId();
@@ -97,8 +99,11 @@ function VehiclePanel({ active, trigger, cache, fitment, onClose, onApply }: {
       if (!anchor || !panel) return;
       const viewport = window.visualViewport;
       panel.style.setProperty("--vehicle-left", `${Math.max(12, Math.min(anchor.left, window.innerWidth - panel.offsetWidth - 12))}px`);
-      panel.style.setProperty("--vehicle-bottom", `${Math.max(12, window.innerHeight - anchor.top + 6)}px`);
-      panel.style.setProperty("--vehicle-anchor-top", `${Math.max(0, anchor.top)}px`);
+      const below = window.innerHeight - anchor.bottom;
+      const placeBelow = below > anchor.top;
+      panel.style.setProperty("--vehicle-top", placeBelow ? `${anchor.bottom + 6}px` : "auto");
+      panel.style.setProperty("--vehicle-bottom", placeBelow ? "auto" : `${Math.max(12, window.innerHeight - anchor.top + 6)}px`);
+      panel.style.setProperty("--vehicle-space", `${Math.max(0, (placeBelow ? below : anchor.top) - 16)}px`);
       panel.style.setProperty("--vehicle-keyboard", `${Math.max(0, window.innerHeight - (viewport?.height ?? window.innerHeight) - (viewport?.offsetTop ?? 0))}px`);
       panel.style.setProperty("--vehicle-viewport", `${viewport?.height ?? window.innerHeight}px`);
     }
@@ -150,7 +155,12 @@ function VehiclePanel({ active, trigger, cache, fitment, onClose, onApply }: {
     setDecoded(null);
     setLookingUp(true);
     try {
-      const response = await fetch("/api/account/enterprise-parts-enquiries/vehicle", { method: "POST", body: parsedVin.data, signal: controller.signal });
+      const response = vinAccess === "PUBLIC"
+        ? await fetch("/api/vin/lookup", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ vin: parsedVin.data, identityOnly: true }), signal: controller.signal,
+        })
+        : await fetch("/api/account/enterprise-parts-enquiries/vehicle", { method: "POST", body: parsedVin.data, signal: controller.signal });
       const result = await response.json();
       if (controller.signal.aborted) return;
       if (!response.ok) {
@@ -238,7 +248,7 @@ function VehiclePanel({ active, trigger, cache, fitment, onClose, onApply }: {
           </label>}
         </details>}
       </div>
-      <footer><button type="button" className="developer-primary" disabled={!selection} onClick={() => { if (selection) onApply(selection); }}>Use vehicle</button></footer>
+      <footer><button type="button" className="assistant-vehicle-apply" disabled={!selection} onClick={() => { if (selection) onApply(selection); }}>Use vehicle</button></footer>
     </div>
   </dialog>;
 }

@@ -1,6 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { HomepageVehicleLookup } from "@/components/home/HomepageVehicleLookup";
+import mechanicStyles from "@/components/mechanic-assistant/mechanic-assistant.module.css";
 import { getCatalogMakeOptions } from "@/lib/makes/catalog";
 import { buildPublicMetadata } from "@/lib/seo";
 
@@ -32,6 +34,7 @@ export default async function HomePage() {
 
         <div className="garage-home-content garage-home-content-lookup">
           <HomepageVehicleLookup makes={makes} />
+          <Link href="/mechanic" className={mechanicStyles.homeCta}>Ask the Mechanic Assistant</Link>
         </div>
       </section>
     </main>

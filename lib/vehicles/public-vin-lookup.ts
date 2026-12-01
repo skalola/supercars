@@ -11,6 +11,33 @@ export type PublicVinLookupResult =
   | { ok: true; href: string; source: "existing" | "nhtsa" }
   | { ok: false; reason: "decode_failed" | "invalid_vin" | "model_not_found" | "upstream_error"; message: string };
 
+export async function lookupPublicVinIdentity(vin: string) {
+  const existing = await prisma.vehicle.findUnique({
+    where: { vin },
+    select: { year: true, model: { select: { name: true, slug: true, make: { select: { name: true, slug: true } } } } },
+  });
+  if (existing) return {
+    ok: true as const, make: existing.model.make.name, model: existing.model.name, year: existing.year,
+    makeSlug: existing.model.make.slug, modelSlug: existing.model.slug,
+  };
+
+  const { resolution, providerRecord } = await resolveVehicle({
+    request: { mode: "VIN", vin }, catalog: prismaVehicleCatalogResolver, vinProvider: nhtsaVinIdentityProvider,
+  });
+  const candidate = resolution.candidate;
+  if (resolution.status === "RESOLVED" && candidate && candidate.year !== null) return {
+    ok: true as const, make: candidate.makeName, model: candidate.modelName, year: candidate.year,
+    makeSlug: candidate.makeSlug, modelSlug: candidate.modelSlug, variant: candidate.variant,
+  };
+  const decoded = providerRecord && getDecodedVinIdentity(providerRecord);
+  if (decoded) return { ok: true as const, ...decoded };
+  return {
+    ok: false as const,
+    error: resolution.status === "PROVIDER_UNAVAILABLE" ? "VIN lookup is temporarily unavailable." : "This VIN could not be resolved. Choose a make and model instead.",
+    status: resolution.status === "PROVIDER_UNAVAILABLE" ? 503 : 422,
+  };
+}
+
 export async function lookupOrCreatePublicVehicle(vin: string): Promise<PublicVinLookupResult> {
   const existingVehicle = await prisma.vehicle.findUnique({
     where: { vin },

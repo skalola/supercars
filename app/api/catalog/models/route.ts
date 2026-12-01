@@ -7,7 +7,7 @@ const MAX_MAKES_PER_REQUEST = 100;
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
   if (searchParams.get("view") === "makes") {
-    const makes = (await getCatalogMakeOptions()).map(({ id, name }) => ({ id, name }));
+    const makes = (await getCatalogMakeOptions()).map(({ id, name, slug }) => ({ id, name, slug }));
     return NextResponse.json({ makes }, { headers: cacheHeaders() });
   }
   const modelId = searchParams.get("modelId");

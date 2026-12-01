@@ -44,6 +44,7 @@ export function VehicleUserActions({
   const router = useRouter();
   const { userId, isSignedIn, isReady, isOwner, saved, setSaved, refreshState } = useVehicleUserState();
   const [isPending, startTransition] = useTransition();
+  const mechanicHref = `/mechanic?${new URLSearchParams({ modelId, year: String(year) })}`;
 
   function toggleFavorite() {
     if (!isSignedIn) {
@@ -78,6 +79,7 @@ export function VehicleUserActions({
         <ServiceBookingModule vin={vin} makeName={make} defaultRule={defaultRule} />
         <Link href={`/vehicle/${vin}/edit`}><span aria-hidden="true">＋</span>Add Mod</Link>
         <Link href={matchingPartsHref}><span aria-hidden="true">⌘</span>View Parts</Link>
+        <Link href={mechanicHref}>Ask the mechanic</Link>
         <OwnerSaleControls vin={vin} isForSale={Boolean(listing)} askingPrice={listing?.askingPrice ?? null} />
       </aside>
     );
@@ -105,6 +107,7 @@ export function VehicleUserActions({
         {saved ? "Saved" : "Add to favorites"}
       </button>
       {!listing ? <Link href={matchingPartsHref}>View Parts</Link> : null}
+      <Link href={mechanicHref}>Ask the mechanic</Link>
     </aside>
   );
 }
