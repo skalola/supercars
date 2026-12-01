@@ -31,3 +31,13 @@ Sprint 2 began with consumer links to reviewed OEM evidence. The Assistant lists
 | [Mazda 05-001/17](https://static.nhtsa.gov/odi/tsbs/2017/MC-10123441-9999.pdf) | 2016–17 U.S. soft-top manual MX-5 with second- or third-gear grinding or hard shifting. Applies the published exclusive VIN cutoff to the 2017 model-year series. The 2016 model year uses the published build date to screen possible matches. | October 2017. Supersedes earlier 05-001/17 and 05-007/16 revisions. |
 
 Consumer output links to publisher documents and uses brief original scope summaries. The [source assessment](mechanic-intelligence-source-assessment.md#oem-bulletin-link-index) records the use review for these editions. OEM document ingestion, broader coverage, and more VIN range formats remain open.
+
+Sprint 3 started with local module-aware code lookup. The Assistant preserves the owner's scanner format for these codes, uses an exact suffix, and asks for the reporting module when it is missing or conflicting. It associates module names with the same scan line or an unambiguous follow-up. The code catalog receives only codes that still need a lookup, along with the make when available.
+
+| Scanner entry | Reviewed source and launch scope |
+| --- | --- |
+| `U3000-49` from EPS | [Honda 24-006](https://static.nhtsa.gov/odi/tsbs/2024/MC-10250331-0001.pdf). Indexed for the 2024 U.S. Civic. A shop confirms the steering fault and tests the 12-volt supply where appropriate. |
+| `U3000-49` from SRS | [Honda ServiceNews A21100B, version 3](https://static.nhtsa.gov/odi/tsbs/2022/MC-10206988-0001.pdf). Indexed for the 2020–21 U.S. Civic. A restraint shop confirms the fault before deciding which component needs service. |
+| `B2A60-99` from Driver Support | [Honda 23-022](https://static.nhtsa.gov/odi/tsbs/2023/MC-10232250-0001.pdf). The existing 2023 CR-V market and production-range checks now also require the reporting module. |
+
+These links follow the public link-index policy. Broader module coverage, heavy-duty J1939 interpretation, and legacy scanner formats remain open.

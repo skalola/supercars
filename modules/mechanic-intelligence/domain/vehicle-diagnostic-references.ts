@@ -1,7 +1,7 @@
-import { readDiagnosticCodeTokens } from "./diagnostic-code-reference";
 import { missingVehicleReferenceDetails, readVehicleReferenceFacts } from "./vehicle-reference-applicability";
 import { matchesVehicleReferenceVin } from "./vehicle-reference-vin-range";
 import { vehicleDiagnosticReferenceCatalog, type VehicleReference } from "./vehicle-diagnostic-reference-catalog";
+import { readScanCodeContext } from "./scan-module-context";
 
 export type DiagnosticVehicleIdentity = {
   makeSlug?: string;
@@ -12,6 +12,12 @@ export type DiagnosticVehicleIdentity = {
 
 export type DiagnosticBulletinLink = Pick<VehicleReference, "label" | "href" | "applicability" | "nextCheck">
   & { missingDetails: readonly string[] };
+
+const moduleScopedCodes = new Set(vehicleDiagnosticReferenceCatalog.flatMap(({ codes, scan }) => scan ? codes ?? [] : []));
+
+export function isModuleScopedCode(code: string) {
+  return moduleScopedCodes.has(code);
+}
 
 function normalizeModelSlug(make: string | undefined, model: string | undefined) {
   if (make === "mazda" && model && ["miata", "mx5", "mx-5-miata"].includes(model)) return "mx-5";
@@ -54,8 +60,14 @@ export function findVehicleDiagnosticReferences(message: string, codes: readonly
   );
   if (!candidates.length) return [];
   const facts = readVehicleReferenceFacts(message);
-  return candidates.flatMap(({ label, href, applicability, nextCheck, scope, vinRange, codes: referenceCodes, codeDetail }) => {
-    if (codeDetail && !readDiagnosticCodeTokens(message).some(({ base, detail }) => referenceCodes?.includes(base) && detail === codeDetail)) return [];
+  return candidates.flatMap(({ label, href, applicability, nextCheck, scope, vinRange, codes: referenceCodes, scan }) => {
+    if (scan) {
+      const matchesScan = referenceCodes?.some((code) => {
+        const reported = readScanCodeContext(message, code);
+        return !reported.ambiguous && reported.suffix === scan.suffix && reported.module === scan.module;
+      });
+      if (!matchesScan) return [];
+    }
     const checkVin = vinRange?.modelYear === year;
     const vinMatches = checkVin ? matchesVehicleReferenceVin(vinRange, selected?.vin) : undefined;
     if (vinMatches === false) return [];

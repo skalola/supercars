@@ -80,7 +80,7 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
     sources: [transmissionStopSource],
   };
 
-  const codeGuidance = getDiagnosticCodeGuidance(symptom, followUp, vehicle, codeCatalog);
+  const codeGuidance = getDiagnosticCodeGuidance(symptom, followUp, vehicle, codeCatalog, [rawSymptom, rawFollowUp].filter(Boolean).join(". "));
   if (codeGuidance) {
     if (codeGuidance.urgency === "IMMEDIATE") return codeGuidance;
     const diesel = getDieselCheckProgress(message);

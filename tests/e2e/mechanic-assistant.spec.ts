@@ -181,15 +181,37 @@ test("checks the selected VIN against the bulletin range without sending it to d
     await dialog.getByRole("button", { name: "Look up", exact: true }).click();
     await dialog.getByRole("button", { name: "Use vehicle" }).click();
     const diagnosis = page.waitForRequest((request) => request.url().includes("/api/catalog/diagnostic-codes?"));
-    await composer.fill("U.S. market. Adaptive cruise cuts out. Scanner says B2A60-99.");
+    await composer.fill("U.S. market. Adaptive cruise cuts out. Driver Support System: B2A60-99. A second code is B0001.");
     await composer.press("Enter");
     const request = await diagnosis;
-    expect([...new URL(request.url()).searchParams.entries()]).toEqual([["code", "B2A60"], ["make", "honda"]]);
+    expect([...new URL(request.url()).searchParams.entries()]).toEqual([["code", "B0001"], ["make", "honda"]]);
     expect(request.postData()).toBeNull();
     await expect(page.getByRole("heading", { name: /^B2A60-99/ })).toBeVisible();
     await expect(bulletin).toHaveCount(inRange ? 1 : 0);
     await expect(page.getByRole("log")).not.toContainText(vin);
   }
+});
+
+test("keeps scanner format and uses the reporting module supplied in a follow-up", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto("/mechanic");
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/api/catalog/diagnostic-codes")) requests.push(request.url());
+  });
+  const composer = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await composer.fill("2024 Honda Civic. U.S. market. Scanner shows u3000:49.");
+  await composer.press("Enter");
+  const bulletin = page.getByRole("link", { name: /Honda bulletin 24-006/ });
+  await expect(page.getByRole("heading", { name: "u3000:49 needs scan details" })).toBeVisible();
+  await expect(page.getByText("Which control module reported this code?")).toBeVisible();
+  await expect(bulletin).toHaveCount(0);
+  const followUp = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await followUp.fill("EPS: u3000:49");
+  await followUp.press("Enter");
+  await expect(page.getByRole("heading", { name: "u3000:49 — Electric power steering" })).toBeVisible();
+  await expect(bulletin).toBeVisible();
+  expect(requests).toEqual([]);
 });
 
 test("looks up generic body and make-specific codes without sending the conversation", async ({ page }) => {

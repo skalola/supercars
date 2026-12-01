@@ -39,8 +39,8 @@ export async function seedE2eFixtures() {
         update: { ...user, passwordHash },
       });
     }
-    // Login rate-limit state belongs only to this disposable test database.
-    await prisma.actionRateLimit.deleteMany({ where: { action: "credential_login" } });
+    // Start each suite with fresh counters in the disposable test database.
+    await prisma.actionRateLimit.deleteMany({ where: { action: { in: ["credential_login", "public_vin_lookup"] } } });
 
     await prisma.make.upsert({ where: { id: "e2e-ferrari" }, create: { id: "e2e-ferrari", name: "Ferrari", slug: "ferrari" }, update: {} });
     await prisma.make.upsert({ where: { id: "e2e-lamborghini" }, create: { id: "e2e-lamborghini", name: "Lamborghini", slug: "lamborghini" }, update: {} });

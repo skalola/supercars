@@ -122,7 +122,7 @@ test("uses the 2017 MX-5 VIN cutoff and keeps contradictory build dates out", ()
 
 test("checks separate inclusive CR-V VIN ranges and the exact scanner suffix", () => {
   const crv = { makeSlug: "honda", modelSlug: "cr-v", year: 2023 };
-  const symptom = "U.S. market. Adaptive cruise cuts out. Scanner says B2A60-99.";
+  const symptom = "U.S. market. Adaptive cruise cuts out. Driver Support System: B2A60-99.";
   assert.deepEqual(getConsumerGuidance(symptom, undefined, crv).vehicleReferences?.[0]?.missingDetails, ["VIN range"]);
   assert.deepEqual(getConsumerGuidance(symptom, undefined, { ...crv, vin: "invalid" }).vehicleReferences?.[0]?.missingDetails, ["VIN range"]);
   for (const vin of ["2HKRS3AA0P0000001", "2HKRS3AA0P0000754", "2HKRS3AA0P0300001", "5J6RS3AA0P0000008"]) {
@@ -138,6 +138,33 @@ test("checks separate inclusive CR-V VIN ranges and the exact scanner suffix", (
   for (const prompt of [symptom.replace("-99", "-96"), symptom.replace("-99", ""), symptom.replace("U.S.", "Canadian")]) {
     assert.deepEqual(getConsumerGuidance(prompt, undefined, { ...crv, vin: "2HKRS3AA0P0000001" }).vehicleReferences, [], prompt);
   }
+});
+
+test("uses the reporting module and exact scanner suffix before selecting Civic evidence", () => {
+  const eps = "2024 Honda Civic. U.S. market. EPS: u3000:49.";
+  const steering = getConsumerGuidance(eps);
+  assert.equal(steering.title, "u3000:49 — Electric power steering");
+  assert.equal(getConsumerGuidance(eps.replace(":49", ":49-2F")).title, "u3000:49-2F — Electric power steering");
+  assert.match(steering.vehicleReferences?.[0]?.label ?? "", /24-006/);
+  assert.match(steering.vehicleReferences?.[0]?.applicability ?? "", /12-volt battery under load/);
+  const restraints = getConsumerGuidance("2021 Honda Civic. U.S. market. SRS reports U3000-49.");
+  assert.match(restraints.title, /Airbag and restraint/);
+  assert.match(restraints.vehicleReferences?.[0]?.href ?? "", /MC-10206988/);
+  assert.equal(restraints.showParts, undefined);
+
+  for (const text of [
+    eps.replace("EPS:", "ABS:"), eps.replace("EPS:", "not from EPS:"), eps.replace("EPS:", ""),
+    eps.replace(":49", ":50"), eps.replace(":49", ":4"), `${eps} SRS: U3000-49.`, `${eps} EPS: U3000-50.`,
+    eps.replace("EPS:", "EPS: C1234, code"), eps.replace("EPS:", "").replace(":49", ":49 from EPS or SRS"),
+  ]) {
+    assert.deepEqual(getConsumerGuidance(text).vehicleReferences, [], text);
+  }
+  assert.match(getConsumerGuidance(eps.replace("EPS:", "")).question ?? "", /Which control module/);
+  assert.match(getConsumerGuidance(eps.replace(":49", "")).question ?? "", /What suffix/);
+  assert.match(getConsumerGuidance(eps.replace(":49", ":4")).title, /u3000:4 needs/);
+  assert.match(getConsumerGuidance(eps.replace("EPS:", ""), "It came from the EPS").title, /Electric power steering/);
+  assert.match(getConsumerGuidance(eps.replace("EPS:", ""), "EPS: U3000-49").title, /Electric power steering/);
+  assert.equal(getConsumerGuidance(`${eps} I can't steer now.`).urgency, "IMMEDIATE");
 });
 
 test("uses the reviewed bulletin revision only in the indexed vehicle and symptom scope", () => {

@@ -4,7 +4,8 @@ import { describeCatalogCode } from "./diagnostic-catalog-guidance";
 import type { DiagnosticCatalogEntries } from "./diagnostic-catalog";
 import { prioritizeDiagnosticInspections } from "./diagnostic-inspection-priorities";
 import { getMisfireCheckProgress, movedMisfireCode } from "./powertrain-check-follow-up";
-import { findVehicleDiagnosticReferences, type DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
+import { findVehicleDiagnosticReferences, isModuleScopedCode, type DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
+import { readScanCodeContext } from "./scan-module-context";
 
 const warningLamp = /\b(?:check[- ]engine (?:light|lamp)|malfunction indicator (?:light|lamp)|CEL|MIL)\b/i;
 const flashing = /\b(?:flash(?:es|ing|ed)?|blink(?:s|ing|ed)?)\b/i;
@@ -13,12 +14,13 @@ const flashingLightSource = {
   href: "https://techinfo.honda.com/rjanisis/pubs/om/ah/at202424iom/enu/details/131229047-15984.html",
 };
 
-export function getDiagnosticCodeGuidance(symptom: string, followUp: string | undefined, vehicle?: DiagnosticVehicleIdentity, catalog?: DiagnosticCatalogEntries): ConsumerGuidance | undefined {
+export function getDiagnosticCodeGuidance(symptom: string, followUp: string | undefined, vehicle?: DiagnosticVehicleIdentity, catalog?: DiagnosticCatalogEntries, scanText?: string): ConsumerGuidance | undefined {
   const text = [symptom, followUp].filter(Boolean).join(". ");
   const codes = extractDiagnosticCodes(text);
   const originalMisfire = codes.find((entry) => getDiagnosticCodeReference(entry)?.family === "MISFIRE");
   const updatedMisfire = originalMisfire ? movedMisfireCode(originalMisfire, followUp) : undefined;
-  const code = updatedMisfire ?? originalMisfire ?? codes.find((entry) => getDiagnosticCodeReference(entry) || catalog?.[entry]) ?? codes[0];
+  const code = updatedMisfire ?? originalMisfire ?? codes.find((entry) => getDiagnosticCodeReference(entry) || isModuleScopedCode(entry))
+    ?? codes.find((entry) => catalog?.[entry]) ?? codes[0];
   const entry = code ? getDiagnosticCodeReference(code) : undefined;
   const unnegated = text.replace(/\b(?:not|never|no)\s+(?:flash\w*|blink\w*)\b/gi, "");
   // Require a report about the warning lamp or a direct reply to the misfire question.
@@ -33,7 +35,8 @@ export function getDiagnosticCodeGuidance(symptom: string, followUp: string | un
     sources: [flashingLightSource],
   };
   if (!code) return undefined;
-  const vehicleReferences = findVehicleDiagnosticReferences(text, codes, vehicle);
+  const scoped = isModuleScopedCode(code);
+  const vehicleReferences = findVehicleDiagnosticReferences(text, scoped ? [code] : codes, vehicle);
   const vehicleReported = Boolean(vehicle?.year) || /\b(?:19[8-9]\d|20[0-3]\d)\s+[a-z][a-z\d-]+\s+[a-z\d][\w-]+/i.test(text);
   const tokens = readDiagnosticCodeTokens(text);
   const displayCodes = (base: string) => {
@@ -46,15 +49,35 @@ export function getDiagnosticCodeGuidance(symptom: string, followUp: string | un
   const fallback = catalogEntry ? describeCatalogCode(code, catalogEntry) : undefined;
   const extraCodes = codes.filter((other) => other !== code);
   const otherCodes = extraCodes.map((other) => {
+    if (isModuleScopedCode(other)) return `${displayCodes(other)} — check the reporting module and vehicle`;
     const meaning = getDiagnosticCodeReference(other)?.meaning ?? catalog?.[other]?.title ?? "definition unavailable here";
     const scope = !getDiagnosticCodeReference(other) && catalog?.[other]?.scope === "MAKE" ? " (make reference)" : "";
     return `${displayCodes(other)} — ${meaning}${scope}`;
   });
   const otherSources = extraCodes.flatMap((other) => {
+    if (isModuleScopedCode(other)) return [];
     const curated = getDiagnosticCodeReference(other);
     const imported = catalog?.[other];
     return curated?.sources ?? (imported ? [describeCatalogCode(other, imported).source] : []);
   });
+  if (scoped) {
+    const scan = readScanCodeContext(scanText ?? text, code);
+    const supported = vehicleReferences.length > 0;
+    const question = scan.ambiguous ? "Which exact code and reporting module appear together on the same scan line?"
+      : !scan.suffix && !scan.module ? "What full code, including the suffix, and module name does your scanner show?"
+      : !scan.suffix ? "What suffix does the scanner show after the code?"
+      : !scan.module ? "Which control module reported this code?"
+      : !vehicleReported ? "What’s the year, make, and model?"
+      : !supported ? "What description and warning does the scanner show for that module?" : undefined;
+    return {
+      urgency: "UNDETERMINED", topic: "DIAGNOSTIC_CODE",
+      title: supported && scan.module ? `${scan.rawCode} — ${scan.module}` : `${scan.rawCode} needs scan details`,
+      detail: supported
+        ? "The code and reporting module point to the reference below. Compare its vehicle requirements and have a shop confirm the fault before replacing parts."
+        : "The reporting module and full code determine which vehicle-specific reference applies.",
+      question, otherCodes, vehicleReferences, sources: otherSources,
+    };
+  }
   if (fallback && !entry) return {
     urgency: "UNDETERMINED", topic: "DIAGNOSTIC_CODE",
     title: `${displayCodes(code)} — ${fallback.meaning}`,

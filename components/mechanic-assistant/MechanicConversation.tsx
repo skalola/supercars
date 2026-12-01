@@ -8,6 +8,7 @@ import { CONSUMER_GUIDANCE_LIMIT, getConsumerGuidance, type ConsumerGuidance } f
 import { extractDiagnosticCodes, getDiagnosticCodeReference } from "@/modules/mechanic-intelligence/domain/diagnostic-code-reference";
 import { resolveDiagnosticMake, type DiagnosticCatalogEntries } from "@/modules/mechanic-intelligence/domain/diagnostic-catalog";
 import { reportsVehicleCheck } from "@/modules/mechanic-intelligence/domain/vehicle-check-follow-up";
+import { isModuleScopedCode } from "@/modules/mechanic-intelligence/domain/vehicle-diagnostic-references";
 import { GarageVehiclePicker } from "./GarageVehiclePicker";
 import { MechanicAssessment } from "./MechanicAssessment";
 import { MechanicPartsLink } from "./MechanicPartsLink";
@@ -36,7 +37,10 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
     const message = draft.trim();
     if (!message || message.length > CONSUMER_GUIDANCE_LIMIT) return;
     const isReportedCheck = previous?.guidance.pendingCheck && reportsVehicleCheck(previous.guidance.pendingCheck, message);
-    const newCodeQuestion = previous?.guidance.topic === "DIAGNOSTIC_CODE" && !isReportedCheck && extractDiagnosticCodes(message).length > 0
+    const messageCodes = extractDiagnosticCodes(message);
+    const isScopedCodeFollowUp = previous?.guidance.question && messageCodes.some(isModuleScopedCode)
+      && messageCodes.every((code) => extractDiagnosticCodes(previous.observations.join(". ")).includes(code));
+    const newCodeQuestion = previous?.guidance.topic === "DIAGNOSTIC_CODE" && !isReportedCheck && !isScopedCodeFollowUp && messageCodes.length > 0
       && !/\b(?:also|alongside|along with|as well|too)\b/i.test(message);
     const continuing = previous && !newCodeQuestion
       && (previous.guidance.question || previous.guidance.topic === "DIAGNOSTIC_CODE" || previous.guidance.urgency === "IMMEDIATE"
@@ -52,7 +56,7 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
       ? previous.guidance : nextGuidance;
     const id = ++nextTurnId.current;
     const text = observations.join(". ");
-    const codes = guidance.urgency === "IMMEDIATE" ? [] : extractDiagnosticCodes(text).filter((code) => !getDiagnosticCodeReference(code));
+    const codes = guidance.urgency === "IMMEDIATE" ? [] : extractDiagnosticCodes(text).filter((code) => !getDiagnosticCodeReference(code) && !isModuleScopedCode(code));
     setTurns((current) => [...current, { id, message, observations, guidance, ownerId: vehicle ? selection.ownerId : null, lookingUp: codes.length > 0 }]);
     setDraft("");
     if (!codes.length) return;

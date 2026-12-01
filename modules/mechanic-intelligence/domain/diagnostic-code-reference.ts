@@ -85,8 +85,8 @@ export function extractDiagnosticCodes(message: string) {
 }
 
 export function readDiagnosticCodeTokens(message: string) {
-  return [...message.toUpperCase().matchAll(/\b([PBCU][0-3][0-9A-F]{3})(?:[-:]?([0-9A-F]{2}))?\b/g)]
-    .map(([, base, detail]) => ({ base, detail }));
+  return [...message.matchAll(/\b([PBCU][0-3][0-9A-F]{3})(?:(?:[ \t]*[-–:][ \t]*)?([0-9A-F]{2})(?:[-–][0-9A-F]{2})?)?\b/gi)]
+    .map(([raw, base, detail]) => ({ raw, base: base.toUpperCase(), detail: detail?.toUpperCase() }));
 }
 
 export function getDiagnosticCodeReference(code: string): DiagnosticReference | undefined {

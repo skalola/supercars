@@ -1,5 +1,6 @@
 import type { VehicleReferenceScope } from "./vehicle-reference-applicability";
 import type { VehicleReferenceVinRange } from "./vehicle-reference-vin-range";
+import type { ScanModule } from "./scan-module-context";
 
 export type VehicleReference = {
   makeSlug: string;
@@ -13,7 +14,7 @@ export type VehicleReference = {
   excludes?: RegExp;
   scope?: VehicleReferenceScope;
   vinRange?: VehicleReferenceVinRange;
-  codeDetail?: string;
+  scan?: { module: ScanModule; suffix: string };
   applicability: string;
   nextCheck?: string;
   label: string;
@@ -73,7 +74,7 @@ export const vehicleDiagnosticReferenceCatalog: readonly VehicleReference[] = [
   },
   {
     makeSlug: "honda", modelSlug: "cr-v", yearFrom: 2023, yearTo: 2023,
-    codes: ["B2A60"], codeDetail: "99", scope: unitedStates,
+    codes: ["B2A60"], scan: { suffix: "99", module: "Driver support system" }, scope: unitedStates,
     vinRange: {
       modelYear: 2023, yearCode: "P", ranges: [
         ["2HKRS3", 1, 754], ["2HKRS3", 300001, 300942],
@@ -85,6 +86,20 @@ export const vehicleDiagnosticReferenceCatalog: readonly VehicleReference[] = [
     label: "Honda bulletin 23-022 — 2023 CR-V driver-assistance warning",
     applicability: "Avoid relying on adaptive cruise control or collision-mitigation braking while the warning is active. Ask Honda to confirm the Driver Support System code and check the camera software.",
     href: "https://static.nhtsa.gov/odi/tsbs/2023/MC-10232250-0001.pdf",
+  },
+  {
+    makeSlug: "honda", modelSlug: "civic", yearFrom: 2024, yearTo: 2024,
+    codes: ["U3000"], scan: { suffix: "49", module: "Electric power steering" }, scope: unitedStates,
+    label: "Honda bulletin 24-006 — Civic power steering and low voltage",
+    applicability: "If the electric steering warning is on, ask a shop to test the 12-volt battery under load and confirm the steering code before replacing parts.",
+    href: "https://static.nhtsa.gov/odi/tsbs/2024/MC-10250331-0001.pdf",
+  },
+  {
+    makeSlug: "honda", modelSlug: "civic", yearFrom: 2020, yearTo: 2021,
+    codes: ["U3000"], scan: { suffix: "49", module: "Airbag and restraint system" }, scope: unitedStates,
+    label: "Honda ServiceNews A21100B — Civic restraint-system fault",
+    applicability: "Arrange a qualified restraint-system inspection. Ask the shop to verify the fault and inspect the seat-weight sensing system before deciding whether the restraint module needs repair.",
+    href: "https://static.nhtsa.gov/odi/tsbs/2022/MC-10206988-0001.pdf",
   },
   {
     makeSlug: "toyota", modelSlug: "prius", yearFrom: 2013, yearTo: 2015,
