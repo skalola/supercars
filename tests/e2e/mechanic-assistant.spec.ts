@@ -155,6 +155,21 @@ test("uses symptom knowledge to refine an HVAC check across chat turns", async (
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
 
+test("recognizes common brake and gearbox wording without a fault code", async ({ page }) => {
+  await page.goto("/mechanic");
+  const composer = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await composer.fill("2019 Subaru Outback. I hear a grindng sound when braking. The pedal feels normal.");
+  await composer.press("Enter");
+  await expect(page.getByRole("list", { name: "What to check next" })).toContainText("pads, rotors, and hardware");
+  await page.getByRole("button", { name: "New chat" }).click();
+  await composer.fill("2016 Mazda Miata with a stick shift. The tranny is grindng into 2nd.");
+  await composer.press("Enter");
+  await expect(page.getByRole("list", { name: "What to check next" })).toContainText("Avoid forcing the shift");
+  await expect(page.getByRole("link", { name: /Mazda bulletin 05-001\/17/ })).toBeVisible();
+  await expect(page.getByText(/before September 6, 2016/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
+
 test("Garage selection only applies to the signed-in viewer and disappears after logout", async ({ page }) => {
   await page.goto("/login?returnTo=%2Fmechanic");
   await page.getByRole("textbox", { name: "Username or email" }).fill(USERS.owner.email);

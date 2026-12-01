@@ -9,15 +9,17 @@ type VehicleReference = {
   modelSlug: string;
   yearFrom: number;
   yearTo: number;
-  codes: readonly string[];
+  codes?: readonly string[];
   requiresAllCodes?: boolean;
+  system?: string;
   observation?: RegExp;
   excludes?: RegExp;
   applicability: string;
+  nextCheck?: string;
   label: string;
   href: string;
 };
-export type DiagnosticBulletinLink = Pick<VehicleReference, "label" | "href" | "applicability">;
+export type DiagnosticBulletinLink = Pick<VehicleReference, "label" | "href" | "applicability" | "nextCheck">;
 
 const fourCylinderMisfireCodes = ["P0300", "P0301", "P0302", "P0303", "P0304"];
 const bothBanksLean = ["P0171", "P0174"];
@@ -55,36 +57,62 @@ const references: readonly VehicleReference[] = [
     label: "GM bulletin 17-NA-391 — Canyon LGZ lean codes",
     href: "https://static.nhtsa.gov/odi/tsbs/2020/MC-10172780-9999.pdf",
   },
+  {
+    makeSlug: "mazda", modelSlug: "mx-5", yearFrom: 2016, yearTo: 2017,
+    system: "transmission",
+    observation: /\b(?:grind\w*|hard shift\w*|hard to shift)\b[^.!?]{0,48}\b(?:second|third|2nd|3rd)\b|\b(?:second|third|2nd|3rd)\b[^.!?]{0,22}\bgrind\w*/i,
+    excludes: /\b(?:automatic|rf|retractable fastback)\b/i,
+    applicability: "For certain 2016–17 soft-top manual MX-5s built before September 6, 2016. Ask Mazda to check the VIN and production date before applying the bulletin.",
+    label: "Mazda bulletin 05-001/17 — second- or third-gear grinding",
+    href: "https://static.nhtsa.gov/odi/tsbs/2017/MC-10123441-9999.pdf",
+  },
+  {
+    makeSlug: "tesla", modelSlug: "model-y", yearFrom: 2020, yearTo: 2026,
+    system: "high-voltage",
+    observation: /\b(?:red [^.?!]{0,12}charge[- ]port|charge[- ]port[^.?!]{0,20}\bred\b)/i,
+    applicability: "On a Model Y, a red charge-port light indicates charging failed or stopped. The touchscreen displays the fault details when available.",
+    nextCheck: "Check the Tesla touchscreen for the exact charging alert and note whether it happens at one charger or on other equipment too.",
+    label: "Tesla Model Y — charge-port status lights",
+    href: "https://service.tesla.com/docs/Public/diy/modely/en_us/GUID-07FBA723-779F-4CF0-B9A7-AA8076335CE4.html",
+  },
 ];
+
+function normalizeModelSlug(make: string | undefined, model: string | undefined) {
+  if (make === "mazda" && model && ["miata", "mx5", "mx-5-miata"].includes(model)) return "mx-5";
+  return model;
+}
 
 function statedVehicles(message: string) {
   // The structured picker supports the full catalog. Free text accepts explicit
   // year/make/model mentions and preserves common model-changing suffixes.
   return [...message.toLowerCase().matchAll(
-    /\b(19\d{2}|20\d{2})\s+([a-z][\w-]*)\s+([\w-]+)(?:\s+(type[- ]r|hybrid|phv|prime|plug[- ]in|c|v)\b)?/g,
+    /\b(19\d{2}|20\d{2})\s+([a-z][\w-]*)\s+(model\s+[3sxy]\b|[\w-]+)(?:\s+(type[- ]r|hybrid|phv|prime|plug[- ]in|c|v)\b)?/g,
   )].map(([, year, make, model, suffix]) => ({
     makeSlug: make === "chevy" ? "chevrolet" : make,
-    modelSlug: suffix ? `${model}-${suffix.replaceAll(" ", "-")}` : model,
+    modelSlug: normalizeModelSlug(make, [model, suffix].filter(Boolean).join("-").replaceAll(" ", "-")),
     year: Number(year),
   }));
 }
 
-export function findVehicleDiagnosticReferences(message: string, codes: readonly string[], selected?: DiagnosticVehicleIdentity): DiagnosticBulletinLink[] {
+export function findVehicleDiagnosticReferences(message: string, codes: readonly string[], selected?: DiagnosticVehicleIdentity, symptomSystem?: string): DiagnosticBulletinLink[] {
   const [stated, ...otherVehicles] = statedVehicles(message);
+  const selectedModelSlug = normalizeModelSlug(selected?.makeSlug, selected?.modelSlug);
   if (otherVehicles.some((vehicle) => vehicle.makeSlug !== stated.makeSlug || vehicle.modelSlug !== stated.modelSlug || vehicle.year !== stated.year)) return [];
   // A typed identity conflicting with a selected vehicle is too ambiguous to cite a bulletin.
   if (stated && selected && (
     (selected.makeSlug && selected.makeSlug !== stated.makeSlug) ||
-    (selected.modelSlug && selected.modelSlug !== stated.modelSlug) ||
+    (selectedModelSlug && selectedModelSlug !== stated.modelSlug) ||
     (selected.year && selected.year !== stated.year)
   )) return [];
-  const identity = stated ?? selected;
+  const identity = stated ?? { ...selected, modelSlug: selectedModelSlug };
   if (!identity?.year || !identity.makeSlug || !identity.modelSlug) return [];
   const { year, makeSlug, modelSlug } = identity;
   return references.filter((entry) => entry.makeSlug === makeSlug && entry.modelSlug === modelSlug
     && year >= entry.yearFrom && year <= entry.yearTo
     && !entry.excludes?.test(message)
     && (!entry.observation || entry.observation.test(message))
-    && (entry.requiresAllCodes ? entry.codes.every((code) => codes.includes(code)) : entry.codes.some((code) => codes.includes(code))),
-  ).map(({ label, href, applicability }) => ({ label, href, applicability }));
+    && (entry.codes
+      ? (entry.requiresAllCodes ? entry.codes.every((code) => codes.includes(code)) : entry.codes.some((code) => codes.includes(code)))
+      : Boolean(entry.observation && symptomSystem && entry.system === symptomSystem)),
+  ).map(({ label, href, applicability, nextCheck }) => ({ label, href, applicability, nextCheck }));
 }

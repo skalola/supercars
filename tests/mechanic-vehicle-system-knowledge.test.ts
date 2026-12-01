@@ -14,7 +14,7 @@ const systemPrompts: Record<string, string> = {
   "starting-charging": "The battery keeps dying",
   transmission: "The transmission slips",
   driveline: "Clicking when I turn",
-  brakes: "Grinding when braking",
+  brakes: "My ABS warning light is on",
   "steering-suspension": "Clunking over bumps",
   "wheels-tires": "My tire keeps losing air",
   "electrical-electronics": "The fuse keeps blowing",

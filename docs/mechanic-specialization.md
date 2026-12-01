@@ -44,3 +44,15 @@ The consumer Assistant has a shared reference for 21 systems. Each entry has a p
 | Cabin and service | HVAC, body and water ingress, maintenance and service history |
 
 We used the [ASE task guide](https://ase.com/tests/a1-a9/) to check major service-system coverage and linked public technical references for individual topics. A system entry means basic explanation and symptom guidance are available. Exact thresholds, repair steps, model-specific configuration and tools, and confirmed parts fitment require the applicable vehicle evidence. The existing reviewed knowledge adapter and commercial release gate govern those uses. The [offline foundation report](../scripts/mechanic-foundation-report.ts) lists the consumer entries separately from manufacturer validation.
+
+## Language handling and remaining gaps
+
+The Assistant recognizes common driver phrases, workshop abbreviations, and one-edit typos in a bounded automotive vocabulary. Text stays as typed in the conversation. The interpretation layer retains negation and asks for confirmation when characters in a scan code are ambiguous. Examples include brake grinding, grinding into a specific gear, overnight battery drain, and EV charge-port wording. Recheck those examples alongside negative safety cases when changing the vocabulary.
+
+| Gap | What still needs coverage |
+| --- | --- |
+| Vehicle-specific service information | More approved OEM bulletins and manuals by model, year, engine, production range and region. Exact test sequences, electrical pinouts, specifications, calibration triggers, and service limits remain vehicle-specific. |
+| Proprietary and legacy codes | Control-module-specific variants, UDS suffix semantics, pre-OBD-II, wider heavy-duty J1939, and manufacturer data for models absent from the public indexes. |
+| Diagnosis from test results | Deeper decision trees for each system, including passive checks, measurements, conflicting observations, follow-up decisions, and verification after a repair. The current foundation supplies useful first checks. |
+| Repair and parts recommendations | Verified fitment, applicable tool and procedure requirements, part supersessions, and evidence that distinguishes a suspected part from a confirmed fault. |
+| Language and validation | Regional jargon, other languages, misspellings beyond the bounded vocabulary, and multi-symptom conversations. Independently confirmed repair outcomes are still needed for an accuracy benchmark. |

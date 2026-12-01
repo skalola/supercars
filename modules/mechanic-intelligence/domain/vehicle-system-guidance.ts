@@ -1,18 +1,24 @@
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { VEHICLE_SYSTEM_KNOWLEDGE } from "./vehicle-system-knowledge";
+import { findVehicleDiagnosticReferences, type DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
 
 const educationRequest = /\b(?:what (?:is|are)|how (?:do|does)|what (?:does|do) .{1,60}\bdo|explain|tell me about|difference between|purpose of)\b/i;
 
-export function getVehicleSystemGuidance(message: string, followUp?: string): ConsumerGuidance | undefined {
+export function getVehicleSystemGuidance(message: string, followUp?: string, vehicle?: DiagnosticVehicleIdentity): ConsumerGuidance | undefined {
   const symptom = VEHICLE_SYSTEM_KNOWLEDGE.find((system) => system.symptom.test(message));
-  if (symptom) return {
-    urgency: "UNDETERMINED",
-    title: symptom.title,
-    detail: symptom.discriminator,
-    nextChecks: [symptom.refinements?.find(({ match }) => match.test(message))?.nextCheck ?? symptom.nextCheck],
-    question: followUp || symptom.answeredBy?.test(message) ? undefined : symptom.question,
-    sources: [symptom.source],
-  };
+  if (symptom) {
+    const vehicleReferences = findVehicleDiagnosticReferences(message, [], vehicle, symptom.id);
+    const nextCheck = symptom.refinements?.find(({ match }) => match.test(message))?.nextCheck ?? symptom.nextCheck;
+    return {
+      urgency: "UNDETERMINED",
+      title: symptom.title,
+      detail: symptom.discriminator,
+      nextChecks: [...vehicleReferences.flatMap((reference) => reference.nextCheck ? [reference.nextCheck] : []), nextCheck],
+      question: followUp || symptom.answeredBy?.test(message) ? undefined : symptom.question,
+      sources: [symptom.source],
+      vehicleReferences,
+    };
+  }
 
   if (!educationRequest.test(message)) return undefined;
   const systems = VEHICLE_SYSTEM_KNOWLEDGE.filter((system) => system.concepts.test(message)).slice(0, 2);

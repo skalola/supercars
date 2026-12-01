@@ -3,6 +3,7 @@ import type { DiagnosticCatalogEntries } from "./diagnostic-catalog";
 import { triageUnresolvedSymptom } from "./symptom-triage";
 import { getVehicleSystemGuidance } from "./vehicle-system-guidance";
 import { getAdditionalUrgentVehicleGuidance } from "./vehicle-urgent-guidance";
+import { hasAmbiguousScanCode, normalizeDiagnosticWording } from "./diagnostic-wording";
 import type { DiagnosticBulletinLink, DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
 
 export const CONSUMER_GUIDANCE_LIMIT = 500;
@@ -40,7 +41,9 @@ const topics: { match: RegExp; question: string }[] = [
     question: "From a safe distance, where did you first notice the fluid, and were there any warning lights?" },
 ];
 
-export function getConsumerGuidance(symptom: string, followUp?: string, vehicle?: DiagnosticVehicleIdentity, codeCatalog?: DiagnosticCatalogEntries): ConsumerGuidance {
+export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, vehicle?: DiagnosticVehicleIdentity, codeCatalog?: DiagnosticCatalogEntries): ConsumerGuidance {
+  const symptom = normalizeDiagnosticWording(rawSymptom);
+  const followUp = rawFollowUp ? normalizeDiagnosticWording(rawFollowUp) : undefined;
   const message = [symptom, followUp].filter(Boolean).join(". ");
   if (/\b(?:on fire|caught fire|flames|smoke (?:pouring |coming )?(?:from|out of) (?:under )?(?:the )?(?:hood|bonnet|dashboard|battery|engine bay))\b/i.test(message)) {
     return {
@@ -49,7 +52,7 @@ export function getConsumerGuidance(symptom: string, followUp?: string, vehicle?
       sources: [fireSource],
     };
   }
-  if (/\b(?:brakes? (?:failed|stopped working|won['’]t work|don['’]t work)|brake pedal (?:went |goes |sank )?(?:all the way )?to the floor|(?:lost|no|loss of) (?:braking|steering)|can['’]t steer|steering (?:failed|stopped working))\b/i.test(message)) {
+  if (/\b(?:brakes? (?:failed|stopped working|won['’]t work|don['’]t work)|brake pedal (?:went |goes |sank |sinks )?(?:all the way )?to (?:the )?floor|(?:lost|no|loss of) (?:braking|steering)|can['’]t steer|steering (?:failed|stopped working))\b/i.test(message)) {
     return {
       urgency: "IMMEDIATE", title: "Stop driving as soon as it’s safe",
       detail: "Get to a safe location and arrange roadside assistance or towing. Call local emergency services if anyone is in immediate danger.",
@@ -68,6 +71,12 @@ export function getConsumerGuidance(symptom: string, followUp?: string, vehicle?
 
   const codeGuidance = getDiagnosticCodeGuidance(symptom, followUp, vehicle, codeCatalog);
   if (codeGuidance) return codeGuidance;
+  if (hasAmbiguousScanCode(message)) return {
+    urgency: "UNDETERMINED", title: "Confirm the code on the scanner",
+    detail: "The code you typed contains an ambiguous character. Check the scanner for zero versus O, or one versus I, and copy the full code and module name before we use a definition.",
+    question: "What exact code and module does the scanner show?",
+    sources: [],
+  };
 
   if (startingSymptom.test(message)) {
     if (noCrank.test(message)) {
@@ -120,7 +129,7 @@ export function getConsumerGuidance(symptom: string, followUp?: string, vehicle?
     sources: [recallSource],
   };
 
-  const symptomGuidance = triageUnresolvedSymptom(message, Boolean(followUp)) ?? getVehicleSystemGuidance(message, followUp);
+  const symptomGuidance = triageUnresolvedSymptom(message, Boolean(followUp)) ?? getVehicleSystemGuidance(message, followUp, vehicle);
   if (symptomGuidance) return symptomGuidance;
 
   if (!followUp) return {

@@ -96,3 +96,36 @@ test("misfire follow-ups escalate flashing and withhold a parts suggestion from 
   assert.match(part.detail, /hold off on buying a part/);
   assert.equal(part.showParts, undefined);
 });
+
+test("understands owner wording, mechanic jargon, and bounded mechanical typos", () => {
+  for (const prompt of [
+    "2019 Subaru Outback. I hear a grinding sound when braking. The pedal feels normal.",
+    "My breaks are grindng at low speed.",
+    "There's a scraping noise when I hit the brakes.",
+  ]) {
+    const guidance = getConsumerGuidance(prompt);
+    assert.match(guidance.nextChecks?.[0] ?? "", /pads, rotors, and hardware/, prompt);
+    assert.equal(guidance.question, undefined);
+  }
+  for (const prompt of [
+    "2016 Mazda MX-5 Miata manual. It grinds going into second when it's cold. The other gears feel normal.",
+    "2016 Mazda Miata with a stick shift. The tranny is grindng into 2nd.",
+  ]) {
+    const guidance = getConsumerGuidance(prompt);
+    assert.match(guidance.nextChecks?.[0] ?? "", /Avoid forcing the shift/);
+    assert.match(guidance.vehicleReferences?.[0]?.applicability ?? "", /soft-top manual.*September 6, 2016/);
+  }
+  assert.deepEqual(getConsumerGuidance("2017 Mazda MX-5 RF grinds into second gear").vehicleReferences, []);
+  assert.deepEqual(getConsumerGuidance("2020 Mazda MX-5 grinds into second gear").vehicleReferences, []);
+  assert.match(getConsumerGuidance("2023 Tesla Model Y wont charge at home. The charge port light is red.").nextChecks?.[0] ?? "", /touchscreen/);
+  assert.equal(getConsumerGuidance("My batt is flat overnight").question, undefined);
+});
+
+test("recognizes misspelled urgent symptoms and preserves negation and scan identifiers", () => {
+  assert.equal(getConsumerGuidance("CEL is flahsing and I'm seeing P0302").urgency, "IMMEDIATE");
+  assert.equal(getConsumerGuidance("CEL aint flashng and I'm seeing P0302").urgency, "UNDETERMINED");
+  assert.equal(getConsumerGuidance("My brake pedal went to floor").urgency, "IMMEDIATE");
+  const uncertain = getConsumerGuidance("My scan code says P03O2");
+  assert.equal(uncertain.title, "Confirm the code on the scanner");
+  assert.match(uncertain.question ?? "", /exact code and module/);
+});
