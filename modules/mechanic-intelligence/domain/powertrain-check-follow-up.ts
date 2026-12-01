@@ -1,0 +1,113 @@
+import { extractDiagnosticCodes } from "./diagnostic-code-reference";
+
+const coilSource = { label: "Honda service example for isolating a cylinder misfire", href: "https://static.nhtsa.gov/odi/tsbs/2016/SB-10084296-2280.pdf#page=3" };
+const cylinderSource = { label: "Honda service example for evaluating misfire causes", href: "https://static.nhtsa.gov/odi/tsbs/2021/MC-10191759-0001.pdf" };
+const manualSource = { label: "GM manual transmission and clutch symptom reference", href: "https://static.nhtsa.gov/odi/tsbs/2014/SB-10056256-9312.pdf" };
+const shiftSource = { label: "GM example of comparing transmission scan data during shifts", href: "https://static.nhtsa.gov/odi/tsbs/2024/MC-11010971-0001.pdf#page=5" };
+
+const movedMisfire = /\b(?:misfire|fault|(?:misfire )?code)\b[^.!?]{0,24}\b(?:moved|followed|changed cylinders)\b/i;
+const stayedMisfire = /\b(?:misfire|fault|code)\b[^.!?]{0,30}\b(?:stayed|didn't move|did not move|didn't follow|did not follow|on the same cylinder)\b|\b(?:same cylinder|still on cylinder)\b/i;
+const swapReport = /\b(?:swapp?\w*|moved)\b[^.!?]{0,30}\b(?:coils?|(?:spark )?plugs?)\b/i;
+const compressionReport = /\b(?:low compression|compression (?:is |was |tested )?(?:low|lower)|compression test failed)\b/i;
+const negativeMove = /\b(?:not|never) (?:moved|followed)\b|\b(?:didn't|did not) (?:move|follow)\b/i;
+const engineOff = /\b(?:engine (?:is |was )?off|engine (?:is |was )?stopped|motor off)\b/i;
+const engineRunning = /\b(?:engine (?:is |was )?(?:on|running)|when running|while running)\b/i;
+const easyShifting = /\b(?:shift\w* (?:fine|normally|smoothly|easily)|goes into gear (?:normally|easily))\b/i;
+const difficultShifting = /\b(?:grind\w*|hard to shift|hard shift|won't go into gear|difficult to shift|bind\w*)\b/i;
+const rpmFlare = /\b(?:rpms?|engine speed|revs?)\s+(?:rises?|flares?|jumps?|shoots up|climbs?)\b[^.!?]{0,26}\b(?:without (?:the car |the truck )?(?:speed(?:ing|s)? up|accelerat\w*|more speed|speed increasing)|but (?:the car |the truck )?(?:speed )?doesn't (?:increase|speed up|rise|accelerate))\b/i;
+const delayInGear = /\b(?:takes (?:a few |several |\d+ )?(?:seconds|a while) to (?:engage|go into)|delayed engagement (?:into|in)) (?:drive|reverse)\b/i;
+const noDrive = /\b(?:(?:won't|doesn't|cannot|can't) (?:engage|go into) (?:any gear|drive or reverse)|(?:lost drive|stopped moving under its own power)|(?:dash|display|message|warning)\b[^.!?]{0,30}\b(?:do not drive|cannot be driven))\b/i;
+
+export const transmissionStopSource = { label: "Honda owner’s manual example for a do-not-drive warning", href: "https://techinfo.honda.com/rjanisis/pubs/om/ah/AT402525IOM/enu/details/131271047-3664.html" };
+
+export function reportsMisfireCheck(message: string) {
+  return [swapReport, movedMisfire, stayedMisfire, compressionReport].some((pattern) => pattern.test(message));
+}
+
+export function reportsTransmissionCheck(message: string) {
+  return [engineOff, engineRunning, rpmFlare, delayInGear, noDrive].some((pattern) => pattern.test(message));
+}
+
+export function hasLostTransmissionDrive(message: string) {
+  return noDrive.test(message.replace(/\b(?:never|not|hadn't|haven't|hasn't|didn't|has not|have not|did not)\s+(?:lost|stopped)\b/gi, "")
+    .replace(/\b(?:no\s+|never saw (?:a )?|didn't see (?:a )?)(?:dash )?(?:message|warning)\b[^.!?]{0,30}\b(?:do not drive|cannot be driven)\b/gi, ""));
+}
+
+export function movedMisfireCode(original: string, followUp?: string) {
+  if (!/^P030[1-8]$/.test(original) || !followUp) return undefined;
+  const clauses = followUp.split(/[.!?]+/).map((clause) => clause.trim()).filter(Boolean);
+  for (let index = clauses.length - 1; index >= 0; index--) {
+    const clause = clauses[index];
+    const observation = /^(?:now\s+(?:the code is\s+)?|(?:the )?code is\s+)?p030[1-8]$/i.test(clause)
+      ? [clauses[index - 1], clause].filter(Boolean).join(" ") : clause;
+    if (!movedMisfire.test(observation) || negativeMove.test(observation) || stayedMisfire.test(observation)) continue;
+    const next = extractDiagnosticCodes(observation).filter((code) => /^P030[1-8]$/.test(code));
+    if (next.length === 1 && next[0] !== original) return next[0];
+  }
+  return undefined;
+}
+
+export function getMisfireCheckProgress(message: string, nextCode?: string) {
+  if (compressionReport.test(message)) return {
+    detail: "Reported low compression makes cylinder sealing a useful lead. The readings and test conditions still need to be compared with the engine’s specifications.",
+    nextChecks: ["Share the readings for each cylinder and how the test was performed. Ask the shop to verify the result and use the vehicle’s follow-up procedure to find where pressure is being lost."],
+    sources: [cylinderSource],
+  };
+
+  const moved = Boolean(nextCode) || message.split(/[.!?]/).some((clause) => movedMisfire.test(clause) && !negativeMove.test(clause));
+  const stayed = stayedMisfire.test(message);
+  if (moved && stayed) return {
+    detail: "The reported results include both a moving fault and a fault on the original cylinder.",
+    question: "Which cylinder code was active on the latest test, and which components moved for that test?",
+    nextChecks: ["Keep the original and latest scan reports separate so the shop can compare the same conditions."],
+    sources: [coilSource],
+  };
+  if (moved) {
+    const coilOnly = /\b(?:(?:swapped|moved) only (?:the )?(?:ignition )?coil|only (?:the )?(?:ignition )?coil (?:was )?(?:swapped|moved)|misfire followed (?:the )?(?:ignition )?coil)\b/i.test(message)
+      && !/\b(?:coils?\s+and\s+(?:the )?(?:spark )?plugs?|plug\s+and\s+(?:the )?(?:ignition )?coil)\b/i.test(message);
+    return {
+      detail: coilOnly
+        ? "A misfire that follows the only coil moved makes that coil a stronger suspect."
+        : "The fault moved, but the result can only identify a component if the test isolated it.",
+      nextChecks: [coilOnly
+        ? "Share both cylinder codes and which coil moved. Ask the shop to verify the result and check the connector before choosing a replacement."
+        : "Ask the shop which components moved together and how it can isolate them with the vehicle’s test procedure. A move of both the coil and plug leaves both in scope."],
+      question: coilOnly ? undefined : "Was only one component moved, or did the coil and spark plug move together?",
+      sources: [coilSource],
+    };
+  }
+  if (stayed) return {
+    detail: "A fault that stays on the original cylinder shifts attention to what stayed with that cylinder.",
+    nextChecks: ["Ask the shop which ignition checks passed and whether the plug and wiring were covered. Then ask it to use the vehicle’s fuel-delivery and compression checks to narrow the cause."],
+    sources: [cylinderSource],
+  };
+  return undefined;
+}
+
+export function getTransmissionCheckProgress(message: string) {
+  const clauses = message.split(/[.!?;]|\bbut\b/i);
+  const easyOff = clauses.some((part) => engineOff.test(part) && easyShifting.test(part));
+  const hardOff = clauses.some((part) => engineOff.test(part) && difficultShifting.test(part));
+  const hardRunning = clauses.some((part) => engineRunning.test(part) && difficultShifting.test(part));
+  if (easyOff && hardOff) return {
+    detail: "The reports for shifting with the engine off disagree.",
+    question: "With the vehicle parked and the engine off, did the shifter move normally or still bind in the same gear?",
+    sources: [manualSource],
+  };
+  if (easyOff && hardRunning) return {
+      detail: "Easy shifting with the engine off and grinding while it runs gives the shop a useful comparison.",
+      nextChecks: ["Share the engine-off and engine-running observations. On a manual transmission, ask the shop to check clutch release and the shift mechanism before assuming the gearbox needs internal work."],
+    sources: [manualSource],
+  };
+  if (hardOff) return {
+    detail: "Binding that remains with the engine off calls for checking the shift path itself.",
+    nextChecks: ["Tell the shop which gears bind with the engine off. Have it inspect linkage and selector operation before choosing internal transmission parts."],
+    sources: [manualSource],
+  };
+  if (rpmFlare.test(message) || delayInGear.test(message)) return {
+    detail: "A rise in RPM without a matching rise in speed or a delay engaging gear gives the shop a specific event to investigate.",
+    nextChecks: ["Share the affected shift or gear and whether it happened cold. Ask the shop to read the transmission module and compare commanded gear with speed data using the procedure for your transmission."],
+    sources: [shiftSource],
+  };
+  return undefined;
+}

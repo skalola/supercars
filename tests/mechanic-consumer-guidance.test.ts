@@ -129,3 +129,18 @@ test("recognizes misspelled urgent symptoms and preserves negation and scan iden
   assert.equal(uncertain.title, "Confirm the code on the scanner");
   assert.match(uncertain.question ?? "", /exact code and module/);
 });
+
+test("misfire follow-ups advance to a new code only when the report isolates a change", () => {
+  const issue = "2017 Honda Civic 1.5L has P0302 and the check-engine light is steady";
+  assert.equal(getConsumerGuidance(issue).pendingCheck, "MISFIRE_TEST_RESULTS");
+  const moved = getConsumerGuidance(issue, "I swapped only the coil and the misfire moved. Now P0303.");
+  assert.match(moved.title, /P0303.*cylinder 3/i);
+  assert.match(moved.detail, /stronger suspect/);
+  assert.equal(moved.showParts, undefined);
+  assert.match(getConsumerGuidance(issue, "I swapped only the coil and the misfire moved. Now P0303. What should the shop check?").title, /P0303.*cylinder 3/i);
+  const together = getConsumerGuidance(issue, "I swapped the coil and the spark plug. The misfire followed the coil and now shows P0303.");
+  assert.match(together.nextChecks?.[0] ?? "", /both the coil and plug/);
+  assert.match(getConsumerGuidance(issue, "I swapped the coil and the misfire did not move").nextChecks?.[0] ?? "", /fuel-delivery and compression/);
+  assert.match(getConsumerGuidance(issue, "Compression was low on cylinder 2").detail, /cylinder sealing/);
+  assert.equal(getConsumerGuidance(issue, "It started flashing now").urgency, "IMMEDIATE");
+});

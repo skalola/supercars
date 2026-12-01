@@ -236,3 +236,29 @@ test("uses brake and cooling observations and escalates when temperature reaches
   await expect(page.getByRole("heading", { name: "Pull over safely for an overheating engine" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("keeps a changed misfire code in context and advances a manual shift follow-up", async ({ page }) => {
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await first.fill("2017 Honda Civic 1.5L has P0302 and the check-engine light is steady");
+  await first.press("Enter");
+  await follow.fill("I swapped only the coil and the misfire moved. Now P0303.");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: /P0303.*cylinder 3/i })).toBeVisible();
+  await expect(page.getByText(/only coil moved makes that coil a stronger suspect/)).toBeVisible();
+  await follow.fill("It started flashing now");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: /pull over safely if the check-engine light is flashing/i })).toBeVisible();
+
+  await page.getByRole("button", { name: "New chat" }).click();
+  await first.fill("My manual transmission grinds going into second");
+  await first.press("Enter");
+  await follow.fill("It shifts fine with the engine off, but grinds with the engine running");
+  await follow.press("Enter");
+  await expect(page.getByRole("list", { name: "What to check next" }).last()).toContainText("clutch release");
+  await follow.fill("Now it won’t engage any gear");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: "Stop safely if the vehicle loses drive" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

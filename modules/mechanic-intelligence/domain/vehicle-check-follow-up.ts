@@ -1,7 +1,8 @@
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { normalizeDiagnosticWording } from "./diagnostic-wording";
+import { getMisfireCheckProgress, getTransmissionCheckProgress, reportsMisfireCheck, reportsTransmissionCheck } from "./powertrain-check-follow-up";
 
-export type PendingVehicleCheck = "BATTERY_TESTS" | "VENT_TEMPERATURES" | "BRAKE_INSPECTION" | "COOLING_OBSERVATION";
+export type PendingVehicleCheck = "BATTERY_TESTS" | "VENT_TEMPERATURES" | "BRAKE_INSPECTION" | "COOLING_OBSERVATION" | "MISFIRE_TEST_RESULTS" | "TRANSMISSION_OBSERVATION";
 
 const twoVents = /\b(?:both sides|all (?:the )?vents|same on both sides)\b[^.!?]{0,22}\b(?:warm|hot)\b|\b(?:warm|hot)\b[^.!?]{0,22}\b(?:both sides|all (?:the )?vents)\b/i;
 const unevenVents = /\b(?:one side|only (?:the )?(?:driver(?:'s)?|passenger) side)\b[^.!?]{0,22}\b(?:warmer|warm|hot)\b|\b(?:driver(?:'s)?|passenger) side\b[^.!?]{0,15}\b(?:is |blows )?warmer\b/i;
@@ -30,10 +31,12 @@ export function reportsVehicleCheck(check: PendingVehicleCheck, rawMessage: stri
     case "VENT_TEMPERATURES": return twoVents.test(message) || unevenVents.test(message);
     case "BRAKE_INSPECTION": return padResult.test(message) || brakePulsation.test(message) || worseningBrake.test(message);
     case "COOLING_OBSERVATION": return [coolantDrop, coolantSteady, trafficHeat, normalMoving, hotAtSpeed, fanObservation, contextualOverheating].some((pattern) => pattern.test(message));
+    case "MISFIRE_TEST_RESULTS": return reportsMisfireCheck(message);
+    case "TRANSMISSION_OBSERVATION": return reportsTransmissionCheck(message);
   }
 }
 
-type CheckProgress = Pick<ConsumerGuidance, "detail" | "question" | "pendingCheck" | "sources"> & { nextChecks?: readonly string[] };
+type CheckProgress = Partial<Pick<ConsumerGuidance, "detail" | "question" | "nextChecks">> & Pick<ConsumerGuidance, "pendingCheck" | "sources">;
 
 export function hasContextualSafetyChange(system: "brakes" | "cooling", message: string, followUp?: string) {
   if (!followUp) return false;
@@ -42,6 +45,12 @@ export function hasContextualSafetyChange(system: "brakes" | "cooling", message:
 }
 
 export function getVehicleCheckProgress(system: string, message: string): CheckProgress | undefined {
+  if (system === "transmission") return {
+    sources: [], ...getTransmissionCheckProgress(message), pendingCheck: "TRANSMISSION_OBSERVATION",
+  };
+  if (system === "engine-combustion" && /\bmisfir\w*\b/i.test(message)) return {
+    sources: [], ...getMisfireCheckProgress(message), pendingCheck: "MISFIRE_TEST_RESULTS",
+  };
   if (system === "brakes") {
     const pads = message.split(/[.!?;]/).filter((part) => padResult.test(part) && !/\b(?:not|never|haven't|hasn't)\b/i.test(part)).at(-1);
     if (pads && /\b(?:worn (?:out|down)|below (?:the )?(?:minimum|spec)|metal on metal)\b/i.test(pads)) return {

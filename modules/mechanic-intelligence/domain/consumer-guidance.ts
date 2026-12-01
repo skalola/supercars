@@ -3,6 +3,7 @@ import type { DiagnosticCatalogEntries } from "./diagnostic-catalog";
 import { triageUnresolvedSymptom } from "./symptom-triage";
 import { getVehicleSystemGuidance } from "./vehicle-system-guidance";
 import { hasContextualSafetyChange, type PendingVehicleCheck } from "./vehicle-check-follow-up";
+import { hasLostTransmissionDrive, transmissionStopSource } from "./powertrain-check-follow-up";
 import { getAdditionalUrgentVehicleGuidance } from "./vehicle-urgent-guidance";
 import { hasAmbiguousScanCode, normalizeDiagnosticWording } from "./diagnostic-wording";
 import type { DiagnosticBulletinLink, DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
@@ -72,6 +73,11 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
 
   const urgent = getAdditionalUrgentVehicleGuidance(message);
   if (urgent) return urgent;
+  if (hasLostTransmissionDrive(message)) return {
+    urgency: "IMMEDIATE", title: "Stop safely if the vehicle loses drive",
+    detail: "If the vehicle can’t reliably engage a gear or the dash says not to drive, stop in a safe place and arrange roadside assistance or towing. Avoid forcing a shift or continuing to test it on the road.",
+    sources: [transmissionStopSource],
+  };
 
   const codeGuidance = getDiagnosticCodeGuidance(symptom, followUp, vehicle, codeCatalog);
   if (codeGuidance) return codeGuidance;

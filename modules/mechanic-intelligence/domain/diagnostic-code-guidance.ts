@@ -3,6 +3,7 @@ import { extractDiagnosticCodes, getDiagnosticCodeReference, readDiagnosticCodeT
 import { describeCatalogCode } from "./diagnostic-catalog-guidance";
 import type { DiagnosticCatalogEntries } from "./diagnostic-catalog";
 import { prioritizeDiagnosticInspections } from "./diagnostic-inspection-priorities";
+import { getMisfireCheckProgress, movedMisfireCode } from "./powertrain-check-follow-up";
 import { findVehicleDiagnosticReferences, type DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
 
 const warningLamp = /\b(?:check[- ]engine (?:light|lamp)|malfunction indicator (?:light|lamp)|CEL|MIL)\b/i;
@@ -15,14 +16,15 @@ const flashingLightSource = {
 export function getDiagnosticCodeGuidance(symptom: string, followUp: string | undefined, vehicle?: DiagnosticVehicleIdentity, catalog?: DiagnosticCatalogEntries): ConsumerGuidance | undefined {
   const text = [symptom, followUp].filter(Boolean).join(". ");
   const codes = extractDiagnosticCodes(text);
-  const code = codes.find((entry) => getDiagnosticCodeReference(entry)?.family === "MISFIRE")
-    ?? codes.find((entry) => getDiagnosticCodeReference(entry) || catalog?.[entry]) ?? codes[0];
+  const originalMisfire = codes.find((entry) => getDiagnosticCodeReference(entry)?.family === "MISFIRE");
+  const updatedMisfire = originalMisfire ? movedMisfireCode(originalMisfire, followUp) : undefined;
+  const code = updatedMisfire ?? originalMisfire ?? codes.find((entry) => getDiagnosticCodeReference(entry) || catalog?.[entry]) ?? codes[0];
   const entry = code ? getDiagnosticCodeReference(code) : undefined;
   const unnegated = text.replace(/\b(?:not|never|no)\s+(?:flash\w*|blink\w*)\b/gi, "");
   // Require a report about the warning lamp or a direct reply to the misfire question.
   const flashingLamp = unnegated.split(/[.!?]/).some((sentence) => warningLamp.test(sentence) && flashing.test(sentence));
   const latestReply = followUp?.trim().split(/\.\s+/).at(-1) ?? "";
-  const flashingReply = entry?.family === "MISFIRE" && /^(?:yes[, ]+|it(?:['’]s| is| was) )?(?:flash(?:es|ing|ed)?|blink(?:s|ing|ed)?)[.!]?$/i.test(latestReply);
+  const flashingReply = entry?.family === "MISFIRE" && /^(?:yes[, ]+)?(?:now )?(?:it(?:['’]s| is| was| started) )?(?:flash(?:es|ing|ed)?|blink(?:s|ing|ed)?)(?: now)?[.!]?$/i.test(latestReply);
   if (flashingLamp || flashingReply) return {
     urgency: "IMMEDIATE",
     title: "Pull over safely if the check-engine light is flashing",
@@ -93,18 +95,20 @@ export function getDiagnosticCodeGuidance(symptom: string, followUp: string | un
       ? "You reported a steady light. If it starts flashing, pull over safely and arrange assistance. For the misfire, start by saving the scan details so the shop can narrow down the cause."
       : entry.explanation;
   const { checks, sources } = prioritizeDiagnosticInspections(codes, text, entry.nextChecks);
+  const misfireProgress = entry.family === "MISFIRE" ? getMisfireCheckProgress(text, updatedMisfire) : undefined;
 
   return {
     urgency: "UNDETERMINED",
     topic: "DIAGNOSTIC_CODE",
     title: `${displayCodes(code)} — ${entry.meaning}`,
-    detail,
-    nextChecks: [...suffixCheck, ...checks],
+    detail: misfireProgress?.detail ?? detail,
+    nextChecks: [...suffixCheck, ...(misfireProgress?.nextChecks ?? checks)],
     otherCodes,
     vehicleReferences,
-    question,
+    question: misfireProgress?.question ?? (misfireProgress ? undefined : question),
+    pendingCheck: entry.family === "MISFIRE" ? "MISFIRE_TEST_RESULTS" : undefined,
     sources: [...new Map(
-      [...sources, ...entry.sources, ...otherSources].map((source) => [source.href, source]),
+      [...(misfireProgress?.sources ?? []), ...sources, ...entry.sources, ...otherSources].map((source) => [source.href, source]),
     ).values()],
   };
 }
