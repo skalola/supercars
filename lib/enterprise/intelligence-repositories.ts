@@ -2,9 +2,11 @@ import "server-only";
 import { prisma } from "@/lib/prisma";
 import { getApplicableMaintenanceRules } from "@/lib/maintenance/applicability";
 import { findEnterpriseFitmentPart } from "@/lib/parts/enterprise-fitment";
+import { MECHANIC_GENERAL_PROFILES } from "@/modules/mechanic-intelligence/domain/assistant-profiles";
+import { readReviewedMechanicKnowledge } from "@/modules/mechanic-intelligence/infrastructure/mechanic-knowledge-read";
 import type { IntelligenceRepositories } from "@/modules/intelligence-orchestration/domain/contracts";
 
-export const prismaIntelligenceRepositories: IntelligenceRepositories = {
+const sharedRepositories: Omit<IntelligenceRepositories, "mechanicRecommendations"> = {
   async maintenanceRules(vehicle) {
     const rows = await getApplicableMaintenanceRules(prisma, {
       makeId: vehicle.makeId,
@@ -35,15 +37,21 @@ export const prismaIntelligenceRepositories: IntelligenceRepositories = {
       },
     }));
   },
-  async mechanicRecommendations() {
-    // Failure-mode and inspection knowledge remains licensing-gated. Returning
-    // no candidates makes the orchestrator abstain instead of inventing causes.
-    return { recommendations: [], evidence: [] };
-  },
   fitmentPart(partId, vehicle) {
     return findEnterpriseFitmentPart(partId, vehicle.makeId, vehicle.modelId);
   },
 };
+
+export function getPrismaIntelligenceRepositories(organizationId: string): IntelligenceRepositories {
+  return {
+    ...sharedRepositories,
+    mechanicRecommendations(vehicle, symptoms) {
+      return readReviewedMechanicKnowledge(prisma, {
+        vehicle, symptoms, organizationId, profile: MECHANIC_GENERAL_PROFILES.SERVICE_SHOP, use: "B2B_API",
+      });
+    },
+  };
+}
 
 function maintenanceSourceType(value: string) {
   if (/OEM|MANUFACTURER/i.test(value)) return "OEM" as const;

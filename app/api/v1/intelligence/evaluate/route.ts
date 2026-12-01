@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { authorizeEnterpriseRoute } from "@/lib/enterprise/commercial-route";
 import { recordEnterpriseAudit } from "@/lib/enterprise/commercial-api-access";
-import { prismaIntelligenceRepositories } from "@/lib/enterprise/intelligence-repositories";
+import { getPrismaIntelligenceRepositories } from "@/lib/enterprise/intelligence-repositories";
 import { nhtsaVinIdentityProvider, prismaVehicleCatalogResolver } from "@/lib/vehicles/vehicle-resolution-adapters";
 import { evaluateCommercialIntelligence } from "@/modules/intelligence-orchestration/application/evaluate-intelligence";
 import { sandboxIntelligenceRepositories } from "@/modules/intelligence-orchestration/infrastructure/sandbox-repositories";
@@ -62,7 +62,7 @@ export async function POST(request: Request) {
   const evaluation = await evaluateCommercialIntelligence({
     request: parsed.data,
     resolution,
-    repositories: access.principal.environment === "test" ? sandboxIntelligenceRepositories : prismaIntelligenceRepositories,
+    repositories: access.principal.environment === "test" ? sandboxIntelligenceRepositories : getPrismaIntelligenceRepositories(access.principal.tenantId),
   });
   if ("error" in evaluation) {
     const status = evaluation.error === "PART_NOT_FOUND" ? 404 : 422;

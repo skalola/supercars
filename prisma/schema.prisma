@@ -2991,3 +2991,59 @@ model GlobalSettingAudit {
   @@index([settingKey])
   @@index([createdAt])
 }
+
+model MechanicKnowledgeSource {
+  id              String                  @id @default(uuid())
+  code            String
+  revision        String
+  name            String
+  sourceType      String
+  url             String
+  license         String
+  rightsReference String
+  approvedUses    String[]
+  organizationId  String?
+  active          Boolean                 @default(true)
+  digest          String
+  createdAt       DateTime                @default(now())
+  rules           MechanicDiagnosticRule[]
+
+  @@unique([code, revision])
+}
+
+model MechanicDiagnosticRule {
+  id                 String                  @id @default(uuid())
+  sourceId           String
+  code               String
+  modelId            String
+  yearFrom           Int
+  yearTo             Int
+  marketCode         String?
+  variantId          String?
+  equipmentCodes     String[]
+  symptomCode        String
+  kind               String
+  priority           String
+  title              String
+  verificationCheck  String
+  evidenceLocator    String
+  author             String
+  reviewer           String
+  reviewReference    String
+  reviewedAt         DateTime
+  validUntil         DateTime
+  source             MechanicKnowledgeSource @relation(fields: [sourceId], references: [id], onDelete: Restrict)
+
+  @@unique([sourceId, code])
+  @@index([modelId, symptomCode, validUntil])
+}
+
+model MechanicRecallSnapshot {
+  scopeKey       String   @id
+  make           String
+  model          String
+  modelYear      Int
+  campaignIds    String[]
+  checkedAt      DateTime
+  sourceRevision String
+}

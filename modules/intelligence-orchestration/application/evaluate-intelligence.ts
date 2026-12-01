@@ -70,7 +70,8 @@ async function evaluateService(request: IntelligenceEvaluationRequest, resolutio
   });
 }
 
-async function evaluateMechanic(request: IntelligenceEvaluationRequest, resolution: VehicleResolution, vehicle: VehicleResolutionCandidate, repositories: IntelligenceRepositories) {
+/** Shared policy evaluation, also exercised offline by reviewed-knowledge fixtures. */
+export async function evaluateMechanic(request: IntelligenceEvaluationRequest, resolution: VehicleResolution, vehicle: VehicleResolutionCandidate, repositories: IntelligenceRepositories) {
   const symptoms = request.symptoms ?? [];
   if (symptoms.length === 0) return base({
     request, resolution, vehicle, disposition: "ABSTAIN", codes: ["SYMPTOM_OR_FINDING_REQUIRED"], recommendations: [], fitment: null,
