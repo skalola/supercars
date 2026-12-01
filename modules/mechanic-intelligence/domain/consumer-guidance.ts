@@ -2,7 +2,7 @@ import { getDiagnosticCodeGuidance } from "./diagnostic-code-guidance";
 import type { DiagnosticCatalogEntries } from "./diagnostic-catalog";
 import { triageUnresolvedSymptom } from "./symptom-triage";
 import { getVehicleSystemGuidance } from "./vehicle-system-guidance";
-import type { PendingVehicleCheck } from "./vehicle-check-follow-up";
+import { hasContextualSafetyChange, type PendingVehicleCheck } from "./vehicle-check-follow-up";
 import { getAdditionalUrgentVehicleGuidance } from "./vehicle-urgent-guidance";
 import { hasAmbiguousScanCode, normalizeDiagnosticWording } from "./diagnostic-wording";
 import type { DiagnosticBulletinLink, DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
@@ -54,7 +54,8 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
       sources: [fireSource],
     };
   }
-  if (/\b(?:brakes? (?:failed|stopped working|won['’]t work|don['’]t work)|brake pedal (?:went |goes |sank |sinks )?(?:all the way )?to (?:the )?floor|(?:lost|no|loss of) (?:braking|steering)|can['’]t steer|steering (?:failed|stopped working))\b/i.test(message)) {
+  if (/\b(?:brakes? (?:failed|stopped working|won['’]t work|don['’]t work)|brake pedal (?:went |goes |sank |sinks )?(?:all the way )?to (?:the )?floor|no resistance (?:in|at|from) (?:the )?brake pedal|(?:lost|no|loss of) (?:braking|steering)|can['’]t steer|steering (?:failed|stopped working))\b/i.test(message)
+    || hasContextualSafetyChange("brakes", message, followUp)) {
     return {
       urgency: "IMMEDIATE", title: "Stop driving as soon as it’s safe",
       detail: "Get to a safe location and arrange roadside assistance or towing. Call local emergency services if anyone is in immediate danger.",
@@ -62,7 +63,8 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
     };
   }
 
-  if (/\b(?:engine (?:is )?(?:overheating|temperature (?:is )?too hot)|temperature gauge (?:is |went )?(?:in|into|at) the red|steam (?:is )?(?:coming |pouring )?(?:from|out of) (?:under )?(?:the )?(?:hood|bonnet))\b/i.test(message)) return {
+  if (/\b(?:engine (?:is )?(?:overheating|temperature (?:is )?too hot)|temperature gauge (?:is |went )?(?:in|into|at) the red|steam (?:is )?(?:coming |pouring )?(?:from|out of) (?:under )?(?:the )?(?:hood|bonnet))\b/i.test(message)
+    || hasContextualSafetyChange("cooling", message, followUp)) return {
     urgency: "IMMEDIATE", title: "Pull over safely for an overheating engine",
     detail: "Stop driving and follow the overheating instructions in your owner’s manual. Leave the hood closed if steam is coming out, and leave cooling-system caps closed while the engine is hot. Arrange roadside help if the warning persists or there is a leak.",
     sources: [coolingSource],

@@ -210,3 +210,29 @@ test("carries a reported observation into the next HVAC diagnostic check", async
   await followUp.press("Enter");
   await expect(page.getByRole("heading", { name: "Transmission and clutch" })).toBeVisible();
 });
+
+test("uses brake and cooling observations and escalates when temperature reaches red", async ({ page }) => {
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  const lastChecks = page.getByRole("list", { name: "What to check next" }).last();
+  await first.fill("My brakes are grinding");
+  await first.press("Enter");
+  await follow.fill("The pads are within spec");
+  await follow.press("Enter");
+  await expect(lastChecks).toContainText("rotor surfaces, caliper hardware");
+  await follow.fill("Now it takes longer to stop");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: "Stop driving as soon as it’s safe" })).toBeVisible();
+
+  await page.getByRole("button", { name: "New chat" }).click();
+  await first.fill("The temperature rises in traffic");
+  await first.press("Enter");
+  await follow.fill("The gauge comes down once moving");
+  await follow.press("Enter");
+  await expect(lastChecks).toContainText("airflow through the radiator");
+  await follow.fill("Now it’s in the red");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: "Pull over safely for an overheating engine" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

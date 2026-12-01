@@ -88,3 +88,26 @@ test("vent results distinguish an uneven temperature from warm air on both sides
   assert.match(getConsumerGuidance(issue, "Both sides are equally warm").nextChecks?.[0] ?? "", /A\/C performance check/);
   assert.match(getConsumerGuidance(issue, "One side is warmer. Both sides are equally warm").question ?? "", /one side warmer/);
 });
+
+test("brake follow-ups use inspection findings and prioritize worsening stopping response", () => {
+  const issue = "I hear a grinding sound when braking";
+  assert.equal(getConsumerGuidance(issue).pendingCheck, "BRAKE_INSPECTION");
+  assert.match(getConsumerGuidance(issue, "The brake pads are within spec").nextChecks?.[0] ?? "", /rotor surfaces, caliper hardware/);
+  assert.match(getConsumerGuidance(issue, "The pads are worn out").nextChecks?.[0] ?? "", /wear limit/);
+  assert.match(getConsumerGuidance("Car shakes when braking", "The brake pedal pulsates").nextChecks?.[0] ?? "", /rotor thickness variation and runout/);
+  assert.equal(getConsumerGuidance(issue, "Now it takes longer to stop").urgency, "IMMEDIATE");
+  assert.equal(getConsumerGuidance(issue, "The brake pedal feels normal").urgency, "UNDETERMINED");
+});
+
+test("cooling follows cold coolant level, fan observations, and temperature changes without guessing a failure", () => {
+  const issue = "The temperature rises in traffic";
+  assert.equal(getConsumerGuidance(issue).pendingCheck, "COOLING_OBSERVATION");
+  assert.match(getConsumerGuidance(issue, "The cold reservoir is below MIN. The coolant level is low").nextChecks?.[0] ?? "", /system and cap for leaks/);
+  assert.match(getConsumerGuidance(issue, "The gauge comes down once moving").nextChecks?.[0] ?? "", /airflow through the radiator/);
+  assert.match(getConsumerGuidance(issue, "The radiator fan never came on").nextChecks?.[0] ?? "", /fan command, power supply/);
+  assert.match(getConsumerGuidance(issue, "The temperature also rises at highway speed. Still gets hot on the highway.").nextChecks?.[0] ?? "", /coolant circulation/);
+  assert.match(getConsumerGuidance(issue, "The coolant level is low. The coolant stays steady.").question ?? "", /falling or staying/);
+  const urgent = getConsumerGuidance(issue, "Now it's in the red");
+  assert.equal(urgent.urgency, "IMMEDIATE");
+  assert.equal(urgent.showParts, undefined);
+});
