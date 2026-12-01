@@ -44,7 +44,19 @@ test("engine code guidance resolves cited definitions, related codes, and an unk
   assert.equal(getConsumerGuidance("P0299", undefined, { year: 2018 }).question, undefined);
   const unknown = getConsumerGuidance("My scanner shows P1FAB");
   assert.match(unknown.detail, /don’t have a verified definition/);
-  assert.equal(unknown.nextChecks, undefined);
+  assert.match(unknown.nextChecks?.[0] ?? "", /Save the scan report/);
+});
+
+test("catalog descriptions give system-specific next checks and preserve scanner suffixes", () => {
+  const result = getConsumerGuidance("B0001-13", undefined, undefined, {
+    B0001: { title: "Driver airbag deployment circuit", scope: "GENERIC" },
+  });
+  assert.match(result.title, /B0001-13.*airbag/);
+  assert.match(result.nextChecks?.[0] ?? "", /suffix/);
+  assert.ok(result.nextChecks?.some((check) => check.includes("safety-critical")));
+  assert.equal(result.showParts, undefined);
+  assert.match(getConsumerGuidance("Truck has SPN 123 FMI 5").title, /SPN 123 \/ FMI 5/);
+  assert.match(getConsumerGuidance("Car shakes when braking").title, /brake and wheel inspection/);
 });
 
 test("ranks inspections using combinations of scan codes and observations", () => {

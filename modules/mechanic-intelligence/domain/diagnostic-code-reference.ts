@@ -1,3 +1,5 @@
+import { MAX_DIAGNOSTIC_CODES } from "./diagnostic-catalog";
+
 type DiagnosticSource = { label: string; href: string };
 
 type DiagnosticReference = {
@@ -79,7 +81,12 @@ const references: Readonly<Record<string, DiagnosticReference>> = {
 };
 
 export function extractDiagnosticCodes(message: string) {
-  return [...new Set(message.toUpperCase().match(/\b[PBCU][0-3][0-9A-F]{3}\b/g) ?? [])].slice(0, 8);
+  return [...new Set(readDiagnosticCodeTokens(message).map((token) => token.base))].slice(0, MAX_DIAGNOSTIC_CODES);
+}
+
+export function readDiagnosticCodeTokens(message: string) {
+  return [...message.toUpperCase().matchAll(/\b([PBCU][0-3][0-9A-F]{3})(?:[-:]?([0-9A-F]{2}))?\b/g)]
+    .map(([, base, detail]) => ({ base, detail }));
 }
 
 export function getDiagnosticCodeReference(code: string): DiagnosticReference | undefined {

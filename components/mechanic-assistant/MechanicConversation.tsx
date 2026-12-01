@@ -3,14 +3,16 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useNavigationSession } from "@/components/site/use-navigation-session";
 import { AssistantVehicleSelector, type AssistantVehicle, type AssistantMakeOption } from "@/components/vehicles/AssistantVehicleSelector";
+import { fetchDiagnosticCodeEntries } from "@/lib/mechanic-assistant/code-catalog-client";
 import { CONSUMER_GUIDANCE_LIMIT, getConsumerGuidance, type ConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
-import { extractDiagnosticCodes } from "@/modules/mechanic-intelligence/domain/diagnostic-code-reference";
+import { extractDiagnosticCodes, getDiagnosticCodeReference } from "@/modules/mechanic-intelligence/domain/diagnostic-code-reference";
+import { resolveDiagnosticMake, type DiagnosticCatalogEntries } from "@/modules/mechanic-intelligence/domain/diagnostic-catalog";
 import { GarageVehiclePicker } from "./GarageVehiclePicker";
 import { MechanicAssessment } from "./MechanicAssessment";
 import { MechanicPartsLink } from "./MechanicPartsLink";
 import styles from "./mechanic-assistant.module.css";
 
-type Turn = { message: string; observations: string[]; guidance: ConsumerGuidance; ownerId: string | null };
+type Turn = { id: number; message: string; observations: string[]; guidance: ConsumerGuidance; ownerId: string | null; lookingUp: boolean };
 
 export function MechanicConversation({ initialVehicle, lockedMake }: { initialVehicle: AssistantVehicle | null; lockedMake?: AssistantMakeOption }) {
   const session = useNavigationSession();
@@ -20,6 +22,8 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
   const [turns, setTurns] = useState<Turn[]>([]);
   const input = useRef<HTMLTextAreaElement>(null);
   const latest = useRef<HTMLDivElement>(null);
+  const nextTurnId = useRef(0);
+  const lookupCache = useRef(new Map<string, Promise<DiagnosticCatalogEntries>>());
   const previous = turns.at(-1);
 
   useEffect(() => {
@@ -39,11 +43,33 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
     ] : [message];
     const identity = vehicle?.mode === "VIN" ? vehicle.identity
       : vehicle ? { year: vehicle.year, makeSlug: vehicle.make.slug, modelSlug: vehicle.model.slug } : { makeSlug: lockedMake?.slug };
-    const nextGuidance = getConsumerGuidance(observations[0], observations.slice(1).join(". ") || undefined, identity);
+    const followUp = observations.slice(1).join(". ") || undefined;
+    const nextGuidance = getConsumerGuidance(observations[0], followUp, identity);
     const guidance = previous?.guidance.urgency === "IMMEDIATE" && nextGuidance.urgency !== "IMMEDIATE"
       ? previous.guidance : nextGuidance;
-    setTurns((current) => [...current, { message, observations, guidance, ownerId: vehicle ? selection.ownerId : null }]);
+    const id = ++nextTurnId.current;
+    const text = observations.join(". ");
+    const codes = guidance.urgency === "IMMEDIATE" ? [] : extractDiagnosticCodes(text).filter((code) => !getDiagnosticCodeReference(code));
+    setTurns((current) => [...current, { id, message, observations, guidance, ownerId: vehicle ? selection.ownerId : null, lookingUp: codes.length > 0 }]);
     setDraft("");
+    if (!codes.length) return;
+
+    const make = resolveDiagnosticMake(text, identity.makeSlug);
+    const key = JSON.stringify([make, [...codes].sort()]);
+    const cache = lookupCache.current;
+    let lookup = cache.get(key);
+    if (!lookup) {
+      lookup = fetchDiagnosticCodeEntries(codes, make).catch(() => {
+        cache.delete(key);
+        return {};
+      });
+      if (cache.size >= 64) cache.clear();
+      cache.set(key, lookup);
+    }
+    void lookup.then((catalog) => {
+      const resolved = getConsumerGuidance(observations[0], followUp, identity, catalog);
+      setTurns((current) => current.map((turn) => turn.id === id ? { ...turn, guidance: resolved, lookingUp: false } : turn));
+    });
   }
 
   function reset() {
@@ -65,11 +91,11 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
             const guidance = turn.ownerId && turn.ownerId !== session?.userId
               ? getConsumerGuidance(turn.observations[0], turn.observations.slice(1).join(". ") || undefined, { makeSlug: lockedMake?.slug })
               : turn.guidance;
-            return <div className={styles.turn} key={index} ref={index === turns.length - 1 ? latest : undefined}>
+            return <div className={styles.turn} key={turn.id} ref={index === turns.length - 1 ? latest : undefined}>
               <p className={styles.message}>{turn.message}</p>
-              <MechanicAssessment guidance={guidance}>
+              {turn.lookingUp ? <p role="status">Looking up the diagnostic code…</p> : <MechanicAssessment guidance={guidance}>
                 {index === turns.length - 1 && guidance.showParts && <MechanicPartsLink vehicle={vehicle} makeSlug={lockedMake?.slug} />}
-              </MechanicAssessment>
+              </MechanicAssessment>}
             </div>;
           })}
         </div>

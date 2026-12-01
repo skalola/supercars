@@ -1,4 +1,6 @@
 import { getDiagnosticCodeGuidance } from "./diagnostic-code-guidance";
+import type { DiagnosticCatalogEntries } from "./diagnostic-catalog";
+import { triageUnresolvedSymptom } from "./symptom-triage";
 import type { DiagnosticBulletinLink, DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
 
 export const CONSUMER_GUIDANCE_LIMIT = 500;
@@ -36,7 +38,7 @@ const topics: { match: RegExp; question: string }[] = [
     question: "From a safe distance, where did you first notice the fluid, and were there any warning lights?" },
 ];
 
-export function getConsumerGuidance(symptom: string, followUp?: string, vehicle?: DiagnosticVehicleIdentity): ConsumerGuidance {
+export function getConsumerGuidance(symptom: string, followUp?: string, vehicle?: DiagnosticVehicleIdentity, codeCatalog?: DiagnosticCatalogEntries): ConsumerGuidance {
   const message = [symptom, followUp].filter(Boolean).join(". ");
   if (/\b(?:on fire|caught fire|flames|smoke (?:pouring |coming )?(?:from|out of) (?:under )?(?:the )?(?:hood|bonnet|dashboard|battery|engine bay))\b/i.test(message)) {
     return {
@@ -59,7 +61,7 @@ export function getConsumerGuidance(symptom: string, followUp?: string, vehicle?
     sources: [coolingSource],
   };
 
-  const codeGuidance = getDiagnosticCodeGuidance(symptom, followUp, vehicle);
+  const codeGuidance = getDiagnosticCodeGuidance(symptom, followUp, vehicle, codeCatalog);
   if (codeGuidance) return codeGuidance;
 
   if (startingSymptom.test(message)) {
@@ -112,6 +114,9 @@ export function getConsumerGuidance(symptom: string, followUp?: string, vehicle?
     detail: "For a U.S. vehicle, use the NHTSA lookup to check for open recalls with your VIN.",
     sources: [recallSource],
   };
+
+  const symptomGuidance = triageUnresolvedSymptom(message, Boolean(followUp));
+  if (symptomGuidance) return symptomGuidance;
 
   if (!followUp) return {
     urgency: "UNDETERMINED", title: "Gather one more detail",

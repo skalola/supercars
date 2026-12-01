@@ -124,6 +124,24 @@ test("ranks a dual-bank lean check and shows the cited make-model bulletin", asy
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
 
+test("looks up generic body and make-specific codes without sending the conversation", async ({ page }) => {
+  await page.goto("/mechanic");
+  const question = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  const send = page.getByRole("button", { name: "Send message" });
+  await question.fill("What does B0001-13 mean? My airbag light is on.");
+  const lookup = page.waitForRequest((request) => request.url().includes("/api/catalog/diagnostic-codes?"));
+  await send.click();
+  expect([...new URL((await lookup).url()).searchParams]).toEqual([["code", "B0001"]]);
+  await expect(page.getByRole("heading", { name: /B0001-13.*driver frontal/i })).toBeVisible();
+  await expect(page.getByRole("list", { name: "What to check next" })).toContainText("safety-critical system");
+  await page.getByRole("button", { name: "New chat" }).click();
+  await question.fill("What does P1106 mean on my Honda?");
+  await send.click();
+  await expect(page.getByRole("heading", { name: /P1106.*BARO/i })).toBeVisible();
+  await expect(page.getByText(/make-specific community reference/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
+
 test("Garage selection only applies to the signed-in viewer and disappears after logout", async ({ page }) => {
   await page.goto("/login?returnTo=%2Fmechanic");
   await page.getByRole("textbox", { name: "Username or email" }).fill(USERS.owner.email);

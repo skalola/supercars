@@ -1,5 +1,7 @@
 import type { ConsumerGuidance } from "./consumer-guidance";
-import { extractDiagnosticCodes, getDiagnosticCodeReference } from "./diagnostic-code-reference";
+import { extractDiagnosticCodes, getDiagnosticCodeReference, readDiagnosticCodeTokens } from "./diagnostic-code-reference";
+import { describeCatalogCode } from "./diagnostic-catalog-guidance";
+import type { DiagnosticCatalogEntries } from "./diagnostic-catalog";
 import { prioritizeDiagnosticInspections } from "./diagnostic-inspection-priorities";
 import { findVehicleDiagnosticReferences, type DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
 
@@ -10,10 +12,11 @@ const flashingLightSource = {
   href: "https://techinfo.honda.com/rjanisis/pubs/om/ah/at202424iom/enu/details/131229047-15984.html",
 };
 
-export function getDiagnosticCodeGuidance(symptom: string, followUp: string | undefined, vehicle?: DiagnosticVehicleIdentity): ConsumerGuidance | undefined {
+export function getDiagnosticCodeGuidance(symptom: string, followUp: string | undefined, vehicle?: DiagnosticVehicleIdentity, catalog?: DiagnosticCatalogEntries): ConsumerGuidance | undefined {
   const text = [symptom, followUp].filter(Boolean).join(". ");
   const codes = extractDiagnosticCodes(text);
-  const code = codes.find((entry) => getDiagnosticCodeReference(entry)?.family === "MISFIRE") ?? codes[0];
+  const code = codes.find((entry) => getDiagnosticCodeReference(entry)?.family === "MISFIRE")
+    ?? codes.find((entry) => getDiagnosticCodeReference(entry) || catalog?.[entry]) ?? codes[0];
   const entry = code ? getDiagnosticCodeReference(code) : undefined;
   const unnegated = text.replace(/\b(?:not|never|no)\s+(?:flash\w*|blink\w*)\b/gi, "");
   // Require a report about the warning lamp or a direct reply to the misfire question.
@@ -30,25 +33,54 @@ export function getDiagnosticCodeGuidance(symptom: string, followUp: string | un
   if (!code) return undefined;
   const vehicleReferences = findVehicleDiagnosticReferences(text, codes, vehicle);
   const vehicleReported = Boolean(vehicle?.year) || /\b(?:19[8-9]\d|20[0-3]\d)\s+[a-z][a-z\d-]+\s+[a-z\d][\w-]+/i.test(text);
+  const tokens = readDiagnosticCodeTokens(text);
+  const displayCodes = (base: string) => {
+    const details = [...new Set(tokens.filter((token) => token.base === base && token.detail).map(({ detail }) => `${base}-${detail}`))];
+    return details.length ? details.join(", ") : base;
+  };
+  const detailCode = tokens.some((token) => token.detail);
+  const suffixCheck = detailCode ? ["Keep the full code suffix from the scanner. The explanation covers the base code. The suffix and module can identify a more specific fault type."] : [];
+  const catalogEntry = catalog?.[code];
+  const fallback = catalogEntry ? describeCatalogCode(code, catalogEntry) : undefined;
+  const extraCodes = codes.filter((other) => other !== code);
+  const otherCodes = extraCodes.map((other) => {
+    const meaning = getDiagnosticCodeReference(other)?.meaning ?? catalog?.[other]?.title ?? "definition unavailable here";
+    const scope = !getDiagnosticCodeReference(other) && catalog?.[other]?.scope === "MAKE" ? " (make reference)" : "";
+    return `${displayCodes(other)} — ${meaning}${scope}`;
+  });
+  const otherSources = extraCodes.flatMap((other) => {
+    const curated = getDiagnosticCodeReference(other);
+    const imported = catalog?.[other];
+    return curated?.sources ?? (imported ? [describeCatalogCode(other, imported).source] : []);
+  });
+  if (fallback && !entry) return {
+    urgency: "UNDETERMINED", topic: "DIAGNOSTIC_CODE",
+    title: `${displayCodes(code)} — ${fallback.meaning}`,
+    detail: fallback.explanation,
+    nextChecks: [...suffixCheck, ...fallback.nextChecks],
+    otherCodes,
+    vehicleReferences,
+    question: followUp ? undefined : vehicleReported
+      ? "Which module reported the code, and what symptom or warning did you notice?"
+      : "What’s the year, make, model, and the symptom or warning you noticed?",
+    sources: [...new Map([fallback.source, ...otherSources].map((source) => [source.href, source])).values()],
+  };
 
   if (!entry) return {
     urgency: "UNDETERMINED",
     topic: "DIAGNOSTIC_CODE",
-    title: `${code} needs an exact reference`,
+    title: `${displayCodes(code)} needs an exact reference`,
     detail: "I don’t have a verified definition for this code here. The scanner’s full description and the vehicle or control module can help identify the right reference.",
     question: followUp ? undefined : vehicleReported
       ? "What description and module does your scanner show next to the code?"
       : "What vehicle is this for, and what description does your scanner show?",
-    sources: [],
+    nextChecks: [...suffixCheck, "Save the scan report as shown, including the module name, the full code, and the scanner’s description. Those details narrow down which diagnostic reference applies."],
+    otherCodes,
+    sources: otherSources,
     vehicleReferences,
   };
 
   const lampReported = /\b(?:steady|solid|not flashing|not blinking)\b/i.test(text);
-  const extraCodes = codes.filter((other) => other !== code);
-  const otherCodes = extraCodes.map((other) => {
-    const reference = getDiagnosticCodeReference(other);
-    return reference ? `${other} — ${reference.meaning}` : `${other} — definition unverified here`;
-  });
   const question = entry.family === "MISFIRE" && !lampReported && !followUp
     ? "Is the check-engine light steady or flashing?"
     : !vehicleReported && (!followUp || (lampReported && !/\b(?:not sure|don’t know|don't know)\b/i.test(followUp)))
@@ -65,14 +97,14 @@ export function getDiagnosticCodeGuidance(symptom: string, followUp: string | un
   return {
     urgency: "UNDETERMINED",
     topic: "DIAGNOSTIC_CODE",
-    title: `${code} — ${entry.meaning}`,
+    title: `${displayCodes(code)} — ${entry.meaning}`,
     detail,
-    nextChecks: checks,
+    nextChecks: [...suffixCheck, ...checks],
     otherCodes,
     vehicleReferences,
     question,
     sources: [...new Map(
-      [...sources, ...entry.sources, ...extraCodes.flatMap((other) => getDiagnosticCodeReference(other)?.sources ?? [])].map((source) => [source.href, source]),
+      [...sources, ...entry.sources, ...otherSources].map((source) => [source.href, source]),
     ).values()],
   };
 }
