@@ -53,6 +53,12 @@ const catalyst = {
 
 const references: Readonly<Record<string, DiagnosticReference>> = {
   P0171: { ...fuelTrim, meaning: "Fuel mixture too lean on bank 1" },
+  P0172: {
+    family: "FUEL_TRIM", meaning: "Fuel mixture too rich on bank 1",
+    explanation: "The engine computer reached its fuel-correction limit while trying to reduce fuel on bank 1.",
+    nextChecks: ["Save the other codes and freeze-frame data. Have the fuel trims and vehicle-specific air and fuel measurements checked before choosing a replacement part."],
+    sources: [{ label: "Toyota fuel-trim code reference (scope listed in bulletin)", href: "https://static.nhtsa.gov/odi/tsbs/2019/MC-10170730-9999.pdf" }],
+  },
   P0174: { ...fuelTrim, meaning: "Fuel mixture too lean on bank 2" },
   P0299: {
     family: "BOOST",

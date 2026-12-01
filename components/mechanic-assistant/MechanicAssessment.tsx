@@ -13,6 +13,10 @@ export function MechanicAssessment({ guidance, children }: { guidance: ConsumerG
       {Boolean(guidance.nextChecks?.length) && <ol className={styles.checks} aria-label="What to check next">
         {guidance.nextChecks?.map((check) => <li key={check}>{check}</li>)}
       </ol>}
+      {guidance.vehicleReferences?.map(({ label, href, applicability }) => <div className={styles.evidence} key={href}>
+        <a href={href} target="_blank" rel="noreferrer">{label}</a>
+        <p>{applicability}</p>
+      </div>)}
       {guidance.question && <p className={styles.question}>{guidance.question}</p>}
       {children}
       {guidance.sources.length > 0 && <details className={styles.evidence}>

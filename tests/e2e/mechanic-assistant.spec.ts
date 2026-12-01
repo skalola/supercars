@@ -114,6 +114,16 @@ test("answers an engine-code question with cited next checks and carries the cod
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
 
+test("ranks a dual-bank lean check and shows the cited make-model bulletin", async ({ page }) => {
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" }).fill("2018 Chevrolet Colorado, P0171 and P0174. It runs rough at idle.");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("list", { name: "What to check next" }).getByRole("listitem").first()).toContainText("compare fuel trims at idle");
+  await expect(page.getByRole("link", { name: /GM bulletin 17-NA-391/ })).toBeVisible();
+  await expect(page.getByText(/verify the engine code before applying/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
+
 test("Garage selection only applies to the signed-in viewer and disappears after logout", async ({ page }) => {
   await page.goto("/login?returnTo=%2Fmechanic");
   await page.getByRole("textbox", { name: "Username or email" }).fill(USERS.owner.email);

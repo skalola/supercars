@@ -10,7 +10,7 @@ import { MechanicAssessment } from "./MechanicAssessment";
 import { MechanicPartsLink } from "./MechanicPartsLink";
 import styles from "./mechanic-assistant.module.css";
 
-type Turn = { message: string; observations: string[]; guidance: ConsumerGuidance };
+type Turn = { message: string; observations: string[]; guidance: ConsumerGuidance; ownerId: string | null };
 
 export function MechanicConversation({ initialVehicle, lockedMake }: { initialVehicle: AssistantVehicle | null; lockedMake?: AssistantMakeOption }) {
   const session = useNavigationSession();
@@ -37,11 +37,12 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
     const observations = continuing ? [
       previous.observations[0], ...previous.observations.slice(1).slice(-3), message,
     ] : [message];
-    const hasVehicleYear = Boolean(vehicle?.mode === "VIN" ? vehicle.identity.year : vehicle?.year);
-    const nextGuidance = getConsumerGuidance(observations[0], observations.slice(1).join(". ") || undefined, hasVehicleYear);
+    const identity = vehicle?.mode === "VIN" ? vehicle.identity
+      : vehicle ? { year: vehicle.year, makeSlug: vehicle.make.slug, modelSlug: vehicle.model.slug } : { makeSlug: lockedMake?.slug };
+    const nextGuidance = getConsumerGuidance(observations[0], observations.slice(1).join(". ") || undefined, identity);
     const guidance = previous?.guidance.urgency === "IMMEDIATE" && nextGuidance.urgency !== "IMMEDIATE"
       ? previous.guidance : nextGuidance;
-    setTurns((current) => [...current, { message, observations, guidance }]);
+    setTurns((current) => [...current, { message, observations, guidance, ownerId: vehicle ? selection.ownerId : null }]);
     setDraft("");
   }
 
@@ -60,12 +61,17 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
           <button type="button" className={styles.secondary} onClick={reset}>New chat</button>
         </div>
         <div className={styles.thread} role="log" aria-label="Conversation">
-          {turns.map(({ message, guidance }, index) => <div className={styles.turn} key={index} ref={index === turns.length - 1 ? latest : undefined}>
-            <p className={styles.message}>{message}</p>
-            <MechanicAssessment guidance={guidance}>
-              {index === turns.length - 1 && guidance.showParts && <MechanicPartsLink vehicle={vehicle} makeSlug={lockedMake?.slug} />}
-            </MechanicAssessment>
-          </div>)}
+          {turns.map((turn, index) => {
+            const guidance = turn.ownerId && turn.ownerId !== session?.userId
+              ? getConsumerGuidance(turn.observations[0], turn.observations.slice(1).join(". ") || undefined, { makeSlug: lockedMake?.slug })
+              : turn.guidance;
+            return <div className={styles.turn} key={index} ref={index === turns.length - 1 ? latest : undefined}>
+              <p className={styles.message}>{turn.message}</p>
+              <MechanicAssessment guidance={guidance}>
+                {index === turns.length - 1 && guidance.showParts && <MechanicPartsLink vehicle={vehicle} makeSlug={lockedMake?.slug} />}
+              </MechanicAssessment>
+            </div>;
+          })}
         </div>
       </> : <div className={styles.empty}>
         <h2>What’s happening with your car?</h2>

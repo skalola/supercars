@@ -1,9 +1,12 @@
 import { getDiagnosticCodeGuidance } from "./diagnostic-code-guidance";
+import type { DiagnosticBulletinLink, DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
 
 export const CONSUMER_GUIDANCE_LIMIT = 500;
 const recallSource = { label: "NHTSA recall lookup", href: "https://www.nhtsa.gov/recalls" };
 const fireSource = { label: "U.S. Fire Administration vehicle fire safety", href: "https://www.usfa.fema.gov/prevention/vehicle-fires/" };
 const startingSource = { label: "AAA guide to starting problems", href: "https://ww1.aaa.com/autorepair/articles/14-reasons-why-your-car-wont-start" };
+const circuitSource = { label: "OpenStax vehicle-independent electrical fundamentals", href: "https://openstax.org/books/university-physics-volume-2/pages/9-4-ohms-law" };
+const coolingSource = { label: "Honda owner’s manual example for overheating", href: "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT202626IOM/enu/details/131265047-15886.html" };
 
 export type ConsumerGuidance = {
   urgency: "IMMEDIATE" | "UNDETERMINED";
@@ -12,6 +15,7 @@ export type ConsumerGuidance = {
   topic?: "DIAGNOSTIC_CODE";
   nextChecks?: readonly string[];
   otherCodes?: readonly string[];
+  vehicleReferences?: readonly DiagnosticBulletinLink[];
   question?: string;
   showParts?: boolean;
   sources: readonly { label: string; href: string }[];
@@ -32,7 +36,7 @@ const topics: { match: RegExp; question: string }[] = [
     question: "From a safe distance, where did you first notice the fluid, and were there any warning lights?" },
 ];
 
-export function getConsumerGuidance(symptom: string, followUp?: string, vehicleSelected = false): ConsumerGuidance {
+export function getConsumerGuidance(symptom: string, followUp?: string, vehicle?: DiagnosticVehicleIdentity): ConsumerGuidance {
   const message = [symptom, followUp].filter(Boolean).join(". ");
   if (/\b(?:on fire|caught fire|flames|smoke (?:pouring |coming )?(?:from|out of) (?:under )?(?:the )?(?:hood|bonnet|dashboard|battery|engine bay))\b/i.test(message)) {
     return {
@@ -49,7 +53,13 @@ export function getConsumerGuidance(symptom: string, followUp?: string, vehicleS
     };
   }
 
-  const codeGuidance = getDiagnosticCodeGuidance(symptom, followUp, vehicleSelected);
+  if (/\b(?:engine (?:is )?(?:overheating|temperature (?:is )?too hot)|temperature gauge (?:is |went )?(?:in|into|at) the red|steam (?:is )?(?:coming |pouring )?(?:from|out of) (?:under )?(?:the )?(?:hood|bonnet))\b/i.test(message)) return {
+    urgency: "IMMEDIATE", title: "Pull over safely for an overheating engine",
+    detail: "Stop driving and follow the overheating instructions in your owner’s manual. Leave the hood closed if steam is coming out, and leave cooling-system caps closed while the engine is hot. Arrange roadside help if the warning persists or there is a leak.",
+    sources: [coolingSource],
+  };
+
+  const codeGuidance = getDiagnosticCodeGuidance(symptom, followUp, vehicle);
   if (codeGuidance) return codeGuidance;
 
   if (startingSymptom.test(message)) {
@@ -61,9 +71,9 @@ export function getConsumerGuidance(symptom: string, followUp?: string, vehicleS
           urgency: "UNDETERMINED",
           title: lostPower ? "Have the battery and connections tested" : "Ask for a starting-circuit test",
           detail: lostPower
-            ? "The lights losing power during the attempt is a useful clue. Tell roadside assistance or the shop about the click and the lights together. Testing the battery and connections can narrow the cause before you buy a part."
+            ? "The lights losing power during the attempt is a useful clue. A battery test and a voltage-drop check across the starting-circuit connections under load can help distinguish a weak battery from a poor connection."
             : "The lights staying on is a useful clue. Tell the shop the lights stayed on while the engine did not turn over so it can test the battery, connections, and starting circuit before you buy a part.",
-          sources: [startingSource],
+          sources: [startingSource, circuitSource],
         };
       }
       return {

@@ -2,6 +2,14 @@
 
 The consumer code reference explains a bounded set of generic OBD-II codes with source links, useful observations, and checks to discuss with a shop. The automotive domain owns the code definitions. It makes no provider or database calls. The linked examples identify the original OEM scope. The generic references do not establish that a bulletin applies to a different vehicle or authorize reproducing its procedure.
 
+## Build at zero provider cost
+
+The general layer ranks inspections using codes reported together and observations such as rough idle. Priority describes which check to do first. It does not estimate failure probability. The vehicle layer adds a bulletin link only when the year, make, model, code and any required symptom pattern match. The initial links cover selected Honda Civic, Toyota Prius, Chevrolet Colorado and GMC Canyon years. Check the original engine, market, calibration and VIN restrictions with the manufacturer before using the bulletin. The assistant never sends a VIN or diagnostic conversation to a provider for this workflow.
+
+Expand the general layer with original explanations based on open engineering references. Add linked OEM examples separately and retain the original scope. Cache the small approved reference set with the application. Use DIY case write-ups and observed results to improve question wording, practical checks and missing-information handling. Label them as owner-reported and group related cases together when doing offline evaluation. An owner’s practical feedback can guide development now. Independent verification remains the basis for a validated accuracy claim and the existing commercial release gate.
+
+Evaluate a local model as an optional explanation layer after the rule baseline. Use the same checked evidence and fixed tests, then compare reasoning quality and latency. Train on authorized cases only if that comparison reveals a repeatable gap in decision behavior. See the [source assessment](mechanic-intelligence-source-assessment.md).
+
 | Layer | Consumer Assistant | Manufacturer and B2B assistants |
 | --- | --- | --- |
 | Code and vehicle identity | Explain supported codes, capture symptoms, and resolve vehicle context with user consent | Return normalized code, control module, region, model, engine and equipment context with explicit unknowns |

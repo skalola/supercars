@@ -41,10 +41,38 @@ test("engine code guidance resolves cited definitions, related codes, and an unk
   assert.ok(known.nextChecks?.length);
   assert.ok(known.sources.every(({ href }) => href.startsWith("https://static.nhtsa.gov/")));
   assert.match(known.question ?? "", /year, make, model, and engine/);
-  assert.equal(getConsumerGuidance("P0299", undefined, true).question, undefined);
+  assert.equal(getConsumerGuidance("P0299", undefined, { year: 2018 }).question, undefined);
   const unknown = getConsumerGuidance("My scanner shows P1FAB");
   assert.match(unknown.detail, /don’t have a verified definition/);
   assert.equal(unknown.nextChecks, undefined);
+});
+
+test("ranks inspections using combinations of scan codes and observations", () => {
+  const lean = getConsumerGuidance("P0171 and P0174, runs rough at idle");
+  assert.match(lean.nextChecks?.[0] ?? "", /compare fuel trims at idle/);
+  assert.match(lean.nextChecks?.[1] ?? "", /Both banks/);
+  assert.doesNotMatch(getConsumerGuidance("P0171, runs rough at idle").nextChecks?.[0] ?? "", /Both banks/);
+  const catalyst = getConsumerGuidance("P0420 and P0302");
+  assert.match(catalyst.nextChecks?.[0] ?? "", /misfire alongside the catalyst code/);
+  const overheating = getConsumerGuidance("P0171 and steam coming from under the hood");
+  assert.equal(overheating.urgency, "IMMEDIATE");
+  assert.equal(overheating.nextChecks, undefined);
+});
+
+test("surfaces model-specific bulletin links only within their scoped clues", () => {
+  assert.match(getConsumerGuidance("2017 Honda Civic shows P0302").vehicleReferences?.[0]?.label ?? "", /19-012/);
+  assert.deepEqual(getConsumerGuidance("2017 Honda Civic 2.0L shows P0302").vehicleReferences, []);
+  assert.deepEqual(getConsumerGuidance("2020 Honda Civic shows P0302").vehicleReferences, []);
+  const honda = { makeSlug: "honda", modelSlug: "civic", year: 2017 };
+  assert.equal(getConsumerGuidance("What does P0172 mean?", undefined, honda).vehicleReferences?.length, 1);
+  assert.deepEqual(getConsumerGuidance("2017 Ford Focus P0302", undefined, honda).vehicleReferences, []);
+  assert.deepEqual(getConsumerGuidance("2017 Honda Civic and 2022 Ford Focus P0302", undefined, honda).vehicleReferences, []);
+  assert.deepEqual(getConsumerGuidance("2017 Honda Civic P0302", undefined, { makeSlug: "ferrari" }).vehicleReferences, []);
+  assert.deepEqual(getConsumerGuidance("2014 Toyota Prius Prime with P0302 at cold start").vehicleReferences, []);
+  assert.deepEqual(getConsumerGuidance("2014 Toyota Prius with P0302 while cruising").vehicleReferences, []);
+  assert.match(getConsumerGuidance("2014 Toyota Prius with P0302 after a cold start").vehicleReferences?.[0]?.label ?? "", /T-SB-0147-16/);
+  assert.deepEqual(getConsumerGuidance("2018 GMC Canyon P0171").vehicleReferences, []);
+  assert.match(getConsumerGuidance("2018 GMC Canyon P0171 and P0174").vehicleReferences?.[0]?.label ?? "", /17-NA-391/);
 });
 
 test("misfire follow-ups escalate flashing and withhold a parts suggestion from the code alone", () => {
