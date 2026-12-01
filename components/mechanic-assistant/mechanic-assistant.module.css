@@ -4,6 +4,12 @@
 .heading { display: grid; gap: .45rem; }
 .heading h1 { font-size: clamp(1.85rem, 5vw, 2.65rem); line-height: 1.12; font-weight: 760; }
 .heading p { color: #c5c5ca; max-width: 45ch; }
+.heading { border-inline-start: 3px solid var(--mechanic-accent, transparent); }
+.page[style] .heading { padding-inline-start: .75rem; }
+.coverage { display: grid; gap: .5rem; border: 1px solid #3d3d44; border-radius: 8px; padding: .65rem .85rem; color: #d1d1d6; }
+.coverage summary { cursor: pointer; color: #fff; font-weight: 700; }
+.coverage p { margin-block: .45rem; }
+.coverage ul { padding-inline-start: 1.2rem; list-style: disc; }
 .workspace { min-width: 0; display: grid; gap: 1rem; padding: clamp(12px, 3vw, 24px); border: 1px solid #3d3d44; border-radius: 12px; background: #151519; }
 .controls, .actions { display: flex; flex-wrap: wrap; align-items: start; gap: .65rem; }
 .controls > * { min-width: 0; max-width: 100%; }

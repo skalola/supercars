@@ -5,6 +5,7 @@ import {
   isActionRateLimitError,
 } from "@/lib/security/action-rate-limit";
 import { vinClaimSchema } from "@/lib/validation/transaction-inputs";
+import { getMakerSiteConfig, getMakerSlugFromHostname } from "@/lib/maker-sites/config";
 import { lookupOrCreatePublicVehicle, lookupPublicVinIdentity } from "@/lib/vehicles/public-vin-lookup";
 
 export async function POST(request: Request) {
@@ -28,6 +29,11 @@ export async function POST(request: Request) {
       const identity = await lookupPublicVinIdentity(parsedVin.data);
       const headers = { "Cache-Control": "private, no-store" };
       if (!identity.ok) return NextResponse.json({ error: identity.error }, { status: identity.status, headers });
+      const makeSlug = getMakerSlugFromHostname(request.headers.get("host") ?? "");
+      if (makeSlug && (!("makeSlug" in identity) || identity.makeSlug !== makeSlug)) {
+        const make = getMakerSiteConfig(makeSlug)?.displayName ?? "this make";
+        return NextResponse.json({ error: `This VIN could not be matched to a ${make} catalog model. Choose a model instead.` }, { status: 422, headers });
+      }
       const { ok, ...fields } = identity;
       return NextResponse.json({ ...fields, ok }, { headers });
     }

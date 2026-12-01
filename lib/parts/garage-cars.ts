@@ -2,10 +2,11 @@ import type { PartsGarageCarRow } from "@/components/parts/PartsStoreExplorer";
 import { calculateModifiedPerformance } from "@/lib/parts/performance";
 import { prisma } from "@/lib/prisma";
 
-export async function getGarageCars(userId: string): Promise<PartsGarageCarRow[]> {
+export async function getGarageCars(userId: string, makeSlug?: string): Promise<PartsGarageCarRow[]> {
+  const model = makeSlug ? { make: { slug: makeSlug } } : undefined;
   const [claimedVehicles, savedVehicles] = await Promise.all([
     prisma.vehicle.findMany({
-      where: { ownerId: userId, status: "CLAIMED" },
+      where: { ownerId: userId, status: "CLAIMED", model },
       select: {
         id: true, vin: true, year: true, trim: true, modelId: true, engine: true,
         engineHP: true, turbo: true, transmission: true, drivetrain: true,
@@ -28,7 +29,7 @@ export async function getGarageCars(userId: string): Promise<PartsGarageCarRow[]
       take: 25,
     }),
     prisma.garageItem.findMany({
-      where: { userId },
+      where: { userId, model },
       select: {
         id: true, modelId: true,
         model: {

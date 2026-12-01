@@ -2,14 +2,14 @@
 
 import { useState, type FormEvent } from "react";
 import { useNavigationSession } from "@/components/site/use-navigation-session";
-import { AssistantVehicleSelector, type AssistantVehicle } from "@/components/vehicles/AssistantVehicleSelector";
+import { AssistantVehicleSelector, type AssistantVehicle, type AssistantMakeOption } from "@/components/vehicles/AssistantVehicleSelector";
 import { CONSUMER_GUIDANCE_LIMIT, getConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
 import { GarageVehiclePicker } from "./GarageVehiclePicker";
 import { MechanicAssessment } from "./MechanicAssessment";
 import { MechanicPartsLink } from "./MechanicPartsLink";
 import styles from "./mechanic-assistant.module.css";
 
-export function MechanicConversation({ initialVehicle }: { initialVehicle: AssistantVehicle | null }) {
+export function MechanicConversation({ initialVehicle, lockedMake }: { initialVehicle: AssistantVehicle | null; lockedMake?: AssistantMakeOption }) {
   const session = useNavigationSession();
   const [selection, setSelection] = useState<{ vehicle: AssistantVehicle | null; ownerId: string | null }>({ vehicle: initialVehicle, ownerId: null });
   const vehicle = selection.ownerId && selection.ownerId !== session?.userId ? null : selection.vehicle;
@@ -37,8 +37,8 @@ export function MechanicConversation({ initialVehicle }: { initialVehicle: Assis
   return (
     <div className={styles.workspace}>
       <div className={styles.controls}>
-        <AssistantVehicleSelector vehicle={vehicle} onChange={(next) => setSelection({ vehicle: next, ownerId: next && vehicle ? selection.ownerId : null })} disabled={false} vinAccess="PUBLIC" />
-        <GarageVehiclePicker onChoose={(next, ownerId) => setSelection({ vehicle: next, ownerId })} />
+        <AssistantVehicleSelector vehicle={vehicle} lockedMake={lockedMake} onChange={(next) => setSelection({ vehicle: next, ownerId: next && vehicle ? selection.ownerId : null })} disabled={false} vinAccess="PUBLIC" />
+        <GarageVehiclePicker makeSlug={lockedMake?.slug} onChoose={(next, ownerId) => setSelection({ vehicle: next, ownerId })} />
       </div>
       {guidance && <div className={styles.thread} role="log" aria-label="Conversation">
         <p className={styles.message}>{symptom}</p>
@@ -59,7 +59,7 @@ export function MechanicConversation({ initialVehicle }: { initialVehicle: Assis
         <button type="submit" className={styles.primary} disabled={!draft.trim()}>{symptom ? "Continue" : "Get guidance"}</button>
       </form>}
       <div className={styles.actions}>
-        {guidance?.urgency !== "IMMEDIATE" && <MechanicPartsLink vehicle={vehicle} />}
+        {guidance?.urgency !== "IMMEDIATE" && <MechanicPartsLink vehicle={vehicle} makeSlug={lockedMake?.slug} />}
         {guidance && <button type="button" className={styles.secondary} onClick={reset}>Start a new question</button>}
       </div>
     </div>

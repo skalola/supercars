@@ -6,7 +6,8 @@ import { vehicleTrimOptions, vehicleYearOptions, type VehicleModelDetails } from
 import "./assistant-vehicle.css";
 import { vinClaimSchema } from "@/lib/validation/transaction-inputs";
 
-type Option = { id: string; name: string; slug?: string };
+type Option = { id: string; name: string; slug?: string; makeId?: string };
+export type AssistantMakeOption = { name: string; slug: string };
 type Identity = { make: string; model: string; year?: number; variant?: string | null; makeSlug?: string; modelSlug?: string };
 export type AssistantVehicle = { mode: "MODEL"; make: Option; model: Option; year?: number; variant?: string; configuration?: string }
   | { mode: "VIN"; vin: string; identity: Identity; configuration?: string };
@@ -21,12 +22,13 @@ type Cache = Map<string, unknown>;
 type CatalogResult<T> = { query: string; value?: T; failed?: boolean };
 const endpoint = "/api/catalog/models";
 
-export function AssistantVehicleSelector({ vehicle, onChange, disabled, fitment = false, vinAccess = "ACCOUNT" }: {
+export function AssistantVehicleSelector({ vehicle, onChange, disabled, fitment = false, vinAccess = "ACCOUNT", lockedMake }: {
   vehicle: AssistantVehicle | null;
   onChange: (value: AssistantVehicle | null) => void;
   disabled: boolean;
   fitment?: boolean;
   vinAccess?: "ACCOUNT" | "PUBLIC";
+  lockedMake?: AssistantMakeOption;
 }) {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -42,20 +44,21 @@ export function AssistantVehicleSelector({ vehicle, onChange, disabled, fitment 
   return <div className="assistant-vehicle-selector">
     <button ref={trigger} type="button" className="assistant-secondary" disabled={disabled} aria-haspopup="dialog" aria-expanded={open}
       aria-label={vehicle ? `Edit vehicle: ${label}` : undefined} onClick={() => setOpen(true)}>
-      <span aria-hidden="true">🚗</span> {label}
+      <span aria-hidden="true">🚗</span> {vehicle ? label : lockedMake ? `Choose ${lockedMake.name} model` : label}
     </button>
     {vehicle && <button type="button" className="assistant-vehicle-clear" aria-label="Clear vehicle" disabled={disabled} onClick={() => {
       onChange(null);
       requestAnimationFrame(() => trigger.current?.focus());
     }}>×</button>}
-    {open && <VehiclePanel active={vehicle} fitment={fitment} vinAccess={vinAccess} trigger={trigger} cache={cache} onClose={close}
+    {open && <VehiclePanel active={vehicle} fitment={fitment} vinAccess={vinAccess} lockedMake={lockedMake} trigger={trigger} cache={cache} onClose={close}
       onApply={(selection) => { onChange(selection); close(); }} />}
   </div>;
 }
 
-function VehiclePanel({ active, trigger, cache, fitment, vinAccess, onClose, onApply }: {
+function VehiclePanel({ active, trigger, cache, fitment, vinAccess, lockedMake, onClose, onApply }: {
   active: AssistantVehicle | null; trigger: RefObject<HTMLButtonElement | null>; cache: Cache; fitment: boolean; vinAccess: "ACCOUNT" | "PUBLIC";
   onClose: () => void; onApply: (selection: AssistantVehicle) => void;
+  lockedMake?: AssistantMakeOption;
 }) {
   const titleId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -79,8 +82,10 @@ function VehiclePanel({ active, trigger, cache, fitment, vinAccess, onClose, onA
   const [vinError, setVinError] = useState("");
   const [lookingUp, setLookingUp] = useState(false);
   const [retry, setRetry] = useState(0);
-  const makes = useCatalog<Option[]>(cache, mode === "MODEL" ? "view=makes" : "", "makes", retry);
-  const models = useCatalog<Option[]>(cache, mode === "MODEL" && make ? new URLSearchParams({ makeId: make.id }).toString() : "", "models", retry);
+  const makes = useCatalog<Option[]>(cache, mode === "MODEL" && !lockedMake ? "view=makes" : "", "makes", retry);
+  const modelQuery = lockedMake ? new URLSearchParams({ makeSlug: lockedMake.slug }).toString()
+    : make ? new URLSearchParams({ makeId: make.id }).toString() : "";
+  const models = useCatalog<Option[]>(cache, mode === "MODEL" ? modelQuery : "", "models", retry);
   const details = useCatalog<VehicleModelDetails>(cache, mode === "MODEL" && model ? new URLSearchParams({ modelId: model.id }).toString() : "", "model", retry);
   const years = details.value && vehicleYearOptions(details.value, new Date().getFullYear() + 1);
   const usingEnteredYear = manualYear || Boolean(years && !years.catalogBacked);
@@ -138,7 +143,7 @@ function VehiclePanel({ active, trigger, cache, fitment, vinAccess, onClose, onA
     setConfiguration("");
     focusNext.current = null;
     setMode(next);
-    requestAnimationFrame(() => (next === "VIN" ? vinInput : makeInput).current?.focus());
+    requestAnimationFrame(() => (next === "VIN" ? vinInput : lockedMake ? modelInput : makeInput).current?.focus());
   }
 
   async function decode() {
@@ -167,6 +172,10 @@ function VehiclePanel({ active, trigger, cache, fitment, vinAccess, onClose, onA
         setVinError(result.error ?? "VIN lookup is temporarily unavailable.");
         return;
       }
+      if (lockedMake && result.makeSlug !== lockedMake.slug) {
+        setVinError(`This VIN could not be matched to a ${lockedMake.name} catalog model. Choose a model instead.`);
+        return;
+      }
       setDecoded(result);
     } catch {
       if (!controller.signal.aborted) setVinError("VIN lookup is temporarily unavailable.");
@@ -176,8 +185,9 @@ function VehiclePanel({ active, trigger, cache, fitment, vinAccess, onClose, onA
   }
 
   const confirmedConfiguration = fitment ? configuration.trim() || undefined : undefined;
+  const selectedMake = lockedMake && model?.makeId ? { ...lockedMake, id: model.makeId } : make;
   const selection: AssistantVehicle | null = mode === "MODEL"
-    ? make && model && validYear ? { mode, make, model, year: chosenYear, variant: variant || undefined, configuration: confirmedConfiguration } : null
+    ? selectedMake && model && validYear ? { mode, make: selectedMake, model, year: chosenYear, variant: variant || undefined, configuration: confirmedConfiguration } : null
     : decoded && parsedVin.success ? { mode, vin: parsedVin.data, identity: decoded, configuration: confirmedConfiguration } : null;
 
   return <dialog ref={dialog} className="assistant-vehicle-panel" aria-labelledby={titleId}
@@ -191,12 +201,12 @@ function VehiclePanel({ active, trigger, cache, fitment, vinAccess, onClose, onA
       </div>
       <div className="assistant-vehicle-body">
         {mode === "MODEL" ? <>
-          {makes.value?.length ? <SearchChoice label="Make" options={sortCatalogLabels(makes.value)} selected={make} inputRef={makeInput} onChoose={(option) => {
+          {lockedMake ? <p className="assistant-vehicle-field">Make <strong>{lockedMake.name}</strong></p> : makes.value?.length ? <SearchChoice label="Make" options={sortCatalogLabels(makes.value)} selected={make} inputRef={makeInput} onChoose={(option) => {
             if (option.id === make?.id) return;
             focusNext.current = "model";
             setMake(option); setModel(null); setYear(undefined); setManualYear(false); setEnteredYear(""); setVariant(""); setConfiguration("");
           }} /> : !makes.failed && <p role="status">Loading makes…</p>}
-          {make && (models.value?.length ? <SearchChoice label="Model" key={make.id} options={sortCatalogLabels(models.value)} selected={model} inputRef={modelInput} onChoose={(option) => {
+          {modelQuery && (models.value?.length ? <SearchChoice label="Model" key={lockedMake?.slug ?? make?.id} options={sortCatalogLabels(models.value)} selected={model} inputRef={modelInput} onChoose={(option) => {
             if (option.id === model?.id) return;
             focusNext.current = "year";
             setModel(option); setYear(undefined); setManualYear(false); setEnteredYear(""); setVariant(""); setConfiguration("");

@@ -6,6 +6,7 @@ export { isDeveloperHostname };
 
 export function proxy(request: NextRequest) {
   if (isDeveloperHostname(request.headers.get("host") || "")) {
+    if (request.nextUrl.pathname === "/mechanic") return NextResponse.next();
     const canonicalPath = getCanonicalDeveloperPath(request.nextUrl.pathname);
     if (canonicalPath !== request.nextUrl.pathname) {
       const destination = request.nextUrl.clone();
@@ -25,9 +26,9 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(getMainSiteUrl(request), 307);
   }
 
-  if (request.nextUrl.pathname === "/") {
+  if (request.nextUrl.pathname === "/" || request.nextUrl.pathname === "/mechanic") {
     const destination = request.nextUrl.clone();
-    destination.pathname = `/maker-sites/${makeSlug}`;
+    destination.pathname = `/maker-sites/${makeSlug}${request.nextUrl.pathname === "/" ? "" : "/mechanic"}`;
     return NextResponse.rewrite(destination);
   }
 
@@ -45,7 +46,7 @@ export const config = {
   matcher: [
     "/", "/docs", "/playground", "/evaluate", "/pilots", "/integrations", "/console", "/assistant", "/data", "/results", "/api", "/billing",
     "/developers/:path*",
-    "/models/:path*", "/garage/:path*", "/login", "/api/auth/:path*",
+    "/models/:path*", "/mechanic", "/garage/:path*", "/login", "/api/auth/:path*",
   ],
 };
 

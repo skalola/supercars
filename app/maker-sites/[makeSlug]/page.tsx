@@ -57,7 +57,10 @@ export default async function MakerSitePage({ params }: MakerSitePageProps) {
           <p>Brand Central</p>
           <h1>{flagship?.name || make.name}</h1>
           <span>Every {make.name} model, past and present, connected to ownership intelligence and parts.</span>
+        <div className="maker-site-hero-actions">
           {flagship ? <Link href={`/models/${flagship.slug}`}>Explore {flagship.name}</Link> : null}
+          <Link href="/mechanic">Ask the mechanic</Link>
+        </div>
         </div>
       </section>
 

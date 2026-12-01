@@ -23,7 +23,11 @@ Sprint 1 establishes a reusable assistant architecture for every configured make
 
 Pages and layouts compose presentation. Data access and business rules stay server-side. Private source text, tenant policy, and weighting configuration stay outside client props.
 
-Sprint 3 adds the free consumer surface at `/mechanic`, linked from the home lookup and vehicle workspaces. Guest symptom intake and its follow-up stay in browser memory for the current page. The shared vehicle picker supports catalog search and a rate-limited VIN identity lookup that creates no vehicle record. Signed-in Garage choices use the existing private viewer session boundary. Parts browsing hands off the selected make and model to the existing catalog. The public flow supplies an observation prompt, explicit emergency guidance where applicable, or an inspection handoff. Vehicle-specific diagnosis and replacement recommendations remain gated pending independent review. Manufacturer profile integration is Sprint 4.
+Sprint 3 adds the free consumer surface at `/mechanic`, linked from the home lookup and vehicle workspaces. Guest symptom intake and its follow-up stay in browser memory for the current page. The shared vehicle picker supports catalog search and a rate-limited VIN identity lookup that creates no vehicle record. Signed-in Garage choices use the existing private viewer session boundary. Parts browsing hands off the selected make and model to the existing catalog. The public flow supplies an observation prompt, explicit emergency guidance where applicable, or an inspection handoff. Vehicle-specific diagnosis and replacement recommendations remain gated pending independent review.
+
+Sprint 4 adds `/mechanic` to every enabled manufacturer hostname. The hostname selects the make profile. Catalog prefill and model selection stay within that make. VIN identity mode checks the make server-side, and the existing authenticated Garage endpoint can filter the owner’s vehicles by make. The assistant view shares the public components and adds the make’s accent, labels, and coverage panel.
+
+A white-label activation needs a manufacturer agreement covering branding, display and API rights on its source material, permitted markets and configurations, supported systems, and any dealer routing. Register the approved source revisions and independently verify that coverage before enabling manufacturer diagnostics. The public manufacturer pages use the standard SupercarDash catalog handoff.
 
 ## Make-by-system coverage matrix
 

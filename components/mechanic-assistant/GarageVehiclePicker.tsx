@@ -7,9 +7,10 @@ import type { AssistantVehicle } from "@/components/vehicles/AssistantVehicleSel
 import type { PartsGarageCarRow } from "@/components/parts/storefront/types";
 import styles from "./mechanic-assistant.module.css";
 
-export function GarageVehiclePicker({ onChoose }: { onChoose: (vehicle: AssistantVehicle, userId: string) => void }) {
+export function GarageVehiclePicker({ onChoose, makeSlug }: { onChoose: (vehicle: AssistantVehicle, userId: string) => void; makeSlug?: string }) {
   const [open, setOpen] = useState(false);
-  const { data, userId, refresh } = usePrivateViewer<{ garageCars: PartsGarageCarRow[] }>(open ? "/api/account/garage-cars" : null);
+  const url = makeSlug ? `/api/account/garage-cars?${new URLSearchParams({ make: makeSlug })}` : "/api/account/garage-cars";
+  const { data, userId, refresh } = usePrivateViewer<{ garageCars: PartsGarageCarRow[] }>(open ? url : null);
 
   return <div className={styles.garage}>
     {!open ? <button type="button" className={styles.secondary} onClick={() => setOpen(true)}>Choose from Garage</button>
@@ -18,7 +19,7 @@ export function GarageVehiclePicker({ onChoose }: { onChoose: (vehicle: Assistan
       : data.garageCars.length ? <label className={styles.garageSelect}><span>Garage vehicle</span>
         <select value="" onChange={({ target }) => {
           const car = data.garageCars.find(({ id }) => id === target.value);
-          if (!car?.makeName || !car.modelName) return;
+          if (!car?.makeName || !car.modelName || (makeSlug && car.makeSlug !== makeSlug)) return;
           onChoose({
             mode: "MODEL", make: { id: car.makeId, name: car.makeName, slug: car.makeSlug },
             model: { id: car.modelId, name: car.modelName, slug: car.modelSlug },
@@ -29,6 +30,6 @@ export function GarageVehiclePicker({ onChoose }: { onChoose: (vehicle: Assistan
           {data.garageCars.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
         </select>
       </label>
-      : <p role="status">Your Garage is empty. <Link href="/garage">Open Garage</Link></p>}
+      : <p role="status">{makeSlug ? "No vehicles for this make in your Garage." : "Your Garage is empty."} <Link href="/garage">Open Garage</Link></p>}
   </div>;
 }
