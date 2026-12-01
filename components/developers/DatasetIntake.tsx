@@ -6,7 +6,7 @@ import { useState, type FormEvent } from "react";
 import { datasetCsvFields, mapDatasetCsv, readDatasetCsv, suggestDatasetCsvMapping, type DatasetCsv, type DatasetCsvKind } from "@/modules/demand-recovery/domain/dataset-csv";
 import { validateDatasetImport } from "@/modules/demand-recovery/domain/dataset-import";
 import { PARTNER_IMPORT_MAX_BYTES, PARTNER_IMPORT_VERSION, type PartnerImportIssue } from "@/modules/demand-recovery/domain/partner-import";
-import { fresh } from "@/modules/demand-recovery/domain/recovery-case-planner";
+import { DatasetCoveragePreview } from "./DatasetCoveragePreview";
 
 type CsvFile = DatasetCsv & { mapping: Record<string, string>; bytes: number };
 const kinds = ["APPLICATION", "INVENTORY"] as const;
@@ -119,11 +119,7 @@ export function DatasetIntake({ organizationId }: { organizationId: string }) {
     {issues.length > 0 && <ul aria-label="Validation issues">{issues.map((issue, index) => <li key={index}>{issue.index === null ? "" : `Record ${issue.index + 1}: `}{issue.message}</li>)}</ul>}
     {preview && <form onSubmit={save}>
       <p role="status">{preview.source.records.length} validated records. Review the preview before saving.</p>
-      <ul className="developer-muted">
-        <li>{preview.source.records.some((row) => row.kind === "APPLICATION") ? "Fitment checks available for supplied applications." : "No fitment records supplied."}</li>
-        <li>{preview.source.records.some((row) => row.kind === "INVENTORY" && fresh(row.checkedAt, new Date())) ? "Current stock records available for listed SKUs." : "No current stock reports supplied."}</li>
-        <li>{preview.source.records.some((row) => row.kind === "INVENTORY" && typeof row.unitPriceMinor === "number" && typeof row.currency === "string") ? "Pricing present for some or all stock records." : "No package pricing supplied."}</li>
-      </ul>
+      <DatasetCoveragePreview rows={preview.source.records} now={new Date()} />
       <details><summary>Preview mapped records</summary><pre>{JSON.stringify(preview.source.records, null, 2)}</pre></details>
       <label>Revision name<input name="name" maxLength={120} required disabled={Boolean(saved) || busy} /></label>
       <label>Source reference<input name="source" maxLength={160} required disabled={Boolean(saved) || busy} /></label>

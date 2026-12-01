@@ -16,6 +16,21 @@ export default async function DataPage({ searchParams }: { searchParams: Promise
     </aside>}
     <div className={memberships.length ? "developer-setup-content" : undefined}>
     <section className="developer-heading"><h1>Data</h1><p>Review dataset revisions available to the SupercarDash AI.</p></section>
+    <section className="developer-card" aria-labelledby="retailer-onboarding">
+      <h2 id="retailer-onboarding">Retailer onboarding</h2>
+      <ol>
+        <li>Rehearse with the Ferrari demo and a scoped <Link href="/developers/console">sandbox key</Link>.</li>
+        <li>When your company is ready, confirm rights to process and return catalog facts. Import only authorized application and inventory records.</li>
+        <li>Review the preview for vehicle coverage, exclusions, and stock gaps. Save a revision, then ask a workspace administrator to approve activation.</li>
+      </ol>
+      <div className="developer-actions">
+        <Link href="/developers/assistant">Open demo</Link>
+        <Link href="/developers/api#parts-enquiries">Integration guide</Link>
+        <a href="/samples/retailer-pilot-applications.csv" download>Sample application CSV</a>
+        <a href="/samples/retailer-pilot-inventory.csv" download>Sample inventory CSV</a>
+      </div>
+      <p className="developer-muted">The sample files are synthetic and include intentionally stale inventory. Use the built-in demo for sandbox API calls.</p>
+    </section>
     {query.catalog && <p role="alert">The catalog could not be activated. Ask a workspace administrator to approve it.</p>}
     {memberships.map(({ organization, role }) => <section className="developer-card" key={organization.id}>
       <h2>{organization.name}</h2>

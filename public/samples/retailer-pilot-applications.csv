@@ -1,0 +1,4 @@
+externalId,productReference,component,make,model,yearStart,yearEnd,requiredConfiguration,fitmentDecision,evidenceReference,productType
+SYN-APP-1,SYN-458-PADS,front brake pads,Ferrari,458 Italia,2014,2014,synthetic package A,SUPPORTED,SYN-EVIDENCE-1,OEM example
+SYN-APP-2,SYN-458-PADS,front brake pads,Ferrari,488 GTB,2018,2018,,EXCLUDED,SYN-EVIDENCE-2,OEM example
+SYN-APP-3,SYN-458-ROTORS,front brake rotors,Ferrari,458 Italia,2014,2014,synthetic package A,SUPPORTED,SYN-EVIDENCE-3,Aftermarket example
