@@ -48,6 +48,9 @@ export function partsShadowStatement(usage: { input: bigint; output: bigint; det
     mode: "SHADOW" as const, rateVersion: PARTS_SHADOW_RATE.version, currency: PARTS_SHADOW_RATE.currency, lines,
     overageCents: overage.toString(), licenseCents: PARTS_SHADOW_RATE.licenseCents, setupCents: setup,
     subtotalCents: (overage + BigInt(PARTS_SHADOW_RATE.licenseCents + setup)).toString(),
+    overageCeilingCents: PARTS_SHADOW_RATE.overageCeilingCents,
+    remainingOverageCents: (overage >= BigInt(PARTS_SHADOW_RATE.overageCeilingCents)
+      ? BigInt(0) : BigInt(PARTS_SHADOW_RATE.overageCeilingCents) - overage).toString(),
     exceedsIllustrativeCeiling: overage > BigInt(PARTS_SHADOW_RATE.overageCeilingCents),
   };
 }

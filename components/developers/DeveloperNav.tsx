@@ -7,7 +7,7 @@ const links = [
   ["Assistant", "assistant", ["assistant"]],
   ["Data", "data", ["data"]],
   ["Results", "results", ["results", "evaluate", "pilots"]],
-  ["API", "api", ["api", "docs", "playground", "integrations", "console"]],
+  ["API", "api", ["api", "docs", "playground", "integrations", "console", "billing"]],
 ] as const;
 
 export function DeveloperNav() {

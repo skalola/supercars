@@ -16,7 +16,12 @@ test("reconciles the draft statement with integer cents and rounds each overage 
   const statement = partsShadowStatement({ input: BigInt(1_250_000), output: BigInt(350_000), deterministic: BigInt(5_600) }, true);
   assert.equal(statement.subtotalCents, "327020");
   assert.equal(statement.overageCents, "2020");
+  assert.equal(statement.overageCeilingCents, 10_000);
+  assert.equal(statement.remainingOverageCents, "7980");
   assert.equal(statement.mode, "SHADOW");
   const halfCent = partsShadowStatement({ input: BigInt(1_001_250), output: BigInt(0), deterministic: BigInt(0) });
   assert.equal(halfCent.overageCents, "1");
+  const overCap = partsShadowStatement({ input: BigInt(0), output: BigInt(0), deterministic: BigInt(10_000) });
+  assert.equal(overCap.remainingOverageCents, "0");
+  assert.equal(overCap.exceedsIllustrativeCeiling, true);
 });

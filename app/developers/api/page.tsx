@@ -33,6 +33,11 @@ Content-Type: application/json
       </details>
       <Link href="/developers/console">Manage credentials and access</Link>
     </section>
+    <section className="developer-section" id="parts-usage">
+      <h2>Parts Inquiries usage</h2>
+      <p>Read your organization’s draft usage statement with <code>GET /api/v1/parts/usage?month=YYYY-MM</code> and a live key with <code>parts:usage:read</code>. The month is UTC. Omitting it returns the current month.</p>
+      <p>A statement includes measured input and output tokens, deterministic inquiries, and draft overage. Usage remains in shadow mode. Download a run-level CSV from your organization’s billing page in the developer console.</p>
+    </section>
     <div className="developer-card-grid">{tools.map(([title, description, segment]) => (
       <article className="developer-card" key={segment}><h2>{title}</h2><p className="developer-muted">{description}</p><Link href={`/developers/${segment}`}>Open {title.toLowerCase()}</Link></article>
     ))}</div>
