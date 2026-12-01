@@ -6,6 +6,7 @@ import { runBenchmarkSuite } from "@/modules/benchmarking/domain/runner";
 import { evaluateCommercialIntelligence } from "@/modules/intelligence-orchestration/application/evaluate-intelligence";
 import { MECHANIC_GENERAL_PROFILES } from "@/modules/mechanic-intelligence/domain/assistant-profiles";
 import { buildMechanicCoverageMatrix, MECHANIC_COVERAGE_SYSTEMS } from "@/modules/mechanic-intelligence/domain/coverage";
+import { VEHICLE_SYSTEM_KNOWLEDGE } from "@/modules/mechanic-intelligence/domain/vehicle-system-knowledge";
 import { VEHICLE_RESOLUTION_CONTRACT_VERSION } from "@/modules/vehicle-resolution/domain/contracts";
 
 async function main() {
@@ -50,6 +51,7 @@ async function main() {
     independentReview: "PENDING",
     profiles: [...Object.values(MECHANIC_GENERAL_PROFILES), ...manufacturerMechanicProfiles],
     systems: MECHANIC_COVERAGE_SYSTEMS,
+    consumerKnowledge: VEHICLE_SYSTEM_KNOWLEDGE.map(({ id, label, source }) => ({ id, label, source })),
     coverage: buildMechanicCoverageMatrix(MAKER_SITE_CONFIGS.filter(({ enabled }) => enabled)),
     baseline,
   }, null, 2));

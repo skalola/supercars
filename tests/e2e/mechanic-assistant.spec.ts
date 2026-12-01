@@ -142,6 +142,19 @@ test("looks up generic body and make-specific codes without sending the conversa
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
 
+test("uses symptom knowledge to refine an HVAC check across chat turns", async ({ page }) => {
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" }).fill("My A/C blows warm");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText("Is the airflow weak, or is it strong but the air temperature is wrong?")).toBeVisible();
+  const input = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await input.fill("Airflow is strong");
+  await input.press("Enter");
+  const checks = page.getByRole("list", { name: "What to check next" }).last();
+  await expect(checks).toContainText("compare the vent temperature on both sides");
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
+
 test("Garage selection only applies to the signed-in viewer and disappears after logout", async ({ page }) => {
   await page.goto("/login?returnTo=%2Fmechanic");
   await page.getByRole("textbox", { name: "Username or email" }).fill(USERS.owner.email);

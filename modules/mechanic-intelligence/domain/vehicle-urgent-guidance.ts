@@ -1,0 +1,32 @@
+import type { ConsumerGuidance } from "./consumer-guidance";
+
+const urgentSignals: readonly { match: RegExp; guidance: ConsumerGuidance }[] = [
+  {
+    match: /\b(?:low oil pressure|oil pressure (?:is low|low|warning|light)|red oil (?:light|warning))\b/i,
+    guidance: {
+      urgency: "IMMEDIATE", title: "Stop safely for an oil-pressure warning",
+      detail: "If the oil-pressure warning is on while the engine is running, pull over safely and switch off the engine. Follow the owner’s manual and arrange service before driving again if the warning remains or returns.",
+      sources: [{ label: "Honda owner’s manual example for low oil pressure", href: "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT902525IOM/enu/details/131247047-15984.html" }],
+    },
+  },
+  {
+    match: /\b(?:exhaust (?:fumes|smell|odor) (?:inside|in) (?:the |my )?(?:car|cabin|truck)|smells? (?:like )?exhaust (?:inside|in) (?:the |my )?(?:car|cabin|truck))\b/i,
+    guidance: {
+      urgency: "IMMEDIATE", title: "Get everyone into fresh air",
+      detail: "If you suspect exhaust is entering the cabin, pull over safely, switch off the engine, and get everyone out. Get emergency help if anyone feels ill. Have the vehicle towed for inspection before driving it again.",
+      sources: [{ label: "CDC vehicle exhaust and carbon monoxide guidance", href: "https://www.cdc.gov/carbon-monoxide/about/index.html" }],
+    },
+  },
+  {
+    match: /\b(?:(?:ev|hybrid|electric car|electric vehicle)\b[^.!?]{0,40}\b(?:flooded|submerged)|(?:exposed|damaged) (?:orange|high[- ]voltage) (?:cables?|wires?)|(?:high[- ]voltage|traction) battery (?:is |was )?(?:damaged|punctured|submerged))\b/i,
+    guidance: {
+      urgency: "IMMEDIATE", title: "Keep clear of a damaged high-voltage system",
+      detail: "Keep people away from damaged or submerged electric or hybrid vehicles and exposed cables. Leave charging equipment untouched. Tell roadside assistance or emergency responders that it is an electric or hybrid vehicle.",
+      sources: [{ label: "NHTSA electric and hybrid vehicle battery safety", href: "https://www.nhtsa.gov/vehicle-safety/electric-and-hybrid-vehicles" }],
+    },
+  },
+];
+
+export function getAdditionalUrgentVehicleGuidance(message: string) {
+  return urgentSignals.find(({ match }) => match.test(message))?.guidance;
+}

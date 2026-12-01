@@ -1,6 +1,8 @@
 import { getDiagnosticCodeGuidance } from "./diagnostic-code-guidance";
 import type { DiagnosticCatalogEntries } from "./diagnostic-catalog";
 import { triageUnresolvedSymptom } from "./symptom-triage";
+import { getVehicleSystemGuidance } from "./vehicle-system-guidance";
+import { getAdditionalUrgentVehicleGuidance } from "./vehicle-urgent-guidance";
 import type { DiagnosticBulletinLink, DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
 
 export const CONSUMER_GUIDANCE_LIMIT = 500;
@@ -61,6 +63,9 @@ export function getConsumerGuidance(symptom: string, followUp?: string, vehicle?
     sources: [coolingSource],
   };
 
+  const urgent = getAdditionalUrgentVehicleGuidance(message);
+  if (urgent) return urgent;
+
   const codeGuidance = getDiagnosticCodeGuidance(symptom, followUp, vehicle, codeCatalog);
   if (codeGuidance) return codeGuidance;
 
@@ -115,7 +120,7 @@ export function getConsumerGuidance(symptom: string, followUp?: string, vehicle?
     sources: [recallSource],
   };
 
-  const symptomGuidance = triageUnresolvedSymptom(message, Boolean(followUp));
+  const symptomGuidance = triageUnresolvedSymptom(message, Boolean(followUp)) ?? getVehicleSystemGuidance(message, followUp);
   if (symptomGuidance) return symptomGuidance;
 
   if (!followUp) return {

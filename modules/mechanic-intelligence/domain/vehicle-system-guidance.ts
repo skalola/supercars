@@ -1,0 +1,26 @@
+import type { ConsumerGuidance } from "./consumer-guidance";
+import { VEHICLE_SYSTEM_KNOWLEDGE } from "./vehicle-system-knowledge";
+
+const educationRequest = /\b(?:what (?:is|are)|how (?:do|does)|what (?:does|do) .{1,60}\bdo|explain|tell me about|difference between|purpose of)\b/i;
+
+export function getVehicleSystemGuidance(message: string, followUp?: string): ConsumerGuidance | undefined {
+  const symptom = VEHICLE_SYSTEM_KNOWLEDGE.find((system) => system.symptom.test(message));
+  if (symptom) return {
+    urgency: "UNDETERMINED",
+    title: symptom.title,
+    detail: symptom.discriminator,
+    nextChecks: [symptom.refinements?.find(({ match }) => match.test(message))?.nextCheck ?? symptom.nextCheck],
+    question: followUp || symptom.answeredBy?.test(message) ? undefined : symptom.question,
+    sources: [symptom.source],
+  };
+
+  if (!educationRequest.test(message)) return undefined;
+  const systems = VEHICLE_SYSTEM_KNOWLEDGE.filter((system) => system.concepts.test(message)).slice(0, 2);
+  if (!systems.length) return undefined;
+  return {
+    urgency: "UNDETERMINED",
+    title: systems.map(({ label }) => label).join(" and "),
+    detail: systems.map(({ principle }) => principle).join(" "),
+    sources: [...new Map(systems.map(({ source }) => [source.href, source])).values()],
+  };
+}

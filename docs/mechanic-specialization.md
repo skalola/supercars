@@ -31,3 +31,16 @@ The Assistant looks up the standard five-character identifier in two pinned loca
 Curated troubleshooting remains the first choice. Other code matches are community descriptions, and make matches require the exact make. The next check uses the reporting module and symptom to narrow the diagnosis. UDS suffixes stay visible and need module-specific interpretation. Heavy-duty SPN/FMI enters its own triage path. Manufacturer codes without a match still get scanner-information intake. Definitions alone never trigger a replacement suggestion.
 
 The read-only catalog endpoint receives up to eight code identifiers and an optional make slug, caches public definitions, and performs no database, model or upstream calls. The diagnostic conversation stays in the browser. The commercial mechanic evaluation continues to use the existing authorized evidence and release gates.
+
+## Vehicle-system knowledge foundation
+
+The consumer Assistant has a shared reference for 21 systems. Each entry has a plain-language principle, reported symptoms, an observation that helps narrow the fault, a first check, a follow-up question, and a source.
+
+| Area | Systems in the foundation |
+| --- | --- |
+| Engine and emissions | Combustion and ignition, air and boost, fuel delivery, cooling, lubrication, exhaust and EVAP, diesel |
+| Drivetrain and chassis | Transmission and clutch, axles and differentials, brakes and ABS, steering and suspension, wheels and tires |
+| Electrical and safety | 12-volt starting and charging, electrical circuits and networks, lighting and visibility, restraints, driver assistance, hybrid and EV propulsion and charging |
+| Cabin and service | HVAC, body and water ingress, maintenance and service history |
+
+We used the [ASE task guide](https://ase.com/tests/a1-a9/) to check major service-system coverage and linked public technical references for individual topics. A system entry means basic explanation and symptom guidance are available. Exact thresholds, repair steps, model-specific configuration and tools, and confirmed parts fitment require the applicable vehicle evidence. The existing reviewed knowledge adapter and commercial release gate govern those uses. The [offline foundation report](../scripts/mechanic-foundation-report.ts) lists the consumer entries separately from manufacturer validation.
