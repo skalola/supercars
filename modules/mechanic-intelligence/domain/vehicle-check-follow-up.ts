@@ -1,8 +1,9 @@
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { normalizeDiagnosticWording } from "./diagnostic-wording";
 import { getMisfireCheckProgress, getTransmissionCheckProgress, reportsMisfireCheck, reportsTransmissionCheck } from "./powertrain-check-follow-up";
+import { getDieselCheckProgress, getEvCheckProgress, reportsDieselCheck, reportsEvCheck } from "./diesel-ev-check-follow-up";
 
-export type PendingVehicleCheck = "BATTERY_TESTS" | "VENT_TEMPERATURES" | "BRAKE_INSPECTION" | "COOLING_OBSERVATION" | "MISFIRE_TEST_RESULTS" | "TRANSMISSION_OBSERVATION";
+export type PendingVehicleCheck = "BATTERY_TESTS" | "VENT_TEMPERATURES" | "BRAKE_INSPECTION" | "COOLING_OBSERVATION" | "MISFIRE_TEST_RESULTS" | "TRANSMISSION_OBSERVATION" | "DIESEL_WARNING" | "EV_CHARGING_RESULT";
 
 const twoVents = /\b(?:both sides|all (?:the )?vents|same on both sides)\b[^.!?]{0,22}\b(?:warm|hot)\b|\b(?:warm|hot)\b[^.!?]{0,22}\b(?:both sides|all (?:the )?vents)\b/i;
 const unevenVents = /\b(?:one side|only (?:the )?(?:driver(?:'s)?|passenger) side)\b[^.!?]{0,22}\b(?:warmer|warm|hot)\b|\b(?:driver(?:'s)?|passenger) side\b[^.!?]{0,15}\b(?:is |blows )?warmer\b/i;
@@ -33,6 +34,8 @@ export function reportsVehicleCheck(check: PendingVehicleCheck, rawMessage: stri
     case "COOLING_OBSERVATION": return [coolantDrop, coolantSteady, trafficHeat, normalMoving, hotAtSpeed, fanObservation, contextualOverheating].some((pattern) => pattern.test(message));
     case "MISFIRE_TEST_RESULTS": return reportsMisfireCheck(message);
     case "TRANSMISSION_OBSERVATION": return reportsTransmissionCheck(message);
+    case "DIESEL_WARNING": return reportsDieselCheck(message);
+    case "EV_CHARGING_RESULT": return reportsEvCheck(message);
   }
 }
 
@@ -45,6 +48,12 @@ export function hasContextualSafetyChange(system: "brakes" | "cooling", message:
 }
 
 export function getVehicleCheckProgress(system: string, message: string): CheckProgress | undefined {
+  if (system === "diesel") return {
+    sources: [], ...getDieselCheckProgress(message), pendingCheck: "DIESEL_WARNING",
+  };
+  if (system === "high-voltage") return {
+    sources: [], ...getEvCheckProgress(message), pendingCheck: "EV_CHARGING_RESULT",
+  };
   if (system === "transmission") return {
     sources: [], ...getTransmissionCheckProgress(message), pendingCheck: "TRANSMISSION_OBSERVATION",
   };

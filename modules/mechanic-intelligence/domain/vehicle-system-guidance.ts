@@ -15,7 +15,7 @@ export function getVehicleSystemGuidance(message: string, followUp?: string, veh
       urgency: "UNDETERMINED",
       title: symptom.title,
       detail: progress?.detail ?? symptom.discriminator,
-      nextChecks: [...vehicleReferences.flatMap((reference) => reference.nextCheck ? [reference.nextCheck] : []), ...(progress?.nextChecks ?? [nextCheck])],
+      nextChecks: progress?.nextChecks ?? [...vehicleReferences.flatMap((reference) => reference.nextCheck ? [reference.nextCheck] : []), nextCheck],
       question: progress?.question ?? (followUp || symptom.answeredBy?.test(message) ? undefined : symptom.question),
       pendingCheck: progress?.pendingCheck,
       sources: [symptom.source, ...(progress?.sources ?? [])],

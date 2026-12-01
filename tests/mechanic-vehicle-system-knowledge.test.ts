@@ -125,3 +125,33 @@ test("transmission follow-ups distinguish manual shift conditions, flare, and lo
   assert.equal(getConsumerGuidance(manual, "It never lost drive").urgency, "UNDETERMINED");
   assert.equal(getConsumerGuidance(manual, "No dash warning says do not drive").urgency, "UNDETERMINED");
 });
+
+test("diesel follow-up distinguishes a filter service warning from DEF and handles a stop alert first", () => {
+  const issue = "My diesel has a DPF warning and reduced power";
+  assert.equal(getConsumerGuidance(issue).pendingCheck, "DIESEL_WARNING");
+  const filter = getConsumerGuidance(issue, "The display says Exhaust Over Limit Service Now");
+  assert.match(filter.nextChecks?.[0] ?? "", /soot-load reading/);
+  const def = getConsumerGuidance(issue, "DEF system fault. The tank is full and it won't restart in 50 miles.");
+  assert.match(def.nextChecks?.[0] ?? "", /DEF and SCR system/);
+  assert.match(getConsumerGuidance("My AdBlue is low. No restart countdown.").nextChecks?.[0] ?? "", /approved fluid/);
+  const stop = getConsumerGuidance(issue, "Exhaust System Over-heated Stop Safely NOW");
+  assert.equal(stop.urgency, "IMMEDIATE");
+  assert.match(stop.title, /overheated exhaust warning/);
+  assert.equal(stop.showParts, undefined);
+});
+
+test("EV follow-up keeps AC and DC results separate and lets stop warnings take priority", () => {
+  const issue = "2023 Tesla Model Y won’t charge at home. The charge port light is red.";
+  assert.equal(getConsumerGuidance(issue).pendingCheck, "EV_CHARGING_RESULT");
+  const elsewhere = getConsumerGuidance(issue, "It charged at another station");
+  assert.match(elsewhere.question ?? "", /both AC, both DC/);
+  const sameMode = getConsumerGuidance(issue, "It charged at another station. Both were AC. No propulsion warning.");
+  assert.match(sameMode.nextChecks?.[0] ?? "", /station operator or installer/);
+  assert.equal(sameMode.question, undefined);
+  assert.match(getConsumerGuidance(issue, "AC charging fails, but DC fast charging works").nextChecks?.[0] ?? "", /AC charging path/);
+  assert.match(getConsumerGuidance(issue, "It fails at two known-working chargers").nextChecks?.[0] ?? "", /vehicle-side charging path/);
+  assert.equal(getConsumerGuidance(issue, "The dash says Stop vehicle and check power supply").urgency, "IMMEDIATE");
+  assert.equal(getConsumerGuidance(issue, "No dash warning says stop vehicle and check power supply").urgency, "UNDETERMINED");
+  assert.equal(getConsumerGuidance(issue, "No dash warning before, but now it says stop vehicle and check power supply").urgency, "IMMEDIATE");
+  assert.equal(getConsumerGuidance(issue, "EV battery overheated. Stop vehicle").urgency, "IMMEDIATE");
+});

@@ -4,6 +4,7 @@ import { triageUnresolvedSymptom } from "./symptom-triage";
 import { getVehicleSystemGuidance } from "./vehicle-system-guidance";
 import { hasContextualSafetyChange, type PendingVehicleCheck } from "./vehicle-check-follow-up";
 import { hasLostTransmissionDrive, transmissionStopSource } from "./powertrain-check-follow-up";
+import { getDieselCheckProgress, getDieselEvUrgency, getEvCheckProgress } from "./diesel-ev-check-follow-up";
 import { getAdditionalUrgentVehicleGuidance } from "./vehicle-urgent-guidance";
 import { hasAmbiguousScanCode, normalizeDiagnosticWording } from "./diagnostic-wording";
 import type { DiagnosticBulletinLink, DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
@@ -71,7 +72,7 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
     sources: [coolingSource],
   };
 
-  const urgent = getAdditionalUrgentVehicleGuidance(message);
+  const urgent = getAdditionalUrgentVehicleGuidance(message) ?? getDieselEvUrgency(message);
   if (urgent) return urgent;
   if (hasLostTransmissionDrive(message)) return {
     urgency: "IMMEDIATE", title: "Stop safely if the vehicle loses drive",
@@ -80,7 +81,19 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   };
 
   const codeGuidance = getDiagnosticCodeGuidance(symptom, followUp, vehicle, codeCatalog);
-  if (codeGuidance) return codeGuidance;
+  if (codeGuidance) {
+    if (codeGuidance.urgency === "IMMEDIATE") return codeGuidance;
+    const diesel = getDieselCheckProgress(message);
+    const progress = diesel ?? getEvCheckProgress(message);
+    return progress ? {
+      ...codeGuidance,
+      detail: `${codeGuidance.detail} ${progress.detail}`,
+      nextChecks: progress.nextChecks,
+      question: progress.question,
+      pendingCheck: diesel ? "DIESEL_WARNING" : "EV_CHARGING_RESULT",
+      sources: [...new Map([...codeGuidance.sources, ...progress.sources].map((source) => [source.href, source])).values()],
+    } : codeGuidance;
+  }
   if (hasAmbiguousScanCode(message)) return {
     urgency: "UNDETERMINED", title: "Confirm the code on the scanner",
     detail: "The code you typed contains an ambiguous character. Check the scanner for zero versus O, or one versus I, and copy the full code and module name before we use a definition.",

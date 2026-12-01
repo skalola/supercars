@@ -262,3 +262,33 @@ test("keeps a changed misfire code in context and advances a manual shift follow
   await expect(page.getByRole("heading", { name: "Stop safely if the vehicle loses drive" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("uses diesel dash messages and EV charging results across turns", async ({ page }) => {
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  const lastChecks = page.getByRole("list", { name: "What to check next" }).last();
+
+  await first.fill("My diesel has a DPF warning and reduced power");
+  await first.press("Enter");
+  await follow.fill("It says Exhaust Over Limit Service Now");
+  await follow.press("Enter");
+  await expect(lastChecks).toContainText("soot-load reading");
+  await follow.fill("Now it says Exhaust System Over-heated Stop Safely NOW");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: "Stop safely for an overheated exhaust warning" })).toBeVisible();
+
+  await page.getByRole("button", { name: "New chat" }).click();
+  await first.fill("2023 Tesla Model Y won't charge at home. The charge port light is red.");
+  await first.press("Enter");
+  await follow.fill("It charged at another station");
+  await follow.press("Enter");
+  await expect(page.getByText("Were the working and failed sessions both AC, both DC, or different types?")).toBeVisible();
+  await follow.fill("Both were AC");
+  await follow.press("Enter");
+  await expect(lastChecks).toContainText("station operator or installer");
+  await follow.fill("Now the dash says Stop vehicle and check power supply");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: "Stop safely for an EV power-system warning" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
