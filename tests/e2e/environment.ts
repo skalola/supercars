@@ -56,6 +56,10 @@ export function getE2eEnvironment(environment: Readonly<Record<string, string | 
     EBAY_CLIENT_SECRET: "",
     EBAY_EPN_CAMPAIGN_ID: "",
     PARTS_SUPPLIER_REFRESH_ENABLED: "false",
+    PARTS_SHADOW_BILLING_ORGANIZATIONS: "e2e-acceptance-retailer",
+    RECOVERY_AI_ALLOW_COMPANY_PROVIDER: "false",
+    RECOVERY_AI_COMPANY_PROVIDER_ORGANIZATIONS: "",
+    GROQ_API_KEY: "",
     NEXT_TELEMETRY_DISABLED: "1",
   };
 
