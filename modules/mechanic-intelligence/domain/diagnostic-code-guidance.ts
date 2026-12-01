@@ -71,7 +71,7 @@ export function getDiagnosticCodeGuidance(symptom: string, followUp: string | un
   if (!entry) return {
     urgency: "UNDETERMINED",
     topic: "DIAGNOSTIC_CODE",
-    title: `${displayCodes(code)} needs an exact reference`,
+    title: vehicleReferences.length ? `${displayCodes(code)} — bulletin to review` : `${displayCodes(code)} needs an exact reference`,
     detail: "I don’t have a verified definition for this code here. The scanner’s full description and the vehicle or control module can help identify the right reference.",
     question: followUp ? undefined : vehicleReported
       ? "What description and module does your scanner show next to the code?"

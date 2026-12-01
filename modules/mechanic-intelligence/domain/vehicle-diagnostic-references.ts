@@ -1,6 +1,7 @@
 import { readDiagnosticCodeTokens } from "./diagnostic-code-reference";
-import { missingVehicleReferenceDetails, readVehicleReferenceFacts, type VehicleReferenceScope } from "./vehicle-reference-applicability";
-import { matchesVehicleReferenceVin, type VehicleReferenceVinRange } from "./vehicle-reference-vin-range";
+import { missingVehicleReferenceDetails, readVehicleReferenceFacts } from "./vehicle-reference-applicability";
+import { matchesVehicleReferenceVin } from "./vehicle-reference-vin-range";
+import { vehicleDiagnosticReferenceCatalog, type VehicleReference } from "./vehicle-diagnostic-reference-catalog";
 
 export type DiagnosticVehicleIdentity = {
   makeSlug?: string;
@@ -9,132 +10,8 @@ export type DiagnosticVehicleIdentity = {
   vin?: string;
 };
 
-type VehicleReference = {
-  makeSlug: string;
-  modelSlug: string;
-  yearFrom: number;
-  yearTo: number;
-  codes?: readonly string[];
-  requiresAllCodes?: boolean;
-  system?: string;
-  observation?: RegExp;
-  excludes?: RegExp;
-  scope?: VehicleReferenceScope;
-  vinRange?: VehicleReferenceVinRange;
-  codeDetail?: string;
-  applicability: string;
-  nextCheck?: string;
-  label: string;
-  href: string;
-};
 export type DiagnosticBulletinLink = Pick<VehicleReference, "label" | "href" | "applicability" | "nextCheck">
   & { missingDetails: readonly string[] };
-
-const fourCylinderMisfireCodes = ["P0300", "P0301", "P0302", "P0303", "P0304"];
-const bothBanksLean = ["P0171", "P0174"];
-const unitedStates = { markets: ["US"] };
-const gmLeanScope = { markets: ["US", "CA", "MX"], engineCode: "LGZ" };
-const hondaCatalystReference = {
-  makeSlug: "honda", codes: ["P0430"], scope: unitedStates,
-  applicability: "Ask Honda to verify VIN eligibility and check the software history and test results before deciding whether a repair is needed.",
-  href: "https://static.nhtsa.gov/odi/tsbs/2021/MC-10187006-0001.pdf",
-};
-
-// Link metadata and applicability hints only. The publisher's document remains
-// authoritative for market, VIN, configuration, and service eligibility.
-const references: readonly VehicleReference[] = [
-  {
-    makeSlug: "honda", modelSlug: "civic", yearFrom: 2016, yearTo: 2018,
-    codes: [...fourCylinderMisfireCodes, "P0172"],
-    scope: { ...unitedStates, engineLiters: 1.5 },
-    excludes: /\b(?:2\.0|type[- ]r)\b/i,
-    applicability: "U.S. Civic 1.5L. Ask Honda to check the VIN and software or campaign history before using this bulletin.",
-    label: "Honda bulletin 19-033 — 2016–18 Civic 1.5L",
-    href: "https://static.nhtsa.gov/odi/tsbs/2023/MC-10230496-0001.pdf",
-  },
-  {
-    ...hondaCatalystReference, modelSlug: "pilot", yearFrom: 2016, yearTo: 2017,
-    label: "Honda bulletin 20-100 — 2016–17 Pilot P0430",
-  },
-  {
-    ...hondaCatalystReference, modelSlug: "ridgeline", yearFrom: 2017, yearTo: 2017,
-    label: "Honda bulletin 20-100 — 2017 Ridgeline P0430",
-  },
-  {
-    ...hondaCatalystReference, modelSlug: "odyssey", yearFrom: 2018, yearTo: 2018,
-    label: "Honda bulletin 20-100 — 2018 Odyssey P0430",
-  },
-  {
-    makeSlug: "honda", modelSlug: "cr-v", yearFrom: 2023, yearTo: 2023,
-    codes: ["B2A60"], codeDetail: "99", scope: unitedStates,
-    vinRange: {
-      modelYear: 2023, yearCode: "P", ranges: [
-        ["2HKRS3", 1, 754], ["2HKRS3", 300001, 300942],
-        ["2HKRS4", 100001, 104710], ["2HKRS4", 400002, 404073],
-        ["5J6RS3", 8, 247], ["5J6RS4", 1, 747],
-        ["7FARS3", 1, 972], ["7FARS4", 2, 1932], ["7FARW2", 400001, 400005],
-      ],
-    },
-    label: "Honda bulletin 23-022 — 2023 CR-V driver-assistance warning",
-    applicability: "Avoid relying on adaptive cruise control or collision-mitigation braking while the warning is active. Ask Honda to confirm the Driver Support System code and check the camera software.",
-    href: "https://static.nhtsa.gov/odi/tsbs/2023/MC-10232250-0001.pdf",
-  },
-  {
-    makeSlug: "toyota", modelSlug: "prius", yearFrom: 2013, yearTo: 2015,
-    codes: fourCylinderMisfireCodes,
-    scope: unitedStates,
-    observation: /\b(?:cold start|cold soak|first start(?: of the day)? after (?:a night|sitting))\b/i,
-    applicability: "U.S. Prius with rough running or tapping after a cold soak. Ask Toyota to confirm the configuration and calibration before acting on this reference.",
-    label: "Toyota bulletin T-SB-0147-16 — Prius cold-start misfire",
-    href: "https://static.nhtsa.gov/odi/tsbs/2016/MC-10132859-9999.pdf",
-  },
-  {
-    makeSlug: "toyota", modelSlug: "prius", yearFrom: 2010, yearTo: 2015,
-    codes: fourCylinderMisfireCodes,
-    scope: { ...unitedStates, engineCode: "2ZR-FXE", egrActive: true },
-    observation: /\b(?:light|gentle) acceleration\b/i,
-    applicability: "For U.S. Prius vehicles with a 2ZR-FXE engine that misfire under light acceleration while exhaust gas recirculation is active. Ask Toyota to confirm those conditions.",
-    label: "Toyota bulletin T-SB-0116-15 Rev. 1 — Prius misfire under light acceleration",
-    href: "https://static.nhtsa.gov/odi/tsbs/2016/SB-10084369-5448.pdf",
-  },
-  {
-    makeSlug: "chevrolet", modelSlug: "colorado", yearFrom: 2017, yearTo: 2020,
-    codes: bothBanksLean, requiresAllCodes: true,
-    scope: gmLeanScope,
-    applicability: "Colorado with the LGZ engine in the markets listed in the bulletin. Verify the engine code before applying the intake-leak guidance.",
-    label: "GM bulletin 17-NA-391 — Colorado LGZ lean codes",
-    href: "https://static.nhtsa.gov/odi/tsbs/2020/MC-10172780-9999.pdf",
-  },
-  {
-    makeSlug: "gmc", modelSlug: "canyon", yearFrom: 2017, yearTo: 2020,
-    codes: bothBanksLean, requiresAllCodes: true,
-    scope: gmLeanScope,
-    applicability: "Canyon with the LGZ engine in the markets listed in the bulletin. Verify the engine code before applying the intake-leak guidance.",
-    label: "GM bulletin 17-NA-391 — Canyon LGZ lean codes",
-    href: "https://static.nhtsa.gov/odi/tsbs/2020/MC-10172780-9999.pdf",
-  },
-  {
-    makeSlug: "mazda", modelSlug: "mx-5", yearFrom: 2016, yearTo: 2017,
-    system: "transmission",
-    scope: { ...unitedStates, builtBefore: "2016-09-06", body: "soft top", transmission: "manual" },
-    // Mazda publishes an H-series cutoff. Screen the 2016 model year by build date.
-    vinRange: { modelYear: 2017, yearCode: "H", ranges: [["JM1ND", 1, 121392 - 1]] },
-    observation: /\b(?:grind\w*|hard shift\w*|hard to shift)\b[^.!?]{0,48}\b(?:second|third|2nd|3rd)\b|\b(?:second|third|2nd|3rd)\b[^.!?]{0,22}\bgrind\w*/i,
-    excludes: /\b(?:automatic|rf|retractable fastback)\b/i,
-    applicability: "For certain 2016–17 soft-top manual MX-5s built before September 6, 2016. Ask Mazda to check the VIN and production date before applying the bulletin.",
-    label: "Mazda bulletin 05-001/17 — second- or third-gear grinding",
-    href: "https://static.nhtsa.gov/odi/tsbs/2017/MC-10123441-9999.pdf",
-  },
-  {
-    makeSlug: "tesla", modelSlug: "model-y", yearFrom: 2020, yearTo: 2026,
-    system: "high-voltage",
-    observation: /\b(?:red [^.?!]{0,12}charge[- ]port|charge[- ]port[^.?!]{0,20}\bred\b)/i,
-    applicability: "On a Model Y, a red charge-port light indicates charging failed or stopped. The touchscreen displays the fault details when available.",
-    nextCheck: "Check the Tesla touchscreen for the exact charging alert and note whether it happens at one charger or on other equipment too.",
-    label: "Tesla Model Y — charge-port status lights",
-    href: "https://service.tesla.com/docs/Public/diy/modely/en_us/GUID-07FBA723-779F-4CF0-B9A7-AA8076335CE4.html",
-  },
-];
 
 function normalizeModelSlug(make: string | undefined, model: string | undefined) {
   if (make === "mazda" && model && ["miata", "mx5", "mx-5-miata"].includes(model)) return "mx-5";
@@ -167,7 +44,7 @@ export function findVehicleDiagnosticReferences(message: string, codes: readonly
   const identity = stated ?? { ...selected, modelSlug: selectedModelSlug };
   if (!identity?.year || !identity.makeSlug || !identity.modelSlug) return [];
   const { year, makeSlug, modelSlug } = identity;
-  const candidates = references.filter((entry) => entry.makeSlug === makeSlug && entry.modelSlug === modelSlug
+  const candidates = vehicleDiagnosticReferenceCatalog.filter((entry) => entry.makeSlug === makeSlug && entry.modelSlug === modelSlug
     && year >= entry.yearFrom && year <= entry.yearTo
     && !entry.excludes?.test(message)
     && (!entry.observation || entry.observation.test(message))

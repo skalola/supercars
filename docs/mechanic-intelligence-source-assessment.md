@@ -51,6 +51,18 @@ The existing mechanic safety rules remain authoritative: symptoms are not findin
 | Authorized manufacturer technical information | Highest authority for the covered model, market, configuration and publication version | `SOURCE/CONTRACT SPECIFIC` | Manufacturer adapter for approved schedules, procedures, specifications, campaigns and supersessions | Public visibility does not grant redistribution; record authorization, market, language, document revision, VIN/configuration scope, quotation rights and white-label/API permissions |
 | Authorized supplier catalogs | High for the supplier's own part identity; fitment quality varies by catalog and configuration | `SOURCE/CONTRACT SPECIFIC` | Part identity, supersession, service-kit contents, applicability and offer links | Supplier claims do not override OEM configuration evidence; separate technical fitment from commercial ranking; record update and deletion obligations |
 
+### OEM bulletin link index
+
+The [Sprint 2 source table](mechanic-diagnostic-sprints.md) records publisher, revision, and vehicle scope for the references shown by the public Assistant, including its make-scoped public pages. NHTSA publishes communications supplied by manufacturers through its reporting program. The manufacturer remains the source of the applicability and procedure. [NHTSA manufacturer communications](https://www.nhtsa.gov/vehicle-manufacturers/manufacturer-communications)
+
+| Reviewed edition | Public Assistant | Commercial display, API and white-label delivery | Document ingestion and AI training |
+| --- | --- | --- | --- |
+| [GM 22-NA-171, January 2023](https://static.nhtsa.gov/odi/tsbs/2023/MC-10231421-0001.pdf) | Direct link and original scope summary, including the GM Korea market distinction | No permission identified for these uses | No permission identified for these uses |
+| [Nissan NTB19-030, April 2019](https://static.nhtsa.gov/odi/tsbs/2019/MC-10160183-9999.pdf) | Direct link and original scope summary for the indexed U.S. vehicles | No permission identified for these uses | No permission identified for these uses |
+| [Subaru 09-115-24R, April 2025 revision](https://static.nhtsa.gov/odi/tsbs/2025/MC-11017437-0001.pdf) | Direct link and original scope summary for the indexed U.S. vehicles | No permission identified for these uses | No permission identified for these uses |
+
+The link index stores identifiers and applicability facts. It ships no OEM excerpts, images, part-number tables, or procedures. The commercial workflow uses its existing source-use gate. Before enabling any additional use, record the permission and permitted operations for the specific edition in the source registry. Review was based on the documents' publisher notices and the NHTSA program description.
+
 ### First multi-manufacturer pilot
 
 Start with code interpretation and next-check decisions for no-start and charging, misfire and fuel trim, cooling, and emissions. Use a bounded sample of open references to discover definitions and supporting evidence. Validate candidate definitions against primary sources, then cache the approved facts and applicability using the existing knowledge pipeline. Source rights for consumer display, B2B redistribution, evaluation, and training are recorded independently. No bulk import is needed to begin.

@@ -27,6 +27,7 @@ ul.checks { list-style: disc; }
 .evidence summary { width: fit-content; cursor: pointer; color: #d1d1d6; }
 .evidence ul { margin-block-start: .35rem; }
 .evidence a { color: #ff9da5; text-decoration: underline; }
+.bulletins { display: grid; gap: .35rem; }
 
 .composer { display: grid; gap: .35rem; background: #202025; border: 1px solid #55555f; border-radius: 1.2rem; padding: .55rem; }
 .workspace[data-started="true"] .composer { position: sticky; bottom: max(.5rem, env(safe-area-inset-bottom)); }

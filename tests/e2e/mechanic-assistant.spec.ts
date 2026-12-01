@@ -120,6 +120,7 @@ test("ranks a dual-bank lean check and shows the cited make-model bulletin", asy
   await page.getByRole("button", { name: "Send message" }).click();
   await expect(page.getByRole("list", { name: "What to check next" }).getByRole("listitem").first()).toContainText("compare fuel trims at idle");
   await expect(page.getByRole("link", { name: /GM bulletin 17-NA-391/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /GM bulletin 22-NA-171/ })).toBeVisible();
   await expect(page.getByText("Possible match. Confirm the original market and engine code.")).toBeVisible();
   await expect(page.getByText(/verify the engine code before applying/i)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
@@ -142,6 +143,23 @@ test("shows a bulletin for the matching market and skips it for a different mark
   await composer.press("Enter");
   await expect(page.getByRole("heading", { name: /^P0430/ })).toBeVisible();
   await expect(bulletin).toHaveCount(0);
+});
+
+test("shows the regional Colorado intake reference and keeps the PCV reference within its market", async ({ page }) => {
+  await page.goto("/mechanic");
+  const composer = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  const intake = page.getByRole("link", { name: /GM bulletin 22-NA-171/ });
+  const pcv = page.getByRole("link", { name: /GM bulletin 17-NA-391/ });
+  await composer.fill("2019 Chevrolet Colorado. South Korean market. LGZ. P0171 and P0174.");
+  await composer.press("Enter");
+  await expect(intake).toBeVisible();
+  await expect(pcv).toHaveCount(0);
+  await expect(page.getByText(/Possible match/)).toHaveCount(0);
+  await page.getByRole("button", { name: "New chat" }).click();
+  await composer.fill("2019 Chevrolet Colorado. Canadian market. LGZ. P0171 and P0174.");
+  await composer.press("Enter");
+  await expect(intake).toBeVisible();
+  await expect(pcv).toBeVisible();
 });
 
 test("checks the selected VIN against the bulletin range without sending it to diagnostic code lookup", async ({ page }) => {

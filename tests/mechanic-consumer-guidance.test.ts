@@ -83,7 +83,7 @@ test("surfaces model-specific bulletin links only within their scoped clues", ()
   assert.deepEqual(getConsumerGuidance("2014 Toyota Prius Prime with P0302 at cold start").vehicleReferences, []);
   assert.deepEqual(getConsumerGuidance("2014 Toyota Prius with P0302 while cruising").vehicleReferences, []);
   assert.match(getConsumerGuidance("2014 Toyota Prius with P0302 after a cold start").vehicleReferences?.[0]?.label ?? "", /T-SB-0147-16/);
-  assert.deepEqual(getConsumerGuidance("2018 GMC Canyon P0171").vehicleReferences, []);
+  assert.deepEqual(getConsumerGuidance("2018 GMC Canyon P0171").vehicleReferences?.map(({ label }) => label), ["GM bulletin 22-NA-171 — Canyon intake duct"]);
   assert.match(getConsumerGuidance("2018 GMC Canyon P0171 and P0174").vehicleReferences?.[0]?.label ?? "", /17-NA-391/);
 });
 
@@ -156,6 +156,39 @@ test("uses the reviewed bulletin revision only in the indexed vehicle and sympto
   assert.deepEqual(scoped.vehicleReferences?.[0]?.missingDetails, []);
   assert.deepEqual(getConsumerGuidance(`${prius} EGR was closed.`).vehicleReferences, []);
   assert.deepEqual(getConsumerGuidance(prius.replace("2ZR-FXE", "2ZR-FE")).vehicleReferences, []);
+});
+
+test("applies the GM intake duct bulletin to the reported market and keeps the PCV bulletin distinct", () => {
+  const colorado = "2019 Chevrolet Colorado LGZ P0171 and P0174.";
+  assert.deepEqual(getConsumerGuidance(`${colorado} South Korean-market`).vehicleReferences?.map(({ label, missingDetails }) => [label, missingDetails]), [
+    ["GM bulletin 22-NA-171 — Colorado intake duct", []],
+  ]);
+  assert.equal(getConsumerGuidance(`${colorado} Canadian market`).vehicleReferences?.length, 2);
+  assert.deepEqual(getConsumerGuidance(`${colorado} Market: South Korea or Japan market`).vehicleReferences, []);
+  assert.deepEqual(getConsumerGuidance(`${colorado} Market: North Korea`).vehicleReferences, []);
+  assert.deepEqual(getConsumerGuidance("2022 Chevrolet Colorado. Korean market. LWN. Code P0171.").vehicleReferences, []);
+  assert.equal(getConsumerGuidance("2022 Chevrolet Colorado. Korean market. LGZ. Code P0171.").showParts, undefined);
+});
+
+test("scopes Nissan and Subaru references to the indexed engines and production years", () => {
+  const altima = "2017 Nissan Altima. U.S. market. VQ35DE. P0171.";
+  assert.deepEqual(getConsumerGuidance(altima).vehicleReferences?.[0]?.missingDetails, []);
+  assert.deepEqual(getConsumerGuidance(altima.replace("VQ35DE", "QR25DE")).vehicleReferences, []);
+  assert.deepEqual(getConsumerGuidance(altima.replace("VQ35DE", "VQ35DD")).vehicleReferences, []);
+  assert.deepEqual(getConsumerGuidance(altima.replace("VQ35DE", "2.5L")).vehicleReferences, []);
+  const earlyAltima = { makeSlug: "nissan", modelSlug: "altima", year: 2018 };
+  const code = "U.S. market. VQ35DE. P0174.";
+  assert.deepEqual(getConsumerGuidance(code, undefined, earlyAltima).vehicleReferences?.[0]?.missingDetails, ["build date", "VIN range"]);
+  assert.deepEqual(getConsumerGuidance(code, undefined, { ...earlyAltima, vin: "1N4BL3AP0J0294028" }).vehicleReferences?.[0]?.missingDetails, []);
+  assert.deepEqual(getConsumerGuidance(code, undefined, { ...earlyAltima, vin: "1N4BL3AP0J0294029" }).vehicleReferences, []);
+
+  const outback = "2022 Subaru Outback, U.S. market, 2.5L with P0141";
+  assert.match(getConsumerGuidance(outback).vehicleReferences?.[0]?.href ?? "", /2025\/MC-11017437-0001/);
+  assert.equal(getConsumerGuidance(outback).showParts, undefined);
+  assert.deepEqual(getConsumerGuidance(outback.replace("2.5L", "2.4L")).vehicleReferences, []);
+  assert.deepEqual(getConsumerGuidance(outback.replace("2022", "2019")).vehicleReferences, []);
+  assert.deepEqual(getConsumerGuidance(outback.replace("2.5L", "")).vehicleReferences?.[0]?.missingDetails, ["engine size"]);
+  assert.match(getConsumerGuidance("2023 Subaru Forester, U.S. market, with P0137").vehicleReferences?.[0]?.label ?? "", /09-115-24R/);
 });
 
 test("misfire follow-ups escalate flashing and withhold a parts suggestion from the code alone", () => {

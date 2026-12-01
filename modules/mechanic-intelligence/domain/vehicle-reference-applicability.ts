@@ -1,7 +1,7 @@
 export type VehicleReferenceScope = {
   markets?: readonly string[];
   engineLiters?: number;
-  engineCode?: string;
+  engineCodes?: readonly string[];
   builtBefore?: string;
   body?: "soft top";
   transmission?: "manual";
@@ -11,9 +11,10 @@ export type VehicleReferenceScope = {
 const marketCodes: Record<string, string> = {
   us: "US", usa: "US", american: "US", "united states": "US",
   canada: "CA", canadian: "CA", mexico: "MX", mexican: "MX",
+  korea: "KR", korean: "KR", "south korea": "KR", "south korean": "KR",
 };
 
-const marketName = String.raw`u\.?s\.?(?:a\.?)?|american|united states|canada|canadian|mexico|mexican|uk|british|eu|europe|european|japan|japanese|australia|australian`;
+const marketName = String.raw`u\.?s\.?(?:a\.?)?|american|united states|canada|canadian|mexico|mexican|(?:south |north )?korean?|uk|british|eu|europe|european|japan|japanese|australia|australian`;
 
 function read<T>(message: string, pattern: RegExp, normalize: (value: string) => T) {
   const matches = [...message.matchAll(pattern)];
@@ -38,7 +39,7 @@ export function readVehicleReferenceFacts(message: string) {
     engineCode: [
       ...read(message, /\bengine code\s*(?::|is)?\s*([a-z0-9][a-z0-9-]+)\b/gi, (value) => value.toUpperCase())
         .filter((code) => /\d/.test(code) && !/^[PBCU][\dA-F]{4}(?:-|$)/.test(code)),
-      ...read(message, /\b(LGZ|LFX|LCV|LWN|2ZR-FXE|2ZR-FE)\b/gi, (value) => value.toUpperCase()),
+      ...read(message, /\b(LGZ|LFX|LCV|LWN|2ZR-FXE|2ZR-FE|VQ35(?:DE|DD)?|QR25(?:DE)?)\b/gi, (value) => value.toUpperCase()),
     ],
     builtBefore: read(message, /\b(?:built(?: on| in)?|build date\s*:?)\s+(\d{4}-\d{2}-\d{2})\b/gi, (value) => value)
       .filter(isIsoDate),
@@ -49,11 +50,11 @@ export function readVehicleReferenceFacts(message: string) {
 }
 
 export function missingVehicleReferenceDetails(scope: VehicleReferenceScope, facts: ReturnType<typeof readVehicleReferenceFacts>, vinRangeMatches = false) {
-  const { markets, builtBefore } = scope;
+  const { markets, builtBefore, engineCodes } = scope;
   const checks: readonly (readonly [label: string, outcomes: readonly boolean[] | undefined])[] = [
     ["original market", markets && facts.markets.map((market) => markets.includes(market))],
     ["engine size", scope.engineLiters === undefined ? undefined : facts.engineLiters.map((liters) => liters === scope.engineLiters)],
-    ["engine code", scope.engineCode ? facts.engineCode.map((code) => code === scope.engineCode) : undefined],
+    ["engine code", engineCodes && facts.engineCode.map((code) => engineCodes.includes(code))],
     ["build date", builtBefore && (facts.builtBefore.length || !vinRangeMatches) ? facts.builtBefore.map((date) => date < builtBefore) : undefined],
     ["roof type", scope.body && facts.body.map((body) => body === scope.body)],
     ["transmission type", scope.transmission && facts.transmission.map((transmission) => transmission === scope.transmission)],
