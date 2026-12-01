@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { isCurrentAdmin } from "@/lib/auth/current-user";
 import { aiAllowance, aiDay, aiQuotaBlock, recoveryAiLimits, type AiAllowance } from "@/modules/demand-recovery/domain/recovery-ai-quota";
 import { persistRecoveryCases } from "@/lib/enterprise/recovery-cases";
+import { admittedPartsShadowRate, expireInterruptedPartsRuns, settlePartsShadowUsage } from "./parts-shadow-settlement";
 import { reserveProviderCall } from "./recovery-provider-ledger";
 import { interpretRecoveryRequest, RecoveryAgentProviderError, type ProviderUsage, type RecoveryToolRequest } from "@/lib/enterprise/recovery-agent-provider";
 import { previewPartnerImport } from "@/modules/demand-recovery/domain/partner-import";
@@ -41,7 +42,7 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
   if (input.snapshot) {
     if (!input.turn || (input.credential ? !input.reserveExecutionUnit : !input.actorUserId)) throw new RecoveryAgentRunError("INSPECTION_NOT_ALLOWED", 403);
     const run = await reserveRun({ ...input, idempotencyKey, inputHash: fingerprint({ source, turn: input.turn, parentRunId: input.parentRunId, environment: input.credential?.environment }), source, provider: "NONE", model: "DETERMINISTIC" });
-    return { ...run.value, replayed: run.replayed, allowance: undefined };
+    return { ...publicRun(run.value), replayed: run.replayed, allowance: undefined };
   }
   const initialPreview = previewPartnerImport(source);
   if (!initialPreview.valid) throw Object.assign(new RecoveryAgentRunError("IMPORT_VALIDATION_FAILED", 422), { issues: initialPreview.issues });
@@ -53,7 +54,7 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
   const run = await reserveRun({ ...input, idempotencyKey, inputHash, source, provider, model });
   if (run.replayed) {
     const allowance = input.actorUserId && !input.credential ? await getAiAllowance(input.actorUserId) : undefined;
-    return { ...run.value, replayed: true, allowance };
+    return { ...publicRun(run.value), replayed: true, allowance };
   }
 
   let providerUsage: ProviderUsage | undefined;
@@ -78,7 +79,10 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
     if (!preview.valid) throw Object.assign(new RecoveryAgentRunError("INTERPRETATION_VALIDATION_FAILED", 422), { issues: preview.issues });
     const cases = planRecoveryCases(enrichedSource);
     const current = await prisma.enterpriseRecoveryAgentRun.findUnique({ where: { id: run.value.id }, select: { cancelRequestedAt: true } });
-    if (current?.cancelRequestedAt) return { ...await finishCancelled(run.value.id, providerResult, reserved), replayed: false, allowance: run.allowance };
+    if (current?.cancelRequestedAt) {
+      const cancelled = await finishRun(run.value, input, { status: "CANCELLED", ...settleUsage(providerResult, reserved), completedAt: new Date() }, false);
+      return { ...publicRun(cancelled), replayed: false, allowance: run.allowance };
+    }
     const saved = await persistRecoveryCases({ organizationId: input.organizationId, actorUserId: input.actorUserId, source: enrichedSource, cases });
     const decision = cases[0];
     const sourceRecords = enrichedSource.records.filter(isRecord);
@@ -98,25 +102,20 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
       proposedAction: decision.proposedAction,
     };
 
-    const completed = await prisma.enterpriseRecoveryAgentRun.update({
-      where: { id: run.value.id },
-      data: {
-        status: "COMPLETED", interpretation: interpretation as unknown as Prisma.InputJsonValue,
-        result: { preview, cases: saved, qualification, execution: "BLOCKED" } as unknown as Prisma.InputJsonValue,
-        recoveryCaseId: saved[0]?.id, ...settleUsage(providerResult, reserved),
-        toolCalls: providerResult.interpretation.toolPlan.length, completedAt: new Date(),
-      }, select: runSelect,
-    });
-    return { ...completed, replayed: false, allowance: run.allowance };
+    const completed = await finishRun(run.value, input, {
+      status: "COMPLETED", interpretation: interpretation as unknown as Prisma.InputJsonValue,
+      result: { preview, cases: saved, qualification, execution: "BLOCKED" } as unknown as Prisma.InputJsonValue,
+      recoveryCaseId: saved[0]?.id, ...settleUsage(providerResult, reserved),
+      toolCalls: providerResult.interpretation.toolPlan.length, completedAt: new Date(),
+    }, !providerResult.unknownUsage);
+    return { ...publicRun(completed), replayed: false, allowance: run.allowance };
   } catch (error) {
     const code = error instanceof RecoveryAgentProviderError || error instanceof RecoveryAgentRunError ? error.code : error instanceof Error && "code" in error ? String(error.code) : "AGENT_RUN_FAILED";
     const retryAt = error instanceof RecoveryAgentProviderError ? error.retryAt : error instanceof RecoveryAgentRunError ? error.retryAt : null;
     const usage = error instanceof RecoveryAgentProviderError ? error.usage : providerUsage;
-    await prisma.enterpriseRecoveryAgentRun.update({
-      where: { id: run.value.id },
-      data: { status: "FAILED", lastErrorCode: code, retryAt, ...settleUsage(usage, reserved), completedAt: new Date() },
-      select: { id: true },
-    });
+    await finishRun(run.value, input, {
+      status: "FAILED", lastErrorCode: code, retryAt, ...settleUsage(usage, reserved), completedAt: new Date(),
+    }, false);
     const allowance = run.allowance && !usage?.providerRequests
       ? { ...run.allowance, remaining: Math.min(run.allowance.limit, run.allowance.remaining + 1) } : run.allowance;
     if (error instanceof RecoveryAgentRunError) throw Object.assign(new RecoveryAgentRunError(code, error.status, retryAt, allowance, true), "issues" in error ? { issues: error.issues } : {});
@@ -161,10 +160,7 @@ async function reserveRun(input: RecoveryRunInput & { inputHash: string; source:
   return prisma.$transaction(async (tx) => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('recovery-agent-global'))`;
     const now = new Date();
-    if (!input.snapshot) await tx.enterpriseRecoveryAgentRun.updateMany({
-      where: { provider: "GROQ", status: { in: ACTIVE_STATUSES }, updatedAt: { lt: new Date(now.getTime() - 120_000) } },
-      data: { status: "FAILED", lastErrorCode: "RUN_INTERRUPTED", completedAt: now },
-    });
+    if (!input.snapshot) await expireInterruptedPartsRuns(tx, now);
     const existing = await tx.enterpriseRecoveryAgentRun.findUnique({ where: { organizationId_idempotencyKey: { organizationId: input.organizationId, idempotencyKey: input.idempotencyKey } }, select: runSelect });
     if (existing) {
       if (existing.inputHash !== input.inputHash) throw new RecoveryAgentRunError("IDEMPOTENCY_KEY_REUSED", 409);
@@ -224,17 +220,23 @@ async function reserveRun(input: RecoveryRunInput & { inputHash: string; source:
       });
       conversationId = conversation.id;
     }
-    const value = await tx.enterpriseRecoveryAgentRun.create({ data: { organizationId: input.organizationId, actorUserId: input.actorUserId, actorCredentialId: input.credential?.id, siteAdminRun, parentRunId: input.parentRunId, conversationId, conversationMessage: input.turn?.message, idempotencyKey: input.idempotencyKey, inputHash: input.inputHash, provider: input.provider, model: input.model, input: input.source as unknown as Prisma.InputJsonValue, reservedTokens: runTokens, ...(input.snapshot ? { status: "COMPLETED", result: input.snapshot, completedAt: now, totalTokens: 0, durationMs: 0 } : {}), estimatedCostMicros: 0 }, select: runSelect });
+    const value = await tx.enterpriseRecoveryAgentRun.create({ data: { organizationId: input.organizationId, actorUserId: input.actorUserId, actorCredentialId: input.credential?.id, shadowRateVersion: input.turn ? admittedPartsShadowRate(input) : undefined, siteAdminRun, parentRunId: input.parentRunId, conversationId, conversationMessage: input.turn?.message, idempotencyKey: input.idempotencyKey, inputHash: input.inputHash, provider: input.provider, model: input.model, input: input.source as unknown as Prisma.InputJsonValue, reservedTokens: runTokens, ...(input.snapshot ? { status: "COMPLETED", result: input.snapshot, completedAt: now, totalTokens: 0, durationMs: 0 } : {}), estimatedCostMicros: 0 }, select: runSelect });
+    if (input.snapshot) await settlePartsShadowUsage(tx, value, input, true);
     return { replayed: false as const, value, allowance };
   });
 }
 
-async function finishCancelled(id: string, usage: ProviderUsage, reserved: number) {
-  return prisma.enterpriseRecoveryAgentRun.update({
-    where: { id },
-    data: { status: "CANCELLED", ...settleUsage(usage, reserved), completedAt: new Date() },
-    select: runSelect,
-  });
+async function finishRun(run: { id: string; shadowRateVersion: string | null }, input: RecoveryRunInput, data: Prisma.EnterpriseRecoveryAgentRunUncheckedUpdateInput, usageKnown: boolean) {
+  if (!run.shadowRateVersion) return prisma.enterpriseRecoveryAgentRun.update({ where: { id: run.id }, data, select: runSelect });
+  const write = async (tx: Prisma.TransactionClient) => {
+    const changed = await tx.enterpriseRecoveryAgentRun.updateMany({
+      where: { id: run.id, status: { in: ACTIVE_STATUSES } }, data,
+    });
+    const saved = await tx.enterpriseRecoveryAgentRun.findUniqueOrThrow({ where: { id: run.id }, select: runSelect });
+    if (changed.count) await settlePartsShadowUsage(tx, saved, input, usageKnown);
+    return saved;
+  };
+  return prisma.$transaction(write);
 }
 
 export function settleUsage(usage: ProviderUsage | undefined, reservation: number) {
@@ -304,4 +306,10 @@ function normalize(value: unknown) { return typeof value === "string" ? value.to
 function fingerprint(value: unknown) { return crypto.createHash("sha256").update(JSON.stringify(value)).digest("hex"); }
 function optionalNonNegative(raw: string | undefined) { const value = Number(raw); return raw && Number.isFinite(value) && value >= 0 ? value : null; }
 function isRecord(value: unknown): value is Record<string, unknown> { return Boolean(value && typeof value === "object" && !Array.isArray(value)); }
-const runSelect = { id: true, organizationId: true, recoveryCaseId: true, parentRunId: true, conversationId: true, idempotencyKey: true, inputHash: true, status: true, provider: true, model: true, interpretation: true, result: true, promptTokens: true, completionTokens: true, totalTokens: true, reservedTokens: true, providerRequests: true, durationMs: true, providerRateLimit: true, toolCalls: true, estimatedCostMicros: true, retryAt: true, cancelRequestedAt: true, completedAt: true, lastErrorCode: true, createdAt: true, updatedAt: true } as const;
+const runSelect = { id: true, shadowRateVersion: true, actorCredentialId: true, organizationId: true, recoveryCaseId: true, parentRunId: true, conversationId: true, idempotencyKey: true, inputHash: true, status: true, provider: true, model: true, interpretation: true, result: true, promptTokens: true, completionTokens: true, totalTokens: true, reservedTokens: true, providerRequests: true, durationMs: true, providerRateLimit: true, toolCalls: true, estimatedCostMicros: true, retryAt: true, cancelRequestedAt: true, completedAt: true, lastErrorCode: true, createdAt: true, updatedAt: true } as const;
+
+function publicRun({ shadowRateVersion: _rate, actorCredentialId: _credential, ...run }: Prisma.EnterpriseRecoveryAgentRunGetPayload<{ select: typeof runSelect }>) {
+  void _rate;
+  void _credential;
+  return run;
+}

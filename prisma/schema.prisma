@@ -790,6 +790,7 @@ model EnterpriseRecoveryAgentRun {
   organizationId      String
   actorUserId         String?
   actorCredentialId   String?
+  shadowRateVersion   String?
   siteAdminRun        Boolean   @default(false)
   recoveryCaseId      String?
   parentRunId         String?
@@ -833,6 +834,31 @@ model EnterpriseRecoveryAgentRun {
   @@index([actorUserId, createdAt])
   @@index([parentRunId, createdAt])
   @@index([organizationId, conversationId, createdAt], map: "EnterpriseRecoveryAgentRun_organizationId_conversationId_create")
+}
+
+model EnterprisePartsShadowSettlement {
+  runId              String   @id
+  organizationId     String
+  credentialId       String
+  environment        String
+  operation          String
+  rateVersion        String
+  disposition        String
+  inputTokens        Int
+  outputTokens       Int
+  deterministicTurns Int
+  completedAt        DateTime
+  waiver             EnterprisePartsShadowWaiver?
+
+  @@index([organizationId, environment, completedAt], map: "enterprise_parts_shadow_scope_idx")
+}
+
+model EnterprisePartsShadowWaiver {
+  runId      String   @id
+  operator   String
+  reason     String
+  recordedAt DateTime @default(now())
+  settlement EnterprisePartsShadowSettlement @relation(fields: [runId], references: [runId], onDelete: Restrict)
 }
 
 model EnterpriseRecoveryPilotProtocol {
