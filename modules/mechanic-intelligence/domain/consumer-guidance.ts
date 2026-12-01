@@ -2,6 +2,7 @@ import { getDiagnosticCodeGuidance } from "./diagnostic-code-guidance";
 import type { DiagnosticCatalogEntries } from "./diagnostic-catalog";
 import { triageUnresolvedSymptom } from "./symptom-triage";
 import { getVehicleSystemGuidance } from "./vehicle-system-guidance";
+import type { PendingVehicleCheck } from "./vehicle-check-follow-up";
 import { getAdditionalUrgentVehicleGuidance } from "./vehicle-urgent-guidance";
 import { hasAmbiguousScanCode, normalizeDiagnosticWording } from "./diagnostic-wording";
 import type { DiagnosticBulletinLink, DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
@@ -22,6 +23,7 @@ export type ConsumerGuidance = {
   otherCodes?: readonly string[];
   vehicleReferences?: readonly DiagnosticBulletinLink[];
   question?: string;
+  pendingCheck?: PendingVehicleCheck;
   showParts?: boolean;
   sources: readonly { label: string; href: string }[];
 };

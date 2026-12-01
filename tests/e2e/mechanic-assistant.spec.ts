@@ -192,3 +192,21 @@ test("Garage selection only applies to the signed-in viewer and disappears after
   await expect(page.getByRole("combobox", { name: "Garage vehicle" })).toHaveCount(0);
   await otherTab.close();
 });
+
+test("carries a reported observation into the next HVAC diagnostic check", async ({ page }) => {
+  await page.goto("/mechanic");
+  const initial = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await initial.fill("The A/C blows warm");
+  await initial.press("Enter");
+  const followUp = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await followUp.fill("Airflow is strong");
+  await followUp.press("Enter");
+  await expect(page.getByRole("list", { name: "What to check next" }).last()).toContainText("compare the vent temperature");
+  await followUp.fill("Only the passenger side is warm");
+  await followUp.press("Enter");
+  await expect(page.getByRole("list", { name: "What to check next" }).last()).toContainText("temperature-door response");
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+  await followUp.fill("What is a torque converter?");
+  await followUp.press("Enter");
+  await expect(page.getByRole("heading", { name: "Transmission and clutch" })).toBeVisible();
+});

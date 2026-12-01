@@ -1,5 +1,6 @@
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { VEHICLE_SYSTEM_KNOWLEDGE } from "./vehicle-system-knowledge";
+import { getVehicleCheckProgress } from "./vehicle-check-follow-up";
 import { findVehicleDiagnosticReferences, type DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
 
 const educationRequest = /\b(?:what (?:is|are)|how (?:do|does)|what (?:does|do) .{1,60}\bdo|explain|tell me about|difference between|purpose of)\b/i;
@@ -9,13 +10,15 @@ export function getVehicleSystemGuidance(message: string, followUp?: string, veh
   if (symptom) {
     const vehicleReferences = findVehicleDiagnosticReferences(message, [], vehicle, symptom.id);
     const nextCheck = symptom.refinements?.find(({ match }) => match.test(message))?.nextCheck ?? symptom.nextCheck;
+    const progress = getVehicleCheckProgress(symptom.id, message);
     return {
       urgency: "UNDETERMINED",
       title: symptom.title,
-      detail: symptom.discriminator,
-      nextChecks: [...vehicleReferences.flatMap((reference) => reference.nextCheck ? [reference.nextCheck] : []), nextCheck],
-      question: followUp || symptom.answeredBy?.test(message) ? undefined : symptom.question,
-      sources: [symptom.source],
+      detail: progress?.detail ?? symptom.discriminator,
+      nextChecks: [...vehicleReferences.flatMap((reference) => reference.nextCheck ? [reference.nextCheck] : []), ...(progress?.nextChecks ?? [nextCheck])],
+      question: progress?.question ?? (followUp || symptom.answeredBy?.test(message) ? undefined : symptom.question),
+      pendingCheck: progress?.pendingCheck,
+      sources: [symptom.source, ...(progress?.sources ?? [])],
       vehicleReferences,
     };
   }

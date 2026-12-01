@@ -7,6 +7,7 @@ import { fetchDiagnosticCodeEntries } from "@/lib/mechanic-assistant/code-catalo
 import { CONSUMER_GUIDANCE_LIMIT, getConsumerGuidance, type ConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
 import { extractDiagnosticCodes, getDiagnosticCodeReference } from "@/modules/mechanic-intelligence/domain/diagnostic-code-reference";
 import { resolveDiagnosticMake, type DiagnosticCatalogEntries } from "@/modules/mechanic-intelligence/domain/diagnostic-catalog";
+import { reportsVehicleCheck } from "@/modules/mechanic-intelligence/domain/vehicle-check-follow-up";
 import { GarageVehiclePicker } from "./GarageVehiclePicker";
 import { MechanicAssessment } from "./MechanicAssessment";
 import { MechanicPartsLink } from "./MechanicPartsLink";
@@ -37,7 +38,8 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
     const newCodeQuestion = previous?.guidance.topic === "DIAGNOSTIC_CODE" && extractDiagnosticCodes(message).length > 0
       && !/\b(?:also|alongside|along with|as well|too)\b/i.test(message);
     const continuing = previous && !newCodeQuestion
-      && (previous.guidance.question || previous.guidance.topic === "DIAGNOSTIC_CODE" || previous.guidance.urgency === "IMMEDIATE");
+      && (previous.guidance.question || previous.guidance.topic === "DIAGNOSTIC_CODE" || previous.guidance.urgency === "IMMEDIATE"
+        || (previous.guidance.pendingCheck && reportsVehicleCheck(previous.guidance.pendingCheck, message)));
     const observations = continuing ? [
       previous.observations[0], ...previous.observations.slice(1).slice(-3), message,
     ] : [message];

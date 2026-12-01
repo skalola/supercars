@@ -19,6 +19,8 @@ Evaluate a local model as an optional explanation layer after the rule baseline.
 
 ## Build and evaluate
 
+The [diagnostic sprint roadmap](mechanic-diagnostic-sprints.md) sequences the work and records the exit checks.
+
 1. Curate versioned reference coverage for multiple manufacturers, powertrains and systems. Use approved source summaries and exact references through the [knowledge pipeline](mechanic-knowledge-pipeline.md). Preserve separate display, evaluation and training permissions. Manufacturer procedures, thresholds and licensed catalog material retain their vehicle scope and permission restrictions.
 2. Build the evaluation edition with the [independent review workflow](mechanic-case-review.md). Include co-occurring codes, unknown codes, ambiguous symptoms, unavailable engine configuration, contradictory readings, stop-driving indicators, technician confirmations and lookalike parts with different fitment. Hold out complete makes or generations. Keep independently reviewed decisions and private histories out of the inference context.
 3. Compare a general-purpose baseline and the evidence-backed Assistant on the same held-out cases with the [model lab](mechanic-training-and-evaluation.md). Record correct code interpretation, quality of the next inspection or question, missed escalations, unsupported conclusions, citation accuracy, fitment mistakes, cost, and latency. To separate retrieval value from model value, compare the base model with retrieval enabled and disabled before testing a tuned candidate.

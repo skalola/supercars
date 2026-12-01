@@ -66,3 +66,25 @@ test("new urgent conditions take priority over code interpretation and parts bro
     assert.equal(reply.showParts, undefined);
   }
 });
+
+test("overnight drain follows reported test results without treating a failure as a part decision", () => {
+  const issue = "My battery goes dead overnight after parking";
+  assert.equal(getConsumerGuidance(issue).pendingCheck, "BATTERY_TESTS");
+  assert.match(getConsumerGuidance(issue, "The battery passed its test").question ?? "", /charging-system test/);
+  const passed = getConsumerGuidance(issue, "The battery passed and the alternator tested normal");
+  assert.match(passed.nextChecks?.[0] ?? "", /after the modules go to sleep/);
+  assert.equal(passed.pendingCheck, undefined);
+  const failed = getConsumerGuidance(issue, "Battery passed but the alternator failed");
+  assert.match(failed.nextChecks?.[0] ?? "", /verify the failed condition/);
+  assert.equal(failed.showParts, undefined);
+  const unknown = getConsumerGuidance(issue, "Battery has not passed and the alternator passed");
+  assert.match(unknown.question ?? "", /battery test/);
+});
+
+test("vent results distinguish an uneven temperature from warm air on both sides", () => {
+  const issue = "The A/C blows warm with strong airflow";
+  assert.equal(getConsumerGuidance(issue).pendingCheck, "VENT_TEMPERATURES");
+  assert.match(getConsumerGuidance(issue, "Only the passenger side is warm").nextChecks?.[0] ?? "", /temperature-door response/);
+  assert.match(getConsumerGuidance(issue, "Both sides are equally warm").nextChecks?.[0] ?? "", /A\/C performance check/);
+  assert.match(getConsumerGuidance(issue, "One side is warmer. Both sides are equally warm").question ?? "", /one side warmer/);
+});
