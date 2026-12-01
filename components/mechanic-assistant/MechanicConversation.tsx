@@ -1,67 +1,103 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useNavigationSession } from "@/components/site/use-navigation-session";
 import { AssistantVehicleSelector, type AssistantVehicle, type AssistantMakeOption } from "@/components/vehicles/AssistantVehicleSelector";
-import { CONSUMER_GUIDANCE_LIMIT, getConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
+import { CONSUMER_GUIDANCE_LIMIT, getConsumerGuidance, type ConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
 import { GarageVehiclePicker } from "./GarageVehiclePicker";
 import { MechanicAssessment } from "./MechanicAssessment";
 import { MechanicPartsLink } from "./MechanicPartsLink";
 import styles from "./mechanic-assistant.module.css";
+
+type Turn = { message: string; observations: string[]; guidance: ConsumerGuidance };
 
 export function MechanicConversation({ initialVehicle, lockedMake }: { initialVehicle: AssistantVehicle | null; lockedMake?: AssistantMakeOption }) {
   const session = useNavigationSession();
   const [selection, setSelection] = useState<{ vehicle: AssistantVehicle | null; ownerId: string | null }>({ vehicle: initialVehicle, ownerId: null });
   const vehicle = selection.ownerId && selection.ownerId !== session?.userId ? null : selection.vehicle;
   const [draft, setDraft] = useState("");
-  const [symptom, setSymptom] = useState("");
-  const [followUp, setFollowUp] = useState("");
-  const guidance = symptom ? getConsumerGuidance(symptom, followUp) : null;
-  const canContinue = !guidance || Boolean(guidance.question);
+  const [turns, setTurns] = useState<Turn[]>([]);
+  const input = useRef<HTMLTextAreaElement>(null);
+  const latest = useRef<HTMLDivElement>(null);
+  const previous = turns.at(-1);
+
+  useEffect(() => {
+    if (previous) latest.current?.scrollIntoView({ block: "nearest" });
+  }, [previous]);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const message = draft.trim();
-    if (!message || !canContinue || message.length > CONSUMER_GUIDANCE_LIMIT) return;
-    if (symptom) setFollowUp(message);
-    else setSymptom(message);
+    if (!message || message.length > CONSUMER_GUIDANCE_LIMIT) return;
+    const continuing = previous && (previous.guidance.question || previous.guidance.urgency === "IMMEDIATE");
+    const observations = continuing ? [
+      previous.observations[0], ...previous.observations.slice(1).slice(-3), message,
+    ] : [message];
+    const nextGuidance = getConsumerGuidance(observations[0], observations.slice(1).join(". ") || undefined);
+    const guidance = previous?.guidance.urgency === "IMMEDIATE" && nextGuidance.urgency !== "IMMEDIATE"
+      ? previous.guidance : nextGuidance;
+    setTurns((current) => [...current, { message, observations, guidance }]);
     setDraft("");
   }
 
   function reset() {
     setDraft("");
-    setSymptom("");
-    setFollowUp("");
+    setTurns([]);
+    input.current?.focus();
   }
 
+  const label = turns.length ? "Message the Mechanic Assistant" : "What’s happening with your car?";
+
   return (
-    <div className={styles.workspace}>
-      <div className={styles.controls}>
-        <AssistantVehicleSelector vehicle={vehicle} lockedMake={lockedMake} onChange={(next) => setSelection({ vehicle: next, ownerId: next && vehicle ? selection.ownerId : null })} disabled={false} vinAccess="PUBLIC" />
-        <GarageVehiclePicker makeSlug={lockedMake?.slug} onChoose={(next, ownerId) => setSelection({ vehicle: next, ownerId })} />
-      </div>
-      {guidance && <div className={styles.thread} role="log" aria-label="Conversation">
-        <p className={styles.message}>{symptom}</p>
-        {followUp && <p className={styles.message}>{followUp}</p>}
-        <MechanicAssessment guidance={guidance} />
+    <div className={styles.workspace} data-started={turns.length > 0}>
+      {previous ? <>
+        <div className={styles.threadActions}>
+          <button type="button" className={styles.secondary} onClick={reset}>New chat</button>
+        </div>
+        <div className={styles.thread} role="log" aria-label="Conversation">
+          {turns.map(({ message, guidance }, index) => <div className={styles.turn} key={index} ref={index === turns.length - 1 ? latest : undefined}>
+            <p className={styles.message}>{message}</p>
+            <MechanicAssessment guidance={guidance}>
+              {index === turns.length - 1 && guidance.showParts && <MechanicPartsLink vehicle={vehicle} makeSlug={lockedMake?.slug} />}
+            </MechanicAssessment>
+          </div>)}
+        </div>
+      </> : <div className={styles.empty}>
+        <h2>What’s happening with your car?</h2>
       </div>}
-      {canContinue && <form className={styles.composer} onSubmit={submit}>
-        <label htmlFor="mechanic-symptom">{guidance?.question ? "Your observations" : "What’s happening with your car?"}</label>
+      <form className={styles.composer} onSubmit={submit}>
         <textarea
-          id="mechanic-symptom"
+          ref={input}
+          aria-label={label}
           value={draft}
           maxLength={CONSUMER_GUIDANCE_LIMIT}
-          rows={3}
+          rows={2}
           required
           onChange={({ target }) => setDraft(target.value)}
-          placeholder={guidance?.question ? "Add what you noticed" : "For example, it clicks once when I try to start it."}
+          onKeyDown={(event) => {
+            if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
+            event.preventDefault();
+            if (draft.trim()) event.currentTarget.form?.requestSubmit();
+          }}
+          placeholder={previous ? "Add a detail or ask a question" : "Describe a symptom or ask about a part"}
         />
-        <button type="submit" className={styles.primary} disabled={!draft.trim()}>{symptom ? "Continue" : "Get guidance"}</button>
-      </form>}
-      <div className={styles.actions}>
-        {guidance?.urgency !== "IMMEDIATE" && <MechanicPartsLink vehicle={vehicle} makeSlug={lockedMake?.slug} />}
-        {guidance && <button type="button" className={styles.secondary} onClick={reset}>Start a new question</button>}
-      </div>
+        <div className={styles.composerActions}>
+          <AssistantVehicleSelector vehicle={vehicle} lockedMake={lockedMake}
+            onChange={(next) => setSelection({ vehicle: next, ownerId: next && vehicle ? selection.ownerId : null })}
+            disabled={false} vinAccess="PUBLIC"
+            renderVehicleSource={(close) => <GarageVehiclePicker makeSlug={lockedMake?.slug} onChoose={(next, ownerId) => {
+              setSelection({ vehicle: next, ownerId });
+              close();
+            }} />}
+          />
+          <button type="submit" className={styles.primary} aria-label="Send message" disabled={!draft.trim()}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 19V5m-6 6 6-6 6 6" />
+            </svg>
+          </button>
+        </div>
+      </form>
+      {lockedMake && !previous && <MechanicPartsLink vehicle={vehicle} makeSlug={lockedMake.slug} />}
     </div>
   );
 }

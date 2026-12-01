@@ -9,8 +9,10 @@ test.beforeEach(async ({ context, baseURL }) => {
 test("opens the free assistant from the homepage and completes a guided guest conversation at 320px", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
   await page.goto("/");
-  await page.getByRole("link", { name: "Ask the Mechanic Assistant" }).click();
+  const header = page.getByRole("banner");
+  await header.getByRole("link", { name: "Mechanic Assistant", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Mechanic Assistant" })).toBeVisible();
+  await expect(header.getByRole("link", { name: "Mechanic Assistant", exact: true })).toHaveAttribute("aria-current", "page");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
 
   await page.getByRole("button", { name: "Add vehicle" }).click();
@@ -21,26 +23,40 @@ test("opens the free assistant from the homepage and completes a guided guest co
   await dialog.getByRole("option", { name: "F40", exact: true }).click();
   await dialog.getByRole("button", { name: "Use vehicle" }).click();
   await expect(page.getByRole("button", { name: "Edit vehicle: Ferrari F40" })).toBeFocused();
-  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveAttribute("href", "/parts?make=ferrari&model=f40");
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 
   await page.getByRole("textbox", { name: "What’s happening with your car?" }).fill("My car clicks when I start it");
-  await page.getByRole("button", { name: "Get guidance" }).click();
-  await expect(page.getByText(/did the engine turn over, click, or stay silent/)).toBeVisible();
-  await page.getByRole("textbox", { name: "Your observations" }).fill("It stays silent after the click");
-  await page.getByRole("button", { name: "Continue" }).click();
-  await expect(page.getByRole("heading", { name: "Share these observations with a mechanic" })).toBeVisible();
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/did the engine turn over, click, or stay silent/i)).toBeVisible();
+  const composer = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await composer.fill("It stays silent after the click");
+  await composer.press("Enter");
+  await expect(page.getByRole("heading", { name: "Start with the electrical checks" })).toBeVisible();
   await page.getByText("Sources and references").click();
-  await expect(page.getByRole("link", { name: "NHTSA recall lookup" })).toBeVisible();
-  await page.getByRole("button", { name: "Start a new question" }).click();
+  await expect(page.getByRole("link", { name: "AAA guide to starting problems" })).toBeVisible();
+  await composer.fill("The dashboard lights dimmed");
+  await page.getByRole("button", { name: "Send message" }).click();
+  const conversation = page.getByRole("log", { name: "Conversation" });
+  await expect(conversation.getByRole("heading")).toHaveText([
+    "What happened when you tried to start it?", "Start with the electrical checks", "Have the battery and connections tested",
+  ]);
+  await expect(conversation.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+  await page.getByRole("button", { name: "New chat" }).click();
   await expect(page.getByRole("textbox", { name: "What’s happening with your car?" })).toBeVisible();
-  await page.getByRole("button", { name: "Choose from Garage" }).click();
-  await expect(page.getByRole("link", { name: "Sign in to use Garage" })).toBeVisible();
+  await page.getByRole("textbox", { name: "What’s happening with your car?" }).fill("Find an engine air filter");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(conversation.getByRole("link", { name: "Browse parts" })).toHaveAttribute("href", "/parts?make=ferrari&model=f40");
+  await page.getByRole("button", { name: "Edit vehicle: Ferrari F40" }).click();
+  await dialog.getByRole("button", { name: "Choose from Garage" }).click();
+  await expect(dialog.getByRole("link", { name: "Sign in to use Garage" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
 });
 
 test("uses identity-only VIN lookup and prioritizes immediate safety guidance on desktop", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/mechanic");
+  await page.goto("/");
+  await page.getByRole("banner").getByRole("link", { name: "Mechanic Assistant", exact: true }).click();
+  await expect(page).toHaveURL(/\/mechanic$/);
   await page.getByRole("button", { name: "Add vehicle" }).click();
   const dialog = page.getByRole("dialog", { name: "Vehicle" });
   await dialog.getByRole("button", { name: "Paste VIN" }).click();
@@ -53,9 +69,15 @@ test("uses identity-only VIN lookup and prioritizes immediate safety guidance on
   expect(result.headers()["cache-control"]).toContain("no-store");
   await dialog.getByRole("button", { name: "Use vehicle" }).click();
   await expect(page.getByRole("button", { name: "Edit vehicle: 1990 Ferrari F40" })).toBeFocused();
-  await page.getByRole("textbox", { name: "What’s happening with your car?" }).fill("There are flames coming from under the hood");
-  await page.getByRole("button", { name: "Get guidance" }).click();
+  await page.getByRole("textbox", { name: "What’s happening with your car?" }).fill("A warning came on");
+  await page.getByRole("button", { name: "Send message" }).click();
+  const composer = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await composer.fill("There are flames coming from under the hood");
+  await page.getByRole("button", { name: "Send message" }).click();
   await expect(page.getByRole("heading", { name: "Get away from the vehicle" })).toBeVisible();
+  await composer.fill("Find a replacement battery");
+  await composer.press("Enter");
+  await expect(page.getByRole("heading", { name: "Get away from the vehicle" })).toHaveCount(2);
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 
   await page.goto(`/vehicle/${OWNER_VIN}`);
@@ -71,7 +93,8 @@ test("Garage selection only applies to the signed-in viewer and disappears after
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await expect(page).not.toHaveURL(/\/login(?:\?|$)/);
   await page.goto("/mechanic");
-  await page.getByRole("button", { name: "Choose from Garage" }).click();
+  await page.getByRole("button", { name: "Add vehicle" }).click();
+  await page.getByRole("dialog", { name: "Vehicle" }).getByRole("button", { name: "Choose from Garage" }).click();
   const garage = page.getByRole("combobox", { name: "Garage vehicle" });
   await expect(garage).toBeVisible();
   await expect(garage.getByRole("option", { name: /Gallardo/ })).toHaveCount(0);

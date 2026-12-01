@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type RefObject } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import { sortCatalogLabels } from "@/lib/makes/catalog-order";
 import { vehicleTrimOptions, vehicleYearOptions, type VehicleModelDetails } from "@/lib/makes/vehicle-selector-options";
 import "./assistant-vehicle.css";
@@ -22,13 +22,14 @@ type Cache = Map<string, unknown>;
 type CatalogResult<T> = { query: string; value?: T; failed?: boolean };
 const endpoint = "/api/catalog/models";
 
-export function AssistantVehicleSelector({ vehicle, onChange, disabled, fitment = false, vinAccess = "ACCOUNT", lockedMake }: {
+export function AssistantVehicleSelector({ vehicle, onChange, disabled, fitment = false, vinAccess = "ACCOUNT", lockedMake, renderVehicleSource }: {
   vehicle: AssistantVehicle | null;
   onChange: (value: AssistantVehicle | null) => void;
   disabled: boolean;
   fitment?: boolean;
   vinAccess?: "ACCOUNT" | "PUBLIC";
   lockedMake?: AssistantMakeOption;
+  renderVehicleSource?: (close: () => void) => ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -50,15 +51,16 @@ export function AssistantVehicleSelector({ vehicle, onChange, disabled, fitment 
       onChange(null);
       requestAnimationFrame(() => trigger.current?.focus());
     }}>×</button>}
-    {open && <VehiclePanel active={vehicle} fitment={fitment} vinAccess={vinAccess} lockedMake={lockedMake} trigger={trigger} cache={cache} onClose={close}
+    {open && <VehiclePanel active={vehicle} fitment={fitment} vinAccess={vinAccess} lockedMake={lockedMake} trigger={trigger} cache={cache} onClose={close} renderVehicleSource={renderVehicleSource}
       onApply={(selection) => { onChange(selection); close(); }} />}
   </div>;
 }
 
-function VehiclePanel({ active, trigger, cache, fitment, vinAccess, lockedMake, onClose, onApply }: {
+function VehiclePanel({ active, trigger, cache, fitment, vinAccess, lockedMake, onClose, onApply, renderVehicleSource }: {
   active: AssistantVehicle | null; trigger: RefObject<HTMLButtonElement | null>; cache: Cache; fitment: boolean; vinAccess: "ACCOUNT" | "PUBLIC";
   onClose: () => void; onApply: (selection: AssistantVehicle) => void;
   lockedMake?: AssistantMakeOption;
+  renderVehicleSource?: (close: () => void) => ReactNode;
 }) {
   const titleId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -200,6 +202,7 @@ function VehiclePanel({ active, trigger, cache, fitment, vinAccess, lockedMake, 
         <button type="button" aria-pressed={mode === "VIN"} onClick={() => switchMode("VIN")}>Paste VIN</button>
       </div>
       <div className="assistant-vehicle-body">
+        {renderVehicleSource?.(onClose)}
         {mode === "MODEL" ? <>
           {lockedMake ? <p className="assistant-vehicle-field">Make <strong>{lockedMake.name}</strong></p> : makes.value?.length ? <SearchChoice label="Make" options={sortCatalogLabels(makes.value)} selected={make} inputRef={makeInput} onChoose={(option) => {
             if (option.id === make?.id) return;

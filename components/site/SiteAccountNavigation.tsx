@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { RefObject } from "react";
 import { logoutAction } from "@/app/actions/auth-session";
 import { ClaimVinButton } from "@/components/garage/ClaimVinButton";
@@ -17,6 +18,7 @@ type SiteAccountNavigationProps = {
   trackersHref?: string | null;
   profileImageUrl?: string | null;
   secondaryLinks: NavigationLink[];
+  showAssistant: boolean;
   accountRef: RefObject<HTMLDivElement | null>;
   resolveSharedHref: (href: string) => string;
   onToggle: () => void;
@@ -33,13 +35,23 @@ export function SiteAccountNavigation({
   trackersHref,
   profileImageUrl,
   secondaryLinks,
+  showAssistant,
   accountRef,
   resolveSharedHref,
   onToggle,
   onNavigate,
 }: SiteAccountNavigationProps) {
+  const pathname = usePathname();
   return (
     <div className="site-actions">
+      {showAssistant && <Link href="/mechanic" prefetch={false} className="site-assistant-link" aria-label="Mechanic Assistant"
+        aria-current={pathname === "/mechanic" ? "page" : undefined} onClick={onNavigate}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.7-.8l-4.8 1.3 1.3-4.7a8.5 8.5 0 1 1 15.7-4.3Z" />
+          <path d="M8.5 11.5h.01m3.49 0h.01m3.49 0h.01" strokeWidth="2.5" />
+        </svg>
+        <span>Assistant</span>
+      </Link>}
       <nav className="site-nav site-nav-right" aria-label="Secondary navigation">
         {secondaryLinks.map((link) => (
           <Link key={`${link.label}:${link.href}`} href={link.href} className="site-nav-link">{link.label}</Link>

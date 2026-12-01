@@ -1,18 +1,25 @@
 export const CONSUMER_GUIDANCE_LIMIT = 500;
 const recallSource = { label: "NHTSA recall lookup", href: "https://www.nhtsa.gov/recalls" };
 const fireSource = { label: "U.S. Fire Administration vehicle fire safety", href: "https://www.usfa.fema.gov/prevention/vehicle-fires/" };
+const startingSource = { label: "AAA guide to starting problems", href: "https://ww1.aaa.com/autorepair/articles/14-reasons-why-your-car-wont-start" };
 
 export type ConsumerGuidance = {
   urgency: "IMMEDIATE" | "UNDETERMINED";
   title: string;
   detail: string;
   question?: string;
+  showParts?: boolean;
   sources: readonly { label: string; href: string }[];
 };
 
+const startingSymptom = /\b(?:won['’]t start|doesn['’]t start|no[- ]start|crank\w*|click\w* (?:when (?:i )?(?:try to )?start|at startup))\b/i;
+const noCrank = /\b(?:(?:won['’]t|doesn['’]t|didn['’]t|never) (?:crank|turn over)|no crank|(?:just|only) (?:a )?clicks?|clicks? (?:once|and (?:nothing|stays silent))|(?:single|rapid) click\w*|silent after the click)\b/i;
+const cranks = /\b(?:cranks?|turns? over) (?:normally|but (?:won['’]t|doesn['’]t) start)\b/i;
+const dashObservation = /\b(?:dash(?:board)?(?: lights?)?|headlights?)\b.{0,38}\b(dim\w*|flicker\w*|bright|normal|stay\w* on|go(?:es)? out|dead|off)\b/i;
+const diagnosticCode = /\b[PBCU][0-3][\dA-F]{3}\b/i;
+const partsRequest = /^(?:can you |please |help me )?(?:find|browse|look up|search for|shop for|buy)\s+(?:(?:me|an?|some|the|replacement)\s+)*(?:(?:[\w-]+\s+){0,5})(?:parts?|filters?|pads?|rotors?|wipers?|plugs?|belts?|batter(?:y|ies)|sensors?)\b/i;
+
 const topics: { match: RegExp; question: string }[] = [
-  { match: /\b(?:won['’]t start|doesn['’]t start|crank\w*|click\w* when (?:i )?start)\b/i,
-    question: "When you last tried to start it, did the engine turn over, click, or stay silent?" },
   { match: /\b(?:warning|check engine|dashboard|code [pbcu]\d{4})\b/i,
     question: "What was the exact warning message or code, and when did it first appear?" },
   { match: /\b(?:rattle|noise|knock|squeal|vibration|shake)\w*\b/i,
@@ -26,7 +33,7 @@ export function getConsumerGuidance(symptom: string, followUp?: string): Consume
   if (/\b(?:on fire|caught fire|flames|smoke (?:pouring |coming )?(?:from|out of) (?:under )?(?:the )?(?:hood|bonnet|dashboard|battery|engine bay))\b/i.test(message)) {
     return {
       urgency: "IMMEDIATE", title: "Get away from the vehicle",
-      detail: "If you’re driving, pull over as soon as it’s safe. Turn off the vehicle, get everyone out, move away from traffic, and call local emergency services.",
+      detail: "If you’re driving, pull over as soon as it’s safe. Turn off the vehicle, get everyone out, move well away from the vehicle and traffic, and call local emergency services. Leave the hood closed.",
       sources: [fireSource],
     };
   }
@@ -38,16 +45,75 @@ export function getConsumerGuidance(symptom: string, followUp?: string): Consume
     };
   }
 
+  if (startingSymptom.test(message)) {
+    if (noCrank.test(message)) {
+      const lights = dashObservation.exec(message)?.[1];
+      if (lights) {
+        const lostPower = /^(?:dim|flicker|go|dead|off)/i.test(lights);
+        return {
+          urgency: "UNDETERMINED",
+          title: lostPower ? "Have the battery and connections tested" : "Ask for a starting-circuit test",
+          detail: lostPower
+            ? "The lights losing power during the attempt is a useful clue. Tell roadside assistance or the shop about the click and the lights together. Testing the battery and connections can narrow the cause before you buy a part."
+            : "The lights staying on is a useful clue. Tell the shop the lights stayed on while the engine did not turn over so it can test the battery, connections, and starting circuit before you buy a part.",
+          sources: [startingSource],
+        };
+      }
+      return {
+        urgency: "UNDETERMINED", title: "Start with the electrical checks",
+        detail: "A click without the engine turning over can point to the battery, its connections, or the starter circuit. Ask roadside assistance or a shop to test the battery and connections before replacing a starter.",
+        question: /\b(?:not sure|don['’]t know|didn['’]t notice)\b/i.test(followUp ?? "")
+          ? undefined : "On the last attempt, did the dashboard lights dim, go out, or stay bright?",
+        sources: [startingSource],
+      };
+    }
+    if (cranks.test(message)) {
+      return {
+        urgency: "UNDETERMINED", title: "The engine turns but doesn’t start",
+        detail: "That changes what a shop should check first. It can use the warning messages and testing to narrow down why the engine turns without starting.",
+        question: diagnosticCode.test(message) || followUp ? undefined : "Did you see a warning message or have a fault code from that attempt?",
+        sources: [startingSource],
+      };
+    }
+    if (!followUp) return {
+      urgency: "UNDETERMINED", title: "What happened when you tried to start it?",
+      detail: "That first observation helps narrow down what to check.",
+      question: "Did the engine turn over, click, or stay silent?",
+      sources: [],
+    };
+  }
+
+  const code = diagnosticCode.exec(message)?.[0].toUpperCase();
+  if (code) return {
+    urgency: "UNDETERMINED", title: `Use ${code} as a clue`,
+    detail: "Share the exact code and the conditions when it appeared with your mechanic. Use the vehicle’s service information and diagnostic tests to identify the cause before ordering a part.",
+    question: followUp ? undefined : "What were you doing when the warning first appeared, and what did the car do?",
+    sources: [],
+  };
+
+  if (partsRequest.test(symptom) && !topics.some(({ match }) => match.test(message)) && !/\b(?:because|after|fix|problem|symptom|failed|failing|broken|smell)\b/i.test(message)) return {
+    urgency: "UNDETERMINED", title: "Browse the parts catalog",
+    detail: "Add your vehicle to narrow the catalog by make and model. Check the exact year, trim, and fitment before ordering.",
+    showParts: true,
+    sources: [],
+  };
+
+  if (/\b(?:recall|recalls|recalled)\b/i.test(message)) return {
+    urgency: "UNDETERMINED", title: "Check for an open recall",
+    detail: "For a U.S. vehicle, use the NHTSA lookup to check for open recalls with your VIN.",
+    sources: [recallSource],
+  };
+
   if (!followUp) return {
     urgency: "UNDETERMINED", title: "Gather one more detail",
     detail: "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
     question: topics.find(({ match }) => match.test(symptom))?.question ?? "When does it happen, and what changed just before you noticed it?",
-    sources: [recallSource],
+    sources: [],
   };
 
   return {
     urgency: "UNDETERMINED", title: "Share these observations with a mechanic",
     detail: "A confirmed cause requires a vehicle-specific inspection. Share what happened, when it occurs, and any warning messages. Wait for a confirmed finding before selecting a replacement part.",
-    sources: [recallSource],
+    sources: [],
   };
 }

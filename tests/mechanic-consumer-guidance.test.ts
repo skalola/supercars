@@ -16,6 +16,19 @@ test("guest guidance collects observations without announcing a cause, a safe-to
   assert.match(initial.question ?? "", /turn over, click, or stay silent/);
   const followUp = getConsumerGuidance("My car clicks when I start it", "It stays silent after the click");
   assert.equal(followUp.urgency, "UNDETERMINED");
-  assert.equal(followUp.question, undefined);
-  assert.match(followUp.detail, /confirmed cause requires a vehicle-specific inspection/i);
+  assert.match(followUp.question ?? "", /dashboard lights/);
+  assert.match(followUp.detail, /test the battery and connections before replacing a starter/);
+  assert.equal(followUp.showParts, undefined);
+});
+
+test("uses observations already supplied and keeps parts browsing separate from diagnosis", () => {
+  const noStart = getConsumerGuidance("My car won’t start. It clicks once and the headlights dim.");
+  assert.equal(noStart.title, "Have the battery and connections tested");
+  assert.equal(noStart.question, undefined);
+  const code = getConsumerGuidance("The check engine light came on with P0302");
+  assert.match(code.title, /P0302/);
+  assert.doesNotMatch(code.question ?? "", /exact warning message or code/);
+  assert.equal(getConsumerGuidance("Find an engine air filter").showParts, true);
+  assert.equal(getConsumerGuidance("Find brake pads because my pedal feels different").showParts, undefined);
+  assert.equal(getConsumerGuidance("Find brake pads", "The brake pedal went to the floor").urgency, "IMMEDIATE");
 });

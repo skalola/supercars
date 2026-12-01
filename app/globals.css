@@ -25361,3 +25361,42 @@ canvas {
     width: min(190px, 66%);
   }
 }
+
+.site-assistant-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  padding-inline: .7rem;
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font-size: .875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.site-assistant-link svg { width: 1.25rem; height: 1.25rem; flex: none; }
+.site-assistant-link:hover { background: rgba(255, 255, 255, .12); }
+.site-assistant-link[aria-current="page"] { background: #bf1422; }
+.site-assistant-link:focus-visible { outline: 2px solid #ff6673; outline-offset: 2px; }
+.site-header-with-assistant .site-actions { gap: .75rem; }
+.site-header-with-assistant .site-nav-right:empty { display: none; }
+
+@media (max-width: 900px) {
+  .site-header-with-assistant .site-actions { gap: .25rem; }
+  .site-assistant-link { width: 44px; padding: 0; }
+  .site-assistant-link span { display: none; }
+}
+
+@media (max-width: 420px) {
+  .site-header-with-assistant .site-brand-lockup {
+    position: static;
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    max-width: none;
+    transform: none;
+  }
+  .site-header-with-assistant .site-brand { width: min(100%, 132px); }
+}

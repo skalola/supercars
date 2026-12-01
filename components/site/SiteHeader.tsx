@@ -38,6 +38,8 @@ export function SiteHeader({ isSignedIn, isAdmin, userLabel, profileHref, garage
   const hostname = useSyncExternalStore(subscribeToHostname, getCurrentHostname, () => "");
   const makerSlug = getMakerSlugFromHostname(hostname);
   const makerSite = makerSlug ? getMakerSiteConfig(makerSlug) : null;
+  const developerSite = isDeveloperHostname(hostname);
+  const showAssistant = !makerSite && !developerSite;
   const mainSiteOrigin = makerSite ? getMainSiteOrigin() : null;
   const resolveSharedHref = (href: string) => mainSiteOrigin && href.startsWith("/") ? `${mainSiteOrigin}${href}` : href;
   const accountRef = useRef<HTMLDivElement | null>(null);
@@ -97,8 +99,8 @@ export function SiteHeader({ isSignedIn, isAdmin, userLabel, profileHref, garage
   }
 
   return (
-    <header className="site-header">
-      <SiteBrand makerSite={makerSite} mainSiteHref={isDeveloperHostname(hostname) ? getMainSiteOrigin() : undefined} onNavigate={closeMenus} />
+    <header className={`site-header${showAssistant ? " site-header-with-assistant" : ""}`}>
+      <SiteBrand makerSite={makerSite} mainSiteHref={developerSite ? getMainSiteOrigin() : undefined} onNavigate={closeMenus} />
       <SiteMobileNavigation
         isOpen={isMobileOpen}
         isMakesOpen={isMobileMakesOpen}
@@ -146,6 +148,7 @@ export function SiteHeader({ isSignedIn, isAdmin, userLabel, profileHref, garage
         trackersHref={trackersHref}
         profileImageUrl={profileImageUrl}
         secondaryLinks={secondaryNavigationLinks}
+        showAssistant={showAssistant}
         accountRef={accountRef}
         resolveSharedHref={resolveSharedHref}
         onToggle={() => setIsAccountOpen((open) => !open)}
