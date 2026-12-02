@@ -215,6 +215,27 @@ test("keeps scanner format and uses the reporting module supplied in a follow-up
   expect(requests).toEqual([]);
 });
 
+test("interprets an in-scope J1939 follow-up locally on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 740 });
+  await page.goto("/mechanic");
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/api/catalog/diagnostic-codes")) requests.push(request.url());
+  });
+  const initial = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await initial.fill("The scanner shows SPN: 102");
+  await initial.press("Enter");
+  const bulletin = page.getByRole("link", { name: "Detroit Diesel bulletin 17 TS-13" });
+  await expect(page.getByRole("heading", { name: "Find the FMI for SPN: 102" })).toBeVisible();
+  await expect(bulletin).toHaveCount(0);
+  const followUp = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await followUp.fill("FMI: 18. MCM on a GHG14 DD13 engine model 471927.");
+  await followUp.press("Enter");
+  await expect(page.getByRole("heading", { name: "SPN: 102 / FMI: 18 — Intake manifold pressure below range" })).toBeVisible();
+  await expect(bulletin).toBeVisible();
+  expect(requests).toEqual([]);
+});
+
 test("looks up generic body and make-specific codes without sending the conversation", async ({ page }) => {
   await page.goto("/mechanic");
   const question = page.getByRole("textbox", { name: "What’s happening with your car?" });

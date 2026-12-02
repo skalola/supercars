@@ -1,5 +1,6 @@
 import { getConsumerGuidance, type ConsumerGuidance } from "./consumer-guidance";
 import { extractDiagnosticCodes } from "./diagnostic-code-reference";
+import { startsNewJ1939Scan } from "./j1939-guidance";
 import { isModuleScopedCode, type DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
 import { reportsVehicleCheck } from "./vehicle-check-follow-up";
 
@@ -10,7 +11,9 @@ export function advanceDiagnosticInvestigation(message: string, identity: Diagno
   const currentCodes = extractDiagnosticCodes(message);
   const previousCodes = previous?.guidance.question ? extractDiagnosticCodes(previous.observations.join(". ")) : [];
   const repeatsScopedCode = currentCodes.some(isModuleScopedCode) && currentCodes.every((code) => previousCodes.includes(code));
-  const newCodeQuestion = previous?.guidance.topic === "DIAGNOSTIC_CODE" && !reportedCheck && !repeatsScopedCode && currentCodes.length > 0
+  const newObdQuestion = previous?.guidance.topic === "DIAGNOSTIC_CODE" && !reportedCheck && !repeatsScopedCode && currentCodes.length > 0;
+  const newHeavyDutyQuestion = previous?.guidance.question && startsNewJ1939Scan(message, previous.observations.join(". "));
+  const newCodeQuestion = (newObdQuestion || newHeavyDutyQuestion)
     && !/\b(?:also|alongside|along with|as well|too)\b/i.test(message);
   const continuing = previous && !newCodeQuestion && (previous.guidance.question || previous.guidance.topic === "DIAGNOSTIC_CODE"
     || previous.guidance.urgency === "IMMEDIATE" || reportedCheck);

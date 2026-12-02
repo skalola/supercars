@@ -40,4 +40,6 @@ Sprint 3 started with local module-aware code lookup. The Assistant preserves th
 | `U3000-49` from SRS | [Honda ServiceNews A21100B, version 3](https://static.nhtsa.gov/odi/tsbs/2022/MC-10206988-0001.pdf). Indexed for the 2020–21 U.S. Civic. A restraint shop confirms the fault before deciding which component needs service. |
 | `B2A60-99` from Driver Support | [Honda 23-022](https://static.nhtsa.gov/odi/tsbs/2023/MC-10232250-0001.pdf). The existing 2023 CR-V market and production-range checks now also require the reporting module. |
 
-These links follow the public link-index policy. Broader module coverage, heavy-duty J1939 interpretation, and legacy scanner formats remain open.
+The first heavy-duty J1939 batch preserves adjacent SPN/FMI labels and accepts a missing number in a follow-up. It asks for a complete scanner line when numbers conflict or fall outside the expected range. The first verified interpretations are SPN 102/FMI 16, SPN 102/FMI 18, and SPN 3464/FMI 16 on the Detroit Diesel MCM for GHG14 DD13 engine models 471927, 471933, 471934, and 471935. The Assistant explains the monitored condition and directs the owner to the applicable troubleshooting reference. [Detroit Diesel bulletin 17 TS-13](https://static.nhtsa.gov/odi/tsbs/2017/MC-10189084-9999.pdf)
+
+These links follow the public link-index policy. Additional heavy-duty engine families and modules, legacy scanner formats, and independently confirmed outcomes remain open.

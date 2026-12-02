@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { getConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
+import { advanceDiagnosticInvestigation } from "@/modules/mechanic-intelligence/domain/diagnostic-investigation";
 
 test("guest guidance escalates immediate concerns before ordinary follow-up prompts", () => {
   const fire = getConsumerGuidance("A warning came on", "Smoke coming from under the hood");
@@ -67,8 +68,58 @@ test("catalog descriptions give system-specific next checks and preserve scanner
   assert.match(result.nextChecks?.[0] ?? "", /suffix/);
   assert.ok(result.nextChecks?.some((check) => check.includes("safety-critical")));
   assert.equal(result.showParts, undefined);
-  assert.match(getConsumerGuidance("Truck has SPN 123 FMI 5").title, /SPN 123 \/ FMI 5/);
+  assert.match(getConsumerGuidance("Truck has SPN 123 FMI 5").title, /SPN 123 FMI 5/);
   assert.match(getConsumerGuidance("Car shakes when braking").title, /brake and wheel inspection/);
+});
+
+test("uses Detroit J1939 evidence only for the listed fault, controller and engine configuration", () => {
+  const scope = "GHG14 DD13 engine model 471927, MCM";
+  for (const [scan, finding] of [
+    ["spn: 102, fmi: 18", "below range"],
+    ["SPN 102/FMI 16", "above range"],
+    ["SPN 3464 – FMI 16", "above range in restricted mode"],
+  ]) {
+    const result = getConsumerGuidance(`${scope}: ${scan}`);
+    assert.equal(result.title, `${scan} — Intake manifold pressure ${finding}`);
+    assert.equal(result.vehicleReferences?.[0].label, "Detroit Diesel bulletin 17 TS-13");
+    assert.equal(result.showParts, undefined);
+  }
+  for (const context of [
+    "GHG17 DD13 engine model 471927, MCM",
+    "GHG14 DD13 engine model 471928, MCM",
+    "GHG14 DD13 engine model 471927, source address 0",
+    "GHG14 DD13 engine model 471927, ACM",
+    "GHG14 DD13 engine models 471927 and 471928, MCM",
+    "GHG14 DD13 engine model 471927, MCM or ACM",
+    "GHG14 DD13 engine model 471927, maybe MCM",
+    "GHG14 DD13 engine model 471927, MCM or ECM",
+  ]) {
+    const result = getConsumerGuidance(`${context}: SPN 102 FMI 18`);
+    assert.match(result.detail, /don’t have a verified definition/, context);
+    assert.equal(result.vehicleReferences, undefined, context);
+  }
+  assert.equal(getConsumerGuidance(`${scope}: SPN 102 FMI 18. Red stop engine lamp.`).urgency, "IMMEDIATE");
+  assert.equal(getConsumerGuidance(`${scope}: SPN 102 FMI 18. My brake pedal went to the floor.`).title, "Stop driving as soon as it’s safe");
+});
+
+test("J1939 conversations carry a partial scan forward and ask for a clean line when numbers conflict", () => {
+  const partial = advanceDiagnosticInvestigation("Scanner shows SPN: 102", {});
+  assert.equal(partial.guidance.title, "Find the FMI for SPN: 102");
+  const complete = advanceDiagnosticInvestigation("FMI: 18. MCM on a GHG14 DD13 engine model 471933.", {}, partial);
+  assert.match(complete.guidance.title, /^SPN: 102 \/ FMI: 18 — Intake manifold pressure below range/);
+  const unclear = advanceDiagnosticInvestigation("DD13 GHG14 engine model 471934. SPN 102 FMI 18", {});
+  const repeated = advanceDiagnosticInvestigation("MCM: SPN 102 FMI 18", {}, unclear);
+  assert.match(repeated.guidance.title, /pressure below range/);
+  const other = advanceDiagnosticInvestigation("SPN 123 FMI 5", {}, unclear);
+  assert.equal(other.observations.length, 1);
+  assert.match(other.guidance.title, /SPN 123 FMI 5/);
+  const replacesPartial = advanceDiagnosticInvestigation("SPN 123 FMI 5", {}, partial);
+  assert.deepEqual(replacesPartial.observations, ["SPN 123 FMI 5"]);
+  for (const scan of ["SPN 102 FMI 99", "SPN 102 FMI -1", "SPN 524288 FMI 1", "SPN 10.2 FMI 18", "SPN 1O2 FMI 18", "SPN 102 FMI 18 / SPN 3464 FMI 16"]) {
+    const result = getConsumerGuidance(scan);
+    assert.match(result.title, /Confirm one SPN and FMI/, scan);
+    assert.ok(result.question, scan);
+  }
 });
 
 test("ranks inspections using combinations of scan codes and observations", () => {
