@@ -1,14 +1,8 @@
 import type { ConsumerGuidance } from "./consumer-guidance";
+import { resolveJ1939Reference } from "./j1939-references";
 
 const displaySource = { label: "Freightliner example of an SPN/FMI fault display", href: "https://dtnacontent-dtna.prd.freightliner.com/content/dam/dtna-servicelit/dtna/pspdfs/f545000/f545601.pdf" };
 const stopSource = { label: "Western Star 49X driver’s manual", href: "https://dtnacontent-dtna.prd.freightliner.com/content/dam/enterprise/documents/49X%20Drivers%20Manual_Techlit.pdf#page=45" };
-const detroitSource = { label: "Detroit Diesel bulletin 17 TS-13", href: "https://static.nhtsa.gov/odi/tsbs/2017/MC-10189084-9999.pdf" };
-const coveredEngineModels = new Set(["471927", "471933", "471934", "471935"]);
-const pressureFindings = new Map([
-  ["102/18", "Intake manifold pressure below range"],
-  ["102/16", "Intake manifold pressure above range"],
-  ["3464/16", "Intake manifold pressure above range in restricted mode"],
-]);
 
 function readScanFields(message: string) {
   return [...message.matchAll(/\b(SPN|FMI)\b[ \t]*(?:[:#=][ \t]*)?([+-]?[a-z0-9_]+(?:\.[a-z0-9_]+)*)?/gi)].map((match) => ({
@@ -28,10 +22,6 @@ export function startsNewJ1939Scan(message: string, previous: string) {
 
 export function getJ1939Guidance(rawSymptom: string, rawFollowUp?: string): ConsumerGuidance | undefined {
   const message = [rawSymptom, rawFollowUp].filter(Boolean).join(". ");
-  const fields = readScanFields(message);
-  if (!fields.length) return undefined;
-
-  const baseline = { urgency: "UNDETERMINED", sources: [displaySource] } as const;
   if (/\b(?:red stop (?:engine )?(?:light|lamp)|stop engine (?:warning|light|lamp)|dash (?:says|shows) ["“]?stop engine)\b/i.test(message)) return {
     urgency: "IMMEDIATE",
     title: "Pull over safely for a stop-engine warning",
@@ -39,6 +29,10 @@ export function getJ1939Guidance(rawSymptom: string, rawFollowUp?: string): Cons
     sources: [stopSource],
   };
 
+  const fields = readScanFields(message);
+  if (!fields.length) return undefined;
+
+  const baseline = { urgency: "UNDETERMINED", sources: [displaySource] } as const;
   const spns = fields.filter(({ label }) => label === "SPN");
   const fmis = fields.filter(({ label }) => label === "FMI");
   if (fields.some(({ label, value }) => !Number.isInteger(value) || (label === "SPN" ? value < 1 || value > 524287 : value > 31))
@@ -63,19 +57,13 @@ export function getJ1939Guidance(rawSymptom: string, rawFollowUp?: string): Cons
   const adjacent = /^[\s,;/–—-]*$/.test(separator);
   const fromFollowUp = first.start < rawSymptom.length && second.start >= rawSymptom.length;
   const scan = adjacent ? message.slice(first.start, second.start + second.raw.length) : `${spn.raw} / ${fmi.raw}`;
-  const finding = pressureFindings.get(`${spn.value}/${fmi.value}`);
-  const engineModel = [...new Set(message.match(/\b471\d{3}\b/g))];
-  const hasDetroitScope = (adjacent || fromFollowUp) && /\bDD13\b/i.test(message) && /\bGHG\s*14\b/i.test(message)
-    && engineModel.length === 1 && coveredEngineModels.has(engineModel[0])
-    && /\b(?:MCM|motor control module)\b/i.test(message)
-    && !/\b(?:GHG\s*(?:17|21)|EPA\s*(?:07|10)|DD1[56]|Cummins|PACCAR|Mack|ACM|CPC|TCM|ABS|ECM|(?:other|another|different) (?:control )?module)\b/i.test(message)
-    && !/\b(?:not|maybe|possibly) (?:an? |the )?(?:MCM|motor control module|GHG\s*14|DD13)\b/i.test(message);
-  if (finding && hasDetroitScope) return {
+  const reference = resolveJ1939Reference(`${spn.value}/${fmi.value}`, message);
+  if ((adjacent || fromFollowUp) && reference.bulletin) return {
     urgency: "UNDETERMINED",
-    title: `${scan} — ${finding}`,
-    detail: "This fault reports a pressure condition. The code alone cannot establish which component, if any, needs replacement.",
-    nextChecks: ["Save the complete scan and tell the shop when the warning occurred. Ask it to follow the Detroit troubleshooting guide for the reported code and engine model."],
-    vehicleReferences: [{ ...detroitSource, applicability: `Matches the reported MCM and GHG14 DD13 engine model ${engineModel[0]}.`, missingDetails: [] }],
+    title: `${scan} — ${reference.finding}`,
+    detail: reference.detail,
+    nextChecks: [reference.nextCheck],
+    vehicleReferences: [reference.bulletin],
     sources: [],
   };
 
@@ -83,8 +71,8 @@ export function getJ1939Guidance(rawSymptom: string, rawFollowUp?: string): Cons
     ...baseline,
     title: `Identify the module for ${scan}`,
     detail: "I don’t have a verified definition for this scan entry and configuration. The engine and reporting controller determine which troubleshooting reference applies.",
-    question: finding
-      ? "What is the engine model number and emissions family, and which module reported the fault?"
+    question: reference.knownCode
+      ? "What engine model and emissions family does the engine label show, and which module reported the fault?"
       : "What truck and engine is this for, and what module or source address and description does the scan show?",
   };
 }

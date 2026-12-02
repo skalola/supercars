@@ -236,6 +236,30 @@ test("interprets an in-scope J1939 follow-up locally on mobile", async ({ page }
   expect(requests).toEqual([]);
 });
 
+test("asks which controller reported a Detroit coolant fault and checks the answer locally", async ({ page }) => {
+  await page.goto("/mechanic");
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/api/catalog/diagnostic-codes")) requests.push(request.url());
+  });
+  const initial = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await initial.fill("GHG17 DD8 truck. SPN 111 FMI 1.");
+  await initial.press("Enter");
+  const reference = page.getByRole("link", { name: "Detroit Diesel service bulletin 07 07-17" });
+  await expect(page.getByText(/which module reported the fault/)).toBeVisible();
+  await expect(reference).toHaveCount(0);
+  const followUp = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await followUp.fill("The reporting module is the common powertrain controller.");
+  await followUp.press("Enter");
+  await expect(page.getByRole("heading", { name: /SPN 111 FMI 1.*coolant level reported very low/ })).toBeVisible();
+  await expect(page.getByRole("list", { name: "What to check next" })).toContainText("engine fully cold");
+  await expect(reference).toBeVisible();
+  await followUp.fill("The red stop engine lamp just came on.");
+  await followUp.press("Enter");
+  await expect(page.getByRole("heading", { name: "Pull over safely for a stop-engine warning" })).toBeVisible();
+  expect(requests).toEqual([]);
+});
+
 test("looks up generic body and make-specific codes without sending the conversation", async ({ page }) => {
   await page.goto("/mechanic");
   const question = page.getByRole("textbox", { name: "What’s happening with your car?" });

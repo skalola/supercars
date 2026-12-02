@@ -122,6 +122,39 @@ test("J1939 conversations carry a partial scan forward and ask for a clean line 
   }
 });
 
+test("Detroit medium-duty J1939 references distinguish MCM pressure from CPC coolant level", () => {
+  for (const [engine, module, scan, bulletin, finding] of [
+    ["DD5", "Motor control module", "SPN 102 FMI 16", "01 29-17", "Intake manifold pressure above range"],
+    ["DD8", "MCM", "SPN 102 FMI 18", "01 29-17", "Intake manifold pressure below range"],
+    ["DD5", "Common Powertrain Controller", "SPN 111 FMI 1", "07 07-17", "Engine coolant level reported very low"],
+    ["DD8", "CPC", "SPN 111 FMI 18", "07 07-17", "Engine coolant level reported low"],
+  ]) {
+    const result = getConsumerGuidance(`GHG17 ${engine}. ${module}: ${scan}`);
+    assert.equal(result.title, `${scan} — ${finding}`);
+    assert.equal(result.vehicleReferences?.[0].label, `Detroit Diesel service bulletin ${bulletin}`);
+    assert.equal(result.showParts, undefined);
+  }
+  for (const scan of [
+    "GHG17 DD5. MCM: SPN 111 FMI 1",
+    "GHG17 DD8. CPC: SPN 102 FMI 18",
+    "GHG17 DD8. MCM or CPC: SPN 102 FMI 18",
+    "GHG17 DD5 or DD13. CPC: SPN 111 FMI 1",
+    "GHG17 DD13. CPC: SPN 111 FMI 1",
+    "GHG14 DD8. CPC: SPN 111 FMI 18",
+    "DD5. CPC: SPN 111 FMI 1",
+    "GHG17 DD5. Source address 0: SPN 111 FMI 1",
+  ]) {
+    assert.equal(getConsumerGuidance(scan).vehicleReferences, undefined, scan);
+  }
+  const coolant = "GHG17 DD8. CPC: SPN 111 FMI 18";
+  assert.match(getConsumerGuidance(coolant).nextChecks?.[0] ?? "", /fully cold/);
+  assert.equal(getConsumerGuidance(coolant, "The engine is overheating.").urgency, "IMMEDIATE");
+  assert.equal(getConsumerGuidance(coolant, "The red stop engine lamp came on.").urgency, "IMMEDIATE");
+  const completed = advanceDiagnosticInvestigation(coolant, {});
+  const urgent = advanceDiagnosticInvestigation("The red stop engine lamp just came on.", {}, completed);
+  assert.equal(urgent.guidance.urgency, "IMMEDIATE");
+});
+
 test("ranks inspections using combinations of scan codes and observations", () => {
   const lean = getConsumerGuidance("P0171 and P0174, runs rough at idle");
   assert.match(lean.nextChecks?.[0] ?? "", /compare fuel trims at idle/);

@@ -42,4 +42,6 @@ Sprint 3 started with local module-aware code lookup. The Assistant preserves th
 
 The first heavy-duty J1939 batch preserves adjacent SPN/FMI labels and accepts a missing number in a follow-up. It asks for a complete scanner line when numbers conflict or fall outside the expected range. The first verified interpretations are SPN 102/FMI 16, SPN 102/FMI 18, and SPN 3464/FMI 16 on the Detroit Diesel MCM for GHG14 DD13 engine models 471927, 471933, 471934, and 471935. The Assistant explains the monitored condition and directs the owner to the applicable troubleshooting reference. [Detroit Diesel bulletin 17 TS-13](https://static.nhtsa.gov/odi/tsbs/2017/MC-10189084-9999.pdf)
 
-These links follow the public link-index policy. Additional heavy-duty engine families and modules, legacy scanner formats, and independently confirmed outcomes remain open.
+The next batch adds Detroit GHG17 DD5 and DD8 coverage. The reporting controller must be MCM for SPN 102/FMI 16 and 18, and CPC for SPN 111/FMI 1 and 18. The publicly indexed instructions for other configurations were left out of this batch. [Detroit pressure bulletin 01 29-17](https://static.nhtsa.gov/odi/tsbs/2017/MC-10133580-9999.pdf) · [Detroit coolant bulletin 07 07-17](https://static.nhtsa.gov/odi/tsbs/2017/MC-10156435-9999.pdf) · [Detroit medium-duty platform reference](https://static.nhtsa.gov/odi/tsbs/2017/MC-10142096-9999.pdf)
+
+These links follow the public link-index policy. Additional heavy-duty makes and modules, legacy scanner formats, and independently confirmed outcomes remain open.
