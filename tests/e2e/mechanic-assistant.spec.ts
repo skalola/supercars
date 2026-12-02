@@ -308,6 +308,25 @@ test("matches a legacy Mack scan after the owner supplies the missing market", a
   expect(requests).toEqual([]);
 });
 
+test("interprets a resting battery measurement after asking for the test conditions", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 740 });
+  await page.goto("/mechanic");
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/api/catalog/diagnostic-codes")) requests.push(request.url());
+  });
+  const initial = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await initial.fill("My car won’t start. My flooded 12V battery reads 12200 mV.");
+  await initial.press("Enter");
+  await expect(page.getByRole("heading", { name: "Confirm how the battery voltage was measured" })).toBeVisible();
+  const followUp = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await followUp.fill("I measured it at the battery posts with the engine off overnight.");
+  await followUp.press("Enter");
+  await expect(page.getByRole("heading", { name: "Check charge before judging battery health" })).toBeVisible();
+  await expect(page.getByRole("log")).toContainText("12200 mV at rest");
+  expect(requests).toEqual([]);
+});
+
 test("looks up generic body and make-specific codes without sending the conversation", async ({ page }) => {
   await page.goto("/mechanic");
   const question = page.getByRole("textbox", { name: "What’s happening with your car?" });

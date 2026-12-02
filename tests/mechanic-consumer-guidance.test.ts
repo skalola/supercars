@@ -233,6 +233,48 @@ test("legacy context accepts a missing FMI, resets for a new entry, and distingu
   assert.match(getConsumerGuidance("MID 128 PID 411 FMI 3.5").title, /Confirm one complete legacy/);
 });
 
+test("battery measurements use the stated units, location, and test condition", () => {
+  const battery = "My flooded 12V battery.";
+  const rest = getConsumerGuidance(`${battery} Measured 12,2 volts across the posts after it rested overnight.`);
+  assert.equal(rest.title, "Check charge before judging battery health");
+  assert.match(rest.detail, /12,2 volts/);
+  const millivolts = getConsumerGuidance(`${battery} Measured 12200 mV at the battery posts with the engine off overnight.`);
+  assert.equal(millivolts.title, rest.title);
+  const healthyLooking = getConsumerGuidance(`${battery} Measured 12.6 V at the posts after it rested overnight.`);
+  assert.match(healthyLooking.nextChecks?.[0] ?? "", /under load/);
+  assert.equal(healthyLooking.showParts, undefined);
+
+  const cranking = getConsumerGuidance(`${battery} At the battery posts I got 12.6 V at rest, 9.1 V while cranking.`);
+  assert.match(cranking.detail, /12.6 V with the engine off, 9.1 V during cranking/);
+  assert.match(cranking.nextChecks?.[0] ?? "", /voltage drop/);
+  const charging = getConsumerGuidance("My battery reads 12.6 V at the posts while running.");
+  assert.equal(charging.title, "Check charging under the vehicle’s test conditions");
+  assert.match(charging.detail, /electrical load/);
+});
+
+test("battery measurements with conflicting, unrelated, or incomplete evidence avoid thresholds", () => {
+  const prefix = "My 12V flooded battery.";
+  for (const reading of [
+    "Only the dashboard shows 12.1 V with the engine off.",
+    "I read 12.1 V at the posts.",
+    "I got -12.1 V across the posts while cranking.",
+    "At the posts it was 12.1 V at rest and 12.9 V at rest.",
+  ]) assert.equal(getConsumerGuidance(`${prefix} ${reading}`).title, "Confirm how the battery voltage was measured", reading);
+  assert.equal(getConsumerGuidance(`${prefix} 12.1 V at the posts with the engine off right after charging.`).title, "Check the resting-voltage conditions");
+  assert.equal(getConsumerGuidance("12V AGM battery. 12.1 V at the posts with the engine off overnight.").title, "Check the resting-voltage conditions");
+  assert.doesNotMatch(getConsumerGuidance("My car needs a 12V flooded battery.").title, /voltage|charge/);
+  assert.doesNotMatch(getConsumerGuidance("My EV traction battery reports 385 V.").title, /confirm how the battery voltage/);
+  assert.doesNotMatch(getConsumerGuidance("My 24V battery bank reads 24.3 V at the posts.").title, /confirm how the battery voltage/i);
+  assert.equal(getConsumerGuidance(`${prefix} There is smoke pouring from the battery. 12.1 V at the posts.`).urgency, "IMMEDIATE");
+
+  const partial = advanceDiagnosticInvestigation("My flooded 12V battery reads 12.1 V.", {});
+  const located = advanceDiagnosticInvestigation("At the battery posts with the engine off overnight.", {}, partial);
+  assert.equal(located.guidance.title, "Check charge before judging battery health");
+  const corrected = advanceDiagnosticInvestigation("Correction: 12.7 V at the posts with the engine off overnight.", {}, located);
+  assert.equal(corrected.guidance.title, "Check how the battery performs under load");
+  assert.match(corrected.guidance.detail, /12\.7 V/);
+});
+
 test("ranks inspections using combinations of scan codes and observations", () => {
   const lean = getConsumerGuidance("P0171 and P0174, runs rough at idle");
   assert.match(lean.nextChecks?.[0] ?? "", /compare fuel trims at idle/);

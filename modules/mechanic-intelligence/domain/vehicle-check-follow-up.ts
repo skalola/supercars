@@ -1,4 +1,5 @@
 import type { ConsumerGuidance } from "./consumer-guidance";
+import { hasReportedBatteryVoltage } from "./battery-measurement-guidance";
 import { normalizeDiagnosticWording } from "./diagnostic-wording";
 import { getMisfireCheckProgress, getTransmissionCheckProgress, reportsMisfireCheck, reportsTransmissionCheck } from "./powertrain-check-follow-up";
 import { getDieselCheckProgress, getEvCheckProgress, reportsDieselCheck, reportsEvCheck } from "./diesel-ev-check-follow-up";
@@ -28,7 +29,7 @@ const contextualOverheating = /\b(?:(?:gauge|needle|temperature)\b[^.!?]{0,23}\b
 export function reportsVehicleCheck(check: PendingVehicleCheck, rawMessage: string) {
   const message = normalizeDiagnosticWording(rawMessage);
   switch (check) {
-    case "BATTERY_TESTS": return batteryTest.test(message);
+    case "BATTERY_TESTS": return batteryTest.test(message) || hasReportedBatteryVoltage(rawMessage);
     case "VENT_TEMPERATURES": return twoVents.test(message) || unevenVents.test(message);
     case "BRAKE_INSPECTION": return padResult.test(message) || brakePulsation.test(message) || worseningBrake.test(message);
     case "COOLING_OBSERVATION": return [coolantDrop, coolantSteady, trafficHeat, normalMoving, hotAtSpeed, fanObservation, contextualOverheating].some((pattern) => pattern.test(message));

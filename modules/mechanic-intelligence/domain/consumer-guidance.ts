@@ -1,6 +1,7 @@
 import { getDiagnosticCodeGuidance } from "./diagnostic-code-guidance";
 import { getJ1939Guidance } from "./j1939-guidance";
 import { getLegacyScanGuidance } from "./legacy-scan-guidance";
+import { getBatteryMeasurementGuidance } from "./battery-measurement-guidance";
 import type { DiagnosticCatalogEntries } from "./diagnostic-catalog";
 import { triageUnresolvedSymptom } from "./symptom-triage";
 import { getVehicleSystemGuidance } from "./vehicle-system-guidance";
@@ -111,6 +112,9 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
     sources: [],
   };
 
+  const batteryMeasurement = getBatteryMeasurementGuidance(rawSymptom, rawFollowUp);
+  if (batteryMeasurement) return batteryMeasurement;
+
   if (startingSymptom.test(message)) {
     if (noCrank.test(message)) {
       const lights = dashObservation.exec(message)?.[1];
@@ -122,6 +126,7 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
           detail: lostPower
             ? "The lights losing power during the attempt is a useful clue. A battery test and a voltage-drop check across the starting-circuit connections under load can help distinguish a weak battery from a poor connection."
             : "The lights staying on is a useful clue. Tell the shop the lights stayed on while the engine did not turn over so it can test the battery, connections, and starting circuit before you buy a part.",
+          pendingCheck: "BATTERY_TESTS",
           sources: [startingSource, circuitSource],
         };
       }
