@@ -21,6 +21,46 @@ test("the developer workflows fit mobile and show both service outcomes without 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
 });
 
+test("mechanic provider evaluation enforces admin, workspace, and idempotency boundaries", async ({ page, baseURL }) => {
+  const db = fixtureDatabase();
+  const organizationId = randomUUID();
+  const origin = new URL(baseURL!).origin;
+  const endpoint = "/api/account/mechanic-provider-evaluation";
+  const data = { organizationId, message: "2018 Chevrolet Colorado. P0171 and P0174. It runs rough at idle." };
+  const headers = { origin, "Idempotency-Key": "mechanic-evaluation-test" };
+  const login = async (username: string) => {
+    await page.goto("/login");
+    await page.getByRole("textbox", { name: "Username or email" }).fill(username);
+    await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
+    await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    await expect(page).not.toHaveURL(/\/login(?:\?|$)/);
+  };
+  try {
+    await db.enterpriseOrganization.create({ data: { id: organizationId, slug: organizationId, name: "Mechanic evaluation fixture", partnerType: "SERVICE_SHOP",
+      memberships: { create: [{ userId: USERS.revokedAdmin.id, role: "DEVELOPER" }, { userId: USERS.member.id, role: "DEVELOPER" }] },
+    } });
+    expect((await page.request.post(endpoint, { headers, data })).status()).toBe(401);
+    await login(USERS.member.username);
+    expect((await page.request.post(endpoint, { headers, data })).status()).toBe(403);
+    await page.context().clearCookies();
+    await login(USERS.revokedAdmin.username);
+    expect((await page.request.post(endpoint, { headers: { ...headers, origin: "https://other.example" }, data })).status()).toBe(403);
+    expect((await page.request.post(endpoint, { headers, data: { ...data, organizationId: randomUUID() } })).status()).toBe(403);
+    expect((await page.request.post(endpoint, { headers, data: { ...data, profile: "consumer" } })).status()).toBe(400);
+    const urgent = await page.request.post(endpoint, { headers, data: { ...data, message: "Flames coming from under the hood" } });
+    expect((await urgent.json()).result.decision).toBe("DETERMINISTIC");
+    const first = await page.request.post(endpoint, { headers, data });
+    expect(first.status()).toBe(200);
+    expect(await first.json()).toMatchObject({ providerRequests: 0, replayed: false, result: { decision: "FALLBACK", issue: "PROVIDER_NOT_CONFIGURED" } });
+    expect(await (await page.request.post(endpoint, { headers, data })).json()).toMatchObject({ providerRequests: 0, replayed: true });
+    expect(await db.enterpriseRecoveryAgentRun.count({ where: { organizationId } })).toBe(1);
+  } finally {
+    await db.enterpriseRecoveryAgentRun.deleteMany({ where: { organizationId } });
+    await db.enterpriseOrganization.deleteMany({ where: { id: organizationId } });
+    await db.$disconnect();
+  }
+});
+
 test("a signed-in shop can issue, use, and revoke a bounded maintenance-only sandbox key", async ({ page, baseURL }) => {
   const db = fixtureDatabase();
   const endpoint = "/api/account/service-shop-sandbox-key";

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { settleUsage } from "@/lib/enterprise/recovery-agent-runs";
 import { groqRetryAt, interpretRecoveryRequest, RecoveryAgentProviderError } from "@/lib/enterprise/recovery-agent-provider";
+import { evaluateMechanicProviderTrial, prepareMechanicProviderTrial } from "@/lib/mechanic-assistant/evaluate-provider-trial";
 
 const request = { requestedComponent: "engine air filter", position: null, quantity: 1, currentConfiguration: null, qualifiers: [], toolPlan: ["CHECK_APPLICATION"] };
 const usage = { prompt_tokens: 70, completion_tokens: 30, total_tokens: 100 };
@@ -89,4 +90,34 @@ test("the application path reserves the planned call and does not send retrieved
   assert.equal(transport.mock.callCount(), 1);
   assert.deepEqual(result.interpretation.evidenceReferences, ["fixture-reference"]);
   assert.equal(result.totalTokens, 100);
+});
+
+test("mechanic trial reserves one call and only allows reordering reviewed secondary checks", async (t) => {
+  const original = process.env.GROQ_API_KEY;
+  process.env.GROQ_API_KEY = "mock-only";
+  t.after(() => { if (original === undefined) delete process.env.GROQ_API_KEY; else process.env.GROQ_API_KEY = original; });
+  const trial = prepareMechanicProviderTrial("2018 Chevrolet Colorado. P0171 and P0174. It runs rough at idle. ZFF00000000000001.");
+  assert.ok(trial.selection);
+  let reserved = 0;
+  let output: object = { index: 1 };
+  const transport = t.mock.method(globalThis, "fetch", async (_url: unknown, request?: RequestInit) => {
+    assert.ok(reserved > 0 && reserved <= 2_500);
+    assert.doesNotMatch(String(request?.body), /ZFF00000000000001|Chevrolet|Colorado|tool_calls/);
+    return Response.json({ usage, choices: [{ message: { content: JSON.stringify(output) } }] });
+  });
+  const execution = { reserve: async (tokens: number) => { reserved = tokens; } };
+  const result = await evaluateMechanicProviderTrial(trial, execution);
+  assert.equal(result.decision, "ORDERED");
+  assert.equal(result.usage?.totalTokens, 100);
+  assert.equal(result.usage?.providerRequests, 1);
+  assert.equal(result.guidance.nextChecks?.[0], trial.guidance.nextChecks?.[0]);
+  assert.equal(result.guidance.nextChecks?.[1], trial.selection.candidates[1]);
+  output = { index: 1, instruction: "buy parts" };
+  const invalid = await evaluateMechanicProviderTrial(trial, execution);
+  assert.equal(invalid.decision, "FALLBACK");
+  assert.deepEqual(invalid.guidance, trial.guidance);
+  assert.equal(invalid.usage?.totalTokens, 100);
+  const urgent = await evaluateMechanicProviderTrial(prepareMechanicProviderTrial("There are flames coming from under the hood"), execution);
+  assert.equal(urgent.guidance.urgency, "IMMEDIATE");
+  assert.equal(transport.mock.callCount(), 2);
 });

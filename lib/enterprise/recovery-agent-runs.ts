@@ -13,6 +13,7 @@ import { explicitProductConfiguration } from "@/modules/demand-recovery/domain/a
 import { planRecoveryCases } from "@/modules/demand-recovery/domain/recovery-case-planner";
 import { retailerRecoveryAllows } from "@/modules/demand-recovery/domain/retailer-capabilities";
 import { isDiagnosticObjective } from "@/modules/intelligence-orchestration/domain/agent-capability-policy";
+import { evaluateMechanicProviderTrial, prepareMechanicProviderTrial } from "@/lib/mechanic-assistant/evaluate-provider-trial";
 import { resolveVehicle } from "@/modules/vehicle-resolution/application/resolve-vehicle";
 import { nhtsaVinIdentityProvider, prismaVehicleCatalogResolver } from "@/lib/vehicles/vehicle-resolution-adapters";
 
@@ -35,7 +36,25 @@ type RecoveryRunInput = {
   turn?: ConversationTurn;
   reserveExecutionUnit?: (tx: Prisma.TransactionClient, now: Date) => Promise<void>;
   snapshot?: Prisma.InputJsonObject;
+  adminEvaluation?: true;
 };
+
+export async function runMechanicProviderEvaluation(input: { organizationId: string; actorUserId: string; idempotencyKey: string; message: string }) {
+  const trial = prepareMechanicProviderTrial(input.message);
+  if (!trial.selection) return { result: { guidance: trial.guidance, decision: "DETERMINISTIC" }, replayed: false, providerRequests: 0 };
+  const source = { version: "mechanic-evaluation-v1", records: [] };
+  const execution = { ...input, source, adminEvaluation: true as const, idempotencyKey: `mechanic:${fingerprint([input.actorUserId, input.idempotencyKey])}` };
+  const run = await reserveRun({ ...execution, inputHash: fingerprint([source.version, input.actorUserId, input.message]), provider: "GROQ", model: process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-20b" });
+  if (run.replayed) return { result: run.value.result, status: run.value.status, replayed: true, providerRequests: run.value.providerRequests, totalTokens: run.value.totalTokens, durationMs: run.value.durationMs };
+  let reserved = 0;
+  const { guidance, decision, usage, issue, retryAt } = await evaluateMechanicProviderTrial(trial, {
+    reserve: async (tokens) => { await reserveProviderCall(run.value.id, tokens); reserved = tokens; },
+  });
+  const result = { guidance, decision, ...(issue ? { issue } : {}) } as unknown as Prisma.InputJsonObject;
+  const completed = await finishRun(run.value, execution, { status: "COMPLETED", result, lastErrorCode: issue, retryAt,
+    ...settleUsage(usage, reserved), completedAt: new Date() }, Boolean(usage && !usage.unknownUsage));
+  return { result: completed.result, status: completed.status, replayed: false, providerRequests: completed.providerRequests, totalTokens: completed.totalTokens, durationMs: completed.durationMs };
+}
 
 export async function runRecoveryAgent(input: RecoveryRunInput) {
   const idempotencyKey = input.idempotencyKey.trim();
@@ -167,6 +186,7 @@ async function reserveRun(input: RecoveryRunInput & { inputHash: string; source:
   return prisma.$transaction(async (tx) => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('recovery-agent-global'))`;
     const now = new Date();
+    if (input.adminEvaluation && !(await isCurrentAdmin(input.actorUserId, tx))) throw new RecoveryAgentRunError("ADMIN_REQUIRED", 403);
     if (!input.snapshot) await expireInterruptedPartsRuns(tx, now);
     const existing = await tx.enterpriseRecoveryAgentRun.findUnique({ where: { organizationId_idempotencyKey: { organizationId: input.organizationId, idempotencyKey: input.idempotencyKey } }, select: runSelect });
     if (existing) {
@@ -181,7 +201,7 @@ async function reserveRun(input: RecoveryRunInput & { inputHash: string; source:
       const count = await tx.enterpriseRecoveryAgentRun.count({ where: { actorUserId: input.actorUserId, provider: "NONE", createdAt: { gte: since } } });
       if (count >= 30) throw new RecoveryAgentRunError("ASSISTANT_READ_LIMIT", 429);
     } else if (!input.snapshot) {
-      siteAdminRun = !input.credential && await isCurrentAdmin(input.actorUserId, tx);
+      siteAdminRun = input.adminEvaluation === true || (!input.credential && await isCurrentAdmin(input.actorUserId, tx));
       const limits = recoveryAiLimits();
       const { start } = aiDay(now);
       const [usage] = await tx.$queryRaw<{

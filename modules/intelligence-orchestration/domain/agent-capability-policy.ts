@@ -26,7 +26,9 @@ export function capabilityAllowed(context: AgentCapabilityContext, capability: M
 }
 
 export function isDiagnosticObjective(text: string) {
-  return /\b(?:diagnos(?:e|is|ing)|troubleshoot|what(?:'s| is| could be) (?:causing|wrong)|why (?:is|does|won't|did|do|would)\s+(?:(?:my|the|this)\s+)?(?:car|engine|truck|vehicle|transmission|dashboard|brakes?)\b|what does\b[^.!?]{0,64}\b(?:code|[PBCU][0-3][0-9A-F]{3})\b[^.!?]{0,40}\bmean)\b/i.test(text);
+  const explicitDiagnostic = /\b(?:diagnos(?:e|is|ing)|troubleshoot|what(?:'s| is| could be) (?:causing|wrong)|why (?:is|does|won't|did|do|would)\s+(?:(?:my|the|this)\s+)?(?:car|engine|truck|vehicle|transmission|dashboard|brakes?)\b|what does\b[^.!?]{0,64}\b(?:code|[PBCU][0-3][0-9A-F]{3})\b[^.!?]{0,40}\bmean)\b/i;
+  const standaloneSymptom = /^(?:(?:my|the|this)\s+)?(?:car|engine|truck|vehicle|transmission|brakes?)\s+(?:(?:is|are)\s+)?(?:shak(?:es|ing)|runs rough|stalls?|overheat\w*|misfir\w*|slips?|grind\w*|won['’]t (?:start|shift|engage))\b/i;
+  return explicitDiagnostic.test(text) || standaloneSymptom.test(text);
 }
 
 export function vehicleRequirement(capability: MechanicCapability) {

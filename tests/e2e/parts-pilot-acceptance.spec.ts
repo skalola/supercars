@@ -40,6 +40,9 @@ test("synthetic retailer acceptance reconciles live-path requests, replay, and q
     const diagnostic = await request.post("/api/v1/parts/enquiries", { headers: diagnosticHeaders, data: diagnosticPayload });
     expect(diagnostic.status()).toBe(403);
     expect((await diagnostic.json()).error.code).toBe("CAPABILITY_NOT_ALLOWED");
+    expect((await request.post("/api/v1/parts/enquiries", { headers: diagnosticHeaders, data: {
+      ...diagnosticPayload, message: "My engine shakes at idle", vehicle: { mode: "MODEL", make: "Ferrari", model: "458 Italia", year: 2014 },
+    } })).status()).toBe(403);
     const forged = await request.post("/api/v1/parts/enquiries", { headers: diagnosticHeaders, data: {
       ...diagnosticPayload, profile: "consumer", grants: ["ASSESS_SYMPTOM"], toolPlan: ["CHECK_APPLICATION"],
     } });

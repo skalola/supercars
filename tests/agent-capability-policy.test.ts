@@ -50,6 +50,7 @@ test("unknown context values and tool proposals fail closed", () => {
 test("server identifies explicit diagnosis without blocking parts workflow questions", () => {
   assert.ok(isDiagnosticObjective("Diagnose why my Ferrari engine shakes, then find a replacement part"));
   assert.ok(isDiagnosticObjective("What does P0302 mean?"));
+  assert.ok(isDiagnosticObjective("My car shakes at idle"));
   assert.ok(!isDiagnosticObjective("Why does this part not fit?"));
   assert.ok(!isDiagnosticObjective("Is the factory air filter in stock?"));
 });

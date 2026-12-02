@@ -9,7 +9,7 @@ This status follows the December 2, 2026 consolidation plan. The [diagnostic cov
 | 3. Trusted sources | Verified increment | Retained cached vPIC identity, bounded recall staging, the public bulletin index, reviewed-rule retrieval and the cached diagnostic-code catalog. Added bounded, review-only complaint aggregation. Authorized maintenance and broader OEM rights remain data dependencies. |
 | 4. Diagnostic progression | Verified in-session | Extracted reusable progression. The Assistant can resume the most recent investigation after opening a new chat with the same viewer and vehicle. Refresh and cross-device persistence remain open. |
 | 5. Maintenance | Verified increment | The shared evaluator uses the latest documented event, flags conflicting odometer history, and withholds parts guidance for schedule-only results. Live maintenance still needs verified source-use permissions and exact configuration support. |
-| 6. Orchestration | Existing parts workflow | Groq and provider accounting are working paths for bounded parts pilots. Consumer provider orchestration and evaluation are separate work. |
+| 6. Orchestration | Admin evaluation verified | The existing Groq transport and quota ledger power an opt-in mechanic evaluation. One provider call can reorder approved secondary checks. Public mechanic answers remain deterministic pending evaluation. |
 
 ## Sprint 1 verification
 
@@ -34,3 +34,11 @@ See the [trusted source assessment](mechanic-intelligence-source-assessment.md) 
 ## Sprint 5 verification
 
 592 unit tests passed with focused lint and TypeScript. Calendar and mileage calculations use one documented service event where its readings are available. Conflicting service history results in a schedule summary and a request for history. The system does not infer an in-service date from the model year. The sandbox uses a synthetic schedule, and Prisma-backed maintenance retains unknown commercial rights until authorized sources are registered. Existing consumer maintenance estimates and alert behavior have their own callers and remain outside this timing change.
+
+## Sprint 6 verification
+
+The development-only `POST /api/account/mechanic-provider-evaluation` requires the opt-in `MECHANIC_PROVIDER_EVALUATION_ENABLED=true`, a same-origin session, a current site admin, an active workspace membership, and an `Idempotency-Key`. The request accepts `organizationId` and one bounded `message`. Vercel production rejects this endpoint. Eligible trials use the shared daily, minute, and concurrency limits and one atomic call reservation. Retries with the same key replay the stored run. The provider receives only the secondary check choices. The engine pins the first check, handles urgent cases directly, and falls back to deterministic guidance on provider failure or invalid selection.
+
+The final branch passed 592 unit tests, 44 browser/API tests, seven mocked Groq integration tests, type checking, focused lint, and the production build. In a local warm sample of 500 deterministic evaluations, median time was 0.008 ms and p95 was 0.031 ms. Twenty mocked provider trials reserved 1,373 tokens per call and reported 100 synthetic tokens, with 0 ms median and 9 ms p95 adapter time. Those figures exclude production network and provider latency. The local browser test made zero live Groq calls.
+
+The branch is ready for controlled consumer and internal provider evaluation. The mechanic benchmark gate still requires independently checked outcomes before commercial diagnostic release. Remaining dependencies include durable, privacy-reviewed investigation history, authorized maintenance schedules and broader OEM terms, independent diagnostic cases, and live provider effectiveness and latency. Commercial pricing and token billing were outside this work.
