@@ -1,5 +1,6 @@
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { hasReportedBatteryVoltage } from "./battery-measurement-guidance";
+import { hasReportedVentTemperature, unevenVentSource as ventSource } from "./hvac-measurement-guidance";
 import { normalizeDiagnosticWording } from "./diagnostic-wording";
 import { getMisfireCheckProgress, getTransmissionCheckProgress, reportsMisfireCheck, reportsTransmissionCheck } from "./powertrain-check-follow-up";
 import { getDieselCheckProgress, getEvCheckProgress, reportsDieselCheck, reportsEvCheck } from "./diesel-ev-check-follow-up";
@@ -10,7 +11,6 @@ const twoVents = /\b(?:both sides|all (?:the )?vents|same on both sides)\b[^.!?]
 const unevenVents = /\b(?:one side|only (?:the )?(?:driver(?:'s)?|passenger) side)\b[^.!?]{0,22}\b(?:warmer|warm|hot)\b|\b(?:driver(?:'s)?|passenger) side\b[^.!?]{0,15}\b(?:is |blows )?warmer\b/i;
 const batteryTest = /\b(?:battery|alternator|charging system)\b[^.!?]{0,36}\b(?:passed|failed|test(?:ed|s)? (?:good|bad|normal))\b/i;
 const chargeSource = { label: "Toyota example of starting, charging, and parked-current testing", href: "https://static.nhtsa.gov/odi/inv/2021/INRD-PE21005-17157.pdf#page=8" };
-const ventSource = { label: "Mazda example of diagnosing uneven vent temperatures", href: "https://static.nhtsa.gov/odi/tsbs/2020/MC-10170816-0001.pdf" };
 const brakeSource = { label: "Nissan example of brake noise and rotor measurements", href: "https://static.nhtsa.gov/odi/tsbs/2023/MC-10233827-0001.pdf#page=4" };
 const coolingSource = { label: "Honda example of checking cooling fans and coolant level", href: "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT902626IOM/enu/details/131293047-15886.html" };
 const coolantLossSource = { label: "Detroit Diesel example of tracing coolant loss", href: "https://static.nhtsa.gov/odi/tsbs/2017/MC-10189088-9999.pdf#page=5" };
@@ -30,7 +30,7 @@ export function reportsVehicleCheck(check: PendingVehicleCheck, rawMessage: stri
   const message = normalizeDiagnosticWording(rawMessage);
   switch (check) {
     case "BATTERY_TESTS": return batteryTest.test(message) || hasReportedBatteryVoltage(rawMessage);
-    case "VENT_TEMPERATURES": return twoVents.test(message) || unevenVents.test(message);
+    case "VENT_TEMPERATURES": return twoVents.test(message) || unevenVents.test(message) || hasReportedVentTemperature(rawMessage);
     case "BRAKE_INSPECTION": return padResult.test(message) || brakePulsation.test(message) || worseningBrake.test(message);
     case "COOLING_OBSERVATION": return [coolantDrop, coolantSteady, trafficHeat, normalMoving, hotAtSpeed, fanObservation, contextualOverheating].some((pattern) => pattern.test(message));
     case "MISFIRE_TEST_RESULTS": return reportsMisfireCheck(message);

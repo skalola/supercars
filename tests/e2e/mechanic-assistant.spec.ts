@@ -358,6 +358,25 @@ test("uses symptom knowledge to refine an HVAC check across chat turns", async (
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
 
+test("compares mixed-unit vent temperatures after confirming the test setup", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 740 });
+  await page.goto("/mechanic");
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/api/catalog/diagnostic-codes")) requests.push(request.url());
+  });
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("My A/C blows warm. Driver center vent measured 8°C, passenger center vent measured 59°F.");
+  await first.press("Enter");
+  await expect(page.getByRole("heading", { name: "Check the vent readings under matching conditions" })).toBeVisible();
+  const followUp = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await followUp.fill("They were measured in the same test at the same settings.");
+  await followUp.press("Enter");
+  await expect(page.getByRole("heading", { name: "Compare the center vent temperatures" })).toBeVisible();
+  await expect(page.getByRole("log")).toContainText("passenger vent was warmer by about 7°C (12.6°F)");
+  expect(requests).toEqual([]);
+});
+
 test("abstains when the report has no symptom and responds when a later observation indicates danger", async ({ page }) => {
   await page.goto("/mechanic");
   const first = page.getByRole("textbox", { name: "What’s happening with your car?" });

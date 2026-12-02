@@ -275,6 +275,43 @@ test("battery measurements with conflicting, unrelated, or incomplete evidence a
   assert.match(corrected.guidance.detail, /12\.7 V/);
 });
 
+test("HVAC vent readings compare Celsius and Fahrenheit only under matching conditions", () => {
+  const settings = "I measured both center vents in the same test at the same settings.";
+  const mixed = getConsumerGuidance(`My A/C blows warm. Driver vent 8°C, passenger vent 59°F. ${settings}`);
+  assert.equal(mixed.title, "Compare the center vent temperatures");
+  assert.match(mixed.detail, /driver 8°C and passenger 59°F/);
+  assert.match(mixed.detail, /passenger vent was warmer by about 7°C \(12.6°F\)/);
+  assert.equal(mixed.showParts, undefined);
+
+  const equal = getConsumerGuidance(`Left vent: 20,5 Celsius. Right vent: 68.9 Fahrenheit. ${settings}`);
+  assert.match(equal.detail, /approximately equal/);
+  assert.match(equal.nextChecks?.[0] ?? "", /overall performance/);
+  assert.equal(getConsumerGuidance("A/C driver center vent 8°C, passenger center vent 59°F. Different settings in the same test.").title,
+    "Check the vent readings under matching conditions");
+  assert.equal(getConsumerGuidance("A/C driver vent 8, passenger vent 59°F.").title, "Confirm the vent readings and units");
+  assert.equal(getConsumerGuidance("A/C driver vent 800°C, passenger vent 59°F.").title, "Confirm the vent readings and units");
+  assert.equal(getConsumerGuidance("A/C driver vent 8°C, passenger vent 59°F. Driver vent 12°C.").title, "Confirm one set of vent readings");
+  assert.equal(getConsumerGuidance("A/C driver vent 8°C and right vent 59°F.").title, "Measure the matching front vent");
+  assert.doesNotMatch(getConsumerGuidance("A/C driver set to 68°F and passenger set to 75°F.").title, /vent reading|vent temperature/);
+  assert.equal(getConsumerGuidance(`A/C driver vent 8°C and passenger vent 59°F. ${settings} Smoke coming from the dashboard.`).urgency, "IMMEDIATE");
+});
+
+test("HVAC measurement follow-ups retain separate vent readings and use confirmed setup", () => {
+  const initial = advanceDiagnosticInvestigation("My A/C blows warm and airflow is strong.", {});
+  const oneSide = advanceDiagnosticInvestigation("Driver center vent measured 8°C.", {}, initial);
+  assert.equal(oneSide.guidance.title, "Measure the matching front vent");
+  const twoSides = advanceDiagnosticInvestigation("Passenger center vent measured 59°F.", {}, oneSide);
+  assert.equal(twoSides.guidance.title, "Check the vent readings under matching conditions");
+  const setup = advanceDiagnosticInvestigation("It was the same test with the same settings.", {}, twoSides);
+  assert.match(setup.guidance.detail, /about 7°C \(12.6°F\)/);
+  const conflict = advanceDiagnosticInvestigation("Driver center vent measured 9°C.", {}, setup);
+  assert.equal(conflict.guidance.title, "Confirm one set of vent readings");
+  const retest = advanceDiagnosticInvestigation(
+    "I retested both center vents. Driver measured 10°C, passenger measured 59°F. Same test, same settings.", {}, conflict,
+  );
+  assert.match(retest.guidance.detail, /about 5°C \(9°F\)/);
+});
+
 test("ranks inspections using combinations of scan codes and observations", () => {
   const lean = getConsumerGuidance("P0171 and P0174, runs rough at idle");
   assert.match(lean.nextChecks?.[0] ?? "", /compare fuel trims at idle/);

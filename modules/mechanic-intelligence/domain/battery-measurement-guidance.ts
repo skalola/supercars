@@ -1,4 +1,5 @@
 import type { ConsumerGuidance } from "./consumer-guidance";
+import { latestMeasurementReport } from "./measurement-report";
 
 const batterySource = { label: "AAA guide to 12-volt battery checks", href: "https://northampton.aaa.com/getmedia/4972d13e-b2d5-43aa-aa79-b4fba3c09827/NC-4182-24JUL-FLY-DIY-Battery-Guide.pdf#page=1" };
 const starterSource = { label: "DENSO starter troubleshooting", href: "https://www.denso-am.eu/news/starter-troubleshooting" };
@@ -33,11 +34,7 @@ export function hasReportedBatteryVoltage(message: string) {
 export function getBatteryMeasurementGuidance(rawSymptom: string, rawFollowUp?: string): ConsumerGuidance | undefined {
   const combined = [rawSymptom, rawFollowUp].filter(Boolean).join(". ");
   if (!measurementContext.test(combined) || !hasReportedBatteryVoltage(combined)) return undefined;
-  const latestCorrection = rawFollowUp
-    ? [...rawFollowUp.matchAll(/(?:^|[.!?;])\s*(?:correction|I meant|actually)\b/gi)].at(-1)
-    : undefined;
-  const revisedReport = rawFollowUp?.slice(latestCorrection?.index);
-  const report = latestCorrection && revisedReport && hasReportedBatteryVoltage(revisedReport) ? revisedReport : combined;
+  const report = latestMeasurementReport(rawSymptom, rawFollowUp, hasReportedBatteryVoltage);
   const readings = report.split(/\.(?=\s|$)|[!?;\n]|,(?=\s)/).flatMap((part) => {
     const phases = conditions.filter(({ words }) => words.test(part));
     return voltageReadings(part).map(([raw]) => ({

@@ -2,6 +2,7 @@ import { getDiagnosticCodeGuidance } from "./diagnostic-code-guidance";
 import { getJ1939Guidance } from "./j1939-guidance";
 import { getLegacyScanGuidance } from "./legacy-scan-guidance";
 import { getBatteryMeasurementGuidance } from "./battery-measurement-guidance";
+import { getHvacMeasurementGuidance } from "./hvac-measurement-guidance";
 import type { DiagnosticCatalogEntries } from "./diagnostic-catalog";
 import { triageUnresolvedSymptom } from "./symptom-triage";
 import { getVehicleSystemGuidance } from "./vehicle-system-guidance";
@@ -114,6 +115,8 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
 
   const batteryMeasurement = getBatteryMeasurementGuidance(rawSymptom, rawFollowUp);
   if (batteryMeasurement) return batteryMeasurement;
+  const hvacMeasurement = getHvacMeasurementGuidance(rawSymptom, rawFollowUp);
+  if (hvacMeasurement) return hvacMeasurement;
 
   if (startingSymptom.test(message)) {
     if (noCrank.test(message)) {
