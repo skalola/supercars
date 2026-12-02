@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { getConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
 import { VEHICLE_SYSTEM_KNOWLEDGE } from "@/modules/mechanic-intelligence/domain/vehicle-system-knowledge";
+import { getSystemDiagnosticKnowledge } from "@/modules/mechanic-intelligence/domain/vehicle-system-relationships";
 
 const systemPrompts: Record<string, string> = {
   "engine-combustion": "My car runs rough",
@@ -26,6 +27,24 @@ const systemPrompts: Record<string, string> = {
   lighting: "My headlights stopped working",
   maintenance: "The maintenance light is on",
 };
+
+test("component relationships reuse the system guide and carry source evidence without vehicle specifications", () => {
+  const ids = ["engine-combustion", "lubrication", "cooling", "fuel-delivery", "starting-charging", "transmission", "driveline", "brakes",
+    "steering-suspension", "exhaust-emissions", "hvac", "air-and-boost", "electrical-electronics", "high-voltage"];
+  const entries = ids.map((id) => getSystemDiagnosticKnowledge(id)!);
+  for (const entry of entries) {
+    assert.equal(entry.component.systemId, entry.system.id);
+    assert.equal(entry.failureMode.componentId, entry.component.id);
+    assert.equal(entry.inspection.componentId, entry.component.id);
+    assert.deepEqual(entry.component.specifications, []);
+    assert.ok(entry.inspection.evidenceIds.every((source) => source.startsWith("https://")));
+    assert.deepEqual(entry.inspection.steps, VEHICLE_SYSTEM_KNOWLEDGE.find(({ id }) => id === entry.system.id) ?
+      [VEHICLE_SYSTEM_KNOWLEDGE.find(({ id }) => id === entry.system.id)!.nextCheck] : []);
+  }
+  const braking = getSystemDiagnosticKnowledge("high-voltage")?.relationships[0];
+  assert.equal(braking?.targetComponentId, getSystemDiagnosticKnowledge("brakes")?.component.id);
+  assert.equal(getSystemDiagnosticKnowledge("unknown"), undefined);
+});
 
 test("every foundation system routes a symptom to a sourced, system-specific check", () => {
   assert.deepEqual(Object.keys(systemPrompts).sort(), VEHICLE_SYSTEM_KNOWLEDGE.map(({ id }) => id).sort());

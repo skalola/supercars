@@ -1,5 +1,6 @@
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { VEHICLE_SYSTEM_KNOWLEDGE } from "./vehicle-system-knowledge";
+import { getSystemDiagnosticKnowledge } from "./vehicle-system-relationships";
 import { getVehicleCheckProgress } from "./vehicle-check-follow-up";
 import { findVehicleDiagnosticReferences, type DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
 
@@ -9,7 +10,8 @@ export function getVehicleSystemGuidance(message: string, followUp?: string, veh
   const symptom = VEHICLE_SYSTEM_KNOWLEDGE.find((system) => system.symptom.test(message));
   if (symptom) {
     const vehicleReferences = findVehicleDiagnosticReferences(message, [], vehicle, symptom.id);
-    const nextCheck = symptom.refinements?.find(({ match }) => match.test(message))?.nextCheck ?? symptom.nextCheck;
+    const nextCheck = symptom.refinements?.find(({ match }) => match.test(message))?.nextCheck
+      ?? getSystemDiagnosticKnowledge(symptom.id)?.inspection.steps[0] ?? symptom.nextCheck;
     const progress = getVehicleCheckProgress(symptom.id, message);
     return {
       urgency: "UNDETERMINED",
