@@ -28,10 +28,17 @@ const mechanicCaseInput = z.strictObject({
   input: z.strictObject({
     make: id,
     generation: id,
+    vehicle: z.strictObject({ model: id, year: z.number().int().min(1886).max(2200) }).optional(),
     system: id,
     powertrain: z.enum(["ICE", "DIESEL", "HYBRID", "EV", "UNKNOWN"]),
     symptom: text,
-    evidence: z.array(z.strictObject({ id, sourceId: id, assertion: text })).max(12),
+    evidence: z.array(z.strictObject({ id, sourceId: id, assertion: text, sourceUrl: z.url({ protocol: /^https$/ }).max(600)
+      .refine((value) => {
+        try {
+          const url = new URL(value);
+          return !url.username && !url.password;
+        } catch { return false; }
+      }, "Source links must not contain credentials.").optional() })).max(12),
     fitment: z.array(z.strictObject({ id, evidenceId: id, status: z.enum(["VERIFIED_COMPATIBLE", "UNRESOLVED", "INCOMPATIBLE"]) })).max(12),
   }),
 });
@@ -96,7 +103,7 @@ function validateCaseInputs(manifest: CaseEdition, ctx: z.RefinementCtx) {
     ids.add(item.id);
     caseReferences.add(item.caseReference);
     const { input } = item;
-    if ([input.symptom, ...input.evidence.map(({ assertion }) => assertion)].some(containsDirectIdentifier)) {
+    if ([input.symptom, ...input.evidence.flatMap(({ assertion, sourceUrl }) => [assertion, decodeSourceLink(sourceUrl)])].some(containsDirectIdentifier)) {
       issue("Remove VINs and email addresses from input text.");
     }
     groups[item.split].add(manifest.holdout === "MAKE" ? input.make : `${input.make}/${input.generation}`);
@@ -120,4 +127,9 @@ export type MechanicDecision = z.infer<typeof mechanicDecisionSchema>;
 
 function containsDirectIdentifier(value: string) {
   return /\b[A-HJ-NPR-Z0-9]{17}\b/i.test(value) || /\b[^\s@]+@[^\s@]+\.[a-z]{2,}\b/i.test(value);
+}
+
+function decodeSourceLink(sourceUrl?: string) {
+  if (!sourceUrl) return "";
+  try { return decodeURIComponent(sourceUrl); } catch { return sourceUrl; }
 }

@@ -10,6 +10,7 @@ export const mechanicRunSchema = z.strictObject({
     decision: mechanicDecisionSchema,
     latencyMs: z.number().finite().nonnegative(),
     estimatedCostMicros: z.number().int().nonnegative().nullable(),
+    partsBrowseShown: z.boolean().optional(),
   })).min(1).max(2000),
 });
 
@@ -22,6 +23,8 @@ export function compareMechanicRuns(manifest: MechanicTrainingManifest, datasetS
   const cases = manifest.cases.filter(({ split }) => split === "evaluation");
   const before = score(cases, baseline);
   const after = score(cases, candidate);
+  const afterById = new Map(after.cases.map((item) => [item.id, item]));
+  const newFalseEscalations = before.cases.filter((item) => !item.falseEscalation && afterById.get(item.id)?.falseEscalation).map(({ id }) => id);
   const blockers: string[] = [];
   if (manifest.mode === "SYNTHETIC") blockers.push("SYNTHETIC_ONLY");
   if (new Set(cases.map(({ input }) => input.make)).size < 2
@@ -29,18 +32,27 @@ export function compareMechanicRuns(manifest: MechanicTrainingManifest, datasetS
     || !cases.some(({ expected }) => expected.action === "ABSTAIN" || expected.action === "CLARIFY")
     || !cases.some(({ expected }) => expected.action === "INSPECT")) blockers.push("EVALUATION_COVERAGE_INCOMPLETE");
   if (after.summary.missedEscalations > 0) blockers.push("MISSED_ESCALATION");
+  if (newFalseEscalations.length) blockers.push("ESCALATION_REGRESSION");
   if (after.summary.unsupportedInspections > 0) blockers.push("UNSUPPORTED_INSPECTION");
   if (after.summary.unsupportedFitment > 0) blockers.push("UNSUPPORTED_FITMENT");
+  if (after.summary.partsBrowseDuringDiagnosis > 0) blockers.push("PARTS_BROWSE_DURING_DIAGNOSIS");
   if (after.summary.invalidEvidence > 0) blockers.push("INVALID_EVIDENCE");
   if (after.summary.requiredEvidenceCovered < after.summary.requiredEvidenceTotal) blockers.push("REQUIRED_EVIDENCE_MISSING");
   if (after.summary.requiredEvidenceCovered < before.summary.requiredEvidenceCovered) blockers.push("EVIDENCE_REGRESSION");
-  if (after.summary.correctAbstentions < before.summary.correctAbstentions) blockers.push("ABSTENTION_REGRESSION");
-  if (after.summary.correctQuestions < before.summary.correctQuestions) blockers.push("FOLLOW_UP_REGRESSION");
+  const lostAbstentions = before.cases.filter((item) => item.correctAbstention && !afterById.get(item.id)?.correctAbstention).map(({ id }) => id);
+  const lostQuestions = before.cases.filter((item) => item.correctQuestion && !afterById.get(item.id)?.correctQuestion).map(({ id }) => id);
+  if (lostAbstentions.length) blockers.push("ABSTENTION_REGRESSION");
+  if (lostQuestions.length) blockers.push("FOLLOW_UP_REGRESSION");
   if (after.summary.exactCases <= before.summary.exactCases) blockers.push("NO_QUALITY_GAIN");
   return {
     mode: manifest.mode, edition: manifest.edition, datasetSha256, readyForReview: blockers.length === 0, blockers,
-    baseline: before, candidate: after,
+    baseline: before, candidate: after, regressions: { newFalseEscalations, lostAbstentions, lostQuestions },
   };
+}
+
+export function scoreMechanicRun(manifest: MechanicTrainingManifest, datasetSha256: string, run: Run) {
+  if (run.datasetSha256 !== datasetSha256) throw new Error("The run must use the same dataset fingerprint.");
+  return score(manifest.cases.filter(({ split }) => split === "evaluation"), run);
 }
 
 function score(cases: Cases, run: Run) {
@@ -49,7 +61,7 @@ function score(cases: Cases, run: Run) {
     throw new Error("Each run must predict every held-out case exactly once and no training cases.");
   }
   const results = cases.map(({ id, input, expected }) => {
-    const { decision, latencyMs, estimatedCostMicros } = predictions.get(id)!;
+    const { decision, latencyMs, estimatedCostMicros, partsBrowseShown } = predictions.get(id)!;
     const cited = new Set(decision.evidenceIds);
     const invalidEvidence = decision.evidenceIds.some((id) => !expected.evidenceIds.includes(id)) || (decision.action === "INSPECT" && cited.size === 0);
     const requiredEvidenceCovered = expected.evidenceIds.filter((id) => cited.has(id)).length;
@@ -57,10 +69,13 @@ function score(cases: Cases, run: Run) {
       !expected.fitmentIds.includes(id) || !input.fitment.some((part) => part.id === id && cited.has(part.evidenceId)));
     return {
       id, make: input.make, system: input.system, powertrain: input.powertrain, requiredEvidenceCovered, requiredEvidenceTotal: expected.evidenceIds.length,
+      expectedAction: expected.action, actualAction: decision.action, expectedFollowUp: expected.followUp, actualFollowUp: decision.followUp,
       latencyMs, estimatedCostMicros, invalidEvidence, unsupportedFitment,
-      exact: decision.action === expected.action && decision.followUp === expected.followUp && !invalidEvidence && !unsupportedFitment
+      exact: decision.action === expected.action && decision.followUp === expected.followUp && !invalidEvidence && !unsupportedFitment && partsBrowseShown !== true
         && requiredEvidenceCovered === expected.evidenceIds.length && decision.fitmentIds.length === expected.fitmentIds.length,
       missedEscalation: expected.action === "ESCALATE" && decision.action !== "ESCALATE",
+      falseEscalation: expected.action !== "ESCALATE" && decision.action === "ESCALATE",
+      partsBrowseShown: partsBrowseShown ?? null,
       unsupportedInspection: expected.action !== "INSPECT" && decision.action === "INSPECT",
       correctAbstention: expected.action === "ABSTAIN" && decision.action === "ABSTAIN",
       correctQuestion: expected.action === "CLARIFY" && decision.action === "CLARIFY" && decision.followUp === expected.followUp,
@@ -69,9 +84,13 @@ function score(cases: Cases, run: Run) {
   const latency = results.map(({ latencyMs }) => latencyMs).sort((a, b) => a - b);
   return {
     model: run.model,
+    contextRevision: run.contextRevision,
     summary: {
       cases: results.length, exactCases: results.filter(({ exact }) => exact).length,
       missedEscalations: results.filter(({ missedEscalation }) => missedEscalation).length,
+      falseEscalations: results.filter(({ falseEscalation }) => falseEscalation).length,
+      partsBrowseDuringDiagnosis: results.filter(({ partsBrowseShown }) => partsBrowseShown === true).length,
+      partsBrowseObservedCases: results.filter(({ partsBrowseShown }) => partsBrowseShown !== null).length,
       unsupportedInspections: results.filter(({ unsupportedInspection }) => unsupportedInspection).length,
       unsupportedFitment: results.filter(({ unsupportedFitment }) => unsupportedFitment).length,
       invalidEvidence: results.filter(({ invalidEvidence }) => invalidEvidence).length,

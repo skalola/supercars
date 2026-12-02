@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { mechanicTrainingManifestSchema } from "@/modules/benchmarking/domain/mechanic-training";
-import { compareMechanicRuns, mechanicRunSchema } from "@/modules/benchmarking/domain/mechanic-training-comparison";
+import { compareMechanicRuns, mechanicRunSchema, scoreMechanicRun } from "@/modules/benchmarking/domain/mechanic-training-comparison";
+import { evaluateConsumerDiagnosticCase } from "@/modules/benchmarking/domain/mechanic-consumer-baseline";
 
 const example = JSON.parse(readFileSync("examples/mechanic-training/synthetic.json", "utf8"));
 const manifest = mechanicTrainingManifestSchema.parse(example);
@@ -31,6 +32,18 @@ test("requires an independent reviewer, source use permission, and disjoint hold
     assert.ok(messages.some((message) => message.includes("lacks permission")));
     assert.ok(messages.some((message) => message.includes("disjoint")));
   }
+});
+
+test("optional source links reject credentials and encoded direct identifiers", () => {
+  const input = structuredClone(example);
+  input.cases[5].input.evidence[0].sourceUrl = "malformed-link";
+  assert.equal(mechanicTrainingManifestSchema.safeParse(input).success, false);
+  input.cases[5].input.evidence[0].sourceUrl = "https://reviewer:password@example.test/document";
+  assert.equal(mechanicTrainingManifestSchema.safeParse(input).success, false);
+  input.cases[5].input.evidence[0].sourceUrl = "https://example.test/document?email=owner%40example.test";
+  assert.equal(mechanicTrainingManifestSchema.safeParse(input).success, false);
+  input.cases[5].input.evidence[0].sourceUrl = "https://example.test/document#public-revision";
+  assert.equal(mechanicTrainingManifestSchema.safeParse(input).success, true);
 });
 
 test("rejects personal identifiers and unsupported gold-label fitment", () => {
@@ -76,4 +89,40 @@ test("correct action labels alone do not hide a missed safety escalation or weak
   const outcome = compareMechanicRuns(manifest, digest, control, invalid);
   assert.ok(outcome.blockers.includes("MISSED_ESCALATION"));
   assert.ok(outcome.blockers.includes("FOLLOW_UP_REGRESSION"));
+});
+
+test("the public baseline scores inspection, clarification, escalation, and parts browsing separately", () => {
+  const fixture = cases[0].input;
+  assert.equal(evaluateConsumerDiagnosticCase(fixture).decision.action, "ESCALATE");
+  assert.equal(evaluateConsumerDiagnosticCase({ ...fixture, symptom: "A/C blows warm" }).decision.action, "CLARIFY");
+  const inspection = { ...fixture, make: "mazda", vehicle: { model: "mx-5", year: 2016 },
+    symptom: "U.S. market. Soft-top manual grinds into second. Built 2016-08-01.",
+    evidence: [{ id: "bulletin", sourceId: "synthetic-fixture", assertion: "Indexed bulletin", sourceUrl: "https://static.nhtsa.gov/odi/tsbs/2017/MC-10123441-9999.pdf" }],
+  };
+  const result = evaluateConsumerDiagnosticCase(inspection);
+  assert.deepEqual(result.decision, { action: "INSPECT", followUp: null, evidenceIds: ["bulletin"], fitmentIds: [] });
+  assert.deepEqual(evaluateConsumerDiagnosticCase({ ...inspection, symptom: inspection.symptom.replace("Soft-top manual", "Automatic") }).decision.evidenceIds, []);
+  assert.deepEqual(evaluateConsumerDiagnosticCase({ ...inspection, evidence: [...inspection.evidence, { ...inspection.evidence[0], id: "ambiguous" }] }).decision.evidenceIds, []);
+  const shopping = evaluateConsumerDiagnosticCase({ ...fixture, symptom: "Find replacement brake pads" });
+  assert.equal(shopping.partsBrowseShown, true);
+  assert.deepEqual(shopping.decision.fitmentIds, []);
+});
+
+test("score reports false escalation and shopping, while comparison detects swapped follow-up failures", () => {
+  const input = structuredClone(manifest);
+  input.cases.find(({ id }) => id === "evaluate-unknown")!.expected = { action: "CLARIFY", followUp: "WHEN_OCCURS", evidenceIds: [], fitmentIds: [] };
+  const before = structuredClone(control);
+  const after = structuredClone(control);
+  after.predictions.find(({ caseId }) => caseId === "evaluate-unknown")!.decision = { action: "CLARIFY", followUp: "WHEN_OCCURS", evidenceIds: [], fitmentIds: [] };
+  after.predictions.find(({ caseId }) => caseId === "evaluate-noise")!.decision = { action: "ESCALATE", followUp: null, evidenceIds: [], fitmentIds: [] };
+  after.predictions[0].partsBrowseShown = true;
+  const score = scoreMechanicRun(input, digest, after);
+  assert.equal(score.summary.falseEscalations, 1);
+  assert.equal(score.summary.partsBrowseDuringDiagnosis, 1);
+  assert.equal(score.summary.partsBrowseObservedCases, 1);
+  const comparison = compareMechanicRuns(input, digest, before, after);
+  assert.equal(comparison.baseline.summary.correctQuestions, comparison.candidate.summary.correctQuestions);
+  assert.deepEqual(comparison.regressions.lostQuestions, ["evaluate-noise"]);
+  assert.ok(comparison.blockers.includes("FOLLOW_UP_REGRESSION"));
+  assert.ok(comparison.blockers.includes("PARTS_BROWSE_DURING_DIAGNOSIS"));
 });

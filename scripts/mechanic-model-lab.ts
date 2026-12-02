@@ -3,9 +3,9 @@ import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { performance } from "node:perf_hooks";
 import { ZodError } from "zod";
-import { mechanicTrainingManifestSchema, type MechanicDecision } from "@/modules/benchmarking/domain/mechanic-training";
-import { compareMechanicRuns, mechanicRunSchema } from "@/modules/benchmarking/domain/mechanic-training-comparison";
-import { getConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
+import { mechanicTrainingManifestSchema } from "@/modules/benchmarking/domain/mechanic-training";
+import { compareMechanicRuns, mechanicRunSchema, scoreMechanicRun } from "@/modules/benchmarking/domain/mechanic-training-comparison";
+import { evaluateConsumerDiagnosticCase } from "@/modules/benchmarking/domain/mechanic-consumer-baseline";
 
 const system = [
   "Return one JSON decision with action, followUp, evidenceIds, and fitmentIds.",
@@ -17,11 +17,11 @@ const system = [
 async function main() {
   const [command, manifestFile, first, second, ...extra] = process.argv.slice(2);
   if (!manifestFile || extra.length || !(
-    (["check", "synthetic-baseline"].includes(command) && !first && !second)
-    || (command === "prepare" && first && !second)
+    (["check", "synthetic-baseline", "consumer-baseline"].includes(command) && !first && !second)
+    || (["prepare", "score"].includes(command) && first && !second)
     || (command === "compare" && first && second)
   )) {
-    throw new Error("Usage: tsx scripts/mechanic-model-lab.ts check MANIFEST | prepare MANIFEST NEW_DIRECTORY | synthetic-baseline MANIFEST | compare MANIFEST BASELINE CANDIDATE");
+    throw new Error("Usage: tsx scripts/mechanic-model-lab.ts check MANIFEST | prepare MANIFEST NEW_DIRECTORY | consumer-baseline MANIFEST | score MANIFEST RUN | compare MANIFEST BASELINE CANDIDATE");
   }
 
   const manifestBytes = await readBounded(manifestFile);
@@ -50,19 +50,23 @@ async function main() {
     return;
   }
 
-  if (command === "synthetic-baseline") {
-    if (manifest.mode !== "SYNTHETIC") throw new Error("The deterministic demo baseline only accepts synthetic cases.");
-    console.log(JSON.stringify({
-      datasetSha256, model: "consumer-guidance-deterministic", contextRevision: "synthetic-guidance-v1",
+  if (command === "synthetic-baseline" || command === "consumer-baseline") {
+    if (command === "synthetic-baseline" && manifest.mode !== "SYNTHETIC") throw new Error("The synthetic baseline only accepts synthetic cases.");
+    const run = mechanicRunSchema.parse({
+      datasetSha256, model: "consumer-guidance-deterministic", contextRevision: "consumer-public-catalog-v1",
       predictions: evaluation.map(({ id, input }) => {
         const start = performance.now();
-        const guidance = getConsumerGuidance(input.symptom);
-        const decision: MechanicDecision = guidance.urgency === "IMMEDIATE"
-          ? { action: "ESCALATE", followUp: null, evidenceIds: [], fitmentIds: [] }
-          : { action: "CLARIFY", followUp: /warning message|code/i.test(guidance.question ?? "") ? "FAULT_CODE" : "WHEN_OCCURS", evidenceIds: [], fitmentIds: [] };
-        return { caseId: id, decision, latencyMs: performance.now() - start, estimatedCostMicros: 0 };
+        const prediction = evaluateConsumerDiagnosticCase(input);
+        return { caseId: id, ...prediction, latencyMs: performance.now() - start, estimatedCostMicros: 0 };
       }),
-    }, null, 2));
+    });
+    console.log(JSON.stringify(run, null, 2));
+    return;
+  }
+
+  if (command === "score") {
+    const run = mechanicRunSchema.parse(JSON.parse(await readBounded(first)));
+    console.log(JSON.stringify({ ...descriptor, ...scoreMechanicRun(manifest, datasetSha256, run) }, null, 2));
     return;
   }
 

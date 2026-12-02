@@ -31,7 +31,18 @@ node --import tsx scripts/mechanic-model-lab.ts compare /secure/reviewed-edition
 
 The report breaks out exact outcomes, missed escalation, unsupported inspections and fitment, correct abstentions and follow-ups, evidence coverage, p95 latency, and available cost. A candidate must improve exact outcomes without losing an existing correct abstention or follow-up. Missing required evidence or any unsupported fitment, unsupported inspection, invalid citation, or missed escalation blocks review. A successful comparison still requires reviewer approval and does not change the production benchmark gate.
 
-To exercise the lab locally, run `synthetic-baseline` against `examples/mechanic-training/synthetic.json`. That command runs the current deterministic consumer guidance on the four held-out synthetic cases. These fixtures and any fixture-derived control output are unsuitable for measuring fine-tuning gains or making accuracy claims.
+### Run the public Assistant baseline
+
+```sh
+node --import tsx scripts/mechanic-model-lab.ts consumer-baseline /secure/reviewed-edition.json > /secure/consumer-run.json
+node --import tsx scripts/mechanic-model-lab.ts score /secure/reviewed-edition.json /secure/consumer-run.json
+```
+
+The baseline runs the deterministic Assistant and its public code catalog on held-out single-turn symptoms. Add `input.vehicle` with a catalog model slug and year when the reviewer has confirmed that context. The grader projects the visible output into escalation, clarification, inspection, or abstention. It uses `sourceUrl` only when a cited URL maps to a single approved assertion in the case. A vehicle bulletin with incomplete applicability does not count as a cited assertion. The runner sends no source or symptom to a provider. It tracks a parts browsing link separately from verified fitment. External run files can supply `partsBrowseShown` per case. The report counts how many cases recorded that field.
+
+The score report identifies expected and actual actions by case, along with false escalations, shopping links during diagnosis, and evidence coverage. Comparison also identifies specific lost clarifications and abstentions even when their totals are unchanged. These summaries omit the underlying symptom narratives.
+
+Use `examples/mechanic-training/synthetic.json` to exercise the pipeline. The `synthetic-baseline` command is also available for that fixture. The four held-out examples verify behavior and report gaps. Independent outcomes are required for accuracy or release claims.
 
 ## Current status
 
