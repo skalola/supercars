@@ -7,6 +7,7 @@ import { AssistantVehicleSelector, type AssistantVehicle, type AssistantMakeOpti
 import { fetchDiagnosticCodeEntries } from "@/lib/mechanic-assistant/code-catalog-client";
 import { CONSUMER_GUIDANCE_LIMIT, getConsumerGuidance, type ConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
 import { extractDiagnosticCodes, getDiagnosticCodeReference } from "@/modules/mechanic-intelligence/domain/diagnostic-code-reference";
+import { omitPairedCoolantCodeFromLookup } from "@/modules/mechanic-intelligence/domain/j1939-references";
 import { resolveDiagnosticMake, type DiagnosticCatalogEntries } from "@/modules/mechanic-intelligence/domain/diagnostic-catalog";
 import { advanceDiagnosticInvestigation } from "@/modules/mechanic-intelligence/domain/diagnostic-investigation";
 import { isModuleScopedCode } from "@/modules/mechanic-intelligence/domain/vehicle-diagnostic-references";
@@ -69,7 +70,8 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
     const { observations, guidance, followUp } = advanceDiagnosticInvestigation(message, identity, prior);
     const id = ++nextTurnId.current;
     const text = observations.join(". ");
-    const codes = guidance.urgency === "IMMEDIATE" ? [] : extractDiagnosticCodes(text).filter((code) => !getDiagnosticCodeReference(code) && !isModuleScopedCode(code));
+    const codes = guidance.urgency === "IMMEDIATE" ? [] : extractDiagnosticCodes(text).filter((code) =>
+      !getDiagnosticCodeReference(code) && !isModuleScopedCode(code) && !(code === "P2560" && omitPairedCoolantCodeFromLookup(text)));
     const eligibleScope = observations.length > 1 && prior?.checkpointScope !== checkpointScope ? null : checkpointScope;
     if (!threadVisible) setRestored(undefined);
     setTurns((current) => [...(threadVisible ? current : []), { id, message, observations, guidance, ownerId: vehicle ? selection.ownerId : null, lookingUp: codes.length > 0, checkpointScope: eligibleScope }]);

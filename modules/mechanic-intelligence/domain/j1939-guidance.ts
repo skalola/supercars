@@ -60,7 +60,7 @@ export function getJ1939Guidance(rawSymptom: string, rawFollowUp?: string): Cons
   const reference = resolveJ1939Reference(`${spn.value}/${fmi.value}`, message);
   if ((adjacent || fromFollowUp) && reference.bulletin) return {
     urgency: "UNDETERMINED",
-    title: `${scan} — ${reference.finding}`,
+    title: `${reference.pairedCode ?? scan} — ${reference.finding}`,
     detail: reference.detail,
     nextChecks: [reference.nextCheck],
     vehicleReferences: [reference.bulletin],
@@ -71,8 +71,8 @@ export function getJ1939Guidance(rawSymptom: string, rawFollowUp?: string): Cons
     ...baseline,
     title: `Identify the module for ${scan}`,
     detail: "I don’t have a verified definition for this scan entry and configuration. The engine and reporting controller determine which troubleshooting reference applies.",
-    question: reference.knownCode
+    question: reference.question ?? (reference.knownCode
       ? "What engine model and emissions family does the engine label show, and which module reported the fault?"
-      : "What truck and engine is this for, and what module or source address and description does the scan show?",
+      : "What truck and engine is this for, and what module or source address and description does the scan show?"),
   };
 }

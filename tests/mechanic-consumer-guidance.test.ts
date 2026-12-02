@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { getConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
 import { advanceDiagnosticInvestigation } from "@/modules/mechanic-intelligence/domain/diagnostic-investigation";
+import { omitPairedCoolantCodeFromLookup } from "@/modules/mechanic-intelligence/domain/j1939-references";
 
 test("guest guidance escalates immediate concerns before ordinary follow-up prompts", () => {
   const fire = getConsumerGuidance("A warning came on", "Smoke coming from under the hood");
@@ -153,6 +154,42 @@ test("Detroit medium-duty J1939 references distinguish MCM pressure from CPC coo
   const completed = advanceDiagnosticInvestigation(coolant, {});
   const urgent = advanceDiagnosticInvestigation("The red stop engine lamp just came on.", {}, completed);
   assert.equal(urgent.guidance.urgency, "IMMEDIATE");
+});
+
+test("keeps Volvo Buses and Mack GuardDog references scoped to the paired coolant report", () => {
+  const pair = "P2560-00 // SPN 111 FMI 1";
+  for (const [label, context] of [
+    ["Volvo Buses remote diagnostics bulletin RD18-002", "Volvo bus with US17 emissions"],
+    ["Mack GuardDog Connect bulletin GDC18-056", "Mack GuardDog Connect alert"],
+  ]) {
+    const guidance = getConsumerGuidance(`${context}. ${pair}.`);
+    assert.match(guidance.title, /^P2560-00 \/\/ SPN 111 FMI 1 — Engine coolant level reported low$/);
+    assert.equal(guidance.vehicleReferences?.[0]?.label, label);
+    assert.match(guidance.nextChecks?.[0] ?? "", /fully cold/);
+    assert.equal(guidance.showParts, undefined);
+    assert.equal(getConsumerGuidance(`${context}. ${pair}. The engine is overheating.`).urgency, "IMMEDIATE");
+  }
+  for (const scan of [
+    `Volvo truck with US17 emissions. ${pair}.`,
+    `Volvo bus with US21 emissions. ${pair}.`,
+    `Volvo bus with US17 or US20 emissions. ${pair}.`,
+    `Mack truck ECM scan. ${pair}.`,
+    `Maybe Mack GuardDog Connect. ${pair}.`,
+    `Mack and Volvo GuardDog Connect. ${pair}.`,
+    "Mack GuardDog Connect. P2560-01 // SPN 111 FMI 1.",
+    "Mack GuardDog Connect. P2560-00 on an older report. SPN 111 FMI 1 on this report.",
+    "Mack GuardDog Connect. SPN 111 FMI 1.",
+  ]) assert.equal(getConsumerGuidance(scan).vehicleReferences, undefined, scan);
+
+  const partial = advanceDiagnosticInvestigation("Volvo bus with SPN 111 FMI 1.", {});
+  const resolved = advanceDiagnosticInvestigation(`The emissions label is US20. ${pair}.`, {}, partial);
+  assert.match(resolved.guidance.vehicleReferences?.[0]?.label ?? "", /Volvo Buses/);
+  assert.ok(omitPairedCoolantCodeFromLookup(pair));
+  assert.ok(omitPairedCoolantCodeFromLookup("SPN 111 FMI 1 / p2560-00"));
+  assert.ok(!omitPairedCoolantCodeFromLookup("P2560-00 on its own"));
+  assert.ok(!omitPairedCoolantCodeFromLookup("P2560-00 / SPN 111 FMI 1.2"));
+  assert.ok(!omitPairedCoolantCodeFromLookup(`${pair}. An older report shows P2560-01.`));
+  assert.ok(!omitPairedCoolantCodeFromLookup(`${pair}. An older report shows P256001.`));
 });
 
 test("ranks inspections using combinations of scan codes and observations", () => {

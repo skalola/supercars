@@ -260,6 +260,33 @@ test("asks which controller reported a Detroit coolant fault and checks the answ
   expect(requests).toEqual([]);
 });
 
+test("matches a Mack GuardDog coolant report locally and preserves standalone code lookup", async ({ page }) => {
+  await page.goto("/mechanic");
+  const requests: URL[] = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/api/catalog/diagnostic-codes")) requests.push(new URL(request.url()));
+  });
+  await page.route("**/api/catalog/diagnostic-codes?*", (route) => route.fulfill({ json: { entries: {} } }));
+  const initial = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await initial.fill("Mack truck. P2560-00 / SPN 111 FMI 1.");
+  await initial.press("Enter");
+  const reference = page.getByRole("link", { name: "Mack GuardDog Connect bulletin GDC18-056" });
+  await expect(page.getByText("Did this fault line come from a Mack GuardDog Connect alert?")).toBeVisible();
+  await expect(reference).toHaveCount(0);
+  const followUp = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await followUp.fill("This is the GuardDog Connect alert.");
+  await followUp.press("Enter");
+  await expect(reference).toBeVisible();
+  await expect(page.getByRole("heading", { name: "P2560-00 / SPN 111 FMI 1 — Engine coolant level reported low" })).toBeVisible();
+  expect(requests).toEqual([]);
+
+  await page.getByRole("button", { name: "New chat" }).click();
+  const standalone = page.waitForRequest((request) => request.url().includes("/api/catalog/diagnostic-codes?"));
+  await initial.fill("What does P2560-00 mean?");
+  await initial.press("Enter");
+  expect(new URL((await standalone).url()).searchParams.getAll("code")).toEqual(["P2560"]);
+});
+
 test("looks up generic body and make-specific codes without sending the conversation", async ({ page }) => {
   await page.goto("/mechanic");
   const question = page.getByRole("textbox", { name: "What’s happening with your car?" });
