@@ -6,7 +6,7 @@ This status follows the December 2, 2026 consolidation plan. The [diagnostic cov
 | --- | --- | --- |
 | 1. Architecture and consolidation | Verified | Existing profiles now feed one capability policy. A dedicated retailer profile limits server-side parts dispatch, including provider tool proposals. The deterministic consumer can explain mechanics without a VIN and only exposes parts for explicit shopping. |
 | 2. Mechanical foundation | Verified foundation | The 21 system guides now have contract-backed component, possible failure and inspection relationships for 15 representative systems. The consumer uses the linked inspection as its general starting check. |
-| 3. Trusted sources | Existing foundation | vPIC resolution, bounded recall staging, the public bulletin index, and scoped reviewed-rule retrieval are implemented. Source rights and independent support still determine use. |
+| 3. Trusted sources | Verified increment | Retained cached vPIC identity, bounded recall staging, the public bulletin index, reviewed-rule retrieval and the cached diagnostic-code catalog. Added bounded, review-only complaint aggregation. Authorized maintenance and broader OEM rights remain data dependencies. |
 | 4. Diagnostic progression | Existing foundation | The consumer tracks observations during an open chat, including safety escalations and several contradictory checks. Persistence across chats requires verification. |
 | 5. Maintenance | Existing foundation | The current evaluator separates documented schedules and due status. Live commercial maintenance needs source-use permission. |
 | 6. Orchestration | Existing parts workflow | Groq and provider accounting are working paths for bounded parts pilots. Consumer provider orchestration and evaluation are separate work. |
@@ -22,3 +22,7 @@ See the [trusted source assessment](mechanic-intelligence-source-assessment.md) 
 ## Sprint 2 verification
 
 588 unit tests passed with focused lint and TypeScript checking. The component map uses original general summaries tied to existing system sources and omits model-specific specifications. The links describe systems and possible faults, with no independently verified repair outcomes. [ASE study guide](https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf#page=4) · [NHTSA EV and hybrid system reference](https://www.nhtsa.gov/vehicle-safety/electric-and-hybrid-vehicles)
+
+## Sprint 3 verification
+
+590 unit tests passed with focused lint and TypeScript checking. An offline smoke request retrieved the 2012 Acura RDX complaint feed with a versioned aggregate. The adapter makes one bounded request per invocation and keeps narratives, VINs, identifiers, and small categories out of the output. The outputs are for source review and benchmark selection. They provide no diagnostic conclusions, prevalence estimates, or evidence of completed repairs. [NHTSA complaints API](https://www.nhtsa.gov/nhtsa-datasets-and-apis#complaints)
