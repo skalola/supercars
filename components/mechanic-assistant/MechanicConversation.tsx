@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useNavigationSession } from "@/components/site/use-navigation-session";
+import { refreshNavigationSession } from "@/components/site/navigation-session-cache";
 import { AssistantVehicleSelector, type AssistantVehicle, type AssistantMakeOption } from "@/components/vehicles/AssistantVehicleSelector";
 import { fetchDiagnosticCodeEntries } from "@/lib/mechanic-assistant/code-catalog-client";
 import { CONSUMER_GUIDANCE_LIMIT, getConsumerGuidance, type ConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
@@ -9,12 +10,13 @@ import { extractDiagnosticCodes, getDiagnosticCodeReference } from "@/modules/me
 import { resolveDiagnosticMake, type DiagnosticCatalogEntries } from "@/modules/mechanic-intelligence/domain/diagnostic-catalog";
 import { advanceDiagnosticInvestigation } from "@/modules/mechanic-intelligence/domain/diagnostic-investigation";
 import { isModuleScopedCode } from "@/modules/mechanic-intelligence/domain/vehicle-diagnostic-references";
+import { makeInvestigationCheckpoint, readInvestigationCheckpoint, removeInvestigationCheckpoint, writeInvestigationCheckpoint, type InvestigationCheckpoint } from "@/lib/mechanic-assistant/investigation-checkpoint";
 import { GarageVehiclePicker } from "./GarageVehiclePicker";
 import { MechanicAssessment } from "./MechanicAssessment";
 import { MechanicPartsLink } from "./MechanicPartsLink";
 import styles from "./mechanic-assistant.module.css";
 
-type Turn = { id: number; message: string; observations: string[]; guidance: ConsumerGuidance; ownerId: string | null; lookingUp: boolean };
+type Turn = { id: number; message: string; observations: string[]; guidance: ConsumerGuidance; ownerId: string | null; lookingUp: boolean; checkpointScope: string | null };
 
 export function MechanicConversation({ initialVehicle, lockedMake }: { initialVehicle: AssistantVehicle | null; lockedMake?: AssistantMakeOption }) {
   const session = useNavigationSession();
@@ -22,14 +24,38 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
   const vehicle = selection.ownerId && selection.ownerId !== session?.userId ? null : selection.vehicle;
   const [draft, setDraft] = useState("");
   const [turns, setTurns] = useState<Turn[]>([]);
-  const [saved, setSaved] = useState<{ viewer: string | null; vehicle: AssistantVehicle | null; turns: Turn[] }>();
+  const [saved, setSaved] = useState<{ viewer: string | null; vehicle: AssistantVehicle | null; turns: Turn[]; restored?: Pick<InvestigationCheckpoint, "viewer" | "vehicleScope"> }>();
+  const [checkpoint, setCheckpoint] = useState<InvestigationCheckpoint>();
+  const [restored, setRestored] = useState<Pick<InvestigationCheckpoint, "viewer" | "vehicleScope">>();
+  const [checkpointStatus, setCheckpointStatus] = useState("");
   const input = useRef<HTMLTextAreaElement>(null);
   const latest = useRef<HTMLDivElement>(null);
   const nextTurnId = useRef(0);
   const lookupCache = useRef(new Map<string, Promise<DiagnosticCatalogEntries>>());
-  const previous = turns.at(-1);
   const viewer = session?.userId ?? null;
-  const canResume = saved && saved.viewer === viewer && saved.vehicle === vehicle;
+  const checkpointScope = selection.ownerId || vehicle?.mode === "VIN" ? null : JSON.stringify([
+    lockedMake?.slug ?? null, vehicle?.make.id ?? null, vehicle?.model.id ?? null, vehicle?.year ?? null, vehicle?.variant ?? null,
+  ]);
+  const identity = vehicle?.mode === "VIN" ? { ...vehicle.identity, vin: vehicle.vin }
+    : vehicle ? { year: vehicle.year, makeSlug: vehicle.make.slug, modelSlug: vehicle.model.slug } : { makeSlug: lockedMake?.slug };
+  const threadVisible = !restored || (session !== null && restored.viewer === viewer && restored.vehicleScope === checkpointScope);
+  const visibleTurns = threadVisible ? turns : [];
+  const previous = visibleTurns.at(-1);
+  const canResume = saved && saved.viewer === viewer && saved.vehicle === vehicle && (!saved.restored || session !== null);
+  const visibleCheckpoint = session && checkpoint?.viewer === viewer ? checkpoint : undefined;
+  const canSave = checkpointScope && previous?.checkpointScope === checkpointScope && !previous.lookingUp
+    && !previous.guidance.showParts && previous.guidance.urgency !== "IMMEDIATE";
+
+  useEffect(() => {
+    let active = true;
+    try {
+      const snapshot = readInvestigationCheckpoint(window.sessionStorage);
+      if (snapshot) void refreshNavigationSession({ force: true }).then((verified) => {
+        if (active && verified?.userId === snapshot.viewer) setCheckpoint(snapshot);
+      });
+    } catch { /* In-memory resume still works with browser storage disabled. */ }
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     if (previous) latest.current?.scrollIntoView({ block: "nearest" });
@@ -39,14 +65,15 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
     event.preventDefault();
     const message = draft.trim();
     if (!message || message.length > CONSUMER_GUIDANCE_LIMIT) return;
-    const identity = vehicle?.mode === "VIN" ? { ...vehicle.identity, vin: vehicle.vin }
-      : vehicle ? { year: vehicle.year, makeSlug: vehicle.make.slug, modelSlug: vehicle.model.slug } : { makeSlug: lockedMake?.slug };
     const prior = previous?.ownerId && previous.ownerId !== viewer ? undefined : previous;
     const { observations, guidance, followUp } = advanceDiagnosticInvestigation(message, identity, prior);
     const id = ++nextTurnId.current;
     const text = observations.join(". ");
     const codes = guidance.urgency === "IMMEDIATE" ? [] : extractDiagnosticCodes(text).filter((code) => !getDiagnosticCodeReference(code) && !isModuleScopedCode(code));
-    setTurns((current) => [...current, { id, message, observations, guidance, ownerId: vehicle ? selection.ownerId : null, lookingUp: codes.length > 0 }]);
+    const eligibleScope = observations.length > 1 && prior?.checkpointScope !== checkpointScope ? null : checkpointScope;
+    if (!threadVisible) setRestored(undefined);
+    setTurns((current) => [...(threadVisible ? current : []), { id, message, observations, guidance, ownerId: vehicle ? selection.ownerId : null, lookingUp: codes.length > 0, checkpointScope: eligibleScope }]);
+    setCheckpointStatus("");
     setDraft("");
     if (!codes.length) return;
 
@@ -69,32 +96,69 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
   }
 
   function reset() {
-    const recent = turns.slice(-5);
+    const recent = visibleTurns.slice(-5);
     if (previous && !previous.lookingUp && !previous.guidance.showParts && recent.every((turn) => !turn.lookingUp && (!turn.ownerId || turn.ownerId === viewer))) {
-      setSaved({ viewer, vehicle, turns: recent });
+      setSaved({ viewer, vehicle, turns: recent, restored });
     } else setSaved(undefined);
     setDraft("");
     setTurns([]);
+    setRestored(undefined);
+    setCheckpointStatus("");
     input.current?.focus();
   }
 
-  const label = turns.length ? "Message the Mechanic Assistant" : "What’s happening with your car?";
+  async function saveCheckpoint() {
+    if (!canSave || !previous || !checkpointScope) return;
+    const verified = await refreshNavigationSession({ force: true });
+    if (!verified || verified.userId !== viewer) { setCheckpointStatus("Couldn’t confirm this viewer. Try again."); return; }
+    const snapshot = makeInvestigationCheckpoint({ viewer, vehicleScope: checkpointScope, observations: previous.observations });
+    if (!snapshot) { setCheckpointStatus("This investigation could not be saved."); return; }
+    try {
+      writeInvestigationCheckpoint(window.sessionStorage, snapshot);
+      setCheckpoint(snapshot);
+      setCheckpointStatus("Saved in this tab for up to 24 hours.");
+    } catch { setCheckpointStatus("This browser could not save the investigation."); }
+  }
+
+  async function resumeCheckpoint() {
+    if (!visibleCheckpoint || visibleCheckpoint.vehicleScope !== checkpointScope) return;
+    const verified = await refreshNavigationSession({ force: true });
+    if (!verified || verified.userId !== visibleCheckpoint.viewer) { setCheckpointStatus("Couldn’t confirm this viewer. Try again."); return; }
+    try {
+      const snapshot = readInvestigationCheckpoint(window.sessionStorage);
+      if (!snapshot) {
+        setCheckpoint(undefined);
+        setCheckpointStatus("The saved investigation has expired or was removed.");
+        return;
+      }
+      if (snapshot.viewer !== verified.userId || snapshot.vehicleScope !== checkpointScope) return;
+      const { observations } = snapshot;
+      const guidance = getConsumerGuidance(observations[0], observations.slice(1).join(". ") || undefined, identity);
+      setRestored({ viewer: snapshot.viewer, vehicleScope: snapshot.vehicleScope });
+      setTurns([{ id: ++nextTurnId.current, message: observations.at(-1)!, observations, guidance, ownerId: null, lookingUp: false, checkpointScope }]);
+      setCheckpointStatus("");
+      input.current?.focus();
+    } catch { setCheckpointStatus("This browser could not restore the investigation."); }
+  }
+
+  const label = previous ? "Message the Mechanic Assistant" : "What’s happening with your car?";
 
   return (
-    <div className={styles.workspace} data-started={turns.length > 0}>
+    <div className={styles.workspace} data-started={visibleTurns.length > 0}>
       {previous ? <>
         <div className={styles.threadActions}>
+          {canSave && <button type="button" className={styles.secondary} onClick={saveCheckpoint}>Save in this tab</button>}
           <button type="button" className={styles.secondary} onClick={reset}>New chat</button>
         </div>
         <div className={styles.thread} role="log" aria-label="Conversation">
-          {turns.map((turn, index) => {
+          {visibleTurns.map((turn, index) => {
             const guidance = turn.ownerId && turn.ownerId !== session?.userId
               ? getConsumerGuidance(turn.observations[0], turn.observations.slice(1).join(". ") || undefined, { makeSlug: lockedMake?.slug })
               : turn.guidance;
-            return <div className={styles.turn} key={turn.id} ref={index === turns.length - 1 ? latest : undefined}>
+            return <div className={styles.turn} key={turn.id} ref={index === visibleTurns.length - 1 ? latest : undefined}>
               <p className={styles.message}>{turn.message}</p>
               {turn.lookingUp ? <p role="status">Looking up the diagnostic code…</p> : <MechanicAssessment guidance={guidance}>
-                {index === turns.length - 1 && guidance.showParts && <MechanicPartsLink vehicle={vehicle} makeSlug={lockedMake?.slug} />}
+                {index === visibleTurns.length - 1 && guidance.showParts && <MechanicPartsLink vehicle={vehicle} makeSlug={lockedMake?.slug} />}
               </MechanicAssessment>}
             </div>;
           })}
@@ -103,10 +167,22 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
         <h2>What’s happening with your car?</h2>
         {canResume && <button type="button" className={styles.secondary} onClick={() => {
           setTurns(saved.turns);
+          setRestored(saved.restored);
           setSaved(undefined);
           input.current?.focus();
         }}>Resume last investigation</button>}
+        {visibleCheckpoint && <div className={styles.checkpointActions}>
+          {visibleCheckpoint.vehicleScope === checkpointScope
+            ? <button type="button" className={styles.secondary} onClick={resumeCheckpoint}>Resume saved investigation</button>
+            : <p>Select the original vehicle to resume the saved investigation.</p>}
+          <button type="button" className={styles.secondary} onClick={() => {
+            try { removeInvestigationCheckpoint(window.sessionStorage); } catch { /* Optional browser storage. */ }
+            setCheckpoint(undefined);
+            setCheckpointStatus("Saved investigation removed.");
+          }}>Remove saved investigation</button>
+        </div>}
       </div>}
+      {checkpointStatus && <p role="status">{checkpointStatus}</p>}
       <form className={styles.composer} onSubmit={submit}>
         <textarea
           ref={input}

@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { OWNER_VIN, PASSWORD, USERS } from "./fixtures";
+import { randomUUID } from "node:crypto";
+import { fixtureDatabase, OWNER_VIN, PASSWORD, USERS } from "./fixtures";
 
 test.beforeEach(async ({ context, baseURL }) => {
   const origin = new URL(baseURL!).origin;
@@ -263,6 +264,74 @@ test("resumes a previous investigation and keeps the reported evidence", async (
   await expect(page.getByText(/temperature-door response/)).toBeVisible();
 });
 
+test("an explicitly saved investigation survives reload and can be removed", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  const followUp = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  const reloadResume = page.getByRole("button", { name: "Resume saved investigation" });
+  await first.fill("The A/C blows warm. VIN ZFF00000000000001.");
+  await first.press("Enter");
+  await followUp.fill("Airflow is strong");
+  await followUp.press("Enter");
+  await page.getByRole("button", { name: "Save in this tab" }).click();
+  await expect(page.getByText("Saved in this tab for up to 24 hours.")).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("log")).toHaveCount(0);
+  await page.getByRole("button", { name: "Add vehicle" }).click();
+  const dialog = page.getByRole("dialog", { name: "Vehicle" });
+  await dialog.getByRole("combobox", { name: "Make", exact: true }).fill("ferr");
+  await dialog.getByRole("option", { name: "Ferrari", exact: true }).click();
+  await dialog.getByRole("option", { name: "F40", exact: true }).click();
+  await dialog.getByRole("button", { name: "Use vehicle" }).click();
+  await expect(reloadResume).toHaveCount(0);
+  await page.getByRole("button", { name: "Clear vehicle" }).click();
+  await reloadResume.click();
+  await expect(page.getByText("Airflow is strong", { exact: true })).toBeVisible();
+  await expect(page.getByRole("log")).not.toContainText("ZFF00000000000001");
+  await followUp.fill("Only the passenger side is warm");
+  await followUp.press("Enter");
+  await expect(page.getByText(/temperature-door response/)).toBeVisible();
+  await page.getByRole("button", { name: "New chat" }).click();
+  await page.getByRole("button", { name: "Remove saved investigation" }).click();
+  await expect(page.getByText("Saved investigation removed.")).toBeVisible();
+  await page.reload();
+  await expect(first).toBeVisible();
+  await expect(reloadResume).toHaveCount(0);
+});
+
+test("a stale navigation hint cannot restore a signed-in viewer's saved investigation after logout", async ({ page }) => {
+  const db = fixtureDatabase();
+  const id = `e2e-checkpoint-${randomUUID()}`;
+  const email = `${id}@example.test`;
+  try {
+    const { passwordHash } = await db.user.findUniqueOrThrow({ where: { id: USERS.owner.id }, select: { passwordHash: true } });
+    await db.user.create({ data: { id, email, name: "E2E checkpoint viewer", username: `e2e_save_${id.slice(-8)}`, passwordHash } });
+    await page.goto("/login?returnTo=%2Fmechanic");
+    await page.getByRole("textbox", { name: "Username or email" }).fill(email);
+    await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
+    await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    await expect(page).toHaveURL(/\/mechanic$/);
+    const composer = page.getByRole("textbox", { name: "What’s happening with your car?" });
+    await composer.fill("The A/C blows warm");
+    await composer.press("Enter");
+    await page.getByRole("button", { name: "Save in this tab" }).click();
+    await expect(page.getByText("Saved in this tab for up to 24 hours.")).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole("button", { name: "Resume saved investigation" })).toBeVisible();
+    await page.context().clearCookies();
+    const confirmation = page.waitForResponse((response) => response.url().endsWith("/api/account/navigation"));
+    await page.reload();
+    const verified = await confirmation;
+    expect((await verified.json()).isSignedIn).toBe(false);
+    await expect(page.getByRole("button", { name: "Resume saved investigation" })).toHaveCount(0);
+    await expect(page.getByRole("log")).toHaveCount(0);
+  } finally {
+    await db.user.deleteMany({ where: { id } });
+    await db.$disconnect();
+  }
+});
+
 test("recognizes common brake and gearbox wording without a fault code", async ({ page }) => {
   await page.goto("/mechanic");
   const composer = page.getByRole("textbox", { name: "What’s happening with your car?" });
@@ -292,6 +361,11 @@ test("Garage selection only applies to the signed-in viewer and disappears after
   await expect(garage.getByRole("option", { name: /Gallardo/ })).toHaveCount(0);
   await garage.selectOption("claimed:e2e-owner-vehicle");
   await expect(page.getByRole("button", { name: "Edit vehicle: 1990 Ferrari F40" })).toBeVisible();
+  const composer = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await composer.fill("The A/C blows warm");
+  await composer.press("Enter");
+  await expect(page.getByRole("heading", { name: "Separate weak airflow from the wrong vent temperature" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Save in this tab" })).toHaveCount(0);
   const otherTab = await page.context().newPage();
   await otherTab.goto("/mechanic");
   await otherTab.getByRole("button", { name: "Open account menu" }).click();
