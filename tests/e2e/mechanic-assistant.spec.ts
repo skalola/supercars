@@ -287,6 +287,27 @@ test("matches a Mack GuardDog coolant report locally and preserves standalone co
   expect(new URL((await standalone).url()).searchParams.getAll("code")).toEqual(["P2560"]);
 });
 
+test("matches a legacy Mack scan after the owner supplies the missing market", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 740 });
+  await page.goto("/mechanic");
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/api/catalog/diagnostic-codes")) requests.push(request.url());
+  });
+  const initial = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await initial.fill("Mack CHU EPA2007 MP8. mid: 128 / pid: 411 / fmi: 3.");
+  await initial.press("Enter");
+  const bulletin = page.getByRole("link", { name: "Mack field service bulletin 293-007" });
+  await expect(page.getByText(/original market/)).toBeVisible();
+  await expect(bulletin).toHaveCount(0);
+  const followUp = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await followUp.fill("North American market.");
+  await followUp.press("Enter");
+  await expect(page.getByRole("heading", { name: "mid: 128 / pid: 411 / fmi: 3 — EGR differential pressure sensor signal fault" })).toBeVisible();
+  await expect(bulletin).toBeVisible();
+  expect(requests).toEqual([]);
+});
+
 test("looks up generic body and make-specific codes without sending the conversation", async ({ page }) => {
   await page.goto("/mechanic");
   const question = page.getByRole("textbox", { name: "What’s happening with your car?" });

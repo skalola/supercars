@@ -192,6 +192,47 @@ test("keeps Volvo Buses and Mack GuardDog references scoped to the paired coolan
   assert.ok(!omitPairedCoolantCodeFromLookup(`${pair}. An older report shows P256001.`));
 });
 
+test("legacy faults preserve the identifier type and match only exact vehicle and module scope", () => {
+  const mack = "Mack CHU, EPA2007 MP8, North American market";
+  const prevost = "Prevost unit L-0909 with TPMS Lite";
+  for (const fmi of [3, 5, 12]) {
+    const scan = `mid: 128 / pid: 411 / fmi: ${fmi}`;
+    const result = getConsumerGuidance(`${mack}. ${scan}.`);
+    assert.equal(result.title, `${scan} — EGR differential pressure sensor signal fault`);
+    assert.equal(result.vehicleReferences?.[0].label, "Mack field service bulletin 293-007");
+    assert.equal(result.showParts, undefined);
+  }
+  const tire = getConsumerGuidance(`${prevost}. MID 188 SID 107 FMI 2.`);
+  assert.equal(tire.vehicleReferences?.[0].label, "Prevost maintenance information MI20-07");
+  assert.match(tire.nextChecks?.[0] ?? "", /accompanying TPMS fault/);
+  for (const scan of [
+    `${mack}. MID 128 PPID 411 FMI 3`,
+    `${mack}. MID 128 SID 411 FMI 3`,
+    `${mack}. MID 128 PID 411 FMI 1`,
+    `${mack}. MID 130 PID 411 FMI 3`,
+    `${mack}. MID 128 PID 411 FMI 3 / SID 411 FMI 3`,
+    `${mack}. MID 128 from one entry and PID 411 FMI 3 from another`,
+    `${mack}. MID 128 PID 411 FMI 3 and an SPN 411 FMI 3`,
+    "Mack CHU EPA2010 MP8 North America. MID 128 PID 411 FMI 3",
+    "Mack CHU EPA2007 MP8 Australian market. MID 128 PID 411 FMI 3",
+    "Prevost unit L-9999 with TPMS Lite. MID 188 SID 107 FMI 2",
+    `${prevost}. MID 188 PSID 107 FMI 2`,
+  ]) assert.equal(getConsumerGuidance(scan).vehicleReferences, undefined, scan);
+  assert.equal(getConsumerGuidance(`${mack}. MID 128 PID 411 FMI 3. Red stop engine lamp.`).urgency, "IMMEDIATE");
+});
+
+test("legacy context accepts a missing FMI, resets for a new entry, and distinguishes ordinary wording", () => {
+  const partial = advanceDiagnosticInvestigation("Mack CHU EPA2007 MP8 North America. MID 128 PID 411.", {});
+  assert.match(partial.guidance.title, /Complete the legacy fault entry/);
+  const complete = advanceDiagnosticInvestigation("FMI 3", {}, partial);
+  assert.match(complete.guidance.vehicleReferences?.[0]?.label ?? "", /293-007/);
+  const replacement = advanceDiagnosticInvestigation("Prevost L-6516 TPMS Lite. MID 188 SID 107 FMI 2.", {}, partial);
+  assert.equal(replacement.observations.length, 1);
+  assert.match(replacement.guidance.vehicleReferences?.[0]?.label ?? "", /MI20-07/);
+  assert.match(getConsumerGuidance("The rattle started in mid 2020.").question ?? "", /When do you notice/);
+  assert.match(getConsumerGuidance("MID 128 PID 411 FMI 3.5").title, /Confirm one complete legacy/);
+});
+
 test("ranks inspections using combinations of scan codes and observations", () => {
   const lean = getConsumerGuidance("P0171 and P0174, runs rough at idle");
   assert.match(lean.nextChecks?.[0] ?? "", /compare fuel trims at idle/);

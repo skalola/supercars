@@ -1,5 +1,6 @@
 import { getDiagnosticCodeGuidance } from "./diagnostic-code-guidance";
 import { getJ1939Guidance } from "./j1939-guidance";
+import { getLegacyScanGuidance } from "./legacy-scan-guidance";
 import type { DiagnosticCatalogEntries } from "./diagnostic-catalog";
 import { triageUnresolvedSymptom } from "./symptom-triage";
 import { getVehicleSystemGuidance } from "./vehicle-system-guidance";
@@ -87,6 +88,9 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   const codeGuidance = getDiagnosticCodeGuidance(symptom, followUp, vehicle, codeCatalog, [rawSymptom, rawFollowUp].filter(Boolean).join(". "));
   if (codeGuidance?.urgency === "IMMEDIATE") return codeGuidance;
   const heavyDuty = getJ1939Guidance(rawSymptom, rawFollowUp);
+  if (heavyDuty?.urgency === "IMMEDIATE") return heavyDuty;
+  const legacy = getLegacyScanGuidance(rawSymptom, rawFollowUp);
+  if (legacy) return legacy;
   if (heavyDuty) return heavyDuty;
   if (codeGuidance) {
     const diesel = getDieselCheckProgress(message);

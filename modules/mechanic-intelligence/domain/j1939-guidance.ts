@@ -1,24 +1,9 @@
 import type { ConsumerGuidance } from "./consumer-guidance";
+import { readHeavyDutyScanFields } from "./heavy-duty-scan-fields";
 import { resolveJ1939Reference } from "./j1939-references";
 
 const displaySource = { label: "Freightliner example of an SPN/FMI fault display", href: "https://dtnacontent-dtna.prd.freightliner.com/content/dam/dtna-servicelit/dtna/pspdfs/f545000/f545601.pdf" };
 const stopSource = { label: "Western Star 49X driver’s manual", href: "https://dtnacontent-dtna.prd.freightliner.com/content/dam/enterprise/documents/49X%20Drivers%20Manual_Techlit.pdf#page=45" };
-
-function readScanFields(message: string) {
-  return [...message.matchAll(/\b(SPN|FMI)\b[ \t]*(?:[:#=][ \t]*)?([+-]?[a-z0-9_]+(?:\.[a-z0-9_]+)*)?/gi)].map((match) => ({
-    label: match[1].toUpperCase(),
-    value: /^\d+$/.test(match[2] ?? "") ? Number(match[2]) : NaN,
-    start: match.index,
-    raw: match[0].trimEnd(),
-  }));
-}
-
-export function startsNewJ1939Scan(message: string, previous: string) {
-  const currentFields = readScanFields(message);
-  const previousFields = readScanFields(previous);
-  return ["SPN", "FMI"].every((label) => currentFields.some((field) => field.label === label))
-    && previousFields.some(({ label, value }) => !currentFields.some((field) => field.label === label && field.value === value));
-}
 
 export function getJ1939Guidance(rawSymptom: string, rawFollowUp?: string): ConsumerGuidance | undefined {
   const message = [rawSymptom, rawFollowUp].filter(Boolean).join(". ");
@@ -29,7 +14,7 @@ export function getJ1939Guidance(rawSymptom: string, rawFollowUp?: string): Cons
     sources: [stopSource],
   };
 
-  const fields = readScanFields(message);
+  const fields = readHeavyDutyScanFields(message).filter(({ label }) => label === "SPN" || label === "FMI");
   if (!fields.length) return undefined;
 
   const baseline = { urgency: "UNDETERMINED", sources: [displaySource] } as const;
