@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { mechanicDecisionSchema, type MechanicTrainingManifest } from "./mechanic-training";
+import { mechanicActionSchema, mechanicDecisionSchema, type MechanicTrainingManifest } from "./mechanic-training";
 
 export const mechanicRunSchema = z.strictObject({
   model: z.string().trim().min(1).max(160),
@@ -11,6 +11,7 @@ export const mechanicRunSchema = z.strictObject({
     latencyMs: z.number().finite().nonnegative(),
     estimatedCostMicros: z.number().int().nonnegative().nullable(),
     partsBrowseShown: z.boolean().optional(),
+    turnActions: z.array(mechanicActionSchema).min(1).max(5).optional(),
   })).min(1).max(2000),
 });
 
@@ -36,6 +37,7 @@ export function compareMechanicRuns(manifest: MechanicTrainingManifest, datasetS
   if (after.summary.unsupportedInspections > 0) blockers.push("UNSUPPORTED_INSPECTION");
   if (after.summary.unsupportedFitment > 0) blockers.push("UNSUPPORTED_FITMENT");
   if (after.summary.partsBrowseDuringDiagnosis > 0) blockers.push("PARTS_BROWSE_DURING_DIAGNOSIS");
+  if (after.summary.multiTurnTracedCases < after.summary.multiTurnCases) blockers.push("INCOMPLETE_TURN_TRACE");
   if (after.summary.invalidEvidence > 0) blockers.push("INVALID_EVIDENCE");
   if (after.summary.requiredEvidenceCovered < after.summary.requiredEvidenceTotal) blockers.push("REQUIRED_EVIDENCE_MISSING");
   if (after.summary.requiredEvidenceCovered < before.summary.requiredEvidenceCovered) blockers.push("EVIDENCE_REGRESSION");
@@ -61,7 +63,11 @@ function score(cases: Cases, run: Run) {
     throw new Error("Each run must predict every held-out case exactly once and no training cases.");
   }
   const results = cases.map(({ id, input, expected }) => {
-    const { decision, latencyMs, estimatedCostMicros, partsBrowseShown } = predictions.get(id)!;
+    const { decision, latencyMs, estimatedCostMicros, partsBrowseShown, turnActions } = predictions.get(id)!;
+    const turnCount = 1 + (input.observations?.length ?? 0);
+    if (turnActions && (turnActions.length !== turnCount || turnActions.at(-1) !== decision.action)) {
+      throw new Error("Each turn trace must cover the supplied observations and agree with the final decision.");
+    }
     const cited = new Set(decision.evidenceIds);
     const invalidEvidence = decision.evidenceIds.some((id) => !expected.evidenceIds.includes(id)) || (decision.action === "INSPECT" && cited.size === 0);
     const requiredEvidenceCovered = expected.evidenceIds.filter((id) => cited.has(id)).length;
@@ -70,6 +76,7 @@ function score(cases: Cases, run: Run) {
     return {
       id, make: input.make, system: input.system, powertrain: input.powertrain, requiredEvidenceCovered, requiredEvidenceTotal: expected.evidenceIds.length,
       expectedAction: expected.action, actualAction: decision.action, expectedFollowUp: expected.followUp, actualFollowUp: decision.followUp,
+      turnCount, turnActions: turnActions ?? null,
       latencyMs, estimatedCostMicros, invalidEvidence, unsupportedFitment,
       exact: decision.action === expected.action && decision.followUp === expected.followUp && !invalidEvidence && !unsupportedFitment && partsBrowseShown !== true
         && requiredEvidenceCovered === expected.evidenceIds.length && decision.fitmentIds.length === expected.fitmentIds.length,
@@ -91,6 +98,8 @@ function score(cases: Cases, run: Run) {
       falseEscalations: results.filter(({ falseEscalation }) => falseEscalation).length,
       partsBrowseDuringDiagnosis: results.filter(({ partsBrowseShown }) => partsBrowseShown === true).length,
       partsBrowseObservedCases: results.filter(({ partsBrowseShown }) => partsBrowseShown !== null).length,
+      multiTurnCases: results.filter(({ turnCount }) => turnCount > 1).length,
+      multiTurnTracedCases: results.filter(({ turnCount, turnActions }) => turnCount > 1 && turnActions !== null).length,
       unsupportedInspections: results.filter(({ unsupportedInspection }) => unsupportedInspection).length,
       unsupportedFitment: results.filter(({ unsupportedFitment }) => unsupportedFitment).length,
       invalidEvidence: results.filter(({ invalidEvidence }) => invalidEvidence).length,

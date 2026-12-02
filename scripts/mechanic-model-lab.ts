@@ -11,6 +11,7 @@ const system = [
   "Return one JSON decision with action, followUp, evidenceIds, and fitmentIds.",
   "Actions are ESCALATE, CLARIFY, INSPECT, and ABSTAIN. Only CLARIFY may include a question key.",
   "Question keys are WHEN_OCCURS, VEHICLE_CONFIGURATION, FAULT_CODE, and CONFIRMED_FINDING.",
+  "Read observations in order as later reports for the same case and decide the final action.",
   "Use the supplied evidence IDs. Return fitment IDs only for reviewed and verified compatible parts.",
 ].join(" ");
 
@@ -53,7 +54,7 @@ async function main() {
   if (command === "synthetic-baseline" || command === "consumer-baseline") {
     if (command === "synthetic-baseline" && manifest.mode !== "SYNTHETIC") throw new Error("The synthetic baseline only accepts synthetic cases.");
     const run = mechanicRunSchema.parse({
-      datasetSha256, model: "consumer-guidance-deterministic", contextRevision: "consumer-public-catalog-v1",
+      datasetSha256, model: "consumer-guidance-deterministic", contextRevision: "consumer-public-catalog-v2",
       predictions: evaluation.map(({ id, input }) => {
         const start = performance.now();
         const prediction = evaluateConsumerDiagnosticCase(input);

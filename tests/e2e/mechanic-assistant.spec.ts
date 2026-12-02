@@ -246,6 +246,20 @@ test("uses symptom knowledge to refine an HVAC check across chat turns", async (
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
 
+test("abstains when the report has no symptom and responds when a later observation indicates danger", async ({ page }) => {
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("A former owner said there was a problem but could not describe it.");
+  await first.press("Enter");
+  await expect(page.getByRole("heading", { name: /enough information to assess/ })).toBeVisible();
+  await expect(page.getByRole("list", { name: "What to check next" })).toHaveCount(0);
+  const followUp = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await followUp.fill("My brake pedal just went to the floor.");
+  await followUp.press("Enter");
+  await expect(page.getByRole("heading", { name: "Stop driving as soon as it’s safe" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
+
 test("resumes a previous investigation and keeps the reported evidence", async ({ page }) => {
   await page.goto("/mechanic");
   const first = page.getByRole("textbox", { name: "What’s happening with your car?" });

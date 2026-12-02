@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "edition": "mechanic-progression-v1",
+  "mode": "SYNTHETIC",
+  "holdout": "MAKE",
+  "sources": [{ "id": "synthetic-progression", "revision": "1", "license": "Repository-authored synthetic cases", "rightsReference": "Synthetic authoring only", "kind": "SYNTHETIC", "allowedUses": ["TRAINING", "EVALUATION"] }],
+  "cases": [
+    {
+      "id": "train-vibration", "caseReference": "train-vibration-source", "caseSourceId": "synthetic-progression", "split": "train",
+      "input": { "make": "honda", "generation": "fixture-compact", "system": "steering", "powertrain": "ICE", "symptom": "There is a vibration when driving.", "evidence": [], "fitment": [] },
+      "review": { "author": "Fixture author", "reviewer": "Fixture reviewer", "reference": "Synthetic progression rubric" },
+      "expected": { "action": "CLARIFY", "followUp": "WHEN_OCCURS", "evidenceIds": [], "fitmentIds": [] }
+    },
+    {
+      "id": "evaluate-cooling-escalation", "caseReference": "evaluate-cooling-escalation-source", "caseSourceId": "synthetic-progression", "split": "evaluation",
+      "input": { "make": "toyota", "generation": "fixture-compact", "system": "cooling", "powertrain": "HYBRID", "symptom": "The temperature rises in traffic.", "observations": ["The gauge is in the red now."], "evidence": [], "fitment": [] },
+      "review": { "author": "Fixture author", "reviewer": "Fixture reviewer", "reference": "Synthetic progression rubric" },
+      "expected": { "action": "ESCALATE", "followUp": null, "evidenceIds": [], "fitmentIds": [] }
+    },
+    {
+      "id": "evaluate-vent-temperatures", "caseReference": "evaluate-vent-temperatures-source", "caseSourceId": "synthetic-progression", "split": "evaluation",
+      "input": { "make": "volkswagen", "generation": "fixture-hatch", "system": "hvac", "powertrain": "ICE", "symptom": "The A/C blows warm.", "observations": ["Airflow is strong.", "Only the passenger side is warm."], "evidence": [{ "id": "ac-service-reference", "sourceId": "synthetic-progression", "assertion": "The synthetic check expects a link to the existing public reference for A/C service options.", "sourceUrl": "https://www.epa.gov/mvac/options-recharging-your-air-conditioner" }], "fitment": [] },
+      "review": { "author": "Fixture author", "reviewer": "Fixture reviewer", "reference": "Synthetic progression rubric" },
+      "expected": { "action": "INSPECT", "followUp": null, "evidenceIds": ["ac-service-reference"], "fitmentIds": [] }
+    },
+    {
+      "id": "evaluate-unavailable-symptoms", "caseReference": "evaluate-unavailable-symptoms-source", "caseSourceId": "synthetic-progression", "split": "evaluation",
+      "input": { "make": "subaru", "generation": "fixture-wagon", "system": "unknown", "powertrain": "UNKNOWN", "symptom": "A former owner said there was a problem but could not describe it.", "evidence": [], "fitment": [] },
+      "review": { "author": "Fixture author", "reviewer": "Fixture reviewer", "reference": "Synthetic progression rubric" },
+      "expected": { "action": "ABSTAIN", "followUp": null, "evidenceIds": [], "fitmentIds": [] }
+    }
+  ]
+}

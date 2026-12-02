@@ -11,7 +11,7 @@ node --import tsx scripts/mechanic-case-review.ts packet /secure/draft.json /sec
 node --import tsx scripts/mechanic-case-review.ts template /secure/draft.json /secure/signoff.json
 ```
 
-The review packet contains vehicle context, symptoms, evidence, fitment references, and a fingerprint of the exact draft. It omits model outputs, expected answers, split assignments, and author names. The template supplies an empty decision for each case. Share the packet and template with the named reviewer through the approved private channel.
+The review packet contains vehicle context, the initial symptom and any ordered follow-up observations, evidence, fitment references, and a fingerprint of the exact draft. It omits model outputs, expected answers, split assignments, and author names. The template supplies an empty final decision for each case. Share the packet and template with the named reviewer through the approved private channel.
 
 ## Record the review
 

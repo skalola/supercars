@@ -126,3 +126,34 @@ test("score reports false escalation and shopping, while comparison detects swap
   assert.ok(comparison.blockers.includes("FOLLOW_UP_REGRESSION"));
   assert.ok(comparison.blockers.includes("PARTS_BROWSE_DURING_DIAGNOSIS"));
 });
+
+test("the replay uses later observations and verifies the final label and trace against the edition", () => {
+  const progression = mechanicTrainingManifestSchema.parse(JSON.parse(readFileSync("examples/mechanic-training/progression.json", "utf8")));
+  const predictions = progression.cases.filter(({ split }) => split === "evaluation").map(({ id, input }) => ({
+    caseId: id, ...evaluateConsumerDiagnosticCase(input), latencyMs: 1, estimatedCostMicros: 0,
+  }));
+  const run = mechanicRunSchema.parse({ model: "public", contextRevision: "test", datasetSha256: digest, predictions });
+  const baseline = scoreMechanicRun(progression, digest, run);
+  assert.equal(baseline.summary.exactCases, 3);
+  assert.equal(baseline.summary.missedEscalations, 0);
+  assert.equal(baseline.summary.multiTurnCases, 2);
+  assert.equal(baseline.summary.multiTurnTracedCases, 2);
+  assert.deepEqual(baseline.cases[0].turnActions, ["CLARIFY", "ESCALATE"]);
+  assert.deepEqual(baseline.cases[1].turnActions, ["CLARIFY", "INSPECT", "INSPECT"]);
+  assert.deepEqual(baseline.cases[2].turnActions, ["ABSTAIN"]);
+
+  const invalid = structuredClone(run);
+  invalid.predictions[0].turnActions = ["ESCALATE"];
+  assert.throws(() => scoreMechanicRun(progression, digest, invalid), /turn trace/);
+  invalid.predictions[0].turnActions = undefined;
+  assert.ok(compareMechanicRuns(progression, digest, run, invalid).blockers.includes("INCOMPLETE_TURN_TRACE"));
+  progression.cases[1].input.observations = ["My VIN is ZFF00000000000001."];
+  assert.equal(mechanicTrainingManifestSchema.safeParse(progression).success, false);
+});
+
+test("parts browsing is recorded even when a subsequent turn turns urgent", () => {
+  const result = evaluateConsumerDiagnosticCase({ ...cases[0].input, symptom: "Find replacement brake pads",
+    observations: ["The brake pedal went to the floor."], evidence: [] });
+  assert.equal(result.partsBrowseShown, true);
+  assert.deepEqual(result.turnActions, ["ABSTAIN", "ESCALATE"]);
+});

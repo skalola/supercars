@@ -52,3 +52,11 @@ The branch is ready for controlled consumer and internal provider evaluation. Th
 The [model lab](mechanic-training-and-evaluation.md#run-the-public-assistant-baseline) can evaluate the deterministic consumer path with its actual public code catalog, classify each visible outcome, and score one fingerprinted run. Comparisons flag individual cases that lost a correct question or abstention, even when aggregate counts are unchanged. The four synthetic held-out cases produced two exact matches, zero missed or false escalations, and zero parts browsing links. The remaining mismatches were a clarification where the rubric expected abstention and an inspection that depended on fictional case evidence unavailable to the public Assistant. These cases test the lab. They are not independently confirmed repair outcomes.
 
 Verification included 597 unit tests, 46 browser/API tests, type checking, focused lint, and a production build. The offline run made no provider or database calls.
+
+## Diagnostic conversation replay increment
+
+The Assistant abstains when the owner explicitly says the symptom cannot be described and the report supplies no usable warning, code, or symptom. A later observation can start a new investigation or trigger an immediate safety response. The model lab replays ordered observations through the same investigation state machine and records each action and any parts browsing along the way. Final actions remain the independently reviewable targets in an authorized edition.
+
+The original synthetic edition now scores three of four exact outcomes. The failed case still depends on fictional inspection evidence unavailable to the public Assistant. The new progression edition scores three of three, including a cooling escalation and an HVAC follow-up. Both runs recorded zero missed or false escalations and zero parts browsing links and used no provider or database calls.
+
+Verification included 600 unit tests, 47 browser/API tests, type checking, focused lint, and a production build.

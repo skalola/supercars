@@ -37,6 +37,7 @@ const noCrank = /\b(?:(?:won['’]t|doesn['’]t|didn['’]t|never) (?:crank|tur
 const cranks = /\b(?:cranks?|turns? over) (?:normally|but (?:won['’]t|doesn['’]t) start)\b/i;
 const dashObservation = /\b(?:dash(?:board)?(?: lights?)?|headlights?)\b.{0,38}\b(dim\w*|flicker\w*|bright|normal|stay\w* on|go(?:es)? out|dead|off)\b/i;
 const partsRequest = /^(?:can you |please |help me )?(?:find|browse|look up|search for|shop for|buy)\s+(?:(?:me|an?|some|the|replacement)\s+)*(?:(?:[\w-]+\s+){0,5})(?:parts?|filters?|pads?|rotors?|wipers?|plugs?|belts?|batter(?:y|ies)|sensors?)\b/i;
+const unavailableSymptom = /\b(?:(?:could(?: not|n't)|can(?: not|'t)) describe (?:it|the (?:issue|problem|symptoms?))|(?:no|don['’]t have any) (?:usable |specific )?(?:details|symptom description|firsthand observations?)|(?:nobody|no one) (?:knows|could say) what (?:happened|the issue was))\b/i;
 
 const topics: { match: RegExp; question: string }[] = [
   { match: /\b(?:warning|check engine|dashboard|code [pbcu]\d{4})\b/i,
@@ -58,7 +59,7 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
       sources: [fireSource],
     };
   }
-  if (/\b(?:brakes? (?:failed|stopped working|won['’]t work|don['’]t work)|brake pedal (?:went |goes |sank |sinks )?(?:all the way )?to (?:the )?floor|no resistance (?:in|at|from) (?:the )?brake pedal|(?:lost|no|loss of) (?:braking|steering)|can['’]t steer|steering (?:failed|stopped working))\b/i.test(message)
+  if (/\b(?:brakes? (?:failed|stopped working|won['’]t work|don['’]t work)|brake pedal (?:(?:just|suddenly|now) )?(?:went |goes |sank |sinks )?(?:all the way )?to (?:the )?floor|no resistance (?:in|at|from) (?:the )?brake pedal|(?:lost|no|loss of) (?:braking|steering)|can['’]t steer|steering (?:failed|stopped working))\b/i.test(message)
     || hasContextualSafetyChange("brakes", message, followUp)) {
     return {
       urgency: "IMMEDIATE", title: "Stop driving as soon as it’s safe",
@@ -158,10 +159,17 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   const symptomGuidance = triageUnresolvedSymptom(message, Boolean(followUp)) ?? getVehicleSystemGuidance(message, followUp, vehicle);
   if (symptomGuidance) return symptomGuidance;
 
+  const topic = topics.find(({ match }) => match.test(message));
+  if (!topic && unavailableSymptom.test(message)) return {
+    urgency: "UNDETERMINED", title: "There isn’t enough information to assess the vehicle",
+    detail: "An unspecified problem doesn’t point to a system or a test. Check whether there’s a written inspection, warning message, or service note. If you’re evaluating the vehicle and can’t verify its condition, arrange an independent inspection.",
+    sources: [],
+  };
+
   if (!followUp) return {
     urgency: "UNDETERMINED", title: "Gather one more detail",
     detail: "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
-    question: topics.find(({ match }) => match.test(symptom))?.question ?? "When does it happen, and what changed just before you noticed it?",
+    question: topic?.question ?? "When does it happen, and what changed just before you noticed it?",
     sources: [],
   };
 

@@ -33,6 +33,18 @@ test("uses observations already supplied and keeps parts browsing separate from 
   assert.equal(getConsumerGuidance("Find brake pads", "The brake pedal went to the floor").urgency, "IMMEDIATE");
 });
 
+test("explicitly unavailable symptoms do not generate a speculative check or another question", () => {
+  for (const prompt of ["A former owner said there was a problem but could not describe it.", "There is no symptom description."]) {
+    const unavailable = getConsumerGuidance(prompt);
+    assert.match(unavailable.title, /enough information/);
+    assert.equal(unavailable.question, undefined);
+    assert.equal(unavailable.nextChecks, undefined);
+    assert.equal(unavailable.showParts, undefined);
+  }
+  assert.ok(getConsumerGuidance("There is a vibration while driving.").question);
+  assert.equal(getConsumerGuidance("Nobody knows what happened. My brake pedal just went to the floor.").urgency, "IMMEDIATE");
+});
+
 test("engine code guidance resolves cited definitions, related codes, and an unknown scanner code", () => {
   const known = getConsumerGuidance("Can you explain p0299 and P0171? p0299 was pending.");
   assert.match(known.title, /P0299.*boost pressure/i);

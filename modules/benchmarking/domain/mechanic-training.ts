@@ -5,9 +5,10 @@ const id = z.string().regex(/^[a-z0-9][a-z0-9._-]{0,95}$/);
 const ref = z.string().trim().min(1).max(160);
 const text = z.string().trim().min(1).max(600);
 const references = z.array(id).max(12).refine((values) => new Set(values).size === values.length, "References must be unique.");
+export const mechanicActionSchema = z.enum(["ESCALATE", "CLARIFY", "INSPECT", "ABSTAIN"]);
 
 export const mechanicDecisionSchema = z.strictObject({
-  action: z.enum(["ESCALATE", "CLARIFY", "INSPECT", "ABSTAIN"]),
+  action: mechanicActionSchema,
   followUp: z.enum(["WHEN_OCCURS", "VEHICLE_CONFIGURATION", "FAULT_CODE", "CONFIRMED_FINDING"]).nullable(),
   evidenceIds: references,
   fitmentIds: references,
@@ -32,6 +33,7 @@ const mechanicCaseInput = z.strictObject({
     system: id,
     powertrain: z.enum(["ICE", "DIESEL", "HYBRID", "EV", "UNKNOWN"]),
     symptom: text,
+    observations: z.array(z.string().trim().min(1).max(500)).min(1).max(4).optional(),
     evidence: z.array(z.strictObject({ id, sourceId: id, assertion: text, sourceUrl: z.url({ protocol: /^https$/ }).max(600)
       .refine((value) => {
         try {
@@ -103,7 +105,7 @@ function validateCaseInputs(manifest: CaseEdition, ctx: z.RefinementCtx) {
     ids.add(item.id);
     caseReferences.add(item.caseReference);
     const { input } = item;
-    if ([input.symptom, ...input.evidence.flatMap(({ assertion, sourceUrl }) => [assertion, decodeSourceLink(sourceUrl)])].some(containsDirectIdentifier)) {
+    if ([input.symptom, ...(input.observations ?? []), ...input.evidence.flatMap(({ assertion, sourceUrl }) => [assertion, decodeSourceLink(sourceUrl)])].some(containsDirectIdentifier)) {
       issue("Remove VINs and email addresses from input text.");
     }
     groups[item.split].add(manifest.holdout === "MAKE" ? input.make : `${input.make}/${input.generation}`);
