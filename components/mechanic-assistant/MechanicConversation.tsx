@@ -7,7 +7,7 @@ import { fetchDiagnosticCodeEntries } from "@/lib/mechanic-assistant/code-catalo
 import { CONSUMER_GUIDANCE_LIMIT, getConsumerGuidance, type ConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
 import { extractDiagnosticCodes, getDiagnosticCodeReference } from "@/modules/mechanic-intelligence/domain/diagnostic-code-reference";
 import { resolveDiagnosticMake, type DiagnosticCatalogEntries } from "@/modules/mechanic-intelligence/domain/diagnostic-catalog";
-import { reportsVehicleCheck } from "@/modules/mechanic-intelligence/domain/vehicle-check-follow-up";
+import { advanceDiagnosticInvestigation } from "@/modules/mechanic-intelligence/domain/diagnostic-investigation";
 import { isModuleScopedCode } from "@/modules/mechanic-intelligence/domain/vehicle-diagnostic-references";
 import { GarageVehiclePicker } from "./GarageVehiclePicker";
 import { MechanicAssessment } from "./MechanicAssessment";
@@ -22,11 +22,14 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
   const vehicle = selection.ownerId && selection.ownerId !== session?.userId ? null : selection.vehicle;
   const [draft, setDraft] = useState("");
   const [turns, setTurns] = useState<Turn[]>([]);
+  const [saved, setSaved] = useState<{ viewer: string | null; vehicle: AssistantVehicle | null; turns: Turn[] }>();
   const input = useRef<HTMLTextAreaElement>(null);
   const latest = useRef<HTMLDivElement>(null);
   const nextTurnId = useRef(0);
   const lookupCache = useRef(new Map<string, Promise<DiagnosticCatalogEntries>>());
   const previous = turns.at(-1);
+  const viewer = session?.userId ?? null;
+  const canResume = saved && saved.viewer === viewer && saved.vehicle === vehicle;
 
   useEffect(() => {
     if (previous) latest.current?.scrollIntoView({ block: "nearest" });
@@ -36,24 +39,10 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
     event.preventDefault();
     const message = draft.trim();
     if (!message || message.length > CONSUMER_GUIDANCE_LIMIT) return;
-    const isReportedCheck = previous?.guidance.pendingCheck && reportsVehicleCheck(previous.guidance.pendingCheck, message);
-    const messageCodes = extractDiagnosticCodes(message);
-    const isScopedCodeFollowUp = previous?.guidance.question && messageCodes.some(isModuleScopedCode)
-      && messageCodes.every((code) => extractDiagnosticCodes(previous.observations.join(". ")).includes(code));
-    const newCodeQuestion = previous?.guidance.topic === "DIAGNOSTIC_CODE" && !isReportedCheck && !isScopedCodeFollowUp && messageCodes.length > 0
-      && !/\b(?:also|alongside|along with|as well|too)\b/i.test(message);
-    const continuing = previous && !newCodeQuestion
-      && (previous.guidance.question || previous.guidance.topic === "DIAGNOSTIC_CODE" || previous.guidance.urgency === "IMMEDIATE"
-        || isReportedCheck);
-    const observations = continuing ? [
-      previous.observations[0], ...previous.observations.slice(1).slice(-3), message,
-    ] : [message];
     const identity = vehicle?.mode === "VIN" ? { ...vehicle.identity, vin: vehicle.vin }
       : vehicle ? { year: vehicle.year, makeSlug: vehicle.make.slug, modelSlug: vehicle.model.slug } : { makeSlug: lockedMake?.slug };
-    const followUp = observations.slice(1).join(". ") || undefined;
-    const nextGuidance = getConsumerGuidance(observations[0], followUp, identity);
-    const guidance = previous?.guidance.urgency === "IMMEDIATE" && nextGuidance.urgency !== "IMMEDIATE"
-      ? previous.guidance : nextGuidance;
+    const prior = previous?.ownerId && previous.ownerId !== viewer ? undefined : previous;
+    const { observations, guidance, followUp } = advanceDiagnosticInvestigation(message, identity, prior);
     const id = ++nextTurnId.current;
     const text = observations.join(". ");
     const codes = guidance.urgency === "IMMEDIATE" ? [] : extractDiagnosticCodes(text).filter((code) => !getDiagnosticCodeReference(code) && !isModuleScopedCode(code));
@@ -80,6 +69,10 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
   }
 
   function reset() {
+    const recent = turns.slice(-5);
+    if (previous && !previous.lookingUp && !previous.guidance.showParts && recent.every((turn) => !turn.lookingUp && (!turn.ownerId || turn.ownerId === viewer))) {
+      setSaved({ viewer, vehicle, turns: recent });
+    } else setSaved(undefined);
     setDraft("");
     setTurns([]);
     input.current?.focus();
@@ -108,6 +101,11 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
         </div>
       </> : <div className={styles.empty}>
         <h2>What’s happening with your car?</h2>
+        {canResume && <button type="button" className={styles.secondary} onClick={() => {
+          setTurns(saved.turns);
+          setSaved(undefined);
+          input.current?.focus();
+        }}>Resume last investigation</button>}
       </div>}
       <form className={styles.composer} onSubmit={submit}>
         <textarea

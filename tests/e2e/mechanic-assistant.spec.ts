@@ -245,6 +245,24 @@ test("uses symptom knowledge to refine an HVAC check across chat turns", async (
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
 
+test("resumes a previous investigation and keeps the reported evidence", async ({ page }) => {
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  const followUp = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await first.fill("The A/C blows warm");
+  await first.press("Enter");
+  await followUp.fill("Airflow is strong");
+  await followUp.press("Enter");
+  await expect(page.getByText(/compare the vent temperature/)).toBeVisible();
+  await page.getByRole("button", { name: "New chat" }).click();
+  await expect(page.getByRole("log")).toHaveCount(0);
+  await page.getByRole("button", { name: "Resume last investigation" }).click();
+  await expect(page.getByText("Airflow is strong", { exact: true })).toBeVisible();
+  await followUp.fill("Only the passenger side is warm");
+  await followUp.press("Enter");
+  await expect(page.getByText(/temperature-door response/)).toBeVisible();
+});
+
 test("recognizes common brake and gearbox wording without a fault code", async ({ page }) => {
   await page.goto("/mechanic");
   const composer = page.getByRole("textbox", { name: "What’s happening with your car?" });
