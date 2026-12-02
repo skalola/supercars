@@ -8,7 +8,7 @@ This status follows the December 2, 2026 consolidation plan. The [diagnostic cov
 | 2. Mechanical foundation | Verified foundation | The 21 system guides now have contract-backed component, possible failure and inspection relationships for 15 representative systems. The consumer uses the linked inspection as its general starting check. |
 | 3. Trusted sources | Verified increment | Retained cached vPIC identity, bounded recall staging, the public bulletin index, reviewed-rule retrieval and the cached diagnostic-code catalog. Added bounded, review-only complaint aggregation. Authorized maintenance and broader OEM rights remain data dependencies. |
 | 4. Diagnostic progression | Verified in-session | Extracted reusable progression. The Assistant can resume the most recent investigation after opening a new chat with the same viewer and vehicle. Refresh and cross-device persistence remain open. |
-| 5. Maintenance | Existing foundation | The current evaluator separates documented schedules and due status. Live commercial maintenance needs source-use permission. |
+| 5. Maintenance | Verified increment | The shared evaluator uses the latest documented event, flags conflicting odometer history, and withholds parts guidance for schedule-only results. Live maintenance still needs verified source-use permissions and exact configuration support. |
 | 6. Orchestration | Existing parts workflow | Groq and provider accounting are working paths for bounded parts pilots. Consumer provider orchestration and evaluation are separate work. |
 
 ## Sprint 1 verification
@@ -30,3 +30,7 @@ See the [trusted source assessment](mechanic-intelligence-source-assessment.md) 
 ## Sprint 4 verification
 
 590 unit and 43 browser/API tests passed, along with focused lint, TypeScript, and the production build. The browser scenario resumed an HVAC investigation and applied the new vent-temperature observation without asking for the earlier airflow observation again. The saved context is bounded and lives in the open page. It uses the same vehicle and viewer gate as the active conversation, with no additional database queries.
+
+## Sprint 5 verification
+
+592 unit tests passed with focused lint and TypeScript. Calendar and mileage calculations use one documented service event where its readings are available. Conflicting service history results in a schedule summary and a request for history. The system does not infer an in-service date from the model year. The sandbox uses a synthetic schedule, and Prisma-backed maintenance retains unknown commercial rights until authorized sources are registered. Existing consumer maintenance estimates and alert behavior have their own callers and remain outside this timing change.

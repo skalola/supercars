@@ -69,10 +69,10 @@ async function evaluateService(request: IntelligenceEvaluationRequest, resolutio
       status: scheduleOnly ? "NEEDS_INFORMATION" as const : "ACTIONABLE" as const,
       priority: normalizePriority(rule.priority),
       title: rule.serviceName,
-      explanation: scheduleOnly ? `Documented interval: ${timing.interval}. Previous service or mileage is unknown, so due status cannot be established.`
+      explanation: scheduleOnly ? `Documented interval: ${timing.interval}. ${timing.conflictingHistory ? "Service records or odometer readings conflict. Confirm the history before declaring service due." : "Previous service or mileage is unknown, so due status cannot be established."}`
         : `Documented interval: ${timing.interval}.`,
       confidence: mechanicConfidence(rule.evidence), evidenceIds: [rule.evidence.id],
-      unresolvedAttributes: scheduleOnly ? ["serviceHistory"] : [], inspectionRuleIds: [], serviceProcedureIds: [], componentIds: [], relatedPartTypeIds: rule.relatedPartTypeIds,
+      unresolvedAttributes: scheduleOnly ? ["serviceHistory"] : [], inspectionRuleIds: [], serviceProcedureIds: [], componentIds: [], relatedPartTypeIds: scheduleOnly ? [] : rule.relatedPartTypeIds,
     }];
   });
   return base({
