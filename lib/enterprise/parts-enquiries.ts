@@ -1,4 +1,5 @@
 import "server-only";
+import { enquiryResult } from "./enquiry-result";
 import { continueEnquirySolution, prepareEnquirySolution, solutionSnapshot, unsupportedMaintenanceSnapshot } from "./enquiry-solutions";
 import { AUTOMOTIVE_DEMO_SOURCE, automotiveDemoRecords, isAutomotiveDemoSource } from "@/modules/demand-recovery/domain/automotive-demo";
 import { createHash } from "node:crypto";
@@ -8,7 +9,7 @@ import { getPartnerImportMembership } from "@/lib/enterprise/partner-import-acce
 import { RecoveryAgentRunError, runRecoveryAgent } from "@/lib/enterprise/recovery-agent-runs";
 import { validateDatasetImport } from "@/modules/demand-recovery/domain/dataset-import";
 import { PARTNER_IMPORT_MAX_BYTES, PARTNER_IMPORT_VERSION } from "@/modules/demand-recovery/domain/partner-import";
-import { PARTS_ENQUIRY_VERSION, partsEnquiryIdempotencyKeySchema, partsEnquirySchema, enquiryVehicleSchema } from "@/modules/demand-recovery/domain/enquiry-contract";
+import { partsEnquiryIdempotencyKeySchema, partsEnquirySchema, enquiryVehicleSchema } from "@/modules/demand-recovery/domain/enquiry-contract";
 import { canAccessManufacturer, type EnterprisePrincipal } from "@/modules/enterprise/domain/api-client";
 import { reserveEnterpriseUsage } from "@/lib/enterprise/commercial-api-access";
 import { resolveAssistantVin, vehiclesConflict } from "./enquiry-vehicle";
@@ -17,6 +18,8 @@ import { nhtsaVinIdentityProvider, prismaVehicleCatalogResolver } from "@/lib/ve
 import { applyExplicitClarification, inferEnquiryVehicle } from "@/modules/demand-recovery/domain/enquiry-context";
 import { followUpFromSnapshot, inspectPartsDataset } from "@/modules/demand-recovery/domain/assistant-inspection";
 import { explicitProductConfiguration, explicitStockQuantity, routeAdviserEnquiry } from "@/modules/demand-recovery/domain/adviser-intent";
+import { retailerAdviserAllows } from "@/modules/demand-recovery/domain/retailer-capabilities";
+import { isDiagnosticObjective } from "@/modules/intelligence-orchestration/domain/agent-capability-policy";
 
 type Actor = { organizationId: string; actorUserId: string };
 type RunActor = { organizationId: string; actorUserId: string | null; credential?: EnterprisePrincipal };
@@ -203,6 +206,7 @@ async function executeEnquiry(actor: RunActor, rawInput: unknown, rawKey: unknow
   if (!parsed.success || !key.success) throw new RecoveryAgentRunError("ENQUIRY_INPUT_INVALID", 400);
   const input = parsed.data;
   if (actor.credential && (("intent" in input && !input.solutionVersion) || ("datasetRevisionId" in input && (input.task || input.productReference || input.configuration)))) throw new RecoveryAgentRunError("ENQUIRY_INPUT_INVALID", 400);
+  if (isDiagnosticObjective(input.message)) throw new RecoveryAgentRunError("CAPABILITY_NOT_ALLOWED", 403);
   const metering: { remaining: number | null; resetsAt: string | null } = { remaining: null, resetsAt: null };
   const reserveExecutionUnit = actor.credential ? async (tx: Prisma.TransactionClient, now: Date) => {
     const result = await reserveEnterpriseUsage(tx, actor.credential!, PARTS_ENQUIRY_OPERATION, now);
@@ -234,6 +238,8 @@ async function startEnquiry(actor: ExecutionActor, original: Extract<ReturnType<
     ? { ...original, ...routed, configuration: original.configuration ?? explicitProductConfiguration(original.message, dataset.records, routed.productReference) }
     : original;
   const inspection = input.task === "CHECK_FITMENT" || input.task === "CHECK_STOCK" ? input.task : null;
+  if (inspection && !retailerAdviserAllows(inspection, inspection === "CHECK_STOCK" ? "STOCK" : "FITMENT")) throw new RecoveryAgentRunError("CAPABILITY_NOT_ALLOWED", 403);
+  if (!inspection && !retailerAdviserAllows("FIND_PART", "SHOPPING")) throw new RecoveryAgentRunError("CAPABILITY_NOT_ALLOWED", 403);
   if (inspection && !input.productReference) throw new RecoveryAgentRunError("PRODUCT_REFERENCE_REQUIRED", 422);
   const inferred = structured && inspection !== "CHECK_STOCK" ? inferEnquiryVehicle(input.message, dataset.records) : null;
   if (input.vehicle && inferred && await vehiclesConflict(input.vehicle, inferred)) {
@@ -435,23 +441,6 @@ export async function getEnquiryConversation(actor: Actor, conversationId: strin
   if (!conversation) throw new RecoveryAgentRunError("CONVERSATION_NOT_FOUND", 404);
   const { runs, ...context } = conversation;
   return { ...context, turns: runs.reverse().map((run) => ({ message: run.conversationMessage, result: enquiryResult(run) })) };
-}
-
-function enquiryResult(run: { id: string; conversationId: string | null; status: string; result: Prisma.JsonValue; interpretation: Prisma.JsonValue; totalTokens: number | null; durationMs: number | null; lastErrorCode: string | null; retryAt: Date | null }) {
-  const result = isObject(run.result) && Array.isArray(run.result.cases) ? run.result.cases[0] : null;
-  const decision = isObject(result) ? result : null;
-  const interpretation = isObject(run.interpretation) ? run.interpretation : null;
-  return {
-    version: PARTS_ENQUIRY_VERSION, runId: run.id, conversationId: run.conversationId, executionState: run.status,
-    decisionState: decision?.status ?? null, summary: isObject(run.result) ? run.result.summary ?? interpretation?.explanation ?? null : interpretation?.explanation ?? null,
-    task: isObject(run.result) ? run.result.task ?? null : null,
-    component: interpretation?.requestedComponent ?? null, caseId: decision?.id ?? null, productReference: decision?.productReference ?? null,
-    evidenceReferences: decision?.evidenceReferences ?? [], questions: decision?.questions ?? [], reasons: decision?.reasons ?? [],
-    unresolvedConditions: interpretation?.unresolvedConditions ?? [],
-    ...(isObject(run.result) && isObject(run.result.solution) ? { solution: run.result.solution } : {}),
-    qualification: isObject(run.result) && isObject(run.result.qualification) ? run.result.qualification : null,
-    usage: { totalTokens: run.totalTokens, durationMs: run.durationMs }, error: run.lastErrorCode, retryAt: run.retryAt,
-  };
 }
 
 function assertSourceSize(source: unknown) {

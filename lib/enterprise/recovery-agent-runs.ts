@@ -11,6 +11,8 @@ import { interpretRecoveryRequest, RecoveryAgentProviderError, type ProviderUsag
 import { previewPartnerImport } from "@/modules/demand-recovery/domain/partner-import";
 import { explicitProductConfiguration } from "@/modules/demand-recovery/domain/adviser-intent";
 import { planRecoveryCases } from "@/modules/demand-recovery/domain/recovery-case-planner";
+import { retailerRecoveryAllows } from "@/modules/demand-recovery/domain/retailer-capabilities";
+import { isDiagnosticObjective } from "@/modules/intelligence-orchestration/domain/agent-capability-policy";
 import { resolveVehicle } from "@/modules/vehicle-resolution/application/resolve-vehicle";
 import { nhtsaVinIdentityProvider, prismaVehicleCatalogResolver } from "@/lib/vehicles/vehicle-resolution-adapters";
 
@@ -48,6 +50,8 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
   if (!initialPreview.valid) throw Object.assign(new RecoveryAgentRunError("IMPORT_VALIDATION_FAILED", 422), { issues: initialPreview.issues });
   const requestRecords = source.records.filter((record): record is Record<string, unknown> => isRecord(record) && record.kind === "UNRESOLVED_REQUEST");
   if (requestRecords.length !== 1) throw new RecoveryAgentRunError("ONE_UNRESOLVED_REQUEST_REQUIRED", 422);
+  const objective = isDiagnosticObjective(String(requestRecords[0].requestText)) ? "DIAGNOSIS" : "SHOPPING";
+  if (objective === "DIAGNOSIS") throw new RecoveryAgentRunError("CAPABILITY_NOT_ALLOWED", 403);
   const inputHash = fingerprint(input.turn ? { source, turn: input.turn, parentRunId: input.parentRunId, environment: input.credential?.environment } : source);
   const provider = "GROQ";
   const model = process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-20b";
@@ -62,7 +66,10 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
   try {
     const request = requestRecords[0];
     const providerResult = await interpretRecoveryRequest(String(request.requestText).replace(/\b[A-HJ-NPR-Z0-9]{17}\b/gi, "[VIN supplied separately]"),
-      (toolRequest) => retrieveEvidence(source, request, toolRequest, !input.turn), recoveryAiLimits().runTokens, {
+      async (toolRequest) => {
+        if (!retailerRecoveryAllows(toolRequest.toolPlan, objective)) throw new RecoveryAgentProviderError("CAPABILITY_NOT_ALLOWED");
+        return retrieveEvidence(source, request, toolRequest, !input.turn);
+      }, recoveryAiLimits().runTokens, {
         reserve: async (tokens) => { await reserveProviderCall(run.value.id, tokens); reserved = tokens; },
       });
     providerUsage = providerResult;
@@ -119,7 +126,7 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
     const allowance = run.allowance && !usage?.providerRequests
       ? { ...run.allowance, remaining: Math.min(run.allowance.limit, run.allowance.remaining + 1) } : run.allowance;
     if (error instanceof RecoveryAgentRunError) throw Object.assign(new RecoveryAgentRunError(code, error.status, retryAt, allowance, true), "issues" in error ? { issues: error.issues } : {});
-    if (error instanceof RecoveryAgentProviderError) throw new RecoveryAgentRunError(code, code === "PROVIDER_NOT_CONFIGURED" ? 503 : code === "PROVIDER_RATE_LIMITED" ? 429 : 502, retryAt, allowance, true);
+    if (error instanceof RecoveryAgentProviderError) throw new RecoveryAgentRunError(code, code === "CAPABILITY_NOT_ALLOWED" ? 403 : code === "PROVIDER_NOT_CONFIGURED" ? 503 : code === "PROVIDER_RATE_LIMITED" ? 429 : 502, retryAt, allowance, true);
     throw error;
   }
 }

@@ -8,6 +8,8 @@ import { getDieselCheckProgress, getDieselEvUrgency, getEvCheckProgress } from "
 import { getAdditionalUrgentVehicleGuidance } from "./vehicle-urgent-guidance";
 import { hasAmbiguousScanCode, normalizeDiagnosticWording } from "./diagnostic-wording";
 import type { DiagnosticBulletinLink, DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
+import { capabilityAllowed, isDiagnosticObjective } from "@/modules/intelligence-orchestration/domain/agent-capability-policy";
+import { MECHANIC_GENERAL_PROFILES } from "./assistant-profiles";
 
 export const CONSUMER_GUIDANCE_LIMIT = 500;
 const recallSource = { label: "NHTSA recall lookup", href: "https://www.nhtsa.gov/recalls" };
@@ -139,7 +141,8 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
     };
   }
 
-  if (partsRequest.test(symptom) && !topics.some(({ match }) => match.test(message)) && !/\b(?:because|after|fix|problem|symptom|failed|failing|broken|smell)\b/i.test(message)) return {
+  if (partsRequest.test(symptom) && !isDiagnosticObjective(message) && !topics.some(({ match }) => match.test(message)) && !/\b(?:because|after|fix|problem|symptom|failed|failing|broken|smell)\b/i.test(message)
+    && capabilityAllowed({ profile: MECHANIC_GENERAL_PROFILES.CONSUMER, intent: "SHOPPING", grants: ["FIND_PART"] }, "FIND_PART")) return {
     urgency: "UNDETERMINED", title: "Browse the parts catalog",
     detail: "Add your vehicle to narrow the catalog by make and model. Check the exact year, trim, and fitment before ordering.",
     showParts: true,

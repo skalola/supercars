@@ -8,7 +8,7 @@ export const manufacturerMechanicProfiles = MAKER_SITE_CONFIGS
 export function resolveMechanicDeliveryProfile(input:
   | { surface: "HOME" }
   | { surface: "MANUFACTURER"; hostname: string }
-  | { surface: "DEVELOPER"; workflow: "PARTS_MAKER" | "SERVICE_SHOP" }
+  | { surface: "DEVELOPER"; workflow: "PARTS_RETAILER" | "PARTS_MAKER" | "SERVICE_SHOP" }
 ) {
   if (input.surface === "HOME") return MECHANIC_GENERAL_PROFILES.CONSUMER;
   if (input.surface === "DEVELOPER") return MECHANIC_GENERAL_PROFILES[input.workflow];

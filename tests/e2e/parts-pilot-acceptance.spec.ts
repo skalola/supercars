@@ -35,6 +35,16 @@ test("synthetic retailer acceptance reconciles live-path requests, replay, and q
     };
     const credential = await createCredential("parts:enquiry:execute");
     const reporting = await createCredential("parts:usage:read");
+    const diagnosticPayload = { datasetRevisionId: revision, message: "What does P0302 mean? Diagnose the engine shake and suggest a new part.", solutionVersion: "1.0" };
+    const diagnosticHeaders = { Authorization: `Bearer ${credential}`, "Idempotency-Key": "diagnosis-boundary" };
+    const diagnostic = await request.post("/api/v1/parts/enquiries", { headers: diagnosticHeaders, data: diagnosticPayload });
+    expect(diagnostic.status()).toBe(403);
+    expect((await diagnostic.json()).error.code).toBe("CAPABILITY_NOT_ALLOWED");
+    const forged = await request.post("/api/v1/parts/enquiries", { headers: diagnosticHeaders, data: {
+      ...diagnosticPayload, profile: "consumer", grants: ["ASSESS_SYMPTOM"], toolPlan: ["CHECK_APPLICATION"],
+    } });
+    expect(forged.status()).toBe(400);
+    expect(await db.enterpriseRecoveryAgentRun.count({ where: { organizationId: org } })).toBe(0);
     const manifest = partsPilotManifest.parse(JSON.parse(await readFile("examples/parts-pilot/ferrari-synthetic.json", "utf8")));
     const report = await runPartsPilotAcceptance(manifest, { origin: baseURL!, credential, revision, executionId: "fixture-v1" });
     expect(report.reports, JSON.stringify(report.reports)).toHaveLength(4);
