@@ -8,16 +8,34 @@ const references = z.array(id).max(12).refine((values) => new Set(values).size =
 export const mechanicActionSchema = z.enum(["ESCALATE", "CLARIFY", "INSPECT", "ABSTAIN"]);
 const followUpSchema = z.enum(["WHEN_OCCURS", "VEHICLE_CONFIGURATION", "FAULT_CODE", "CONFIRMED_FINDING"]).nullable();
 const turnDecision = { action: mechanicActionSchema, followUp: followUpSchema };
+const observationLink = z.strictObject({ hypothesisId: id, observationId: id, direction: z.enum(["SUPPORTS", "CONTRADICTS"]) });
+const observationLinks = z.array(observationLink).max(24)
+  .refine((links) => new Set(links.map(({ hypothesisId, observationId }) => `${hypothesisId}/${observationId}`)).size === links.length,
+    "An observation can have only one direction for a hypothesis.");
+const reasoningRubric = z.strictObject({
+  requiredHypothesisIds: references,
+  allowedHypothesisIds: references,
+  leadingHypothesisId: id.optional(),
+  requiredLinks: observationLinks,
+  allowedLinks: observationLinks,
+});
+const reasoningTrace = z.strictObject({
+  hypothesisIds: references,
+  observationLinks,
+}).refine(({ hypothesisIds, observationLinks }) => observationLinks.every(({ hypothesisId }) => hypothesisIds.includes(hypothesisId)),
+  "Observation links require a hypothesis listed on the same turn.");
 
 export const mechanicEvaluationRubricSchema = z.strictObject({
   checks: z.array(z.strictObject({ id, text })).max(24),
-  turns: z.array(z.strictObject({ ...turnDecision, requiredCheckIds: references, allowedCheckIds: references })).min(1).max(5),
+  observationTimeline: z.array(z.strictObject({ id, introducedAt: z.number().int().min(1).max(5) })).max(24).optional(),
+  turns: z.array(z.strictObject({ ...turnDecision, requiredCheckIds: references, allowedCheckIds: references, reasoning: reasoningRubric.optional() })).min(1).max(5),
 });
 
 export const mechanicTurnTraceSchema = z.array(z.strictObject({
   ...turnDecision,
   checkIds: references,
   unmatchedCheckCount: z.number().int().min(0).max(24),
+  reasoning: reasoningTrace.optional(),
 })).min(1).max(5);
 
 export const mechanicDecisionSchema = z.strictObject({
@@ -108,6 +126,19 @@ export const mechanicTrainingManifestSchema = z.strictObject({
       if (turns.some(({ action, followUp, requiredCheckIds, allowedCheckIds }) => (action === "CLARIFY") !== Boolean(followUp)
         || requiredCheckIds.some((id) => !allowedCheckIds.includes(id)) || allowedCheckIds.some((id) => !checkIds.has(id))
         || (action === "ESCALATE" && allowedCheckIds.length > 0))) issue("Rubric turns require valid follow-up and check references. Escalation takes priority over routine checks.");
+      const timeline = new Map(evaluationRubric.observationTimeline?.map(({ id, introducedAt }) => [id, introducedAt]));
+      if (timeline.size !== (evaluationRubric.observationTimeline?.length ?? 0) || [...timeline.values()].some((turn) => turn > turns.length)) {
+        issue("Observation IDs must be unique and start on a turn in this case.");
+      }
+      if (turns.some(({ reasoning, action }, index) => reasoning && (
+        reasoning.requiredHypothesisIds.some((id) => !reasoning.allowedHypothesisIds.includes(id))
+        || (reasoning.leadingHypothesisId && !reasoning.requiredHypothesisIds.includes(reasoning.leadingHypothesisId))
+        || reasoning.allowedLinks.some(({ hypothesisId, observationId }) => !reasoning.allowedHypothesisIds.includes(hypothesisId)
+          || (timeline.get(observationId) ?? Infinity) > index + 1)
+        || reasoning.requiredLinks.some((link) => !reasoning.requiredHypothesisIds.includes(link.hypothesisId)
+          || !reasoning.allowedLinks.some((allowed) => mechanicObservationLinkKey(allowed) === mechanicObservationLinkKey(link)))
+        || (action === "ESCALATE" && reasoning.allowedHypothesisIds.length > 0)
+      ))) issue("Reasoning rubrics must reference allowed hypotheses and observations available on that turn.");
     }
   }
 });
@@ -151,6 +182,13 @@ function validateCaseInputs(manifest: CaseEdition, ctx: z.RefinementCtx) {
 
 export type MechanicTrainingManifest = z.infer<typeof mechanicTrainingManifestSchema>;
 export type MechanicDecision = z.infer<typeof mechanicDecisionSchema>;
+export type MechanicReasoningRubric = z.infer<typeof reasoningRubric>;
+export type MechanicReasoningTrace = z.infer<typeof reasoningTrace>;
+export type MechanicObservationLink = z.infer<typeof observationLink>;
+
+export function mechanicObservationLinkKey({ hypothesisId, observationId, direction }: MechanicObservationLink) {
+  return `${hypothesisId}/${observationId}/${direction}`;
+}
 
 export function normalizeEvaluationCheck(value: string) {
   return value.trim().replace(/\s+/g, " ");

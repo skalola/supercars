@@ -21,6 +21,8 @@ Fill in the reviewer identifier and a reference to their actual sign-off. Leave 
 
 For a held-out case, the reviewer can also add an `evaluationRubric` alongside `expected` in the sign-off. Give each approved check an ID and wording, then assign the action, follow-up, and required and allowed check IDs for each turn in order. Use the final expected action and follow-up in the last row. The scorer keeps these labels in the private edition.
 
+When reviewing reasoning, assign stable IDs to case observations and mark the first turn each observation was available. Record the required and allowed hypotheses and their supporting or contradictory observations on each graded turn. Leave the optional leading hypothesis unset when several candidates are reasonable. [Reasoning trace fields](mechanic-training-and-evaluation.md)
+
 ```sh
 node --import tsx scripts/mechanic-case-review.ts merge /secure/draft.json /secure/signoff.json /secure/reviewed-edition.json
 node --import tsx scripts/mechanic-model-lab.ts check /secure/reviewed-edition.json

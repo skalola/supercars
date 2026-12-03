@@ -46,6 +46,10 @@ An evaluation case can include an `evaluationRubric` with approved check IDs and
 
 The scorer reports late or unnecessary escalation, unnecessary questions, missing checks, and unsupported checks. It can detect a regression on an earlier turn even when the final action matches. Legacy editions and runs still work with the original action rubric. The detailed trace becomes required for comparison whenever the case has a detailed rubric.
 
+For hypothesis grading, add `observationTimeline` to the case rubric. Give each observation an ID and its first available turn with `introducedAt`. Turn 1 is the initial symptom. A turn’s optional `reasoning` rubric specifies required and allowed hypothesis IDs and observation links, plus an optional leading hypothesis. Each link records a hypothesis ID, an observation ID, and a `SUPPORTS` or `CONTRADICTS` direction.
+
+In a scored run, record the hypotheses in priority order and the observation links actually expressed on that turn. An empty trace indicates that the adjudicator observed no hypotheses or links. An omitted trace means coverage is missing. The scorer separates early use of a later observation, reversed evidence, unsupported hypotheses, and omissions. External traces require independent adjudication or a trusted extraction from what the model actually produced. The public replay records the visible checks and actions. Structured hypothesis traces come from separately instrumented or adjudicated runs.
+
 Use [the single-turn edition](../examples/mechanic-training/synthetic.json) or [the progression edition](../examples/mechanic-training/progression.json) to exercise the pipeline. Independent outcomes are required for accuracy or release claims.
 
 ## Current status

@@ -150,4 +150,10 @@ The fixtures exercise switching conditions, negated symptoms, rear vents, produc
 
 The model lab now grades the action, question category, and expected or unsupported next checks at each rubricked turn. The independent review workflow can attach this rubric to held-out cases. The original edition format and final-action scoring remain supported, and detailed rubrics stay out of model inputs.
 
-The deterministic baseline matched all seven detailed turns across three synthetic scenarios. A controlled comparison kept all three final decisions and changed two earlier turns. It exposed a delayed safety escalation, an unnecessary question, a missing check, and two unsupported check suggestions. These fixtures verify the grader. Independent case review, live model comparison, and hypothesis and observation-use grading remain open. [Model lab and replay instructions](mechanic-training-and-evaluation.md)
+The deterministic baseline matched all seven detailed turns across three synthetic scenarios. A controlled comparison kept all three final decisions and changed two earlier turns. It exposed a delayed safety escalation, an unnecessary question, a missing check, and two unsupported check suggestions. These fixtures verify the grader. [Model lab and replay instructions](mechanic-training-and-evaluation.md)
+
+### Sprint 6 hypothesis and observation grading
+
+The rubric now records which observations were available on each turn, which hypotheses may be considered or prioritized, and whether an observation supports or contradicts each hypothesis. The scorer distinguishes missing traces from explicit abstention and flags later evidence used too early, reversed links, omitted evidence, and unsupported hypotheses.
+
+One controlled synthetic HVAC case scored two reasoning turns. The structured ranker withheld hypotheses at the first graded turn and correctly linked the later vent finding to its candidate on the second. A tampered trace with the same final decision failed both reasoning turns. This is a regression check for the rubric and ranker. Broader independently reviewed coverage and live provider comparisons remain open.

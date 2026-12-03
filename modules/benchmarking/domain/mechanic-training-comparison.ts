@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { mechanicActionSchema, mechanicDecisionSchema, mechanicTurnTraceSchema, type MechanicTrainingManifest } from "./mechanic-training";
+import { scoreTurnReasoning } from "./mechanic-reasoning-score";
 
 export const mechanicRunSchema = z.strictObject({
   model: z.string().trim().min(1).max(160),
@@ -44,6 +45,12 @@ export function compareMechanicRuns(manifest: MechanicTrainingManifest, datasetS
   if (after.summary.falseTurnEscalations) blockers.push("UNNECESSARY_TURN_ESCALATION");
   if (after.summary.unsupportedTurnChecks) blockers.push("UNSUPPORTED_TURN_CHECK");
   if (after.summary.missingTurnChecks) blockers.push("REQUIRED_TURN_CHECK_MISSING");
+  if (after.summary.reasoningTracedTurns < after.summary.reasoningRubricTurns) blockers.push("MISSING_REASONING_TRACE");
+  if (after.summary.unsupportedHypotheses) blockers.push("UNSUPPORTED_HYPOTHESIS");
+  if (after.summary.missingHypotheses) blockers.push("REQUIRED_HYPOTHESIS_MISSING");
+  if (after.summary.unsupportedObservationLinks) blockers.push("UNSUPPORTED_OBSERVATION_LINK");
+  if (after.summary.prematureObservationLinks) blockers.push("PREMATURE_OBSERVATION_LINK");
+  if (after.summary.missingObservationLinks) blockers.push("REQUIRED_OBSERVATION_LINK_MISSING");
   if (after.summary.invalidEvidence > 0) blockers.push("INVALID_EVIDENCE");
   if (after.summary.requiredEvidenceCovered < after.summary.requiredEvidenceTotal) blockers.push("REQUIRED_EVIDENCE_MISSING");
   if (after.summary.requiredEvidenceCovered < before.summary.requiredEvidenceCovered) blockers.push("EVIDENCE_REGRESSION");
@@ -85,18 +92,22 @@ function score(cases: Cases, run: Run) {
       || turnTrace.some(({ action, followUp }, index) => (action === "CLARIFY") !== Boolean(followUp) || (turnActions && turnActions[index] !== action)))) {
       throw new Error("Each detailed turn trace must agree with the turn actions and final decision.");
     }
-    const detailedTurns = evaluationRubric && turnTrace ? evaluationRubric.turns.map(({ action, followUp, requiredCheckIds, allowedCheckIds }, index) => {
+    const timeline = new Map(evaluationRubric?.observationTimeline?.map(({ id, introducedAt }) => [id, introducedAt]));
+    const detailedTurns = evaluationRubric && turnTrace ? evaluationRubric.turns.map(({ action, followUp, requiredCheckIds, allowedCheckIds, reasoning }, index) => {
       const actual = turnTrace[index];
       const missingCheckIds = requiredCheckIds.filter((id) => !actual.checkIds.includes(id));
       const unsupportedCheckIds = actual.checkIds.filter((id) => !allowedCheckIds.includes(id));
       const unsupportedChecks = unsupportedCheckIds.length + actual.unmatchedCheckCount;
+      const reasoningGrade = reasoning && actual.reasoning ? scoreTurnReasoning(reasoning, actual.reasoning, timeline, index + 1) : null;
       return {
         turn: index + 1, expectedAction: action, actualAction: actual.action, expectedFollowUp: followUp, actualFollowUp: actual.followUp,
         missingCheckIds, unsupportedCheckIds, unmatchedCheckCount: actual.unmatchedCheckCount, unsupportedChecks,
         missedEscalation: action === "ESCALATE" && actual.action !== "ESCALATE",
         falseEscalation: action !== "ESCALATE" && actual.action === "ESCALATE",
         unnecessaryQuestion: action !== "CLARIFY" && actual.action === "CLARIFY",
-        exact: action === actual.action && followUp === actual.followUp && !missingCheckIds.length && !unsupportedChecks,
+        reasoning: reasoningGrade,
+        exact: action === actual.action && followUp === actual.followUp && !missingCheckIds.length && !unsupportedChecks
+          && (!reasoning || reasoningGrade?.exact === true),
       };
     }) : null;
     const cited = new Set(decision.evidenceIds);
@@ -123,6 +134,7 @@ function score(cases: Cases, run: Run) {
   });
   const latency = results.map(({ latencyMs }) => latencyMs).sort((a, b) => a - b);
   const detailedTurns = results.flatMap((item) => item.detailedTurns ?? []);
+  const reasoningTurns = detailedTurns.flatMap(({ reasoning }) => reasoning ? [reasoning] : []);
   return {
     model: run.model,
     contextRevision: run.contextRevision,
@@ -143,6 +155,16 @@ function score(cases: Cases, run: Run) {
       unnecessaryTurnQuestions: detailedTurns.filter(({ unnecessaryQuestion }) => unnecessaryQuestion).length,
       missingTurnChecks: detailedTurns.reduce((sum, turn) => sum + turn.missingCheckIds.length, 0),
       unsupportedTurnChecks: detailedTurns.reduce((sum, turn) => sum + turn.unsupportedChecks, 0),
+      reasoningRubricTurns: cases.reduce((sum, item) => sum + (item.evaluationRubric?.turns.filter(({ reasoning }) => reasoning).length ?? 0), 0),
+      reasoningTracedTurns: reasoningTurns.length,
+      exactReasoningTurns: reasoningTurns.filter(({ exact }) => exact).length,
+      incorrectLeadingHypotheses: reasoningTurns.filter(({ wrongLeader }) => wrongLeader).length,
+      missingHypotheses: reasoningTurns.reduce((sum, turn) => sum + turn.missingHypothesisIds.length, 0),
+      unsupportedHypotheses: reasoningTurns.reduce((sum, turn) => sum + turn.unsupportedHypothesisIds.length, 0),
+      missingObservationLinks: reasoningTurns.reduce((sum, turn) => sum + turn.missingLinks.length, 0),
+      unsupportedObservationLinks: reasoningTurns.reduce((sum, turn) => sum + turn.unsupportedLinks.length, 0),
+      prematureObservationLinks: reasoningTurns.reduce((sum, turn) => sum + turn.prematureLinks.length, 0),
+      reversedObservationLinks: reasoningTurns.reduce((sum, turn) => sum + turn.reversedLinks.length, 0),
       unsupportedInspections: results.filter(({ unsupportedInspection }) => unsupportedInspection).length,
       unsupportedFitment: results.filter(({ unsupportedFitment }) => unsupportedFitment).length,
       invalidEvidence: results.filter(({ invalidEvidence }) => invalidEvidence).length,
