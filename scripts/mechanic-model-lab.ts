@@ -13,7 +13,8 @@ import { compareMechanicMatrix, mechanicMatrixSchema } from "@/modules/benchmark
 import { assessMechanicTrainingEdition, projectMechanicModelInput } from "@/modules/benchmarking/domain/mechanic-training-readiness";
 import { automotiveCompetencyCoverage } from "@/modules/mechanic-intelligence/domain/automotive-competencies";
 import { getEngineeringEvidenceForReview } from "@/modules/mechanic-intelligence/domain/engineering-assertions";
-import { engineeringAssertionDigest, parseEngineeringApprovals } from "@/modules/mechanic-intelligence/application/engineering-approval";
+import { engineeringAssertionDigest, parseEngineeringApprovals, prepareEngineeringReview } from "@/modules/mechanic-intelligence/application/engineering-approval";
+import { previewEngineeringComparison } from "@/modules/benchmarking/domain/engineering-comparison-preview";
 
 const system = [
   "Return one JSON decision with action, followUp, evidenceIds, and fitmentIds.",
@@ -47,6 +48,16 @@ async function main() {
     }, null, 2));
     return;
   }
+  if (command === "engineering-review" && manifestFile && first && !second && !extra.length) {
+    const { packet, template } = prepareEngineeringReview(manifestFile);
+    await mkdir(first, { mode: 0o700 });
+    await Promise.all([
+      writeFile(join(first, "review-packet.json"), JSON.stringify(packet, null, 2) + "\n", { flag: "wx", mode: 0o600 }),
+      writeFile(join(first, "approvals-template.json"), JSON.stringify(template, null, 2) + "\n", { flag: "wx", mode: 0o600 }),
+    ]);
+    console.log(JSON.stringify({ domain: packet.domain, pending: packet.assertions.length }));
+    return;
+  }
   if (command === "coverage" && !manifestFile) {
     console.log(JSON.stringify(mechanic100Coverage(), null, 2));
     return;
@@ -65,15 +76,20 @@ async function main() {
   }
   if (!manifestFile || extra.length || !(
     (["check", "training-readiness", "synthetic-baseline", "consumer-baseline"].includes(command) && !first && !second)
-    || (["prepare", "score", "compare-matrix"].includes(command) && first && !second)
+    || (["prepare", "score", "compare-matrix", "engineering-preview"].includes(command) && first && !second)
     || (command === "compare" && first && second)
   )) {
-    throw new Error("Usage: tsx scripts/mechanic-model-lab.ts competency-coverage | engineering-evidence COMPETENCY_ID | engineering-approvals FILE | coverage | ranking-baseline | retrieval-baseline | check MANIFEST | training-readiness MANIFEST | prepare MANIFEST NEW_DIRECTORY | consumer-baseline MANIFEST | score MANIFEST RUN | compare MANIFEST BASELINE CANDIDATE | compare-matrix MANIFEST MATRIX");
+    throw new Error("Usage: tsx scripts/mechanic-model-lab.ts competency-coverage | engineering-evidence COMPETENCY_ID | engineering-review DOMAIN NEW_DIRECTORY | engineering-approvals FILE | engineering-preview MANIFEST APPROVALS | coverage | ranking-baseline | retrieval-baseline | check MANIFEST | training-readiness MANIFEST | prepare MANIFEST NEW_DIRECTORY | consumer-baseline MANIFEST | score MANIFEST RUN | compare MANIFEST BASELINE CANDIDATE | compare-matrix MANIFEST MATRIX");
   }
 
   const manifestBytes = await readBounded(manifestFile);
   const datasetSha256 = createHash("sha256").update(manifestBytes).digest("hex");
   const manifest = mechanicTrainingManifestSchema.parse(JSON.parse(manifestBytes));
+  if (command === "engineering-preview") {
+    const approvals = parseEngineeringApprovals(await readBounded(first));
+    console.log(JSON.stringify({ datasetSha256, ...previewEngineeringComparison(manifest, approvals, new Date()) }, null, 2));
+    return;
+  }
   const training = manifest.cases.filter(({ split }) => split === "train");
   const evaluation = manifest.cases.filter(({ split }) => split === "evaluation");
   const descriptor = {

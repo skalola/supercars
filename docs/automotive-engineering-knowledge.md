@@ -32,12 +32,16 @@ Use the offline tools to inspect an assertion and validate privately recorded ap
 
 ```sh
 node --import tsx scripts/mechanic-model-lab.ts engineering-evidence engine-control-feedback
+node --import tsx scripts/mechanic-model-lab.ts engineering-review A8 /secure/new-review-directory
 node --import tsx scripts/mechanic-model-lab.ts engineering-approvals /secure/approvals.json
+node --import tsx scripts/mechanic-model-lab.ts engineering-preview /secure/edition.json /secure/approvals.json
 ```
 
 The approval file is a JSON array. Each record supplies the `assertionId` and `assertionSha256` from the evidence report, the `DEVELOPMENT_PROVIDER_REASONING` use, an independent `reviewer`, a `reviewReference`, a `rightsReference` authorizing transfer to the development provider, and ISO timestamps `reviewedAt` and `validUntil`. Verify the underlying review and permission before setting the private server configuration `MECHANIC_ENGINEERING_APPROVALS_JSON` in a non-production environment. The tool verifies the record format and exact assertion revision. The reviewer and rights owner verify the underlying approval.
 
 Only the existing admin development reasoning trial consumes these approvals. It can send up to two in-date and relevant assertions with their assumptions, using the existing request budget. The provider receives the relationship, assumptions, and an assertion ID. Review and rights references stay private. Missing or invalid configuration gives the existing reasoning trial without engineering context. The catalog ships with zero approvals.
+
+The review export creates a private directory with deduplicated candidates and an unsigned approvals template. Reviewers should return only records approved for the stated use. The comparison preview runs the same held-out inquiry through the development input preparation with and without approved evidence. It reports case IDs, evidence IDs, deterministic bypasses and the provider input size delta in bytes. The delta excludes provider instructions and tokenization. The report contains no inquiry text and makes zero provider requests. Cases longer than the admin trial's three-turn limit are marked separately.
 
 ## Build order
 

@@ -1,12 +1,14 @@
 import { createHash } from "node:crypto";
 import { z } from "zod";
-import { getEngineeringAssertion, type EngineeringAssertion } from "../domain/engineering-assertions";
+import { getEngineeringAssertion, getEngineeringEvidenceForReview, type EngineeringAssertion } from "../domain/engineering-assertions";
+import { automotiveCompetencyCoverage } from "../domain/automotive-competencies";
 
+const approvalUse = "DEVELOPMENT_PROVIDER_REASONING";
 const reference = z.string().trim().min(1).max(160);
 const approvalsSchema = z.array(z.strictObject({
   assertionId: reference,
   assertionSha256: z.string().regex(/^[a-f0-9]{64}$/),
-  use: z.literal("DEVELOPMENT_PROVIDER_REASONING"),
+  use: z.literal(approvalUse),
   reviewer: reference,
   reviewReference: reference,
   rightsReference: reference,
@@ -16,6 +18,23 @@ const approvalsSchema = z.array(z.strictObject({
 
 export function engineeringAssertionDigest(assertion: EngineeringAssertion) {
   return createHash("sha256").update(JSON.stringify(assertion)).digest("hex");
+}
+
+export function prepareEngineeringReview(domainCode: string) {
+  const domain = automotiveCompetencyCoverage().domains.find(({ code }) => code === domainCode);
+  if (!domain) throw new Error("Unknown competency domain.");
+  const candidates = new Map(domain.concepts.flatMap(({ id }) => getEngineeringEvidenceForReview(id)?.assertions ?? [])
+    .filter((candidate) => "lookupPhrases" in candidate).map(({ reviewStatus, ...assertion }) => [
+      assertion.id, { ...assertion, reviewStatus, assertionSha256: engineeringAssertionDigest(assertion) },
+    ] as const));
+  if (!candidates.size) throw new Error("This domain has no provider-review candidates.");
+  return {
+    packet: { domain: domain.code, use: approvalUse, assertions: [...candidates.values()] },
+    template: [...candidates.values()].map(({ id, assertionSha256 }) => ({
+      assertionId: id, assertionSha256, use: approvalUse,
+      reviewer: "", reviewReference: "", rightsReference: "", reviewedAt: "", validUntil: "",
+    })),
+  };
 }
 
 export function parseEngineeringApprovals(raw: string) {

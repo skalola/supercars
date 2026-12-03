@@ -64,7 +64,7 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
       sources: [fireSource],
     };
   }
-  if (/\b(?:brakes? (?:failed|stopped working|won['’]t work|don['’]t work)|brake pedal (?:(?:just|suddenly|now) )?(?:went |goes |sank |sinks )?(?:all the way )?to (?:the )?floor|no resistance (?:in|at|from) (?:the )?brake pedal|(?:lost|no|loss of) (?:braking|steering)|can['’]t steer|steering (?:failed|stopped working))\b/i.test(message)
+  if (/\b(?:brakes? (?:failed|stopped working|won['’]t work|don['’]t work|barely work)|brake pedal (?:(?:just|suddenly|now) )?(?:went |goes |sank |sinks )?(?:all the way )?to (?:the )?floor|no resistance (?:in|at|from) (?:the )?brake pedal|(?:lost|no|loss of) (?:braking|steering)|can['’]t steer|steering (?:failed|stopped working))\b/i.test(message)
     || hasContextualSafetyChange("brakes", message, followUp)) {
     return {
       urgency: "IMMEDIATE", title: "Stop driving as soon as it’s safe",
