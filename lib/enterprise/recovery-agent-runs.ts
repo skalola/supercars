@@ -13,7 +13,8 @@ import { explicitProductConfiguration } from "@/modules/demand-recovery/domain/a
 import { planRecoveryCases } from "@/modules/demand-recovery/domain/recovery-case-planner";
 import { retailerRecoveryAllows } from "@/modules/demand-recovery/domain/retailer-capabilities";
 import { isDiagnosticObjective } from "@/modules/intelligence-orchestration/domain/agent-capability-policy";
-import { evaluateMechanicProviderTrial, prepareMechanicProviderTrial } from "@/lib/mechanic-assistant/evaluate-provider-trial";
+import { evaluateMechanicProviderTrial, evaluateMechanicReasoningTrial, prepareMechanicProviderTrial, prepareMechanicReasoningTrial } from "@/lib/mechanic-assistant/evaluate-provider-trial";
+import { MECHANIC_REASONING_REVISION } from "@/modules/intelligence-orchestration/application/reason-about-vehicle";
 import { resolveVehicle } from "@/modules/vehicle-resolution/application/resolve-vehicle";
 import { nhtsaVinIdentityProvider, prismaVehicleCatalogResolver } from "@/lib/vehicles/vehicle-resolution-adapters";
 
@@ -39,17 +40,25 @@ type RecoveryRunInput = {
   adminEvaluation?: true;
 };
 
-export async function runMechanicProviderEvaluation(input: { organizationId: string; actorUserId: string; idempotencyKey: string; message: string }) {
-  const trial = prepareMechanicProviderTrial(input.message);
-  if (!trial.selection) return { result: { guidance: trial.guidance, decision: "DETERMINISTIC" }, replayed: false, providerRequests: 0 };
-  const source = { version: "mechanic-evaluation-v1", records: [] };
+export async function runMechanicProviderEvaluation(input: { organizationId: string; actorUserId: string; idempotencyKey: string; message: string; mode?: "REASONING"; observations?: readonly string[] }) {
+  const observations = [input.message, ...(input.observations ?? [])];
+  const prepared = input.mode === "REASONING"
+    ? { mode: "REASONING", trial: prepareMechanicReasoningTrial(observations) } as const
+    : { mode: "ORDER", trial: prepareMechanicProviderTrial(input.message) } as const;
+  if (!(prepared.mode === "REASONING" ? prepared.trial.input : prepared.trial.selection)) return {
+    result: { guidance: prepared.trial.guidance, decision: "DETERMINISTIC" }, replayed: false, providerRequests: 0,
+  };
+  const source = { version: prepared.mode === "REASONING" ? MECHANIC_REASONING_REVISION : "mechanic-evaluation-v1", records: [] };
   const execution = { ...input, source, adminEvaluation: true as const, idempotencyKey: `mechanic:${fingerprint([input.actorUserId, input.idempotencyKey])}` };
-  const run = await reserveRun({ ...execution, inputHash: fingerprint([source.version, input.actorUserId, input.message]), provider: "GROQ", model: process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-20b" });
+  const run = await reserveRun({ ...execution, inputHash: fingerprint([source.version, input.actorUserId, prepared.mode === "REASONING" ? observations : input.message]), provider: "GROQ", model: process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-20b" });
   if (run.replayed) return { result: run.value.result, status: run.value.status, replayed: true, providerRequests: run.value.providerRequests, totalTokens: run.value.totalTokens, durationMs: run.value.durationMs };
   let reserved = 0;
-  const { guidance, decision, usage, issue, retryAt } = await evaluateMechanicProviderTrial(trial, {
-    reserve: async (tokens) => { await reserveProviderCall(run.value.id, tokens); reserved = tokens; },
-  });
+  const reservation = {
+    reserve: async (tokens: number) => { await reserveProviderCall(run.value.id, tokens); reserved = tokens; },
+  };
+  const { guidance, decision, usage, issue, retryAt } = prepared.mode === "REASONING"
+    ? await evaluateMechanicReasoningTrial(prepared.trial, reservation)
+    : await evaluateMechanicProviderTrial(prepared.trial, reservation);
   const result = { guidance, decision, ...(issue ? { issue } : {}) } as unknown as Prisma.InputJsonObject;
   const completed = await finishRun(run.value, execution, { status: "COMPLETED", result, lastErrorCode: issue, retryAt,
     ...settleUsage(usage, reserved), completedAt: new Date() }, Boolean(usage && !usage.unknownUsage));

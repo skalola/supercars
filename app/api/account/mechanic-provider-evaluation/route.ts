@@ -6,7 +6,12 @@ import { RecoveryAgentRunError, runMechanicProviderEvaluation } from "@/lib/ente
 import { hasSameCredentialOrigin } from "@/lib/security/credential-origin";
 import { CONSUMER_GUIDANCE_LIMIT } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
 
-const requestSchema = z.strictObject({ organizationId: z.string().trim().min(1).max(128), message: z.string().trim().min(1).max(CONSUMER_GUIDANCE_LIMIT) });
+const observation = z.string().trim().min(1).max(CONSUMER_GUIDANCE_LIMIT);
+const requestFields = { organizationId: z.string().trim().min(1).max(128), message: observation };
+const requestSchema = z.union([
+  z.strictObject(requestFields),
+  z.strictObject({ ...requestFields, mode: z.literal("REASONING"), observations: z.array(observation).max(2).optional() }),
+]);
 const keySchema = z.string().trim().min(1).max(160);
 const headers = { "Cache-Control": "private, no-store" };
 

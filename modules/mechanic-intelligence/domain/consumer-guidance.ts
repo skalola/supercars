@@ -32,6 +32,7 @@ export type ConsumerGuidance = {
   vehicleReferences?: readonly DiagnosticBulletinLink[];
   question?: string;
   pendingCheck?: PendingVehicleCheck;
+  observationsUnavailable?: true;
   showParts?: boolean;
   sources: readonly { label: string; href: string }[];
 };
@@ -178,6 +179,7 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   if (!topic && unavailableSymptom.test(message)) return {
     urgency: "UNDETERMINED", title: "There isn’t enough information to assess the vehicle",
     detail: "An unspecified problem doesn’t point to a system or a test. Check whether there’s a written inspection, warning message, or service note. If you’re evaluating the vehicle and can’t verify its condition, arrange an independent inspection.",
+    observationsUnavailable: true,
     sources: [],
   };
 

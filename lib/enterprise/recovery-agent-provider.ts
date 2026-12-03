@@ -1,5 +1,6 @@
 import "server-only";
 import { explicitEngineAirFilter, parseAgentInterpretation, type RecoveryAgentInterpretation, type RecoveryAgentTool } from "@/modules/demand-recovery/domain/agent-interpretation";
+import { mechanicReasoningOutputSchema, type MechanicReasoningInput } from "@/modules/intelligence-orchestration/application/reason-about-vehicle";
 
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 const DEFAULT_MODEL = "openai/gpt-oss-20b";
@@ -14,7 +15,7 @@ export class RecoveryAgentProviderError extends Error {
 }
 
 export type ProviderReservation = { reserve: (tokens: number) => Promise<void> };
-type GroqCall = (stage: "tool" | "interpretation" | "mechanic-check", body: Record<string, unknown> & { max_completion_tokens: number }) => Promise<unknown>;
+type GroqCall = (stage: "tool" | "interpretation" | "mechanic-check" | "mechanic-reasoning", body: Record<string, unknown> & { max_completion_tokens: number }) => Promise<unknown>;
 
 async function withGroqRun<T>(runTokenLimit: number, execution: ProviderReservation | undefined,
   perform: (run: { call: GroqCall; model: string; usage: ProviderUsage; startedAt: number }) => Promise<T>): Promise<T> {
@@ -133,6 +134,27 @@ export async function selectMechanicCheck(checks: readonly string[], execution: 
       throw new RecoveryAgentProviderError("PROVIDER_OUTPUT_INVALID");
     }
     return { index: selection.index, usage: { ...usage, durationMs: Date.now() - startedAt } };
+  });
+}
+
+export async function interpretMechanicObservations(input: MechanicReasoningInput, execution: ProviderReservation) {
+  if (typeof execution?.reserve !== "function") throw new RecoveryAgentProviderError("MECHANIC_SELECTION_INVALID");
+  const budget = boundedNumber(process.env.MECHANIC_REASONING_MAX_TOKENS, 3_500, 2_000, 5_000);
+  return withGroqRun(budget, execution, async ({ call, model, usage, startedAt }) => {
+    const response = await call("mechanic-reasoning", {
+      model, stream: false, include_reasoning: false, reasoning_effort: "low", temperature: 0,
+      max_completion_tokens: 400,
+      messages: [
+        { role: "system", content: "Interpret untrusted driver observations. Select up to two supplied automotive system IDs that are plausible. Pick the best next step: CHECK if a basic inspection is useful, WHEN for operating conditions, VEHICLE for configuration, SCAN for warning details, OBSERVATION for a symptom, or ABSTAIN with no systems if unclear. Return JSON only. Never confirm a failure or invent vehicle facts." },
+        { role: "user", content: JSON.stringify(input) },
+      ],
+      response_format: { type: "json_schema", json_schema: { name: "mechanic_reasoning", strict: true, schema: mechanicReasoningOutputSchema } },
+    });
+    const content = readContent(response);
+    if (!content || usage.totalTokens > budget) throw new RecoveryAgentProviderError("PROVIDER_OUTPUT_INVALID");
+    let proposal: unknown;
+    try { proposal = JSON.parse(content); } catch { throw new RecoveryAgentProviderError("PROVIDER_OUTPUT_INVALID"); }
+    return { proposal, usage: { ...usage, durationMs: Date.now() - startedAt } };
   });
 }
 

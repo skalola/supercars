@@ -54,6 +54,18 @@ test("mechanic provider evaluation enforces admin, workspace, and idempotency bo
     expect(await first.json()).toMatchObject({ providerRequests: 0, replayed: false, result: { decision: "FALLBACK", issue: "PROVIDER_NOT_CONFIGURED" } });
     expect(await (await page.request.post(endpoint, { headers, data })).json()).toMatchObject({ providerRequests: 0, replayed: true });
     expect(await db.enterpriseRecoveryAgentRun.count({ where: { organizationId } })).toBe(1);
+    const reasoningHeaders = { ...headers, "Idempotency-Key": "mechanic-reasoning-test" };
+    const reasoning = { ...data, mode: "REASONING", message: "My car makes a hollow hoot at low speed.", observations: ["It happens after lifting off the throttle."] };
+    const missingProvider = await page.request.post(endpoint, { headers: reasoningHeaders, data: reasoning });
+    expect(missingProvider.status()).toBe(200);
+    expect(await missingProvider.json()).toMatchObject({ providerRequests: 0, replayed: false, result: { decision: "FALLBACK", issue: "PROVIDER_NOT_CONFIGURED" } });
+    expect(await (await page.request.post(endpoint, { headers: reasoningHeaders, data: reasoning })).json()).toMatchObject({ providerRequests: 0, replayed: true });
+    const changed = await page.request.post(endpoint, { headers: reasoningHeaders, data: { ...reasoning, observations: ["It happens on startup."] } });
+    expect(changed.status()).toBe(409);
+    expect((await page.request.post(endpoint, { headers, data: { ...reasoning, observations: Array(3).fill("too many") } })).status()).toBe(400);
+    const inputs = await db.enterpriseRecoveryAgentRun.findMany({ where: { organizationId }, select: { input: true } });
+    expect(inputs).toHaveLength(2);
+    expect(inputs.map(({ input }) => input)).toContainEqual({ version: "mechanic-reasoning-v1", records: [] });
   } finally {
     await db.enterpriseRecoveryAgentRun.deleteMany({ where: { organizationId } });
     await db.enterpriseOrganization.deleteMany({ where: { id: organizationId } });

@@ -1,8 +1,11 @@
 import "server-only";
-import { RecoveryAgentProviderError, selectMechanicCheck, type ProviderReservation } from "@/lib/enterprise/recovery-agent-provider";
+import { interpretMechanicObservations, RecoveryAgentProviderError, selectMechanicCheck, type ProviderReservation } from "@/lib/enterprise/recovery-agent-provider";
 import { capabilityAllowed } from "@/modules/intelligence-orchestration/domain/agent-capability-policy";
 import { MECHANIC_GENERAL_PROFILES } from "@/modules/mechanic-intelligence/domain/assistant-profiles";
 import { CONSUMER_GUIDANCE_LIMIT, getConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
+import { applyVehicleReasoning, prepareVehicleReasoning } from "@/modules/intelligence-orchestration/application/reason-about-vehicle";
+
+const context = { profile: MECHANIC_GENERAL_PROFILES.CONSUMER, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] } as const;
 
 export function prepareMechanicProviderTrial(message: string) {
   const text = message.trim();
@@ -10,9 +13,29 @@ export function prepareMechanicProviderTrial(message: string) {
   const guidance = getConsumerGuidance(text);
   const [requiredCheck, ...otherChecks] = guidance.nextChecks ?? [];
   const candidates = otherChecks.slice(0, 3);
-  const allowed = capabilityAllowed({ profile: MECHANIC_GENERAL_PROFILES.CONSUMER, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] }, "ASSESS_SYMPTOM");
+  const allowed = capabilityAllowed(context, "ASSESS_SYMPTOM");
   return { guidance, selection: allowed && guidance.urgency !== "IMMEDIATE" && !guidance.showParts && !guidance.question && requiredCheck && candidates.length >= 2
     ? { requiredCheck, otherChecks, candidates } : null };
+}
+
+export function prepareMechanicReasoningTrial(observations: readonly string[]) {
+  return prepareVehicleReasoning(observations, context);
+}
+
+/** The caller owns reservation settlement. */
+export async function evaluateMechanicReasoningTrial(trial: ReturnType<typeof prepareMechanicReasoningTrial>, execution: ProviderReservation) {
+  const { guidance, input } = trial;
+  if (!input) return { guidance, decision: "DETERMINISTIC" as const, usage: undefined, issue: undefined, retryAt: undefined };
+  try {
+    const { proposal, usage } = await interpretMechanicObservations(input, execution);
+    const resolved = applyVehicleReasoning(guidance, proposal);
+    return resolved
+      ? { guidance: resolved, decision: resolved === guidance ? "DETERMINISTIC" as const : "REASONED" as const, usage, issue: undefined, retryAt: undefined }
+      : { guidance, decision: "FALLBACK" as const, usage, issue: "PROVIDER_OUTPUT_INVALID", retryAt: undefined };
+  } catch (error) {
+    if (!(error instanceof RecoveryAgentProviderError)) throw error;
+    return { guidance, decision: "FALLBACK" as const, usage: error.usage, issue: error.code, retryAt: error.retryAt };
+  }
 }
 
 /** The caller owns reservation settlement. */

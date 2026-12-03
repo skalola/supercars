@@ -60,3 +60,36 @@ The Assistant abstains when the owner explicitly says the symptom cannot be desc
 The original synthetic edition now scores three of four exact outcomes. The failed case still depends on fictional inspection evidence unavailable to the public Assistant. The new progression edition scores three of three, including a cooling escalation and an HVAC follow-up. Both runs recorded zero missed or false escalations and zero parts browsing links and used no provider or database calls.
 
 Verification included 600 unit tests, 47 browser/API tests, type checking, focused lint, and a production build.
+
+## Advanced Mechanic Intelligence
+
+The public Assistant runs deterministic guidance and investigation replay in the browser. Its optional catalog request supplies code descriptions. The existing provider evaluation let a model choose from approved secondary checks and kept the owner’s symptom and operating conditions out of the prompt. The shared provider transport, quota ledger, capability policy, system guides, and model lab are the foundation for the next phase.
+
+| Sprint | Scope and exit check |
+| --- | --- |
+| 1. Bounded reasoning | Evaluate the actual diagnostic fallback with the existing Groq transport under the development-only admin gate. Check reserved calls, redaction, deterministic safety priority, invalid-output fallback, and idempotent accounting. |
+| 2. Mechanic 100 | Version the family, architecture, relationship, and evidence contracts. Record implemented coverage separately from planned coverage. |
+| 3. Evidence and hypotheses | Rank candidates using versioned heuristic weights and expose supporting or contradictory evidence. Keep safety decisions independent. |
+| 4. Investigation state | Preserve typed symptoms, measurements, test conditions, corrections, and findings across turns. Evaluate ownership and retention before adding persistence. |
+| 5. Long-tail retrieval | Measure scoped lexical retrieval on held-out configurations and compare it with semantic or hybrid candidates before changing storage. |
+| 6. Comparative evaluation | Assess hypotheses, checks, factual accuracy, and progression alongside latency and cost. Use independently reviewed and held-out cases. |
+| 7. Training readiness | Produce a training edition after verifying rights, independent reviews, and held-out separation. Use comparative results to decide whether fine-tuning is justified. |
+
+### Sprint 1 development evaluation
+
+On a non-production instance, send the existing admin endpoint a same-origin `POST /api/account/mechanic-provider-evaluation` with an `Idempotency-Key`. The current admin must be an active member of the specified workspace, and `MECHANIC_PROVIDER_EVALUATION_ENABLED` must be enabled.
+
+```json
+{
+  "organizationId": "your-development-workspace-id",
+  "mode": "REASONING",
+  "message": "My car makes a hollow hoot at low speed.",
+  "observations": ["It happens after lifting off the throttle."]
+}
+```
+
+Use synthetic or approval-cleared observations. The request accepts an initial report and up to two follow-ups. The server runs the same deterministic investigation used by the browser before considering a provider call. Eligible cases send bounded observations with VINs, common email and phone formats, and URLs removed. The mode uses at most one call and the shared ledger, including the administrator and rolling-minute limits. `MECHANIC_REASONING_MAX_TOKENS` defaults to 3,500. The existing request shape continues to run the secondary-check trial.
+
+The model selects up to two systems from 15 existing general knowledge entries and chooses a next-step action. A server-side allowlist resolves those IDs to authored inspection checks, clarification questions, and reference links. It rejects unknown IDs, unsupported fields, and requests to change safety disposition. The API can return `REASONED`, `DETERMINISTIC`, or `FALLBACK`. The ledger records the result and usage using the trial revision and an empty input record. Public and commercial feature gates govern access.
+
+The two synthetic model-lab editions scored six of seven exact final actions on the deterministic path, with zero missed or false escalations and zero parts links during diagnosis. These are regression fixtures. The development suite uses mocked Groq responses to check allowed decisions, redaction, reservation, and graceful fallback. Live model effectiveness, latency, cost, and independent repair accuracy require separately measured trials. [Groq structured output contract](https://console.groq.com/docs/structured-outputs)
