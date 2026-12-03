@@ -30,6 +30,15 @@ const readinessReference = {
   rightsUrl: "https://www.epa.gov/system/files/documents/2023-02/posting_copyrighted_works_on_epa_website_policy.pdf", use: "INTERNAL_REVIEW",
 } as const;
 
+const canReference = {
+  id: "cia-classical-can",
+  publisher: "CAN in Automation",
+  revision: "Web reference consulted 2026-12-03",
+  url: "https://www.can-cia.org/can-knowledge/can-cc",
+  rightsBasis: "Public reference link and original summary",
+  use: "INTERNAL_REVIEW",
+} as const;
+
 type Quantity = Readonly<{ id: string; unit: string }>;
 
 type Assertion = Readonly<{
@@ -40,6 +49,7 @@ type Assertion = Readonly<{
 }> & (
   | { inputs: readonly Quantity[]; output: Quantity; sourcePath: string; modelSource?: "CHRONO" }
   | { source: typeof gasolineReference | typeof readinessReference; lookupPhrases: readonly string[] }
+  | { source: typeof canReference }
 );
 
 // Original summaries of bounded engineering models. They supply neither vehicle
@@ -173,6 +183,60 @@ const assertions: readonly Assertion[] = [
     relationship: "The simple automatic controller compares shaft speed with the current gear's upshift and downshift thresholds to select a neighboring available gear.",
     assumptions: ["Automatic mode in a forward gear", "Thresholds are supplied by the model", "Adaptive control and manufacturer calibration are outside this abstraction"],
     sourcePath: "powertrain/ChAutomaticTransmissionSimpleMap.cpp#L37-L49", modelSource: "CHRONO",
+  },
+  {
+    id: "hydraulic-piston-pressure-force",
+    competencyIds: ["brake-pedal-pressure"],
+    inputs: [{ id: "piston-pressure-difference", unit: "Pa" }, { id: "effective-piston-area", unit: "m2" }],
+    output: { id: "hydraulic-piston-force", unit: "N" },
+    relationship: "An ideal piston transmits the pressure difference across it as force proportional to its effective area.",
+    assumptions: ["Uniform pressure on each side", "Single constant effective area", "Seal friction, return springs, pedal leverage, and assist are outside the piston relationship"],
+    sourcePath: "Fluid/Machines.mo#L21-L29",
+  },
+  {
+    id: "stationary-friction-brake-holding-limit",
+    competencyIds: ["stationary-brake-hold"],
+    inputs: [{ id: "normal-force", unit: "N" }, { id: "zero-speed-reference-friction-coefficient", unit: "1" },
+      { id: "static-friction-peak-factor", unit: "1" }, { id: "effective-geometry-factor", unit: "m" }],
+    output: { id: "maximum-static-holding-torque", unit: "N.m" },
+    relationship: "A stationary friction brake supports opposing torque up to a limit set by clamp force, friction geometry, and the modeled peak static friction.",
+    assumptions: ["Friction contact is stationary and engaged", "Normal force and friction geometry are known", "The model supplies no vehicle holding capacity or parking-brake adjustment"],
+    sourcePath: "Mechanics/Rotational/Components/Brake.mo#L160-L178",
+  },
+  {
+    id: "rotation-generated-electromotive-force",
+    competencyIds: ["charging-and-energy-management"],
+    inputs: [{ id: "shaft-speed-relative-to-housing", unit: "rad/s" },
+      { id: "electromechanical-voltage-constant", unit: "V.s/rad" }],
+    output: { id: "generated-electromotive-force", unit: "V" },
+    relationship: "With fixed coupling, a modeled rotating electrical machine generates electromotive force proportional to shaft speed relative to its housing.",
+    assumptions: ["Constant effective electromechanical coupling", "Conversion element only", "Regulation, rectification, load, and battery charging targets require a separate model"],
+    sourcePath: "Electrical/Analog/Basic/RotationalEMF.mo#L36-L43",
+  },
+  {
+    id: "commanded-lighting-switch-path",
+    competencyIds: ["visibility-circuit-control"],
+    inputs: [{ id: "close-command", unit: "1" }],
+    output: { id: "switch-closed-state", unit: "1" },
+    relationship: "In an ideal normally-open lighting feed, a true close command connects the switch path. Lamp operation still depends on circuit supply, return, and the load.",
+    assumptions: ["Boolean command and ideal functioning normally-open switch", "Single switched path", "No PWM duty cycle, wiring topology, or fail-safe behavior is implied"],
+    sourcePath: "Electrical/Analog/Ideal/IdealClosingSwitch.mo#L1-L15",
+  },
+  {
+    id: "capacitor-current-and-voltage-transition",
+    competencyIds: ["cabin-electrical-functions"],
+    inputs: [{ id: "net-capacitor-current", unit: "A" }, { id: "capacitance", unit: "F" }],
+    output: { id: "capacitor-voltage-change-rate", unit: "V/s" },
+    relationship: "The voltage across an ideal capacitor changes at a rate equal to the signed current entering its positive terminal divided by capacitance.",
+    assumptions: ["Ideal capacitor of fixed positive capacitance in an accessory circuit", "Current is signed at the capacitor terminals", "This relation supplies no vehicle-specific discharge time and no restraint-system handling guidance"],
+    sourcePath: "Electrical/Analog/Basic/Capacitor.mo#L1-L18",
+  },
+  {
+    id: "classical-can-frame-arbitration",
+    competencyIds: ["vehicle-module-networks"],
+    relationship: "When classical CAN data frames of the same format start together, arbitration gives bus access to the frame with the lower distinct identifier.",
+    assumptions: ["Classical CAN frames of the same base or extended format", "Distinct identifiers and functioning arbitration", "Identifier priority alone does not establish the network topology or a failed module"],
+    source: canReference,
   },
   {
     id: "spark-initiates-combustion", competencyIds: ["driveability-observations", "spark-energy-and-timing"],

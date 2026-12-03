@@ -61,6 +61,12 @@ node --import tsx scripts/mechanic-model-lab.ts engineering-coverage
 
 The inventory reports 19 unique assertions across four sources, with at least one evidence candidate for 29 of 41 foundation concepts. All four A4 concepts now have a candidate. The report distinguishes catalog candidates from assertions eligible for the provider review workflow. It does not read deployed approval records. Upcoming sourcing priorities include A6 charging, vehicle networks, lighting and body controls, plus brake pressure and parking-brake mechanisms.
 
+## Brake and electrical evidence
+
+Six additional assertions cover hydraulic piston force, static parking-brake friction, speed-dependent generated voltage, switched lighting circuits, capacitive voltage transitions, and classical CAN arbitration. Five are based on idealized Modelica 4.1.0 components. The CAN record cites CAN in Automation and contains an original summary for offline review. The records identify the model conditions and supply no vehicle-specific limits or procedures. [Modelica release](https://github.com/modelica/ModelicaStandardLibrary/tree/v4.1.0) · [CAN in Automation protocol reference](https://www.can-cia.org/can-knowledge/can-cc)
+
+The inventory now contains 25 assertions across five sources and gives 35 of 41 foundation concepts an initial candidate. Every A5 and A6 concept now has at least one candidate. The remaining six are engine mechanical condition, cylinder head and valve motion, engine support systems, automatic transmission removal and installation, driveshaft joint articulation, and cabin air distribution.
+
 ## Build order
 
 1. **Acquire evidence by concept.** Prioritize gaps in A1–A8. For each candidate source, record its publisher, revision, permitted uses, and technical authority using the existing evidence registry and review workflow. Start with narrowly scoped engineering principles and reviewed diagrams or relations where permissions allow. For configuration-specific specifications, procedures, or tolerances, require applicability and an authorized source.

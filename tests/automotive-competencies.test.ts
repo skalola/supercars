@@ -35,7 +35,7 @@ test("engineering assertions are indexed across competencies and carry bounded r
   const concepts = automotiveCompetencyCoverage().domains.flatMap(({ concepts }) => concepts);
   const assertions = concepts.flatMap(({ id }) => getEngineeringEvidenceForReview(id)?.assertions ?? []);
   const distinct = new Map(assertions.map((assertion) => [assertion.id, assertion]));
-  assert.equal(distinct.size, 19);
+  assert.equal(distinct.size, 25);
   for (const assertion of distinct.values()) {
     assert.equal(assertion.reviewStatus, "PENDING_INDEPENDENT_REVIEW");
     assert.equal(assertion.source.use, "INTERNAL_REVIEW");
@@ -44,14 +44,16 @@ test("engineering assertions are indexed across competencies and carry bounded r
       assert.equal(assertion.source.license, "BSD-3-Clause");
       assert.ok(assertion.source.url.includes(`/blob/${assertion.source.revision}/`));
       assert.ok(assertion.inputs.every(({ unit }) => unit.length > 0));
-    } else {
+    } else if ("rightsUrl" in assertion.source) {
       assert.ok(assertion.source.rightsUrl.startsWith("https://"));
+    } else {
+      assert.equal(assertion.source.rightsBasis, "Public reference link and original summary");
     }
     for (const id of assertion.competencyIds) {
       assert.deepEqual(getEngineeringEvidenceForReview(id)?.assertions.find((entry) => entry.id === assertion.id), assertion);
     }
   }
-  assert.deepEqual(getEngineeringEvidenceForReview("cabin-electrical-functions")?.assertions, []);
+  assert.deepEqual(getEngineeringEvidenceForReview("cabin-air-distribution")?.assertions, []);
   assert.equal(getEngineeringEvidenceForReview("unknown"), undefined);
   const enginePerformance = automotiveCompetencyCoverage().domains.find(({ code }) => code === "A8")!;
   assert.ok(enginePerformance.concepts.every(({ id }) => getEngineeringEvidenceForReview(id)!.total > 0));
@@ -59,13 +61,16 @@ test("engineering assertions are indexed across competencies and carry bounded r
 
 test("the evidence inventory separates staged relationships from provider-review candidates", () => {
   const report = engineeringEvidenceCoverage();
-  assert.equal(report.assertions, 19);
-  assert.equal(report.sources, 4);
-  const steering = report.domains.find(({ code }) => code === "A4")!;
-  assert.equal(steering.conceptsWithoutCandidates, 0);
-  assert.ok(steering.coverage.every(({ candidates, providerReviewCandidates }) => candidates > 0 && providerReviewCandidates === 0));
+  assert.equal(report.assertions, 25);
+  assert.equal(report.sources, 5);
+  for (const domain of report.domains.filter(({ code }) => ["A4", "A5", "A6"].includes(code))) {
+    assert.equal(domain.conceptsWithoutCandidates, 0);
+    assert.ok(domain.coverage.every(({ candidates, providerReviewCandidates }) => candidates > 0 && providerReviewCandidates === 0));
+  }
   const { assertions } = getEngineeringEvidenceForReview("steering-force-path")!;
   assert.equal(assertions[0].source.id, "project-chrono");
   assert.match(assertions[0].source.url, /\/blob\/9\.0\.0\/.*ChRackPinion\.cpp/);
   assert.equal(report.domains.find(({ code }) => code === "A8")?.conceptsWithoutCandidates, 0);
+  const gaps = report.domains.flatMap(({ coverage }) => coverage).filter(({ candidates }) => candidates === 0);
+  assert.equal(gaps.length, 6);
 });
