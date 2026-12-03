@@ -3,6 +3,7 @@ import test from "node:test";
 import { rankVehicleInvestigation } from "@/modules/intelligence-orchestration/application/rank-vehicle-investigation";
 import { MECHANIC_GENERAL_PROFILES, createManufacturerMechanicProfile } from "@/modules/mechanic-intelligence/domain/assistant-profiles";
 import { reviewedMeasurementLimitBundleSchema } from "@/modules/mechanic-intelligence/domain/reviewed-measurement-limits";
+import { mergeMeasurementLimitSignoff, prepareMeasurementLimitReview } from "@/modules/mechanic-intelligence/application/measurement-limit-review";
 
 const familyId = "overnight-battery-discharge";
 const protocolId = "fixture-key-off";
@@ -100,4 +101,26 @@ test("the offline bundle validates test quantities and independent review", () =
   assert.equal(reviewedMeasurementLimitBundleSchema.safeParse({
     ...rawBundle, limits: [rawBundle.limits[0], rawBundle.limits[0]],
   }).success, false);
+});
+
+test("the sign-off binds both the reviewed limits and applicable catalog prerequisites", () => {
+  const { review: { author, ...signoff }, ...data } = rawBundle;
+  const draft = { ...data, author };
+  const raw = JSON.stringify(draft);
+  const { packet, template } = prepareMeasurementLimitReview(raw);
+  assert.equal(packet.packetSha256, template.packetSha256);
+  assert.ok(packet.requirements[0].findings.some(({ prerequisiteMinimums }) =>
+    prerequisiteMinimums?.some(({ id }) => id === "shutdown-wait-duration")));
+  assert.throws(() => mergeMeasurementLimitSignoff(raw, JSON.stringify(template)));
+  const signed = JSON.stringify({ ...signoff, packetSha256: packet.packetSha256 });
+  assert.deepEqual(mergeMeasurementLimitSignoff(raw, signed), bundle);
+  assert.throws(() => mergeMeasurementLimitSignoff(raw, JSON.stringify({ ...signoff, reviewer: author, packetSha256: packet.packetSha256 })));
+  for (const edited of [
+    { ...draft, source: { ...draft.source, approvedUses: ["CONSUMER_DISPLAY"] } },
+    { ...draft, limits: [{ ...draft.limits[0], value: 50 }, draft.limits[1]] },
+    { ...draft, limits: [{ ...draft.limits[0], marketCode: "CA" }, draft.limits[1]] },
+    { ...draft, limits: [{ ...draft.limits[0], protocolId: "revised-protocol" }, draft.limits[1]] },
+  ]) {
+    assert.throws(() => mergeMeasurementLimitSignoff(JSON.stringify(edited), signed), /current measurement-limit review packet/);
+  }
 });

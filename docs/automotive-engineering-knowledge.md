@@ -117,6 +117,17 @@ node --import tsx scripts/mechanic-model-lab.ts measurement-limits-check /secure
 
 The offline command validates bundle shape and reports review freshness. It does not establish actual manufacturer permission or validate catalog identity against a database. The development verification uses fictional specifications. There are no real OEM thresholds loaded by this increment.
 
+### Prepare a manufacturer bundle for review
+
+Author the draft with the source record, limit rows, and an `author` identifier. Record the permitted channels, any organization restriction, and a stable locator for each limit. The first intake worksheet targets one parked-current protocol, with slots for the maximum current, minimum shutdown wait, and minimum observation window. Use the exact manufacturer revision and confirmed configuration.
+
+```sh
+node --import tsx scripts/mechanic-model-lab.ts measurement-limits-review /secure/limits-draft.json /secure/new-limits-review
+node --import tsx scripts/mechanic-model-lab.ts measurement-limits-merge /secure/limits-draft.json /secure/signoff.json /secure/reviewed-limits.json
+```
+
+The export writes a private packet and an unsigned sign-off template. The packet includes the candidate limits and the catalog’s applicable test conditions and prerequisites. Its fingerprint covers the normalized draft, source rights, scope, and those catalog requirements. The reviewer returns the fingerprint, reviewer identifier, actual sign-off reference, review date, and expiry. The merge rejects altered inputs, self-review, and an expiry at or before the review date. Send revisions through a new packet. The reviewer and source owner verify actual technical approval and permission before publication.
+
 ### Publish a reviewed limits bundle
 
 Keep measurement limits in a separately named dataset revision within the existing knowledge-source registry. Use a stable source code for that dataset. The same registry tracks which revision is active for each source code. Once reviewed rights and technical sign-off are verified, preview the file and then use the existing import script on an isolated development database.

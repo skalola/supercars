@@ -16,6 +16,7 @@ import { engineeringEvidenceCoverage, getEngineeringEvidenceForReview } from "@/
 import { engineeringAssertionDigest, parseEngineeringApprovals, prepareEngineeringReview } from "@/modules/mechanic-intelligence/application/engineering-approval";
 import { previewEngineeringComparison } from "@/modules/benchmarking/domain/engineering-comparison-preview";
 import { reviewedMeasurementLimitBundleSchema } from "@/modules/mechanic-intelligence/domain/reviewed-measurement-limits";
+import { mergeMeasurementLimitSignoff, prepareMeasurementLimitReview } from "@/modules/mechanic-intelligence/application/measurement-limit-review";
 
 const system = [
   "Return one JSON decision with action, followUp, evidenceIds, and fitmentIds.",
@@ -69,6 +70,23 @@ async function main() {
     }, null, 2));
     return;
   }
+  if (command === "measurement-limits-review" && manifestFile && first && !second && !extra.length) {
+    const { packet, template } = prepareMeasurementLimitReview(await readBounded(manifestFile));
+    await mkdir(first, { mode: 0o700 });
+    await Promise.all([
+      writeFile(join(first, "review-packet.json"), JSON.stringify(packet, null, 2) + "\n", { flag: "wx", mode: 0o600 }),
+      writeFile(join(first, "signoff-template.json"), JSON.stringify(template, null, 2) + "\n", { flag: "wx", mode: 0o600 }),
+    ]);
+    console.log(JSON.stringify({ source: packet.source.code, revision: packet.source.revision, pending: packet.limits.length }));
+    return;
+  }
+  if (command === "measurement-limits-merge" && manifestFile && first && second && !extra.length) {
+    const [draft, signoff] = await Promise.all([readBounded(manifestFile), readBounded(first)]);
+    const bundle = mergeMeasurementLimitSignoff(draft, signoff);
+    await writeFile(second, JSON.stringify(bundle, null, 2) + "\n", { flag: "wx", mode: 0o600 });
+    console.log(JSON.stringify({ source: bundle.source.code, revision: bundle.source.revision, limits: bundle.limits.length }));
+    return;
+  }
   if (command === "engineering-review" && manifestFile && first && !second && !extra.length) {
     const { packet, template } = prepareEngineeringReview(manifestFile);
     await mkdir(first, { mode: 0o700 });
@@ -100,7 +118,7 @@ async function main() {
     || (["prepare", "score", "compare-matrix", "engineering-preview"].includes(command) && first && !second)
     || (command === "compare" && first && second)
   )) {
-    throw new Error("Usage: tsx scripts/mechanic-model-lab.ts competency-coverage | engineering-coverage | engineering-evidence COMPETENCY_ID | diagnostic-evidence FAMILY_ID | measurement-limits-check FILE | engineering-review DOMAIN NEW_DIRECTORY | engineering-approvals FILE | engineering-preview MANIFEST APPROVALS | coverage | ranking-baseline | retrieval-baseline | check MANIFEST | training-readiness MANIFEST | prepare MANIFEST NEW_DIRECTORY | consumer-baseline MANIFEST | score MANIFEST RUN | compare MANIFEST BASELINE CANDIDATE | compare-matrix MANIFEST MATRIX");
+    throw new Error("Usage: tsx scripts/mechanic-model-lab.ts competency-coverage | engineering-coverage | engineering-evidence COMPETENCY_ID | diagnostic-evidence FAMILY_ID | measurement-limits-check FILE | measurement-limits-review DRAFT NEW_DIRECTORY | measurement-limits-merge DRAFT SIGNOFF OUTPUT | engineering-review DOMAIN NEW_DIRECTORY | engineering-approvals FILE | engineering-preview MANIFEST APPROVALS | coverage | ranking-baseline | retrieval-baseline | check MANIFEST | training-readiness MANIFEST | prepare MANIFEST NEW_DIRECTORY | consumer-baseline MANIFEST | score MANIFEST RUN | compare MANIFEST BASELINE CANDIDATE | compare-matrix MANIFEST MATRIX");
   }
 
   const manifestBytes = await readBounded(manifestFile);

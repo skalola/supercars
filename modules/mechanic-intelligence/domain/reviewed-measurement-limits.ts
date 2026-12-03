@@ -16,26 +16,40 @@ const limitSchema = z.strictObject({
   evidenceLocator: reference,
 });
 
-export const reviewedMeasurementLimitBundleSchema = z.strictObject({
-  ...mechanicReviewedMetadata,
-  limits: z.array(limitSchema).min(1).max(50),
-}).superRefine(({ review, limits }, ctx) => {
-  if (review.author.toLowerCase() === review.reviewer.toLowerCase() || Date.parse(review.reviewedAt) >= Date.parse(review.validUntil)) {
-    ctx.addIssue({ code: "custom", path: ["review"], message: "Use a separate reviewer and an expiry after review." });
-  }
+export function measurementRequirementsForFamily(familyId: string) {
+  const entry = getMechanic100Family(familyId);
+  if (entry?.status !== "SOURCE_BACKED") return [];
+  return entry.family.hypotheses.flatMap(({ supports, contradicts }) => [...supports, ...contradicts])
+    .flatMap(({ id, measurementRequirement }) => measurementRequirement ? [{ id, ...measurementRequirement }] : []);
+}
+
+const limitsSchema = z.array(limitSchema).min(1).max(50).superRefine((limits, ctx) => {
   const keys = new Set<string>();
   for (const [index, limit] of limits.entries()) {
     const { familyId, protocolId, readingId, unit, makeSlug, modelId, variantId, year, marketCode, equipmentCodes } = limit;
-    const entry = getMechanic100Family(familyId);
-    const knownReading = entry?.status === "SOURCE_BACKED" && entry.family.hypotheses.some(({ supports, contradicts }) =>
-      [...supports, ...contradicts].some(({ measurementRequirement: requirement }) => requirement &&
-        [...requirement.readings, ...(requirement.prerequisiteMinimums ?? [])].some((reading) => reading.id === readingId && reading.unit === unit)));
+    const knownReading = measurementRequirementsForFamily(familyId).some(({ readings, prerequisiteMinimums }) =>
+      [...readings, ...(prerequisiteMinimums ?? [])].some((reading) => reading.id === readingId && reading.unit === unit));
     const equipment = [...new Set(equipmentCodes)].sort();
     const key = JSON.stringify([familyId, protocolId, readingId, makeSlug, modelId, variantId, year, marketCode, equipment]);
     if (!knownReading || equipment.length !== equipmentCodes.length || keys.has(key)) {
-      ctx.addIssue({ code: "custom", path: ["limits", index], message: "Use a known reading and unit with a unique test and vehicle scope." });
+      ctx.addIssue({ code: "custom", path: [index], message: "Use a known reading and unit with a unique test and vehicle scope." });
     }
     keys.add(key);
+  }
+});
+
+export const measurementLimitDraftSchema = z.strictObject({
+  source: mechanicReviewedMetadata.source,
+  author: mechanicReviewedMetadata.review.shape.author,
+  limits: limitsSchema,
+});
+
+export const reviewedMeasurementLimitBundleSchema = z.strictObject({
+  ...mechanicReviewedMetadata,
+  limits: limitsSchema,
+}).superRefine(({ review }, ctx) => {
+  if (review.author.toLowerCase() === review.reviewer.toLowerCase() || Date.parse(review.reviewedAt) >= Date.parse(review.validUntil)) {
+    ctx.addIssue({ code: "custom", path: ["review"], message: "Use a separate reviewer and an expiry after review." });
   }
 });
 
