@@ -179,3 +179,7 @@ The same review and scoring workflow now accepts a benchmark made entirely of ev
 The private pilot packet contains 12 original fictional cases across 11 makes, with gasoline, diesel, hybrid, electric, and unknown vehicle configurations. Ten cases include follow-up observations, for 22 conversation turns overall. The packet covers brake and steering hazards, oil-pressure warnings, fuel leaks, overheating, high-voltage incidents, and diagnostic controls for incomplete or corrected observations.
 
 The packet and blank sign-off template match the draft fingerprint. The reviewer receives case inputs without expected decisions. A structural dry run confirmed the packet remains fixture-only. For the first release benchmark, replace fictional exercises with evaluation-authorized, de-identified cases and obtain independent sign-off before running model comparisons. [Independent case review](mechanic-case-review.md)
+
+## Automotive engineering knowledge infrastructure
+
+The new competency catalog maps 41 original A1–A8 concepts to 35 official specification categories and registers seven later domains. The offline report shows where concepts link to existing vehicle-system guides. The next increment is acquiring and normalizing evidence against the catalog. [Competency catalog and build order](automotive-engineering-knowledge.md)
