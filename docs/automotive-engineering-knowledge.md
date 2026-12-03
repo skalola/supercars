@@ -159,6 +159,18 @@ The ranker records mixed evidence when applicable readings disagree. It treats i
 node --import tsx scripts/mechanic-model-lab.ts diagnostic-evidence cold-start-cylinder-misfire
 ```
 
+### Repeated coolant loss
+
+A valid pressure-hold result can now be retained as diagnostic context without changing the ranking of any leak path. The check uses the affected circuit, specified test temperature and stabilized pressure, a verified test setup, and the reviewed hold time and permitted drop. A valid drop can show that the circuit lost pressure during the test. A valid hold describes only the observed test window. [Ford pressure-hold example](https://static.nhtsa.gov/odi/rcl/2017/RCMN-17V209-1444.pdf#page=66)
+
+The external-loss hypothesis needs a traced external coolant path. An inspection with no visible leak weakens the external hypothesis only when it covers conditions representative of the reported loss. Internal crossover requires coolant identification and a traced path into another circuit or chamber. A negative targeted test applies to the route checked. Both paths can remain supported if independent findings establish evidence for each. [Detroit Diesel coolant-loss diagnostic reference](https://static.nhtsa.gov/odi/tsbs/2017/MC-10189088-9999.pdf#page=5)
+
+The reviewed-limit repository accepts the pressure-drop and duration requirements. The catalog supplies no manufacturer pressure or time values. Overheating and steam still invoke the safety path before any ranking.
+
+```sh
+node --import tsx scripts/mechanic-model-lab.ts diagnostic-evidence repeated-low-coolant
+```
+
 ## Build order
 
 1. **Acquire evidence by concept.** Prioritize gaps in A1–A8. For each candidate source, record its publisher, revision, permitted uses, and technical authority using the existing evidence registry and review workflow. Start with narrowly scoped engineering principles and reviewed diagrams or relations where permissions allow. For configuration-specific specifications, procedures, or tolerances, require applicability and an authorized source.

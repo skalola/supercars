@@ -2,7 +2,7 @@ import type { DiagnosticComponentComparisonRequirement, DiagnosticMeasurementReq
 import { getMechanic100Family, MECHANIC_100_VERSION } from "./mechanic-100";
 import { mechanic100Sources } from "./mechanic-100-sources";
 
-export const HYPOTHESIS_RANKING_VERSION = "1.4.0";
+export const HYPOTHESIS_RANKING_VERSION = "1.5.0";
 export const HYPOTHESIS_WEIGHTS = {
   SYMPTOM: { supports: 2, contradicts: -3 },
   REPORTED_TEST: { supports: 3, contradicts: -4 },
@@ -24,6 +24,7 @@ export type DiagnosticFinding = {
   id: string;
   provenance: "REPORTED" | "VERIFIED_TEST";
   measurement?: DiagnosticMeasurementSet;
+  testConditions?: readonly string[];
   componentComparison?: {
     conditions: readonly string[];
     originalCylinder: number;
@@ -114,8 +115,9 @@ export function rankDiagnosticHypotheses(input: RankingInput) {
     return { ...version, status: "NEEDS_CONFIGURATION", candidates: [], requirements: family.requirements } as const;
   }
 
-  const definitions = new Map(family.hypotheses.flatMap(({ supports, contradicts }) =>
-    [...supports, ...contradicts].map((observation) => [observation.id, observation] as const)));
+  const context = family.contextObservations ?? [];
+  const observations = family.hypotheses.flatMap(({ supports, contradicts }) => [...supports, ...contradicts]);
+  const definitions = new Map([...observations, ...context].map((observation) => [observation.id, observation] as const));
   const findings = new Map<string, DiagnosticFinding["provenance"]>();
   const withheld = new Set<string>();
   for (const finding of input.findings) {
@@ -123,14 +125,22 @@ export function rankDiagnosticHypotheses(input: RankingInput) {
     const measurement = definition?.measurementRequirement;
     const comparison = definition?.componentComparisonRequirement;
     if ((measurement && !measurementMeetsRequirement(measurement, finding.measurement))
-      || (comparison && !componentComparisonMeetsRequirement(comparison, finding.componentComparison))) {
+      || (comparison && !componentComparisonMeetsRequirement(comparison, finding.componentComparison))
+      || definition?.requiredTestConditions?.some((condition) => !finding.testConditions?.includes(condition))) {
       withheld.add(finding.id);
       continue;
     }
     if (findings.get(finding.id) !== "VERIFIED_TEST") findings.set(finding.id, finding.provenance);
   }
   const withheldFindingIds = [...withheld].filter((id) => !findings.has(id));
-  const measurementStatus = withheldFindingIds.length ? { withheldFindingIds } : {};
+  const contextFindings = context.flatMap(({ id, description, sources }) => {
+    const provenance = findings.get(id);
+    return provenance ? [{ id, description, sources, provenance }] : [];
+  });
+  const evidenceStatus = {
+    ...(withheldFindingIds.length ? { withheldFindingIds } : {}),
+    ...(contextFindings.length ? { contextFindings } : {}),
+  };
 
   const candidates = family.hypotheses.map((hypothesis) => {
     const supporting = hypothesis.supports.flatMap((observation) => explainObservation(observation, "supports", findings));
@@ -161,9 +171,9 @@ export function rankDiagnosticHypotheses(input: RankingInput) {
     };
   });
   if (!candidates.some(({ evidence }) => evidence.length)) {
-    return { ...version, ...measurementStatus, status: "INSUFFICIENT_EVIDENCE", candidates: [] } as const;
+    return { ...version, ...evidenceStatus, status: "INSUFFICIENT_EVIDENCE", candidates: [] } as const;
   }
 
   candidates.sort((a, b) => statusOrder[a.assessment] - statusOrder[b.assessment] || b.heuristicPoints - a.heuristicPoints);
-  return { ...version, ...measurementStatus, status: "RANKED", candidates } as const;
+  return { ...version, ...evidenceStatus, status: "RANKED", candidates } as const;
 }

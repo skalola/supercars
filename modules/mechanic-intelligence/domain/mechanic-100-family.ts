@@ -24,6 +24,7 @@ export type DiagnosticObservationDefinition = {
   description: string;
   measurementRequirement?: DiagnosticMeasurementRequirement;
   componentComparisonRequirement?: DiagnosticComponentComparisonRequirement;
+  requiredTestConditions?: readonly string[];
 };
 
 export type DiagnosticFamily = {
@@ -32,6 +33,7 @@ export type DiagnosticFamily = {
   requirements: readonly string[];
   symptomVariants: readonly string[];
   relatedSystems: readonly Mechanic100System[];
+  contextObservations?: readonly (DiagnosticObservationDefinition & { sources: readonly Mechanic100SourceId[] })[];
   hypotheses: readonly {
     id: string;
     description: string;

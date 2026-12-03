@@ -51,7 +51,12 @@ const cases: readonly Case[] = [
       },
     }], expectedStatus: "RANKED", expectedLeader: "cylinder-sealing-loss" },
   { ...gas, id: "coolant-crossover", familyId: "repeated-low-coolant", observations: ["The coolant drops again every week."],
-    findings: [reported("external-leak-observed"), verified("external-leak-test-clear"), verified("coolant-crossover-confirmed")],
+    findings: [
+      { ...verified("external-leak-test-clear"), testConditions: ["affected-coolant-circuit-confirmed",
+        "representative-leak-conditions-confirmed", "external-paths-inspected"] },
+      { ...verified("coolant-crossover-confirmed"), testConditions: ["affected-coolant-circuit-confirmed",
+        "fluid-identified-as-coolant", "internal-crossover-path-traced"] },
+    ],
     expectedStatus: "RANKED", expectedLeader: "coolant-internal-loss" },
   { architecture: "BATTERY_ELECTRIC", requirements: "CONFIRMED", id: "station-only", familyId: "plug-in-charging-interrupted",
     observations: ["It quits charging at one station."], findings: [reported("alternative-station-works"), verified("failure-isolated-to-station")],

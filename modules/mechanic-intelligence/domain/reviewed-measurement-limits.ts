@@ -19,7 +19,8 @@ const limitSchema = z.strictObject({
 export function measurementRequirementsForFamily(familyId: string) {
   const entry = getMechanic100Family(familyId);
   if (entry?.status !== "SOURCE_BACKED") return [];
-  return entry.family.hypotheses.flatMap(({ supports, contradicts }) => [...supports, ...contradicts])
+  const observations = entry.family.hypotheses.flatMap(({ supports, contradicts }) => [...supports, ...contradicts]);
+  return [...observations, ...(entry.family.contextObservations ?? [])]
     .flatMap(({ id, measurementRequirement }) => measurementRequirement ? [{ id, ...measurementRequirement }] : []);
 }
 

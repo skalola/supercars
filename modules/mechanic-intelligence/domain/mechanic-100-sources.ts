@@ -51,6 +51,12 @@ export const mechanic100Sources = {
     href: "https://static.nhtsa.gov/odi/tsbs/2017/MC-10189088-9999.pdf#page=5",
     applicability: "Example of tracing coolant loss on the listed Detroit engines. Pressure and procedure depend on vehicle configuration.", use: "PUBLIC_LINK_REFERENCE",
   },
+  fordCoolingHold: {
+    sourceType: "OEM", title: "Ford cooling-circuit pressure hold example", revision: "17S09-S2, January 2018, Attachment VIII",
+    href: "https://static.nhtsa.gov/odi/rcl/2017/RCMN-17V209-1444.pdf#page=66",
+    applicability: "Illustrates separate pressure-hold and leak inspection results for the listed recall vehicles. Use the applicable vehicle procedure and limits.",
+    use: "PUBLIC_LINK_REFERENCE",
+  },
   nissanBrake: {
     sourceType: "OEM", title: "Nissan brake noise, judder, and pedal feel example", revision: "NTB00-033J, March 2023",
     href: "https://static.nhtsa.gov/odi/tsbs/2023/MC-10233827-0001.pdf#page=4",

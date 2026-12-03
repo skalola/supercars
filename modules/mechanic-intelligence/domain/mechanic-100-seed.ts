@@ -9,6 +9,9 @@ const symptom = (id: string, description: string): DiagnosticObservationDefiniti
 const testResult = (id: string, description: string, measurementRequirement?: DiagnosticMeasurementRequirement): DiagnosticObservationDefinition => ({
   id, description, kind: "TEST_RESULT", ...(measurementRequirement ? { measurementRequirement } : {}),
 });
+const inspectionResult = (id: string, description: string, requiredTestConditions: readonly string[]): DiagnosticObservationDefinition => ({
+  id, description, kind: "TEST_RESULT", requiredTestConditions,
+});
 
 const starterDrop = {
   readings: [{ id: "positive-circuit-drop", unit: "V" }, { id: "ground-circuit-drop", unit: "V" }],
@@ -28,6 +31,13 @@ const chargingOutput = {
   conditions: ["battery-condition-checked", "manufacturer-voltage-test-applies", "specified-charge-mode-and-load-used"],
 };
 const lowVoltageOnly = "Use the approved low-voltage procedure. Leave traction-voltage components untouched.";
+const coolantCircuit = ["affected-coolant-circuit-confirmed"];
+const coolantPressureHold = {
+  readings: [{ id: "stabilized-coolant-pressure-drop", unit: "kPa" }],
+  prerequisiteMinimums: [{ id: "stabilized-coolant-hold-duration", unit: "s" }],
+  conditions: [...coolantCircuit, "specified-test-temperature-confirmed", "specified-pressure-stabilized", "test-equipment-leak-excluded"],
+};
+const coolantTestSafety = "Use the applicable shop procedure. Leave hot or pressurized cooling systems closed.";
 const coldSealingConditions = ["affected-cylinder-confirmed", "temperature-matches-failure-window"];
 const coldCompression = {
   readings: [{ id: "cold-cylinder-compression-pressure", unit: "kPa" }],
@@ -200,17 +210,34 @@ export const mechanic100Seed = {
     title: "Coolant level repeatedly falls", architectures: combustion, requirements: ["Confirm which liquid-coolant circuit and reservoir are affected."],
     symptomVariants: ["top it up every week", "expansion bottle goes low again", "coolant level falls when checked cold"],
     relatedSystems: ["engine-combustion", "hvac", "lubrication"],
+    contextObservations: [
+      { ...testResult("coolant-pressure-drop-above-limit", "The circuit loses more pressure than allowed in the specified hold test. The result does not localize the loss.",
+        { ...coolantPressureHold, comparison: "ANY_ABOVE_MAXIMUM" }), sources: ["fordCoolingHold"] },
+      { ...testResult("coolant-pressure-drop-within-limit", "The circuit held pressure within the applicable limit for this test window.",
+        { ...coolantPressureHold, comparison: "ALL_AT_OR_BELOW_MAXIMUM" }), sources: ["fordCoolingHold"] },
+    ],
     hypotheses: [
       { id: "coolant-external-loss", description: "The circuit or cap may allow coolant to escape externally.",
-        supports: [testResult("external-leak-observed", "An external leak is observed during an applicable check.")],
-        contradicts: [testResult("external-leak-test-clear", "A properly timed test reproduces the loss with no evidence of external escape.")], sources: ["detroitCooling"] },
-      { id: "coolant-internal-loss", description: "Coolant may migrate into another system when external loss cannot be established.",
-        supports: [testResult("coolant-crossover-confirmed", "Testing identifies coolant in an unintended circuit.")],
-        contradicts: [testResult("external-loss-explains-drop", "A verified external leak accounts for the reported loss.")], sources: ["detroitCooling"] },
+        supports: [inspectionResult("external-leak-observed", "Coolant from the affected circuit is traced to an external source.",
+          [...coolantCircuit, "external-coolant-path-traced"])],
+        contradicts: [inspectionResult("external-leak-test-clear", "Inspection found no external leak under conditions representative of the loss.",
+          [...coolantCircuit, "representative-leak-conditions-confirmed", "external-paths-inspected"])], sources: ["detroitCooling", "fordCoolingHold"] },
+      { id: "coolant-internal-loss", description: "Coolant may cross into a chamber or another circuit through the internal route being tested.",
+        supports: [inspectionResult("coolant-crossover-confirmed", "Testing traces coolant from the affected circuit into an unintended circuit or chamber.",
+          [...coolantCircuit, "fluid-identified-as-coolant", "internal-crossover-path-traced"])],
+        contradicts: [inspectionResult("internal-crossover-test-clear", "The applicable targeted check found no crossover along the investigated route.",
+          [...coolantCircuit, "internal-route-identified", "applicable-crossover-test-completed", "representative-leak-conditions-confirmed"])],
+        sources: ["detroitCooling"] },
     ],
-    checks: [{ id: "trace-coolant-loss", actor: "TECHNICIAN_TEST", action: "Compare consistent cold readings and test the affected system and cap for leakage.",
-      prerequisite: "Identify the reservoir and use the correct pressure limits for that circuit.", safety: "Leave hot cooling-system caps closed.",
-      distinguishes: ["coolant-external-loss", "coolant-internal-loss"], sources: ["detroitCooling"] }],
+    checks: [
+      { id: "trace-coolant-loss", actor: "TECHNICIAN_TEST", action: "Compare the circuit’s post-stabilization pressure loss with the applicable hold-test limit. Inspect the exterior for a traceable leak.",
+        prerequisite: "Identify the circuit, confirm test temperature and stabilization, and use the applicable hold time and verified test equipment.",
+        safety: coolantTestSafety, distinguishes: ["coolant-external-loss", "coolant-internal-loss"], sources: ["fordCoolingHold", "detroitCooling"],
+        engineeringAssertionIds: ["two-port-fluid-mass-balance"] },
+      { id: "verify-coolant-crossover", actor: "TECHNICIAN_TEST", action: "Check the suspected crossover route using the applicable service test and record where coolant is identified.",
+        prerequisite: "Name the suspected route and distinguish a traced coolant path from an unidentified fluid or a pressure drop alone.",
+        safety: coolantTestSafety, distinguishes: ["coolant-internal-loss"], sources: ["detroitCooling"] },
+    ],
     verifiedFinding: "A test or direct inspection isolates the actual leak or crossover.",
     escalation: "Overheating, steam, or a stop warning takes priority over a routine leak check.",
   },

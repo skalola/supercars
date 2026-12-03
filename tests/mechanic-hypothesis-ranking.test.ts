@@ -233,3 +233,47 @@ test("an injector pressure-drop deficit requires a valid reference group and tre
     assert.equal(rankDiagnosticHypotheses({ ...input, findings: [finding] }).status, "INSUFFICIENT_EVIDENCE");
   }
 });
+
+test("coolant pressure loss is recorded without scoring a leak path", () => {
+  const input = { ...configured, familyId: "repeated-low-coolant" };
+  const conditions = ["affected-coolant-circuit-confirmed", "specified-test-temperature-confirmed",
+    "specified-pressure-stabilized", "test-equipment-leak-excluded"];
+  const drop = { id: "stabilized-coolant-pressure-drop", unit: "kPa", value: 20, limit: 10, limitReference: "synthetic-pressure" };
+  const hold = { id: "stabilized-coolant-hold-duration", unit: "s", value: 60, limit: 60, limitReference: "synthetic-duration" };
+  const pressure = { ...verified("coolant-pressure-drop-above-limit"), measurement: { conditions, readings: [drop, hold] } };
+  const result = rankDiagnosticHypotheses({ ...input, findings: [pressure] });
+  assert.equal(result.status, "INSUFFICIENT_EVIDENCE");
+  if (result.status === "INSUFFICIENT_EVIDENCE") {
+    assert.deepEqual(result.candidates, []);
+    assert.deepEqual(result.contextFindings?.map(({ id }) => id), [pressure.id]);
+  }
+  for (const measurement of [
+    { ...pressure.measurement, readings: [drop, { ...hold, value: 59 }] },
+    { ...pressure.measurement, conditions: conditions.slice(0, 3) },
+    { ...pressure.measurement, readings: [{ ...drop, value: drop.limit }, hold] },
+  ]) {
+    const invalid = rankDiagnosticHypotheses({ ...input, findings: [{ ...pressure, measurement }] });
+    assert.equal(invalid.status, "INSUFFICIENT_EVIDENCE");
+    if (invalid.status === "INSUFFICIENT_EVIDENCE") {
+      assert.equal(invalid.contextFindings, undefined);
+      assert.deepEqual(invalid.withheldFindingIds, [pressure.id]);
+    }
+  }
+});
+
+test("external and internal coolant paths require separate traced findings", () => {
+  const input = { ...configured, familyId: "repeated-low-coolant" };
+  const circuit = "affected-coolant-circuit-confirmed";
+  const coolingClear = { ...verified("external-leak-test-clear"),
+    testConditions: [circuit, "representative-leak-conditions-confirmed", "external-paths-inspected"] };
+  const externalNotFound = rankDiagnosticHypotheses({ ...input, findings: [coolingClear, verified("coolant-crossover-confirmed")] });
+  assert.equal(externalNotFound.candidates.find(({ id }) => id === "coolant-internal-loss")?.assessment, "UNASSESSED");
+  if (externalNotFound.status === "RANKED") assert.deepEqual(externalNotFound.withheldFindingIds, ["coolant-crossover-confirmed"]);
+
+  const both = rankDiagnosticHypotheses({ ...input, findings: [
+    { ...verified("external-leak-observed"), testConditions: [circuit, "external-coolant-path-traced"] },
+    { ...verified("coolant-crossover-confirmed"), testConditions: [circuit, "fluid-identified-as-coolant", "internal-crossover-path-traced"] },
+  ] });
+  assert.equal(both.candidates.filter(({ assessment }) => assessment === "SUPPORTED").length, 2);
+  assert.equal(rankDiagnosticHypotheses({ ...input, safety: "IMMEDIATE", findings: [coolingClear] }).status, "SAFETY_FIRST");
+});
