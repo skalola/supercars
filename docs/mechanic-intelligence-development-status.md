@@ -183,3 +183,5 @@ The packet and blank sign-off template match the draft fingerprint. The reviewer
 ## Automotive engineering knowledge infrastructure
 
 The new competency catalog maps 41 original A1–A8 concepts to 35 official specification categories and registers seven later domains. The offline report shows where concepts link to existing vehicle-system guides. The next increment is acquiring and normalizing evidence against the catalog. [Competency catalog and build order](automotive-engineering-knowledge.md)
+
+The first evidence batch indexes eight source-linked engineering assertions against 15 competencies. Offline review includes quantities, units, applicability assumptions, the Modelica release, and the license. These candidates await independent review. [Engineering evidence lookup](automotive-engineering-knowledge.md#first-engineering-evidence-batch)

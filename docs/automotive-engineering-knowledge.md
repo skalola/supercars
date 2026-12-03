@@ -14,6 +14,16 @@ node --import tsx scripts/mechanic-model-lab.ts competency-coverage
 
 The report runs locally and distinguishes the authored foundation catalog from planned domains. The ASE references are for scope and category alignment. The catalog stores original labels and source locators. Question banks, task wording, and study content require their own permission review before any ingestion or model use.
 
+## First engineering evidence batch
+
+The repository holds eight original assertions derived from idealized models in Modelica Standard Library v4.1.0. They link to 15 of the 41 concepts across A1–A7. Each records input and output quantities, units, model assumptions, linked competencies, and the exact source locator. The source record includes the publisher, release and BSD-3-Clause license. The repository stores original summaries and the source links. [Modelica source release](https://github.com/modelica/ModelicaStandardLibrary/tree/v4.1.0) · [Source license and attribution](https://github.com/modelica/ModelicaStandardLibrary/blob/v4.1.0/LICENSE)
+
+```sh
+node --import tsx scripts/mechanic-model-lab.ts engineering-evidence loaded-circuit-behavior
+```
+
+The offline lookup returns up to twelve assertions per competency and identifies empty coverage for known concepts. The records are scoped to general engineering models and pending independent review. They describe relationships under their stated assumptions. Vehicle-specific values, manufacturer service instructions, and observed repair outcomes require their own source tracks. The existing vehicle-specific rule path remains the source for authorized rules.
+
 ## Build order
 
 1. **Acquire evidence by concept.** Prioritize gaps in A1–A8. For each candidate source, record its publisher, revision, permitted uses, and technical authority using the existing evidence registry and review workflow. Start with narrowly scoped engineering principles and reviewed diagrams or relations where permissions allow. For configuration-specific specifications, procedures, or tolerances, require applicability and an authorized source.
