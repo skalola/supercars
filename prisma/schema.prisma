@@ -3007,6 +3007,7 @@ model MechanicKnowledgeSource {
   digest          String
   createdAt       DateTime                @default(now())
   rules           MechanicDiagnosticRule[]
+  measurementLimits MechanicMeasurementLimit[]
 
   @@unique([code, revision])
 }
@@ -3036,6 +3037,32 @@ model MechanicDiagnosticRule {
 
   @@unique([sourceId, code])
   @@index([modelId, symptomCode, validUntil])
+}
+
+model MechanicMeasurementLimit {
+  id              String                  @id @default(uuid())
+  sourceId        String
+  familyId        String
+  protocolId      String
+  readingId       String
+  unit            String
+  value           Float
+  makeSlug        String
+  modelId         String
+  variantId       String
+  year            Int
+  marketCode      String
+  equipmentCodes  String[]
+  evidenceLocator String
+  author          String
+  reviewer        String
+  reviewReference String
+  reviewedAt      DateTime                @db.Timestamptz(3)
+  validUntil      DateTime                @db.Timestamptz(3)
+  source          MechanicKnowledgeSource @relation(fields: [sourceId], references: [id], onDelete: Restrict)
+
+  @@index([modelId, variantId, year, marketCode, familyId, protocolId], map: "mechanic_measurement_limit_lookup")
+  @@index([sourceId])
 }
 
 model MechanicRecallSnapshot {

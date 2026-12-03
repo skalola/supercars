@@ -40,6 +40,11 @@ export const reviewedMeasurementLimitBundleSchema = z.strictObject({
 });
 
 export type ReviewedMeasurementLimitBundle = z.infer<typeof reviewedMeasurementLimitBundleSchema>;
+export type ReviewedMeasurementLimitSet = {
+  source: Omit<ReviewedMeasurementLimitBundle["source"], "license" | "rightsReference">;
+  review: Pick<ReviewedMeasurementLimitBundle["review"], "reviewedAt" | "validUntil">;
+  limits: readonly ReviewedMeasurementLimitBundle["limits"][number][];
+};
 export type UnresolvedDiagnosticFinding = Omit<DiagnosticFinding, "measurement"> & {
   measurement?: {
     protocolId: string;
@@ -48,7 +53,7 @@ export type UnresolvedDiagnosticFinding = Omit<DiagnosticFinding, "measurement">
   };
 };
 
-type Scope = Omit<Parameters<typeof isMechanicSourceAllowed>[1], "use"> & {
+export type ReviewedMeasurementLimitScope = Omit<Parameters<typeof isMechanicSourceAllowed>[1], "use"> & {
   use: Exclude<Parameters<typeof isMechanicSourceAllowed>[1]["use"], "TRAINING">;
   confirmedEquipmentCodes: readonly string[];
 };
@@ -56,8 +61,8 @@ type Scope = Omit<Parameters<typeof isMechanicSourceAllowed>[1], "use"> & {
 export function attachReviewedMeasurementLimits(
   familyId: string,
   findings: readonly UnresolvedDiagnosticFinding[],
-  bundles: readonly ReviewedMeasurementLimitBundle[],
-  scope: Scope,
+  bundles: readonly ReviewedMeasurementLimitSet[],
+  scope: ReviewedMeasurementLimitScope,
 ): DiagnosticFinding[] {
   const available = new Map<string, Map<number, string>>();
   for (const { source, review, limits } of bundles) {

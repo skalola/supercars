@@ -10,6 +10,10 @@ import { importReviewedMechanicKnowledge } from "@/modules/mechanic-intelligence
 import { readReviewedMechanicKnowledge } from "@/modules/mechanic-intelligence/infrastructure/mechanic-knowledge-read";
 import { stageNhtsaCampaignReferences } from "@/modules/mechanic-intelligence/infrastructure/recall-staging";
 import type { VehicleResolution } from "@/modules/vehicle-resolution/domain/contracts";
+import { rankVehicleInvestigation } from "@/modules/intelligence-orchestration/application/rank-vehicle-investigation";
+import type { ReviewedMeasurementLimitBundle, UnresolvedDiagnosticFinding } from "@/modules/mechanic-intelligence/domain/reviewed-measurement-limits";
+import { importReviewedMeasurementLimits } from "@/modules/mechanic-intelligence/infrastructure/mechanic-measurement-limit-import";
+import { readReviewedMeasurementLimits } from "@/modules/mechanic-intelligence/infrastructure/mechanic-measurement-limit-read";
 
 test("isolated knowledge migration supports held-for-review evidence, scoped evaluation and idempotent recall staging", {
   skip: !process.env.TEST_MECHANIC_KNOWLEDGE_DATABASE_URL,
@@ -86,4 +90,83 @@ test("isolated knowledge migration supports held-for-review evidence, scoped eva
   await assert.rejects(stageNhtsaCampaignReferences(recallScope, { db, now: new Date("2026-12-03T12:00:00Z"),
     fetcher: async () => new Response(null, { status: 503 }) }), /unavailable/);
   assert.equal((await db.mechanicRecallSnapshot.findUniqueOrThrow({ where: { scopeKey } })).checkedAt.toISOString(), now.toISOString());
+});
+
+test("reviewed limits persist immutably and load in one bounded lookup for ranking", {
+  skip: !process.env.TEST_MECHANIC_KNOWLEDGE_DATABASE_URL,
+}, async (t) => {
+  const db = new PrismaClient({
+    datasources: { db: { url: process.env.TEST_MECHANIC_KNOWLEDGE_DATABASE_URL! } },
+    log: [{ emit: "event", level: "query" }],
+  });
+  let queries = 0;
+  db.$on("query", () => { queries += 1; });
+  const code = `fixture-limits-${randomUUID()}`;
+  const now = new Date("2026-12-03T12:00:00Z");
+  const make = await db.make.create({ data: { name: code, slug: code } });
+  t.after(async () => {
+    await db.mechanicMeasurementLimit.deleteMany({ where: { makeSlug: code } });
+    await db.mechanicKnowledgeSource.deleteMany({ where: { code: { in: [code, `${code}-other`] } } });
+    await db.modelVariant.deleteMany({ where: { model: { makeId: make.id } } });
+    await db.model.deleteMany({ where: { makeId: make.id } });
+    await db.make.delete({ where: { id: make.id } });
+    await db.$disconnect();
+  });
+  const model = await db.model.create({ data: { name: "Fixture", slug: "fixture", makeId: make.id } });
+  const variant = await db.modelVariant.create({ data: {
+    modelId: model.id, name: "Fixture Variant", slug: "fixture-variant", productionStartYear: 2022, productionEndYear: 2023,
+  } });
+  const familyId = "overnight-battery-discharge";
+  const protocolId = "fixture-key-off";
+  const bundle: ReviewedMeasurementLimitBundle = {
+    source: { code, revision: "1", name: "Synthetic limits", url: "https://example.invalid/fixture", sourceType: "OEM",
+      license: "SYNTHETIC", rightsReference: "fixture-only", organizationId: code, approvedUses: ["B2B_API"] },
+    review: { author: "fixture-author", reviewer: "fixture-reviewer", reviewReference: "fixture-review",
+      reviewedAt: now.toISOString(), validUntil: "2026-12-04T12:00:00Z" },
+    limits: [
+      { readingId: "post-wait-battery-discharge-current", unit: "mA", value: 10 },
+      { readingId: "shutdown-wait-duration", unit: "s", value: 100 },
+    ].map((limit) => ({ ...limit, familyId, protocolId, modelId: model.id, variantId: variant.id, makeSlug: code,
+      year: 2022, marketCode: "US", equipmentCodes: ["fixture-equipped"], evidenceLocator: "fixture-page-1" })),
+  };
+  await assert.rejects(importReviewedMeasurementLimits(db, {
+    ...bundle, limits: [{ ...bundle.limits[0], year: 2021 }],
+  }, now), /outside the catalog/);
+  assert.equal(await db.mechanicKnowledgeSource.count({ where: { code } }), 0);
+  const imports = await Promise.all([importReviewedMeasurementLimits(db, bundle, now), importReviewedMeasurementLimits(db, bundle, now)]);
+  assert.deepEqual(imports.map(({ addedLimits }) => addedLimits).sort(), [0, 2]);
+  await assert.rejects(importReviewedMeasurementLimits(db, {
+    ...bundle, limits: [{ ...bundle.limits[0], value: 50 }, bundle.limits[1]],
+  }, now), /different content/);
+  await assert.rejects(importReviewedMeasurementLimits(db, { ...bundle, source: { ...bundle.source, revision: "2" } }, now), /Retire/);
+  const profile = MECHANIC_GENERAL_PROFILES.SERVICE_SHOP;
+  const scope = { profile, makeSlug: code, organizationId: code, use: "B2B_API" as const, now,
+    vehicle: { modelId: model.id, variantId: variant.id, year: 2022, region: "US" }, confirmedEquipmentCodes: ["fixture-equipped"] };
+  const findings: UnresolvedDiagnosticFinding[] = [{
+    id: "sleep-current-high", provenance: "VERIFIED_TEST",
+    measurement: {
+      protocolId, conditions: ["vehicle-parked-in-specified-state", "no-test-induced-wakeups", "specified-current-metric-used"],
+      readings: [{ id: "post-wait-battery-discharge-current", unit: "mA", value: 20 }, { id: "shutdown-wait-duration", unit: "s", value: 100 }],
+    },
+  }];
+  const lookup = (requestScope = scope) => readReviewedMeasurementLimits(db, familyId, findings, requestScope);
+  const covers = { observations: ["My 12-volt battery goes flat after it sits."], architecture: "GASOLINE", requirements: "CONFIRMED", familyId, findings } as const;
+  const rank = (bundles: Awaited<ReturnType<typeof lookup>>, limitScope = scope) => rankVehicleInvestigation({
+    ...covers, reviewedLimits: { bundles, scope: limitScope },
+  }, { profile, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] });
+  const before = queries;
+  assert.deepEqual(await readReviewedMeasurementLimits(db, familyId, [], scope), []);
+  assert.equal(queries, before);
+  const limits = await lookup();
+  assert.equal(queries - before, 1);
+  assert.equal(rank(limits).candidates[0]?.id, "parked-current-high");
+  assert.equal(rank(limits, { ...scope, confirmedEquipmentCodes: [] }).status, "INSUFFICIENT_EVIDENCE");
+  assert.deepEqual(await lookup({ ...scope, organizationId: "foreign" }), []);
+  assert.deepEqual(await lookup({ ...scope, now: new Date(bundle.review.validUntil) }), []);
+  const other = await importReviewedMeasurementLimits(db, {
+    ...bundle, source: { ...bundle.source, code: `${code}-other` }, limits: [{ ...bundle.limits[0], value: 50 }],
+  }, now);
+  assert.equal(rank(await lookup()).status, "INSUFFICIENT_EVIDENCE");
+  await db.mechanicKnowledgeSource.update({ where: { id: other.sourceId }, data: { active: false } });
+  assert.equal(rank(await lookup()).status, "RANKED");
 });

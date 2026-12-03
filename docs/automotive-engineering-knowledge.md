@@ -117,6 +117,19 @@ node --import tsx scripts/mechanic-model-lab.ts measurement-limits-check /secure
 
 The offline command validates bundle shape and reports review freshness. It does not establish actual manufacturer permission or validate catalog identity against a database. The development verification uses fictional specifications. There are no real OEM thresholds loaded by this increment.
 
+### Publish a reviewed limits bundle
+
+Keep measurement limits in a separately named dataset revision within the existing knowledge-source registry. Use a stable source code for that dataset. The same registry tracks which revision is active for each source code. Once reviewed rights and technical sign-off are verified, preview the file and then use the existing import script on an isolated development database.
+
+```sh
+node --import tsx scripts/import-reviewed-mechanic-knowledge.ts /secure/limits.json --measurement-limits
+node --import tsx scripts/import-reviewed-mechanic-knowledge.ts /secure/limits.json --measurement-limits --apply
+```
+
+Publishing validates the catalog make, model, variant, and any recorded production-year bounds. It creates the source revision and all approved readings in one transaction. Concurrent identical imports reuse the revision. A changed payload for the same revision is rejected. Retire an active source to publish a newer revision under its code.
+
+The Prisma repository selects eligible rows in one indexed query for the exact vehicle, requested readings, and test protocol. It requests at most 51 rows and withholds the entire lookup on overflow so it cannot silently ignore conflicting thresholds. The domain resolver checks installed equipment and applies the remaining rights and conflict checks. Review timestamps store absolute instants. The repository is available to authorized server-side investigation callers after the migration. No public request path is connected by this change.
+
 ## Build order
 
 1. **Acquire evidence by concept.** Prioritize gaps in A1–A8. For each candidate source, record its publisher, revision, permitted uses, and technical authority using the existing evidence registry and review workflow. Start with narrowly scoped engineering principles and reviewed diagrams or relations where permissions allow. For configuration-specific specifications, procedures, or tolerances, require applicability and an authorized source.
