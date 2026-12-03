@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { z } from "zod";
-import { mechanicDecisionSchema, mechanicReviewDraftSchema, mechanicTrainingManifestSchema } from "./mechanic-training";
+import { mechanicDecisionSchema, mechanicEvaluationRubricSchema, mechanicReviewDraftSchema, mechanicTrainingManifestSchema } from "./mechanic-training";
 
 const reviewerReference = z.string().trim().min(1).max(160);
 const signoffSchema = z.strictObject({
@@ -10,6 +10,7 @@ const signoffSchema = z.strictObject({
   decisions: z.array(z.strictObject({
     caseId: z.string(),
     expected: mechanicDecisionSchema,
+    evaluationRubric: mechanicEvaluationRubricSchema.optional(),
   })).min(2).max(2000),
 });
 
@@ -45,14 +46,14 @@ export function mergeMechanicSignoff(rawDraft: string, rawSignoff: string) {
   const { draft, draftSha256 } = readDraft(rawDraft);
   const signoff = signoffSchema.parse(JSON.parse(rawSignoff));
   if (signoff.draftSha256 !== draftSha256) throw new Error("The sign-off does not match this draft fingerprint.");
-  const decisions = new Map(signoff.decisions.map(({ caseId, expected }) => [caseId, expected]));
+  const decisions = new Map(signoff.decisions.map(({ caseId, ...decision }) => [caseId, decision]));
   if (decisions.size !== signoff.decisions.length || decisions.size !== draft.cases.length || draft.cases.some(({ id }) => !decisions.has(id))) {
     throw new Error("Sign-off must include exactly one completed decision for every draft case.");
   }
   const cases = draft.cases.map(({ author, ...item }) => ({
     ...item,
     review: { author, reviewer: signoff.reviewer, reference: signoff.reference },
-    expected: decisions.get(item.id),
+    ...decisions.get(item.id),
   }));
   return mechanicTrainingManifestSchema.parse({ ...draft, cases });
 }

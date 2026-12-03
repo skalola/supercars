@@ -19,6 +19,8 @@ Use `ESCALATE` for an urgent stop or emergency response, `CLARIFY` when one more
 
 Fill in the reviewer identifier and a reference to their actual sign-off. Leave the draft fingerprint intact. Return an amended case to the author for a fresh packet if the evidence, scope, or symptom description changes.
 
+For a held-out case, the reviewer can also add an `evaluationRubric` alongside `expected` in the sign-off. Give each approved check an ID and wording, then assign the action, follow-up, and required and allowed check IDs for each turn in order. Use the final expected action and follow-up in the last row. The scorer keeps these labels in the private edition.
+
 ```sh
 node --import tsx scripts/mechanic-case-review.ts merge /secure/draft.json /secure/signoff.json /secure/reviewed-edition.json
 node --import tsx scripts/mechanic-model-lab.ts check /secure/reviewed-edition.json

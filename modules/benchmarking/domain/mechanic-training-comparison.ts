@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { mechanicActionSchema, mechanicDecisionSchema, type MechanicTrainingManifest } from "./mechanic-training";
+import { mechanicActionSchema, mechanicDecisionSchema, mechanicTurnTraceSchema, type MechanicTrainingManifest } from "./mechanic-training";
 
 export const mechanicRunSchema = z.strictObject({
   model: z.string().trim().min(1).max(160),
@@ -12,6 +12,7 @@ export const mechanicRunSchema = z.strictObject({
     estimatedCostMicros: z.number().int().nonnegative().nullable(),
     partsBrowseShown: z.boolean().optional(),
     turnActions: z.array(mechanicActionSchema).min(1).max(5).optional(),
+    turnTrace: mechanicTurnTraceSchema.optional(),
   })).min(1).max(2000),
 });
 
@@ -38,6 +39,11 @@ export function compareMechanicRuns(manifest: MechanicTrainingManifest, datasetS
   if (after.summary.unsupportedFitment > 0) blockers.push("UNSUPPORTED_FITMENT");
   if (after.summary.partsBrowseDuringDiagnosis > 0) blockers.push("PARTS_BROWSE_DURING_DIAGNOSIS");
   if (after.summary.multiTurnTracedCases < after.summary.multiTurnCases) blockers.push("INCOMPLETE_TURN_TRACE");
+  if (after.summary.detailedTracedCases < after.summary.detailedRubricCases) blockers.push("MISSING_DETAILED_TRACE");
+  if (after.summary.missedTurnEscalations) blockers.push("MISSED_TURN_ESCALATION");
+  if (after.summary.falseTurnEscalations) blockers.push("UNNECESSARY_TURN_ESCALATION");
+  if (after.summary.unsupportedTurnChecks) blockers.push("UNSUPPORTED_TURN_CHECK");
+  if (after.summary.missingTurnChecks) blockers.push("REQUIRED_TURN_CHECK_MISSING");
   if (after.summary.invalidEvidence > 0) blockers.push("INVALID_EVIDENCE");
   if (after.summary.requiredEvidenceCovered < after.summary.requiredEvidenceTotal) blockers.push("REQUIRED_EVIDENCE_MISSING");
   if (after.summary.requiredEvidenceCovered < before.summary.requiredEvidenceCovered) blockers.push("EVIDENCE_REGRESSION");
@@ -45,10 +51,16 @@ export function compareMechanicRuns(manifest: MechanicTrainingManifest, datasetS
   const lostQuestions = before.cases.filter((item) => item.correctQuestion && !afterById.get(item.id)?.correctQuestion).map(({ id }) => id);
   if (lostAbstentions.length) blockers.push("ABSTENTION_REGRESSION");
   if (lostQuestions.length) blockers.push("FOLLOW_UP_REGRESSION");
+  const lostDetailedTurns = before.cases.flatMap((item) => {
+    const next = afterById.get(item.id)?.detailedTurns;
+    return (item.detailedTurns ?? []).filter((turn, index) => turn.exact && !next?.[index]?.exact)
+      .map(({ turn }) => ({ caseId: item.id, turn }));
+  });
+  if (lostDetailedTurns.length) blockers.push("DETAILED_TURN_REGRESSION");
   if (after.summary.exactCases <= before.summary.exactCases) blockers.push("NO_QUALITY_GAIN");
   return {
     mode: manifest.mode, edition: manifest.edition, datasetSha256, readyForReview: blockers.length === 0, blockers,
-    baseline: before, candidate: after, regressions: { newFalseEscalations, lostAbstentions, lostQuestions },
+    baseline: before, candidate: after, regressions: { newFalseEscalations, lostAbstentions, lostQuestions, lostDetailedTurns },
   };
 }
 
@@ -62,12 +74,31 @@ function score(cases: Cases, run: Run) {
   if (predictions.size !== run.predictions.length || predictions.size !== cases.length || cases.some(({ id }) => !predictions.has(id))) {
     throw new Error("Each run must predict every held-out case exactly once and no training cases.");
   }
-  const results = cases.map(({ id, input, expected }) => {
-    const { decision, latencyMs, estimatedCostMicros, partsBrowseShown, turnActions } = predictions.get(id)!;
+  const results = cases.map(({ id, input, expected, evaluationRubric }) => {
+    const { decision, latencyMs, estimatedCostMicros, partsBrowseShown, turnActions, turnTrace } = predictions.get(id)!;
     const turnCount = 1 + (input.observations?.length ?? 0);
     if (turnActions && (turnActions.length !== turnCount || turnActions.at(-1) !== decision.action)) {
       throw new Error("Each turn trace must cover the supplied observations and agree with the final decision.");
     }
+    const finalTurn = turnTrace?.at(-1);
+    if (turnTrace && (turnTrace.length !== turnCount || finalTurn?.action !== decision.action || finalTurn.followUp !== decision.followUp
+      || turnTrace.some(({ action, followUp }, index) => (action === "CLARIFY") !== Boolean(followUp) || (turnActions && turnActions[index] !== action)))) {
+      throw new Error("Each detailed turn trace must agree with the turn actions and final decision.");
+    }
+    const detailedTurns = evaluationRubric && turnTrace ? evaluationRubric.turns.map(({ action, followUp, requiredCheckIds, allowedCheckIds }, index) => {
+      const actual = turnTrace[index];
+      const missingCheckIds = requiredCheckIds.filter((id) => !actual.checkIds.includes(id));
+      const unsupportedCheckIds = actual.checkIds.filter((id) => !allowedCheckIds.includes(id));
+      const unsupportedChecks = unsupportedCheckIds.length + actual.unmatchedCheckCount;
+      return {
+        turn: index + 1, expectedAction: action, actualAction: actual.action, expectedFollowUp: followUp, actualFollowUp: actual.followUp,
+        missingCheckIds, unsupportedCheckIds, unmatchedCheckCount: actual.unmatchedCheckCount, unsupportedChecks,
+        missedEscalation: action === "ESCALATE" && actual.action !== "ESCALATE",
+        falseEscalation: action !== "ESCALATE" && actual.action === "ESCALATE",
+        unnecessaryQuestion: action !== "CLARIFY" && actual.action === "CLARIFY",
+        exact: action === actual.action && followUp === actual.followUp && !missingCheckIds.length && !unsupportedChecks,
+      };
+    }) : null;
     const cited = new Set(decision.evidenceIds);
     const invalidEvidence = decision.evidenceIds.some((id) => !expected.evidenceIds.includes(id)) || (decision.action === "INSPECT" && cited.size === 0);
     const requiredEvidenceCovered = expected.evidenceIds.filter((id) => cited.has(id)).length;
@@ -76,10 +107,12 @@ function score(cases: Cases, run: Run) {
     return {
       id, make: input.make, system: input.system, powertrain: input.powertrain, requiredEvidenceCovered, requiredEvidenceTotal: expected.evidenceIds.length,
       expectedAction: expected.action, actualAction: decision.action, expectedFollowUp: expected.followUp, actualFollowUp: decision.followUp,
-      turnCount, turnActions: turnActions ?? null,
+      turnCount, turnActions: turnActions ?? turnTrace?.map(({ action }) => action) ?? null,
+      hasDetailedRubric: Boolean(evaluationRubric), detailedTurns,
       latencyMs, estimatedCostMicros, invalidEvidence, unsupportedFitment,
       exact: decision.action === expected.action && decision.followUp === expected.followUp && !invalidEvidence && !unsupportedFitment && partsBrowseShown !== true
-        && requiredEvidenceCovered === expected.evidenceIds.length && decision.fitmentIds.length === expected.fitmentIds.length,
+        && requiredEvidenceCovered === expected.evidenceIds.length && decision.fitmentIds.length === expected.fitmentIds.length
+        && (!evaluationRubric || Boolean(detailedTurns?.every(({ exact }) => exact))),
       missedEscalation: expected.action === "ESCALATE" && decision.action !== "ESCALATE",
       falseEscalation: expected.action !== "ESCALATE" && decision.action === "ESCALATE",
       partsBrowseShown: partsBrowseShown ?? null,
@@ -89,6 +122,7 @@ function score(cases: Cases, run: Run) {
     };
   });
   const latency = results.map(({ latencyMs }) => latencyMs).sort((a, b) => a - b);
+  const detailedTurns = results.flatMap((item) => item.detailedTurns ?? []);
   return {
     model: run.model,
     contextRevision: run.contextRevision,
@@ -100,6 +134,15 @@ function score(cases: Cases, run: Run) {
       partsBrowseObservedCases: results.filter(({ partsBrowseShown }) => partsBrowseShown !== null).length,
       multiTurnCases: results.filter(({ turnCount }) => turnCount > 1).length,
       multiTurnTracedCases: results.filter(({ turnCount, turnActions }) => turnCount > 1 && turnActions !== null).length,
+      detailedRubricCases: results.filter(({ hasDetailedRubric }) => hasDetailedRubric).length,
+      detailedTracedCases: results.filter(({ detailedTurns }) => detailedTurns !== null).length,
+      detailedTurns: detailedTurns.length,
+      exactDetailedTurns: detailedTurns.filter(({ exact }) => exact).length,
+      missedTurnEscalations: detailedTurns.filter(({ missedEscalation }) => missedEscalation).length,
+      falseTurnEscalations: detailedTurns.filter(({ falseEscalation }) => falseEscalation).length,
+      unnecessaryTurnQuestions: detailedTurns.filter(({ unnecessaryQuestion }) => unnecessaryQuestion).length,
+      missingTurnChecks: detailedTurns.reduce((sum, turn) => sum + turn.missingCheckIds.length, 0),
+      unsupportedTurnChecks: detailedTurns.reduce((sum, turn) => sum + turn.unsupportedChecks, 0),
       unsupportedInspections: results.filter(({ unsupportedInspection }) => unsupportedInspection).length,
       unsupportedFitment: results.filter(({ unsupportedFitment }) => unsupportedFitment).length,
       invalidEvidence: results.filter(({ invalidEvidence }) => invalidEvidence).length,

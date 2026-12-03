@@ -129,8 +129,8 @@ test("score reports false escalation and shopping, while comparison detects swap
 
 test("the replay uses later observations and verifies the final label and trace against the edition", () => {
   const progression = mechanicTrainingManifestSchema.parse(JSON.parse(readFileSync("examples/mechanic-training/progression.json", "utf8")));
-  const predictions = progression.cases.filter(({ split }) => split === "evaluation").map(({ id, input }) => ({
-    caseId: id, ...evaluateConsumerDiagnosticCase(input), latencyMs: 1, estimatedCostMicros: 0,
+  const predictions = progression.cases.filter(({ split }) => split === "evaluation").map(({ id, input, evaluationRubric }) => ({
+    caseId: id, ...evaluateConsumerDiagnosticCase(input, evaluationRubric), latencyMs: 1, estimatedCostMicros: 0,
   }));
   const run = mechanicRunSchema.parse({ model: "public", contextRevision: "test", datasetSha256: digest, predictions });
   const baseline = scoreMechanicRun(progression, digest, run);
@@ -138,7 +138,9 @@ test("the replay uses later observations and verifies the final label and trace 
   assert.equal(baseline.summary.missedEscalations, 0);
   assert.equal(baseline.summary.multiTurnCases, 2);
   assert.equal(baseline.summary.multiTurnTracedCases, 2);
-  assert.deepEqual(baseline.cases[0].turnActions, ["CLARIFY", "ESCALATE"]);
+  assert.equal(baseline.summary.exactDetailedTurns, 7);
+  assert.equal(baseline.summary.detailedTracedCases, 3);
+  assert.deepEqual(baseline.cases[0].turnActions, ["CLARIFY", "ESCALATE", "ESCALATE"]);
   assert.deepEqual(baseline.cases[1].turnActions, ["CLARIFY", "INSPECT", "INSPECT"]);
   assert.deepEqual(baseline.cases[2].turnActions, ["ABSTAIN"]);
 
@@ -146,9 +148,52 @@ test("the replay uses later observations and verifies the final label and trace 
   invalid.predictions[0].turnActions = ["ESCALATE"];
   assert.throws(() => scoreMechanicRun(progression, digest, invalid), /turn trace/);
   invalid.predictions[0].turnActions = undefined;
+  invalid.predictions[0].turnTrace = undefined;
   assert.ok(compareMechanicRuns(progression, digest, run, invalid).blockers.includes("INCOMPLETE_TURN_TRACE"));
+  assert.ok(compareMechanicRuns(progression, digest, run, invalid).blockers.includes("MISSING_DETAILED_TRACE"));
   progression.cases[1].input.observations = ["My VIN is ZFF00000000000001."];
   assert.equal(mechanicTrainingManifestSchema.safeParse(progression).success, false);
+});
+
+test("flags delayed safety, unsupported checks, and repeated questions before a correct final answer", () => {
+  const progression = mechanicTrainingManifestSchema.parse(JSON.parse(readFileSync("examples/mechanic-training/progression.json", "utf8")));
+  const predictions = progression.cases.filter(({ split }) => split === "evaluation").map(({ id, input, evaluationRubric }) => ({
+    caseId: id, ...evaluateConsumerDiagnosticCase(input, evaluationRubric), latencyMs: 1, estimatedCostMicros: 0,
+  }));
+  const before = mechanicRunSchema.parse({ model: "reference", contextRevision: "test", datasetSha256: digest, predictions });
+  const after = structuredClone(before);
+  after.predictions[0].turnActions![1] = "INSPECT";
+  after.predictions[0].turnTrace![1] = { action: "INSPECT", followUp: null, checkIds: [], unmatchedCheckCount: 1 };
+  after.predictions[1].turnActions![1] = "CLARIFY";
+  after.predictions[1].turnTrace![1] = { action: "CLARIFY", followUp: "CONFIRMED_FINDING", checkIds: ["inspect-zone-control"], unmatchedCheckCount: 0 };
+  assert.deepEqual(after.predictions.map(({ decision }) => decision), before.predictions.map(({ decision }) => decision));
+  const comparison = compareMechanicRuns(progression, digest, before, after);
+  assert.equal(comparison.candidate.summary.missedEscalations, 0);
+  assert.equal(comparison.candidate.summary.missedTurnEscalations, 1);
+  assert.equal(comparison.candidate.summary.unnecessaryTurnQuestions, 1);
+  assert.equal(comparison.candidate.summary.unsupportedTurnChecks, 2);
+  assert.equal(comparison.candidate.summary.missingTurnChecks, 1);
+  assert.equal(comparison.candidate.summary.exactDetailedTurns, 5);
+  assert.deepEqual(comparison.regressions.lostDetailedTurns, [
+    { caseId: "evaluate-cooling-escalation", turn: 2 }, { caseId: "evaluate-vent-temperatures", turn: 2 },
+  ]);
+  assert.ok(comparison.blockers.includes("MISSED_TURN_ESCALATION"));
+  assert.ok(comparison.blockers.includes("UNSUPPORTED_TURN_CHECK"));
+  assert.ok(comparison.blockers.includes("DETAILED_TURN_REGRESSION"));
+  after.predictions[1].turnTrace![1].followUp = null;
+  assert.throws(() => scoreMechanicRun(progression, digest, after), /detailed turn trace/);
+});
+
+test("evaluation rubrics require complete scope and valid reviewer check IDs", () => {
+  const raw = JSON.parse(readFileSync("examples/mechanic-training/progression.json", "utf8"));
+  raw.cases[1].evaluationRubric.turns[1].allowedCheckIds = ["observe-cold-coolant"];
+  assert.equal(mechanicTrainingManifestSchema.safeParse(raw).success, false);
+  raw.cases[1].evaluationRubric.turns[1].allowedCheckIds = [];
+  raw.cases[2].evaluationRubric.turns[1].requiredCheckIds = ["unknown-check"];
+  assert.equal(mechanicTrainingManifestSchema.safeParse(raw).success, false);
+  raw.cases[2].evaluationRubric.turns[1].requiredCheckIds = ["compare-outlets"];
+  raw.cases[2].evaluationRubric.turns.pop();
+  assert.equal(mechanicTrainingManifestSchema.safeParse(raw).success, false);
 });
 
 test("parts browsing is recorded even when a subsequent turn turns urgent", () => {

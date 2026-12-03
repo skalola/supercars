@@ -36,6 +36,16 @@ test("a complete independent sign-off creates an edition accepted by the trainin
   assert.ok(edition.cases.every(({ review }) => review.reviewer === signoff.reviewer && review.reference === signoff.reference));
 });
 
+test("a reviewer can attach a fixture rubric to an evaluation case", () => {
+  const detailed = structuredClone(signoff);
+  const caseId = "evaluate-fire";
+  const rubric = { checks: [], turns: [{ action: "ESCALATE", followUp: null, requiredCheckIds: [], allowedCheckIds: [] }] };
+  detailed.decisions = detailed.decisions.map((item) => item.caseId === caseId ? { ...item, evaluationRubric: rubric } : item);
+  const edition = mergeMechanicSignoff(draftFile, JSON.stringify(detailed));
+  assert.deepEqual(edition.cases.find(({ id }) => id === caseId)?.evaluationRubric, rubric);
+  assert.ok(createMechanicReviewPacket(draftFile).cases.every((item) => !Object.hasOwn(item, "evaluationRubric")));
+});
+
 test("the packet rejects source and privacy defects before dispatch", () => {
   const invalid = structuredClone(draft);
   invalid.cases[0].input.symptom = "VIN ZFFEW59A080159742";

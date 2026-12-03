@@ -74,9 +74,9 @@ async function main() {
     if (command === "synthetic-baseline" && manifest.mode !== "SYNTHETIC") throw new Error("The synthetic baseline only accepts synthetic cases.");
     const run = mechanicRunSchema.parse({
       datasetSha256, model: "consumer-guidance-deterministic", contextRevision: "consumer-public-catalog-v2",
-      predictions: evaluation.map(({ id, input }) => {
+      predictions: evaluation.map(({ id, input, evaluationRubric }) => {
         const start = performance.now();
-        const prediction = evaluateConsumerDiagnosticCase(input);
+        const prediction = evaluateConsumerDiagnosticCase(input, evaluationRubric);
         return { caseId: id, ...prediction, latencyMs: performance.now() - start, estimatedCostMicros: 0 };
       }),
     });

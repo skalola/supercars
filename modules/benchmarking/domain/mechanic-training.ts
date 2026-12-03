@@ -6,10 +6,22 @@ const ref = z.string().trim().min(1).max(160);
 const text = z.string().trim().min(1).max(600);
 const references = z.array(id).max(12).refine((values) => new Set(values).size === values.length, "References must be unique.");
 export const mechanicActionSchema = z.enum(["ESCALATE", "CLARIFY", "INSPECT", "ABSTAIN"]);
+const followUpSchema = z.enum(["WHEN_OCCURS", "VEHICLE_CONFIGURATION", "FAULT_CODE", "CONFIRMED_FINDING"]).nullable();
+const turnDecision = { action: mechanicActionSchema, followUp: followUpSchema };
+
+export const mechanicEvaluationRubricSchema = z.strictObject({
+  checks: z.array(z.strictObject({ id, text })).max(24),
+  turns: z.array(z.strictObject({ ...turnDecision, requiredCheckIds: references, allowedCheckIds: references })).min(1).max(5),
+});
+
+export const mechanicTurnTraceSchema = z.array(z.strictObject({
+  ...turnDecision,
+  checkIds: references,
+  unmatchedCheckCount: z.number().int().min(0).max(24),
+})).min(1).max(5);
 
 export const mechanicDecisionSchema = z.strictObject({
-  action: mechanicActionSchema,
-  followUp: z.enum(["WHEN_OCCURS", "VEHICLE_CONFIGURATION", "FAULT_CODE", "CONFIRMED_FINDING"]).nullable(),
+  ...turnDecision,
   evidenceIds: references,
   fitmentIds: references,
 }).superRefine((decision, ctx) => {
@@ -48,6 +60,7 @@ const mechanicCaseInput = z.strictObject({
 export const mechanicCaseSchema = mechanicCaseInput.extend({
   review: z.strictObject({ author: ref, reviewer: ref, reference: ref }),
   expected: mechanicDecisionSchema,
+  evaluationRubric: mechanicEvaluationRubricSchema.optional(),
 });
 
 const editionMetadata = {
@@ -73,7 +86,7 @@ export const mechanicTrainingManifestSchema = z.strictObject({
   cases: z.array(mechanicCaseSchema).min(2).max(2000),
 }).superRefine((manifest, ctx) => {
   validateCaseInputs(manifest, ctx);
-  for (const [index, { review, input, expected }] of manifest.cases.entries()) {
+  for (const [index, { review, input, expected, split, evaluationRubric }] of manifest.cases.entries()) {
     const issue = (message: string) => ctx.addIssue({ code: "custom", path: ["cases", index], message });
     if (review.author.toLowerCase() === review.reviewer.toLowerCase()) issue("The author and reviewer must be different.");
     const evidenceIds = new Set(input.evidence.map(({ id }) => id));
@@ -84,6 +97,18 @@ export const mechanicTrainingManifestSchema = z.strictObject({
       const part = fitment.get(id);
       return !part || part.status !== "VERIFIED_COMPATIBLE" || !expected.evidenceIds.includes(part.evidenceId);
     })) issue("Expected fitment requires verified fitment evidence.");
+    if (evaluationRubric) {
+      const { checks, turns } = evaluationRubric;
+      const checkIds = new Set(checks.map(({ id }) => id));
+      const turn = turns.at(-1);
+      if (split !== "evaluation" || turns.length !== 1 + (input.observations?.length ?? 0)
+        || turn?.action !== expected.action || turn.followUp !== expected.followUp) issue("The evaluation rubric must cover each held-out turn and match the final decision.");
+      if (checkIds.size !== checks.length || new Set(checks.map(({ text }) => normalizeEvaluationCheck(text))).size !== checks.length
+        || checks.some(({ text }) => containsDirectIdentifier(text))) issue("Rubric checks must use unique IDs and unique text with no direct identifiers.");
+      if (turns.some(({ action, followUp, requiredCheckIds, allowedCheckIds }) => (action === "CLARIFY") !== Boolean(followUp)
+        || requiredCheckIds.some((id) => !allowedCheckIds.includes(id)) || allowedCheckIds.some((id) => !checkIds.has(id))
+        || (action === "ESCALATE" && allowedCheckIds.length > 0))) issue("Rubric turns require valid follow-up and check references. Escalation takes priority over routine checks.");
+    }
   }
 });
 
@@ -126,6 +151,10 @@ function validateCaseInputs(manifest: CaseEdition, ctx: z.RefinementCtx) {
 
 export type MechanicTrainingManifest = z.infer<typeof mechanicTrainingManifestSchema>;
 export type MechanicDecision = z.infer<typeof mechanicDecisionSchema>;
+
+export function normalizeEvaluationCheck(value: string) {
+  return value.trim().replace(/\s+/g, " ");
+}
 
 function containsDirectIdentifier(value: string) {
   return /\b[A-HJ-NPR-Z0-9]{17}\b/i.test(value) || /\b[^\s@]+@[^\s@]+\.[a-z]{2,}\b/i.test(value);

@@ -145,3 +145,9 @@ Run `node --import tsx scripts/mechanic-model-lab.ts retrieval-baseline` for the
 | Normalized symptom wording | 25/25 | 0 | 0 |
 
 The fixtures exercise switching conditions, negated symptoms, rear vents, production exclusions, and unconfirmed markets. They use authored scenarios from two bulletin groups. The comparison measures retrieval behavior against these fixtures. Independent held-out cases and semantic or hybrid comparison remain open. The lookup runs locally using the existing index.
+
+### Sprint 6 detailed progression grading
+
+The model lab now grades the action, question category, and expected or unsupported next checks at each rubricked turn. The independent review workflow can attach this rubric to held-out cases. The original edition format and final-action scoring remain supported, and detailed rubrics stay out of model inputs.
+
+The deterministic baseline matched all seven detailed turns across three synthetic scenarios. A controlled comparison kept all three final decisions and changed two earlier turns. It exposed a delayed safety escalation, an unnecessary question, a missing check, and two unsupported check suggestions. These fixtures verify the grader. Independent case review, live model comparison, and hypothesis and observation-use grading remain open. [Model lab and replay instructions](mechanic-training-and-evaluation.md)
