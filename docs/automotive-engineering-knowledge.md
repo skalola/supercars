@@ -143,15 +143,17 @@ The Prisma repository selects eligible rows in one indexed query for the exact v
 
 ### Cold-start cylinder misfire
 
-The ranker now separates a controlled ignition-component comparison from cold compression and leakage tests. GM's 2012 Chevrolet Volt bulletin is a source example for matching the test to the original failure temperature and tracing a component. The rules require the applicable test and configuration before using either kind of evidence. [GM cold-start diagnostic reference](https://static.nhtsa.gov/odi/tsbs/2017/MC-10113340-9999.pdf#page=1)
+The ranker separates controlled ignition and injector comparisons from cold compression, leakage, and injector balance tests. GM's 2012 Chevrolet Volt bulletin is a source example for matching the test to the original failure temperature and tracing a component. A separate GM bulletin illustrates a relative pressure-drop criterion on covered vehicles. Both examples require the applicable test and configuration. [GM cold-start diagnostic reference](https://static.nhtsa.gov/odi/tsbs/2017/MC-10113340-9999.pdf#page=1) · [GM injector balance example](https://static.nhtsa.gov/odi/tsbs/2019/MC-10163854-9999.pdf#page=3)
 
 | Evidence | When it qualifies | What it supports |
 | --- | --- | --- |
 | Single-component comparison | Applicable service procedure, one compatible ignition component moved, previously unaffected destination cylinder, and reproduced symptom in the same cold window | A misfire that follows the moved part supports its involvement. A misfire remaining on the original cylinder weakens only the moved-component hypothesis. No misfire or multiple affected cylinders leaves the comparison inconclusive. |
 | Cold cranking compression | Affected cylinder identified, temperature matched, specified cranking conditions, and a reviewed minimum in kPa | A result below the minimum supports a mechanical compression or sealing issue. |
 | Cold cylinder leakage | Affected cylinder identified, temperature matched, compression-stroke position and tester setup confirmed, and a separate reviewed maximum in percent | A result above the maximum supports a sealing issue. Out-of-range percentages are withheld. |
+| Single-injector comparison | Applicable service procedure, one compatible injector moved, previously unaffected destination cylinder, unchanged ignition variables, and symptom reproduced in the same cold window | A misfire following the injector supports its involvement. A misfire remaining on the original cylinder weakens the moved-injector hypothesis. |
+| Injector pressure-drop deficit | Approved procedure, matching rail pressure and actuation, comparable cold conditions, and the specified reference injector group. Shared rail faults must be resolved. | A deficit at or above a reviewed inclusive action threshold supports reduced delivery in the test. A smaller deficit weakens only that hypothesis. |
 
-The ranker records mixed evidence when applicable readings disagree. A scope-specific compression or leakage limit can use the reviewed measurement-limit repository. No manufacturer limits are included. Other possible causes, including fuel delivery and ignition wiring, need their own evidence. This increment runs offline and awaits independent review.
+The ranker records mixed evidence when applicable readings disagree. It treats injector movement separately from the balance test, since a passing balance result cannot exclude all injector faults. The balance reading is the nonnegative percentage by which the affected injector's pressure drop falls short of the reference defined by the approved test. The threshold applies only to a protocol with an inclusive action criterion. Reviewed limits for compression, leakage, and injector balance can use the existing repository. Actual limits and independent review remain open.
 
 ```sh
 node --import tsx scripts/mechanic-model-lab.ts diagnostic-evidence cold-start-cylinder-misfire

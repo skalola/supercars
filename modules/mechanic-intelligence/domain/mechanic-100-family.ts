@@ -9,7 +9,8 @@ export type DiagnosticMeasurementRequirement = {
   readings: readonly DiagnosticReadingRequirement[];
   prerequisiteMinimums?: readonly DiagnosticReadingRequirement[];
   conditions: readonly string[];
-  comparison: "ANY_ABOVE_MAXIMUM" | "ALL_AT_OR_BELOW_MAXIMUM" | "ANY_BELOW_MINIMUM" | "ALL_AT_OR_ABOVE_MINIMUM";
+  comparison: "ANY_ABOVE_MAXIMUM" | "ALL_AT_OR_BELOW_MAXIMUM" | "ANY_BELOW_MINIMUM" | "ALL_AT_OR_ABOVE_MINIMUM"
+    | "ANY_AT_OR_ABOVE_UPPER_THRESHOLD" | "ALL_BELOW_UPPER_THRESHOLD";
 };
 
 export type DiagnosticComponentComparisonRequirement = {

@@ -38,7 +38,13 @@ export const mechanic100Sources = {
   gmColdMisfire: {
     sourceType: "OEM", title: "GM cold-start misfire diagnostic example", revision: "PIP5201A",
     href: "https://static.nhtsa.gov/odi/tsbs/2017/MC-10113340-9999.pdf#page=1",
-    applicability: "2012 Chevrolet Volt example of temperature-matched measurements and tracing an ignition component. Follow applicable service information for other vehicles.", use: "PUBLIC_LINK_REFERENCE",
+    applicability: "2012 Chevrolet Volt example of temperature-matched measurements and tracking ignition and injector results. Follow applicable service information for other vehicles.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  gmInjectorBalance: {
+    sourceType: "OEM", title: "GM injector pressure-drop balance example", revision: "N182198000, July 2019",
+    href: "https://static.nhtsa.gov/odi/tsbs/2019/MC-10163854-9999.pdf#page=3",
+    applicability: "Vehicle-specific balance test for the covered 2016–2017 GM models. The reference illustrates a relative pressure-drop criterion. Verify applicability and the current test independently.",
+    use: "PUBLIC_LINK_REFERENCE",
   },
   detroitCooling: {
     sourceType: "OEM", title: "Detroit Diesel coolant-loss troubleshooting example", revision: "08 01-17, August 2017",

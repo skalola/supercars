@@ -192,3 +192,44 @@ test("cold compression and leakage use distinct limits and reject unmatched cond
   const result = rankDiagnosticHypotheses({ ...input, findings: [pressure, leakage] });
   assert.equal(result.candidates.find(({ id }) => id === "cylinder-sealing-loss")?.assessment, "MIXED");
 });
+
+test("a cold injector comparison cannot score the same movement as an ignition finding", () => {
+  const input = { ...configured, familyId: "cold-start-cylinder-misfire" };
+  const componentComparison = {
+    conditions: ["one-compatible-fuel-injector-moved", "destination-cylinder-unaffected-at-baseline",
+      "temperature-matches-failure-window", "cold-misfire-reproduced"],
+    originalCylinder: 1, destinationCylinder: 3, observedCylinders: [3],
+  };
+  const result = rankDiagnosticHypotheses({ ...input, findings: [
+    { ...verified("cold-misfire-follows-injector"), componentComparison },
+    { ...verified("cold-misfire-follows-component"), componentComparison },
+  ] });
+  assert.equal(result.candidates[0]?.id, "fuel-injector-associated-misfire");
+  if (result.status === "RANKED") assert.deepEqual(result.withheldFindingIds, ["cold-misfire-follows-component"]);
+});
+
+test("an injector pressure-drop deficit requires a valid reference group and treats its action threshold as inclusive", () => {
+  const input = { ...configured, familyId: "cold-start-cylinder-misfire" };
+  const conditions = ["affected-cylinder-confirmed", "temperature-matches-failure-window", "approved-injector-balance-procedure-used",
+    "specified-rail-pressure-and-actuation-matched", "reference-injector-group-confirmed", "no-unresolved-shared-rail-fault"];
+  const reading = { id: "cold-injector-pressure-drop-deficit", unit: "%", value: 12, limit: 12, limitReference: "synthetic-fixture" };
+  const reached = { ...verified("cold-injector-deficit-reaches-threshold"), measurement: { conditions, readings: [reading] } };
+  const normal = { ...verified("cold-injector-deficit-below-threshold"), measurement: { conditions, readings: [{ ...reading, value: 11 }] } };
+  const injector = { ...verified("cold-misfire-follows-injector"), componentComparison: {
+    conditions: ["one-compatible-fuel-injector-moved", "destination-cylinder-unaffected-at-baseline", "temperature-matches-failure-window", "cold-misfire-reproduced"],
+    originalCylinder: 2, destinationCylinder: 4, observedCylinders: [4],
+  } };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [reached] }).candidates[0]?.id, "cylinder-fuel-delivery-low");
+  const separate = rankDiagnosticHypotheses({ ...input, findings: [injector, normal] });
+  assert.equal(separate.candidates.find(({ id }) => id === "fuel-injector-associated-misfire")?.assessment, "SUPPORTED");
+  assert.equal(separate.candidates.find(({ id }) => id === "cylinder-fuel-delivery-low")?.assessment, "WEAKENED");
+
+  for (const finding of [
+    { ...reached, id: normal.id },
+    { ...reached, measurement: { conditions: conditions.filter((item) => item !== "reference-injector-group-confirmed"), readings: [reading] } },
+    { ...reached, measurement: { conditions: conditions.filter((item) => item !== "no-unresolved-shared-rail-fault"), readings: [reading] } },
+    { ...reached, measurement: { conditions, readings: [{ ...reading, unit: "kPa" }] } },
+  ]) {
+    assert.equal(rankDiagnosticHypotheses({ ...input, findings: [finding] }).status, "INSUFFICIENT_EVIDENCE");
+  }
+});

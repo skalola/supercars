@@ -37,10 +37,16 @@ const coldLeakage = {
   readings: [{ id: "cold-cylinder-leakage", unit: "%", maximumPossibleValue: 100 }],
   conditions: [...coldSealingConditions, "compression-stroke-position-confirmed", "specified-leakage-tester-setup-used"],
 };
-const compareColdIgnition = (id: string, description: string, outcome: DiagnosticComponentComparisonRequirement["outcome"]): DiagnosticObservationDefinition => ({
+const coldInjectorBalance = {
+  readings: [{ id: "cold-injector-pressure-drop-deficit", unit: "%", maximumPossibleValue: 100 }],
+  conditions: ["affected-cylinder-confirmed", "temperature-matches-failure-window", "approved-injector-balance-procedure-used",
+    "specified-rail-pressure-and-actuation-matched", "reference-injector-group-confirmed", "no-unresolved-shared-rail-fault"],
+};
+const compareColdComponent = (component: "ignition-component" | "fuel-injector", id: string, description: string,
+  outcome: DiagnosticComponentComparisonRequirement["outcome"]): DiagnosticObservationDefinition => ({
   id, description, kind: "TEST_RESULT",
   componentComparisonRequirement: {
-    conditions: ["one-compatible-ignition-component-moved", "destination-cylinder-unaffected-at-baseline",
+    conditions: [`one-compatible-${component}-moved`, "destination-cylinder-unaffected-at-baseline",
       "temperature-matches-failure-window", "cold-misfire-reproduced"],
     outcome,
   },
@@ -138,8 +144,8 @@ export const mechanic100Seed = {
     relatedSystems: ["fuel-delivery", "air-and-boost"],
     hypotheses: [
       { id: "spark-delivery-fault", description: "The moved ignition component may be contributing to the cold misfire.",
-        supports: [compareColdIgnition("cold-misfire-follows-component", "The misfire follows the one ignition component to the comparison cylinder.", "FOLLOWED_COMPONENT")],
-        contradicts: [compareColdIgnition("cold-misfire-remains-after-component-move", "The misfire remains on the original cylinder during the matched cold comparison.", "REMAINED_ON_ORIGINAL_CYLINDER")],
+        supports: [compareColdComponent("ignition-component", "cold-misfire-follows-component", "The misfire follows the one ignition component to the comparison cylinder.", "FOLLOWED_COMPONENT")],
+        contradicts: [compareColdComponent("ignition-component", "cold-misfire-remains-after-component-move", "The misfire remains on the original cylinder during the matched cold comparison.", "REMAINED_ON_ORIGINAL_CYLINDER")],
         sources: ["gmColdMisfire"] },
       { id: "cylinder-sealing-loss", description: "The affected cylinder may have a mechanical compression or sealing problem when cold.",
         supports: [
@@ -156,6 +162,18 @@ export const mechanic100Seed = {
         ],
         sources: ["gmColdMisfire"],
       },
+      { id: "fuel-injector-associated-misfire", description: "The moved injector may be contributing to the cold misfire.",
+        supports: [compareColdComponent("fuel-injector", "cold-misfire-follows-injector", "The misfire follows the tested injector to the comparison cylinder.", "FOLLOWED_COMPONENT")],
+        contradicts: [compareColdComponent("fuel-injector", "cold-misfire-remains-after-injector-move", "The misfire remains on the original cylinder after the injector comparison.", "REMAINED_ON_ORIGINAL_CYLINDER")],
+        sources: ["gmColdMisfire"],
+      },
+      { id: "cylinder-fuel-delivery-low", description: "The affected injector may deliver less fuel than expected during the specified balance test.",
+        supports: [testResult("cold-injector-deficit-reaches-threshold", "The pressure-drop deficit reaches the applicable action threshold.",
+          { ...coldInjectorBalance, comparison: "ANY_AT_OR_ABOVE_UPPER_THRESHOLD" })],
+        contradicts: [testResult("cold-injector-deficit-below-threshold", "The pressure-drop deficit is below the applicable action threshold.",
+          { ...coldInjectorBalance, comparison: "ALL_BELOW_UPPER_THRESHOLD" })],
+        sources: ["gmInjectorBalance"],
+      },
     ],
     checks: [
       { id: "capture-cold-misfire", actor: "TECHNICIAN_TEST", action: "Record affected cylinders and conditions at failure. If the applicable procedure permits, check whether the misfire follows one compatible ignition component.",
@@ -166,6 +184,14 @@ export const mechanic100Seed = {
         prerequisite: "Identify the affected cylinder, match the cold failure window, and verify the cranking conditions or leakage tester setup for that test.",
         safety: "Use the applicable shop procedure for testing a secured engine.", distinguishes: ["cylinder-sealing-loss"], sources: ["gmColdMisfire"],
         engineeringAssertionIds: ["closed-valves-and-cylinder-compression"] },
+      { id: "compare-cold-injector-misfire", actor: "TECHNICIAN_TEST", action: "Record whether the original cold misfire follows the one compatible injector when the vehicle procedure permits that comparison.",
+        prerequisite: "Keep the ignition variables unchanged, verify that the comparison cylinder had no original misfire, and reproduce the same cold conditions.",
+        safety: "Leave fuel-system testing and any injector handling to a qualified technician.", distinguishes: ["fuel-injector-associated-misfire"],
+        sources: ["gmColdMisfire"], engineeringAssertionIds: ["injection-location-and-mixture"] },
+      { id: "check-cold-injector-balance", actor: "TECHNICIAN_TEST", action: "Compare the affected injector’s pressure-drop deficit with the threshold for the approved balance procedure.",
+        prerequisite: "Use comparable rail pressure and actuation, the specified reference group, and the matching failure conditions. Resolve shared rail-pressure faults first.",
+        safety: "Leave work on pressurized fuel systems to a qualified technician.", distinguishes: ["cylinder-fuel-delivery-low"],
+        sources: ["gmInjectorBalance"], engineeringAssertionIds: ["injection-location-and-mixture"] },
     ],
     verifiedFinding: "The relevant cold-start condition is reproduced and a targeted check isolates the cause.",
     escalation: "A flashing engine warning with severe shaking or loss of power requires prompt safety guidance.",

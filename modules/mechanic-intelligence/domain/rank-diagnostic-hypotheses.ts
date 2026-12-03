@@ -2,7 +2,7 @@ import type { DiagnosticComponentComparisonRequirement, DiagnosticMeasurementReq
 import { getMechanic100Family, MECHANIC_100_VERSION } from "./mechanic-100";
 import { mechanic100Sources } from "./mechanic-100-sources";
 
-export const HYPOTHESIS_RANKING_VERSION = "1.3.0";
+export const HYPOTHESIS_RANKING_VERSION = "1.4.0";
 export const HYPOTHESIS_WEIGHTS = {
   SYMPTOM: { supports: 2, contradicts: -3 },
   REPORTED_TEST: { supports: 3, contradicts: -4 },
@@ -73,6 +73,8 @@ function measurementMeetsRequirement(requirement: DiagnosticMeasurementRequireme
     case "ALL_AT_OR_BELOW_MAXIMUM": return readings.every(({ value, limit }) => value <= limit);
     case "ANY_BELOW_MINIMUM": return readings.some(({ value, limit }) => value < limit);
     case "ALL_AT_OR_ABOVE_MINIMUM": return readings.every(({ value, limit }) => value >= limit);
+    case "ANY_AT_OR_ABOVE_UPPER_THRESHOLD": return readings.some(({ value, limit }) => value >= limit);
+    case "ALL_BELOW_UPPER_THRESHOLD": return readings.every(({ value, limit }) => value < limit);
   }
 }
 
