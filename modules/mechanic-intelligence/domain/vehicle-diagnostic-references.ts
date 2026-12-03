@@ -2,6 +2,7 @@ import { missingVehicleReferenceDetails, readVehicleReferenceFacts } from "./veh
 import { matchesVehicleReferenceVin } from "./vehicle-reference-vin-range";
 import { vehicleDiagnosticReferenceCatalog, type VehicleReference } from "./vehicle-diagnostic-reference-catalog";
 import { readScanCodeContext } from "./scan-module-context";
+import { normalizeVehicleReferenceWording } from "./vehicle-reference-wording";
 
 export type DiagnosticVehicleIdentity = {
   makeSlug?: string;
@@ -44,7 +45,8 @@ function statedVehicles(message: string) {
   }));
 }
 
-export function findVehicleDiagnosticReferences(message: string, codes: readonly string[], selected?: DiagnosticVehicleIdentity, symptomSystem?: string): DiagnosticBulletinLink[] {
+export function findVehicleDiagnosticReferences(message: string, codes: readonly string[], selected?: DiagnosticVehicleIdentity, symptomSystem?: string,
+  wording: "NORMALIZED" | "LITERAL" = "NORMALIZED"): DiagnosticBulletinLink[] {
   const [stated, ...otherVehicles] = statedVehicles(message);
   const selectedModelSlug = normalizeModelSlug(selected?.makeSlug, selected?.modelSlug);
   if (otherVehicles.some((vehicle) => vehicle.makeSlug !== stated.makeSlug || vehicle.modelSlug !== stated.modelSlug || vehicle.year !== stated.year)) return [];
@@ -57,10 +59,15 @@ export function findVehicleDiagnosticReferences(message: string, codes: readonly
   const identity = stated ?? { ...selected, modelSlug: selectedModelSlug };
   if (!identity?.year || !identity.makeSlug || !identity.modelSlug) return [];
   const { year, makeSlug, modelSlug } = identity;
-  const candidates = (referencesByVehicle.get(`${makeSlug}/${modelSlug}`) ?? []).filter((entry) => year >= entry.yearFrom && year <= entry.yearTo
+  const bucket = referencesByVehicle.get(`${makeSlug}/${modelSlug}`);
+  if (!bucket) return [];
+  const symptomText = wording === "NORMALIZED" && bucket.some(({ symptomClues }) => symptomClues?.length)
+    ? normalizeVehicleReferenceWording(message) : message;
+  const candidates = bucket.filter((entry) => year >= entry.yearFrom && year <= entry.yearTo
     && !entry.excludes?.test(message)
+    && !(entry.symptomClues && symptomText !== message && entry.excludes?.test(symptomText))
     && (!entry.observation || entry.observation.test(message))
-    && (!entry.symptomClues || entry.symptomClues.every((clue) => clue.test(message)))
+    && (!entry.symptomClues || entry.symptomClues.every((clue) => clue.test(symptomText)))
     && (entry.codes
       ? (entry.requiresAllCodes ? entry.codes.every((code) => codes.includes(code)) : entry.codes.some((code) => codes.includes(code)))
       : entry.symptomClues?.length

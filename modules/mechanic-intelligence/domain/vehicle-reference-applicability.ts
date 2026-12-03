@@ -34,6 +34,7 @@ export function readVehicleReferenceFacts(message: string) {
     markets: [
       ...read(message, new RegExp(String.raw`\b(${marketName})[- ]+market\b`, "gi"), market),
       ...read(message, new RegExp(String.raw`\b(?:original market|market)\s*(?::|is)\s*(${marketName})\b`, "gi"), market),
+      ...read(message, new RegExp(String.raw`\b(?:originally (?:sold|delivered|marketed)|first sold) (?:in|for) (?:the )?(${marketName})\b`, "gi"), market),
     ],
     engineLiters: read(message, /\b(\d\.\d)\s*(?:l|lit(?:er|re)s?)\b/gi, Number),
     engineCode: [

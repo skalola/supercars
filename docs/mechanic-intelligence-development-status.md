@@ -133,4 +133,15 @@ The public bulletin index now finds entries by make and model before checking ye
 | [Mazda 07-005/24, October 2024](https://static.nhtsa.gov/odi/tsbs/2024/MC-11009632-0001.pdf) | U.S. 2024 CX-90 and 2025 CX-70 with differing driver/passenger or left/right center vent temperatures. Checks the two exclusive VIN cutoffs and the published build dates. |
 | [Subaru 16-151-24R, July 2025, diagnostic results](https://static.nhtsa.gov/odi/tsbs/2025/MC-11023499-0001.pdf#page=22) | U.S. 2023–24 Ascent with shudder while braking and the A/C on. The link supports a check of the symptom and related data. Service or repair eligibility requires Subaru confirmation. |
 
-Retrieval uses the existing local reference index. The tests cover missing and conflicting configuration details, both sides of the production cutoffs, contradicted operating conditions, a mismatched selected vehicle, and an urgent braking report. Broader held-out retrieval evaluation and comparison with semantic or hybrid retrieval remain open.
+Retrieval uses the existing local reference index. The tests cover missing and conflicting configuration details, both sides of the production cutoffs, contradicted operating conditions, a mismatched selected vehicle, and an urgent braking report.
+
+### Sprint 5 retrieval wording benchmark
+
+Run `node --import tsx scripts/mechanic-model-lab.ts retrieval-baseline` for the synthetic fixture comparison. Both runs use the same catalog, safety checks, vehicle identity, and applicability rules. The second run also maps common symptom paraphrases for the scoped lookup. Explicit original-sale location is recognized in both runs. Current vehicle location and assembly location remain separate facts.
+
+| Lookup | Exact outcomes | Missed expected references | Incorrect references |
+| --- | ---: | ---: | ---: |
+| Literal symptom wording | 19/25 | 6 | 0 |
+| Normalized symptom wording | 25/25 | 0 | 0 |
+
+The fixtures exercise switching conditions, negated symptoms, rear vents, production exclusions, and unconfirmed markets. They use authored scenarios from two bulletin groups. The comparison measures retrieval behavior against these fixtures. Independent held-out cases and semantic or hybrid comparison remain open. The lookup runs locally using the existing index.
