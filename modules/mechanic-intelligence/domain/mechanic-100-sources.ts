@@ -1,0 +1,55 @@
+import type { MechanicEvidence } from "./contracts";
+
+type SourceReference = {
+  sourceType: MechanicEvidence["sourceType"];
+  title: string;
+  revision: string;
+  href: string;
+  applicability: string;
+  use: "PUBLIC_LINK_REFERENCE";
+};
+
+export const mechanic100Sources = {
+  densoStarter: {
+    sourceType: "PART_MANUFACTURER", title: "DENSO starter troubleshooting", revision: "Publisher article",
+    href: "https://www.denso-am.eu/news/starter-troubleshooting",
+    applicability: "General conventional starter-circuit test concepts. Compare results with the actual vehicle’s procedure.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  toyotaBattery: {
+    sourceType: "OEM", title: "Toyota starting, charging and parasitic draw tests", revision: "QT611B, August 2020",
+    href: "https://static.nhtsa.gov/odi/inv/2021/INRD-PE21005-17157.pdf#page=7",
+    applicability: "Toyota example of parked-current testing. Follow the specific vehicle’s sleep conditions and limits.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  asePerformance: {
+    sourceType: "TRUSTED_REFERENCE", title: "ASE Automobile Study Guide, Engine Performance", revision: "2025 edition, A8 tasks",
+    href: "https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf#page=44",
+    applicability: "General problem and test categories for vehicles with combustion engines.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  detroitCooling: {
+    sourceType: "OEM", title: "Detroit Diesel coolant-loss troubleshooting example", revision: "08 01-17, August 2017",
+    href: "https://static.nhtsa.gov/odi/tsbs/2017/MC-10189088-9999.pdf#page=5",
+    applicability: "Example of tracing coolant loss on the listed Detroit engines. Pressure and procedure depend on vehicle configuration.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  nissanBrake: {
+    sourceType: "OEM", title: "Nissan brake noise, judder, and pedal feel example", revision: "NTB00-033J, March 2023",
+    href: "https://static.nhtsa.gov/odi/tsbs/2023/MC-10233827-0001.pdf#page=4",
+    applicability: "Nissan vehicles covered by NTB00-033J, excluding GT-R. Compare measurements with applicable rotor and hub limits.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  mazdaVent: {
+    sourceType: "OEM", title: "Mazda uneven vent temperatures example", revision: "07-001/20, January 2020",
+    href: "https://static.nhtsa.gov/odi/tsbs/2020/MC-10170816-0001.pdf",
+    applicability: "Illustrates a zone-control cause for specific 2019–20 Mazda3 configurations and production ranges.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  hvacTest: {
+    sourceType: "OEM", title: "Manufacturer A/C performance test example", revision: "5397/MSB24M33_51_54-501, April 2024",
+    href: "https://static.nhtsa.gov/odi/tsbs/2024/MC-10254376-0001.pdf#page=24",
+    applicability: "Illustrates controlled vent tests. Use only the current vehicle’s expected values and settings.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  teslaCharge: {
+    sourceType: "OEM", title: "Tesla Model Y troubleshooting alerts", revision: "U.S. 2020–24 Model Y manual, CP_a053",
+    href: "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html",
+    applicability: "Model Y alert and external-equipment example. Alert wording and permitted owner checks are vehicle-specific.", use: "PUBLIC_LINK_REFERENCE",
+  },
+} as const satisfies Record<string, SourceReference>;
+
+export type Mechanic100SourceId = keyof typeof mechanic100Sources;

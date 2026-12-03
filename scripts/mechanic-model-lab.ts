@@ -6,6 +6,7 @@ import { ZodError } from "zod";
 import { mechanicTrainingManifestSchema } from "@/modules/benchmarking/domain/mechanic-training";
 import { compareMechanicRuns, mechanicRunSchema, scoreMechanicRun } from "@/modules/benchmarking/domain/mechanic-training-comparison";
 import { evaluateConsumerDiagnosticCase } from "@/modules/benchmarking/domain/mechanic-consumer-baseline";
+import { mechanic100Coverage } from "@/modules/mechanic-intelligence/domain/mechanic-100";
 
 const system = [
   "Return one JSON decision with action, followUp, evidenceIds, and fitmentIds.",
@@ -17,12 +18,16 @@ const system = [
 
 async function main() {
   const [command, manifestFile, first, second, ...extra] = process.argv.slice(2);
+  if (command === "coverage" && !manifestFile) {
+    console.log(JSON.stringify(mechanic100Coverage(), null, 2));
+    return;
+  }
   if (!manifestFile || extra.length || !(
     (["check", "synthetic-baseline", "consumer-baseline"].includes(command) && !first && !second)
     || (["prepare", "score"].includes(command) && first && !second)
     || (command === "compare" && first && second)
   )) {
-    throw new Error("Usage: tsx scripts/mechanic-model-lab.ts check MANIFEST | prepare MANIFEST NEW_DIRECTORY | consumer-baseline MANIFEST | score MANIFEST RUN | compare MANIFEST BASELINE CANDIDATE");
+    throw new Error("Usage: tsx scripts/mechanic-model-lab.ts coverage | check MANIFEST | prepare MANIFEST NEW_DIRECTORY | consumer-baseline MANIFEST | score MANIFEST RUN | compare MANIFEST BASELINE CANDIDATE");
   }
 
   const manifestBytes = await readBounded(manifestFile);
