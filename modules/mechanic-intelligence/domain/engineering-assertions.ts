@@ -12,17 +12,29 @@ const source = {
   use: "INTERNAL_REVIEW",
 } as const;
 
+const gasolineReference = {
+  id: "doe-afdc-gasoline-vehicles", publisher: "U.S. Department of Energy",
+  revision: "Web reference consulted 2026-12-03", url: "https://afdc.energy.gov/vehicles/how-do-gasoline-cars-work",
+  rightsUrl: "https://www.energy.gov/web-policies", use: "INTERNAL_REVIEW",
+} as const;
+
+const readinessReference = {
+  id: "epa-obd-inspection-guidance", publisher: "U.S. Environmental Protection Agency",
+  revision: "EPA420-R-01-015, June 2001", url: "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1002KRN.TXT",
+  rightsUrl: "https://www.epa.gov/system/files/documents/2023-02/posting_copyrighted_works_on_epa_website_policy.pdf", use: "INTERNAL_REVIEW",
+} as const;
+
 type Quantity = Readonly<{ id: string; unit: string }>;
 
 type Assertion = Readonly<{
   id: string;
   competencyIds: readonly string[];
-  inputs: readonly Quantity[];
-  output: Quantity;
   relationship: string;
   assumptions: readonly string[];
-  sourcePath: string;
-}>;
+}> & (
+  | { inputs: readonly Quantity[]; output: Quantity; sourcePath: string }
+  | { source: typeof gasolineReference | typeof readinessReference; lookupPhrases: readonly string[] }
+);
 
 // Original summaries of bounded engineering models. They supply neither vehicle
 // specifications nor review approval for diagnostic, commercial or training use.
@@ -100,15 +112,61 @@ const assertions: readonly Assertion[] = [
     assumptions: ["Uniform body temperature", "Positive and constant heat capacity", "No phase change"],
     sourcePath: "Thermal/HeatTransfer/Components/HeatCapacitor.mo",
   },
+  {
+    id: "spark-initiates-combustion", competencyIds: ["driveability-observations", "spark-energy-and-timing"],
+    relationship: "In spark ignition, a commanded spark starts combustion of the air and fuel charge.",
+    assumptions: ["Spark-ignition engine", "Relevant while the engine is cranking or running"],
+    lookupPhrases: ["spark timing", "ignition timing", "spark plug"], source: gasolineReference,
+  },
+  {
+    id: "injection-location-and-mixture", competencyIds: ["mixture-and-gas-exchange"],
+    relationship: "Gasoline injection can deliver fuel into the air intake or directly into the combustion chamber, depending on system architecture.",
+    assumptions: ["Gasoline injection system", "Installed injection architecture needs confirmation before selecting a check"],
+    lookupPhrases: ["fuel injection", "direct injection", "port injection"], source: gasolineReference,
+  },
+  {
+    id: "catalyst-exhaust-treatment", competencyIds: ["emissions-reaction-and-containment"],
+    relationship: "A three-way catalyst treats engine exhaust downstream of combustion.",
+    assumptions: ["Vehicle uses a three-way catalyst", "This component role supplies no conversion threshold"],
+    lookupPhrases: ["three way catalyst", "catalytic converter"], source: gasolineReference,
+  },
+  {
+    id: "engine-control-command-roles", competencyIds: ["engine-control-feedback"],
+    relationship: "The engine controller coordinates fuel mixture, spark timing and emissions functions while monitoring system operation.",
+    assumptions: ["Electronically controlled spark-ignition engine", "Manufacturer data is required to interpret specific signals or commands"],
+    lookupPhrases: ["engine controller", "spark timing", "ignition timing", "fuel mixture"], source: gasolineReference,
+  },
+  {
+    id: "obd-monitor-completion", competencyIds: ["engine-control-feedback", "driveability-observations"],
+    relationship: "Readiness describes whether a supported onboard emissions monitor has completed. Diagnostic trouble codes report detected conditions separately.",
+    assumptions: ["OBD II vehicle with a supported monitor", "Vehicle-specific enable criteria require applicable service information"],
+    lookupPhrases: ["readiness monitor", "monitor readiness", "monitor not ready", "incomplete monitor"], source: readinessReference,
+  },
 ];
 
-const indexedAssertions = new Map<string, Assertion[]>();
-for (const assertion of assertions) {
+const reviewAssertions = assertions.map((assertion) => {
+  if ("source" in assertion) return { ...assertion, applicability: "GENERAL_SYSTEM_BEHAVIOR" as const };
+  const { sourcePath, ...details } = assertion;
+  return {
+    ...details,
+    applicability: "GENERAL_ENGINEERING_MODEL" as const,
+    source: { ...source, url: `${repository}/blob/${revision}/Modelica/${sourcePath}` },
+  };
+});
+
+export type EngineeringAssertion = (typeof reviewAssertions)[number];
+const byId = new Map(reviewAssertions.map((assertion) => [assertion.id, assertion]));
+const indexedAssertions = new Map<string, EngineeringAssertion[]>();
+for (const assertion of reviewAssertions) {
   for (const id of assertion.competencyIds) {
     const linked = indexedAssertions.get(id);
     if (linked) linked.push(assertion);
     else indexedAssertions.set(id, [assertion]);
   }
+}
+
+export function getEngineeringAssertion(id: string) {
+  return byId.get(id);
 }
 
 export function getEngineeringEvidenceForReview(competencyId: string) {
@@ -118,11 +176,6 @@ export function getEngineeringEvidenceForReview(competencyId: string) {
   return {
     competency,
     total: candidates.length,
-    assertions: candidates.slice(0, 12).map(({ sourcePath, ...assertion }) => ({
-      ...assertion,
-      applicability: "GENERAL_ENGINEERING_MODEL",
-      reviewStatus: "PENDING_INDEPENDENT_REVIEW",
-      source: { ...source, url: `${repository}/blob/${revision}/Modelica/${sourcePath}` },
-    })),
+    assertions: candidates.slice(0, 12).map((assertion) => ({ ...assertion, reviewStatus: "PENDING_INDEPENDENT_REVIEW" })),
   };
 }

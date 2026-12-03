@@ -4,6 +4,7 @@ import { capabilityAllowed } from "@/modules/intelligence-orchestration/domain/a
 import { MECHANIC_GENERAL_PROFILES } from "@/modules/mechanic-intelligence/domain/assistant-profiles";
 import { CONSUMER_GUIDANCE_LIMIT, getConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
 import { applyVehicleReasoning, prepareVehicleReasoning } from "@/modules/intelligence-orchestration/application/reason-about-vehicle";
+import { parseEngineeringApprovals } from "@/modules/mechanic-intelligence/application/engineering-approval";
 
 const context = { profile: MECHANIC_GENERAL_PROFILES.CONSUMER, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] } as const;
 
@@ -19,7 +20,13 @@ export function prepareMechanicProviderTrial(message: string) {
 }
 
 export function prepareMechanicReasoningTrial(observations: readonly string[]) {
-  return prepareVehicleReasoning(observations, context);
+  const rawApprovals = process.env.MECHANIC_ENGINEERING_APPROVALS_JSON;
+  let approvals: ReturnType<typeof parseEngineeringApprovals> = [];
+  if (rawApprovals) {
+    try { approvals = parseEngineeringApprovals(rawApprovals); }
+    catch { return prepareVehicleReasoning(observations, context); }
+  }
+  return prepareVehicleReasoning(observations, context, approvals);
 }
 
 /** The caller owns reservation settlement. */

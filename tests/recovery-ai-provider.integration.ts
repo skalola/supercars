@@ -6,6 +6,8 @@ import { groqRetryAt, interpretRecoveryRequest, RecoveryAgentProviderError } fro
 import { evaluateMechanicProviderTrial, evaluateMechanicReasoningTrial, prepareMechanicProviderTrial, prepareMechanicReasoningTrial } from "@/lib/mechanic-assistant/evaluate-provider-trial";
 import { applyVehicleReasoning, prepareVehicleReasoning } from "@/modules/intelligence-orchestration/application/reason-about-vehicle";
 import { MECHANIC_GENERAL_PROFILES } from "@/modules/mechanic-intelligence/domain/assistant-profiles";
+import { engineeringAssertionDigest } from "@/modules/mechanic-intelligence/application/engineering-approval";
+import { getEngineeringAssertion } from "@/modules/mechanic-intelligence/domain/engineering-assertions";
 
 const request = { requestedComponent: "engine air filter", position: null, quantity: 1, currentConfiguration: null, qualifiers: [], toolPlan: ["CHECK_APPLICATION"] };
 const usage = { prompt_tokens: 70, completion_tokens: 30, total_tokens: 100 };
@@ -176,4 +178,35 @@ test("reasoning preserves useful deterministic answers and enforces profile gran
   assert.equal(prepareVehicleReasoning(request, { profile, intent: "DIAGNOSIS", grants: [] }).input, null);
   assert.equal(prepareVehicleReasoning(request, { profile: MECHANIC_GENERAL_PROFILES.PARTS_RETAILER, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] }).input, null);
   assert.ok(prepareVehicleReasoning(request, { profile, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] }).input);
+});
+
+test("development reasoning sends only relevant approved engineering background", async (t) => {
+  const env = process.env;
+  t.mock.method(globalThis, "fetch", async (_url: unknown, options?: RequestInit) => {
+    const body = JSON.parse(String(options?.body));
+    assert.match(body.messages[0].content, /conditional background/);
+    const input = JSON.parse(body.messages[1].content);
+    assert.deepEqual(input.engineeringEvidence.map(({ id }: { id: string }) => id), ["obd-monitor-completion"]);
+    assert.doesNotMatch(body.messages[1].content, /Fixture reviewer|private review|private rights|nepis\.epa/);
+    return Response.json({ usage, choices: [{ message: { content: JSON.stringify({ systems: ["engine-combustion"], next: "SCAN" }) } }] });
+  });
+  const key = env.GROQ_API_KEY;
+  const original = env.MECHANIC_ENGINEERING_APPROVALS_JSON;
+  t.after(() => {
+    if (key === undefined) delete env.GROQ_API_KEY; else env.GROQ_API_KEY = key;
+    if (original === undefined) delete env.MECHANIC_ENGINEERING_APPROVALS_JSON; else env.MECHANIC_ENGINEERING_APPROVALS_JSON = original;
+  });
+  env.GROQ_API_KEY = "mock-only";
+  const assertion = getEngineeringAssertion("obd-monitor-completion")!;
+  const observations = ["My car makes a hollow hoot and the scan tool says monitor not ready."];
+  env.MECHANIC_ENGINEERING_APPROVALS_JSON = "invalid JSON";
+  assert.equal(prepareMechanicReasoningTrial(observations).input?.engineeringEvidence, undefined);
+  env.MECHANIC_ENGINEERING_APPROVALS_JSON = JSON.stringify([{
+    assertionId: assertion.id, assertionSha256: engineeringAssertionDigest(assertion), use: "DEVELOPMENT_PROVIDER_REASONING",
+    reviewer: "Fixture reviewer", reviewReference: "private review", rightsReference: "private rights",
+    reviewedAt: new Date(Date.now() - 60_000).toISOString(), validUntil: new Date(Date.now() + 60_000).toISOString(),
+  }]);
+  const result = await evaluateMechanicReasoningTrial(prepareMechanicReasoningTrial(observations), { reserve: async () => {} });
+  assert.equal(result.decision, "REASONED");
+  assert.equal(result.usage?.providerRequests, 1);
 });

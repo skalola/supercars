@@ -24,6 +24,21 @@ node --import tsx scripts/mechanic-model-lab.ts engineering-evidence loaded-circ
 
 The offline lookup returns up to twelve assertions per competency and identifies empty coverage for known concepts. The records are scoped to general engineering models and pending independent review. They describe relationships under their stated assumptions. Vehicle-specific values, manufacturer service instructions, and observed repair outcomes require their own source tracks. The existing vehicle-specific rule path remains the source for authorized rules.
 
+## A8 engine-performance evidence and approval
+
+Five additional assertions give all five A8 competencies an initial evidence candidate. They describe spark ignition, fuel delivery architecture, catalyst function, engine control, and monitor readiness. These are general system relationships with explicit applicability assumptions. [DOE gasoline vehicle reference](https://afdc.energy.gov/vehicles/how-do-gasoline-cars-work) · [EPA onboard diagnostic reference](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1002KRN.TXT)
+
+Use the offline tools to inspect an assertion and validate privately recorded approvals.
+
+```sh
+node --import tsx scripts/mechanic-model-lab.ts engineering-evidence engine-control-feedback
+node --import tsx scripts/mechanic-model-lab.ts engineering-approvals /secure/approvals.json
+```
+
+The approval file is a JSON array. Each record supplies the `assertionId` and `assertionSha256` from the evidence report, the `DEVELOPMENT_PROVIDER_REASONING` use, an independent `reviewer`, a `reviewReference`, a `rightsReference` authorizing transfer to the development provider, and ISO timestamps `reviewedAt` and `validUntil`. Verify the underlying review and permission before setting the private server configuration `MECHANIC_ENGINEERING_APPROVALS_JSON` in a non-production environment. The tool verifies the record format and exact assertion revision. The reviewer and rights owner verify the underlying approval.
+
+Only the existing admin development reasoning trial consumes these approvals. It can send up to two in-date and relevant assertions with their assumptions, using the existing request budget. The provider receives the relationship, assumptions, and an assertion ID. Review and rights references stay private. Missing or invalid configuration gives the existing reasoning trial without engineering context. The catalog ships with zero approvals.
+
 ## Build order
 
 1. **Acquire evidence by concept.** Prioritize gaps in A1–A8. For each candidate source, record its publisher, revision, permitted uses, and technical authority using the existing evidence registry and review workflow. Start with narrowly scoped engineering principles and reviewed diagrams or relations where permissions allow. For configuration-specific specifications, procedures, or tolerances, require applicability and an authorized source.

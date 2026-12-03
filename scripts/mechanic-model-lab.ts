@@ -13,6 +13,7 @@ import { compareMechanicMatrix, mechanicMatrixSchema } from "@/modules/benchmark
 import { assessMechanicTrainingEdition, projectMechanicModelInput } from "@/modules/benchmarking/domain/mechanic-training-readiness";
 import { automotiveCompetencyCoverage } from "@/modules/mechanic-intelligence/domain/automotive-competencies";
 import { getEngineeringEvidenceForReview } from "@/modules/mechanic-intelligence/domain/engineering-assertions";
+import { engineeringAssertionDigest, parseEngineeringApprovals } from "@/modules/mechanic-intelligence/application/engineering-approval";
 
 const system = [
   "Return one JSON decision with action, followUp, evidenceIds, and fitmentIds.",
@@ -31,7 +32,19 @@ async function main() {
   if (command === "engineering-evidence" && manifestFile && !first && !second && !extra.length) {
     const result = getEngineeringEvidenceForReview(manifestFile);
     if (!result) throw new Error("Unknown competency ID. Use competency-coverage to list IDs.");
-    console.log(JSON.stringify(result, null, 2));
+    const assertions = result.assertions.map(({ reviewStatus, ...assertion }) => ({
+      ...assertion, reviewStatus,
+      ...("lookupPhrases" in assertion ? { assertionSha256: engineeringAssertionDigest(assertion) } : {}),
+    }));
+    console.log(JSON.stringify({ ...result, assertions }, null, 2));
+    return;
+  }
+  if (command === "engineering-approvals" && manifestFile && !first && !second && !extra.length) {
+    const approvals = parseEngineeringApprovals(await readBounded(manifestFile));
+    const now = Date.now();
+    console.log(JSON.stringify({
+      validated: approvals.length, current: approvals.filter(({ start, end }) => start <= now && end > now).length,
+    }, null, 2));
     return;
   }
   if (command === "coverage" && !manifestFile) {
@@ -55,7 +68,7 @@ async function main() {
     || (["prepare", "score", "compare-matrix"].includes(command) && first && !second)
     || (command === "compare" && first && second)
   )) {
-    throw new Error("Usage: tsx scripts/mechanic-model-lab.ts competency-coverage | engineering-evidence COMPETENCY_ID | coverage | ranking-baseline | retrieval-baseline | check MANIFEST | training-readiness MANIFEST | prepare MANIFEST NEW_DIRECTORY | consumer-baseline MANIFEST | score MANIFEST RUN | compare MANIFEST BASELINE CANDIDATE | compare-matrix MANIFEST MATRIX");
+    throw new Error("Usage: tsx scripts/mechanic-model-lab.ts competency-coverage | engineering-evidence COMPETENCY_ID | engineering-approvals FILE | coverage | ranking-baseline | retrieval-baseline | check MANIFEST | training-readiness MANIFEST | prepare MANIFEST NEW_DIRECTORY | consumer-baseline MANIFEST | score MANIFEST RUN | compare MANIFEST BASELINE CANDIDATE | compare-matrix MANIFEST MATRIX");
   }
 
   const manifestBytes = await readBounded(manifestFile);

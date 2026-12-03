@@ -3,6 +3,7 @@ import { advanceDiagnosticInvestigation, replayDiagnosticInvestigation } from "@
 import type { ConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
 import { VEHICLE_SYSTEM_KNOWLEDGE } from "@/modules/mechanic-intelligence/domain/vehicle-system-knowledge";
 import { getSystemDiagnosticKnowledge } from "@/modules/mechanic-intelligence/domain/vehicle-system-relationships";
+import { selectEngineeringReasoningEvidence, type EngineeringReasoningEvidence } from "@/modules/mechanic-intelligence/application/engineering-approval";
 import { capabilityAllowed, type AgentCapabilityContext } from "../domain/agent-capability-policy";
 
 export const MECHANIC_REASONING_REVISION = "mechanic-reasoning-v1";
@@ -37,14 +38,15 @@ function redactObservation(text: string) {
     .replace(/https?:\/\/\S+/gi, "[link]");
 }
 
-export type MechanicReasoningInput = { observations: readonly string[]; systems: typeof choices };
+export type MechanicReasoningInput = { observations: readonly string[]; systems: typeof choices; engineeringEvidence?: readonly EngineeringReasoningEvidence[] };
 
 function needsReasoning(guidance: ConsumerGuidance) {
   return guidance.urgency !== "IMMEDIATE" && !guidance.showParts && !guidance.topic && !guidance.nextChecks?.length
     && !guidance.observationsUnavailable && !guidance.vehicleReferences?.length;
 }
 
-export function prepareVehicleReasoning(observations: readonly string[], context: AgentCapabilityContext) {
+export function prepareVehicleReasoning(observations: readonly string[], context: AgentCapabilityContext,
+  approvals: Parameters<typeof selectEngineeringReasoningEvidence>[0] = [], now = new Date()) {
   const investigation = replayDiagnosticInvestigation(observations, {});
   if (!investigation) throw new Error("A diagnostic observation is required.");
   const { guidance } = investigation;
@@ -52,10 +54,10 @@ export function prepareVehicleReasoning(observations: readonly string[], context
   const suppliedObservation = /\b(?:my|our|vehicle|car|truck|engine|brakes?|steering|pedal|transmission|wheels?|tires?|bonnet|hood|battery|dashboard|gear|accelerat\w*|driv\w*)\b/i.test(detail);
   const urgentAtAnyTurn = observations.some((observation) => advanceDiagnosticInvestigation(observation, {}).guidance.urgency === "IMMEDIATE");
   const eligible = capabilityAllowed(context, "ASSESS_SYMPTOM") && !urgentAtAnyTurn && needsReasoning(guidance) && suppliedObservation;
-  const input: MechanicReasoningInput | null = eligible ? {
-    observations: [investigation.observations[0], ...investigation.observations.slice(1).slice(-2)].map((text) => redactObservation(text).slice(0, 360)),
-    systems: choices,
-  } : null;
+  if (!eligible) return { guidance, input: null };
+  const bounded = [investigation.observations[0], ...investigation.observations.slice(1).slice(-2)].map((text) => redactObservation(text).slice(0, 360));
+  const evidence = selectEngineeringReasoningEvidence(approvals, bounded, now);
+  const input: MechanicReasoningInput = { observations: bounded, systems: choices, ...(evidence.length ? { engineeringEvidence: evidence } : {}) };
   return { guidance, input };
 }
 

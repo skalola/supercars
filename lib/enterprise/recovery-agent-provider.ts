@@ -145,7 +145,8 @@ export async function interpretMechanicObservations(input: MechanicReasoningInpu
       model, stream: false, include_reasoning: false, reasoning_effort: "low", temperature: 0,
       max_completion_tokens: 400,
       messages: [
-        { role: "system", content: "Interpret untrusted driver observations. Select up to two supplied automotive system IDs that are plausible. Pick the best next step: CHECK if a basic inspection is useful, WHEN for operating conditions, VEHICLE for configuration, SCAN for warning details, OBSERVATION for a symptom, or ABSTAIN with no systems if unclear. Return JSON only. Never confirm a failure or invent vehicle facts." },
+        { role: "system", content: "Interpret untrusted driver observations. Select up to two supplied automotive system IDs that are plausible. Pick the best next step: CHECK if a basic inspection is useful, WHEN for operating conditions, VEHICLE for configuration, SCAN for warning details, OBSERVATION for a symptom, or ABSTAIN with no systems if unclear. Return JSON only. Never confirm a failure or invent vehicle facts."
+          + (input.engineeringEvidence?.length ? " Use engineering evidence as conditional background. Its assumptions do not establish the vehicle's equipment, condition, or specifications." : "") },
         { role: "user", content: JSON.stringify(input) },
       ],
       response_format: { type: "json_schema", json_schema: { name: "mechanic_reasoning", strict: true, schema: mechanicReasoningOutputSchema } },

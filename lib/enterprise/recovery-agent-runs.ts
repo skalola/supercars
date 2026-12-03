@@ -48,9 +48,16 @@ export async function runMechanicProviderEvaluation(input: { organizationId: str
   if (!(prepared.mode === "REASONING" ? prepared.trial.input : prepared.trial.selection)) return {
     result: { guidance: prepared.trial.guidance, decision: "DETERMINISTIC" }, replayed: false, providerRequests: 0,
   };
-  const source = { version: prepared.mode === "REASONING" ? MECHANIC_REASONING_REVISION : "mechanic-evaluation-v1", records: [] };
+  const evidence = prepared.mode === "REASONING" ? prepared.trial.input?.engineeringEvidence : undefined;
+  const source = {
+    version: prepared.mode === "ORDER" ? "mechanic-evaluation-v1"
+      : evidence ? `${MECHANIC_REASONING_REVISION}-engineering` : MECHANIC_REASONING_REVISION,
+    records: [],
+  };
   const execution = { ...input, source, adminEvaluation: true as const, idempotencyKey: `mechanic:${fingerprint([input.actorUserId, input.idempotencyKey])}` };
-  const run = await reserveRun({ ...execution, inputHash: fingerprint([source.version, input.actorUserId, prepared.mode === "REASONING" ? observations : input.message]), provider: "GROQ", model: process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-20b" });
+  const run = await reserveRun({ ...execution, inputHash: fingerprint([
+    source.version, input.actorUserId, prepared.mode === "REASONING" ? observations : input.message, ...(evidence ? [evidence] : []),
+  ]), provider: "GROQ", model: process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-20b" });
   if (run.replayed) return { result: run.value.result, status: run.value.status, replayed: true, providerRequests: run.value.providerRequests, totalTokens: run.value.totalTokens, durationMs: run.value.durationMs };
   let reserved = 0;
   const reservation = {
