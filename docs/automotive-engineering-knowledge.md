@@ -105,6 +105,18 @@ Every measurement and timing gate uses a limit and reference resolved by the tru
 node --import tsx scripts/mechanic-model-lab.ts diagnostic-evidence overnight-battery-discharge
 ```
 
+### Resolve reviewed measurement limits
+
+The investigation ranker can now take raw readings and a reviewed measurement-limit bundle. The bundle reuses the source, rights, and independent review fields from the [reviewed knowledge workflow](mechanic-knowledge-pipeline.md#publish-independently-reviewed-knowledge). Its `limits` array contains `familyId`, `protocolId`, `readingId`, `unit`, `value`, `makeSlug`, `modelId`, `variantId`, `year`, `marketCode`, `equipmentCodes`, and `evidenceLocator`. Use the requirement's canonical unit and give each distinct test procedure its own protocol ID. Reviewers must record any equipment prerequisites that affect applicability.
+
+An authenticated caller must resolve vehicle identity, approved channel, organization, test protocol, and confirmed installed equipment. The resolver checks the exact vehicle scope, review dates, tenant, and permitted use. Each eligible reading gets its limit from the reviewed records. A missing limit or disagreement between eligible limits leaves the finding unscored. The measurement contract still validates units, conditions, and the calculated result. Urgent cases bypass resolution.
+
+```sh
+node --import tsx scripts/mechanic-model-lab.ts measurement-limits-check /secure/limits.json
+```
+
+The offline command validates bundle shape and reports review freshness. It does not establish actual manufacturer permission or validate catalog identity against a database. The development verification uses fictional specifications. There are no real OEM thresholds loaded by this increment.
+
 ## Build order
 
 1. **Acquire evidence by concept.** Prioritize gaps in A1–A8. For each candidate source, record its publisher, revision, permitted uses, and technical authority using the existing evidence registry and review workflow. Start with narrowly scoped engineering principles and reviewed diagrams or relations where permissions allow. For configuration-specific specifications, procedures, or tolerances, require applicability and an authorized source.

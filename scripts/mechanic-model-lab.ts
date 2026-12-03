@@ -15,6 +15,7 @@ import { automotiveCompetencyCoverage } from "@/modules/mechanic-intelligence/do
 import { engineeringEvidenceCoverage, getEngineeringEvidenceForReview } from "@/modules/mechanic-intelligence/domain/engineering-assertions";
 import { engineeringAssertionDigest, parseEngineeringApprovals, prepareEngineeringReview } from "@/modules/mechanic-intelligence/application/engineering-approval";
 import { previewEngineeringComparison } from "@/modules/benchmarking/domain/engineering-comparison-preview";
+import { reviewedMeasurementLimitBundleSchema } from "@/modules/mechanic-intelligence/domain/reviewed-measurement-limits";
 
 const system = [
   "Return one JSON decision with action, followUp, evidenceIds, and fitmentIds.",
@@ -59,6 +60,15 @@ async function main() {
     }, null, 2));
     return;
   }
+  if (command === "measurement-limits-check" && manifestFile && !first && !second && !extra.length) {
+    const bundle = reviewedMeasurementLimitBundleSchema.parse(JSON.parse(await readBounded(manifestFile)));
+    const now = Date.now();
+    console.log(JSON.stringify({
+      source: bundle.source.code, revision: bundle.source.revision, limits: bundle.limits.length,
+      current: Date.parse(bundle.review.reviewedAt) <= now && now < Date.parse(bundle.review.validUntil),
+    }, null, 2));
+    return;
+  }
   if (command === "engineering-review" && manifestFile && first && !second && !extra.length) {
     const { packet, template } = prepareEngineeringReview(manifestFile);
     await mkdir(first, { mode: 0o700 });
@@ -90,7 +100,7 @@ async function main() {
     || (["prepare", "score", "compare-matrix", "engineering-preview"].includes(command) && first && !second)
     || (command === "compare" && first && second)
   )) {
-    throw new Error("Usage: tsx scripts/mechanic-model-lab.ts competency-coverage | engineering-coverage | engineering-evidence COMPETENCY_ID | diagnostic-evidence FAMILY_ID | engineering-review DOMAIN NEW_DIRECTORY | engineering-approvals FILE | engineering-preview MANIFEST APPROVALS | coverage | ranking-baseline | retrieval-baseline | check MANIFEST | training-readiness MANIFEST | prepare MANIFEST NEW_DIRECTORY | consumer-baseline MANIFEST | score MANIFEST RUN | compare MANIFEST BASELINE CANDIDATE | compare-matrix MANIFEST MATRIX");
+    throw new Error("Usage: tsx scripts/mechanic-model-lab.ts competency-coverage | engineering-coverage | engineering-evidence COMPETENCY_ID | diagnostic-evidence FAMILY_ID | measurement-limits-check FILE | engineering-review DOMAIN NEW_DIRECTORY | engineering-approvals FILE | engineering-preview MANIFEST APPROVALS | coverage | ranking-baseline | retrieval-baseline | check MANIFEST | training-readiness MANIFEST | prepare MANIFEST NEW_DIRECTORY | consumer-baseline MANIFEST | score MANIFEST RUN | compare MANIFEST BASELINE CANDIDATE | compare-matrix MANIFEST MATRIX");
   }
 
   const manifestBytes = await readBounded(manifestFile);
