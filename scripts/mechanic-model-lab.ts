@@ -53,6 +53,7 @@ async function main() {
   const evaluation = manifest.cases.filter(({ split }) => split === "evaluation");
   const descriptor = {
     edition: manifest.edition, mode: manifest.mode, datasetSha256,
+    purpose: manifest.purpose ?? "TRAINING_AND_EVALUATION",
     trainingCases: training.length, evaluationCases: evaluation.length, holdout: manifest.holdout,
   };
 
@@ -71,11 +72,13 @@ async function main() {
     }));
     const evaluationRows = evaluation.map(({ id, input }) => ({ caseId: id, messages: prompts(input) }));
     const exportDescriptor = { ...descriptor, exportRevision: "mechanic-messages-v2" };
-    await Promise.all([
-      writeFile(join(first, "train.jsonl"), jsonl(trainingRows), { flag: "wx", mode: 0o600 }),
-      writeFile(join(first, "evaluation-inputs.jsonl"), jsonl(evaluationRows), { flag: "wx", mode: 0o600 }),
-      writeFile(join(first, "edition.json"), JSON.stringify(exportDescriptor, null, 2) + "\n", { flag: "wx", mode: 0o600 }),
-    ]);
+    const files = {
+      ...(trainingRows.length ? { "train.jsonl": jsonl(trainingRows) } : {}),
+      "evaluation-inputs.jsonl": jsonl(evaluationRows),
+      "edition.json": JSON.stringify(exportDescriptor, null, 2) + "\n",
+    };
+    await Promise.all(Object.entries(files).map(([name, content]) =>
+      writeFile(join(first, name), content, { flag: "wx", mode: 0o600 })));
     console.log(JSON.stringify(exportDescriptor, null, 2));
     return;
   }

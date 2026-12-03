@@ -6,6 +6,8 @@ Use this workflow to create a reviewed training and evaluation edition from auth
 
 Use the [edition format](../examples/mechanic-training/synthetic.json) as a reference. Preserve its version, edition, source registry, holdout policy, and case inputs. In each draft case, replace `review` and `expected` with an `author` identifier. Record documented training or evaluation rights, a source revision, stable case and evidence IDs, and the correct split for each case. Before dispatch, remove VINs and other direct identifiers, and review symptom narratives and excerpts for confidential information.
 
+For an evaluation-only benchmark, set the draft's `purpose` to `EVALUATION_ONLY` and use the `evaluation` split for every case. Record evaluation rights for each case and evidence source. The review workflow preserves this purpose in the signed edition.
+
 ```sh
 node --import tsx scripts/mechanic-case-review.ts packet /secure/draft.json /secure/review-packet.json
 node --import tsx scripts/mechanic-case-review.ts template /secure/draft.json /secure/signoff.json

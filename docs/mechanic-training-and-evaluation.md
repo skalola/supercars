@@ -22,6 +22,12 @@ The readiness report summarizes train and evaluation coverage by make, system, p
 
 The export separates training messages, unlabeled evaluation messages, and the edition fingerprint and export revision. The model sees case-local evidence IDs and authorized assertions. Keep the labeled manifest, reviewer details, rights references, and original source URLs in the secure workspace. Use the same exact file to evaluate both runs.
 
+### Build an evaluation-only benchmark
+
+Set `"purpose": "EVALUATION_ONLY"` and assign every case to `evaluation` when the cases are approved for benchmarking. Keep the same source, privacy, and independent sign-off checks. The model lab reports `EVALUATION_ONLY` for reviewed editions and exports only `evaluation-inputs.jsonl` and `edition.json`. Synthetic editions still report `FIXTURE_ONLY`.
+
+Use the edition with `consumer-baseline`, `score`, or `compare-matrix`. Reserve its selected makes or generations in future training editions. The tool validates the current edition and cannot verify separation from external training data.
+
 ## Compare models
 
 Start with an untuned model with the intended retrieval and deterministic rules. If the reviewed dataset is large enough to justify a candidate, use parameter-efficient fine-tuning to train decision behavior. Keep updateable technical facts in the approved evidence service. Confirm the base model license, data processing terms, and approved execution venue before training or sending the export to a provider. [LoRA paper](https://arxiv.org/abs/2106.09685)

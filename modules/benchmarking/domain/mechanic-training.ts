@@ -85,6 +85,7 @@ const editionMetadata = {
   version: z.literal(MECHANIC_TRAINING_VERSION),
   edition: id,
   mode: z.enum(["SYNTHETIC", "REVIEWED"]),
+  purpose: z.literal("EVALUATION_ONLY").optional(),
   holdout: z.enum(["MAKE", "GENERATION"]),
   sources: z.array(z.strictObject({
     id, revision: ref, license: ref, rightsReference: ref,
@@ -175,7 +176,11 @@ function validateCaseInputs(manifest: CaseEdition, ctx: z.RefinementCtx) {
     }
     if (input.fitment.some(({ evidenceId }) => !evidenceIds.has(evidenceId))) issue("Every fitment citation must resolve to approved case input.");
   }
-  if (!groups.train.size || !groups.evaluation.size || [...groups.train].some((group) => groups.evaluation.has(group))) {
+  if (manifest.purpose === "EVALUATION_ONLY") {
+    if (groups.train.size) {
+      ctx.addIssue({ code: "custom", path: ["cases"], message: "An evaluation-only edition must contain exclusively evaluation cases." });
+    }
+  } else if (!groups.train.size || !groups.evaluation.size || [...groups.train].some((group) => groups.evaluation.has(group))) {
     ctx.addIssue({ code: "custom", path: ["holdout"], message: "Train and evaluation must contain disjoint make or generation groups." });
   }
 }

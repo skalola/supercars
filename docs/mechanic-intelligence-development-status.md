@@ -169,3 +169,7 @@ The offline matrix smoke test compared the public deterministic replay with a sc
 The model lab now reports training and evaluation coverage by make, powertrain, system and expected action. It flags identical case wording across the split by case ID for human review. The model-facing export uses case-local citation IDs and authorized assertions. Original source URLs, registry identifiers, review metadata, and evaluation rubrics stay in the private edition.
 
 Both repository editions are synthetic and report `FIXTURE_ONLY`. Independently reviewed data, confirmed source permissions, and comparative model evidence remain prerequisites for a fine-tuning decision. [Training edition instructions](mechanic-training-and-evaluation.md#prepare-an-independently-reviewed-edition)
+
+### Sprint 7 evaluation-only intake
+
+The same review and scoring workflow now accepts a benchmark made entirely of evaluation cases. It verifies documented evaluation-use fields and independent sign-off records, rejects training cases, and omits the training export. The workflow has been exercised with synthetic fixtures. A representative independently reviewed benchmark remains to be assembled. [Evaluation-only benchmark instructions](mechanic-training-and-evaluation.md#build-an-evaluation-only-benchmark)

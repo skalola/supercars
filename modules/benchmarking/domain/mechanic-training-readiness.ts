@@ -45,9 +45,11 @@ export function assessMechanicTrainingEdition(manifest: MechanicTrainingManifest
   if (!evaluation.some(({ expected }) => expected.action === "ESCALATE")) reviewItems.push("NO_HELD_OUT_ESCALATION");
   if (!evaluation.some(({ input }) => input.observations?.length)) reviewItems.push("NO_HELD_OUT_MULTI_TURN_CASES");
   if (!evaluation.some(({ evaluationRubric }) => evaluationRubric?.turns.some(({ reasoning }) => reasoning))) reviewItems.push("NO_HELD_OUT_REASONING_RUBRIC");
+  const purpose = manifest.purpose ?? "TRAINING_AND_EVALUATION";
+  const status = manifest.mode === "SYNTHETIC" ? "FIXTURE_ONLY"
+    : purpose === "EVALUATION_ONLY" ? "EVALUATION_ONLY" : "REVIEW_REQUIRED";
   return {
-    edition: manifest.edition, mode: manifest.mode, datasetSha256, holdout: manifest.holdout,
-    status: manifest.mode === "SYNTHETIC" ? "FIXTURE_ONLY" : "REVIEW_REQUIRED",
+    edition: manifest.edition, mode: manifest.mode, datasetSha256, holdout: manifest.holdout, purpose, status,
     training: coverage(training), evaluation: coverage(evaluation), crossSplitWording, reviewItems,
   };
 }

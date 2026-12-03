@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { createMechanicReviewPacket, createMechanicSignoffTemplate, mergeMechanicSignoff } from "@/modules/benchmarking/domain/mechanic-review-packet";
 import { mechanicTrainingManifestSchema } from "@/modules/benchmarking/domain/mechanic-training";
+import { assessMechanicTrainingEdition } from "@/modules/benchmarking/domain/mechanic-training-readiness";
 
 const labeled = mechanicTrainingManifestSchema.parse(JSON.parse(readFileSync("examples/mechanic-training/synthetic.json", "utf8")));
 const draft = {
@@ -34,6 +35,41 @@ test("a complete independent sign-off creates an edition accepted by the trainin
   assert.deepEqual(edition.cases.map(({ id, split, expected }) => ({ id, split, expected })),
     labeled.cases.map(({ id, split, expected }) => ({ id, split, expected })));
   assert.ok(edition.cases.every(({ review }) => review.reviewer === signoff.reviewer && review.reference === signoff.reference));
+});
+
+test("evaluation-only editions can use evaluation rights and reject training cases", () => {
+  // Simulate reviewed intake with fixture data and placeholder rights records.
+  const evaluationDraft = {
+    ...draft,
+    mode: "REVIEWED",
+    purpose: "EVALUATION_ONLY",
+    sources: draft.sources.map((source) => ({
+      ...source, kind: "LICENSED", allowedUses: ["EVALUATION"],
+    })),
+    cases: draft.cases.filter(({ split }) => split === "evaluation"),
+  };
+  const raw = JSON.stringify(evaluationDraft);
+  const packet = createMechanicReviewPacket(raw);
+  const edition = mergeMechanicSignoff(raw, JSON.stringify({
+    ...signoff,
+    draftSha256: packet.draftSha256,
+    decisions: signoff.decisions.filter(({ caseId }) => packet.cases.some(({ id }) => id === caseId)),
+  }));
+  assert.equal(edition.purpose, "EVALUATION_ONLY");
+  const report = assessMechanicTrainingEdition(edition, packet.draftSha256);
+  assert.equal(report.status, "EVALUATION_ONLY");
+  assert.equal(report.training.cases, 0);
+  assert.equal(report.evaluation.cases, evaluationDraft.cases.length);
+
+  assert.throws(() => createMechanicReviewPacket(JSON.stringify({
+    ...evaluationDraft,
+    sources: evaluationDraft.sources.map((source) => ({ ...source, allowedUses: ["TRAINING", "EVALUATION"] })),
+    cases: draft.cases,
+  })), /exclusively evaluation/);
+  assert.throws(() => createMechanicReviewPacket(JSON.stringify({
+    ...evaluationDraft,
+    sources: evaluationDraft.sources.map((source) => ({ ...source, allowedUses: ["TRAINING"] })),
+  })), /lacks permission/);
 });
 
 test("a reviewer can attach a fixture rubric to an evaluation case", () => {
