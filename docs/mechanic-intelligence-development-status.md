@@ -157,3 +157,9 @@ The deterministic baseline matched all seven detailed turns across three synthet
 The rubric now records which observations were available on each turn, which hypotheses may be considered or prioritized, and whether an observation supports or contradicts each hypothesis. The scorer distinguishes missing traces from explicit abstention and flags later evidence used too early, reversed links, omitted evidence, and unsupported hypotheses.
 
 One controlled synthetic HVAC case scored two reasoning turns. The structured ranker withheld hypotheses at the first graded turn and correctly linked the later vent finding to its candidate on the second. A tampered trace with the same final decision failed both reasoning turns. This is a regression check for the rubric and ranker. Broader independently reviewed coverage and live provider comparisons remain open.
+
+### Sprint 6 comparison matrix
+
+The model lab can compare several candidates on the same fingerprinted held-out edition and report safety, evidence coverage, and case-level gains and regressions. It records the declared prompt, retrieval, tool, and ranking differences and requires the same diagnostic profile across runs. Token and cost totals preserve unknown values. Latency deltas require a shared measurement scope.
+
+The offline matrix smoke test compared the public deterministic replay with a scripted delayed-escalation control. It reported three exact cases and zero missed turns for the replay, and two exact cases and one missed safety turn for the control. The replay used zero provider requests. Live candidate performance and costs remain unmeasured. [Comparison matrix instructions](mechanic-training-and-evaluation.md#compare-several-configurations)

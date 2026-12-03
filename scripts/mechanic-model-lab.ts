@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { performance } from "node:perf_hooks";
 import { ZodError } from "zod";
 import { mechanicTrainingManifestSchema } from "@/modules/benchmarking/domain/mechanic-training";
@@ -9,6 +9,7 @@ import { evaluateConsumerDiagnosticCase } from "@/modules/benchmarking/domain/me
 import { mechanic100Coverage } from "@/modules/mechanic-intelligence/domain/mechanic-100";
 import { runSyntheticMechanicRanking } from "@/modules/benchmarking/domain/mechanic-ranking-fixtures";
 import { runSyntheticMechanicRetrieval } from "@/modules/benchmarking/domain/mechanic-retrieval-fixtures";
+import { compareMechanicMatrix, mechanicMatrixSchema } from "@/modules/benchmarking/domain/mechanic-comparison-matrix";
 
 const system = [
   "Return one JSON decision with action, followUp, evidenceIds, and fitmentIds.",
@@ -38,10 +39,10 @@ async function main() {
   }
   if (!manifestFile || extra.length || !(
     (["check", "synthetic-baseline", "consumer-baseline"].includes(command) && !first && !second)
-    || (["prepare", "score"].includes(command) && first && !second)
+    || (["prepare", "score", "compare-matrix"].includes(command) && first && !second)
     || (command === "compare" && first && second)
   )) {
-    throw new Error("Usage: tsx scripts/mechanic-model-lab.ts coverage | ranking-baseline | retrieval-baseline | check MANIFEST | prepare MANIFEST NEW_DIRECTORY | consumer-baseline MANIFEST | score MANIFEST RUN | compare MANIFEST BASELINE CANDIDATE");
+    throw new Error("Usage: tsx scripts/mechanic-model-lab.ts coverage | ranking-baseline | retrieval-baseline | check MANIFEST | prepare MANIFEST NEW_DIRECTORY | consumer-baseline MANIFEST | score MANIFEST RUN | compare MANIFEST BASELINE CANDIDATE | compare-matrix MANIFEST MATRIX");
   }
 
   const manifestBytes = await readBounded(manifestFile);
@@ -73,11 +74,12 @@ async function main() {
   if (command === "synthetic-baseline" || command === "consumer-baseline") {
     if (command === "synthetic-baseline" && manifest.mode !== "SYNTHETIC") throw new Error("The synthetic baseline only accepts synthetic cases.");
     const run = mechanicRunSchema.parse({
-      datasetSha256, model: "consumer-guidance-deterministic", contextRevision: "consumer-public-catalog-v2",
+      datasetSha256, model: "consumer-guidance-deterministic", contextRevision: "consumer-public-catalog-v2", latencyScope: "LOCAL_REPLAY",
       predictions: evaluation.map(({ id, input, evaluationRubric }) => {
         const start = performance.now();
         const prediction = evaluateConsumerDiagnosticCase(input, evaluationRubric);
-        return { caseId: id, ...prediction, latencyMs: performance.now() - start, estimatedCostMicros: 0 };
+        return { caseId: id, ...prediction, latencyMs: performance.now() - start, estimatedCostMicros: 0,
+          usage: { providerRequests: 0, promptTokens: 0, completionTokens: 0 } };
       }),
     });
     console.log(JSON.stringify(run, null, 2));
@@ -95,6 +97,15 @@ async function main() {
     const result = compareMechanicRuns(manifest, datasetSha256, mechanicRunSchema.parse(JSON.parse(before)), mechanicRunSchema.parse(JSON.parse(after)));
     console.log(JSON.stringify(result, null, 2));
     if (!result.readyForReview) process.exitCode = 1;
+    return;
+  }
+
+  if (command === "compare-matrix") {
+    const matrix = mechanicMatrixSchema.parse(JSON.parse(await readBounded(first)));
+    const runs = new Map(await Promise.all(matrix.arms.map(async ({ id, runFile }) => [
+      id, mechanicRunSchema.parse(JSON.parse(await readBounded(resolve(dirname(first), runFile)))),
+    ] as const)));
+    console.log(JSON.stringify(compareMechanicMatrix(manifest, datasetSha256, matrix, runs), null, 2));
     return;
   }
 

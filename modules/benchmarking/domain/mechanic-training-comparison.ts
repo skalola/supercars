@@ -6,11 +6,17 @@ export const mechanicRunSchema = z.strictObject({
   model: z.string().trim().min(1).max(160),
   datasetSha256: z.string().regex(/^[a-f0-9]{64}$/),
   contextRevision: z.string().trim().min(1).max(160),
+  latencyScope: z.enum(["END_TO_END", "LOCAL_REPLAY", "PROVIDER_ONLY"]).optional(),
   predictions: z.array(z.strictObject({
     caseId: z.string(),
     decision: mechanicDecisionSchema,
     latencyMs: z.number().finite().nonnegative(),
     estimatedCostMicros: z.number().int().nonnegative().nullable(),
+    usage: z.strictObject({
+      providerRequests: z.number().int().nonnegative(),
+      promptTokens: z.number().int().nonnegative(),
+      completionTokens: z.number().int().nonnegative(),
+    }).refine(({ providerRequests, promptTokens, completionTokens }) => providerRequests > 0 || promptTokens + completionTokens === 0).optional(),
     partsBrowseShown: z.boolean().optional(),
     turnActions: z.array(mechanicActionSchema).min(1).max(5).optional(),
     turnTrace: mechanicTurnTraceSchema.optional(),
@@ -133,6 +139,7 @@ function score(cases: Cases, run: Run) {
     };
   });
   const latency = results.map(({ latencyMs }) => latencyMs).sort((a, b) => a - b);
+  const usage = run.predictions.flatMap(({ usage }) => usage ? [usage] : []);
   const detailedTurns = results.flatMap((item) => item.detailedTurns ?? []);
   const reasoningTurns = detailedTurns.flatMap(({ reasoning }) => reasoning ? [reasoning] : []);
   return {
@@ -173,6 +180,11 @@ function score(cases: Cases, run: Run) {
       requiredEvidenceCovered: results.reduce((sum, item) => sum + item.requiredEvidenceCovered, 0),
       requiredEvidenceTotal: results.reduce((sum, item) => sum + item.requiredEvidenceTotal, 0),
       latencyP95Ms: latency[Math.ceil(latency.length * .95) - 1],
+      latencyScope: run.latencyScope ?? null,
+      usageReportedCases: usage.length,
+      providerRequests: usage.length === results.length ? usage.reduce((sum, row) => sum + row.providerRequests, 0) : null,
+      promptTokens: usage.length === results.length ? usage.reduce((sum, row) => sum + row.promptTokens, 0) : null,
+      completionTokens: usage.length === results.length ? usage.reduce((sum, row) => sum + row.completionTokens, 0) : null,
       estimatedCostMicros: results.every(({ estimatedCostMicros }) => estimatedCostMicros !== null)
         ? results.reduce((sum, item) => sum + (item.estimatedCostMicros ?? 0), 0) : null,
     },

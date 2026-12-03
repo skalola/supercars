@@ -31,6 +31,32 @@ node --import tsx scripts/mechanic-model-lab.ts compare /secure/reviewed-edition
 
 The report breaks out exact outcomes, missed escalation, unsupported inspections and fitment, correct abstentions and follow-ups, evidence coverage, p95 latency, and available cost. A candidate must improve exact outcomes without losing an existing correct abstention or follow-up. Missing required evidence or any unsupported fitment, unsupported inspection, invalid citation, or missed escalation blocks review. A successful comparison still requires reviewer approval and does not change the production benchmark gate.
 
+### Compare several configurations
+
+Use `compare-matrix` for experiments across two to eight runs on the same held-out edition. Specify one baseline and declare which context dimensions may vary: `prompt`, `retrieval`, `tools`, and `ranking`. All runs use the same diagnostic profile. Each named arm specifies its run file, its context revision, and the five context values. Run paths are relative to the matrix file. Model identity comes from each run. The single-candidate `compare` command remains the review check under identical context.
+
+```sh
+node --import tsx scripts/mechanic-model-lab.ts compare-matrix /secure/reviewed-edition.json /secure/model-matrix.json
+```
+
+The matrix file has this shape:
+
+```json
+{
+  "name": "Retrieval comparison",
+  "baseline": "deterministic",
+  "allowedChanges": ["retrieval"],
+  "arms": [
+    { "id": "deterministic", "runFile": "baseline.json", "contextRevision": "consumer-public-catalog-v2",
+      "context": { "profile": "consumer", "prompt": "fixed", "retrieval": "public-catalog", "tools": "reviewed-checks", "ranking": "off" } },
+    { "id": "candidate", "runFile": "candidate.json", "contextRevision": "candidate-retrieval-v1",
+      "context": { "profile": "consumer", "prompt": "fixed", "retrieval": "candidate-v1", "tools": "reviewed-checks", "ranking": "off" } }
+  ]
+}
+```
+
+Record `latencyScope` as `LOCAL_REPLAY`, `END_TO_END`, or `PROVIDER_ONLY`. The report computes a p95 delta only when the measurement scope matches the baseline. Each case can report `usage` with `providerRequests`, `promptTokens`, and `completionTokens`. Totals are available when every case reports usage. Unmeasured usage and cost stay unknown. Use the same measurement environment to interpret latency. The matrix reports experiments and case-level regressions independently of the release gate.
+
 ### Run the public Assistant baseline
 
 ```sh
