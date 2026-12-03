@@ -35,7 +35,7 @@ test("engineering assertions are indexed across competencies and carry bounded r
   const concepts = automotiveCompetencyCoverage().domains.flatMap(({ concepts }) => concepts);
   const assertions = concepts.flatMap(({ id }) => getEngineeringEvidenceForReview(id)?.assertions ?? []);
   const distinct = new Map(assertions.map((assertion) => [assertion.id, assertion]));
-  assert.equal(distinct.size, 25);
+  assert.equal(distinct.size, 31);
   for (const assertion of distinct.values()) {
     assert.equal(assertion.reviewStatus, "PENDING_INDEPENDENT_REVIEW");
     assert.equal(assertion.source.use, "INTERNAL_REVIEW");
@@ -53,7 +53,6 @@ test("engineering assertions are indexed across competencies and carry bounded r
       assert.deepEqual(getEngineeringEvidenceForReview(id)?.assertions.find((entry) => entry.id === assertion.id), assertion);
     }
   }
-  assert.deepEqual(getEngineeringEvidenceForReview("cabin-air-distribution")?.assertions, []);
   assert.equal(getEngineeringEvidenceForReview("unknown"), undefined);
   const enginePerformance = automotiveCompetencyCoverage().domains.find(({ code }) => code === "A8")!;
   assert.ok(enginePerformance.concepts.every(({ id }) => getEngineeringEvidenceForReview(id)!.total > 0));
@@ -61,8 +60,8 @@ test("engineering assertions are indexed across competencies and carry bounded r
 
 test("the evidence inventory separates staged relationships from provider-review candidates", () => {
   const report = engineeringEvidenceCoverage();
-  assert.equal(report.assertions, 25);
-  assert.equal(report.sources, 5);
+  assert.equal(report.assertions, 31);
+  assert.equal(report.sources, 9);
   for (const domain of report.domains.filter(({ code }) => ["A4", "A5", "A6"].includes(code))) {
     assert.equal(domain.conceptsWithoutCandidates, 0);
     assert.ok(domain.coverage.every(({ candidates, providerReviewCandidates }) => candidates > 0 && providerReviewCandidates === 0));
@@ -72,5 +71,10 @@ test("the evidence inventory separates staged relationships from provider-review
   assert.match(assertions[0].source.url, /\/blob\/9\.0\.0\/.*ChRackPinion\.cpp/);
   assert.equal(report.domains.find(({ code }) => code === "A8")?.conceptsWithoutCandidates, 0);
   const gaps = report.domains.flatMap(({ coverage }) => coverage).filter(({ candidates }) => candidates === 0);
-  assert.equal(gaps.length, 6);
+  assert.equal(gaps.length, 0);
+  for (const id of ["automatic-unit-handling", "cabin-air-distribution"]) {
+    const { assertions } = getEngineeringEvidenceForReview(id)!;
+    assert.equal(assertions[0].applicability, "SCOPED_SOURCE_EXAMPLE");
+    assert.equal("lookupPhrases" in assertions[0], false);
+  }
 });

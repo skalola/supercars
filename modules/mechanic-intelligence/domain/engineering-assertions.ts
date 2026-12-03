@@ -39,6 +39,51 @@ const canReference = {
   use: "INTERNAL_REVIEW",
 } as const;
 
+type OfflineReference = Readonly<{
+  id: string;
+  publisher: string;
+  revision: string;
+  url: string;
+  rightsBasis: string;
+  use: "INTERNAL_REVIEW";
+}>;
+
+const engineHandbook = {
+  id: "doe-mechanical-science-handbook",
+  publisher: "U.S. Department of Energy",
+  revision: "DOE-HDBK-1018/1-93, volume 1, module 1",
+  url: "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1018-93_VOL1.pdf#page=42",
+  rightsBasis: "Public reference link and original summary",
+  use: "INTERNAL_REVIEW",
+} as const satisfies OfflineReference;
+
+const transaxleReference = {
+  id: "infiniti-cvt-assembly-reference",
+  publisher: "INFINITI",
+  revision: "ITB24-001A, March 22, 2024",
+  url: "https://static.nhtsa.gov/odi/tsbs/2024/MC-10252804-0001.pdf#page=47",
+  rightsBasis: "Public reference link and original summary",
+  use: "INTERNAL_REVIEW",
+} as const satisfies OfflineReference;
+
+const jointReference = {
+  id: "dana-driveline-angle-reference",
+  publisher: "Dana Incorporated",
+  revision: "Web reference consulted 2026-12-03",
+  url: "https://spicerparts.com/en-emea/calculators/torsional-analysis-calculator",
+  rightsBasis: "Public reference link and original summary",
+  use: "INTERNAL_REVIEW",
+} as const satisfies OfflineReference;
+
+const climateReference = {
+  id: "gm-hvac-airflow-reference",
+  publisher: "General Motors",
+  revision: "PIT5660A, October 22, 2019",
+  url: "https://static.nhtsa.gov/odi/tsbs/2019/MC-10167452-9999.pdf#page=1",
+  rightsBasis: "Public reference link and original summary",
+  use: "INTERNAL_REVIEW",
+} as const satisfies OfflineReference;
+
 type Quantity = Readonly<{ id: string; unit: string }>;
 
 type Assertion = Readonly<{
@@ -49,7 +94,7 @@ type Assertion = Readonly<{
 }> & (
   | { inputs: readonly Quantity[]; output: Quantity; sourcePath: string; modelSource?: "CHRONO" }
   | { source: typeof gasolineReference | typeof readinessReference; lookupPhrases: readonly string[] }
-  | { source: typeof canReference }
+  | { source: OfflineReference | typeof gasolineReference; sourceApplicability?: "SCOPED_SOURCE_EXAMPLE" }
 );
 
 // Original summaries of bounded engineering models. They supply neither vehicle
@@ -239,6 +284,53 @@ const assertions: readonly Assertion[] = [
     source: canReference,
   },
   {
+    id: "closed-valves-and-cylinder-compression",
+    competencyIds: ["engine-mechanical-condition"],
+    relationship: "After the intake valve closes on a four-stroke engine, the rising piston compresses the trapped charge while the valves remain closed.",
+    assumptions: ["Compression portion of a conventional four-stroke cycle after intake-valve closure", "Cylinder retains its charge through the piston-ring and valve sealing interfaces",
+      "This relationship gives no cranking-pressure specification or diagnosis"],
+    source: engineHandbook,
+  },
+  {
+    id: "four-stroke-cam-and-crank-speed",
+    competencyIds: ["head-valve-motion"],
+    relationship: "A synchronized camshaft completes one revolution per two crankshaft revolutions in a conventional cam-driven four-stroke engine.",
+    assumptions: ["Cam-actuated valves with the drive synchronized to the crankshaft", "The speed ratio gives no valve-event angles, phasing strategy, or service alignment marks"],
+    source: engineHandbook,
+  },
+  {
+    id: "battery-supplies-starting-energy",
+    competencyIds: ["engine-support-systems"],
+    relationship: "In a conventional electric starting system, the battery supplies electrical energy that the starter converts to crankshaft motion.",
+    assumptions: ["Conventional battery and starter architecture", "Starting demand depends on the electrical circuit and mechanical load",
+      "Hybrid starting architectures and diagnostic thresholds require separate evidence"],
+    source: gasolineReference,
+  },
+  {
+    id: "transaxle-mating-interface-alignment",
+    competencyIds: ["automatic-unit-handling"],
+    relationship: "In the cited CVT assembly, locating dowels establish alignment at the engine-to-transaxle interface. Missing dowels can leave the units misaligned.",
+    assumptions: ["Manufacturer example for the 2017–2020 INFINITI QX60 (L50) CVT covered in the bulletin",
+      "Use current manufacturer service information for any procedure or other application"],
+    source: transaxleReference, sourceApplicability: "SCOPED_SOURCE_EXAMPLE",
+  },
+  {
+    id: "driveline-joint-angle-and-ride-height",
+    competencyIds: ["shaft-joint-articulation"],
+    relationship: "A universal joint articulates between shaft axes. Suspension ride-height changes can alter that operating angle when they change the relative shaft geometry.",
+    assumptions: ["Cardan-joint driveline with an articulated shaft", "The suspension movement changes the orientation of the connected shafts",
+      "No maximum angle, speed, or vibration diagnosis is implied"],
+    source: jointReference,
+  },
+  {
+    id: "hvac-mode-door-and-outlet-selection",
+    competencyIds: ["cabin-air-distribution"],
+    relationship: "In the cited HVAC system, the mode door controls which outlets receive blower air. The selected outlet and actual outlet can differ when the door fails to reach its commanded position.",
+    assumptions: ["Manufacturer example for the North American 2019 Chevrolet Silverado 1500 and GMC Sierra 1500 identified in the bulletin",
+      "Outlet mismatch alone does not identify which part or control is responsible"],
+    source: climateReference, sourceApplicability: "SCOPED_SOURCE_EXAMPLE",
+  },
+  {
     id: "spark-initiates-combustion", competencyIds: ["driveability-observations", "spark-energy-and-timing"],
     relationship: "In spark ignition, a commanded spark starts combustion of the air and fuel charge.",
     assumptions: ["Spark-ignition engine", "Relevant while the engine is cranking or running"],
@@ -271,7 +363,13 @@ const assertions: readonly Assertion[] = [
 ];
 
 const reviewAssertions = assertions.map((assertion) => {
-  if ("source" in assertion) return { ...assertion, applicability: "GENERAL_SYSTEM_BEHAVIOR" as const };
+  if ("source" in assertion) {
+    if ("sourceApplicability" in assertion) {
+      const { sourceApplicability, ...details } = assertion;
+      return { ...details, applicability: sourceApplicability ?? "GENERAL_SYSTEM_BEHAVIOR" as const };
+    }
+    return { ...assertion, applicability: "GENERAL_SYSTEM_BEHAVIOR" as const };
+  }
   const { sourcePath, modelSource, ...details } = assertion;
   return {
     ...details,

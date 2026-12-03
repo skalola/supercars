@@ -67,6 +67,12 @@ Six additional assertions cover hydraulic piston force, static parking-brake fri
 
 The inventory now contains 25 assertions across five sources and gives 35 of 41 foundation concepts an initial candidate. Every A5 and A6 concept now has at least one candidate. The remaining six are engine mechanical condition, cylinder head and valve motion, engine support systems, automatic transmission removal and installation, driveshaft joint articulation, and cabin air distribution.
 
+## Initial A1–A8 evidence coverage
+
+Six additional assertions address cylinder compression, cam and crank synchronization, battery-supported cranking, CVT assembly alignment, universal joint articulation, and HVAC outlet routing. The CVT and HVAC examples are scoped to the vehicles covered by their cited manufacturer communications. The catalog records only the engineering relationships and source locators. It supplies no service procedures or model-specific limits from those documents. [DOE Mechanical Science Handbook](https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1018-93_VOL1.pdf#page=42) · [INFINITI CVT bulletin](https://static.nhtsa.gov/odi/tsbs/2024/MC-10252804-0001.pdf#page=47) · [Dana driveline reference](https://spicerparts.com/en-emea/calculators/torsional-analysis-calculator) · [GM HVAC bulletin](https://static.nhtsa.gov/odi/tsbs/2019/MC-10167452-9999.pdf#page=1)
+
+The inventory now has 31 assertions across nine sources and at least one evidence candidate for every A1–A8 concept. The next coverage work is technical depth: evidence for competing causes, separating measurements, prerequisites, contradictory findings, and independently reviewed applicability. Coverage here measures the presence of candidate evidence, not demonstrated diagnostic ability.
+
 ## Build order
 
 1. **Acquire evidence by concept.** Prioritize gaps in A1–A8. For each candidate source, record its publisher, revision, permitted uses, and technical authority using the existing evidence registry and review workflow. Start with narrowly scoped engineering principles and reviewed diagrams or relations where permissions allow. For configuration-specific specifications, procedures, or tolerances, require applicability and an authorized source.
