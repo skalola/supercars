@@ -51,6 +51,16 @@ Both arms use the same configured model, instructions, output schema, and 400-to
 
 Compare completed results with the same `result.comparison.inquirySha256` and model. Save the arm, evidence IDs, input fingerprint, decision, provider requests, token usage, and elapsed time. Use cases authorized for provider evaluation and keep their independent rubric separate from provider input. Treat provider fallbacks and deterministic bypasses as separate outcomes when scoring.
 
+## Chassis and drivetrain evidence
+
+Six additional assertions cover rack travel, alignment geometry, tire slip, torque distribution, automatic shift selection, and fluid mass balance. Five cite exact Project Chrono 9.0.0 source locations. The fluid assertion uses a Modelica mass balance. Both projects' software licenses are recorded with the release. The catalog stores original summaries, units, and model assumptions. None of these new models supplies vehicle-specific limits, repair instructions, or provider approval. [Project Chrono 9.0.0 license](https://github.com/projectchrono/chrono/blob/9.0.0/LICENSE) · [Modelica static-pipe model](https://github.com/modelica/ModelicaStandardLibrary/blob/v4.1.0/Modelica/Fluid/Pipes.mo#L38-L45)
+
+```sh
+node --import tsx scripts/mechanic-model-lab.ts engineering-coverage
+```
+
+The inventory reports 19 unique assertions across four sources, with at least one evidence candidate for 29 of 41 foundation concepts. All four A4 concepts now have a candidate. The report distinguishes catalog candidates from assertions eligible for the provider review workflow. It does not read deployed approval records. Upcoming sourcing priorities include A6 charging, vehicle networks, lighting and body controls, plus brake pressure and parking-brake mechanisms.
+
 ## Build order
 
 1. **Acquire evidence by concept.** Prioritize gaps in A1–A8. For each candidate source, record its publisher, revision, permitted uses, and technical authority using the existing evidence registry and review workflow. Start with narrowly scoped engineering principles and reviewed diagrams or relations where permissions allow. For configuration-specific specifications, procedures, or tolerances, require applicability and an authorized source.

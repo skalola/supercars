@@ -6,7 +6,7 @@ import {
   listAutomotiveCompetenciesForSystem,
 } from "@/modules/mechanic-intelligence/domain/automotive-competencies";
 import { VEHICLE_SYSTEM_KNOWLEDGE } from "@/modules/mechanic-intelligence/domain/vehicle-system-knowledge";
-import { getEngineeringEvidenceForReview } from "@/modules/mechanic-intelligence/domain/engineering-assertions";
+import { engineeringEvidenceCoverage, getEngineeringEvidenceForReview } from "@/modules/mechanic-intelligence/domain/engineering-assertions";
 
 test("A1 through A8 have original concepts across every specification category", () => {
   const report = automotiveCompetencyCoverage();
@@ -35,14 +35,14 @@ test("engineering assertions are indexed across competencies and carry bounded r
   const concepts = automotiveCompetencyCoverage().domains.flatMap(({ concepts }) => concepts);
   const assertions = concepts.flatMap(({ id }) => getEngineeringEvidenceForReview(id)?.assertions ?? []);
   const distinct = new Map(assertions.map((assertion) => [assertion.id, assertion]));
-  assert.equal(distinct.size, 13);
+  assert.equal(distinct.size, 19);
   for (const assertion of distinct.values()) {
     assert.equal(assertion.reviewStatus, "PENDING_INDEPENDENT_REVIEW");
     assert.equal(assertion.source.use, "INTERNAL_REVIEW");
     assert.ok(assertion.assumptions.length > 0);
     if (assertion.applicability === "GENERAL_ENGINEERING_MODEL") {
       assert.equal(assertion.source.license, "BSD-3-Clause");
-      assert.ok(assertion.source.url.includes(`/blob/${assertion.source.revision}/Modelica/`));
+      assert.ok(assertion.source.url.includes(`/blob/${assertion.source.revision}/`));
       assert.ok(assertion.inputs.every(({ unit }) => unit.length > 0));
     } else {
       assert.ok(assertion.source.rightsUrl.startsWith("https://"));
@@ -55,4 +55,17 @@ test("engineering assertions are indexed across competencies and carry bounded r
   assert.equal(getEngineeringEvidenceForReview("unknown"), undefined);
   const enginePerformance = automotiveCompetencyCoverage().domains.find(({ code }) => code === "A8")!;
   assert.ok(enginePerformance.concepts.every(({ id }) => getEngineeringEvidenceForReview(id)!.total > 0));
+});
+
+test("the evidence inventory separates staged relationships from provider-review candidates", () => {
+  const report = engineeringEvidenceCoverage();
+  assert.equal(report.assertions, 19);
+  assert.equal(report.sources, 4);
+  const steering = report.domains.find(({ code }) => code === "A4")!;
+  assert.equal(steering.conceptsWithoutCandidates, 0);
+  assert.ok(steering.coverage.every(({ candidates, providerReviewCandidates }) => candidates > 0 && providerReviewCandidates === 0));
+  const { assertions } = getEngineeringEvidenceForReview("steering-force-path")!;
+  assert.equal(assertions[0].source.id, "project-chrono");
+  assert.match(assertions[0].source.url, /\/blob\/9\.0\.0\/.*ChRackPinion\.cpp/);
+  assert.equal(report.domains.find(({ code }) => code === "A8")?.conceptsWithoutCandidates, 0);
 });

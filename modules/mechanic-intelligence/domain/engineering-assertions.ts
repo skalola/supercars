@@ -1,4 +1,4 @@
-import { getAutomotiveCompetency } from "./automotive-competencies";
+import { automotiveCompetencyCoverage, getAutomotiveCompetency } from "./automotive-competencies";
 
 const repository = "https://github.com/modelica/ModelicaStandardLibrary";
 const revision = "v4.1.0";
@@ -10,6 +10,12 @@ const source = {
   license: "BSD-3-Clause",
   licenseUrl: `${repository}/blob/${revision}/LICENSE`,
   use: "INTERNAL_REVIEW",
+} as const;
+
+const chronoRepository = "https://github.com/projectchrono/chrono/blob/9.0.0";
+const chronoSource = {
+  id: "project-chrono", publisher: "Project Chrono Development Team", revision: "9.0.0",
+  license: "BSD-3-Clause", licenseUrl: `${chronoRepository}/LICENSE`, use: "INTERNAL_REVIEW",
 } as const;
 
 const gasolineReference = {
@@ -32,7 +38,7 @@ type Assertion = Readonly<{
   relationship: string;
   assumptions: readonly string[];
 }> & (
-  | { inputs: readonly Quantity[]; output: Quantity; sourcePath: string }
+  | { inputs: readonly Quantity[]; output: Quantity; sourcePath: string; modelSource?: "CHRONO" }
   | { source: typeof gasolineReference | typeof readinessReference; lookupPhrases: readonly string[] }
 );
 
@@ -113,6 +119,62 @@ const assertions: readonly Assertion[] = [
     sourcePath: "Thermal/HeatTransfer/Components/HeatCapacitor.mo",
   },
   {
+    id: "two-port-fluid-mass-balance",
+    competencyIds: ["oil-circulation", "automatic-installed-service"],
+    inputs: [{ id: "signed-inlet-mass-flow-rate", unit: "kg/s" }],
+    output: { id: "signed-outlet-mass-flow-rate", unit: "kg/s" },
+    relationship: "For a passage with no leaks, branches, or stored mass changes, the signed mass flows into its two ports add to zero.",
+    assumptions: ["A single two-port control volume", "Positive flow is into the passage at either port", "Mass balance supplies no pressure or fluid-capacity specification"],
+    sourcePath: "Fluid/Pipes.mo#L38-L45",
+  },
+  {
+    id: "pinion-rotation-and-rack-travel",
+    competencyIds: ["steering-force-path"],
+    inputs: [{ id: "pinion-angle-change", unit: "rad" }, { id: "pinion-pitch-radius", unit: "m" }],
+    output: { id: "rack-travel", unit: "m" },
+    relationship: "Ideal rack displacement is pinion rotation in radians multiplied by the pinion pitch radius.",
+    assumptions: ["Fixed pitch radius", "No compliance or backlash in the modeled mesh", "Rack displacement alone supplies no road-wheel angle"],
+    sourcePath: "wheeled_vehicle/steering/ChRackPinion.cpp#L91-L97", modelSource: "CHRONO",
+  },
+  {
+    id: "static-toe-and-camber-orientation",
+    competencyIds: ["alignment-geometry"],
+    inputs: [{ id: "toe-angle", unit: "rad" }, { id: "camber-angle", unit: "rad" }],
+    output: { id: "spindle-orientation-relative-to-chassis", unit: "1" },
+    relationship: "The strut template orients the spindle relative to the chassis using distinct toe and camber rotations.",
+    assumptions: ["Initial geometry of the modeled strut suspension", "Angles follow the model's vehicle-side sign convention", "No alignment targets or dynamic behavior are implied"],
+    sourcePath: "wheeled_vehicle/suspension/ChMacPhersonStrut.cpp#L117-L122", modelSource: "CHRONO",
+  },
+  {
+    id: "tire-longitudinal-slip",
+    competencyIds: ["wheel-tire-uniformity", "braking-and-stability-feedback"],
+    inputs: [{ id: "longitudinal-hub-speed", unit: "m/s" }, { id: "wheel-angular-speed", unit: "rad/s" },
+      { id: "rolling-radius", unit: "m" }],
+    output: { id: "longitudinal-slip-ratio", unit: "1" },
+    relationship: "The model divides the difference between wheel circumferential speed and hub longitudinal speed by the magnitude of hub longitudinal speed.",
+    assumptions: ["Forward travel above the model's low-speed cutoff", "Wheel and hub values use a consistent tire coordinate frame", "Effective rolling radius is model-dependent"],
+    sourcePath: "wheeled_vehicle/ChTire.cpp#L57-L77", modelSource: "CHRONO",
+  },
+  {
+    id: "fixed-front-rear-torque-split",
+    competencyIds: ["multi-axle-torque", "axle-load-and-backlash"],
+    inputs: [{ id: "input-driveshaft-torque", unit: "N.m" }, { id: "front-torque-fraction", unit: "1" }],
+    output: { id: "front-axle-torque", unit: "N.m" },
+    relationship: "A simplified four-wheel-drive model allocates a fixed fraction of input torque to the front axle and the remainder to the rear axle.",
+    assumptions: ["Fixed split from zero to one", "Ideal modeled allocation before the left-right differential split", "No real vehicle's torque strategy or gear clearance is implied"],
+    sourcePath: "wheeled_vehicle/driveline/ChSimpleDriveline.cpp#L86-L103", modelSource: "CHRONO",
+  },
+  {
+    id: "speed-band-shift-selection",
+    competencyIds: ["automatic-controls", "automatic-shift-behavior"],
+    inputs: [{ id: "motor-shaft-speed", unit: "rad/s" }, { id: "current-gear-index", unit: "1" },
+      { id: "current-gear-speed-band", unit: "rad/s" }],
+    output: { id: "selected-gear-index", unit: "1" },
+    relationship: "The simple automatic controller compares shaft speed with the current gear's upshift and downshift thresholds to select a neighboring available gear.",
+    assumptions: ["Automatic mode in a forward gear", "Thresholds are supplied by the model", "Adaptive control and manufacturer calibration are outside this abstraction"],
+    sourcePath: "powertrain/ChAutomaticTransmissionSimpleMap.cpp#L37-L49", modelSource: "CHRONO",
+  },
+  {
     id: "spark-initiates-combustion", competencyIds: ["driveability-observations", "spark-energy-and-timing"],
     relationship: "In spark ignition, a commanded spark starts combustion of the air and fuel charge.",
     assumptions: ["Spark-ignition engine", "Relevant while the engine is cranking or running"],
@@ -146,11 +208,12 @@ const assertions: readonly Assertion[] = [
 
 const reviewAssertions = assertions.map((assertion) => {
   if ("source" in assertion) return { ...assertion, applicability: "GENERAL_SYSTEM_BEHAVIOR" as const };
-  const { sourcePath, ...details } = assertion;
+  const { sourcePath, modelSource, ...details } = assertion;
   return {
     ...details,
     applicability: "GENERAL_ENGINEERING_MODEL" as const,
-    source: { ...source, url: `${repository}/blob/${revision}/Modelica/${sourcePath}` },
+    source: modelSource === "CHRONO" ? { ...chronoSource, url: `${chronoRepository}/src/chrono_vehicle/${sourcePath}` }
+      : { ...source, url: `${repository}/blob/${revision}/Modelica/${sourcePath}` },
   };
 });
 
@@ -177,5 +240,21 @@ export function getEngineeringEvidenceForReview(competencyId: string) {
     competency,
     total: candidates.length,
     assertions: candidates.slice(0, 12).map((assertion) => ({ ...assertion, reviewStatus: "PENDING_INDEPENDENT_REVIEW" })),
+  };
+}
+
+export function engineeringEvidenceCoverage() {
+  const catalog = automotiveCompetencyCoverage();
+  return {
+    competencyVersion: catalog.version,
+    assertions: byId.size,
+    sources: new Set(reviewAssertions.map(({ source }) => source.id)).size,
+    domains: catalog.domains.map(({ code, phase, concepts }) => {
+      const coverage = concepts.map(({ id }) => {
+        const candidates = indexedAssertions.get(id) ?? [];
+        return { id, candidates: candidates.length, providerReviewCandidates: candidates.filter((entry) => "lookupPhrases" in entry).length };
+      });
+      return { code, phase, coverage, conceptsWithoutCandidates: coverage.filter(({ candidates }) => candidates === 0).length };
+    }),
   };
 }
