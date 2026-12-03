@@ -89,6 +89,22 @@ node --import tsx scripts/mechanic-model-lab.ts diagnostic-evidence slow-crank
 node --import tsx scripts/mechanic-model-lab.ts ranking-baseline
 ```
 
+### Parked battery discharge
+
+The same ranker now considers three competing explanations for a 12-volt battery going flat while parked. Each test affects only the hypothesis it measures. A passing battery test alone adds no evidence of excess parked draw. [Toyota starting, charging, and parasitic-draw reference](https://static.nhtsa.gov/odi/inv/2021/INRD-PE21005-17157.pdf#page=7) · [DENSO alternator diagnostics](https://www.denso-am.eu/news/alternator-troubleshooting)
+
+| Measurement | Required conditions | Interpretation |
+| --- | --- | --- |
+| Parked current in mA | Manufacturer-specified parked state and current metric, no test-induced wakeups, and measured shutdown wait meeting the applicable minimum | Above the maximum supports excess draw. A reading at or below the maximum weakens excess draw only when the record also covers the applicable observation window. |
+| Prepared battery voltage under load | Installed battery’s charge preparation, temperature correction, load, and test duration | Below the minimum supports low battery output. Meeting the minimum weakens low output under the tested load. |
+| Battery-side charging voltage | Battery condition checked and the manufacturer’s voltage test applies to the installed architecture, charging mode, and load | Below the minimum supports insufficient charging voltage. Meeting it weakens that hypothesis in the tested mode. |
+
+Every measurement and timing gate uses a limit and reference resolved by the trusted caller. The catalog supplies no universal amp, volt, or time thresholds. A short normal reading does not clear an intermittent draw, and a low charging voltage does not identify a failed part. Keep these checks within the applicable low-voltage service procedure.
+
+```sh
+node --import tsx scripts/mechanic-model-lab.ts diagnostic-evidence overnight-battery-discharge
+```
+
 ## Build order
 
 1. **Acquire evidence by concept.** Prioritize gaps in A1–A8. For each candidate source, record its publisher, revision, permitted uses, and technical authority using the existing evidence registry and review workflow. Start with narrowly scoped engineering principles and reviewed diagrams or relations where permissions allow. For configuration-specific specifications, procedures, or tolerances, require applicability and an authorized source.

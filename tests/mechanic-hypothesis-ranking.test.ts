@@ -105,3 +105,47 @@ test("slow-crank ranking uses only applicable readings that agree with the findi
     assert.equal(rankDiagnosticHypotheses({ ...input, findings: [{ ...high, measurement }] }).status, "INSUFFICIENT_EVIDENCE");
   }
 });
+
+test("parked draw must satisfy the shutdown wait, and weakening it requires the observation window", () => {
+  const input = { ...configured, familyId: "overnight-battery-discharge" };
+  const conditions = ["vehicle-parked-in-specified-state", "no-test-induced-wakeups", "specified-current-metric-used"];
+  const wait = { id: "shutdown-wait-duration", unit: "s", value: 100, limit: 100, limitReference: "fixture-wait" };
+  const current = { id: "post-wait-battery-discharge-current", unit: "mA", value: 80, limit: 50, limitReference: "fixture-current" };
+  const high = { ...verified("sleep-current-high"), measurement: { conditions, readings: [current, wait] } };
+  const premature = { ...high, measurement: { conditions, readings: [current, { ...wait, value: 99 }] } };
+  const highResult = rankDiagnosticHypotheses({ ...input, findings: [high] });
+  assert.equal(highResult.candidates[0]?.id, "parked-current-high");
+  const earlyResult = rankDiagnosticHypotheses({ ...input, findings: [premature] });
+  assert.equal(earlyResult.status, "INSUFFICIENT_EVIDENCE");
+  if (earlyResult.status === "INSUFFICIENT_EVIDENCE") assert.deepEqual(earlyResult.withheldFindingIds, ["sleep-current-high"]);
+  const normal = { ...verified("sleep-current-normal"), measurement: { conditions, readings: [{ ...current, value: 50 }, wait] } };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [normal] }).status, "INSUFFICIENT_EVIDENCE");
+  const window = { id: "post-wait-observation-duration", unit: "s", value: 300, limit: 300, limitReference: "fixture-window" };
+  const complete = { ...normal, measurement: { conditions, readings: [...normal.measurement.readings, window] } };
+  const result = rankDiagnosticHypotheses({ ...input, findings: [complete] });
+  assert.equal(result.candidates.find(({ id }) => id === "parked-current-high")?.assessment, "WEAKENED");
+});
+
+test("battery and charging measurements score independently of parked current", () => {
+  const input = { ...configured, familyId: "overnight-battery-discharge" };
+  const batteryPass = {
+    ...verified("battery-load-passes"),
+    measurement: {
+      conditions: ["battery-charge-prepared", "battery-temperature-accounted-for", "specified-load-and-duration-used"],
+      readings: [{ id: "loaded-battery-terminal-voltage", unit: "V", value: 11, limit: 10, limitReference: "fixture-battery" }],
+    },
+  };
+  const chargeLow = {
+    ...verified("charge-voltage-below-minimum"),
+    measurement: {
+      conditions: ["battery-condition-checked", "manufacturer-voltage-test-applies", "specified-charge-mode-and-load-used"],
+      readings: [{ id: "battery-side-charging-voltage", unit: "V", value: 12, limit: 13, limitReference: "fixture-charging" }],
+    },
+  };
+  const result = rankDiagnosticHypotheses({ ...input, findings: [batteryPass, chargeLow] });
+  assert.deepEqual(result.candidates.map(({ id, assessment }) => [id, assessment]), [
+    ["charging-output-low", "SUPPORTED"], ["parked-current-high", "UNASSESSED"], ["battery-capacity-low", "WEAKENED"],
+  ]);
+  const old = rankDiagnosticHypotheses({ ...input, findings: [verified("battery-and-charge-pass"), verified("battery-or-charge-fails")] });
+  assert.equal(old.status, "INSUFFICIENT_EVIDENCE");
+});

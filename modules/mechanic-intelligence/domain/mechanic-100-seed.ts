@@ -18,6 +18,16 @@ const batteryLoad = {
   readings: [{ id: "loaded-battery-terminal-voltage", unit: "V" }],
   conditions: ["battery-charge-prepared", "battery-temperature-accounted-for", "specified-load-and-duration-used"],
 };
+const parkedCurrent = {
+  readings: [{ id: "post-wait-battery-discharge-current", unit: "mA" }],
+  prerequisiteMinimums: [{ id: "shutdown-wait-duration", unit: "s" }],
+  conditions: ["vehicle-parked-in-specified-state", "no-test-induced-wakeups", "specified-current-metric-used"],
+};
+const chargingOutput = {
+  readings: [{ id: "battery-side-charging-voltage", unit: "V" }],
+  conditions: ["battery-condition-checked", "manufacturer-voltage-test-applies", "specified-charge-mode-and-load-used"],
+};
+const lowVoltageOnly = "Use the approved low-voltage procedure. Leave traction-voltage components untouched.";
 
 export const mechanic100Seed = {
   "no-crank": {
@@ -68,20 +78,39 @@ export const mechanic100Seed = {
     escalation: "Battery smoke or fire takes priority over cranking tests.",
   },
   "overnight-battery-discharge": {
-    title: "12-volt battery runs down while parked", architectures: allArchitectures, requirements: ["The affected battery is the 12-volt auxiliary or starter battery."],
+    title: "12-volt battery runs down while parked", architectures: allArchitectures,
+    requirements: ["The affected battery is the 12-volt auxiliary or starter battery.", "Identify the battery type and the installed charging architecture."],
     symptomVariants: ["dead every morning", "battery flat after sitting", "needs a boost after parking"],
     relatedSystems: ["electrical-electronics", "high-voltage"],
     hypotheses: [
-      { id: "parked-current-high", description: "A circuit may continue drawing power after the vehicle should sleep.",
-        supports: [testResult("battery-and-charge-pass", "The battery and charging tests pass."), testResult("sleep-current-high", "Current remains high after the specified sleep interval.")],
-        contradicts: [testResult("sleep-current-normal", "Current remains within specification over the relevant parking period.")], sources: ["toyotaBattery"] },
-      { id: "battery-capacity-low", description: "The battery may have lost capacity or begun the parking interval undercharged.",
-        supports: [testResult("battery-or-charge-fails", "A controlled battery or charge test fails.")],
-        contradicts: [testResult("battery-and-charge-pass", "The battery and charging tests pass.")], sources: ["toyotaBattery"] },
+      { id: "parked-current-high", description: "The vehicle may draw too much 12-volt current after the specified shutdown interval.",
+        supports: [testResult("sleep-current-high", "The specified parked-current metric exceeds its maximum after the required wait.",
+          { ...parkedCurrent, comparison: "ANY_ABOVE_MAXIMUM" })],
+        contradicts: [testResult("sleep-current-normal", "The specified parked-current metric meets its limit over the relevant observation period.",
+          { ...parkedCurrent, prerequisiteMinimums: [...parkedCurrent.prerequisiteMinimums, { id: "post-wait-observation-duration", unit: "s" }],
+            comparison: "ALL_AT_OR_BELOW_MAXIMUM" })], sources: ["toyotaBattery"] },
+      { id: "battery-capacity-low", description: "The prepared battery may be unable to deliver the specified output under load.",
+        supports: [testResult("battery-load-fails", "The prepared battery falls below its minimum terminal voltage under the specified load.",
+          { ...batteryLoad, comparison: "ANY_BELOW_MINIMUM" })],
+        contradicts: [testResult("battery-load-passes", "The prepared battery meets its minimum terminal voltage under the specified load.",
+          { ...batteryLoad, comparison: "ALL_AT_OR_ABOVE_MINIMUM" })], sources: ["toyotaBattery"] },
+      { id: "charging-output-low", description: "The 12-volt charging system may be delivering insufficient voltage to the battery in its commanded charging state.",
+        supports: [testResult("charge-voltage-below-minimum", "Battery-side voltage is below the applicable charging-test minimum.",
+          { ...chargingOutput, comparison: "ANY_BELOW_MINIMUM" })],
+        contradicts: [testResult("charge-voltage-meets-minimum", "Battery-side voltage meets the minimum for the specified charging test.",
+          { ...chargingOutput, comparison: "ALL_AT_OR_ABOVE_MINIMUM" })], sources: ["toyotaBattery", "densoAlternator"] },
     ],
-    checks: [{ id: "verify-battery-charge-sleep", actor: "TECHNICIAN_TEST", action: "Verify battery condition and charging, then measure parked current after vehicle sleep.",
-      prerequisite: "Use the vehicle’s charging architecture, wake-up exclusions and sleep interval.", safety: "Keep traction-voltage components untouched.",
-      distinguishes: ["parked-current-high", "battery-capacity-low"], sources: ["toyotaBattery"] }],
+    checks: [
+      { id: "verify-battery-charge-sleep", actor: "TECHNICIAN_TEST", action: "Compare the specified parked-current metric with the applicable maximum.",
+        prerequisite: "Record the required shutdown wait, exclude test-induced wakeups, and cover the relevant drain window before treating a result as normal.",
+        safety: lowVoltageOnly, distinguishes: ["parked-current-high"], sources: ["toyotaBattery"] },
+      { id: "verify-parked-battery-output", actor: "TECHNICIAN_TEST", action: "Compare the prepared battery’s loaded terminal voltage with its test limit.",
+        prerequisite: "Use the installed battery’s charge preparation, temperature correction, load, and duration.",
+        safety: lowVoltageOnly, distinguishes: ["battery-capacity-low"], sources: ["toyotaBattery"] },
+      { id: "verify-battery-side-charge", actor: "TECHNICIAN_TEST", action: "Compare battery-side charging voltage with the minimum in the applicable manufacturer test.",
+        prerequisite: "Confirm that the voltage test applies to the charging architecture and run it in the specified charging mode and load.",
+        safety: lowVoltageOnly, distinguishes: ["charging-output-low"], sources: ["toyotaBattery", "densoAlternator"] },
+    ],
     verifiedFinding: "A battery, charging, or parked-load fault is reproduced and isolated during an applicable test.",
     escalation: "Electrical burning, smoke, flooding, or traction-battery warnings need separate safety assessment.",
   },

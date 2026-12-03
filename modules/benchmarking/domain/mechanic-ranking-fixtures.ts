@@ -24,7 +24,16 @@ const cases: readonly Case[] = [
       },
     }], expectedStatus: "RANKED", expectedLeader: "battery-output-low" },
   { ...gas, id: "parked-load", familyId: "overnight-battery-discharge", observations: ["The battery is flat every morning."],
-    findings: [verified("battery-and-charge-pass"), verified("sleep-current-high")], expectedStatus: "RANKED", expectedLeader: "parked-current-high" },
+    findings: [{
+      ...verified("sleep-current-high"),
+      measurement: {
+        conditions: ["vehicle-parked-in-specified-state", "no-test-induced-wakeups", "specified-current-metric-used"],
+        readings: [
+          { id: "post-wait-battery-discharge-current", unit: "mA", value: 120, limit: 50, limitReference: "synthetic-current-limit" },
+          { id: "shutdown-wait-duration", unit: "s", value: 2100, limit: 1800, limitReference: "synthetic-wait-limit" },
+        ],
+      },
+    }], expectedStatus: "RANKED", expectedLeader: "parked-current-high" },
   { ...gas, id: "cylinder-sealing", familyId: "cold-start-cylinder-misfire", observations: ["The engine runs roughly on a cold start."],
     findings: [verified("cold-ignition-test-passes"), verified("cold-sealing-test-fails")], expectedStatus: "RANKED", expectedLeader: "cylinder-sealing-loss" },
   { ...gas, id: "coolant-crossover", familyId: "repeated-low-coolant", observations: ["The coolant drops again every week."],

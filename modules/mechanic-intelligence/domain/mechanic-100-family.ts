@@ -3,8 +3,11 @@ import type { Mechanic100SourceId } from "./mechanic-100-sources";
 
 export type MechanicArchitecture = "GASOLINE" | "DIESEL" | "HYBRID" | "PLUG_IN_HYBRID" | "BATTERY_ELECTRIC";
 
+export type DiagnosticReadingRequirement = { id: string; unit: string };
+
 export type DiagnosticMeasurementRequirement = {
-  readings: readonly { id: string; unit: string }[];
+  readings: readonly DiagnosticReadingRequirement[];
+  prerequisiteMinimums?: readonly DiagnosticReadingRequirement[];
   conditions: readonly string[];
   comparison: "ANY_ABOVE_MAXIMUM" | "ALL_AT_OR_BELOW_MAXIMUM" | "ANY_BELOW_MINIMUM" | "ALL_AT_OR_ABOVE_MINIMUM";
 };

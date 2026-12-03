@@ -1,8 +1,8 @@
-import type { DiagnosticMeasurementRequirement, DiagnosticObservationDefinition, MechanicArchitecture } from "./mechanic-100-family";
+import type { DiagnosticMeasurementRequirement, DiagnosticObservationDefinition, DiagnosticReadingRequirement, MechanicArchitecture } from "./mechanic-100-family";
 import { getMechanic100Family, MECHANIC_100_VERSION } from "./mechanic-100";
 import { mechanic100Sources } from "./mechanic-100-sources";
 
-export const HYPOTHESIS_RANKING_VERSION = "1.1.0";
+export const HYPOTHESIS_RANKING_VERSION = "1.2.0";
 export const HYPOTHESIS_WEIGHTS = {
   SYMPTOM: { supports: 2, contradicts: -3 },
   REPORTED_TEST: { supports: 3, contradicts: -4 },
@@ -39,16 +39,28 @@ type RankingInput = {
 
 const statusOrder = { SUPPORTED: 0, MIXED: 1, UNASSESSED: 2, WEAKENED: 3 } as const;
 
+function resolveReading(measurement: DiagnosticMeasurementSet, { id, unit }: DiagnosticReadingRequirement) {
+  const matches = measurement.readings.filter((reading) => reading.id === id);
+  if (matches.length !== 1) return undefined;
+  const [reading] = matches;
+  if (reading.unit !== unit || !Number.isFinite(reading.value) || reading.value < 0
+    || !Number.isFinite(reading.limit) || reading.limit < 0 || !reading.limitReference.trim()) return undefined;
+  return reading;
+}
+
 function measurementMeetsRequirement(requirement: DiagnosticMeasurementRequirement, measurement?: DiagnosticMeasurementSet) {
   if (!measurement || !requirement.conditions.every((condition) => measurement.conditions.includes(condition))) return false;
-  const readings = requirement.readings.flatMap(({ id, unit }) => {
-    const matches = measurement.readings.filter((reading) => reading.id === id);
-    if (matches.length !== 1) return [];
-    const [reading] = matches;
-    return reading.unit === unit && Number.isFinite(reading.value) && reading.value >= 0
-      && Number.isFinite(reading.limit) && reading.limit >= 0 && reading.limitReference.trim() ? [reading] : [];
-  });
-  if (readings.length !== requirement.readings.length || !readings.length) return false;
+  for (const prerequisite of requirement.prerequisiteMinimums ?? []) {
+    const reading = resolveReading(measurement, prerequisite);
+    if (!reading || reading.value < reading.limit) return false;
+  }
+  const readings = [];
+  for (const required of requirement.readings) {
+    const reading = resolveReading(measurement, required);
+    if (!reading) return false;
+    readings.push(reading);
+  }
+  if (!readings.length) return false;
   switch (requirement.comparison) {
     case "ANY_ABOVE_MAXIMUM": return readings.some(({ value, limit }) => value > limit);
     case "ALL_AT_OR_BELOW_MAXIMUM": return readings.every(({ value, limit }) => value <= limit);

@@ -20,6 +20,11 @@ export const mechanic100Sources = {
     href: "https://www.delcoremy.com/the-latest/2023/june-2023/tech-tip-diagnosing-starter-cranking-problems",
     applicability: "Illustrates battery and circuit isolation. Use the procedure for the installed battery and starter.", use: "PUBLIC_LINK_REFERENCE",
   },
+  densoAlternator: {
+    sourceType: "PART_MANUFACTURER", title: "DENSO alternator troubleshooting", revision: "Publisher article",
+    href: "https://www.denso-am.eu/news/alternator-troubleshooting",
+    applicability: "Illustrates a conventional alternator check under prescribed load and speed. Other architectures require their own procedures.", use: "PUBLIC_LINK_REFERENCE",
+  },
   toyotaBattery: {
     sourceType: "OEM", title: "Toyota starting, charging and parasitic draw tests", revision: "QT611B, August 2020",
     href: "https://static.nhtsa.gov/odi/inv/2021/INRD-PE21005-17157.pdf#page=7",
