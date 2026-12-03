@@ -35,6 +35,11 @@ export const mechanic100Sources = {
     href: "https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf#page=44",
     applicability: "General problem and test categories for vehicles with combustion engines.", use: "PUBLIC_LINK_REFERENCE",
   },
+  gmColdMisfire: {
+    sourceType: "OEM", title: "GM cold-start misfire diagnostic example", revision: "PIP5201A",
+    href: "https://static.nhtsa.gov/odi/tsbs/2017/MC-10113340-9999.pdf#page=1",
+    applicability: "2012 Chevrolet Volt example of temperature-matched measurements and tracing an ignition component. Follow applicable service information for other vehicles.", use: "PUBLIC_LINK_REFERENCE",
+  },
   detroitCooling: {
     sourceType: "OEM", title: "Detroit Diesel coolant-loss troubleshooting example", revision: "08 01-17, August 2017",
     href: "https://static.nhtsa.gov/odi/tsbs/2017/MC-10189088-9999.pdf#page=5",

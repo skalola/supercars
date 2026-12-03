@@ -35,7 +35,21 @@ const cases: readonly Case[] = [
       },
     }], expectedStatus: "RANKED", expectedLeader: "parked-current-high" },
   { ...gas, id: "cylinder-sealing", familyId: "cold-start-cylinder-misfire", observations: ["The engine runs roughly on a cold start."],
-    findings: [verified("cold-ignition-test-passes"), verified("cold-sealing-test-fails")], expectedStatus: "RANKED", expectedLeader: "cylinder-sealing-loss" },
+    findings: [{
+      ...verified("cold-misfire-remains-after-component-move"),
+      componentComparison: {
+        conditions: ["one-compatible-ignition-component-moved", "destination-cylinder-unaffected-at-baseline",
+          "temperature-matches-failure-window", "cold-misfire-reproduced"],
+        originalCylinder: 2, destinationCylinder: 4, observedCylinders: [2],
+      },
+    }, {
+      ...verified("cold-leakage-above-maximum"),
+      measurement: {
+        conditions: ["affected-cylinder-confirmed", "temperature-matches-failure-window",
+          "compression-stroke-position-confirmed", "specified-leakage-tester-setup-used"],
+        readings: [{ id: "cold-cylinder-leakage", unit: "%", value: 30, limit: 20, limitReference: "synthetic-fixture-limit" }],
+      },
+    }], expectedStatus: "RANKED", expectedLeader: "cylinder-sealing-loss" },
   { ...gas, id: "coolant-crossover", familyId: "repeated-low-coolant", observations: ["The coolant drops again every week."],
     findings: [reported("external-leak-observed"), verified("external-leak-test-clear"), verified("coolant-crossover-confirmed")],
     expectedStatus: "RANKED", expectedLeader: "coolant-internal-loss" },
@@ -47,7 +61,7 @@ const cases: readonly Case[] = [
   { ...gas, id: "unidentified-starter", familyId: "slow-crank", requirements: "UNKNOWN", observations: ["The car turns over slowly."],
     findings: [verified("battery-load-fails")], expectedStatus: "NEEDS_CONFIGURATION" },
   { ...gas, id: "incompatible-powertrain", familyId: "cold-start-cylinder-misfire", architecture: "BATTERY_ELECTRIC",
-    observations: ["I feel shaking first thing in the morning."], findings: [verified("cold-sealing-test-fails")], expectedStatus: "INAPPLICABLE" },
+    observations: ["I feel shaking first thing in the morning."], findings: [verified("cold-leakage-above-maximum")], expectedStatus: "INAPPLICABLE" },
   { ...gas, id: "no-vent-evidence", familyId: "unequal-vent-temperature", observations: ["The vents are behaving oddly."],
     findings: [reported("unknown-reading")], expectedStatus: "INSUFFICIENT_EVIDENCE" },
 ];

@@ -149,3 +149,46 @@ test("battery and charging measurements score independently of parked current", 
   const old = rankDiagnosticHypotheses({ ...input, findings: [verified("battery-and-charge-pass"), verified("battery-or-charge-fails")] });
   assert.equal(old.status, "INSUFFICIENT_EVIDENCE");
 });
+
+test("a matched cold-start component comparison identifies which cylinder the misfire followed", () => {
+  const input = { ...configured, familyId: "cold-start-cylinder-misfire" };
+  const conditions = ["one-compatible-ignition-component-moved", "destination-cylinder-unaffected-at-baseline",
+    "temperature-matches-failure-window", "cold-misfire-reproduced"];
+  const comparison = { originalCylinder: 2, destinationCylinder: 4, observedCylinders: [4], conditions };
+  const followed = { ...verified("cold-misfire-follows-component"), componentComparison: comparison };
+  const result = rankDiagnosticHypotheses({ ...input, findings: [followed] });
+  assert.equal(result.candidates[0]?.id, "spark-delivery-fault");
+  assert.equal(result.candidates[0]?.assessment, "SUPPORTED");
+  const remained = { ...verified("cold-misfire-remains-after-component-move"),
+    componentComparison: { ...comparison, observedCylinders: [2] } };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [remained] }).candidates.find(({ id }) => id === "spark-delivery-fault")?.assessment, "WEAKENED");
+  for (const invalid of [
+    { ...comparison, conditions: conditions.filter((condition) => condition !== "temperature-matches-failure-window") },
+    { ...comparison, observedCylinders: [2] },
+    { ...comparison, observedCylinders: [2, 4] },
+    { ...comparison, observedCylinders: [] },
+    { ...comparison, destinationCylinder: 2, observedCylinders: [2] },
+  ]) {
+    const rejected = rankDiagnosticHypotheses({ ...input, findings: [{ ...followed, componentComparison: invalid }] });
+    assert.equal(rejected.status, "INSUFFICIENT_EVIDENCE");
+    if (rejected.status === "INSUFFICIENT_EVIDENCE") assert.deepEqual(rejected.withheldFindingIds, [followed.id]);
+  }
+});
+
+test("cold compression and leakage use distinct limits and reject unmatched conditions", () => {
+  const input = { ...configured, familyId: "cold-start-cylinder-misfire" };
+  const conditions = ["affected-cylinder-confirmed", "temperature-matches-failure-window"];
+  const pressure = { ...verified("cold-compression-meets-minimum"),
+    measurement: { conditions: [...conditions, "specified-cranking-conditions-used"],
+      readings: [{ id: "cold-cylinder-compression-pressure", unit: "kPa", value: 300, limit: 300, limitReference: "synthetic-pressure" }] } };
+  const leakage = { ...verified("cold-leakage-above-maximum"),
+    measurement: { conditions: [...conditions, "compression-stroke-position-confirmed", "specified-leakage-tester-setup-used"],
+      readings: [{ id: "cold-cylinder-leakage", unit: "%", value: 25, limit: 20, limitReference: "synthetic-leakage" }] } };
+  const warm = { ...leakage, measurement: { ...leakage.measurement, conditions: leakage.measurement.conditions.slice(2) } };
+  const impossible = { ...leakage, measurement: { ...leakage.measurement, readings: [{ ...leakage.measurement.readings[0], value: 150 }] } };
+  for (const finding of [warm, impossible, { ...leakage, measurement: pressure.measurement }]) {
+    assert.equal(rankDiagnosticHypotheses({ ...input, findings: [finding] }).status, "INSUFFICIENT_EVIDENCE");
+  }
+  const result = rankDiagnosticHypotheses({ ...input, findings: [pressure, leakage] });
+  assert.equal(result.candidates.find(({ id }) => id === "cylinder-sealing-loss")?.assessment, "MIXED");
+});

@@ -1,8 +1,8 @@
-import type { DiagnosticMeasurementRequirement, DiagnosticObservationDefinition, DiagnosticReadingRequirement, MechanicArchitecture } from "./mechanic-100-family";
+import type { DiagnosticComponentComparisonRequirement, DiagnosticMeasurementRequirement, DiagnosticObservationDefinition, DiagnosticReadingRequirement, MechanicArchitecture } from "./mechanic-100-family";
 import { getMechanic100Family, MECHANIC_100_VERSION } from "./mechanic-100";
 import { mechanic100Sources } from "./mechanic-100-sources";
 
-export const HYPOTHESIS_RANKING_VERSION = "1.2.0";
+export const HYPOTHESIS_RANKING_VERSION = "1.3.0";
 export const HYPOTHESIS_WEIGHTS = {
   SYMPTOM: { supports: 2, contradicts: -3 },
   REPORTED_TEST: { supports: 3, contradicts: -4 },
@@ -24,6 +24,12 @@ export type DiagnosticFinding = {
   id: string;
   provenance: "REPORTED" | "VERIFIED_TEST";
   measurement?: DiagnosticMeasurementSet;
+  componentComparison?: {
+    conditions: readonly string[];
+    originalCylinder: number;
+    destinationCylinder: number;
+    observedCylinders: readonly number[];
+  };
 };
 export type ReviewedRepairOutcome = { hypothesisId: string; reviewReference: string };
 
@@ -39,12 +45,13 @@ type RankingInput = {
 
 const statusOrder = { SUPPORTED: 0, MIXED: 1, UNASSESSED: 2, WEAKENED: 3 } as const;
 
-function resolveReading(measurement: DiagnosticMeasurementSet, { id, unit }: DiagnosticReadingRequirement) {
+function resolveReading(measurement: DiagnosticMeasurementSet, { id, unit, maximumPossibleValue = Infinity }: DiagnosticReadingRequirement) {
   const matches = measurement.readings.filter((reading) => reading.id === id);
   if (matches.length !== 1) return undefined;
   const [reading] = matches;
-  if (reading.unit !== unit || !Number.isFinite(reading.value) || reading.value < 0
-    || !Number.isFinite(reading.limit) || reading.limit < 0 || !reading.limitReference.trim()) return undefined;
+  if (reading.unit !== unit || !Number.isFinite(reading.value) || reading.value < 0 || reading.value > maximumPossibleValue
+    || !Number.isFinite(reading.limit) || reading.limit < 0 || reading.limit > maximumPossibleValue
+    || !reading.limitReference.trim()) return undefined;
   return reading;
 }
 
@@ -67,6 +74,18 @@ function measurementMeetsRequirement(requirement: DiagnosticMeasurementRequireme
     case "ANY_BELOW_MINIMUM": return readings.some(({ value, limit }) => value < limit);
     case "ALL_AT_OR_ABOVE_MINIMUM": return readings.every(({ value, limit }) => value >= limit);
   }
+}
+
+function componentComparisonMeetsRequirement(
+  requirement: DiagnosticComponentComparisonRequirement,
+  comparison?: DiagnosticFinding["componentComparison"],
+) {
+  if (!comparison || !requirement.conditions.every((condition) => comparison.conditions.includes(condition))) return false;
+  const { originalCylinder, destinationCylinder, observedCylinders } = comparison;
+  if (!Number.isInteger(originalCylinder) || originalCylinder < 1
+    || !Number.isInteger(destinationCylinder) || destinationCylinder < 1 || destinationCylinder === originalCylinder
+    || observedCylinders.length !== 1) return false;
+  return observedCylinders[0] === (requirement.outcome === "FOLLOWED_COMPONENT" ? destinationCylinder : originalCylinder);
 }
 
 function explainObservation(
@@ -98,8 +117,11 @@ export function rankDiagnosticHypotheses(input: RankingInput) {
   const findings = new Map<string, DiagnosticFinding["provenance"]>();
   const withheld = new Set<string>();
   for (const finding of input.findings) {
-    const requirement = definitions.get(finding.id)?.measurementRequirement;
-    if (requirement && !measurementMeetsRequirement(requirement, finding.measurement)) {
+    const definition = definitions.get(finding.id);
+    const measurement = definition?.measurementRequirement;
+    const comparison = definition?.componentComparisonRequirement;
+    if ((measurement && !measurementMeetsRequirement(measurement, finding.measurement))
+      || (comparison && !componentComparisonMeetsRequirement(comparison, finding.componentComparison))) {
       withheld.add(finding.id);
       continue;
     }

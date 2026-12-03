@@ -1,4 +1,4 @@
-import type { DiagnosticFamily, DiagnosticMeasurementRequirement, DiagnosticObservationDefinition } from "./mechanic-100-family";
+import type { DiagnosticComponentComparisonRequirement, DiagnosticFamily, DiagnosticMeasurementRequirement, DiagnosticObservationDefinition } from "./mechanic-100-family";
 import type { Mechanic100FamilyId } from "./mechanic-100-plan";
 
 const combustion = ["GASOLINE", "DIESEL", "HYBRID", "PLUG_IN_HYBRID"] as const;
@@ -28,6 +28,23 @@ const chargingOutput = {
   conditions: ["battery-condition-checked", "manufacturer-voltage-test-applies", "specified-charge-mode-and-load-used"],
 };
 const lowVoltageOnly = "Use the approved low-voltage procedure. Leave traction-voltage components untouched.";
+const coldSealingConditions = ["affected-cylinder-confirmed", "temperature-matches-failure-window"];
+const coldCompression = {
+  readings: [{ id: "cold-cylinder-compression-pressure", unit: "kPa" }],
+  conditions: [...coldSealingConditions, "specified-cranking-conditions-used"],
+};
+const coldLeakage = {
+  readings: [{ id: "cold-cylinder-leakage", unit: "%", maximumPossibleValue: 100 }],
+  conditions: [...coldSealingConditions, "compression-stroke-position-confirmed", "specified-leakage-tester-setup-used"],
+};
+const compareColdIgnition = (id: string, description: string, outcome: DiagnosticComponentComparisonRequirement["outcome"]): DiagnosticObservationDefinition => ({
+  id, description, kind: "TEST_RESULT",
+  componentComparisonRequirement: {
+    conditions: ["one-compatible-ignition-component-moved", "destination-cylinder-unaffected-at-baseline",
+      "temperature-matches-failure-window", "cold-misfire-reproduced"],
+    outcome,
+  },
+});
 
 export const mechanic100Seed = {
   "no-crank": {
@@ -120,16 +137,36 @@ export const mechanic100Seed = {
     symptomVariants: ["rough for the first few seconds", "shakes right after a cold soak", "cold engine reports a cylinder misfire"],
     relatedSystems: ["fuel-delivery", "air-and-boost"],
     hypotheses: [
-      { id: "spark-delivery-fault", description: "A cylinder may have inconsistent spark delivery when cold.",
-        supports: [testResult("cold-ignition-test-fails", "Ignition testing reproduces a fault in the affected cylinder.")],
-        contradicts: [testResult("cold-ignition-test-passes", "Ignition performs as specified while the misfire is active.")], sources: ["asePerformance"] },
-      { id: "cylinder-sealing-loss", description: "The affected cylinder may lose sealing when cold.",
-        supports: [testResult("cold-sealing-test-fails", "Cold compression or leak-down testing is abnormal for the affected cylinder.")],
-        contradicts: [testResult("cold-sealing-test-passes", "Cylinder sealing is comparable under the same cold conditions.")], sources: ["asePerformance"] },
+      { id: "spark-delivery-fault", description: "The moved ignition component may be contributing to the cold misfire.",
+        supports: [compareColdIgnition("cold-misfire-follows-component", "The misfire follows the one ignition component to the comparison cylinder.", "FOLLOWED_COMPONENT")],
+        contradicts: [compareColdIgnition("cold-misfire-remains-after-component-move", "The misfire remains on the original cylinder during the matched cold comparison.", "REMAINED_ON_ORIGINAL_CYLINDER")],
+        sources: ["gmColdMisfire"] },
+      { id: "cylinder-sealing-loss", description: "The affected cylinder may have a mechanical compression or sealing problem when cold.",
+        supports: [
+          testResult("cold-compression-below-minimum", "Cranking compression falls below the applicable cold-test minimum.",
+            { ...coldCompression, comparison: "ANY_BELOW_MINIMUM" }),
+          testResult("cold-leakage-above-maximum", "Measured cylinder leakage exceeds the applicable cold-test maximum.",
+            { ...coldLeakage, comparison: "ANY_ABOVE_MAXIMUM" }),
+        ],
+        contradicts: [
+          testResult("cold-compression-meets-minimum", "Cranking compression meets the applicable cold-test minimum.",
+            { ...coldCompression, comparison: "ALL_AT_OR_ABOVE_MINIMUM" }),
+          testResult("cold-leakage-within-maximum", "Measured cylinder leakage is within the applicable cold-test maximum.",
+            { ...coldLeakage, comparison: "ALL_AT_OR_BELOW_MAXIMUM" }),
+        ],
+        sources: ["gmColdMisfire"],
+      },
     ],
-    checks: [{ id: "capture-cold-misfire", actor: "TECHNICIAN_TEST", action: "Capture cold misfire counts and check ignition, fueling, and cylinder sealing as the evidence narrows.",
-      prerequisite: "Confirm which cylinders are affected and whether the symptom disappears after warm-up.", safety: "Use shop procedures for ignition and fuel system testing.",
-      distinguishes: ["spark-delivery-fault", "cylinder-sealing-loss"], sources: ["asePerformance"] }],
+    checks: [
+      { id: "capture-cold-misfire", actor: "TECHNICIAN_TEST", action: "Record affected cylinders and conditions at failure. If the applicable procedure permits, check whether the misfire follows one compatible ignition component.",
+        prerequisite: "Compare an unaffected cylinder and reproduce the fault in the same temperature window. Keep other test variables unchanged.",
+        safety: "Leave ignition and fuel-system work to a qualified technician.", distinguishes: ["spark-delivery-fault"], sources: ["gmColdMisfire"],
+        engineeringAssertionIds: ["spark-initiates-combustion"] },
+      { id: "verify-cold-cylinder-sealing", actor: "TECHNICIAN_TEST", action: "Compare compression or cylinder leakage against the limit for the specific test.",
+        prerequisite: "Identify the affected cylinder, match the cold failure window, and verify the cranking conditions or leakage tester setup for that test.",
+        safety: "Use the applicable shop procedure for testing a secured engine.", distinguishes: ["cylinder-sealing-loss"], sources: ["gmColdMisfire"],
+        engineeringAssertionIds: ["closed-valves-and-cylinder-compression"] },
+    ],
     verifiedFinding: "The relevant cold-start condition is reproduced and a targeted check isolates the cause.",
     escalation: "A flashing engine warning with severe shaking or loss of power requires prompt safety guidance.",
   },

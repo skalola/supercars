@@ -3,7 +3,7 @@ import type { Mechanic100SourceId } from "./mechanic-100-sources";
 
 export type MechanicArchitecture = "GASOLINE" | "DIESEL" | "HYBRID" | "PLUG_IN_HYBRID" | "BATTERY_ELECTRIC";
 
-export type DiagnosticReadingRequirement = { id: string; unit: string };
+export type DiagnosticReadingRequirement = { id: string; unit: string; maximumPossibleValue?: number };
 
 export type DiagnosticMeasurementRequirement = {
   readings: readonly DiagnosticReadingRequirement[];
@@ -12,11 +12,17 @@ export type DiagnosticMeasurementRequirement = {
   comparison: "ANY_ABOVE_MAXIMUM" | "ALL_AT_OR_BELOW_MAXIMUM" | "ANY_BELOW_MINIMUM" | "ALL_AT_OR_ABOVE_MINIMUM";
 };
 
+export type DiagnosticComponentComparisonRequirement = {
+  conditions: readonly string[];
+  outcome: "FOLLOWED_COMPONENT" | "REMAINED_ON_ORIGINAL_CYLINDER";
+};
+
 export type DiagnosticObservationDefinition = {
   id: string;
   kind: "SYMPTOM" | "TEST_RESULT";
   description: string;
   measurementRequirement?: DiagnosticMeasurementRequirement;
+  componentComparisonRequirement?: DiagnosticComponentComparisonRequirement;
 };
 
 export type DiagnosticFamily = {

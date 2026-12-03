@@ -141,6 +141,22 @@ Publishing validates the catalog make, model, variant, and any recorded producti
 
 The Prisma repository selects eligible rows in one indexed query for the exact vehicle, requested readings, and test protocol. It requests at most 51 rows and withholds the entire lookup on overflow so it cannot silently ignore conflicting thresholds. The domain resolver checks installed equipment and applies the remaining rights and conflict checks. Review timestamps store absolute instants. The repository is available to authorized server-side investigation callers after the migration. No public request path is connected by this change.
 
+### Cold-start cylinder misfire
+
+The ranker now separates a controlled ignition-component comparison from cold compression and leakage tests. GM's 2012 Chevrolet Volt bulletin is a source example for matching the test to the original failure temperature and tracing a component. The rules require the applicable test and configuration before using either kind of evidence. [GM cold-start diagnostic reference](https://static.nhtsa.gov/odi/tsbs/2017/MC-10113340-9999.pdf#page=1)
+
+| Evidence | When it qualifies | What it supports |
+| --- | --- | --- |
+| Single-component comparison | Applicable service procedure, one compatible ignition component moved, previously unaffected destination cylinder, and reproduced symptom in the same cold window | A misfire that follows the moved part supports its involvement. A misfire remaining on the original cylinder weakens only the moved-component hypothesis. No misfire or multiple affected cylinders leaves the comparison inconclusive. |
+| Cold cranking compression | Affected cylinder identified, temperature matched, specified cranking conditions, and a reviewed minimum in kPa | A result below the minimum supports a mechanical compression or sealing issue. |
+| Cold cylinder leakage | Affected cylinder identified, temperature matched, compression-stroke position and tester setup confirmed, and a separate reviewed maximum in percent | A result above the maximum supports a sealing issue. Out-of-range percentages are withheld. |
+
+The ranker records mixed evidence when applicable readings disagree. A scope-specific compression or leakage limit can use the reviewed measurement-limit repository. No manufacturer limits are included. Other possible causes, including fuel delivery and ignition wiring, need their own evidence. This increment runs offline and awaits independent review.
+
+```sh
+node --import tsx scripts/mechanic-model-lab.ts diagnostic-evidence cold-start-cylinder-misfire
+```
+
 ## Build order
 
 1. **Acquire evidence by concept.** Prioritize gaps in A1–A8. For each candidate source, record its publisher, revision, permitted uses, and technical authority using the existing evidence registry and review workflow. Start with narrowly scoped engineering principles and reviewed diagrams or relations where permissions allow. For configuration-specific specifications, procedures, or tolerances, require applicability and an authorized source.

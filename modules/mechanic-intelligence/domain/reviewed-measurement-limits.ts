@@ -28,7 +28,8 @@ const limitsSchema = z.array(limitSchema).min(1).max(50).superRefine((limits, ct
   for (const [index, limit] of limits.entries()) {
     const { familyId, protocolId, readingId, unit, makeSlug, modelId, variantId, year, marketCode, equipmentCodes } = limit;
     const knownReading = measurementRequirementsForFamily(familyId).some(({ readings, prerequisiteMinimums }) =>
-      [...readings, ...(prerequisiteMinimums ?? [])].some((reading) => reading.id === readingId && reading.unit === unit));
+      [...readings, ...(prerequisiteMinimums ?? [])].some((reading) => reading.id === readingId && reading.unit === unit
+        && limit.value <= (reading.maximumPossibleValue ?? Infinity)));
     const equipment = [...new Set(equipmentCodes)].sort();
     const key = JSON.stringify([familyId, protocolId, readingId, makeSlug, modelId, variantId, year, marketCode, equipment]);
     if (!knownReading || equipment.length !== equipmentCodes.length || keys.has(key)) {
