@@ -173,3 +173,9 @@ Both repository editions are synthetic and report `FIXTURE_ONLY`. Independently 
 ### Sprint 7 evaluation-only intake
 
 The same review and scoring workflow now accepts a benchmark made entirely of evaluation cases. It verifies documented evaluation-use fields and independent sign-off records, rejects training cases, and omits the training export. The workflow has been exercised with synthetic fixtures. A representative independently reviewed benchmark remains to be assembled. [Evaluation-only benchmark instructions](mechanic-training-and-evaluation.md#build-an-evaluation-only-benchmark)
+
+### First benchmark review packet
+
+The private pilot packet contains 12 original fictional cases across 11 makes, with gasoline, diesel, hybrid, electric, and unknown vehicle configurations. Ten cases include follow-up observations, for 22 conversation turns overall. The packet covers brake and steering hazards, oil-pressure warnings, fuel leaks, overheating, high-voltage incidents, and diagnostic controls for incomplete or corrected observations.
+
+The packet and blank sign-off template match the draft fingerprint. The reviewer receives case inputs without expected decisions. A structural dry run confirmed the packet remains fixture-only. For the first release benchmark, replace fictional exercises with evaluation-authorized, de-identified cases and obtain independent sign-off before running model comparisons. [Independent case review](mechanic-case-review.md)
