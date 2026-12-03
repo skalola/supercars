@@ -420,6 +420,44 @@ test("uses the reporting module and exact scanner suffix before selecting Civic 
   assert.equal(getConsumerGuidance(`${eps} I can't steer now.`).urgency, "IMMEDIATE");
 });
 
+test("finds scoped bulletins for long-tail symptoms before generic handling guidance", () => {
+  const ascent = "2024 Subaru Ascent. U.S. market. It jerks while braking with the A/C on.";
+  const guidance = getConsumerGuidance(ascent);
+  assert.equal(guidance.title, "Check the vehicle-specific reference");
+  assert.match(guidance.vehicleReferences?.[0]?.label ?? "", /16-151-24R/);
+  assert.deepEqual(guidance.vehicleReferences?.[0]?.missingDetails, []);
+  assert.match(guidance.nextChecks?.[0] ?? "", /whether the air conditioning was on/);
+  assert.equal(getConsumerGuidance(ascent.replace("U.S. market.", "")).vehicleReferences?.[0]?.missingDetails[0], "original market");
+  for (const report of [
+    ascent.replace("2024", "2022"), ascent.replace("Subaru Ascent", "Subaru Forester"), ascent.replace("A/C on", "A/C off"),
+    ascent.replace("A/C on", "A/C on. It also happens with the A/C off."),
+    ascent.replace("U.S. market", "Canadian market"), ascent.replace("while braking", "while accelerating"),
+    ascent.replace("It jerks while braking", "The brake pedal pulses and the car jerks while braking"),
+  ]) assert.ok(!getConsumerGuidance(report).vehicleReferences?.some(({ label }) => label.includes("16-151-24R")), report);
+  assert.equal(getConsumerGuidance(ascent, "My brake pedal went to the floor.").urgency, "IMMEDIATE");
+  assert.ok(!getConsumerGuidance(ascent, undefined, { makeSlug: "mazda", modelSlug: "cx-90", year: 2024 }).vehicleReferences?.length);
+});
+
+test("applies the independent Mazda center-vent VIN cutoffs and asks for missing applicability", () => {
+  const symptom = "U.S. market. My middle vents blow different temperatures. Left is warm; right is cold.";
+  for (const [modelSlug, year, prefix, yearCode, last, buildCutoff] of [
+    ["cx-90", 2024, "JM3KKDHC", "R", 161690, "2024-03-06"],
+    ["cx-70", 2025, "JM3KJDHC", "S", 101620, "2024-03-02"],
+  ] as const) {
+    const selection = { makeSlug: "mazda", modelSlug, year };
+    const matched = { ...selection, vin: `${prefix}0${yearCode}1${last}` };
+    const after = { ...selection, vin: `${prefix}0${yearCode}1${last + 1}` };
+    const accepted = getConsumerGuidance(symptom, undefined, matched);
+    assert.match(accepted.vehicleReferences?.[0]?.label ?? "", /07-005\/24/);
+    assert.deepEqual(accepted.vehicleReferences?.[0]?.missingDetails, []);
+    assert.deepEqual(getConsumerGuidance(symptom, undefined, selection).vehicleReferences?.[0]?.missingDetails, ["build date", "VIN range"]);
+    assert.ok(!getConsumerGuidance(symptom, undefined, after).vehicleReferences?.length);
+    assert.ok(!getConsumerGuidance(`${symptom} Built ${buildCutoff}.`, undefined, matched).vehicleReferences?.length);
+    assert.ok(!getConsumerGuidance(symptom.replace("middle", "rear"), undefined, matched).vehicleReferences?.length);
+    assert.ok(!getConsumerGuidance("U.S. market. At the center vents, left was set to warm and right was set to cold.", undefined, matched).vehicleReferences?.length);
+  }
+});
+
 test("uses the reviewed bulletin revision only in the indexed vehicle and symptom scope", () => {
   const pilot = getConsumerGuidance("2016 Honda Pilot, US market, reporting P0430");
   assert.deepEqual(pilot.vehicleReferences?.map(({ label, href, missingDetails }) => [label, href, missingDetails]), [["Honda bulletin 20-100 — 2016–17 Pilot P0430", "https://static.nhtsa.gov/odi/tsbs/2021/MC-10187006-0001.pdf", []]]);

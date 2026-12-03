@@ -11,6 +11,7 @@ export type VehicleReference = {
   requiresAllCodes?: boolean;
   system?: string;
   observation?: RegExp;
+  symptomClues?: readonly RegExp[];
   excludes?: RegExp;
   scope?: VehicleReferenceScope;
   vinRange?: VehicleReferenceVinRange;
@@ -46,6 +47,19 @@ const hondaCatalystReference = {
   makeSlug: "honda", codes: ["P0430"], scope: unitedStates,
   applicability: "Ask Honda to verify VIN eligibility and check the software history and test results before deciding whether a repair is needed.",
   href: "https://static.nhtsa.gov/odi/tsbs/2021/MC-10187006-0001.pdf",
+};
+const mazdaCenterVentReference = {
+  makeSlug: "mazda", system: "hvac",
+  symptomClues: [
+    /\b(?:cent(?:er|re)|middle) (?:dash )?(?:vents?|grilles?|outlets?)\b/i,
+    /\b(?:left|driver(?:['’]s)?)\b/i,
+    /\b(?:right|passenger(?:['’]s)?)\b/i,
+    /\b(?:uneven|different|(?:warmer|colder|cooler) than)\b|\b(?:warm|hot)\b[^!?]{0,80}\b(?:cold|cool)\b|\b(?:cold|cool)\b[^!?]{0,80}\b(?:warm|hot)\b/i,
+  ],
+  excludes: /\b(?:rear (?:vents?|outlets?)|(?:both sides|both vents) (?:are |blow )?(?:the same|equally (?:hot|cold|warm|cool))|(?:settings|setpoints) (?:are |were )?different|no (?:temperature difference|difference in temperature)|(?:left|right|driver(?:['’]s)?|passenger(?:['’]s)?) (?:side )?(?:was |is )?set (?:to|at))\b/i,
+  applicability: "Ask Mazda to confirm the production range and check the center outlet temperature controls using matching settings.",
+  nextCheck: "Give the shop the two center vent readings and the settings used for the comparison.",
+  href: "https://static.nhtsa.gov/odi/tsbs/2024/MC-11009632-0001.pdf",
 };
 
 // Link metadata and applicability hints only. The publisher's document remains
@@ -183,6 +197,31 @@ export const vehicleDiagnosticReferenceCatalog: readonly VehicleReference[] = [
     applicability: "For certain 2016–17 soft-top manual MX-5s built before September 6, 2016. Ask Mazda to check the VIN and production date before applying the bulletin.",
     label: "Mazda bulletin 05-001/17 — second- or third-gear grinding",
     href: "https://static.nhtsa.gov/odi/tsbs/2017/MC-10123441-9999.pdf",
+  },
+  {
+    ...mazdaCenterVentReference, modelSlug: "cx-90", yearFrom: 2024, yearTo: 2024,
+    scope: { ...unitedStates, builtBefore: "2024-03-06" },
+    vinRange: { modelYear: 2024, yearCode: "R", ranges: [["JM3KK", 1, 161690]] },
+    label: "Mazda bulletin 07-005/24 — CX-90 center vent temperature difference",
+  },
+  {
+    ...mazdaCenterVentReference, modelSlug: "cx-70", yearFrom: 2025, yearTo: 2025,
+    scope: { ...unitedStates, builtBefore: "2024-03-02" },
+    vinRange: { modelYear: 2025, yearCode: "S", ranges: [["JM3KJ", 1, 101620]] },
+    label: "Mazda bulletin 07-005/24 — CX-70 center vent temperature difference",
+  },
+  {
+    makeSlug: "subaru", modelSlug: "ascent", yearFrom: 2023, yearTo: 2024, system: "transmission", scope: unitedStates,
+    symptomClues: [
+      /\b(?:judder\w*|shudder\w*|jerk\w*|buck\w*)\b/i,
+      /\b(?:braking|applying the brakes|press(?:ing)? the brake|on the brakes)\b/i,
+      /\b(?:a\/?c|air con(?:ditioning)?)(?:\s+(?:is|was))?\s+(?:on|running)\b/i,
+    ],
+    excludes: /\b(?:(?:a\/?c|air con(?:ditioning)?)(?:\s+(?:is|was))?\s+off|without brak(?:es|ing)|not (?:while |when )?braking|brake pedal (?:puls\w*|shudder\w*))\b/i,
+    applicability: "The Subaru diagnostic guide includes powertrain shudder during braking with A/C on. A shop can compare the symptom with transmission data and inspect the brakes as indicated.",
+    nextCheck: "Tell the shop when the shudder occurred, whether you felt it through the pedal or the vehicle, and whether the air conditioning was on.",
+    label: "Subaru bulletin 16-151-24R — Ascent shudder during braking with A/C on",
+    href: "https://static.nhtsa.gov/odi/tsbs/2025/MC-11023499-0001.pdf#page=22",
   },
   {
     makeSlug: "tesla", modelSlug: "model-y", yearFrom: 2020, yearTo: 2026,

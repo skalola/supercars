@@ -14,6 +14,13 @@ export type DiagnosticBulletinLink = Pick<VehicleReference, "label" | "href" | "
   & { missingDetails: readonly string[] };
 
 const moduleScopedCodes = new Set(vehicleDiagnosticReferenceCatalog.flatMap(({ codes, scan }) => scan ? codes ?? [] : []));
+const referencesByVehicle = new Map<string, VehicleReference[]>();
+for (const entry of vehicleDiagnosticReferenceCatalog) {
+  const key = `${entry.makeSlug}/${entry.modelSlug}`;
+  const entries = referencesByVehicle.get(key);
+  if (entries) entries.push(entry);
+  else referencesByVehicle.set(key, [entry]);
+}
 
 export function isModuleScopedCode(code: string) {
   return moduleScopedCodes.has(code);
@@ -50,13 +57,15 @@ export function findVehicleDiagnosticReferences(message: string, codes: readonly
   const identity = stated ?? { ...selected, modelSlug: selectedModelSlug };
   if (!identity?.year || !identity.makeSlug || !identity.modelSlug) return [];
   const { year, makeSlug, modelSlug } = identity;
-  const candidates = vehicleDiagnosticReferenceCatalog.filter((entry) => entry.makeSlug === makeSlug && entry.modelSlug === modelSlug
-    && year >= entry.yearFrom && year <= entry.yearTo
+  const candidates = (referencesByVehicle.get(`${makeSlug}/${modelSlug}`) ?? []).filter((entry) => year >= entry.yearFrom && year <= entry.yearTo
     && !entry.excludes?.test(message)
     && (!entry.observation || entry.observation.test(message))
+    && (!entry.symptomClues || entry.symptomClues.every((clue) => clue.test(message)))
     && (entry.codes
       ? (entry.requiresAllCodes ? entry.codes.every((code) => codes.includes(code)) : entry.codes.some((code) => codes.includes(code)))
-      : Boolean(entry.observation && symptomSystem && entry.system === symptomSystem)),
+      : entry.symptomClues?.length
+        ? !symptomSystem || entry.system === symptomSystem
+        : Boolean(entry.observation && symptomSystem && entry.system === symptomSystem)),
   );
   if (!candidates.length) return [];
   const facts = readVehicleReferenceFacts(message);

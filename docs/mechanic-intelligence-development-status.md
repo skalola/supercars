@@ -123,3 +123,14 @@ The Assistant now maintains a versioned record of up to 12 reports for the activ
 The explicit browser-tab save now replays up to 12 redacted reports. The saved record contains the bounded report text, viewer and selection scope, and timestamp. Existing checkpoints still open within the original 24-hour window. Private selections keep their earlier storage restrictions. The provider preview stays bounded to an initial report and two follow-ups.
 
 The ranking application reads safety from the shared investigation state. Verified test results, rejected findings, and authorized historical outcomes still need a trusted evidence input before live ranking can use them. Browser checks cover a vent reading supplied before a long follow-up and used after a tab reload.
+
+### Sprint 5 scoped technical retrieval
+
+The public bulletin index now finds entries by make and model before checking year, symptom or code, and applicability. The initial long-tail rules require several matching symptom clues and check for conflicting observations. The existing safety rules still run first. A possible match asks for the missing details, and confirmed production exclusions suppress the reference.
+
+| Reference | Indexed scope |
+| --- | --- |
+| [Mazda 07-005/24, October 2024](https://static.nhtsa.gov/odi/tsbs/2024/MC-11009632-0001.pdf) | U.S. 2024 CX-90 and 2025 CX-70 with differing driver/passenger or left/right center vent temperatures. Checks the two exclusive VIN cutoffs and the published build dates. |
+| [Subaru 16-151-24R, July 2025, diagnostic results](https://static.nhtsa.gov/odi/tsbs/2025/MC-11023499-0001.pdf#page=22) | U.S. 2023–24 Ascent with shudder while braking and the A/C on. The link supports a check of the symptom and related data. Service or repair eligibility requires Subaru confirmation. |
+
+Retrieval uses the existing local reference index. The tests cover missing and conflicting configuration details, both sides of the production cutoffs, contradicted operating conditions, a mismatched selected vehicle, and an urgent braking report. Broader held-out retrieval evaluation and comparison with semantic or hybrid retrieval remain open.

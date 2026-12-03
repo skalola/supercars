@@ -327,6 +327,26 @@ test("interprets a resting battery measurement after asking for the test conditi
   expect(requests).toEqual([]);
 });
 
+test("retrieves a vehicle-specific bulletin for a symptom without a fault code", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 740 });
+  await page.goto("/mechanic");
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/api/catalog/diagnostic-codes")) requests.push(request.url());
+  });
+  const input = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await input.fill("2024 Subaru Ascent. It shudders while braking with the A/C on.");
+  await input.press("Enter");
+  const bulletin = page.getByRole("link", { name: /Subaru bulletin 16-151-24R/ });
+  await expect(bulletin).toBeVisible();
+  await expect(page.getByText("Possible match. Confirm the original market.")).toBeVisible();
+  const followUp = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await followUp.fill("It is a U.S. market vehicle.");
+  await followUp.press("Enter");
+  await expect(page.getByRole("list", { name: "What to check next" })).toContainText("whether the air conditioning was on");
+  expect(requests).toEqual([]);
+});
+
 test("looks up generic body and make-specific codes without sending the conversation", async ({ page }) => {
   await page.goto("/mechanic");
   const question = page.getByRole("textbox", { name: "What’s happening with your car?" });

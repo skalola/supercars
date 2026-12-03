@@ -67,6 +67,11 @@ The [Sprint 2 source table](mechanic-diagnostic-sprints.md) records publisher, r
 
 The link index stores identifiers and applicability facts. It ships no OEM excerpts, images, part-number tables, or procedures. The commercial workflow uses its existing source-use gate. Before enabling any additional use, record the permission and permitted operations for the specific edition in the source registry. Review was based on the documents' publisher notices and the NHTSA program description.
 
+| Additional reviewed edition | Public Assistant | Commercial display, API and white-label delivery | Document ingestion and AI training |
+| --- | --- | --- | --- |
+| [Mazda 07-005/24, October 2024](https://static.nhtsa.gov/odi/tsbs/2024/MC-11009632-0001.pdf) | Direct link and original summary for the indexed center vent symptom and production limits | No permission identified for these uses | No permission identified for these uses |
+| [Subaru 16-151-24R, July 2025 revision](https://static.nhtsa.gov/odi/tsbs/2025/MC-11023499-0001.pdf#page=22) | Direct link and original summary for the indexed Ascent symptom and diagnostic reference | No permission identified for these uses | No permission identified for these uses |
+
 ### First multi-manufacturer pilot
 
 Start with code interpretation and next-check decisions for no-start and charging, misfire and fuel trim, cooling, and emissions. Use a bounded sample of open references to discover definitions and supporting evidence. Validate candidate definitions against primary sources, then cache the approved facts and applicability using the existing knowledge pipeline. Source rights for consumer display, B2B redistribution, evaluation, and training are recorded independently. No bulk import is needed to begin.

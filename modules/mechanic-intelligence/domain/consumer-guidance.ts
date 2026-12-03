@@ -11,7 +11,7 @@ import { hasLostTransmissionDrive, transmissionStopSource } from "./powertrain-c
 import { getDieselCheckProgress, getDieselEvUrgency, getEvCheckProgress } from "./diesel-ev-check-follow-up";
 import { getAdditionalUrgentVehicleGuidance } from "./vehicle-urgent-guidance";
 import { hasAmbiguousScanCode, normalizeDiagnosticWording } from "./diagnostic-wording";
-import type { DiagnosticBulletinLink, DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
+import { findVehicleDiagnosticReferences, type DiagnosticBulletinLink, type DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
 import { capabilityAllowed, isDiagnosticObjective } from "@/modules/intelligence-orchestration/domain/agent-capability-policy";
 import { MECHANIC_GENERAL_PROFILES } from "./assistant-profiles";
 
@@ -117,7 +117,10 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   const batteryMeasurement = getBatteryMeasurementGuidance(rawSymptom, rawFollowUp);
   if (batteryMeasurement) return batteryMeasurement;
   const hvacMeasurement = getHvacMeasurementGuidance(rawSymptom, rawFollowUp);
-  if (hvacMeasurement) return hvacMeasurement;
+  if (hvacMeasurement) {
+    const references = findVehicleDiagnosticReferences(message, [], vehicle, "hvac");
+    return references.length ? { ...hvacMeasurement, vehicleReferences: references } : hvacMeasurement;
+  }
 
   if (startingSymptom.test(message)) {
     if (noCrank.test(message)) {
@@ -171,6 +174,20 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
     detail: "For a U.S. vehicle, use the NHTSA lookup to check for open recalls with your VIN.",
     sources: [recallSource],
   };
+
+  const scopedReferences = findVehicleDiagnosticReferences(message, [], vehicle);
+  if (scopedReferences.length) {
+    const missing = [...new Set(scopedReferences.flatMap(({ missingDetails }) => missingDetails))];
+    return {
+      urgency: "UNDETERMINED",
+      title: "Check the vehicle-specific reference",
+      detail: "The reported conditions point to a manufacturer reference a shop can use to narrow the investigation.",
+      vehicleReferences: scopedReferences,
+      nextChecks: scopedReferences.flatMap(({ nextCheck }) => nextCheck ? [nextCheck] : []),
+      question: missing.length ? `Can you confirm the ${missing.join(" and ")} for this vehicle?` : undefined,
+      sources: [],
+    };
+  }
 
   const symptomGuidance = triageUnresolvedSymptom(message, Boolean(followUp)) ?? getVehicleSystemGuidance(message, followUp, vehicle);
   if (symptomGuidance) return symptomGuidance;
