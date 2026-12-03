@@ -101,3 +101,17 @@ Version 1.0.0 allocates 100 diagnostic families across 16 existing systems. Eigh
 The starter entries cover no crank, slow crank, overnight 12-volt discharge, cold-start cylinder misfire, repeated coolant loss, brake-pedal pulsation, unequal vent temperatures, and interrupted plug-in charging. Each relates a family to the existing system taxonomy and records architecture and equipment prerequisites, candidate causes, supporting and contradictory observations, safe checks, and criteria for verification and escalation. Publisher links carry edition and scope. Independent repair outcomes, provider training rights, and commercial permissions are separate requirements.
 
 Run `node --import tsx scripts/mechanic-model-lab.ts coverage` for coverage by system. The catalog is available to the application and benchmark layers through typed identifiers for development. Sprint 3 can use the candidate and test relationships for ranking after deterministic safety and applicability checks.
+
+### Sprint 3 evidence and hypothesis ranking
+
+Mechanic 100 version 2.0.0 assigns stable IDs to supporting and contradictory observations for the eight source-backed families. Ranking version 1.0.0 requires a compatible powertrain, confirmed family prerequisites, and relevant case evidence. The application checks the diagnostic grant and replays deterministic safety before ranking. A stopped or unscoped investigation returns a state explaining what is needed.
+
+| Evidence basis | Supporting points | Contradictory points |
+| --- | ---: | ---: |
+| Reported symptom | 2 | −3 |
+| Reported test result | 3 | −4 |
+| Verified test result | 6 | −8 |
+
+Points are internal heuristics. The result identifies the observations behind each assessment, the relevant checks, and the reference IDs. Duplicate observations count once. Supporting and contradictory facts together mark a hypothesis as mixed. Applicable candidates with current support may receive one extra point for a primary reference and one for a trusted, independently reviewed historical outcome. History alone cannot establish support. The repository currently supplies no independently reviewed historical outcomes.
+
+Run `node --import tsx scripts/mechanic-model-lab.ts ranking-baseline` to reproduce the synthetic regression. All ten scenarios matched their expected state. Across the six rankable scenarios, the weighted service chose the authored expected leader six times and catalog order chose it twice. Four controls covered safety, missing and incompatible configuration, and missing evidence. The benchmark uses deterministic fixtures and makes zero model or database calls. Live diagnostic ranking depends on the structured evidence state planned for Sprint 4 and independent evaluation.

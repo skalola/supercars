@@ -35,6 +35,11 @@ test("source-backed families point to scoped sources and distinguish hypotheses 
     assert.equal(hypotheses.size, family.hypotheses.length, id);
     assert.equal(new Set(family.checks.map(({ id }) => id)).size, family.checks.length, id);
     assert.ok(family.hypotheses.every(({ supports, contradicts, sources }) => supports.length && contradicts.length && sources.length), id);
+    for (const { supports, contradicts } of family.hypotheses) {
+      const observationIds = [...supports, ...contradicts].map(({ id }) => id);
+      assert.equal(new Set(observationIds).size, observationIds.length, id);
+      assert.ok([...supports, ...contradicts].every(({ description }) => description), id);
+    }
     assert.ok(family.checks.every(({ prerequisite, safety, distinguishes, sources }) =>
       prerequisite && safety && sources.length && distinguishes.length && distinguishes.every((target) => hypotheses.has(target))), id);
     assert.ok(family.hypotheses.every(({ id }) => family.checks.some(({ distinguishes }) => distinguishes.includes(id))));

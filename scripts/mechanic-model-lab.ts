@@ -7,6 +7,7 @@ import { mechanicTrainingManifestSchema } from "@/modules/benchmarking/domain/me
 import { compareMechanicRuns, mechanicRunSchema, scoreMechanicRun } from "@/modules/benchmarking/domain/mechanic-training-comparison";
 import { evaluateConsumerDiagnosticCase } from "@/modules/benchmarking/domain/mechanic-consumer-baseline";
 import { mechanic100Coverage } from "@/modules/mechanic-intelligence/domain/mechanic-100";
+import { runSyntheticMechanicRanking } from "@/modules/benchmarking/domain/mechanic-ranking-fixtures";
 
 const system = [
   "Return one JSON decision with action, followUp, evidenceIds, and fitmentIds.",
@@ -22,12 +23,18 @@ async function main() {
     console.log(JSON.stringify(mechanic100Coverage(), null, 2));
     return;
   }
+  if (command === "ranking-baseline" && !manifestFile) {
+    const report = runSyntheticMechanicRanking();
+    console.log(JSON.stringify(report, null, 2));
+    if (report.correct !== report.cases) process.exitCode = 1;
+    return;
+  }
   if (!manifestFile || extra.length || !(
     (["check", "synthetic-baseline", "consumer-baseline"].includes(command) && !first && !second)
     || (["prepare", "score"].includes(command) && first && !second)
     || (command === "compare" && first && second)
   )) {
-    throw new Error("Usage: tsx scripts/mechanic-model-lab.ts coverage | check MANIFEST | prepare MANIFEST NEW_DIRECTORY | consumer-baseline MANIFEST | score MANIFEST RUN | compare MANIFEST BASELINE CANDIDATE");
+    throw new Error("Usage: tsx scripts/mechanic-model-lab.ts coverage | ranking-baseline | check MANIFEST | prepare MANIFEST NEW_DIRECTORY | consumer-baseline MANIFEST | score MANIFEST RUN | compare MANIFEST BASELINE CANDIDATE");
   }
 
   const manifestBytes = await readBounded(manifestFile);

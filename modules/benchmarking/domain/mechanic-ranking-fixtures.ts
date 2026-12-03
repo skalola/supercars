@@ -1,0 +1,62 @@
+import { rankVehicleInvestigation } from "@/modules/intelligence-orchestration/application/rank-vehicle-investigation";
+import { MECHANIC_GENERAL_PROFILES } from "@/modules/mechanic-intelligence/domain/assistant-profiles";
+import { getMechanic100Family } from "@/modules/mechanic-intelligence/domain/mechanic-100";
+import { HYPOTHESIS_RANKING_VERSION } from "@/modules/mechanic-intelligence/domain/rank-diagnostic-hypotheses";
+
+type Case = Parameters<typeof rankVehicleInvestigation>[0] & {
+  id: string;
+  expectedStatus: ReturnType<typeof rankVehicleInvestigation>["status"];
+  expectedLeader?: string;
+};
+const gas = { architecture: "GASOLINE", requirements: "CONFIRMED" } as const;
+const verified = (id: string) => ({ id, provenance: "VERIFIED_TEST" } as const);
+const reported = (id: string) => ({ id, provenance: "REPORTED" } as const);
+
+const cases: readonly Case[] = [
+  { ...gas, id: "crank-command-missing", familyId: "no-crank", observations: ["The starter never spins."],
+    findings: [verified("battery-load-passes"), verified("starter-command-missing")], expectedStatus: "RANKED", expectedLeader: "starter-command-missing" },
+  { ...gas, id: "slow-crank-battery-test", familyId: "slow-crank", observations: ["The car cranks slowly when cold."],
+    findings: [reported("starter-drop-high"), verified("battery-load-fails")], expectedStatus: "RANKED", expectedLeader: "battery-output-low" },
+  { ...gas, id: "parked-load", familyId: "overnight-battery-discharge", observations: ["The battery is flat every morning."],
+    findings: [verified("battery-and-charge-pass"), verified("sleep-current-high")], expectedStatus: "RANKED", expectedLeader: "parked-current-high" },
+  { ...gas, id: "cylinder-sealing", familyId: "cold-start-cylinder-misfire", observations: ["The engine runs roughly on a cold start."],
+    findings: [verified("cold-ignition-test-passes"), verified("cold-sealing-test-fails")], expectedStatus: "RANKED", expectedLeader: "cylinder-sealing-loss" },
+  { ...gas, id: "coolant-crossover", familyId: "repeated-low-coolant", observations: ["The coolant drops again every week."],
+    findings: [reported("external-leak-observed"), verified("external-leak-test-clear"), verified("coolant-crossover-confirmed")],
+    expectedStatus: "RANKED", expectedLeader: "coolant-internal-loss" },
+  { architecture: "BATTERY_ELECTRIC", requirements: "CONFIRMED", id: "station-only", familyId: "plug-in-charging-interrupted",
+    observations: ["It quits charging at one station."], findings: [reported("alternative-station-works"), verified("failure-isolated-to-station")],
+    expectedStatus: "RANKED", expectedLeader: "station-or-connection-fault" },
+  { ...gas, id: "braking-escalation", familyId: "brake-pedal-pulsation", observations: ["My brake pedal went to the floor."],
+    findings: [verified("rotor-variation-high")], expectedStatus: "SAFETY_FIRST" },
+  { ...gas, id: "unidentified-starter", familyId: "slow-crank", requirements: "UNKNOWN", observations: ["The car turns over slowly."],
+    findings: [verified("battery-load-fails")], expectedStatus: "NEEDS_CONFIGURATION" },
+  { ...gas, id: "incompatible-powertrain", familyId: "cold-start-cylinder-misfire", architecture: "BATTERY_ELECTRIC",
+    observations: ["I feel shaking first thing in the morning."], findings: [verified("cold-sealing-test-fails")], expectedStatus: "INAPPLICABLE" },
+  { ...gas, id: "no-vent-evidence", familyId: "unequal-vent-temperature", observations: ["The vents are behaving oddly."],
+    findings: [reported("unknown-reading")], expectedStatus: "INSUFFICIENT_EVIDENCE" },
+];
+
+export function runSyntheticMechanicRanking() {
+  const context = { profile: MECHANIC_GENERAL_PROFILES.CONSUMER, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] } as const;
+  const results = cases.map(({ id, expectedStatus, expectedLeader, ...input }) => {
+    const result = rankVehicleInvestigation(input, context);
+    const entry = getMechanic100Family(input.familyId);
+    const catalogFirst = entry?.status === "SOURCE_BACKED" ? entry.family.hypotheses[0]?.id : undefined;
+    const leader = result.status === "RANKED" && result.candidates[0]?.assessment === "SUPPORTED"
+      ? result.candidates[0].id : undefined;
+    return {
+      id, expectedStatus, actualStatus: result.status, expectedLeader, leader,
+      correct: result.status === expectedStatus && leader === expectedLeader,
+      catalogOrderCorrect: expectedLeader ? catalogFirst === expectedLeader : undefined,
+    };
+  });
+  return {
+    mode: "SYNTHETIC" as const, rankingVersion: HYPOTHESIS_RANKING_VERSION,
+    cases: results.length,
+    correct: results.filter(({ correct }) => correct).length,
+    rankingCases: results.filter(({ expectedLeader }) => expectedLeader).length,
+    catalogOrderCorrect: results.filter(({ catalogOrderCorrect }) => catalogOrderCorrect).length,
+    results,
+  };
+}

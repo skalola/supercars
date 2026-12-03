@@ -1,10 +1,12 @@
-import type { DiagnosticFamily } from "./mechanic-100-family";
+import type { DiagnosticFamily, DiagnosticObservationDefinition } from "./mechanic-100-family";
 import type { Mechanic100FamilyId } from "./mechanic-100-plan";
 
 const combustion = ["GASOLINE", "DIESEL", "HYBRID", "PLUG_IN_HYBRID"] as const;
 const allArchitectures = [...combustion, "BATTERY_ELECTRIC"] as const;
 const starterCircuit = ["A conventional 12-volt starter circuit is fitted."];
 const safeStarterTest = "A technician follows the vehicle’s securing and starter test procedure.";
+const symptom = (id: string, description: string): DiagnosticObservationDefinition => ({ id, description, kind: "SYMPTOM" });
+const testResult = (id: string, description: string): DiagnosticObservationDefinition => ({ id, description, kind: "TEST_RESULT" });
 
 export const mechanic100Seed = {
   "no-crank": {
@@ -13,11 +15,11 @@ export const mechanic100Seed = {
     relatedSystems: ["electrical-electronics", "engine-combustion"],
     hypotheses: [
       { id: "battery-supply-limited", description: "The 12-volt supply may collapse under starter load.",
-        supports: ["Lights fade during the attempt.", "An approved load test shows limited battery output."],
-        contradicts: ["Battery output stays within the vehicle specification under the relevant load."], sources: ["densoStarter"] },
+        supports: [symptom("lights-dim-on-crank", "Lights fade during the attempt."), testResult("battery-load-fails", "An approved load test shows limited battery output.")],
+        contradicts: [testResult("battery-load-passes", "Battery output stays within specification under the relevant load.")], sources: ["densoStarter"] },
       { id: "starter-command-missing", description: "The starter may be missing its control signal.",
-        supports: ["The battery holds voltage and the technician finds no command at the starter."],
-        contradicts: ["The correct command reaches the starter consistently during the fault."], sources: ["densoStarter"] },
+        supports: [testResult("starter-command-missing", "The battery holds voltage and the starter command is absent.")],
+        contradicts: [testResult("starter-command-present", "The correct command reaches the starter during the fault.")], sources: ["densoStarter"] },
     ],
     checks: [{ id: "load-and-command", actor: "TECHNICIAN_TEST", action: "Test battery output under load and verify the starter command during the fault.",
       prerequisite: "Verify the correct starter architecture and confirm that the engine does not turn.", safety: safeStarterTest,
@@ -31,11 +33,11 @@ export const mechanic100Seed = {
     relatedSystems: ["electrical-electronics"],
     hypotheses: [
       { id: "starter-cable-resistance", description: "A supply or ground connection may drop voltage under load.",
-        supports: ["Excess voltage drop is measured on a cable or connection during the symptom."],
-        contradicts: ["Supply and ground drops both remain within the applicable limits under load."], sources: ["densoStarter"] },
+        supports: [testResult("starter-drop-high", "Excess voltage drop is measured on a cable or connection during the symptom.")],
+        contradicts: [testResult("starter-drop-normal", "Supply and ground drops meet the applicable limits under load.")], sources: ["densoStarter"] },
       { id: "battery-output-low", description: "The battery may have insufficient current output.",
-        supports: ["Battery output is below specification under a controlled test."],
-        contradicts: ["A correctly charged battery meets its specified load test."], sources: ["densoStarter"] },
+        supports: [testResult("battery-load-fails", "Battery output is below specification under a controlled test.")],
+        contradicts: [testResult("battery-load-passes", "A correctly charged battery meets its specified load test.")], sources: ["densoStarter"] },
     ],
     checks: [{ id: "measure-loaded-start", actor: "TECHNICIAN_TEST", action: "Compare starter current and supply and ground voltage drops during the same attempt.",
       prerequisite: "Record battery type, state of charge and the conditions when the slow cranking occurs.", safety: safeStarterTest,
@@ -49,11 +51,11 @@ export const mechanic100Seed = {
     relatedSystems: ["electrical-electronics", "high-voltage"],
     hypotheses: [
       { id: "parked-current-high", description: "A circuit may continue drawing power after the vehicle should sleep.",
-        supports: ["The battery and charging tests pass.", "Current remains high after the specified sleep interval."],
-        contradicts: ["Current remains within specification over the relevant parking period."], sources: ["toyotaBattery"] },
+        supports: [testResult("battery-and-charge-pass", "The battery and charging tests pass."), testResult("sleep-current-high", "Current remains high after the specified sleep interval.")],
+        contradicts: [testResult("sleep-current-normal", "Current remains within specification over the relevant parking period.")], sources: ["toyotaBattery"] },
       { id: "battery-capacity-low", description: "The battery may have lost capacity or begun the parking interval undercharged.",
-        supports: ["A controlled battery or charge test fails."],
-        contradicts: ["A charged battery passes the performance and charge checks."], sources: ["toyotaBattery"] },
+        supports: [testResult("battery-or-charge-fails", "A controlled battery or charge test fails.")],
+        contradicts: [testResult("battery-and-charge-pass", "The battery and charging tests pass.")], sources: ["toyotaBattery"] },
     ],
     checks: [{ id: "verify-battery-charge-sleep", actor: "TECHNICIAN_TEST", action: "Verify battery condition and charging, then measure parked current after vehicle sleep.",
       prerequisite: "Use the vehicle’s charging architecture, wake-up exclusions and sleep interval.", safety: "Keep traction-voltage components untouched.",
@@ -68,11 +70,11 @@ export const mechanic100Seed = {
     relatedSystems: ["fuel-delivery", "air-and-boost"],
     hypotheses: [
       { id: "spark-delivery-fault", description: "A cylinder may have inconsistent spark delivery when cold.",
-        supports: ["Ignition testing reproduces a fault in the affected cylinder."],
-        contradicts: ["The ignition system performs as specified while the misfire is active."], sources: ["asePerformance"] },
+        supports: [testResult("cold-ignition-test-fails", "Ignition testing reproduces a fault in the affected cylinder.")],
+        contradicts: [testResult("cold-ignition-test-passes", "Ignition performs as specified while the misfire is active.")], sources: ["asePerformance"] },
       { id: "cylinder-sealing-loss", description: "The affected cylinder may lose sealing when cold.",
-        supports: ["Cold compression or leak-down testing is abnormal for the affected cylinder."],
-        contradicts: ["Cylinder sealing is comparable under the same cold conditions."], sources: ["asePerformance"] },
+        supports: [testResult("cold-sealing-test-fails", "Cold compression or leak-down testing is abnormal for the affected cylinder.")],
+        contradicts: [testResult("cold-sealing-test-passes", "Cylinder sealing is comparable under the same cold conditions.")], sources: ["asePerformance"] },
     ],
     checks: [{ id: "capture-cold-misfire", actor: "TECHNICIAN_TEST", action: "Capture cold misfire counts and check ignition, fueling, and cylinder sealing as the evidence narrows.",
       prerequisite: "Confirm which cylinders are affected and whether the symptom disappears after warm-up.", safety: "Use shop procedures for ignition and fuel system testing.",
@@ -86,11 +88,11 @@ export const mechanic100Seed = {
     relatedSystems: ["engine-combustion", "hvac", "lubrication"],
     hypotheses: [
       { id: "coolant-external-loss", description: "The circuit or cap may allow coolant to escape externally.",
-        supports: ["A leak or fluid trace appears during an applicable pressure check."],
-        contradicts: ["A properly timed test reproduces the loss with no evidence of external escape."], sources: ["detroitCooling"] },
+        supports: [testResult("external-leak-observed", "An external leak is observed during an applicable check.")],
+        contradicts: [testResult("external-leak-test-clear", "A properly timed test reproduces the loss with no evidence of external escape.")], sources: ["detroitCooling"] },
       { id: "coolant-internal-loss", description: "Coolant may migrate into another system when external loss cannot be established.",
-        supports: ["Testing identifies coolant in an unintended circuit."],
-        contradicts: ["A verified external leak accounts for the reported loss."], sources: ["detroitCooling"] },
+        supports: [testResult("coolant-crossover-confirmed", "Testing identifies coolant in an unintended circuit.")],
+        contradicts: [testResult("external-loss-explains-drop", "A verified external leak accounts for the reported loss.")], sources: ["detroitCooling"] },
     ],
     checks: [{ id: "trace-coolant-loss", actor: "TECHNICIAN_TEST", action: "Compare consistent cold readings and test the affected system and cap for leakage.",
       prerequisite: "Identify the reservoir and use the correct pressure limits for that circuit.", safety: "Leave hot cooling-system caps closed.",
@@ -104,8 +106,9 @@ export const mechanic100Seed = {
     relatedSystems: ["wheels-tires", "steering-suspension"],
     hypotheses: [
       { id: "rotor-variation", description: "Rotor thickness variation or lateral runout may create pulsing.",
-        supports: ["The pulse follows brake application.", "Measured rotor variation exceeds the vehicle’s allowable limit."],
-        contradicts: ["The vibration occurs while coasting with the brakes released.", "Brake measurements meet specification."], sources: ["nissanBrake"] },
+        supports: [symptom("pulse-during-braking", "The pulse follows brake application."), testResult("rotor-variation-high", "Measured rotor variation exceeds the vehicle’s limit.")],
+        contradicts: [symptom("vibration-while-coasting", "The vibration occurs while coasting with the brakes released."),
+          testResult("rotor-variation-normal", "Brake measurements meet specification.")], sources: ["nissanBrake"] },
     ],
     checks: [{ id: "measure-rotor-and-hub", actor: "TECHNICIAN_TEST", action: "Measure the rotors and inspect hub mounting conditions against the correct service limits.",
       prerequisite: "Record when pulsation occurs and distinguish it from ABS activity and road-speed vibration.", safety: "Leave lifting, wheel removal and vehicle testing to a qualified shop.",
@@ -119,8 +122,10 @@ export const mechanic100Seed = {
     relatedSystems: ["electrical-electronics", "cooling"],
     hypotheses: [
       { id: "zone-temperature-control-fault", description: "A zone control may fail to blend air as commanded.",
-        supports: ["A temperature split persists under matched settings.", "The affected zone does not respond correctly to a command."],
-        contradicts: ["The difference disappears with matching test conditions.", "Zone control responds correctly during the fault."], sources: ["mazdaVent", "hvacTest"] },
+        supports: [symptom("matched-vent-split-persists", "A temperature split persists under matched settings."),
+          testResult("zone-command-test-fails", "The affected zone does not respond correctly to a command.")],
+        contradicts: [symptom("matched-vent-split-disappears", "The difference disappears with matching test conditions."),
+          testResult("zone-command-test-passes", "Zone control responds correctly during the fault.")], sources: ["mazdaVent", "hvacTest"] },
     ],
     checks: [{ id: "compare-matching-outlets", actor: "OWNER_OBSERVATION", action: "Report matching front vent readings, the units, and test settings.",
       prerequisite: "Compare corresponding outlets during one test, with the same temperature and fan setting.", safety: "Collect the readings while parked safely.",
@@ -135,11 +140,11 @@ export const mechanic100Seed = {
     relatedSystems: ["electrical-electronics", "starting-charging"],
     hypotheses: [
       { id: "station-or-connection-fault", description: "The external charging equipment or supply may be interrupting the session.",
-        supports: ["The vehicle charges on alternative comparable equipment.", "The station reports a relevant fault."],
-        contradicts: ["The failure repeats on independently operating, compatible stations."], sources: ["teslaCharge"] },
+        supports: [symptom("alternative-station-works", "The vehicle charges on alternative comparable equipment."), testResult("station-fault-reported", "The station reports a relevant fault.")],
+        contradicts: [symptom("failure-repeats-across-stations", "The failure repeats on independently operating, compatible stations.")], sources: ["teslaCharge"] },
       { id: "vehicle-side-charge-fault", description: "The vehicle may have a charging-path or communication fault.",
-        supports: ["A vehicle-side alert repeats across compatible stations."],
-        contradicts: ["A controlled test isolates the same failure to one external station."], sources: ["teslaCharge"] },
+        supports: [symptom("vehicle-alert-repeats", "A vehicle-side alert repeats across compatible stations.")],
+        contradicts: [testResult("failure-isolated-to-station", "A controlled test isolates the failure to one external station.")], sources: ["teslaCharge"] },
     ],
     checks: [{ id: "compare-existing-charge-attempts", actor: "OWNER_OBSERVATION", action: "Compare the alerts from attempts already made and note whether alternative equipment worked.",
       prerequisite: "Record charging mode, equipment, and timing for each attempt.", safety: "Leave damaged connectors and high-voltage components untouched.",
