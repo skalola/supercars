@@ -1,8 +1,8 @@
-import type { DiagnosticObservationDefinition, MechanicArchitecture } from "./mechanic-100-family";
+import type { DiagnosticMeasurementRequirement, DiagnosticObservationDefinition, MechanicArchitecture } from "./mechanic-100-family";
 import { getMechanic100Family, MECHANIC_100_VERSION } from "./mechanic-100";
 import { mechanic100Sources } from "./mechanic-100-sources";
 
-export const HYPOTHESIS_RANKING_VERSION = "1.0.0";
+export const HYPOTHESIS_RANKING_VERSION = "1.1.0";
 export const HYPOTHESIS_WEIGHTS = {
   SYMPTOM: { supports: 2, contradicts: -3 },
   REPORTED_TEST: { supports: 3, contradicts: -4 },
@@ -11,7 +11,20 @@ export const HYPOTHESIS_WEIGHTS = {
   REVIEWED_HISTORY: 1,
 } as const;
 
-export type DiagnosticFinding = { id: string; provenance: "REPORTED" | "VERIFIED_TEST" };
+export type DiagnosticMeasurementSet = {
+  conditions: readonly string[];
+  readings: readonly {
+    id: string; unit: string; value: number; limit: number;
+    /** Reference to the already-resolved limit for this configuration and test. */
+    limitReference: string;
+  }[];
+};
+
+export type DiagnosticFinding = {
+  id: string;
+  provenance: "REPORTED" | "VERIFIED_TEST";
+  measurement?: DiagnosticMeasurementSet;
+};
 export type ReviewedRepairOutcome = { hypothesisId: string; reviewReference: string };
 
 type RankingInput = {
@@ -25,6 +38,24 @@ type RankingInput = {
 };
 
 const statusOrder = { SUPPORTED: 0, MIXED: 1, UNASSESSED: 2, WEAKENED: 3 } as const;
+
+function measurementMeetsRequirement(requirement: DiagnosticMeasurementRequirement, measurement?: DiagnosticMeasurementSet) {
+  if (!measurement || !requirement.conditions.every((condition) => measurement.conditions.includes(condition))) return false;
+  const readings = requirement.readings.flatMap(({ id, unit }) => {
+    const matches = measurement.readings.filter((reading) => reading.id === id);
+    if (matches.length !== 1) return [];
+    const [reading] = matches;
+    return reading.unit === unit && Number.isFinite(reading.value) && reading.value >= 0
+      && Number.isFinite(reading.limit) && reading.limit >= 0 && reading.limitReference.trim() ? [reading] : [];
+  });
+  if (readings.length !== requirement.readings.length || !readings.length) return false;
+  switch (requirement.comparison) {
+    case "ANY_ABOVE_MAXIMUM": return readings.some(({ value, limit }) => value > limit);
+    case "ALL_AT_OR_BELOW_MAXIMUM": return readings.every(({ value, limit }) => value <= limit);
+    case "ANY_BELOW_MINIMUM": return readings.some(({ value, limit }) => value < limit);
+    case "ALL_AT_OR_ABOVE_MINIMUM": return readings.every(({ value, limit }) => value >= limit);
+  }
+}
 
 function explainObservation(
   observation: DiagnosticObservationDefinition,
@@ -50,10 +81,20 @@ export function rankDiagnosticHypotheses(input: RankingInput) {
     return { ...version, status: "NEEDS_CONFIGURATION", candidates: [], requirements: family.requirements } as const;
   }
 
+  const definitions = new Map(family.hypotheses.flatMap(({ supports, contradicts }) =>
+    [...supports, ...contradicts].map((observation) => [observation.id, observation] as const)));
   const findings = new Map<string, DiagnosticFinding["provenance"]>();
+  const withheld = new Set<string>();
   for (const finding of input.findings) {
+    const requirement = definitions.get(finding.id)?.measurementRequirement;
+    if (requirement && !measurementMeetsRequirement(requirement, finding.measurement)) {
+      withheld.add(finding.id);
+      continue;
+    }
     if (findings.get(finding.id) !== "VERIFIED_TEST") findings.set(finding.id, finding.provenance);
   }
+  const withheldFindingIds = [...withheld].filter((id) => !findings.has(id));
+  const measurementStatus = withheldFindingIds.length ? { withheldFindingIds } : {};
 
   const candidates = family.hypotheses.map((hypothesis) => {
     const supporting = hypothesis.supports.flatMap((observation) => explainObservation(observation, "supports", findings));
@@ -84,9 +125,9 @@ export function rankDiagnosticHypotheses(input: RankingInput) {
     };
   });
   if (!candidates.some(({ evidence }) => evidence.length)) {
-    return { ...version, status: "INSUFFICIENT_EVIDENCE", candidates: [] } as const;
+    return { ...version, ...measurementStatus, status: "INSUFFICIENT_EVIDENCE", candidates: [] } as const;
   }
 
   candidates.sort((a, b) => statusOrder[a.assessment] - statusOrder[b.assessment] || b.heuristicPoints - a.heuristicPoints);
-  return { ...version, status: "RANKED", candidates } as const;
+  return { ...version, ...measurementStatus, status: "RANKED", candidates } as const;
 }

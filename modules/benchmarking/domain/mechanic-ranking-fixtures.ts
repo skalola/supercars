@@ -16,7 +16,13 @@ const cases: readonly Case[] = [
   { ...gas, id: "crank-command-missing", familyId: "no-crank", observations: ["The starter never spins."],
     findings: [verified("battery-load-passes"), verified("starter-command-missing")], expectedStatus: "RANKED", expectedLeader: "starter-command-missing" },
   { ...gas, id: "slow-crank-battery-test", familyId: "slow-crank", observations: ["The car cranks slowly when cold."],
-    findings: [reported("starter-drop-high"), verified("battery-load-fails")], expectedStatus: "RANKED", expectedLeader: "battery-output-low" },
+    findings: [reported("starter-drop-high"), {
+      ...verified("battery-load-fails"),
+      measurement: {
+        conditions: ["battery-charge-prepared", "battery-temperature-accounted-for", "specified-load-and-duration-used"],
+        readings: [{ id: "loaded-battery-terminal-voltage", unit: "V", value: 8, limit: 9, limitReference: "synthetic-fixture-limit" }],
+      },
+    }], expectedStatus: "RANKED", expectedLeader: "battery-output-low" },
   { ...gas, id: "parked-load", familyId: "overnight-battery-discharge", observations: ["The battery is flat every morning."],
     findings: [verified("battery-and-charge-pass"), verified("sleep-current-high")], expectedStatus: "RANKED", expectedLeader: "parked-current-high" },
   { ...gas, id: "cylinder-sealing", familyId: "cold-start-cylinder-misfire", observations: ["The engine runs roughly on a cold start."],

@@ -4,6 +4,7 @@ import { getMechanic100Family, getMechanic100FamilySources, mechanic100Coverage 
 import { mechanic100Plan } from "@/modules/mechanic-intelligence/domain/mechanic-100-plan";
 import { mechanic100Seed } from "@/modules/mechanic-intelligence/domain/mechanic-100-seed";
 import { VEHICLE_SYSTEM_KNOWLEDGE } from "@/modules/mechanic-intelligence/domain/vehicle-system-knowledge";
+import { getEngineeringAssertion } from "@/modules/mechanic-intelligence/domain/engineering-assertions";
 
 test("Mechanic 100 uses valid shared system IDs and reports planned and source-backed families separately", () => {
   const familyIds = Object.values(mechanic100Plan).flat();
@@ -42,6 +43,8 @@ test("source-backed families point to scoped sources and distinguish hypotheses 
     }
     assert.ok(family.checks.every(({ prerequisite, safety, distinguishes, sources }) =>
       prerequisite && safety && sources.length && distinguishes.length && distinguishes.every((target) => hypotheses.has(target))), id);
+    assert.ok(family.checks.every(({ engineeringAssertionIds }) =>
+      engineeringAssertionIds?.every((assertionId) => getEngineeringAssertion(assertionId)) ?? true), id);
     assert.ok(family.hypotheses.every(({ id }) => family.checks.some(({ distinguishes }) => distinguishes.includes(id))));
     const sources = getMechanic100FamilySources(family);
     assert.ok(sources.length && sources.every(({ href, revision, applicability, use }) =>

@@ -72,3 +72,36 @@ test("synthetic ranking baseline checks expected ordering and abstention states"
   assert.equal(report.rankingCases, 6);
   assert.equal(report.catalogOrderCorrect, 2);
 });
+
+test("slow-crank ranking uses only applicable readings that agree with the finding", () => {
+  const input = { ...configured, familyId: "slow-crank" };
+  const conditions = ["slow-crank-reproduced", "both-drops-from-same-attempt", "manufacturer-test-points-used"];
+  const positive = { id: "positive-circuit-drop", unit: "V", value: 0.6, limit: 0.5, limitReference: "fixture-positive" };
+  const ground = { id: "ground-circuit-drop", unit: "V", value: 0.2, limit: 0.2, limitReference: "fixture-ground" };
+  const high = { ...verified("starter-drop-high"), measurement: { readings: [positive, ground], conditions } };
+  const mislabeled = { ...high, id: "starter-drop-normal" };
+  const bare = rankDiagnosticHypotheses({ ...input, findings: [verified("starter-drop-high")] });
+  assert.equal(bare.status, "INSUFFICIENT_EVIDENCE");
+  if (bare.status === "INSUFFICIENT_EVIDENCE") assert.deepEqual(bare.withheldFindingIds, ["starter-drop-high"]);
+
+  const ranked = rankDiagnosticHypotheses({ ...input, findings: [high, mislabeled] });
+  assert.equal(ranked.status, "RANKED");
+  if (ranked.status === "RANKED") {
+    assert.deepEqual(ranked.withheldFindingIds, ["starter-drop-normal"]);
+    assert.equal(ranked.candidates[0].id, "starter-cable-resistance");
+    assert.equal(ranked.candidates[0].assessment, "SUPPORTED");
+  }
+
+  const atLimit = { ...mislabeled, measurement: { readings: [{ ...positive, value: positive.limit }, ground], conditions } };
+  const normal = rankDiagnosticHypotheses({ ...input, findings: [atLimit] });
+  assert.equal(normal.candidates.find(({ id }) => id === "starter-cable-resistance")?.assessment, "WEAKENED");
+
+  for (const measurement of [
+    { ...high.measurement, conditions: conditions.slice(1) },
+    { ...high.measurement, readings: [positive] },
+    { ...high.measurement, readings: [positive, { ...ground, unit: "A" }] },
+    { ...high.measurement, readings: [positive, { ...ground, limitReference: "" }] },
+  ]) {
+    assert.equal(rankDiagnosticHypotheses({ ...input, findings: [{ ...high, measurement }] }).status, "INSUFFICIENT_EVIDENCE");
+  }
+});

@@ -3,10 +3,17 @@ import type { Mechanic100SourceId } from "./mechanic-100-sources";
 
 export type MechanicArchitecture = "GASOLINE" | "DIESEL" | "HYBRID" | "PLUG_IN_HYBRID" | "BATTERY_ELECTRIC";
 
+export type DiagnosticMeasurementRequirement = {
+  readings: readonly { id: string; unit: string }[];
+  conditions: readonly string[];
+  comparison: "ANY_ABOVE_MAXIMUM" | "ALL_AT_OR_BELOW_MAXIMUM" | "ANY_BELOW_MINIMUM" | "ALL_AT_OR_ABOVE_MINIMUM";
+};
+
 export type DiagnosticObservationDefinition = {
   id: string;
   kind: "SYMPTOM" | "TEST_RESULT";
   description: string;
+  measurementRequirement?: DiagnosticMeasurementRequirement;
 };
 
 export type DiagnosticFamily = {
@@ -30,6 +37,7 @@ export type DiagnosticFamily = {
     safety: string;
     distinguishes: readonly string[];
     sources: readonly Mechanic100SourceId[];
+    engineeringAssertionIds?: readonly string[];
   }[];
   verifiedFinding: string;
   escalation: string;

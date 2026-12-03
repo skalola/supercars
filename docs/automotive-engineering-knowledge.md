@@ -73,6 +73,22 @@ Six additional assertions address cylinder compression, cam and crank synchroniz
 
 The inventory now has 31 assertions across nine sources and at least one evidence candidate for every A1–A8 concept. The next coverage work is technical depth: evidence for competing causes, separating measurements, prerequisites, contradictory findings, and independently reviewed applicability. Coverage here measures the presence of candidate evidence, not demonstrated diagnostic ability.
 
+## Diagnostic measurements and competing causes
+
+The first structured discriminator compares two possible explanations for slow cranking on a confirmed conventional 12-volt starter system. A technician's loaded voltage-drop readings distinguish resistance in the starter circuit from a low-output battery. The measurements provide evidence for or against each hypothesis. Further testing can still be needed when both groups of measurements pass or both show a problem. [DENSO starter diagnostics](https://www.denso-am.eu/news/starter-troubleshooting) · [Delco Remy cranking diagnostics](https://www.delcoremy.com/the-latest/2023/june-2023/tech-tip-diagnosing-starter-cranking-problems)
+
+| Measurement | Prerequisites | Interpretation |
+| --- | --- | --- |
+| Positive and ground path voltage drops | Both magnitudes from the same symptomatic crank attempt at the manufacturer-specified test points | Either reading above its applicable maximum supports a circuit-resistance hypothesis. Both at or below their respective maxima weaken it. |
+| Battery terminal voltage under load | Battery prepared for the test, temperature accounted for, and specified load and duration used | Below the applicable minimum supports a low-output battery hypothesis. Meeting the minimum weakens it. |
+
+The ranking service requires finite readings in volts, the stated conditions, and applicable limit references. This contract depends on a trusted caller to resolve the correct vehicle- or battery-specific limits and record the test conditions. The ranker checks the result against those supplied values and reports withheld findings when the readings or conditions are incomplete or inconsistent with the claimed result. The catalog links the checks to their underlying engineering assertions and includes no default cutoffs. These records await independent review and run through the existing offline ranking path.
+
+```sh
+node --import tsx scripts/mechanic-model-lab.ts diagnostic-evidence slow-crank
+node --import tsx scripts/mechanic-model-lab.ts ranking-baseline
+```
+
 ## Build order
 
 1. **Acquire evidence by concept.** Prioritize gaps in A1–A8. For each candidate source, record its publisher, revision, permitted uses, and technical authority using the existing evidence registry and review workflow. Start with narrowly scoped engineering principles and reviewed diagrams or relations where permissions allow. For configuration-specific specifications, procedures, or tolerances, require applicability and an authorized source.

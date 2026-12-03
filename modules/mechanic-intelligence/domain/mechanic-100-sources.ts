@@ -15,6 +15,11 @@ export const mechanic100Sources = {
     href: "https://www.denso-am.eu/news/starter-troubleshooting",
     applicability: "General conventional starter-circuit test concepts. Compare results with the actual vehicle’s procedure.", use: "PUBLIC_LINK_REFERENCE",
   },
+  delcoCranking: {
+    sourceType: "PART_MANUFACTURER", title: "Delco Remy starter cranking diagnostics", revision: "June 2023",
+    href: "https://www.delcoremy.com/the-latest/2023/june-2023/tech-tip-diagnosing-starter-cranking-problems",
+    applicability: "Illustrates battery and circuit isolation. Use the procedure for the installed battery and starter.", use: "PUBLIC_LINK_REFERENCE",
+  },
   toyotaBattery: {
     sourceType: "OEM", title: "Toyota starting, charging and parasitic draw tests", revision: "QT611B, August 2020",
     href: "https://static.nhtsa.gov/odi/inv/2021/INRD-PE21005-17157.pdf#page=7",

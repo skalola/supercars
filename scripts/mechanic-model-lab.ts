@@ -6,7 +6,7 @@ import { ZodError } from "zod";
 import { mechanicTrainingManifestSchema } from "@/modules/benchmarking/domain/mechanic-training";
 import { compareMechanicRuns, mechanicRunSchema, scoreMechanicRun } from "@/modules/benchmarking/domain/mechanic-training-comparison";
 import { evaluateConsumerDiagnosticCase } from "@/modules/benchmarking/domain/mechanic-consumer-baseline";
-import { mechanic100Coverage } from "@/modules/mechanic-intelligence/domain/mechanic-100";
+import { getMechanic100Family, getMechanic100FamilySources, mechanic100Coverage, MECHANIC_100_VERSION } from "@/modules/mechanic-intelligence/domain/mechanic-100";
 import { runSyntheticMechanicRanking } from "@/modules/benchmarking/domain/mechanic-ranking-fixtures";
 import { runSyntheticMechanicRetrieval } from "@/modules/benchmarking/domain/mechanic-retrieval-fixtures";
 import { compareMechanicMatrix, mechanicMatrixSchema } from "@/modules/benchmarking/domain/mechanic-comparison-matrix";
@@ -32,6 +32,13 @@ async function main() {
   }
   if (command === "engineering-coverage" && !manifestFile) {
     console.log(JSON.stringify(engineeringEvidenceCoverage(), null, 2));
+    return;
+  }
+  if (command === "diagnostic-evidence" && manifestFile && !first && !second && !extra.length) {
+    const entry = getMechanic100Family(manifestFile);
+    if (!entry) throw new Error("Unknown diagnostic family ID.");
+    const sources = entry.status === "SOURCE_BACKED" ? getMechanic100FamilySources(entry.family) : [];
+    console.log(JSON.stringify({ catalogVersion: MECHANIC_100_VERSION, ...entry, sources }, null, 2));
     return;
   }
   if (command === "engineering-evidence" && manifestFile && !first && !second && !extra.length) {
@@ -83,7 +90,7 @@ async function main() {
     || (["prepare", "score", "compare-matrix", "engineering-preview"].includes(command) && first && !second)
     || (command === "compare" && first && second)
   )) {
-    throw new Error("Usage: tsx scripts/mechanic-model-lab.ts competency-coverage | engineering-coverage | engineering-evidence COMPETENCY_ID | engineering-review DOMAIN NEW_DIRECTORY | engineering-approvals FILE | engineering-preview MANIFEST APPROVALS | coverage | ranking-baseline | retrieval-baseline | check MANIFEST | training-readiness MANIFEST | prepare MANIFEST NEW_DIRECTORY | consumer-baseline MANIFEST | score MANIFEST RUN | compare MANIFEST BASELINE CANDIDATE | compare-matrix MANIFEST MATRIX");
+    throw new Error("Usage: tsx scripts/mechanic-model-lab.ts competency-coverage | engineering-coverage | engineering-evidence COMPETENCY_ID | diagnostic-evidence FAMILY_ID | engineering-review DOMAIN NEW_DIRECTORY | engineering-approvals FILE | engineering-preview MANIFEST APPROVALS | coverage | ranking-baseline | retrieval-baseline | check MANIFEST | training-readiness MANIFEST | prepare MANIFEST NEW_DIRECTORY | consumer-baseline MANIFEST | score MANIFEST RUN | compare MANIFEST BASELINE CANDIDATE | compare-matrix MANIFEST MATRIX");
   }
 
   const manifestBytes = await readBounded(manifestFile);

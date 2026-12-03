@@ -1,4 +1,4 @@
-import type { DiagnosticFamily, DiagnosticObservationDefinition } from "./mechanic-100-family";
+import type { DiagnosticFamily, DiagnosticMeasurementRequirement, DiagnosticObservationDefinition } from "./mechanic-100-family";
 import type { Mechanic100FamilyId } from "./mechanic-100-plan";
 
 const combustion = ["GASOLINE", "DIESEL", "HYBRID", "PLUG_IN_HYBRID"] as const;
@@ -6,7 +6,18 @@ const allArchitectures = [...combustion, "BATTERY_ELECTRIC"] as const;
 const starterCircuit = ["A conventional 12-volt starter circuit is fitted."];
 const safeStarterTest = "A technician follows the vehicle’s securing and starter test procedure.";
 const symptom = (id: string, description: string): DiagnosticObservationDefinition => ({ id, description, kind: "SYMPTOM" });
-const testResult = (id: string, description: string): DiagnosticObservationDefinition => ({ id, description, kind: "TEST_RESULT" });
+const testResult = (id: string, description: string, measurementRequirement?: DiagnosticMeasurementRequirement): DiagnosticObservationDefinition => ({
+  id, description, kind: "TEST_RESULT", ...(measurementRequirement ? { measurementRequirement } : {}),
+});
+
+const starterDrop = {
+  readings: [{ id: "positive-circuit-drop", unit: "V" }, { id: "ground-circuit-drop", unit: "V" }],
+  conditions: ["slow-crank-reproduced", "both-drops-from-same-attempt", "manufacturer-test-points-used"],
+};
+const batteryLoad = {
+  readings: [{ id: "loaded-battery-terminal-voltage", unit: "V" }],
+  conditions: ["battery-charge-prepared", "battery-temperature-accounted-for", "specified-load-and-duration-used"],
+};
 
 export const mechanic100Seed = {
   "no-crank": {
@@ -33,15 +44,26 @@ export const mechanic100Seed = {
     relatedSystems: ["electrical-electronics"],
     hypotheses: [
       { id: "starter-cable-resistance", description: "A supply or ground connection may drop voltage under load.",
-        supports: [testResult("starter-drop-high", "Excess voltage drop is measured on a cable or connection during the symptom.")],
-        contradicts: [testResult("starter-drop-normal", "Supply and ground drops meet the applicable limits under load.")], sources: ["densoStarter"] },
+        supports: [testResult("starter-drop-high", "At least one measured path drop exceeds its limit during slow cranking.",
+          { ...starterDrop, comparison: "ANY_ABOVE_MAXIMUM" })],
+        contradicts: [testResult("starter-drop-normal", "Both measured paths meet their limits during the same slow-crank attempt.",
+          { ...starterDrop, comparison: "ALL_AT_OR_BELOW_MAXIMUM" })], sources: ["densoStarter"] },
       { id: "battery-output-low", description: "The battery may have insufficient current output.",
-        supports: [testResult("battery-load-fails", "Battery output is below specification under a controlled test.")],
-        contradicts: [testResult("battery-load-passes", "A correctly charged battery meets its specified load test.")], sources: ["densoStarter"] },
+        supports: [testResult("battery-load-fails", "Loaded battery voltage is below its minimum under the specified test conditions.",
+          { ...batteryLoad, comparison: "ANY_BELOW_MINIMUM" })],
+        contradicts: [testResult("battery-load-passes", "Loaded battery voltage meets its minimum under the specified test conditions.",
+          { ...batteryLoad, comparison: "ALL_AT_OR_ABOVE_MINIMUM" })], sources: ["densoStarter"] },
     ],
-    checks: [{ id: "measure-loaded-start", actor: "TECHNICIAN_TEST", action: "Compare starter current and supply and ground voltage drops during the same attempt.",
-      prerequisite: "Record battery type, state of charge and the conditions when the slow cranking occurs.", safety: safeStarterTest,
-      distinguishes: ["starter-cable-resistance", "battery-output-low"], sources: ["densoStarter"] }],
+    checks: [
+      { id: "measure-loaded-start", actor: "TECHNICIAN_TEST", action: "Compare supply and ground voltage drops with their vehicle-specific limits during the same slow-crank attempt.",
+        prerequisite: "Reproduce the slow crank and use the test points specified for both current paths.", safety: safeStarterTest,
+        distinguishes: ["starter-cable-resistance"], sources: ["densoStarter"],
+        engineeringAssertionIds: ["resistive-loaded-voltage-drop"] },
+      { id: "verify-battery-under-load", actor: "TECHNICIAN_TEST", action: "Compare the loaded battery terminal voltage with the limit for the battery and test.",
+        prerequisite: "Follow the battery-specific charge preparation, temperature correction, load and test duration.", safety: safeStarterTest,
+        distinguishes: ["battery-output-low"], sources: ["densoStarter", "delcoCranking"],
+        engineeringAssertionIds: ["battery-supplies-starting-energy"] },
+    ],
     verifiedFinding: "The symptom is reproduced and measurements isolate an out-of-spec portion of the circuit.",
     escalation: "Battery smoke or fire takes priority over cranking tests.",
   },
