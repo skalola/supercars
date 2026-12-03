@@ -31,31 +31,41 @@ export function hasReportedBatteryVoltage(message: string) {
   return voltageReadings(message).length > 0;
 }
 
-export function getBatteryMeasurementGuidance(rawSymptom: string, rawFollowUp?: string): ConsumerGuidance | undefined {
-  const combined = [rawSymptom, rawFollowUp].filter(Boolean).join(". ");
-  if (!measurementContext.test(combined) || !hasReportedBatteryVoltage(combined)) return undefined;
-  const report = latestMeasurementReport(rawSymptom, rawFollowUp, hasReportedBatteryVoltage);
+export function readBatteryTestContext(report: string) {
+  const location = otherLocation.test(report) ? "OTHER" : postLocation.test(report) ? "BATTERY_POSTS" : "UNKNOWN";
+  return { location, phases: conditions.filter(({ words }) => words.test(report)).map(({ phase }) => phase), rested: rested.test(report), recentChargeOrLoad: chargeOrLoad.test(report) } as const;
+}
+
+export function readBatteryMeasurements(report: string) {
+  const { location, phases: allPhases } = readBatteryTestContext(report);
   const readings = report.split(/\.(?=\s|$)|[!?;\n]|,(?=\s)/).flatMap((part) => {
     const phases = conditions.filter(({ words }) => words.test(part));
     return voltageReadings(part).map(([raw]) => ({
       raw,
+      unit: /mV|millivolt/i.test(raw) ? "mV" as const : "V" as const,
       volts: Number.parseFloat(raw.replace(",", ".")) / (/mV|millivolt/i.test(raw) ? 1000 : 1),
       phase: phases.length === 1 ? phases[0].phase : undefined,
     }));
   });
+  return readings.map((reading) => ({
+    ...reading,
+    location,
+    phase: reading.phase ?? (readings.length === 1 && allPhases.length === 1 ? allPhases[0] : undefined),
+  }));
+}
+
+export function getBatteryMeasurementGuidance(rawSymptom: string, rawFollowUp?: string): ConsumerGuidance | undefined {
+  const combined = [rawSymptom, rawFollowUp].filter(Boolean).join(". ");
+  if (!measurementContext.test(combined) || !hasReportedBatteryVoltage(combined)) return undefined;
+  const report = latestMeasurementReport(rawSymptom, rawFollowUp, hasReportedBatteryVoltage);
+  const readings = readBatteryMeasurements(report);
   if (!readings.length) return undefined;
   if (nonStartingBattery.test(combined) && !/\b(?:12[ -]?(?:V|volt) (?:auxiliary|starter|starting) battery)\b/i.test(combined)) return undefined;
 
   const baseline = { urgency: "UNDETERMINED", pendingCheck: "BATTERY_TESTS" } as const;
-  const locationKnown = postLocation.test(report) && !otherLocation.test(report);
-  const allPhases = conditions.filter(({ words }) => words.test(report));
-  const withContext = readings.map((reading) => ({
-    ...reading,
-    phase: reading.phase ?? (readings.length === 1 && allPhases.length === 1 ? allPhases[0].phase : undefined),
-  }));
-  const conflict = conditions.some(({ phase }) => new Set(withContext.filter((reading) => reading.phase === phase).map(({ volts }) => volts)).size > 1);
+  const conflict = conditions.some(({ phase }) => new Set(readings.filter((reading) => reading.phase === phase).map(({ volts }) => volts)).size > 1);
   const invalid = readings.some(({ volts }) => !Number.isFinite(volts) || volts <= 0 || volts > 18);
-  if (invalid || conflict || withContext.some(({ phase }) => !phase) || !locationKnown) return {
+  if (invalid || conflict || readings.some(({ phase, location }) => !phase || location !== "BATTERY_POSTS")) return {
     ...baseline,
     title: "Confirm how the battery voltage was measured",
     detail: invalid ? "Verify the unit, meter polarity, and whether this was the vehicle’s 12-volt starting battery."
@@ -65,10 +75,10 @@ export function getBatteryMeasurementGuidance(rawSymptom: string, rawFollowUp?: 
     sources: [starterSource],
   };
 
-  const resting = withContext.find(({ phase }) => phase === "rest");
-  const cranking = withContext.find(({ phase }) => phase === "crank");
-  const running = withContext.find(({ phase }) => phase === "running");
-  const display = withContext.map(({ phase, raw }) => `${raw} ${phase === "rest" ? "with the engine off" : phase === "crank" ? "during cranking" : "with the engine running"}`).join(", ");
+  const resting = readings.find(({ phase }) => phase === "rest");
+  const cranking = readings.find(({ phase }) => phase === "crank");
+  const running = readings.find(({ phase }) => phase === "running");
+  const display = readings.map(({ phase, raw }) => `${raw} ${phase === "rest" ? "with the engine off" : phase === "crank" ? "during cranking" : "with the engine running"}`).join(", ");
   if (cranking || running) return {
     ...baseline,
     title: cranking ? "Use the cranking reading to guide a starting-system test" : "Check charging under the vehicle’s test conditions",

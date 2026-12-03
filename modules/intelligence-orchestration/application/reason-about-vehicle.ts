@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { advanceDiagnosticInvestigation } from "@/modules/mechanic-intelligence/domain/diagnostic-investigation";
+import { advanceDiagnosticInvestigation, replayDiagnosticInvestigation } from "@/modules/mechanic-intelligence/domain/diagnostic-investigation";
 import type { ConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
 import { VEHICLE_SYSTEM_KNOWLEDGE } from "@/modules/mechanic-intelligence/domain/vehicle-system-knowledge";
 import { getSystemDiagnosticKnowledge } from "@/modules/mechanic-intelligence/domain/vehicle-system-relationships";
@@ -45,8 +45,7 @@ function needsReasoning(guidance: ConsumerGuidance) {
 }
 
 export function prepareVehicleReasoning(observations: readonly string[], context: AgentCapabilityContext) {
-  let investigation: ReturnType<typeof advanceDiagnosticInvestigation> | undefined;
-  for (const observation of observations) investigation = advanceDiagnosticInvestigation(observation, {}, investigation);
+  const investigation = replayDiagnosticInvestigation(observations, {});
   if (!investigation) throw new Error("A diagnostic observation is required.");
   const { guidance } = investigation;
   const detail = investigation.observations.join(" ");
@@ -54,7 +53,7 @@ export function prepareVehicleReasoning(observations: readonly string[], context
   const urgentAtAnyTurn = observations.some((observation) => advanceDiagnosticInvestigation(observation, {}).guidance.urgency === "IMMEDIATE");
   const eligible = capabilityAllowed(context, "ASSESS_SYMPTOM") && !urgentAtAnyTurn && needsReasoning(guidance) && suppliedObservation;
   const input: MechanicReasoningInput | null = eligible ? {
-    observations: investigation.observations.map((text) => redactObservation(text).slice(0, 360)),
+    observations: [investigation.observations[0], ...investigation.observations.slice(1).slice(-2)].map((text) => redactObservation(text).slice(0, 360)),
     systems: choices,
   } : null;
   return { guidance, input };

@@ -5,11 +5,12 @@ import { useNavigationSession } from "@/components/site/use-navigation-session";
 import { refreshNavigationSession } from "@/components/site/navigation-session-cache";
 import { AssistantVehicleSelector, type AssistantVehicle, type AssistantMakeOption } from "@/components/vehicles/AssistantVehicleSelector";
 import { fetchDiagnosticCodeEntries } from "@/lib/mechanic-assistant/code-catalog-client";
-import { CONSUMER_GUIDANCE_LIMIT, getConsumerGuidance, type ConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
+import { CONSUMER_GUIDANCE_LIMIT, getConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
 import { extractDiagnosticCodes, getDiagnosticCodeReference } from "@/modules/mechanic-intelligence/domain/diagnostic-code-reference";
 import { omitPairedCoolantCodeFromLookup } from "@/modules/mechanic-intelligence/domain/j1939-references";
 import { resolveDiagnosticMake, type DiagnosticCatalogEntries } from "@/modules/mechanic-intelligence/domain/diagnostic-catalog";
-import { advanceDiagnosticInvestigation } from "@/modules/mechanic-intelligence/domain/diagnostic-investigation";
+import { advanceDiagnosticInvestigation, replayDiagnosticInvestigation, type DiagnosticInvestigation } from "@/modules/mechanic-intelligence/domain/diagnostic-investigation";
+import { buildInvestigationState } from "@/modules/mechanic-intelligence/domain/investigation-state";
 import { isModuleScopedCode } from "@/modules/mechanic-intelligence/domain/vehicle-diagnostic-references";
 import { makeInvestigationCheckpoint, readInvestigationCheckpoint, removeInvestigationCheckpoint, writeInvestigationCheckpoint, type InvestigationCheckpoint } from "@/lib/mechanic-assistant/investigation-checkpoint";
 import { GarageVehiclePicker } from "./GarageVehiclePicker";
@@ -17,7 +18,7 @@ import { MechanicAssessment } from "./MechanicAssessment";
 import { MechanicPartsLink } from "./MechanicPartsLink";
 import styles from "./mechanic-assistant.module.css";
 
-type Turn = { id: number; message: string; observations: string[]; guidance: ConsumerGuidance; ownerId: string | null; lookingUp: boolean; checkpointScope: string | null };
+type Turn = DiagnosticInvestigation & { id: number; message: string; ownerId: string | null; lookingUp: boolean; checkpointScope: string | null };
 
 export function MechanicConversation({ initialVehicle, lockedMake }: { initialVehicle: AssistantVehicle | null; lockedMake?: AssistantMakeOption }) {
   const session = useNavigationSession();
@@ -67,14 +68,15 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
     const message = draft.trim();
     if (!message || message.length > CONSUMER_GUIDANCE_LIMIT) return;
     const prior = previous?.ownerId && previous.ownerId !== viewer ? undefined : previous;
-    const { observations, guidance, followUp } = advanceDiagnosticInvestigation(message, identity, prior);
+    const investigation = advanceDiagnosticInvestigation(message, identity, prior);
+    const { observations, guidance, followUp, state } = investigation;
     const id = ++nextTurnId.current;
     const text = observations.join(". ");
     const codes = guidance.urgency === "IMMEDIATE" ? [] : extractDiagnosticCodes(text).filter((code) =>
       !getDiagnosticCodeReference(code) && !isModuleScopedCode(code) && !(code === "P2560" && omitPairedCoolantCodeFromLookup(text)));
     const eligibleScope = observations.length > 1 && prior?.checkpointScope !== checkpointScope ? null : checkpointScope;
     if (!threadVisible) setRestored(undefined);
-    setTurns((current) => [...(threadVisible ? current : []), { id, message, observations, guidance, ownerId: vehicle ? selection.ownerId : null, lookingUp: codes.length > 0, checkpointScope: eligibleScope }]);
+    setTurns((current) => [...(threadVisible ? current : []), { ...investigation, id, message, ownerId: vehicle ? selection.ownerId : null, lookingUp: codes.length > 0, checkpointScope: eligibleScope }]);
     setCheckpointStatus("");
     setDraft("");
     if (!codes.length) return;
@@ -93,7 +95,8 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
     }
     void lookup.then((catalog) => {
       const resolved = getConsumerGuidance(observations[0], followUp, identity, catalog);
-      setTurns((current) => current.map((turn) => turn.id === id ? { ...turn, guidance: resolved, lookingUp: false } : turn));
+      setTurns((current) => current.map((turn) => turn.id === id
+        ? { ...turn, guidance: resolved, state: buildInvestigationState(state.reports, identity, resolved), lookingUp: false } : turn));
     });
   }
 
@@ -113,7 +116,7 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
     if (!canSave || !previous || !checkpointScope) return;
     const verified = await refreshNavigationSession({ force: true });
     if (!verified || verified.userId !== viewer) { setCheckpointStatus("Couldn’t confirm this viewer. Try again."); return; }
-    const snapshot = makeInvestigationCheckpoint({ viewer, vehicleScope: checkpointScope, observations: previous.observations });
+    const snapshot = makeInvestigationCheckpoint({ viewer, vehicleScope: checkpointScope, observations: previous.state.reports.map(({ text }) => text) });
     if (!snapshot) { setCheckpointStatus("This investigation could not be saved."); return; }
     try {
       writeInvestigationCheckpoint(window.sessionStorage, snapshot);
@@ -135,9 +138,10 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
       }
       if (snapshot.viewer !== verified.userId || snapshot.vehicleScope !== checkpointScope) return;
       const { observations } = snapshot;
-      const guidance = getConsumerGuidance(observations[0], observations.slice(1).join(". ") || undefined, identity);
+      const investigation = replayDiagnosticInvestigation(observations, identity);
+      if (!investigation) return;
       setRestored({ viewer: snapshot.viewer, vehicleScope: snapshot.vehicleScope });
-      setTurns([{ id: ++nextTurnId.current, message: observations.at(-1)!, observations, guidance, ownerId: null, lookingUp: false, checkpointScope }]);
+      setTurns([{ ...investigation, id: ++nextTurnId.current, message: observations.at(-1)!, ownerId: null, lookingUp: false, checkpointScope }]);
       setCheckpointStatus("");
       input.current?.focus();
     } catch { setCheckpointStatus("This browser could not restore the investigation."); }

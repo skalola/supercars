@@ -1,0 +1,59 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { advanceDiagnosticInvestigation, replayDiagnosticInvestigation } from "@/modules/mechanic-intelligence/domain/diagnostic-investigation";
+
+test("keeps early measurements past the recent-message window for a pending test", () => {
+  const notes = [
+    "My A/C blows warm.",
+    "Driver center vent measured 8°C.",
+    "I used a small thermometer.",
+    "The car was parked.",
+    "It was in the shade.",
+    "These are the front outlets.",
+    "Passenger center vent measured 59°F. Same test, same settings.",
+  ];
+  const turn = replayDiagnosticInvestigation(notes, { makeSlug: "honda", modelSlug: "civic", year: 2022 });
+  assert.ok(turn);
+  assert.equal(turn.state.reports.length, 7);
+  assert.deepEqual(turn.state.activeVents.map(({ side, celsius, reportOrdinal }) => [side, celsius, reportOrdinal]),
+    [["driver", 8, 2], ["passenger", 15, 7]]);
+  assert.match(turn.guidance.detail, /warmer by about 7°C/);
+  assert.match(turn.state.evidenceLinks[0] ?? "", /nhtsa/);
+  assert.equal(turn.state.reports.at(-1)?.setup.vents.sameRun, true);
+});
+
+test("retains the earlier reading and distinguishes a correction from a retest", () => {
+  const battery = replayDiagnosticInvestigation([
+    "I replaced the battery last winter. My flooded 12V battery reads 12.1 V at the posts after it rested.",
+    "Correction: 12700 mV at the battery posts with the engine off overnight.",
+  ], {});
+  assert.ok(battery);
+  assert.equal(battery.state.reports[0].battery[0].volts, 12.1);
+  assert.deepEqual(battery.state.reports[0].reportedRepairs, ["I replaced the battery last winter"]);
+  assert.equal(battery.state.reports[1].measurementRevision?.mode, "CORRECTION");
+  assert.deepEqual(battery.state.activeBattery.map(({ unit, volts, phase, location }) => [unit, volts, phase, location]),
+    [["mV", 12.7, "rest", "BATTERY_POSTS"]]);
+  const temps = replayDiagnosticInvestigation([
+    "My A/C blows warm. Driver center vent measured 8°C.",
+    "I retested both center vents. Driver vent 10°C, passenger vent 59°F. Same test with the same settings.",
+  ], {});
+  assert.equal(temps?.state.reports[1].measurementRevision?.mode, "RETEST");
+  assert.equal(temps?.state.reports[0].vents[0].celsius, 8);
+  assert.deepEqual(temps?.state.activeVents.map(({ celsius }) => celsius), [10, 15]);
+});
+
+test("keeps vehicle scopes separate, bounds the report window, and records scanner fields", () => {
+  const original = { makeSlug: "honda", modelSlug: "civic", year: 2024 };
+  const first = advanceDiagnosticInvestigation("My scanner shows u3000:49.", original);
+  assert.deepEqual(first.state.reports[0].obd, [{ raw: "u3000:49", base: "U3000", detail: "49" }]);
+  assert.ok(first.state.outstandingQuestion);
+  const newer = advanceDiagnosticInvestigation("MCM: SPN 102 / FMI 18.", { makeSlug: "ford", modelSlug: "mustang" }, first);
+  assert.equal(newer.state.reports.length, 1);
+  assert.deepEqual(newer.state.reports[0].heavyDuty.map(({ label, value }) => [label, value]), [["SPN", 102], ["FMI", 18]]);
+
+  const history = replayDiagnosticInvestigation(["My car is on fire", ...Array.from({ length: 14 }, (_, i) => `Witness note ${i}`)], {});
+  assert.equal(history?.state.reports.length, 12);
+  assert.equal(history?.state.reports[0].ordinal, 1);
+  assert.equal(history?.state.reports.at(-1)?.ordinal, 15);
+  assert.equal(history?.state.safety, "IMMEDIATE");
+});

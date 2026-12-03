@@ -29,10 +29,20 @@ test("invalid, future, excessive, or expired saved investigations are discarded"
   assert.equal(readInvestigationCheckpoint(storage, 999), undefined);
   writeInvestigationCheckpoint(storage, checkpoint);
   assert.equal(readInvestigationCheckpoint(storage, 1000 + 24 * 3600 * 1000), undefined);
-  for (const invalid of ["{", JSON.stringify({ ...checkpoint, profile: "admin" }), "x".repeat(8_001)]) {
+  for (const invalid of ["{", JSON.stringify({ ...checkpoint, profile: "admin" }), "x".repeat(16_001)]) {
     storage.setItem(INVESTIGATION_CHECKPOINT_KEY, invalid);
     assert.equal(readInvestigationCheckpoint(storage, 1001), undefined);
     assert.equal(storage.getItem(INVESTIGATION_CHECKPOINT_KEY), null);
   }
-  assert.equal(makeInvestigationCheckpoint({ ...input, observations: Array(6).fill("A symptom") }), undefined);
+  assert.equal(makeInvestigationCheckpoint({ ...input, observations: Array(13).fill("A symptom") }), undefined);
+});
+
+test("the current checkpoint stores twelve bounded reports and still reads existing checkpoints", () => {
+  const storage = fixtureStorage();
+  const legacy = { version: 1, viewer: "fixture", vehicleScope: "model", savedAt: 1000, observations: ["The A/C blows warm."] };
+  storage.setItem(INVESTIGATION_CHECKPOINT_KEY, JSON.stringify(legacy));
+  assert.deepEqual(readInvestigationCheckpoint(storage, 1001), legacy);
+  const current = makeInvestigationCheckpoint({ ...legacy, observations: Array(12).fill("A measurement.") }, 1000);
+  assert.equal(current?.version, 2);
+  assert.equal(current?.observations.length, 12);
 });

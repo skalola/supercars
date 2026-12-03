@@ -15,11 +15,8 @@ export function hasReportedVentTemperature(message: string) {
   return [...message.matchAll(ventReading)].length > 0;
 }
 
-export function getHvacMeasurementGuidance(rawSymptom: string, rawFollowUp?: string): ConsumerGuidance | undefined {
-  const message = [rawSymptom, rawFollowUp].filter(Boolean).join(". ");
-  if (!hvacContext.test(message)) return undefined;
-  const report = latestMeasurementReport(rawSymptom, rawFollowUp, hasReportedVentTemperature);
-  const measurements = [...report.matchAll(ventReading)].map(([, side, raw, unit]) => {
+export function readVentMeasurements(report: string) {
+  return [...report.matchAll(ventReading)].map(([, side, raw, unit]) => {
     const value = Number(raw.replace(",", "."));
     const scale = unit?.[0].toUpperCase();
     return {
@@ -29,6 +26,18 @@ export function getHvacMeasurementGuidance(rawSymptom: string, rawFollowUp?: str
       celsius: scale === "F" ? (value - 32) * 5 / 9 : value,
     };
   });
+}
+
+export function readVentTestContext(report: string) {
+  return { sameSettings: identicalSettings.test(report), sameRun: sameRun.test(report),
+    matchingOutlets: comparableOutlets.test(report), mismatch: mismatchedConditions.test(report) };
+}
+
+export function getHvacMeasurementGuidance(rawSymptom: string, rawFollowUp?: string): ConsumerGuidance | undefined {
+  const message = [rawSymptom, rawFollowUp].filter(Boolean).join(". ");
+  if (!hvacContext.test(message)) return undefined;
+  const report = latestMeasurementReport(rawSymptom, rawFollowUp, hasReportedVentTemperature);
+  const measurements = readVentMeasurements(report);
   if (!measurements.length) return undefined;
 
   const baseline = { urgency: "UNDETERMINED", pendingCheck: "VENT_TEMPERATURES", sources: [testSource] } as const;
@@ -63,7 +72,8 @@ export function getHvacMeasurementGuidance(rawSymptom: string, rawFollowUp?: str
     question: "What are the two center vent readings, labeled driver and passenger, or left and right?",
   };
 
-  if (!identicalSettings.test(report) || !sameRun.test(report) || !comparableOutlets.test(report) || mismatchedConditions.test(report)) return {
+  const setup = readVentTestContext(report);
+  if (!setup.sameSettings || !setup.sameRun || !setup.matchingOutlets || setup.mismatch) return {
     ...baseline,
     title: "Check the vent readings under matching conditions",
     detail: "Set both zones alike and use the same fan setting and corresponding front outlets for one comparison.",

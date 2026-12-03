@@ -377,6 +377,26 @@ test("compares mixed-unit vent temperatures after confirming the test setup", as
   expect(requests).toEqual([]);
 });
 
+test("retains an earlier vent reading across a long follow-up and a tab reload", async ({ page }) => {
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("My A/C blows warm.");
+  await first.press("Enter");
+  const followUp = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  for (const note of ["Driver center vent measured 8°C.", "I used a small thermometer.", "The car was parked.", "It was in the shade.", "These are the front outlets."]) {
+    await followUp.fill(note);
+    await followUp.press("Enter");
+  }
+  await page.getByRole("button", { name: "Save in this tab" }).click();
+  await expect(page.getByText("Saved in this tab for up to 24 hours.")).toBeVisible();
+  await page.reload();
+  await page.getByRole("button", { name: "Resume saved investigation" }).click();
+  await followUp.fill("Passenger center vent measured 59°F. Same test, same settings.");
+  await followUp.press("Enter");
+  await expect(page.getByRole("heading", { name: "Compare the center vent temperatures" })).toBeVisible();
+  await expect(page.getByRole("log")).toContainText("passenger vent was warmer by about 7°C (12.6°F)");
+});
+
 test("abstains when the report has no symptom and responds when a later observation indicates danger", async ({ page }) => {
   await page.goto("/mechanic");
   const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
