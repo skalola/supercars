@@ -14,10 +14,13 @@ Select `MAKE` or `GENERATION` holdout. Assign whole groups to either training or
 
 ```sh
 node --import tsx scripts/mechanic-model-lab.ts check /secure/reviewed-edition.json
+node --import tsx scripts/mechanic-model-lab.ts training-readiness /secure/reviewed-edition.json
 node --import tsx scripts/mechanic-model-lab.ts prepare /secure/reviewed-edition.json /secure/new-edition-directory
 ```
 
-The export separates the training messages, unlabeled evaluation messages, and the fingerprint. It removes reviewer and rights-reference metadata from model messages. Keep the original labeled manifest private. Use the same exact file to evaluate both runs.
+The readiness report summarizes train and evaluation coverage by make, system, powertrain, and action. It flags identical normalized symptom and follow-up wording across splits for human review. It reports fixture and reviewed editions as `FIXTURE_ONLY` and `REVIEW_REQUIRED`, respectively. Verify licensing records, reviewer qualifications, similar cases, and comparative model results before choosing whether to fine-tune.
+
+The export separates training messages, unlabeled evaluation messages, and the edition fingerprint and export revision. The model sees case-local evidence IDs and authorized assertions. Keep the labeled manifest, reviewer details, rights references, and original source URLs in the secure workspace. Use the same exact file to evaluate both runs.
 
 ## Compare models
 

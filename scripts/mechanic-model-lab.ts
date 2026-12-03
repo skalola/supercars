@@ -10,6 +10,7 @@ import { mechanic100Coverage } from "@/modules/mechanic-intelligence/domain/mech
 import { runSyntheticMechanicRanking } from "@/modules/benchmarking/domain/mechanic-ranking-fixtures";
 import { runSyntheticMechanicRetrieval } from "@/modules/benchmarking/domain/mechanic-retrieval-fixtures";
 import { compareMechanicMatrix, mechanicMatrixSchema } from "@/modules/benchmarking/domain/mechanic-comparison-matrix";
+import { assessMechanicTrainingEdition, projectMechanicModelInput } from "@/modules/benchmarking/domain/mechanic-training-readiness";
 
 const system = [
   "Return one JSON decision with action, followUp, evidenceIds, and fitmentIds.",
@@ -38,11 +39,11 @@ async function main() {
     return;
   }
   if (!manifestFile || extra.length || !(
-    (["check", "synthetic-baseline", "consumer-baseline"].includes(command) && !first && !second)
+    (["check", "training-readiness", "synthetic-baseline", "consumer-baseline"].includes(command) && !first && !second)
     || (["prepare", "score", "compare-matrix"].includes(command) && first && !second)
     || (command === "compare" && first && second)
   )) {
-    throw new Error("Usage: tsx scripts/mechanic-model-lab.ts coverage | ranking-baseline | retrieval-baseline | check MANIFEST | prepare MANIFEST NEW_DIRECTORY | consumer-baseline MANIFEST | score MANIFEST RUN | compare MANIFEST BASELINE CANDIDATE | compare-matrix MANIFEST MATRIX");
+    throw new Error("Usage: tsx scripts/mechanic-model-lab.ts coverage | ranking-baseline | retrieval-baseline | check MANIFEST | training-readiness MANIFEST | prepare MANIFEST NEW_DIRECTORY | consumer-baseline MANIFEST | score MANIFEST RUN | compare MANIFEST BASELINE CANDIDATE | compare-matrix MANIFEST MATRIX");
   }
 
   const manifestBytes = await readBounded(manifestFile);
@@ -55,19 +56,27 @@ async function main() {
     trainingCases: training.length, evaluationCases: evaluation.length, holdout: manifest.holdout,
   };
 
+  if (command === "training-readiness") {
+    console.log(JSON.stringify(assessMechanicTrainingEdition(manifest, datasetSha256), null, 2));
+    return;
+  }
+
   if (command === "prepare") {
     await mkdir(first, { mode: 0o700 });
-    const prompts = (input: unknown) => [{ role: "system", content: system }, { role: "user", content: JSON.stringify(input) }];
+    const prompts = (input: Parameters<typeof projectMechanicModelInput>[0]) => [
+      { role: "system", content: system }, { role: "user", content: JSON.stringify(projectMechanicModelInput(input)) },
+    ];
     const trainingRows = training.map(({ input, expected }) => ({
       messages: [...prompts(input), { role: "assistant", content: JSON.stringify(expected) }],
     }));
     const evaluationRows = evaluation.map(({ id, input }) => ({ caseId: id, messages: prompts(input) }));
+    const exportDescriptor = { ...descriptor, exportRevision: "mechanic-messages-v2" };
     await Promise.all([
       writeFile(join(first, "train.jsonl"), jsonl(trainingRows), { flag: "wx", mode: 0o600 }),
       writeFile(join(first, "evaluation-inputs.jsonl"), jsonl(evaluationRows), { flag: "wx", mode: 0o600 }),
-      writeFile(join(first, "edition.json"), JSON.stringify(descriptor, null, 2) + "\n", { flag: "wx", mode: 0o600 }),
+      writeFile(join(first, "edition.json"), JSON.stringify(exportDescriptor, null, 2) + "\n", { flag: "wx", mode: 0o600 }),
     ]);
-    console.log(JSON.stringify(descriptor, null, 2));
+    console.log(JSON.stringify(exportDescriptor, null, 2));
     return;
   }
 

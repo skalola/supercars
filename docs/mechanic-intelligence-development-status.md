@@ -163,3 +163,9 @@ One controlled synthetic HVAC case scored two reasoning turns. The structured ra
 The model lab can compare several candidates on the same fingerprinted held-out edition and report safety, evidence coverage, and case-level gains and regressions. It records the declared prompt, retrieval, tool, and ranking differences and requires the same diagnostic profile across runs. Token and cost totals preserve unknown values. Latency deltas require a shared measurement scope.
 
 The offline matrix smoke test compared the public deterministic replay with a scripted delayed-escalation control. It reported three exact cases and zero missed turns for the replay, and two exact cases and one missed safety turn for the control. The replay used zero provider requests. Live candidate performance and costs remain unmeasured. [Comparison matrix instructions](mechanic-training-and-evaluation.md#compare-several-configurations)
+
+### Sprint 7 training edition preflight
+
+The model lab now reports training and evaluation coverage by make, powertrain, system and expected action. It flags identical case wording across the split by case ID for human review. The model-facing export uses case-local citation IDs and authorized assertions. Original source URLs, registry identifiers, review metadata, and evaluation rubrics stay in the private edition.
+
+Both repository editions are synthetic and report `FIXTURE_ONLY`. Independently reviewed data, confirmed source permissions, and comparative model evidence remain prerequisites for a fine-tuning decision. [Training edition instructions](mechanic-training-and-evaluation.md#prepare-an-independently-reviewed-edition)
