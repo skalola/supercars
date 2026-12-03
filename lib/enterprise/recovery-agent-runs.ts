@@ -13,7 +13,7 @@ import { explicitProductConfiguration } from "@/modules/demand-recovery/domain/a
 import { planRecoveryCases } from "@/modules/demand-recovery/domain/recovery-case-planner";
 import { retailerRecoveryAllows } from "@/modules/demand-recovery/domain/retailer-capabilities";
 import { isDiagnosticObjective } from "@/modules/intelligence-orchestration/domain/agent-capability-policy";
-import { evaluateMechanicProviderTrial, evaluateMechanicReasoningTrial, prepareMechanicProviderTrial, prepareMechanicReasoningTrial } from "@/lib/mechanic-assistant/evaluate-provider-trial";
+import { evaluateMechanicProviderTrial, evaluateMechanicReasoningTrial, prepareMechanicProviderTrial, prepareMechanicReasoningTrial, type MechanicEvidenceArm } from "@/lib/mechanic-assistant/evaluate-provider-trial";
 import { MECHANIC_REASONING_REVISION } from "@/modules/intelligence-orchestration/application/reason-about-vehicle";
 import { resolveVehicle } from "@/modules/vehicle-resolution/application/resolve-vehicle";
 import { nhtsaVinIdentityProvider, prismaVehicleCatalogResolver } from "@/lib/vehicles/vehicle-resolution-adapters";
@@ -40,33 +40,47 @@ type RecoveryRunInput = {
   adminEvaluation?: true;
 };
 
-export async function runMechanicProviderEvaluation(input: { organizationId: string; actorUserId: string; idempotencyKey: string; message: string; mode?: "REASONING"; observations?: readonly string[] }) {
+export async function runMechanicProviderEvaluation(input: { organizationId: string; actorUserId: string; idempotencyKey: string; message: string; mode?: "REASONING"; observations?: readonly string[]; evidenceArm?: MechanicEvidenceArm }) {
   const observations = [input.message, ...(input.observations ?? [])];
+  const evidenceArm = input.mode === "REASONING" ? input.evidenceArm : undefined;
   const prepared = input.mode === "REASONING"
-    ? { mode: "REASONING", trial: prepareMechanicReasoningTrial(observations) } as const
+    ? { mode: "REASONING", trial: prepareMechanicReasoningTrial(observations, evidenceArm) } as const
     : { mode: "ORDER", trial: prepareMechanicProviderTrial(input.message) } as const;
   if (!(prepared.mode === "REASONING" ? prepared.trial.input : prepared.trial.selection)) return {
     result: { guidance: prepared.trial.guidance, decision: "DETERMINISTIC" }, replayed: false, providerRequests: 0,
   };
-  const evidence = prepared.mode === "REASONING" ? prepared.trial.input?.engineeringEvidence : undefined;
+  const reasoningInput = prepared.mode === "REASONING" ? prepared.trial.input : null;
+  const evidence = reasoningInput?.engineeringEvidence;
+  if (evidenceArm === "CANDIDATE" && !evidence?.length) {
+    throw new RecoveryAgentRunError("ENGINEERING_EVIDENCE_UNAVAILABLE", 422);
+  }
+  const model = process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-20b";
+  const comparison = evidenceArm && reasoningInput ? {
+    arm: evidenceArm, model,
+    inquirySha256: fingerprint([reasoningInput.observations, reasoningInput.systems]),
+    evidenceIds: evidence?.map(({ id }) => id) ?? [],
+    inputSha256: fingerprint(reasoningInput),
+  } : undefined;
   const source = {
-    version: prepared.mode === "ORDER" ? "mechanic-evaluation-v1"
-      : evidence ? `${MECHANIC_REASONING_REVISION}-engineering` : MECHANIC_REASONING_REVISION,
+    version: comparison ? `${MECHANIC_REASONING_REVISION}-comparison`
+      : prepared.mode === "ORDER" ? "mechanic-evaluation-v1"
+        : evidence ? `${MECHANIC_REASONING_REVISION}-engineering` : MECHANIC_REASONING_REVISION,
     records: [],
   };
   const execution = { ...input, source, adminEvaluation: true as const, idempotencyKey: `mechanic:${fingerprint([input.actorUserId, input.idempotencyKey])}` };
   const run = await reserveRun({ ...execution, inputHash: fingerprint([
     source.version, input.actorUserId, prepared.mode === "REASONING" ? observations : input.message, ...(evidence ? [evidence] : []),
-  ]), provider: "GROQ", model: process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-20b" });
+    ...(comparison ? [comparison] : []),
+  ]), provider: "GROQ", model });
   if (run.replayed) return { result: run.value.result, status: run.value.status, replayed: true, providerRequests: run.value.providerRequests, totalTokens: run.value.totalTokens, durationMs: run.value.durationMs };
   let reserved = 0;
   const reservation = {
     reserve: async (tokens: number) => { await reserveProviderCall(run.value.id, tokens); reserved = tokens; },
   };
   const { guidance, decision, usage, issue, retryAt } = prepared.mode === "REASONING"
-    ? await evaluateMechanicReasoningTrial(prepared.trial, reservation)
+    ? await evaluateMechanicReasoningTrial(prepared.trial, reservation, Boolean(comparison))
     : await evaluateMechanicProviderTrial(prepared.trial, reservation);
-  const result = { guidance, decision, ...(issue ? { issue } : {}) } as unknown as Prisma.InputJsonObject;
+  const result = { guidance, decision, ...(issue ? { issue } : {}), ...(comparison ? { comparison } : {}) } as unknown as Prisma.InputJsonObject;
   const completed = await finishRun(run.value, execution, { status: "COMPLETED", result, lastErrorCode: issue, retryAt,
     ...settleUsage(usage, reserved), completedAt: new Date() }, Boolean(usage && !usage.unknownUsage));
   return { result: completed.result, status: completed.status, replayed: false, providerRequests: completed.providerRequests, totalTokens: completed.totalTokens, durationMs: completed.durationMs };

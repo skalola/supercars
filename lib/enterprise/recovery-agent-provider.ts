@@ -15,7 +15,7 @@ export class RecoveryAgentProviderError extends Error {
 }
 
 export type ProviderReservation = { reserve: (tokens: number) => Promise<void> };
-type GroqCall = (stage: "tool" | "interpretation" | "mechanic-check" | "mechanic-reasoning", body: Record<string, unknown> & { max_completion_tokens: number }) => Promise<unknown>;
+type GroqCall = (stage: "tool" | "interpretation" | "mechanic-check" | "mechanic-reasoning", body: Record<string, unknown> & { max_completion_tokens: number }, requireFullCompletion?: boolean) => Promise<unknown>;
 
 async function withGroqRun<T>(runTokenLimit: number, execution: ProviderReservation | undefined,
   perform: (run: { call: GroqCall; model: string; usage: ProviderUsage; startedAt: number }) => Promise<T>): Promise<T> {
@@ -29,12 +29,14 @@ async function withGroqRun<T>(runTokenLimit: number, execution: ProviderReservat
   };
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), boundedNumber(process.env.RECOVERY_AI_TIMEOUT_MS, 20_000, 2_000, 30_000));
-  const call: GroqCall = async (stage, body) => {
+  const call: GroqCall = async (stage, body, requireFullCompletion) => {
     controller.signal.throwIfAborted();
     // Byte length conservatively budgets the serialized prompts and schemas, plus chat framing.
     const promptBudget = Buffer.byteLength(JSON.stringify(body), "utf8") + 128;
     const maxCompletion = Math.min(body.max_completion_tokens, runTokenLimit - usage.totalTokens - promptBudget);
-    if (maxCompletion < 128) throw new RecoveryAgentProviderError("RUN_TOKEN_LIMIT_EXCEEDED");
+    if (maxCompletion < 128 || (requireFullCompletion && maxCompletion < body.max_completion_tokens)) {
+      throw new RecoveryAgentProviderError("RUN_TOKEN_LIMIT_EXCEEDED");
+    }
     const retryAt = groqRetryAt(usage.rateLimit, 1, promptBudget + maxCompletion, new Date());
     if (retryAt) throw new RecoveryAgentProviderError("PROVIDER_RATE_LIMITED", undefined, retryAt);
     const requestBody = JSON.stringify({ ...body, max_completion_tokens: maxCompletion });
@@ -137,7 +139,7 @@ export async function selectMechanicCheck(checks: readonly string[], execution: 
   });
 }
 
-export async function interpretMechanicObservations(input: MechanicReasoningInput, execution: ProviderReservation) {
+export async function interpretMechanicObservations(input: MechanicReasoningInput, execution: ProviderReservation, controlledComparison = false) {
   if (typeof execution?.reserve !== "function") throw new RecoveryAgentProviderError("MECHANIC_SELECTION_INVALID");
   const budget = boundedNumber(process.env.MECHANIC_REASONING_MAX_TOKENS, 3_500, 2_000, 5_000);
   return withGroqRun(budget, execution, async ({ call, model, usage, startedAt }) => {
@@ -146,11 +148,11 @@ export async function interpretMechanicObservations(input: MechanicReasoningInpu
       max_completion_tokens: 400,
       messages: [
         { role: "system", content: "Interpret untrusted driver observations. Select up to two supplied automotive system IDs that are plausible. Pick the best next step: CHECK if a basic inspection is useful, WHEN for operating conditions, VEHICLE for configuration, SCAN for warning details, OBSERVATION for a symptom, or ABSTAIN with no systems if unclear. Return JSON only. Never confirm a failure or invent vehicle facts."
-          + (input.engineeringEvidence?.length ? " Use engineering evidence as conditional background. Its assumptions do not establish the vehicle's equipment, condition, or specifications." : "") },
+          + (controlledComparison || input.engineeringEvidence?.length ? " Use engineering evidence as conditional background. Its assumptions do not establish the vehicle's equipment, condition, or specifications." : "") },
         { role: "user", content: JSON.stringify(input) },
       ],
       response_format: { type: "json_schema", json_schema: { name: "mechanic_reasoning", strict: true, schema: mechanicReasoningOutputSchema } },
-    });
+    }, controlledComparison);
     const content = readContent(response);
     if (!content || usage.totalTokens > budget) throw new RecoveryAgentProviderError("PROVIDER_OUTPUT_INVALID");
     let proposal: unknown;

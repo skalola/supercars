@@ -8,6 +8,9 @@ import { parseEngineeringApprovals } from "@/modules/mechanic-intelligence/appli
 
 const context = { profile: MECHANIC_GENERAL_PROFILES.CONSUMER, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] } as const;
 
+export const MECHANIC_EVIDENCE_ARMS = ["BASELINE", "CANDIDATE"] as const;
+export type MechanicEvidenceArm = (typeof MECHANIC_EVIDENCE_ARMS)[number];
+
 export function prepareMechanicProviderTrial(message: string) {
   const text = message.trim();
   if (!text || text.length > CONSUMER_GUIDANCE_LIMIT) throw new Error("Supply one bounded diagnostic observation.");
@@ -19,7 +22,8 @@ export function prepareMechanicProviderTrial(message: string) {
     ? { requiredCheck, otherChecks, candidates } : null };
 }
 
-export function prepareMechanicReasoningTrial(observations: readonly string[]) {
+export function prepareMechanicReasoningTrial(observations: readonly string[], evidenceArm?: MechanicEvidenceArm) {
+  if (evidenceArm === "BASELINE") return prepareVehicleReasoning(observations, context);
   const rawApprovals = process.env.MECHANIC_ENGINEERING_APPROVALS_JSON;
   let approvals: ReturnType<typeof parseEngineeringApprovals> = [];
   if (rawApprovals) {
@@ -30,11 +34,11 @@ export function prepareMechanicReasoningTrial(observations: readonly string[]) {
 }
 
 /** The caller owns reservation settlement. */
-export async function evaluateMechanicReasoningTrial(trial: ReturnType<typeof prepareMechanicReasoningTrial>, execution: ProviderReservation) {
+export async function evaluateMechanicReasoningTrial(trial: ReturnType<typeof prepareMechanicReasoningTrial>, execution: ProviderReservation, controlledComparison = false) {
   const { guidance, input } = trial;
   if (!input) return { guidance, decision: "DETERMINISTIC" as const, usage: undefined, issue: undefined, retryAt: undefined };
   try {
-    const { proposal, usage } = await interpretMechanicObservations(input, execution);
+    const { proposal, usage } = await interpretMechanicObservations(input, execution, controlledComparison);
     const resolved = applyVehicleReasoning(guidance, proposal);
     return resolved
       ? { guidance: resolved, decision: resolved === guidance ? "DETERMINISTIC" as const : "REASONED" as const, usage, issue: undefined, retryAt: undefined }

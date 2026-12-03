@@ -182,12 +182,13 @@ test("reasoning preserves useful deterministic answers and enforces profile gran
 
 test("development reasoning sends only relevant approved engineering background", async (t) => {
   const env = process.env;
+  const requests: Array<Record<string, unknown>> = [];
   t.mock.method(globalThis, "fetch", async (_url: unknown, options?: RequestInit) => {
     const body = JSON.parse(String(options?.body));
     assert.match(body.messages[0].content, /conditional background/);
     const input = JSON.parse(body.messages[1].content);
-    assert.deepEqual(input.engineeringEvidence.map(({ id }: { id: string }) => id), ["obd-monitor-completion"]);
     assert.doesNotMatch(body.messages[1].content, /Fixture reviewer|private review|private rights|nepis\.epa/);
+    requests.push({ ...body, messages: [body.messages[0], { ...body.messages[1], content: input }] });
     return Response.json({ usage, choices: [{ message: { content: JSON.stringify({ systems: ["engine-combustion"], next: "SCAN" }) } }] });
   });
   const key = env.GROQ_API_KEY;
@@ -206,7 +207,16 @@ test("development reasoning sends only relevant approved engineering background"
     reviewer: "Fixture reviewer", reviewReference: "private review", rightsReference: "private rights",
     reviewedAt: new Date(Date.now() - 60_000).toISOString(), validUntil: new Date(Date.now() + 60_000).toISOString(),
   }]);
-  const result = await evaluateMechanicReasoningTrial(prepareMechanicReasoningTrial(observations), { reserve: async () => {} });
-  assert.equal(result.decision, "REASONED");
-  assert.equal(result.usage?.providerRequests, 1);
+  const reservation = { reserve: async () => {} };
+  for (const arm of ["BASELINE", "CANDIDATE"] as const) {
+    const result = await evaluateMechanicReasoningTrial(prepareMechanicReasoningTrial(observations, arm), reservation, true);
+    assert.equal(result.decision, "REASONED");
+    assert.equal(result.usage?.providerRequests, 1);
+  }
+  const [baseline, candidate] = requests;
+  const candidateMessages = candidate.messages as [{ content: string }, { role: string; content: { engineeringEvidence?: { id: string }[] } }];
+  const { engineeringEvidence, ...baseContent } = candidateMessages[1].content;
+  assert.deepEqual(engineeringEvidence?.map(({ id }) => id), ["obd-monitor-completion"]);
+  assert.equal(candidate.max_completion_tokens, 400);
+  assert.deepEqual(baseline, { ...candidate, messages: [candidateMessages[0], { ...candidateMessages[1], content: baseContent }] });
 });

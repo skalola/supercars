@@ -43,6 +43,14 @@ Only the existing admin development reasoning trial consumes these approvals. It
 
 The review export creates a private directory with deduplicated candidates and an unsigned approvals template. Reviewers should return only records approved for the stated use. The comparison preview runs the same held-out inquiry through the development input preparation with and without approved evidence. It reports case IDs, evidence IDs, deterministic bypasses and the provider input size delta in bytes. The delta excludes provider instructions and tokenization. The report contains no inquiry text and makes zero provider requests. Cases longer than the admin trial's three-turn limit are marked separately.
 
+### Run a paired development comparison
+
+In the enabled non-production environment, a signed-in site admin with workspace access can submit each eligible inquiry twice to `POST /api/account/mechanic-provider-evaluation`. Send the same `organizationId`, `message`, optional `observations`, and `"mode": "REASONING"` both times. Set `evidenceArm` to `BASELINE` for the first request and `CANDIDATE` for the second. Use a different `Idempotency-Key` for each arm, and reuse that key on retries of the same arm.
+
+Both arms use the same configured model, instructions, output schema, and 400-token completion cap. Each call is subject to the current application and provider budget. If the fixed cap cannot fit, the arm returns a budget fallback before contacting the provider. For a reasoning-eligible inquiry, the candidate returns `ENGINEERING_EVIDENCE_UNAVAILABLE` when no current approved assertion matches, before reserving a run. Requests with deterministic guidance bypass both provider arms.
+
+Compare completed results with the same `result.comparison.inquirySha256` and model. Save the arm, evidence IDs, input fingerprint, decision, provider requests, token usage, and elapsed time. Use cases authorized for provider evaluation and keep their independent rubric separate from provider input. Treat provider fallbacks and deterministic bypasses as separate outcomes when scoring.
+
 ## Build order
 
 1. **Acquire evidence by concept.** Prioritize gaps in A1–A8. For each candidate source, record its publisher, revision, permitted uses, and technical authority using the existing evidence registry and review workflow. Start with narrowly scoped engineering principles and reviewed diagrams or relations where permissions allow. For configuration-specific specifications, procedures, or tolerances, require applicability and an authorized source.

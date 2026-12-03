@@ -63,8 +63,27 @@ test("mechanic provider evaluation enforces admin, workspace, and idempotency bo
     const changed = await page.request.post(endpoint, { headers: reasoningHeaders, data: { ...reasoning, observations: ["It happens on startup."] } });
     expect(changed.status()).toBe(409);
     expect((await page.request.post(endpoint, { headers, data: { ...reasoning, observations: Array(3).fill("too many") } })).status()).toBe(400);
+    expect((await page.request.post(endpoint, { headers, data: { ...data, evidenceArm: "BASELINE" } })).status()).toBe(400);
+    const candidate = await page.request.post(endpoint, { headers: reasoningHeaders, data: { ...reasoning, evidenceArm: "CANDIDATE" } });
+    expect(candidate.status()).toBe(422);
+    expect(await candidate.json()).toEqual({ error: "ENGINEERING_EVIDENCE_UNAVAILABLE" });
+    const urgentCandidate = await page.request.post(endpoint, { headers: reasoningHeaders,
+      data: { organizationId, mode: "REASONING", evidenceArm: "CANDIDATE", message: "My brakes barely work." } });
+    expect(await urgentCandidate.json()).toMatchObject({ providerRequests: 0, result: { decision: "DETERMINISTIC" } });
+    expect((await page.request.post(endpoint, { headers: reasoningHeaders, data: { ...reasoning, evidenceArm: "BASELINE" } })).status()).toBe(409);
+    const baselineHeaders = { ...headers, "Idempotency-Key": "mechanic-reasoning-baseline" };
+    const baselineData = { ...reasoning, evidenceArm: "BASELINE" };
+    const baseline = await page.request.post(endpoint, { headers: baselineHeaders, data: baselineData });
+    expect(baseline.status()).toBe(200);
+    const baselineResult = await baseline.json();
+    expect(baselineResult).toMatchObject({ providerRequests: 0, replayed: false, result: {
+      issue: "PROVIDER_NOT_CONFIGURED",
+      comparison: { arm: "BASELINE", evidenceIds: [], inquirySha256: expect.stringMatching(/^[a-f0-9]{64}$/) },
+    } });
+    expect(await (await page.request.post(endpoint, { headers: baselineHeaders, data: baselineData })).json())
+      .toMatchObject({ replayed: true, result: baselineResult.result });
     const inputs = await db.enterpriseRecoveryAgentRun.findMany({ where: { organizationId }, select: { input: true } });
-    expect(inputs).toHaveLength(2);
+    expect(inputs).toHaveLength(3);
     expect(inputs.map(({ input }) => input)).toContainEqual({ version: "mechanic-reasoning-v1", records: [] });
   } finally {
     await db.enterpriseRecoveryAgentRun.deleteMany({ where: { organizationId } });

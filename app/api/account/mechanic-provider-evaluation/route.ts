@@ -5,12 +5,16 @@ import { getPartnerImportMembership } from "@/lib/enterprise/partner-import-acce
 import { RecoveryAgentRunError, runMechanicProviderEvaluation } from "@/lib/enterprise/recovery-agent-runs";
 import { hasSameCredentialOrigin } from "@/lib/security/credential-origin";
 import { CONSUMER_GUIDANCE_LIMIT } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
+import { MECHANIC_EVIDENCE_ARMS } from "@/lib/mechanic-assistant/evaluate-provider-trial";
 
 const observation = z.string().trim().min(1).max(CONSUMER_GUIDANCE_LIMIT);
 const requestFields = { organizationId: z.string().trim().min(1).max(128), message: observation };
 const requestSchema = z.union([
   z.strictObject(requestFields),
-  z.strictObject({ ...requestFields, mode: z.literal("REASONING"), observations: z.array(observation).max(2).optional() }),
+  z.strictObject({
+    ...requestFields, mode: z.literal("REASONING"), observations: z.array(observation).max(2).optional(),
+    evidenceArm: z.enum(MECHANIC_EVIDENCE_ARMS).optional(),
+  }),
 ]);
 const keySchema = z.string().trim().min(1).max(160);
 const headers = { "Cache-Control": "private, no-store" };
