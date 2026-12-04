@@ -10,6 +10,31 @@ type SourceReference = {
 };
 
 export const mechanic100Sources = {
+  hondaOilPressureWarning: {
+    sourceType: "OEM", title: "Honda low engine oil pressure warning", revision: "2025 Pilot owner's manual",
+    href: "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT902525IOM/enu/details/131247047-15984.html",
+    applicability: "Scoped owner warning example. Follow the exact vehicle’s manual.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  gmOilPressureMeasurement: {
+    sourceType: "OEM", title: "GM physical oil-pressure and test-port example", revision: "24-NA-173, September 2024",
+    href: "https://static.nhtsa.gov/odi/tsbs/2024/MC-11009029-0001.pdf#page=2",
+    applicability: "Scoped GM engines and build ranges. Pressure readings and thresholds depend on test port and operating conditions.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  subaruNetworkCodes: {
+    sourceType: "OEM", title: "Subaru network code and module supply diagnostics", revision: "Tech Tips, October 2021",
+    href: "https://static.nhtsa.gov/odi/tsbs/2021/MC-10203860-0001.pdf#page=6",
+    applicability: "Subaru example of comparing reporting modules with missing modules and checking shared power and grounds.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  subaruNetworkTopology: {
+    sourceType: "OEM", title: "Subaru CAN network topology diagnostic example", revision: "Tech Tips, January 2023",
+    href: "https://static.nhtsa.gov/odi/tsbs/2023/MC-10232232-0001.pdf#page=5",
+    applicability: "Illustrates differences among Subaru network configurations. Network targets depend on the bus and test point.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  stellantisNetworkSplice: {
+    sourceType: "OEM", title: "Stellantis shared network splice example", revision: "S2008000074, May 2020",
+    href: "https://static.nhtsa.gov/odi/tsbs/2020/MC-10176541-9999.pdf#page=1",
+    applicability: "Scoped engineering case illustrating multiple CAN reports associated with a shared connection.", use: "PUBLIC_LINK_REFERENCE",
+  },
   sachsClutchSlip: {
     sourceType: "PART_MANUFACTURER", title: "SACHS manual clutch slip causes", revision: "Public technical reference",
     href: "https://www.sachsperformance.com/en/sachs-service-clutch-slips",

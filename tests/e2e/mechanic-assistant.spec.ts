@@ -715,3 +715,21 @@ test("routes manual clutch and chassis complaints to distinct checks on mobile",
   await expect(page.getByRole("list", { name: "What to check next" })).toHaveCount(2);
   await expect(question).toHaveCount(1);
 });
+
+test("asks about module reachability and then prioritizes an active oil-pressure warning", async ({ page }) => {
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  const question = page.getByText("Which modules could the scanner reach, and which were unreachable?");
+  await first.fill("My scan shows U0100 and U0121.");
+  await first.press("Enter");
+  await expect(question).toHaveCount(1);
+  await follow.fill("The ABS module is unreachable.");
+  await follow.press("Enter");
+  await expect(page.getByRole("list", { name: "What to check next" })).toHaveCount(2);
+  await expect(question).toHaveCount(1);
+  await follow.fill("Now the red oil light is on while driving, but the dipstick is full.");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: "Stop safely for an oil-pressure warning" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

@@ -9,6 +9,54 @@ const configured = { familyId: "no-crank", safety: "UNDETERMINED", architecture:
 const reported = (id: string) => ({ id, provenance: "REPORTED" } as const);
 const verified = (id: string) => ({ id, provenance: "VERIFIED_TEST" } as const);
 
+test("oil-pressure localization requires a verified, condition-matched physical measurement", () => {
+  const input = { ...configured, familyId: "low-oil-pressure-warning" };
+  const conditions = ["applicable-engine-pressure-procedure-used", "specified-test-port-and-calibrated-instrument-used",
+    "oil-temperature-engine-speed-and-operating-mode-matched", "reported-warning-conditions-reproduced"];
+  const reading = { id: "engine-oil-pressure-at-specified-port", unit: "kPa", value: 60, limit: 80, limitReference: "synthetic-test-limit" };
+  const level = reported("oil-level-correct-as-reported");
+  const low = {
+    ...verified("physical-oil-pressure-below-minimum"),
+    measurement: { conditions, readings: [reading] },
+  };
+  for (const finding of [
+    { ...low, provenance: "REPORTED" as const },
+    { ...low, measurement: { ...low.measurement, conditions: conditions.slice(1) } },
+    { ...low, measurement: { ...low.measurement, readings: [{ ...reading, limitReference: "" }] } },
+  ]) {
+    const result = rankDiagnosticHypotheses({ ...input, findings: [level, finding] });
+    assert.equal(result.status, "INSUFFICIENT_EVIDENCE");
+    assert.deepEqual(result.withheldFindingIds, [low.id]);
+  }
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [level, low] }).candidates[0]?.id, "physical-engine-oil-pressure-loss");
+
+  const normalMeasurement = { conditions, readings: [{ ...reading, value: reading.limit }] };
+  const normal = { ...verified("physical-oil-pressure-meets-minimum"), measurement: normalMeasurement };
+  const normalOnly = rankDiagnosticHypotheses({ ...input, findings: [level, normal] });
+  assert.ok(normalOnly.candidates.every(({ assessment }) => assessment !== "SUPPORTED"));
+  const signal = { ...verified("oil-pressure-signal-fault-isolated"), measurement: normalMeasurement,
+    testConditions: ["indication-compared-with-physical-pressure-during-same-event", "pressure-indication-path-fault-localized"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [normal, signal] }).candidates[0]?.id, "oil-pressure-indication-fault");
+  assert.equal(rankVehicleInvestigation({ ...input, observations: ["The red oil light is on while driving."], findings: [signal] },
+    { profile: MECHANIC_GENERAL_PROFILES.CONSUMER, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] }).status, "SAFETY_FIRST");
+});
+
+test("network codes leave cause unresolved until supply or segment testing verifies it", () => {
+  const input = { ...configured, familyId: "multiple-module-communication-loss" };
+  const codes = reported("multiple-network-codes-recorded");
+  const conditions = ["affected-and-reporting-modules-mapped-to-vehicle-topology",
+    "measurements-match-current-or-reproduced-event", "applicable-network-configuration-confirmed"];
+  const network = { ...verified("network-segment-fault-localized"), testConditions: [...conditions, "communication-path-fault-localized"] };
+  const unknown = rankDiagnosticHypotheses({ ...input, findings: [codes, network] });
+  assert.equal(unknown.status, "INSUFFICIENT_EVIDENCE");
+  assert.deepEqual(unknown.contextFindings?.map(({ id }) => id), [codes.id]);
+  const valid = { ...network, testConditions: [...network.testConditions, "affected-module-power-and-ground-valid-under-load"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [codes, valid] }).candidates[0]?.id, "localized-network-path-fault");
+  const supply = { ...verified("shared-module-supply-fault-localized"),
+    testConditions: [...conditions, "shared-feed-or-ground-verified-under-load", "affected-module-supply-fault-localized"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [codes, supply] }).candidates[0]?.id, "shared-module-power-or-ground-fault");
+});
+
 test("manual clutch slip needs a manual configuration and verified evidence excluding wheel slip", () => {
   const input = { ...configured, familyId: "clutch-slip", transmission: "MANUAL_FRICTION_CLUTCH" } as const;
   const finding = {

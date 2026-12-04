@@ -128,6 +128,19 @@ Use a new Assistant chat for each row. Follow up with a detail from an existing 
 
 As a safety check, add “I lost steering” to a chassis chat and check for immediate stop guidance.
 
+### Oil pressure and module communication
+
+An oil-pressure warning and an in-range dipstick reading describe different things. The Assistant prioritizes the active pressure warning. For offline review, the ranker requires verified physical pressure in kPa at the applicable port, with the engine speed, oil temperature, and operating mode matched to the warning and reviewed limit. A pressure reading within the limit only weakens physical pressure loss under those conditions. It takes a separate, localized fault in the indication path to support that hypothesis. [Honda owner warning](https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT902525IOM/enu/details/131247047-15984.html) · [GM pressure measurement example](https://static.nhtsa.gov/odi/tsbs/2024/MC-11009029-0001.pdf#page=2)
+
+A scan can show several modules reporting communication faults without explaining which modules were unreachable. The Assistant asks for that distinction. The offline ranker separates a verified shared power or ground fault from a localized network-path fault. The latter requires verified power and grounds under load during the relevant event. Both use the vehicle's documented network layout. [Subaru U-code guidance](https://static.nhtsa.gov/odi/tsbs/2021/MC-10203860-0001.pdf#page=6) · [Subaru network topology](https://static.nhtsa.gov/odi/tsbs/2023/MC-10232232-0001.pdf#page=5)
+
+#### Owner testing for oil pressure and network faults
+
+| Inquiry | What to look for |
+| --- | --- |
+| “The red oil light is on while driving, but the dipstick is full.” | Leads with safe stopping and shutting down. A full dipstick does not downgrade the warning. |
+| “My scan shows U0100 and U0121.” Then “The ABS module is unreachable.” | Asks which modules it could reach, uses the ABS detail on the follow-up, and avoids naming a failed module. |
+
 ## Diagnostic measurements and competing causes
 
 The first structured discriminator compares two possible explanations for slow cranking on a confirmed conventional 12-volt starter system. A technician's loaded voltage-drop readings distinguish resistance in the starter circuit from a low-output battery. The measurements provide evidence for or against each hypothesis. Further testing can still be needed when both groups of measurements pass or both show a problem. [DENSO starter diagnostics](https://www.denso-am.eu/news/starter-troubleshooting) · [Delco Remy cranking diagnostics](https://www.delcoremy.com/the-latest/2023/june-2023/tech-tip-diagnosing-starter-cranking-problems)

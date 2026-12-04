@@ -14,6 +14,7 @@ import { hasAmbiguousScanCode, normalizeDiagnosticWording } from "./diagnostic-w
 import { findVehicleDiagnosticReferences, type DiagnosticBulletinLink, type DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
 import { capabilityAllowed, isDiagnosticObjective } from "@/modules/intelligence-orchestration/domain/agent-capability-policy";
 import { MECHANIC_GENERAL_PROFILES } from "./assistant-profiles";
+import { getModuleNetworkGuidance } from "./module-network-guidance";
 
 export const CONSUMER_GUIDANCE_LIMIT = 500;
 const recallSource = { label: "NHTSA recall lookup", href: "https://www.nhtsa.gov/recalls" };
@@ -95,6 +96,11 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   const legacy = getLegacyScanGuidance(rawSymptom, rawFollowUp);
   if (legacy) return legacy;
   if (heavyDuty) return heavyDuty;
+  const network = getModuleNetworkGuidance(message);
+  if (network) return codeGuidance ? {
+    ...codeGuidance, ...network,
+    sources: [...new Map([...codeGuidance.sources, ...network.sources].map((source) => [source.href, source])).values()],
+  } : network;
   if (codeGuidance) {
     const diesel = getDieselCheckProgress(message);
     const progress = diesel ?? getEvCheckProgress(message);
