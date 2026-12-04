@@ -1,3 +1,4 @@
+import { threadIntegrityGuidance } from "./thread-integrity-guidance";
 import { variableLiftGuidance } from "./variable-lift-guidance";
 import { headJointGuidance } from "./head-joint-guidance";
 import { camSupportGuidance } from "./cam-support-guidance";
@@ -68,6 +69,8 @@ export function getMechanicalMeasurementGuidance(raw: string, earlier?: string):
     .replace(/\bplus\s+(?=[.\d])/g, "+");
   const sealing = cylinderSealingGuidance(text, earlier);
   if (sealing) return sealing;
+  const threads = threadIntegrityGuidance(text, earlier);
+  if (threads) return threads;
   const joint = headJointGuidance(text, earlier);
   if (joint) return joint;
   const camSupport = camSupportGuidance(text, earlier);

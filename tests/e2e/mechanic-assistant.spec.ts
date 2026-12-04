@@ -1581,3 +1581,17 @@ test("compares retainer travel across lift modes in a mobile follow-up", async (
   await expect(page.getByText(/4.5 mm more peak travel/i)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("compares the block pitch supplied in a mobile head-bolt follow-up", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("Cylinder head bolt marked M10 x 1.25.");
+  await first.press("Enter");
+  await expect(page.getByText(/what metric diameter and pitch are specified for the block hole/i)).toBeVisible();
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("M10 x 1.5");
+  await follow.press("Enter");
+  await expect(page.getByText(/the pitch differs/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

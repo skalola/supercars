@@ -12,6 +12,7 @@ export const aseGuide = {
 // A candidate supports a part of this specific task. Other numbering in the
 // same category does not inherit that evidence. Model-specific scope travels with it.
 const taskEvidence: Record<string, string> = {
+  "A1.B.18": "block-thread-insert-eligibility",
   "A1.B.17": "variable-lift-rocker-coupling",
   "A1.B.15": "head-joint-friction-and-clamp-load",
   "A1.B.13": "camshaft-support-common-axis",
@@ -57,6 +58,7 @@ const taskEvidence: Record<string, string> = {
 
 // Retain the existing diagnostic-family candidate alongside its measurement evidence.
 const supportingAssertions: Record<string, readonly string[]> = {
+  "A1.B.18": ["metric-thread-diameter-and-pitch", "head-fastener-obstructed-entry", "thread-cleaning-and-material-loss", "2az-fe-thread-repair-hole-location", "head-bolt-diameter-at-inspection-points", "head-bolt-bottoming-and-blind-hole-fluid"],
   "A1.B.17": ["variable-lift-operating-conditions", "rocker-oil-switch-evidence", "eccentric-shaft-variable-lift", "sliding-cam-profile-and-duration", "electrohydraulic-intake-lift-transmission", "variable-cam-phase-command-feedback", "valve-motion-measurement-location"],
   "A1.B.15": ["head-joint-sealed-passages", "head-joint-staged-tightening", "head-bolt-yield-and-reuse-policy", "head-bolt-diameter-at-inspection-points", "head-bolt-bottoming-and-blind-hole-fluid", "head-gasket-bank-and-orientation", "head-gasket-coolant-metering", "head-gasket-coating-and-sealant", "head-gasket-finish-and-contact"],
   "A1.B.13": ["camshaft-cap-and-housing-serviceability", "camshaft-cap-position-and-clamping", "camshaft-journal-runout-on-supports", "camshaft-journal-local-clearance", "camshaft-thrust-travel"],
