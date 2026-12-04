@@ -1468,3 +1468,17 @@ test("compares a valve spring seat reading with a supplied range on mobile", asy
   await expect(page.getByText(/Seat load is 2 lbf below the supplied minimum/)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("identifies a displaced valve keeper in a mobile inspection follow-up", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("How do I check valve retention after a spring change?");
+  await first.press("Enter");
+  await expect(page.getByText(/are both keepers present/i)).toBeVisible();
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("One keeper is sitting higher than the other.");
+  await follow.press("Enter");
+  await expect(page.getByText(/keep the engine off until the valve is securely retained/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

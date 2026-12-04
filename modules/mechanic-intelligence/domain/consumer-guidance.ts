@@ -1,3 +1,4 @@
+import { valveRetentionGuidance } from "./valve-retention-guidance";
 import { getMechanicalMeasurementGuidance } from "./mechanical-measurement-guidance";
 import { getStartAttemptGuidance } from "./start-attempt-guidance";
 import { getDriverObservationGuidance } from "./driver-observation-guidance";
@@ -127,6 +128,8 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   if (heavyDuty) return heavyDuty;
   const startingCharging = getStartingChargingGuidance(message);
   if (startingCharging?.urgency === "IMMEDIATE") return startingCharging;
+  const retention = valveRetentionGuidance(rawFollowUp ?? rawSymptom, rawFollowUp ? rawSymptom : undefined);
+  if (retention?.urgency === "IMMEDIATE") return retention;
   const coolingConfiguration = getCoolingConfigurationQuestion(message);
   if (coolingConfiguration) return coolingConfiguration;
   const airConfiguration = getAirConfigurationQuestion(message);
@@ -156,6 +159,7 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   };
 
   if (propulsion) return propulsion;
+  if (retention) return retention;
   const mechanicalMeasurement = getMechanicalMeasurementGuidance(rawFollowUp ?? rawSymptom, rawFollowUp ? rawSymptom : undefined);
   if (mechanicalMeasurement) return mechanicalMeasurement;
   if (electricalCircuit) return electricalCircuit;
