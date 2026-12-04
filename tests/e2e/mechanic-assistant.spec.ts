@@ -1511,3 +1511,17 @@ test("compares a cylinder head deck measurement with the limit supplied on mobil
   await expect(page.getByText(/0.03 mm above the supplied limit/i)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("compares a valve seat width with its matching specification on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("Exhaust valve seat width measured 1.1 mm.");
+  await first.press("Enter");
+  await expect(page.getByText(/what width range does the manual specify/i)).toBeVisible();
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("Exhaust width range 1.3 to 1.6 mm.");
+  await follow.press("Enter");
+  await expect(page.getByText(/0.2 mm below the supplied minimum/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

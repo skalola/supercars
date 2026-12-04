@@ -12,6 +12,7 @@ export const aseGuide = {
 // A candidate supports a part of this specific task. Other numbering in the
 // same category does not inherit that evidence. Model-specific scope travels with it.
 const taskEvidence: Record<string, string> = {
+  "A1.B.3": "valve-seat-width-and-matching-valve",
   "A1.B.2": "head-deck-gap-and-inspection-span",
   "A1.B.6": "stem-seal-service-and-valve-support",
   "A1.B.5": "split-keeper-seating-and-valve-retention",
@@ -52,6 +53,7 @@ const taskEvidence: Record<string, string> = {
 
 // Retain the existing diagnostic-family candidate alongside its measurement evidence.
 const supportingAssertions: Record<string, readonly string[]> = {
+  "A1.B.3": ["valve-face-contact-band-location", "valve-seat-interference-and-witness-mark", "valve-seat-runout-relative-to-guide", "valve-seat-contact-and-sealing-verification"],
   "A1.B.2": ["head-gasket-finish-and-contact", "surface-profile-roughness-parameter", "head-deck-erosion-and-machining-allowance", "head-coolant-jacket-leak-localization"],
   "A1.B.6": ["valve-stem-oil-metering-and-seal-design", "seal-lip-and-guide-oil-entry", "valve-guide-diametral-clearance", "startup-oil-smoke-source-ambiguity"],
   "A1.B.5": ["retainer-cone-and-keeper-contact", "valve-stem-groove-condition", "keeper-retainer-taper-and-stem-fit"],
