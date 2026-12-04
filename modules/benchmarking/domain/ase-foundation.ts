@@ -12,6 +12,11 @@ export const aseGuide = {
 // A candidate supports a part of this specific task. Other numbering in the
 // same category does not inherit that evidence. Model-specific scope travels with it.
 const taskEvidence: Record<string, string> = {
+  "A1.B.7": "valve-guide-diametral-clearance", "A1.C.10": "installed-bearing-diametral-clearance",
+  "A1.C.19": "flywheel-full-sweep-indication", "A2.A.13": "engine-turbine-speed-difference",
+  "A2.A.4": "transmission-level-test-temperature", "A2.B.12": "transmission-level-test-temperature",
+  "A2.C.19": "clutch-pack-apply-clearance", "A2.C.20": "clutch-pack-apply-clearance",
+  "A3.A.9": "flywheel-full-sweep-indication",
   "A1.A.3": "cranks-without-starting", "A1.A.9": "low-cylinder-compression",
   "A1.A.10": "low-cylinder-compression", "A1.B.14": "four-stroke-cam-and-crank-speed",
   "A1.D.1": "low-oil-pressure-warning", "A1.D.2": "oil-leak-after-service",

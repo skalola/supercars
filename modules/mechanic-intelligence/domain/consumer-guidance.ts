@@ -1,3 +1,4 @@
+import { getMechanicalMeasurementGuidance } from "./mechanical-measurement-guidance";
 import { getStartAttemptGuidance } from "./start-attempt-guidance";
 import { getDriverObservationGuidance } from "./driver-observation-guidance";
 import { getElectricPropulsionGuidance } from "./electric-propulsion-guidance";
@@ -155,6 +156,8 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   };
 
   if (propulsion) return propulsion;
+  const mechanicalMeasurement = getMechanicalMeasurementGuidance(rawFollowUp ?? rawSymptom, rawFollowUp ? rawSymptom : undefined);
+  if (mechanicalMeasurement) return mechanicalMeasurement;
   if (electricalCircuit) return electricalCircuit;
   if (startingCharging) return startingCharging;
   const batteryMeasurement = getBatteryMeasurementGuidance(rawSymptom, rawFollowUp);

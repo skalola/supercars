@@ -1,3 +1,4 @@
+import { mechanicalMeasurements, transmissionServiceEvidence } from "./mechanical-measurement-evidence";
 import { automotiveCompetencyCoverage, getAutomotiveCompetency } from "./automotive-competencies";
 
 const repository = "https://github.com/modelica/ModelicaStandardLibrary";
@@ -100,6 +101,8 @@ type Assertion = Readonly<{
 // Original summaries of bounded engineering models. They supply neither vehicle
 // specifications nor review approval for diagnostic, commercial or training use.
 const assertions: readonly Assertion[] = [
+  ...Object.values(mechanicalMeasurements),
+  ...Object.values(transmissionServiceEvidence),
   {
     id: "net-torque-and-inertia",
     competencyIds: ["rotating-assembly-geometry", "automatic-shift-behavior"],

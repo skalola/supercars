@@ -1375,3 +1375,12 @@ test("distinguishes a quiet Prius from a failed start using the Ready indicator 
   await expect(page.getByRole("heading", { name: "Ready is on even though the engine is quiet" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("interprets measured converter slip on the consumer Assistant", async ({ page }) => {
+  await page.goto("/mechanic");
+  const message = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await message.fill("TCC commanded locked, steady load. Engine speed 2045 rpm, turbine speed 1990 rpm. The maximum slip is 25 rpm. What is the slip?");
+  await message.press("Enter");
+  await expect(page.getByText(/2045 − 1990 = 55 rpm.*30 rpm above/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
