@@ -1,3 +1,5 @@
+import { describeDiagnosticCheck } from "./family-symptom-guidance";
+import { coolingEvidence } from "./cooling-evidence";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { hasReportedBatteryVoltage } from "./battery-measurement-guidance";
 import { hasReportedVentTemperature, unevenVentSource as ventSource } from "./hvac-measurement-guidance";
@@ -58,7 +60,7 @@ type CheckProgress = Partial<Pick<ConsumerGuidance, "detail" | "question" | "nex
 export function hasContextualSafetyChange(system: "brakes" | "cooling", message: string, followUp?: string) {
   if (!followUp) return false;
   if (system === "brakes") return /\bbrak\w*\b/i.test(message) && worseningBrake.test(followUp);
-  return /\b(?:coolant|temperature|radiator|cooling)\b/i.test(message) && contextualOverheating.test(followUp);
+  return /\b(?:coolant|temperature|radiator|cooling|overheats?|overheating|P0128|P0116|P0480)\b/i.test(message) && contextualOverheating.test(followUp);
 }
 
 export function getVehicleCheckProgress(system: string, message: string): CheckProgress | undefined {
@@ -131,21 +133,18 @@ export function getVehicleCheckProgress(system: string, message: string): CheckP
     };
     if (fanNotSeen.test(message)) return {
       detail: "The fan observation helps the shop decide what to test. A fan’s operating conditions vary by vehicle.",
-      nextChecks: ["Tell the shop when the temperature was climbing and that you did not see the fan run. Ask it to check the fan command, power supply and fan operation. Keep clear of fans and avoid running the engine to reproduce the problem."],
+      ...describeDiagnosticCheck(coolingEvidence["intermittent-cooling-fan"].checks[0]),
       pendingCheck: "COOLING_OBSERVATION",
-      sources: [coolingSource],
     };
     if (trafficHeat.test(message) && normalMoving.test(message) && !hotAtSpeed.test(message)) return {
       detail: "Temperature rising in traffic and falling once moving makes low-speed airflow a useful first lead.",
-      nextChecks: ["Based on what you already observed, ask the shop to check whether the cooling fans are being commanded and running and whether airflow through the radiator is blocked. Keep clear of fans and leave hot caps closed."],
+      ...describeDiagnosticCheck(coolingEvidence["overheating-at-idle"].checks[0]),
       pendingCheck: "COOLING_OBSERVATION",
-      sources: [coolingSource],
     };
     if (hotAtSpeed.test(message)) return {
       detail: "Heat that also builds at road speed calls for a wider cooling-system check.",
-      nextChecks: ["Share whether the temperature rises at idle as well. Ask the shop to check the actual coolant-temperature reading, coolant circulation, and radiator condition against the vehicle’s service information."],
+      ...describeDiagnosticCheck(coolingEvidence["overheating-at-speed"].checks[0]),
       pendingCheck: "COOLING_OBSERVATION",
-      sources: [coolingSource],
     };
     return {
       detail: "Temperature changes and a falling coolant level are separate clues. Use observations from trips you already took.",

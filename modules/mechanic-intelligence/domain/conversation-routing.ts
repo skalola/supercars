@@ -1,3 +1,4 @@
+import { getCoolingFamilyGuidance } from "./cooling-guidance";
 import { getConsumerGuidance } from "./consumer-guidance";
 import { extractDiagnosticCodes, getDiagnosticCodeReference } from "./diagnostic-code-reference";
 import type { DiagnosticInvestigation } from "./diagnostic-investigation";
@@ -10,7 +11,7 @@ import { isDieselColdStartIssue } from "./diesel-cold-start-guidance";
 
 const codeSystems = {
   MISFIRE: "engine-combustion", FUEL_TRIM: "fuel-delivery", FUEL_PRESSURE: "fuel-delivery", EVAP: "exhaust-emissions", DIESEL_AFTERTREATMENT: "diesel",
-  CATALYST: "exhaust-emissions", BOOST: "air-and-boost", INTAKE_AIR: "air-and-boost", CAM_CRANK: "engine-combustion", TRANSMISSION_TEMPERATURE: "transmission",
+  COOLING: "cooling", CATALYST: "exhaust-emissions", BOOST: "air-and-boost", INTAKE_AIR: "air-and-boost", CAM_CRANK: "engine-combustion", TRANSMISSION_TEMPERATURE: "transmission",
 };
 const newQuestion = /\b(?:new (?:issue|problem|question)|separate (?:issue|problem|question)|unrelated)\b/i;
 const returnToIssue = /\b(?:back to|return to|about (?:the|that|my) earlier|revisit)\b/i;
@@ -22,7 +23,9 @@ function subjectOf(message: string) {
   if (getCabinElectricalGuidance(text)) return "body-interior";
   if (isDieselColdStartIssue(text)) return "diesel";
   const code = extractDiagnosticCodes(text).map(getDiagnosticCodeReference).find(Boolean);
-  return code ? codeSystems[code.family] : VEHICLE_SYSTEM_KNOWLEDGE.find(({ symptom }) => symptom.test(text))?.id;
+  if (code) return codeSystems[code.family];
+  if (getCoolingFamilyGuidance(text)) return "cooling";
+  return VEHICLE_SYSTEM_KNOWLEDGE.find(({ symptom }) => symptom.test(text))?.id;
 }
 
 export function splitDistinctMechanicInquiries(message: string, identity: DiagnosticVehicleIdentity) {

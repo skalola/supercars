@@ -1171,3 +1171,16 @@ test("separates opposite boost codes before offering diagnostic checks", async (
   await expect(page.getByText(/save the freeze frame and status for each boost code separately/i)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("escalates a cooling-code inquiry when the gauge subsequently reaches red", async ({ page }) => {
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("P0128, do I need a thermostat?");
+  await first.press("Enter");
+  await expect(page.getByRole("list", { name: "What to check next" })).toContainText("compare the warm-up curve");
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("Now it’s in the red");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: "Pull over safely for an overheating engine" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

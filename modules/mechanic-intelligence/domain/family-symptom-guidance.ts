@@ -13,6 +13,13 @@ const negative = /\b(?:no|not|never|without|ruled out|no longer|doesn't|don't|di
 const batteryElectric = /\b(?:battery[- ]electric|fully electric|all[- ]electric|bev)\b/;
 const diesel = /\b(?:diesel|tdi|duramax|power\s*stroke)\b/;
 
+export function describeDiagnosticCheck(check: DiagnosticFamily["checks"][number]) {
+  return {
+    nextChecks: [check.action, check.prerequisite],
+    sources: check.sources.map((id) => ({ label: mechanic100Sources[id].title, href: mechanic100Sources[id].href })),
+  };
+}
+
 export function createFamilyGuidance(families: Record<string, DiagnosticFamily>) {
   const patterns = Object.entries(families).map(([id, family]) => ({
     id, family, phrases: family.symptomVariants.map(searchable),
@@ -37,8 +44,7 @@ export function createFamilyGuidance(families: Record<string, DiagnosticFamily>)
       const check = family.checks[0];
       return {
         urgency: "UNDETERMINED", title: family.title, detail: family.requirements[0],
-        nextChecks: [check.action, check.prerequisite],
-        sources: check.sources.map((id) => ({ label: mechanic100Sources[id].title, href: mechanic100Sources[id].href })),
+        ...describeDiagnosticCheck(check),
       };
     }
   };

@@ -1,3 +1,4 @@
+import { getCoolingFamilyGuidance } from "./cooling-guidance";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { VEHICLE_SYSTEM_KNOWLEDGE } from "./vehicle-system-knowledge";
 import { getSystemDiagnosticKnowledge } from "./vehicle-system-relationships";
@@ -57,12 +58,17 @@ export function getVehicleSystemGuidance(message: string, followUp?: string, veh
   const railPressure = getRailPressureCheckProgress(message);
   if (railPressure) return { urgency: "UNDETERMINED", title: "Compare rail pressure in the same event", ...railPressure };
   const weakAirflowReported = weakVentAirflow.test(message);
-  const symptom = VEHICLE_SYSTEM_KNOWLEDGE.find((system) => system.symptom.test(message) || (system.id === "hvac" && weakAirflowReported));
+  const coolingFamily = getCoolingFamilyGuidance(message);
+  const symptom = VEHICLE_SYSTEM_KNOWLEDGE.find((system) => coolingFamily
+    ? system.id === "cooling" : system.symptom.test(message) || (system.id === "hvac" && weakAirflowReported));
   if (symptom) {
     const vehicleReferences = findVehicleDiagnosticReferences(message, [], vehicle, symptom.id);
     const nextCheck = symptom.refinements?.find(({ match }) => match.test(message))?.nextCheck
       ?? getSystemDiagnosticKnowledge(symptom.id)?.inspection.steps[0] ?? symptom.nextCheck;
     const progress = getVehicleCheckProgress(symptom.id, message);
+    if (coolingFamily && !progress?.nextChecks && !progress?.question) {
+      return { ...coolingFamily, pendingCheck: "COOLING_OBSERVATION", vehicleReferences };
+    }
     return {
       urgency: "UNDETERMINED",
       title: symptom.title,

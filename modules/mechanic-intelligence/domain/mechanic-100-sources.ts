@@ -1,3 +1,4 @@
+import { coolingSources } from "./cooling-sources";
 import { airAndBoostSources } from "./air-and-boost-sources";
 import { engineCombustionSources } from "./engine-combustion-sources";
 import type { MechanicEvidence } from "./contracts";
@@ -14,6 +15,7 @@ type SourceReference = {
 
 export const mechanic100Sources = {
   ...fuelAndDieselSources,
+  ...coolingSources,
   ...airAndBoostSources,
   ...engineCombustionSources,
   hondaDoorActuator: {

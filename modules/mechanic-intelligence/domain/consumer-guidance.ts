@@ -1,3 +1,4 @@
+import { getCoolingConfigurationQuestion, reportsActiveTemperatureWarning } from "./cooling-guidance";
 import { getAirAndBoostGuidance, getAirConfigurationQuestion } from "./air-and-boost-guidance";
 import { getEngineCombustionGuidance } from "./engine-combustion-guidance";
 import { getFuelDeliveryGuidance, getFuelSafetyGuidance } from "./fuel-delivery-guidance";
@@ -80,7 +81,7 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   }
 
   if (/\b(?:engine (?:is )?(?:overheating|temperature (?:is )?too hot)|temperature gauge (?:is |went )?(?:in|into|at) the red|steam (?:is )?(?:coming |pouring )?(?:from|out of) (?:under )?(?:the )?(?:hood|bonnet))\b/i.test(message)
-    || hasContextualSafetyChange("cooling", message, followUp)) return {
+    || reportsActiveTemperatureWarning(message) || hasContextualSafetyChange("cooling", message, followUp)) return {
     urgency: "IMMEDIATE", title: "Pull over safely for an overheating engine",
     detail: "Stop driving and follow the overheating instructions in your owner’s manual. Leave the hood closed if steam is coming out, and leave cooling-system caps closed while the engine is hot. Arrange roadside help if the warning persists or there is a leak.",
     sources: [coolingSource],
@@ -101,6 +102,8 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   const legacy = getLegacyScanGuidance(rawSymptom, rawFollowUp);
   if (legacy) return legacy;
   if (heavyDuty) return heavyDuty;
+  const coolingConfiguration = getCoolingConfigurationQuestion(message);
+  if (coolingConfiguration) return coolingConfiguration;
   const airConfiguration = getAirConfigurationQuestion(message);
   if (airConfiguration) return airConfiguration;
   const network = getModuleNetworkGuidance(message);

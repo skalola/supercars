@@ -1,3 +1,4 @@
+import { getVehicleCheckProgress } from "./vehicle-check-follow-up";
 import { getAirAndBoostGuidance } from "./air-and-boost-guidance";
 import { getEngineCombustionGuidance } from "./engine-combustion-guidance";
 import type { ConsumerGuidance } from "./consumer-guidance";
@@ -133,6 +134,8 @@ export function getDiagnosticCodeGuidance(symptom: string, followUp: string | un
       : entry.explanation;
   const misfireProgress = entry.family === "MISFIRE" ? getMisfireCheckProgress(text, updatedMisfire) : undefined;
 
+  const coolingProgress = entry.family === "COOLING" && followUp ? getVehicleCheckProgress("cooling", text) : undefined;
+  const followUpProgress = misfireProgress ?? (coolingProgress?.nextChecks || coolingProgress?.question ? coolingProgress : undefined);
   const leanUnderLoad = (code === "P0171" || code === "P0174")
     ? getAirAndBoostGuidance(text, (id) => id === "high-load-lean-condition") : undefined;
   const pattern = entry.family === "MISFIRE" && !misfireProgress && !vehicleReferences.length
@@ -142,18 +145,18 @@ export function getDiagnosticCodeGuidance(symptom: string, followUp: string | un
     urgency: "UNDETERMINED",
     topic: "DIAGNOSTIC_CODE",
     title: `${displayCodes(code)} — ${entry.meaning}`,
-    detail: misfireProgress?.detail ?? detail,
-    nextChecks: [...suffixCheck, ...(misfireProgress?.nextChecks ?? checks)],
+    detail: followUpProgress?.detail ?? detail,
+    nextChecks: [...suffixCheck, ...(followUpProgress?.nextChecks ?? checks)],
     ...(entry.family === "CATALYST" ? { repairPaths: [
       repairOperations["repair-exhaust-leak"].guidance,
       repairOperations["replace-inefficient-catalyst"].guidance,
     ] } : {}),
     otherCodes,
     vehicleReferences,
-    question: misfireProgress?.question ?? (misfireProgress ? undefined : question),
-    pendingCheck: entry.family === "MISFIRE" ? "MISFIRE_TEST_RESULTS" : undefined,
+    question: followUpProgress?.question ?? (followUpProgress ? undefined : question),
+    pendingCheck: entry.family === "MISFIRE" ? "MISFIRE_TEST_RESULTS" : entry.family === "COOLING" ? "COOLING_OBSERVATION" : undefined,
     sources: [...new Map(
-      [...(misfireProgress?.sources ?? []), ...(pattern?.sources ?? []), ...sources, ...entry.sources, ...otherSources].map((source) => [source.href, source]),
+      [...(followUpProgress?.sources ?? []), ...(pattern?.sources ?? []), ...sources, ...entry.sources, ...otherSources].map((source) => [source.href, source]),
     ).values()],
   };
 }
