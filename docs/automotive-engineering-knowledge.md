@@ -141,6 +141,19 @@ A scan can show several modules reporting communication faults without explainin
 | “The red oil light is on while driving, but the dipstick is full.” | Leads with safe stopping and shutting down. A full dipstick does not downgrade the warning. |
 | “My scan shows U0100 and U0121.” Then “The ABS module is unreachable.” | Asks which modules it could reach, uses the ABS detail on the follow-up, and avoids naming a failed module. |
 
+### Soft brake pedal and weak cabin airflow
+
+A new soft or sinking brake pedal triggers immediate stop guidance. For offline review, excess pedal travel is context and requires a matched pedal force, assist state, and limit for the specific vehicle. External leakage, trapped air, and master cylinder bypass are separate findings. They require their own qualified verification. [Honda brake safety guidance](https://techinfo.honda.com/rjanisis/pubs/OM/AH/A3V02525IOM/enu/details/131237047-15984.html) · [Ford hydraulic inspection example](https://static.nhtsa.gov/odi/tsbs/2021/MC-10205727-0001.pdf#page=29) · [GM travel specification example](https://static.nhtsa.gov/odi/tsbs/2015/MC-10250035-9999.pdf#page=1)
+
+Weak airflow at the vent can involve weak blower delivery or a restriction in the air path. Flow fading after a period of A/C operation with the blower still running raises icing as one possibility. In the ranker, the icing finding requires normal blower delivery and confirmation of evaporator ice during the same airflow loss. [Volvo air-path and blower example](https://static.nhtsa.gov/odi/tsbs/2022/MC-10213504-0001.pdf#page=11) · [Porsche intermittent airflow example](https://static.nhtsa.gov/odi/tsbs/2015/MC-10126445-9999.pdf#page=1)
+
+#### Owner testing for brake pedal and airflow
+
+| Inquiry | What to look for |
+| --- | --- |
+| “My brake pedal suddenly feels spongy.” | Gives stop guidance and asks the driver to keep the vehicle parked for inspection. |
+| “My A/C has weak airflow.” Then “It fades after 40 minutes and the blower keeps running.” | Asks about timing once and uses the report to prioritize inspecting the air path, including checking for evaporator icing. |
+
 ## Diagnostic measurements and competing causes
 
 The first structured discriminator compares two possible explanations for slow cranking on a confirmed conventional 12-volt starter system. A technician's loaded voltage-drop readings distinguish resistance in the starter circuit from a low-output battery. The measurements provide evidence for or against each hypothesis. Further testing can still be needed when both groups of measurements pass or both show a problem. [DENSO starter diagnostics](https://www.denso-am.eu/news/starter-troubleshooting) · [Delco Remy cranking diagnostics](https://www.delcoremy.com/the-latest/2023/june-2023/tech-tip-diagnosing-starter-cranking-problems)

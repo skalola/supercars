@@ -3,11 +3,13 @@ import { VEHICLE_SYSTEM_KNOWLEDGE } from "./vehicle-system-knowledge";
 import { getSystemDiagnosticKnowledge } from "./vehicle-system-relationships";
 import { getVehicleCheckProgress } from "./vehicle-check-follow-up";
 import { findVehicleDiagnosticReferences, type DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
+import { weakVentAirflow } from "./hvac-airflow-guidance";
 
 const educationRequest = /\b(?:what (?:is|are)|how (?:do|does)|what (?:does|do) .{1,60}\bdo|explain|tell me about|difference between|purpose of)\b/i;
 
 export function getVehicleSystemGuidance(message: string, followUp?: string, vehicle?: DiagnosticVehicleIdentity): ConsumerGuidance | undefined {
-  const symptom = VEHICLE_SYSTEM_KNOWLEDGE.find((system) => system.symptom.test(message));
+  const weakAirflowReported = weakVentAirflow.test(message);
+  const symptom = VEHICLE_SYSTEM_KNOWLEDGE.find((system) => system.symptom.test(message) || (system.id === "hvac" && weakAirflowReported));
   if (symptom) {
     const vehicleReferences = findVehicleDiagnosticReferences(message, [], vehicle, symptom.id);
     const nextCheck = symptom.refinements?.find(({ match }) => match.test(message))?.nextCheck
@@ -18,7 +20,8 @@ export function getVehicleSystemGuidance(message: string, followUp?: string, veh
       title: symptom.title,
       detail: progress?.detail ?? symptom.discriminator,
       nextChecks: progress?.nextChecks ?? [...vehicleReferences.flatMap((reference) => reference.nextCheck ? [reference.nextCheck] : []), nextCheck],
-      question: progress?.question ?? (followUp || symptom.answeredBy?.test(message) ? undefined : symptom.question),
+      question: progress?.question ?? (followUp || symptom.answeredBy?.test(message) || (symptom.id === "hvac" && weakAirflowReported)
+        ? undefined : symptom.question),
       pendingCheck: progress?.pendingCheck,
       sources: [symptom.source, ...(progress?.sources ?? [])],
       vehicleReferences,

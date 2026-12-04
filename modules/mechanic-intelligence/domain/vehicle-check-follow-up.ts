@@ -4,6 +4,7 @@ import { hasReportedVentTemperature, unevenVentSource as ventSource } from "./hv
 import { normalizeDiagnosticWording } from "./diagnostic-wording";
 import { getMisfireCheckProgress, getTransmissionCheckProgress, reportsMisfireCheck, reportsTransmissionCheck } from "./powertrain-check-follow-up";
 import { getDieselCheckProgress, getEvCheckProgress, reportsDieselCheck, reportsEvCheck } from "./diesel-ev-check-follow-up";
+import { getWeakAirflowProgress } from "./hvac-airflow-guidance";
 
 export type PendingVehicleCheck = "BATTERY_TESTS" | "VENT_TEMPERATURES" | "BRAKE_INSPECTION" | "COOLING_OBSERVATION" | "MISFIRE_TEST_RESULTS" | "TRANSMISSION_OBSERVATION" | "DIESEL_WARNING" | "EV_CHARGING_RESULT";
 
@@ -151,6 +152,8 @@ export function getVehicleCheckProgress(system: string, message: string): CheckP
   }
 
   if (system === "hvac") {
+    const weakAirflow = getWeakAirflowProgress(message);
+    if (weakAirflow) return weakAirflow;
     const allWarm = twoVents.test(message);
     const uneven = unevenVents.test(message);
     if (allWarm && uneven) return {

@@ -10,6 +10,41 @@ type SourceReference = {
 };
 
 export const mechanic100Sources = {
+  hondaBrakePedalSafety: {
+    sourceType: "OEM", title: "Honda brake pedal and brake warning safety guidance", revision: "2025 HR-V owner's manual",
+    href: "https://techinfo.honda.com/rjanisis/pubs/OM/AH/A3V02525IOM/enu/details/131237047-15984.html",
+    applicability: "Scoped warning and lost pedal resistance example. Follow the exact vehicle's stop guidance.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  gmBrakePedalTravel: {
+    sourceType: "OEM", title: "GM spongy pedal travel test example", revision: "15-NA-049, November 2015",
+    href: "https://static.nhtsa.gov/odi/tsbs/2015/MC-10250035-9999.pdf#page=1",
+    applicability: "Specified 2015 Cadillac SRX build range. Pedal travel limits depend on the exact vehicle, test force and booster state.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  fordSoftBrakePedal: {
+    sourceType: "OEM", title: "Ford low or spongy brake pedal inspection example", revision: "21N11 attachment III, December 2021",
+    href: "https://static.nhtsa.gov/odi/tsbs/2021/MC-10205727-0001.pdf#page=29",
+    applicability: "Scoped Ford, Mercury and Lincoln hydraulic service example. It distinguishes leak, air and master-cylinder checks.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  mitsubishiBrakeBypass: {
+    sourceType: "OEM", title: "Mitsubishi example of master cylinder internal bypass", revision: "05V299 owner campaign communications",
+    href: "https://static.nhtsa.gov/odi/rcl/2005/RCMN-05V299-1987.PDF#page=3",
+    applicability: "Scoped Mitsubishi Eclipse example of spongy pedal feel associated with reduced hydraulic efficiency.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  volvoAirflowDiagnostic: {
+    sourceType: "OEM", title: "Volvo blower and air-path restriction example", revision: "Parking cooler guide, June 2022",
+    href: "https://static.nhtsa.gov/odi/tsbs/2022/MC-10213504-0001.pdf#page=11",
+    applicability: "Scoped commercial parking cooler example distinguishing blower and duct or intake faults. Check the installed system's procedure.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  porscheEvaporatorAirflow: {
+    sourceType: "OEM", title: "Porsche low vent airflow with continued blower operation", revision: "Macan Advanced Technical Information 1501",
+    href: "https://static.nhtsa.gov/odi/tsbs/2015/MC-10126445-9999.pdf#page=1",
+    applicability: "Scoped Macan example describing evaporator icing under certain conditions. Timing alone does not identify icing.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  stellantisEvaporatorAirflow: {
+    sourceType: "OEM", title: "Stellantis evaporator icing and airflow example", revision: "S2424000009, October 2024",
+    href: "https://static.nhtsa.gov/odi/tsbs/2024/MC-11009454-0001.pdf#page=1",
+    applicability: "Service case example. Evaporator icing can restrict air delivery without identifying a failed evaporator.", use: "PUBLIC_LINK_REFERENCE",
+  },
   hondaOilPressureWarning: {
     sourceType: "OEM", title: "Honda low engine oil pressure warning", revision: "2025 Pilot owner's manual",
     href: "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT902525IOM/enu/details/131247047-15984.html",

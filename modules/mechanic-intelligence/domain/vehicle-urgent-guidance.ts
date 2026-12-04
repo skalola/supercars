@@ -1,6 +1,17 @@
 import type { ConsumerGuidance } from "./consumer-guidance";
+import { mechanic100Sources } from "./mechanic-100-sources";
+
+const { hondaBrakePedalSafety } = mechanic100Sources;
 
 const urgentSignals: readonly { match: RegExp; guidance: ConsumerGuidance }[] = [
+  {
+    match: /\bbrake pedal (?:(?:now |suddenly )?(?:feels|became|went|is) (?:very |much |unusually )?(?:soft(?:er)?|spongy)|(?:keeps? )?sink(?:s|ing)\b)/i,
+    guidance: {
+      urgency: "IMMEDIATE", title: "Stop safely for a change in brake pedal feel",
+      detail: "If you’re driving, pull over as soon as it’s safe. Keep the vehicle parked and arrange roadside assistance or towing for a brake inspection. Tell the shop how the pedal changed and whether any brake warning appeared.",
+      sources: [{ label: hondaBrakePedalSafety.title, href: hondaBrakePedalSafety.href }],
+    },
+  },
   {
     match: /\b(?:low oil pressure|oil pressure (?:is low|low|warning|light)|red oil (?:light|warning))\b/i,
     guidance: {

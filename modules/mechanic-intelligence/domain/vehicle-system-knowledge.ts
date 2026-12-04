@@ -200,8 +200,6 @@ export const VEHICLE_SYSTEM_KNOWLEDGE: readonly VehicleSystemKnowledge[] = [
     question: "Is the airflow weak, or is it strong but the air temperature is wrong?",
     answeredBy: /\b(?:(?:strong|normal|weak|good) airflow|airflow (?:is |feels )?(?:strong|normal|weak|good))\b/i,
     refinements: [
-      { match: /\b(?:(?:weak|low|no) airflow|airflow (?:is |feels )?(?:weak|low))\b/i,
-        nextCheck: "Start with the airflow side. Check whether changing fan speed makes a difference, and ask the shop to check the cabin filter, blower and airflow doors before testing the refrigerant circuit." },
       { match: /\b(?:(?:strong|normal|good) airflow|airflow (?:is |feels )?(?:strong|normal|good))\b/i,
         nextCheck: "With normal airflow, compare the vent temperature on both sides at the same setting. Tell the shop whether just one side is warm or all vents are warm before it tests the temperature doors or refrigerant circuit." },
     ],

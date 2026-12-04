@@ -733,3 +733,22 @@ test("asks about module reachability and then prioritizes an active oil-pressure
   await expect(page.getByRole("heading", { name: "Stop safely for an oil-pressure warning" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("uses airflow timing across turns and gives immediate guidance for a new spongy brake pedal", async ({ page }) => {
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  const question = page.getByText("Is the airflow weak from the start, or does it fade after the A/C has run for a while?");
+  await first.fill("My A/C has weak airflow.");
+  await first.press("Enter");
+  await expect(question).toHaveCount(1);
+  await follow.fill("It fades after 40 minutes and the blower keeps running.");
+  await follow.press("Enter");
+  await expect(page.getByRole("list", { name: "What to check next" }).last()).toContainText("check for evaporator icing");
+  await expect(question).toHaveCount(1);
+  await page.getByRole("button", { name: "New chat" }).click();
+  await first.fill("My brake pedal suddenly feels spongy.");
+  await first.press("Enter");
+  await expect(page.getByRole("heading", { name: "Stop safely for a change in brake pedal feel" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

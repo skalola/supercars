@@ -9,6 +9,49 @@ const configured = { familyId: "no-crank", safety: "UNDETERMINED", architecture:
 const reported = (id: string) => ({ id, provenance: "REPORTED" } as const);
 const verified = (id: string) => ({ id, provenance: "VERIFIED_TEST" } as const);
 
+test("qualified excess pedal travel is context, and external hydraulic findings require physical localization", () => {
+  const input = { ...configured, familyId: "soft-brake-pedal" };
+  const travel = {
+    ...verified("brake-pedal-travel-above-maximum"),
+    measurement: {
+      conditions: ["applicable-brake-pedal-procedure-used", "specified-pedal-force-confirmed", "assist-and-ignition-state-match-procedure"],
+      readings: [{ id: "brake-pedal-travel-at-specified-force", unit: "mm", value: 65, limit: 55, limitReference: "synthetic-test-limit" }],
+    },
+  };
+  const context = rankDiagnosticHypotheses({ ...input, findings: [travel] });
+  assert.equal(context.status, "INSUFFICIENT_EVIDENCE");
+  assert.deepEqual(context.contextFindings?.map(({ id }) => id), [travel.id]);
+  const leak = {
+    ...verified("external-brake-fluid-leak-traced"),
+    testConditions: ["applicable-hydraulic-brake-procedure-used", "findings-match-reported-pedal-event", "escaped-fluid-identified-as-brake-fluid"],
+  };
+  const partial = rankDiagnosticHypotheses({ ...input, findings: [travel, leak] });
+  assert.equal(partial.status, "INSUFFICIENT_EVIDENCE");
+  assert.deepEqual(partial.withheldFindingIds, [leak.id]);
+  const localized = { ...leak, testConditions: [...leak.testConditions, "inspection-traces-external-source"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [localized] }).candidates[0]?.id, "external-hydraulic-fluid-loss");
+  const urgent = rankVehicleInvestigation({ ...input, observations: ["My brake pedal suddenly feels spongy."], findings: [localized] },
+    { profile: MECHANIC_GENERAL_PROFILES.CONSUMER, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] });
+  assert.equal(urgent.status, "SAFETY_FIRST");
+});
+
+test("HVAC icing requires evidence from the reproduced airflow loss with normal blower delivery", () => {
+  const input = { ...configured, familyId: "weak-vent-airflow" };
+  const conditions = ["applicable-hvac-airflow-procedure-used", "same-vent-mode-and-intake-position", "weak-airflow-reproduced-at-recorded-command"];
+  const icing = {
+    ...verified("evaporator-icing-at-airflow-drop-confirmed"),
+    testConditions: [...conditions, "evaporator-ice-confirmed-during-airflow-loss"],
+  };
+  const incomplete = rankDiagnosticHypotheses({ ...input, findings: [icing] });
+  assert.equal(incomplete.status, "INSUFFICIENT_EVIDENCE");
+  assert.deepEqual(incomplete.withheldFindingIds, [icing.id]);
+  const qualified = { ...icing, testConditions: [...icing.testConditions, "blower-delivery-within-applicable-range"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [qualified] }).candidates[0]?.id, "evaporator-icing-restricts-airflow");
+  const blower = { ...verified("blower-delivery-fault-localized"), testConditions: [...conditions,
+    "actual-blower-delivery-checked", "blower-or-control-source-confirmed"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [blower] }).candidates[0]?.id, "low-blower-delivery");
+});
+
 test("oil-pressure localization requires a verified, condition-matched physical measurement", () => {
   const input = { ...configured, familyId: "low-oil-pressure-warning" };
   const conditions = ["applicable-engine-pressure-procedure-used", "specified-test-port-and-calibrated-instrument-used",
