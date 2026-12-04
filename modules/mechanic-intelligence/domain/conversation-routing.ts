@@ -1,3 +1,4 @@
+import { matchBrakeFamily } from "./brake-guidance";
 import { matchDrivelineMotion } from "./driveline-motion-guidance";
 import { getElectricalCircuitGuidance } from "./electrical-circuit-guidance";
 import { getStartingChargingGuidance } from "./starting-charging-guidance";
@@ -28,6 +29,7 @@ function subjectOf(message: string) {
   if (isDieselColdStartIssue(text)) return "diesel";
   const code = extractDiagnosticCodes(text).map(getDiagnosticCodeReference).find(Boolean);
   if (code) return codeSystems[code.family];
+  if (matchBrakeFamily(text)) return "brakes";
   if (matchDrivelineMotion(text)) return "driveline";
   if (getElectricalCircuitGuidance(text)) return "electrical-electronics";
   if (getStartingChargingGuidance(text)) return "starting-charging";

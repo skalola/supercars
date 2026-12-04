@@ -368,3 +368,7 @@ All six planned electrical and electronics families have source-backed material.
 Mechanic 100 version 2.35.0 completes the six planned driveline families. Three additions cover a repeating click on turns, a road-speed vibration attributed to the driveshaft, and a clunk when torque reverses. The Assistant asks whether a steering click also happens while parked, scopes shaft checks to the fitted driveline, and calls for localized evidence before identifying excess play. The catalog records the applicability of the BMW and GM references.
 
 Overall coverage is 77 of 101 families, with 24 planned. The three additions await owner testing. The deterministic baseline revision is `consumer-investigation-routing-v18`.
+
+Mechanic 100 version 2.36.0 completes all eight planned brake families. The four additions cover increased pedal effort, a pull under braking, squeal and an intermittent ABS warning. The Assistant identifies the assist configuration before selecting tests, compares braking across an axle and requires physical evidence before attributing a squeal to pad wear. A recorded wheel-speed dropout narrows the ABS investigation to the signal path and encoder. Impaired stopping, loss of directional control or an active red brake warning takes precedence.
+
+Coverage is 81 of 101 families, with 20 planned. These four additions await owner testing. The deterministic baseline revision is `consumer-investigation-routing-v19`.

@@ -1,3 +1,4 @@
+import { reportsWheelSpeedDropout } from "./brake-guidance";
 import { describeDiagnosticCheck } from "./family-symptom-guidance";
 import { coolingEvidence } from "./cooling-evidence";
 import type { ConsumerGuidance } from "./consumer-guidance";
@@ -42,7 +43,7 @@ export function reportsVehicleCheck(check: PendingVehicleCheck, rawMessage: stri
   switch (check) {
     case "BATTERY_TESTS": return batteryTest.test(message) || hasReportedBatteryVoltage(rawMessage);
     case "VENT_TEMPERATURES": return twoVents.test(message) || unevenVents.test(message) || hasReportedVentTemperature(rawMessage);
-    case "BRAKE_INSPECTION": return padResult.test(message) || brakePulsation.test(message) || worseningBrake.test(message);
+    case "BRAKE_INSPECTION": return reportsWheelSpeedDropout(message) || padResult.test(message) || brakePulsation.test(message) || worseningBrake.test(message);
     case "COOLING_OBSERVATION": return readCoolantPressureResults(message).length > 0
       || [coolantDrop, coolantSteady, trafficHeat, normalMoving, hotAtSpeed, fanObservation, contextualOverheating].some((pattern) => pattern.test(message));
     case "MISFIRE_TEST_RESULTS": return reportsMisfireCheck(message);

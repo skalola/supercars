@@ -1238,3 +1238,20 @@ test("uses a parked steering observation to narrow a turning click", async ({ pa
   await expect(page.getByRole("list", { name: "What to check next" }).last()).toContainText("as the steering moves");
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("narrows an intermittent ABS warning and escalates a subsequent red brake warning", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("ABS light comes and goes");
+  await first.press("Enter");
+  await expect(page.getByRole("heading", { name: "Trace the intermittent ABS warning" })).toBeVisible();
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("Right front wheel speed drops to zero");
+  await follow.press("Enter");
+  await expect(page.getByRole("list", { name: "What to check next" }).last()).toContainText("at the sensor and module");
+  await follow.fill("Now the red brake warning is on");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: "Stop safely and arrange a brake inspection" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

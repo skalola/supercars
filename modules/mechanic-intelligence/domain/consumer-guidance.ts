@@ -1,3 +1,4 @@
+import { getBrakeGuidance } from "./brake-guidance";
 import { getElectricalCircuitGuidance, reportsElectricalSmoke } from "./electrical-circuit-guidance";
 import { getStartingChargingGuidance } from "./starting-charging-guidance";
 import { getCoolingConfigurationQuestion, reportsActiveTemperatureWarning } from "./cooling-guidance";
@@ -97,6 +98,8 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
     sources: [transmissionStopSource],
   };
 
+  const brake = getBrakeGuidance(message);
+  if (brake?.urgency === "IMMEDIATE") return brake;
   const electricalCircuit = getElectricalCircuitGuidance(message, followUp);
   if (electricalCircuit?.urgency === "IMMEDIATE") return electricalCircuit;
   const codeGuidance = getDiagnosticCodeGuidance(symptom, followUp, vehicle, codeCatalog, [rawSymptom, rawFollowUp].filter(Boolean).join(". "));
@@ -221,7 +224,7 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
     };
   }
 
-  const symptomGuidance = getAirAndBoostGuidance(message) ?? getEngineCombustionGuidance(message) ?? triageUnresolvedSymptom(message, Boolean(followUp)) ?? getVehicleSystemGuidance(message, followUp, vehicle);
+  const symptomGuidance = brake ?? getAirAndBoostGuidance(message) ?? getEngineCombustionGuidance(message) ?? triageUnresolvedSymptom(message, Boolean(followUp)) ?? getVehicleSystemGuidance(message, followUp, vehicle);
   if (symptomGuidance) return symptomGuidance;
 
   const topic = topics.find(({ match }) => match.test(message));
