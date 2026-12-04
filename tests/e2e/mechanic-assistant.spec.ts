@@ -829,3 +829,20 @@ test("uses 4WD mode context and gives stop guidance when drum-brake grinding wor
   await follow.press("Enter");
   await expect(page.getByRole("heading", { name: "Stop driving as soon as it’s safe" })).toBeVisible();
 });
+
+test("distinguishes a transmission temperature code from a stop warning and escalates a new post-service knock", async ({ page }) => {
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await first.fill("P0711 showed up on my scanner.");
+  await first.press("Enter");
+  await expect(page.getByText(/code describes the transmission fluid temperature signal/)).toBeVisible();
+  await follow.fill("The dash now says Transmission Overtemperature Stop Safely.");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: "Pull over safely for the transmission temperature warning" })).toBeVisible();
+  await page.getByRole("button", { name: "New chat" }).click();
+  await first.fill("The engine started knocking after an oil change.");
+  await first.press("Enter");
+  await expect(page.getByRole("heading", { name: "Keep the engine off after a new knock following oil service" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

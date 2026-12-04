@@ -10,6 +10,51 @@ type SourceReference = {
 };
 
 export const mechanic100Sources = {
+  fordTransmissionStop: {
+    sourceType: "OEM", title: "Ford transmission overtemperature stop warning", revision: "Owner's manual, Information Messages",
+    href: "https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G1724557&Uid=G1724555&buildtype=web&countryCode=USA&div=f&languageCode=en&userMarket=CAN&vFilteringEnabled=False&variantid=3618",
+    applicability: "Ford stop-message example. Cooldown instructions must match the exact vehicle.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  hyundaiTransmissionTemperatureSensor: {
+    sourceType: "OEM", title: "Hyundai transaxle oil temperature sensor code reference", revision: "20-AT-014H, April 2020",
+    href: "https://static.nhtsa.gov/odi/tsbs/2020/MC-10174799-0001.pdf#page=1",
+    applicability: "Listed Hyundai vehicles illustrate P0711, P0712, and P0713. Follow the procedure for the actual transmission.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  bmwTransmissionCooling: {
+    sourceType: "OEM", title: "BMW automatic transmission cooler thermostat example", revision: "SI B24 05 16, October 2016",
+    href: "https://static.nhtsa.gov/odi/tsbs/2016/MC-10146887-9999.pdf#page=1",
+    applicability: "Specific G12 N63R build ranges illustrate a fluid cooling fault. The exact cooling circuit requires verification.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  gmTransmissionFluidLevel: {
+    sourceType: "OEM", title: "GM temperature-dependent transmission fluid level procedure", revision: "21-NA-169, May 2024",
+    href: "https://static.nhtsa.gov/odi/tsbs/2024/MC-11000363-0001.pdf#page=2",
+    applicability: "Listed GM transmissions illustrate temperature-sensitive level checks. Use the applicable procedure and limits.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  gmInternalOilNoise: {
+    sourceType: "OEM", title: "GM internal engine noise and oil delivery inspection after service", revision: "10-06-01-003C, September 2013",
+    href: "https://static.nhtsa.gov/odi/tsbs/2013/SB-10053866-5182.pdf#page=3",
+    applicability: "Listed GM configurations illustrate an oil delivery failure after filter work. Localize the fault in the actual engine.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  gmBearingEvidence: {
+    sourceType: "OEM", title: "GM evidence review for suspected bearing debris", revision: "PIP5216C, November 2015",
+    href: "https://static.nhtsa.gov/odi/tsbs/2015/MC-10115129-9999.pdf#page=2",
+    applicability: "Listed GM HFV6 configurations illustrate verification of debris origin and extent.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  gmBearingClearance: {
+    sourceType: "OEM", title: "GM bearing clearance, oil pressure and noise example", revision: "16-NA-222, June 2019",
+    href: "https://static.nhtsa.gov/odi/tsbs/2019/MC-10163193-9999.pdf#page=5",
+    applicability: "The bulletin illustrates links between journal clearance, low pressure and noise. Measurements require applicable engine limits.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  mahleBearingOilFilm: {
+    sourceType: "PART_MANUFACTURER", title: "MAHLE bearing failure and oil film principles", revision: "Publisher technical guidance",
+    href: "https://www.mahle-aftermarket.com/na/en/support/installation-tips/bearings-failure-prevention.jsp",
+    applicability: "General bearing failure mechanisms. Confirm findings with the applicable engine inspection.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  gmIntakeKnock: {
+    sourceType: "OEM", title: "GM acoustic knock localization example", revision: "20-NA-205, 2020",
+    href: "https://static.nhtsa.gov/odi/tsbs/2020/MC-10183204-9999.pdf#page=1",
+    applicability: "Listed GM vehicles illustrate a sound that can resemble an internal knock. Verify sound origin in the actual engine.", use: "PUBLIC_LINK_REFERENCE",
+  },
   hyundaiDrumInspection: {
     sourceType: "OEM", title: "Hyundai service drum, shoe and hardware inspection", revision: "21-BR-002H, 2021",
     href: "https://static.nhtsa.gov/odi/tsbs/2021/MC-10190038-0001.pdf#page=15",

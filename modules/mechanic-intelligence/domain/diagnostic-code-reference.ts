@@ -1,7 +1,7 @@
 import { MAX_DIAGNOSTIC_CODES } from "./diagnostic-catalog";
 import { mechanic100Sources } from "./mechanic-100-sources";
 
-const { subaruCatalystDiagnosis, toyotaCatalystLeak, gmCamReference, gmCamActuatorOil } = mechanic100Sources;
+const { subaruCatalystDiagnosis, toyotaCatalystLeak, gmCamReference, gmCamActuatorOil, hyundaiTransmissionTemperatureSensor } = mechanic100Sources;
 
 type DiagnosticSource = { label: string; href: string };
 
@@ -10,7 +10,7 @@ type DiagnosticReference = {
   explanation: string;
   nextChecks: readonly string[];
   sources: readonly DiagnosticSource[];
-  family: "MISFIRE" | "FUEL_TRIM" | "EVAP" | "CATALYST" | "BOOST" | "CAM_CRANK";
+  family: "MISFIRE" | "FUEL_TRIM" | "EVAP" | "CATALYST" | "BOOST" | "CAM_CRANK" | "TRANSMISSION_TEMPERATURE";
 };
 
 // The references corroborate generic code meanings. Any bulletin procedure or
@@ -65,7 +65,19 @@ const camCrank = {
   sources: [{ label: gmCamReference.title, href: gmCamReference.href }, { label: gmCamActuatorOil.title, href: gmCamActuatorOil.href }],
 } satisfies Omit<DiagnosticReference, "meaning">;
 
+const transmissionTemperature = {
+  family: "TRANSMISSION_TEMPERATURE",
+  explanation: "This code describes the transmission fluid temperature signal. Verifying an actual overheat requires a separate check.",
+  nextChecks: [
+    "Save the exact dash message and any recorded conditions. Ask the shop to verify the temperature signal and fluid temperature using the procedure for the fitted transmission.",
+  ],
+  sources: [{ label: hyundaiTransmissionTemperatureSensor.title, href: hyundaiTransmissionTemperatureSensor.href }],
+} satisfies Omit<DiagnosticReference, "meaning">;
+
 const references: Readonly<Record<string, DiagnosticReference>> = {
+  P0711: { ...transmissionTemperature, meaning: "Transmission fluid temperature sensor range or performance" },
+  P0712: { ...transmissionTemperature, meaning: "Transmission fluid temperature sensor circuit low input" },
+  P0713: { ...transmissionTemperature, meaning: "Transmission fluid temperature sensor circuit high input" },
   P0016: { ...camCrank, meaning: "Camshaft/crankshaft correlation, bank 1 sensor A" },
   P0017: { ...camCrank, meaning: "Camshaft/crankshaft correlation, bank 1 sensor B" },
   P0018: { ...camCrank, meaning: "Camshaft/crankshaft correlation, bank 2 sensor A" },

@@ -9,6 +9,48 @@ const configured = { familyId: "no-crank", safety: "UNDETERMINED", architecture:
 const reported = (id: string) => ({ id, provenance: "REPORTED" } as const);
 const verified = (id: string) => ({ id, provenance: "VERIFIED_TEST" } as const);
 
+test("a transmission warning, measured heat, and a signal fault require different evidence", () => {
+  const input = { ...configured, familyId: "transmission-temperature-warning", transmission: "STEPPED_TORQUE_CONVERTER" } as const;
+  const warning = reported("transmission-temperature-warning-recorded");
+  const hot = { ...verified("independent-transmission-temperature-above-limit"), measurement: {
+    conditions: ["exact-transmission-fluid-circuit-and-location-confirmed", "applicable-temperature-procedure-used",
+      "warning-load-and-measurement-time-matched", "independent-temperature-evidence-validated"],
+    readings: [{ id: "transmission-fluid-temperature-at-specified-location", unit: "K", value: 410, limit: 400, limitReference: "synthetic-heat-limit" }],
+  } };
+  const withoutIndependentTest = { ...hot, measurement: { ...hot.measurement, conditions: hot.measurement.conditions.slice(0, -1) } };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [warning, withoutIndependentTest] }).status, "INSUFFICIENT_EVIDENCE");
+  const heat = rankDiagnosticHypotheses({ ...input, findings: [warning, hot] });
+  assert.equal(heat.candidates[0]?.id, "physical-transmission-fluid-overheat");
+  assert.equal(heat.candidates.find(({ id }) => id === "transmission-heat-rejection-fault")?.assessment, "UNASSESSED");
+  const withinLimit = { ...verified("independent-transmission-temperature-within-limit"), measurement: {
+    ...hot.measurement, readings: [{ ...hot.measurement.readings[0], value: 390 }],
+  } };
+  const faultySignal = { ...withinLimit, id: "transmission-temperature-indication-fault-localized",
+    testConditions: ["reported-temperature-compared-in-same-event", "temperature-signal-or-circuit-fault-localized"] };
+  const inRange = rankDiagnosticHypotheses({ ...input, findings: [warning, withinLimit] });
+  assert.equal(inRange.candidates.find(({ id }) => id === "transmission-temperature-indication-fault")?.assessment, "UNASSESSED");
+  const localized = rankDiagnosticHypotheses({ ...input, findings: [warning, withinLimit, faultySignal] });
+  assert.equal(localized.candidates.find(({ id }) => id === "transmission-temperature-indication-fault")?.assessment, "SUPPORTED");
+});
+
+test("oil service timing and unclassified debris remain context while bearing and oil delivery findings stay distinct", () => {
+  const input = { ...configured, familyId: "oil-starvation-noise" };
+  const context = [reported("engine-knock-after-oil-service-reported"), reported("unclassified-metal-in-oil-reported")];
+  const common = ["exact-engine-and-bearing-location-confirmed", "applicable-engine-noise-inspection-used", "findings-linked-to-recorded-noise"];
+  const damage = { ...verified("rod-or-main-bearing-damage-localized"),
+    testConditions: [...common, "rod-or-main-bearing-damage-or-clearance-verified", "recorded-noise-localized-to-bearing-area"] };
+  const unresolved = rankDiagnosticHypotheses({ ...input, findings: context });
+  assert.equal(unresolved.status, "INSUFFICIENT_EVIDENCE");
+  assert.deepEqual(unresolved.contextFindings?.map(({ id }) => id), context.map(({ id }) => id));
+  const localized = rankDiagnosticHypotheses({ ...input, findings: [...context, damage] });
+  assert.equal(localized.candidates[0]?.id, "crankshaft-bearing-damage-linked-to-noise");
+  assert.equal(localized.candidates.find(({ id }) => id === "oil-delivery-fault-contributed-to-bearing-damage")?.assessment, "UNASSESSED");
+  const delivery = { ...verified("oil-delivery-fault-linked-to-bearing-inspection"),
+    testConditions: [...common, "oil-delivery-defect-traced-to-bearing", "bearing-evidence-consistent-with-delivery-fault"] };
+  const traced = rankDiagnosticHypotheses({ ...input, findings: [...context, damage, delivery] });
+  assert.equal(traced.candidates.find(({ id }) => id === "oil-delivery-fault-contributed-to-bearing-damage")?.assessment, "SUPPORTED");
+});
+
 test("drum diameter is context and shoe drag needs a localized release fault", () => {
   const input = { ...configured, familyId: "brake-grinding" };
   const common = ["rear-service-drum-brake-confirmed", "affected-corner-and-application-event-confirmed", "applicable-drum-brake-inspection-used"];

@@ -1,7 +1,7 @@
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { mechanic100Sources } from "./mechanic-100-sources";
 
-const { hondaBrakePedalSafety, hondaParkingBrakeWarning } = mechanic100Sources;
+const { fordTransmissionStop, gmInternalOilNoise, hondaBrakePedalSafety, hondaParkingBrakeWarning } = mechanic100Sources;
 
 const urgentSignals: readonly { match: RegExp; guidance: ConsumerGuidance }[] = [
   {
@@ -34,6 +34,22 @@ const urgentSignals: readonly { match: RegExp; guidance: ConsumerGuidance }[] = 
       urgency: "IMMEDIATE", title: "Stop safely for an oil-pressure warning",
       detail: "If the oil-pressure warning is on while the engine is running, pull over safely and switch off the engine. Follow the owner’s manual and arrange service before driving again if the warning remains or returns.",
       sources: [{ label: "Honda owner’s manual example for low oil pressure", href: "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT902525IOM/enu/details/131247047-15984.html" }],
+    },
+  },
+  {
+    match: /\btransmission (?:over[- ]?temp(?:erature)?|overheat\w*|too hot)\b[^.!?]{0,30}\bstop (?:safely|(?:the )?vehicle)\b/i,
+    guidance: {
+      urgency: "IMMEDIATE", title: "Pull over safely for the transmission temperature warning",
+      detail: "Pull over safely and secure the vehicle. Follow the exact display or owner’s manual for cooldown instructions. If the warning remains or returns, keep the vehicle parked and arrange roadside assistance.",
+      sources: [{ label: fordTransmissionStop.title, href: fordTransmissionStop.href }],
+    },
+  },
+  {
+    match: /\bengine (?:(?:started|began|is) )?knock(?:s|ing)?\b[^.!?]{0,35}\bafter (?:an? |the )?oil(?: and filter)? (?:change|service|replacement)\b/i,
+    guidance: {
+      urgency: "IMMEDIATE", title: "Keep the engine off after a new knock following oil service",
+      detail: "If you’re driving, pull over safely and switch off the engine. Arrange roadside assistance. The shop needs to verify the oil supply and localize the sound before making a repair decision.",
+      sources: [{ label: gmInternalOilNoise.title, href: gmInternalOilNoise.href }],
     },
   },
   {

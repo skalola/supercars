@@ -207,6 +207,19 @@ Binding during turns can reflect the use of a mechanically locked mode on high-g
 | “My part-time 4WD hops in tight turns in 4H on dry pavement.” | Uses the recorded mode and surface. It leaves tire mismatch and internal coupling faults for separate verification. |
 | “My rear drum brakes are grinding.” Then “Now it takes longer to stop.” | Starts with a drum inspection and switches to immediate stop guidance once braking deteriorates. |
 
+### Transmission temperature and engine knock after oil service
+
+For a confirmed stepped automatic transmission, the evidence model separates measured fluid overheating, temperature indication faults, and cooling path faults. An applicable independent reading must match the warning conditions and measurement location. Attributing verified overheating to the cooling path also requires an applicable fluid level check and a localized fault. The Assistant explains P0711–P0713 as temperature signal codes and prioritizes an active stop message. [Hyundai signal code reference](https://static.nhtsa.gov/odi/tsbs/2020/MC-10174799-0001.pdf#page=1) · [BMW cooler thermostat example](https://static.nhtsa.gov/odi/tsbs/2016/MC-10146887-9999.pdf#page=1) · [GM fluid level procedure](https://static.nhtsa.gov/odi/tsbs/2024/MC-11000363-0001.pdf#page=2)
+
+Oil service timing and reported metal debris are context. A documented inspection ties bearing damage to the noise. Tracing an oil delivery defect to the bearing is a separate finding. Another inspection can localize a sound to a different source, such as intake noise resembling internal knock. [GM oil delivery inspection](https://static.nhtsa.gov/odi/tsbs/2013/SB-10053866-5182.pdf#page=3) · [GM bearing debris example](https://static.nhtsa.gov/odi/tsbs/2015/MC-10115129-9999.pdf#page=2) · [GM acoustic localization example](https://static.nhtsa.gov/odi/tsbs/2020/MC-10183204-9999.pdf#page=1)
+
+#### Owner testing for transmission temperature and post-service engine knock
+
+| Inquiry | What to look for |
+| --- | --- |
+| “P0711 showed up on my scanner.” Then “The dash now says Transmission Overtemperature Stop Safely.” | Explains the signal code first. The warning changes the reply to safe stopping and following the vehicle’s cooldown instructions. |
+| “The engine started knocking after an oil change.” | Advises keeping the engine off and arranging assistance. Leaves bearing condition and oil delivery for separate verification. |
+
 ## Diagnostic measurements and competing causes
 
 The first structured discriminator compares two possible explanations for slow cranking on a confirmed conventional 12-volt starter system. A technician's loaded voltage-drop readings distinguish resistance in the starter circuit from a low-output battery. The measurements provide evidence for or against each hypothesis. Further testing can still be needed when both groups of measurements pass or both show a problem. [DENSO starter diagnostics](https://www.denso-am.eu/news/starter-troubleshooting) · [Delco Remy cranking diagnostics](https://www.delcoremy.com/the-latest/2023/june-2023/tech-tip-diagnosing-starter-cranking-problems)
