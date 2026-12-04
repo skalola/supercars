@@ -10,6 +10,31 @@ type SourceReference = {
 };
 
 export const mechanic100Sources = {
+  fordIdleTrim: {
+    sourceType: "OEM", title: "Ford comparison of fuel correction at idle and higher engine speed", revision: "04-17-4, September 2004",
+    href: "https://www.fordservicecontent.com/pubs/content/~WT/~MUS~LEN/3602/tsb04-17-04.pdf#page=2",
+    applicability: "Scoped Ford, Lincoln and Mercury example. Operating points, parameters and trim thresholds depend on the engine and procedure.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  subaruLeanDiagnosis: {
+    sourceType: "OEM", title: "Subaru intake-air and exhaust-leak checks for lean indications", revision: "Tech Tips, December 2020",
+    href: "https://static.nhtsa.gov/odi/tsbs/2020/MC-10185095-0001.pdf#page=3",
+    applicability: "Illustrates unmetered intake air and exhaust air ingress ahead of mixture sensing. Confirm the applicable architecture.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  subaruCatalystDiagnosis: {
+    sourceType: "OEM", title: "Subaru catalyst monitor diagnostic example", revision: "09-110-23R, November 2023",
+    href: "https://static.nhtsa.gov/odi/tsbs/2023/MC-10246083-0001.pdf#page=1",
+    applicability: "Scoped P0420 diagnostic procedure. Other active faults and operating conditions matter before attributing a catalyst result.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  toyotaCatalystLeak: {
+    sourceType: "OEM", title: "Toyota exhaust leak effects on catalyst and oxygen-sensor codes", revision: "T-TT-0686-22, March 2022",
+    href: "https://static.nhtsa.gov/odi/tsbs/2022/MC-10210372-9999.pdf#page=1",
+    applicability: "Historical U.S. 2GR-FKS and 2GR-FXS example. Use the current procedure for the exact vehicle.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  epaMonitorReadiness: {
+    sourceType: "TRUSTED_REFERENCE", title: "U.S. EPA OBD readiness guidance", revision: "EPA420-R-01-015, June 2001",
+    href: "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1002KRN.TXT",
+    applicability: "General meaning of an incomplete OBD monitor.", use: "PUBLIC_LINK_REFERENCE",
+  },
   hondaBrakePedalSafety: {
     sourceType: "OEM", title: "Honda brake pedal and brake warning safety guidance", revision: "2025 HR-V owner's manual",
     href: "https://techinfo.honda.com/rjanisis/pubs/OM/AH/A3V02525IOM/enu/details/131237047-15984.html",

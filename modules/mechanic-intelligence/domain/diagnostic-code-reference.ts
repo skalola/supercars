@@ -1,4 +1,7 @@
 import { MAX_DIAGNOSTIC_CODES } from "./diagnostic-catalog";
+import { mechanic100Sources } from "./mechanic-100-sources";
+
+const { subaruCatalystDiagnosis, toyotaCatalystLeak } = mechanic100Sources;
 
 type DiagnosticSource = { label: string; href: string };
 
@@ -48,9 +51,9 @@ const catalyst = {
   explanation: "The catalyst monitor reported efficiency below its calibrated limit on the indicated bank. Further checks are needed before deciding whether the converter should be replaced.",
   nextChecks: [
     "Keep the complete code list. Share any misfire or fuel-mixture codes with the shop before it evaluates the catalyst monitor.",
-    "Have the shop check the service information for your exact engine and emissions configuration.",
+    "Ask the shop to check for exhaust leaks and verify the relevant sensor signals and completed catalyst monitor result before choosing parts.",
   ],
-  sources: [{ label: "Volkswagen catalyst-monitor reference (scope listed in bulletin)", href: "https://static.nhtsa.gov/odi/tsbs/2020/MC-10172979-0001.pdf" }],
+  sources: [{ label: subaruCatalystDiagnosis.title, href: subaruCatalystDiagnosis.href }, { label: toyotaCatalystLeak.title, href: toyotaCatalystLeak.href }],
 } satisfies Omit<DiagnosticReference, "meaning">;
 
 const references: Readonly<Record<string, DiagnosticReference>> = {

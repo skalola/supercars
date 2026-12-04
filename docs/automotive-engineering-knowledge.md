@@ -154,6 +154,20 @@ Weak airflow at the vent can involve weak blower delivery or a restriction in th
 | “My brake pedal suddenly feels spongy.” | Gives stop guidance and asks the driver to keep the vehicle parked for inspection. |
 | “My A/C has weak airflow.” Then “It fades after 40 minutes and the blower keeps running.” | Asks about timing once and uses the report to prioritize inspecting the air path, including checking for evaporator icing. |
 
+### Lean at idle and catalyst efficiency
+
+Fuel correction that eases away from idle can help prioritize an intake leak inspection. The offline ranker treats that pattern as context and requires an independently localized air path before favoring a cause. Air entering the exhaust upstream of a mixture sensor can also influence the reported lean signal. Compare the same bank and trim metric under the applicable closed-loop conditions. [Ford fuel-trim example](https://www.fordservicecontent.com/pubs/content/~WT/~MUS~LEN/3602/tsb04-17-04.pdf#page=2) · [Subaru lean diagnosis](https://static.nhtsa.gov/odi/tsbs/2020/MC-10185095-0001.pdf#page=3)
+
+An incomplete catalyst monitor leaves the latest evaluation unresolved. A new valid failure supports investigating the catalyst only after the relevant engine, exhaust and sensor inputs have been checked. A new valid pass after correcting an isolated input fault supports an input contribution. [EPA monitor readiness](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1002KRN.TXT) · [Subaru catalyst diagnosis](https://static.nhtsa.gov/odi/tsbs/2023/MC-10246083-0001.pdf#page=1) · [Toyota exhaust leak example](https://static.nhtsa.gov/odi/tsbs/2022/MC-10210372-9999.pdf#page=1)
+
+#### Owner testing for fuel trim and catalyst codes
+
+| Inquiry | What to look for |
+| --- | --- |
+| “P0171 and it runs rough at idle.” | Prioritizes comparing the affected bank’s idle and higher-speed fuel trims. Requires separate leak evidence before choosing a part. |
+| “P0420 was saved before the repair.” Then “The catalyst monitor is not ready.” | Explains the incomplete evaluation and asks for a completed monitor result before judging the catalyst. |
+| “P0420 and P0302, and my check-engine light is flashing.” | Leads with safety guidance and skips routine checks. |
+
 ## Diagnostic measurements and competing causes
 
 The first structured discriminator compares two possible explanations for slow cranking on a confirmed conventional 12-volt starter system. A technician's loaded voltage-drop readings distinguish resistance in the starter circuit from a low-output battery. The measurements provide evidence for or against each hypothesis. Further testing can still be needed when both groups of measurements pass or both show a problem. [DENSO starter diagnostics](https://www.denso-am.eu/news/starter-troubleshooting) · [Delco Remy cranking diagnostics](https://www.delcoremy.com/the-latest/2023/june-2023/tech-tip-diagnosing-starter-cranking-problems)

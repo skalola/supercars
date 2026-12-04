@@ -9,6 +9,44 @@ const configured = { familyId: "no-crank", safety: "UNDETERMINED", architecture:
 const reported = (id: string) => ({ id, provenance: "REPORTED" } as const);
 const verified = (id: string) => ({ id, provenance: "VERIFIED_TEST" } as const);
 
+test("idle fuel correction is context until a leak is independently linked to the affected signal", () => {
+  const input = { ...configured, familyId: "lean-at-idle" };
+  const common = ["affected-bank-and-sensor-layout-confirmed", "applicable-closed-loop-trim-procedure-used", "evidence-matches-idle-event"];
+  const correction = { ...verified("idle-fuel-correction-eases-at-higher-speed"),
+    testConditions: [...common, "same-bank-trim-metric-compared", "matched-temperature-and-comparison-state"] };
+  const context = rankDiagnosticHypotheses({ ...input, findings: [correction] });
+  assert.equal(context.status, "INSUFFICIENT_EVIDENCE");
+  assert.deepEqual(context.contextFindings?.map(({ id }) => id), [correction.id]);
+  const leak = { ...verified("upstream-exhaust-air-ingress-linked-to-lean-signal"),
+    testConditions: [...common, "exhaust-leak-localized-upstream-of-affected-sensor"] };
+  const partial = rankDiagnosticHypotheses({ ...input, findings: [correction, leak] });
+  assert.equal(partial.status, "INSUFFICIENT_EVIDENCE");
+  assert.deepEqual(partial.withheldFindingIds, [leak.id]);
+  const linked = { ...leak, testConditions: [...leak.testConditions, "air-ingress-linked-to-lean-signal"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [correction, linked] }).candidates[0]?.id, "upstream-exhaust-leak-influences-feedback");
+});
+
+test("catalyst ranking requires a valid same-bank result and separates incompletion from failure", () => {
+  const input = { ...configured, familyId: "catalyst-efficiency-code" };
+  const incomplete = reported("catalyst-monitor-not-ready");
+  const conditions = ["same-bank-and-catalyst-configuration-confirmed", "applicable-calibration-and-monitor-procedure-confirmed"];
+  const failure = { ...verified("catalyst-fails-valid-monitor-with-inputs-verified"), testConditions: [...conditions,
+    "catalyst-result-failed", "misfire-and-fuel-control-contributors-addressed", "relevant-exhaust-path-and-sensor-inputs-verified"] };
+  const unknown = rankDiagnosticHypotheses({ ...input, findings: [incomplete, failure] });
+  assert.equal(unknown.status, "INSUFFICIENT_EVIDENCE");
+  assert.deepEqual(unknown.contextFindings?.map(({ id }) => id), [incomplete.id]);
+  assert.deepEqual(unknown.withheldFindingIds, [failure.id]);
+  const valid = { ...failure, testConditions: [...failure.testConditions, "new-valid-monitor-result-recorded"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [valid] }).candidates[0]?.id, "catalyst-efficiency-fault-on-affected-bank");
+  const afterInput = { ...verified("monitor-passes-after-isolated-input-fault-correction"), testConditions: [...conditions,
+    "new-valid-monitor-result-recorded", "catalyst-result-passed", "input-fault-verified-and-corrected",
+    "input-correction-isolated-from-catalyst-changes"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [afterInput] }).candidates[0]?.id, "engine-exhaust-or-sensor-influence");
+  assert.equal(rankVehicleInvestigation({
+    ...input, observations: ["P0420 and my check-engine light is flashing."], findings: [valid],
+  }, { profile: MECHANIC_GENERAL_PROFILES.CONSUMER, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] }).status, "SAFETY_FIRST");
+});
+
 test("qualified excess pedal travel is context, and external hydraulic findings require physical localization", () => {
   const input = { ...configured, familyId: "soft-brake-pedal" };
   const travel = {

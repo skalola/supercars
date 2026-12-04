@@ -752,3 +752,20 @@ test("uses airflow timing across turns and gives immediate guidance for a new sp
   await expect(page.getByRole("heading", { name: "Stop safely for a change in brake pedal feel" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("uses idle fuel trim and incomplete catalyst monitor evidence without recommending parts", async ({ page }) => {
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  const checks = page.getByRole("list", { name: "What to check next" }).last();
+  await first.fill("P0171 and it runs rough at idle.");
+  await first.press("Enter");
+  await expect(checks).toContainText("at higher engine speed for the same bank");
+  await page.getByRole("button", { name: "New chat" }).click();
+  await first.fill("P0420 was saved before the repair.");
+  await first.press("Enter");
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("The catalyst monitor is not ready.");
+  await follow.press("Enter");
+  await expect(checks.getByRole("listitem").first()).toContainText("has yet to finish its evaluation");
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
