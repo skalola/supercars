@@ -277,3 +277,51 @@ test("external and internal coolant paths require separate traced findings", () 
   assert.equal(both.candidates.filter(({ assessment }) => assessment === "SUPPORTED").length, 2);
   assert.equal(rankDiagnosticHypotheses({ ...input, safety: "IMMEDIATE", findings: [coolingClear] }).status, "SAFETY_FIRST");
 });
+
+test("brake disc runout and coasting vibration add context without scoring thickness variation", () => {
+  const input = { ...configured, familyId: "brake-pedal-pulsation" };
+  const runout = {
+    ...verified("installed-disc-runout-above-maximum"),
+    measurement: {
+      conditions: ["brake-corner-confirmed", "approved-installed-runout-method-used", "disc-mounting-and-fixation-confirmed"],
+      readings: [{ id: "installed-disc-lateral-runout", unit: "mm", value: 0.2, limit: 0.1, limitReference: "synthetic-runout" }],
+    },
+  };
+  const coast = { ...reported("vibration-while-coasting"),
+    testConditions: ["same-vibration-and-speed-range-confirmed", "service-brakes-released"] };
+  const wrongReading = { ...runout, id: "disc-thickness-variation-above-maximum" };
+  const result = rankDiagnosticHypotheses({ ...input, findings: [runout, coast, wrongReading] });
+  assert.equal(result.status, "INSUFFICIENT_EVIDENCE");
+  if (result.status === "INSUFFICIENT_EVIDENCE") {
+    assert.deepEqual(result.contextFindings?.map(({ id }) => id), [runout.id, coast.id]);
+    assert.deepEqual(result.withheldFindingIds, [wrongReading.id]);
+  }
+
+  const thickness = { ...verified("disc-thickness-variation-above-maximum"), measurement: {
+    conditions: ["friction-disc-braking-confirmed-during-symptom", "brake-corner-confirmed", "approved-disc-thickness-method-used"],
+    readings: [{ id: "disc-thickness-variation", unit: "mm", value: 0.2, limit: 0.1, limitReference: "synthetic-thickness" }],
+  } };
+  const ranked = rankDiagnosticHypotheses({ ...input, findings: [thickness, runout, coast] });
+  assert.equal(ranked.candidates[0]?.id, "rotor-variation");
+  assert.equal(ranked.candidates[0]?.assessment, "SUPPORTED");
+});
+
+test("qualifying ABS evidence requires synchronized data and excludes genuine wheel slip", () => {
+  const input = { ...configured, familyId: "brake-pedal-pulsation" };
+  const recorded = ["pulsation-reproduced", "abs-modulation-and-wheel-speed-trace-recorded"];
+  const finding = { ...verified("abs-modulation-with-implausible-wheel-speed"),
+    testConditions: [...recorded, "modulation-coincides-with-pulsation", "implausible-wheel-speed-confirmed", "genuine-wheel-slip-excluded"] };
+  const result = rankDiagnosticHypotheses({ ...input, findings: [finding] });
+  assert.equal(result.candidates[0]?.id, "unwanted-abs-modulation");
+  for (const testConditions of [finding.testConditions.slice(0, -1), [recorded[0]]]) {
+    const rejected = rankDiagnosticHypotheses({ ...input, findings: [{ ...finding, testConditions }] });
+    assert.equal(rejected.status, "INSUFFICIENT_EVIDENCE");
+    if (rejected.status === "INSUFFICIENT_EVIDENCE") assert.deepEqual(rejected.withheldFindingIds, [finding.id]);
+  }
+  const noModulation = { ...verified("pulsation-without-abs-modulation"), testConditions: [...recorded, "no-abs-modulation-during-pulsation"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [noModulation] }).candidates
+    .find(({ id }) => id === "unwanted-abs-modulation")?.assessment, "WEAKENED");
+  const emergency = rankVehicleInvestigation({ ...input, observations: ["My brakes barely work and the pedal goes to the floor."], findings: [finding] },
+    { profile: MECHANIC_GENERAL_PROFILES.CONSUMER, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] });
+  assert.equal(emergency.status, "SAFETY_FIRST");
+});

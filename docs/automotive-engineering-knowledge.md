@@ -171,6 +171,16 @@ The reviewed-limit repository accepts the pressure-drop and duration requirement
 node --import tsx scripts/mechanic-model-lab.ts diagnostic-evidence repeated-low-coolant
 ```
 
+### Brake pedal pulsation
+
+Disc thickness variation and installed lateral runout each have their own reading ID and reviewed limit. Thickness variation can support the friction-braking hypothesis when the affected corner and test conditions are confirmed. Runout remains diagnostic context because it can contribute to uneven wear over time. The same vibration with the brakes released also remains context, since more than one issue can coexist. [Nissan brake judder reference](https://static.nhtsa.gov/odi/tsbs/2023/MC-10233827-0001.pdf#page=4) · [BMW disc geometry reference](https://static.nhtsa.gov/odi/tsbs/2018/MC-10154824-9999.pdf#page=1)
+
+The unwanted-ABS hypothesis requires a captured pulsation that coincides with ABS modulation and an implausible wheel-speed signal, with genuine wheel slip excluded. A symptom captured without modulation weakens that hypothesis for the recorded event. Evidence of ordinary ABS operation or a pedal sensation alone does not establish a wheel-speed fault. Reduced stopping response and loss of braking still take the safety path before ranking. [GM ABS recall example](https://static.nhtsa.gov/odi/rcl/2005/RCRIT-05V379-9258.PDF#page=2)
+
+```sh
+node --import tsx scripts/mechanic-model-lab.ts diagnostic-evidence brake-pedal-pulsation
+```
+
 ## Build order
 
 1. **Acquire evidence by concept.** Prioritize gaps in A1–A8. For each candidate source, record its publisher, revision, permitted uses, and technical authority using the existing evidence registry and review workflow. Start with narrowly scoped engineering principles and reviewed diagrams or relations where permissions allow. For configuration-specific specifications, procedures, or tolerances, require applicability and an authorized source.

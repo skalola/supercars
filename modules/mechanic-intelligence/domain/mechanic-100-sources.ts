@@ -62,6 +62,18 @@ export const mechanic100Sources = {
     href: "https://static.nhtsa.gov/odi/tsbs/2023/MC-10233827-0001.pdf#page=4",
     applicability: "Nissan vehicles covered by NTB00-033J, excluding GT-R. Compare measurements with applicable rotor and hub limits.", use: "PUBLIC_LINK_REFERENCE",
   },
+  bmwBrakeGeometry: {
+    sourceType: "OEM", title: "BMW brake pulsation and disc geometry example", revision: "SI B34 01 14, February 2019",
+    href: "https://static.nhtsa.gov/odi/tsbs/2018/MC-10154824-9999.pdf#page=1",
+    applicability: "BMW standard-disc example of the relationship between runout and thickness variation. Confirm the actual brake equipment and procedure.",
+    use: "PUBLIC_LINK_REFERENCE",
+  },
+  gmAbsFeedback: {
+    sourceType: "OEM", title: "GM unwanted ABS activation example", revision: "05V379, recall instructions",
+    href: "https://static.nhtsa.gov/odi/rcl/2005/RCRIT-05V379-9258.PDF#page=2",
+    applicability: "Certain GM vehicles in the recall illustrate that wheel-speed sensing can trigger unwanted ABS. The reference does not establish recall applicability or identify a fault on another vehicle.",
+    use: "PUBLIC_LINK_REFERENCE",
+  },
   mazdaVent: {
     sourceType: "OEM", title: "Mazda uneven vent temperatures example", revision: "07-001/20, January 2020",
     href: "https://static.nhtsa.gov/odi/tsbs/2020/MC-10170816-0001.pdf",

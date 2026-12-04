@@ -62,7 +62,7 @@ const cases: readonly Case[] = [
     observations: ["It quits charging at one station."], findings: [reported("alternative-station-works"), verified("failure-isolated-to-station")],
     expectedStatus: "RANKED", expectedLeader: "station-or-connection-fault" },
   { ...gas, id: "braking-escalation", familyId: "brake-pedal-pulsation", observations: ["My brake pedal went to the floor."],
-    findings: [verified("rotor-variation-high")], expectedStatus: "SAFETY_FIRST" },
+    findings: [verified("disc-thickness-variation-above-maximum")], expectedStatus: "SAFETY_FIRST" },
   { ...gas, id: "unidentified-starter", familyId: "slow-crank", requirements: "UNKNOWN", observations: ["The car turns over slowly."],
     findings: [verified("battery-load-fails")], expectedStatus: "NEEDS_CONFIGURATION" },
   { ...gas, id: "incompatible-powertrain", familyId: "cold-start-cylinder-misfire", architecture: "BATTERY_ELECTRIC",

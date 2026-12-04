@@ -38,6 +38,16 @@ const coolantPressureHold = {
   conditions: [...coolantCircuit, "specified-test-temperature-confirmed", "specified-pressure-stabilized", "test-equipment-leak-excluded"],
 };
 const coolantTestSafety = "Use the applicable shop procedure. Leave hot or pressurized cooling systems closed.";
+const brakeShopSafety = "Leave lifting, wheel removal, and any brake-system testing to a qualified shop.";
+const brakeThickness = {
+  readings: [{ id: "disc-thickness-variation", unit: "mm" }],
+  conditions: ["friction-disc-braking-confirmed-during-symptom", "brake-corner-confirmed", "approved-disc-thickness-method-used"],
+};
+const brakeRunout = {
+  readings: [{ id: "installed-disc-lateral-runout", unit: "mm" }],
+  conditions: ["brake-corner-confirmed", "approved-installed-runout-method-used", "disc-mounting-and-fixation-confirmed"],
+};
+const absEvent = ["pulsation-reproduced", "abs-modulation-and-wheel-speed-trace-recorded"];
 const coldSealingConditions = ["affected-cylinder-confirmed", "temperature-matches-failure-window"];
 const coldCompression = {
   readings: [{ id: "cold-cylinder-compression-pressure", unit: "kPa" }],
@@ -245,15 +255,38 @@ export const mechanic100Seed = {
     title: "Brake pedal pulses during ordinary braking", architectures: allArchitectures, requirements: ["Confirm the pulsation happens during brake application and identify the brake architecture."],
     symptomVariants: ["pedal throbs under light braking", "pulsing through the brake pedal", "shudder only when slowing with the brakes"],
     relatedSystems: ["wheels-tires", "steering-suspension"],
-    hypotheses: [
-      { id: "rotor-variation", description: "Rotor thickness variation or lateral runout may create pulsing.",
-        supports: [symptom("pulse-during-braking", "The pulse follows brake application."), testResult("rotor-variation-high", "Measured rotor variation exceeds the vehicle’s limit.")],
-        contradicts: [symptom("vibration-while-coasting", "The vibration occurs while coasting with the brakes released."),
-          testResult("rotor-variation-normal", "Brake measurements meet specification.")], sources: ["nissanBrake"] },
+    contextObservations: [
+      { ...testResult("installed-disc-runout-above-maximum", "Installed disc lateral runout exceeds the reviewed limit. The result identifies a geometry concern, with the source and cause of the current pulsation still open.",
+        { ...brakeRunout, comparison: "ANY_ABOVE_MAXIMUM" }), sources: ["nissanBrake", "bmwBrakeGeometry"] },
+      { ...testResult("installed-disc-runout-within-maximum", "Installed disc lateral runout meets its reviewed limit. Disc thickness variation is a separate measurement.",
+        { ...brakeRunout, comparison: "ALL_AT_OR_BELOW_MAXIMUM" }), sources: ["nissanBrake", "bmwBrakeGeometry"] },
+      { ...symptom("vibration-while-coasting", "The same vibration was observed at a comparable speed with the service brakes released."),
+        requiredTestConditions: ["same-vibration-and-speed-range-confirmed", "service-brakes-released"], sources: ["nissanBrake"] },
     ],
-    checks: [{ id: "measure-rotor-and-hub", actor: "TECHNICIAN_TEST", action: "Measure the rotors and inspect hub mounting conditions against the correct service limits.",
-      prerequisite: "Record when pulsation occurs and distinguish it from ABS activity and road-speed vibration.", safety: "Leave lifting, wheel removal and vehicle testing to a qualified shop.",
-      distinguishes: ["rotor-variation"], sources: ["nissanBrake"] }],
+    hypotheses: [
+      { id: "rotor-variation", description: "Disc thickness variation may contribute to the pulsation during friction braking.",
+        supports: [testResult("disc-thickness-variation-above-maximum", "Disc thickness variation exceeds the limit for the specified test.",
+          { ...brakeThickness, comparison: "ANY_ABOVE_MAXIMUM" })],
+        contradicts: [testResult("disc-thickness-variation-within-maximum", "The measured disc thickness variation meets its limit at the tested corner.",
+          { ...brakeThickness, comparison: "ALL_AT_OR_BELOW_MAXIMUM" })], sources: ["nissanBrake", "bmwBrakeGeometry"] },
+      { id: "unwanted-abs-modulation", description: "The brake controller may be modulating during the pulsation in response to an implausible wheel-speed signal.",
+        supports: [inspectionResult("abs-modulation-with-implausible-wheel-speed",
+          "ABS modulation coincides with pulsation and an implausible wheel-speed signal without verified wheel slip.",
+          [...absEvent, "modulation-coincides-with-pulsation", "implausible-wheel-speed-confirmed", "genuine-wheel-slip-excluded"])],
+        contradicts: [inspectionResult("pulsation-without-abs-modulation",
+          "The captured pulsation occurs without ABS modulation.", [...absEvent, "no-abs-modulation-during-pulsation"])],
+        sources: ["gmAbsFeedback"] },
+    ],
+    checks: [
+      { id: "measure-rotor-and-hub", actor: "TECHNICIAN_TEST", action: "Evaluate disc thickness variation and installed lateral runout separately using the specified procedures and limits.",
+        prerequisite: "Identify the affected corner and brake equipment. Confirm friction braking during the reported event and verify the installed measurement setup.",
+        safety: brakeShopSafety, distinguishes: ["rotor-variation"], sources: ["nissanBrake", "bmwBrakeGeometry"],
+        engineeringAssertionIds: ["sliding-brake-friction"] },
+      { id: "compare-brake-control-event", actor: "TECHNICIAN_TEST", action: "Compare the captured pulsation with ABS modulation and wheel-speed behavior.",
+        prerequisite: "Capture the same symptom with the brake-controller data. Distinguish normal modulation during actual wheel slip from an implausible signal.",
+        safety: brakeShopSafety, distinguishes: ["unwanted-abs-modulation"], sources: ["gmAbsFeedback"],
+        engineeringAssertionIds: ["tire-longitudinal-slip"] },
+    ],
     verifiedFinding: "A repeatable shop measurement and the symptom pattern identify the affected brake or hub condition.",
     escalation: "A sinking pedal, reduced stopping response, or loss of braking triggers immediate guidance.",
   },
