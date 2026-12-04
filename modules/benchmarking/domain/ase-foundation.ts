@@ -14,6 +14,7 @@ export const aseGuide = {
 const taskEvidence: Record<string, string> = {
   "A1.B.7": "valve-guide-diametral-clearance", "A1.C.10": "installed-bearing-diametral-clearance",
   "A1.C.19": "flywheel-full-sweep-indication", "A2.A.13": "engine-turbine-speed-difference",
+  "A2.A.14": "transmission-line-pressure-command-and-gauge", "A2.A.17": "transmission-line-pressure-command-and-gauge",
   "A2.A.4": "transmission-level-test-temperature", "A2.B.12": "transmission-level-test-temperature",
   "A2.C.19": "clutch-pack-apply-clearance", "A2.C.20": "clutch-pack-apply-clearance",
   "A3.A.9": "flywheel-full-sweep-indication",

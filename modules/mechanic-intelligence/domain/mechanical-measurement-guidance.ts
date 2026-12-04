@@ -1,3 +1,4 @@
+import { transmissionLinePressure } from "./transmission-line-pressure";
 import { transmissionServiceWindow } from "./transmission-service-window";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { mechanicalMeasurements } from "./mechanical-measurement-evidence";
@@ -82,6 +83,8 @@ export function getMechanicalMeasurementGuidance(raw: string, earlier?: string):
   const stem = raw.split(/(?:^|\s)A[.)]\s+(?=[\s\S]*?\sB[.)]\s)/i)[0];
   const text = stem.toLowerCase().replace(/[−–]/g, "-").replace(/\bminus\s+(?=[.\d])/g, "-")
     .replace(/\bplus\s+(?=[.\d])/g, "+");
+  const pressure = transmissionLinePressure(text, earlier);
+  if (pressure) return pressure;
   const serviceWindow = transmissionServiceWindow(text);
   if (serviceWindow) return serviceWindow;
   const keys = Object.keys(methods) as Method[];

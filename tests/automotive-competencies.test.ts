@@ -35,7 +35,7 @@ test("engineering assertions are indexed across competencies and carry bounded r
   const concepts = automotiveCompetencyCoverage().domains.flatMap(({ concepts }) => concepts);
   const assertions = concepts.flatMap(({ id }) => getEngineeringEvidenceForReview(id)?.assertions ?? []);
   const distinct = new Map(assertions.map((assertion) => [assertion.id, assertion]));
-  assert.equal(distinct.size, 37);
+  assert.equal(distinct.size, 38);
   for (const assertion of distinct.values()) {
     assert.equal(assertion.reviewStatus, "PENDING_INDEPENDENT_REVIEW");
     assert.equal(assertion.source.use, "INTERNAL_REVIEW");
@@ -60,8 +60,8 @@ test("engineering assertions are indexed across competencies and carry bounded r
 
 test("the evidence inventory separates staged relationships from provider-review candidates", () => {
   const report = engineeringEvidenceCoverage();
-  assert.equal(report.assertions, 37);
-  assert.equal(report.sources, 15);
+  assert.equal(report.assertions, 38);
+  assert.equal(report.sources, 16);
   for (const domain of report.domains.filter(({ code }) => ["A4", "A5", "A6"].includes(code))) {
     assert.equal(domain.conceptsWithoutCandidates, 0);
     assert.ok(domain.coverage.every(({ candidates, providerReviewCandidates }) => candidates > 0 && providerReviewCandidates === 0));

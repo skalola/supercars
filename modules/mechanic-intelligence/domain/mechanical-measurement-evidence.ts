@@ -37,6 +37,15 @@ export const mechanicalMeasurements = {
 } as const;
 
 export const transmissionServiceEvidence = {
+  linePressure: {
+    id: "transmission-line-pressure-command-and-gauge", competencyIds: ["transmission-fluid-power", "automatic-controls"],
+    relationship: "The pressure command is a controller target. Compare it with a physical main-line gauge reading obtained at the corresponding operating point. The applicable gauge specification determines whether delivered pressure is acceptable.",
+    assumptions: ["Identify the transmission and main-line port", "Match the selector range, engine load, temperature and time of the readings",
+      "A solenoid current or duty command alone does not specify hydraulic pressure", "The Ford procedure illustrates a case where gauge pressure can be below the command"],
+    sourceApplicability: "SCOPED_SOURCE_EXAMPLE",
+    source: reference("ford-line-pressure-comparison", "Ford", "TSB 25-2301, August 14, 2025, diagnostic procedure B",
+      "https://static.nhtsa.gov/odi/tsbs/2025/MC-11021972-0001.pdf#page=11"),
+  },
   temperature: {
     id: "transmission-level-test-temperature", competencyIds: ["automatic-installed-service", "automatic-shift-behavior"],
     relationship: "A fluid-level observation can be compared to the prescribed level only under the specified test conditions, including fluid temperature.",

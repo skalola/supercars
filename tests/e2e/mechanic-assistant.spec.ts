@@ -1384,3 +1384,17 @@ test("interprets measured converter slip on the consumer Assistant", async ({ pa
   await expect(page.getByText(/2045 − 1990 = 55 rpm.*30 rpm above/i)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("checks transmission gauge pressure against the service range given in a follow-up", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("Automatic transmission main line pressure in Drive at idle, same sample. Command 800 kPa, gauge 7 bar.");
+  await first.press("Enter");
+  await expect(page.getByText(/1 bar below the command/)).toBeVisible();
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("The gauge range for this test is 680 to 740 kPa.");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: "Gauge pressure is within the supplied range" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
