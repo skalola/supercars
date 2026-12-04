@@ -39,7 +39,7 @@ const urgentSignals: readonly { match: RegExp; guidance: ConsumerGuidance }[] = 
     },
   },
   {
-    match: /\b(?:(?:low|zero) oil pressure|no oil pressure(?! (?:issues?|problems?|codes?|faults?|sensor)\b)|oil[- ]pressure (?:is low|low|warning|light)|red oil (?:light|warning))\b/i,
+    match: /\b(?:(?:low|zero) oil pressure|no oil pressure(?! (?:issues?|problems?|codes?|faults?|sensor)\b)|oil[- ]pressure (?:(?:is|was) low|low|warning|light)|red oil (?:light|warning))\b/i,
     guidance: {
       urgency: "IMMEDIATE", title: "Stop safely for an oil-pressure warning",
       detail: "If the oil-pressure warning is on while the engine is running, pull over safely and switch off the engine. Follow the owner’s manual and arrange service before driving again if the warning remains or returns.",

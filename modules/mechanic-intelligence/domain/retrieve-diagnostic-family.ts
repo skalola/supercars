@@ -1,8 +1,9 @@
+import { observedDiagnosticFamilies } from "./driver-observations";
 import { normalizeDiagnosticWording, normalizeWheelTireWording } from "./diagnostic-wording";
 import { listSourceBackedMechanicFamilies, MECHANIC_100_VERSION } from "./mechanic-100";
 import { measurementRevision } from "./measurement-report";
 
-export const DIAGNOSTIC_RETRIEVAL_REVISION = `diagnostic-lexical-v1:${MECHANIC_100_VERSION}`;
+export const DIAGNOSTIC_RETRIEVAL_REVISION = `diagnostic-lexical-v2:${MECHANIC_100_VERSION}`;
 
 const commonWords = new Set("a an the my our it that this car truck vehicle again after and as at before but during for from goes gets has hear having i in into is of on only or sounds then to up when while with".split(" "));
 const excludedClause = /\b(?:never|no longer|ruled out|not|without|neither)\b/i;
@@ -27,7 +28,9 @@ export function retrieveDiagnosticFamily(observations: readonly string[], select
     return { text: corrected ? revision.text : observation, supersedesPrior: corrected || /\bno longer\b/i.test(observation) };
   });
   const latestRevision = reports.findLastIndex(({ supersedesPrior }) => supersedesPrior);
-  const clauses = reports.slice(Math.max(0, latestRevision)).flatMap(({ text }) => normalizeDiagnosticWording(text).split(/[.!?;\n]+/)
+  const current = reports.slice(Math.max(0, latestRevision)).map(({ text }) => normalizeDiagnosticWording(text));
+  const observed = observedDiagnosticFamilies(current.join(". "));
+  const clauses = current.flatMap(text => text.split(/[.!?;\n]+/)
     .filter((clause) => !excludedClause.test(clause)).map((clause) => new Set(terms(clause))));
   const ranked = index.flatMap(({ entry, phrases }) => {
     if (!selected.has(entry.system)) return [];
@@ -39,5 +42,11 @@ export function retrieveDiagnosticFamily(observations: readonly string[], select
     return score ? [{ entry, score }] : [];
   }).sort((left, right) => right.score - left.score);
   const [best, runnerUp] = ranked;
+  const observedEntries = index.filter(({ entry }) => selected.has(entry.system) && [...observed].some(id => id === entry.id));
+  if (observedEntries.length) {
+    const [candidate] = observedEntries;
+    if (observedEntries.length > 1 || (best && best.entry.id !== candidate.entry.id)) return undefined;
+    return candidate.entry;
+  }
   return best && best.score !== runnerUp?.score ? best.entry : undefined;
 }

@@ -1,3 +1,4 @@
+import { getDriverObservationGuidance } from "./driver-observation-guidance";
 import { getElectricPropulsionGuidance } from "./electric-propulsion-guidance";
 import { getExhaustGuidance } from "./exhaust-emissions-guidance";
 import { getHvacFamilyGuidance, getWindshieldVisibilityGuidance } from "./hvac-family-guidance";
@@ -240,6 +241,8 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
 
   const symptomGuidance = brake ?? steering ?? getAirAndBoostGuidance(message) ?? getEngineCombustionGuidance(message) ?? getExhaustGuidance(message, followUp) ?? getHvacFamilyGuidance(message, followUp) ?? triageUnresolvedSymptom(message, followUp) ?? getVehicleSystemGuidance(message, followUp, vehicle);
   if (symptomGuidance) return symptomGuidance;
+  const observed = getDriverObservationGuidance(symptom, followUp);
+  if (observed) return observed;
 
   const topic = topics.find(({ match }) => match.test(message));
   if (!topic && unavailableSymptom.test(message)) return {

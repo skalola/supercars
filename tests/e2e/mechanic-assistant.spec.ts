@@ -1347,3 +1347,17 @@ test("escalates loss of safe road speed after an unrecognized symptom", async ({
   await expect(page.getByRole("heading", { name: "Pull over safely for the loss of propulsion" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("compares a driver's two vent observations before interpreting a zone difference", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("The left vent feels warm while the right vent blows cold.");
+  await first.press("Enter");
+  await expect(page.getByRole("list", { name: "What to check next" }).last()).toContainText("matching temperature and fan settings");
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("The two zones used different settings.");
+  await follow.press("Enter");
+  await expect(page.getByText(/that comparison cannot establish/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
