@@ -1,3 +1,4 @@
+import { electricalCircuitSources } from "./electrical-circuit-sources";
 import { startingChargingSources } from "./starting-charging-sources";
 import { oilLevelSources } from "./oil-level-sources";
 import { coolingSources } from "./cooling-sources";
@@ -20,6 +21,7 @@ export const mechanic100Sources = {
   ...coolingSources,
   ...oilLevelSources,
   ...startingChargingSources,
+  ...electricalCircuitSources,
   ...airAndBoostSources,
   ...engineCombustionSources,
   hondaDoorActuator: {

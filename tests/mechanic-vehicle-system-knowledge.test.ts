@@ -18,7 +18,7 @@ const systemPrompts: Record<string, string> = {
   brakes: "My ABS warning light is on",
   "steering-suspension": "My steering feels heavy",
   "wheels-tires": "My tire keeps losing air",
-  "electrical-electronics": "The fuse keeps blowing",
+  "electrical-electronics": "Several warning lights appeared together",
   hvac: "The A/C blows warm",
   restraints: "The airbag light stays on",
   adas: "Adaptive cruise is unavailable",

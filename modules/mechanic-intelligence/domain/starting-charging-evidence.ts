@@ -1,7 +1,7 @@
-import { MECHANIC_ARCHITECTURES, type DiagnosticFamily, type DiagnosticMeasurementRequirement } from "./mechanic-100-family";
+import { MECHANIC_ARCHITECTURES, type DiagnosticFamily } from "./mechanic-100-family";
 import type { Mechanic100FamilyId } from "./mechanic-100-plan";
 import { batteryLoad, chargingOutput } from "./starting-measurement-requirements";
-import { technicianCheck, verifiedDiagnosticHypothesis as finding } from "./verified-diagnostic-hypothesis";
+import { withDiagnosticMeasurement as measured, technicianCheck, verifiedDiagnosticHypothesis as finding } from "./verified-diagnostic-hypothesis";
 
 const lowVoltage = {
   architectures: MECHANIC_ARCHITECTURES, relatedSystems: ["electrical-electronics"], reviewTrack: "OWNER_TEST",
@@ -14,13 +14,6 @@ const terminalDrop = {
 };
 
 // Reuse the same vehicle-specific limits as the slow-crank and overnight-discharge checks.
-function measured(hypothesis: ReturnType<typeof finding>, setup: Omit<DiagnosticMeasurementRequirement, "comparison">,
-  supports: DiagnosticMeasurementRequirement["comparison"], contradicts: DiagnosticMeasurementRequirement["comparison"]) {
-  return { ...hypothesis,
-    supports: hypothesis.supports.map((result) => ({ ...result, measurementRequirement: { ...setup, comparison: supports } })),
-    contradicts: hypothesis.contradicts.map((result) => ({ ...result, measurementRequirement: { ...setup, comparison: contradicts } })),
-  };
-}
 const lowOutput = measured(finding("low-battery-side-charging-output", "The 12-volt system may deliver too little voltage at the battery when charging is requested.",
   [], "The battery-side voltage is below the applicable minimum during the commanded test.",
   "The battery-side voltage meets the minimum under the same conditions.", ["densoAlternator", "hondaChargingIndicator", "hyundaiAuxBatteryWarning"]),

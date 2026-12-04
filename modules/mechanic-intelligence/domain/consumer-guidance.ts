@@ -1,3 +1,4 @@
+import { getElectricalCircuitGuidance, reportsElectricalSmoke } from "./electrical-circuit-guidance";
 import { getStartingChargingGuidance } from "./starting-charging-guidance";
 import { getCoolingConfigurationQuestion, reportsActiveTemperatureWarning } from "./cooling-guidance";
 import { getAirAndBoostGuidance, getAirConfigurationQuestion } from "./air-and-boost-guidance";
@@ -65,7 +66,7 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   const symptom = normalizeDiagnosticWording(rawSymptom);
   const followUp = rawFollowUp ? normalizeDiagnosticWording(rawFollowUp) : undefined;
   const message = [symptom, followUp].filter(Boolean).join(". ");
-  if (/\b(?:on fire|caught fire|flames|smoke (?:pouring |coming )?(?:from|out of) (?:under )?(?:the )?(?:hood|bonnet|dashboard|battery|engine bay))\b/i.test(message)) {
+  if (/\b(?:on fire|caught fire|flames|smoke (?:pouring |coming )?(?:from|out of) (?:under )?(?:the )?(?:hood|bonnet|dashboard|battery|engine bay))\b/i.test(message) || reportsElectricalSmoke(message)) {
     return {
       urgency: "IMMEDIATE", title: "Get away from the vehicle",
       detail: "If you’re driving, pull over as soon as it’s safe. Turn off the vehicle, get everyone out, move well away from the vehicle and traffic, and call local emergency services. Leave the hood closed.",
@@ -96,6 +97,8 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
     sources: [transmissionStopSource],
   };
 
+  const electricalCircuit = getElectricalCircuitGuidance(message, followUp);
+  if (electricalCircuit?.urgency === "IMMEDIATE") return electricalCircuit;
   const codeGuidance = getDiagnosticCodeGuidance(symptom, followUp, vehicle, codeCatalog, [rawSymptom, rawFollowUp].filter(Boolean).join(". "));
   if (codeGuidance?.urgency === "IMMEDIATE") return codeGuidance;
   const heavyDuty = getJ1939Guidance(rawSymptom, rawFollowUp);
@@ -133,6 +136,7 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
     sources: [],
   };
 
+  if (electricalCircuit) return electricalCircuit;
   if (startingCharging) return startingCharging;
   const batteryMeasurement = getBatteryMeasurementGuidance(rawSymptom, rawFollowUp);
   if (batteryMeasurement) return batteryMeasurement;

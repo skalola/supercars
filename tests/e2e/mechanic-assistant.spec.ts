@@ -1212,3 +1212,16 @@ test("distinguishes a battery load-test result from a reassuring resting reading
   await expect(page.getByRole("list", { name: "What to check next" }).last()).toContainText("test printout");
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("narrows a repeated fuse failure using the driver's follow-up", async ({ page }) => {
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("The same fuse blew again");
+  await first.press("Enter");
+  await expect(page.getByRole("heading", { name: "Find why the same fuse keeps blowing" })).toBeVisible();
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("Only when I turn the blower on");
+  await follow.press("Enter");
+  await expect(page.getByRole("list", { name: "What to check next" }).last()).toContainText("check the switched branch");
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

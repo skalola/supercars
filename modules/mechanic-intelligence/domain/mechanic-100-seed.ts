@@ -1,3 +1,4 @@
+import { electricalCircuitEvidence } from "./electrical-circuit-evidence";
 import { batteryLoad, chargingOutput } from "./starting-measurement-requirements";
 import { startingChargingEvidence } from "./starting-charging-evidence";
 import { oilLevelEvidence } from "./oil-level-evidence";
@@ -143,6 +144,7 @@ export const mechanic100Seed = {
   ...coolingEvidence,
   ...oilLevelEvidence,
   ...startingChargingEvidence,
+  ...electricalCircuitEvidence,
   ...airAndBoostEvidence,
   ...engineCombustionEvidence,
   ...timingParkingBrakeEvidence,

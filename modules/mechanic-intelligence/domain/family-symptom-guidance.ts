@@ -20,11 +20,11 @@ export function describeDiagnosticCheck(check: DiagnosticFamily["checks"][number
   };
 }
 
-export function createFamilyGuidance(families: Record<string, DiagnosticFamily>) {
+export function createFamilyMatcher(families: Record<string, DiagnosticFamily>) {
   const patterns = Object.entries(families).map(([id, family]) => ({
     id, family, phrases: family.symptomVariants.map(searchable),
   }));
-  return function matchFamily(message: string, eligible?: (id: string) => boolean): ConsumerGuidance | undefined {
+  return function matchFamily(message: string, eligible?: (id: string) => boolean) {
     if (/^(?:what (?:is|are)|how (?:does|do)|explain|define)\b/i.test(message.trim())) return undefined;
     const current = measurementRevision(message)?.text ?? message;
     const clauses = current.split(/[.!?;,\n]|\bbut\s+(?!won't start|will not start|doesn't start)/i);
@@ -41,12 +41,19 @@ export function createFamilyGuidance(families: Record<string, DiagnosticFamily>)
         }));
       if (matches.length > 1) return undefined;
       if (!matches.length) continue;
-      const { family } = matches[0];
-      const check = family.checks[0];
-      return {
-        urgency: "UNDETERMINED", title: family.title, detail: family.requirements[0],
-        ...describeDiagnosticCheck(check),
-      };
+      return { id: matches[0].id, family: matches[0].family };
     }
+  };
+}
+
+export function describeFamilyGuidance(family: DiagnosticFamily, check = family.checks[0]): ConsumerGuidance {
+  return { urgency: "UNDETERMINED", title: family.title, detail: family.requirements[0], ...describeDiagnosticCheck(check) };
+}
+
+export function createFamilyGuidance(families: Record<string, DiagnosticFamily>) {
+  const match = createFamilyMatcher(families);
+  return (message: string, eligible?: (id: string) => boolean) => {
+    const result = match(message, eligible);
+    return result && describeFamilyGuidance(result.family);
   };
 }
