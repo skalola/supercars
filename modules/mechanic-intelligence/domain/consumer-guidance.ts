@@ -1,3 +1,4 @@
+import { blockDeckGuidance } from "./block-deck-guidance";
 import { blockTeardownGuidance } from "./block-teardown-guidance";
 import { engineInstallationGuidance } from "./engine-installation-guidance";
 import { headRemovalGuidance } from "./head-removal-guidance";
@@ -176,6 +177,8 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   if (installation) return installation;
   const removal = headRemovalGuidance(observations);
   if (removal) return removal;
+  const blockDeck = blockDeckGuidance(observations);
+  if (blockDeck) return blockDeck;
   const mechanicalMeasurement = getMechanicalMeasurementGuidance(rawFollowUp ?? rawSymptom, rawFollowUp ? rawSymptom : undefined);
   if (mechanicalMeasurement) return mechanicalMeasurement;
   if (electricalCircuit) return electricalCircuit;

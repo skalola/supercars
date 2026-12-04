@@ -1,3 +1,4 @@
+import { blockDeckEvidence } from "./block-deck-evidence";
 import { blockTeardownEvidence } from "./block-teardown-evidence";
 import { engineInstallationEvidence } from "./engine-installation-evidence";
 import { headRemovalEvidence } from "./head-removal-evidence";
@@ -121,6 +122,7 @@ const assertions: readonly Assertion[] = [
   ...Object.values(cylinderSealingEvidence),
   ...Object.values(valveMotionEvidence),
   ...Object.values(variableLiftEvidence),
+  ...Object.values(blockDeckEvidence),
   ...Object.values(blockTeardownEvidence),
   ...Object.values(engineInstallationEvidence),
   ...Object.values(headRemovalEvidence),

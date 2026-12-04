@@ -1668,3 +1668,17 @@ test("keeps mixed rod caps unresolved after a matching size stamp on mobile", as
   await expect(page.getByText(/multiple rods can share that code/i)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("compares a block deck gap with a follow-up limit on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const start = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await start.fill("Block deck measured gap 0.09 mm.");
+  await start.press("Enter");
+  await expect(page.getByText(/what upper limit applies to that same block face and span/i)).toBeVisible();
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("Block flatness limit 0.05 mm.");
+  await follow.press("Enter");
+  await expect(page.getByText(/0.04 mm above the supplied limit/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
