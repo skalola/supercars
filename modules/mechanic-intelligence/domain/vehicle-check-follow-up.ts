@@ -1,3 +1,4 @@
+import { getSharedCoolingGuidance, unevenVents } from "./hvac-family-guidance";
 import { reportsWheelSpeedDropout } from "./brake-guidance";
 import { describeDiagnosticCheck } from "./family-symptom-guidance";
 import { coolingEvidence } from "./cooling-evidence";
@@ -19,7 +20,6 @@ import { reportsRailPressureComparison } from "./rail-pressure-guidance";
 export type PendingVehicleCheck = "BATTERY_TESTS" | "VENT_TEMPERATURES" | "BRAKE_INSPECTION" | "COOLING_OBSERVATION" | "MISFIRE_TEST_RESULTS" | "TRANSMISSION_OBSERVATION" | "DRIVELINE_VIBRATION" | "DIESEL_WARNING" | "DIESEL_COLD_CRANK" | "RAIL_PRESSURE_CAPTURE" | "EV_CHARGING_RESULT";
 
 const twoVents = /\b(?:both sides|all (?:the )?vents|same on both sides)\b[^.!?]{0,22}\b(?:warm|hot)\b|\b(?:warm|hot)\b[^.!?]{0,22}\b(?:both sides|all (?:the )?vents)\b/i;
-const unevenVents = /\b(?:one side|only (?:the )?(?:driver(?:'s)?|passenger) side)\b[^.!?]{0,22}\b(?:warmer|warm|hot)\b|\b(?:driver(?:'s)?|passenger) side\b[^.!?]{0,15}\b(?:is |blows )?warmer\b/i;
 const batteryTest = /\b(?:battery|alternator|charging system)\b[^.!?]{0,36}\b(?:passed|failed|test(?:ed|s)? (?:good|bad|normal))\b/i;
 const chargeSource = { label: "Toyota example of starting, charging, and parked-current testing", href: "https://static.nhtsa.gov/odi/inv/2021/INRD-PE21005-17157.pdf#page=8" };
 const brakeSource = { label: "Nissan example of brake noise and rotor measurements", href: "https://static.nhtsa.gov/odi/tsbs/2023/MC-10233827-0001.pdf#page=4" };
@@ -174,6 +174,7 @@ export function getVehicleCheckProgress(system: string, message: string): CheckP
       pendingCheck: "VENT_TEMPERATURES",
       sources: [ventSource],
     };
+    if (allWarm && /\b(?:a\/?c|air conditioning)\b/i.test(message)) return getSharedCoolingGuidance(message);
     if (uneven || allWarm) return {
       detail: uneven ? "Different left and right temperatures narrow the next test." : "Warm air from both sides points to a system-wide check.",
       nextChecks: [uneven

@@ -1,3 +1,4 @@
+import { matchHvacFamily } from "./hvac-family-guidance";
 import { matchWheelTire } from "./wheel-tire-guidance";
 import { matchSteeringSuspension } from "./steering-suspension-guidance";
 import { matchBrakeFamily } from "./brake-guidance";
@@ -34,6 +35,7 @@ function subjectOf(message: string) {
   if (matchBrakeFamily(text)) return "brakes";
   if (matchSteeringSuspension(text)) return "steering-suspension";
   if (matchDrivelineMotion(text)) return "driveline";
+  if (matchHvacFamily(text)) return "hvac";
   if (matchWheelTire(text)) return "wheels-tires";
   if (getElectricalCircuitGuidance(text)) return "electrical-electronics";
   if (getStartingChargingGuidance(text)) return "starting-charging";

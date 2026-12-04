@@ -21,7 +21,11 @@ test("Mechanic 100 uses valid shared system IDs and reports planned and source-b
   assert.equal(coverage.planned, coverage.total - coverage.sourceBacked);
   assert.equal(coverage.bySystem.reduce((sum, row) => sum + row.total, 0), coverage.total);
   assert.equal(coverage.bySystem.reduce((sum, row) => sum + row.sourceBacked, 0), coverage.sourceBacked);
-  assert.deepEqual(getMechanic100Family("evaporator-icing"), { id: "evaporator-icing", system: "hvac", status: "PLANNED" });
+  for (const [system, ids] of Object.entries(mechanic100Plan)) {
+    for (const id of ids.filter(id => !Object.hasOwn(mechanic100Seed, id))) {
+      assert.deepEqual(getMechanic100Family(id), { id, system, status: "PLANNED" });
+    }
+  }
   assert.equal(getMechanic100Family("unknown-family"), undefined);
 });
 

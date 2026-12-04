@@ -10,7 +10,7 @@ export function verifiedDiagnosticHypothesis(id: string, description: string, co
 }
 
 export function technicianCheck(id: string, action: string, prerequisite: string, safety: string,
-  hypotheses: ReturnType<typeof verifiedDiagnosticHypothesis>[]) {
+  hypotheses: readonly { id: string; sources: readonly Mechanic100SourceId[] }[]) {
   return {
     id, actor: "TECHNICIAN_TEST", action, prerequisite, safety,
     distinguishes: hypotheses.map(({ id }) => id),

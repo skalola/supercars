@@ -8,6 +8,7 @@ const mechanicalContext = /\b(?:car|truck|engine|pedal|wheel|dash|light|noise|co
 const protectedWords = new Set(["braking", "breaking", "cranking", "cracking", "grinding", "grinning", "flashing", "clashing", "thrashing", "pressure", "pleasure", "suspension", "suspicion", "warning"]);
 
 const aliases: readonly [RegExp, string][] = [
+  [/\b(?:cabin |heater )?blower (?:does not|doesn't) run (?:at|on) any speed\b/g, "cabin blower inoperative at all speeds"],
   [/\bstarter (?:whirs|spins) (?:without turning (?:the |my )?engine|but (?:the |my )?engine (?:does not|doesn't|won't) (?:turn|crank))\b/g, "starter spins with engine stationary"],
   [/\b(?:ain't|isn't|wasn't|isnt|aint|wasnt)\b/g, "is not"],
   [/\b(?:cel|mil|check eng(?:ine)? (?:lite|light))\b/g, "check engine light"],

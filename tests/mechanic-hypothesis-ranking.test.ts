@@ -306,6 +306,7 @@ test("HVAC icing requires evidence from the reproduced airflow loss with normal 
   assert.deepEqual(incomplete.withheldFindingIds, [icing.id]);
   const qualified = { ...icing, testConditions: [...icing.testConditions, "blower-delivery-within-applicable-range"] };
   assert.equal(rankDiagnosticHypotheses({ ...input, findings: [qualified] }).candidates[0]?.id, "evaporator-icing-restricts-airflow");
+  assert.equal(rankDiagnosticHypotheses({ ...input, familyId: "evaporator-icing", findings: [qualified] }).candidates[0]?.id, "evaporator-icing-restricts-airflow");
   const blower = { ...verified("blower-delivery-fault-localized"), testConditions: [...conditions,
     "actual-blower-delivery-checked", "blower-or-control-source-confirmed"] };
   assert.equal(rankDiagnosticHypotheses({ ...input, findings: [blower] }).candidates[0]?.id, "low-blower-delivery");
@@ -490,7 +491,7 @@ test("checks applicability, safety, and actor capabilities before ordering candi
   assert.equal(rankDiagnosticHypotheses({ ...configured, findings, architecture: null }).status, "NEEDS_CONFIGURATION");
   assert.equal(rankDiagnosticHypotheses({ ...configured, findings, architecture: "BATTERY_ELECTRIC" }).status, "INAPPLICABLE");
   assert.equal(rankDiagnosticHypotheses({ ...configured, findings, requirements: "CONFLICTING" }).status, "INAPPLICABLE");
-  assert.equal(rankDiagnosticHypotheses({ ...configured, findings, familyId: "evaporator-icing" }).status, "UNSUPPORTED_FAMILY");
+  assert.equal(rankDiagnosticHypotheses({ ...configured, findings, familyId: "unknown-family" }).status, "UNSUPPORTED_FAMILY");
   const input = { ...configured, findings, observations: ["My brake pedal went to the floor.", "It feels a little better now."] };
   const grants = ["ASSESS_SYMPTOM"] as const;
   const consumer = { profile: MECHANIC_GENERAL_PROFILES.CONSUMER, intent: "DIAGNOSIS", grants } as const;

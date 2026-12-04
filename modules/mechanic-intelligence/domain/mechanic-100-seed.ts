@@ -1,3 +1,4 @@
+import { hvacEvidence } from "./hvac-evidence";
 import { wheelTireEvidence } from "./wheel-tire-evidence";
 import { steeringSuspensionEvidence } from "./steering-suspension-evidence";
 import { brakeEvidence } from "./brake-evidence";
@@ -23,7 +24,7 @@ import { wheelLightEvidence } from "./wheel-light-evidence";
 import { drumFourWheelDriveEvidence } from "./drum-four-wheel-drive-evidence";
 import { thermalBearingEvidence } from "./thermal-bearing-evidence";
 import { cabinElectricalEvidence } from "./cabin-electrical-evidence";
-import { cabinTemperatureChecks } from "./cabin-temperature-checks";
+import { cabinTemperatureChecks, matchedOutlets, sharedCoolingPerformance } from "./cabin-temperature-checks";
 import { overnightBatteryCheckIds } from "./starting-check-progression";
 import { coolantPressureCheckId } from "./cooling-check-progression";
 
@@ -57,14 +58,8 @@ const brakeRunout = {
   conditions: ["brake-corner-confirmed", "approved-installed-runout-method-used", "disc-mounting-and-fixation-confirmed"],
 };
 const absEvent = ["pulsation-reproduced", "abs-modulation-and-wheel-speed-trace-recorded"];
-const matchedOutlets = ["corresponding-front-outlets-confirmed", "matched-zone-and-blower-settings", "same-test-run"];
 const zoneCommand = ["physical-temperature-door-response-observed", "matched-vent-temperature-split-reproduced",
   "applicable-zone-command-test-completed"];
-const sharedCabinCooling = {
-  readings: [{ id: "left-front-cooling-outlet-temperature", unit: "K" }, { id: "right-front-cooling-outlet-temperature", unit: "K" }],
-  conditions: [...matchedOutlets, "approved-two-outlet-cooling-test-used", "ambient-conditions-match-limits",
-    "cooling-stabilized-with-adequate-airflow", "both-zones-confirmed-in-commanded-cooling-position"],
-};
 const comparableChargingConditions = ["same-vehicle-and-compatible-equipment-confirmed", "comparable-vehicle-charge-conditions",
   "normal-completion-or-scheduled-stop-excluded", "shared-external-cable-or-adapter-excluded"];
 const alternateChargingCompletes = {
@@ -132,6 +127,7 @@ export const mechanic100Seed = {
   ...automaticTransmissionEvidence,
   ...drivelineChassisEvidence,
   ...lubricationNetworkEvidence,
+  ...hvacEvidence,
   ...wheelTireEvidence,
   ...steeringSuspensionEvidence,
   ...brakeAirflowEvidence,
@@ -391,11 +387,7 @@ export const mechanic100Seed = {
           [...zoneCommand, "temperature-door-command-mismatch-confirmed"])],
         contradicts: [inspectionResult("zone-command-test-passes", "The affected temperature door physically follows the relevant commands during the reproduced split.",
           [...zoneCommand, "temperature-door-travel-matches-command"])], sources: ["mazdaVent", "hvacTest"] },
-      { id: "shared-cabin-cooling-underperformance", description: "Cooling output may be weak at both tested front outlets under the same operating conditions.",
-        supports: [testResult("both-cooling-outlets-above-maximum", "Both tested outlets are warmer than their respective reviewed limits.",
-          { ...sharedCabinCooling, comparison: "ALL_ABOVE_MAXIMUM" })],
-        contradicts: [testResult("both-cooling-outlets-within-maximum", "Both tested outlets meet their reviewed upper limits.",
-          { ...sharedCabinCooling, comparison: "ALL_AT_OR_BELOW_MAXIMUM" })], sources: ["hvacTest", "subaruCoolingPerformance"] },
+      sharedCoolingPerformance,
     ],
     checks: [
       { id: "compare-matching-outlets", actor: "OWNER_OBSERVATION", action: "Report matching front vent readings, the units, and test settings.",

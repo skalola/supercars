@@ -380,3 +380,7 @@ Overall coverage is 86 of 101 families, with 15 planned. These five additions aw
 Mechanic 100 version 2.38.0 completes all five planned wheel and tire families. The four additions cover recurring air loss, road-speed vibration, uneven wear and a tire-pressure warning despite reportedly normal readings. The Assistant distinguishes cold placard checks from warm or unreferenced readings, recognizes a flashing-then-solid warning, and gives priority to reported rapid deflation or structural damage. A radial force variation finding requires a qualified loaded measurement and a documented applicable limit.
 
 Coverage is 90 of 101 families, with 11 planned. The four additions await owner testing. The deterministic baseline revision is `consumer-investigation-routing-v21`.
+
+Mechanic 100 version 2.39.0 completes all seven HVAC families. The five additions cover poor cooling from both zones, an inoperative cabin blower, heat loss at idle, a stuck outlet selection and evaporator icing. Shared cooling output uses the existing matched two-outlet measurement criteria. Icing uses the same qualified findings as the weak-airflow family. Driver observations can narrow the next check, including cooling that improves while moving or a blower that remains audible. Loss of windshield visibility, smoke or overheating takes priority.
+
+Coverage is 95 of 101 families, with six planned. The five additions await owner testing. The deterministic baseline revision is `consumer-investigation-routing-v22`.

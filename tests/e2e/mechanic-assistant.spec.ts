@@ -1287,3 +1287,19 @@ test("narrows the tire warning by lamp sequence and escalates a later sidewall b
   await expect(page.getByRole("heading", { name: "Stop safely and keep the damaged tire out of service" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("uses road-speed cooling behavior and prioritizes a subsequent loss of windshield visibility", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("My A/C is warm on both sides");
+  await first.press("Enter");
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("It gets cold once moving");
+  await follow.press("Enter");
+  await expect(page.getByRole("list", { name: "What to check next" }).last()).toContainText("condenser fan command");
+  await follow.fill("Now the windshield is fogged over");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: "Stop safely if you cannot see through the windshield" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
