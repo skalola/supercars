@@ -1,3 +1,4 @@
+import { converterStatorGuidance } from "./converter-stator-guidance";
 import { transmissionLinePressure } from "./transmission-line-pressure";
 import { transmissionServiceWindow } from "./transmission-service-window";
 import type { ConsumerGuidance } from "./consumer-guidance";
@@ -85,6 +86,8 @@ export function getMechanicalMeasurementGuidance(raw: string, earlier?: string):
     .replace(/\bplus\s+(?=[.\d])/g, "+");
   const pressure = transmissionLinePressure(text, earlier);
   if (pressure) return pressure;
+  const stator = converterStatorGuidance(text, earlier);
+  if (stator) return stator;
   const serviceWindow = transmissionServiceWindow(text);
   if (serviceWindow) return serviceWindow;
   const keys = Object.keys(methods) as Method[];

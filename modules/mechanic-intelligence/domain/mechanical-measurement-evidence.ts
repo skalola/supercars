@@ -37,6 +37,29 @@ export const mechanicalMeasurements = {
 } as const;
 
 export const transmissionServiceEvidence = {
+  statorOperation: {
+    id: "converter-stator-reaction-and-overrun", competencyIds: ["transmission-fluid-power", "automatic-internal-reactions"],
+    relationship: "During launch the one-way clutch holds the stator so its blades redirect returning fluid and multiply torque. As the turbine approaches impeller speed, the flow changes and the stator freewheels to reduce drag.",
+    assumptions: ["Hydrodynamic converter with a one-way stator clutch", "Coupling depends on relative turbine and impeller speed", "Stall speed also depends on engine torque and converter design"],
+    source: reference("sonnax-converter-stator-operation", "Sonnax", "High Performance Converters, sections on stall speed and the stator one-way clutch",
+      "https://www.sonnax.com/tech_resources/86-high-performance-converters-stall-speed-core-selection-and-more"),
+  },
+  statorHold: {
+    id: "converter-stator-loss-of-reaction", competencyIds: ["transmission-fluid-power"],
+    relationship: "If the stator turns in its specified holding direction, it loses the reaction needed for torque multiplication. The vehicle can feel weak when pulling away.",
+    assumptions: ["Identify the stator race and test orientation for the installed converter", "Check engine output and starting gear when interpreting a launch complaint"],
+    sourceApplicability: "SCOPED_SOURCE_EXAMPLE",
+    source: reference("sonnax-6f35-stator-inspection", "Sonnax", "Ford 6F35 one-way clutch failure, Figure 2, 2022",
+      "https://www.sonnax.com/tech_resources/1082-troubleshooting-ford-6f35-torque-converter-one-way-clutch-failure"),
+  },
+  statorRelease: {
+    id: "converter-stator-loss-of-overrun", competencyIds: ["transmission-fluid-power"],
+    relationship: "If the stator stays fixed as turbine speed approaches impeller speed, it adds drag and can heat the fluid. Launch can still feel normal.",
+    assumptions: ["Converter designed to overrun at coupling", "Evaluate converter charge and cooling when investigating heat"],
+    sourceApplicability: "SCOPED_SOURCE_EXAMPLE",
+    source: reference("sonnax-ua80-stator-inspection", "Sonnax", "UA80E/UB80E converter overheat investigation, Figure 4",
+      "https://www.sonnax.com/tech_resources/1662-troubleshooting-ua80e-ub80e-torque-converter-overheat-failure"),
+  },
   linePressure: {
     id: "transmission-line-pressure-command-and-gauge", competencyIds: ["transmission-fluid-power", "automatic-controls"],
     relationship: "The pressure command is a controller target. Compare it with a physical main-line gauge reading obtained at the corresponding operating point. The applicable gauge specification determines whether delivered pressure is acceptable.",

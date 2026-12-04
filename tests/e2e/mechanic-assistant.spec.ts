@@ -1398,3 +1398,17 @@ test("checks transmission gauge pressure against the service range given in a fo
   await expect(page.getByRole("heading", { name: "Gauge pressure is within the supplied range" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("interprets a converter stator bench result in the same mobile conversation", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("How do I interpret a torque converter stator bench check?");
+  await first.press("Enter");
+  await expect(page.getByText(/what happened in both directions/i)).toBeVisible();
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("With the specified race held, it spins both ways.");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: "This motion indicates a failure to hold" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
