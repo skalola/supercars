@@ -6,6 +6,7 @@ import { getMisfireCheckProgress, getTransmissionCheckProgress, reportsMisfireCh
 import { getDieselCheckProgress, getEvCheckProgress, reportsDieselCheck, reportsEvCheck } from "./diesel-ev-check-follow-up";
 import { getWeakAirflowProgress } from "./hvac-airflow-guidance";
 import { mechanic100Sources } from "./mechanic-100-sources";
+import { getStartingCheckProgress } from "./starting-check-progression";
 
 export type PendingVehicleCheck = "BATTERY_TESTS" | "VENT_TEMPERATURES" | "BRAKE_INSPECTION" | "COOLING_OBSERVATION" | "MISFIRE_TEST_RESULTS" | "TRANSMISSION_OBSERVATION" | "DIESEL_WARNING" | "EV_CHARGING_RESULT";
 
@@ -138,25 +139,9 @@ export function getVehicleCheckProgress(system: string, message: string): CheckP
   }
 
   if (system === "starting-charging" && /\b(?:overnight|after parking|while parked|parasitic draw)\b/i.test(message)) {
-    const results = message.split(/[.!?;]|\bbut\b|\band\s+(?=(?:the\s+)?(?:battery|alternator|charging system)\s+(?:has|had|did|was|tested|passed|failed|test)\b)/i);
-    const result = (target: RegExp) => results.filter((part) => target.test(part) && batteryTest.test(part)
-      && !/\b(?:not|never|didn't|hasn't)\b/i.test(part)).at(-1);
-    const battery = result(/\bbattery\b/i);
-    const charging = result(/\b(?:alternator|charging system)\b/i);
-    const failed = /\b(?:failed|test(?:ed|s)? bad)\b/i;
-    if ((battery && failed.test(battery)) || (charging && failed.test(charging))) return {
-      detail: "A reported test failure gives the shop a result to verify before investigating overnight draw.",
-      nextChecks: ["Ask for the test printout and which part of the battery or charging-system test failed. Have the technician verify the failed condition and its cause before choosing any replacement."],
-      sources: [chargeSource],
-    };
-    if (battery && charging) return {
-      detail: "Passing battery and charging tests shifts attention to what happens while the vehicle is parked.",
-      nextChecks: ["Ask for a parked-current test after the modules go to sleep, using the waiting period and current limit for your vehicle. Mention accessories and recent electrical work that might keep a circuit awake."],
-      sources: [chargeSource],
-    };
     return {
       detail: "An overnight loss needs the battery condition and charging system checked before the shop can isolate parked-current draw.",
-      question: battery ? "What did the charging-system test show?" : charging ? "What did the battery test show?" : undefined,
+      ...getStartingCheckProgress(message),
       pendingCheck: "BATTERY_TESTS",
       sources: [chargeSource],
     };

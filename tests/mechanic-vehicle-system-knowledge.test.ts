@@ -92,7 +92,7 @@ test("overnight drain follows reported test results without treating a failure a
   assert.match(getConsumerGuidance(issue, "The battery passed its test").question ?? "", /charging-system test/);
   const passed = getConsumerGuidance(issue, "The battery passed and the alternator tested normal");
   assert.match(passed.nextChecks?.[0] ?? "", /after the modules go to sleep/);
-  assert.equal(passed.pendingCheck, undefined);
+  assert.equal(passed.pendingCheck, "BATTERY_TESTS");
   const failed = getConsumerGuidance(issue, "Battery passed but the alternator failed");
   assert.match(failed.nextChecks?.[0] ?? "", /verify the failed condition/);
   assert.equal(failed.showParts, undefined);

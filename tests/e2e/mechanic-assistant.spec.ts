@@ -350,6 +350,29 @@ test("interprets a resting battery measurement after asking for the test conditi
   expect(requests).toEqual([]);
 });
 
+test("updates the overnight battery check after a reported result and retest", async ({ page }) => {
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("My battery dies overnight.");
+  await first.press("Enter");
+  const input = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  const answer = page.getByRole("region", { name: "Mechanic guidance" }).last();
+  async function report(text: string) {
+    await input.fill(text);
+    await input.press("Enter");
+  }
+  await report("The battery load test passed.");
+  await expect(answer).toContainText("What did the charging-system test show?");
+  await report("The charging system passed.");
+  await expect(answer.getByRole("list", { name: "What to check next" })).toContainText("Ask for a parked-current test");
+  await report("The charging system failed.");
+  await expect(answer).toContainText("What did the latest charging-system test show?");
+  await expect(answer.getByRole("list", { name: "What to check next" })).toHaveCount(0);
+  await report("I retested the charging system: it failed.");
+  await expect(answer.getByRole("list", { name: "What to check next" })).toContainText("charging-system test printout");
+  await expect(answer.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
+
 test("retrieves a vehicle-specific bulletin from paraphrased symptoms", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 740 });
   await page.goto("/mechanic");

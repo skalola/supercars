@@ -11,6 +11,7 @@ import { drumFourWheelDriveEvidence } from "./drum-four-wheel-drive-evidence";
 import { thermalBearingEvidence } from "./thermal-bearing-evidence";
 import { cabinElectricalEvidence } from "./cabin-electrical-evidence";
 import { cabinTemperatureChecks } from "./cabin-temperature-checks";
+import { overnightBatteryCheckIds } from "./starting-check-progression";
 
 const combustion = ["GASOLINE", "DIESEL", "HYBRID", "PLUG_IN_HYBRID"] as const;
 const allArchitectures = [...combustion, "BATTERY_ELECTRIC"] as const;
@@ -215,13 +216,13 @@ export const mechanic100Seed = {
           { ...chargingOutput, comparison: "ALL_AT_OR_ABOVE_MINIMUM" })], sources: ["toyotaBattery", "densoAlternator"] },
     ],
     checks: [
-      { id: "verify-battery-charge-sleep", actor: "TECHNICIAN_TEST", action: "Compare the specified parked-current metric with the applicable maximum.",
+      { id: overnightBatteryCheckIds.parkedCurrent, actor: "TECHNICIAN_TEST", action: "Compare the specified parked-current metric with the applicable maximum.",
         prerequisite: "Record the required shutdown wait, exclude test-induced wakeups, and cover the relevant drain window before treating a result as normal.",
         safety: lowVoltageOnly, distinguishes: ["parked-current-high"], sources: ["toyotaBattery"] },
-      { id: "verify-parked-battery-output", actor: "TECHNICIAN_TEST", action: "Compare the prepared battery’s loaded terminal voltage with its test limit.",
+      { id: overnightBatteryCheckIds.battery, actor: "TECHNICIAN_TEST", action: "Compare the prepared battery’s loaded terminal voltage with its test limit.",
         prerequisite: "Use the installed battery’s charge preparation, temperature correction, load, and duration.",
         safety: lowVoltageOnly, distinguishes: ["battery-capacity-low"], sources: ["toyotaBattery"] },
-      { id: "verify-battery-side-charge", actor: "TECHNICIAN_TEST", action: "Compare battery-side charging voltage with the minimum in the applicable manufacturer test.",
+      { id: overnightBatteryCheckIds.charging, actor: "TECHNICIAN_TEST", action: "Compare battery-side charging voltage with the minimum in the applicable manufacturer test.",
         prerequisite: "Confirm that the voltage test applies to the charging architecture and run it in the specified charging mode and load.",
         safety: lowVoltageOnly, distinguishes: ["charging-output-low"], sources: ["toyotaBattery", "densoAlternator"] },
     ],

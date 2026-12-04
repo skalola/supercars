@@ -20,6 +20,27 @@ test("conversation routing isolates concerns and retains a reported vehicle acro
   assert.doesNotMatch(obscure?.guidance.title ?? "", /P0420/);
 });
 
+test("an overnight 12-volt investigation advances from distinct reported tests and pauses on contradictions", () => {
+  const symptom = "My battery dies overnight.";
+  const prior = [symptom, "The battery load test passed."];
+  assert.equal(replayMechanicConversation(prior, {})?.guidance.question, "What did the charging-system test show?");
+  for (const unclear of ["I think the charging system passed.", "If the charging system passed.", "The traction battery passed."]) {
+    assert.equal(replayMechanicConversation([...prior, unclear], {})?.guidance.question, "What did the charging-system test show?");
+  }
+  const bothPassed = [...prior, "The charging system passed."];
+  assert.match(replayMechanicConversation(bothPassed, {})?.guidance.nextChecks?.[0] ?? "", /ask for a parked-current test/i);
+  const conflict = [...bothPassed, "The charging system failed."];
+  const clarification = replayMechanicConversation(conflict, {});
+  assert.equal(clarification?.guidance.question, "What did the latest charging-system test show?");
+  assert.deepEqual(clarification?.guidance.nextChecks, []);
+  const failed = [...conflict, "I retested the charging system: it failed."];
+  assert.match(replayMechanicConversation(failed, {})?.guidance.nextChecks?.[0] ?? "", /charging-system test printout/);
+  assert.match(replayMechanicConversation([...failed, "Correction: the charging system passed."], {})?.guidance.nextChecks?.[0] ?? "", /ask for a parked-current test/i);
+  assert.equal(replayMechanicConversation([...failed, "Smoke coming from the battery."], {})?.guidance.urgency, "IMMEDIATE");
+  const unrelated = "The door lock won’t open.";
+  assert.deepEqual(replayMechanicConversation([...failed, unrelated], {})?.observations, [unrelated]);
+});
+
 test("an explicit scanner correction supersedes older readings and survives the bounded conversation", () => {
   const notes = ["2024 Honda Civic. U.S. market. EPS: U3000-50.", "SRS: U3000-49."];
   const conflicting = replayDiagnosticInvestigation(notes, {});

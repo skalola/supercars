@@ -5,6 +5,8 @@ import { readHeavyDutyScanFields } from "./heavy-duty-scan-fields";
 import { readVentMeasurements, readVentTestContext } from "./hvac-measurement-guidance";
 import { measurementRevision } from "./measurement-report";
 import { readScanCorrections } from "./scan-module-context";
+import { normalizeDiagnosticWording } from "./diagnostic-wording";
+import { readStartingCheckResults } from "./starting-check-progression";
 import type { PendingVehicleCheck } from "./vehicle-check-follow-up";
 import { isModuleScopedCode, type DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
 
@@ -22,7 +24,7 @@ export function recordInvestigationReport(text: string, ordinal: number, reporte
     reportedRepairs: text.split(/\.(?=\s|$)|[!?;\n]/)
       .map((part) => part.trim())
       .filter((part) => /\b(?:I|we|the shop|my mechanic) (?:recently |already |just )?(?:replaced|repaired|installed|serviced)\b/i.test(part)),
-    battery, vents,
+    battery, vents, startingChecks: readStartingCheckResults(normalizeDiagnosticWording(text)),
     setup: { battery: readBatteryTestContext(text), vents: readVentTestContext(text) },
     measurementRevision: revision && {
       mode: revision.mode,
@@ -87,7 +89,7 @@ export function buildInvestigationState(reports: readonly Report[], vehicle: Dia
 
 export function scopeInvestigationReports(reports: readonly Report[], pendingCheck: PendingVehicleCheck | undefined) {
   const corrections = latestScanCorrectionOrdinals(reports);
-  return reports.filter(({ battery, vents, setup, ordinal }, index) => index === 0 || index >= reports.length - 4 || corrections.has(ordinal)
-    || (pendingCheck === "BATTERY_TESTS" && (battery.length > 0 || setup.battery.location === "BATTERY_POSTS" || setup.battery.phases.length > 0))
+  return reports.filter(({ battery, vents, startingChecks, setup, ordinal }, index) => index === 0 || index >= reports.length - 4 || corrections.has(ordinal)
+    || (pendingCheck === "BATTERY_TESTS" && (startingChecks.length > 0 || battery.length > 0 || setup.battery.location === "BATTERY_POSTS" || setup.battery.phases.length > 0))
     || (pendingCheck === "VENT_TEMPERATURES" && (vents.length > 0 || setup.vents.sameRun || setup.vents.sameSettings || setup.vents.matchingOutlets || setup.vents.mismatch)));
 }
