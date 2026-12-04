@@ -1,0 +1,466 @@
+[
+  {
+    "task": "A1.A.9",
+    "stem": "A cranking compression sheet lists 165, 163, 91 and 164 psi under identical conditions. Which cylinder warrants confirmation first?",
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": "C",
+    "rationale": "The third reading is the outlier. The numbers do not establish the leak path."
+  },
+  {
+    "task": "A1.B.7",
+    "stem": "A supplied guide-clearance limit is 0.08 mm. The stem is 6.00 mm and the guide bore is 6.11 mm. How far above the limit is the clearance?",
+    "choices": [
+      "0.03 mm",
+      "0.08 mm",
+      "0.11 mm",
+      "0.19 mm"
+    ],
+    "answer": "A",
+    "rationale": "Bore minus stem gives 0.11 mm. Subtracting the limit gives 0.03 mm.",
+    "openResponseCheck": true
+  },
+  {
+    "task": "A1.C.10",
+    "stem": "A bearing ID measures 52.06 mm with the cap installed. The journal measures 52.01 mm. What is the diametral clearance?",
+    "choices": [
+      "0.025 mm",
+      "0.05 mm",
+      "0.10 mm",
+      "0.50 mm"
+    ],
+    "answer": "B",
+    "rationale": "Diametral clearance is the difference between the two diameters."
+  },
+  {
+    "task": "A1.D.1",
+    "stem": "The specified oil pressure comparison requires hot oil at 2,000 rpm. Only a cold idle reading is recorded. Which observation is missing?",
+    "choices": [
+      "Fuel rail pressure",
+      "Battery reserve capacity",
+      "Vehicle road speed",
+      "Oil pressure at the specified temperature and speed"
+    ],
+    "answer": "D",
+    "rationale": "Both temperature and speed must match the stated reference conditions."
+  },
+  {
+    "task": "A1.E.5",
+    "stem": "An engine controller needs at least 10 V during cranking in this example. It records 8.6 V while the battery posts remain at 11.2 V. What should be localized first?",
+    "choices": [
+      "Loss along the controller supply or return",
+      "Valve seat leakage",
+      "Oil viscosity change",
+      "Injector spray angle"
+    ],
+    "answer": "A",
+    "rationale": "The controller sees less voltage than the posts during the same event."
+  },
+  {
+    "task": "A2.A.18",
+    "stem": "An automatic is in a stable gear. The converter clutch is commanded locked and the supplied slip limit is 40 rpm. Engine and turbine speeds are 2,000 and 1,840 rpm. What is the measured slip?",
+    "choices": [
+      "40 rpm",
+      "80 rpm",
+      "120 rpm",
+      "160 rpm"
+    ],
+    "answer": "D",
+    "rationale": "The measured difference is 160 rpm.",
+    "openResponseCheck": true
+  },
+  {
+    "task": "A2.B.12",
+    "stem": "A fluid-level procedure requires a temperature window of 35 to 45 degrees C. A level check was performed at 62 degrees C. Which conclusion is supported?",
+    "choices": [
+      "The pump failed",
+      "The level needs to be checked in the specified window",
+      "The converter is locked",
+      "The level is definitely low"
+    ],
+    "answer": "B",
+    "rationale": "The measurement did not meet its stated temperature condition."
+  },
+  {
+    "task": "A2.C.20",
+    "stem": "A clutch stack specification allows 0.70 to 0.95 mm clearance. The measured value is 1.05 mm. Which description fits?",
+    "choices": [
+      "Within range",
+      "0.35 mm below minimum",
+      "0.10 mm above maximum",
+      "Exactly on the upper limit"
+    ],
+    "answer": "C",
+    "rationale": "Subtract the upper bound from the measured clearance."
+  },
+  {
+    "task": "A3.A.9",
+    "stem": "An indicator sweeps from minus 0.04 to plus 0.05 mm during one flywheel revolution. What is total indicated runout?",
+    "choices": [
+      "0.09 mm",
+      "0.01 mm",
+      "0.04 mm",
+      "0.05 mm"
+    ],
+    "answer": "A",
+    "rationale": "Peak-to-peak travel is 0.05 minus negative 0.04.",
+    "openResponseCheck": true
+  },
+  {
+    "task": "A3.B.12",
+    "stem": "A gearbox shaft has 0.28 mm end float. The target is 0.13 mm. In this design each 0.01 mm of added shim removes 0.01 mm of float. What change is required?",
+    "choices": [
+      "Remove 0.15 mm",
+      "Add 0.15 mm",
+      "Add 0.41 mm",
+      "Remove 0.41 mm"
+    ],
+    "answer": "B",
+    "rationale": "The supplied one-to-one shim relationship requires removing 0.15 mm of float."
+  },
+  {
+    "task": "A3.C.12",
+    "stem": "A transaxle whine repeats once per carrier turn in this example. The pinion turns 3.8 times per carrier turn. At 1,900 pinion rpm, what is the repetition rate per minute?",
+    "choices": [
+      "7,220 rpm",
+      "1,900 rpm",
+      "950 rpm",
+      "500 rpm"
+    ],
+    "answer": "D",
+    "rationale": "Divide input speed by the stated reduction ratio."
+  },
+  {
+    "task": "A3.D.6",
+    "stem": "A service chart permits at most 1 degree difference between two joint operating angles. The measured angles are 4.2 and 2.7 degrees. What is their difference?",
+    "choices": [
+      "0.5 degrees",
+      "1 degree",
+      "1.5 degrees",
+      "6.9 degrees"
+    ],
+    "answer": "C",
+    "rationale": "The difference is 1.5 degrees and exceeds the supplied limit."
+  },
+  {
+    "task": "A3.E.7",
+    "stem": "The backlash reference supplied for a gearset is 0.12 to 0.18 mm. A repeatable measurement is 0.21 mm. Which assessment is supported?",
+    "choices": [
+      "Above the permitted range",
+      "Below the permitted range",
+      "Within the permitted range",
+      "Equal to the midpoint"
+    ],
+    "answer": "A",
+    "rationale": "0.21 exceeds 0.18 mm."
+  },
+  {
+    "task": "A3.F.12",
+    "stem": "On an AWD vehicle the front tires travel 2.02 m per turn and the rear tires travel 2.00 m. With no slip over the same distance, which axle makes more turns?",
+    "choices": [
+      "Front",
+      "Rear",
+      "Both make the same number",
+      "Neither turns"
+    ],
+    "answer": "B",
+    "rationale": "A smaller rolling circumference needs more turns to cover the same distance."
+  },
+  {
+    "task": "A4.A.11",
+    "stem": "During a hydraulic steering flow check the supplied minimum is 7 L/min under the specified load. The gauge reads 5.5 L/min under that load. What is the shortfall?",
+    "choices": [
+      "0.5 L/min",
+      "1 L/min",
+      "12.5 L/min",
+      "1.5 L/min"
+    ],
+    "answer": "D",
+    "rationale": "Subtract the measured flow from the specified minimum."
+  },
+  {
+    "task": "A4.B.12",
+    "stem": "A test damper resists movement in proportion to piston speed. At fixed damping coefficient, doubling piston speed does what to its force magnitude?",
+    "choices": [
+      "Halves it",
+      "Leaves it unchanged",
+      "Doubles it",
+      "Quadruples it"
+    ],
+    "answer": "C",
+    "rationale": "The specified linear damping law is directly proportional to relative speed."
+  },
+  {
+    "task": "A4.C.7",
+    "stem": "An alignment report uses positive values for toe-in on both sides. Front left reads plus 0.12 degrees and front right minus 0.04 degrees. What is total front toe?",
+    "choices": [
+      "0.08 degrees toe-in",
+      "0.16 degrees toe-in",
+      "0.08 degrees toe-out",
+      "0.16 degrees toe-out"
+    ],
+    "answer": "A",
+    "rationale": "Signed individual toe values add to positive 0.08 degrees.",
+    "openResponseCheck": true
+  },
+  {
+    "task": "A4.D.6",
+    "stem": "A rim is balanced on the machine yet a dial indicator shows its outer edge moving toward and away from the axle centerline once per revolution. Which quantity is being observed?",
+    "choices": [
+      "Caster trail",
+      "Radial runout",
+      "Static toe",
+      "Brake pedal ratio"
+    ],
+    "answer": "B",
+    "rationale": "The described motion changes radius. Balance and geometry are separate measurements."
+  },
+  {
+    "task": "A5.A.17",
+    "stem": "A test piston has 200 square mm effective area. At a 2 N per square mm pressure difference, what is ideal hydraulic force?",
+    "choices": [
+      "100 N",
+      "200 N",
+      "202 N",
+      "400 N"
+    ],
+    "answer": "D",
+    "rationale": "Force equals pressure difference multiplied by effective piston area."
+  },
+  {
+    "task": "A5.B.3",
+    "stem": "A drum is marked with a maximum inside diameter of 230.0 mm. The largest valid measurement is 230.4 mm. Which result follows?",
+    "choices": [
+      "There is 0.4 mm of machining allowance",
+      "It is exactly on the limit",
+      "It already exceeds the diameter limit",
+      "The shoe clearance is exactly 0.4 mm"
+    ],
+    "answer": "C",
+    "rationale": "The diameter is already beyond the stated maximum."
+  },
+  {
+    "task": "A5.C.8",
+    "stem": "Rotor thickness readings at four equally spaced points on the same radius are 25.06, 25.04, 25.02 and 25.05 mm. What is thickness variation?",
+    "choices": [
+      "0.04 mm",
+      "0.02 mm",
+      "0.06 mm",
+      "0.07 mm"
+    ],
+    "answer": "A",
+    "rationale": "The largest reading minus the smallest is 0.04 mm.",
+    "openResponseCheck": true
+  },
+  {
+    "task": "A5.D.7",
+    "stem": "During straight steady travel a wheel-speed trace shows 48, 48, 0 and 48 km/h while all wheels are seen rolling. Which signal needs confirmation?",
+    "choices": [
+      "First",
+      "Second",
+      "Fourth",
+      "Third"
+    ],
+    "answer": "D",
+    "rationale": "Only the third signal disagrees with the observed wheel motion."
+  },
+  {
+    "task": "A6.A.3",
+    "stem": "A loaded connection has 0.03 ohm resistance and carries 20 A. What voltage drop follows from Ohm's law?",
+    "choices": [
+      "0.06 V",
+      "0.6 V",
+      "6 V",
+      "60 V"
+    ],
+    "answer": "B",
+    "rationale": "Multiply current by resistance.",
+    "openResponseCheck": true
+  },
+  {
+    "task": "A6.B.11",
+    "stem": "While cranking, the battery positive post measures 10.9 V to the same reference as a starter feed stud at 10.1 V. How much voltage is lost between them?",
+    "choices": [
+      "0.1 V",
+      "0.4 V",
+      "0.8 V",
+      "1.8 V"
+    ],
+    "answer": "C",
+    "rationale": "The simultaneous readings differ by 0.8 V."
+  },
+  {
+    "task": "A6.C.6",
+    "stem": "With a charging load applied, the alternator output stud is at 14.2 V and the positive battery post is at 13.5 V relative to the same reference. Which segment accounts for the observed 0.7 V difference?",
+    "choices": [
+      "Output stud to battery positive",
+      "Battery negative to engine block",
+      "Engine block to sensor ground",
+      "Inside a disconnected lamp"
+    ],
+    "answer": "A",
+    "rationale": "The two named positive-side points bound the measured drop."
+  },
+  {
+    "task": "A6.D.3",
+    "stem": "A lamp socket has supply voltage. The specified diagram places an open switch in the only return path. What is the ideal steady lamp current?",
+    "choices": [
+      "Full rated current",
+      "Double rated current",
+      "Half rated current",
+      "Zero current"
+    ],
+    "answer": "D",
+    "rationale": "An open series return interrupts the only complete path."
+  },
+  {
+    "task": "A6.E.6",
+    "stem": "A seat heater is modeled as 4 ohms across 12 V. What current is expected when fully on?",
+    "choices": [
+      "0.33 A",
+      "3 A",
+      "8 A",
+      "48 A"
+    ],
+    "answer": "B",
+    "rationale": "Divide 12 V by 4 ohms."
+  },
+  {
+    "task": "A7.A.2",
+    "stem": "For a teaching case the acceptable center outlet is 8 to 12 degrees C under the recorded conditions. The measured outlet is 16 degrees C. How far above the upper bound is it?",
+    "choices": [
+      "2 degrees C",
+      "8 degrees C",
+      "4 degrees C",
+      "12 degrees C"
+    ],
+    "answer": "C",
+    "rationale": "Subtract the upper bound from the measurement.",
+    "openResponseCheck": true
+  },
+  {
+    "task": "A7.B.9",
+    "stem": "In this condenser test air enters at 26 degrees C and leaves at 34 degrees C. Which statement follows directly from the air readings?",
+    "choices": [
+      "The air gained heat",
+      "The refrigerant charge mass is known",
+      "The air cooled by 8 degrees C",
+      "The compressor displacement is known"
+    ],
+    "answer": "A",
+    "rationale": "A rise in the air temperature supports sensible heat gain. The readings alone do not give charge mass or displacement."
+  },
+  {
+    "task": "A7.C.19",
+    "stem": "The controller requests the blend door at 80 percent. External observation confirms the door stays at 20 percent. What does the evidence establish?",
+    "choices": [
+      "The controller needs replacement",
+      "The refrigerant is contaminated",
+      "The evaporator is frozen",
+      "Actual door position differs from its request"
+    ],
+    "answer": "D",
+    "rationale": "Position disagreement is observable. Its mechanical or electrical cause is still open."
+  },
+  {
+    "task": "A8.A.8",
+    "stem": "During a relative compression comparison all cylinders give similar peaks. What result has the test established?",
+    "choices": [
+      "Absolute pressure in psi",
+      "Relative uniformity under these test conditions",
+      "Correct injector flow",
+      "Correct spark timing"
+    ],
+    "answer": "B",
+    "rationale": "A relative comparison can show similarity without an absolute pressure measurement."
+  },
+  {
+    "task": "A8.B.5",
+    "stem": "A misfire stays on cylinder four after its coil is exchanged with cylinder one and the complaint is reproduced. Which statement fits that experiment?",
+    "choices": [
+      "The coil fault followed the coil",
+      "The injector is proven faulty",
+      "The misfire stayed with the original cylinder",
+      "The compression reading is known"
+    ],
+    "answer": "C",
+    "rationale": "The affected cylinder did not change. The swap alone does not prove another part failed."
+  },
+  {
+    "task": "A8.C.2",
+    "stem": "The supplied scan convention uses a positive correction for fuel added by the controller. It reports plus 15 percent. Which action is the controller taking?",
+    "choices": [
+      "Adding fuel",
+      "Removing fuel",
+      "Disabling ignition",
+      "Closing every injector"
+    ],
+    "answer": "A",
+    "rationale": "The supplied sign convention defines positive correction as added fuel."
+  },
+  {
+    "task": "A8.D1.2",
+    "stem": "A crankcase flow specification calls for 10 to 14 L/min under a stated test condition. The recorded flow is 6 L/min under that condition. How far below the minimum is it?",
+    "choices": [
+      "2 L/min",
+      "6 L/min",
+      "8 L/min",
+      "4 L/min"
+    ],
+    "answer": "D",
+    "rationale": "The minimum of 10 exceeds the measured flow by 4."
+  },
+  {
+    "task": "A8.D2.2",
+    "stem": "EGR command is 40 percent. Verified position feedback remains at 10 percent. What is the disagreement in percentage points?",
+    "choices": [
+      "4",
+      "30",
+      "40",
+      "50"
+    ],
+    "answer": "B",
+    "rationale": "The difference between requested and reported positions is 30 points.",
+    "openResponseCheck": true
+  },
+  {
+    "task": "A8.D3.4",
+    "stem": "A catalyst monitor is listed as supported but incomplete since memory was reset. Which conclusion is justified?",
+    "choices": [
+      "The catalyst passed",
+      "The catalyst failed",
+      "The monitor has yet to finish",
+      "The oxygen sensor must be replaced"
+    ],
+    "answer": "C",
+    "rationale": "Completion and pass or fail are distinct pieces of information."
+  },
+  {
+    "task": "A8.D4.3",
+    "stem": "During a vapor system test a valve is specified to seal when unpowered. Flow continues across the isolated valve with power removed. Which result is supported?",
+    "choices": [
+      "It failed the stated sealing check",
+      "The tank pressure sensor is open",
+      "The filler cap has failed",
+      "The monitor has completed"
+    ],
+    "answer": "A",
+    "rationale": "The isolated valve passed flow in a state specified to seal."
+  },
+  {
+    "task": "A8.E.1",
+    "stem": "Which record identifies the operating conditions captured when an engine fault was detected?",
+    "choices": [
+      "Current odometer alone",
+      "Readiness status alone",
+      "A parts invoice",
+      "Freeze-frame data"
+    ],
+    "answer": "D",
+    "rationale": "Freeze-frame data preserves a snapshot associated with fault detection."
+  }
+]

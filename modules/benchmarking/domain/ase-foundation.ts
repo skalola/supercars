@@ -1,0 +1,74 @@
+import sections from "./ase-task-map.json";
+import { getAutomotiveCompetency } from "@/modules/mechanic-intelligence/domain/automotive-competencies";
+import { getEngineeringAssertion } from "@/modules/mechanic-intelligence/domain/engineering-assertions";
+import { getMechanic100Family, getMechanic100FamilySources } from "@/modules/mechanic-intelligence/domain/mechanic-100";
+
+export const aseGuide = {
+  edition: "2026",
+  url: "https://ase.com/wp-content/uploads/ASE_Automobile_Study_Guide.pdf",
+  sha256: "3a5a4f364498d681bbf320ed9227dea5c3bb05ae1f3eab3fba6db4f624f34b25",
+};
+
+// A candidate supports a part of this specific task. Other numbering in the
+// same category does not inherit that evidence. Model-specific scope travels with it.
+const taskEvidence: Record<string, string> = {
+  "A1.A.3": "cranks-without-starting", "A1.A.9": "low-cylinder-compression",
+  "A1.A.10": "low-cylinder-compression", "A1.B.14": "four-stroke-cam-and-crank-speed",
+  "A1.D.1": "low-oil-pressure-warning", "A1.D.2": "oil-leak-after-service",
+  "A1.D.9": "slow-warm-up", "A1.D.12": "intermittent-cooling-fan", "A1.E.1": "low-fuel-pressure",
+  "A2.A.8": "delayed-gear-engagement", "A2.A.9": "shift-flare", "A2.A.18": "torque-converter-shudder",
+  "A2.C.1": "transaxle-mating-interface-alignment", "A3.A.1": "clutch-slip",
+  "A3.B.1": "manual-gear-grind", "A3.D.4": "driveshaft-speed-vibration",
+  "A3.D.6": "driveline-joint-angle-and-ride-height", "A3.E.9": "differential-noise-on-coast",
+  "A3.F.12": "four-wheel-drive-binding", "A4.A.19": "steering-assist-interruption",
+  "A4.B.12": "linear-spring-and-damper-force", "A4.C.3": "static-toe-and-camber-orientation",
+  "A4.C.8": "steering-wheel-off-center", "A4.D.1": "uneven-tire-wear", "A4.D.4": "speed-related-vibration",
+  "A5.A.3": "soft-brake-pedal", "A5.A.20": "hard-brake-pedal", "A5.A.25": "parking-brake-release-failure",
+  "A5.C.8": "brake-pedal-pulsation", "A5.D.7": "intermittent-abs-warning",
+  "A6.A.3": "resistive-loaded-voltage-drop", "A6.A.9": "overnight-battery-discharge",
+  "A6.A.12": "multiple-module-communication-loss", "A6.B.11": "battery-terminal-voltage-drop",
+  "A6.C.6": "charging-warning", "A6.D.3": "lighting-circuit-failure", "A6.E.3": "power-window-inoperative",
+  "A7.A.2": "both-sides-cooling-poorly", "A7.A.20": "heater-cold-at-idle",
+  "A7.B.14": "evaporator-icing", "A7.C.2": "blower-inoperative", "A7.C.16": "vent-mode-will-not-change",
+  "A8.A.8": "low-cylinder-compression", "A8.B.1": "misfire-under-load", "A8.C.2": "lean-at-idle",
+  "A8.C.14": "boost-below-request", "A8.D3.4": "catalyst-efficiency-code",
+  "A8.D4.3": "evap-purge-flow-disagreement", "A8.E.1": "obd-monitor-completion",
+};
+
+function resolveEvidence(id: string) {
+  const assertion = getEngineeringAssertion(id);
+  if (assertion) return { id, scope: assertion.applicability, assumptions: assertion.assumptions, sources: [assertion.source.url] };
+  const entry = getMechanic100Family(id);
+  if (entry?.status !== "SOURCE_BACKED") throw new Error(`Unknown ASE task evidence: ${id}`);
+  return { id, review: entry.technicalReview, architectures: entry.family.architectures,
+    requirements: entry.family.requirements, sources: getMechanic100FamilySources(entry.family).map(source => source.href) };
+}
+
+export function aseTaskCoverage() {
+  const topics = sections.map(section => {
+    const tasks = section.groups.flatMap(({ concept, skills }) => {
+      const competency = getAutomotiveCompetency(concept);
+      if (!competency || !section.id.startsWith(`${competency.domain}.${competency.section}`)) {
+        throw new Error(`Invalid competency ${concept} for ${section.id}`);
+      }
+      return skills.map(skill => ({ skill, concept }));
+    }).map((task, index) => {
+      const id = `${section.id}.${index + 1}`;
+      const candidate = taskEvidence[id];
+      return { id, ...task, evidenceStatus: candidate ? "PARTIAL_CANDIDATE" : "NEEDS_SOURCE_MAPPING",
+        evidence: candidate ? resolveEvidence(candidate) : null };
+    });
+    return { section: section.id, scoredItems: section.scored, source: `${aseGuide.url}#page=${section.page}`, tasks };
+  });
+  const ids = new Set(topics.flatMap(topic => topic.tasks.map(task => task.id)));
+  if (Object.keys(taskEvidence).some(id => !ids.has(id))) throw new Error("Evidence points to an unknown ASE task");
+  const rankedGaps = topics.map(topic => {
+    const subject = topic.section.split(".")[0];
+    const examLength = topics.filter(other => other.section.startsWith(subject + "."))
+      .reduce((total, other) => total + other.scoredItems, 0);
+    return { section: topic.section, fractionOfSubject: topic.scoredItems / examLength,
+      tasksToSource: topic.tasks.filter(task => !task.evidence).length,
+      partialCandidates: topic.tasks.filter(task => task.evidence).length };
+  }).sort((a, b) => b.fractionOfSubject - a.fractionOfSubject || b.tasksToSource - a.tasksToSource);
+  return { guide: aseGuide, rankedGaps, taskCount: ids.size, tasksWithCandidates: Object.keys(taskEvidence).length, topics };
+}

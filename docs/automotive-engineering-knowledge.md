@@ -415,3 +415,35 @@ node --import tsx scripts/mechanic-model-lab.ts diagnostic-evidence high-voltage
 5. **Expand depth and specialization.** Measure coverage by evidence type and configuration, then expand into A9, L1–L4, G1 and P2. Keep technical content revisionable in retrieval and assess fine-tuning only after comparative evaluation.
 
 ASE Master Automobile Technician-level theoretical breadth is a target for knowledge coverage. Independent testing is required to establish the agent's actual competence. [Source assessment](mechanic-intelligence-source-assessment.md) · [Existing reviewed knowledge workflow](mechanic-knowledge-pipeline.md)
+
+## ASE task map and first development scores
+
+The 2026 A1–A8 guide has 569 numbered task references across 35 top-level categories. Each reference maps to an original skill description and an existing foundation concept. The four subdivisions of A8 emissions keep their separate numbers and weights. The inventory pins the official PDF by SHA-256 and links to the starting page of each section. The map is an evaluation resource. [Official ASE Automobile Study Guide](https://ase.com/wp-content/uploads/ASE_Automobile_Study_Guide.pdf)
+
+The offline report ranks sections by their share of the scored subject exam and shows each task's skill, evidence and sourcing status. The 49 initial task-specific links point to existing diagnostic families or engineering assertions, with sources and applicability. They are partial candidates. The other 520 tasks need a specific source or a verified link to existing material. A concept-level match alone earns no task credit.
+
+| Subject | Numbered tasks | Tasks with a specific evidence candidate | First-choice development score |
+| --- | ---: | ---: | ---: |
+| A1 Engine repair | 78 | 9 | 0/5 |
+| A2 Automatic transmission | 63 | 4 | 0/3 |
+| A3 Manual driveline and axles | 86 | 6 | 0/6 |
+| A4 Steering and suspension | 81 | 6 | 0/4 |
+| A5 Brakes | 68 | 5 | 0/4 |
+| A6 Electrical systems | 52 | 7 | 0/5 |
+| A7 HVAC | 74 | 5 | 0/3 |
+| A8 Engine performance | 67 | 7 | 0/8 |
+
+Run these commands from the repository root. Redirect stdout to a fresh file to keep the transcript for a comparison.
+
+```sh
+node --import tsx scripts/mechanic-model-lab.ts ase-task-coverage
+node --import tsx scripts/mechanic-model-lab.ts ase-development-baseline examples/mechanic-training/ase-development-v1.json
+```
+
+The development edition has one original multiple-choice item per weighted section or subsection. It samples measurement, interpretation and system behavior. Numeric thresholds supplied in a question are hypothetical. It is a small development sample with uneven subject sizes. Future blind exams need fresh questions, source-checked keys, diagrams, repair decisions and the published topic distribution. Keep the development edition out of training and retrieval.
+
+The replay uses the local consumer investigation and code catalog with fresh conversation state for each question. Only the stem, choices and answer-format instruction reach that path. The scoring report retains the visible responses, selected option, key, rationale, routing revision and edition fingerprint. An unambiguous choice on its own line or standalone option text earns selection credit. Unanswered and incorrect items both contribute zero to the score. An unsampled subject has no percentage.
+
+At routing revision v28 and catalog 2.41.0, all 38 items were unanswered. Thirty-five responses asked the driver for more information. Three gave general system descriptions. Inspection of all distinct replies found no equivalent answer in prose. Eight additional open-response controls, one per subject, removed the choices and asked for the same numerical result. None returned that result. For example, the electrical question supplied resistance and current; even with a voltage-drop assertion already in the catalog, the Assistant did not calculate voltage. This locates a failure in applying knowledge through the consumer route. The run does not isolate what a separate provider could answer.
+
+For Sprint 2, start with automatic-transmission diagnosis (26/45 scored A2 questions, 25 of 28 task references still needing a specific source mapping), then general engine diagnosis (18/45 A1), and cover the remaining A1–A3 gaps. Include normal operation, measurement interpretation, applicability and repair verification in each evidence batch. Track answer-path failures separately when the necessary evidence is already mapped. The saved owner inquiries and future blind exams remain outside this development run.
