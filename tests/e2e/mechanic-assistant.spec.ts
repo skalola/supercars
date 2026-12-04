@@ -1567,3 +1567,17 @@ test("compares both head bolt points with a minimum supplied on mobile", async (
   await expect(page.getByText(/point B measures 10.96 mm, 0.04 mm below/i)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("compares retainer travel across lift modes in a mobile follow-up", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("Variable valve lift test. Same intake valve at the retainer. Low mode measured 4.2 mm.");
+  await first.press("Enter");
+  await expect(page.getByText(/what peak travel did you measure at the same valve retainer in high mode/i)).toBeVisible();
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("8.7 mm");
+  await follow.press("Enter");
+  await expect(page.getByText(/4.5 mm more peak travel/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

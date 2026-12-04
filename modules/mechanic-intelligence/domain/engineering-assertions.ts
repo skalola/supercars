@@ -1,3 +1,4 @@
+import { variableLiftEvidence } from "./variable-lift-evidence";
 import { headJointEvidence } from "./head-joint-evidence";
 import { camSupportEvidence } from "./cam-support-evidence";
 import { camDriveEvidence } from "./cam-drive-evidence";
@@ -113,6 +114,7 @@ const assertions: readonly Assertion[] = [
   ...Object.values(mechanicalMeasurements),
   ...Object.values(cylinderSealingEvidence),
   ...Object.values(valveMotionEvidence),
+  ...Object.values(variableLiftEvidence),
   ...Object.values(valveRetentionEvidence),
   ...Object.values(valveStemSealEvidence),
   ...Object.values(cylinderHeadInspectionEvidence),

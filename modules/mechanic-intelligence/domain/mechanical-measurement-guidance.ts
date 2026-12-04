@@ -1,3 +1,4 @@
+import { variableLiftGuidance } from "./variable-lift-guidance";
 import { headJointGuidance } from "./head-joint-guidance";
 import { camSupportGuidance } from "./cam-support-guidance";
 import { camDriveGuidance } from "./cam-drive-guidance";
@@ -81,6 +82,8 @@ export function getMechanicalMeasurementGuidance(raw: string, earlier?: string):
   if (spring) return spring;
   const lash = valveLashGuidance(text, earlier);
   if (lash) return lash;
+  const lift = variableLiftGuidance(text, earlier);
+  if (lift) return lift;
   const motion = valveMotionGuidance(text, earlier);
   if (motion) return motion;
   const pressure = transmissionLinePressure(text, earlier);
