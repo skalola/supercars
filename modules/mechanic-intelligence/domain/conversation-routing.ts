@@ -1,3 +1,4 @@
+import { getStartingChargingGuidance } from "./starting-charging-guidance";
 import { getOilLevelGuidance } from "./oil-level-guidance";
 import { getCoolingFamilyGuidance } from "./cooling-guidance";
 import { getConsumerGuidance } from "./consumer-guidance";
@@ -25,6 +26,7 @@ function subjectOf(message: string) {
   if (isDieselColdStartIssue(text)) return "diesel";
   const code = extractDiagnosticCodes(text).map(getDiagnosticCodeReference).find(Boolean);
   if (code) return codeSystems[code.family];
+  if (getStartingChargingGuidance(text)) return "starting-charging";
   if (getOilLevelGuidance(text)) return "lubrication";
   if (getCoolingFamilyGuidance(text)) return "cooling";
   return VEHICLE_SYSTEM_KNOWLEDGE.find(({ symptom }) => symptom.test(text))?.id;

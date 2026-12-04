@@ -1199,3 +1199,16 @@ test("uses service timing to refine an oil leak inquiry before escalating an oil
   await expect(page.getByRole("heading", { name: "Stop safely for an oil-pressure warning" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("distinguishes a battery load-test result from a reassuring resting reading", async ({ page }) => {
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("My flooded 12V battery measured 12.6 V at the posts at rest.");
+  await first.press("Enter");
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("But the battery failed the load test");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: "Reconcile the battery voltage and test result" })).toBeVisible();
+  await expect(page.getByRole("list", { name: "What to check next" }).last()).toContainText("test printout");
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

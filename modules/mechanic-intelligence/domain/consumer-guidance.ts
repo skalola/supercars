@@ -1,3 +1,4 @@
+import { getStartingChargingGuidance } from "./starting-charging-guidance";
 import { getCoolingConfigurationQuestion, reportsActiveTemperatureWarning } from "./cooling-guidance";
 import { getAirAndBoostGuidance, getAirConfigurationQuestion } from "./air-and-boost-guidance";
 import { getEngineCombustionGuidance } from "./engine-combustion-guidance";
@@ -102,6 +103,8 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   const legacy = getLegacyScanGuidance(rawSymptom, rawFollowUp);
   if (legacy) return legacy;
   if (heavyDuty) return heavyDuty;
+  const startingCharging = getStartingChargingGuidance(message);
+  if (startingCharging?.urgency === "IMMEDIATE") return startingCharging;
   const coolingConfiguration = getCoolingConfigurationQuestion(message);
   if (coolingConfiguration) return coolingConfiguration;
   const airConfiguration = getAirConfigurationQuestion(message);
@@ -130,6 +133,7 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
     sources: [],
   };
 
+  if (startingCharging) return startingCharging;
   const batteryMeasurement = getBatteryMeasurementGuidance(rawSymptom, rawFollowUp);
   if (batteryMeasurement) return batteryMeasurement;
   const hvacMeasurement = getHvacMeasurementGuidance(rawSymptom, rawFollowUp);

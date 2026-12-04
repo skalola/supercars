@@ -1,3 +1,4 @@
+import { startingChargingSources } from "./starting-charging-sources";
 import { oilLevelSources } from "./oil-level-sources";
 import { coolingSources } from "./cooling-sources";
 import { airAndBoostSources } from "./air-and-boost-sources";
@@ -18,6 +19,7 @@ export const mechanic100Sources = {
   ...fuelAndDieselSources,
   ...coolingSources,
   ...oilLevelSources,
+  ...startingChargingSources,
   ...airAndBoostSources,
   ...engineCombustionSources,
   hondaDoorActuator: {
@@ -389,26 +391,6 @@ export const mechanic100Sources = {
     sourceType: "OEM", title: "Honda converter-clutch shudder scan-data example", revision: "AJA11147, May 2019",
     href: "https://static.nhtsa.gov/odi/tsbs/2019/MC-10159517-0001.pdf#page=2",
     applicability: "Honda job aid illustrating relationships among engine, input and output speeds. Use the vehicle-specific service reference.", use: "PUBLIC_LINK_REFERENCE",
-  },
-  densoStarter: {
-    sourceType: "PART_MANUFACTURER", title: "DENSO starter troubleshooting", revision: "Publisher article",
-    href: "https://www.denso-am.eu/news/starter-troubleshooting",
-    applicability: "General conventional starter-circuit test concepts. Compare results with the actual vehicle’s procedure.", use: "PUBLIC_LINK_REFERENCE",
-  },
-  delcoCranking: {
-    sourceType: "PART_MANUFACTURER", title: "Delco Remy starter cranking diagnostics", revision: "June 2023",
-    href: "https://www.delcoremy.com/the-latest/2023/june-2023/tech-tip-diagnosing-starter-cranking-problems",
-    applicability: "Illustrates battery and circuit isolation. Use the procedure for the installed battery and starter.", use: "PUBLIC_LINK_REFERENCE",
-  },
-  densoAlternator: {
-    sourceType: "PART_MANUFACTURER", title: "DENSO alternator troubleshooting", revision: "Publisher article",
-    href: "https://www.denso-am.eu/news/alternator-troubleshooting",
-    applicability: "Illustrates a conventional alternator check under prescribed load and speed. Other architectures require their own procedures.", use: "PUBLIC_LINK_REFERENCE",
-  },
-  toyotaBattery: {
-    sourceType: "OEM", title: "Toyota starting, charging and parasitic draw tests", revision: "QT611B, August 2020",
-    href: "https://static.nhtsa.gov/odi/inv/2021/INRD-PE21005-17157.pdf#page=7",
-    applicability: "Toyota example of parked-current testing. Follow the specific vehicle’s sleep conditions and limits.", use: "PUBLIC_LINK_REFERENCE",
   },
   asePerformance: {
     sourceType: "TRUSTED_REFERENCE", title: "ASE Automobile Study Guide, Engine Performance", revision: "2025 edition, A8 tasks",

@@ -1,3 +1,5 @@
+import { batteryLoad, chargingOutput } from "./starting-measurement-requirements";
+import { startingChargingEvidence } from "./starting-charging-evidence";
 import { oilLevelEvidence } from "./oil-level-evidence";
 import { coolingEvidence } from "./cooling-evidence";
 import { airAndBoostEvidence } from "./air-and-boost-evidence";
@@ -36,18 +38,10 @@ const starterDrop = {
   readings: [{ id: "positive-circuit-drop", unit: "V" }, { id: "ground-circuit-drop", unit: "V" }],
   conditions: ["slow-crank-reproduced", "both-drops-from-same-attempt", "manufacturer-test-points-used"],
 };
-const batteryLoad = {
-  readings: [{ id: "loaded-battery-terminal-voltage", unit: "V" }],
-  conditions: ["battery-charge-prepared", "battery-temperature-accounted-for", "specified-load-and-duration-used"],
-};
 const parkedCurrent = {
   readings: [{ id: "post-wait-battery-discharge-current", unit: "mA" }],
   prerequisiteMinimums: [{ id: "shutdown-wait-duration", unit: "s" }],
   conditions: ["vehicle-parked-in-specified-state", "no-test-induced-wakeups", "specified-current-metric-used"],
-};
-const chargingOutput = {
-  readings: [{ id: "battery-side-charging-voltage", unit: "V" }],
-  conditions: ["battery-condition-checked", "manufacturer-voltage-test-applies", "specified-charge-mode-and-load-used"],
 };
 const lowVoltageOnly = "Use the approved low-voltage procedure. Leave traction-voltage components untouched.";
 const coolantCircuit = ["affected-coolant-circuit-confirmed"];
@@ -148,6 +142,7 @@ export const mechanic100Seed = {
   ...fuelDeliveryEvidence,
   ...coolingEvidence,
   ...oilLevelEvidence,
+  ...startingChargingEvidence,
   ...airAndBoostEvidence,
   ...engineCombustionEvidence,
   ...timingParkingBrakeEvidence,
