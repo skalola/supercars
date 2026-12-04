@@ -1,8 +1,8 @@
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { mechanic100Sources } from "./mechanic-100-sources";
+import { getVibrationCheckProgress } from "./driveline-check-progression";
 
 const accelerationVibration = /\b(?:shak\w*|shudder\w*|vibrat\w*)\b[^.!?]{0,55}\b(?:under (?:load|throttle)|on acceleration|(?:when|while) (?:i )?accelerat\w*|when (?:i )?give it gas)\b/i;
-const coastReport = /\b(?:goes away|stops|stays|continues|still|same vibration)\b[^.!?]{0,36}\b(?:coast\w*|off (?:the )?(?:gas|throttle)|lift\w* off)\b|\b(?:coast\w*|lift\w* off)\b[^.!?]{0,36}\b(?:goes away|stops|stays|continues|still|same vibration)\b/i;
 const steeringWander = /\b(?:steering wanders?|car wanders? (?:on|at)|keeps? (?:needing|making) (?:small |constant )?steering corrections|(?:car|truck|steering) darts? left and right)\b/i;
 const steeringComparison = /\b(?:constantly correcting|repeated (?:steering )?corrections|keeps? (?:needing|making) (?:small |constant )?steering corrections|pulls? steadily|steady pull)\b/i;
 const bumpNoise = /\b(?:clunk\w*|rattl\w*|creak\w*)\b[^.!?]{0,24}\b(?:over (?:bumps|rough pavement)|when (?:hitting|going over) (?:a )?bumps?)\b/i;
@@ -18,7 +18,7 @@ const manualDriveline = /\b(?:manual (?:transmission|transaxle|gearbox)|stick[- 
 const drivelineNoise = /\b(?:whin(?:e[sd]?|ing)|howl\w*|growl\w*|hum\w*)\b/i;
 const coast = /\b(?:coast\w*|(?:let|letting|lift|lifting) off (?:the )?(?:gas|throttle)|off (?:the )?(?:gas|throttle))\b/i;
 const sameSpeedGearComparison = /\b(?:same|similar|matched) (?:road )?speed\b[^.!?]{0,44}\b(?:another|different|both|either|two) gears?\b|\b(?:another|different|both|either|two) gears?\b[^.!?]{0,44}\b(?:same|similar|matched) (?:road )?speed\b/i;
-const { mazdaDriveVibration, toyotaRoadCrown, jeepSteeringWander, gmLinkClunk, audiWheelNoise,
+const { mazdaDriveVibration, gmWheelVibration, toyotaRoadCrown, jeepSteeringWander, gmLinkClunk, audiWheelNoise,
   fordPartTime4wd, stellantisTireCircumference, toyotaGearWhine, gmFinalDriveNoise, mazdaWheelNoiseMimic } = mechanic100Sources;
 
 export function getDrivelineChassisGuidance(message: string): ConsumerGuidance | undefined {
@@ -48,8 +48,10 @@ export function getDrivelineChassisGuidance(message: string): ConsumerGuidance |
     title: "Compare vibration under power and while coasting",
     detail: "A vibration that changes with throttle can point to the loaded driveline. A vibration that persists at the same road speed can also come from a wheel or tire. Where the vibration starts still needs to be confirmed.",
     nextChecks: ["Use observations from a drive you already took. Tell the shop what happened at similar road speed in the same gear on and off the throttle."],
-    question: coastReport.test(message) ? undefined : "At about the same road speed, did the vibration continue or fade when you lifted off the throttle?",
-    sources: [{ label: mazdaDriveVibration.title, href: mazdaDriveVibration.href }],
+    question: "At about the same road speed, did the vibration continue or fade when you lifted off the throttle?",
+    ...getVibrationCheckProgress(message),
+    pendingCheck: "DRIVELINE_VIBRATION",
+    sources: [mazdaDriveVibration, gmWheelVibration].map(({ title: label, href }) => ({ label, href })),
   };
   if (steeringWander.test(message)) return {
     urgency: "UNDETERMINED",

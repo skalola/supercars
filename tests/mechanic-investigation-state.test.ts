@@ -56,6 +56,26 @@ test("coolant loss follows a reported pressure-test outcome without inferring a 
   assert.equal(replayMechanicConversation([...failed, "Steam coming from under the hood."], {})?.guidance.urgency, "IMMEDIATE");
 });
 
+test("driveline vibration checks depend on the reported outcome and comparable speed and gear", () => {
+  const issue = "The car vibrates under throttle.";
+  const fade = [issue, "It goes away when I lift off."];
+  assert.match(replayMechanicConversation(fade, {})?.guidance.question ?? "", /road speed and gear about the same/);
+  const mismatched = [...fade, "Same speed, but I changed gears."];
+  assert.match(replayMechanicConversation(mismatched, {})?.guidance.question ?? "", /road speed and gear about the same/);
+  const matched = [...fade, "I was at about the same speed and gear."];
+  assert.match(replayMechanicConversation(matched, {})?.guidance.nextChecks?.[0] ?? "", /driven shafts and joints/);
+  const conflict = [...matched, "It still vibrates while coasting."];
+  assert.match(replayMechanicConversation(conflict, {})?.guidance.question ?? "", /latest comparison/);
+  const noSetup = [...conflict, "Retest: It still vibrates while coasting."];
+  assert.match(replayMechanicConversation(noSetup, {})?.guidance.question ?? "", /road speed and gear about the same/);
+  const retest = [...conflict, "Retest: It still vibrates while coasting at the same speed and gear."];
+  const result = replayMechanicConversation(retest, {})?.guidance;
+  assert.match(result?.nextChecks?.[0] ?? "", /inspect the tires and wheels/);
+  assert.equal(result?.question, undefined);
+  assert.equal(result?.showParts, undefined);
+  assert.equal(replayMechanicConversation([...retest, "The dashboard says do not drive."], {})?.guidance.urgency, "IMMEDIATE");
+});
+
 test("an explicit scanner correction supersedes older readings and survives the bounded conversation", () => {
   const notes = ["2024 Honda Civic. U.S. market. EPS: U3000-50.", "SRS: U3000-49."];
   const conflicting = replayDiagnosticInvestigation(notes, {});

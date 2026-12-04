@@ -788,6 +788,15 @@ test("routes manual clutch and chassis complaints to distinct checks on mobile",
   await follow.press("Enter");
   await expect(page.getByRole("list", { name: "What to check next" })).toHaveCount(2);
   await expect(question).toHaveCount(1);
+  const latest = page.getByRole("region", { name: "Mechanic guidance" }).last();
+  await expect(latest).toContainText("were the road speed and gear about the same");
+  await follow.fill("I was at about the same speed and gear.");
+  await follow.press("Enter");
+  await expect(latest).toContainText("check the driven shafts and joints");
+  await follow.fill("Retest: It still vibrates while coasting at the same speed and gear.");
+  await follow.press("Enter");
+  await expect(latest).toContainText("inspect the tires and wheels");
+  await expect(latest.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
 
 test("asks about module reachability and then prioritizes an active oil-pressure warning", async ({ page }) => {

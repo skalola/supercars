@@ -91,6 +91,6 @@ export function scopeInvestigationReports(reports: readonly Report[], pendingChe
   const corrections = latestScanCorrectionOrdinals(reports);
   return reports.filter(({ battery, vents, startingChecks, setup, ordinal, reportedCheck }, index) => index === 0 || index >= reports.length - 4 || corrections.has(ordinal)
     || (pendingCheck === "BATTERY_TESTS" && (startingChecks.length > 0 || battery.length > 0 || setup.battery.location === "BATTERY_POSTS" || setup.battery.phases.length > 0))
-    || (pendingCheck === "COOLING_OBSERVATION" && reportedCheck === "COOLING_OBSERVATION")
+    || ((pendingCheck === "COOLING_OBSERVATION" || pendingCheck === "DRIVELINE_VIBRATION") && reportedCheck === pendingCheck)
     || (pendingCheck === "VENT_TEMPERATURES" && (vents.length > 0 || setup.vents.sameRun || setup.vents.sameSettings || setup.vents.matchingOutlets || setup.vents.mismatch)));
 }

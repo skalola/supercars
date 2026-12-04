@@ -1,17 +1,21 @@
-export type ReportedCheckResult<Id extends string> = {
+export type ReportedCheckResult<Id extends string, Outcome extends string = "PASS" | "FAIL"> = {
   id: Id;
-  outcome: "PASS" | "FAIL";
+  outcome: Outcome;
   revisesPrior: boolean;
 };
 
 /** Resolve reported outcomes without promoting them to verified findings. */
-export function nextDiagnosticCheck<Id extends string>(checks: readonly Id[], reports: readonly ReportedCheckResult<Id>[]) {
-  const outcomes = new Map<Id, "PASS" | "FAIL" | "CONFLICTING">();
+export function resolveReportedCheckOutcomes<Id extends string, Outcome extends string>(reports: readonly ReportedCheckResult<Id, Outcome>[]) {
+  const outcomes = new Map<Id, Outcome | "CONFLICTING">();
   for (const { id, outcome, revisesPrior } of reports) {
     const previous = outcomes.get(id);
     outcomes.set(id, !previous || previous === outcome || revisesPrior ? outcome : "CONFLICTING");
   }
+  return outcomes;
+}
 
+export function nextDiagnosticCheck<Id extends string>(checks: readonly Id[], reports: readonly ReportedCheckResult<Id>[]) {
+  const outcomes = resolveReportedCheckOutcomes(reports);
   const conflicting = checks.find((id) => outcomes.get(id) === "CONFLICTING");
   if (conflicting) return { status: "CLARIFY", id: conflicting } as const;
   const failed = checks.find((id) => outcomes.get(id) === "FAIL");

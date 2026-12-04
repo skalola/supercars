@@ -1,5 +1,6 @@
 import { verifiedDiagnosticResult, type DiagnosticFamily } from "./mechanic-100-family";
 import type { Mechanic100FamilyId } from "./mechanic-100-plan";
+import { vibrationComparisonId } from "./driveline-check-progression";
 
 const roadVehicle = {
   reviewTrack: "OWNER_TEST",
@@ -134,7 +135,7 @@ export const drivelineChassisEvidence = {
         supports: [speedVibration], contradicts: [drivelineLoad], sources: ["gmWheelVibration"] },
     ],
     checks: [{
-      id: "compare-vibration-drive-and-coast", actor: "TECHNICIAN_TEST", action: "Compare verified vibration records in drive and coast at the same road speed and gear.",
+      id: vibrationComparisonId, actor: "TECHNICIAN_TEST", action: "Compare verified vibration records in drive and coast at the same road speed and gear.",
       prerequisite: "Match the speed, gear and road. Confirm the suspected vibration source with the applicable procedure.",
       safety: technicianSafety, distinguishes: ["load-dependent-driveline-vibration", "road-speed-wheel-or-tire-vibration"],
       sources: ["mazdaDriveVibration", "danaShaftVibration", "gmWheelVibration"],
