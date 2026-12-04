@@ -545,7 +545,8 @@ test("Garage selection only applies to the signed-in viewer and disappears after
   await expect(garage).toBeVisible();
   await expect(garage.getByRole("option", { name: /Gallardo/ })).toHaveCount(0);
   await garage.selectOption("claimed:e2e-owner-vehicle");
-  await expect(page.getByRole("button", { name: "Edit vehicle: 1990 Ferrari F40" })).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "Vehicle" })).toBeHidden();
+  await expect(page.getByRole("button", { name: "Edit vehicle: 1990 Ferrari F40" })).toBeFocused();
   const composer = page.getByRole("textbox", { name: "What’s happening with your car?" });
   await composer.fill("The A/C blows warm");
   await composer.press("Enter");
