@@ -1303,3 +1303,19 @@ test("uses road-speed cooling behavior and prioritizes a subsequent loss of wind
   await expect(page.getByRole("heading", { name: "Stop safely if you cannot see through the windshield" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("uses the reported exhaust rattle pattern and escalates cabin exhaust on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("There is an exhaust rattle");
+  await first.press("Enter");
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("Only over bumps");
+  await follow.press("Enter");
+  await expect(page.getByRole("list", { name: "What to check next" }).last()).toContainText("contact marks");
+  await follow.fill("Exhaust is entering the cabin");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: "Get everyone into fresh air" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

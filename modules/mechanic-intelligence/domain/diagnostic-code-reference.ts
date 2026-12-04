@@ -1,3 +1,5 @@
+import type { ExhaustFamilyId } from "./exhaust-emissions-guidance";
+import { exhaustEmissionsEvidence } from "./exhaust-emissions-evidence";
 import { describeDiagnosticCheck } from "./family-symptom-guidance";
 import { coolingEvidence } from "./cooling-evidence";
 import { airAndBoostEvidence } from "./air-and-boost-evidence";
@@ -11,10 +13,11 @@ type DiagnosticSource = { label: string; href: string };
 
 type DiagnosticReference = {
   meaning: string;
+  exhaustFamily?: ExhaustFamilyId;
   explanation: string;
   nextChecks: readonly string[];
   sources: readonly DiagnosticSource[];
-  family: "COOLING" | "MISFIRE" | "FUEL_TRIM" | "FUEL_PRESSURE" | "EVAP" | "CATALYST" | "BOOST" | "INTAKE_AIR" | "CAM_CRANK" | "TRANSMISSION_TEMPERATURE" | "DIESEL_AFTERTREATMENT";
+  family: "COOLING" | "MISFIRE" | "FUEL_TRIM" | "FUEL_PRESSURE" | "EVAP" | "OXYGEN" | "CATALYST" | "BOOST" | "INTAKE_AIR" | "CAM_CRANK" | "TRANSMISSION_TEMPERATURE" | "DIESEL_AFTERTREATMENT";
 };
 
 // The references corroborate generic code meanings. Any bulletin procedure or
@@ -40,15 +43,13 @@ const fuelTrim = {
     { label: "GM intake-related lean-code example", href: "https://static.nhtsa.gov/odi/tsbs/2023/MC-10231421-0001.pdf" }],
 } satisfies Omit<DiagnosticReference, "meaning">;
 
-const evaporative = {
-  family: "EVAP",
-  explanation: "The fuel-vapor system failed its leak check. The code describes the monitor result. Finding the leak or another reason for the failed test takes a separate check.",
-  nextChecks: [
-    "Note whether the light came on soon after refueling and whether the vehicle has a screw-on cap or a capless filler.",
-    "If the code returns, ask a shop to check the filler seal and test the fuel-vapor system for leaks before ordering parts.",
-  ],
-  sources: [{ label: "Volkswagen EVAP code reference (vehicle-specific thresholds)", href: "https://static.nhtsa.gov/odi/tsbs/2014/MC-10073287-2280.pdf" }],
-} satisfies Omit<DiagnosticReference, "meaning">;
+function exhaustReference(family: "EVAP" | "OXYGEN", exhaustFamily: ExhaustFamilyId) {
+  const evidence = exhaustEmissionsEvidence[exhaustFamily];
+  return { family, exhaustFamily, explanation: evidence.requirements[0], ...describeDiagnosticCheck(evidence.checks[0]) };
+}
+const evaporative = exhaustReference("EVAP", "evap-leak-code");
+const purgeFlow = exhaustReference("EVAP", "evap-purge-flow-disagreement");
+const oxygenSignal = exhaustReference("OXYGEN", "oxygen-sensor-signal-disagreement");
 
 const catalyst = {
   family: "CATALYST",
@@ -147,6 +148,10 @@ const references: Readonly<Record<string, DiagnosticReference>> = {
   },
   P0420: { ...catalyst, meaning: "Catalyst efficiency below threshold on bank 1" },
   P0430: { ...catalyst, meaning: "Catalyst efficiency below threshold on bank 2" },
+  P0133: { ...oxygenSignal, meaning: "Slow oxygen-sensor response on bank 1, sensor 1" },
+  P0137: { ...oxygenSignal, meaning: "Low oxygen-sensor circuit voltage on bank 1, sensor 2" },
+  P0441: { ...purgeFlow, meaning: "Incorrect fuel-vapor purge flow" },
+  P0496: { ...purgeFlow, meaning: "Unexpected fuel-vapor flow during non-purge" },
   P0442: { ...evaporative, meaning: "Small fuel-vapor system leak detected" },
   P0455: { ...evaporative, meaning: "Large fuel-vapor leak or no purge flow detected" },
   P0456: { ...evaporative, meaning: "Very small fuel-vapor system leak detected" },

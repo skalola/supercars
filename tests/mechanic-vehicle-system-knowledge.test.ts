@@ -10,7 +10,7 @@ const systemPrompts: Record<string, string> = {
   "fuel-delivery": "It stalls after refueling",
   cooling: "The temperature rises in traffic",
   lubrication: "I am losing oil",
-  "exhaust-emissions": "The exhaust rattles",
+  "exhaust-emissions": "There is an EVAP warning",
   diesel: "My DPF warning is on",
   "starting-charging": "The battery keeps dying",
   transmission: "The transmission slips",

@@ -384,3 +384,7 @@ Coverage is 90 of 101 families, with 11 planned. The four additions await owner 
 Mechanic 100 version 2.39.0 completes all seven HVAC families. The five additions cover poor cooling from both zones, an inoperative cabin blower, heat loss at idle, a stuck outlet selection and evaporator icing. Shared cooling output uses the existing matched two-outlet measurement criteria. Icing uses the same qualified findings as the weak-airflow family. Driver observations can narrow the next check, including cooling that improves while moving or a blower that remains audible. Loss of windshield visibility, smoke or overheating takes priority.
 
 Coverage is 95 of 101 families, with six planned. The five additions await owner testing. The deterministic baseline revision is `consumer-investigation-routing-v22`.
+
+Mechanic 100 version 2.40.0 completes all five planned exhaust and emissions families. The four additions cover EVAP containment, commanded purge flow, oxygen-sensor feedback and exhaust leaks or rattles. Driver observations select the next inspection. Ranking a cause requires evidence from a qualified test with the applicable conditions recorded.
+
+Coverage is 99 of 101 families. Hybrid Ready mode unavailable and electric power limitation remain planned. Owner review is pending. The deterministic baseline revision is `consumer-investigation-routing-v23`.

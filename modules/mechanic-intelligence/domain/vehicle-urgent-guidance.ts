@@ -3,6 +3,7 @@ import { mechanic100Sources } from "./mechanic-100-sources";
 
 const { fordTransmissionStop, gmInternalOilNoise, hondaBrakePedalSafety, hondaParkingBrakeWarning } = mechanic100Sources;
 
+const cabinExhaust = /\b(?:exhaust(?: fumes| smell| odor)?\s+(?:(?:is|are) )?(?:inside|in|entering|coming into)|smells? (?:like )?exhaust (?:inside|in)) (?:the |my |our )?(?:car|cabin|truck)\b/i;
 const urgentSignals: readonly { match: RegExp; guidance: ConsumerGuidance }[] = [
   {
     match: /\b(?:both )?(?:my )?headlights? (?:suddenly )?(?:went out|cut out|failed|stopped working)\b[^.!?]{0,45}\b(?:at night|in the dark|in poor visibility)\b/i,
@@ -61,7 +62,7 @@ const urgentSignals: readonly { match: RegExp; guidance: ConsumerGuidance }[] = 
     },
   },
   {
-    match: /\b(?:exhaust (?:fumes|smell|odor) (?:inside|in) (?:the |my )?(?:car|cabin|truck)|smells? (?:like )?exhaust (?:inside|in) (?:the |my )?(?:car|cabin|truck))\b/i,
+    match: cabinExhaust,
     guidance: {
       urgency: "IMMEDIATE", title: "Get everyone into fresh air",
       detail: "If you suspect exhaust is entering the cabin, pull over safely, switch off the engine, and get everyone out. Get emergency help if anyone feels ill. Have the vehicle towed for inspection before driving it again.",
@@ -80,5 +81,11 @@ const urgentSignals: readonly { match: RegExp; guidance: ConsumerGuidance }[] = 
 
 export function getAdditionalUrgentVehicleGuidance(message: string) {
   const activeReport = message.replace(/\b(?:no|without) (?:red )?(?:low[- ]oil[- ]pressure|oil[- ]pressure|oil) (?:warning|light)\b|\b(?:oil[- ]pressure (?:light|warning)|red oil light) (?:is (?:not on|off)|never came on)\b(?! (?:and on|steadily|continuously))/gi, "");
-  return urgentSignals.find(({ match }) => match.test(activeReport))?.guidance;
+  return urgentSignals.find(({ match }) => {
+    if (match !== cabinExhaust) return match.test(activeReport);
+    return activeReport.split(/[.,;!?]|\b(?:and|but)\b/i).some(clause => {
+      const hit = cabinExhaust.exec(clause);
+      return hit && !/\b(?:no|without|never|don't|didn't|cannot|can't)\s+(?:(?:notice|smell|detect|any)\s+)*$/i.test(clause.slice(0, hit.index));
+    });
+  })?.guidance;
 }

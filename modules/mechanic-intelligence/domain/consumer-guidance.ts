@@ -1,3 +1,4 @@
+import { getExhaustGuidance } from "./exhaust-emissions-guidance";
 import { getHvacFamilyGuidance, getWindshieldVisibilityGuidance } from "./hvac-family-guidance";
 import { getTireDamageGuidance } from "./wheel-tire-guidance";
 import { getSteeringSuspensionGuidance } from "./steering-suspension-guidance";
@@ -233,7 +234,7 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
     };
   }
 
-  const symptomGuidance = brake ?? steering ?? getAirAndBoostGuidance(message) ?? getEngineCombustionGuidance(message) ?? getHvacFamilyGuidance(message, followUp) ?? triageUnresolvedSymptom(message, followUp) ?? getVehicleSystemGuidance(message, followUp, vehicle);
+  const symptomGuidance = brake ?? steering ?? getAirAndBoostGuidance(message) ?? getEngineCombustionGuidance(message) ?? getExhaustGuidance(message, followUp) ?? getHvacFamilyGuidance(message, followUp) ?? triageUnresolvedSymptom(message, followUp) ?? getVehicleSystemGuidance(message, followUp, vehicle);
   if (symptomGuidance) return symptomGuidance;
 
   const topic = topics.find(({ match }) => match.test(message));

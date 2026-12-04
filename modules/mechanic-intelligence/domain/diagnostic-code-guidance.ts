@@ -1,3 +1,4 @@
+import { getExhaustGuidance, incompatibleExhaustEquipment } from "./exhaust-emissions-guidance";
 import { getVehicleCheckProgress } from "./vehicle-check-follow-up";
 import { getAirAndBoostGuidance } from "./air-and-boost-guidance";
 import { getEngineCombustionGuidance } from "./engine-combustion-guidance";
@@ -135,12 +136,17 @@ export function getDiagnosticCodeGuidance(symptom: string, followUp: string | un
   const misfireProgress = entry.family === "MISFIRE" ? getMisfireCheckProgress(text, updatedMisfire) : undefined;
 
   const coolingProgress = entry.family === "COOLING" && followUp ? getVehicleCheckProgress("cooling", text) : undefined;
+  const emissions = entry.exhaustFamily ? getExhaustGuidance(text, followUp, entry.exhaustFamily) : undefined;
+  if (entry.exhaustFamily && emissions && incompatibleExhaustEquipment(entry.exhaustFamily, text)) return {
+    ...emissions, topic: "DIAGNOSTIC_CODE", title: `${displayCodes(code)} — ${emissions.title}`,
+    otherCodes, vehicleReferences, sources: [...entry.sources, ...otherSources],
+  };
   const followUpProgress = misfireProgress ?? (coolingProgress?.nextChecks || coolingProgress?.question ? coolingProgress : undefined);
   const leanUnderLoad = (code === "P0171" || code === "P0174")
     ? getAirAndBoostGuidance(text, (id) => id === "high-load-lean-condition") : undefined;
   const pattern = entry.family === "MISFIRE" && !misfireProgress && !vehicleReferences.length
     ? getEngineCombustionGuidance(text, true) : leanUnderLoad;
-  const { checks, sources } = prioritizeDiagnosticInspections(codes, text, [...(pattern?.nextChecks ?? []), ...entry.nextChecks]);
+  const { checks, sources } = prioritizeDiagnosticInspections(codes, text, [...(pattern?.nextChecks ?? []), ...(emissions?.nextChecks ?? entry.nextChecks)]);
   return {
     urgency: "UNDETERMINED",
     topic: "DIAGNOSTIC_CODE",
@@ -156,7 +162,7 @@ export function getDiagnosticCodeGuidance(symptom: string, followUp: string | un
     question: followUpProgress?.question ?? (followUpProgress ? undefined : question),
     pendingCheck: entry.family === "MISFIRE" ? "MISFIRE_TEST_RESULTS" : entry.family === "COOLING" ? "COOLING_OBSERVATION" : undefined,
     sources: [...new Map(
-      [...(followUpProgress?.sources ?? []), ...(pattern?.sources ?? []), ...sources, ...entry.sources, ...otherSources].map((source) => [source.href, source]),
+      [...(followUpProgress?.sources ?? []), ...(emissions?.sources ?? []), ...(pattern?.sources ?? []), ...sources, ...entry.sources, ...otherSources].map((source) => [source.href, source]),
     ).values()],
   };
 }

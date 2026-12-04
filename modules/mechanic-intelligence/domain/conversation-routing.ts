@@ -1,3 +1,4 @@
+import { matchExhaustFamily } from "./exhaust-emissions-guidance";
 import { matchHvacFamily } from "./hvac-family-guidance";
 import { matchWheelTire } from "./wheel-tire-guidance";
 import { matchSteeringSuspension } from "./steering-suspension-guidance";
@@ -18,7 +19,7 @@ import { getCabinElectricalGuidance } from "./cabin-electrical-guidance";
 import { isDieselColdStartIssue } from "./diesel-cold-start-guidance";
 
 const codeSystems = {
-  MISFIRE: "engine-combustion", FUEL_TRIM: "fuel-delivery", FUEL_PRESSURE: "fuel-delivery", EVAP: "exhaust-emissions", DIESEL_AFTERTREATMENT: "diesel",
+  MISFIRE: "engine-combustion", FUEL_TRIM: "fuel-delivery", FUEL_PRESSURE: "fuel-delivery", EVAP: "exhaust-emissions", OXYGEN: "exhaust-emissions", DIESEL_AFTERTREATMENT: "diesel",
   COOLING: "cooling", CATALYST: "exhaust-emissions", BOOST: "air-and-boost", INTAKE_AIR: "air-and-boost", CAM_CRANK: "engine-combustion", TRANSMISSION_TEMPERATURE: "transmission",
 };
 const newQuestion = /\b(?:new (?:issue|problem|question)|separate (?:issue|problem|question)|unrelated)\b/i;
@@ -35,6 +36,7 @@ function subjectOf(message: string) {
   if (matchBrakeFamily(text)) return "brakes";
   if (matchSteeringSuspension(text)) return "steering-suspension";
   if (matchDrivelineMotion(text)) return "driveline";
+  if (matchExhaustFamily(text)) return "exhaust-emissions";
   if (matchHvacFamily(text)) return "hvac";
   if (matchWheelTire(text)) return "wheels-tires";
   if (getElectricalCircuitGuidance(text)) return "electrical-electronics";

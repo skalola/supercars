@@ -1,3 +1,4 @@
+import { exhaustEmissionsEvidence } from "./exhaust-emissions-evidence";
 import { hvacEvidence } from "./hvac-evidence";
 import { wheelTireEvidence } from "./wheel-tire-evidence";
 import { steeringSuspensionEvidence } from "./steering-suspension-evidence";
@@ -127,6 +128,7 @@ export const mechanic100Seed = {
   ...automaticTransmissionEvidence,
   ...drivelineChassisEvidence,
   ...lubricationNetworkEvidence,
+  ...exhaustEmissionsEvidence,
   ...hvacEvidence,
   ...wheelTireEvidence,
   ...steeringSuspensionEvidence,
