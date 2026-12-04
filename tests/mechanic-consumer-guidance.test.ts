@@ -295,11 +295,16 @@ test("HVAC vent readings compare Celsius and Fahrenheit only under matching cond
   assert.equal(mixed.title, "Compare the center vent temperatures");
   assert.match(mixed.detail, /driver 8°C and passenger 59°F/);
   assert.match(mixed.detail, /passenger vent was warmer by about 7°C \(12.6°F\)/);
+  assert.match(mixed.nextChecks?.[0] ?? "", /compare commanded and actual temperature-door movement/);
   assert.equal(mixed.showParts, undefined);
 
   const equal = getConsumerGuidance(`Left vent: 20,5 Celsius. Right vent: 68.9 Fahrenheit. ${settings}`);
   assert.match(equal.detail, /approximately equal/);
   assert.match(equal.nextChecks?.[0] ?? "", /overall performance/);
+  const equalWithCoolingComplaint = getConsumerGuidance(`My A/C blows warm. Left vent: 20,5 Celsius. Right vent: 68.9 Fahrenheit. ${settings}`);
+  assert.match(equalWithCoolingComplaint.nextChecks?.[0] ?? "", /if cabin cooling is still weak.*compare both front outlet temperatures/i);
+  assert.match(equalWithCoolingComplaint.nextChecks?.[1] ?? "", /qualified technician/);
+  assert.doesNotMatch(equalWithCoolingComplaint.nextChecks?.join(" ") ?? "", /temperature-door movement/);
   assert.equal(getConsumerGuidance("A/C driver center vent 8°C, passenger center vent 59°F. Different settings in the same test.").title,
     "Check the vent readings under matching conditions");
   assert.equal(getConsumerGuidance("A/C driver vent 8, passenger vent 59°F.").title, "Confirm the vent readings and units");

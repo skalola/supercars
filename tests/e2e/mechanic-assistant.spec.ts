@@ -417,6 +417,14 @@ test("compares mixed-unit vent temperatures after confirming the test setup", as
   await followUp.press("Enter");
   await expect(page.getByRole("heading", { name: "Compare the center vent temperatures" })).toBeVisible();
   await expect(page.getByRole("log")).toContainText("passenger vent was warmer by about 7°C (12.6°F)");
+  const checks = page.getByRole("list", { name: "What to check next" }).last();
+  await expect(checks).toContainText("compare commanded and actual temperature-door movement");
+  await followUp.fill("I retested both center vents. Driver measured 15°C, passenger measured 59°F. Same test, same settings.");
+  await followUp.press("Enter");
+  await expect(page.getByRole("log")).toContainText("approximately equal after unit conversion");
+  await expect(checks).toContainText("compare both front outlet temperatures with the reviewed maxima");
+  await expect(checks).not.toContainText("temperature-door movement");
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
   expect(requests).toEqual([]);
 });
 

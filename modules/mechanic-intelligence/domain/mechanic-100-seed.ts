@@ -10,6 +10,7 @@ import { wheelLightEvidence } from "./wheel-light-evidence";
 import { drumFourWheelDriveEvidence } from "./drum-four-wheel-drive-evidence";
 import { thermalBearingEvidence } from "./thermal-bearing-evidence";
 import { cabinElectricalEvidence } from "./cabin-electrical-evidence";
+import { cabinTemperatureChecks } from "./cabin-temperature-checks";
 
 const combustion = ["GASOLINE", "DIESEL", "HYBRID", "PLUG_IN_HYBRID"] as const;
 const allArchitectures = [...combustion, "BATTERY_ELECTRIC"] as const;
@@ -390,13 +391,8 @@ export const mechanic100Seed = {
       { id: "compare-matching-outlets", actor: "OWNER_OBSERVATION", action: "Report matching front vent readings, the units, and test settings.",
         prerequisite: "Compare corresponding outlets during one test, with the same temperature and fan setting.", safety: "Collect the readings while parked safely.",
         distinguishes: ["zone-temperature-control-fault", "shared-cabin-cooling-underperformance"], sources: ["hvacTest"] },
-      { id: "compare-temperature-door-command", actor: "TECHNICIAN_TEST", action: "Compare commanded and actual temperature-door movement during the reproduced split.",
-        prerequisite: "Confirm the installed zone-control architecture and the manufacturer's method for observing door response.",
-        safety: "Leave HVAC component access to a qualified technician.", distinguishes: ["zone-temperature-control-fault"], sources: ["mazdaVent", "hvacTest"] },
-      { id: "verify-two-outlet-cooling", actor: "TECHNICIAN_TEST", action: "Compare both front outlet temperatures with the reviewed maxima from the applicable performance test.",
-        prerequisite: "Use the specified test setup and ambient conditions. Verify steady cooling, adequate airflow, and both temperature doors in the commanded position.",
-        safety: "Leave refrigerant system testing to a qualified technician.", distinguishes: ["shared-cabin-cooling-underperformance"],
-        sources: ["hvacTest", "subaruCoolingPerformance"], engineeringAssertionIds: ["conductance-and-heat-flow"] },
+      cabinTemperatureChecks.zoneResponse,
+      cabinTemperatureChecks.coolingOutput,
     ],
     verifiedFinding: "A technician reproduces the split and isolates the zone or system fault with the appropriate procedure.",
     escalation: "Electrical smoke or fire overrides normal climate troubleshooting.",

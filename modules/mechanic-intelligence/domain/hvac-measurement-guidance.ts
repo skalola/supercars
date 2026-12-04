@@ -1,4 +1,5 @@
 import type { ConsumerGuidance } from "./consumer-guidance";
+import { cabinTemperatureChecks } from "./cabin-temperature-checks";
 import { latestMeasurementReport } from "./measurement-report";
 
 export const unevenVentSource = { label: "Mazda example of diagnosing uneven vent temperatures", href: "https://static.nhtsa.gov/odi/tsbs/2020/MC-10170816-0001.pdf" };
@@ -6,6 +7,7 @@ const testSource = { label: "Manufacturer example of controlled A/C outlet testi
 
 const ventReading = /\b(driver(?:['’]s)?|passenger(?:['’]s)?|left|right)\b(?:[ \t]+(?:side|front|cent(?:er|re)|dash|vent|outlet|air|temp(?:erature)?|reads?|measur(?:ed|es)|show(?:s|ed)|blows?|is|was|at))*[ \t]*[:=]?[ \t]*([+-]?\d+(?:[.,]\d+)?)(?:[ \t]*(?:degrees?[ \t]+|°[ \t]*)?(Celsius|Fahrenheit|[CF])\b)?/gi;
 const hvacContext = /\b(?:hvac|a\/?c|air con(?:ditioning)?|heater|vents?|outlets?|climate control)\b/i;
+const coolingContext = /\b(?:a\/?c|air con(?:ditioning)?|cabin cooling)\b/i;
 const identicalSettings = /\b(?:same (?:settings|temperature and fan settings)|matched settings)\b/i;
 const sameRun = /\b(?:same (?:test|run)|in one (?:test|run)|back[- ]to[- ]back|at the same time)\b/i;
 const comparableOutlets = /\b(?:cent(?:er|re)|matching front|corresponding front) (?:dash )?(?:vents|outlets)\b|\bcent(?:er|re) (?:dash )?(?:vent|outlet)\b.*\bcent(?:er|re) (?:dash )?(?:vent|outlet)\b/i;
@@ -84,15 +86,19 @@ export function getHvacMeasurementGuidance(rawSymptom: string, rawFollowUp?: str
   const formatReading = ({ side, raw, scale }: typeof first) => `${side} ${raw}°${scale}`;
   const rounded = Math.round(difference * 10) / 10;
   const warmer = first.celsius > second.celsius ? first.side : second.side;
+  const next = rounded ? { lead: "If the split persists, ask the shop to verify it against the vehicle’s procedure and", check: cabinTemperatureChecks.zoneResponse }
+    : coolingContext.test(message) ? { lead: "If cabin cooling is still weak, ask the shop to", check: cabinTemperatureChecks.coolingOutput }
+      : undefined;
   return {
     ...baseline,
     title: "Compare the center vent temperatures",
     detail: `You reported ${formatReading(first)} and ${formatReading(second)}. ${rounded
       ? `The ${warmer} vent was warmer by about ${rounded}°C (${Math.round(difference * 18) / 10}°F).`
       : "The two readings are approximately equal after unit conversion."}`,
-    nextChecks: [rounded
-      ? "If the difference persists when the settings match, ask the shop to verify it against the vehicle’s test procedure and check zone controls and system performance."
-      : "If the cabin still fails to heat or cool, give the shop both readings, the outside temperature, and the test settings so it can check overall performance."],
+    nextChecks: next ? [
+      `${next.lead} ${next.check.action[0].toLowerCase()}${next.check.action.slice(1)}`,
+      `${next.check.prerequisite} ${next.check.safety}`,
+    ] : ["If the cabin still fails to heat or cool, give the shop both readings, the outside temperature, and the test settings so it can check overall performance."],
     sources: rounded ? [testSource, unevenVentSource] : [testSource],
   };
 }
