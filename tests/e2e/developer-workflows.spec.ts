@@ -21,6 +21,31 @@ test("the developer workflows fit mobile and show both service outcomes without 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
 });
 
+test("the Service Shop repair preview withholds products until the sample repair is documented", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto("/developers/workflows?workflow=service-shop");
+  await page.getByRole("link", { name: "Repair fitment", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Diagnostic finding needed" })).toBeVisible();
+  const parts = page.getByRole("list", { name: "Sample part fitment" });
+  await expect(parts).toHaveCount(0);
+  await page.getByRole("link", { name: "Repair documented" }).click();
+  await expect(page.getByRole("heading", { name: "Catalyst replacement documented" })).toBeVisible();
+  await expect(parts.getByRole("listitem")).toHaveText([
+    /DEMO-CAT-A.*Compatible/i, /DEMO-CAT-B.*Conditional fitment.*Confirm vehicle trim/i,
+    /DEMO-CAT-C.*Fitment unverified/i, /DEMO-CAT-D.*Incompatible/i,
+  ]);
+  const trim = page.getByRole("navigation", { name: "Sample vehicle trim" });
+  await trim.getByRole("link", { name: "Touring", exact: true }).click();
+  await expect(parts.getByRole("listitem").nth(1)).toContainText("Compatible");
+  await trim.getByRole("link", { name: "Base", exact: true }).click();
+  await expect(parts.getByRole("listitem").nth(1)).toContainText("Incompatible");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
+  await page.getByRole("link", { name: "Code only" }).click();
+  await expect(parts).toHaveCount(0);
+  await page.getByRole("link", { name: "Service history", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Synthetic inspection due" })).toBeVisible();
+});
+
 test("mechanic provider evaluation enforces admin, workspace, and idempotency boundaries", async ({ page, baseURL }) => {
   const db = fixtureDatabase();
   const organizationId = randomUUID();

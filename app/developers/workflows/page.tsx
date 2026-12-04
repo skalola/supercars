@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { ServiceShopPreview } from "@/components/developers/ServiceShopPreview";
+import { ServiceShopRepairPreview } from "@/components/developers/ServiceShopRepairPreview";
 import { DEVELOPER_WORKSPACE_OFFERS } from "@/modules/enterprise/domain/workspace-offers";
 
-export default async function WorkflowsPage({ searchParams }: { searchParams: Promise<{ workflow?: string; scenario?: string }> }) {
-  const { workflow, scenario } = await searchParams;
+export default async function WorkflowsPage({ searchParams }: { searchParams: Promise<{ workflow?: string; preview?: string; scenario?: string; trim?: string }> }) {
+  const { workflow, preview, scenario, trim } = await searchParams;
   const service = workflow === "service-shop";
+  const repair = preview === "repair";
   return <main className="developer-main developer-workflows">
     <header className="developer-heading">
       <h1>Developer workflows</h1>
@@ -14,7 +16,13 @@ export default async function WorkflowsPage({ searchParams }: { searchParams: Pr
       <Link href="/developers/workflows" aria-current={!service ? "page" : undefined}>Parts Maker</Link>
       <Link href="/developers/workflows?workflow=service-shop" aria-current={service ? "page" : undefined}>Service Shop</Link>
     </nav>
-    {service ? <ServiceShopPreview scenario={scenario} /> : <section className="developer-card developer-workflow-card">
+    {service ? <>
+      <nav aria-label="Service Shop previews" className="developer-workflow-nav">
+        <Link href="/developers/workflows?workflow=service-shop" aria-current={!repair ? "page" : undefined}>Service history</Link>
+        <Link href="/developers/workflows?workflow=service-shop&preview=repair" aria-current={repair ? "page" : undefined}>Repair fitment</Link>
+      </nav>
+      {repair ? <ServiceShopRepairPreview scenario={scenario} trim={trim} /> : <ServiceShopPreview scenario={scenario} />}
+    </> : <section className="developer-card developer-workflow-card">
       <h2>Parts Maker sandbox</h2>
       <p>Test a parts inquiry, verify fitment and stock, or upload an authorized catalog revision for your company workspace.</p>
       <div className="developer-workflow-nav">

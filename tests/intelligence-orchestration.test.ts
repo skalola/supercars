@@ -11,6 +11,20 @@ import { sandboxIntelligenceRepositories } from "../modules/intelligence-orchest
 import { SANDBOX_PART_ID } from "../modules/enterprise/domain/sandbox-policy";
 import { evaluateRepairParts } from "../modules/intelligence-orchestration/application/evaluate-repair-parts";
 import { MECHANIC_GENERAL_PROFILES } from "../modules/mechanic-intelligence/domain/assistant-profiles";
+import { evaluateServiceShopRepairDemo } from "../modules/intelligence-orchestration/application/service-shop-repair-demo";
+
+test("Service Shop sandbox screens a reported code before showing product fitment", () => {
+  const reported = evaluateServiceShopRepairDemo("reported");
+  const invalid = evaluateServiceShopRepairDemo("DEMO-RO-104");
+  assert.deepEqual(reported.result, { status: "REPAIR_UNCONFIRMED", products: [] });
+  assert.deepEqual(invalid, reported);
+  const confirmed = evaluateServiceShopRepairDemo("confirmed");
+  assert.equal(confirmed.result.status, "EVALUATED");
+  assert.deepEqual(confirmed.result.products.map(({ fitment }) => fitment.status), ["SUPPORTED", "CONDITIONAL", "UNKNOWN", "INCOMPATIBLE"]);
+  for (const [trim, status] of [["Base", "INCOMPATIBLE"], ["Touring", "SUPPORTED"], ["Unknown input", "CONDITIONAL"]]) {
+    assert.equal(evaluateServiceShopRepairDemo("confirmed", trim).result.products[1]?.fitment.status, status);
+  }
+});
 import { applyVehicleReasoning, prepareVehicleReasoning } from "../modules/intelligence-orchestration/application/reason-about-vehicle";
 
 test("reasoned inquiries retrieve only matching diagnostic families and keep configuration limits", () => {

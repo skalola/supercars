@@ -197,6 +197,12 @@
 .developer-workflow-facts div { border-top: 1px solid var(--dev-line); padding-top: .45rem; }
 .developer-workflow-facts dt { color: var(--dev-muted); font-size: .8rem; }
 .developer-workflow-result { border-left: 3px solid var(--dev-accent); padding-left: .75rem; }
+#repair-preview { scroll-margin-top: 12rem; }
+.developer-workflow-trim { display: grid; gap: .3rem; }
+.developer-workflow-trim nav { gap: .35rem; }
+.developer-workflow-fitment { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .75rem; }
+.developer-workflow-fitment li { min-width: 0; border-top: 1px solid var(--dev-line); padding-block-start: .55rem; overflow-wrap: anywhere; }
+.developer-workflow-fitment h4 { font-size: .875rem; font-weight: 730; }
 .developer-workflow-plans { display: grid; gap: .85rem; padding-top: .5rem; }
 .developer-workflow-plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .75rem; }
 .developer-workflow-plan-grid ul { margin: .65rem 0 0; padding-left: 1rem; list-style: disc; }
