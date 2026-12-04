@@ -8,6 +8,8 @@ import { mechanic100Sources } from "./mechanic-100-sources";
 
 const educationRequest = /\b(?:what (?:is|are)|how (?:do|does)|what (?:does|do) .{1,60}\bdo|explain|tell me about|difference between|purpose of)\b/i;
 const parkingBrakeAutoRelease = /\b(?:parking brake|handbrake|epb)\b[^.!?]{0,40}\b(?:release automatically|automatically release|auto[- ]release)\b/i;
+const headlampFailure = /\b(?:low beams?|high beams?|headlamps?|led headlights?)\b[^.!?]{0,38}\b(?:is out|are out|went out|failed|stopped working|not working|flicker\w*|don['’]t work|won['’]t work)\b|\bheadlights? system error\b/i;
+const lampSideReported = /\b(?:one|both|left|right|driver(?:'s)? side|passenger side)\b[^.!?]{0,18}\b(?:low beam|high beam|headlight|headlamp)s?\b|\b(?:works|fails) on one side\b/i;
 
 export function getVehicleSystemGuidance(message: string, followUp?: string, vehicle?: DiagnosticVehicleIdentity): ConsumerGuidance | undefined {
   if (parkingBrakeAutoRelease.test(message)) {
@@ -20,6 +22,17 @@ export function getVehicleSystemGuidance(message: string, followUp?: string, veh
       question: followUp || /\b(?:release[sd]?|works?) with (?:the )?switch\b/i.test(message)
         ? undefined : "Does it release with the switch under the conditions in the owner’s manual?",
       sources: [{ label, href }],
+    };
+  }
+  if (headlampFailure.test(message)) {
+    const { gmHalogenLamp, nissanLedLamp } = mechanic100Sources;
+    return {
+      urgency: "UNDETERMINED",
+      title: "Identify the failed lamp function and circuit",
+      detail: "One failed lamp can have a local cause. A shared feed or control problem can affect several functions. The right check depends on whether the vehicle uses a replaceable bulb or an LED assembly.",
+      nextChecks: ["While parked, note which beam and which side are affected. Ask the shop to check the connector, power and ground under load, and any required control signal before choosing a lamp or module."],
+      question: followUp || lampSideReported.test(message) ? undefined : "Is one side affected or are both sides affected?",
+      sources: [gmHalogenLamp, nissanLedLamp].map(({ title: label, href }) => ({ label, href })),
     };
   }
   const weakAirflowReported = weakVentAirflow.test(message);

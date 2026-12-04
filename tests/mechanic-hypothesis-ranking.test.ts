@@ -9,6 +9,39 @@ const configured = { familyId: "no-crank", safety: "UNDETERMINED", architecture:
 const reported = (id: string) => ({ id, provenance: "REPORTED" } as const);
 const verified = (id: string) => ({ id, provenance: "VERIFIED_TEST" } as const);
 
+test("a wheel noise changing in a turn stays contextual until a qualified comparison localizes it", () => {
+  const input = { ...configured, familyId: "wheel-bearing-noise" };
+  const turn = reported("wheel-noise-changes-with-turning");
+  const common = ["same-complaint-noise-reproduced", "speed-load-and-road-conditions-accounted-for", "applicable-wheel-end-procedure-used"];
+  const corner = { ...verified("wheel-bearing-noise-localized-at-corner"), testConditions: [...common, "bearing-source-confirmed"] };
+  const unresolved = rankDiagnosticHypotheses({ ...input, findings: [turn, corner] });
+  assert.equal(unresolved.status, "INSUFFICIENT_EVIDENCE");
+  assert.deepEqual(unresolved.contextFindings?.map(({ id }) => id), [turn.id]);
+  assert.deepEqual(unresolved.withheldFindingIds, [corner.id]);
+  const localized = { ...corner, testConditions: [...corner.testConditions, "wheel-end-compared-with-other-corners-and-nearby-sources"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [turn, localized] }).candidates[0]?.id, "wheel-end-bearing-noise");
+  const tire = { ...verified("noise-follows-tire-or-wheel-assembly"), testConditions: [...common,
+    "controlled-compatible-wheel-or-tire-comparison", "wheel-or-tire-source-isolated"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [turn, tire] }).candidates[0]?.id, "tire-or-wheel-rolling-noise");
+});
+
+test("local lamp fault attribution requires matched loaded circuit and command evidence", () => {
+  const input = { ...configured, familyId: "lighting-circuit-failure" };
+  const common = ["exact-lamp-type-and-circuit-layout-confirmed", "affected-function-and-side-confirmed", "findings-match-commanded-failure"];
+  const lamp = { ...verified("lamp-or-local-driver-fault-localized"), testConditions: [...common,
+    "power-and-ground-meet-applicable-limits", "required-control-signal-valid", "lamp-or-local-driver-test-confirms-fault"] };
+  const weak = rankDiagnosticHypotheses({ ...input, findings: [reported("single-light-function-affected"), lamp] });
+  assert.equal(weak.status, "INSUFFICIENT_EVIDENCE");
+  assert.deepEqual(weak.withheldFindingIds, [lamp.id]);
+  const matched = { ...lamp, testConditions: [...lamp.testConditions, "specified-loaded-circuit-check-used"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [matched] }).candidates[0]?.id, "local-lamp-or-driver-fault");
+  const wiring = { ...verified("lamp-power-or-ground-fault-localized"), testConditions: [...common,
+    "specified-loaded-circuit-check-used", "feed-ground-or-connector-defect-localized"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [wiring] }).candidates[0]?.id, "lighting-feed-ground-or-connector-fault");
+  assert.equal(rankVehicleInvestigation({ ...input, observations: ["Both headlights went out while driving at night."], findings: [matched] },
+    { profile: MECHANIC_GENERAL_PROFILES.CONSUMER, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] }).status, "SAFETY_FIRST");
+});
+
 test("cam/crank code alone cannot choose mechanical timing or a position reference fault", () => {
   const input = { ...configured, familyId: "cam-crank-correlation" };
   const code = reported("cam-crank-correlation-code-recorded");

@@ -788,3 +788,27 @@ test("distinguishes timing correlation, startup rattle and parking brake release
   await follow.press("Enter");
   await expect(page.getByRole("heading", { name: "Keep the vehicle parked if the parking brake is stuck" })).toBeVisible();
 });
+
+test("uses wheel-noise context and distinguishes a lamp fault from headlight failure at night", async ({ page }) => {
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  const checks = page.getByRole("list", { name: "What to check next" }).last();
+  await first.fill("There is a hum that gets louder with road speed.");
+  await first.press("Enter");
+  const wheelQuestion = page.getByText(/did the noise change during turns/);
+  await expect(wheelQuestion).toHaveCount(1);
+  await follow.fill("It gets louder when I turn left.");
+  await follow.press("Enter");
+  await expect(page.getByRole("list", { name: "What to check next" })).toHaveCount(2);
+  await expect(wheelQuestion).toHaveCount(1);
+  await expect(checks).toContainText("localize the noise across the wheel ends");
+  await page.getByRole("button", { name: "New chat" }).click();
+  await first.fill("One low beam is out.");
+  await first.press("Enter");
+  await expect(checks).toContainText("power and ground under load");
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+  await follow.fill("Now both headlights went out while driving at night.");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: "Pull off the road safely if the headlights fail" })).toBeVisible();
+});

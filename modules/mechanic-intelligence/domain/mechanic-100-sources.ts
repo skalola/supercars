@@ -10,6 +10,36 @@ type SourceReference = {
 };
 
 export const mechanic100Sources = {
+  hyundaiBearingLocalization: {
+    sourceType: "OEM", title: "Hyundai wheel-bearing noise localization", revision: "19-DS-001H-1, February 2019",
+    href: "https://static.nhtsa.gov/odi/tsbs/2019/MC-10154545-9999.pdf#page=2",
+    applicability: "Hyundai example of comparing sound at wheel ends and other suspected sources.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  audiWheelNoise: {
+    sourceType: "OEM", title: "Audi wheel-bearing and tire rolling noise comparison", revision: "2020 Audi technical bulletin",
+    href: "https://static.nhtsa.gov/odi/tsbs/2020/MC-10177409-0001.pdf#page=2",
+    applicability: "Scoped Audi model and year example. The side heard by a driver can differ from the source.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  mazdaWheelNoiseComparison: {
+    sourceType: "OEM", title: "Mazda wheel and tire noise comparison", revision: "November 2025 service alert",
+    href: "https://static.nhtsa.gov/odi/tsbs/2025/MC-11026347-0001.pdf#page=2",
+    applicability: "Scoped Mazda models. Illustrates qualified comparisons among wheel bearings, wheels, tires, and driveline noise.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  gmHalogenLamp: {
+    sourceType: "OEM", title: "GM halogen low-beam and connector diagnosis", revision: "24-NA-115, June 2024",
+    href: "https://static.nhtsa.gov/odi/tsbs/2024/MC-11004935-0001.pdf#page=1",
+    applicability: "Specified Silverado medium-duty halogen headlamps. Check the exact lamp architecture.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  mitsubishiLampControl: {
+    sourceType: "OEM", title: "Mitsubishi exterior lighting control-circuit checks", revision: "TSB-23-00-020, November 2023",
+    href: "https://static.nhtsa.gov/odi/tsbs/2023/MC-10246272-0001.pdf#page=25",
+    applicability: "2023 Outlander PHEV exterior-lighting diagnostic example. Signals and limits depend on the installed system.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  nissanLedLamp: {
+    sourceType: "OEM", title: "Nissan LED headlamp warning and circuit example", revision: "NTB18-043, June 2018",
+    href: "https://static.nhtsa.gov/odi/tsbs/2018/MC-10143276-9999.pdf#page=4",
+    applicability: "Specified Nissan models with LED lamps. Illustrates distinguishing the assembly from its warning-signal wiring.", use: "PUBLIC_LINK_REFERENCE",
+  },
   gmCamReference: {
     sourceType: "OEM", title: "GM cam/crank correlation and position target example", revision: "PIP3423L, October 2015",
     href: "https://static.nhtsa.gov/odi/tsbs/2015/SB-10075398-2280.pdf#page=1",

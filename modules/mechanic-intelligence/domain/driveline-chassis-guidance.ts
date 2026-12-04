@@ -7,7 +7,9 @@ const steeringWander = /\b(?:steering wanders?|car wanders? (?:on|at)|keeps? (?:
 const steeringComparison = /\b(?:constantly correcting|repeated (?:steering )?corrections|keeps? (?:needing|making) (?:small |constant )?steering corrections|pulls? steadily|steady pull)\b/i;
 const bumpNoise = /\b(?:clunk\w*|rattl\w*|creak\w*)\b[^.!?]{0,24}\b(?:over (?:bumps|rough pavement)|when (?:hitting|going over) (?:a )?bumps?)\b/i;
 const bumpLocation = /\b(?:front|rear|left|right) (?:end|corner|wheel|suspension)\b/i;
-const { mazdaDriveVibration, toyotaRoadCrown, jeepSteeringWander, gmLinkClunk } = mechanic100Sources;
+const roadSpeedNoise = /\b(?:hum\w*|growl\w*|roar\w*|rumbl\w*)\b[^.!?]{0,48}\b(?:with (?:road |vehicle )?speed|faster (?:i|we) (?:drive|go)|as (?:i|we) speed up|\d+\s*(?:mph|km\/h)|when (?:i )?turn\w*|in (?:a |the )?turn)\b/i;
+const changingWithTurn = /\b(?:when (?:i )?turn\w*|in (?:a |the )?turn|during turns?|while coast\w*|when (?:i )?coast\w*)\b/i;
+const { mazdaDriveVibration, toyotaRoadCrown, jeepSteeringWander, gmLinkClunk, audiWheelNoise } = mechanic100Sources;
 
 export function getDrivelineChassisGuidance(message: string): ConsumerGuidance | undefined {
   if (accelerationVibration.test(message)) return {
@@ -33,6 +35,14 @@ export function getDrivelineChassisGuidance(message: string): ConsumerGuidance |
     nextChecks: ["Tell the shop which corner and road condition brought on the noise. Ask it to inspect the link attachments and spring or strut mounts before choosing a part."],
     question: bumpLocation.test(message) ? undefined : "Where does it sound like the noise comes from?",
     sources: [{ label: gmLinkClunk.title, href: gmLinkClunk.href }],
+  };
+  if (roadSpeedNoise.test(message)) return {
+    urgency: "UNDETERMINED",
+    title: "Separate wheel-bearing noise from tire noise",
+    detail: "A hum or growl that follows road speed can come from a wheel bearing or a tire. Changes in a turn are a clue, and sound can travel across the vehicle.",
+    nextChecks: ["Share when the noise changed on a drive you already took. Ask the shop to inspect tire wear and localize the noise across the wheel ends before choosing a bearing or tire."],
+    question: changingWithTurn.test(message) ? undefined : "From what you already observed, did the noise change during turns or while coasting at a similar speed?",
+    sources: [{ label: audiWheelNoise.title, href: audiWheelNoise.href }],
   };
   return undefined;
 }

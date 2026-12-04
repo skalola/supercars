@@ -5,6 +5,14 @@ const { hondaBrakePedalSafety, hondaParkingBrakeWarning } = mechanic100Sources;
 
 const urgentSignals: readonly { match: RegExp; guidance: ConsumerGuidance }[] = [
   {
+    match: /\b(?:both )?(?:my )?headlights? (?:suddenly )?(?:went out|cut out|failed|stopped working)\b[^.!?]{0,45}\b(?:at night|in the dark|in poor visibility)\b/i,
+    guidance: {
+      urgency: "IMMEDIATE", title: "Pull off the road safely if the headlights fail",
+      detail: "If you’re driving, slow down gradually and pull off the road in a safe place. Stay parked when you can’t see safely and arrange assistance.",
+      sources: [{ label: "Connecticut DMV headlight failure guidance", href: "https://portal.ct.gov/dmv/-/media/dmv/dmv-pdfs/drivers-manual-english.pdf#page=42" }],
+    },
+  },
+  {
     match: /\b(?:(?:parking brake|handbrake|epb) (?:won['’]t|will not|doesn['’]t|cannot|can['’]t) (?:release|disengage)\b(?!\s+(?:automatically|on its own))|(?:parking brake|handbrake|epb) (?:is )?stuck (?:on|applied)|(?:parking brake|handbrake|epb) stays (?:on|applied))\b/i,
     guidance: {
       urgency: "IMMEDIATE", title: "Keep the vehicle parked if the parking brake is stuck",

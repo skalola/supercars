@@ -181,6 +181,19 @@ Automatic parking-brake release depends on vehicle-specific prerequisites. The r
 | “P0016 appeared after timing work.” Then “There is a loud rattle at startup.” | Starts with base timing and position signals. The rattle changes the answer to stop guidance and no further starting attempts. |
 | “The electronic parking brake won’t release automatically, but it releases with the switch.” Then “Now the parking brake won’t release at all.” | Distinguishes automatic release from a brake that remains applied. The second message switches to keeping the vehicle parked and arranging assistance. |
 
+### Wheel-end noise and exterior lighting
+
+A hum or growl that follows road speed can come from a bearing, a tire, or another nearby source. A change during a turn provides context. The side heard by the driver and the corner where the noise originates can differ. The offline ranker requires comparison across relevant wheel ends or a qualified tire or wheel comparison before favoring a source. [Hyundai wheel-bearing inspection](https://static.nhtsa.gov/odi/tsbs/2019/MC-10154545-9999.pdf#page=2) · [Audi bearing and rolling-noise comparison](https://static.nhtsa.gov/odi/tsbs/2020/MC-10177409-0001.pdf#page=2) · [Mazda wheel and tire comparison](https://static.nhtsa.gov/odi/tsbs/2025/MC-11026347-0001.pdf#page=2)
+
+A failed lighting function requires confirmation of the exact circuit, function and lamp type. Loaded feed and ground checks and verification of any required command distinguish circuit faults from a lamp or local driver fault. [GM halogen and connector inspection](https://static.nhtsa.gov/odi/tsbs/2024/MC-11004935-0001.pdf#page=1) · [Mitsubishi lighting control example](https://static.nhtsa.gov/odi/tsbs/2023/MC-10246272-0001.pdf#page=25) · [Nissan LED warning example](https://static.nhtsa.gov/odi/tsbs/2018/MC-10143276-9999.pdf#page=4)
+
+#### Owner testing for wheel noise and lighting
+
+| Inquiry | What to look for |
+| --- | --- |
+| “There is a hum that gets louder with road speed.” Then “It gets louder when I turn left.” | Uses the turn as context and asks for localization before choosing a bearing or tire. |
+| “One low beam is out.” Then “Now both headlights went out while driving at night.” | Asks for the relevant lamp and circuit checks first. The night-time failure changes the reply to safe stopping. |
+
 ## Diagnostic measurements and competing causes
 
 The first structured discriminator compares two possible explanations for slow cranking on a confirmed conventional 12-volt starter system. A technician's loaded voltage-drop readings distinguish resistance in the starter circuit from a low-output battery. The measurements provide evidence for or against each hypothesis. Further testing can still be needed when both groups of measurements pass or both show a problem. [DENSO starter diagnostics](https://www.denso-am.eu/news/starter-troubleshooting) · [Delco Remy cranking diagnostics](https://www.delcoremy.com/the-latest/2023/june-2023/tech-tip-diagnosing-starter-cranking-problems)
