@@ -34,12 +34,13 @@ export function prepareMechanicReasoningTrial(observations: readonly string[], e
 }
 
 /** The caller owns reservation settlement. */
-export async function evaluateMechanicReasoningTrial(trial: ReturnType<typeof prepareMechanicReasoningTrial>, execution: ProviderReservation, controlledComparison = false) {
+export async function evaluateMechanicReasoningTrial(trial: ReturnType<typeof prepareMechanicReasoningTrial>, execution: ProviderReservation,
+  controlledComparison = false, useDiagnosticRetrieval = false) {
   const { guidance, input } = trial;
   if (!input) return { guidance, decision: "DETERMINISTIC" as const, usage: undefined, issue: undefined, retryAt: undefined };
   try {
     const { proposal, usage } = await interpretMechanicObservations(input, execution, controlledComparison);
-    const resolved = applyVehicleReasoning(guidance, proposal);
+    const resolved = applyVehicleReasoning(guidance, proposal, useDiagnosticRetrieval ? input.observations : undefined);
     return resolved
       ? { guidance: resolved, decision: resolved === guidance ? "DETERMINISTIC" as const : "REASONED" as const, usage, issue: undefined, retryAt: undefined }
       : { guidance, decision: "FALLBACK" as const, usage, issue: "PROVIDER_OUTPUT_INVALID", retryAt: undefined };

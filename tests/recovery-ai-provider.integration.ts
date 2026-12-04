@@ -168,6 +168,25 @@ test("mechanic reasoning uses one reserved call and renders only approved checks
   assert.equal(transport.mock.callCount(), 2);
 });
 
+test("consumer reasoning retrieves catalog checks after a single provider call", async (t) => {
+  const key = process.env.GROQ_API_KEY;
+  process.env.GROQ_API_KEY = "mock-only";
+  t.after(() => { if (key === undefined) delete process.env.GROQ_API_KEY; else process.env.GROQ_API_KEY = key; });
+  const transport = t.mock.method(globalThis, "fetch", async (_url: unknown, request?: RequestInit) => {
+    assert.doesNotMatch(String(request?.body), /wheel-end-bearing-noise|hyundaiBearingLocalization/);
+    return Response.json({ usage, choices: [{ message: { content: JSON.stringify({ systems: ["wheels-tires"], next: "CHECK" }) } }] });
+  });
+  const trial = prepareMechanicReasoningTrial(["My car has a growl which changes in a tight turn."]);
+  const reservations: number[] = [];
+  const result = await evaluateMechanicReasoningTrial(trial, { reserve: async (tokens) => { reservations.push(tokens); } }, false, true);
+  assert.equal(result.decision, "REASONED");
+  assert.match(result.guidance.title, /growling near a wheel/);
+  assert.ok(result.guidance.nextChecks?.some((check) => /compare the recorded noise across the relevant wheel ends/i.test(check)));
+  assert.equal(transport.mock.callCount(), 1);
+  assert.equal(reservations.length, 1);
+  assert.equal(result.usage?.totalTokens, 100);
+});
+
 test("reasoning preserves useful deterministic answers and enforces profile grants", () => {
   const unavailable = prepareMechanicReasoningTrial(["My car has an issue. Nobody knows what happened."]);
   assert.equal(unavailable.input, null);

@@ -2,7 +2,8 @@ import type { ChargingComparisonRequirement } from "./charging-session-evidence"
 import type { Mechanic100System } from "./mechanic-100-plan";
 import type { Mechanic100SourceId } from "./mechanic-100-sources";
 
-export type MechanicArchitecture = "GASOLINE" | "DIESEL" | "HYBRID" | "PLUG_IN_HYBRID" | "BATTERY_ELECTRIC";
+export const MECHANIC_ARCHITECTURES = ["GASOLINE", "DIESEL", "HYBRID", "PLUG_IN_HYBRID", "BATTERY_ELECTRIC"] as const;
+export type MechanicArchitecture = (typeof MECHANIC_ARCHITECTURES)[number];
 export type MechanicTransmission = "STEPPED_TORQUE_CONVERTER" | "MANUAL_FRICTION_CLUTCH" | "OTHER";
 
 export type DiagnosticReadingRequirement = { id: string; unit: string; maximumPossibleValue?: number };

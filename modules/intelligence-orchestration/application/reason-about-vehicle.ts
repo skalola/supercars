@@ -3,6 +3,9 @@ import { advanceDiagnosticInvestigation, replayMechanicConversation } from "@/mo
 import type { ConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
 import { VEHICLE_SYSTEM_KNOWLEDGE } from "@/modules/mechanic-intelligence/domain/vehicle-system-knowledge";
 import { getSystemDiagnosticKnowledge } from "@/modules/mechanic-intelligence/domain/vehicle-system-relationships";
+import { retrieveDiagnosticFamily } from "@/modules/mechanic-intelligence/domain/retrieve-diagnostic-family";
+import { mechanic100Sources } from "@/modules/mechanic-intelligence/domain/mechanic-100-sources";
+import { MECHANIC_ARCHITECTURES } from "@/modules/mechanic-intelligence/domain/mechanic-100-family";
 import { selectEngineeringReasoningEvidence, type EngineeringReasoningEvidence } from "@/modules/mechanic-intelligence/application/engineering-approval";
 import { capabilityAllowed, type AgentCapabilityContext } from "../domain/agent-capability-policy";
 
@@ -61,7 +64,7 @@ export function prepareVehicleReasoning(observations: readonly string[], context
   return { guidance, input };
 }
 
-export function applyVehicleReasoning(guidance: ConsumerGuidance, proposal: unknown): ConsumerGuidance | undefined {
+export function applyVehicleReasoning(guidance: ConsumerGuidance, proposal: unknown, retrievalObservations?: readonly string[]): ConsumerGuidance | undefined {
   if (!needsReasoning(guidance)) return undefined;
   const parsed = decisionSchema.safeParse(proposal);
   if (!parsed.success) return undefined;
@@ -71,6 +74,28 @@ export function applyVehicleReasoning(guidance: ConsumerGuidance, proposal: unkn
   if (next === "ABSTAIN") return guidance;
   const candidates = selected.map((id) => systems.get(id)!);
   const sources = [...new Map(candidates.map(({ guide }) => [guide.source.href, guide.source])).values()];
+  const retrieved = next === "CHECK" && retrievalObservations ? retrieveDiagnosticFamily(retrievalObservations, selected) : undefined;
+  if (retrieved) {
+    const { family } = retrieved;
+    if (family.transmission || !MECHANIC_ARCHITECTURES.every((architecture) => family.architectures.includes(architecture))) return {
+      urgency: guidance.urgency,
+      title: "Confirm the vehicle configuration before narrowing the cause",
+      detail: family.requirements[0],
+      question: family.transmission ? "Which transmission is fitted?" : "What engine or powertrain is fitted?",
+      sources,
+    };
+    const check = family.checks[0];
+    const hypotheses = family.hypotheses.filter(({ id }) => check.distinguishes.includes(id)).slice(0, 3);
+    const references = [...new Set([...check.sources, ...hypotheses.flatMap(({ sources: ids }) => ids)])]
+      .map((id) => mechanic100Sources[id]).filter(({ use }) => use === "PUBLIC_LINK_REFERENCE").slice(0, 3);
+    return {
+      urgency: guidance.urgency,
+      title: family.title,
+      detail: hypotheses.map(({ description }) => description).join(" "),
+      nextChecks: [family.requirements[0], check.action, check.prerequisite, check.safety],
+      sources: references.map(({ title: label, href }) => ({ label, href })),
+    };
+  }
   const detail = [
     `Possible systems to investigate include ${candidates.map(({ guide }) => guide.label.toLowerCase()).join(" and ")}.`,
     ...candidates.map(({ knowledge }) => knowledge.failureMode.description),

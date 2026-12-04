@@ -11,6 +11,38 @@ import { sandboxIntelligenceRepositories } from "../modules/intelligence-orchest
 import { SANDBOX_PART_ID } from "../modules/enterprise/domain/sandbox-policy";
 import { evaluateRepairParts } from "../modules/intelligence-orchestration/application/evaluate-repair-parts";
 import { MECHANIC_GENERAL_PROFILES } from "../modules/mechanic-intelligence/domain/assistant-profiles";
+import { applyVehicleReasoning, prepareVehicleReasoning } from "../modules/intelligence-orchestration/application/reason-about-vehicle";
+
+test("reasoned inquiries retrieve only matching diagnostic families and keep configuration limits", () => {
+  const context = { profile: MECHANIC_GENERAL_PROFILES.CONSUMER, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] } as const;
+  const note = "My car has a growl which changes in a tight turn.";
+  const result = prepareVehicleReasoning([note], context);
+  assert.ok(result.input);
+  const proposal = { systems: ["wheels-tires"], next: "CHECK" };
+  const generic = applyVehicleReasoning(result.guidance, proposal);
+  assert.equal(generic?.title, "Narrow down the reported problem");
+  const grounded = applyVehicleReasoning(result.guidance, proposal, result.input.observations);
+  assert.match(grounded?.title ?? "", /growling near a wheel/);
+  assert.match(grounded?.detail ?? "", /wheel-end bearing/);
+  assert.match(grounded?.detail ?? "", /tire or wheel assembly/i);
+  assert.ok(grounded?.sources.some(({ label }) => /bearing/i.test(label)));
+  assert.equal(grounded?.showParts, undefined);
+  const wrongSystem = applyVehicleReasoning(result.guidance, { ...proposal, systems: ["starting-charging"] }, [note]);
+  assert.equal(wrongSystem?.title, "Narrow down the reported problem");
+  const negated = applyVehicleReasoning(result.guidance, proposal, ["The car no longer growls in a turn."]);
+  assert.equal(negated?.title, "Narrow down the reported problem");
+  const revised = applyVehicleReasoning(result.guidance, proposal, [note, "Correction: I no longer hear that growl."]);
+  assert.equal(revised?.title, "Narrow down the reported problem");
+  const inlineCorrection = applyVehicleReasoning(result.guidance, proposal, [`${note} Correction: the growl is gone.`]);
+  assert.equal(inlineCorrection?.title, "Narrow down the reported problem");
+
+  const transaxle = prepareVehicleReasoning(["My car growl stays at the same speed in another gear."], context);
+  assert.ok(transaxle.input);
+  const scoped = applyVehicleReasoning(transaxle.guidance, { ...proposal, systems: ["driveline"] }, transaxle.input.observations);
+  assert.match(scoped?.title ?? "", /confirm the vehicle configuration/i);
+  assert.equal(scoped?.nextChecks, undefined);
+  assert.equal(prepareVehicleReasoning(["My brakes barely work.", note], context).input, null);
+});
 
 test("repair-to-parts requires a confirmed finding and classifies only authorized fitment evidence", () => {
   const context = { profile: MECHANIC_GENERAL_PROFILES.PARTS_RETAILER, intent: "FITMENT", grants: ["CHECK_FITMENT", "FIND_PART"] } as const;
