@@ -3,7 +3,7 @@ import type { DiagnosticComponentComparisonRequirement, DiagnosticMeasurementReq
 import { getMechanic100Family, MECHANIC_100_VERSION } from "./mechanic-100";
 import { mechanic100Sources } from "./mechanic-100-sources";
 
-export const HYPOTHESIS_RANKING_VERSION = "1.10.0";
+export const HYPOTHESIS_RANKING_VERSION = "1.11.0";
 export const HYPOTHESIS_WEIGHTS = {
   SYMPTOM: { supports: 2, contradicts: -3 },
   REPORTED_TEST: { supports: 3, contradicts: -4 },

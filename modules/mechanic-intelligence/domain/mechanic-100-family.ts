@@ -3,7 +3,7 @@ import type { Mechanic100System } from "./mechanic-100-plan";
 import type { Mechanic100SourceId } from "./mechanic-100-sources";
 
 export type MechanicArchitecture = "GASOLINE" | "DIESEL" | "HYBRID" | "PLUG_IN_HYBRID" | "BATTERY_ELECTRIC";
-export type MechanicTransmission = "STEPPED_TORQUE_CONVERTER" | "OTHER";
+export type MechanicTransmission = "STEPPED_TORQUE_CONVERTER" | "MANUAL_FRICTION_CLUTCH" | "OTHER";
 
 export type DiagnosticReadingRequirement = { id: string; unit: string; maximumPossibleValue?: number };
 
@@ -30,6 +30,10 @@ export type DiagnosticObservationDefinition = {
   requiredTestConditions?: readonly string[];
   requiresVerifiedTest?: true;
 };
+
+export function verifiedDiagnosticResult(id: string, description: string, requiredTestConditions: readonly string[]): DiagnosticObservationDefinition {
+  return { id, description, kind: "TEST_RESULT", requiredTestConditions, requiresVerifiedTest: true };
+}
 
 export type DiagnosticFamily = {
   title: string;

@@ -689,3 +689,29 @@ test("distinguishes automatic shift symptoms and uses a shudder follow-up withou
   await follow.press("Enter");
   await expect(page.getByRole("heading", { name: "Stop safely if the vehicle loses drive" })).toBeVisible();
 });
+
+test("routes manual clutch and chassis complaints to distinct checks on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  const checks = page.getByRole("list", { name: "What to check next" }).last();
+  for (const [prompt, expected] of [
+    ["On my manual, the RPM rises without accelerating.", "clutch holding capacity"],
+    ["The front end clunks over bumps.", "link attachments and spring or strut mounts"],
+    ["The steering wanders on a straight road.", "tire and steering-play inspection"],
+    ["The car vibrates under throttle.", "same gear on and off the throttle"],
+  ]) {
+    await first.fill(prompt);
+    await first.press("Enter");
+    await expect(checks).toContainText(expected);
+    await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+    if (prompt !== "The car vibrates under throttle.") await page.getByRole("button", { name: "New chat" }).click();
+  }
+  const question = page.getByText(/did the vibration continue or fade/);
+  await expect(question).toHaveCount(1);
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("It goes away when I lift off.");
+  await follow.press("Enter");
+  await expect(page.getByRole("list", { name: "What to check next" })).toHaveCount(2);
+  await expect(question).toHaveCount(1);
+});

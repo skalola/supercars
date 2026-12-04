@@ -9,6 +9,46 @@ const configured = { familyId: "no-crank", safety: "UNDETERMINED", architecture:
 const reported = (id: string) => ({ id, provenance: "REPORTED" } as const);
 const verified = (id: string) => ({ id, provenance: "VERIFIED_TEST" } as const);
 
+test("manual clutch slip needs a manual configuration and verified evidence excluding wheel slip", () => {
+  const input = { ...configured, familyId: "clutch-slip", transmission: "MANUAL_FRICTION_CLUTCH" } as const;
+  const finding = {
+    ...verified("clutch-friction-capacity-loss-isolated"),
+    testConditions: ["same-gear-and-pedal-released-confirmed", "recorded-engine-speed-separates-from-driven-speed",
+      "applicable-clutch-inspection-used", "release-system-meets-specification", "friction-or-clamping-defect-confirmed"],
+  };
+  const withheld = rankDiagnosticHypotheses({ ...input, findings: [finding] });
+  assert.equal(withheld.status, "INSUFFICIENT_EVIDENCE");
+  assert.deepEqual(withheld.withheldFindingIds, [finding.id]);
+  const findings = [{ ...finding, testConditions: [...finding.testConditions, "wheel-slip-excluded"] }];
+  assert.equal(rankDiagnosticHypotheses({ ...input, transmission: "STEPPED_TORQUE_CONVERTER", findings }).status, "INAPPLICABLE");
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings }).candidates[0]?.id, "clutch-friction-or-clamping-loss");
+});
+
+test("load-sensitive vibration and road crown alone leave the mechanical source unresolved", () => {
+  const drive = { ...configured, familyId: "vibration-on-acceleration" };
+  const location = {
+    ...verified("load-vibration-localized-to-driven-shaft-or-joint"),
+    testConditions: ["same-vibration-confirmed", "vehicle-speed-gear-and-road-matched", "drive-and-coast-compared",
+      "vibration-source-checked-by-applicable-procedure", "vibration-changes-with-torque"],
+  };
+  const unlocalized = rankDiagnosticHypotheses({ ...drive, findings: [reported("acceleration-vibration-reported"), location] });
+  assert.equal(unlocalized.status, "INSUFFICIENT_EVIDENCE");
+  assert.deepEqual(unlocalized.withheldFindingIds, [location.id]);
+  const localized = rankDiagnosticHypotheses({ ...drive, findings: [{
+    ...location, testConditions: [...location.testConditions, "driven-shaft-or-joint-source-confirmed"],
+  }] });
+  assert.equal(localized.candidates[0]?.id, "load-dependent-driveline-vibration");
+  const wander = rankDiagnosticHypotheses({
+    ...configured, familyId: "steering-wander", findings: [reported("drift-changes-with-road-crown")],
+  });
+  assert.equal(wander.status, "INSUFFICIENT_EVIDENCE");
+  assert.deepEqual(wander.contextFindings?.map(({ id }) => id), ["drift-changes-with-road-crown"]);
+  const urgent = rankVehicleInvestigation({
+    ...drive, observations: ["I lost steering."], findings: [location],
+  }, { profile: MECHANIC_GENERAL_PROFILES.CONSUMER, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] });
+  assert.equal(urgent.status, "SAFETY_FIRST");
+});
+
 test("automatic transmission evidence requires the correct transmission and a verified trace", () => {
   const input = { ...configured, familyId: "delayed-gear-engagement" };
   const conditionSet = ["exact-transmission-procedure-used", "symptom-and-signals-on-same-trace",

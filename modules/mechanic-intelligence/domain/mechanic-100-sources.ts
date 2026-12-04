@@ -10,6 +10,66 @@ type SourceReference = {
 };
 
 export const mechanic100Sources = {
+  sachsClutchSlip: {
+    sourceType: "PART_MANUFACTURER", title: "SACHS manual clutch slip causes", revision: "Public technical reference",
+    href: "https://www.sachsperformance.com/en/sachs-service-clutch-slips",
+    applicability: "General manual friction-clutch examples covering clamping, friction, and release-system causes.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  hondaManualClutch: {
+    sourceType: "OEM", title: "Honda manual clutch friction-disc wear example", revision: "22-017, September 2022",
+    href: "https://static.nhtsa.gov/odi/tsbs/2022/MC-10219641-0001.pdf#page=1",
+    applicability: "Example limited to the bulletin's 2020–21 Civic 1.5L turbo manual configurations.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  sachsClutchRelease: {
+    sourceType: "PART_MANUFACTURER", title: "SACHS manual clutch release-system fault examples", revision: "Public technical reference",
+    href: "https://www.sachsperformance.com/en/sachs-service-clutch-does-not-disengage",
+    applicability: "General release travel and clutch drag examples. Confirm the installed release architecture and manufacturer limits.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  gmManualShift: {
+    sourceType: "OEM", title: "GM manual transmission shifting symptom example", revision: "PIE0298A, July 2014",
+    href: "https://static.nhtsa.gov/odi/tsbs/2014/SB-10056256-9312.pdf#page=1",
+    applicability: "Symptom collection on scoped Cruze and Sonic vehicles. The bulletin does not identify a universal cause.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  mazdaDriveVibration: {
+    sourceType: "OEM", title: "Mazda acceleration vibration and inner drive joint example", revision: "03-003/16, August 2016",
+    href: "https://static.nhtsa.gov/odi/tsbs/2016/SB-10092505-6903.pdf#page=1",
+    applicability: "Scoped example for the bulletin's Mazda CX-5 automatic configurations.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  danaShaftVibration: {
+    sourceType: "PART_MANUFACTURER", title: "Dana driveshaft articulation and torsional vibration", revision: "Driveshaft application guidelines, driveline analysis",
+    href: "https://www.dana.com/globalassets/resource-library/commercial-vehicle/customer-support/driveshaft-application-guidelines.pdf#page=17",
+    applicability: "General relationship between joint geometry and shaft vibration. Design values depend on the installation.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  gmWheelVibration: {
+    sourceType: "OEM", title: "GM wheel and tire road-speed vibration example", revision: "00-03-10-006L",
+    href: "https://static.nhtsa.gov/odi/tsbs/2015/MC-10137255-9999.pdf#page=1",
+    applicability: "Illustrates evaluating radial force variation on scoped GM cars and light trucks.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  toyotaRoadCrown: {
+    sourceType: "OEM", title: "Toyota road crown and steering pull example", revision: "T-SB-0063-20, June 2020",
+    href: "https://static.nhtsa.gov/odi/tsbs/2020/MC-10177781-9999.pdf#page=7",
+    applicability: "Distinguishes road slope and tire contributions to steering pull for applicable Toyota models.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  jeepSteeringWander: {
+    sourceType: "OEM", title: "Jeep steering wander and play example", revision: "08-003-21 REV. A",
+    href: "https://static.nhtsa.gov/odi/tsbs/2021/MC-10204406-9999.pdf#page=1",
+    applicability: "Scoped example for specified Wrangler and Gladiator vehicles. Steering wander and sustained shake are separate complaints.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  internationalChassisWander: {
+    sourceType: "OEM", title: "International chassis wander and caster example", revision: "September 2023 revision",
+    href: "https://static.nhtsa.gov/odi/tsbs/2023/MC-10243595-0001.pdf#page=1",
+    applicability: "Commercial chassis example. Use the exact vehicle's alignment and play specifications.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  gmLinkClunk: {
+    sourceType: "OEM", title: "GM stabilizer link clunk example", revision: "PIC6276B, September 2017",
+    href: "https://static.nhtsa.gov/odi/tsbs/2017/MC-10157008-9999.pdf#page=1",
+    applicability: "Scoped Camaro, ATS-V, and CTS-V example of similar noise from different suspension areas.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  vwSpringNoise: {
+    sourceType: "OEM", title: "Volkswagen spring and strut perch noise example", revision: "40-19-01, March 2025",
+    href: "https://static.nhtsa.gov/odi/tsbs/2025/MC-11016583-0001.pdf#page=1",
+    applicability: "Scoped Passat example linking a reproduced bump-related creak to a physical contact finding.", use: "PUBLIC_LINK_REFERENCE",
+  },
   gmDelayedEngagement: {
     sourceType: "OEM", title: "GM delayed Drive or Reverse engagement example", revision: "20-NA-187, January 2023",
     href: "https://static.nhtsa.gov/odi/tsbs/2023/MC-10230609-0001.pdf#page=2",

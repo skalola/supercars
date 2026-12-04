@@ -1,4 +1,4 @@
-import { automaticShiftSymptoms } from "./powertrain-check-follow-up";
+import { transmissionTimingSymptoms } from "./powertrain-check-follow-up";
 
 export type VehicleSystemKnowledge = {
   id: string;
@@ -116,13 +116,13 @@ export const VEHICLE_SYSTEM_KNOWLEDGE: readonly VehicleSystemKnowledge[] = [
     id: "transmission", label: "Transmission and clutch",
     concepts: /\b(?:transmissions?|clutches?|torque converters?|cvt|dual[- ]clutch)\b/i,
     principle: "The transmission changes the relationship between engine speed and wheel speed. A clutch, torque converter, or other coupling transmits torque according to the design.",
-    symptom: new RegExp([/\b(?:transmission\s+(?:(?:is )?(?:slip\w*|jerk\w*|shudder\w*|grind\w*)|shifts hard|warning|fault)|clutch\s+(?:is )?slip\w*|(?:hard|harsh|delayed) shift\w*|grind\w*[^.!?]{0,25}\b(?:into|from|in)\s+(?:first|second|third|fourth|fifth|sixth|reverse|[1-6](?:st|nd|rd|th))\b|(?:won['’]t|doesn['’]t) (?:go into|engage) (?:gear|drive|reverse)|rpm\s+(?:rises|flares|jumps) without)\b/i, automaticShiftSymptoms]
+    symptom: new RegExp([/\b(?:transmission\s+(?:(?:is )?(?:slip\w*|jerk\w*|shudder\w*|grind\w*)|shifts hard|warning|fault)|clutch\s+(?:is )?slip\w*|(?:hard|harsh|delayed) shift\w*|grind\w*[^.!?]{0,25}\b(?:into|from|in)\s+(?:first|second|third|fourth|fifth|sixth|reverse|[1-6](?:st|nd|rd|th))\b|(?:won['’]t|doesn['’]t) (?:go into|engage) (?:gear|drive|reverse)|rpm\s+(?:rises|flares|jumps) without)\b/i, transmissionTimingSymptoms]
       .map(({ source }) => source).join("|"), "i"),
     title: "Record when the transmission slips or shifts harshly",
     discriminator: "Delayed engagement, engine speed rising without acceleration, and one harsh shift point lead to different tests.",
     nextCheck: "Record the gear, whether the vehicle was cold, and any transmission warning or module codes. Ask for tests using the correct transmission type before selecting fluid or parts.",
     question: "Is it delayed engagement into Drive or Reverse, or a problem during a gear change?",
-    answeredBy: /\b(?:into (?:first|second|third|fourth|fifth|sixth|drive|reverse|[1-6](?:st|nd|rd|th))|from (?:first|second|third) to)\b/i,
+    answeredBy: /\b(?:manual|stick shift|into (?:first|second|third|fourth|fifth|sixth|drive|reverse|[1-6](?:st|nd|rd|th))|from (?:first|second|third) to)\b/i,
     refinements: [{
       match: /\bgrind\w*\b[^.!?]{0,30}\b(?:gear|first|second|third|[1-6](?:st|nd|rd|th))\b/i,
       nextCheck: "Avoid forcing the shift. Tell the shop which gear grinds and whether it changes when warm. Have it check clutch release and the shift mechanism before assuming the transmission needs replacement.",

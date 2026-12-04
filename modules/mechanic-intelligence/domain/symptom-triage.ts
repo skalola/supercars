@@ -1,11 +1,14 @@
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { getVehicleCheckProgress } from "./vehicle-check-follow-up";
+import { getDrivelineChassisGuidance } from "./driveline-chassis-guidance";
 
 const handlingSource = { label: "Michelin vehicle handling and vibration reference", href: "https://www.michelinman.com/auto/auto-tips-and-advice/tire-damage/handling-problems" };
 
 export function triageUnresolvedSymptom(message: string, hasFollowUp: boolean): ConsumerGuidance | undefined {
+  const underBraking = /\b(?:when (?:i )?brak\w*|while brak\w*|under brak\w*|only (?:when )?brak\w*)\b/i.test(message);
+  const chassis = underBraking ? undefined : getDrivelineChassisGuidance(message);
+  if (chassis) return chassis;
   if (/\b(?:steering wheel|car|truck|vehicle)\b.{0,35}\b(?:shak\w*|vibrat\w*|shimm\w*)\b|\b(?:shak\w*|vibrat\w*|shimm\w*)\b.{0,30}\b(?:steering wheel|mph|km\/h|at speed|under braking)\b/i.test(message)) {
-    const underBraking = /\b(?:when (?:i )?brak\w*|while brak\w*|under brak\w*|only (?:when )?brak\w*)\b/i.test(message);
     const progress = underBraking ? getVehicleCheckProgress("brakes", message) : undefined;
     return {
       urgency: "UNDETERMINED",

@@ -1,6 +1,7 @@
 import type { DiagnosticComponentComparisonRequirement, DiagnosticFamily, DiagnosticMeasurementRequirement, DiagnosticObservationDefinition } from "./mechanic-100-family";
 import type { Mechanic100FamilyId } from "./mechanic-100-plan";
 import { automaticTransmissionEvidence } from "./automatic-transmission-evidence";
+import { drivelineChassisEvidence } from "./driveline-chassis-evidence";
 
 const combustion = ["GASOLINE", "DIESEL", "HYBRID", "PLUG_IN_HYBRID"] as const;
 const allArchitectures = [...combustion, "BATTERY_ELECTRIC"] as const;
@@ -122,6 +123,7 @@ const compareColdComponent = (component: "ignition-component" | "fuel-injector",
 
 export const mechanic100Seed = {
   ...automaticTransmissionEvidence,
+  ...drivelineChassisEvidence,
   "no-crank": {
     title: "Starter does not rotate the engine", architectures: combustion, requirements: starterCircuit,
     competencyIds: ["battery-starting-load", "loaded-circuit-behavior"],

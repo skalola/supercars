@@ -1,4 +1,4 @@
-import type { DiagnosticFamily, DiagnosticObservationDefinition } from "./mechanic-100-family";
+import { verifiedDiagnosticResult, type DiagnosticFamily } from "./mechanic-100-family";
 import type { Mechanic100FamilyId } from "./mechanic-100-plan";
 
 const configuration = {
@@ -9,31 +9,28 @@ const configuration = {
   escalation: "Loss of drive or a dashboard instruction to stop takes precedence over ordinary diagnostics.",
 } as const;
 const safety = "Review existing records with the shop. Leave reproducing the symptom and collecting road-test data to qualified service.";
-const verifiedResult = (id: string, description: string, requiredTestConditions: readonly string[]): DiagnosticObservationDefinition => ({
-  id, description, kind: "TEST_RESULT", requiredTestConditions, requiresVerifiedTest: true,
-});
 const traceConditions = ["exact-transmission-procedure-used", "symptom-and-signals-on-same-trace", "relevant-operating-conditions-matched"];
 const launchConditions = [...traceConditions, "selector-request-module-command-and-engagement-observed",
   "applicable-engagement-timing-reference-used"];
-const commandLate = verifiedResult("engagement-command-delayed",
+const commandLate = verifiedDiagnosticResult("engagement-command-delayed",
   "The selector request precedes a late engagement command, and the transmission responds within its limit after the command.",
   [...launchConditions, "selector-request-confirmed", "command-late-response-within-limit"]);
-const responseLate = verifiedResult("engagement-response-delayed",
+const responseLate = verifiedDiagnosticResult("engagement-response-delayed",
   "The module requests engagement on time, but actual engagement is late for that event.",
   [...launchConditions, "command-on-time-response-exceeds-limit"]);
 const shiftConditions = [...traceConditions, "command-input-and-output-speed-recorded", "applicable-shift-sequence-reference-used"];
-const upshiftFlare = verifiedResult("actual-ratio-lags-commanded-upshift",
+const upshiftFlare = verifiedDiagnosticResult("actual-ratio-lags-commanded-upshift",
   "Input and output speed evidence shows a flare during a commanded upshift with delayed ratio acquisition.",
   [...shiftConditions, "upshift-command-and-flare-aligned", "ratio-transition-outside-applicable-limit"]);
-const downshiftResponse = verifiedResult("rpm-rise-follows-commanded-downshift",
+const downshiftResponse = verifiedDiagnosticResult("rpm-rise-follows-commanded-downshift",
   "The recorded RPM rise matches a commanded downshift and the observed ratio transition is within the applicable limit.",
   [...shiftConditions, "commanded-downshift-explains-rpm-rise", "ratio-transition-within-applicable-limit"]);
 const shudderConditions = [...traceConditions, "stable-gear-and-comparable-speed-and-load",
   "clutch-state-confirmed-by-scan-data", "same-vibration-compared"];
-const shudderTracksClutch = verifiedResult("shudder-tracks-converter-slip-control",
+const shudderTracksClutch = verifiedDiagnosticResult("shudder-tracks-converter-slip-control",
   "The vibration occurs in controlled slip and disappears with the clutch released and with it fully locked.",
   [...shudderConditions, "shudder-reproduced-during-slip-control", "shudder-absent-both-released-and-locked"]);
-const shudderPersists = verifiedResult("shudder-persists-outside-converter-slip-control",
+const shudderPersists = verifiedDiagnosticResult("shudder-persists-outside-converter-slip-control",
   "The same vibration persists with the converter clutch released or fully locked.",
   [...shudderConditions, "same-shudder-present-released-or-locked"]);
 

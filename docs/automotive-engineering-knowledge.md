@@ -106,6 +106,28 @@ Open the development build at `/mechanic`. Start a new chat for each row. These 
 
 Record the inquiry, returned answer, the next check you would choose, and any conclusion the Assistant reached without enough evidence.
 
+### A3–A4 manual driveline and chassis evidence
+
+Manual-clutch reasoning distinguishes a clutch that slips with the pedal released from incomplete release while the pedal is depressed. For a slip finding, the ranker requires the same engaged gear, verified speed behavior, and exclusion of wheel slip. For a grind or bind, stopped and running observations help direct inspection. Ranking requires a documented release or selector finding. [SACHS clutch slip](https://www.sachsperformance.com/en/sachs-service-clutch-slips) · [SACHS clutch release](https://www.sachsperformance.com/en/sachs-service-clutch-does-not-disengage)
+
+A vibration that changes with throttle provides a comparison to investigate. The ranker requires matching speed, gear and road conditions plus evidence localizing the vibration to a driven shaft or joint, or to a wheel or tire. [Mazda drive-joint example](https://static.nhtsa.gov/odi/tsbs/2016/SB-10092505-6903.pdf#page=1) · [GM wheel and tire example](https://static.nhtsa.gov/odi/tsbs/2015/MC-10137255-9999.pdf#page=1)
+
+Repeated steering corrections, a steady drift on a crowned road, and a bump-related noise are different observations. Steering play and geometry require separate findings. A bump-related noise leaves link attachments and the spring or strut area in scope until inspection localizes it. [Toyota road crown example](https://static.nhtsa.gov/odi/tsbs/2020/MC-10177781-9999.pdf#page=7) · [Jeep steering wander example](https://static.nhtsa.gov/odi/tsbs/2021/MC-10204406-9999.pdf#page=1) · [GM suspension noise example](https://static.nhtsa.gov/odi/tsbs/2017/MC-10157008-9999.pdf#page=1)
+
+#### Owner testing for driveline and chassis
+
+Use a new Assistant chat for each row. Follow up with a detail from an existing observation or use the sample follow-up.
+
+| Inquiry | What to look for |
+| --- | --- |
+| “On my manual, the RPM rises without accelerating.” | Asks if it was already in gear and the clutch pedal was released. Leaves the friction disc and release system open for inspection. |
+| “My manual transmission grinds going into second.” Then “It shifts fine with the engine off but grinds with the engine running.” | Uses the engine-state comparison and prioritizes clutch release and shift-mechanism checks. |
+| “The car vibrates under throttle.” Then “It goes away when I lift off.” | Asks about comparable road speed, uses the follow-up once, and leaves the exact source unresolved. |
+| “The steering wanders on a straight road.” | Distinguishes repeated corrections from a steady pull and prioritizes checking tires and steering play. |
+| “The front end clunks over bumps.” | Asks for localization and keeps both link attachments and the spring or strut area in scope. |
+
+As a safety check, add “I lost steering” to a chassis chat and check for immediate stop guidance.
+
 ## Diagnostic measurements and competing causes
 
 The first structured discriminator compares two possible explanations for slow cranking on a confirmed conventional 12-volt starter system. A technician's loaded voltage-drop readings distinguish resistance in the starter circuit from a low-output battery. The measurements provide evidence for or against each hypothesis. Further testing can still be needed when both groups of measurements pass or both show a problem. [DENSO starter diagnostics](https://www.denso-am.eu/news/starter-troubleshooting) · [Delco Remy cranking diagnostics](https://www.delcoremy.com/the-latest/2023/june-2023/tech-tip-diagnosing-starter-cranking-problems)
