@@ -1,3 +1,4 @@
+import { blockTeardownGuidance } from "./block-teardown-guidance";
 import { engineInstallationGuidance } from "./engine-installation-guidance";
 import { headRemovalGuidance } from "./head-removal-guidance";
 import { camAccessoryGuidance } from "./cam-accessory-guidance";
@@ -169,6 +170,8 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   if (stemSeal) return stemSeal;
   if (retention) return retention;
   if (accessory) return accessory.guidance;
+  const teardown = blockTeardownGuidance(observations);
+  if (teardown) return teardown;
   const installation = engineInstallationGuidance(observations);
   if (installation) return installation;
   const removal = headRemovalGuidance(observations);

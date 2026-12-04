@@ -1654,3 +1654,17 @@ test("distinguishes engine and preluber gauge response during a mobile first-sta
   await expect(page.getByText(/keep the engine off/i).last()).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("keeps mixed rod caps unresolved after a matching size stamp on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const start = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await start.fill("My rod caps got mixed up during teardown.");
+  await start.press("Enter");
+  await expect(page.getByText(/hold assembly until the original locations are verified/i)).toBeVisible();
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("Both have the same factory stamp.");
+  await follow.press("Enter");
+  await expect(page.getByText(/multiple rods can share that code/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
