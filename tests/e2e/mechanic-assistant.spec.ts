@@ -1553,3 +1553,17 @@ test("compares a camshaft journal reading with the runout limit supplied on mobi
   await expect(page.getByText(/0.03 mm above the supplied maximum/i)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("compares both head bolt points with a minimum supplied on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("Head bolt diameter inspection. Point A 11.12 mm. Point B 10.96 mm.");
+  await first.press("Enter");
+  await expect(page.getByText(/what minimum diameter does the service procedure specify/i)).toBeVisible();
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("11.00 mm");
+  await follow.press("Enter");
+  await expect(page.getByText(/point B measures 10.96 mm, 0.04 mm below/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

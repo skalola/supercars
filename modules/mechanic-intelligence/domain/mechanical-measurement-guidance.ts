@@ -1,3 +1,4 @@
+import { headJointGuidance } from "./head-joint-guidance";
 import { camSupportGuidance } from "./cam-support-guidance";
 import { camDriveGuidance } from "./cam-drive-guidance";
 import { valveSeatGuidance } from "./valve-seat-guidance";
@@ -66,6 +67,8 @@ export function getMechanicalMeasurementGuidance(raw: string, earlier?: string):
     .replace(/\bplus\s+(?=[.\d])/g, "+");
   const sealing = cylinderSealingGuidance(text, earlier);
   if (sealing) return sealing;
+  const joint = headJointGuidance(text, earlier);
+  if (joint) return joint;
   const camSupport = camSupportGuidance(text, earlier);
   if (camSupport) return camSupport;
   const camDrive = camDriveGuidance(text, earlier);
