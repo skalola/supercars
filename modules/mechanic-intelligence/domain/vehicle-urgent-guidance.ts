@@ -5,6 +5,8 @@ const { fordTransmissionStop, gmInternalOilNoise, hondaBrakePedalSafety, hondaPa
 
 export const lossOfSafeRoadSpeed = /\b(?:cannot|can't|can no longer|unable to) (?:maintain (?:a )?safe (?:road )?speed|keep (?:up|pace) with (?:the )?traffic)\b/i;
 const cabinExhaust = /\b(?:exhaust(?: fumes| smell| odor)?\s+(?:(?:is|are) )?(?:inside|in|entering|coming into)|smells? (?:like )?exhaust (?:inside|in)) (?:the |my |our )?(?:car|cabin|truck)\b/i;
+const oilPressureWarning = /\b(?:(?:low|zero) oil pressure|no oil pressure(?! (?:issues?|problems?|codes?|faults?|sensor)\b)|oil[- ]pressure (?:(?:is|was) low|low|warning|light)|red oil (?:light|warning))\b/i;
+const zeroPressureReading = /\boil[- ]pressure (?:gauge )?(?:shows?|reads?|is(?: at)?) (?:zero|0(?:\.0+)?)(?!\d|\.\d)\b/i;
 const urgentSignals: readonly { match: RegExp; guidance: ConsumerGuidance }[] = [
   {
     match: /\b(?:both )?(?:my )?headlights? (?:suddenly )?(?:went out|cut out|failed|stopped working)\b[^.!?]{0,45}\b(?:at night|in the dark|in poor visibility)\b/i,
@@ -39,7 +41,7 @@ const urgentSignals: readonly { match: RegExp; guidance: ConsumerGuidance }[] = 
     },
   },
   {
-    match: /\b(?:(?:low|zero) oil pressure|no oil pressure(?! (?:issues?|problems?|codes?|faults?|sensor)\b)|oil[- ]pressure (?:(?:is|was) low|low|warning|light)|red oil (?:light|warning))\b/i,
+    match: oilPressureWarning,
     guidance: {
       urgency: "IMMEDIATE", title: "Stop safely for an oil-pressure warning",
       detail: "If the oil-pressure warning is on while the engine is running, pull over safely and switch off the engine. Follow the owner’s manual and arrange service before driving again if the warning remains or returns.",
@@ -90,7 +92,10 @@ const urgentSignals: readonly { match: RegExp; guidance: ConsumerGuidance }[] = 
 
 export function getAdditionalUrgentVehicleGuidance(message: string) {
   const activeReport = message.replace(/\b(?:no|without) (?:red )?(?:low[- ]oil[- ]pressure|oil[- ]pressure|oil) (?:warning|light)\b|\b(?:oil[- ]pressure (?:light|warning)|red oil light) (?:is (?:not on|off)|never came on)\b(?! (?:and on|steadily|continuously))/gi, "");
-  return urgentSignals.find(({ match }) => {
+  const signal = urgentSignals.find(({ match }) => {
+    if (match === oilPressureWarning && zeroPressureReading.test(activeReport)
+      && /\b(?:engine (?:is )?running|while (?:driving|idling)|during priming|while priming)\b/i.test(activeReport)
+      && !/\b(?:if|hypothetically|engine (?:is )?(?:off|not running))\b/i.test(activeReport)) return true;
     if (match === lossOfSafeRoadSpeed) return activeReport.split(/[.!?;,]|\b(?:and|but)\b/i).some(clause => {
       const hit = match.exec(clause);
       return hit && !/\b(?:if|never|suppose|hypothetically)\b/i.test(clause.slice(0, hit.index));
@@ -100,5 +105,9 @@ export function getAdditionalUrgentVehicleGuidance(message: string) {
       const hit = cabinExhaust.exec(clause);
       return hit && !/\b(?:no|without|never|don't|didn't|cannot|can't)\s+(?:(?:notice|smell|detect|any)\s+)*$/i.test(clause.slice(0, hit.index));
     });
-  })?.guidance;
+  });
+  if (signal?.match === oilPressureWarning && /\b(?:before (?:first )?start|during priming|while priming|hasn['’]t (?:been )?(?:started|run)|engine (?:is )?still off)\b/i.test(activeReport)) {
+    return { ...signal.guidance, detail: "For a pre-start priming check, keep the engine off until oil delivery and the expected engine-side pressure response are verified. " + signal.guidance.detail };
+  }
+  return signal?.guidance;
 }

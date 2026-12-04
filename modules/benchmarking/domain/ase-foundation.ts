@@ -12,6 +12,7 @@ export const aseGuide = {
 // A candidate supports a part of this specific task. Other numbering in the
 // same category does not inherit that evidence. Model-specific scope travels with it.
 const taskEvidence: Record<string, string> = {
+  "A1.C.1": "replacement-engine-fill-and-prime",
   "A1.B.1": "head-gasket-as-found-leak-location",
   "A1.B.20": "fuel-pump-drive-stroke",
   "A1.B.19": "gallery-plug-leak-origin",
@@ -61,6 +62,7 @@ const taskEvidence: Record<string, string> = {
 
 // Retain the existing diagnostic-family candidate alongside its measurement evidence.
 const supportingAssertions: Record<string, readonly string[]> = {
+  "A1.C.1": ["distributor-drive-pump-priming", "external-preluber-and-gallery-response", "start-inhibited-engine-oil-priming", "prestart-priming-evidence", "replacement-engine-oil-circuit-carryover", "engine-transmission-mating-alignment"],
   "A1.B.1": ["head-gasket-combustion-track-endpoints", "head-gasket-combustion-to-coolant-track", "head-gasket-fluid-trace-limit", "head-bolt-release-and-casting-distortion", "head-teardown-valvetrain-position-record", "head-deck-cleaning-and-passage-protection", "head-deck-abrasive-material-loss", "head-deck-gap-and-inspection-span", "camshaft-cap-and-housing-serviceability"],
   "A1.B.20": ["pump-follower-contact-path", "pump-follower-normal-surface", "vacuum-pump-cam-coupling", "rotary-vacuum-pump-lubrication-and-drive-load", "separate-cam-driven-coolant-pump-belt", "coolant-pump-drive-to-impeller", "cam-lobe-height-minus-base-circle"],
   "A1.B.19": ["head-cup-plug-bore-sealing-land", "rocker-shaft-end-plug-internal-loss", "gallery-closure-and-metered-head-feed", "head-feed-localization-by-port", "block-cup-plug-repair-location", "dd15-exhaust-side-water-jacket-plug", "head-coolant-jacket-leak-localization"],

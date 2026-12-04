@@ -1637,3 +1637,20 @@ test("traces a removed head gasket mark to its reported endpoint on mobile", asy
   await expect(page.getByText(/possible gas path into the cooling jacket/i)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("distinguishes engine and preluber gauge response during a mobile first-start inquiry", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const start = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await start.fill("What should I check before the first start of my replacement engine?");
+  await start.press("Enter");
+  await expect(page.getByText(/which engine or long block is installed/i)).toBeVisible();
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("Chevrolet Performance LS3 long block.");
+  await follow.press("Enter");
+  await expect(page.getByText(/did oil enter the engine and did the engine gauge respond/i)).toBeVisible();
+  await follow.fill("Only the tank gauge moved.");
+  await follow.press("Enter");
+  await expect(page.getByText(/keep the engine off/i).last()).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
