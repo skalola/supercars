@@ -7,6 +7,7 @@ import { getDieselCheckProgress, getEvCheckProgress, reportsDieselCheck, reports
 import { getWeakAirflowProgress } from "./hvac-airflow-guidance";
 import { mechanic100Sources } from "./mechanic-100-sources";
 import { getStartingCheckProgress } from "./starting-check-progression";
+import { getCoolingLossProgress, readCoolantPressureResults } from "./cooling-check-progression";
 
 export type PendingVehicleCheck = "BATTERY_TESTS" | "VENT_TEMPERATURES" | "BRAKE_INSPECTION" | "COOLING_OBSERVATION" | "MISFIRE_TEST_RESULTS" | "TRANSMISSION_OBSERVATION" | "DIESEL_WARNING" | "EV_CHARGING_RESULT";
 
@@ -36,7 +37,8 @@ export function reportsVehicleCheck(check: PendingVehicleCheck, rawMessage: stri
     case "BATTERY_TESTS": return batteryTest.test(message) || hasReportedBatteryVoltage(rawMessage);
     case "VENT_TEMPERATURES": return twoVents.test(message) || unevenVents.test(message) || hasReportedVentTemperature(rawMessage);
     case "BRAKE_INSPECTION": return padResult.test(message) || brakePulsation.test(message) || worseningBrake.test(message);
-    case "COOLING_OBSERVATION": return [coolantDrop, coolantSteady, trafficHeat, normalMoving, hotAtSpeed, fanObservation, contextualOverheating].some((pattern) => pattern.test(message));
+    case "COOLING_OBSERVATION": return readCoolantPressureResults(message).length > 0
+      || [coolantDrop, coolantSteady, trafficHeat, normalMoving, hotAtSpeed, fanObservation, contextualOverheating].some((pattern) => pattern.test(message));
     case "MISFIRE_TEST_RESULTS": return reportsMisfireCheck(message);
     case "TRANSMISSION_OBSERVATION": return reportsTransmissionCheck(message);
     case "DIESEL_WARNING": return reportsDieselCheck(message);
@@ -111,6 +113,8 @@ export function getVehicleCheckProgress(system: string, message: string): CheckP
     if (coolantDrop.test(message)) return {
       detail: "A reported low level or coolant loss makes checking the cold level and tracing a possible leak the first steps.",
       nextChecks: ["Keep hot caps closed. Share where you saw the leak and how the cold level changed. Ask the shop to check the system and cap for leaks using the manufacturer’s test procedure."],
+      ...getCoolingLossProgress(message),
+      pendingCheck: "COOLING_OBSERVATION",
       sources: [coolingSource, coolantLossSource],
     };
     if (fanNotSeen.test(message)) return {

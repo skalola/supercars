@@ -41,6 +41,21 @@ test("an overnight 12-volt investigation advances from distinct reported tests a
   assert.deepEqual(replayMechanicConversation([...failed, unrelated], {})?.observations, [unrelated]);
 });
 
+test("coolant loss follows a reported pressure-test outcome without inferring a leak from a number", () => {
+  const issue = "My car keeps losing coolant.";
+  for (const observation of ["The pressure test dropped 2 psi.", "The oil pressure test failed.", "Did the pressure test fail?", "The reservoir cap pressure test failed."]) {
+    assert.match(replayMechanicConversation([issue, observation], {})?.guidance.nextChecks?.[0] ?? "", /system and cap for leaks/);
+  }
+  const passed = [issue, "The cooling system pressure test held pressure."];
+  assert.match(replayMechanicConversation(passed, {})?.guidance.nextChecks?.[0] ?? "", /test covered the conditions/);
+  const conflict = [...passed, "The cooling system pressure test failed."];
+  assert.match(replayMechanicConversation(conflict, {})?.guidance.question ?? "", /latest pressure test/);
+  const failed = [...conflict, "Retest: the pressure test did not hold pressure."];
+  assert.match(replayMechanicConversation(failed, {})?.guidance.nextChecks?.[0] ?? "", /verify the pressure loss/);
+  assert.equal(replayMechanicConversation(failed, {})?.guidance.showParts, undefined);
+  assert.equal(replayMechanicConversation([...failed, "Steam coming from under the hood."], {})?.guidance.urgency, "IMMEDIATE");
+});
+
 test("an explicit scanner correction supersedes older readings and survives the bounded conversation", () => {
   const notes = ["2024 Honda Civic. U.S. market. EPS: U3000-50.", "SRS: U3000-49."];
   const conflicting = replayDiagnosticInvestigation(notes, {});

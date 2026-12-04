@@ -12,6 +12,7 @@ import { thermalBearingEvidence } from "./thermal-bearing-evidence";
 import { cabinElectricalEvidence } from "./cabin-electrical-evidence";
 import { cabinTemperatureChecks } from "./cabin-temperature-checks";
 import { overnightBatteryCheckIds } from "./starting-check-progression";
+import { coolantPressureCheckId } from "./cooling-check-progression";
 
 const combustion = ["GASOLINE", "DIESEL", "HYBRID", "PLUG_IN_HYBRID"] as const;
 const allArchitectures = [...combustion, "BATTERY_ELECTRIC"] as const;
@@ -314,7 +315,7 @@ export const mechanic100Seed = {
         sources: ["detroitCooling"] },
     ],
     checks: [
-      { id: "trace-coolant-loss", actor: "TECHNICIAN_TEST", action: "Compare the circuit’s post-stabilization pressure loss with the applicable hold-test limit. Inspect the exterior for a traceable leak.",
+      { id: coolantPressureCheckId, actor: "TECHNICIAN_TEST", action: "Compare the circuit’s post-stabilization pressure loss with the applicable hold-test limit. Inspect the exterior for a traceable leak.",
         prerequisite: "Identify the circuit, confirm test temperature and stabilization, and use the applicable hold time and verified test equipment.",
         safety: coolantTestSafety, distinguishes: ["coolant-external-loss", "coolant-internal-loss"], sources: ["fordCoolingHold", "detroitCooling"],
         engineeringAssertionIds: ["two-port-fluid-mass-balance"] },

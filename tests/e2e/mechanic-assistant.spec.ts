@@ -373,6 +373,26 @@ test("updates the overnight battery check after a reported result and retest", a
   await expect(answer.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
 
+test("changes the coolant-loss check after a reported pressure-test retest", async ({ page }) => {
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("My car keeps losing coolant.");
+  await first.press("Enter");
+  const input = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  const answer = page.getByRole("region", { name: "Mechanic guidance" }).last();
+  for (const [report, expected] of [
+    ["The cooling system pressure test held pressure.", "test covered the conditions"],
+    ["The cooling system pressure test failed.", "What did the latest pressure test of the affected coolant circuit show?"],
+    ["Retest: the pressure test did not hold pressure.", "verify the pressure loss"],
+    ["Steam coming from under the hood.", "Pull over safely for an overheating engine"],
+  ]) {
+    await input.fill(report);
+    await input.press("Enter");
+    await expect(answer).toContainText(expected);
+  }
+  await expect(answer.getByRole("list", { name: "What to check next" })).toHaveCount(0);
+});
+
 test("retrieves a vehicle-specific bulletin from paraphrased symptoms", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 740 });
   await page.goto("/mechanic");
