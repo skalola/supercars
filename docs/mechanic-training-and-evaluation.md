@@ -87,6 +87,19 @@ In a scored run, record the hypotheses in priority order and the observation lin
 
 Use [the single-turn edition](../examples/mechanic-training/synthetic.json) or [the progression edition](../examples/mechanic-training/progression.json) to exercise the pipeline. Independent outcomes are required for accuracy or release claims.
 
+## Prepare the five-arm mechanic benchmark
+
+```sh
+node --import tsx scripts/mechanic-model-lab.ts prepare-five-arm examples/mechanic-training/progression.json /tmp/mechanic-five-arm
+node --import tsx scripts/mechanic-model-lab.ts score-five-arm examples/mechanic-training/progression.json /tmp/mechanic-five-arm
+```
+
+`prepare-five-arm` runs the current deterministic Assistant and saves its predictions in a new private directory. The other four arms use an untuned model, approved automotive tools, structured investigation memory, and applicable knowledge retrieval with evidence ranking, respectively. Each arm adds the capabilities listed in the generated matrix. Run the four provider arms in an authorized metered environment using one base model and the same held-out edition.
+
+Use the `input` field in each row of `turn-inputs.jsonl` for execution. `caseId` and `turn` belong in the run record. Each row contains only the current observation, earlier observations, and the supplied vehicle identity. Rubrics, later observations, answer labels, and case evidence stay in the private edition. The retrieval arm can retrieve eligible evidence using only the context available on its current turn.
+
+Save each result as a standard mechanic run under the name and revision in `matrix.json`. Include all turn actions, detailed traces for rubric cases, end-to-end latency, and actual provider usage when available. The scorer requires the same model across provider arms and evidence of provider execution in every imported model arm. It reports missing arms as pending and scores available arms against the same deterministic run. Synthetic results measure fixture behavior. Release review requires evidence from the reviewed edition and the appropriate commercial gate.
+
 ## Current status
 
 The original synthetic edition contains two training cases and four held-out cases across disjoint makes. The progression edition adds three held-out cases, including two with follow-up observations. No approved real-case edition or tuned model weights are present in this repository. The consumer, manufacturer, and developer products retain their existing diagnostic gates.

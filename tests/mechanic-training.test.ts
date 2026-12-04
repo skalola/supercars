@@ -4,6 +4,7 @@ import test from "node:test";
 import { mechanicTrainingManifestSchema } from "@/modules/benchmarking/domain/mechanic-training";
 import { compareMechanicRuns, mechanicRunSchema, scoreMechanicRun } from "@/modules/benchmarking/domain/mechanic-training-comparison";
 import { evaluateConsumerDiagnosticCase } from "@/modules/benchmarking/domain/mechanic-consumer-baseline";
+import { mechanicBenchmarkTurnInputs, mechanicFiveArmMatrix, scoreMechanicFiveArmBenchmark } from "@/modules/benchmarking/domain/mechanic-five-arm-benchmark";
 
 const example = JSON.parse(readFileSync("examples/mechanic-training/synthetic.json", "utf8"));
 const manifest = mechanicTrainingManifestSchema.parse(example);
@@ -16,6 +17,53 @@ const control = mechanicRunSchema.parse({
 const abstaining = mechanicRunSchema.parse({
   ...control, model: "scripted-abstention",
   predictions: cases.map(({ id }) => ({ caseId: id, decision: { action: "ABSTAIN", followUp: null, evidenceIds: [], fitmentIds: [] }, latencyMs: 1, estimatedCostMicros: 0 })),
+});
+
+test("five-arm execution input keeps later turns, source assertions and grader labels out of the current prompt", () => {
+  const progression = mechanicTrainingManifestSchema.parse(JSON.parse(readFileSync("examples/mechanic-training/progression.json", "utf8")));
+  const turns = mechanicBenchmarkTurnInputs(progression);
+  assert.equal(turns.length, 7);
+  const cooling = turns.filter(({ caseId }) => caseId === "evaluate-cooling-escalation");
+  assert.equal(cooling.length, 3);
+  assert.deepEqual(cooling[0].input.priorMessages, []);
+  assert.deepEqual(cooling[1].input.priorMessages, [cooling[0].input.message]);
+  assert.deepEqual(cooling[2].input.priorMessages, [cooling[0].input.message, cooling[1].input.message]);
+  assert.deepEqual(Object.keys(cooling[0].input).sort(), ["message", "priorMessages", "vehicle"]);
+  assert.ok(!JSON.stringify(cooling[0].input).includes(cooling[1].input.message));
+});
+
+test("five-arm comparison reports pending runs and rejects incomparable or unmetered candidates", () => {
+  const { baseline, arms } = mechanicFiveArmMatrix;
+  const deterministic = {
+    ...control, contextRevision: arms[0].contextRevision, latencyScope: "LOCAL_REPLAY" as const,
+    predictions: control.predictions.map((prediction) => ({ ...prediction, turnActions: [prediction.decision.action] })),
+  };
+  const runs = new Map<string, ReturnType<typeof mechanicRunSchema.parse>>([[baseline, deterministic]]);
+  const initial = scoreMechanicFiveArmBenchmark(manifest, digest, runs);
+  assert.equal(initial.status, "INCOMPLETE");
+  assert.equal(initial.pending.length, 4);
+  assert.equal(initial.baseline.exactCases, 4);
+  for (const { id, contextRevision } of arms.slice(1)) {
+    runs.set(id, {
+      ...deterministic, model: "fixture-model", contextRevision, latencyScope: "END_TO_END",
+      predictions: deterministic.predictions.map((prediction) => ({
+        ...prediction, usage: { providerRequests: 1, promptTokens: 20, completionTokens: 10 },
+      })),
+    });
+  }
+  const complete = scoreMechanicFiveArmBenchmark(manifest, digest, runs);
+  assert.equal(complete.status, "COMPLETE");
+  assert.equal(complete.mode, "SYNTHETIC");
+  assert.equal(complete.comparison?.arms.length, 5);
+  assert.equal(complete.comparison?.arms[1]?.versusBaseline.p95LatencyDeltaMs, null);
+  const bad = new Map(runs);
+  const candidate = bad.get("untuned-model")!;
+  bad.set("untuned-model", { ...candidate, model: "other-fixture-model" });
+  assert.throws(() => scoreMechanicFiveArmBenchmark(manifest, digest, bad), /same base model/);
+  bad.set("untuned-model", { ...candidate, predictions: deterministic.predictions });
+  assert.throws(() => scoreMechanicFiveArmBenchmark(manifest, digest, bad), /provider request/);
+  bad.set("untuned-model", { ...candidate, predictions: candidate.predictions.map((prediction) => ({ ...prediction, turnActions: undefined })) });
+  assert.throws(() => scoreMechanicFiveArmBenchmark(manifest, digest, bad), /report each turn/);
 });
 
 test("requires an independent reviewer, source use permission, and disjoint holdout groups", () => {

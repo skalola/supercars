@@ -288,3 +288,7 @@ A generic automatic decode leaves torque-converter type unknown. A verified mism
 The developer portal now previews a code-only inquiry and a documented repair order for a fictional vehicle. Both run through the shared diagnostic ranking and repair-to-parts services. The code-only case withholds products. The documented case requires qualified evidence on the affected catalyst, then evaluates the sample catalog against the fictional vehicle. The preview displays compatible, conditional, unverified, and incompatible fitment separately. Selecting Base or Touring reruns the fitment rules for the same product.
 
 The preview uses sample records in memory. Partner use still requires a tenant-authorized inventory and fitment catalog plus a trusted source for documented repairs. Existing production API scopes and credential grants continue to govern partner access.
+
+### Five-arm mechanic benchmark
+
+The model lab generates the deterministic run, canonical experiment matrix, and turn-by-turn inputs for the four model arms. The scorer reports incomplete runs, checks model and latency parity, and reuses the existing case, safety, and evidence rubrics for every available arm. Live model arms require an authorized metering workspace and provider credentials. [Benchmark commands](mechanic-training-and-evaluation.md#prepare-the-five-arm-mechanic-benchmark)

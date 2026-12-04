@@ -5,7 +5,8 @@ import { performance } from "node:perf_hooks";
 import { ZodError } from "zod";
 import { mechanicTrainingManifestSchema } from "@/modules/benchmarking/domain/mechanic-training";
 import { compareMechanicRuns, mechanicRunSchema, scoreMechanicRun } from "@/modules/benchmarking/domain/mechanic-training-comparison";
-import { evaluateConsumerDiagnosticCase } from "@/modules/benchmarking/domain/mechanic-consumer-baseline";
+import { evaluateConsumerDiagnosticCase, MECHANIC_CONSUMER_BASELINE_REVISION } from "@/modules/benchmarking/domain/mechanic-consumer-baseline";
+import { mechanicBenchmarkTurnInputs, mechanicFiveArmMatrix, scoreMechanicFiveArmBenchmark } from "@/modules/benchmarking/domain/mechanic-five-arm-benchmark";
 import { getMechanic100Family, getMechanic100FamilySources, mechanic100Coverage, MECHANIC_100_VERSION } from "@/modules/mechanic-intelligence/domain/mechanic-100";
 import { runSyntheticMechanicRanking } from "@/modules/benchmarking/domain/mechanic-ranking-fixtures";
 import { runSyntheticMechanicRetrieval } from "@/modules/benchmarking/domain/mechanic-retrieval-fixtures";
@@ -120,10 +121,10 @@ async function main() {
   }
   if (!manifestFile || extra.length || !(
     (["check", "training-readiness", "synthetic-baseline", "consumer-baseline"].includes(command) && !first && !second)
-    || (["prepare", "score", "compare-matrix", "engineering-preview"].includes(command) && first && !second)
+    || (["prepare", "score", "compare-matrix", "engineering-preview", "prepare-five-arm", "score-five-arm"].includes(command) && first && !second)
     || (command === "compare" && first && second)
   )) {
-    throw new Error("Usage: tsx scripts/mechanic-model-lab.ts competency-coverage | engineering-coverage | engineering-evidence COMPETENCY_ID | diagnostic-coverage | diagnostic-evidence FAMILY_ID | measurement-limits-check FILE | measurement-limits-review DRAFT NEW_DIRECTORY | measurement-limits-merge DRAFT SIGNOFF OUTPUT | engineering-review DOMAIN NEW_DIRECTORY | engineering-approvals FILE | engineering-preview MANIFEST APPROVALS | coverage | ranking-baseline | retrieval-baseline | check MANIFEST | training-readiness MANIFEST | prepare MANIFEST NEW_DIRECTORY | consumer-baseline MANIFEST | score MANIFEST RUN | compare MANIFEST BASELINE CANDIDATE | compare-matrix MANIFEST MATRIX");
+    throw new Error("Usage: tsx scripts/mechanic-model-lab.ts competency-coverage | engineering-coverage | engineering-evidence COMPETENCY_ID | diagnostic-coverage | diagnostic-evidence FAMILY_ID | measurement-limits-check FILE | measurement-limits-review DRAFT NEW_DIRECTORY | measurement-limits-merge DRAFT SIGNOFF OUTPUT | engineering-review DOMAIN NEW_DIRECTORY | engineering-approvals FILE | engineering-preview MANIFEST APPROVALS | coverage | ranking-baseline | retrieval-baseline | check MANIFEST | training-readiness MANIFEST | prepare MANIFEST NEW_DIRECTORY | consumer-baseline MANIFEST | score MANIFEST RUN | compare MANIFEST BASELINE CANDIDATE | compare-matrix MANIFEST MATRIX | prepare-five-arm MANIFEST NEW_DIRECTORY | score-five-arm MANIFEST DIRECTORY");
   }
 
   const manifestBytes = await readBounded(manifestFile);
@@ -168,10 +169,10 @@ async function main() {
     return;
   }
 
-  if (command === "synthetic-baseline" || command === "consumer-baseline") {
+  if (command === "synthetic-baseline" || command === "consumer-baseline" || command === "prepare-five-arm") {
     if (command === "synthetic-baseline" && manifest.mode !== "SYNTHETIC") throw new Error("The synthetic baseline only accepts synthetic cases.");
     const run = mechanicRunSchema.parse({
-      datasetSha256, model: "consumer-guidance-deterministic", contextRevision: "consumer-investigation-routing-v1", latencyScope: "LOCAL_REPLAY",
+      datasetSha256, model: "consumer-guidance-deterministic", contextRevision: MECHANIC_CONSUMER_BASELINE_REVISION, latencyScope: "LOCAL_REPLAY",
       predictions: evaluation.map(({ id, input, evaluationRubric }) => {
         const start = performance.now();
         const prediction = evaluateConsumerDiagnosticCase(input, evaluationRubric);
@@ -179,7 +180,31 @@ async function main() {
           usage: { providerRequests: 0, promptTokens: 0, completionTokens: 0 } };
       }),
     });
-    console.log(JSON.stringify(run, null, 2));
+    if (command === "prepare-five-arm") {
+      const turns = mechanicBenchmarkTurnInputs(manifest);
+      await mkdir(first, { mode: 0o700 });
+      const files = {
+        "matrix.json": JSON.stringify(mechanicFiveArmMatrix, null, 2) + "\n",
+        "turn-inputs.jsonl": jsonl(turns),
+        "deterministic.json": JSON.stringify(run, null, 2) + "\n",
+      };
+      await Promise.all(Object.entries(files).map(([name, content]) =>
+        writeFile(join(first, name), content, { flag: "wx", mode: 0o600 })));
+      const score = scoreMechanicFiveArmBenchmark(manifest, datasetSha256, new Map([[mechanicFiveArmMatrix.baseline, run]]));
+      console.log(JSON.stringify({ ...score, turns: turns.length }, null, 2));
+    } else console.log(JSON.stringify(run, null, 2));
+    return;
+  }
+
+  if (command === "score-five-arm") {
+    const entries = await Promise.all(mechanicFiveArmMatrix.arms.map(async ({ id, runFile }) => {
+      const bytes = await readBounded(join(first, runFile)).catch((error: NodeJS.ErrnoException) => {
+        if (error.code === "ENOENT") return undefined;
+        throw error;
+      });
+      return bytes ? [[id, mechanicRunSchema.parse(JSON.parse(bytes))] as const] : [];
+    }));
+    console.log(JSON.stringify(scoreMechanicFiveArmBenchmark(manifest, datasetSha256, new Map(entries.flat())), null, 2));
     return;
   }
 
