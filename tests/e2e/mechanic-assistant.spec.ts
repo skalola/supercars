@@ -1361,3 +1361,17 @@ test("compares a driver's two vent observations before interpreting a zone diffe
   await expect(page.getByText(/that comparison cannot establish/i)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("distinguishes a quiet Prius from a failed start using the Ready indicator on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("I pressed the power button in my Prius but heard nothing.");
+  await first.press("Enter");
+  await expect(page.getByText(/did the Ready indicator light up and stay on/i)).toBeVisible();
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("The Ready indicator came on and stayed on.");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: "Ready is on even though the engine is quiet" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

@@ -1,3 +1,4 @@
+import { getStartAttemptGuidance } from "./start-attempt-guidance";
 import { getDriverObservationGuidance } from "./driver-observation-guidance";
 import { getElectricPropulsionGuidance } from "./electric-propulsion-guidance";
 import { getExhaustGuidance } from "./exhaust-emissions-guidance";
@@ -116,7 +117,7 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   if (electricalCircuit?.urgency === "IMMEDIATE") return electricalCircuit;
   const codeGuidance = getDiagnosticCodeGuidance(symptom, followUp, vehicle, codeCatalog, [rawSymptom, rawFollowUp].filter(Boolean).join(". "));
   if (codeGuidance?.urgency === "IMMEDIATE") return codeGuidance;
-  const propulsion = getElectricPropulsionGuidance(symptom, followUp);
+  const propulsion = getElectricPropulsionGuidance(symptom, followUp, vehicle);
   if (propulsion?.urgency === "IMMEDIATE") return propulsion;
   const heavyDuty = getJ1939Guidance(rawSymptom, rawFollowUp);
   if (heavyDuty?.urgency === "IMMEDIATE") return heavyDuty;
@@ -170,6 +171,8 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   const fuel = getFuelDeliveryGuidance(message);
   if (fuel) return fuel;
 
+  const startAttempt = getStartAttemptGuidance(symptom, followUp);
+  if (startAttempt) return startAttempt;
   if (startingSymptom.test(message)) {
     if (noCrank.test(message)) {
       const lights = dashObservation.exec(message)?.[1];

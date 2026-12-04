@@ -1,4 +1,9 @@
 export const startingChargingSources = {
+  picoCompression: {
+    sourceType: "PART_MANUFACTURER", title: "Pico Technology comparison and confirmation of cylinder compression", revision: "Compression testing, July 2025",
+    href: "https://www.picoauto.com/library/picoscope-automotive-training/training/compression-testing-by-pico-technology",
+    applicability: "A conventional starter-current comparison can identify uneven cylinder contributions for further testing. Use the applicable powertrain procedure.", use: "PUBLIC_LINK_REFERENCE",
+  },
   densoStarter: {
     sourceType: "PART_MANUFACTURER", title: "DENSO starter troubleshooting", revision: "Publisher article",
     href: "https://www.denso-am.eu/news/starter-troubleshooting",
