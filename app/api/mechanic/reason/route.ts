@@ -3,9 +3,11 @@ import { auth } from "@/auth";
 import { RecoveryAgentRunError, runConsumerMechanicReasoning } from "@/lib/enterprise/recovery-agent-runs";
 import { hasSameCredentialOrigin } from "@/lib/security/credential-origin";
 import { CONSUMER_GUIDANCE_LIMIT } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
+import { readFactoryConfigurationProof } from "@/lib/mechanic-assistant/factory-configuration";
 
 const payload = z.strictObject({
   observations: z.array(z.string().trim().min(1).max(CONSUMER_GUIDANCE_LIMIT)).min(1).max(3),
+  factoryConfigurationProof: z.string().max(700).optional(),
 });
 const key = z.string().uuid();
 const headers = { "Cache-Control": "private, no-store" };
@@ -26,7 +28,8 @@ export async function POST(request: Request) {
   const parsed = payload.safeParse(raw);
   if (!parsed.success) return reply({ error: "INVALID_REQUEST" }, 400);
   try {
-    const run = await runConsumerMechanicReasoning({ organizationId, actorUserId, idempotencyKey: idempotencyKey.data }, parsed.data.observations);
+    const configuration = readFactoryConfigurationProof(parsed.data.factoryConfigurationProof);
+    const run = await runConsumerMechanicReasoning({ organizationId, actorUserId, idempotencyKey: idempotencyKey.data }, parsed.data.observations, configuration);
     const result = run?.result;
     if (result && typeof result === "object" && !Array.isArray(result)) {
       return result.decision === "REASONED"

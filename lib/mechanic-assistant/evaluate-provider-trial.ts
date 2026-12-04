@@ -5,6 +5,7 @@ import { MECHANIC_GENERAL_PROFILES } from "@/modules/mechanic-intelligence/domai
 import { CONSUMER_GUIDANCE_LIMIT, getConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
 import { applyVehicleReasoning, prepareVehicleReasoning } from "@/modules/intelligence-orchestration/application/reason-about-vehicle";
 import { parseEngineeringApprovals } from "@/modules/mechanic-intelligence/application/engineering-approval";
+import type { FactoryDiagnosticConfiguration } from "@/modules/mechanic-intelligence/domain/factory-diagnostic-configuration";
 
 const context = { profile: MECHANIC_GENERAL_PROFILES.CONSUMER, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] } as const;
 
@@ -35,12 +36,12 @@ export function prepareMechanicReasoningTrial(observations: readonly string[], e
 
 /** The caller owns reservation settlement. */
 export async function evaluateMechanicReasoningTrial(trial: ReturnType<typeof prepareMechanicReasoningTrial>, execution: ProviderReservation,
-  controlledComparison = false, useDiagnosticRetrieval = false) {
+  controlledComparison = false, retrieval?: { configuration?: FactoryDiagnosticConfiguration }) {
   const { guidance, input } = trial;
   if (!input) return { guidance, decision: "DETERMINISTIC" as const, usage: undefined, issue: undefined, retryAt: undefined };
   try {
     const { proposal, usage } = await interpretMechanicObservations(input, execution, controlledComparison);
-    const resolved = applyVehicleReasoning(guidance, proposal, useDiagnosticRetrieval ? input.observations : undefined);
+    const resolved = applyVehicleReasoning(guidance, proposal, retrieval ? input.observations : undefined, retrieval?.configuration);
     return resolved
       ? { guidance: resolved, decision: resolved === guidance ? "DETERMINISTIC" as const : "REASONED" as const, usage, issue: undefined, retryAt: undefined }
       : { guidance, decision: "FALLBACK" as const, usage, issue: "PROVIDER_OUTPUT_INVALID", retryAt: undefined };

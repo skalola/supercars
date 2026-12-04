@@ -41,6 +41,16 @@ test("reasoned inquiries retrieve only matching diagnostic families and keep con
   const scoped = applyVehicleReasoning(transaxle.guidance, { ...proposal, systems: ["driveline"] }, transaxle.input.observations);
   assert.match(scoped?.title ?? "", /confirm the vehicle configuration/i);
   assert.equal(scoped?.nextChecks, undefined);
+  const manual = { architectures: ["GASOLINE", "HYBRID", "PLUG_IN_HYBRID"], transmission: "MANUAL_FRICTION_CLUTCH" } as const;
+  const driveline = { ...proposal, systems: ["driveline"] };
+  const compatible = applyVehicleReasoning(transaxle.guidance, driveline, transaxle.input.observations, manual);
+  assert.match(compatible?.title ?? "", /manual transaxle/);
+  assert.match(compatible?.nextChecks?.[0] ?? "", /share a housing/);
+  assert.ok(compatible?.sources.some(({ label }) => /vPIC/.test(label)));
+  const cvt = applyVehicleReasoning(transaxle.guidance, driveline, transaxle.input.observations, { ...manual, transmission: "OTHER" });
+  assert.equal(cvt?.title, "Narrow down the reported problem");
+  const modified = applyVehicleReasoning(transaxle.guidance, driveline, [...transaxle.input.observations, "The transmission was swapped."], manual);
+  assert.equal(modified?.question, "Which transmission is fitted?");
   assert.equal(prepareVehicleReasoning(["My brakes barely work.", note], context).input, null);
 });
 

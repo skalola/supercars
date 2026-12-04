@@ -5,7 +5,8 @@ import { VEHICLE_SYSTEM_KNOWLEDGE } from "@/modules/mechanic-intelligence/domain
 import { getSystemDiagnosticKnowledge } from "@/modules/mechanic-intelligence/domain/vehicle-system-relationships";
 import { retrieveDiagnosticFamily } from "@/modules/mechanic-intelligence/domain/retrieve-diagnostic-family";
 import { mechanic100Sources } from "@/modules/mechanic-intelligence/domain/mechanic-100-sources";
-import { MECHANIC_ARCHITECTURES } from "@/modules/mechanic-intelligence/domain/mechanic-100-family";
+import { MECHANIC_ARCHITECTURES, type DiagnosticFamily } from "@/modules/mechanic-intelligence/domain/mechanic-100-family";
+import type { FactoryDiagnosticConfiguration } from "@/modules/mechanic-intelligence/domain/factory-diagnostic-configuration";
 import { selectEngineeringReasoningEvidence, type EngineeringReasoningEvidence } from "@/modules/mechanic-intelligence/application/engineering-approval";
 import { capabilityAllowed, type AgentCapabilityContext } from "../domain/agent-capability-policy";
 
@@ -64,7 +65,19 @@ export function prepareVehicleReasoning(observations: readonly string[], context
   return { guidance, input };
 }
 
-export function applyVehicleReasoning(guidance: ConsumerGuidance, proposal: unknown, retrievalObservations?: readonly string[]): ConsumerGuidance | undefined {
+const changedPowertrain = /\b(?:(?:engine|motor|gearbox|transmission|powertrain) (?:was |has been |is )?(?:swap\w*|converted|replaced)|(?:swapped|converted|replaced) (?:the |my )?(?:engine|motor|gearbox|transmission|powertrain)|(?:manual|automatic|engine|transmission|gearbox) swap)\b/i;
+
+function checkFamilyConfiguration(family: DiagnosticFamily, configuration: FactoryDiagnosticConfiguration | undefined) {
+  const architectures = configuration?.architectures.length ? configuration.architectures : MECHANIC_ARCHITECTURES;
+  if (!architectures.some((architecture) => family.architectures.includes(architecture))
+    || (family.transmission && configuration?.transmission && family.transmission !== configuration.transmission)) return "EXCLUDED";
+  if (family.transmission && !configuration?.transmission) return "TRANSMISSION_UNKNOWN";
+  if (!architectures.every((architecture) => family.architectures.includes(architecture))) return "ARCHITECTURE_UNKNOWN";
+  return "COMPATIBLE";
+}
+
+export function applyVehicleReasoning(guidance: ConsumerGuidance, proposal: unknown, retrievalObservations?: readonly string[],
+  factoryConfiguration?: FactoryDiagnosticConfiguration): ConsumerGuidance | undefined {
   if (!needsReasoning(guidance)) return undefined;
   const parsed = decisionSchema.safeParse(proposal);
   if (!parsed.success) return undefined;
@@ -75,25 +88,33 @@ export function applyVehicleReasoning(guidance: ConsumerGuidance, proposal: unkn
   const candidates = selected.map((id) => systems.get(id)!);
   const sources = [...new Map(candidates.map(({ guide }) => [guide.source.href, guide.source])).values()];
   const retrieved = next === "CHECK" && retrievalObservations ? retrieveDiagnosticFamily(retrievalObservations, selected) : undefined;
-  if (retrieved) {
+  const configuration = retrievalObservations?.some((report) => changedPowertrain.test(report)) ? undefined : factoryConfiguration;
+  const applicability = retrieved ? checkFamilyConfiguration(retrieved.family, configuration) : undefined;
+  if (retrieved && applicability !== "EXCLUDED") {
     const { family } = retrieved;
-    if (family.transmission || !MECHANIC_ARCHITECTURES.every((architecture) => family.architectures.includes(architecture))) return {
+    if (applicability === "TRANSMISSION_UNKNOWN" || applicability === "ARCHITECTURE_UNKNOWN") return {
       urgency: guidance.urgency,
       title: "Confirm the vehicle configuration before narrowing the cause",
       detail: family.requirements[0],
-      question: family.transmission ? "Which transmission is fitted?" : "What engine or powertrain is fitted?",
+      question: applicability === "TRANSMISSION_UNKNOWN" ? "Which transmission is fitted?" : "What engine or powertrain is fitted?",
       sources,
     };
     const check = family.checks[0];
     const hypotheses = family.hypotheses.filter(({ id }) => check.distinguishes.includes(id)).slice(0, 3);
     const references = [...new Set([...check.sources, ...hypotheses.flatMap(({ sources: ids }) => ids)])]
       .map((id) => mechanic100Sources[id]).filter(({ use }) => use === "PUBLIC_LINK_REFERENCE").slice(0, 3);
+    const usesFactoryConfiguration = Boolean(configuration
+      && (family.transmission || !MECHANIC_ARCHITECTURES.every((architecture) => family.architectures.includes(architecture))));
     return {
       urgency: guidance.urgency,
       title: family.title,
-      detail: hypotheses.map(({ description }) => description).join(" "),
+      detail: [
+        ...(usesFactoryConfiguration ? ["The manufacturer’s VIN data matches the factory configuration for these checks. Verify the equipment now fitted before using them."] : []),
+        ...hypotheses.map(({ description }) => description),
+      ].join(" "),
       nextChecks: [family.requirements[0], check.action, check.prerequisite, check.safety],
-      sources: references.map(({ title: label, href }) => ({ label, href })),
+      sources: [...references.map(({ title: label, href }) => ({ label, href })),
+        ...(usesFactoryConfiguration ? [{ label: "NHTSA vPIC factory configuration", href: "https://vpic.nhtsa.dot.gov/" }] : [])],
     };
   }
   const detail = [

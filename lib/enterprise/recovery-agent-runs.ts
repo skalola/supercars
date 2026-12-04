@@ -17,6 +17,7 @@ import { evaluateMechanicProviderTrial, evaluateMechanicReasoningTrial, prepareM
 import { MECHANIC_REASONING_REVISION, prepareVehicleReasoning } from "@/modules/intelligence-orchestration/application/reason-about-vehicle";
 import { MECHANIC_GENERAL_PROFILES } from "@/modules/mechanic-intelligence/domain/assistant-profiles";
 import { DIAGNOSTIC_RETRIEVAL_REVISION } from "@/modules/mechanic-intelligence/domain/retrieve-diagnostic-family";
+import type { FactoryDiagnosticConfiguration } from "@/modules/mechanic-intelligence/domain/factory-diagnostic-configuration";
 import { resolveVehicle } from "@/modules/vehicle-resolution/application/resolve-vehicle";
 import { nhtsaVinIdentityProvider, prismaVehicleCatalogResolver } from "@/lib/vehicles/vehicle-resolution-adapters";
 
@@ -44,7 +45,7 @@ type RecoveryRunInput = {
 
 type MechanicRunAdmission = { organizationId: string; actorUserId: string; idempotencyKey: string };
 type PreparedMechanicRun =
-  | { mode: "REASONING"; trial: ReturnType<typeof prepareMechanicReasoningTrial>; useDiagnosticRetrieval?: true }
+  | { mode: "REASONING"; trial: ReturnType<typeof prepareMechanicReasoningTrial>; retrieval?: { configuration?: FactoryDiagnosticConfiguration } }
   | { mode: "ORDER"; trial: ReturnType<typeof prepareMechanicProviderTrial> };
 
 export async function runMechanicProviderEvaluation(input: { organizationId: string; actorUserId: string; idempotencyKey: string; message: string; mode?: "REASONING"; observations?: readonly string[]; evidenceArm?: MechanicEvidenceArm }) {
@@ -81,15 +82,15 @@ export async function runMechanicProviderEvaluation(input: { organizationId: str
   ]), model }, prepared, comparison);
 }
 
-export async function runConsumerMechanicReasoning(input: MechanicRunAdmission, observations: readonly string[]) {
+export async function runConsumerMechanicReasoning(input: MechanicRunAdmission, observations: readonly string[], configuration?: FactoryDiagnosticConfiguration) {
   const trial = prepareVehicleReasoning(observations, { profile: MECHANIC_GENERAL_PROFILES.CONSUMER, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] });
   if (!trial.input) return null;
   const model = process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-20b";
-  const source = { version: `consumer-mechanic-reasoning-v2:${DIAGNOSTIC_RETRIEVAL_REVISION}`, records: [] };
+  const source = { version: `consumer-mechanic-reasoning-v3:${DIAGNOSTIC_RETRIEVAL_REVISION}`, records: [] };
   return runMeteredMechanic({ ...input, source, model,
     idempotencyKey: `consumer-mechanic:${fingerprint([input.actorUserId, input.idempotencyKey])}`,
-    inputHash: fingerprint([source.version, model, trial.input]),
-  }, { mode: "REASONING", trial, useDiagnosticRetrieval: true });
+    inputHash: fingerprint([source.version, model, trial.input, configuration ?? null]),
+  }, { mode: "REASONING", trial, retrieval: { configuration } });
 }
 
 async function runMeteredMechanic(execution: RecoveryRunInput & { source: Source; inputHash: string; model: string },
@@ -101,7 +102,7 @@ async function runMeteredMechanic(execution: RecoveryRunInput & { source: Source
     reserve: async (tokens: number) => { await reserveProviderCall(run.value.id, tokens); reserved = tokens; },
   };
   const { guidance, decision, usage, issue, retryAt } = prepared.mode === "REASONING"
-    ? await evaluateMechanicReasoningTrial(prepared.trial, reservation, Boolean(comparison), prepared.useDiagnosticRetrieval)
+    ? await evaluateMechanicReasoningTrial(prepared.trial, reservation, Boolean(comparison), prepared.retrieval)
     : await evaluateMechanicProviderTrial(prepared.trial, reservation);
   const result = { guidance, decision, ...(issue ? { issue } : {}), ...(comparison ? { comparison } : {}) } as unknown as Prisma.InputJsonObject;
   const completed = await finishRun(run.value, execution, { status: "COMPLETED", result, lastErrorCode: issue, retryAt,

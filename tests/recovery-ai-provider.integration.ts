@@ -8,6 +8,30 @@ import { applyVehicleReasoning, prepareVehicleReasoning } from "@/modules/intell
 import { MECHANIC_GENERAL_PROFILES } from "@/modules/mechanic-intelligence/domain/assistant-profiles";
 import { engineeringAssertionDigest } from "@/modules/mechanic-intelligence/application/engineering-approval";
 import { getEngineeringAssertion } from "@/modules/mechanic-intelligence/domain/engineering-assertions";
+import { createFactoryConfigurationProof, createVinFactoryConfigurationProof, readFactoryConfigurationProof, readVinFactoryDiagnosticConfiguration } from "@/lib/mechanic-assistant/factory-configuration";
+
+test("factory proof keeps ambiguous equipment unknown and rejects invalid or expired data", (t) => {
+  const prior = process.env.AUTH_SECRET;
+  process.env.AUTH_SECRET = "local-test-secret-for-factory-proof";
+  t.after(() => { if (prior === undefined) delete process.env.AUTH_SECRET; else process.env.AUTH_SECRET = prior; });
+  const vin = "JH4DC53883C000001";
+  const record = { VIN: vin, ErrorCode: "0", FuelTypePrimary: "Gasoline", TransmissionStyle: "Manual" };
+  const proof = createVinFactoryConfigurationProof(vin, record);
+  assert.ok(proof);
+  assert.equal(Buffer.from(proof.split(".")[0], "base64url").toString().includes(vin), false);
+  assert.deepEqual(readFactoryConfigurationProof(proof), {
+    architectures: ["GASOLINE", "HYBRID", "PLUG_IN_HYBRID"], transmission: "MANUAL_FRICTION_CLUTCH",
+  });
+  assert.equal(readFactoryConfigurationProof((proof[0] === "a" ? "b" : "a") + proof.slice(1)), undefined);
+  assert.equal(createVinFactoryConfigurationProof(vin, { ...record, ErrorCode: "1" }), undefined);
+  assert.equal(createVinFactoryConfigurationProof(vin, { ...record, VIN: "JH4DC53883C000002" }), undefined);
+  assert.equal(createVinFactoryConfigurationProof(vin, { ...record, ErrorCode: undefined }), undefined);
+  const epoch = 1_800_000_000_000;
+  assert.equal(readFactoryConfigurationProof(createFactoryConfigurationProof({ architectures: ["HYBRID"] }, epoch), epoch + 6 * 3600 * 1000), undefined);
+  assert.equal(readVinFactoryDiagnosticConfiguration({ TransmissionStyle: "Automatic", TransmissionSpeeds: "6" }).transmission, undefined);
+  assert.equal(readVinFactoryDiagnosticConfiguration({ TransmissionStyle: "CVT with torque converter", TransmissionSpeeds: "6" }).transmission, "OTHER");
+  assert.deepEqual(readVinFactoryDiagnosticConfiguration({ FuelTypePrimary: "Electric", ElectrificationLevel: "BEV (Battery Electric Vehicle)" }).architectures, ["BATTERY_ELECTRIC"]);
+});
 
 const request = { requestedComponent: "engine air filter", position: null, quantity: 1, currentConfiguration: null, qualifiers: [], toolPlan: ["CHECK_APPLICATION"] };
 const usage = { prompt_tokens: 70, completion_tokens: 30, total_tokens: 100 };
@@ -178,7 +202,7 @@ test("consumer reasoning retrieves catalog checks after a single provider call",
   });
   const trial = prepareMechanicReasoningTrial(["My car has a growl which changes in a tight turn."]);
   const reservations: number[] = [];
-  const result = await evaluateMechanicReasoningTrial(trial, { reserve: async (tokens) => { reservations.push(tokens); } }, false, true);
+  const result = await evaluateMechanicReasoningTrial(trial, { reserve: async (tokens) => { reservations.push(tokens); } }, false, {});
   assert.equal(result.decision, "REASONED");
   assert.match(result.guidance.title, /growling near a wheel/);
   assert.ok(result.guidance.nextChecks?.some((check) => /compare the recorded noise across the relevant wheel ends/i.test(check)));

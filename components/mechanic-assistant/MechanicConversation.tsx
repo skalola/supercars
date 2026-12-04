@@ -38,7 +38,7 @@ export function MechanicConversation({ initialVehicle, lockedMake, reasoningEnab
   const checkpointScope = selection.ownerId || vehicle?.mode === "VIN" ? null : JSON.stringify([
     lockedMake?.slug ?? null, vehicle?.make.id ?? null, vehicle?.model.id ?? null, vehicle?.year ?? null, vehicle?.variant ?? null,
   ]);
-  const selectedIdentity = vehicle?.mode === "VIN" ? { ...vehicle.identity, vin: vehicle.vin }
+  const selectedIdentity = vehicle?.mode === "VIN" ? { year: vehicle.identity.year, makeSlug: vehicle.identity.makeSlug, modelSlug: vehicle.identity.modelSlug, vin: vehicle.vin }
     : vehicle ? { year: vehicle.year, makeSlug: vehicle.make.slug, modelSlug: vehicle.model.slug } : { makeSlug: lockedMake?.slug };
   const threadVisible = !restored || (session !== null && restored.viewer === viewer && restored.vehicleScope === checkpointScope);
   const visibleTurns = threadVisible ? turns : [];
@@ -98,7 +98,9 @@ export function MechanicConversation({ initialVehicle, lockedMake, reasoningEnab
     if (useReasoning) {
       void fetch("/api/mechanic/reason", {
         method: "POST", headers: { "Content-Type": "application/json", "Idempotency-Key": crypto.randomUUID() },
-        body: JSON.stringify({ observations: [observations[0], ...observations.slice(1).slice(-2)] }),
+        body: JSON.stringify({ observations: [observations[0], ...observations.slice(1).slice(-2)],
+          ...(vehicle?.mode === "VIN" && vehicle.identity.factoryConfigurationProof
+            ? { factoryConfigurationProof: vehicle.identity.factoryConfigurationProof } : {}) }),
       }).then(async (response) => {
         if (!response.ok) return { decision: "FALLBACK" } as const;
         return await response.json() as { decision: "REASONED" | "DETERMINISTIC" | "FALLBACK"; guidance?: ConsumerGuidance };
@@ -245,7 +247,7 @@ export function MechanicConversation({ initialVehicle, lockedMake, reasoningEnab
         <div className={styles.composerActions}>
           <AssistantVehicleSelector vehicle={vehicle} lockedMake={lockedMake}
             onChange={(next) => setSelection({ vehicle: next, ownerId: next && vehicle ? selection.ownerId : null })}
-            disabled={false} vinAccess="PUBLIC" presentation="modal"
+            disabled={false} vinAccess="PUBLIC" presentation="modal" includeFactoryConfiguration={Boolean(reasoningEnabled && viewer)}
             renderVehicleSource={(close) => <GarageVehiclePicker makeSlug={lockedMake?.slug} onChoose={(next, ownerId) => {
               setSelection({ vehicle: next, ownerId });
               close();

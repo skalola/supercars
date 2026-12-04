@@ -6,31 +6,42 @@ import {
   nhtsaVinIdentityProvider,
   prismaVehicleCatalogResolver,
 } from "@/lib/vehicles/vehicle-resolution-adapters";
+import { createVinFactoryConfigurationProof } from "@/lib/mechanic-assistant/factory-configuration";
 
 export type PublicVinLookupResult =
   | { ok: true; href: string; source: "existing" | "nhtsa" }
   | { ok: false; reason: "decode_failed" | "invalid_vin" | "model_not_found" | "upstream_error"; message: string };
 
-export async function lookupPublicVinIdentity(vin: string) {
+export async function lookupPublicVinIdentity(vin: string, includeFactoryConfiguration = false) {
   const existing = await prisma.vehicle.findUnique({
     where: { vin },
     select: { year: true, model: { select: { name: true, slug: true, make: { select: { name: true, slug: true } } } } },
   });
-  if (existing) return {
-    ok: true as const, make: existing.model.make.name, model: existing.model.name, year: existing.year,
-    makeSlug: existing.model.make.slug, modelSlug: existing.model.slug,
-  };
+  if (existing) {
+    const { make, name: model } = existing.model;
+    const decoded = includeFactoryConfiguration ? await nhtsaVinIdentityProvider.decode(vin).catch(() => undefined) : undefined;
+    const matches = decoded?.ok && decoded.identity.year === existing.year
+      && decoded.identity.make.toLowerCase() === make.name.toLowerCase()
+      && decoded.identity.model.toLowerCase() === model.toLowerCase();
+    return {
+      ok: true as const, make: make.name, model, year: existing.year,
+      makeSlug: make.slug, modelSlug: existing.model.slug,
+      factoryConfigurationProof: matches ? createVinFactoryConfigurationProof(vin, decoded.record) : undefined,
+    };
+  }
 
   const { resolution, providerRecord } = await resolveVehicle({
     request: { mode: "VIN", vin }, catalog: prismaVehicleCatalogResolver, vinProvider: nhtsaVinIdentityProvider,
   });
   const candidate = resolution.candidate;
+  const factoryConfigurationProof = includeFactoryConfiguration && providerRecord && getDecodedVinIdentity(providerRecord)
+    ? createVinFactoryConfigurationProof(vin, providerRecord) : undefined;
   if (resolution.status === "RESOLVED" && candidate && candidate.year !== null) return {
     ok: true as const, make: candidate.makeName, model: candidate.modelName, year: candidate.year,
-    makeSlug: candidate.makeSlug, modelSlug: candidate.modelSlug, variant: candidate.variant,
+    makeSlug: candidate.makeSlug, modelSlug: candidate.modelSlug, variant: candidate.variant, factoryConfigurationProof,
   };
   const decoded = providerRecord && getDecodedVinIdentity(providerRecord);
-  if (decoded) return { ok: true as const, ...decoded };
+  if (decoded) return { ok: true as const, ...decoded, factoryConfigurationProof };
   return {
     ok: false as const,
     error: resolution.status === "PROVIDER_UNAVAILABLE" ? "VIN lookup is temporarily unavailable." : "This VIN could not be resolved. Choose a make and model instead.",
