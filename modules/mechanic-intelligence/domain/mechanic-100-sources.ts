@@ -10,6 +10,26 @@ type SourceReference = {
 };
 
 export const mechanic100Sources = {
+  mitsubishiWindowControls: {
+    sourceType: "OEM", title: "Mitsubishi power window operating conditions and controls", revision: "TSB-21-42A-002, 2021",
+    href: "https://static.nhtsa.gov/odi/tsbs/2021/MC-10191964-0001.pdf#page=3",
+    applicability: "Listed Mitsubishi systems illustrate that window lock, retained power and network control affect switch behavior.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  mitsubishiWindowAuto: {
+    sourceType: "OEM", title: "Mitsubishi automatic window travel example", revision: "TSB-19-42A-002REV, October 2019",
+    href: "https://static.nhtsa.gov/odi/tsbs/2019/MC-10167799-9999.pdf#page=1",
+    applicability: "Listed Mitsubishi vehicles illustrate how one-touch operation can be affected separately. Confirm the exact vehicle procedure.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  stellantisFrontWindowCircuit: {
+    sourceType: "OEM", title: "Stellantis front window command and wiring example", revision: "GPOP 9100399, August 2024",
+    href: "https://static.nhtsa.gov/odi/tsbs/2024/MC-11005414-0001.pdf#page=1",
+    applicability: "Front door module-controlled windows in listed 2022–2024 Ram DT vehicles illustrate separate command, wiring and travel checks.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  gmWindowTravel: {
+    sourceType: "OEM", title: "GM side window electrical and mechanical checks", revision: "PI0018B, November 2013",
+    href: "https://static.nhtsa.gov/odi/tsbs/2013/MC-10118862-9999.pdf#page=1",
+    applicability: "Listed GM vehicles illustrate separating motor operation, glass fit and regulator or guide binding. Use the procedure for the fitted circuit and motor.", use: "PUBLIC_LINK_REFERENCE",
+  },
   scionManualTransaxleNoise: {
     sourceType: "OEM", title: "Scion manual transaxle input shaft noise example", revision: "S-SB-0008-13, February 2013",
     href: "https://static.nhtsa.gov/odi/tsbs/2013/MC-10133842-9999.pdf#page=2",

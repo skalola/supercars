@@ -878,3 +878,25 @@ test("uses a same-speed gear comparison for manual transaxle noise", async ({ pa
   await expect(page.getByRole("list", { name: "What to check next" }).last()).toContainText("wheel bearings and tires");
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("uses window switch results and distinguishes one-touch loss", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await first.fill("My passenger window won't go down.");
+  await first.press("Enter");
+  await expect(page.getByText(/Does it fail in the same direction from both/)).toBeVisible();
+  await follow.fill("It works from the driver's switch but not from the passenger switch.");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: "Check the control path for the switch that failed" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+  await page.getByRole("button", { name: "New chat" }).click();
+  await first.fill("The rear window won't move from either switch.");
+  await first.press("Enter");
+  await expect(page.getByText(/Failure from both controls calls for checking what they share/)).toBeVisible();
+  await page.getByRole("button", { name: "New chat" }).click();
+  await first.fill("The driver’s window one-touch function stopped working. It still moves when I hold the switch.");
+  await first.press("Enter");
+  await expect(page.getByRole("heading", { name: "Check the one-touch window function separately" })).toBeVisible();
+});

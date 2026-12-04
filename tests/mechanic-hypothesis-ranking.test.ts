@@ -9,6 +9,29 @@ const configured = { familyId: "no-crank", safety: "UNDETERMINED", architecture:
 const reported = (id: string) => ({ id, provenance: "REPORTED" } as const);
 const verified = (id: string) => ({ id, provenance: "VERIFIED_TEST" } as const);
 
+test("window switch observations and unqualified motor tests keep the source open", () => {
+  const input = { ...configured, familyId: "power-window-inoperative" };
+  const context = reported("window-command-locations-behave-differently");
+  const common = ["exact-window-and-circuit-layout-confirmed", "same-direction-and-operation-mode-tested",
+    "window-lock-and-vehicle-operating-state-accounted-for", "applicable-window-test-used"];
+  const motor = { ...verified("window-drive-fault-isolated-with-valid-inputs"),
+    testConditions: [...common, "supply-and-command-verified", "window-drive-fails-isolated-test"] };
+  const unresolved = rankDiagnosticHypotheses({ ...input, findings: [context, motor] });
+  assert.equal(unresolved.status, "INSUFFICIENT_EVIDENCE");
+  assert.deepEqual(unresolved.contextFindings?.map(({ id }) => id), [context.id]);
+  assert.deepEqual(unresolved.withheldFindingIds, [motor.id]);
+  const isolated = { ...motor, testConditions: [...motor.testConditions, "mechanical-travel-load-isolated"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [context, isolated] }).candidates[0]?.id, "window-drive-fault");
+  const bind = { ...verified("window-glass-or-regulator-bind-localized"),
+    testConditions: [...common, "electrical-drive-operation-verified", "glass-guide-or-regulator-binding-isolated"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [bind] }).candidates[0]?.id, "window-mechanical-travel-fault");
+  const failedCommand = { ...verified("window-command-path-fault-localized"), testConditions: [...common, "failed-input-or-command-localized"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [failedCommand] }).candidates[0]?.id, "window-switch-or-command-path-fault");
+  const feed = { ...verified("window-drive-supply-fault-localized"),
+    testConditions: [...common, "applicable-circuit-load-used", "feed-ground-or-connector-fault-localized"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [feed] }).candidates[0]?.id, "window-drive-feed-or-ground-fault");
+});
+
 test("manual transaxle coast noise needs verified localization before a source is ranked", () => {
   const input = { ...configured, familyId: "differential-noise-on-coast", transmission: "MANUAL_FRICTION_CLUTCH" } as const;
   const context = reported("rolling-noise-changes-on-throttle-lift");

@@ -5,6 +5,7 @@ import { getVehicleCheckProgress } from "./vehicle-check-follow-up";
 import { findVehicleDiagnosticReferences, type DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
 import { weakVentAirflow } from "./hvac-airflow-guidance";
 import { mechanic100Sources } from "./mechanic-100-sources";
+import { getCabinElectricalGuidance } from "./cabin-electrical-guidance";
 
 const educationRequest = /\b(?:what (?:is|are)|how (?:do|does)|what (?:does|do) .{1,60}\bdo|explain|tell me about|difference between|purpose of)\b/i;
 const parkingBrakeAutoRelease = /\b(?:parking brake|handbrake|epb)\b[^.!?]{0,40}\b(?:release automatically|automatically release|auto[- ]release)\b/i;
@@ -35,6 +36,8 @@ export function getVehicleSystemGuidance(message: string, followUp?: string, veh
       sources: [gmHalogenLamp, nissanLedLamp].map(({ title: label, href }) => ({ label, href })),
     };
   }
+  const cabinElectrical = getCabinElectricalGuidance(message);
+  if (cabinElectrical) return cabinElectrical;
   const weakAirflowReported = weakVentAirflow.test(message);
   const symptom = VEHICLE_SYSTEM_KNOWLEDGE.find((system) => system.symptom.test(message) || (system.id === "hvac" && weakAirflowReported));
   if (symptom) {

@@ -2,7 +2,7 @@ import { VEHICLE_SYSTEM_KNOWLEDGE } from "./vehicle-system-knowledge";
 
 type SystemId = (typeof VEHICLE_SYSTEM_KNOWLEDGE)[number]["id"];
 
-// The order reflects an engineering planning choice for the first 100 families.
+// The original 100 families retain their IDs as the coverage plan grows.
 export const mechanic100Plan = {
   "engine-combustion": [
     "cold-start-cylinder-misfire", "warm-idle-misfire", "misfire-under-load", "intermittent-multiple-cylinder-misfire",
@@ -31,6 +31,7 @@ export const mechanic100Plan = {
     "multiple-module-communication-loss", "intermittent-power-loss", "fuse-repeatedly-opens",
     "water-related-electrical-fault", "ground-reference-instability", "lighting-circuit-failure",
   ],
+  "body-interior": ["power-window-inoperative"],
   transmission: [
     "delayed-gear-engagement", "shift-flare", "harsh-shift", "torque-converter-shudder",
     "manual-gear-grind", "clutch-slip", "transmission-temperature-warning",

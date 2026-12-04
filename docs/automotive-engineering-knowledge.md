@@ -242,6 +242,18 @@ The gearbox and final drive can share a housing. Noise that changes with gear or
 | “My stick shift whines when I let off the gas.” | Asks what happened in another gear at about the same road speed on a drive you already took. |
 | “It sounds the same in a different gear at the same road speed.” | Uses the comparison, keeps multiple sources open, and asks the shop to localize the noise before choosing a part. |
 
+### Cabin electrical controls and power windows
+
+Comparing the same window and direction from both controls can identify where to start checking. Vehicle power mode, window lock, and one-touch operation affect the comparison. The offline ranker uses verified findings to separate the request path, loaded power supply, motor response, and resistance in the glass or regulator. It requires an applicable isolated test before favoring a motor fault. This family covers powered side windows. [Mitsubishi window controls](https://static.nhtsa.gov/odi/tsbs/2021/MC-10191964-0001.pdf#page=3) · [Stellantis front window circuitry](https://static.nhtsa.gov/odi/tsbs/2024/MC-11005414-0001.pdf#page=1) · [GM glass and regulator checks](https://static.nhtsa.gov/odi/tsbs/2013/MC-10118862-9999.pdf#page=1)
+
+#### Owner testing for power windows
+
+| Inquiry | What to look for |
+| --- | --- |
+| “My passenger window won’t go down.” Then “It works from the driver’s switch but not from the passenger switch.” | Asks for the same-direction comparison, then focuses on the failed control path and the window lock setting. |
+| “The rear window won’t move from either switch.” | Starts with checks shared by both controls and leaves the motor and regulator as separate possibilities. |
+| “The driver’s window one-touch function stopped working. It still moves when I hold the switch.” | Treats one-touch operation separately and uses the vehicle’s own initialization guidance when applicable. |
+
 ## Diagnostic measurements and competing causes
 
 The first structured discriminator compares two possible explanations for slow cranking on a confirmed conventional 12-volt starter system. A technician's loaded voltage-drop readings distinguish resistance in the starter circuit from a low-output battery. The measurements provide evidence for or against each hypothesis. Further testing can still be needed when both groups of measurements pass or both show a problem. [DENSO starter diagnostics](https://www.denso-am.eu/news/starter-troubleshooting) · [Delco Remy cranking diagnostics](https://www.delcoremy.com/the-latest/2023/june-2023/tech-tip-diagnosing-starter-cranking-problems)

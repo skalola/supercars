@@ -11,11 +11,11 @@ import { getEngineeringAssertion } from "@/modules/mechanic-intelligence/domain/
 test("Mechanic 100 uses valid shared system IDs and reports planned and source-backed families separately", () => {
   const familyIds = Object.values(mechanic100Plan).flat();
   const systemIds = new Set(VEHICLE_SYSTEM_KNOWLEDGE.map(({ id }) => id));
-  assert.equal(new Set(familyIds).size, 100);
-  assert.equal(familyIds.length, 100);
+  assert.equal(new Set(familyIds).size, familyIds.length);
+  assert.equal(familyIds.length, 101);
   assert.ok(Object.keys(mechanic100Plan).every((system) => systemIds.has(system)));
   const coverage = mechanic100Coverage();
-  assert.equal(coverage.total, 100);
+  assert.equal(coverage.total, familyIds.length);
   assert.equal(coverage.sourceBacked, Object.keys(mechanic100Seed).length);
   assert.equal(coverage.planned, coverage.total - coverage.sourceBacked);
   assert.equal(coverage.bySystem.reduce((sum, row) => sum + row.total, 0), coverage.total);
@@ -74,7 +74,7 @@ test("diagnostic coverage counts explicit links separately from engineering cand
   assert.ok(automaticHandling && automaticHandling.engineeringCandidates > 0);
   assert.ok(automaticHandling.diagnosticFamilyIds.includes("harsh-shift"));
   assert.deepEqual(foundation.find(({ id }) => id === "manual-transaxle")?.diagnosticFamilyIds, ["differential-noise-on-coast"]);
-  assert.deepEqual(foundation.find(({ id }) => id === "cabin-electrical-functions")?.diagnosticFamilyIds, []);
+  assert.deepEqual(foundation.find(({ id }) => id === "cabin-electrical-functions")?.diagnosticFamilyIds, ["power-window-inoperative"]);
   assert.deepEqual(report.families.find(({ id }) => id === "ac-only-charging-failure")?.competencyIds, []);
   assert.ok(report.domains.find(({ code }) => code === "L3")?.phase === "PLANNED");
 });

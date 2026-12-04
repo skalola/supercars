@@ -9,6 +9,7 @@ import { timingParkingBrakeEvidence } from "./timing-parking-brake-evidence";
 import { wheelLightEvidence } from "./wheel-light-evidence";
 import { drumFourWheelDriveEvidence } from "./drum-four-wheel-drive-evidence";
 import { thermalBearingEvidence } from "./thermal-bearing-evidence";
+import { cabinElectricalEvidence } from "./cabin-electrical-evidence";
 
 const combustion = ["GASOLINE", "DIESEL", "HYBRID", "PLUG_IN_HYBRID"] as const;
 const allArchitectures = [...combustion, "BATTERY_ELECTRIC"] as const;
@@ -138,6 +139,7 @@ export const mechanic100Seed = {
   ...wheelLightEvidence,
   ...drumFourWheelDriveEvidence,
   ...thermalBearingEvidence,
+  ...cabinElectricalEvidence,
   "no-crank": {
     title: "Starter does not rotate the engine", architectures: combustion, requirements: starterCircuit,
     competencyIds: ["battery-starting-load", "loaded-circuit-behavior"],
