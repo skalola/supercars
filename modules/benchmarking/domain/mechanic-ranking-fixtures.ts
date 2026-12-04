@@ -59,7 +59,15 @@ const cases: readonly Case[] = [
     ],
     expectedStatus: "RANKED", expectedLeader: "coolant-internal-loss" },
   { architecture: "BATTERY_ELECTRIC", requirements: "CONFIRMED", id: "station-only", familyId: "plug-in-charging-interrupted",
-    observations: ["It quits charging at one station."], findings: [reported("alternative-station-works"), verified("failure-isolated-to-station")],
+    observations: ["It quits charging at one station."], findings: [{
+      ...reported("alternative-station-works"),
+      testConditions: ["same-vehicle-and-compatible-equipment-confirmed", "comparable-vehicle-charge-conditions",
+        "normal-completion-or-scheduled-stop-excluded", "shared-external-cable-or-adapter-excluded", "alternate-passed-original-failure-window"],
+      chargingComparison: [
+        { mode: "AC", equipmentKey: "unit-a", supplyKey: "supply-a", outcome: "INTERRUPTED", phase: "ENERGY_TRANSFER" },
+        { mode: "AC", equipmentKey: "unit-b", supplyKey: "supply-b", outcome: "COMPLETED" },
+      ],
+    }],
     expectedStatus: "RANKED", expectedLeader: "station-or-connection-fault" },
   { ...gas, id: "braking-escalation", familyId: "brake-pedal-pulsation", observations: ["My brake pedal went to the floor."],
     findings: [verified("disc-thickness-variation-above-maximum")], expectedStatus: "SAFETY_FIRST" },

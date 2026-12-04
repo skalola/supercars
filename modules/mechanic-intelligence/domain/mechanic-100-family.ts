@@ -1,3 +1,4 @@
+import type { ChargingComparisonRequirement } from "./charging-session-evidence";
 import type { Mechanic100System } from "./mechanic-100-plan";
 import type { Mechanic100SourceId } from "./mechanic-100-sources";
 
@@ -24,6 +25,7 @@ export type DiagnosticObservationDefinition = {
   description: string;
   measurementRequirement?: DiagnosticMeasurementRequirement;
   componentComparisonRequirement?: DiagnosticComponentComparisonRequirement;
+  chargingComparisonRequirement?: ChargingComparisonRequirement;
   requiredTestConditions?: readonly string[];
 };
 

@@ -1,8 +1,9 @@
+import { chargingComparisonMeetsRequirement, type ChargingSessionComparison } from "./charging-session-evidence";
 import type { DiagnosticComponentComparisonRequirement, DiagnosticMeasurementRequirement, DiagnosticObservationDefinition, DiagnosticReadingRequirement, MechanicArchitecture } from "./mechanic-100-family";
 import { getMechanic100Family, MECHANIC_100_VERSION } from "./mechanic-100";
 import { mechanic100Sources } from "./mechanic-100-sources";
 
-export const HYPOTHESIS_RANKING_VERSION = "1.6.0";
+export const HYPOTHESIS_RANKING_VERSION = "1.7.0";
 export const HYPOTHESIS_WEIGHTS = {
   SYMPTOM: { supports: 2, contradicts: -3 },
   REPORTED_TEST: { supports: 3, contradicts: -4 },
@@ -24,6 +25,7 @@ export type DiagnosticFinding = {
   id: string;
   provenance: "REPORTED" | "VERIFIED_TEST";
   measurement?: DiagnosticMeasurementSet;
+  chargingComparison?: ChargingSessionComparison;
   testConditions?: readonly string[];
   componentComparison?: {
     conditions: readonly string[];
@@ -125,8 +127,10 @@ export function rankDiagnosticHypotheses(input: RankingInput) {
     const definition = definitions.get(finding.id);
     const measurement = definition?.measurementRequirement;
     const comparison = definition?.componentComparisonRequirement;
+    const chargingComparison = definition?.chargingComparisonRequirement;
     if ((measurement && !measurementMeetsRequirement(measurement, finding.measurement))
       || (comparison && !componentComparisonMeetsRequirement(comparison, finding.componentComparison))
+      || (chargingComparison && !chargingComparisonMeetsRequirement(chargingComparison, finding.chargingComparison))
       || definition?.requiredTestConditions?.some((condition) => !finding.testConditions?.includes(condition))) {
       withheld.add(finding.id);
       continue;

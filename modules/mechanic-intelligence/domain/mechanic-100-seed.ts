@@ -56,6 +56,18 @@ const sharedCabinCooling = {
   conditions: [...matchedOutlets, "approved-two-outlet-cooling-test-used", "ambient-conditions-match-limits",
     "cooling-stabilized-with-adequate-airflow", "both-zones-confirmed-in-commanded-cooling-position"],
 };
+const comparableChargingConditions = ["same-vehicle-and-compatible-equipment-confirmed", "comparable-vehicle-charge-conditions",
+  "normal-completion-or-scheduled-stop-excluded", "shared-external-cable-or-adapter-excluded"];
+const alternateChargingCompletes = {
+  ...inspectionResult("alternative-station-works", "Charging completes on independent equipment in the same mode and passes the original failure window.",
+    [...comparableChargingConditions, "alternate-passed-original-failure-window"]),
+  chargingComparisonRequirement: "ALTERNATE_COMPLETES",
+} as const satisfies DiagnosticObservationDefinition;
+const chargingInterruptionRepeats = {
+  ...inspectionResult("failure-repeats-across-stations", "A matching interruption recurs in the same charging mode and phase on independent, compatible equipment.",
+    [...comparableChargingConditions, "independent-equipment-verified-operational", "matching-interruption-pattern-confirmed"]),
+  chargingComparisonRequirement: "INTERRUPTION_REPEATS",
+} as const satisfies DiagnosticObservationDefinition;
 const coldSealingConditions = ["affected-cylinder-confirmed", "temperature-matches-failure-window"];
 const coldCompression = {
   readings: [{ id: "cold-cylinder-compression-pressure", unit: "kPa" }],
@@ -337,19 +349,28 @@ export const mechanic100Seed = {
   },
   "plug-in-charging-interrupted": {
     title: "Plug-in charging is interrupted", architectures: ["PLUG_IN_HYBRID", "BATTERY_ELECTRIC"],
-    requirements: ["Identify AC or DC charging and save the exact vehicle and station alerts."],
+    requirements: ["Identify the charging mode and the phase at which the session stopped."],
     symptomVariants: ["starts charging then quits", "charger drops out", "will not charge at one stall"],
     relatedSystems: ["electrical-electronics", "starting-charging"],
+    contextObservations: [{
+      ...inspectionResult("station-fault-reported", "The station displayed an alert during the interrupted session.",
+        ["alert-matches-interrupted-session"]),
+      sources: ["teslaCharge"],
+    }, {
+      ...inspectionResult("vehicle-alert-repeats", "The vehicle displayed the same charging alert across attempts.",
+        ["alerts-match-interrupted-sessions"]),
+      sources: ["teslaCharge"],
+    }],
     hypotheses: [
-      { id: "station-or-connection-fault", description: "The external charging equipment or supply may be interrupting the session.",
-        supports: [symptom("alternative-station-works", "The vehicle charges on alternative comparable equipment."), testResult("station-fault-reported", "The station reports a relevant fault.")],
-        contradicts: [symptom("failure-repeats-across-stations", "The failure repeats on independently operating, compatible stations.")], sources: ["teslaCharge"] },
-      { id: "vehicle-side-charge-fault", description: "The vehicle may have a charging-path or communication fault.",
-        supports: [symptom("vehicle-alert-repeats", "A vehicle-side alert repeats across compatible stations.")],
-        contradicts: [testResult("failure-isolated-to-station", "A controlled test isolates the failure to one external station.")], sources: ["teslaCharge"] },
+      { id: "station-or-connection-fault", description: "The interruption may be specific to the original equipment, connection, or supply.",
+        supports: [alternateChargingCompletes], contradicts: [chargingInterruptionRepeats], sources: ["teslaCharge"] },
+      { id: "vehicle-side-charge-fault", description: "A vehicle-side charging or communication issue may warrant qualified investigation.",
+        supports: [chargingInterruptionRepeats],
+        contradicts: [inspectionResult("failure-isolated-to-station", "The equipment operator documented an external fault that accounts for this particular interruption.",
+          ["station-operator-isolated-fault", "station-fault-matches-session"])], sources: ["teslaCharge"] },
     ],
-    checks: [{ id: "compare-existing-charge-attempts", actor: "OWNER_OBSERVATION", action: "Compare the alerts from attempts already made and note whether alternative equipment worked.",
-      prerequisite: "Record charging mode, equipment, and timing for each attempt.", safety: "Leave damaged connectors and high-voltage components untouched.",
+    checks: [{ id: "compare-existing-charge-attempts", actor: "OWNER_OBSERVATION", action: "Review the alerts and outcomes from charging sessions already recorded.",
+      prerequisite: "Identify each session’s mode, phase, equipment, and whether the equipment shared a power supply.", safety: "Leave damaged connectors and high-voltage components untouched.",
       distinguishes: ["station-or-connection-fault", "vehicle-side-charge-fault"], sources: ["teslaCharge"] }],
     verifiedFinding: "A documented station fault or qualified vehicle test isolates which side of the charging connection caused the interruption.",
     escalation: "A vehicle stop alert, damaged high-voltage hardware, heat, or smoke overrides comparison of charging attempts.",

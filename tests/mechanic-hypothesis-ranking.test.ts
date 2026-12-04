@@ -73,6 +73,71 @@ test("synthetic ranking baseline checks expected ordering and abstention states"
   assert.equal(report.catalogOrderCorrect, 2);
 });
 
+const charging = { ...configured, familyId: "plug-in-charging-interrupted", architecture: "BATTERY_ELECTRIC" } as const;
+const originalCharge = {
+  mode: "AC", equipmentKey: "unit-a", supplyKey: "supply-a", outcome: "INTERRUPTED", phase: "ENERGY_TRANSFER",
+} as const;
+const alternateInterruption = { ...originalCharge, equipmentKey: "unit-b", supplyKey: "supply-b" } as const;
+const chargingConditions = ["same-vehicle-and-compatible-equipment-confirmed", "comparable-vehicle-charge-conditions",
+  "normal-completion-or-scheduled-stop-excluded", "shared-external-cable-or-adapter-excluded"];
+
+test("keeps charging alerts as context and withholds an outcome without comparable sessions", () => {
+  const result = rankDiagnosticHypotheses({ ...charging, findings: [
+    { ...reported("station-fault-reported"), testConditions: ["alert-matches-interrupted-session"] },
+    { ...reported("vehicle-alert-repeats"), testConditions: ["alerts-match-interrupted-sessions"] },
+    verified("alternative-station-works"),
+    verified("failure-isolated-to-station"),
+  ] });
+  assert.equal(result.status, "INSUFFICIENT_EVIDENCE");
+  assert.deepEqual(result.contextFindings?.map(({ id }) => id), ["station-fault-reported", "vehicle-alert-repeats"]);
+  assert.deepEqual(result.withheldFindingIds, ["alternative-station-works", "failure-isolated-to-station"]);
+});
+
+test("uses a completed alternate session for the original equipment and requires the failure window", () => {
+  const finding = {
+    ...reported("alternative-station-works"),
+    chargingComparison: [originalCharge, { mode: "AC", equipmentKey: "unit-b", supplyKey: "supply-b", outcome: "COMPLETED" }],
+  } as const;
+  const incomplete = rankDiagnosticHypotheses({ ...charging, findings: [{ ...finding, testConditions: chargingConditions }] });
+  assert.equal(incomplete.status, "INSUFFICIENT_EVIDENCE");
+  const result = rankDiagnosticHypotheses({ ...charging, findings: [{
+    ...finding, testConditions: [...chargingConditions, "alternate-passed-original-failure-window"],
+  }] });
+  assert.equal(result.status, "RANKED");
+  assert.deepEqual(result.candidates.map(({ id, assessment }) => [id, assessment]), [
+    ["station-or-connection-fault", "SUPPORTED"], ["vehicle-side-charge-fault", "UNASSESSED"],
+  ]);
+});
+
+test("requires independent equipment, power supplies, mode and phase before scoring repeated charging interruptions", () => {
+  const finding = {
+    ...verified("failure-repeats-across-stations"),
+    testConditions: [...chargingConditions, "independent-equipment-verified-operational", "matching-interruption-pattern-confirmed"],
+  };
+  for (const alternate of [
+    { ...alternateInterruption, mode: "DC" },
+    { ...alternateInterruption, equipmentKey: " unit-a " },
+    { ...alternateInterruption, supplyKey: "supply-a" },
+    { ...alternateInterruption, phase: "HANDSHAKE" },
+  ] as const) {
+    const result = rankDiagnosticHypotheses({ ...charging, findings: [{
+      ...finding, chargingComparison: [originalCharge, alternate],
+    }] });
+    assert.equal(result.status, "INSUFFICIENT_EVIDENCE");
+    assert.deepEqual(result.withheldFindingIds, [finding.id]);
+  }
+  const findings = [{ ...finding, chargingComparison: [originalCharge, alternateInterruption] } as const];
+  const result = rankDiagnosticHypotheses({ ...charging, findings });
+  assert.equal(result.status, "RANKED");
+  assert.deepEqual(result.candidates.map(({ id, assessment }) => [id, assessment]), [
+    ["vehicle-side-charge-fault", "SUPPORTED"], ["station-or-connection-fault", "WEAKENED"],
+  ]);
+  assert.doesNotMatch(JSON.stringify(result), /unit-[ab]|supply-[ab]/);
+  assert.equal(rankVehicleInvestigation({
+    ...charging, observations: ["Charging stopped, and I can see damaged orange cables."], findings,
+  }, { profile: MECHANIC_GENERAL_PROFILES.CONSUMER, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] }).status, "SAFETY_FIRST");
+});
+
 test("slow-crank ranking uses only applicable readings that agree with the finding", () => {
   const input = { ...configured, familyId: "slow-crank" };
   const conditions = ["slow-crank-reproduced", "both-drops-from-same-attempt", "manufacturer-test-points-used"];

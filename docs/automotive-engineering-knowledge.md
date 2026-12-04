@@ -193,6 +193,18 @@ These findings help prioritize inspection. Weak cooling at both outlets gives no
 node --import tsx scripts/mechanic-model-lab.ts diagnostic-evidence unequal-vent-temperature
 ```
 
+### Interrupted plug-in charging
+
+Vehicle and station warnings belong to the session record. A warning's display location alone cannot establish which side caused the interruption. Tesla's U.S. 2020–24 Model Y manual illustrates this distinction with alerts that can reflect external charging equipment. Use the applicable vehicle documentation to interpret exact alerts. [Tesla Model Y troubleshooting alerts](https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html)
+
+The offline ranker compares two existing sessions on the same vehicle in the same charging mode, on compatible equipment with independent power supplies. A completed alternate session must pass the original failure window to support investigating the original equipment or connection. A matching failure on independently operating equipment, at the same session phase and with shared external cables or adapters excluded, supports investigating the vehicle side. Comparable vehicle conditions and evidence of an unscheduled interruption are required. These findings prioritize investigation without identifying a failed part. A documented operator diagnosis must account for the exact interruption before it can weaken the vehicle-side hypothesis for that event.
+
+Equipment and supply keys are local to the evidence packet and omitted from the ranking output. The checks use records of sessions already attempted. The existing urgent guidance takes precedence for damaged high-voltage hardware. [NHTSA electric and hybrid vehicle safety](https://www.nhtsa.gov/vehicle-safety/electric-and-hybrid-vehicles)
+
+```sh
+node --import tsx scripts/mechanic-model-lab.ts diagnostic-evidence plug-in-charging-interrupted
+```
+
 ## Build order
 
 1. **Acquire evidence by concept.** Prioritize gaps in A1–A8. For each candidate source, record its publisher, revision, permitted uses, and technical authority using the existing evidence registry and review workflow. Start with narrowly scoped engineering principles and reviewed diagrams or relations where permissions allow. For configuration-specific specifications, procedures, or tolerances, require applicability and an authorized source.
