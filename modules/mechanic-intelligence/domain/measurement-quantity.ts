@@ -18,3 +18,13 @@ export function named(text: string, label: string, unit: string): Reading | unde
   const hits = [...text.matchAll(pattern)];
   return hits.length === 1 ? reading(hits[0][1], hits[0][2]) : undefined;
 }
+
+export function sweepPair(text: string) {
+  const sweepPattern = new RegExp(String.raw`\b(?:sweeps?|swept|swings?|swung|travels?|moved|readings?)\s+(?:from|between)\s+(${numeral})\s*(${lengthUnit})?\s+(?:to|and)\s+(${numeral})\s*(${lengthUnit})(?!\w)`, "gi");
+  const sweeps = [...text.matchAll(sweepPattern)];
+  if (sweeps.length > 1) return [];
+  const sweep = sweeps[0];
+  if (sweep) return [reading(sweep[1], sweep[2] ?? sweep[4]), reading(sweep[3], sweep[4])];
+  return [named(text, "(?:highest|high|maximum) (?:reading|indication)", lengthUnit),
+    named(text, "(?:lowest|low|minimum) (?:reading|indication)", lengthUnit)];
+}

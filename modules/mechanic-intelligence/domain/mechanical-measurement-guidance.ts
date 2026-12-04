@@ -1,7 +1,8 @@
+import { camSupportGuidance } from "./cam-support-guidance";
 import { camDriveGuidance } from "./cam-drive-guidance";
 import { valveSeatGuidance } from "./valve-seat-guidance";
 import { cylinderHeadInspectionGuidance } from "./cylinder-head-inspection-guidance";
-import { connector, lengthUnit, named, numeral, reading, upperLimit } from "./measurement-quantity";
+import { connector, lengthUnit, named, numeral, reading, sweepPair, upperLimit } from "./measurement-quantity";
 import { measurementQuestionStem } from "./measurement-report";
 import { valveSpringGuidance } from "./valve-spring-guidance";
 import { valveLashGuidance } from "./valve-lash-guidance";
@@ -30,16 +31,6 @@ function converterPair(text: string) {
     return paired[1].toLowerCase() === "engine" ? ordered : ordered.reverse();
   }
   return [named(text, engine, rpm), named(text, turbine, rpm)];
-}
-
-function sweepPair(text: string) {
-  const sweepPattern = new RegExp(String.raw`\b(?:sweeps?|swept|swings?|swung|travels?|moved|readings?)\s+(?:from|between)\s+(${numeral})\s*(${lengthUnit})?\s+(?:to|and)\s+(${numeral})\s*(${lengthUnit})(?!\w)`, "gi");
-  const sweeps = [...text.matchAll(sweepPattern)];
-  if (sweeps.length > 1) return [];
-  const sweep = sweeps[0];
-  if (sweep) return [reading(sweep[1], sweep[2] ?? sweep[4]), reading(sweep[3], sweep[4])];
-  return [named(text, "(?:highest|high|maximum) (?:reading|indication)", lengthUnit),
-    named(text, "(?:lowest|low|minimum) (?:reading|indication)", lengthUnit)];
 }
 
 const methods = {
@@ -75,6 +66,8 @@ export function getMechanicalMeasurementGuidance(raw: string, earlier?: string):
     .replace(/\bplus\s+(?=[.\d])/g, "+");
   const sealing = cylinderSealingGuidance(text, earlier);
   if (sealing) return sealing;
+  const camSupport = camSupportGuidance(text, earlier);
+  if (camSupport) return camSupport;
   const camDrive = camDriveGuidance(text, earlier);
   if (camDrive) return camDrive;
   const seat = valveSeatGuidance(text, earlier);

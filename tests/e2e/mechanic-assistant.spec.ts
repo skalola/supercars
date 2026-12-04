@@ -1539,3 +1539,17 @@ test("compares a timing chain inspection with the supplied criterion on mobile",
   await expect(page.getByText(/count of 6 meets the supplied replacement threshold/i)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("compares a camshaft journal reading with the runout limit supplied on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("Intake camshaft on V-blocks. Journal TIR measured .08 mm.");
+  await first.press("Enter");
+  await expect(page.getByText(/what runout limit does the manual give/i)).toBeVisible();
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill(".05 mm");
+  await follow.press("Enter");
+  await expect(page.getByText(/0.03 mm above the supplied maximum/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
