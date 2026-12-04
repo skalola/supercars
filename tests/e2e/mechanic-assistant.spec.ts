@@ -393,6 +393,26 @@ test("changes the coolant-loss check after a reported pressure-test retest", asy
   await expect(answer.getByRole("list", { name: "What to check next" })).toHaveCount(0);
 });
 
+test("distinguishes low-side fuel and diesel filter codes and preserves the exhaust stop warning", async ({ page }) => {
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("P008A");
+  await first.press("Enter");
+  const guidance = page.getByRole("region", { name: "Mechanic guidance" }).last();
+  await expect(guidance).toContainText("Low-side fuel supply pressure too low");
+  await expect(guidance).toContainText("verify feed pressure and pressure-sensor data");
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("New issue: P2463. My DPF says service now.");
+  await follow.press("Enter");
+  await expect(guidance).toContainText("Diesel particulate filter soot accumulation");
+  await expect(guidance).toContainText("soot-load reading");
+  await expect(guidance.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+  await follow.fill("Exhaust system overheated, stop safely now.");
+  await follow.press("Enter");
+  await expect(guidance).toContainText("Stop safely for an overheated exhaust warning");
+  await expect(guidance.getByRole("list", { name: "What to check next" })).toHaveCount(0);
+});
+
 test("retrieves a vehicle-specific bulletin from paraphrased symptoms", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 740 });
   await page.goto("/mechanic");

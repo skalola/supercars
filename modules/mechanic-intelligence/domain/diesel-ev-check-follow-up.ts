@@ -1,4 +1,5 @@
 import type { ConsumerGuidance } from "./consumer-guidance";
+import { dieselFilterCheck, fuelAndDieselReferences } from "./fuel-and-diesel-evidence";
 
 const dieselSource = { label: "Ford Super Duty example of DPF and DEF warning messages", href: "https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2020-Ford-F-250_350_450_550_600-Owners-Manual-version-2_om_EN-US_03_2020.pdf#page=132" };
 const evSource = { label: "Tesla Model Y example of charging-equipment and vehicle alerts", href: "https://www.tesla.com/ownersmanual/2020_2024_modely/en_ae/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html" };
@@ -6,7 +7,7 @@ const evStopSource = { label: "Hyundai examples of EV stop and power-supply warn
 
 const dieselContext = /\b(?:diesel|dpf|def|adblue|exhaust fluid|exhaust filter|particulate filter)\b/i;
 const evContext = /\b(?:ev|hybrid|electric (?:car|vehicle)|tesla|charge port|charging station|traction battery)\b/i;
-const filterService = /\b(?:exhaust (?:filter )?over limit\b[^.!?]{0,16}\bservice now|(?:dpf|exhaust filter)\s+(?:service now|oversaturated|regeneration failed)|regeneration\s+(?:failed|was denied|was refused))\b/i;
+const filterService = /\b(?:exhaust (?:filter )?over limit\b[^.!?]{0,16}\bservice now|(?:dpf|exhaust filter)\s+(?:(?:says|shows)\s+)?(?:service now|oversaturated|regeneration failed)|regeneration\s+(?:failed|was denied|was refused))\b/i;
 const filterCleaning = /\b(?:drive to clean|drive to clean exhaust filter|exhaust filter (?:full|overloaded)|dpf full)\b/i;
 const defFull = /\b(?:def|adblue|(?:diesel )?exhaust fluid)(?: tank)? (?:is |was )?full\b/i;
 const defLow = /\b(?:def|adblue|(?:diesel )?exhaust fluid)(?: tank)? (?:level )?(?:is |was )?(?:low|empty)\b|\b(?:low|empty) (?:def|adblue)\b/i;
@@ -61,8 +62,8 @@ export function getDieselCheckProgress(message: string): FollowUpProgress | unde
   };
   if (filterService.test(message)) return {
     detail: "A filter service warning or a failed regeneration calls for diagnosis before another cleaning attempt.",
-    nextChecks: ["Save the exact warning and any reduced-power status. Ask diesel service to check the soot-load reading, pressure-sensor data, and what blocked regeneration before deciding on service or replacement."],
-    sources: [dieselSource],
+    nextChecks: [dieselFilterCheck.action],
+    sources: [dieselSource, ...fuelAndDieselReferences(dieselFilterCheck.sources)],
   };
   if (defLow.test(message)) return {
     detail: "A low DEF level message calls for confirming the supply before assuming the system has failed.",

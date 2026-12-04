@@ -93,7 +93,7 @@ export const VEHICLE_SYSTEM_KNOWLEDGE: readonly VehicleSystemKnowledge[] = [
     id: "diesel", label: "Diesel starting and aftertreatment",
     concepts: /\b(?:glow plugs?|diesel particulate filters?|dpf|diesel exhaust fluid|adblue|diesel regeneration)\b/i,
     principle: "Glow plugs assist some diesels during cold starts. A diesel particulate filter captures soot, while selective catalytic reduction uses diesel exhaust fluid to reduce nitrogen oxide emissions.",
-    symptom: /\b(?:dpf\s+(?:light|warning|clogg\w*|full|regeneration failed|service now)|diesel particulate filter\s+(?:full|warning)|(?:def|adblue|diesel exhaust fluid)\s+(?:is )?(?:light|warning|fault|low|system fault|level empty)|exhaust (?:filter )?(?:over limit|overloaded|filter full)|glow plug\s+(?:light|warning|fault))\b/i,
+    symptom: /\b(?:dpf\s+(?:(?:says|shows)\s+)?(?:light|warning|clogg\w*|full|regeneration failed|service now)|diesel particulate filter\s+(?:full|warning)|(?:def|adblue|diesel exhaust fluid)\s+(?:is )?(?:light|warning|fault|low|system fault|level empty)|exhaust (?:filter )?(?:over limit|overloaded|filter full)|glow plug\s+(?:light|warning|fault))\b/i,
     title: "Read the exact diesel warning before picking a check",
     discriminator: "A soot-load message, a DEF supply warning, and a glow-system fault point to different systems.",
     nextCheck: "Capture the exact message, any power or restart restriction, and the engine identity. Use the vehicle’s manual for that warning before attempting a regeneration or service.",

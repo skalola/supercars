@@ -7,6 +7,7 @@ import { mechanic100Plan } from "@/modules/mechanic-intelligence/domain/mechanic
 import { mechanic100Seed } from "@/modules/mechanic-intelligence/domain/mechanic-100-seed";
 import { VEHICLE_SYSTEM_KNOWLEDGE } from "@/modules/mechanic-intelligence/domain/vehicle-system-knowledge";
 import { getEngineeringAssertion } from "@/modules/mechanic-intelligence/domain/engineering-assertions";
+import { retrieveDiagnosticFamily } from "@/modules/mechanic-intelligence/domain/retrieve-diagnostic-family";
 
 test("Mechanic 100 uses valid shared system IDs and reports planned and source-backed families separately", () => {
   const familyIds = Object.values(mechanic100Plan).flat();
@@ -54,6 +55,14 @@ test("source-backed families point to scoped sources and distinguish hypotheses 
     assert.ok(sources.length && sources.every(({ href, revision, applicability, use }) =>
       href.startsWith("https://") && revision && applicability && use === "PUBLIC_LINK_REFERENCE"), id);
   }
+});
+
+test("low fuel pressure and diesel filter loading retrieve separately and keep diesel applicability", () => {
+  assert.equal(retrieveDiagnosticFamily(["Fuel pressure drops under acceleration."], ["fuel-delivery"])?.id, "low-fuel-pressure");
+  const filter = retrieveDiagnosticFamily(["The DPF regeneration failed."], ["diesel"]);
+  assert.equal(filter?.id, "diesel-filter-loading");
+  assert.deepEqual(filter?.family.architectures, ["DIESEL"]);
+  assert.equal(retrieveDiagnosticFamily(["The DPF regeneration failed."], ["fuel-delivery"]), undefined);
 });
 
 test("diagnostic coverage counts explicit links separately from engineering candidates and technical review", () => {

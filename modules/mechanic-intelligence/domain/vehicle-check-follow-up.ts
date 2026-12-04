@@ -9,6 +9,7 @@ import { mechanic100Sources } from "./mechanic-100-sources";
 import { getStartingCheckProgress } from "./starting-check-progression";
 import { getCoolingLossProgress, readCoolantPressureResults } from "./cooling-check-progression";
 import { reportsVibrationComparison } from "./driveline-check-progression";
+import { fuelAndDieselReferences, lowFuelPressureCheck } from "./fuel-and-diesel-evidence";
 
 export type PendingVehicleCheck = "BATTERY_TESTS" | "VENT_TEMPERATURES" | "BRAKE_INSPECTION" | "COOLING_OBSERVATION" | "MISFIRE_TEST_RESULTS" | "TRANSMISSION_OBSERVATION" | "DRIVELINE_VIBRATION" | "DIESEL_WARNING" | "EV_CHARGING_RESULT";
 
@@ -57,6 +58,11 @@ export function hasContextualSafetyChange(system: "brakes" | "cooling", message:
 }
 
 export function getVehicleCheckProgress(system: string, message: string): CheckProgress | undefined {
+  if (system === "fuel-delivery" && /\b(?:low fuel pressure|fuel pressure drops?|fuel starvation)\b/i.test(message)) return {
+    detail: "A pressure reading needs the affected circuit and an applicable test. A low scan reading leaves both fuel supply and the reporting signal in scope.",
+    nextChecks: [lowFuelPressureCheck.action, lowFuelPressureCheck.safety],
+    sources: fuelAndDieselReferences(lowFuelPressureCheck.sources),
+  };
   if (system === "diesel") return {
     sources: [], ...getDieselCheckProgress(message), pendingCheck: "DIESEL_WARNING",
   };

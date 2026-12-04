@@ -1,5 +1,6 @@
 import { MAX_DIAGNOSTIC_CODES } from "./diagnostic-catalog";
 import { mechanic100Sources } from "./mechanic-100-sources";
+import { dieselFilterCheck, fuelAndDieselReferences, lowFuelPressureCheck } from "./fuel-and-diesel-evidence";
 
 const { subaruCatalystDiagnosis, toyotaCatalystLeak, gmCamReference, gmCamActuatorOil, hyundaiTransmissionTemperatureSensor } = mechanic100Sources;
 
@@ -10,7 +11,7 @@ type DiagnosticReference = {
   explanation: string;
   nextChecks: readonly string[];
   sources: readonly DiagnosticSource[];
-  family: "MISFIRE" | "FUEL_TRIM" | "EVAP" | "CATALYST" | "BOOST" | "CAM_CRANK" | "TRANSMISSION_TEMPERATURE";
+  family: "MISFIRE" | "FUEL_TRIM" | "FUEL_PRESSURE" | "EVAP" | "CATALYST" | "BOOST" | "CAM_CRANK" | "TRANSMISSION_TEMPERATURE" | "DIESEL_FILTER";
 };
 
 // The references corroborate generic code meanings. Any bulletin procedure or
@@ -75,6 +76,15 @@ const transmissionTemperature = {
 } satisfies Omit<DiagnosticReference, "meaning">;
 
 const references: Readonly<Record<string, DiagnosticReference>> = {
+  P0087: { family: "FUEL_PRESSURE", meaning: "Fuel rail or system pressure below target",
+    explanation: "The controller reported low pressure on the monitored fuel circuit. A supply problem, pressure control issue, or inaccurate pressure signal can produce this result.",
+    nextChecks: [lowFuelPressureCheck.action, lowFuelPressureCheck.safety], sources: fuelAndDieselReferences(lowFuelPressureCheck.sources) },
+  P008A: { family: "FUEL_PRESSURE", meaning: "Low-side fuel supply pressure too low",
+    explanation: "This code reports low pressure on the feed side. The applicable tests distinguish a supply restriction or delivery fault from a pressure-sensing problem.",
+    nextChecks: [lowFuelPressureCheck.action, lowFuelPressureCheck.safety], sources: fuelAndDieselReferences(lowFuelPressureCheck.sources) },
+  P2463: { family: "DIESEL_FILTER", meaning: "Diesel particulate filter soot accumulation",
+    explanation: "The controller reported high estimated soot loading. The technician checks the fitted system, the quality of its sensor data, and regeneration history before selecting a service procedure.",
+    nextChecks: [dieselFilterCheck.action, dieselFilterCheck.safety], sources: fuelAndDieselReferences(dieselFilterCheck.sources) },
   P0711: { ...transmissionTemperature, meaning: "Transmission fluid temperature sensor range or performance" },
   P0712: { ...transmissionTemperature, meaning: "Transmission fluid temperature sensor circuit low input" },
   P0713: { ...transmissionTemperature, meaning: "Transmission fluid temperature sensor circuit high input" },

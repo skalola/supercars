@@ -8,7 +8,7 @@ import { reportsVehicleCheck } from "./vehicle-check-follow-up";
 import { getCabinElectricalGuidance } from "./cabin-electrical-guidance";
 
 const codeSystems = {
-  MISFIRE: "engine-combustion", FUEL_TRIM: "fuel-delivery", EVAP: "exhaust-emissions",
+  MISFIRE: "engine-combustion", FUEL_TRIM: "fuel-delivery", FUEL_PRESSURE: "fuel-delivery", EVAP: "exhaust-emissions", DIESEL_FILTER: "diesel",
   CATALYST: "exhaust-emissions", BOOST: "air-and-boost", CAM_CRANK: "engine-combustion", TRANSMISSION_TEMPERATURE: "transmission",
 };
 const newQuestion = /\b(?:new (?:issue|problem|question)|separate (?:issue|problem|question)|unrelated)\b/i;

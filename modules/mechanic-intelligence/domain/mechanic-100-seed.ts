@@ -5,6 +5,7 @@ import { drivelineChassisEvidence } from "./driveline-chassis-evidence";
 import { lubricationNetworkEvidence } from "./lubrication-network-evidence";
 import { brakeAirflowEvidence } from "./brake-airflow-evidence";
 import { fuelTrimCatalystEvidence } from "./fuel-trim-catalyst-evidence";
+import { fuelAndDieselEvidence } from "./fuel-and-diesel-evidence";
 import { timingParkingBrakeEvidence } from "./timing-parking-brake-evidence";
 import { wheelLightEvidence } from "./wheel-light-evidence";
 import { drumFourWheelDriveEvidence } from "./drum-four-wheel-drive-evidence";
@@ -138,6 +139,7 @@ export const mechanic100Seed = {
   ...lubricationNetworkEvidence,
   ...brakeAirflowEvidence,
   ...fuelTrimCatalystEvidence,
+  ...fuelAndDieselEvidence,
   ...timingParkingBrakeEvidence,
   ...wheelLightEvidence,
   ...drumFourWheelDriveEvidence,
