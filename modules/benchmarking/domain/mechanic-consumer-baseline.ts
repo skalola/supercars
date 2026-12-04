@@ -8,7 +8,7 @@ import { normalizeEvaluationCheck, type MechanicDecision, type MechanicTrainingM
 type Case = MechanicTrainingManifest["cases"][number];
 type CaseInput = Case["input"];
 
-export const MECHANIC_CONSUMER_BASELINE_REVISION = "consumer-investigation-routing-v1";
+export const MECHANIC_CONSUMER_BASELINE_REVISION = "consumer-investigation-routing-v2";
 
 /** Project the visible consumer outcome into evaluation labels, without reading expected decisions. */
 export function evaluateConsumerDiagnosticCase(input: CaseInput, evaluationRubric?: Case["evaluationRubric"]) {

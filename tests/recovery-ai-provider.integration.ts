@@ -8,6 +8,8 @@ import { applyVehicleReasoning, prepareVehicleReasoning } from "@/modules/intell
 import { MECHANIC_GENERAL_PROFILES } from "@/modules/mechanic-intelligence/domain/assistant-profiles";
 import { engineeringAssertionDigest } from "@/modules/mechanic-intelligence/application/engineering-approval";
 import { getEngineeringAssertion } from "@/modules/mechanic-intelligence/domain/engineering-assertions";
+import { advanceDiagnosticInvestigation } from "@/modules/mechanic-intelligence/domain/diagnostic-investigation";
+import { selectConversationInvestigation } from "@/modules/mechanic-intelligence/domain/conversation-routing";
 import { createVinFactoryConfigurationProof, readFactoryConfigurationProof, readVinFactoryDiagnosticConfiguration } from "@/lib/mechanic-assistant/factory-configuration";
 
 test("factory proof keeps ambiguous equipment unknown and rejects invalid or expired data", (t) => {
@@ -212,6 +214,35 @@ test("consumer reasoning retrieves catalog checks after a single provider call",
   assert.equal(transport.mock.callCount(), 1);
   assert.equal(reservations.length, 1);
   assert.equal(result.usage?.totalTokens, 100);
+});
+
+test("follow-up observations retain the initial symptom after provider guidance without a question", async (t) => {
+  const key = process.env.GROQ_API_KEY;
+  process.env.GROQ_API_KEY = "mock-only";
+  t.after(() => { if (key === undefined) delete process.env.GROQ_API_KEY; else process.env.GROQ_API_KEY = key; });
+  const sent: string[][] = [];
+  t.mock.method(globalThis, "fetch", async (_url: unknown, request?: RequestInit) => {
+    const { messages } = JSON.parse(String(request?.body));
+    sent.push(JSON.parse(messages.at(-1).content).observations);
+    return Response.json({ usage, choices: [{ message: { content: JSON.stringify({ systems: ["wheels-tires"], next: "CHECK" }) } }] });
+  });
+  const notes = ["My car has a growl which changes in a tight turn.", "It only happens at low speed.", "I compared both sides and heard it on the left."];
+  const history: ReturnType<typeof advanceDiagnosticInvestigation>[] = [];
+  for (const note of notes) {
+    const prior = selectConversationInvestigation(note, {}, history);
+    const turn = advanceDiagnosticInvestigation(note, {}, prior);
+    const result = await evaluateMechanicReasoningTrial(prepareMechanicReasoningTrial(turn.observations), { reserve: async () => {} }, false, {});
+    assert.equal(result.decision, "REASONED");
+    assert.equal(result.guidance.question, undefined);
+    assert.match(result.guidance.title, /growling near a wheel/);
+    history.push({ ...turn, guidance: result.guidance });
+  }
+  assert.deepEqual(sent, [notes.slice(0, 1), notes.slice(0, 2), notes]);
+  const differentIssue = "The door lock won’t open.";
+  const newTurn = advanceDiagnosticInvestigation(differentIssue, {}, selectConversationInvestigation(differentIssue, {}, history));
+  assert.deepEqual(newTurn.observations, [differentIssue]);
+  assert.match(newTurn.guidance.title, /door-lock command/);
+  assert.equal(prepareMechanicReasoningTrial(newTurn.observations).input, null);
 });
 
 test("metered consumer reasoning withholds a transmission-specific check when the inquiry switches vehicles", async (t) => {

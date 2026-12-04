@@ -298,3 +298,9 @@ The model lab generates the deterministic run, canonical experiment matrix, and 
 Factory configuration proofs now include the decoded make, model and year and a keyed VIN fingerprint. Before applying a proof, the reasoning endpoint checks the active observations for a conflicting explicit year, make and model or a different VIN. A conflict leaves the configuration unverified and lets the existing diagnostic family ask which equipment is fitted. The VIN fingerprint, proof and decoded configuration stay out of the model request. The check adds no database or provider calls. Proofs issued before this change are treated as unverified until the VIN is selected again.
 
 A signed-in local browser test used an isolated PostgreSQL ledger and mocked vPIC and Groq. The matching VIN supported the manual-transaxle check. A conflicting vehicle and an altered proof both withheld it. The five eligible test inquiries each recorded one provider request and 100 mock tokens. Live model comparisons still require a configured preview workspace.
+
+### Follow-up evidence after a suggested check
+
+The investigation previously relied in part on an open question to keep collecting observations. A reasoned answer that suggested a check without asking a question could therefore cause the next test result to lose the original symptom. The shared investigation now retains explicit follow-up conditions, reported checks, retests and corrections within the applicable investigation. Vehicle changes and independent topics still route separately. The provider receives the existing bounded set of the first observation and up to two later observations. This update keeps the input available for reasoning and does not change how the catalog ranks checks.
+
+The deterministic benchmark baseline revision is now `consumer-investigation-routing-v2`. Prepare a fresh benchmark directory to compare against the revised routing.

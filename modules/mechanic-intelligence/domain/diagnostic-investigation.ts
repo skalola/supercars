@@ -6,6 +6,7 @@ import { omitPairedCoolantCodeFromLookup } from "./j1939-references";
 import { resolveConversationVehicle, selectConversationInvestigation, splitDistinctMechanicInquiries } from "./conversation-routing";
 import { isModuleScopedCode, type DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
 import { reportsVehicleCheck } from "./vehicle-check-follow-up";
+import { measurementRevision } from "./measurement-report";
 import { appendInvestigationReport, buildInvestigationState, recordInvestigationReport, scopeInvestigationReports, type InvestigationState } from "./investigation-state";
 
 export type DiagnosticInvestigation = { observations: string[]; guidance: ConsumerGuidance; state: InvestigationState };
@@ -13,6 +14,7 @@ export type DiagnosticInvestigation = { observations: string[]; guidance: Consum
 const unknownReply = /^(?:(?:i(?:['’]m| am) )?(?:not sure|unsure)|(?:i )?(?:don['’]t|do not) know|(?:i )?(?:can['’]t|cannot) (?:tell|check)(?: right now)?)[.!?\s]*$/i;
 const missingTool = /^(?:i |we )?(?:don['’]t have|do not have|haven['’]t got|have no) (?:a |an |the )?(?:scan tool|(?:code |obd2? )?(?:scanner|reader)|(multimeter|volt ?meter|(?:infrared )?thermometer|(?:voltage|pressure) gauge))(?: handy| right now)?[.!?\s]*$/i;
 const scanCollection = /^save (?:the full scan|all (?:the )?scan codes)\b/i;
+const observationFollowUp = /^(?:it (?:still|only|also|no longer|now|happens|starts|stops|gets|goes|changes|stays)\b|(?:i|we|the shop|the technician) (?:checked|tested|measured|compared|retested)\b)/i;
 
 function deferClarification(message: string, guidance: ConsumerGuidance): ConsumerGuidance {
   const tool = missingTool.exec(message.trim());
@@ -42,8 +44,10 @@ export function advanceDiagnosticInvestigation(message: string, identity: Diagno
   const newHeavyDutyQuestion = previous?.guidance.question && startsNewHeavyDutyScan(message, previous.observations.join(". "));
   const newCodeQuestion = (newObdQuestion || newHeavyDutyQuestion)
     && !/\b(?:also|alongside|along with|as well|too)\b/i.test(message);
+  const relatedObservation = previous && !previous.guidance.showParts
+    && (observationFollowUp.test(message.trim()) || Boolean(measurementRevision(message)));
   const continuing = previous && !newCodeQuestion && (previous.guidance.question || previous.guidance.topic === "DIAGNOSTIC_CODE"
-    || previous.guidance.urgency === "IMMEDIATE" || reportedCheck) ? previous : undefined;
+    || previous.guidance.urgency === "IMMEDIATE" || reportedCheck || relatedObservation) ? previous : undefined;
   const before = continuing?.state.reports ?? [];
   const latest = recordInvestigationReport(message, (before.at(-1)?.ordinal ?? 0) + 1, reportedCheck ? previous?.guidance.pendingCheck : undefined);
   const reports = appendInvestigationReport(before, latest);
