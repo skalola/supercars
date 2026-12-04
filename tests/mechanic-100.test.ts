@@ -72,7 +72,8 @@ test("diagnostic coverage counts explicit links separately from engineering cand
   assert.ok(!cranking?.diagnosticFamilyIds.includes("ac-only-charging-failure"));
   const automaticHandling = foundation.find(({ id }) => id === "automatic-unit-handling");
   assert.ok(automaticHandling && automaticHandling.engineeringCandidates > 0);
-  assert.deepEqual(automaticHandling.diagnosticFamilyIds, []);
+  assert.ok(automaticHandling.diagnosticFamilyIds.includes("harsh-shift"));
+  assert.deepEqual(foundation.find(({ id }) => id === "manual-transaxle")?.diagnosticFamilyIds, []);
   assert.deepEqual(report.families.find(({ id }) => id === "ac-only-charging-failure")?.competencyIds, []);
   assert.ok(report.domains.find(({ code }) => code === "L3")?.phase === "PLANNED");
 });

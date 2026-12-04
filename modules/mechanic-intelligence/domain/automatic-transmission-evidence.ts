@@ -33,6 +33,26 @@ const shudderTracksClutch = verifiedDiagnosticResult("shudder-tracks-converter-s
 const shudderPersists = verifiedDiagnosticResult("shudder-persists-outside-converter-slip-control",
   "The same vibration persists with the converter clutch released or fully locked.",
   [...shudderConditions, "same-shudder-present-released-or-locked"]);
+const harshShiftConditions = ["exact-transmission-and-affected-shift-confirmed", "applicable-service-procedure-used", "matched-harsh-shift-event-reviewed"];
+const adaptResolved = verifiedDiagnosticResult("harsh-shift-resolved-by-documented-post-install-setup",
+  "The shop verified a missing or incorrect required setup and the matched harsh shift resolved after that correction alone.",
+  [...harshShiftConditions, "install-and-required-setup-documented", "setup-deficit-verified-before-correction",
+    "setup-only-correction-with-matched-recheck", "harsh-shift-no-longer-present"]);
+const adaptCleared = verifiedDiagnosticResult("harsh-shift-persists-with-applicable-setup-verified",
+  "The applicable calibration and learning requirements are verified and the matched symptom persists.",
+  [...harshShiftConditions, "current-calibration-and-required-learn-confirmed", "harsh-shift-persists"]);
+const harnessFault = verifiedDiagnosticResult("transmission-external-control-circuit-fault-localized",
+  "The affected shift was linked to a localized fault at the external transmission harness or connector.",
+  [...harshShiftConditions, "external-circuit-fault-localized-by-test", "affected-command-and-circuit-fault-linked"]);
+const harnessClear = verifiedDiagnosticResult("transmission-external-control-circuit-verified",
+  "The external control harness meets applicable checks for the affected shift under representative conditions.",
+  [...harshShiftConditions, "applicable-external-circuit-passes-under-matched-conditions"]);
+const internalLeak = verifiedDiagnosticResult("internal-clutch-apply-circuit-leak-localized",
+  "An applicable test isolates an internal hydraulic leak to the clutch apply circuit involved in the affected shift.",
+  [...harshShiftConditions, "clutch-apply-sequence-mapped-to-affected-shift", "internal-leak-localized-by-validated-procedure"]);
+const internalLeakClear = verifiedDiagnosticResult("affected-clutch-apply-circuit-meets-leak-test",
+  "The correctly identified internal clutch apply circuit meets its applicable leak criteria.",
+  [...harshShiftConditions, "clutch-apply-sequence-mapped-to-affected-shift", "affected-circuit-passes-validated-leak-test"]);
 
 export const automaticTransmissionEvidence = {
   "delayed-gear-engagement": {
@@ -80,6 +100,39 @@ export const automaticTransmissionEvidence = {
       engineeringAssertionIds: ["ideal-gear-speed-ratio"],
     }],
     verifiedFinding: "The trace separates a late upshift ratio transition from RPM behavior consistent with a commanded downshift.",
+  },
+  "harsh-shift": {
+    ...configuration,
+    title: "Harsh shift in a stepped automatic transmission",
+    competencyIds: ["automatic-unit-handling", "automatic-internal-reactions", "automatic-shift-behavior"],
+    requirements: ["Confirm the exact stepped automatic and whether the event happens moving between gears or when selecting a range from a stop."],
+    symptomVariants: ["transmission bangs into third", "hard upshift since the transmission was replaced", "harsh shift even after the relearn"],
+    contextObservations: [{
+      id: "harsh-shift-after-transmission-install-reported", kind: "SYMPTOM",
+      description: "Harsh shifting reportedly began after installation or related service. The timing provides context.",
+      sources: ["gmShiftAdaptation"],
+    }],
+    hypotheses: [
+      { id: "post-install-transmission-setup-contribution", description: "Missing or incorrect required post-install setup may contribute to the shift.",
+        supports: [adaptResolved], contradicts: [adaptCleared], sources: ["gmShiftAdaptation"] },
+      { id: "external-transmission-control-circuit-fault", description: "An external transmission control circuit fault may affect the shift.",
+        supports: [harnessFault], contradicts: [harnessClear], sources: ["genesisShiftHarness"] },
+      { id: "internal-transmission-clutch-apply-leak", description: "An internal clutch apply circuit may lose hydraulic pressure during the affected shift.",
+        supports: [internalLeak], contradicts: [internalLeakClear], sources: ["fordInternalClutchLeak", "fordClutchCircuitTest"] },
+    ],
+    checks: [
+      { id: "review-installed-transmission-setup-and-control", actor: "TECHNICIAN_TEST",
+        action: "Review the installation record, applicable calibration and learning status, and circuit checks for the affected shift.",
+        prerequisite: "Verify the installed unit and record the shift, load and temperature in the existing shop report.",
+        safety, distinguishes: ["post-install-transmission-setup-contribution", "external-transmission-control-circuit-fault"],
+        sources: ["gmShiftAdaptation", "genesisShiftHarness"] },
+      { id: "verify-internal-clutch-apply-circuit", actor: "TECHNICIAN_TEST",
+        action: "Review the result of the applicable internal leak test for the clutch apply circuit involved in the recorded shift.",
+        prerequisite: "Identify the applied elements from the exact transmission’s shift sequence and use its validated test.",
+        safety, distinguishes: ["internal-transmission-clutch-apply-leak"], sources: ["fordInternalClutchLeak", "fordClutchCircuitTest"],
+        engineeringAssertionIds: ["ideal-gear-speed-ratio"] },
+    ],
+    verifiedFinding: "A matched comparison verifies a setup contribution, a localized external circuit fault, or a qualifying leak in the relevant internal clutch apply circuit.",
   },
   "torque-converter-shudder": {
     ...configuration,

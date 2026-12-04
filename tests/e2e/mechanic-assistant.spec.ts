@@ -846,3 +846,19 @@ test("distinguishes a transmission temperature code from a stop warning and esca
   await expect(page.getByRole("heading", { name: "Keep the engine off after a new knock following oil service" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("uses replacement context for a harsh shift and escalates later loss of drive", async ({ page }) => {
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await first.fill("My automatic shifts hard into third.");
+  await first.press("Enter");
+  await expect(page.getByText("Did it begin after any transmission repair or replacement?")).toBeVisible();
+  await follow.fill("Yes, the transmission was replaced last week.");
+  await follow.press("Enter");
+  await expect(page.getByRole("list", { name: "What to check next" }).last()).toContainText("required calibration and relearn");
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+  await follow.fill("Now it won't engage any gear.");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: "Stop safely if the vehicle loses drive" })).toBeVisible();
+});

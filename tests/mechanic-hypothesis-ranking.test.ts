@@ -9,6 +9,32 @@ const configured = { familyId: "no-crank", safety: "UNDETERMINED", architecture:
 const reported = (id: string) => ({ id, provenance: "REPORTED" } as const);
 const verified = (id: string) => ({ id, provenance: "VERIFIED_TEST" } as const);
 
+test("post-install shift timing and an incomplete leak test leave the cause open", () => {
+  const input = { ...configured, familyId: "harsh-shift", transmission: "STEPPED_TORQUE_CONVERTER" } as const;
+  const common = ["exact-transmission-and-affected-shift-confirmed", "applicable-service-procedure-used", "matched-harsh-shift-event-reviewed"];
+  const history = reported("harsh-shift-after-transmission-install-reported");
+  const leak = { ...verified("internal-clutch-apply-circuit-leak-localized"),
+    testConditions: [...common, "clutch-apply-sequence-mapped-to-affected-shift"] };
+  const unresolved = rankDiagnosticHypotheses({ ...input, findings: [history, leak] });
+  assert.equal(unresolved.status, "INSUFFICIENT_EVIDENCE");
+  assert.deepEqual(unresolved.contextFindings?.map(({ id }) => id), [history.id]);
+  assert.deepEqual(unresolved.withheldFindingIds, [leak.id]);
+  const setup = { ...verified("harsh-shift-resolved-by-documented-post-install-setup"),
+    testConditions: [...common, "install-and-required-setup-documented", "setup-deficit-verified-before-correction",
+      "setup-only-correction-with-matched-recheck", "harsh-shift-no-longer-present"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [history, setup] }).candidates[0]?.id, "post-install-transmission-setup-contribution");
+  const setupVerified = { ...verified("harsh-shift-persists-with-applicable-setup-verified"),
+    testConditions: [...common, "current-calibration-and-required-learn-confirmed", "harsh-shift-persists"] };
+  const complete = { ...leak, testConditions: [...leak.testConditions, "internal-leak-localized-by-validated-procedure"] };
+  const ranked = rankDiagnosticHypotheses({ ...input, findings: [history, setupVerified, complete] });
+  assert.equal(ranked.candidates[0]?.id, "internal-transmission-clutch-apply-leak");
+  assert.equal(ranked.candidates.find(({ id }) => id === "post-install-transmission-setup-contribution")?.assessment, "WEAKENED");
+  assert.equal(ranked.candidates.find(({ id }) => id === "external-transmission-control-circuit-fault")?.assessment, "UNASSESSED");
+  const external = { ...verified("transmission-external-control-circuit-fault-localized"),
+    testConditions: [...common, "external-circuit-fault-localized-by-test", "affected-command-and-circuit-fault-linked"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [history, external] }).candidates[0]?.id, "external-transmission-control-circuit-fault");
+});
+
 test("a transmission warning, measured heat, and a signal fault require different evidence", () => {
   const input = { ...configured, familyId: "transmission-temperature-warning", transmission: "STEPPED_TORQUE_CONVERTER" } as const;
   const warning = reported("transmission-temperature-warning-recorded");

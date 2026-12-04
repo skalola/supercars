@@ -10,6 +10,26 @@ type SourceReference = {
 };
 
 export const mechanic100Sources = {
+  gmShiftAdaptation: {
+    sourceType: "OEM", title: "GM transmission shift adaptation and post-repair checks", revision: "16-NA-019, July 2024",
+    href: "https://static.nhtsa.gov/odi/tsbs/2024/MC-11005020-0001.pdf#page=2",
+    applicability: "Listed GM eight-speed applications illustrate how adaptation and calibration relate to repair and shift feel. Confirm the exact vehicle procedure.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  genesisShiftHarness: {
+    sourceType: "OEM", title: "Genesis harsh-shift transmission wiring checks", revision: "21-AT-010HG, 2021",
+    href: "https://static.nhtsa.gov/odi/tsbs/2021/MC-10253037-0001.pdf#page=2",
+    applicability: "Listed Genesis vehicles illustrate checking the transmission control harness and verifying the symptom after repair.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  fordInternalClutchLeak: {
+    sourceType: "OEM", title: "Ford harsh shift and internal clutch circuit leak example", revision: "25-2475, October 2025",
+    href: "https://static.nhtsa.gov/odi/tsbs/2025/MC-11024874-0001.pdf#page=1",
+    applicability: "Listed North American 10R80 applications illustrate a localized internal clutch circuit leak. No fault or bulletin applicability is implied for another configuration.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  fordClutchCircuitTest: {
+    sourceType: "OEM", title: "Ford vehicle-specific clutch circuit leak test", revision: "SSM 54719",
+    href: "https://static.nhtsa.gov/odi/tsbs/2026/MC-11031262-0001.pdf#page=1",
+    applicability: "Listed 2021–2026 10R80 applications illustrate the need for a validated internal clutch circuit test. Use the current procedure for the actual unit.", use: "PUBLIC_LINK_REFERENCE",
+  },
   fordTransmissionStop: {
     sourceType: "OEM", title: "Ford transmission overtemperature stop warning", revision: "Owner's manual, Information Messages",
     href: "https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G1724557&Uid=G1724555&buildtype=web&countryCode=USA&div=f&languageCode=en&userMarket=CAN&vFilteringEnabled=False&variantid=3618",

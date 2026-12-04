@@ -220,6 +220,17 @@ Oil service timing and reported metal debris are context. A documented inspectio
 | “P0711 showed up on my scanner.” Then “The dash now says Transmission Overtemperature Stop Safely.” | Explains the signal code first. The warning changes the reply to safe stopping and following the vehicle’s cooldown instructions. |
 | “The engine started knocking after an oil change.” | Advises keeping the engine off and arranging assistance. Leaves bearing condition and oil delivery for separate verification. |
 
+### Harsh shifts after transmission replacement
+
+For a confirmed stepped automatic, a harsh shift that begins after replacement directs attention to the installation record. The ranker requires a documented setup deficit and a matched recheck after correcting that deficit alone before crediting calibration or adaptive learning. It weighs an external circuit fault separately and requires a validated leak test for the internal clutch circuit involved in the affected shift. The cited bulletins apply to specific configurations. [GM shift adaptations](https://static.nhtsa.gov/odi/tsbs/2024/MC-11005020-0001.pdf#page=2) · [Genesis harness checks](https://static.nhtsa.gov/odi/tsbs/2021/MC-10253037-0001.pdf#page=2) · [Ford clutch circuit test](https://static.nhtsa.gov/odi/tsbs/2026/MC-11031262-0001.pdf#page=1)
+
+#### Owner testing for harsh shifts
+
+| Inquiry | What to look for |
+| --- | --- |
+| “My automatic shifts hard into third.” Then “Yes, the transmission was replaced last week.” | Uses the repair timing to ask about the fitted unit, calibration and relearn, fluid level, and connector. Leaves internal failure unconfirmed. |
+| Continue with “Now it won’t engage any gear.” | Switches to stop guidance and roadside assistance. |
+
 ## Diagnostic measurements and competing causes
 
 The first structured discriminator compares two possible explanations for slow cranking on a confirmed conventional 12-volt starter system. A technician's loaded voltage-drop readings distinguish resistance in the starter circuit from a low-output battery. The measurements provide evidence for or against each hypothesis. Further testing can still be needed when both groups of measurements pass or both show a problem. [DENSO starter diagnostics](https://www.denso-am.eu/news/starter-troubleshooting) · [Delco Remy cranking diagnostics](https://www.delcoremy.com/the-latest/2023/june-2023/tech-tip-diagnosing-starter-cranking-problems)
