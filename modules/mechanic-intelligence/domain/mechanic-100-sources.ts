@@ -1,3 +1,4 @@
+import { oilLevelSources } from "./oil-level-sources";
 import { coolingSources } from "./cooling-sources";
 import { airAndBoostSources } from "./air-and-boost-sources";
 import { engineCombustionSources } from "./engine-combustion-sources";
@@ -16,17 +17,13 @@ type SourceReference = {
 export const mechanic100Sources = {
   ...fuelAndDieselSources,
   ...coolingSources,
+  ...oilLevelSources,
   ...airAndBoostSources,
   ...engineCombustionSources,
   hondaDoorActuator: {
     sourceType: "OEM", title: "Honda example of a confirmed door-lock actuator fault", revision: "Product update 14-083, January 2015",
     href: "https://static.nhtsa.gov/odi/tsbs/2015/CSC-10057462-8135.pdf#page=1",
     applicability: "Listed CR-V campaign vehicles illustrate a possible actuator fault. This does not determine applicability to another vehicle.", use: "PUBLIC_LINK_REFERENCE",
-  },
-  gmOilLeakIsolation: {
-    sourceType: "OEM", title: "GM oil-filter area leak identification example", revision: "PIP5392, April 2016",
-    href: "https://static.nhtsa.gov/odi/tsbs/2016/SB-10083859-5448.pdf#page=1",
-    applicability: "Specified GM V6 applications illustrate distinguishing a filter seal from a nearby gasket or sealing surface.", use: "PUBLIC_LINK_REFERENCE",
   },
   mitsubishiWindowControls: {
     sourceType: "OEM", title: "Mitsubishi power window operating conditions and controls", revision: "TSB-21-42A-002, 2021",

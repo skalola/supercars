@@ -1,3 +1,4 @@
+import { oilLevelEvidence } from "./oil-level-evidence";
 import { coolingEvidence } from "./cooling-evidence";
 import { airAndBoostEvidence } from "./air-and-boost-evidence";
 import { engineCombustionEvidence } from "./engine-combustion-evidence";
@@ -146,6 +147,7 @@ export const mechanic100Seed = {
   ...fuelAndDieselEvidence,
   ...fuelDeliveryEvidence,
   ...coolingEvidence,
+  ...oilLevelEvidence,
   ...airAndBoostEvidence,
   ...engineCombustionEvidence,
   ...timingParkingBrakeEvidence,

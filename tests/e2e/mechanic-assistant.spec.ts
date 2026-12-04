@@ -1184,3 +1184,18 @@ test("escalates a cooling-code inquiry when the gauge subsequently reaches red",
   await expect(page.getByRole("heading", { name: "Pull over safely for an overheating engine" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("uses service timing to refine an oil leak inquiry before escalating an oil-pressure warning", async ({ page }) => {
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("My engine is leaking oil");
+  await first.press("Enter");
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("It started right after an oil change");
+  await follow.press("Enter");
+  await expect(page.getByRole("list", { name: "What to check next" }).last()).toContainText("distinguish spilled oil from a fresh leak");
+  await follow.fill("Now the oil pressure light is on");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: "Stop safely for an oil-pressure warning" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

@@ -29,7 +29,15 @@ const urgentSignals: readonly { match: RegExp; guidance: ConsumerGuidance }[] = 
     },
   },
   {
-    match: /\b(?:low oil pressure|oil pressure (?:is low|low|warning|light)|red oil (?:light|warning))\b/i,
+    match: /\b(?:engine oil (?:is )?(?:pouring|gushing) out|engine (?:is )?(?:pouring|gushing) oil)\b/i,
+    guidance: {
+      urgency: "IMMEDIATE", title: "Stop safely for rapid engine oil loss",
+      detail: "Pull over safely, switch off the engine and arrange roadside assistance. Keep the engine off while the leak and oil level are checked.",
+      sources: [mechanic100Sources.gmOilUseAndDilution, mechanic100Sources.hondaOilPressureWarning].map(({ title: label, href }) => ({ label, href })),
+    },
+  },
+  {
+    match: /\b(?:(?:low|zero) oil pressure|no oil pressure(?! (?:issues?|problems?|codes?|faults?|sensor)\b)|oil[- ]pressure (?:is low|low|warning|light)|red oil (?:light|warning))\b/i,
     guidance: {
       urgency: "IMMEDIATE", title: "Stop safely for an oil-pressure warning",
       detail: "If the oil-pressure warning is on while the engine is running, pull over safely and switch off the engine. Follow the owner’s manual and arrange service before driving again if the warning remains or returns.",
@@ -71,5 +79,6 @@ const urgentSignals: readonly { match: RegExp; guidance: ConsumerGuidance }[] = 
 ];
 
 export function getAdditionalUrgentVehicleGuidance(message: string) {
-  return urgentSignals.find(({ match }) => match.test(message))?.guidance;
+  const activeReport = message.replace(/\b(?:no|without) (?:red )?(?:low[- ]oil[- ]pressure|oil[- ]pressure|oil) (?:warning|light)\b|\b(?:oil[- ]pressure (?:light|warning)|red oil light) (?:is (?:not on|off)|never came on)\b(?! (?:and on|steadily|continuously))/gi, "");
+  return urgentSignals.find(({ match }) => match.test(activeReport))?.guidance;
 }
