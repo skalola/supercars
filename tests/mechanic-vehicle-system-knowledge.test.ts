@@ -17,7 +17,7 @@ const systemPrompts: Record<string, string> = {
   driveline: "There is a differential noise",
   brakes: "My ABS warning light is on",
   "steering-suspension": "My steering feels loose",
-  "wheels-tires": "My tire keeps losing air",
+  "wheels-tires": "Low tire pressure warning",
   "electrical-electronics": "Several warning lights appeared together",
   hvac: "The A/C blows warm",
   restraints: "The airbag light stays on",

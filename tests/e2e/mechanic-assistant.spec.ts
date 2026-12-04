@@ -1271,3 +1271,19 @@ test("uses a parked air-suspension observation and prioritizes a later stop warn
   await expect(page.getByRole("heading", { name: "Stop safely for the suspension height warning" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("narrows the tire warning by lamp sequence and escalates a later sidewall bulge", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("My TPMS light stays on");
+  await first.press("Enter");
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("It flashes for a minute, then stays on");
+  await follow.press("Enter");
+  await expect(page.getByRole("list", { name: "What to check next" }).last()).toContainText("save the TPMS faults");
+  await follow.fill("I can see a bubble on the sidewall");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: "Stop safely and keep the damaged tire out of service" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

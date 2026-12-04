@@ -376,3 +376,7 @@ Coverage is 81 of 101 families, with 20 planned. These four additions await owne
 Mechanic 100 version 2.37.0 covers all seven planned steering and suspension families. Five additions cover heavy steering, an off-center steering wheel, repeated bounce, uneven ride height and interrupted steering assist. Checks depend on the installed assist or suspension, tracking behavior and localized findings. A sudden assist change or a suspension stop message takes priority. The air-suspension follow-up distinguishes measured loss while parked from a commanded height change.
 
 Overall coverage is 86 of 101 families, with 15 planned. These five additions await owner testing. The deterministic baseline revision is `consumer-investigation-routing-v20`.
+
+Mechanic 100 version 2.38.0 completes all five planned wheel and tire families. The four additions cover recurring air loss, road-speed vibration, uneven wear and a tire-pressure warning despite reportedly normal readings. The Assistant distinguishes cold placard checks from warm or unreferenced readings, recognizes a flashing-then-solid warning, and gives priority to reported rapid deflation or structural damage. A radial force variation finding requires a qualified loaded measurement and a documented applicable limit.
+
+Coverage is 90 of 101 families, with 11 planned. The four additions await owner testing. The deterministic baseline revision is `consumer-investigation-routing-v21`.

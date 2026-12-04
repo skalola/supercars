@@ -1,3 +1,4 @@
+import { getTireDamageGuidance } from "./wheel-tire-guidance";
 import { getSteeringSuspensionGuidance } from "./steering-suspension-guidance";
 import { getBrakeGuidance } from "./brake-guidance";
 import { getElectricalCircuitGuidance, reportsElectricalSmoke } from "./electrical-circuit-guidance";
@@ -99,6 +100,8 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
     sources: [transmissionStopSource],
   };
 
+  const damagedTire = getTireDamageGuidance(message);
+  if (damagedTire) return damagedTire;
   const brake = getBrakeGuidance(message);
   if (brake?.urgency === "IMMEDIATE") return brake;
   const steering = getSteeringSuspensionGuidance(message, followUp);
@@ -227,7 +230,7 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
     };
   }
 
-  const symptomGuidance = brake ?? steering ?? getAirAndBoostGuidance(message) ?? getEngineCombustionGuidance(message) ?? triageUnresolvedSymptom(message, Boolean(followUp)) ?? getVehicleSystemGuidance(message, followUp, vehicle);
+  const symptomGuidance = brake ?? steering ?? getAirAndBoostGuidance(message) ?? getEngineCombustionGuidance(message) ?? triageUnresolvedSymptom(message, followUp) ?? getVehicleSystemGuidance(message, followUp, vehicle);
   if (symptomGuidance) return symptomGuidance;
 
   const topic = topics.find(({ match }) => match.test(message));

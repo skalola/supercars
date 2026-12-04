@@ -1,4 +1,4 @@
-import { normalizeDiagnosticWording } from "./diagnostic-wording";
+import { normalizeDiagnosticWording, normalizeWheelTireWording } from "./diagnostic-wording";
 import { listSourceBackedMechanicFamilies, MECHANIC_100_VERSION } from "./mechanic-100";
 import { measurementRevision } from "./measurement-report";
 
@@ -8,7 +8,7 @@ const commonWords = new Set("a an the my our it that this car truck vehicle agai
 const excludedClause = /\b(?:never|no longer|ruled out|not|without|neither)\b/i;
 
 function terms(text: string) {
-  return (text.match(/[a-z0-9]+/g) ?? [])
+  return (normalizeWheelTireWording(text).match(/[a-z0-9]+/g) ?? [])
     .filter((term) => term.length > 1 && !commonWords.has(term))
     .map((term) => term.length > 4 ? term.replace(/(?:ing|ed|s)$/, "") : term);
 }

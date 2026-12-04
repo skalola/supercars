@@ -1,3 +1,4 @@
+import { wheelTireSources } from "./wheel-tire-sources";
 import { steeringSuspensionSources } from "./steering-suspension-sources";
 import { brakeSources } from "./brake-sources";
 import { drivelineMotionSources } from "./driveline-motion-sources";
@@ -24,6 +25,7 @@ export const mechanic100Sources = {
   ...coolingSources,
   ...oilLevelSources,
   ...startingChargingSources,
+  ...wheelTireSources,
   ...steeringSuspensionSources,
   ...brakeSources,
   ...drivelineMotionSources,

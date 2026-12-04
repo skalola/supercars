@@ -1,3 +1,4 @@
+import { wheelTireEvidence } from "./wheel-tire-evidence";
 import { steeringSuspensionEvidence } from "./steering-suspension-evidence";
 import { brakeEvidence } from "./brake-evidence";
 import { drivelineMotionEvidence } from "./driveline-motion-evidence";
@@ -131,6 +132,7 @@ export const mechanic100Seed = {
   ...automaticTransmissionEvidence,
   ...drivelineChassisEvidence,
   ...lubricationNetworkEvidence,
+  ...wheelTireEvidence,
   ...steeringSuspensionEvidence,
   ...brakeAirflowEvidence,
   ...fuelTrimCatalystEvidence,

@@ -1,3 +1,4 @@
+import { matchWheelTire } from "./wheel-tire-guidance";
 import { matchSteeringSuspension } from "./steering-suspension-guidance";
 import { matchBrakeFamily } from "./brake-guidance";
 import { matchDrivelineMotion } from "./driveline-motion-guidance";
@@ -33,6 +34,7 @@ function subjectOf(message: string) {
   if (matchBrakeFamily(text)) return "brakes";
   if (matchSteeringSuspension(text)) return "steering-suspension";
   if (matchDrivelineMotion(text)) return "driveline";
+  if (matchWheelTire(text)) return "wheels-tires";
   if (getElectricalCircuitGuidance(text)) return "electrical-electronics";
   if (getStartingChargingGuidance(text)) return "starting-charging";
   if (getOilLevelGuidance(text)) return "lubrication";
