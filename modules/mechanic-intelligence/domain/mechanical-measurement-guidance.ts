@@ -1,3 +1,4 @@
+import { valveMotionGuidance } from "./valve-motion-guidance";
 import { cylinderSealingGuidance } from "./cylinder-sealing-guidance";
 import { converterStatorGuidance } from "./converter-stator-guidance";
 import { transmissionLinePressure } from "./transmission-line-pressure";
@@ -87,6 +88,8 @@ export function getMechanicalMeasurementGuidance(raw: string, earlier?: string):
     .replace(/\bplus\s+(?=[.\d])/g, "+");
   const sealing = cylinderSealingGuidance(text, earlier);
   if (sealing) return sealing;
+  const motion = valveMotionGuidance(text, earlier);
+  if (motion) return motion;
   const pressure = transmissionLinePressure(text, earlier);
   if (pressure) return pressure;
   const stator = converterStatorGuidance(text, earlier);

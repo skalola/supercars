@@ -1,3 +1,4 @@
+import { valveMotionEvidence } from "./valve-motion-evidence";
 import { cylinderSealingEvidence } from "./cylinder-sealing-evidence";
 import { mechanicalMeasurements, transmissionServiceEvidence } from "./mechanical-measurement-evidence";
 import { automotiveCompetencyCoverage, getAutomotiveCompetency } from "./automotive-competencies";
@@ -104,6 +105,7 @@ type Assertion = Readonly<{
 const assertions: readonly Assertion[] = [
   ...Object.values(mechanicalMeasurements),
   ...Object.values(cylinderSealingEvidence),
+  ...Object.values(valveMotionEvidence),
   ...Object.values(transmissionServiceEvidence),
   {
     id: "net-torque-and-inertia",

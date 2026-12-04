@@ -1426,3 +1426,17 @@ test("localizes a cylinder leak from the outlet supplied in a mobile follow-up",
   await expect(page.getByRole("heading", { name: "Check exhaust valve sealing" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("compares recorded valve travel after a low-compression follow-up on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("Cylinder 4 leak-down at compression TDC. Low cranking compression. Leakage is normal.");
+  await first.press("Enter");
+  await expect(page.getByText(/did the shop find reduced valve lift/i)).toBeVisible();
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("Intake valve lift at the retainers, same lift mode. Cylinder 2: 10.2 mm, cylinder 4: 8.5 mm.");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: "Cylinder 4 has 1.7 mm less valve travel" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

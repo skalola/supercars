@@ -12,6 +12,8 @@ export const aseGuide = {
 // A candidate supports a part of this specific task. Other numbering in the
 // same category does not inherit that evidence. Model-specific scope travels with it.
 const taskEvidence: Record<string, string> = {
+  "A1.B.8": "valve-motion-measurement-location", "A1.B.12": "cam-lobe-height-minus-base-circle",
+  "A1.B.16": "variable-cam-phase-command-feedback",
   "A1.B.7": "valve-guide-diametral-clearance", "A1.C.10": "installed-bearing-diametral-clearance",
   "A1.C.19": "flywheel-full-sweep-indication", "A2.A.13": "engine-turbine-speed-difference",
   "A2.A.12": "converter-stator-reaction-and-overrun",
@@ -45,6 +47,7 @@ const taskEvidence: Record<string, string> = {
 
 // Retain the existing diagnostic-family candidate alongside its measurement evidence.
 const supportingAssertions: Record<string, readonly string[]> = {
+  "A1.B.14": ["intake-centerline-crank-reference", "cam-crank-correlation"],
   "A1.A.9": ["matched-cranking-compression-readings", "relative-cranking-compression-balance"],
   "A1.A.10": ["cylinder-leakage-escape-path"],
   "A8.A.8": ["relative-cranking-compression-balance", "matched-cranking-compression-readings"],

@@ -60,7 +60,8 @@ function leakDown(text: string) {
   const lowCompression = reported.some(clause => /\blow (?:cranking )?compression\b/.test(clause));
   const withinLeakageLimit = comparison?.within ?? reported.some(clause => /\b(?:leak[- ]?down|leakage) (?:was |is )?(?:within (?:the )?(?:limit|specification)|normal|acceptable)\b/.test(clause));
   if (lowCompression && withinLeakageLimit)
-    return guidance(evidence.static, "Check cylinder filling and valve motion", numeric + evidence.static.relationship);
+    return { ...guidance(evidence.static, "Check cylinder filling and valve motion", numeric + evidence.static.relationship),
+      question: "Did the shop find reduced valve lift on one cylinder, or did the intake valve timing differ from the crankshaft reference?" };
   return guidance(evidence.static, "Localize the cylinder leakage", comparison?.detail ?? "Use the limit for this tester and engine, or compare cylinders under the same conditions. A percentage alone does not identify a leaking part.",
     "Where did the air escape during this test?");
 }
