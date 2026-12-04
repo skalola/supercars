@@ -42,3 +42,35 @@ test("a tortoise display and reduced acceleration take the EV warning path, incl
   assert.equal(replay([start, "I can no longer maintain a safe speed"]).urgency, "IMMEDIATE");
   assert.doesNotMatch(getConsumerGuidance("There is a turtle sticker on my Leaf dashboard and it barely accelerates.").title, /electric propulsion power/i);
 });
+
+test("alternating speed belongs to the rotating engine during the starting attempt", () => {
+  for (const message of [
+    "It goes fast-slow-fast while the starter is turning the motor.",
+    "The starter was spinning the engine slow, then fast, then slow.",
+  ]) assert.match(replay([message]).nextChecks?.join(" ") ?? "", /relative compression/);
+  for (const message of [
+    "It goes fast then slow on the highway.",
+    "The engine cranked smoothly but the idle went fast then slow.",
+  ]) assert.doesNotMatch(replay([message]).title, /uneven cranking/);
+});
+
+test("instrument loss can be reported alongside an ignition key action", () => {
+  for (const message of [
+    "All the gauges blink out the moment I twist the key.",
+    "My instrument cluster went dark when I twisted the ignition key.",
+  ]) assert.match(replay([message]).nextChecks?.join(" ") ?? "", /voltage drop/);
+  for (const message of [
+    "What if the gauges blink out when I twist the key?",
+    "The gauges went dark when I turned the key to unlock the door.",
+  ]) assert.doesNotMatch(replay([message]).title, /low-voltage supply/);
+});
+
+test("lack of engine sound after operating POWER prompts for hybrid Ready status", () => {
+  const hybrid = { makeSlug: "toyota", modelSlug: "prius" };
+  assert.match(replay(["I hit POWER on our Prius. Didn't hear the motor catch. Is it switched on?"]).question ?? "", /Ready indicator/);
+  assert.match(replay(["I tapped power. The motor made no sound."], hybrid).question ?? "", /Ready indicator/);
+  for (const message of [
+    "I pressed power on the stereo. I heard nothing.",
+    "I didn't tap power. I couldn't hear the engine.",
+  ]) assert.doesNotMatch(replay([message], hybrid).title, /hybrid/i);
+});

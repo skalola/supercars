@@ -25,6 +25,19 @@ function reported(text: string, pattern: RegExp) {
   });
 }
 
+const powerControl = /\b(?:start|power) button\b|\b(?:hit|tap(?:ped)?|press(?:ed)?|push(?:ed)?) (?:the )?power\b/i;
+const accessory = /\b(?:radio|speakers?|stereo|fan|blower|window|audio|phone|screen)\b/i;
+const quietStartup = /\b(?:silent|quiet|heard nothing|no engine sound|(?:didn't|did not|couldn't|could not|can't|cannot) hear (?:the |my |our )?(?:engine|motor)|(?:engine|motor) (?:made|makes) no (?:sound|noise))\b/i;
+
+function reportsQuietStartup(text: string) {
+  const sentences = text.split(/[.!?;\n]+/);
+  return sentences.some((sentence, index) => {
+    if (!sentence.split(clauses).some(clause => !accessory.test(clause) && reported(clause, powerControl))) return false;
+    return [sentence, sentences[index + 1] ?? ""].some(observation => observation.split(clauses)
+      .some(clause => !accessory.test(clause) && reported(clause, quietStartup)));
+  });
+}
+
 // Ready status and dashboard symbols only have meaning on a compatible vehicle.
 export function matchElectricPropulsion(message: string, vehicle?: DiagnosticVehicleIdentity) {
   const exact = matchFamily(message);
@@ -35,9 +48,7 @@ export function matchElectricPropulsion(message: string, vehicle?: DiagnosticVeh
     || (vehicle?.makeSlug === "nissan" && vehicle.modelSlug === "leaf");
   if (!electric) return undefined;
   const current = measurementRevision(message)?.text ?? message;
-  if (hybrid && reported(current, /\b(?:start|power) button\b/i)
-    && current.split(clauses).some(clause => !/\b(?:radio|speakers?|stereo|fan|blower)\b/i.test(clause)
-      && reported(clause, /\b(?:silent|quiet|heard nothing|no engine sound)\b/i))) {
+  if (hybrid && reportsQuietStartup(current)) {
     return { id: "hybrid-ready-mode-unavailable", family: ready, askingReadyState: true };
   }
   const symbol = current.split(/[.!?;\n]/).some(sentence => reported(sentence, /\b(?:tortoise|turtle)\b/i)
