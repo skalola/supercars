@@ -3,7 +3,7 @@ import type { DiagnosticComponentComparisonRequirement, DiagnosticMeasurementReq
 import { getMechanic100Family, MECHANIC_100_VERSION } from "./mechanic-100";
 import { mechanic100Sources } from "./mechanic-100-sources";
 
-export const HYPOTHESIS_RANKING_VERSION = "1.8.0";
+export const HYPOTHESIS_RANKING_VERSION = "1.9.0";
 export const HYPOTHESIS_WEIGHTS = {
   SYMPTOM: { supports: 2, contradicts: -3 },
   REPORTED_TEST: { supports: 3, contradicts: -4 },
@@ -128,7 +128,8 @@ export function rankDiagnosticHypotheses(input: RankingInput) {
     const measurement = definition?.measurementRequirement;
     const comparison = definition?.componentComparisonRequirement;
     const chargingComparison = definition?.chargingComparisonRequirement;
-    if ((measurement && !measurementMeetsRequirement(measurement, finding.measurement))
+    if ((definition?.requiresVerifiedTest && finding.provenance !== "VERIFIED_TEST")
+      || (measurement && !measurementMeetsRequirement(measurement, finding.measurement))
       || (comparison && !componentComparisonMeetsRequirement(comparison, finding.componentComparison))
       || (chargingComparison && !chargingComparisonMeetsRequirement(chargingComparison, finding.chargingComparison))
       || definition?.requiredTestConditions?.some((condition) => !finding.testConditions?.includes(condition))) {

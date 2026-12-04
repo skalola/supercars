@@ -83,6 +83,18 @@ const stationFaultDescription = "The equipment operator documented an external f
 const stationFaultIsolated = inspectionResult("failure-isolated-to-station", stationFaultDescription, stationFaultConditions);
 const acStationFaultIsolated = inspectionResult("ac-external-fault-isolated", stationFaultDescription,
   [...stationFaultConditions, "affected-session-ac-mode-confirmed"]);
+const isolationTestConditions = ["exact-configuration-isolation-procedure-used", "alert-event-conditions-matched",
+  "relevant-sections-evaluated-under-procedure"];
+const isolationWithinPack = {
+  ...inspectionResult("pack-isolation-fault-localized", "Qualified test records localize the isolation loss to the battery pack.",
+    [...isolationTestConditions, "fault-localized-inside-pack"]),
+  requiresVerifiedTest: true,
+} as const satisfies DiagnosticObservationDefinition;
+const isolationOutsidePack = {
+  ...inspectionResult("outside-pack-isolation-fault-localized", "Qualified test records localize the isolation loss to a high-voltage branch outside the pack.",
+    [...isolationTestConditions, "fault-localized-outside-pack"]),
+  requiresVerifiedTest: true,
+} as const satisfies DiagnosticObservationDefinition;
 const coldSealingConditions = ["affected-cylinder-confirmed", "temperature-matches-failure-window"];
 const coldCompression = {
   readings: [{ id: "cold-cylinder-compression-pressure", unit: "kPa" }],
@@ -415,5 +427,32 @@ export const mechanic100Seed = {
     }],
     verifiedFinding: "An operator traces the fault to the original AC equipment or a qualified technician isolates a vehicle-side cause with the applicable procedure.",
     escalation: "A vehicle stop alert, damaged high-voltage hardware, heat, or smoke takes priority over reviewing charging records.",
+  },
+  "high-voltage-isolation-alert": {
+    title: "High-voltage electrical isolation alert", architectures: ["HYBRID", "PLUG_IN_HYBRID", "BATTERY_ELECTRIC"],
+    requirements: ["Confirm the high-voltage configuration and whether the exact warning or full scan code refers to electrical isolation."],
+    symptomVariants: ["scan shows P0AA6", "high-voltage isolation warning", "charging disabled with a confirmed isolation code"],
+    relatedSystems: ["high-voltage", "electrical-electronics"],
+    contextObservations: [{
+      ...inspectionResult("isolation-alert-recorded",
+        "The exact applicable isolation warning or code was recorded with its event state, such as current or historical.",
+        ["isolation-alert-or-module-confirmed", "current-or-history-status-recorded"]),
+      sources: ["gmIsolation", "pacificaIsolation"],
+    }],
+    hypotheses: [
+      { id: "isolation-loss-within-pack", description: "Electrical isolation may be compromised inside the high-voltage battery pack.",
+        supports: [isolationWithinPack], contradicts: [isolationOutsidePack], sources: ["gmIsolation"] },
+      { id: "isolation-loss-outside-pack", description: "Electrical isolation may be compromised in a vehicle-side high-voltage branch outside the pack.",
+        supports: [isolationOutsidePack], contradicts: [isolationWithinPack], sources: ["pacificaIsolation"] },
+    ],
+    checks: [{
+      id: "review-qualified-isolation-findings", actor: "TECHNICIAN_TEST",
+      action: "Review the qualified technician’s documented fault localization for the applicable high-voltage system.",
+      prerequisite: "Match the report to the vehicle configuration and warning event. Require a documented result for the relevant sections.",
+      safety: "Keep hands-on diagnosis with qualified high-voltage service personnel. Follow the vehicle’s exact stop or service warning.",
+      distinguishes: ["isolation-loss-within-pack", "isolation-loss-outside-pack"], sources: ["gmIsolation", "pacificaIsolation"],
+    }],
+    verifiedFinding: "Qualified vehicle-specific testing documents which high-voltage section contributed to the observed isolation loss.",
+    escalation: "Follow active stop instructions. Smoke, fire, exposed or damaged high-voltage hardware, or submersion overrides evidence review.",
   },
 } as const satisfies Partial<Record<Mechanic100FamilyId, DiagnosticFamily>>;

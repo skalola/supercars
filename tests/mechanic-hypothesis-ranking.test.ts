@@ -139,6 +139,37 @@ test("requires independent equipment, power supplies, mode and phase before scor
 });
 
 const acCharging = { ...charging, familyId: "ac-only-charging-failure" } as const;
+const isolation = { ...charging, familyId: "high-voltage-isolation-alert" } as const;
+const isolationConditions = ["exact-configuration-isolation-procedure-used", "alert-event-conditions-matched",
+  "relevant-sections-evaluated-under-procedure"];
+
+test("an isolation code provides context and localization requires qualified, matching evidence", () => {
+  const code = { ...reported("isolation-alert-recorded"), testConditions: ["isolation-alert-or-module-confirmed",
+    "current-or-history-status-recorded"] };
+  const pack = { ...verified("pack-isolation-fault-localized"), testConditions: [...isolationConditions, "fault-localized-inside-pack"] };
+  const partial = rankDiagnosticHypotheses({ ...isolation, findings: [code, {
+    ...pack, testConditions: pack.testConditions.filter((condition) => condition !== "alert-event-conditions-matched"),
+  }, { ...pack, provenance: "REPORTED" }] });
+  assert.equal(partial.status, "INSUFFICIENT_EVIDENCE");
+  assert.deepEqual(partial.contextFindings?.map(({ id }) => id), [code.id]);
+  assert.deepEqual(partial.withheldFindingIds, [pack.id]);
+
+  const otherBranch = { ...verified("outside-pack-isolation-fault-localized"),
+    testConditions: [...isolationConditions, "fault-localized-outside-pack"] };
+  for (const [finding, expected] of [[pack, "isolation-loss-within-pack"], [otherBranch, "isolation-loss-outside-pack"]] as const) {
+    const result = rankDiagnosticHypotheses({ ...isolation, findings: [code, finding] });
+    assert.equal(result.status, "RANKED");
+    assert.equal(result.candidates[0]?.id, expected);
+    assert.deepEqual(result.candidates.map(({ assessment }) => assessment), ["SUPPORTED", "WEAKENED"]);
+  }
+  const mixed = rankDiagnosticHypotheses({ ...isolation, findings: [code, pack, otherBranch] });
+  assert.equal(mixed.status, "RANKED");
+  assert.deepEqual(mixed.candidates.map(({ assessment }) => assessment), ["MIXED", "MIXED"]);
+  assert.equal(rankDiagnosticHypotheses({ ...isolation, architecture: "GASOLINE", findings: [code, pack] }).status, "INAPPLICABLE");
+  assert.equal(rankVehicleInvestigation({
+    ...isolation, observations: ["The EV says stop the vehicle and check power supply."], findings: [code, pack],
+  }, { profile: MECHANIC_GENERAL_PROFILES.CONSUMER, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] }).status, "SAFETY_FIRST");
+});
 
 test("treats completed DC fast charging as context only when capability and energy delivery are established", () => {
   const observation = {

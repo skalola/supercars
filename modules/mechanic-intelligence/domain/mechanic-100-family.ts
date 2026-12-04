@@ -27,6 +27,7 @@ export type DiagnosticObservationDefinition = {
   componentComparisonRequirement?: DiagnosticComponentComparisonRequirement;
   chargingComparisonRequirement?: ChargingComparisonRequirement;
   requiredTestConditions?: readonly string[];
+  requiresVerifiedTest?: true;
 };
 
 export type DiagnosticFamily = {

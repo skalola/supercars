@@ -215,6 +215,16 @@ A comparable completed DC session contributes context only when the records show
 node --import tsx scripts/mechanic-model-lab.ts diagnostic-evidence ac-only-charging-failure
 ```
 
+### High-voltage electrical isolation alerts
+
+An isolation alert describes reduced electrical separation between the high-voltage system and the chassis. The exact warning, reporting module, and current or historical status are context. A code alone leaves the fault location unresolved. GM documents several causes for the same warning on certain plug-in hybrids. Chrysler documents a scoped case where a vehicle-side isolation fault can also set a battery-side code. [GM bulletin example](https://static.nhtsa.gov/odi/tsbs/2022/MC-10227375-0001.pdf#page=1) · [Chrysler bulletin example](https://static.nhtsa.gov/odi/tsbs/2017/MC-10219899-9999.pdf#page=2)
+
+The offline ranker weighs localization to the pack or to a branch outside it only when qualified findings use the vehicle-specific procedure, match the alert conditions, and cover the relevant sections. Both findings remain visible if the evidence points to both locations. The catalog references existing diagnostic records. Active stop warnings and signs of high-voltage damage take precedence. [NHTSA electric and hybrid vehicle safety](https://www.nhtsa.gov/vehicle-safety/electric-and-hybrid-vehicles)
+
+```sh
+node --import tsx scripts/mechanic-model-lab.ts diagnostic-evidence high-voltage-isolation-alert
+```
+
 ## Build order
 
 1. **Acquire evidence by concept.** Prioritize gaps in A1–A8. For each candidate source, record its publisher, revision, permitted uses, and technical authority using the existing evidence registry and review workflow. Start with narrowly scoped engineering principles and reviewed diagrams or relations where permissions allow. For configuration-specific specifications, procedures, or tolerances, require applicability and an authorized source.

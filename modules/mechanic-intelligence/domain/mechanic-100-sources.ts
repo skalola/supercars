@@ -100,6 +100,18 @@ export const mechanic100Sources = {
     href: "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html",
     applicability: "Model Y alert and external-equipment example. Alert wording and permitted owner checks are vehicle-specific.", use: "PUBLIC_LINK_REFERENCE",
   },
+  gmIsolation: {
+    sourceType: "OEM", title: "GM high-voltage isolation and loss of charging example", revision: "21-NA-224, November 2022",
+    href: "https://static.nhtsa.gov/odi/tsbs/2022/MC-10227375-0001.pdf#page=1",
+    applicability: "Example of multiple causes for a code on specified Chevrolet Volt, Cadillac ELR, Opel Ampera, and Holden Volt configurations. Use exact scope in bulletin.",
+    use: "PUBLIC_LINK_REFERENCE",
+  },
+  pacificaIsolation: {
+    sourceType: "OEM", title: "Chrysler Pacifica isolation code interpretation example", revision: "08-043-17 REV. A, June 2017",
+    href: "https://static.nhtsa.gov/odi/tsbs/2017/MC-10219899-9999.pdf#page=2",
+    applicability: "Scoped example in which a vehicle-side fault can also set a battery-side code. Use the bulletin's exact model and build scope.",
+    use: "PUBLIC_LINK_REFERENCE",
+  },
 } as const satisfies Record<string, SourceReference>;
 
 export type Mechanic100SourceId = keyof typeof mechanic100Sources;
