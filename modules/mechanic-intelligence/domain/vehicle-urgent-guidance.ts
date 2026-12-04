@@ -1,9 +1,17 @@
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { mechanic100Sources } from "./mechanic-100-sources";
 
-const { hondaBrakePedalSafety } = mechanic100Sources;
+const { hondaBrakePedalSafety, hondaParkingBrakeWarning } = mechanic100Sources;
 
 const urgentSignals: readonly { match: RegExp; guidance: ConsumerGuidance }[] = [
+  {
+    match: /\b(?:(?:parking brake|handbrake|epb) (?:won['’]t|will not|doesn['’]t|cannot|can['’]t) (?:release|disengage)\b(?!\s+(?:automatically|on its own))|(?:parking brake|handbrake|epb) (?:is )?stuck (?:on|applied)|(?:parking brake|handbrake|epb) stays (?:on|applied))\b/i,
+    guidance: {
+      urgency: "IMMEDIATE", title: "Keep the vehicle parked if the parking brake is stuck",
+      detail: "Follow the vehicle’s warning and keep it secured. Avoid trying to drive through an applied brake. Save the exact message and arrange roadside assistance if the brake remains applied.",
+      sources: [{ label: hondaParkingBrakeWarning.title, href: hondaParkingBrakeWarning.href }],
+    },
+  },
   {
     match: /\bbrake pedal (?:(?:now |suddenly )?(?:feels|became|went|is) (?:very |much |unusually )?(?:soft(?:er)?|spongy)|(?:keeps? )?sink(?:s|ing)\b)/i,
     guidance: {

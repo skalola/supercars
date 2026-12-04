@@ -6,9 +6,11 @@ import { prioritizeDiagnosticInspections } from "./diagnostic-inspection-priorit
 import { getMisfireCheckProgress, movedMisfireCode } from "./powertrain-check-follow-up";
 import { findVehicleDiagnosticReferences, isModuleScopedCode, type DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
 import { readScanCodeContext } from "./scan-module-context";
+import { mechanic100Sources } from "./mechanic-100-sources";
 
 const warningLamp = /\b(?:check[- ]engine (?:light|lamp)|malfunction indicator (?:light|lamp)|CEL|MIL)\b/i;
 const flashing = /\b(?:flash(?:es|ing|ed)?|blink(?:s|ing|ed)?)\b/i;
+const startupRattle = /\b(?:new |loud |metallic )+rattl\w*\b[^.!?]{0,24}\b(?:at |on |after )?(?:start[- ]?up|start\w*|crank\w*)\b|\b(?:timing chain|timing cover)\b[^.!?]{0,24}\b(?:loud |new )?rattl\w*\b/i;
 const flashingLightSource = {
   label: "Honda owner’s manual example for a blinking engine warning",
   href: "https://techinfo.honda.com/rjanisis/pubs/om/ah/at202424iom/enu/details/131229047-15984.html",
@@ -34,6 +36,15 @@ export function getDiagnosticCodeGuidance(symptom: string, followUp: string | un
     topic: "DIAGNOSTIC_CODE",
     sources: [flashingLightSource],
   };
+  if (codes.some((candidate) => getDiagnosticCodeReference(candidate)?.family === "CAM_CRANK") && startupRattle.test(text)) {
+    const { title: label, href } = mechanic100Sources.vwTimingSlip;
+    return {
+      urgency: "IMMEDIATE", topic: "DIAGNOSTIC_CODE",
+      title: "Stop safely for a timing code with a new rattle",
+      detail: "If you’re driving, pull over safely and switch off the engine. Avoid further starting attempts and arrange roadside assistance or a tow. Give the shop the exact code and tell them when the rattle started.",
+      sources: [{ label, href }],
+    };
+  }
   if (!code) return undefined;
   const scoped = isModuleScopedCode(code);
   const vehicleReferences = findVehicleDiagnosticReferences(text, scoped ? [code] : codes, vehicle);

@@ -10,6 +10,41 @@ type SourceReference = {
 };
 
 export const mechanic100Sources = {
+  gmCamReference: {
+    sourceType: "OEM", title: "GM cam/crank correlation and position target example", revision: "PIP3423L, October 2015",
+    href: "https://static.nhtsa.gov/odi/tsbs/2015/SB-10075398-2280.pdf#page=1",
+    applicability: "Scoped GM engine examples distinguishing timing drive faults from a shifted crank position target.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  gmCamActuatorOil: {
+    sourceType: "OEM", title: "GM cam actuator oil supply and correlation example", revision: "PIP4543D, July 2015",
+    href: "https://static.nhtsa.gov/odi/tsbs/2015/MC-10114612-9999.pdf#page=1",
+    applicability: "Listed GM 1.6 L and 1.8 L configurations with a specific actuator service history.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  vwTimingSlip: {
+    sourceType: "OEM", title: "Volkswagen correlation code and timing-drive rattle example", revision: "15-12-01, July 2012",
+    href: "https://static.nhtsa.gov/odi/tsbs/2012/SB-10045560-1452.pdf#page=1",
+    applicability: "Historical Volkswagen example for specified CCTA and CBFA engines. Correlation with noise is a safety concern rather than a universal diagnosis.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  hondaParkingBrakeWarning: {
+    sourceType: "OEM", title: "Honda electric parking brake warning example", revision: "2024 CR-V owner's manual",
+    href: "https://techinfo.honda.com/rjanisis/pubs/OM/AH/A3A02424IOM/enu/details/131240047-15984.html",
+    applicability: "Scoped owner warning. Follow the instructions for the exact vehicle and warning.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  hondaParkingBrakeConditions: {
+    sourceType: "OEM", title: "Honda parking brake release prerequisites", revision: "2026 Passport owner's manual",
+    href: "https://techinfo.honda.com/rjanisis/pubs/OM/AH/A3BM2626IOM/enu/details/661635d52f7325-86348577.html",
+    applicability: "Example of model-specific manual and automatic release prerequisites.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  gmParkingBrakeResistance: {
+    sourceType: "OEM", title: "GM parking brake actuator circuit example", revision: "PIT5662F, 2021",
+    href: "https://static.nhtsa.gov/odi/tsbs/2021/MC-10201321-9999.pdf#page=1",
+    applicability: "Scoped GM example distinguishing wiring resistance from the actuator. Use the installed system’s test limits.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  volvoParkingBrakeMovement: {
+    sourceType: "OEM", title: "Volvo electronic parking brake movement example", revision: "TJ 27500, July 2013",
+    href: "https://static.nhtsa.gov/odi/tsbs/2013/SB-10053205-7689.pdf#page=2",
+    applicability: "Scoped workshop service-mode example separating electrical issues from mechanical binding.", use: "PUBLIC_LINK_REFERENCE",
+  },
   fordIdleTrim: {
     sourceType: "OEM", title: "Ford comparison of fuel correction at idle and higher engine speed", revision: "04-17-4, September 2004",
     href: "https://www.fordservicecontent.com/pubs/content/~WT/~MUS~LEN/3602/tsb04-17-04.pdf#page=2",

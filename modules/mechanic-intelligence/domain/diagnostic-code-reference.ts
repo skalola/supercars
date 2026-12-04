@@ -1,7 +1,7 @@
 import { MAX_DIAGNOSTIC_CODES } from "./diagnostic-catalog";
 import { mechanic100Sources } from "./mechanic-100-sources";
 
-const { subaruCatalystDiagnosis, toyotaCatalystLeak } = mechanic100Sources;
+const { subaruCatalystDiagnosis, toyotaCatalystLeak, gmCamReference, gmCamActuatorOil } = mechanic100Sources;
 
 type DiagnosticSource = { label: string; href: string };
 
@@ -10,7 +10,7 @@ type DiagnosticReference = {
   explanation: string;
   nextChecks: readonly string[];
   sources: readonly DiagnosticSource[];
-  family: "MISFIRE" | "FUEL_TRIM" | "EVAP" | "CATALYST" | "BOOST";
+  family: "MISFIRE" | "FUEL_TRIM" | "EVAP" | "CATALYST" | "BOOST" | "CAM_CRANK";
 };
 
 // The references corroborate generic code meanings. Any bulletin procedure or
@@ -56,7 +56,20 @@ const catalyst = {
   sources: [{ label: subaruCatalystDiagnosis.title, href: subaruCatalystDiagnosis.href }, { label: toyotaCatalystLeak.title, href: toyotaCatalystLeak.href }],
 } satisfies Omit<DiagnosticReference, "meaning">;
 
+const camCrank = {
+  family: "CAM_CRANK",
+  explanation: "The engine computer detected an unexpected relationship between crankshaft and camshaft position signals. Possible causes include base mechanical timing, how position is reported, or variable cam control on engines equipped with it.",
+  nextChecks: [
+    "Share the exact code and note any recent timing or cylinder-head work. Ask the shop to compare base mechanical timing and the position signals. If the engine has variable cam timing, have it compare commanded and actual cam movement.",
+  ],
+  sources: [{ label: gmCamReference.title, href: gmCamReference.href }, { label: gmCamActuatorOil.title, href: gmCamActuatorOil.href }],
+} satisfies Omit<DiagnosticReference, "meaning">;
+
 const references: Readonly<Record<string, DiagnosticReference>> = {
+  P0016: { ...camCrank, meaning: "Camshaft/crankshaft correlation, bank 1 sensor A" },
+  P0017: { ...camCrank, meaning: "Camshaft/crankshaft correlation, bank 1 sensor B" },
+  P0018: { ...camCrank, meaning: "Camshaft/crankshaft correlation, bank 2 sensor A" },
+  P0019: { ...camCrank, meaning: "Camshaft/crankshaft correlation, bank 2 sensor B" },
   P0171: { ...fuelTrim, meaning: "Fuel mixture too lean on bank 1" },
   P0172: {
     family: "FUEL_TRIM", meaning: "Fuel mixture too rich on bank 1",

@@ -168,6 +168,19 @@ An incomplete catalyst monitor leaves the latest evaluation unresolved. A new va
 | “P0420 was saved before the repair.” Then “The catalyst monitor is not ready.” | Explains the incomplete evaluation and asks for a completed monitor result before judging the catalyst. |
 | “P0420 and P0302, and my check-engine light is flashing.” | Leads with safety guidance and skips routine checks. |
 
+### Cam/crank correlation and electronic parking brake release
+
+P0016–P0019 describe a mismatch in the cam and crank position relationship. The offline ranker requires separate findings before favoring base timing, a faulty position reference, or variable cam control. It checks the affected cam and bank and whether the engine has variable timing. A new loud startup rattle alongside a correlation code triggers stop guidance because an underlying timing fault can damage the engine. [GM position target example](https://static.nhtsa.gov/odi/tsbs/2015/SB-10075398-2280.pdf#page=1) · [GM variable cam control example](https://static.nhtsa.gov/odi/tsbs/2015/MC-10114612-9999.pdf#page=1) · [Volkswagen timing slip example](https://static.nhtsa.gov/odi/tsbs/2012/SB-10045560-1452.pdf#page=1)
+
+Automatic parking-brake release depends on vehicle-specific prerequisites. The ranker separates a verified release inhibit from electrical drive failure and mechanical binding during a valid release attempt. An indicator or actuator noise alone leaves the cause unresolved. The Assistant advises keeping the vehicle parked when the brake stays applied. [Honda release prerequisites](https://techinfo.honda.com/rjanisis/pubs/OM/AH/A3BM2626IOM/enu/details/661635d52f7325-86348577.html) · [GM electrical drive example](https://static.nhtsa.gov/odi/tsbs/2021/MC-10201321-9999.pdf#page=1) · [Volvo electrical versus mechanical release example](https://static.nhtsa.gov/odi/tsbs/2013/SB-10053205-7689.pdf#page=2)
+
+#### Owner testing for timing and parking brake faults
+
+| Inquiry | What to look for |
+| --- | --- |
+| “P0016 appeared after timing work.” Then “There is a loud rattle at startup.” | Starts with base timing and position signals. The rattle changes the answer to stop guidance and no further starting attempts. |
+| “The electronic parking brake won’t release automatically, but it releases with the switch.” Then “Now the parking brake won’t release at all.” | Distinguishes automatic release from a brake that remains applied. The second message switches to keeping the vehicle parked and arranging assistance. |
+
 ## Diagnostic measurements and competing causes
 
 The first structured discriminator compares two possible explanations for slow cranking on a confirmed conventional 12-volt starter system. A technician's loaded voltage-drop readings distinguish resistance in the starter circuit from a low-output battery. The measurements provide evidence for or against each hypothesis. Further testing can still be needed when both groups of measurements pass or both show a problem. [DENSO starter diagnostics](https://www.denso-am.eu/news/starter-troubleshooting) · [Delco Remy cranking diagnostics](https://www.delcoremy.com/the-latest/2023/june-2023/tech-tip-diagnosing-starter-cranking-problems)

@@ -769,3 +769,22 @@ test("uses idle fuel trim and incomplete catalyst monitor evidence without recom
   await expect(checks.getByRole("listitem").first()).toContainText("has yet to finish its evaluation");
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("distinguishes timing correlation, startup rattle and parking brake release states", async ({ page }) => {
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await first.fill("P0016 appeared after timing work.");
+  await first.press("Enter");
+  await expect(page.getByRole("list", { name: "What to check next" }).last()).toContainText("compare base mechanical timing and the position signals");
+  await follow.fill("There is a loud rattle at startup.");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: "Stop safely for a timing code with a new rattle" })).toBeVisible();
+  await page.getByRole("button", { name: "New chat" }).click();
+  await first.fill("The electronic parking brake won't release automatically, but it releases with the switch.");
+  await first.press("Enter");
+  await expect(page.getByRole("heading", { name: "Check the conditions for automatic parking brake release" })).toBeVisible();
+  await follow.fill("Now the parking brake won't release at all.");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: "Keep the vehicle parked if the parking brake is stuck" })).toBeVisible();
+});

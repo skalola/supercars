@@ -4,10 +4,24 @@ import { getSystemDiagnosticKnowledge } from "./vehicle-system-relationships";
 import { getVehicleCheckProgress } from "./vehicle-check-follow-up";
 import { findVehicleDiagnosticReferences, type DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
 import { weakVentAirflow } from "./hvac-airflow-guidance";
+import { mechanic100Sources } from "./mechanic-100-sources";
 
 const educationRequest = /\b(?:what (?:is|are)|how (?:do|does)|what (?:does|do) .{1,60}\bdo|explain|tell me about|difference between|purpose of)\b/i;
+const parkingBrakeAutoRelease = /\b(?:parking brake|handbrake|epb)\b[^.!?]{0,40}\b(?:release automatically|automatically release|auto[- ]release)\b/i;
 
 export function getVehicleSystemGuidance(message: string, followUp?: string, vehicle?: DiagnosticVehicleIdentity): ConsumerGuidance | undefined {
+  if (parkingBrakeAutoRelease.test(message)) {
+    const { title: label, href } = mechanic100Sources.hondaParkingBrakeConditions;
+    return {
+      urgency: "UNDETERMINED",
+      title: "Check the conditions for automatic parking brake release",
+      detail: "Automatic release has vehicle-specific prerequisites. The exact warning and whether normal switch release works help distinguish an unmet condition from a fault.",
+      nextChecks: ["Use the owner’s manual for the exact model. If the brake remains applied, keep the vehicle parked and arrange assistance."],
+      question: followUp || /\b(?:release[sd]?|works?) with (?:the )?switch\b/i.test(message)
+        ? undefined : "Does it release with the switch under the conditions in the owner’s manual?",
+      sources: [{ label, href }],
+    };
+  }
   const weakAirflowReported = weakVentAirflow.test(message);
   const symptom = VEHICLE_SYSTEM_KNOWLEDGE.find((system) => system.symptom.test(message) || (system.id === "hvac" && weakAirflowReported));
   if (symptom) {

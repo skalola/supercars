@@ -9,6 +9,42 @@ const configured = { familyId: "no-crank", safety: "UNDETERMINED", architecture:
 const reported = (id: string) => ({ id, provenance: "REPORTED" } as const);
 const verified = (id: string) => ({ id, provenance: "VERIFIED_TEST" } as const);
 
+test("cam/crank code alone cannot choose mechanical timing or a position reference fault", () => {
+  const input = { ...configured, familyId: "cam-crank-correlation" };
+  const code = reported("cam-crank-correlation-code-recorded");
+  const common = ["exact-engine-bank-and-cam-confirmed", "applicable-synchronization-procedure-used", "finding-matches-correlation-event"];
+  const reference = { ...verified("cam-crank-sensor-reference-fault-isolated"),
+    testConditions: [...common, "position-reference-fault-localized"] };
+  const unresolved = rankDiagnosticHypotheses({ ...input, findings: [code, reference] });
+  assert.equal(unresolved.status, "INSUFFICIENT_EVIDENCE");
+  assert.deepEqual(unresolved.contextFindings?.map(({ id }) => id), [code.id]);
+  assert.deepEqual(unresolved.withheldFindingIds, [reference.id]);
+  const referenceResult = { ...reference, testConditions: [...reference.testConditions, "base-mechanical-timing-within-vehicle-spec"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [referenceResult] }).candidates[0]?.id, "cam-crank-position-reference-error");
+  const baseTiming = { ...verified("base-mechanical-cam-timing-outside-spec"), testConditions: [...common,
+    "specified-base-timing-state-confirmed", "base-mechanical-timing-outside-vehicle-spec"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [baseTiming] }).candidates[0]?.id, "base-mechanical-timing-error");
+});
+
+test("parking brake faults require the matching release event and distinguish command from mechanical binding", () => {
+  const input = { ...configured, familyId: "parking-brake-release-failure" };
+  const warning = reported("parking-brake-warning-recorded");
+  const conditions = ["electronic-parking-brake-architecture-confirmed", "exact-vehicle-release-procedure-used", "findings-match-reported-release-event"];
+  const binding = { ...verified("parking-brake-mechanical-bind-isolated"),
+    testConditions: [...conditions, "mechanical-binding-source-confirmed"] };
+  const unresolved = rankDiagnosticHypotheses({ ...input, findings: [warning, binding] });
+  assert.equal(unresolved.status, "INSUFFICIENT_EVIDENCE");
+  assert.deepEqual(unresolved.withheldFindingIds, [binding.id]);
+  const isolated = { ...binding, testConditions: [...binding.testConditions, "actuator-electrical-drive-within-vehicle-spec"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [isolated] }).candidates[0]?.id, "parking-brake-mechanical-bind");
+  const inhibited = { ...verified("parking-brake-release-inhibit-confirmed"), testConditions: [...conditions,
+    "release-prerequisite-failure-verified", "module-inhibit-correlated-with-unmet-input"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [inhibited] }).candidates[0]?.id, "parking-brake-release-inhibited");
+  const urgent = rankVehicleInvestigation({ ...input, observations: ["The electronic parking brake won't release."], findings: [isolated] },
+    { profile: MECHANIC_GENERAL_PROFILES.CONSUMER, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] });
+  assert.equal(urgent.status, "SAFETY_FIRST");
+});
+
 test("idle fuel correction is context until a leak is independently linked to the affected signal", () => {
   const input = { ...configured, familyId: "lean-at-idle" };
   const common = ["affected-bank-and-sensor-layout-confirmed", "applicable-closed-loop-trim-procedure-used", "evidence-matches-idle-event"];
