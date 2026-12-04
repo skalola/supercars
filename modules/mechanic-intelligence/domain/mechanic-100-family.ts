@@ -32,6 +32,7 @@ export type DiagnosticObservationDefinition = {
 
 export type DiagnosticFamily = {
   title: string;
+  competencyIds: readonly string[];
   architectures: readonly MechanicArchitecture[];
   requirements: readonly string[];
   symptomVariants: readonly string[];

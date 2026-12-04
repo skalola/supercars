@@ -3,7 +3,7 @@ import { mechanic100Plan, type Mechanic100FamilyId, type Mechanic100System } fro
 import { mechanic100Seed } from "./mechanic-100-seed";
 import { mechanic100Sources } from "./mechanic-100-sources";
 
-export const MECHANIC_100_VERSION = "2.10.0";
+export const MECHANIC_100_VERSION = "2.11.0";
 type Entry = { id: Mechanic100FamilyId; system: Mechanic100System } & (
   | { status: "PLANNED" }
   | { status: "SOURCE_BACKED"; technicalReview: "PENDING_INDEPENDENT_REVIEW"; family: DiagnosticFamily }
@@ -28,8 +28,12 @@ export function getMechanic100FamilySources(family: DiagnosticFamily) {
   return [...ids].map((id) => ({ id, ...mechanic100Sources[id] }));
 }
 
+export function listSourceBackedMechanicFamilies() {
+  return entries.filter((entry) => entry.status === "SOURCE_BACKED");
+}
+
 export function mechanic100Coverage() {
-  const sourceBacked = entries.filter(({ status }) => status === "SOURCE_BACKED").length;
+  const sourceBacked = listSourceBackedMechanicFamilies().length;
   return {
     version: MECHANIC_100_VERSION,
     total: entries.length,

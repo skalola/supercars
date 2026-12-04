@@ -73,6 +73,16 @@ Six additional assertions address cylinder compression, cam and crank synchroniz
 
 The inventory now has 31 assertions across nine sources and at least one evidence candidate for every A1–A8 concept. The next coverage work is technical depth: evidence for competing causes, separating measurements, prerequisites, contradictory findings, and independently reviewed applicability. Coverage here measures the presence of candidate evidence, not demonstrated diagnostic ability.
 
+## Diagnostic coverage by competency
+
+```sh
+node --import tsx scripts/mechanic-model-lab.ts diagnostic-coverage
+```
+
+The offline report joins engineering candidate counts, explicit diagnostic-family links, and the families' review status. A family links to a competency only when its diagnostic evidence addresses that concept directly. Shared vehicle-system IDs do not imply a link. Existing EV charging and isolation families appear in the family inventory without A1–A8 links while the L3 competency catalog is still planned. [ASE automobile test specifications](https://ase.com/wp-content/uploads/ASE_Automobile_Study_Guide.pdf)
+
+At catalog version 2.11.0, all 41 foundation concepts have engineering candidates, and 12 link to source-backed diagnostic families. A2 automatic transmission, A3 manual driveline, and A4 steering and suspension have no linked diagnostic families. All ten source-backed families await independent technical review. The report measures the evidence we have indexed. Demonstrated diagnostic performance requires independent evaluation.
+
 ## Diagnostic measurements and competing causes
 
 The first structured discriminator compares two possible explanations for slow cranking on a confirmed conventional 12-volt starter system. A technician's loaded voltage-drop readings distinguish resistance in the starter circuit from a low-output battery. The measurements provide evidence for or against each hypothesis. Further testing can still be needed when both groups of measurements pass or both show a problem. [DENSO starter diagnostics](https://www.denso-am.eu/news/starter-troubleshooting) · [Delco Remy cranking diagnostics](https://www.delcoremy.com/the-latest/2023/june-2023/tech-tip-diagnosing-starter-cranking-problems)

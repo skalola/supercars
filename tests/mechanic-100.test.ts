@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { diagnosticCoverageReport } from "@/modules/mechanic-intelligence/application/diagnostic-coverage-report";
+import { getAutomotiveCompetency } from "@/modules/mechanic-intelligence/domain/automotive-competencies";
 import { getMechanic100Family, getMechanic100FamilySources, mechanic100Coverage } from "@/modules/mechanic-intelligence/domain/mechanic-100";
 import { mechanic100Plan } from "@/modules/mechanic-intelligence/domain/mechanic-100-plan";
 import { mechanic100Seed } from "@/modules/mechanic-intelligence/domain/mechanic-100-seed";
@@ -28,6 +30,8 @@ test("source-backed families point to scoped sources and distinguish hypotheses 
     assert.ok(entry?.status === "SOURCE_BACKED", id);
     assert.equal(entry.technicalReview, "PENDING_INDEPENDENT_REVIEW", id);
     const { family } = entry;
+    assert.equal(new Set(family.competencyIds).size, family.competencyIds.length, id);
+    assert.ok(family.competencyIds.every((competencyId) => getAutomotiveCompetency(competencyId)), id);
     assert.ok(family.symptomVariants.length > 1, id);
     assert.ok(family.architectures.length && family.requirements.length && family.relatedSystems.length, id);
     assert.ok(family.verifiedFinding && family.escalation, id);
@@ -50,4 +54,24 @@ test("source-backed families point to scoped sources and distinguish hypotheses 
     assert.ok(sources.length && sources.every(({ href, revision, applicability, use }) =>
       href.startsWith("https://") && revision && applicability && use === "PUBLIC_LINK_REFERENCE"), id);
   }
+});
+
+test("diagnostic coverage counts explicit links separately from engineering candidates and technical review", () => {
+  const report = diagnosticCoverageReport();
+  const foundation = report.domains.filter(({ phase }) => phase === "FOUNDATION").flatMap(({ coverage }) => coverage);
+  const linkedConcepts = new Set(report.families.flatMap(({ competencyIds }) => competencyIds));
+  assert.equal(report.summary.foundationConcepts, foundation.length);
+  assert.equal(report.summary.conceptsWithLinkedDiagnosticFamilies, linkedConcepts.size);
+  assert.equal(report.summary.conceptsWithEngineeringCandidates, foundation.filter(({ engineeringCandidates }) => engineeringCandidates > 0).length);
+  assert.equal(report.summary.sourceBackedFamilies, mechanic100Coverage().sourceBacked);
+  assert.equal(report.summary.familiesPendingIndependentReview, report.families.length);
+
+  const cranking = foundation.find(({ id }) => id === "battery-starting-load");
+  assert.ok(cranking?.diagnosticFamilyIds.includes("slow-crank"));
+  assert.ok(!cranking?.diagnosticFamilyIds.includes("ac-only-charging-failure"));
+  const automaticHandling = foundation.find(({ id }) => id === "automatic-unit-handling");
+  assert.ok(automaticHandling && automaticHandling.engineeringCandidates > 0);
+  assert.deepEqual(automaticHandling.diagnosticFamilyIds, []);
+  assert.deepEqual(report.families.find(({ id }) => id === "ac-only-charging-failure")?.competencyIds, []);
+  assert.ok(report.domains.find(({ code }) => code === "L3")?.phase === "PLANNED");
 });

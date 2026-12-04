@@ -122,6 +122,7 @@ const compareColdComponent = (component: "ignition-component" | "fuel-injector",
 export const mechanic100Seed = {
   "no-crank": {
     title: "Starter does not rotate the engine", architectures: combustion, requirements: starterCircuit,
+    competencyIds: ["battery-starting-load", "loaded-circuit-behavior"],
     symptomVariants: ["one click and nothing", "key turns but the motor never spins", "silent when I press start"],
     relatedSystems: ["electrical-electronics", "engine-combustion"],
     hypotheses: [
@@ -140,6 +141,7 @@ export const mechanic100Seed = {
   },
   "slow-crank": {
     title: "Engine turns slowly during a start", architectures: combustion, requirements: starterCircuit,
+    competencyIds: ["battery-starting-load", "loaded-circuit-behavior"],
     symptomVariants: ["starter drags", "turns over sluggishly", "takes longer to spin when cold"],
     relatedSystems: ["electrical-electronics"],
     hypotheses: [
@@ -169,6 +171,7 @@ export const mechanic100Seed = {
   },
   "overnight-battery-discharge": {
     title: "12-volt battery runs down while parked", architectures: allArchitectures,
+    competencyIds: ["loaded-circuit-behavior", "battery-starting-load", "charging-and-energy-management"],
     requirements: ["The affected battery is the 12-volt auxiliary or starter battery.", "Identify the battery type and the installed charging architecture."],
     symptomVariants: ["dead every morning", "battery flat after sitting", "needs a boost after parking"],
     relatedSystems: ["electrical-electronics", "high-voltage"],
@@ -206,6 +209,7 @@ export const mechanic100Seed = {
   },
   "cold-start-cylinder-misfire": {
     title: "Cylinder misfire after a cold start", architectures: ["GASOLINE", "HYBRID", "PLUG_IN_HYBRID"],
+    competencyIds: ["engine-mechanical-condition", "driveability-observations", "spark-energy-and-timing", "mixture-and-gas-exchange"],
     requirements: ["A spark-ignition engine actually starts and misfires during the initial cold period."],
     symptomVariants: ["rough for the first few seconds", "shakes right after a cold soak", "cold engine reports a cylinder misfire"],
     relatedSystems: ["fuel-delivery", "air-and-boost"],
@@ -265,6 +269,7 @@ export const mechanic100Seed = {
   },
   "repeated-low-coolant": {
     title: "Coolant level repeatedly falls", architectures: combustion, requirements: ["Confirm which liquid-coolant circuit and reservoir are affected."],
+    competencyIds: ["engine-heat-rejection"],
     symptomVariants: ["top it up every week", "expansion bottle goes low again", "coolant level falls when checked cold"],
     relatedSystems: ["engine-combustion", "hvac", "lubrication"],
     contextObservations: [
@@ -300,6 +305,7 @@ export const mechanic100Seed = {
   },
   "brake-pedal-pulsation": {
     title: "Brake pedal pulses during ordinary braking", architectures: allArchitectures, requirements: ["Confirm the pulsation happens during brake application and identify the brake architecture."],
+    competencyIds: ["disc-friction-and-runout", "braking-and-stability-feedback"],
     symptomVariants: ["pedal throbs under light braking", "pulsing through the brake pedal", "shudder only when slowing with the brakes"],
     relatedSystems: ["wheels-tires", "steering-suspension"],
     contextObservations: [
@@ -339,6 +345,7 @@ export const mechanic100Seed = {
   },
   "unequal-vent-temperature": {
     title: "Matching cabin vents blow different temperatures", architectures: allArchitectures, requirements: ["Check like-for-like front outlets during the same test with matching settings."],
+    competencyIds: ["cabin-thermal-performance", "cabin-air-distribution"],
     symptomVariants: ["passenger side warm driver side cold", "left vent cool and right vent warm", "different center vent readings"],
     relatedSystems: ["electrical-electronics", "cooling"],
     contextObservations: [
@@ -376,6 +383,7 @@ export const mechanic100Seed = {
   },
   "plug-in-charging-interrupted": {
     title: "Plug-in charging is interrupted", architectures: ["PLUG_IN_HYBRID", "BATTERY_ELECTRIC"],
+    competencyIds: [],
     requirements: ["Identify the charging mode and the phase at which the session stopped."],
     symptomVariants: ["starts charging then quits", "charger drops out", "will not charge at one stall"],
     relatedSystems: ["electrical-electronics", "starting-charging"],
@@ -403,6 +411,7 @@ export const mechanic100Seed = {
   },
   "ac-only-charging-failure": {
     title: "AC charging fails while DC charging may work", architectures: ["PLUG_IN_HYBRID", "BATTERY_ELECTRIC"],
+    competencyIds: [],
     requirements: ["Confirm a plug-in configuration and an actual AC charging interruption. Confirm DC support for the exact configuration before interpreting a DC session."],
     symptomVariants: ["home charging stops but fast charging works", "won’t charge on Level 2", "AC charging drops out"],
     relatedSystems: ["electrical-electronics", "starting-charging"],
@@ -430,6 +439,7 @@ export const mechanic100Seed = {
   },
   "high-voltage-isolation-alert": {
     title: "High-voltage electrical isolation alert", architectures: ["HYBRID", "PLUG_IN_HYBRID", "BATTERY_ELECTRIC"],
+    competencyIds: [],
     requirements: ["Confirm the high-voltage configuration and whether the exact warning or full scan code refers to electrical isolation."],
     symptomVariants: ["scan shows P0AA6", "high-voltage isolation warning", "charging disabled with a confirmed isolation code"],
     relatedSystems: ["high-voltage", "electrical-electronics"],
