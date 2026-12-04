@@ -1,3 +1,4 @@
+import { galleryPlugGuidance } from "./gallery-plug-guidance";
 import { threadIntegrityGuidance } from "./thread-integrity-guidance";
 import { variableLiftGuidance } from "./variable-lift-guidance";
 import { headJointGuidance } from "./head-joint-guidance";
@@ -69,6 +70,8 @@ export function getMechanicalMeasurementGuidance(raw: string, earlier?: string):
     .replace(/\bplus\s+(?=[.\d])/g, "+");
   const sealing = cylinderSealingGuidance(text, earlier);
   if (sealing) return sealing;
+  const gallery = galleryPlugGuidance(text, earlier);
+  if (gallery) return gallery;
   const threads = threadIntegrityGuidance(text, earlier);
   if (threads) return threads;
   const joint = headJointGuidance(text, earlier);

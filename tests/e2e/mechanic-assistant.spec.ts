@@ -1595,3 +1595,17 @@ test("compares the block pitch supplied in a mobile head-bolt follow-up", async 
   await expect(page.getByText(/the pitch differs/i)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("follows up on the fluid at a cylinder head plug on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("The cylinder head cup plug is wet.");
+  await first.press("Enter");
+  await expect(page.getByText(/is it engine oil or coolant/i)).toBeVisible();
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("Coolant first beads at the rim.");
+  await follow.press("Enter");
+  await expect(page.getByText(/pitting across that sealing land/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
