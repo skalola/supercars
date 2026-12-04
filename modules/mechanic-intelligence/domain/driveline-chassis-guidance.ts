@@ -1,3 +1,4 @@
+import { getDrivelineMotionGuidance } from "./driveline-motion-guidance";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { mechanic100Sources } from "./mechanic-100-sources";
 import { getVibrationCheckProgress } from "./driveline-check-progression";
@@ -43,6 +44,8 @@ export function getDrivelineChassisGuidance(message: string): ConsumerGuidance |
       sources: [toyotaGearWhine, gmFinalDriveNoise, mazdaWheelNoiseMimic].map(({ title: label, href }) => ({ label, href })),
     };
   }
+  const motion = getDrivelineMotionGuidance(message);
+  if (motion) return motion;
   if (accelerationVibration.test(message)) return {
     urgency: "UNDETERMINED",
     title: "Compare vibration under power and while coasting",

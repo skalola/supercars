@@ -1225,3 +1225,16 @@ test("narrows a repeated fuse failure using the driver's follow-up", async ({ pa
   await expect(page.getByRole("list", { name: "What to check next" }).last()).toContainText("check the switched branch");
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("uses a parked steering observation to narrow a turning click", async ({ page }) => {
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("Clicking when I turn");
+  await first.press("Enter");
+  await expect(page.getByRole("heading", { name: "Find where the turning click starts" })).toBeVisible();
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("Also while parked");
+  await follow.press("Enter");
+  await expect(page.getByRole("list", { name: "What to check next" }).last()).toContainText("as the steering moves");
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

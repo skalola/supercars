@@ -364,3 +364,7 @@ All seven planned starting-and-charging families now have source-backed material
 Mechanic 100 version 2.34.0 completes the four remaining electrical families. The Assistant distinguishes electrical resets from loss of engine performance, a protected branch fault from excessive device current, and moisture exposure from a verified connector fault. Shared sensor-return findings require a qualified measurement at the specified endpoints under load. The fuse inquiry uses a driver's observation of which device was switched on to narrow the next shop check. A reported blackout while driving, fuse-box smoke or a submerged EV takes priority.
 
 All six planned electrical and electronics families have source-backed material. Overall coverage is 74 of 101, with 27 planned. The four new families await owner testing. The deterministic baseline revision is `consumer-investigation-routing-v17`.
+
+Mechanic 100 version 2.35.0 completes the six planned driveline families. Three additions cover a repeating click on turns, a road-speed vibration attributed to the driveshaft, and a clunk when torque reverses. The Assistant asks whether a steering click also happens while parked, scopes shaft checks to the fitted driveline, and calls for localized evidence before identifying excess play. The catalog records the applicability of the BMW and GM references.
+
+Overall coverage is 77 of 101 families, with 24 planned. The three additions await owner testing. The deterministic baseline revision is `consumer-investigation-routing-v18`.

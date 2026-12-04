@@ -14,7 +14,7 @@ const systemPrompts: Record<string, string> = {
   diesel: "My DPF warning is on",
   "starting-charging": "The battery keeps dying",
   transmission: "The transmission slips",
-  driveline: "Clicking when I turn",
+  driveline: "There is a differential noise",
   brakes: "My ABS warning light is on",
   "steering-suspension": "My steering feels heavy",
   "wheels-tires": "My tire keeps losing air",

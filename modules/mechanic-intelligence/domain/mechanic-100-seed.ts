@@ -1,3 +1,4 @@
+import { drivelineMotionEvidence } from "./driveline-motion-evidence";
 import { electricalCircuitEvidence } from "./electrical-circuit-evidence";
 import { batteryLoad, chargingOutput } from "./starting-measurement-requirements";
 import { startingChargingEvidence } from "./starting-charging-evidence";
@@ -144,6 +145,7 @@ export const mechanic100Seed = {
   ...coolingEvidence,
   ...oilLevelEvidence,
   ...startingChargingEvidence,
+  ...drivelineMotionEvidence,
   ...electricalCircuitEvidence,
   ...airAndBoostEvidence,
   ...engineCombustionEvidence,
