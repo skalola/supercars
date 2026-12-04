@@ -1,5 +1,5 @@
 import type { ConsumerGuidance } from "./consumer-guidance";
-import { measurementRevision, measurementStatements } from "./measurement-report";
+import { measurementQuestionStem, measurementRevision, measurementStatements } from "./measurement-report";
 import { valveRetentionEvidence as evidence } from "./valve-retention-evidence";
 
 const valveContext = /\b(?:valve[- ](?:spring|stem|keeper|cotter|lock|retainer|retention)|(?:intake|exhaust) valve|valvetrain)\b|\bvalve (?:keepers|locks|cotters|retainers)\b/;
@@ -44,9 +44,8 @@ function taperAngle(text: string, component: string) {
 
 export function valveRetentionGuidance(raw: string, earlier?: string): ConsumerGuidance | undefined {
   // Exam options are candidate answers. Scope both turns before inspecting observations.
-  const stem = (turn: string) => turn.split(/(?:^|\s)A[.)]\s+(?=[\s\S]*?\sB[.)]\s)/i)[0].toLowerCase();
-  const current = stem(raw);
-  const prior = earlier ? stem(earlier) : "";
+  const current = measurementQuestionStem(raw).toLowerCase();
+  const prior = measurementQuestionStem(earlier ?? "").toLowerCase();
   if (otherSystem.test(current) || !hardware.test(current)
     || !(valveContext.test(current) || valveContext.test(prior) && !otherSystem.test(prior))) return;
   const report = measurementRevision(current)?.text ?? current;

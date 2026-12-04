@@ -25,3 +25,8 @@ export function measurementStatements(text: string) {
   return text.split(/(?<=[?!;])|\.(?=\s|$)|[,;:]?\s+(?=(?:what|how|does|could|should)\b)/)
     .filter(part => !part.trimEnd().endsWith("?")).join(" ");
 }
+
+// Multiple-choice alternatives are possible answers, never inspection findings.
+export function measurementQuestionStem(text: string) {
+  return text.split(/(?:^|\s)A[.)]\s+(?=[\s\S]*?\sB[.)]\s)/i)[0];
+}

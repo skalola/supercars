@@ -8,7 +8,7 @@ import { normalizeEvaluationCheck, type MechanicDecision, type MechanicTrainingM
 type Case = MechanicTrainingManifest["cases"][number];
 type CaseInput = Case["input"];
 
-export const MECHANIC_CONSUMER_BASELINE_REVISION = "consumer-investigation-routing-v36";
+export const MECHANIC_CONSUMER_BASELINE_REVISION = "consumer-investigation-routing-v37";
 
 /** Replay each submitted message, retaining all Assistant replies to split inquiries. */
 export function replayConsumerDiagnosticCase(input: CaseInput) {

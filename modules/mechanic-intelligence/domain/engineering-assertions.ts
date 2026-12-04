@@ -1,3 +1,4 @@
+import { valveStemSealEvidence } from "./valve-stem-seal-evidence";
 import { valveRetentionEvidence } from "./valve-retention-evidence";
 import { valveMotionEvidence } from "./valve-motion-evidence";
 import { cylinderSealingEvidence } from "./cylinder-sealing-evidence";
@@ -108,6 +109,7 @@ const assertions: readonly Assertion[] = [
   ...Object.values(cylinderSealingEvidence),
   ...Object.values(valveMotionEvidence),
   ...Object.values(valveRetentionEvidence),
+  ...Object.values(valveStemSealEvidence),
   ...Object.values(transmissionServiceEvidence),
   {
     id: "net-torque-and-inertia",

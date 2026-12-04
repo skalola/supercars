@@ -1,3 +1,4 @@
+import { valveStemSealGuidance } from "./valve-stem-seal-guidance";
 import { valveRetentionGuidance } from "./valve-retention-guidance";
 import { getMechanicalMeasurementGuidance } from "./mechanical-measurement-guidance";
 import { getStartAttemptGuidance } from "./start-attempt-guidance";
@@ -159,6 +160,8 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   };
 
   if (propulsion) return propulsion;
+  const stemSeal = valveStemSealGuidance(rawFollowUp ?? rawSymptom, rawFollowUp ? rawSymptom : undefined);
+  if (stemSeal) return stemSeal;
   if (retention) return retention;
   const mechanicalMeasurement = getMechanicalMeasurementGuidance(rawFollowUp ?? rawSymptom, rawFollowUp ? rawSymptom : undefined);
   if (mechanicalMeasurement) return mechanicalMeasurement;

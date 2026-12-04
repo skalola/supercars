@@ -1482,3 +1482,18 @@ test("identifies a displaced valve keeper in a mobile inspection follow-up", asy
   await expect(page.getByText(/keep the engine off until the valve is securely retained/i)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("relates a damaged stem seal to the measured guide clearance on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("The intake valve stem seal lip is cut.");
+  await first.press("Enter");
+  await expect(page.getByText(/what did the guide clearance measure on that valve/i)).toBeVisible();
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("Guide clearance measured .085 mm. Maximum clearance .060 mm.");
+  await follow.press("Enter");
+  await expect(page.getByText(/0.025 mm above the supplied upper limit/i)).toBeVisible();
+  await expect(page.getByText(/new seal cannot correct that fit/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

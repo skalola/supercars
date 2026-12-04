@@ -1,3 +1,5 @@
+import { connector, lengthUnit, named, numeral, reading, upperLimit } from "./measurement-quantity";
+import { measurementQuestionStem } from "./measurement-report";
 import { valveSpringGuidance } from "./valve-spring-guidance";
 import { valveLashGuidance } from "./valve-lash-guidance";
 import { valveMotionGuidance } from "./valve-motion-guidance";
@@ -9,30 +11,10 @@ import type { ConsumerGuidance } from "./consumer-guidance";
 import { mechanicalMeasurements } from "./mechanical-measurement-evidence";
 
 type Method = keyof typeof mechanicalMeasurements;
-type Reading = { value: number; unit: string };
-
-const numeral = String.raw`[+-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)`;
-const lengthUnit = String.raw`(?:mm|millimet(?:er|re)s?|inches|inch|in\.)`;
 const rpm = String.raw`(?:rpm|rev\/min)`;
-const connector = String.raw`\s*(?:(?:was|is|are|were|reads?|measures?|measured|at|of|equals?)\s+|[:=]\s*)?`;
 const engine = String.raw`(?:engine|impeller)(?:\s+(?:speed|rpm))?`;
 const turbine = String.raw`(?:turbine(?: shaft)?|transmission input shaft)(?:\s+(?:speed|rpm))?`;
-function upperLimit(text: string, quantity: string, unit: string) {
-  const label = `(?:${quantity} (?:upper limit|limit|maximum)|(?:maximum|max|upper limit)(?: permitted| allowed)? ${quantity})`;
-  return named(text, label, unit);
-}
 const fmt = (value: number) => Number(value.toFixed(9)).toString();
-
-function reading(value: string, unit: string): Reading {
-  const normalized = /^m/i.test(unit) ? "mm" : /^i/i.test(unit) ? "in" : "rpm";
-  return { value: Number(value.replaceAll(",", "")), unit: normalized };
-}
-
-function named(text: string, label: string, unit: string): Reading | undefined {
-  const pattern = new RegExp(String.raw`\b(?:${label})${connector}(${numeral})\s*(${unit})(?![\w/])`, "gi");
-  const hits = [...text.matchAll(pattern)];
-  return hits.length === 1 ? reading(hits[0][1], hits[0][2]) : undefined;
-}
 
 function converterPair(text: string) {
   const pairPattern = new RegExp(String.raw`\b(engine|turbine) and (engine|turbine) (?:shaft )?speeds?${connector}(${numeral})\s*(?:${rpm}\s*)?and\s+(${numeral})\s*(${rpm})\b`, "gi");
@@ -85,7 +67,7 @@ function displayAnswer(raw: string, value: string, unit: string, name: string) {
 
 export function getMechanicalMeasurementGuidance(raw: string, earlier?: string): ConsumerGuidance | undefined {
   // Choices are possible outputs. They never provide an operand, test condition or limit.
-  const stem = raw.split(/(?:^|\s)A[.)]\s+(?=[\s\S]*?\sB[.)]\s)/i)[0];
+  const stem = measurementQuestionStem(raw);
   const text = stem.toLowerCase().replace(/[−–]/g, "-").replace(/\bminus\s+(?=[.\d])/g, "-")
     .replace(/\bplus\s+(?=[.\d])/g, "+");
   const sealing = cylinderSealingGuidance(text, earlier);
