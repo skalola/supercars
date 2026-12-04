@@ -48,6 +48,14 @@ const brakeRunout = {
   conditions: ["brake-corner-confirmed", "approved-installed-runout-method-used", "disc-mounting-and-fixation-confirmed"],
 };
 const absEvent = ["pulsation-reproduced", "abs-modulation-and-wheel-speed-trace-recorded"];
+const matchedOutlets = ["corresponding-front-outlets-confirmed", "matched-zone-and-blower-settings", "same-test-run"];
+const zoneCommand = ["physical-temperature-door-response-observed", "matched-vent-temperature-split-reproduced",
+  "applicable-zone-command-test-completed"];
+const sharedCabinCooling = {
+  readings: [{ id: "left-front-cooling-outlet-temperature", unit: "K" }, { id: "right-front-cooling-outlet-temperature", unit: "K" }],
+  conditions: [...matchedOutlets, "approved-two-outlet-cooling-test-used", "ambient-conditions-match-limits",
+    "cooling-stabilized-with-adequate-airflow", "both-zones-confirmed-in-commanded-cooling-position"],
+};
 const coldSealingConditions = ["affected-cylinder-confirmed", "temperature-matches-failure-window"];
 const coldCompression = {
   readings: [{ id: "cold-cylinder-compression-pressure", unit: "kPa" }],
@@ -294,16 +302,36 @@ export const mechanic100Seed = {
     title: "Matching cabin vents blow different temperatures", architectures: allArchitectures, requirements: ["Check like-for-like front outlets during the same test with matching settings."],
     symptomVariants: ["passenger side warm driver side cold", "left vent cool and right vent warm", "different center vent readings"],
     relatedSystems: ["electrical-electronics", "cooling"],
+    contextObservations: [
+      { ...symptom("matched-vent-split-persists", "A temperature split persists under matched test conditions."),
+        requiredTestConditions: matchedOutlets, sources: ["mazdaVent", "hvacTest"] },
+      { ...symptom("matched-vent-split-disappears", "The difference disappears with matching test conditions."),
+        requiredTestConditions: matchedOutlets, sources: ["hvacTest"] },
+    ],
     hypotheses: [
       { id: "zone-temperature-control-fault", description: "A zone control may fail to blend air as commanded.",
-        supports: [symptom("matched-vent-split-persists", "A temperature split persists under matched settings."),
-          testResult("zone-command-test-fails", "The affected zone does not respond correctly to a command.")],
-        contradicts: [symptom("matched-vent-split-disappears", "The difference disappears with matching test conditions."),
-          testResult("zone-command-test-passes", "Zone control responds correctly during the fault.")], sources: ["mazdaVent", "hvacTest"] },
+        supports: [inspectionResult("zone-command-test-fails", "The affected temperature door does not physically follow its command during the reproduced split.",
+          [...zoneCommand, "temperature-door-command-mismatch-confirmed"])],
+        contradicts: [inspectionResult("zone-command-test-passes", "The affected temperature door physically follows the relevant commands during the reproduced split.",
+          [...zoneCommand, "temperature-door-travel-matches-command"])], sources: ["mazdaVent", "hvacTest"] },
+      { id: "shared-cabin-cooling-underperformance", description: "Cooling output may be weak at both tested front outlets under the same operating conditions.",
+        supports: [testResult("both-cooling-outlets-above-maximum", "Both tested outlets are warmer than their respective reviewed limits.",
+          { ...sharedCabinCooling, comparison: "ALL_ABOVE_MAXIMUM" })],
+        contradicts: [testResult("both-cooling-outlets-within-maximum", "Both tested outlets meet their reviewed upper limits.",
+          { ...sharedCabinCooling, comparison: "ALL_AT_OR_BELOW_MAXIMUM" })], sources: ["hvacTest", "subaruCoolingPerformance"] },
     ],
-    checks: [{ id: "compare-matching-outlets", actor: "OWNER_OBSERVATION", action: "Report matching front vent readings, the units, and test settings.",
-      prerequisite: "Compare corresponding outlets during one test, with the same temperature and fan setting.", safety: "Collect the readings while parked safely.",
-      distinguishes: ["zone-temperature-control-fault"], sources: ["hvacTest"] }],
+    checks: [
+      { id: "compare-matching-outlets", actor: "OWNER_OBSERVATION", action: "Report matching front vent readings, the units, and test settings.",
+        prerequisite: "Compare corresponding outlets during one test, with the same temperature and fan setting.", safety: "Collect the readings while parked safely.",
+        distinguishes: ["zone-temperature-control-fault", "shared-cabin-cooling-underperformance"], sources: ["hvacTest"] },
+      { id: "compare-temperature-door-command", actor: "TECHNICIAN_TEST", action: "Compare commanded and actual temperature-door movement during the reproduced split.",
+        prerequisite: "Confirm the installed zone-control architecture and the manufacturer's method for observing door response.",
+        safety: "Leave HVAC component access to a qualified technician.", distinguishes: ["zone-temperature-control-fault"], sources: ["mazdaVent", "hvacTest"] },
+      { id: "verify-two-outlet-cooling", actor: "TECHNICIAN_TEST", action: "Compare both front outlet temperatures with the reviewed maxima from the applicable performance test.",
+        prerequisite: "Use the specified test setup and ambient conditions. Verify steady cooling, adequate airflow, and both temperature doors in the commanded position.",
+        safety: "Leave refrigerant system testing to a qualified technician.", distinguishes: ["shared-cabin-cooling-underperformance"],
+        sources: ["hvacTest", "subaruCoolingPerformance"], engineeringAssertionIds: ["conductance-and-heat-flow"] },
+    ],
     verifiedFinding: "A technician reproduces the split and isolates the zone or system fault with the appropriate procedure.",
     escalation: "Electrical smoke or fire overrides normal climate troubleshooting.",
   },

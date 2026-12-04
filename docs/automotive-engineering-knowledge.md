@@ -181,6 +181,18 @@ The unwanted-ABS hypothesis requires a captured pulsation that coincides with AB
 node --import tsx scripts/mechanic-model-lab.ts diagnostic-evidence brake-pedal-pulsation
 ```
 
+### Unequal vent temperatures
+
+A left–right split at corresponding front outlets is diagnostic context. It requires matching settings and one test run. A zone-control hypothesis needs a separate finding that the temperature door physically failed to follow its command during the reproduced split. Observed door travel that matches the command weakens that hypothesis during the recorded event. [Mazda zone-control example](https://static.nhtsa.gov/odi/tsbs/2020/MC-10170816-0001.pdf)
+
+A separate hypothesis covers weak cooling at both tested outlets. Both readings must exceed their own reviewed maxima under an approved two-outlet test. The setup must match the specified ambient conditions, airflow, and stabilized cooling, with both zones verified in their commanded cooling positions. One warm outlet leaves shared cooling unresolved. The contract stores absolute outlet temperatures and limits in kelvin. A reviewed test that specifies only one outlet is insufficient for this comparison. [Mitsubishi performance test](https://static.nhtsa.gov/odi/tsbs/2024/MC-10254376-0001.pdf#page=24) · [Subaru performance interpretation](https://static.nhtsa.gov/odi/tsbs/2019/MC-10163004-9999.pdf#page=2)
+
+These findings help prioritize inspection. Weak cooling at both outlets gives no basis on its own for recharging the system or naming a failed component.
+
+```sh
+node --import tsx scripts/mechanic-model-lab.ts diagnostic-evidence unequal-vent-temperature
+```
+
 ## Build order
 
 1. **Acquire evidence by concept.** Prioritize gaps in A1–A8. For each candidate source, record its publisher, revision, permitted uses, and technical authority using the existing evidence registry and review workflow. Start with narrowly scoped engineering principles and reviewed diagrams or relations where permissions allow. For configuration-specific specifications, procedures, or tolerances, require applicability and an authorized source.

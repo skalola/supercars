@@ -84,6 +84,12 @@ export const mechanic100Sources = {
     href: "https://static.nhtsa.gov/odi/tsbs/2024/MC-10254376-0001.pdf#page=24",
     applicability: "Illustrates controlled vent tests. Use only the current vehicle’s expected values and settings.", use: "PUBLIC_LINK_REFERENCE",
   },
+  subaruCoolingPerformance: {
+    sourceType: "OEM", title: "Subaru A/C performance interpretation example", revision: "Special Edition TechTIPS, 2019",
+    href: "https://static.nhtsa.gov/odi/tsbs/2019/MC-10163004-9999.pdf#page=2",
+    applicability: "2018 Impreza example of performance targets that depend on ambient conditions and HVAC configuration. Other configurations require their own specification.",
+    use: "PUBLIC_LINK_REFERENCE",
+  },
   teslaCharge: {
     sourceType: "OEM", title: "Tesla Model Y troubleshooting alerts", revision: "U.S. 2020–24 Model Y manual, CP_a053",
     href: "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html",

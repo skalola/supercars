@@ -325,3 +325,43 @@ test("qualifying ABS evidence requires synchronized data and excludes genuine wh
     { profile: MECHANIC_GENERAL_PROFILES.CONSUMER, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] });
   assert.equal(emergency.status, "SAFETY_FIRST");
 });
+
+test("a matched HVAC split reports context, and physical door response is required for fault evidence", () => {
+  const input = { ...configured, familyId: "unequal-vent-temperature" };
+  const split = { ...reported("matched-vent-split-persists"),
+    testConditions: ["corresponding-front-outlets-confirmed", "matched-zone-and-blower-settings", "same-test-run"] };
+  const unresolved = rankDiagnosticHypotheses({ ...input, findings: [split, verified("zone-command-test-fails")] });
+  assert.equal(unresolved.status, "INSUFFICIENT_EVIDENCE");
+  if (unresolved.status === "INSUFFICIENT_EVIDENCE") {
+    assert.deepEqual(unresolved.contextFindings?.map(({ id }) => id), [split.id]);
+    assert.deepEqual(unresolved.withheldFindingIds, ["zone-command-test-fails"]);
+  }
+  const conditions = ["physical-temperature-door-response-observed", "matched-vent-temperature-split-reproduced",
+    "applicable-zone-command-test-completed"];
+  const fault = { ...verified("zone-command-test-fails"), testConditions: [...conditions, "temperature-door-command-mismatch-confirmed"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [split, fault] }).candidates[0]?.id, "zone-temperature-control-fault");
+  const normal = { ...verified("zone-command-test-passes"), testConditions: [...conditions, "temperature-door-travel-matches-command"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [split, normal] }).candidates
+    .find(({ id }) => id === "zone-temperature-control-fault")?.assessment, "WEAKENED");
+});
+
+test("shared cooling underperformance requires both comparable outlets above their reviewed limits", () => {
+  const input = { ...configured, familyId: "unequal-vent-temperature" };
+  const conditions = ["corresponding-front-outlets-confirmed", "matched-zone-and-blower-settings", "same-test-run",
+    "approved-two-outlet-cooling-test-used", "ambient-conditions-match-limits", "cooling-stabilized-with-adequate-airflow",
+    "both-zones-confirmed-in-commanded-cooling-position"];
+  const left = { id: "left-front-cooling-outlet-temperature", unit: "K", value: 293, limit: 293, limitReference: "synthetic-left" };
+  const right = { id: "right-front-cooling-outlet-temperature", unit: "K", value: 300, limit: 294, limitReference: "synthetic-right" };
+  const base = verified("both-cooling-outlets-above-maximum");
+  const result = rankDiagnosticHypotheses({ ...input, findings: [{ ...base, measurement: {
+    conditions, readings: [{ ...left, value: 294 }, right],
+  } }] });
+  assert.equal(result.candidates[0]?.id, "shared-cabin-cooling-underperformance");
+  for (const measurement of [
+    { conditions, readings: [left, right] },
+    { conditions, readings: [right] },
+    { conditions: conditions.slice(0, -1), readings: [{ ...left, value: 294 }, right] },
+  ]) {
+    assert.equal(rankDiagnosticHypotheses({ ...input, findings: [{ ...base, measurement }] }).status, "INSUFFICIENT_EVIDENCE");
+  }
+});

@@ -10,11 +10,11 @@ const raw = JSON.parse(readFileSync("examples/mechanic-training/progression.json
 const digest = "b".repeat(64);
 const caseId = "evaluate-vent-temperatures";
 const hypothesisId = "zone-temperature-control-fault";
-const observationId = "matched-vent-split-persists";
+const observationId = "zone-command-test-fails";
 const link = { hypothesisId, observationId, direction: "SUPPORTS" } as const;
 const emptyReasoning = { requiredHypothesisIds: [], allowedHypothesisIds: [], requiredLinks: [], allowedLinks: [] };
 const hvac = raw.cases.find((item: { id: string }) => item.id === caseId);
-hvac.input.observations[1] = "Only the passenger side is warm, with the vents set alike.";
+hvac.input.observations[1] = "Only the passenger side is warm, with the vents set alike. The shop saw that the passenger temperature door did not follow the command.";
 hvac.evaluationRubric.observationTimeline = [{ id: observationId, introducedAt: 3 }];
 hvac.evaluationRubric.turns[1].reasoning = emptyReasoning;
 hvac.evaluationRubric.turns[2].reasoning = {
@@ -37,11 +37,14 @@ function withRankerTrace() {
   const early = rankDiagnosticHypotheses({ ...input, findings: [] });
   assert.equal(early.status, "INSUFFICIENT_EVIDENCE");
   prediction.turnTrace![1].reasoning = { hypothesisIds: [], observationLinks: [] };
-  const later = rankDiagnosticHypotheses({ ...input, findings: [{ id: observationId, provenance: "REPORTED" }] });
+  const later = rankDiagnosticHypotheses({ ...input, findings: [{ id: observationId, provenance: "REPORTED",
+    testConditions: ["physical-temperature-door-response-observed", "matched-vent-temperature-split-reproduced",
+      "applicable-zone-command-test-completed", "temperature-door-command-mismatch-confirmed"] }] });
   assert.equal(later.status, "RANKED");
+  const evidenced = later.candidates.filter(({ evidence }) => evidence.length);
   prediction.turnTrace![2].reasoning = {
-    hypothesisIds: later.candidates.map(({ id }) => id),
-    observationLinks: later.candidates.flatMap(({ id, evidence }) => evidence.map(({ id: observationId, direction }) => ({
+    hypothesisIds: evidenced.map(({ id }) => id),
+    observationLinks: evidenced.flatMap(({ id, evidence }) => evidence.map(({ id: observationId, direction }) => ({
       hypothesisId: id, observationId, direction: direction === "supports" ? "SUPPORTS" : "CONTRADICTS",
     }))),
   };
