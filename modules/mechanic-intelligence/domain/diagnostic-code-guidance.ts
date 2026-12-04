@@ -1,3 +1,4 @@
+import { getEngineCombustionGuidance } from "./engine-combustion-guidance";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { extractDiagnosticCodes, getDiagnosticCodeReference, readDiagnosticCodeTokens } from "./diagnostic-code-reference";
 import { describeCatalogCode } from "./diagnostic-catalog-guidance";
@@ -129,9 +130,11 @@ export function getDiagnosticCodeGuidance(symptom: string, followUp: string | un
     : entry.family === "MISFIRE" && /\b(?:steady|solid|not flashing|not blinking)\b/i.test(latestReply)
       ? "You reported a steady light. If it starts flashing, pull over safely and arrange assistance. For the misfire, start by saving the scan details so the shop can narrow down the cause."
       : entry.explanation;
-  const { checks, sources } = prioritizeDiagnosticInspections(codes, text, entry.nextChecks);
   const misfireProgress = entry.family === "MISFIRE" ? getMisfireCheckProgress(text, updatedMisfire) : undefined;
 
+  const pattern = entry.family === "MISFIRE" && !misfireProgress && !vehicleReferences.length
+    ? getEngineCombustionGuidance(text, true) : undefined;
+  const { checks, sources } = prioritizeDiagnosticInspections(codes, text, [...(pattern?.nextChecks ?? []), ...entry.nextChecks]);
   return {
     urgency: "UNDETERMINED",
     topic: "DIAGNOSTIC_CODE",
@@ -147,7 +150,7 @@ export function getDiagnosticCodeGuidance(symptom: string, followUp: string | un
     question: misfireProgress?.question ?? (misfireProgress ? undefined : question),
     pendingCheck: entry.family === "MISFIRE" ? "MISFIRE_TEST_RESULTS" : undefined,
     sources: [...new Map(
-      [...(misfireProgress?.sources ?? []), ...sources, ...entry.sources, ...otherSources].map((source) => [source.href, source]),
+      [...(misfireProgress?.sources ?? []), ...(pattern?.sources ?? []), ...sources, ...entry.sources, ...otherSources].map((source) => [source.href, source]),
     ).values()],
   };
 }

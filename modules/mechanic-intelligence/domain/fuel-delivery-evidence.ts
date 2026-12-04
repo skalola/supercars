@@ -1,31 +1,23 @@
-import { verifiedDiagnosticResult, type DiagnosticFamily } from "./mechanic-100-family";
+import type { DiagnosticFamily } from "./mechanic-100-family";
 import type { Mechanic100FamilyId } from "./mechanic-100-plan";
-import type { Mechanic100SourceId } from "./mechanic-100-sources";
+import { verifiedDiagnosticHypothesis } from "./verified-diagnostic-hypothesis";
 
 const engineVehicles = ["GASOLINE", "DIESEL", "HYBRID", "PLUG_IN_HYBRID"] as const;
 const shopSafety = "Leave fuel lines closed. A qualified technician should perform fuel-system tests.";
 
-function finding(id: string, description: string, conditions: string[], supports: string, contradicts: string, sources: Mechanic100SourceId[]) {
-  return {
-    id, description, sources,
-    supports: [verifiedDiagnosticResult(id + "-supported", supports, [...conditions, id + "-confirmed-by-applicable-test"])],
-    contradicts: [verifiedDiagnosticResult(id + "-contradicted", contradicts, [...conditions, id + "-excluded-by-applicable-test"])],
-  };
-}
-
-const injector = finding("unequal-metered-fuel", "An injector may meter a different quantity than its peers.",
+const injector = verifiedDiagnosticHypothesis("unequal-metered-fuel", "An injector may meter a different quantity than its peers.",
   ["injection-layout-confirmed", "applicable-balance-procedure-completed", "required-engine-conditions-met"],
   "A qualified balance test isolates an outlying cylinder.", "All cylinders meet the applicable balance criteria during the test.", ["gmInjectorBalance"]);
-const parked = finding("delayed-fuel-pressure-build", "Fuel pressure may take too long to build on the first start after parking.",
+const parked = verifiedDiagnosticHypothesis("delayed-fuel-pressure-build", "Fuel pressure may take too long to build on the first start after parking.",
   ["fuel-circuit-identified", "matching-park-duration", "normal-cranking-speed-verified", "first-start-pressure-trace-validated"],
   "Pressure builds too slowly during the reproduced long crank.", "Pressure builds within the applicable criteria while the long crank occurs.", ["bmwExtendedCrank"]);
-const hot = finding("abnormal-hot-soak-pressure", "Fuel pressure may leave the permitted range during a hot soak.",
+const hot = verifiedDiagnosticHypothesis("abnormal-hot-soak-pressure", "Fuel pressure may leave the permitted range during a hot soak.",
   ["applicable-pressure-procedure-confirmed", "hot-restart-fault-reproduced", "pressure-trace-validated"],
   "The applicable test verifies abnormal pressure through the hot soak.", "The pressure stays within the applicable range through the reproduced fault.", ["gmHotFuelPressure", "bmwExtendedCrank"]);
-const leak = finding("external-liquid-fuel-leak", "Liquid fuel may be escaping from the vehicle.",
+const leak = verifiedDiagnosticHypothesis("external-liquid-fuel-leak", "Liquid fuel may be escaping from the vehicle.",
   ["fuel-system-identified", "reported-leak-conditions-covered", "qualified-external-leak-inspection-complete"],
   "A qualified inspection identifies liquid fuel escaping at a specific location.", "A qualified inspection excludes an external liquid leak during the reported event.", ["gmHotFuelPressure", "fordFuelOdor"]);
-const quality = finding("fuel-outside-required-specification", "Fuel in the tank may be incompatible with the engine or contaminated.",
+const quality = verifiedDiagnosticHypothesis("fuel-outside-required-specification", "Fuel in the tank may be incompatible with the engine or contaminated.",
   ["required-fuel-identified", "representative-tank-sample-verified", "applicable-fuel-quality-procedure-used"],
   "Testing identifies incorrect fuel or contamination in the vehicle sample.", "Testing verifies that the sample meets the relevant requirements for the suspected contaminant or fuel mismatch.", ["fordWrongFuel", "gmHotDieselFuel", "vwDieselRailDiagnostics"]);
 

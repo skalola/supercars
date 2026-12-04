@@ -1,0 +1,43 @@
+import type { ConsumerGuidance } from "./consumer-guidance";
+import { normalizeDiagnosticWording } from "./diagnostic-wording";
+import { engineCombustionEvidence } from "./engine-combustion-evidence";
+import { mechanic100Sources } from "./mechanic-100-sources";
+import { measurementRevision } from "./measurement-report";
+
+function searchable(text: string) {
+  return normalizeDiagnosticWording(text).replace(/\bmisfires\b/g, "misfire")
+    .replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ").trim();
+}
+
+const enginePatterns = Object.entries(engineCombustionEvidence).map(([id, family]) => ({
+  id, family, phrases: family.symptomVariants.map(searchable),
+}));
+const negative = /\b(?:no|not|never|without|ruled out|no longer|doesn't|don't|didn't)\b/;
+const batteryElectric = /\b(?:battery[- ]electric|fully electric|all[- ]electric|bev)\b/;
+const diesel = /\b(?:diesel|tdi|duramax|power\s*stroke)\b/;
+
+export function getEngineCombustionGuidance(message: string, misfiresOnly = false): ConsumerGuidance | undefined {
+  if (batteryElectric.test(message) || /^(?:what (?:is|are)|how (?:does|do)|explain|define)\b/i.test(message.trim())) return undefined;
+  const current = measurementRevision(message)?.text ?? message;
+  const clauses = current.split(/[.!?;,\n]|\bbut\s+(?!won't start|will not start|doesn't start)/i);
+  for (const clause of clauses.reverse()) {
+    const words = ` ${searchable(clause)} `;
+    const matches = enginePatterns.filter(({ id, family, phrases }) =>
+      (!misfiresOnly || id.includes("misfire"))
+      && (!diesel.test(message) || family.architectures.some((architecture) => architecture === "DIESEL"))
+      && phrases.some((phrase) => {
+        const index = words.indexOf(` ${phrase} `);
+        if (index < 0 || negative.test(words.slice(0, index))) return false;
+        return !/^\s+(?:(?:is|was|has been) )?(?:ruled out|fixed|gone|resolved)\b/.test(words.slice(index + phrase.length + 1));
+      }));
+    if (matches.length > 1) return undefined;
+    if (!matches.length) continue;
+    const { family } = matches[0];
+    const check = family.checks[0];
+    return {
+      urgency: "UNDETERMINED", title: family.title, detail: family.requirements[0],
+      nextChecks: [check.action, check.prerequisite],
+      sources: check.sources.map((id) => ({ label: mechanic100Sources[id].title, href: mechanic100Sources[id].href })),
+    };
+  }
+}

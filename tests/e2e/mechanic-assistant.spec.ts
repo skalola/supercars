@@ -1151,3 +1151,15 @@ test("changes a parked-start investigation to fuel leak precautions on a follow-
   await expect(page.getByText(/get everyone clear/i)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("uses the reported misfire load and escalates a later flashing warning", async ({ page }) => {
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" }).fill("P0301, my engine misfires going uphill");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/use the saved load, speed and cylinder counts/i)).toBeVisible();
+  const followUp = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await followUp.fill("Now the check engine light is flashing");
+  await followUp.press("Enter");
+  await expect(page.getByRole("heading", { name: /pull over safely if the check-engine light is flashing/i })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

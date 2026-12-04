@@ -1,3 +1,4 @@
+import { getEngineCombustionGuidance } from "./engine-combustion-guidance";
 import { getFuelDeliveryGuidance, getFuelSafetyGuidance } from "./fuel-delivery-guidance";
 import { getDiagnosticCodeGuidance } from "./diagnostic-code-guidance";
 import { getJ1939Guidance } from "./j1939-guidance";
@@ -160,6 +161,8 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
         sources: [startingSource],
       };
     }
+    const engine = getEngineCombustionGuidance(message);
+    if (engine) return engine;
     if (cranks.test(message)) {
       return {
         urgency: "UNDETERMINED", title: "The engine turns but doesn’t start",
@@ -204,7 +207,7 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
     };
   }
 
-  const symptomGuidance = triageUnresolvedSymptom(message, Boolean(followUp)) ?? getVehicleSystemGuidance(message, followUp, vehicle);
+  const symptomGuidance = getEngineCombustionGuidance(message) ?? triageUnresolvedSymptom(message, Boolean(followUp)) ?? getVehicleSystemGuidance(message, followUp, vehicle);
   if (symptomGuidance) return symptomGuidance;
 
   const topic = topics.find(({ match }) => match.test(message));
