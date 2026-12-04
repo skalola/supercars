@@ -10,6 +10,26 @@ type SourceReference = {
 };
 
 export const mechanic100Sources = {
+  scionManualTransaxleNoise: {
+    sourceType: "OEM", title: "Scion manual transaxle input shaft noise example", revision: "S-SB-0008-13, February 2013",
+    href: "https://static.nhtsa.gov/odi/tsbs/2013/MC-10133842-9999.pdf#page=2",
+    applicability: "Specified Scion tC manual transaxles illustrate localizing a sound and comparing clutch states before inspecting the input assembly.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  toyotaGearWhine: {
+    sourceType: "OEM", title: "Toyota manual transmission gear-related whine example", revision: "T-SB-0186-17, February 2017",
+    href: "https://static.nhtsa.gov/odi/tsbs/2017/MC-10131782-9999.pdf#page=1",
+    applicability: "Specified Tacoma manual transmissions illustrate that noise in particular gears can have an external sound path.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  gmFinalDriveNoise: {
+    sourceType: "OEM", title: "GM differential and transmission noise localization example", revision: "PIP5015, April 2012",
+    href: "https://static.nhtsa.gov/odi/tsbs/2012/SB-10044243-2721.pdf#page=1",
+    applicability: "Specified GM hybrid rear axles illustrate separate acoustic localization and applicable final-drive inspection. Transaxle procedures and limits differ.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  mazdaWheelNoiseMimic: {
+    sourceType: "OEM", title: "Mazda wheel bearing noise resembling drivetrain noise", revision: "SA-006/22, February 2022",
+    href: "https://static.nhtsa.gov/odi/tsbs/2022/MC-10208564-0001.pdf#page=1",
+    applicability: "Listed Mazda vehicles illustrate the need to localize rolling noise before attributing it to a transmission or differential.", use: "PUBLIC_LINK_REFERENCE",
+  },
   gmShiftAdaptation: {
     sourceType: "OEM", title: "GM transmission shift adaptation and post-repair checks", revision: "16-NA-019, July 2024",
     href: "https://static.nhtsa.gov/odi/tsbs/2024/MC-11005020-0001.pdf#page=2",

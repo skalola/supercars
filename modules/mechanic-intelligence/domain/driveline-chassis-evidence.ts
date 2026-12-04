@@ -27,6 +27,17 @@ const drivelineLoad = verifiedDiagnosticResult("load-vibration-localized-to-driv
 const speedVibration = verifiedDiagnosticResult("speed-vibration-localized-to-wheel-or-tire",
   "The same vibration persists during matched-speed coast and is localized to a wheel or tire.",
   [...vibrationConditions, "vibration-persists-at-matched-speed-on-coast", "wheel-or-tire-source-confirmed"]);
+const rollingNoiseConditions = ["integrated-manual-transaxle-confirmed", "same-rolling-noise-reproduced",
+  "drive-coast-speed-and-load-documented", "applicable-noise-localization-used"];
+const gearboxNoise = verifiedDiagnosticResult("manual-transaxle-gearbox-source-confirmed",
+  "A qualified comparison and inspection localize the reproduced noise to the manual gearbox section.",
+  [...rollingNoiseConditions, "gear-and-clutch-state-compared-at-matched-road-speed", "gearbox-section-source-verified"]);
+const finalDriveNoise = verifiedDiagnosticResult("final-drive-noise-and-defect-localized",
+  "The recorded noise is localized to the final drive and a matching defect is verified in its gears or bearings.",
+  [...rollingNoiseConditions, "noise-localized-to-final-drive", "final-drive-defect-verified"]);
+const rollingWheelNoise = verifiedDiagnosticResult("coast-noise-wheel-or-tire-source-confirmed",
+  "A qualified comparison isolates the same rolling noise to a wheel end or tire.",
+  [...rollingNoiseConditions, "wheel-ends-tires-and-driveline-compared", "wheel-end-or-tire-source-verified"]);
 const steeringConditions = ["constant-pull-distinguished-from-wander", "road-surface-and-load-accounted-for",
   "tire-condition-and-cold-pressure-checked", "applicable-steering-procedure-used"];
 const steeringPlay = verifiedDiagnosticResult("excess-steering-play-localized",
@@ -130,6 +141,36 @@ export const drivelineChassisEvidence = {
     }],
     verifiedFinding: "The matched comparison and inspection localize the reported vibration, with neutral context retained when the source is unresolved.",
     escalation: "Loss of drive or steering control, visible tire damage with unsafe handling, or an active stop warning takes priority.",
+  },
+  "differential-noise-on-coast": {
+    ...manual,
+    title: "Whine or growl on coast in a manual transaxle",
+    competencyIds: ["manual-transaxle"],
+    requirements: ["Confirm a manual gearbox and final drive that share a housing. Match the complaint to the recorded drive-to-coast event."],
+    symptomVariants: ["manual transaxle whines when I let off the gas", "growl stays at the same speed in another gear", "whine gets louder when coasting"],
+    relatedSystems: ["transmission", "wheels-tires"],
+    contextObservations: [{
+      id: "rolling-noise-changes-on-throttle-lift", kind: "SYMPTOM",
+      description: "A change on throttle lift records when the noise occurs. Its source remains open.",
+      sources: ["gmFinalDriveNoise", "mazdaWheelNoiseMimic"],
+    }],
+    hypotheses: [
+      { id: "manual-transaxle-gearbox-noise", description: "The gearbox section of an integrated manual transaxle may contribute to the noise.",
+        supports: [gearboxNoise], contradicts: [finalDriveNoise, rollingWheelNoise], sources: ["scionManualTransaxleNoise", "toyotaGearWhine"] },
+      { id: "coast-noise-from-final-drive", description: "The final drive gear mesh or a bearing may contribute to the noise.",
+        supports: [finalDriveNoise], contradicts: [gearboxNoise, rollingWheelNoise], sources: ["gmFinalDriveNoise"] },
+      { id: "coast-noise-from-wheel-or-tire", description: "A wheel end or tire can produce a similar rolling noise.",
+        supports: [rollingWheelNoise], contradicts: [gearboxNoise, finalDriveNoise], sources: ["mazdaWheelNoiseMimic", "audiWheelNoise"] },
+    ],
+    checks: [{
+      id: "localize-coast-noise-across-driveline-and-wheel-ends", actor: "TECHNICIAN_TEST",
+      action: "Compare the recorded sound at matched road speed and load. Localize it across the gearbox, final drive and wheel ends before identifying a repair.",
+      prerequisite: "Use the applicable test conditions for the integrated manual unit. Record the gear and clutch states and compare the same noise.",
+      safety: technicianSafety, distinguishes: ["manual-transaxle-gearbox-noise", "coast-noise-from-final-drive", "coast-noise-from-wheel-or-tire"],
+      sources: ["scionManualTransaxleNoise", "toyotaGearWhine", "gmFinalDriveNoise", "mazdaWheelNoiseMimic"],
+    }],
+    verifiedFinding: "A qualified comparison localizes the reproduced noise to a confirmed source, including the gearbox or final drive sections when they share a housing.",
+    escalation: "Loss of drive, loss of control, or an active stop warning takes priority.",
   },
   "steering-wander": {
     ...roadVehicle,

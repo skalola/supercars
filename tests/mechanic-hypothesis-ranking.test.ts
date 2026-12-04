@@ -9,6 +9,28 @@ const configured = { familyId: "no-crank", safety: "UNDETERMINED", architecture:
 const reported = (id: string) => ({ id, provenance: "REPORTED" } as const);
 const verified = (id: string) => ({ id, provenance: "VERIFIED_TEST" } as const);
 
+test("manual transaxle coast noise needs verified localization before a source is ranked", () => {
+  const input = { ...configured, familyId: "differential-noise-on-coast", transmission: "MANUAL_FRICTION_CLUTCH" } as const;
+  const context = reported("rolling-noise-changes-on-throttle-lift");
+  const common = ["integrated-manual-transaxle-confirmed", "same-rolling-noise-reproduced",
+    "drive-coast-speed-and-load-documented", "applicable-noise-localization-used"];
+  const gearbox = { ...verified("manual-transaxle-gearbox-source-confirmed"),
+    testConditions: [...common, "gear-and-clutch-state-compared-at-matched-road-speed"] };
+  const unresolved = rankDiagnosticHypotheses({ ...input, findings: [context, gearbox] });
+  assert.equal(unresolved.status, "INSUFFICIENT_EVIDENCE");
+  assert.deepEqual(unresolved.contextFindings?.map(({ id }) => id), [context.id]);
+  assert.deepEqual(unresolved.withheldFindingIds, [gearbox.id]);
+  const localized = { ...gearbox, testConditions: [...gearbox.testConditions, "gearbox-section-source-verified"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [localized] }).candidates[0]?.id, "manual-transaxle-gearbox-noise");
+  assert.equal(rankDiagnosticHypotheses({ ...input, transmission: "STEPPED_TORQUE_CONVERTER", findings: [localized] }).status, "INAPPLICABLE");
+  const finalDrive = { ...verified("final-drive-noise-and-defect-localized"),
+    testConditions: [...common, "noise-localized-to-final-drive", "final-drive-defect-verified"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [finalDrive] }).candidates[0]?.id, "coast-noise-from-final-drive");
+  const wheel = { ...verified("coast-noise-wheel-or-tire-source-confirmed"),
+    testConditions: [...common, "wheel-ends-tires-and-driveline-compared", "wheel-end-or-tire-source-verified"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [wheel] }).candidates[0]?.id, "coast-noise-from-wheel-or-tire");
+});
+
 test("post-install shift timing and an incomplete leak test leave the cause open", () => {
   const input = { ...configured, familyId: "harsh-shift", transmission: "STEPPED_TORQUE_CONVERTER" } as const;
   const common = ["exact-transmission-and-affected-shift-confirmed", "applicable-service-procedure-used", "matched-harsh-shift-event-reviewed"];

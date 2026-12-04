@@ -862,3 +862,19 @@ test("uses replacement context for a harsh shift and escalates later loss of dri
   await follow.press("Enter");
   await expect(page.getByRole("heading", { name: "Stop safely if the vehicle loses drive" })).toBeVisible();
 });
+
+test("uses a same-speed gear comparison for manual transaxle noise", async ({ page }) => {
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await first.fill("My stick shift whines when I let off the gas.");
+  await first.press("Enter");
+  const question = page.getByText(/did the sound change in a different gear/);
+  await expect(question).toHaveCount(1);
+  await follow.fill("It sounds the same in a different gear at the same road speed.");
+  await follow.press("Enter");
+  await expect(page.getByText(/your same-speed gear comparison gives the shop/i)).toBeVisible();
+  await expect(question).toHaveCount(1);
+  await expect(page.getByRole("list", { name: "What to check next" }).last()).toContainText("wheel bearings and tires");
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

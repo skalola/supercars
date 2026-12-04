@@ -14,8 +14,12 @@ const turning = /\b(?:turn\w*|cornering)\b/i;
 const binding = /\b(?:bind\w*|hop\w*|buck\w*|shudder\w*)\b/i;
 const reportedDriveMode = /\b(?:2h|4h|4l|4a|awd auto|awd lock|locked mode)\b/i;
 const surface = /\b(?:dry pavement|dry road|dry asphalt|dry concrete|gravel|snow|mud|loose surface|wet pavement)\b/i;
+const manualDriveline = /\b(?:manual (?:transmission|transaxle|gearbox)|stick[- ]shift|[456][ -]speed manual|my manual(?=\s+(?:whin\w*|growl\w*|hum\w*|howl\w*)))\b/i;
+const drivelineNoise = /\b(?:whin(?:e[sd]?|ing)|howl\w*|growl\w*|hum\w*)\b/i;
+const coast = /\b(?:coast\w*|(?:let|letting|lift|lifting) off (?:the )?(?:gas|throttle)|off (?:the )?(?:gas|throttle))\b/i;
+const sameSpeedGearComparison = /\b(?:same|similar|matched) (?:road )?speed\b[^.!?]{0,44}\b(?:another|different|both|either|two) gears?\b|\b(?:another|different|both|either|two) gears?\b[^.!?]{0,44}\b(?:same|similar|matched) (?:road )?speed\b/i;
 const { mazdaDriveVibration, toyotaRoadCrown, jeepSteeringWander, gmLinkClunk, audiWheelNoise,
-  fordPartTime4wd, stellantisTireCircumference } = mechanic100Sources;
+  fordPartTime4wd, stellantisTireCircumference, toyotaGearWhine, gmFinalDriveNoise, mazdaWheelNoiseMimic } = mechanic100Sources;
 
 export function getDrivelineChassisGuidance(message: string): ConsumerGuidance | undefined {
   if (multiAxleDrive.test(message) && turning.test(message) && binding.test(message)) return {
@@ -26,6 +30,19 @@ export function getDrivelineChassisGuidance(message: string): ConsumerGuidance |
     question: reportedDriveMode.test(message) && surface.test(message) ? undefined : "What drive mode was displayed, and what surface were you turning on?",
     sources: [fordPartTime4wd, stellantisTireCircumference].map(({ title: label, href }) => ({ label, href })),
   };
+  if (manualDriveline.test(message) && drivelineNoise.test(message) && coast.test(message)) {
+    const compared = sameSpeedGearComparison.test(message);
+    return {
+      urgency: "UNDETERMINED",
+      title: "Compare the coast noise at the same road speed",
+      detail: compared
+        ? "Your same-speed gear comparison gives the shop a way to separate a gear-related sound from one that follows vehicle speed. The gearbox and final drive can share a housing, so the shop still needs to localize the sound."
+        : "A noise when you lift off the throttle can come from the gearbox, final drive, a wheel bearing, or a tire. Where it starts needs to be checked before choosing parts.",
+      nextChecks: ["Share what you already noticed about gear, road speed, and throttle. Ask the shop to localize the same noise across the gearbox, final drive, wheel bearings and tires."],
+      question: compared ? undefined : "From a drive you already took, did the sound change in a different gear at about the same road speed?",
+      sources: [toyotaGearWhine, gmFinalDriveNoise, mazdaWheelNoiseMimic].map(({ title: label, href }) => ({ label, href })),
+    };
+  }
   if (accelerationVibration.test(message)) return {
     urgency: "UNDETERMINED",
     title: "Compare vibration under power and while coasting",

@@ -231,6 +231,17 @@ For a confirmed stepped automatic, a harsh shift that begins after replacement d
 | “My automatic shifts hard into third.” Then “Yes, the transmission was replaced last week.” | Uses the repair timing to ask about the fitted unit, calibration and relearn, fluid level, and connector. Leaves internal failure unconfirmed. |
 | Continue with “Now it won’t engage any gear.” | Switches to stop guidance and roadside assistance. |
 
+### Manual transaxle noise on coast
+
+The gearbox and final drive can share a housing. Noise that changes with gear or throttle is a clue. A shop still needs to localize the sound because a final drive, wheel bearing, or tire can sound similar from the cabin. The offline ranker requires a confirmed integrated manual transaxle and qualified evidence from the same complaint before favoring a source. The cited bulletins provide configuration-specific examples. [Scion input shaft example](https://static.nhtsa.gov/odi/tsbs/2013/MC-10133842-9999.pdf#page=2) · [Toyota gear-related whine example](https://static.nhtsa.gov/odi/tsbs/2017/MC-10131782-9999.pdf#page=1) · [GM final-drive localization example](https://static.nhtsa.gov/odi/tsbs/2012/SB-10044243-2721.pdf#page=1) · [Mazda wheel-bearing comparison](https://static.nhtsa.gov/odi/tsbs/2022/MC-10208564-0001.pdf#page=1)
+
+#### Owner testing for manual transaxle noise
+
+| Inquiry | What to look for |
+| --- | --- |
+| “My stick shift whines when I let off the gas.” | Asks what happened in another gear at about the same road speed on a drive you already took. |
+| “It sounds the same in a different gear at the same road speed.” | Uses the comparison, keeps multiple sources open, and asks the shop to localize the noise before choosing a part. |
+
 ## Diagnostic measurements and competing causes
 
 The first structured discriminator compares two possible explanations for slow cranking on a confirmed conventional 12-volt starter system. A technician's loaded voltage-drop readings distinguish resistance in the starter circuit from a low-output battery. The measurements provide evidence for or against each hypothesis. Further testing can still be needed when both groups of measurements pass or both show a problem. [DENSO starter diagnostics](https://www.denso-am.eu/news/starter-troubleshooting) · [Delco Remy cranking diagnostics](https://www.delcoremy.com/the-latest/2023/june-2023/tech-tip-diagnosing-starter-cranking-problems)
