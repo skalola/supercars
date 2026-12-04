@@ -8,10 +8,10 @@ import { normalizeEvaluationCheck, type MechanicDecision, type MechanicTrainingM
 type Case = MechanicTrainingManifest["cases"][number];
 type CaseInput = Case["input"];
 
-export const MECHANIC_CONSUMER_BASELINE_REVISION = "consumer-investigation-routing-v24";
+export const MECHANIC_CONSUMER_BASELINE_REVISION = "consumer-investigation-routing-v25";
 
-/** Project the visible consumer outcome into evaluation labels, without reading expected decisions. */
-export function evaluateConsumerDiagnosticCase(input: CaseInput, evaluationRubric?: Case["evaluationRubric"]) {
+/** Replay each submitted message, retaining all Assistant replies to split inquiries. */
+export function replayConsumerDiagnosticCase(input: CaseInput) {
   const selected = { makeSlug: input.make, modelSlug: input.vehicle?.model, year: input.vehicle?.year };
   const history: ReturnType<typeof advanceDiagnosticInvestigation>[] = [];
   function replay(message: string) {
@@ -26,11 +26,15 @@ export function evaluateConsumerDiagnosticCase(input: CaseInput, evaluationRubri
     history.push(resolved);
     return resolved;
   }
-  function replayMessage(message: string) {
-    const turns = splitDistinctMechanicInquiries(message, selected).map(replay);
-    return { turn: turns.at(-1)!, partsBrowseShown: turns.some(({ guidance }) => Boolean(guidance.showParts)) };
-  }
-  let { turn, partsBrowseShown } = replayMessage(input.symptom);
+  return [input.symptom, ...(input.observations ?? [])].map(message => ({
+    message, replies: splitDistinctMechanicInquiries(message, selected).map(inquiry => replay(inquiry).guidance),
+  }));
+}
+
+/** Project the visible consumer outcome into evaluation labels, without reading expected decisions. */
+export function evaluateConsumerDiagnosticCase(input: CaseInput, evaluationRubric?: Case["evaluationRubric"]) {
+  const turns = replayConsumerDiagnosticCase(input);
+  const partsBrowseShown = turns.some(({ replies }) => replies.some(reply => reply.showParts));
   const checkIds = evaluationRubric && new Map(evaluationRubric.checks.map(({ id, text }) => [normalizeEvaluationCheck(text), id]));
   function trace(guidance: ConsumerGuidance) {
     const mapped = (guidance.nextChecks ?? []).map((check) => checkIds?.get(normalizeEvaluationCheck(check)));
@@ -42,14 +46,8 @@ export function evaluateConsumerDiagnosticCase(input: CaseInput, evaluationRubri
       unmatchedCheckCount: mapped.filter((id) => id === undefined).length,
     };
   }
-  const traceRows = [trace(turn.guidance)];
-  for (const observation of input.observations ?? []) {
-    const replayed = replayMessage(observation);
-    turn = replayed.turn;
-    partsBrowseShown ||= replayed.partsBrowseShown;
-    traceRows.push(trace(turn.guidance));
-  }
-  const { guidance } = turn;
+  const traceRows = turns.map(({ replies }) => trace(replies.at(-1)!));
+  const guidance = turns.at(-1)!.replies.at(-1)!;
   const question = guidance.question;
   const action = labelAction(guidance);
   const citedUrls = new Set([

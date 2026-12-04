@@ -1335,3 +1335,15 @@ test("uses a temperature warning and escalates loss of safe speed in the mobile 
   await expect(page.getByRole("heading", { name: "Pull over safely for the loss of propulsion" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("escalates loss of safe road speed after an unrecognized symptom", async ({ page }) => {
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("My van has been acting strangely this morning");
+  await first.press("Enter");
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("Now I can't keep pace with the traffic");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: "Pull over safely for the loss of propulsion" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

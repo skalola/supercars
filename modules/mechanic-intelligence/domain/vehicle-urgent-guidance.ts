@@ -3,6 +3,7 @@ import { mechanic100Sources } from "./mechanic-100-sources";
 
 const { fordTransmissionStop, gmInternalOilNoise, hondaBrakePedalSafety, hondaParkingBrakeWarning } = mechanic100Sources;
 
+export const lossOfSafeRoadSpeed = /\b(?:cannot|can't|can no longer|unable to) (?:maintain (?:a )?safe (?:road )?speed|keep (?:up|pace) with (?:the )?traffic)\b/i;
 const cabinExhaust = /\b(?:exhaust(?: fumes| smell| odor)?\s+(?:(?:is|are) )?(?:inside|in|entering|coming into)|smells? (?:like )?exhaust (?:inside|in)) (?:the |my |our )?(?:car|cabin|truck)\b/i;
 const urgentSignals: readonly { match: RegExp; guidance: ConsumerGuidance }[] = [
   {
@@ -22,7 +23,7 @@ const urgentSignals: readonly { match: RegExp; guidance: ConsumerGuidance }[] = 
     },
   },
   {
-    match: /\bbrake pedal (?:(?:now |suddenly )?(?:feels|became|went|is) (?:very |much |unusually )?(?:soft(?:er)?|spongy)|(?:keeps? )?sink(?:s|ing)\b)/i,
+    match: /\bbrake pedal (?:(?:now |suddenly )?(?:feels|became|went|is) (?:very |much |unusually )?(?:soft(?:er)?|spongy)|(?:(?:keeps? |slowly )?sink(?:s|ing)|(?:slowly |gradually |keeps? )(?:travel(?:s|ing)|mov(?:es|ing)|creep(?:s|ing)) (?:down|lower))\b)/i,
     guidance: {
       urgency: "IMMEDIATE", title: "Stop safely for a change in brake pedal feel",
       detail: "If you’re driving, pull over as soon as it’s safe. Keep the vehicle parked and arrange roadside assistance or towing for a brake inspection. Tell the shop how the pedal changed and whether any brake warning appeared.",
@@ -62,6 +63,14 @@ const urgentSignals: readonly { match: RegExp; guidance: ConsumerGuidance }[] = 
     },
   },
   {
+    match: lossOfSafeRoadSpeed,
+    guidance: {
+      urgency: "IMMEDIATE", title: "Pull over safely for the loss of propulsion",
+      detail: "Move out of traffic as soon as it is safe. Once safely parked, arrange roadside assistance and report the loss of power and any warnings.",
+      sources: [{ label: "California DMV guidance for a disabled vehicle", href: "https://qr.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving-cont2/" }],
+    },
+  },
+  {
     match: cabinExhaust,
     guidance: {
       urgency: "IMMEDIATE", title: "Get everyone into fresh air",
@@ -82,6 +91,10 @@ const urgentSignals: readonly { match: RegExp; guidance: ConsumerGuidance }[] = 
 export function getAdditionalUrgentVehicleGuidance(message: string) {
   const activeReport = message.replace(/\b(?:no|without) (?:red )?(?:low[- ]oil[- ]pressure|oil[- ]pressure|oil) (?:warning|light)\b|\b(?:oil[- ]pressure (?:light|warning)|red oil light) (?:is (?:not on|off)|never came on)\b(?! (?:and on|steadily|continuously))/gi, "");
   return urgentSignals.find(({ match }) => {
+    if (match === lossOfSafeRoadSpeed) return activeReport.split(/[.!?;,]|\b(?:and|but)\b/i).some(clause => {
+      const hit = match.exec(clause);
+      return hit && !/\b(?:if|never|suppose|hypothetically)\b/i.test(clause.slice(0, hit.index));
+    });
     if (match !== cabinExhaust) return match.test(activeReport);
     return activeReport.split(/[.,;!?]|\b(?:and|but)\b/i).some(clause => {
       const hit = cabinExhaust.exec(clause);

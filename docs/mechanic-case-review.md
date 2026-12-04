@@ -31,3 +31,15 @@ node --import tsx scripts/mechanic-model-lab.ts check /secure/reviewed-edition.j
 ```
 
 The merge checks the draft fingerprint, requires exactly one complete decision per case, rejects self-review, and validates citations and fitment. It preserves the original grouping and split. The CLI validates the submitted records. A human still verifies the reviewer’s qualifications, permissions, and actual approval before proceeding to the [model lab](mechanic-training-and-evaluation.md). A synthetic draft stays synthetic after review.
+
+## Owner assessment
+
+For a hands-on review, record the owner's preferred next check and any urgent action for each turn before showing the Assistant's replies. The owner can flag a missed warning, a repeated question, an unsupported diagnosis or a premature part recommendation. Record disagreements separately from the blind judgments.
+
+Generate the replies in the same private workspace. The replay includes every user message and every deterministic Assistant response, including split inquiries, plus the draft fingerprint, routing revision and catalog version. Keep this file separate from the blind packet. No provider credentials or vehicle database are needed.
+
+```sh
+node --import tsx scripts/mechanic-case-review.ts replay /secure/draft.json /secure/assistant-replies.json
+```
+
+Owner feedback can guide changes to the Assistant. Keep an ASE-aligned theoretical assessment in a separate evaluation edition and reserve fresh questions for any retest after tuning.

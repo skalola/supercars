@@ -61,3 +61,13 @@ test("a controller cause needs a qualified test with its conditions and the corr
     }
   }
 });
+
+test("loss of safe road speed escalates across powertrains and unknown initial symptoms", () => {
+  for (const first of ["My pickup feels weak today", "My electric hatchback has a symbol I don't recognize"]) {
+    assert.equal(response(first, "It can no longer maintain a safe road speed").urgency, "IMMEDIATE");
+    assert.equal(response(first, "I can maintain a safe road speed").urgency, "UNDETERMINED");
+    assert.equal(response(first, "What if I can't keep pace with traffic?").urgency, "UNDETERMINED");
+  }
+  assert.equal(response("Holding at a stop, my brake pedal gradually moves lower").urgency, "IMMEDIATE");
+  assert.equal(response("The brake pedal does not gradually move lower").urgency, "UNDETERMINED");
+});

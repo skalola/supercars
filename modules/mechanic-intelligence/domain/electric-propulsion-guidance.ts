@@ -1,3 +1,4 @@
+import { lossOfSafeRoadSpeed } from "./vehicle-urgent-guidance";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { electricPropulsionEvidence } from "./electric-propulsion-evidence";
 import { createFamilyMatcher, describeFamilyGuidance } from "./family-symptom-guidance";
@@ -7,7 +8,7 @@ import { measurementRevision } from "./measurement-report";
 export const matchElectricPropulsion = createFamilyMatcher(electricPropulsionEvidence);
 const ready = electricPropulsionEvidence["hybrid-ready-mode-unavailable"];
 const limited = electricPropulsionEvidence["electric-power-limitation"];
-const unsafeSpeed = /\b(?:(?:cannot|can't|can no longer|unable to) (?:maintain (?:a )?safe speed|keep up with traffic)|(?:dash|display|warning) (?:now )?(?:says|reads) (?:to )?stop safely(?: now)?)\b/i;
+const stopDisplay = /\b(?:dash|display|warning) (?:now )?(?:says|reads) (?:to )?stop safely(?: now)?\b/i;
 const dimmed = /\b(?:dash(?:board)?|display|cluster) (?:lights? )?(?:went dark|dimmed|restarted|reset|reboots?)\b/i;
 const readyOn = /\bready (?:light |indicator )?(?:is on|came on|stays on|lit up)\b/i;
 const thermalWarning = /\b(?:(?:ev system|traction battery|battery temperature) (?:is |was )?(?:cold|hot|low temperature|high temperature)|(?:battery|ev system) temperature warning)\b/i;
@@ -23,16 +24,18 @@ function reported(text: string, pattern: RegExp) {
 }
 
 export function reportsElectricPropulsionCheck(message: string) {
-  return [readyOn, dimmed, thermalWarning, lowCharge, serviceWarning, unsafeSpeed].some(pattern => pattern.test(message));
+  return [readyOn, dimmed, thermalWarning, lowCharge, serviceWarning, lossOfSafeRoadSpeed, stopDisplay].some(pattern => pattern.test(message));
 }
 
 export function getElectricPropulsionGuidance(symptom: string, followUp?: string): ConsumerGuidance | undefined {
   const update = measurementRevision(followUp ?? "")?.text ?? followUp;
   const match = (update && matchElectricPropulsion(update)) || matchElectricPropulsion(symptom);
   const current = update?.split(/\.\s+/).findLast(reportsElectricPropulsionCheck) ?? update ?? symptom;
-  if ((match || /\b(?:ev|hybrid|electric vehicle|electric car)\b/i.test(symptom)) && reported(update ?? symptom, unsafeSpeed)) return {
+  const report = update ?? symptom;
+  const electricContext = match || /\b(?:ev|hybrid|electric vehicle|electric car)\b/i.test(symptom);
+  if (electricContext && reported(report, stopDisplay)) return {
     urgency: "IMMEDIATE", title: "Pull over safely for the loss of propulsion",
-    detail: "Move out of traffic as soon as it is safe, follow the stop instructions on the display and arrange roadside assistance. Keep the vehicle parked until assessed.",
+    detail: "Move out of traffic as soon as it is safe, follow any stop instructions on the display and arrange roadside assistance. Keep the vehicle parked until assessed.",
     sources: [mechanic100Sources.nissanPowerLimit].map(({ title: label, href }) => ({ label, href })),
   };
   if (!match) return undefined;
