@@ -1,3 +1,4 @@
+import { camDriveGuidance } from "./cam-drive-guidance";
 import { valveSeatGuidance } from "./valve-seat-guidance";
 import { cylinderHeadInspectionGuidance } from "./cylinder-head-inspection-guidance";
 import { connector, lengthUnit, named, numeral, reading, upperLimit } from "./measurement-quantity";
@@ -74,6 +75,8 @@ export function getMechanicalMeasurementGuidance(raw: string, earlier?: string):
     .replace(/\bplus\s+(?=[.\d])/g, "+");
   const sealing = cylinderSealingGuidance(text, earlier);
   if (sealing) return sealing;
+  const camDrive = camDriveGuidance(text, earlier);
+  if (camDrive) return camDrive;
   const seat = valveSeatGuidance(text, earlier);
   if (seat) return seat;
   const headInspection = cylinderHeadInspectionGuidance(text, earlier);

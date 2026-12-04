@@ -12,6 +12,7 @@ export const aseGuide = {
 // A candidate supports a part of this specific task. Other numbering in the
 // same category does not inherit that evidence. Model-specific scope travels with it.
 const taskEvidence: Record<string, string> = {
+  "A1.B.11": "chain-tensioner-extension-at-inspection-position",
   "A1.B.3": "valve-seat-width-and-matching-valve",
   "A1.B.2": "head-deck-gap-and-inspection-span",
   "A1.B.6": "stem-seal-service-and-valve-support",
@@ -53,6 +54,7 @@ const taskEvidence: Record<string, string> = {
 
 // Retain the existing diagnostic-family candidate alongside its measurement evidence.
 const supportingAssertions: Record<string, readonly string[]> = {
+  "A1.B.11": ["timing-chain-guide-integrity", "cam-drive-gear-mesh-backlash", "chain-wear-measurement-method-and-tool", "cam-sprocket-working-face-condition", "timing-belt-edge-wear-and-tracking", "timing-belt-tooth-loss-and-mesh", "timing-belt-oil-exposure-by-design"],
   "A1.B.3": ["valve-face-contact-band-location", "valve-seat-interference-and-witness-mark", "valve-seat-runout-relative-to-guide", "valve-seat-contact-and-sealing-verification"],
   "A1.B.2": ["head-gasket-finish-and-contact", "surface-profile-roughness-parameter", "head-deck-erosion-and-machining-allowance", "head-coolant-jacket-leak-localization"],
   "A1.B.6": ["valve-stem-oil-metering-and-seal-design", "seal-lip-and-guide-oil-entry", "valve-guide-diametral-clearance", "startup-oil-smoke-source-ambiguity"],

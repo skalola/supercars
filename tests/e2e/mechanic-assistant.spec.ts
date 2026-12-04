@@ -1525,3 +1525,17 @@ test("compares a valve seat width with its matching specification on mobile", as
   await expect(page.getByText(/0.2 mm below the supplied minimum/i)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("compares a timing chain inspection with the supplied criterion on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("Timing chain tensioner at maximum extension: 6 visible splines.");
+  await first.press("Enter");
+  await expect(page.getByText(/at what count does the procedure for this engine/i)).toBeVisible();
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("The manual says replace at 6 or more visible splines.");
+  await follow.press("Enter");
+  await expect(page.getByText(/count of 6 meets the supplied replacement threshold/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
