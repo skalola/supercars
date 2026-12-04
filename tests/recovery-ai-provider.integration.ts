@@ -8,26 +8,29 @@ import { applyVehicleReasoning, prepareVehicleReasoning } from "@/modules/intell
 import { MECHANIC_GENERAL_PROFILES } from "@/modules/mechanic-intelligence/domain/assistant-profiles";
 import { engineeringAssertionDigest } from "@/modules/mechanic-intelligence/application/engineering-approval";
 import { getEngineeringAssertion } from "@/modules/mechanic-intelligence/domain/engineering-assertions";
-import { createFactoryConfigurationProof, createVinFactoryConfigurationProof, readFactoryConfigurationProof, readVinFactoryDiagnosticConfiguration } from "@/lib/mechanic-assistant/factory-configuration";
+import { createVinFactoryConfigurationProof, readFactoryConfigurationProof, readVinFactoryDiagnosticConfiguration } from "@/lib/mechanic-assistant/factory-configuration";
 
 test("factory proof keeps ambiguous equipment unknown and rejects invalid or expired data", (t) => {
   const prior = process.env.AUTH_SECRET;
   process.env.AUTH_SECRET = "local-test-secret-for-factory-proof";
   t.after(() => { if (prior === undefined) delete process.env.AUTH_SECRET; else process.env.AUTH_SECRET = prior; });
   const vin = "JH4DC53883C000001";
-  const record = { VIN: vin, ErrorCode: "0", FuelTypePrimary: "Gasoline", TransmissionStyle: "Manual" };
+  const record = { VIN: vin, ErrorCode: "0", Make: "Acura", Model: "RSX", ModelYear: "2003", FuelTypePrimary: "Gasoline", TransmissionStyle: "Manual" };
   const proof = createVinFactoryConfigurationProof(vin, record);
   assert.ok(proof);
   assert.equal(Buffer.from(proof.split(".")[0], "base64url").toString().includes(vin), false);
-  assert.deepEqual(readFactoryConfigurationProof(proof), {
+  assert.deepEqual(readFactoryConfigurationProof(proof, ["2003 Acura RSX", vin.toLowerCase()]), {
     architectures: ["GASOLINE", "HYBRID", "PLUG_IN_HYBRID"], transmission: "MANUAL_FRICTION_CLUTCH",
   });
-  assert.equal(readFactoryConfigurationProof((proof[0] === "a" ? "b" : "a") + proof.slice(1)), undefined);
+  assert.equal(readFactoryConfigurationProof((proof[0] === "a" ? "b" : "a") + proof.slice(1), []), undefined);
+  for (const conflictingReport of ["2003 Honda Civic", "2004 Acura RSX", "2003 Acura TL", "JH4DC53883C000002", "2003 Acura RSX or 2004 Acura RSX"]) {
+    assert.equal(readFactoryConfigurationProof(proof, ["2003 Acura RSX", conflictingReport]), undefined);
+  }
   assert.equal(createVinFactoryConfigurationProof(vin, { ...record, ErrorCode: "1" }), undefined);
   assert.equal(createVinFactoryConfigurationProof(vin, { ...record, VIN: "JH4DC53883C000002" }), undefined);
   assert.equal(createVinFactoryConfigurationProof(vin, { ...record, ErrorCode: undefined }), undefined);
   const epoch = 1_800_000_000_000;
-  assert.equal(readFactoryConfigurationProof(createFactoryConfigurationProof({ architectures: ["HYBRID"] }, epoch), epoch + 6 * 3600 * 1000), undefined);
+  assert.equal(readFactoryConfigurationProof(createVinFactoryConfigurationProof(vin, record, epoch), [], epoch + 6 * 3600 * 1000), undefined);
   assert.equal(readVinFactoryDiagnosticConfiguration({ TransmissionStyle: "Automatic", TransmissionSpeeds: "6" }).transmission, undefined);
   assert.equal(readVinFactoryDiagnosticConfiguration({ TransmissionStyle: "CVT with torque converter", TransmissionSpeeds: "6" }).transmission, "OTHER");
   assert.deepEqual(readVinFactoryDiagnosticConfiguration({ FuelTypePrimary: "Electric", ElectrificationLevel: "BEV (Battery Electric Vehicle)" }).architectures, ["BATTERY_ELECTRIC"]);
@@ -209,6 +212,38 @@ test("consumer reasoning retrieves catalog checks after a single provider call",
   assert.equal(transport.mock.callCount(), 1);
   assert.equal(reservations.length, 1);
   assert.equal(result.usage?.totalTokens, 100);
+});
+
+test("metered consumer reasoning withholds a transmission-specific check when the inquiry switches vehicles", async (t) => {
+  t.mock.method(globalThis, "fetch", async (_url: unknown, request?: RequestInit) => {
+    assert.doesNotMatch(String(request?.body), /vinTag|STEPPED_TORQUE_CONVERTER|1HGCR2F3XDA000001/);
+    return Response.json({ usage, choices: [{ message: { content: JSON.stringify({ systems: ["transmission"], next: "CHECK" }) } }] });
+  });
+  const secret = process.env.AUTH_SECRET;
+  const key = process.env.GROQ_API_KEY;
+  process.env.AUTH_SECRET = "local-test-secret-for-factory-proof";
+  process.env.GROQ_API_KEY = "mock-only";
+  t.after(() => {
+    if (secret === undefined) delete process.env.AUTH_SECRET; else process.env.AUTH_SECRET = secret;
+    if (key === undefined) delete process.env.GROQ_API_KEY; else process.env.GROQ_API_KEY = key;
+  });
+  const vin = "1HGCR2F3XDA000001";
+  const proof = createVinFactoryConfigurationProof(vin, { VIN: vin, ErrorCode: "0", Make: "Honda", Model: "Accord", ModelYear: "2013",
+    FuelTypePrimary: "Gasoline", TransmissionStyle: "Torque Converter", TransmissionSpeeds: "6" });
+  assert.ok(proof);
+  const symptom = "My car feels like rumble strips when I barely touch the throttle.";
+  for (const [vehicle, title] of [["2013 Honda Accord", /shudder during steady light-load driving/i],
+    ["2016 Honda Civic", /confirm the vehicle configuration/i]] as const) {
+    const observations = [`${vehicle}. ${symptom}`];
+    const configuration = readFactoryConfigurationProof(proof, observations);
+    const reservations: number[] = [];
+    const result = await evaluateMechanicReasoningTrial(prepareMechanicReasoningTrial(observations),
+      { reserve: async (tokens) => { reservations.push(tokens); } }, false, { configuration });
+    assert.equal(result.decision, "REASONED");
+    assert.match(result.guidance.title, title);
+    assert.equal(result.usage?.providerRequests, 1);
+    assert.equal(reservations.length, 1);
+  }
 });
 
 test("reasoning preserves useful deterministic answers and enforces profile grants", () => {

@@ -292,3 +292,9 @@ The preview uses sample records in memory. Partner use still requires a tenant-a
 ### Five-arm mechanic benchmark
 
 The model lab generates the deterministic run, canonical experiment matrix, and turn-by-turn inputs for the four model arms. The scorer reports incomplete runs, checks model and latency parity, and reuses the existing case, safety, and evidence rubrics for every available arm. Live model arms require an authorized metering workspace and provider credentials. [Benchmark commands](mechanic-training-and-evaluation.md#prepare-the-five-arm-mechanic-benchmark)
+
+### Vehicle scope for VIN-derived guidance
+
+Factory configuration proofs now include the decoded make, model and year and a keyed VIN fingerprint. Before applying a proof, the reasoning endpoint checks the active observations for a conflicting explicit year, make and model or a different VIN. A conflict leaves the configuration unverified and lets the existing diagnostic family ask which equipment is fitted. The VIN fingerprint, proof and decoded configuration stay out of the model request. The check adds no database or provider calls. Proofs issued before this change are treated as unverified until the VIN is selected again.
+
+A signed-in local browser test used an isolated PostgreSQL ledger and mocked vPIC and Groq. The matching VIN supported the manual-transaxle check. A conflicting vehicle and an altered proof both withheld it. The five eligible test inquiries each recorded one provider request and 100 mock tokens. Live model comparisons still require a configured preview workspace.

@@ -28,7 +28,7 @@ export async function POST(request: Request) {
   const parsed = payload.safeParse(raw);
   if (!parsed.success) return reply({ error: "INVALID_REQUEST" }, 400);
   try {
-    const configuration = readFactoryConfigurationProof(parsed.data.factoryConfigurationProof);
+    const configuration = readFactoryConfigurationProof(parsed.data.factoryConfigurationProof, parsed.data.observations);
     const run = await runConsumerMechanicReasoning({ organizationId, actorUserId, idempotencyKey: idempotencyKey.data }, parsed.data.observations, configuration);
     const result = run?.result;
     if (result && typeof result === "object" && !Array.isArray(result)) {

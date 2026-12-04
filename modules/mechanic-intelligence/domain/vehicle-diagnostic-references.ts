@@ -33,7 +33,7 @@ function normalizeModelSlug(make: string | undefined, model: string | undefined)
   return model;
 }
 
-function statedVehicles(message: string) {
+export function readStatedVehicleIdentities(message: string) {
   // The structured picker supports the full catalog. Free text accepts explicit
   // year/make/model mentions and preserves common model-changing suffixes.
   return [...message.toLowerCase().matchAll(
@@ -46,13 +46,13 @@ function statedVehicles(message: string) {
 }
 
 export function readReportedVehicleIdentity(message: string): DiagnosticVehicleIdentity | undefined {
-  const [first, ...rest] = statedVehicles(message);
+  const [first, ...rest] = readStatedVehicleIdentities(message);
   if (first && rest.every(({ makeSlug, modelSlug, year }) => makeSlug === first.makeSlug && modelSlug === first.modelSlug && year === first.year)) return first;
 }
 
 export function findVehicleDiagnosticReferences(message: string, codes: readonly string[], selected?: DiagnosticVehicleIdentity, symptomSystem?: string,
   wording: "NORMALIZED" | "LITERAL" = "NORMALIZED"): DiagnosticBulletinLink[] {
-  const [stated, ...otherVehicles] = statedVehicles(message);
+  const [stated, ...otherVehicles] = readStatedVehicleIdentities(message);
   const selectedModelSlug = normalizeModelSlug(selected?.makeSlug, selected?.modelSlug);
   if (otherVehicles.some((vehicle) => vehicle.makeSlug !== stated.makeSlug || vehicle.modelSlug !== stated.modelSlug || vehicle.year !== stated.year)) return [];
   // A typed identity conflicting with a selected vehicle is too ambiguous to cite a bulletin.
