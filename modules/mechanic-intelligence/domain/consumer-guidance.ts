@@ -1,3 +1,4 @@
+import { getAirAndBoostGuidance, getAirConfigurationQuestion } from "./air-and-boost-guidance";
 import { getEngineCombustionGuidance } from "./engine-combustion-guidance";
 import { getFuelDeliveryGuidance, getFuelSafetyGuidance } from "./fuel-delivery-guidance";
 import { getDiagnosticCodeGuidance } from "./diagnostic-code-guidance";
@@ -100,6 +101,8 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   const legacy = getLegacyScanGuidance(rawSymptom, rawFollowUp);
   if (legacy) return legacy;
   if (heavyDuty) return heavyDuty;
+  const airConfiguration = getAirConfigurationQuestion(message);
+  if (airConfiguration) return airConfiguration;
   const network = getModuleNetworkGuidance(message);
   if (network) return codeGuidance ? {
     ...codeGuidance, ...network,
@@ -207,7 +210,7 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
     };
   }
 
-  const symptomGuidance = getEngineCombustionGuidance(message) ?? triageUnresolvedSymptom(message, Boolean(followUp)) ?? getVehicleSystemGuidance(message, followUp, vehicle);
+  const symptomGuidance = getAirAndBoostGuidance(message) ?? getEngineCombustionGuidance(message) ?? triageUnresolvedSymptom(message, Boolean(followUp)) ?? getVehicleSystemGuidance(message, followUp, vehicle);
   if (symptomGuidance) return symptomGuidance;
 
   const topic = topics.find(({ match }) => match.test(message));

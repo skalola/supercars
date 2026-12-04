@@ -1,3 +1,4 @@
+import { getAirAndBoostGuidance } from "./air-and-boost-guidance";
 import { getEngineCombustionGuidance } from "./engine-combustion-guidance";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { extractDiagnosticCodes, getDiagnosticCodeReference, readDiagnosticCodeTokens } from "./diagnostic-code-reference";
@@ -132,8 +133,10 @@ export function getDiagnosticCodeGuidance(symptom: string, followUp: string | un
       : entry.explanation;
   const misfireProgress = entry.family === "MISFIRE" ? getMisfireCheckProgress(text, updatedMisfire) : undefined;
 
+  const leanUnderLoad = (code === "P0171" || code === "P0174")
+    ? getAirAndBoostGuidance(text, (id) => id === "high-load-lean-condition") : undefined;
   const pattern = entry.family === "MISFIRE" && !misfireProgress && !vehicleReferences.length
-    ? getEngineCombustionGuidance(text, true) : undefined;
+    ? getEngineCombustionGuidance(text, true) : leanUnderLoad;
   const { checks, sources } = prioritizeDiagnosticInspections(codes, text, [...(pattern?.nextChecks ?? []), ...entry.nextChecks]);
   return {
     urgency: "UNDETERMINED",

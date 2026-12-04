@@ -8,3 +8,12 @@ export function verifiedDiagnosticHypothesis(id: string, description: string, co
     contradicts: [verifiedDiagnosticResult(id + "-contradicted", contradicts, [...conditions, id + "-excluded-by-applicable-test"])],
   };
 }
+
+export function technicianCheck(id: string, action: string, prerequisite: string, safety: string,
+  hypotheses: ReturnType<typeof verifiedDiagnosticHypothesis>[]) {
+  return {
+    id, actor: "TECHNICIAN_TEST", action, prerequisite, safety,
+    distinguishes: hypotheses.map(({ id }) => id),
+    sources: [...new Set(hypotheses.flatMap(({ sources }) => sources))],
+  } as const;
+}

@@ -14,6 +14,12 @@ type InspectionRule = {
 
 const inspectionRules: readonly InspectionRule[] = [
   {
+    priority: 60,
+    applies: (codes) => codes.includes("P0234") && codes.includes("P0299"),
+    check: "Save the freeze frame and status for each boost code separately. Underboost and overboost may have occurred at different times. Compare the target, measured pressure and control command within each event.",
+    source: { label: mechanic100Sources.vwBoostSignals.title, href: mechanic100Sources.vwBoostSignals.href },
+  },
+  {
     priority: 30,
     applies: (codes) => codes.includes("P0171") && codes.includes("P0174"),
     check: "Both banks reported lean. Check what they share, such as the intake air path and fuel supply, before testing or replacing a sensor on either bank.",

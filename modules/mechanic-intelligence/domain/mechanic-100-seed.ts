@@ -1,3 +1,4 @@
+import { airAndBoostEvidence } from "./air-and-boost-evidence";
 import { engineCombustionEvidence } from "./engine-combustion-evidence";
 import { fuelDeliveryEvidence } from "./fuel-delivery-evidence";
 import type { DiagnosticComponentComparisonRequirement, DiagnosticFamily, DiagnosticMeasurementRequirement, DiagnosticObservationDefinition } from "./mechanic-100-family";
@@ -143,6 +144,7 @@ export const mechanic100Seed = {
   ...fuelTrimCatalystEvidence,
   ...fuelAndDieselEvidence,
   ...fuelDeliveryEvidence,
+  ...airAndBoostEvidence,
   ...engineCombustionEvidence,
   ...timingParkingBrakeEvidence,
   ...wheelLightEvidence,

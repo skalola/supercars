@@ -10,7 +10,7 @@ import { isDieselColdStartIssue } from "./diesel-cold-start-guidance";
 
 const codeSystems = {
   MISFIRE: "engine-combustion", FUEL_TRIM: "fuel-delivery", FUEL_PRESSURE: "fuel-delivery", EVAP: "exhaust-emissions", DIESEL_AFTERTREATMENT: "diesel",
-  CATALYST: "exhaust-emissions", BOOST: "air-and-boost", CAM_CRANK: "engine-combustion", TRANSMISSION_TEMPERATURE: "transmission",
+  CATALYST: "exhaust-emissions", BOOST: "air-and-boost", INTAKE_AIR: "air-and-boost", CAM_CRANK: "engine-combustion", TRANSMISSION_TEMPERATURE: "transmission",
 };
 const newQuestion = /\b(?:new (?:issue|problem|question)|separate (?:issue|problem|question)|unrelated)\b/i;
 const returnToIssue = /\b(?:back to|return to|about (?:the|that|my) earlier|revisit)\b/i;

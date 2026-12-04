@@ -1,3 +1,4 @@
+import { airAndBoostEvidence } from "./air-and-boost-evidence";
 import { MAX_DIAGNOSTIC_CODES } from "./diagnostic-catalog";
 import { mechanic100Sources } from "./mechanic-100-sources";
 import { defLevelCheck, defSystemCheck, dieselFilterCheck, fuelAndDieselReferences, lowFuelPressureCheck, railPressureCheck } from "./fuel-and-diesel-evidence";
@@ -11,7 +12,7 @@ type DiagnosticReference = {
   explanation: string;
   nextChecks: readonly string[];
   sources: readonly DiagnosticSource[];
-  family: "MISFIRE" | "FUEL_TRIM" | "FUEL_PRESSURE" | "EVAP" | "CATALYST" | "BOOST" | "CAM_CRANK" | "TRANSMISSION_TEMPERATURE" | "DIESEL_AFTERTREATMENT";
+  family: "MISFIRE" | "FUEL_TRIM" | "FUEL_PRESSURE" | "EVAP" | "CATALYST" | "BOOST" | "INTAKE_AIR" | "CAM_CRANK" | "TRANSMISSION_TEMPERATURE" | "DIESEL_AFTERTREATMENT";
 };
 
 // The references corroborate generic code meanings. Any bulletin procedure or
@@ -75,6 +76,17 @@ const transmissionTemperature = {
   sources: [{ label: hyundaiTransmissionTemperatureSensor.title, href: hyundaiTransmissionTemperatureSensor.href }],
 } satisfies Omit<DiagnosticReference, "meaning">;
 
+function airCheck(id: keyof typeof airAndBoostEvidence) {
+  const check = airAndBoostEvidence[id].checks[0];
+  return {
+    nextChecks: [check.action, check.prerequisite],
+    sources: check.sources.map((source) => {
+      const { title: label, href } = mechanic100Sources[source];
+      return { label, href };
+    }),
+  };
+}
+
 const references: Readonly<Record<string, DiagnosticReference>> = {
   P0087: { family: "FUEL_PRESSURE", meaning: "Fuel rail or system pressure below target",
     explanation: "The controller reported low pressure on the monitored fuel circuit. A supply problem, pressure control issue, or inaccurate pressure signal can produce this result.",
@@ -116,12 +128,22 @@ const references: Readonly<Record<string, DiagnosticReference>> = {
     family: "BOOST",
     meaning: "Boost pressure below target",
     explanation: "The engine computer detected insufficient boost. A loss of pressure in the air path or a boost-control issue can produce this result.",
-    nextChecks: [
-      "Save the codes and note the driving conditions when power dropped.",
-      "Have the shop check the charge-air path and boost control using the procedure for your engine before considering a turbo replacement.",
-    ],
-    sources: [{ label: "Nissan boost-pressure diagnostic example (limited to listed vehicles)", href: "https://static.nhtsa.gov/odi/tsbs/2019/MC-10154687-9999.pdf#page=2" },
-      { label: "GM boost-control example (limited to listed vehicles)", href: "https://static.nhtsa.gov/odi/tsbs/2022/MC-10214237-9999.pdf" }],
+    ...airCheck("boost-below-request"),
+  },
+  P0234: {
+    family: "BOOST", meaning: "Boost pressure above target",
+    explanation: "The controller detected more boost than expected. Validate the pressure signal and the control response for the installed system before choosing a repair.",
+    ...airCheck("boost-above-request"),
+  },
+  P0101: {
+    family: "INTAKE_AIR", meaning: "Mass or volume airflow sensor A range or performance",
+    explanation: "The airflow signal fell outside the expected operating range. An air-path fault or misleading measurement can trigger this monitor.",
+    ...airCheck("intake-air-measurement-disagreement"),
+  },
+  P0068: {
+    family: "INTAKE_AIR", meaning: "Intake pressure or airflow and throttle position correlation",
+    explanation: "The controller saw an unexpected relationship between intake load and throttle position. A code alone cannot identify a failed sensor.",
+    ...airCheck("intake-air-measurement-disagreement"),
   },
   P0420: { ...catalyst, meaning: "Catalyst efficiency below threshold on bank 1" },
   P0430: { ...catalyst, meaning: "Catalyst efficiency below threshold on bank 2" },

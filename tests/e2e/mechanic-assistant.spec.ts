@@ -1163,3 +1163,11 @@ test("uses the reported misfire load and escalates a later flashing warning", as
   await expect(page.getByRole("heading", { name: /pull over safely if the check-engine light is flashing/i })).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("separates opposite boost codes before offering diagnostic checks", async ({ page }) => {
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" }).fill("My turbo car logged P0234 and P0299. Do I need a turbo?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/save the freeze frame and status for each boost code separately/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

@@ -1,3 +1,4 @@
+import { airAndBoostSources } from "./air-and-boost-sources";
 import { engineCombustionSources } from "./engine-combustion-sources";
 import type { MechanicEvidence } from "./contracts";
 import { fuelAndDieselSources } from "./fuel-and-diesel-sources";
@@ -13,6 +14,7 @@ type SourceReference = {
 
 export const mechanic100Sources = {
   ...fuelAndDieselSources,
+  ...airAndBoostSources,
   ...engineCombustionSources,
   hondaDoorActuator: {
     sourceType: "OEM", title: "Honda example of a confirmed door-lock actuator fault", revision: "Product update 14-083, January 2015",
