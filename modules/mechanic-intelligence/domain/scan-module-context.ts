@@ -21,8 +21,21 @@ const scannerHeading = new RegExp(String.raw`^(?:the )?(${modulePattern})(?: (?:
 const moduleField = new RegExp(String.raw`^(?:(?:it is|it's|(?:it came )?from|module is|module\s*:)\s*(?:the )?)?(${modulePattern})(?: (?:module|unit))?$`, "i");
 const moduleInParentheses = new RegExp(String.raw`\(\s*(${modulePattern})(?: (?:module|unit))?\s*\)`, "gi");
 const alternativeModule = new RegExp(String.raw`\bor\s+(?:the )?(${modulePattern})\b`, "gi");
+const correctionMarker = /(?:^|[.!?;\n])\s*(?:correction\s*[:,]|corrected scan(?:ner)? (?:reading|line)\s*:|i misread (?:it|the scanner)\s*[:,–—])\s*/gi;
 
-export function readScanCodeContext(text: string, base: string) {
+export function readScanCorrections(text: string) {
+  return [...text.matchAll(correctionMarker)].flatMap((marker) => {
+    const offset = marker.index + marker[0].length;
+    const line = text.slice(offset).split(/[.!?;\n]/, 1)[0];
+    const bases = [...new Set(readDiagnosticCodeTokens(line).map(({ base }) => base))];
+    return bases.length === 1 ? [{ base: bases[0], offset }] : [];
+  });
+}
+
+export function readScanCodeContext(report: string, base: string) {
+  // A marked correction supersedes an earlier reading of the same code family.
+  const revised = readScanCorrections(report).findLast((correction) => correction.base === base);
+  const text = revised ? report.slice(revised.offset) : report;
   const tokens = readDiagnosticCodeTokens(text);
   const matching = tokens.filter((token) => token.base === base);
   const suffixes = new Set(matching.flatMap(({ detail }) => detail ? [detail] : []));

@@ -215,6 +215,29 @@ test("keeps scanner format and uses the reporting module supplied in a follow-up
   expect(requests).toEqual([]);
 });
 
+test("uses an explicit correction to resolve conflicting scan lines without requesting the same details", async ({ page }) => {
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  const latest = page.getByRole("region", { name: "Mechanic guidance" }).last();
+  await first.fill("2024 Honda Civic. U.S. market. EPS: U3000-50.");
+  await first.press("Enter");
+  await follow.fill("SRS: U3000-49.");
+  await follow.press("Enter");
+  const bulletin = page.getByRole("link", { name: /Honda bulletin 24-006/ });
+  await expect(latest.getByText(/which exact code and reporting module appear together/i)).toBeVisible();
+  await expect(bulletin).toHaveCount(0);
+  await follow.fill("Correction: EPS: u3000:49.");
+  await follow.press("Enter");
+  await expect(latest.getByRole("heading", { name: "u3000:49 — Electric power steering" })).toBeVisible();
+  await expect(latest.getByText(/which exact code and reporting module appear together/i)).toHaveCount(0);
+  await expect(bulletin).toBeVisible();
+  await follow.fill("Correction: U3000-49.");
+  await follow.press("Enter");
+  await expect(latest.getByText("Which control module reported this code?")).toBeVisible();
+  await expect(latest.getByRole("link", { name: /Honda bulletin 24-006/ })).toHaveCount(0);
+});
+
 test("interprets an in-scope J1939 follow-up locally on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 740 });
   await page.goto("/mechanic");

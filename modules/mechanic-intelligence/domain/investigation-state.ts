@@ -4,8 +4,9 @@ import { readDiagnosticCodeTokens } from "./diagnostic-code-reference";
 import { readHeavyDutyScanFields } from "./heavy-duty-scan-fields";
 import { readVentMeasurements, readVentTestContext } from "./hvac-measurement-guidance";
 import { measurementRevision } from "./measurement-report";
+import { readScanCorrections } from "./scan-module-context";
 import type { PendingVehicleCheck } from "./vehicle-check-follow-up";
-import type { DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
+import { isModuleScopedCode, type DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
 
 export const INVESTIGATION_REPORT_LIMIT = 12;
 
@@ -29,11 +30,30 @@ export function recordInvestigationReport(text: string, ordinal: number, reporte
       vents: readVentMeasurements(revision.text),
     },
     obd: readDiagnosticCodeTokens(text),
+    scanCorrections: readScanCorrections(text).map(({ base }) => base).filter(isModuleScopedCode),
     heavyDuty: readHeavyDutyScanFields(text).filter(({ value }) => Number.isSafeInteger(value)),
   };
 }
 
 type Report = ReturnType<typeof recordInvestigationReport>;
+
+function latestScanCorrectionOrdinals(reports: readonly Report[]) {
+  const byCode = new Map<string, number>();
+  for (const { scanCorrections, ordinal } of reports) {
+    for (const base of scanCorrections) byCode.set(base, ordinal);
+  }
+  return new Set(byCode.values());
+}
+
+export function appendInvestigationReport(before: readonly Report[], latest: Report) {
+  const reports = [...before, latest];
+  if (reports.length <= INVESTIGATION_REPORT_LIMIT) return reports;
+  const corrections = latestScanCorrectionOrdinals(reports);
+  const required = reports.slice(1, -1).filter(({ ordinal }) => corrections.has(ordinal)).slice(-(INVESTIGATION_REPORT_LIMIT - 2));
+  const slots = INVESTIGATION_REPORT_LIMIT - 2 - required.length;
+  const recent = slots > 0 ? reports.slice(1, -1).filter(({ ordinal }) => !corrections.has(ordinal)).slice(-slots) : [];
+  return [reports[0], ...[...required, ...recent].sort((left, right) => left.ordinal - right.ordinal), latest];
+}
 
 export type InvestigationState = {
   version: 1;
@@ -66,7 +86,8 @@ export function buildInvestigationState(reports: readonly Report[], vehicle: Dia
 }
 
 export function scopeInvestigationReports(reports: readonly Report[], pendingCheck: PendingVehicleCheck | undefined) {
-  return reports.filter(({ battery, vents, setup }, index) => index === 0 || index >= reports.length - 4
+  const corrections = latestScanCorrectionOrdinals(reports);
+  return reports.filter(({ battery, vents, setup, ordinal }, index) => index === 0 || index >= reports.length - 4 || corrections.has(ordinal)
     || (pendingCheck === "BATTERY_TESTS" && (battery.length > 0 || setup.battery.location === "BATTERY_POSTS" || setup.battery.phases.length > 0))
     || (pendingCheck === "VENT_TEMPERATURES" && (vents.length > 0 || setup.vents.sameRun || setup.vents.sameSettings || setup.vents.matchingOutlets || setup.vents.mismatch)));
 }

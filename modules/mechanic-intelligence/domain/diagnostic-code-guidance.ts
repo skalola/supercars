@@ -74,7 +74,7 @@ export function getDiagnosticCodeGuidance(symptom: string, followUp: string | un
   if (scoped) {
     const scan = readScanCodeContext(scanText ?? text, code);
     const supported = vehicleReferences.length > 0;
-    const question = scan.ambiguous ? "Which exact code and reporting module appear together on the same scan line?"
+    const question = scan.ambiguous ? "Which exact code and reporting module appear together on the same scan line? If an earlier reading was wrong, start with “Correction:” and paste the corrected line."
       : !scan.suffix && !scan.module ? "What full code, including the suffix, and module name does your scanner show?"
       : !scan.suffix ? "What suffix does the scanner show after the code?"
       : !scan.module ? "Which control module reported this code?"

@@ -3,9 +3,10 @@ import type { DiagnosticCatalogEntries } from "./diagnostic-catalog";
 import { extractDiagnosticCodes, getDiagnosticCodeReference } from "./diagnostic-code-reference";
 import { startsNewHeavyDutyScan } from "./heavy-duty-scan-fields";
 import { omitPairedCoolantCodeFromLookup } from "./j1939-references";
+import { readScanCorrections } from "./scan-module-context";
 import { isModuleScopedCode, type DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
 import { reportsVehicleCheck } from "./vehicle-check-follow-up";
-import { buildInvestigationState, INVESTIGATION_REPORT_LIMIT, recordInvestigationReport, scopeInvestigationReports, type InvestigationState } from "./investigation-state";
+import { appendInvestigationReport, buildInvestigationState, recordInvestigationReport, scopeInvestigationReports, type InvestigationState } from "./investigation-state";
 
 export type DiagnosticInvestigation = { observations: string[]; guidance: ConsumerGuidance; state: InvestigationState };
 
@@ -35,7 +36,8 @@ export function advanceDiagnosticInvestigation(message: string, identity: Diagno
     || oldVehicle.makeSlug !== identity.makeSlug || oldVehicle.year !== identity.year)) previous = undefined;
   const reportedCheck = previous?.guidance.pendingCheck && reportsVehicleCheck(previous.guidance.pendingCheck, message);
   const currentCodes = extractDiagnosticCodes(message);
-  const previousCodes = previous?.guidance.question ? extractDiagnosticCodes(previous.observations.join(". ")) : [];
+  const hasCorrection = readScanCorrections(message).some(({ base }) => isModuleScopedCode(base));
+  const previousCodes = previous && (previous.guidance.question || hasCorrection) ? extractDiagnosticCodes(previous.observations.join(". ")) : [];
   const repeatsScopedCode = currentCodes.some(isModuleScopedCode) && currentCodes.every((code) => previousCodes.includes(code));
   const newObdQuestion = previous?.guidance.topic === "DIAGNOSTIC_CODE" && !reportedCheck && !repeatsScopedCode && currentCodes.length > 0;
   const newHeavyDutyQuestion = previous?.guidance.question && startsNewHeavyDutyScan(message, previous.observations.join(". "));
@@ -45,7 +47,7 @@ export function advanceDiagnosticInvestigation(message: string, identity: Diagno
     || previous.guidance.urgency === "IMMEDIATE" || reportedCheck) ? previous : undefined;
   const before = continuing?.state.reports ?? [];
   const latest = recordInvestigationReport(message, (before.at(-1)?.ordinal ?? 0) + 1, reportedCheck ? previous?.guidance.pendingCheck : undefined);
-  const reports = before.length ? [before[0], ...before.slice(1).slice(-(INVESTIGATION_REPORT_LIMIT - 2)), latest] : [latest];
+  const reports = appendInvestigationReport(before, latest);
   const observations = scopeInvestigationReports(reports, continuing?.guidance.pendingCheck).map(({ text }) => text);
   const followUp = observations.slice(1).join(". ") || undefined;
   const evaluated = getConsumerGuidance(observations[0], followUp, identity, catalog);

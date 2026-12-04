@@ -2,6 +2,32 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { advanceDiagnosticInvestigation, replayDiagnosticInvestigation } from "@/modules/mechanic-intelligence/domain/diagnostic-investigation";
 
+test("an explicit scanner correction supersedes older readings and survives the bounded conversation", () => {
+  const notes = ["2024 Honda Civic. U.S. market. EPS: U3000-50.", "SRS: U3000-49."];
+  const conflicting = replayDiagnosticInvestigation(notes, {});
+  assert.ok(conflicting);
+  assert.match(conflicting.guidance.question ?? "", /same scan line/);
+  assert.deepEqual(conflicting.guidance.vehicleReferences, []);
+  const correctedLine = "Correction: EPS: u3000:49.";
+  const corrected = advanceDiagnosticInvestigation(correctedLine, {}, conflicting);
+  assert.equal(corrected.guidance.title, "u3000:49 — Electric power steering");
+  assert.match(corrected.guidance.vehicleReferences?.[0]?.label ?? "", /24-006/);
+  assert.equal(corrected.guidance.question, undefined);
+  assert.equal(corrected.state.reports[0].text, notes[0]);
+
+  const latest = replayDiagnosticInvestigation([...notes, correctedLine, ...Array.from({ length: 14 }, (_, i) => `Shop note ${i}`)], {});
+  assert.equal(latest?.state.reports.length, 12);
+  assert.ok(latest?.observations.includes(correctedLine));
+  assert.match(latest?.guidance.vehicleReferences?.[0]?.label ?? "", /24-006/);
+
+  const incomplete = advanceDiagnosticInvestigation("Correction: U3000-49.", {}, corrected);
+  assert.deepEqual(incomplete.guidance.vehicleReferences, []);
+  assert.match(incomplete.guidance.question ?? "", /Which control module/);
+  const hazard = advanceDiagnosticInvestigation("I can't steer now.", {}, corrected);
+  assert.equal(hazard.guidance.urgency, "IMMEDIATE");
+  assert.equal(hazard.guidance.vehicleReferences, undefined);
+});
+
 test("an unavailable answer keeps relevant checks and yields to later safety guidance", () => {
   const initial = advanceDiagnosticInvestigation("I got code P0302.", {});
   assert.match(initial.guidance.question ?? "", /steady or flashing/);
