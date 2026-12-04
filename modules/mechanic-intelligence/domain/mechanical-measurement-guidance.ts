@@ -1,3 +1,4 @@
+import { cylinderHeadInspectionGuidance } from "./cylinder-head-inspection-guidance";
 import { connector, lengthUnit, named, numeral, reading, upperLimit } from "./measurement-quantity";
 import { measurementQuestionStem } from "./measurement-report";
 import { valveSpringGuidance } from "./valve-spring-guidance";
@@ -72,6 +73,8 @@ export function getMechanicalMeasurementGuidance(raw: string, earlier?: string):
     .replace(/\bplus\s+(?=[.\d])/g, "+");
   const sealing = cylinderSealingGuidance(text, earlier);
   if (sealing) return sealing;
+  const headInspection = cylinderHeadInspectionGuidance(text, earlier);
+  if (headInspection) return headInspection;
   const spring = valveSpringGuidance(text, earlier);
   if (spring) return spring;
   const lash = valveLashGuidance(text, earlier);

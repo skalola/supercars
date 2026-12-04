@@ -35,7 +35,7 @@ test("engineering assertions are indexed across competencies and carry bounded r
   const concepts = automotiveCompetencyCoverage().domains.flatMap(({ concepts }) => concepts);
   const assertions = concepts.flatMap(({ id }) => listEngineeringEvidenceForReview(id));
   const distinct = new Map(assertions.map((assertion) => [assertion.id, assertion]));
-  assert.equal(distinct.size, 63);
+  assert.equal(distinct.size, 68);
   for (const assertion of distinct.values()) {
     assert.equal(assertion.reviewStatus, "PENDING_INDEPENDENT_REVIEW");
     assert.equal(assertion.source.use, "INTERNAL_REVIEW");
@@ -60,8 +60,8 @@ test("engineering assertions are indexed across competencies and carry bounded r
 
 test("the evidence inventory separates staged relationships from provider-review candidates", () => {
   const report = engineeringEvidenceCoverage();
-  assert.equal(report.assertions, 63);
-  assert.equal(report.sources, 40);
+  assert.equal(report.assertions, 68);
+  assert.equal(report.sources, 45);
   for (const domain of report.domains.filter(({ code }) => ["A4", "A5", "A6"].includes(code))) {
     assert.equal(domain.conceptsWithoutCandidates, 0);
     assert.ok(domain.coverage.every(({ candidates, providerReviewCandidates }) => candidates > 0 && providerReviewCandidates === 0));
@@ -83,9 +83,10 @@ test("reviewers can retrieve every assertion beyond the first twelve without ove
   const id = "head-valve-motion";
   const first = getEngineeringEvidenceForReview(id)!;
   assert.equal(first.nextOffset, 12);
-  const rest = getEngineeringEvidenceForReview(id, first.nextOffset!)!;
-  const ids = [...first.assertions, ...rest.assertions].map(entry => entry.id);
+  const ids = listEngineeringEvidenceForReview(id).map(entry => entry.id);
+  assert.equal(ids.length, first.total);
   assert.equal(new Set(ids).size, first.total);
-  assert.equal(rest.nextOffset, null);
+  assert.deepEqual(getEngineeringEvidenceForReview(id, 12)?.assertions.map(entry => entry.id), ids.slice(12, 24));
+  assert.equal(getEngineeringEvidenceForReview(id, first.total)?.nextOffset, null);
   assert.throws(() => getEngineeringEvidenceForReview(id, -1), /offset/);
 });
