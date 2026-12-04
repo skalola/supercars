@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { runSyntheticMechanicRanking } from "@/modules/benchmarking/domain/mechanic-ranking-fixtures";
 import { rankVehicleInvestigation } from "@/modules/intelligence-orchestration/application/rank-vehicle-investigation";
+import { planVehicleInvestigation } from "@/modules/intelligence-orchestration/application/plan-vehicle-investigation";
 import { MECHANIC_GENERAL_PROFILES } from "@/modules/mechanic-intelligence/domain/assistant-profiles";
 import { HYPOTHESIS_WEIGHTS, rankDiagnosticHypotheses } from "@/modules/mechanic-intelligence/domain/rank-diagnostic-hypotheses";
 
@@ -675,6 +676,22 @@ test("slow-crank ranking uses only applicable readings that agree with the findi
   const atLimit = { ...mislabeled, measurement: { readings: [{ ...positive, value: positive.limit }, ground], conditions } };
   const normal = rankDiagnosticHypotheses({ ...input, findings: [atLimit] });
   assert.equal(normal.candidates.find(({ id }) => id === "starter-cable-resistance")?.assessment, "WEAKENED");
+
+  const context = { profile: MECHANIC_GENERAL_PROFILES.SERVICE_SHOP, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] } as const;
+  const caseInput = { ...input, observations: ["My engine cranks slowly."], findings: [atLimit] };
+  const completed = [{ checkId: "measure-loaded-start", findingId: atLimit.id }];
+  assert.equal(planVehicleInvestigation(caseInput, context, completed).nextCheck?.id, "verify-battery-under-load");
+  assert.equal(planVehicleInvestigation({ ...caseInput, findings: [{ ...atLimit, provenance: "REPORTED" }] }, context, completed).nextCheck?.id, "measure-loaded-start");
+  assert.equal(planVehicleInvestigation({ ...caseInput, findings: [atLimit, high] }, context, completed).nextCheck?.id, "measure-loaded-start");
+  assert.equal(planVehicleInvestigation({ ...caseInput, observations: ["Smoke coming from the battery."] }, context, completed).nextCheck, undefined);
+  assert.equal(planVehicleInvestigation({ ...caseInput, requirements: "UNKNOWN" }, context, completed).nextCheck, undefined);
+  assert.equal(planVehicleInvestigation(caseInput, { ...context, grants: [] }, completed).nextCheck, undefined);
+
+  const failedBattery = { ...verified("battery-load-fails"), measurement: {
+    conditions: ["battery-charge-prepared", "battery-temperature-accounted-for", "specified-load-and-duration-used"],
+    readings: [{ id: "loaded-battery-terminal-voltage", unit: "V", value: 8, limit: 9, limitReference: "fixture-battery" }],
+  } };
+  assert.equal(planVehicleInvestigation({ ...caseInput, findings: [failedBattery] }, context).nextCheck?.id, "verify-battery-under-load");
 
   for (const measurement of [
     { ...high.measurement, conditions: conditions.slice(1) },

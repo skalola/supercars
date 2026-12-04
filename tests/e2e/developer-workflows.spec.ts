@@ -46,6 +46,23 @@ test("the Service Shop repair preview withholds products until the sample repair
   await expect(page.getByRole("heading", { name: "Synthetic inspection due" })).toBeVisible();
 });
 
+test("the Service Shop diagnostic preview advances only on a qualified result", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto("/developers/workflows?workflow=service-shop");
+  await page.getByRole("link", { name: "Diagnostic checks", exact: true }).click();
+  const diagnostic = page.getByRole("region", { name: "Diagnostic check sandbox" });
+  await expect(diagnostic).toContainText("Compare supply and ground voltage drops");
+  await diagnostic.getByRole("link", { name: "Partial result" }).click();
+  await expect(diagnostic).toContainText("The ground-side reading is missing");
+  await expect(diagnostic).toContainText("Compare supply and ground voltage drops");
+  await diagnostic.getByRole("link", { name: "Qualified result" }).click();
+  await expect(diagnostic).toContainText("Compare the loaded battery terminal voltage");
+  await expect(diagnostic.getByRole("list", { name: "Check references" }).getByRole("link")).toHaveCount(2);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
+  await diagnostic.getByRole("link", { name: "Symptom only" }).click();
+  await expect(diagnostic).toContainText("Compare supply and ground voltage drops");
+});
+
 test("mechanic provider evaluation enforces admin, workspace, and idempotency boundaries", async ({ page, baseURL }) => {
   const db = fixtureDatabase();
   const organizationId = randomUUID();
