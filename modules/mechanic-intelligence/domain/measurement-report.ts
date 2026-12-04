@@ -18,3 +18,10 @@ export function latestMeasurementReport(
   const revisedReport = measurementRevision(followUp)?.text;
   return revisedReport && hasMeasurement(revisedReport) ? revisedReport : `${initial}. ${followUp}`;
 }
+
+// Keep questions out of the operands, including requests
+// to confirm particular numbers. A trailing question after a report is fine.
+export function measurementStatements(text: string) {
+  return text.split(/(?<=[?!;])|\.(?=\s|$)|[,;:]?\s+(?=(?:what|how|does|could|should)\b)/)
+    .filter(part => !part.trimEnd().endsWith("?")).join(" ");
+}

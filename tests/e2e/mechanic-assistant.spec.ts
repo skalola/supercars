@@ -1440,3 +1440,17 @@ test("compares recorded valve travel after a low-compression follow-up on mobile
   await expect(page.getByRole("heading", { name: "Cylinder 4 has 1.7 mm less valve travel" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("compares cold valve lash with the service range supplied in a mobile follow-up", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("Cold mechanical intake valve lash on the base circle. Measured lash 0.15 mm.");
+  await first.press("Enter");
+  await expect(page.getByRole("heading", { name: "Match the valve lash measurement to its specification" })).toBeVisible();
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("Cold intake spec 0.18 to 0.24 mm.");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: "Valve lash is 0.03 mm below the supplied range" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

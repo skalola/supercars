@@ -1,5 +1,5 @@
 import type { ConsumerGuidance } from "./consumer-guidance";
-import { measurementRevision } from "./measurement-report";
+import { measurementRevision, measurementStatements } from "./measurement-report";
 import { valveMotionEvidence as evidence } from "./valve-motion-evidence";
 
 const centerline = /\bintake (?:cam(?:shaft)? |lobe )?cent(?:er|re)line\b/;
@@ -29,18 +29,11 @@ function reading(text: string, label: string, units: string) {
   return Number.isFinite(amount) ? { amount, unit: hit[2].startsWith("m") ? "mm" : hit[2] === "atdc" ? "ATDC" : "in" } : undefined;
 }
 
-// Keep questions out of the operands, including requests
-// to confirm particular numbers. A trailing question after a report is fine.
-function reportOnly(text: string) {
-  return text.split(/(?<=[?!;])|\.(?=\s|$)|[,;:]?\s+(?=(?:what|how|does|could|should)\b)/)
-    .filter(part => !part.trimEnd().endsWith("?")).join(" ");
-}
-
 const magnitude = (n: number) => Number(Math.abs(n).toFixed(6));
 function compareCenterline(text: string) {
   const ask = () => reply("phase", "Confirm the intake centerline reference", evidence.phase.relationship,
     "What were the measured and specified intake centerlines, both in crank degrees ATDC for the same cam in its prescribed base state?");
-  const reported = reportOnly(text);
+  const reported = measurementStatements(text);
   const measured = reading(reported, "(?:measured|actual)(?: intake)?(?: centerline)?", angle);
   const specified = reading(reported, "(?:specified|reference|target|cam card)(?: intake)?(?: centerline)?", angle);
   if (!measured || !specified || !/\b(?:crank(?:shaft)? degrees?|crank degree wheel|degree wheel)\b/.test(reported)
@@ -53,7 +46,7 @@ function compareCenterline(text: string) {
 }
 
 function lobeLift(text: string) {
-  const reported = reportOnly(text);
+  const reported = measurementStatements(text);
   const height = reading(reported, "(?:(?:overall|maximum) )?(?:cam )?lobe height|heel[- ]to[- ](?:nose|toe) height", length);
   const base = reading(reported, "base[- ]circle diameter", length);
   if (!height || !base || height.unit !== base.unit || height.amount < base.amount || base.amount <= 0
@@ -68,7 +61,7 @@ function lobeLift(text: string) {
 function valveTravel(text: string) {
   const common = () => reply("travel", "Trace valve travel from the lobe to the valve", evidence.travel.relationship,
     "How does the affected valve compare with a matching valve at the same measurement point and lift setting, and how does travel compare at the follower?");
-  const reported = reportOnly(text);
+  const reported = measurementStatements(text);
   const ids = [...reported.matchAll(/\bcyl(?:inder)?\s*#?\s*(\d+)\b/g)].map(hit => hit[1]);
   const sameSetup = /\b(?:same|matched) (?:profile|lift (?:mode|setting))\b/.test(reported)
     && /\b(?:retainers?|same (?:measurement |measuring )?point)\b/.test(reported);
