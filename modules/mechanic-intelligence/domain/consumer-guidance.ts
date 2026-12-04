@@ -1,3 +1,4 @@
+import { headRemovalGuidance } from "./head-removal-guidance";
 import { camAccessoryGuidance } from "./cam-accessory-guidance";
 import { valveStemSealGuidance } from "./valve-stem-seal-guidance";
 import { valveRetentionGuidance } from "./valve-retention-guidance";
@@ -167,6 +168,8 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   if (stemSeal) return stemSeal;
   if (retention) return retention;
   if (accessory) return accessory.guidance;
+  const removal = headRemovalGuidance(observations);
+  if (removal) return removal;
   const mechanicalMeasurement = getMechanicalMeasurementGuidance(rawFollowUp ?? rawSymptom, rawFollowUp ? rawSymptom : undefined);
   if (mechanicalMeasurement) return mechanicalMeasurement;
   if (electricalCircuit) return electricalCircuit;

@@ -12,6 +12,7 @@ export const aseGuide = {
 // A candidate supports a part of this specific task. Other numbering in the
 // same category does not inherit that evidence. Model-specific scope travels with it.
 const taskEvidence: Record<string, string> = {
+  "A1.B.1": "head-gasket-as-found-leak-location",
   "A1.B.20": "fuel-pump-drive-stroke",
   "A1.B.19": "gallery-plug-leak-origin",
   "A1.B.18": "block-thread-insert-eligibility",
@@ -60,6 +61,7 @@ const taskEvidence: Record<string, string> = {
 
 // Retain the existing diagnostic-family candidate alongside its measurement evidence.
 const supportingAssertions: Record<string, readonly string[]> = {
+  "A1.B.1": ["head-gasket-combustion-track-endpoints", "head-gasket-combustion-to-coolant-track", "head-gasket-fluid-trace-limit", "head-bolt-release-and-casting-distortion", "head-teardown-valvetrain-position-record", "head-deck-cleaning-and-passage-protection", "head-deck-abrasive-material-loss", "head-deck-gap-and-inspection-span", "camshaft-cap-and-housing-serviceability"],
   "A1.B.20": ["pump-follower-contact-path", "pump-follower-normal-surface", "vacuum-pump-cam-coupling", "rotary-vacuum-pump-lubrication-and-drive-load", "separate-cam-driven-coolant-pump-belt", "coolant-pump-drive-to-impeller", "cam-lobe-height-minus-base-circle"],
   "A1.B.19": ["head-cup-plug-bore-sealing-land", "rocker-shaft-end-plug-internal-loss", "gallery-closure-and-metered-head-feed", "head-feed-localization-by-port", "block-cup-plug-repair-location", "dd15-exhaust-side-water-jacket-plug", "head-coolant-jacket-leak-localization"],
   "A1.B.18": ["metric-thread-diameter-and-pitch", "head-fastener-obstructed-entry", "thread-cleaning-and-material-loss", "2az-fe-thread-repair-hole-location", "head-bolt-diameter-at-inspection-points", "head-bolt-bottoming-and-blind-hole-fluid"],

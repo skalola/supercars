@@ -1623,3 +1623,17 @@ test("follows the mechanical fuel-pump drive inspection on mobile", async ({ pag
   await expect(page.getByText(/permits direct contact between the pump plunger tip/i)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("traces a removed head gasket mark to its reported endpoint on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("I just lifted the cylinder head. What should I record before I clean it?");
+  await first.press("Enter");
+  await expect(page.getByText(/photograph both faces of the removed gasket/i)).toBeVisible();
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("A dark track runs from the fire ring to a coolant opening.");
+  await follow.press("Enter");
+  await expect(page.getByText(/possible gas path into the cooling jacket/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

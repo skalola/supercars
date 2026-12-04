@@ -1,3 +1,4 @@
+import { headRemovalEvidence } from "./head-removal-evidence";
 import { camAccessoryEvidence } from "./cam-accessory-evidence";
 import { galleryPlugEvidence } from "./gallery-plug-evidence";
 import { threadIntegrityEvidence } from "./thread-integrity-evidence";
@@ -118,6 +119,7 @@ const assertions: readonly Assertion[] = [
   ...Object.values(cylinderSealingEvidence),
   ...Object.values(valveMotionEvidence),
   ...Object.values(variableLiftEvidence),
+  ...Object.values(headRemovalEvidence),
   ...Object.values(camAccessoryEvidence),
   ...Object.values(galleryPlugEvidence),
   ...Object.values(threadIntegrityEvidence),
