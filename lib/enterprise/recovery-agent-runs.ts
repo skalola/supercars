@@ -14,7 +14,8 @@ import { planRecoveryCases } from "@/modules/demand-recovery/domain/recovery-cas
 import { retailerRecoveryAllows } from "@/modules/demand-recovery/domain/retailer-capabilities";
 import { isDiagnosticObjective } from "@/modules/intelligence-orchestration/domain/agent-capability-policy";
 import { evaluateMechanicProviderTrial, evaluateMechanicReasoningTrial, prepareMechanicProviderTrial, prepareMechanicReasoningTrial, type MechanicEvidenceArm } from "@/lib/mechanic-assistant/evaluate-provider-trial";
-import { MECHANIC_REASONING_REVISION } from "@/modules/intelligence-orchestration/application/reason-about-vehicle";
+import { MECHANIC_REASONING_REVISION, prepareVehicleReasoning } from "@/modules/intelligence-orchestration/application/reason-about-vehicle";
+import { MECHANIC_GENERAL_PROFILES } from "@/modules/mechanic-intelligence/domain/assistant-profiles";
 import { resolveVehicle } from "@/modules/vehicle-resolution/application/resolve-vehicle";
 import { nhtsaVinIdentityProvider, prismaVehicleCatalogResolver } from "@/lib/vehicles/vehicle-resolution-adapters";
 
@@ -39,6 +40,11 @@ type RecoveryRunInput = {
   snapshot?: Prisma.InputJsonObject;
   adminEvaluation?: true;
 };
+
+type MechanicRunAdmission = { organizationId: string; actorUserId: string; idempotencyKey: string };
+type PreparedMechanicRun =
+  | { mode: "REASONING"; trial: ReturnType<typeof prepareMechanicReasoningTrial> }
+  | { mode: "ORDER"; trial: ReturnType<typeof prepareMechanicProviderTrial> };
 
 export async function runMechanicProviderEvaluation(input: { organizationId: string; actorUserId: string; idempotencyKey: string; message: string; mode?: "REASONING"; observations?: readonly string[]; evidenceArm?: MechanicEvidenceArm }) {
   const observations = [input.message, ...(input.observations ?? [])];
@@ -67,11 +73,27 @@ export async function runMechanicProviderEvaluation(input: { organizationId: str
         : evidence ? `${MECHANIC_REASONING_REVISION}-engineering` : MECHANIC_REASONING_REVISION,
     records: [],
   };
-  const execution = { ...input, source, adminEvaluation: true as const, idempotencyKey: `mechanic:${fingerprint([input.actorUserId, input.idempotencyKey])}` };
-  const run = await reserveRun({ ...execution, inputHash: fingerprint([
+  return runMeteredMechanic({ ...input, source, adminEvaluation: true,
+    idempotencyKey: `mechanic:${fingerprint([input.actorUserId, input.idempotencyKey])}`, inputHash: fingerprint([
     source.version, input.actorUserId, prepared.mode === "REASONING" ? observations : input.message, ...(evidence ? [evidence] : []),
     ...(comparison ? [comparison] : []),
-  ]), provider: "GROQ", model });
+  ]), model }, prepared, comparison);
+}
+
+export async function runConsumerMechanicReasoning(input: MechanicRunAdmission, observations: readonly string[]) {
+  const trial = prepareVehicleReasoning(observations, { profile: MECHANIC_GENERAL_PROFILES.CONSUMER, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] });
+  if (!trial.input) return null;
+  const model = process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-20b";
+  const source = { version: "consumer-mechanic-reasoning-v1", records: [] };
+  return runMeteredMechanic({ ...input, source, model,
+    idempotencyKey: `consumer-mechanic:${fingerprint([input.actorUserId, input.idempotencyKey])}`,
+    inputHash: fingerprint([source.version, model, trial.input]),
+  }, { mode: "REASONING", trial });
+}
+
+async function runMeteredMechanic(execution: RecoveryRunInput & { source: Source; inputHash: string; model: string },
+  prepared: PreparedMechanicRun, comparison?: { arm: MechanicEvidenceArm; model: string; inquirySha256: string; evidenceIds: string[]; inputSha256: string }) {
+  const run = await reserveRun({ ...execution, provider: "GROQ" });
   if (run.replayed) return { result: run.value.result, status: run.value.status, replayed: true, providerRequests: run.value.providerRequests, totalTokens: run.value.totalTokens, durationMs: run.value.durationMs };
   let reserved = 0;
   const reservation = {

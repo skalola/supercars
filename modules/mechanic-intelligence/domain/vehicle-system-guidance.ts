@@ -6,6 +6,9 @@ import { findVehicleDiagnosticReferences, type DiagnosticVehicleIdentity } from 
 import { weakVentAirflow } from "./hvac-airflow-guidance";
 import { mechanic100Sources } from "./mechanic-100-sources";
 import { getCabinElectricalGuidance } from "./cabin-electrical-guidance";
+import { repairOperations } from "./repair-operations";
+
+const externalOilLeak = /\b(?:oil (?:leak\w*|drip\w*)|leak(?:ing|s)? (?:engine )?oil)\b/i;
 
 const educationRequest = /\b(?:what (?:is|are)|how (?:do|does)|what (?:does|do) .{1,60}\bdo|explain|tell me about|difference between|purpose of)\b/i;
 const parkingBrakeAutoRelease = /\b(?:parking brake|handbrake|epb)\b[^.!?]{0,40}\b(?:release automatically|automatically release|auto[- ]release)\b/i;
@@ -38,6 +41,18 @@ export function getVehicleSystemGuidance(message: string, followUp?: string, veh
   }
   const cabinElectrical = getCabinElectricalGuidance(message);
   if (cabinElectrical) return cabinElectrical;
+  if (externalOilLeak.test(message)) {
+    const { title: label, href } = mechanic100Sources.gmOilLeakIsolation;
+    return {
+      urgency: "UNDETERMINED",
+      title: "Trace the oil leak back to the first wet point",
+      detail: "Oil can run down the engine or along a shield before it drips. If the fluid is engine oil, common areas to inspect include the valve-cover sealing edge, the filter or its housing, and the drain-plug area. The drip location alone leaves the source open.",
+      nextChecks: ["With the vehicle parked on level ground and the engine off, check the oil level using the owner’s manual and note how quickly the spot grows. Keep clear of hot parts and stay out from under the car. If the oil-pressure warning comes on, pull over safely and switch the engine off."],
+      repairPaths: [repairOperations["repair-engine-oil-seal"].guidance],
+      question: "Did it start after an oil change, and is the engine oil level dropping?",
+      sources: [{ label, href }],
+    };
+  }
   const weakAirflowReported = weakVentAirflow.test(message);
   const symptom = VEHICLE_SYSTEM_KNOWLEDGE.find((system) => system.symptom.test(message) || (system.id === "hvac" && weakAirflowReported));
   if (symptom) {

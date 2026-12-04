@@ -1,5 +1,6 @@
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { mechanic100Sources } from "./mechanic-100-sources";
+import { repairOperations } from "./repair-operations";
 
 const sideWindow = /\b(?:(?:power|side|passenger(?: side)?|driver(?:['’]s| side)?|(?:front|rear|back)(?: (?:left|right|passenger|driver))?) window|window (?:motor|regulator|switch|button))s?\b/i;
 const windowFault = /\b(?:stuck|dead|inoperative|bind\w*|slow\w*|stopped (?:moving|working)|(?:isn['’]t|not) (?:moving|working)|(?:won['’]t|doesn['’]t|will not) (?:work|move|open|close|roll|go)|(?:one[- ]touch|auto[- ](?:up|down)) (?:stopped|fails?|won['’]t|doesn['’]t))\b/i;
@@ -7,9 +8,22 @@ const singleControl = /\b(?:works?|moves?|goes (?:up|down)) (?:from|with|using) 
 const bothControlsFail = /\b(?:neither (?:switch|button) works|both (?:switches|buttons) (?:fail|do not work|don['’]t work)|(?:won['’]t move|doesn['’]t move|fails?) (?:from|with) (?:either|both) (?:switch(?:es)?|buttons?))\b/i;
 const automaticOperation = /\b(?:one[- ]touch|auto[- ](?:up|down))\b/i;
 const manualTravelWorks = /\b(?:moves?|works?|goes (?:up|down)) (?:manually|(?:if|when) (?:i |you )?hold (?:it|the (?:switch|button)))\b|\bmanual (?:travel|operation) works\b/i;
+const doorLockComplaint = /\b(?:door locks?\b[^.!?]{0,35}\b(?:stuck|jammed|won['’]t|doesn['’]t|not working|stopped working|fails?)|door (?:won['’]t|doesn['’]t) (?:un)?lock)\b/i;
 const { mitsubishiWindowControls, mitsubishiWindowAuto, stellantisFrontWindowCircuit, gmWindowTravel } = mechanic100Sources;
 
 export function getCabinElectricalGuidance(message: string): ConsumerGuidance | undefined {
+  if (doorLockComplaint.test(message)) {
+    const { title: label, href } = mechanic100Sources.hondaDoorActuator;
+    return {
+      urgency: "UNDETERMINED",
+      title: "Separate a door-lock command fault from a stuck latch",
+      detail: "If only one door fails from both the remote and the interior switch, the actuator, door wiring, or latch is a useful lead. If several doors fail together, start with the shared controls or electrical supply.",
+      nextChecks: ["While parked, note which doors respond to the remote and interior switch and whether the lock moves but the door stays shut. If the door will not latch securely, leave the vehicle parked until it is repaired."],
+      repairPaths: [repairOperations["replace-door-lock-actuator"].guidance],
+      question: "Does one door fail or do several, and does it respond to the interior switch?",
+      sources: [{ label, href }],
+    };
+  }
   if (!sideWindow.test(message) || !windowFault.test(message)) return undefined;
   const matched = message.split(/[.!?]+/).findLast((clause) => singleControl.test(clause) || bothControlsFail.test(clause));
   const oneTouchOnly = automaticOperation.test(message) && manualTravelWorks.test(message);

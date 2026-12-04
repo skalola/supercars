@@ -1,6 +1,7 @@
 import { lookupDiagnosticCodeEntries } from "@/lib/mechanic-assistant/code-catalog-data";
 import type { ConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
 import { advanceDiagnosticInvestigation, getInvestigationCatalogCodes } from "@/modules/mechanic-intelligence/domain/diagnostic-investigation";
+import { resolveConversationVehicle, selectConversationInvestigation, splitDistinctMechanicInquiries } from "@/modules/mechanic-intelligence/domain/conversation-routing";
 import { resolveDiagnosticMake } from "@/modules/mechanic-intelligence/domain/diagnostic-catalog";
 import { normalizeEvaluationCheck, type MechanicDecision, type MechanicTrainingManifest } from "./mechanic-training";
 
@@ -9,17 +10,25 @@ type CaseInput = Case["input"];
 
 /** Project the visible consumer outcome into evaluation labels, without reading expected decisions. */
 export function evaluateConsumerDiagnosticCase(input: CaseInput, evaluationRubric?: Case["evaluationRubric"]) {
-  const identity = { makeSlug: input.make, modelSlug: input.vehicle?.model, year: input.vehicle?.year };
-  function replay(message: string, previous?: ReturnType<typeof advanceDiagnosticInvestigation>) {
+  const selected = { makeSlug: input.make, modelSlug: input.vehicle?.model, year: input.vehicle?.year };
+  const history: ReturnType<typeof advanceDiagnosticInvestigation>[] = [];
+  function replay(message: string) {
+    const identity = resolveConversationVehicle(message, selected, history.at(-1));
+    const previous = selectConversationInvestigation(message, identity, history);
     const turn = advanceDiagnosticInvestigation(message, identity, previous);
     const report = turn.observations.join(". ");
     const codes = getInvestigationCatalogCodes(report, turn.guidance.urgency);
-    if (!codes.length) return turn;
+    if (!codes.length) { history.push(turn); return turn; }
     const entries = lookupDiagnosticCodeEntries(codes, resolveDiagnosticMake(report, identity.makeSlug));
-    return advanceDiagnosticInvestigation(message, identity, previous, entries);
+    const resolved = advanceDiagnosticInvestigation(message, identity, previous, entries);
+    history.push(resolved);
+    return resolved;
   }
-  let turn = replay(input.symptom);
-  let partsBrowseShown = Boolean(turn.guidance.showParts);
+  function replayMessage(message: string) {
+    const turns = splitDistinctMechanicInquiries(message, selected).map(replay);
+    return { turn: turns.at(-1)!, partsBrowseShown: turns.some(({ guidance }) => Boolean(guidance.showParts)) };
+  }
+  let { turn, partsBrowseShown } = replayMessage(input.symptom);
   const checkIds = evaluationRubric && new Map(evaluationRubric.checks.map(({ id, text }) => [normalizeEvaluationCheck(text), id]));
   function trace(guidance: ConsumerGuidance) {
     const mapped = (guidance.nextChecks ?? []).map((check) => checkIds?.get(normalizeEvaluationCheck(check)));
@@ -33,8 +42,9 @@ export function evaluateConsumerDiagnosticCase(input: CaseInput, evaluationRubri
   }
   const traceRows = [trace(turn.guidance)];
   for (const observation of input.observations ?? []) {
-    turn = replay(observation, turn);
-    partsBrowseShown ||= Boolean(turn.guidance.showParts);
+    const replayed = replayMessage(observation);
+    turn = replayed.turn;
+    partsBrowseShown ||= replayed.partsBrowseShown;
     traceRows.push(trace(turn.guidance));
   }
   const { guidance } = turn;

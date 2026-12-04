@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { advanceDiagnosticInvestigation, replayDiagnosticInvestigation } from "@/modules/mechanic-intelligence/domain/diagnostic-investigation";
+import { advanceDiagnosticInvestigation, replayMechanicConversation } from "@/modules/mechanic-intelligence/domain/diagnostic-investigation";
 import type { ConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
 import { VEHICLE_SYSTEM_KNOWLEDGE } from "@/modules/mechanic-intelligence/domain/vehicle-system-knowledge";
 import { getSystemDiagnosticKnowledge } from "@/modules/mechanic-intelligence/domain/vehicle-system-relationships";
@@ -47,7 +47,7 @@ function needsReasoning(guidance: ConsumerGuidance) {
 
 export function prepareVehicleReasoning(observations: readonly string[], context: AgentCapabilityContext,
   approvals: Parameters<typeof selectEngineeringReasoningEvidence>[0] = [], now = new Date()) {
-  const investigation = replayDiagnosticInvestigation(observations, {});
+  const investigation = replayMechanicConversation(observations, {});
   if (!investigation) throw new Error("A diagnostic observation is required.");
   const { guidance } = investigation;
   const detail = investigation.observations.join(" ");
@@ -71,7 +71,11 @@ export function applyVehicleReasoning(guidance: ConsumerGuidance, proposal: unkn
   if (next === "ABSTAIN") return guidance;
   const candidates = selected.map((id) => systems.get(id)!);
   const sources = [...new Map(candidates.map(({ guide }) => [guide.source.href, guide.source])).values()];
-  const detail = `Possible systems to investigate include ${candidates.map(({ guide }) => guide.label.toLowerCase()).join(" and ")}. More evidence is needed to confirm a cause.`;
+  const detail = [
+    `Possible systems to investigate include ${candidates.map(({ guide }) => guide.label.toLowerCase()).join(" and ")}.`,
+    ...candidates.map(({ knowledge }) => knowledge.failureMode.description),
+    "The next observations can help distinguish these possibilities.",
+  ].join(" ");
   return {
     urgency: guidance.urgency, title: "Narrow down the reported problem", detail,
     ...(next === "CHECK" ? { nextChecks: candidates.map(({ knowledge }) => knowledge.inspection.steps[0]) } : { question: questions[next] }),

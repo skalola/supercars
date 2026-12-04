@@ -1,0 +1,73 @@
+import { getConsumerGuidance } from "./consumer-guidance";
+import { extractDiagnosticCodes, getDiagnosticCodeReference } from "./diagnostic-code-reference";
+import type { DiagnosticInvestigation } from "./diagnostic-investigation";
+import { normalizeDiagnosticWording } from "./diagnostic-wording";
+import { VEHICLE_SYSTEM_KNOWLEDGE } from "./vehicle-system-knowledge";
+import { readReportedVehicleIdentity, type DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
+import { reportsVehicleCheck } from "./vehicle-check-follow-up";
+import { getCabinElectricalGuidance } from "./cabin-electrical-guidance";
+
+const codeSystems = {
+  MISFIRE: "engine-combustion", FUEL_TRIM: "fuel-delivery", EVAP: "exhaust-emissions",
+  CATALYST: "exhaust-emissions", BOOST: "air-and-boost", CAM_CRANK: "engine-combustion", TRANSMISSION_TEMPERATURE: "transmission",
+};
+const newQuestion = /\b(?:new (?:issue|problem|question)|separate (?:issue|problem|question)|unrelated)\b/i;
+const returnToIssue = /\b(?:back to|return to|about (?:the|that|my) earlier|revisit)\b/i;
+const educationQuestion = /^(?:can you |please )?(?:explain how|how (?:does|do)|what (?:is|are) (?:a |an |the )?|what (?:does|do).{1,55} do\b)/i;
+const standaloneReport = /\b(?:my|our|the|this) (?:car|truck|vehicle|engine|door|gearbox|transmission)\b[^.!?]{0,30}\b(?:makes?|has|started|keeps?|sounds? like|won['’]t|doesn['’]t)\b/i;
+
+function subjectOf(message: string) {
+  const text = normalizeDiagnosticWording(message);
+  if (getCabinElectricalGuidance(text)) return "body-interior";
+  const code = extractDiagnosticCodes(text).map(getDiagnosticCodeReference).find(Boolean);
+  return code ? codeSystems[code.family] : VEHICLE_SYSTEM_KNOWLEDGE.find(({ symptom }) => symptom.test(text))?.id;
+}
+
+export function splitDistinctMechanicInquiries(message: string, identity: DiagnosticVehicleIdentity) {
+  if (getConsumerGuidance(message, undefined, identity).urgency === "IMMEDIATE") return [message];
+  const pieces = message.split(/\s+(?:and|also)\s+|[;\n]+/i).map((piece) => piece.trim()).filter(Boolean);
+  if (pieces.length !== 2) return [message];
+  const subjects = pieces.map(subjectOf);
+  if (!subjects[0] || !subjects[1] || subjects[0] === subjects[1]
+    || pieces.every((piece) => extractDiagnosticCodes(piece).length)) return [message];
+  return pieces;
+}
+
+function sameVehicle(current: DiagnosticVehicleIdentity, prior: DiagnosticVehicleIdentity) {
+  return current.vin === prior.vin && current.modelSlug === prior.modelSlug && current.makeSlug === prior.makeSlug && current.year === prior.year;
+}
+
+export function resolveConversationVehicle(message: string, selected: DiagnosticVehicleIdentity, previous?: DiagnosticInvestigation) {
+  if (selected.modelSlug || selected.vin) return selected;
+  const reported = readReportedVehicleIdentity(message) ?? previous?.state.vehicle;
+  return reported && (!selected.makeSlug || reported.makeSlug === selected.makeSlug) ? reported : selected;
+}
+
+/** Select facts from one investigation. History is chronological and never becomes a combined prompt. */
+export function selectConversationInvestigation<T extends DiagnosticInvestigation>(
+  message: string, identity: DiagnosticVehicleIdentity, history: readonly T[],
+): T | undefined {
+  const active = history.at(-1);
+  if (!active || !sameVehicle(identity, active.state.vehicle)) return undefined;
+  const codes = extractDiagnosticCodes(message);
+  if (!newQuestion.test(message) && codes.length) {
+    const matching = history.findLast((turn) => sameVehicle(identity, turn.state.vehicle)
+      && codes.every((code) => turn.state.reports.some(({ obd }) => obd.some(({ base }) => base === code))));
+    if (matching) return matching;
+  }
+  const latestSubject = subjectOf(message);
+  if (latestSubject && returnToIssue.test(message)) {
+    const matching = history.findLast((turn) => sameVehicle(identity, turn.state.vehicle)
+      && subjectOf(turn.observations[0]) === latestSubject);
+    if (matching) return matching;
+  }
+  if (newQuestion.test(message)) return undefined;
+  const check = active.guidance.pendingCheck;
+  if (check && reportsVehicleCheck(check, message)) return active;
+  const currentSubject = subjectOf(active.observations[0]);
+  if (latestSubject && latestSubject !== currentSubject && !codes.length) return undefined;
+  const isolated = getConsumerGuidance(message, undefined, identity);
+  if (active.guidance.urgency !== "IMMEDIATE" && (isolated.showParts || (!codes.length && educationQuestion.test(message.trim())))) return undefined;
+  if (!codes.length && !latestSubject && active.guidance.topic === "DIAGNOSTIC_CODE" && standaloneReport.test(message)) return undefined;
+  return active;
+}

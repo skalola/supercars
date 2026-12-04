@@ -24,6 +24,10 @@ export function MechanicAssessment({ guidance, children }: { guidance: ConsumerG
           {guidance.nextChecks?.map((check) => <li key={check}>{check}</li>)}
         </ol>
       </div>}
+      {Boolean(guidance.repairPaths?.length) && <div className={styles.answerSection}>
+        <p className={styles.answerLabel}>If testing confirms the cause</p>
+        {guidance.repairPaths?.map((path) => <p key={path}>{path}</p>)}
+      </div>}
       {guidance.question && <p className={styles.question}>{guidance.question}</p>}
       {Boolean(guidance.otherCodes?.length) && <div className={styles.answerSection}>
         <p id={`${sectionId}-codes`} className={styles.answerLabel}>Other reported codes</p>

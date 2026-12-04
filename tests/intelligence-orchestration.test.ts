@@ -9,6 +9,30 @@ import type { IntelligenceRepositories } from "../modules/intelligence-orchestra
 import type { VehicleResolution } from "../modules/vehicle-resolution/domain/contracts";
 import { sandboxIntelligenceRepositories } from "../modules/intelligence-orchestration/infrastructure/sandbox-repositories";
 import { SANDBOX_PART_ID } from "../modules/enterprise/domain/sandbox-policy";
+import { evaluateRepairParts } from "../modules/intelligence-orchestration/application/evaluate-repair-parts";
+import { MECHANIC_GENERAL_PROFILES } from "../modules/mechanic-intelligence/domain/assistant-profiles";
+
+test("repair-to-parts requires a confirmed finding and classifies only authorized fitment evidence", () => {
+  const context = { profile: MECHANIC_GENERAL_PROFILES.PARTS_RETAILER, intent: "FITMENT", grants: ["CHECK_FITMENT", "FIND_PART"] } as const;
+  const application = { make: "Honda", model: "Civic", yearStart: 2018, yearEnd: 2018, evidenceReference: "tenant-approved-application" };
+  const input = {
+    operationId: "replace-door-lock-actuator", safety: "UNDETERMINED",
+    vehicle: { make: "Honda", model: "Civic", year: 2018 },
+    products: [
+      { reference: "known", componentCategory: "door-lock-actuator", applications: [application] },
+      { reference: "conditional", componentCategory: "door-lock-actuator", applications: [{ ...application, requiredVariant: "EX" }] },
+      { reference: "unverified", componentCategory: "door-lock-actuator", applications: [{ ...application, evidenceReference: "" }] },
+      { reference: "unrelated", componentCategory: "exhaust-sealing", applications: [application] },
+    ],
+  } as const;
+  assert.deepEqual(evaluateRepairParts(input, context), { status: "REPAIR_UNCONFIRMED", products: [] });
+  const verified = { ...input, verifiedFindingReference: "shop-documented-actuator-test" };
+  assert.equal(evaluateRepairParts({ ...verified, safety: "IMMEDIATE" }, context).status, "SAFETY_FIRST");
+  assert.equal(evaluateRepairParts(verified, { ...context, grants: ["FIND_PART"] }).status, "NOT_AUTHORIZED");
+  const result = evaluateRepairParts(verified, context);
+  assert.deepEqual(result.products.map(({ reference, fitment }) => [reference, fitment.status]),
+    [["known", "SUPPORTED"], ["conditional", "CONDITIONAL"], ["unverified", "UNKNOWN"]]);
+});
 
 const vehicle = { makeId: "make-1", makeName: "Example Motors", makeSlug: "example", modelId: "model-1", modelName: "Apex", modelSlug: "apex", year: 2025, variant: "V8", match: "EXACT" as const };
 const resolution: VehicleResolution = { contractVersion: "1.0.0", mode: "MODEL", status: "RESOLVED", vin: null, candidate: vehicle, candidates: [vehicle], unresolvedAttributes: [], evidence: [{ id: "vehicle-source", provider: "Synthetic catalog", providerVersion: "1", kind: "CATALOG", usageRights: "PERMITTED_PUBLIC" }] };

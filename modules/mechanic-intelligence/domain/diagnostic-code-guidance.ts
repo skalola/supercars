@@ -7,6 +7,7 @@ import { getMisfireCheckProgress, movedMisfireCode } from "./powertrain-check-fo
 import { findVehicleDiagnosticReferences, isModuleScopedCode, type DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
 import { readScanCodeContext } from "./scan-module-context";
 import { mechanic100Sources } from "./mechanic-100-sources";
+import { repairOperations } from "./repair-operations";
 
 const warningLamp = /\b(?:check[- ]engine (?:light|lamp)|malfunction indicator (?:light|lamp)|CEL|MIL)\b/i;
 const flashing = /\b(?:flash(?:es|ing|ed)?|blink(?:s|ing|ed)?)\b/i;
@@ -137,6 +138,10 @@ export function getDiagnosticCodeGuidance(symptom: string, followUp: string | un
     title: `${displayCodes(code)} — ${entry.meaning}`,
     detail: misfireProgress?.detail ?? detail,
     nextChecks: [...suffixCheck, ...(misfireProgress?.nextChecks ?? checks)],
+    ...(entry.family === "CATALYST" ? { repairPaths: [
+      repairOperations["repair-exhaust-leak"].guidance,
+      repairOperations["replace-inefficient-catalyst"].guidance,
+    ] } : {}),
     otherCodes,
     vehicleReferences,
     question: misfireProgress?.question ?? (misfireProgress ? undefined : question),

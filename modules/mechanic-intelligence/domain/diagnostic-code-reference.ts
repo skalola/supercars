@@ -48,7 +48,7 @@ const evaporative = {
 
 const catalyst = {
   family: "CATALYST",
-  explanation: "The catalyst monitor reported efficiency below its calibrated limit on the indicated bank. Further checks are needed before deciding whether the converter should be replaced.",
+  explanation: "The engine computer saw catalyst efficiency below its expected range. A worn converter is one possibility. An exhaust leak or misleading oxygen-sensor signal can affect the monitor, and an active misfire or fuel-mixture fault can damage the converter.",
   nextChecks: [
     "Keep the complete code list. Share any misfire or fuel-mixture codes with the shop before it evaluates the catalyst monitor.",
     "Ask the shop to check for exhaust leaks and verify the relevant sensor signals and completed catalyst monitor result before choosing parts.",

@@ -1,6 +1,24 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { advanceDiagnosticInvestigation, replayDiagnosticInvestigation } from "@/modules/mechanic-intelligence/domain/diagnostic-investigation";
+import { advanceDiagnosticInvestigation, replayDiagnosticInvestigation, replayMechanicConversation } from "@/modules/mechanic-intelligence/domain/diagnostic-investigation";
+
+test("conversation routing isolates concerns and retains a reported vehicle across subjects", () => {
+  const notes = ["2018 Honda Civic. P0420.", "Oil leak in front right.", "The door lock won't open."];
+  const oil = replayMechanicConversation(notes.slice(0, 2), {});
+  assert.match(oil?.guidance.title ?? "", /trace the oil leak/i);
+  assert.deepEqual(oil?.state.vehicle, { makeSlug: "honda", modelSlug: "civic", year: 2018 });
+  assert.equal(oil?.observations.length, 1);
+  assert.match(replayMechanicConversation(notes, {})?.guidance.title ?? "", /door-lock command/);
+  const returned = replayMechanicConversation([...notes, "Back to P0420. The monitor is not ready."], {});
+  assert.deepEqual(returned?.observations, [notes[0], "Back to P0420. The monitor is not ready."]);
+  const switched = replayMechanicConversation([...notes, "2019 Toyota Camry. How does an alternator work?"], {});
+  assert.equal(switched?.state.vehicle.makeSlug, "toyota");
+  assert.equal(switched?.observations.length, 1);
+  assert.match(switched?.guidance.detail ?? "", /12-volt battery/);
+  const obscure = replayMechanicConversation([notes[0], "My car makes a hollow hoot at low speed."], {});
+  assert.equal(obscure?.observations.length, 1);
+  assert.doesNotMatch(obscure?.guidance.title ?? "", /P0420/);
+});
 
 test("an explicit scanner correction supersedes older readings and survives the bounded conversation", () => {
   const notes = ["2024 Honda Civic. U.S. market. EPS: U3000-50.", "SRS: U3000-49."];

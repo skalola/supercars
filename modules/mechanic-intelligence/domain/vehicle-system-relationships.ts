@@ -18,6 +18,8 @@ const components = {
   "wheels-tires": ["tire", "Tire", "Maintain contact with the road and transmit forces.", "A tire may lose pressure or develop uneven wear."],
   "exhaust-emissions": ["oxygen-sensor", "Oxygen sensor", "Report oxygen conditions in the exhaust.", "A signal fault may reflect wiring, exhaust conditions, or the sensor."],
   hvac: ["hvac-blower", "Cabin blower", "Move air through the HVAC system.", "Weak airflow may come from an obstruction or an air-moving fault."],
+  "body-interior": ["door-controls", "Door controls and body openings", "Use mechanical latches and, where fitted, electrical controls to secure and release the door.", "A door may stay shut because the unlock command fails or the latch or linkage binds."],
+  diesel: ["diesel-aftertreatment", "Diesel aftertreatment", "Control exhaust particulates and nitrogen oxides using the equipment fitted to the vehicle.", "An aftertreatment warning may reflect soot loading, a dosing fault, or an invalid sensor reading."],
   "high-voltage": ["traction-battery", "Traction battery", "Store electrical energy for propulsion.", "A charge interruption may originate in the vehicle or at the charger."],
 } as const;
 
@@ -28,6 +30,7 @@ const interactions: readonly [keyof typeof components, keyof typeof components, 
   ["cooling", "engine-combustion", "The cooling circuit carries heat away from combustion-heated engine parts."],
   ["exhaust-emissions", "fuel-delivery", "The controller can use exhaust oxygen readings to adjust fuel delivery."],
   ["starting-charging", "electrical-electronics", "Unstable supply voltage can create faults in several modules at once."],
+  ["body-interior", "electrical-electronics", "Networked door controls depend on valid commands and electrical supply."],
   ["transmission", "driveline", "Transmission output reaches the driven wheels through the driveline."],
   ["steering-suspension", "wheels-tires", "Wheel motion and tire condition both affect handling and ride."],
   ["brakes", "wheels-tires", "The tires transmit braking force to the road."],

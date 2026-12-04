@@ -952,3 +952,54 @@ test("keeps the next step visible after a missing-tool reply and a cached code l
   expect(requests).toBe(1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
 });
+
+test("answers independent RSX issues and returns to the earlier catalyst investigation", async ({ page }) => {
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  const answer = page.getByRole("region", { name: "Mechanic guidance" }).last();
+  await first.fill("rsx p0420");
+  await first.press("Enter");
+  await expect(answer.getByText(/repair a confirmed exhaust leak/i)).toBeVisible();
+  await follow.fill("rsx oil leak in front right");
+  await follow.press("Enter");
+  await expect(answer.getByRole("heading", { name: /trace the oil leak/i })).toBeVisible();
+  await expect(answer).not.toContainText("P0420");
+  await follow.fill("rsx door lock wont open");
+  await follow.press("Enter");
+  await expect(answer.getByRole("heading", { name: /door-lock command fault/i })).toBeVisible();
+  await expect(answer).not.toContainText("P0420");
+  await follow.fill("Back to P0420. The catalyst monitor is not ready.");
+  await follow.press("Enter");
+  await expect(answer.getByRole("heading", { name: /P0420/ })).toBeVisible();
+  await expect(answer.getByRole("list", { name: "What to check next" })).toContainText("has yet to finish");
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+  await follow.fill("I have an oil leak and the door lock won't open.");
+  await follow.press("Enter");
+  const answers = page.getByRole("region", { name: "Mechanic guidance" });
+  await expect(answers).toHaveCount(6);
+  await expect(answers.nth(4).getByRole("heading", { name: /trace the oil leak/i })).toBeVisible();
+  await expect(answer.getByRole("heading", { name: /door-lock command fault/i })).toBeVisible();
+});
+
+test("a late diagnostic catalog response cannot replace a newer investigation", async ({ page }) => {
+  await page.goto("/mechanic");
+  let reply!: () => void;
+  const hold = new Promise<void>((resolve) => { reply = resolve; });
+  await page.route("**/api/catalog/diagnostic-codes?*", async (route) => {
+    await hold;
+    await route.continue();
+  });
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("What does B0001-13 mean?");
+  await first.press("Enter");
+  await expect(page.getByText("Looking up the diagnostic code…")).toBeVisible();
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("My Accord has an oil leak.");
+  await follow.press("Enter");
+  const answers = page.getByRole("region", { name: "Mechanic guidance" });
+  await expect(answers.last().getByRole("heading", { name: /trace the oil leak/i })).toBeVisible();
+  reply();
+  await expect(answers.first().getByRole("heading", { name: /B0001-13.*driver frontal/i })).toBeVisible();
+  await expect(answers.last()).not.toContainText("B0001");
+});

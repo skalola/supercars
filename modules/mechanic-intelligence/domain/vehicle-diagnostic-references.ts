@@ -45,6 +45,11 @@ function statedVehicles(message: string) {
   }));
 }
 
+export function readReportedVehicleIdentity(message: string): DiagnosticVehicleIdentity | undefined {
+  const [first, ...rest] = statedVehicles(message);
+  if (first && rest.every(({ makeSlug, modelSlug, year }) => makeSlug === first.makeSlug && modelSlug === first.modelSlug && year === first.year)) return first;
+}
+
 export function findVehicleDiagnosticReferences(message: string, codes: readonly string[], selected?: DiagnosticVehicleIdentity, symptomSystem?: string,
   wording: "NORMALIZED" | "LITERAL" = "NORMALIZED"): DiagnosticBulletinLink[] {
   const [stated, ...otherVehicles] = statedVehicles(message);

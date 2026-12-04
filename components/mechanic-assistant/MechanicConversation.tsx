@@ -5,18 +5,22 @@ import { useNavigationSession } from "@/components/site/use-navigation-session";
 import { refreshNavigationSession } from "@/components/site/navigation-session-cache";
 import { AssistantVehicleSelector, type AssistantVehicle, type AssistantMakeOption } from "@/components/vehicles/AssistantVehicleSelector";
 import { fetchDiagnosticCodeEntries } from "@/lib/mechanic-assistant/code-catalog-client";
-import { CONSUMER_GUIDANCE_LIMIT, getConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
+import { CONSUMER_GUIDANCE_LIMIT, getConsumerGuidance, type ConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
+import { resolveConversationVehicle, selectConversationInvestigation, splitDistinctMechanicInquiries } from "@/modules/mechanic-intelligence/domain/conversation-routing";
 import { resolveDiagnosticMake, type DiagnosticCatalogEntries } from "@/modules/mechanic-intelligence/domain/diagnostic-catalog";
 import { advanceDiagnosticInvestigation, getInvestigationCatalogCodes, replayDiagnosticInvestigation, type DiagnosticInvestigation } from "@/modules/mechanic-intelligence/domain/diagnostic-investigation";
+import { buildInvestigationState } from "@/modules/mechanic-intelligence/domain/investigation-state";
 import { makeInvestigationCheckpoint, readInvestigationCheckpoint, removeInvestigationCheckpoint, writeInvestigationCheckpoint, type InvestigationCheckpoint } from "@/lib/mechanic-assistant/investigation-checkpoint";
 import { GarageVehiclePicker } from "./GarageVehiclePicker";
 import { MechanicAssessment } from "./MechanicAssessment";
 import { MechanicPartsLink } from "./MechanicPartsLink";
 import styles from "./mechanic-assistant.module.css";
 
-type Turn = DiagnosticInvestigation & { id: number; message: string; ownerId: string | null; lookingUp: boolean; checkpointScope: string | null };
+type Turn = DiagnosticInvestigation & { id: number; investigationId: number; message: string; ownerId: string | null; lookingUp: boolean; checkpointScope: string | null; reasoning?: "PENDING" | "FALLBACK" };
 
-export function MechanicConversation({ initialVehicle, lockedMake }: { initialVehicle: AssistantVehicle | null; lockedMake?: AssistantMakeOption }) {
+export function MechanicConversation({ initialVehicle, lockedMake, reasoningEnabled = false }: {
+  initialVehicle: AssistantVehicle | null; lockedMake?: AssistantMakeOption; reasoningEnabled?: boolean;
+}) {
   const session = useNavigationSession();
   const [selection, setSelection] = useState<{ vehicle: AssistantVehicle | null; ownerId: string | null }>({ vehicle: initialVehicle, ownerId: null });
   const vehicle = selection.ownerId && selection.ownerId !== session?.userId ? null : selection.vehicle;
@@ -34,14 +38,14 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
   const checkpointScope = selection.ownerId || vehicle?.mode === "VIN" ? null : JSON.stringify([
     lockedMake?.slug ?? null, vehicle?.make.id ?? null, vehicle?.model.id ?? null, vehicle?.year ?? null, vehicle?.variant ?? null,
   ]);
-  const identity = vehicle?.mode === "VIN" ? { ...vehicle.identity, vin: vehicle.vin }
+  const selectedIdentity = vehicle?.mode === "VIN" ? { ...vehicle.identity, vin: vehicle.vin }
     : vehicle ? { year: vehicle.year, makeSlug: vehicle.make.slug, modelSlug: vehicle.model.slug } : { makeSlug: lockedMake?.slug };
   const threadVisible = !restored || (session !== null && restored.viewer === viewer && restored.vehicleScope === checkpointScope);
   const visibleTurns = threadVisible ? turns : [];
   const previous = visibleTurns.at(-1);
   const canResume = saved && saved.viewer === viewer && saved.vehicle === vehicle && (!saved.restored || session !== null);
   const visibleCheckpoint = session && checkpoint?.viewer === viewer ? checkpoint : undefined;
-  const canSave = checkpointScope && previous?.checkpointScope === checkpointScope && !previous.lookingUp
+  const canSave = checkpointScope && previous?.checkpointScope === checkpointScope && !previous.lookingUp && previous.reasoning !== "PENDING"
     && !previous.guidance.showParts && previous.guidance.urgency !== "IMMEDIATE";
 
   useEffect(() => {
@@ -63,18 +67,51 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
     event.preventDefault();
     const message = draft.trim();
     if (!message || message.length > CONSUMER_GUIDANCE_LIMIT) return;
-    const prior = previous?.ownerId && previous.ownerId !== viewer ? undefined : previous;
+    const history = visibleTurns.filter((turn) => (!turn.ownerId || turn.ownerId === viewer) && turn.checkpointScope === checkpointScope);
+    const inquiries = splitDistinctMechanicInquiries(message, selectedIdentity);
+    if (!threadVisible) {
+      setRestored(undefined);
+      setTurns([]);
+    }
+    inquiries.forEach((inquiry, index) => {
+      history.push(submitInquiry(inquiry, history, index === inquiries.length - 1));
+    });
+    setCheckpointStatus("");
+    setDraft("");
+  }
+
+  function submitInquiry(message: string, history: readonly Turn[], mayReason: boolean): Turn {
+    const identity = resolveConversationVehicle(message, selectedIdentity, history.at(-1));
+    const prior = selectConversationInvestigation(message, identity, history);
     const investigation = advanceDiagnosticInvestigation(message, identity, prior);
     const { observations, guidance } = investigation;
     const id = ++nextTurnId.current;
     const text = observations.join(". ");
     const codes = getInvestigationCatalogCodes(text, guidance.urgency);
+    const useReasoning = Boolean(mayReason && reasoningEnabled && viewer && !codes.length && guidance.urgency !== "IMMEDIATE"
+      && !guidance.showParts && !guidance.topic && !guidance.nextChecks?.length && !guidance.observationsUnavailable);
     const eligibleScope = observations.length > 1 && prior?.checkpointScope !== checkpointScope ? null : checkpointScope;
-    if (!threadVisible) setRestored(undefined);
-    setTurns((current) => [...(threadVisible ? current : []), { ...investigation, id, message, ownerId: vehicle ? selection.ownerId : null, lookingUp: codes.length > 0, checkpointScope: eligibleScope }]);
-    setCheckpointStatus("");
-    setDraft("");
-    if (!codes.length) return;
+    const investigationId = observations.length > 1 ? prior?.investigationId ?? id : id;
+    const turn: Turn = { ...investigation, id, investigationId, message, ownerId: vehicle ? selection.ownerId : null,
+      lookingUp: codes.length > 0, checkpointScope: eligibleScope, reasoning: useReasoning ? "PENDING" : undefined };
+    setTurns((current) => [...current, turn]);
+    if (useReasoning) {
+      void fetch("/api/mechanic/reason", {
+        method: "POST", headers: { "Content-Type": "application/json", "Idempotency-Key": crypto.randomUUID() },
+        body: JSON.stringify({ observations: [observations[0], ...observations.slice(1).slice(-2)] }),
+      }).then(async (response) => {
+        if (!response.ok) return { decision: "FALLBACK" } as const;
+        return await response.json() as { decision: "REASONED" | "DETERMINISTIC" | "FALLBACK"; guidance?: ConsumerGuidance };
+      }).catch(() => ({ decision: "FALLBACK", guidance: undefined } as const)).then((result) => {
+        setTurns((current) => current.map((turn) => {
+          if (turn.id !== id) return turn;
+          if (current.at(-1)?.id !== id) return { ...turn, reasoning: undefined };
+          if (result.decision !== "REASONED" || !result.guidance) return { ...turn, reasoning: result.decision === "FALLBACK" ? "FALLBACK" : undefined };
+          return { ...turn, reasoning: undefined, guidance: result.guidance, state: buildInvestigationState(turn.state.reports, identity, result.guidance) };
+        }));
+      });
+    }
+    if (!codes.length) return turn;
 
     const make = resolveDiagnosticMake(text, identity.makeSlug);
     const key = JSON.stringify([make, [...codes].sort()]);
@@ -93,11 +130,13 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
       setTurns((current) => current.map((turn) => turn.id === id
         ? { ...turn, ...resolved, lookingUp: false } : turn));
     });
+    return turn;
   }
 
   function reset() {
     const recent = visibleTurns.slice(-5);
-    if (previous && !previous.lookingUp && !previous.guidance.showParts && recent.every((turn) => !turn.lookingUp && (!turn.ownerId || turn.ownerId === viewer))) {
+    if (previous && !previous.guidance.showParts && recent.every((turn) =>
+      !turn.lookingUp && turn.reasoning !== "PENDING" && (!turn.ownerId || turn.ownerId === viewer))) {
       setSaved({ viewer, vehicle, turns: recent, restored });
     } else setSaved(undefined);
     setDraft("");
@@ -133,10 +172,11 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
       }
       if (snapshot.viewer !== verified.userId || snapshot.vehicleScope !== checkpointScope) return;
       const { observations } = snapshot;
-      const investigation = replayDiagnosticInvestigation(observations, identity);
+      const investigation = replayDiagnosticInvestigation(observations, resolveConversationVehicle(observations[0], selectedIdentity));
       if (!investigation) return;
       setRestored({ viewer: snapshot.viewer, vehicleScope: snapshot.vehicleScope });
-      setTurns([{ ...investigation, id: ++nextTurnId.current, message: observations.at(-1)!, ownerId: null, lookingUp: false, checkpointScope }]);
+      const id = ++nextTurnId.current;
+      setTurns([{ ...investigation, id, investigationId: id, message: observations.at(-1)!, ownerId: null, lookingUp: false, checkpointScope }]);
       setCheckpointStatus("");
       input.current?.focus();
     } catch { setCheckpointStatus("This browser could not restore the investigation."); }
@@ -159,6 +199,8 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
             return <div className={styles.turn} key={turn.id} ref={index === visibleTurns.length - 1 ? latest : undefined}>
               <p className={styles.message}>{turn.message}</p>
               {turn.lookingUp ? <p role="status">Looking up the diagnostic code…</p> : <MechanicAssessment guidance={guidance}>
+                {turn.reasoning === "PENDING" && <p role="status">Reviewing the symptoms…</p>}
+                {turn.reasoning === "FALLBACK" && <p role="status">AI reasoning is temporarily unavailable. The guidance above is available now.</p>}
                 {index === visibleTurns.length - 1 && guidance.showParts && <MechanicPartsLink vehicle={vehicle} makeSlug={lockedMake?.slug} />}
               </MechanicAssessment>}
             </div>;

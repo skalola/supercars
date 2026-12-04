@@ -29,6 +29,7 @@ export type ConsumerGuidance = {
   detail: string;
   topic?: "DIAGNOSTIC_CODE";
   nextChecks?: readonly string[];
+  repairPaths?: readonly string[];
   otherCodes?: readonly string[];
   vehicleReferences?: readonly DiagnosticBulletinLink[];
   question?: string;
