@@ -19,6 +19,7 @@ const taskEvidence: Record<string, string> = {
   "A2.A.4": "transmission-level-test-temperature", "A2.B.12": "transmission-level-test-temperature",
   "A2.C.19": "clutch-pack-apply-clearance", "A2.C.20": "clutch-pack-apply-clearance",
   "A3.A.9": "flywheel-full-sweep-indication",
+  "A1.A.12": "cranking-pressure-and-static-sealing",
   "A1.A.3": "cranks-without-starting", "A1.A.9": "low-cylinder-compression",
   "A1.A.10": "low-cylinder-compression", "A1.B.14": "four-stroke-cam-and-crank-speed",
   "A1.D.1": "low-oil-pressure-warning", "A1.D.2": "oil-leak-after-service",
@@ -42,6 +43,13 @@ const taskEvidence: Record<string, string> = {
   "A8.D4.3": "evap-purge-flow-disagreement", "A8.E.1": "obd-monitor-completion",
 };
 
+// Retain the existing diagnostic-family candidate alongside its measurement evidence.
+const supportingAssertions: Record<string, readonly string[]> = {
+  "A1.A.9": ["matched-cranking-compression-readings", "relative-cranking-compression-balance"],
+  "A1.A.10": ["cylinder-leakage-escape-path"],
+  "A8.A.8": ["relative-cranking-compression-balance", "matched-cranking-compression-readings"],
+};
+
 function resolveEvidence(id: string) {
   const assertion = getEngineeringAssertion(id);
   if (assertion) return { id, scope: assertion.applicability, assumptions: assertion.assumptions, sources: [assertion.source.url] };
@@ -63,7 +71,8 @@ export function aseTaskCoverage() {
       const id = `${section.id}.${index + 1}`;
       const candidate = taskEvidence[id];
       return { id, ...task, evidenceStatus: candidate ? "PARTIAL_CANDIDATE" : "NEEDS_SOURCE_MAPPING",
-        evidence: candidate ? resolveEvidence(candidate) : null };
+        evidence: candidate ? resolveEvidence(candidate) : null,
+        ...(supportingAssertions[id] && { supportingEvidence: supportingAssertions[id].map(resolveEvidence) }) };
     });
     return { section: section.id, scoredItems: section.scored, source: `${aseGuide.url}#page=${section.page}`, tasks };
   });

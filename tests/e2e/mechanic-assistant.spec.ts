@@ -1412,3 +1412,17 @@ test("interprets a converter stator bench result in the same mobile conversation
   await expect(page.getByRole("heading", { name: "This motion indicates a failure to hold" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("localizes a cylinder leak from the outlet supplied in a mobile follow-up", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("Cylinder 4 leak-down at compression TDC. The gauge showed 22%.");
+  await first.press("Enter");
+  await expect(page.getByText(/where did the air escape/i)).toBeVisible();
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("Air escaped from the tailpipe.");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: "Check exhaust valve sealing" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

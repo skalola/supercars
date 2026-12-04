@@ -1,6 +1,6 @@
 // Original measurement relationships. Publisher links identify the method;
 // each vehicle's operating conditions and limits must come from its own data.
-function reference(id: string, publisher: string, revision: string, url: string) {
+export function reference(id: string, publisher: string, revision: string, url: string) {
   return { id, publisher, revision, url, rightsBasis: "Public reference link and original summary", use: "INTERNAL_REVIEW" } as const;
 }
 

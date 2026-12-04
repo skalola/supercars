@@ -1,3 +1,4 @@
+import { cylinderSealingGuidance } from "./cylinder-sealing-guidance";
 import { converterStatorGuidance } from "./converter-stator-guidance";
 import { transmissionLinePressure } from "./transmission-line-pressure";
 import { transmissionServiceWindow } from "./transmission-service-window";
@@ -84,6 +85,8 @@ export function getMechanicalMeasurementGuidance(raw: string, earlier?: string):
   const stem = raw.split(/(?:^|\s)A[.)]\s+(?=[\s\S]*?\sB[.)]\s)/i)[0];
   const text = stem.toLowerCase().replace(/[−–]/g, "-").replace(/\bminus\s+(?=[.\d])/g, "-")
     .replace(/\bplus\s+(?=[.\d])/g, "+");
+  const sealing = cylinderSealingGuidance(text, earlier);
+  if (sealing) return sealing;
   const pressure = transmissionLinePressure(text, earlier);
   if (pressure) return pressure;
   const stator = converterStatorGuidance(text, earlier);
