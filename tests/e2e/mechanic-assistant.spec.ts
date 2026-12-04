@@ -1255,3 +1255,19 @@ test("narrows an intermittent ABS warning and escalates a subsequent red brake w
   await expect(page.getByRole("heading", { name: "Stop safely and arrange a brake inspection" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("uses a parked air-suspension observation and prioritizes a later stop warning", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("One corner sits low");
+  await first.press("Enter");
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("It has air suspension and drops overnight");
+  await follow.press("Enter");
+  await expect(page.getByRole("list", { name: "What to check next" }).last()).toContainText("leveling commands over the parked interval");
+  await follow.fill("The dash now says STOP, vehicle too low");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: "Stop safely for the suspension height warning" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

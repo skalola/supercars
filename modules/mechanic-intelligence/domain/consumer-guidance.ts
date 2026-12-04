@@ -1,3 +1,4 @@
+import { getSteeringSuspensionGuidance } from "./steering-suspension-guidance";
 import { getBrakeGuidance } from "./brake-guidance";
 import { getElectricalCircuitGuidance, reportsElectricalSmoke } from "./electrical-circuit-guidance";
 import { getStartingChargingGuidance } from "./starting-charging-guidance";
@@ -74,7 +75,7 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
       sources: [fireSource],
     };
   }
-  if (/\b(?:brakes? (?:failed|stopped working|won['’]t work|don['’]t work|barely work)|brake pedal (?:(?:just|suddenly|now) )?(?:went |goes |sank |sinks )?(?:all the way )?to (?:the )?floor|no resistance (?:in|at|from) (?:the )?brake pedal|(?:lost|no|loss of) (?:braking|steering)|can['’]t steer|steering (?:failed|stopped working))\b/i.test(message)
+  if (/\b(?:brakes? (?:failed|stopped working|won['’]t work|don['’]t work|barely work)|brake pedal (?:(?:just|suddenly|now) )?(?:went |goes |sank |sinks )?(?:all the way )?to (?:the )?floor|no resistance (?:in|at|from) (?:the )?brake pedal|(?:lost|loss of) (?:braking|steering)|no braking|no steering(?! (?:warnings?|lights?|codes?|issues?|problems?)\b)|can['’]t steer|steering (?:failed|stopped working))\b/i.test(message)
     || hasContextualSafetyChange("brakes", message, followUp)) {
     return {
       urgency: "IMMEDIATE", title: "Stop driving as soon as it’s safe",
@@ -100,6 +101,8 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
 
   const brake = getBrakeGuidance(message);
   if (brake?.urgency === "IMMEDIATE") return brake;
+  const steering = getSteeringSuspensionGuidance(message, followUp);
+  if (steering?.urgency === "IMMEDIATE") return steering;
   const electricalCircuit = getElectricalCircuitGuidance(message, followUp);
   if (electricalCircuit?.urgency === "IMMEDIATE") return electricalCircuit;
   const codeGuidance = getDiagnosticCodeGuidance(symptom, followUp, vehicle, codeCatalog, [rawSymptom, rawFollowUp].filter(Boolean).join(". "));
@@ -224,7 +227,7 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
     };
   }
 
-  const symptomGuidance = brake ?? getAirAndBoostGuidance(message) ?? getEngineCombustionGuidance(message) ?? triageUnresolvedSymptom(message, Boolean(followUp)) ?? getVehicleSystemGuidance(message, followUp, vehicle);
+  const symptomGuidance = brake ?? steering ?? getAirAndBoostGuidance(message) ?? getEngineCombustionGuidance(message) ?? triageUnresolvedSymptom(message, Boolean(followUp)) ?? getVehicleSystemGuidance(message, followUp, vehicle);
   if (symptomGuidance) return symptomGuidance;
 
   const topic = topics.find(({ match }) => match.test(message));

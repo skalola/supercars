@@ -1,7 +1,8 @@
+import { steeringSuspensionEvidence } from "./steering-suspension-evidence";
 import { brakeEvidence } from "./brake-evidence";
 import { drivelineMotionEvidence } from "./driveline-motion-evidence";
 import { electricalCircuitEvidence } from "./electrical-circuit-evidence";
-import { batteryLoad, chargingOutput } from "./starting-measurement-requirements";
+import { batteryLoad, chargingOutput, parkedCurrent, starterDrop } from "./starting-measurement-requirements";
 import { startingChargingEvidence } from "./starting-charging-evidence";
 import { oilLevelEvidence } from "./oil-level-evidence";
 import { coolingEvidence } from "./cooling-evidence";
@@ -37,15 +38,6 @@ const inspectionResult = (id: string, description: string, requiredTestCondition
   id, description, kind: "TEST_RESULT", requiredTestConditions,
 });
 
-const starterDrop = {
-  readings: [{ id: "positive-circuit-drop", unit: "V" }, { id: "ground-circuit-drop", unit: "V" }],
-  conditions: ["slow-crank-reproduced", "both-drops-from-same-attempt", "manufacturer-test-points-used"],
-};
-const parkedCurrent = {
-  readings: [{ id: "post-wait-battery-discharge-current", unit: "mA" }],
-  prerequisiteMinimums: [{ id: "shutdown-wait-duration", unit: "s" }],
-  conditions: ["vehicle-parked-in-specified-state", "no-test-induced-wakeups", "specified-current-metric-used"],
-};
 const lowVoltageOnly = "Use the approved low-voltage procedure. Leave traction-voltage components untouched.";
 const coolantCircuit = ["affected-coolant-circuit-confirmed"];
 const coolantPressureHold = {
@@ -139,6 +131,7 @@ export const mechanic100Seed = {
   ...automaticTransmissionEvidence,
   ...drivelineChassisEvidence,
   ...lubricationNetworkEvidence,
+  ...steeringSuspensionEvidence,
   ...brakeAirflowEvidence,
   ...fuelTrimCatalystEvidence,
   ...fuelAndDieselEvidence,

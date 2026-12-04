@@ -1,3 +1,4 @@
+import { steeringSuspensionSources } from "./steering-suspension-sources";
 import { brakeSources } from "./brake-sources";
 import { drivelineMotionSources } from "./driveline-motion-sources";
 import { electricalCircuitSources } from "./electrical-circuit-sources";
@@ -23,6 +24,7 @@ export const mechanic100Sources = {
   ...coolingSources,
   ...oilLevelSources,
   ...startingChargingSources,
+  ...steeringSuspensionSources,
   ...brakeSources,
   ...drivelineMotionSources,
   ...electricalCircuitSources,

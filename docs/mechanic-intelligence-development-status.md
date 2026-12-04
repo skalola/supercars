@@ -372,3 +372,7 @@ Overall coverage is 77 of 101 families, with 24 planned. The three additions awa
 Mechanic 100 version 2.36.0 completes all eight planned brake families. The four additions cover increased pedal effort, a pull under braking, squeal and an intermittent ABS warning. The Assistant identifies the assist configuration before selecting tests, compares braking across an axle and requires physical evidence before attributing a squeal to pad wear. A recorded wheel-speed dropout narrows the ABS investigation to the signal path and encoder. Impaired stopping, loss of directional control or an active red brake warning takes precedence.
 
 Coverage is 81 of 101 families, with 20 planned. These four additions await owner testing. The deterministic baseline revision is `consumer-investigation-routing-v19`.
+
+Mechanic 100 version 2.37.0 covers all seven planned steering and suspension families. Five additions cover heavy steering, an off-center steering wheel, repeated bounce, uneven ride height and interrupted steering assist. Checks depend on the installed assist or suspension, tracking behavior and localized findings. A sudden assist change or a suspension stop message takes priority. The air-suspension follow-up distinguishes measured loss while parked from a commanded height change.
+
+Overall coverage is 86 of 101 families, with 15 planned. These five additions await owner testing. The deterministic baseline revision is `consumer-investigation-routing-v20`.

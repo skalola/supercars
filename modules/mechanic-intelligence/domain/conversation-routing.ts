@@ -1,3 +1,4 @@
+import { matchSteeringSuspension } from "./steering-suspension-guidance";
 import { matchBrakeFamily } from "./brake-guidance";
 import { matchDrivelineMotion } from "./driveline-motion-guidance";
 import { getElectricalCircuitGuidance } from "./electrical-circuit-guidance";
@@ -30,6 +31,7 @@ function subjectOf(message: string) {
   const code = extractDiagnosticCodes(text).map(getDiagnosticCodeReference).find(Boolean);
   if (code) return codeSystems[code.family];
   if (matchBrakeFamily(text)) return "brakes";
+  if (matchSteeringSuspension(text)) return "steering-suspension";
   if (matchDrivelineMotion(text)) return "driveline";
   if (getElectricalCircuitGuidance(text)) return "electrical-electronics";
   if (getStartingChargingGuidance(text)) return "starting-charging";
