@@ -812,3 +812,20 @@ test("uses wheel-noise context and distinguishes a lamp fault from headlight fai
   await follow.press("Enter");
   await expect(page.getByRole("heading", { name: "Pull off the road safely if the headlights fail" })).toBeVisible();
 });
+
+test("uses 4WD mode context and gives stop guidance when drum-brake grinding worsens", async ({ page }) => {
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await first.fill("My part-time 4WD hops in tight turns in 4H on dry pavement.");
+  await first.press("Enter");
+  await expect(page.getByRole("heading", { name: "Check drive mode and tire match before blaming the transfer case" })).toBeVisible();
+  await expect(page.getByRole("list", { name: "What to check next" }).last()).toContainText("tire rolling circumference");
+  await page.getByRole("button", { name: "New chat" }).click();
+  await first.fill("My rear drum brakes are grinding.");
+  await first.press("Enter");
+  await expect(page.getByText(/checking the shoes, drum, and return hardware/)).toBeVisible();
+  await follow.fill("Now it takes longer to stop.");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: "Stop driving as soon as it’s safe" })).toBeVisible();
+});

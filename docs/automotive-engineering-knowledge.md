@@ -194,6 +194,19 @@ A failed lighting function requires confirmation of the exact circuit, function 
 | “There is a hum that gets louder with road speed.” Then “It gets louder when I turn left.” | Uses the turn as context and asks for localization before choosing a bearing or tire. |
 | “One low beam is out.” Then “Now both headlights went out while driving at night.” | Asks for the relevant lamp and circuit checks first. The night-time failure changes the reply to safe stopping. |
 
+### Service drum brakes and four-wheel-drive binding
+
+Drum diameter and lining condition are separate from return hardware and drum mounting fit. The offline ranker treats oversized diameter as a service-limit finding. Attributing a noise requires a localized finding linked to the recorded brake application or release event. [Hyundai drum-brake inspection](https://static.nhtsa.gov/odi/tsbs/2021/MC-10190038-0001.pdf#page=15) · [Toyota drum and axle-flange example](https://static.nhtsa.gov/odi/tsbs/2019/MC-10158573-9999.pdf#page=1)
+
+Binding during turns can reflect the use of a mechanically locked mode on high-grip pavement, a tire rolling circumference difference, or a fault in the transfer or coupling system. The ranker requires a verified mode comparison or a qualifying measurement or inspection. It uses the tire limit for the exact vehicle and keeps a reported tire replacement as context. [Ford part-time 4WD guidance](https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2370986&Uid=G2371372&buildtype=web&countryCode=USA&div=f&languageCode=en&vFilteringEnabled=False&variantid=10133) · [Stellantis tire circumference example](https://static.nhtsa.gov/odi/tsbs/2021/MC-10221150-9999.pdf#page=1) · [Subaru transfer clutch example](https://static.nhtsa.gov/odi/tsbs/2020/MC-10183695-0001.pdf#page=5)
+
+#### Owner testing for drum brakes and four-wheel-drive binding
+
+| Inquiry | What to look for |
+| --- | --- |
+| “My part-time 4WD hops in tight turns in 4H on dry pavement.” | Uses the recorded mode and surface. It leaves tire mismatch and internal coupling faults for separate verification. |
+| “My rear drum brakes are grinding.” Then “Now it takes longer to stop.” | Starts with a drum inspection and switches to immediate stop guidance once braking deteriorates. |
+
 ## Diagnostic measurements and competing causes
 
 The first structured discriminator compares two possible explanations for slow cranking on a confirmed conventional 12-volt starter system. A technician's loaded voltage-drop readings distinguish resistance in the starter circuit from a low-output battery. The measurements provide evidence for or against each hypothesis. Further testing can still be needed when both groups of measurements pass or both show a problem. [DENSO starter diagnostics](https://www.denso-am.eu/news/starter-troubleshooting) · [Delco Remy cranking diagnostics](https://www.delcoremy.com/the-latest/2023/june-2023/tech-tip-diagnosing-starter-cranking-problems)

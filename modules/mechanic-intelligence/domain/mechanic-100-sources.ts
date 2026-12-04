@@ -10,6 +10,31 @@ type SourceReference = {
 };
 
 export const mechanic100Sources = {
+  hyundaiDrumInspection: {
+    sourceType: "OEM", title: "Hyundai service drum, shoe and hardware inspection", revision: "21-BR-002H, 2021",
+    href: "https://static.nhtsa.gov/odi/tsbs/2021/MC-10190038-0001.pdf#page=15",
+    applicability: "Hyundai rear service drum example. Drum diameter, lining, spring and clearance checks use exact vehicle limits.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  toyotaDrumMounting: {
+    sourceType: "OEM", title: "Toyota rear drum and axle flange fit example", revision: "T-SB-0023-19, March 2019",
+    href: "https://static.nhtsa.gov/odi/tsbs/2019/MC-10158573-9999.pdf#page=1",
+    applicability: "Scoped Tacoma with BD20 differential. Mounting-fit findings require the actual axle and drum configuration.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  fordPartTime4wd: {
+    sourceType: "OEM", title: "Ford part-time 4WD guidance for hard surfaces", revision: "Owner's manual, Using Four-Wheel Drive",
+    href: "https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2370986&Uid=G2371372&buildtype=web&countryCode=USA&div=f&languageCode=en&vFilteringEnabled=False&variantid=10133",
+    applicability: "Ford selectable 4WD example. Confirm the permitted modes in the exact vehicle's manual.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  stellantisTireCircumference: {
+    sourceType: "OEM", title: "Stellantis tire circumference and driveline binding example", revision: "S1821000001 Rev A, April 2021",
+    href: "https://static.nhtsa.gov/odi/tsbs/2021/MC-10221150-9999.pdf#page=1",
+    applicability: "Stellantis service guidance on unmatched tires. The limit and method depend on vehicle configuration.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  subaruTransferBind: {
+    sourceType: "OEM", title: "Subaru binding while turning and transfer clutch example", revision: "Tech Tips, November 2020",
+    href: "https://static.nhtsa.gov/odi/tsbs/2020/MC-10183695-0001.pdf#page=5",
+    applicability: "Subaru AWD service example. Tire-match and transfer-clutch checks depend on the specific system.", use: "PUBLIC_LINK_REFERENCE",
+  },
   hyundaiBearingLocalization: {
     sourceType: "OEM", title: "Hyundai wheel-bearing noise localization", revision: "19-DS-001H-1, February 2019",
     href: "https://static.nhtsa.gov/odi/tsbs/2019/MC-10154545-9999.pdf#page=2",

@@ -9,6 +9,44 @@ const configured = { familyId: "no-crank", safety: "UNDETERMINED", architecture:
 const reported = (id: string) => ({ id, provenance: "REPORTED" } as const);
 const verified = (id: string) => ({ id, provenance: "VERIFIED_TEST" } as const);
 
+test("drum diameter is context and shoe drag needs a localized release fault", () => {
+  const input = { ...configured, familyId: "brake-grinding" };
+  const common = ["rear-service-drum-brake-confirmed", "affected-corner-and-application-event-confirmed", "applicable-drum-brake-inspection-used"];
+  const diameter = { ...verified("inside-drum-diameter-above-service-limit"), measurement: {
+    conditions: [...common, "specified-diameter-measurement-used"],
+    readings: [{ id: "drum-brake-inside-diameter", unit: "mm", value: 251, limit: 250, limitReference: "synthetic-drum-limit" }],
+  } };
+  const drag = { ...verified("drum-shoe-drag-source-localized"), testConditions: [...common, "drag-confirmed-after-brake-release"] };
+  const unknown = rankDiagnosticHypotheses({ ...input, findings: [diameter, drag] });
+  assert.equal(unknown.status, "INSUFFICIENT_EVIDENCE");
+  assert.deepEqual(unknown.contextFindings?.map(({ id }) => id), [diameter.id]);
+  assert.deepEqual(unknown.withheldFindingIds, [drag.id]);
+  const localized = { ...drag, testConditions: [...drag.testConditions, "shoe-release-source-localized"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [diameter, localized] }).candidates[0]?.id, "drum-shoe-release-drag");
+  const urgent = rankVehicleInvestigation({ ...input, observations: ["My rear drum brakes are grinding.", "Now it takes longer to stop."], findings: [localized] },
+    { profile: MECHANIC_GENERAL_PROFILES.CONSUMER, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] });
+  assert.equal(urgent.status, "SAFETY_FIRST");
+});
+
+test("4WD binding weighs an actual mode comparison and independently qualified tire mismatch", () => {
+  const input = { ...configured, familyId: "four-wheel-drive-binding" };
+  const common = ["installed-multi-axle-drive-layout-confirmed", "same-turn-binding-event-confirmed", "actual-drive-mode-and-surface-documented"];
+  const locked = { ...verified("binding-limited-to-locked-mode-on-grip"), testConditions: [...common, "mechanically-locked-mode-confirmed"] };
+  const withoutComparison = rankDiagnosticHypotheses({ ...input, findings: [locked, reported("binding-after-tire-change")] });
+  assert.equal(withoutComparison.status, "INSUFFICIENT_EVIDENCE");
+  assert.deepEqual(withoutComparison.withheldFindingIds, [locked.id]);
+  const mode = { ...locked, testConditions: [...locked.testConditions, "binding-absent-in-permitted-mode-at-matched-conditions"] };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [mode] }).candidates[0]?.id, "locked-mode-on-high-grip-surface");
+  const mismatch = { ...verified("tire-circumference-mismatch-linked-to-binding"),
+    testConditions: ["tire-mismatch-isolated-as-contributor"],
+    measurement: {
+      conditions: [...common, "all-four-rolling-circumferences-measured-as-specified", "specified-cold-pressures-confirmed"],
+      readings: [{ id: "max-rolling-circumference-difference", unit: "mm", value: 20, limit: 10, limitReference: "synthetic-tire-match-limit" }],
+    },
+  };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [mismatch] }).candidates[0]?.id, "rolling-circumference-mismatch");
+});
+
 test("a wheel noise changing in a turn stays contextual until a qualified comparison localizes it", () => {
   const input = { ...configured, familyId: "wheel-bearing-noise" };
   const turn = reported("wheel-noise-changes-with-turning");

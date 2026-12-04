@@ -5,6 +5,7 @@ import { normalizeDiagnosticWording } from "./diagnostic-wording";
 import { getMisfireCheckProgress, getTransmissionCheckProgress, reportsMisfireCheck, reportsTransmissionCheck } from "./powertrain-check-follow-up";
 import { getDieselCheckProgress, getEvCheckProgress, reportsDieselCheck, reportsEvCheck } from "./diesel-ev-check-follow-up";
 import { getWeakAirflowProgress } from "./hvac-airflow-guidance";
+import { mechanic100Sources } from "./mechanic-100-sources";
 
 export type PendingVehicleCheck = "BATTERY_TESTS" | "VENT_TEMPERATURES" | "BRAKE_INSPECTION" | "COOLING_OBSERVATION" | "MISFIRE_TEST_RESULTS" | "TRANSMISSION_OBSERVATION" | "DIESEL_WARNING" | "EV_CHARGING_RESULT";
 
@@ -17,6 +18,7 @@ const coolingSource = { label: "Honda example of checking cooling fans and coola
 const coolantLossSource = { label: "Detroit Diesel example of tracing coolant loss", href: "https://static.nhtsa.gov/odi/tsbs/2017/MC-10189088-9999.pdf#page=5" };
 const padResult = /\b(?:brake )?pads?\b[^.!?]{0,30}\b(?:within spec|passed|look(?:s)? fine|checked out|worn down|worn out|below (?:the )?(?:minimum|spec)|metal on metal)\b/i;
 const brakePulsation = /\b(?:pedal\s+(?:pulsat\w*|pulses?|pulsing|vibrat\w*)|pulsation\s+(?:in|at|through)\s+(?:the )?pedal|pulses? through (?:the )?pedal)\b/i;
+const drumBrakeNoise = /\b(?:drum brakes?|brake drums?)\b[^.!?]{0,40}\b(?:grind\w*|scrap\w*|noise)\b|\b(?:grind\w*|scrap\w*)\b[^.!?]{0,36}\b(?:drum brakes?|brake drums?)\b/i;
 const coolantDrop = /\b(?:los(?:es|ing) coolant|coolant (?:level )?(?:(?:is|was) )?(?:low|leaks?|keeps dropping|drops|went down|below (?:the )?(?:min(?:imum)?|low))|(?:reservoir|expansion tank)\s+(?:(?:is|was) )?(?:low|empty|below (?:the )?min(?:imum)?)|puddle of coolant)\b/i;
 const coolantSteady = /\b(?:coolant|reservoir)(?: level)?\s+(?:(?:is|was) )?(?:steady|stays (?:steady|level)|at (?:the )?max(?:imum)?|at the same level|unchanged)\b/i;
 const trafficHeat = /\b(?:temperature|gauge)\s+(?:rises|climbs|creeps up)\s+(?:at idle|in traffic|when stopped)|\b(?:only|mostly) (?:at idle|in traffic|when stopped)\b/i;
@@ -63,6 +65,15 @@ export function getVehicleCheckProgress(system: string, message: string): CheckP
     sources: [], ...getMisfireCheckProgress(message), pendingCheck: "MISFIRE_TEST_RESULTS",
   };
   if (system === "brakes") {
+    if (drumBrakeNoise.test(message)) {
+      const { title: label, href } = mechanic100Sources.hyundaiDrumInspection;
+      return {
+        detail: "Grinding from a service drum brake calls for checking the shoes, drum, and return hardware. A noise that continues after the pedal is released is a separate clue.",
+        nextChecks: ["Arrange a brake inspection. Tell the shop whether the sound is heard only when braking or continues after you release the pedal."],
+        pendingCheck: "BRAKE_INSPECTION",
+        sources: [{ label, href }],
+      };
+    }
     const pads = message.split(/[.!?;]/).filter((part) => padResult.test(part) && !/\b(?:not|never|haven't|hasn't)\b/i.test(part)).at(-1);
     if (pads && /\b(?:worn (?:out|down)|below (?:the )?(?:minimum|spec)|metal on metal)\b/i.test(pads)) return {
       detail: "Reported pad wear gives the shop a finding to verify alongside the noise or change in braking.",

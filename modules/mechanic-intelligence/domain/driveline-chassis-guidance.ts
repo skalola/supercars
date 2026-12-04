@@ -9,9 +9,23 @@ const bumpNoise = /\b(?:clunk\w*|rattl\w*|creak\w*)\b[^.!?]{0,24}\b(?:over (?:bu
 const bumpLocation = /\b(?:front|rear|left|right) (?:end|corner|wheel|suspension)\b/i;
 const roadSpeedNoise = /\b(?:hum\w*|growl\w*|roar\w*|rumbl\w*)\b[^.!?]{0,48}\b(?:with (?:road |vehicle )?speed|faster (?:i|we) (?:drive|go)|as (?:i|we) speed up|\d+\s*(?:mph|km\/h)|when (?:i )?turn\w*|in (?:a |the )?turn)\b/i;
 const changingWithTurn = /\b(?:when (?:i )?turn\w*|in (?:a |the )?turn|during turns?|while coast\w*|when (?:i )?coast\w*)\b/i;
-const { mazdaDriveVibration, toyotaRoadCrown, jeepSteeringWander, gmLinkClunk, audiWheelNoise } = mechanic100Sources;
+const multiAxleDrive = /\b(?:awd|4wd|4x4|4h|4l|four[- ]wheel drive|all[- ]wheel drive)\b/i;
+const turning = /\b(?:turn\w*|cornering)\b/i;
+const binding = /\b(?:bind\w*|hop\w*|buck\w*|shudder\w*)\b/i;
+const reportedDriveMode = /\b(?:2h|4h|4l|4a|awd auto|awd lock|locked mode)\b/i;
+const surface = /\b(?:dry pavement|dry road|dry asphalt|dry concrete|gravel|snow|mud|loose surface|wet pavement)\b/i;
+const { mazdaDriveVibration, toyotaRoadCrown, jeepSteeringWander, gmLinkClunk, audiWheelNoise,
+  fordPartTime4wd, stellantisTireCircumference } = mechanic100Sources;
 
 export function getDrivelineChassisGuidance(message: string): ConsumerGuidance | undefined {
+  if (multiAxleDrive.test(message) && turning.test(message) && binding.test(message)) return {
+    urgency: "UNDETERMINED",
+    title: "Check drive mode and tire match before blaming the transfer case",
+    detail: "A locked part-time 4WD mode can bind in turns on dry pavement. In a mode intended for the surface, tire mismatch or a coupling fault can cause a similar symptom.",
+    nextChecks: ["Save the displayed drive mode, road surface and any recent tire changes. Check the owner’s manual for the modes intended for that surface. If binding persists in a permitted mode, ask a shop to check tire rolling circumference and coupling operation."],
+    question: reportedDriveMode.test(message) && surface.test(message) ? undefined : "What drive mode was displayed, and what surface were you turning on?",
+    sources: [fordPartTime4wd, stellantisTireCircumference].map(({ title: label, href }) => ({ label, href })),
+  };
   if (accelerationVibration.test(message)) return {
     urgency: "UNDETERMINED",
     title: "Compare vibration under power and while coasting",
