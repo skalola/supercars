@@ -205,6 +205,16 @@ Equipment and supply keys are local to the evidence packet and omitted from the 
 node --import tsx scripts/mechanic-model-lab.ts diagnostic-evidence plug-in-charging-interrupted
 ```
 
+### AC-only charging failure
+
+AC charging uses the vehicle’s onboard AC-to-DC conversion. DC fast charging uses a different power path. Some plug-in configurations lack DC fast-charging support. Use the exact vehicle configuration to determine whether a DC session is applicable. The catalog uses a Tesla alert as a scoped example of an external AC equipment fault that can coexist with working DC charging. [U.S. Department of Energy charging overview](https://afdc.energy.gov/fuels/electricity-stations) · [Tesla Model Y troubleshooting alerts](https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html)
+
+A comparable completed DC session contributes context only when the records show actual energy delivery. The AC hypotheses depend on AC evidence. A completed session on independent AC equipment supports investigating the original equipment when it passes the original failure window. A matching failure on independent, verified-operational AC equipment supports investigating the vehicle’s AC path. An operator-confirmed fault must match the affected AC session. Component replacement requires independent fault isolation.
+
+```sh
+node --import tsx scripts/mechanic-model-lab.ts diagnostic-evidence ac-only-charging-failure
+```
+
 ## Build order
 
 1. **Acquire evidence by concept.** Prioritize gaps in A1–A8. For each candidate source, record its publisher, revision, permitted uses, and technical authority using the existing evidence registry and review workflow. Start with narrowly scoped engineering principles and reviewed diagrams or relations where permissions allow. For configuration-specific specifications, procedures, or tolerances, require applicability and an authorized source.

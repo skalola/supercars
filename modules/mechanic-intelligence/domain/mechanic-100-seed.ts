@@ -61,13 +61,28 @@ const comparableChargingConditions = ["same-vehicle-and-compatible-equipment-con
 const alternateChargingCompletes = {
   ...inspectionResult("alternative-station-works", "Charging completes on independent equipment in the same mode and passes the original failure window.",
     [...comparableChargingConditions, "alternate-passed-original-failure-window"]),
-  chargingComparisonRequirement: "ALTERNATE_COMPLETES",
+  chargingComparisonRequirement: { outcome: "ALTERNATE_COMPLETES" },
 } as const satisfies DiagnosticObservationDefinition;
 const chargingInterruptionRepeats = {
   ...inspectionResult("failure-repeats-across-stations", "A matching interruption recurs in the same charging mode and phase on independent, compatible equipment.",
     [...comparableChargingConditions, "independent-equipment-verified-operational", "matching-interruption-pattern-confirmed"]),
-  chargingComparisonRequirement: "INTERRUPTION_REPEATS",
+  chargingComparisonRequirement: { outcome: "INTERRUPTION_REPEATS" },
 } as const satisfies DiagnosticObservationDefinition;
+const alternateAcChargingCompletes = {
+  ...alternateChargingCompletes,
+  description: "Charging completes on independent AC equipment and passes the original AC failure window.",
+  chargingComparisonRequirement: { outcome: "ALTERNATE_COMPLETES", mode: "AC" },
+} as const satisfies DiagnosticObservationDefinition;
+const acChargingInterruptionRepeats = {
+  ...chargingInterruptionRepeats,
+  description: "The same interruption recurs in the same phase on independent, compatible AC equipment.",
+  chargingComparisonRequirement: { outcome: "INTERRUPTION_REPEATS", mode: "AC" },
+} as const satisfies DiagnosticObservationDefinition;
+const stationFaultConditions = ["station-operator-isolated-fault", "station-fault-matches-session"];
+const stationFaultDescription = "The equipment operator documented an external fault that accounts for this particular interruption.";
+const stationFaultIsolated = inspectionResult("failure-isolated-to-station", stationFaultDescription, stationFaultConditions);
+const acStationFaultIsolated = inspectionResult("ac-external-fault-isolated", stationFaultDescription,
+  [...stationFaultConditions, "affected-session-ac-mode-confirmed"]);
 const coldSealingConditions = ["affected-cylinder-confirmed", "temperature-matches-failure-window"];
 const coldCompression = {
   readings: [{ id: "cold-cylinder-compression-pressure", unit: "kPa" }],
@@ -366,13 +381,39 @@ export const mechanic100Seed = {
         supports: [alternateChargingCompletes], contradicts: [chargingInterruptionRepeats], sources: ["teslaCharge"] },
       { id: "vehicle-side-charge-fault", description: "A vehicle-side charging or communication issue may warrant qualified investigation.",
         supports: [chargingInterruptionRepeats],
-        contradicts: [inspectionResult("failure-isolated-to-station", "The equipment operator documented an external fault that accounts for this particular interruption.",
-          ["station-operator-isolated-fault", "station-fault-matches-session"])], sources: ["teslaCharge"] },
+        contradicts: [stationFaultIsolated], sources: ["teslaCharge"] },
     ],
     checks: [{ id: "compare-existing-charge-attempts", actor: "OWNER_OBSERVATION", action: "Review the alerts and outcomes from charging sessions already recorded.",
       prerequisite: "Identify each session’s mode, phase, equipment, and whether the equipment shared a power supply.", safety: "Leave damaged connectors and high-voltage components untouched.",
       distinguishes: ["station-or-connection-fault", "vehicle-side-charge-fault"], sources: ["teslaCharge"] }],
     verifiedFinding: "A documented station fault or qualified vehicle test isolates which side of the charging connection caused the interruption.",
     escalation: "A vehicle stop alert, damaged high-voltage hardware, heat, or smoke overrides comparison of charging attempts.",
+  },
+  "ac-only-charging-failure": {
+    title: "AC charging fails while DC charging may work", architectures: ["PLUG_IN_HYBRID", "BATTERY_ELECTRIC"],
+    requirements: ["Confirm a plug-in configuration and an actual AC charging interruption. Confirm DC support for the exact configuration before interpreting a DC session."],
+    symptomVariants: ["home charging stops but fast charging works", "won’t charge on Level 2", "AC charging drops out"],
+    relatedSystems: ["electrical-electronics", "starting-charging"],
+    contextObservations: [{
+      ...inspectionResult("ac-interrupts-dc-completes", "An AC session interrupted and a comparable DC session delivered energy and completed on the same vehicle.",
+        [...comparableChargingConditions, "dc-charging-supported-by-configuration", "dc-energy-delivery-recorded"]),
+      chargingComparisonRequirement: { outcome: "AC_INTERRUPTS_DC_COMPLETES" },
+      sources: ["afdcChargingModes", "teslaCharge"],
+    }],
+    hypotheses: [
+      { id: "original-ac-equipment-or-supply", description: "The original AC equipment, connection, or supply may be causing the interruption.",
+        supports: [alternateAcChargingCompletes, acStationFaultIsolated], contradicts: [acChargingInterruptionRepeats], sources: ["teslaCharge"] },
+      { id: "vehicle-ac-path", description: "The vehicle’s AC charging or communication path warrants investigation.",
+        supports: [acChargingInterruptionRepeats], contradicts: [acStationFaultIsolated], sources: ["afdcChargingModes", "teslaCharge"] },
+    ],
+    checks: [{
+      id: "compare-existing-ac-session-records", actor: "OWNER_OBSERVATION",
+      action: "Compare existing AC session records and save the exact vehicle and station alerts. If recorded, note whether a compatible DC session actually delivered energy.",
+      prerequisite: "Confirm each session’s mode, interruption phase, and the vehicle’s supported charging modes.",
+      safety: "Leave damaged connectors and high-voltage components untouched.",
+      distinguishes: ["original-ac-equipment-or-supply", "vehicle-ac-path"], sources: ["afdcChargingModes", "teslaCharge"],
+    }],
+    verifiedFinding: "An operator traces the fault to the original AC equipment or a qualified technician isolates a vehicle-side cause with the applicable procedure.",
+    escalation: "A vehicle stop alert, damaged high-voltage hardware, heat, or smoke takes priority over reviewing charging records.",
   },
 } as const satisfies Partial<Record<Mechanic100FamilyId, DiagnosticFamily>>;

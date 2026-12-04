@@ -1,4 +1,6 @@
-export type ChargingComparisonRequirement = "ALTERNATE_COMPLETES" | "INTERRUPTION_REPEATS";
+export type ChargingComparisonRequirement =
+  | { outcome: "ALTERNATE_COMPLETES" | "INTERRUPTION_REPEATS"; mode?: "AC" | "DC" }
+  | { outcome: "AC_INTERRUPTS_DC_COMPLETES" };
 
 type ChargingSession = {
   mode: "AC" | "DC";
@@ -25,10 +27,13 @@ export function chargingComparisonMeetsRequirement(
   if (sessions?.length !== 2) return false;
   const [original, alternate] = sessions;
   if (original.outcome !== "INTERRUPTED" || (original.phase !== "HANDSHAKE" && original.phase !== "ENERGY_TRANSFER")
-    || (original.mode !== "AC" && original.mode !== "DC") || original.mode !== alternate.mode
-    || !distinctKeys(original.equipmentKey, alternate.equipmentKey)
+    || (original.mode !== "AC" && original.mode !== "DC") || !distinctKeys(original.equipmentKey, alternate.equipmentKey)
     || !distinctKeys(original.supplyKey, alternate.supplyKey)) return false;
 
-  if (requirement === "ALTERNATE_COMPLETES") return alternate.outcome === "COMPLETED";
+  if (requirement.outcome === "AC_INTERRUPTS_DC_COMPLETES") {
+    return original.mode === "AC" && alternate.mode === "DC" && alternate.outcome === "COMPLETED";
+  }
+  if (original.mode !== alternate.mode || (requirement.mode && original.mode !== requirement.mode)) return false;
+  if (requirement.outcome === "ALTERNATE_COMPLETES") return alternate.outcome === "COMPLETED";
   return alternate.outcome === "INTERRUPTED" && alternate.phase === original.phase;
 }

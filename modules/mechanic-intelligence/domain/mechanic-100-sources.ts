@@ -90,8 +90,13 @@ export const mechanic100Sources = {
     applicability: "2018 Impreza example of performance targets that depend on ambient conditions and HVAC configuration. Other configurations require their own specification.",
     use: "PUBLIC_LINK_REFERENCE",
   },
+  afdcChargingModes: {
+    sourceType: "TRUSTED_REFERENCE", title: "U.S. Department of Energy charging equipment overview", revision: "Public charging infrastructure reference",
+    href: "https://afdc.energy.gov/fuels/electricity-stations",
+    applicability: "General AC and DC charging distinctions. Confirm which modes the vehicle and connector support.", use: "PUBLIC_LINK_REFERENCE",
+  },
   teslaCharge: {
-    sourceType: "OEM", title: "Tesla Model Y troubleshooting alerts", revision: "U.S. 2020–24 Model Y manual, CP_a053",
+    sourceType: "OEM", title: "Tesla Model Y troubleshooting alerts", revision: "U.S. 2020–24 Model Y manual, CP_a053 and PCS_a073",
     href: "https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html",
     applicability: "Model Y alert and external-equipment example. Alert wording and permitted owner checks are vehicle-specific.", use: "PUBLIC_LINK_REFERENCE",
   },

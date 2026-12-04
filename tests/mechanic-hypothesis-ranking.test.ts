@@ -138,6 +138,56 @@ test("requires independent equipment, power supplies, mode and phase before scor
   }, { profile: MECHANIC_GENERAL_PROFILES.CONSUMER, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] }).status, "SAFETY_FIRST");
 });
 
+const acCharging = { ...charging, familyId: "ac-only-charging-failure" } as const;
+
+test("treats completed DC fast charging as context only when capability and energy delivery are established", () => {
+  const observation = {
+    ...reported("ac-interrupts-dc-completes"),
+    chargingComparison: [originalCharge, { mode: "DC", equipmentKey: "unit-b", supplyKey: "supply-b", outcome: "COMPLETED" }],
+  } as const;
+  for (const missingCondition of ["dc-charging-supported-by-configuration", "dc-energy-delivery-recorded"]) {
+    const partial = ["dc-charging-supported-by-configuration", "dc-energy-delivery-recorded"].filter((condition) => condition !== missingCondition);
+    const result = rankDiagnosticHypotheses({ ...acCharging, architecture: "PLUG_IN_HYBRID", findings: [{
+      ...observation, testConditions: [...chargingConditions, ...partial],
+    }] });
+    assert.equal(result.status, "INSUFFICIENT_EVIDENCE");
+    assert.deepEqual(result.withheldFindingIds, [observation.id]);
+  }
+  const result = rankDiagnosticHypotheses({ ...acCharging, findings: [{
+    ...observation, testConditions: [...chargingConditions, "dc-charging-supported-by-configuration", "dc-energy-delivery-recorded"],
+  }] });
+  assert.equal(result.status, "INSUFFICIENT_EVIDENCE");
+  assert.deepEqual(result.contextFindings?.map(({ id }) => id), [observation.id]);
+  assert.deepEqual(result.candidates, []);
+});
+
+test("ranks qualified AC recurrence and an isolated AC equipment fault on their own evidence", () => {
+  const recurrence = {
+    ...verified("failure-repeats-across-stations"),
+    testConditions: [...chargingConditions, "independent-equipment-verified-operational", "matching-interruption-pattern-confirmed"],
+  };
+  const dcResult = rankDiagnosticHypotheses({ ...acCharging, findings: [{
+    ...recurrence, chargingComparison: [{ ...originalCharge, mode: "DC" }, { ...alternateInterruption, mode: "DC" }],
+  }] });
+  assert.equal(dcResult.status, "INSUFFICIENT_EVIDENCE");
+  assert.deepEqual(dcResult.withheldFindingIds, [recurrence.id]);
+  const acResult = rankDiagnosticHypotheses({ ...acCharging, findings: [{
+    ...recurrence, chargingComparison: [originalCharge, alternateInterruption],
+  }] });
+  assert.equal(acResult.status, "RANKED");
+  assert.deepEqual(acResult.candidates.map(({ id, assessment }) => [id, assessment]), [
+    ["vehicle-ac-path", "SUPPORTED"], ["original-ac-equipment-or-supply", "WEAKENED"],
+  ]);
+  const isolatedResult = rankDiagnosticHypotheses({ ...acCharging, findings: [{
+    ...verified("ac-external-fault-isolated"), testConditions: ["station-operator-isolated-fault", "station-fault-matches-session",
+      "affected-session-ac-mode-confirmed"],
+  }] });
+  assert.equal(isolatedResult.status, "RANKED");
+  assert.deepEqual(isolatedResult.candidates.map(({ id, assessment }) => [id, assessment]), [
+    ["original-ac-equipment-or-supply", "SUPPORTED"], ["vehicle-ac-path", "WEAKENED"],
+  ]);
+});
+
 test("slow-crank ranking uses only applicable readings that agree with the finding", () => {
   const input = { ...configured, familyId: "slow-crank" };
   const conditions = ["slow-crank-reproduced", "both-drops-from-same-attempt", "manufacturer-test-points-used"];
