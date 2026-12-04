@@ -2,6 +2,28 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { advanceDiagnosticInvestigation, replayDiagnosticInvestigation } from "@/modules/mechanic-intelligence/domain/diagnostic-investigation";
 
+test("an unavailable answer keeps relevant checks and yields to later safety guidance", () => {
+  const initial = advanceDiagnosticInvestigation("I got code P0302.", {});
+  assert.match(initial.guidance.question ?? "", /steady or flashing/);
+  const unknown = advanceDiagnosticInvestigation("I’m not sure.", {}, initial);
+  assert.equal(unknown.state.outstandingQuestion, undefined);
+  assert.match(unknown.guidance.title, /P0302/);
+  assert.deepEqual(unknown.guidance.nextChecks, initial.guidance.nextChecks);
+  const noScanner = advanceDiagnosticInvestigation("I don't have a scanner.", {}, initial);
+  assert.match(noScanner.guidance.nextChecks?.[0] ?? "", /exact dashboard message/);
+  assert.deepEqual(noScanner.guidance.nextChecks?.slice(1), initial.guidance.nextChecks?.slice(1));
+  assert.equal(noScanner.guidance.question, undefined);
+  const hazard = advanceDiagnosticInvestigation("I'm not sure. The check-engine light is flashing now.", {}, noScanner);
+  assert.equal(hazard.guidance.urgency, "IMMEDIATE");
+  assert.equal(hazard.guidance.nextChecks, undefined);
+
+  const warning = advanceDiagnosticInvestigation("A warning came on.", {});
+  assert.ok(warning.guidance.question);
+  const detailsUnknown = advanceDiagnosticInvestigation("I can't check right now.", {}, warning);
+  assert.match(detailsUnknown.guidance.nextChecks?.[0] ?? "", /what you already observed/);
+  assert.equal(detailsUnknown.guidance.question, undefined);
+});
+
 test("keeps early measurements past the recent-message window for a pending test", () => {
   const notes = [
     "My A/C blows warm.",

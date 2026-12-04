@@ -900,3 +900,32 @@ test("uses window switch results and distinguishes one-touch loss", async ({ pag
   await first.press("Enter");
   await expect(page.getByRole("heading", { name: "Check the one-touch window function separately" })).toBeVisible();
 });
+
+test("keeps the next step visible after a missing-tool reply and a cached code lookup", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  let requests = 0;
+  page.on("request", (request) => {
+    if (request.url().includes("/api/catalog/diagnostic-codes?")) requests++;
+  });
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await first.fill("What does B0001-13 mean? My airbag light is on.");
+  await first.press("Enter");
+  const answers = page.getByRole("region", { name: "Mechanic guidance" });
+  await expect(answers.last().getByRole("heading", { name: /B0001-13.*driver frontal/i })).toBeVisible();
+  const question = answers.first().getByText(/what’s the year, make, model/i);
+  await expect(question).toBeVisible();
+  await follow.fill("I don't have a scanner.");
+  await follow.press("Enter");
+  await expect(answers).toHaveCount(2);
+  const latest = answers.last();
+  await expect(latest.getByText("What to check next", { exact: true })).toBeVisible();
+  await expect(latest.getByRole("list", { name: "What to check next" }).getByRole("listitem").first()).toContainText("exact dashboard message");
+  await expect(latest.getByText(/what’s the year, make, model/i)).toHaveCount(0);
+  await expect(latest.getByText(/shop handle testing for this safety-critical system/i)).toBeVisible();
+  await latest.getByText("Sources and references").click();
+  await expect(latest.getByRole("link", { name: "OBDex community code reference" })).toBeVisible();
+  expect(requests).toBe(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
+});

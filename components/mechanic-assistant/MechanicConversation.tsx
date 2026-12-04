@@ -6,12 +6,8 @@ import { refreshNavigationSession } from "@/components/site/navigation-session-c
 import { AssistantVehicleSelector, type AssistantVehicle, type AssistantMakeOption } from "@/components/vehicles/AssistantVehicleSelector";
 import { fetchDiagnosticCodeEntries } from "@/lib/mechanic-assistant/code-catalog-client";
 import { CONSUMER_GUIDANCE_LIMIT, getConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
-import { extractDiagnosticCodes, getDiagnosticCodeReference } from "@/modules/mechanic-intelligence/domain/diagnostic-code-reference";
-import { omitPairedCoolantCodeFromLookup } from "@/modules/mechanic-intelligence/domain/j1939-references";
 import { resolveDiagnosticMake, type DiagnosticCatalogEntries } from "@/modules/mechanic-intelligence/domain/diagnostic-catalog";
-import { advanceDiagnosticInvestigation, replayDiagnosticInvestigation, type DiagnosticInvestigation } from "@/modules/mechanic-intelligence/domain/diagnostic-investigation";
-import { buildInvestigationState } from "@/modules/mechanic-intelligence/domain/investigation-state";
-import { isModuleScopedCode } from "@/modules/mechanic-intelligence/domain/vehicle-diagnostic-references";
+import { advanceDiagnosticInvestigation, getInvestigationCatalogCodes, replayDiagnosticInvestigation, type DiagnosticInvestigation } from "@/modules/mechanic-intelligence/domain/diagnostic-investigation";
 import { makeInvestigationCheckpoint, readInvestigationCheckpoint, removeInvestigationCheckpoint, writeInvestigationCheckpoint, type InvestigationCheckpoint } from "@/lib/mechanic-assistant/investigation-checkpoint";
 import { GarageVehiclePicker } from "./GarageVehiclePicker";
 import { MechanicAssessment } from "./MechanicAssessment";
@@ -69,11 +65,10 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
     if (!message || message.length > CONSUMER_GUIDANCE_LIMIT) return;
     const prior = previous?.ownerId && previous.ownerId !== viewer ? undefined : previous;
     const investigation = advanceDiagnosticInvestigation(message, identity, prior);
-    const { observations, guidance, followUp, state } = investigation;
+    const { observations, guidance } = investigation;
     const id = ++nextTurnId.current;
     const text = observations.join(". ");
-    const codes = guidance.urgency === "IMMEDIATE" ? [] : extractDiagnosticCodes(text).filter((code) =>
-      !getDiagnosticCodeReference(code) && !isModuleScopedCode(code) && !(code === "P2560" && omitPairedCoolantCodeFromLookup(text)));
+    const codes = getInvestigationCatalogCodes(text, guidance.urgency);
     const eligibleScope = observations.length > 1 && prior?.checkpointScope !== checkpointScope ? null : checkpointScope;
     if (!threadVisible) setRestored(undefined);
     setTurns((current) => [...(threadVisible ? current : []), { ...investigation, id, message, ownerId: vehicle ? selection.ownerId : null, lookingUp: codes.length > 0, checkpointScope: eligibleScope }]);
@@ -94,9 +89,9 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
       cache.set(key, lookup);
     }
     void lookup.then((catalog) => {
-      const resolved = getConsumerGuidance(observations[0], followUp, identity, catalog);
+      const resolved = advanceDiagnosticInvestigation(message, identity, prior, catalog);
       setTurns((current) => current.map((turn) => turn.id === id
-        ? { ...turn, guidance: resolved, state: buildInvestigationState(state.reports, identity, resolved), lookingUp: false } : turn));
+        ? { ...turn, ...resolved, lookingUp: false } : turn));
     });
   }
 

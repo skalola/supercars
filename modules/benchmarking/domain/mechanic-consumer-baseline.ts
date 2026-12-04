@@ -1,9 +1,7 @@
 import { lookupDiagnosticCodeEntries } from "@/lib/mechanic-assistant/code-catalog-data";
-import { getConsumerGuidance, type ConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
-import { advanceDiagnosticInvestigation } from "@/modules/mechanic-intelligence/domain/diagnostic-investigation";
+import type { ConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
+import { advanceDiagnosticInvestigation, getInvestigationCatalogCodes } from "@/modules/mechanic-intelligence/domain/diagnostic-investigation";
 import { resolveDiagnosticMake } from "@/modules/mechanic-intelligence/domain/diagnostic-catalog";
-import { extractDiagnosticCodes, getDiagnosticCodeReference } from "@/modules/mechanic-intelligence/domain/diagnostic-code-reference";
-import { isModuleScopedCode } from "@/modules/mechanic-intelligence/domain/vehicle-diagnostic-references";
 import { normalizeEvaluationCheck, type MechanicDecision, type MechanicTrainingManifest } from "./mechanic-training";
 
 type Case = MechanicTrainingManifest["cases"][number];
@@ -14,12 +12,11 @@ export function evaluateConsumerDiagnosticCase(input: CaseInput, evaluationRubri
   const identity = { makeSlug: input.make, modelSlug: input.vehicle?.model, year: input.vehicle?.year };
   function replay(message: string, previous?: ReturnType<typeof advanceDiagnosticInvestigation>) {
     const turn = advanceDiagnosticInvestigation(message, identity, previous);
-    if (turn.guidance.urgency === "IMMEDIATE") return turn;
     const report = turn.observations.join(". ");
-    const codes = extractDiagnosticCodes(report).filter((code) => !getDiagnosticCodeReference(code) && !isModuleScopedCode(code));
+    const codes = getInvestigationCatalogCodes(report, turn.guidance.urgency);
     if (!codes.length) return turn;
     const entries = lookupDiagnosticCodeEntries(codes, resolveDiagnosticMake(report, identity.makeSlug));
-    return { ...turn, guidance: getConsumerGuidance(turn.observations[0], turn.followUp, identity, entries) };
+    return advanceDiagnosticInvestigation(message, identity, previous, entries);
   }
   let turn = replay(input.symptom);
   let partsBrowseShown = Boolean(turn.guidance.showParts);

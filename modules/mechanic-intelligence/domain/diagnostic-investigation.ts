@@ -1,13 +1,35 @@
 import { getConsumerGuidance, type ConsumerGuidance } from "./consumer-guidance";
-import { extractDiagnosticCodes } from "./diagnostic-code-reference";
+import type { DiagnosticCatalogEntries } from "./diagnostic-catalog";
+import { extractDiagnosticCodes, getDiagnosticCodeReference } from "./diagnostic-code-reference";
 import { startsNewHeavyDutyScan } from "./heavy-duty-scan-fields";
+import { omitPairedCoolantCodeFromLookup } from "./j1939-references";
 import { isModuleScopedCode, type DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
 import { reportsVehicleCheck } from "./vehicle-check-follow-up";
 import { buildInvestigationState, INVESTIGATION_REPORT_LIMIT, recordInvestigationReport, scopeInvestigationReports, type InvestigationState } from "./investigation-state";
 
 export type DiagnosticInvestigation = { observations: string[]; guidance: ConsumerGuidance; state: InvestigationState };
 
-export function advanceDiagnosticInvestigation(message: string, identity: DiagnosticVehicleIdentity, previous?: DiagnosticInvestigation) {
+const unknownReply = /^(?:(?:i(?:['’]m| am) )?(?:not sure|unsure)|(?:i )?(?:don['’]t|do not) know|(?:i )?(?:can['’]t|cannot) (?:tell|check)(?: right now)?)[.!?\s]*$/i;
+const missingTool = /^(?:i |we )?(?:don['’]t have|do not have|haven['’]t got|have no) (?:a |an |the )?(?:scan tool|(?:code |obd2? )?(?:scanner|reader)|(multimeter|volt ?meter|(?:infrared )?thermometer|(?:voltage|pressure) gauge))(?: handy| right now)?[.!?\s]*$/i;
+const scanCollection = /^save (?:the full scan|all (?:the )?scan codes)\b/i;
+
+function deferClarification(message: string, guidance: ConsumerGuidance): ConsumerGuidance {
+  const tool = missingTool.exec(message.trim());
+  if (guidance.urgency === "IMMEDIATE" || guidance.showParts || (!tool && !unknownReply.test(message.trim()))) return guidance;
+  const fallback = tool
+    ? tool[1]
+      ? "Share when the symptom happens and any readings you already have. A shop can take the missing measurement."
+      : "Save the exact dashboard message and note when it appears. If you already have a scan or service report, bring it to the shop."
+    : "Use what you already observed. Note when the symptom happens and any warning you saw, and share that history with a shop.";
+  const checks = tool && !tool[1] ? guidance.nextChecks?.filter((check) => !scanCollection.test(check)) : guidance.nextChecks;
+  return {
+    ...guidance,
+    nextChecks: tool || !checks?.length ? [fallback, ...(checks ?? [])] : checks,
+    question: undefined,
+  };
+}
+
+export function advanceDiagnosticInvestigation(message: string, identity: DiagnosticVehicleIdentity, previous?: DiagnosticInvestigation, catalog?: DiagnosticCatalogEntries) {
   const oldVehicle = previous?.state.vehicle;
   if (oldVehicle && (oldVehicle.vin || oldVehicle.modelSlug) && (oldVehicle.vin !== identity.vin || oldVehicle.modelSlug !== identity.modelSlug
     || oldVehicle.makeSlug !== identity.makeSlug || oldVehicle.year !== identity.year)) previous = undefined;
@@ -26,7 +48,8 @@ export function advanceDiagnosticInvestigation(message: string, identity: Diagno
   const reports = before.length ? [before[0], ...before.slice(1).slice(-(INVESTIGATION_REPORT_LIMIT - 2)), latest] : [latest];
   const observations = scopeInvestigationReports(reports, continuing?.guidance.pendingCheck).map(({ text }) => text);
   const followUp = observations.slice(1).join(". ") || undefined;
-  const next = getConsumerGuidance(observations[0], followUp, identity);
+  const evaluated = getConsumerGuidance(observations[0], followUp, identity, catalog);
+  const next = continuing?.guidance.question ? deferClarification(message, evaluated) : evaluated;
   const guidance = previous?.guidance.urgency === "IMMEDIATE" && next.urgency !== "IMMEDIATE" ? previous.guidance : next;
   return { observations, guidance, followUp, state: buildInvestigationState(reports, identity, guidance) };
 }
@@ -35,4 +58,10 @@ export function replayDiagnosticInvestigation(observations: readonly string[], i
   let investigation: ReturnType<typeof advanceDiagnosticInvestigation> | undefined;
   for (const observation of observations) investigation = advanceDiagnosticInvestigation(observation, identity, investigation);
   return investigation;
+}
+
+export function getInvestigationCatalogCodes(report: string, urgency: ConsumerGuidance["urgency"]) {
+  if (urgency === "IMMEDIATE") return [];
+  return extractDiagnosticCodes(report).filter((code) => !getDiagnosticCodeReference(code) && !isModuleScopedCode(code)
+    && !(code === "P2560" && omitPairedCoolantCodeFromLookup(report)));
 }
