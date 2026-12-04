@@ -1,6 +1,6 @@
 import { MAX_DIAGNOSTIC_CODES } from "./diagnostic-catalog";
 import { mechanic100Sources } from "./mechanic-100-sources";
-import { dieselFilterCheck, fuelAndDieselReferences, lowFuelPressureCheck } from "./fuel-and-diesel-evidence";
+import { defLevelCheck, defSystemCheck, dieselFilterCheck, fuelAndDieselReferences, lowFuelPressureCheck } from "./fuel-and-diesel-evidence";
 
 const { subaruCatalystDiagnosis, toyotaCatalystLeak, gmCamReference, gmCamActuatorOil, hyundaiTransmissionTemperatureSensor } = mechanic100Sources;
 
@@ -11,7 +11,7 @@ type DiagnosticReference = {
   explanation: string;
   nextChecks: readonly string[];
   sources: readonly DiagnosticSource[];
-  family: "MISFIRE" | "FUEL_TRIM" | "FUEL_PRESSURE" | "EVAP" | "CATALYST" | "BOOST" | "CAM_CRANK" | "TRANSMISSION_TEMPERATURE" | "DIESEL_FILTER";
+  family: "MISFIRE" | "FUEL_TRIM" | "FUEL_PRESSURE" | "EVAP" | "CATALYST" | "BOOST" | "CAM_CRANK" | "TRANSMISSION_TEMPERATURE" | "DIESEL_AFTERTREATMENT";
 };
 
 // The references corroborate generic code meanings. Any bulletin procedure or
@@ -82,9 +82,15 @@ const references: Readonly<Record<string, DiagnosticReference>> = {
   P008A: { family: "FUEL_PRESSURE", meaning: "Low-side fuel supply pressure too low",
     explanation: "This code reports low pressure on the feed side. The applicable tests distinguish a supply restriction or delivery fault from a pressure-sensing problem.",
     nextChecks: [lowFuelPressureCheck.action, lowFuelPressureCheck.safety], sources: fuelAndDieselReferences(lowFuelPressureCheck.sources) },
-  P2463: { family: "DIESEL_FILTER", meaning: "Diesel particulate filter soot accumulation",
+  P2463: { family: "DIESEL_AFTERTREATMENT", meaning: "Diesel particulate filter soot accumulation",
     explanation: "The controller reported high estimated soot loading. The technician checks the fitted system, the quality of its sensor data, and regeneration history before selecting a service procedure.",
     nextChecks: [dieselFilterCheck.action, dieselFilterCheck.safety], sources: fuelAndDieselReferences(dieselFilterCheck.sources) },
+  P203F: { family: "DIESEL_AFTERTREATMENT", meaning: "Diesel exhaust fluid level reported low",
+    explanation: "The vehicle reported a low reductant level. The actual fluid quantity and what the vehicle reads from the tank each need checking.",
+    nextChecks: [defLevelCheck.action, defLevelCheck.safety], sources: fuelAndDieselReferences(defLevelCheck.sources) },
+  P207F: { family: "DIESEL_AFTERTREATMENT", meaning: "Diesel exhaust fluid quality performance",
+    explanation: "The controller reported a reductant quality performance fault. The relevant monitor can depend on the vehicle’s fluid-quality sensor or other SCR system data.",
+    nextChecks: [defSystemCheck.action, defSystemCheck.safety], sources: fuelAndDieselReferences(defSystemCheck.sources) },
   P0711: { ...transmissionTemperature, meaning: "Transmission fluid temperature sensor range or performance" },
   P0712: { ...transmissionTemperature, meaning: "Transmission fluid temperature sensor circuit low input" },
   P0713: { ...transmissionTemperature, meaning: "Transmission fluid temperature sensor circuit high input" },

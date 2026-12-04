@@ -63,6 +63,9 @@ test("low fuel pressure and diesel filter loading retrieve separately and keep d
   assert.equal(filter?.id, "diesel-filter-loading");
   assert.deepEqual(filter?.family.architectures, ["DIESEL"]);
   assert.equal(retrieveDiagnosticFamily(["The DPF regeneration failed."], ["fuel-delivery"]), undefined);
+  const def = retrieveDiagnosticFamily(["Exhaust fluid system fault."], ["diesel"]);
+  assert.equal(def?.id, "def-warning-or-derate");
+  assert.deepEqual(def?.family.architectures, ["DIESEL"]);
 });
 
 test("diagnostic coverage counts explicit links separately from engineering candidates and technical review", () => {

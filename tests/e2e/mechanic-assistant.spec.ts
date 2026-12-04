@@ -413,6 +413,23 @@ test("distinguishes low-side fuel and diesel filter codes and preserves the exha
   await expect(guidance.getByRole("list", { name: "What to check next" })).toHaveCount(0);
 });
 
+test("changes the DEF check after a refill and reported restart restriction", async ({ page }) => {
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("The DEF level is low.");
+  await first.press("Enter");
+  const guidance = page.getByRole("region", { name: "Mechanic guidance" }).last();
+  await expect(guidance).toContainText("approved fluid");
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("I topped up the DEF tank and the warning is still on.");
+  await follow.press("Enter");
+  await expect(guidance).toContainText("compare the actual DEF level with the level reported by the vehicle");
+  await follow.fill("It says no restart in 30 miles.");
+  await follow.press("Enter");
+  await expect(guidance).toContainText("before relying on another restart");
+  await expect(guidance.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
+
 test("retrieves a vehicle-specific bulletin from paraphrased symptoms", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 740 });
   await page.goto("/mechanic");

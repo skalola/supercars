@@ -4,6 +4,7 @@ import { fuelAndDieselSources } from "./fuel-and-diesel-sources";
 
 const fuelSources = ["kiaFuelSupply", "volvoLowFuelPressure"] as const;
 const dpfSources = ["gmDpfSoot"] as const;
+const defSetup = ["fitted-def-scr-configuration-confirmed", "exact-warning-and-code-status-documented", "applicable-def-diagnostic-procedure-used"];
 const fuelSetup = ["fuel-injection-layout-confirmed", "same-pressure-event-reproduced", "applicable-fuel-pressure-procedure-used"];
 const dpfSetup = ["equipped-dpf-confirmed", "applicable-pressure-and-soot-procedure-used", "conditions-match-warning-event"];
 
@@ -23,11 +24,45 @@ export const dieselFilterCheck = {
   distinguishes: ["dpf-soot-loading-supported", "dpf-pressure-signal-misleading"], sources: dpfSources,
 } as const satisfies DiagnosticFamily["checks"][number];
 
-export function fuelAndDieselReferences(ids: readonly (typeof fuelSources[number] | typeof dpfSources[number])[]) {
+export const defLevelCheck = {
+  id: "verify-def-level-and-level-signal", actor: "TECHNICIAN_TEST",
+  action: "Ask the shop to compare the actual DEF level with the level reported by the vehicle and review any stored level-sensor faults.",
+  prerequisite: "Identify the exact warning and any refill already performed. Use the level check for the fitted system.",
+  safety: "Follow the exact dash restriction and owner’s manual. Arrange assistance if the vehicle cannot be moved safely.",
+  distinguishes: ["def-supply-low"], sources: ["fordDefWarnings", "volvoDefWarnings"],
+} as const satisfies DiagnosticFamily["checks"][number];
+
+export const defSystemCheck = {
+  id: "verify-def-quality-and-scr-evidence", actor: "TECHNICIAN_TEST",
+  action: "Record the exact warning and any restriction. Ask diesel service to check the DEF and SCR system using the saved codes, level and applicable fluid-quality and sensor checks.",
+  prerequisite: "Identify the monitor used by this vehicle before interpreting its data or evaluating a component.",
+  safety: defLevelCheck.safety,
+  distinguishes: ["def-quality-or-monitor-fault"], sources: ["volvoDefWarnings", "ramDefQuality"],
+} as const satisfies DiagnosticFamily["checks"][number];
+
+export function fuelAndDieselReferences(ids: readonly (keyof typeof fuelAndDieselSources)[]) {
   return ids.map((id) => ({ label: fuelAndDieselSources[id].title, href: fuelAndDieselSources[id].href }));
 }
 
 export const fuelAndDieselEvidence = {
+  "def-warning-or-derate": {
+    title: "Diesel exhaust fluid warning or operating restriction", architectures: ["DIESEL"],
+    competencyIds: ["emissions-reaction-and-containment", "engine-control-feedback"],
+    requirements: ["Confirm the fitted DEF and SCR system, exact dashboard warning, and any current operating restriction."],
+    symptomVariants: ["DEF level low refill now", "exhaust fluid system fault", "DEF warning remains after refill", "AdBlue no restart countdown"],
+    relatedSystems: ["exhaust-emissions", "electrical-electronics"],
+    hypotheses: [
+      { id: "def-supply-low", description: "Actual low fluid supply can trigger a level warning or restriction.",
+        supports: [verifiedDiagnosticResult("def-level-verified-low", "The tank is independently verified below the applicable level.", [...defSetup, "actual-def-level-below-applicable-range"])],
+        contradicts: [verifiedDiagnosticResult("def-level-verified-adequate", "The tank has adequate fluid during the reproduced warning.", [...defSetup, "actual-def-level-adequate-during-warning"])], sources: defLevelCheck.sources },
+      { id: "def-quality-or-monitor-fault", description: "A fluid-quality or monitor-input issue can remain with adequate fluid in the tank.",
+        supports: [verifiedDiagnosticResult("def-quality-or-sensing-fault-isolated", "The applicable tests isolate a quality or sensing issue during the fault.", [...defSetup, "quality-or-sensing-fault-localized"])],
+        contradicts: [verifiedDiagnosticResult("def-quality-and-sensing-path-verified", "The applicable checks confirm acceptable fluid quality and sensing during the warning.", [...defSetup, "quality-and-sensing-pass-during-warning"])], sources: defSystemCheck.sources },
+    ],
+    checks: [defLevelCheck, defSystemCheck],
+    verifiedFinding: "Vehicle-specific checks distinguish actual fluid level from a misleading indication or a separately documented quality or monitoring fault.",
+    escalation: "A stop warning takes priority. A no-restart or existing speed restriction affects whether the vehicle can be moved safely.",
+  },
   "low-fuel-pressure": {
     title: "Fuel pressure reported below target", architectures: ["GASOLINE", "DIESEL", "HYBRID", "PLUG_IN_HYBRID"],
     competencyIds: ["mixture-and-gas-exchange", "engine-control-feedback"],

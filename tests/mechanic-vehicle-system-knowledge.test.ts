@@ -153,6 +153,9 @@ test("diesel follow-up distinguishes a filter service warning from DEF and handl
   const def = getConsumerGuidance(issue, "DEF system fault. The tank is full and it won't restart in 50 miles.");
   assert.match(def.nextChecks?.[0] ?? "", /DEF and SCR system/);
   assert.match(getConsumerGuidance("My AdBlue is low. No restart countdown.").nextChecks?.[0] ?? "", /approved fluid/);
+  assert.match(getConsumerGuidance("The DEF level is low. No DEF system fault.").nextChecks?.[0] ?? "", /approved fluid/);
+  assert.match(getConsumerGuidance("P203F").title, /fluid level reported low/);
+  assert.match(getConsumerGuidance("P207F").title, /fluid quality performance/);
   const stop = getConsumerGuidance(issue, "Exhaust System Over-heated Stop Safely NOW");
   assert.equal(stop.urgency, "IMMEDIATE");
   assert.match(stop.title, /overheated exhaust warning/);

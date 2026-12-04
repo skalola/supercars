@@ -1,4 +1,19 @@
 export const fuelAndDieselSources = {
+  fordDefWarnings: {
+    sourceType: "OEM", title: "Ford DEF level and system warning examples", revision: "Owner’s manual, information messages, variant 6686",
+    href: "https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G1844055&Uid=G1844053&buildtype=web&countryCode=USA&div=f&languageCode=EN&userMarket=CAN&vFilteringEnabled=False&variantid=6686",
+    applicability: "Examples of separate level and malfunction warnings in the cited Ford manual. Use the exact vehicle manual for any refill or restriction instructions.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  volvoDefWarnings: {
+    sourceType: "OEM", title: "Volvo DEF level and quality diagnostic examples", revision: "Service article and FSB 258-040, 2021–2022",
+    href: "https://static.nhtsa.gov/odi/tsbs/2022/MC-10209675-0001.pdf#page=2",
+    applicability: "The listed Volvo trucks and codes illustrate quantity, sensing and quality distinctions. Service steps apply only within that scope.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  ramDefQuality: {
+    sourceType: "OEM", title: "Stellantis DEF quality monitor example", revision: "STAR Online S1625000007 Rev. A, February 2021",
+    href: "https://static.nhtsa.gov/odi/tsbs/2021/MC-10188738-9999.pdf",
+    applicability: "Illustrates collecting scan and fluid evidence on the configuration described. Monitor inputs vary by vehicle and year.", use: "PUBLIC_LINK_REFERENCE",
+  },
   kiaFuelSupply: {
     sourceType: "OEM", title: "Kia fuel supply and rail-pressure diagnostic example", revision: "FUE 026, September 2013",
     href: "https://static.nhtsa.gov/odi/tsbs/2013/MC-10109702-9999.pdf#page=2",
