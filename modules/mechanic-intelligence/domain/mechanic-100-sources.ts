@@ -10,6 +10,31 @@ type SourceReference = {
 };
 
 export const mechanic100Sources = {
+  gmDelayedEngagement: {
+    sourceType: "OEM", title: "GM delayed Drive or Reverse engagement example", revision: "20-NA-187, January 2023",
+    href: "https://static.nhtsa.gov/odi/tsbs/2023/MC-10230609-0001.pdf#page=2",
+    applicability: "Specified GM models and eight-speed transmissions. The example compares engagement timing after a long park.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  gmShiftTrace: {
+    sourceType: "OEM", title: "GM example of comparing transmission scan data during shifts", revision: "20-NA-136, October 2024",
+    href: "https://static.nhtsa.gov/odi/tsbs/2024/MC-11010971-0001.pdf#page=5",
+    applicability: "Listed low-mileage GM 9T65 vehicles. The signal relationships are illustrative. Operating limits and procedures are configuration-specific.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  gmFirstUpshift: {
+    sourceType: "OEM", title: "GM first-upshift flare and clutch fill example", revision: "16-NA-361, December 2023",
+    href: "https://static.nhtsa.gov/odi/tsbs/2023/MC-10248703-0001.pdf#page=2",
+    applicability: "Listed GM vehicles and eight-speed configurations. First-shift symptom after parking is context outside the bulletin's exact scope.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  gmConverterShudder: {
+    sourceType: "OEM", title: "GM controlled converter-clutch comparison example", revision: "19-NA-121, June 2019",
+    href: "https://static.nhtsa.gov/odi/tsbs/2019/MC-10163241-9999.pdf#page=2",
+    applicability: "Listed vehicles and transmissions. Use the applicable service procedure to interpret matched converter-clutch states.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  hondaConverterTrace: {
+    sourceType: "OEM", title: "Honda converter-clutch shudder scan-data example", revision: "AJA11147, May 2019",
+    href: "https://static.nhtsa.gov/odi/tsbs/2019/MC-10159517-0001.pdf#page=2",
+    applicability: "Honda job aid illustrating relationships among engine, input and output speeds. Use the vehicle-specific service reference.", use: "PUBLIC_LINK_REFERENCE",
+  },
   densoStarter: {
     sourceType: "PART_MANUFACTURER", title: "DENSO starter troubleshooting", revision: "Publisher article",
     href: "https://www.denso-am.eu/news/starter-troubleshooting",

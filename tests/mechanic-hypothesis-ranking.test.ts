@@ -9,6 +9,51 @@ const configured = { familyId: "no-crank", safety: "UNDETERMINED", architecture:
 const reported = (id: string) => ({ id, provenance: "REPORTED" } as const);
 const verified = (id: string) => ({ id, provenance: "VERIFIED_TEST" } as const);
 
+test("automatic transmission evidence requires the correct transmission and a verified trace", () => {
+  const input = { ...configured, familyId: "delayed-gear-engagement" };
+  const conditionSet = ["exact-transmission-procedure-used", "symptom-and-signals-on-same-trace",
+    "relevant-operating-conditions-matched", "selector-request-module-command-and-engagement-observed",
+    "applicable-engagement-timing-reference-used", "command-on-time-response-exceeds-limit"];
+  const response = { ...verified("engagement-response-delayed"), testConditions: conditionSet };
+  assert.equal(rankDiagnosticHypotheses({ ...input, findings: [response] }).status, "NEEDS_CONFIGURATION");
+  assert.equal(rankDiagnosticHypotheses({ ...input, transmission: "OTHER", findings: [response] }).status, "INAPPLICABLE");
+
+  const applicable = { ...input, transmission: "STEPPED_TORQUE_CONVERTER" } as const;
+  const incomplete = { ...response, testConditions: conditionSet.slice(1) };
+  const unsupported = rankDiagnosticHypotheses({ ...applicable, findings: [incomplete, { ...response, provenance: "REPORTED" }] });
+  assert.equal(unsupported.status, "INSUFFICIENT_EVIDENCE");
+  assert.deepEqual(unsupported.withheldFindingIds, [response.id]);
+  const result = rankDiagnosticHypotheses({ ...applicable, findings: [response] });
+  assert.equal(result.status, "RANKED");
+  assert.equal(result.candidates[0]?.id, "delayed-apply-response");
+});
+
+test("cold-first flare stays contextual while a qualified downshift or clutch-state comparison changes the ranking", () => {
+  const input = { ...configured, transmission: "STEPPED_TORQUE_CONVERTER" } as const;
+  const common = ["exact-transmission-procedure-used", "symptom-and-signals-on-same-trace", "relevant-operating-conditions-matched"];
+  const cold = rankDiagnosticHypotheses({ ...input, familyId: "shift-flare", findings: [reported("first-cold-upshift-only")] });
+  assert.equal(cold.status, "INSUFFICIENT_EVIDENCE");
+  assert.deepEqual(cold.contextFindings?.map(({ id }) => id), ["first-cold-upshift-only"]);
+  const down = rankDiagnosticHypotheses({ ...input, familyId: "shift-flare", findings: [{
+    ...verified("rpm-rise-follows-commanded-downshift"), testConditions: [...common, "command-input-and-output-speed-recorded",
+      "applicable-shift-sequence-reference-used", "commanded-downshift-explains-rpm-rise", "ratio-transition-within-applicable-limit"],
+  }] });
+  assert.equal(down.candidates[0]?.id, "commanded-downshift-rpm-rise");
+
+  const clutch = { ...input, familyId: "torque-converter-shudder" };
+  const shudder = { ...verified("shudder-tracks-converter-slip-control"),
+    testConditions: [...common, "stable-gear-and-comparable-speed-and-load", "clutch-state-confirmed-by-scan-data",
+      "same-vibration-compared", "shudder-reproduced-during-slip-control"] };
+  assert.equal(rankDiagnosticHypotheses({ ...clutch, findings: [shudder] }).status, "INSUFFICIENT_EVIDENCE");
+  const supported = rankDiagnosticHypotheses({ ...clutch, findings: [{
+    ...shudder, testConditions: [...shudder.testConditions, "shudder-absent-both-released-and-locked"],
+  }] });
+  assert.equal(supported.candidates[0]?.id, "converter-clutch-slip-control-shudder");
+  const safety = rankVehicleInvestigation({ ...clutch, observations: ["The dashboard says do not drive."], findings: [] },
+    { profile: MECHANIC_GENERAL_PROFILES.CONSUMER, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] });
+  assert.equal(safety.status, "SAFETY_FIRST");
+});
+
 test("ranks stronger verified evidence and explains contradictory evidence independently", () => {
   const result = rankDiagnosticHypotheses({
     ...configured,

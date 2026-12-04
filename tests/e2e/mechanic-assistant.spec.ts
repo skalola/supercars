@@ -660,3 +660,32 @@ test("uses diesel dash messages and EV charging results across turns", async ({ 
   await expect(page.getByRole("heading", { name: "Stop safely for an EV power-system warning" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("distinguishes automatic shift symptoms and uses a shudder follow-up without repeating its question", async ({ page }) => {
+  await page.goto("/mechanic");
+  await page.setViewportSize({ width: 390, height: 844 });
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  const checks = page.getByRole("list", { name: "What to check next" }).last();
+  for (const [prompt, expected] of [
+    ["It takes several seconds to go into Reverse.", "range request, command, and actual engagement"],
+    ["My RPM spikes during the 2-3 upshift.", "commanded gear with input and output speeds"],
+  ]) {
+    await first.fill(prompt);
+    await first.press("Enter");
+    await expect(checks).toContainText(expected);
+    await page.getByRole("button", { name: "New chat" }).click();
+  }
+  await first.fill("My truck shudders at steady throttle.");
+  await first.press("Enter");
+  const question = page.getByText("Was it holding the same gear when it shuddered, or did it happen during a shift?");
+  await expect(question).toBeVisible();
+  await follow.fill("It stays in the same gear.");
+  await follow.press("Enter");
+  await expect(page.getByText("It stays in the same gear.", { exact: true })).toBeVisible();
+  await expect(page.getByRole("list", { name: "What to check next" })).toHaveCount(2);
+  await expect(question).toHaveCount(1);
+  await follow.fill("The dashboard says do not drive.");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: "Stop safely if the vehicle loses drive" })).toBeVisible();
+});

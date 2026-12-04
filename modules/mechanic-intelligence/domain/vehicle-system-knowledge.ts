@@ -1,3 +1,5 @@
+import { automaticShiftSymptoms } from "./powertrain-check-follow-up";
+
 export type VehicleSystemKnowledge = {
   id: string;
   label: string;
@@ -114,7 +116,8 @@ export const VEHICLE_SYSTEM_KNOWLEDGE: readonly VehicleSystemKnowledge[] = [
     id: "transmission", label: "Transmission and clutch",
     concepts: /\b(?:transmissions?|clutches?|torque converters?|cvt|dual[- ]clutch)\b/i,
     principle: "The transmission changes the relationship between engine speed and wheel speed. A clutch, torque converter, or other coupling transmits torque according to the design.",
-    symptom: /\b(?:transmission\s+(?:(?:is )?(?:slip\w*|jerk\w*|shudder\w*|grind\w*)|shifts hard|warning|fault)|clutch\s+(?:is )?slip\w*|(?:hard|harsh|delayed) shift\w*|grind\w*[^.!?]{0,25}\b(?:into|from|in)\s+(?:first|second|third|fourth|fifth|sixth|reverse|[1-6](?:st|nd|rd|th))\b|(?:won['’]t|doesn['’]t) (?:go into|engage) (?:gear|drive|reverse)|rpm\s+(?:rises|flares|jumps) without|(?:takes (?:a few |several |\d+ )?(?:seconds|a while) to (?:engage|go into)|delayed engagement (?:into|in)) (?:drive|reverse))\b/i,
+    symptom: new RegExp([/\b(?:transmission\s+(?:(?:is )?(?:slip\w*|jerk\w*|shudder\w*|grind\w*)|shifts hard|warning|fault)|clutch\s+(?:is )?slip\w*|(?:hard|harsh|delayed) shift\w*|grind\w*[^.!?]{0,25}\b(?:into|from|in)\s+(?:first|second|third|fourth|fifth|sixth|reverse|[1-6](?:st|nd|rd|th))\b|(?:won['’]t|doesn['’]t) (?:go into|engage) (?:gear|drive|reverse)|rpm\s+(?:rises|flares|jumps) without)\b/i, automaticShiftSymptoms]
+      .map(({ source }) => source).join("|"), "i"),
     title: "Record when the transmission slips or shifts harshly",
     discriminator: "Delayed engagement, engine speed rising without acceleration, and one harsh shift point lead to different tests.",
     nextCheck: "Record the gear, whether the vehicle was cold, and any transmission warning or module codes. Ask for tests using the correct transmission type before selecting fluid or parts.",

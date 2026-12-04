@@ -1,6 +1,20 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { getConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
+
+test("automatic transmission intake distinguishes engagement, RPM flare and steady shudder", () => {
+  const delay = getConsumerGuidance("It takes a few seconds to go into Reverse after sitting overnight.");
+  assert.match(delay.nextChecks?.join(" ") ?? "", /range request, command, and actual engagement/);
+  const flare = getConsumerGuidance("The RPM spikes during the 2–3 upshift.");
+  assert.match(flare.nextChecks?.join(" ") ?? "", /commanded gear with input and output speeds/);
+  const symptom = "My truck shudders at steady throttle.";
+  const shudder = getConsumerGuidance(symptom);
+  assert.match(shudder.question ?? "", /same gear/);
+  const followUp = getConsumerGuidance(symptom, "It stays in the same gear.");
+  assert.equal(followUp.question, undefined);
+  assert.equal(followUp.showParts, undefined);
+  assert.equal(getConsumerGuidance(symptom, "The dash says do not drive.").urgency, "IMMEDIATE");
+});
 import { advanceDiagnosticInvestigation } from "@/modules/mechanic-intelligence/domain/diagnostic-investigation";
 import { omitPairedCoolantCodeFromLookup } from "@/modules/mechanic-intelligence/domain/j1939-references";
 

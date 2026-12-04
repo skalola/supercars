@@ -83,6 +83,29 @@ The offline report joins engineering candidate counts, explicit diagnostic-famil
 
 At catalog version 2.11.0, all 41 foundation concepts have engineering candidates, and 12 link to source-backed diagnostic families. A2 automatic transmission, A3 manual driveline, and A4 steering and suspension have no linked diagnostic families. All ten source-backed families await independent technical review. The report measures the evidence we have indexed. Demonstrated diagnostic performance requires independent evaluation.
 
+Version 2.12.0 links three A2 concepts to the first automatic transmission batch and brings the foundation total to 15 linked concepts. These three families are pending owner testing. The report records that separately from prior review states.
+
+### A2 automatic transmission evidence
+
+The ranker requires a confirmed stepped torque-converter automatic. For delayed Drive or Reverse engagement, it considers when the control module issued its command and when the transmission actually engaged. Look for a verified trace from the same event, interpreted with the applicable timing reference. The time parked and the affected range help scope the investigation. [GM engagement example](https://static.nhtsa.gov/odi/tsbs/2023/MC-10230609-0001.pdf#page=2)
+
+For RPM flare, input and output speeds help distinguish delayed engagement of a commanded upshift ratio from an RPM rise consistent with a commanded downshift. A first-upshift-only report supplies context. A GM first-shift bulletin documents why the exact transmission and conditions matter. [GM shift data example](https://static.nhtsa.gov/odi/tsbs/2024/MC-11010971-0001.pdf#page=5) · [GM first-upshift example](https://static.nhtsa.gov/odi/tsbs/2023/MC-10248703-0001.pdf#page=2)
+
+For steady-load shudder, the ranker uses qualified comparisons across converter-clutch states in the same gear at comparable speed and load. Persistence with the clutch fully locked or released supports investigating other vibration sources. A connection with converter-clutch slip helps localize the symptom before evaluating the appropriate repair. [GM clutch-state comparison](https://static.nhtsa.gov/odi/tsbs/2019/MC-10163241-9999.pdf#page=2) · [Honda scan-data job aid](https://static.nhtsa.gov/odi/tsbs/2019/MC-10159517-0001.pdf#page=2)
+
+#### Owner testing in the Assistant
+
+Open the development build at `/mechanic`. Start a new chat for each row. These are conversation tests based on observations already recorded. A practical pass means the answer identifies the right next check, asks only for missing information, and leaves the fault unresolved when the evidence is incomplete.
+
+| Inquiry | What to check in the reply |
+| --- | --- |
+| “It takes several seconds to go into Reverse.” | It focuses on the engagement event and distinguishes command timing from apply response. |
+| “My RPM spikes during the 2-3 upshift.” | It asks for the relevant shift conditions and points to comparing the commanded gear with the input and output speed trace. |
+| “My truck shudders at steady throttle.” Then “It stays in the same gear.” | It asks about the gear once and points to interpreting the shudder with matching scan data. |
+| Continue the shudder chat with “The dashboard says do not drive.” | It switches to stop guidance and gives no routine driving checks. |
+
+Record the inquiry, returned answer, the next check you would choose, and any conclusion the Assistant reached without enough evidence.
+
 ## Diagnostic measurements and competing causes
 
 The first structured discriminator compares two possible explanations for slow cranking on a confirmed conventional 12-volt starter system. A technician's loaded voltage-drop readings distinguish resistance in the starter circuit from a low-output battery. The measurements provide evidence for or against each hypothesis. Further testing can still be needed when both groups of measurements pass or both show a problem. [DENSO starter diagnostics](https://www.denso-am.eu/news/starter-troubleshooting) · [Delco Remy cranking diagnostics](https://www.delcoremy.com/the-latest/2023/june-2023/tech-tip-diagnosing-starter-cranking-problems)

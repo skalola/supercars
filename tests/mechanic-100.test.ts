@@ -28,7 +28,7 @@ test("source-backed families point to scoped sources and distinguish hypotheses 
   for (const id of Object.keys(mechanic100Seed)) {
     const entry = getMechanic100Family(id);
     assert.ok(entry?.status === "SOURCE_BACKED", id);
-    assert.equal(entry.technicalReview, "PENDING_INDEPENDENT_REVIEW", id);
+    assert.equal(entry.technicalReview, entry.family.reviewTrack === "OWNER_TEST" ? "PENDING_OWNER_TEST" : "PENDING_INDEPENDENT_REVIEW", id);
     const { family } = entry;
     assert.equal(new Set(family.competencyIds).size, family.competencyIds.length, id);
     assert.ok(family.competencyIds.every((competencyId) => getAutomotiveCompetency(competencyId)), id);
@@ -64,7 +64,8 @@ test("diagnostic coverage counts explicit links separately from engineering cand
   assert.equal(report.summary.conceptsWithLinkedDiagnosticFamilies, linkedConcepts.size);
   assert.equal(report.summary.conceptsWithEngineeringCandidates, foundation.filter(({ engineeringCandidates }) => engineeringCandidates > 0).length);
   assert.equal(report.summary.sourceBackedFamilies, mechanic100Coverage().sourceBacked);
-  assert.equal(report.summary.familiesPendingIndependentReview, report.families.length);
+  assert.equal(report.summary.familiesPendingIndependentReview + report.summary.familiesPendingOwnerTest, report.families.length);
+  assert.equal(report.families.find(({ id }) => id === "shift-flare")?.technicalReview, "PENDING_OWNER_TEST");
 
   const cranking = foundation.find(({ id }) => id === "battery-starting-load");
   assert.ok(cranking?.diagnosticFamilyIds.includes("slow-crank"));

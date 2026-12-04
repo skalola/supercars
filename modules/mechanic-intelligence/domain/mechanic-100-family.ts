@@ -3,6 +3,7 @@ import type { Mechanic100System } from "./mechanic-100-plan";
 import type { Mechanic100SourceId } from "./mechanic-100-sources";
 
 export type MechanicArchitecture = "GASOLINE" | "DIESEL" | "HYBRID" | "PLUG_IN_HYBRID" | "BATTERY_ELECTRIC";
+export type MechanicTransmission = "STEPPED_TORQUE_CONVERTER" | "OTHER";
 
 export type DiagnosticReadingRequirement = { id: string; unit: string; maximumPossibleValue?: number };
 
@@ -33,7 +34,9 @@ export type DiagnosticObservationDefinition = {
 export type DiagnosticFamily = {
   title: string;
   competencyIds: readonly string[];
+  reviewTrack?: "OWNER_TEST";
   architectures: readonly MechanicArchitecture[];
+  transmission?: MechanicTransmission;
   requirements: readonly string[];
   symptomVariants: readonly string[];
   relatedSystems: readonly Mechanic100System[];

@@ -32,6 +32,7 @@ export function diagnosticCoverageReport() {
       conceptsWithLinkedDiagnosticFamilies: foundation.filter(({ diagnosticFamilyIds }) => diagnosticFamilyIds.length > 0).length,
       sourceBackedFamilies: families.length,
       familiesPendingIndependentReview: families.filter(({ technicalReview }) => technicalReview === "PENDING_INDEPENDENT_REVIEW").length,
+      familiesPendingOwnerTest: families.filter(({ technicalReview }) => technicalReview === "PENDING_OWNER_TEST").length,
       sourceBackedFamiliesWithoutFoundationLinks: families.filter(({ competencyIds }) => !competencyIds.length).length,
     },
     domains,

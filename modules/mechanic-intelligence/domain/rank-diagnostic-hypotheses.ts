@@ -1,9 +1,9 @@
 import { chargingComparisonMeetsRequirement, type ChargingSessionComparison } from "./charging-session-evidence";
-import type { DiagnosticComponentComparisonRequirement, DiagnosticMeasurementRequirement, DiagnosticObservationDefinition, DiagnosticReadingRequirement, MechanicArchitecture } from "./mechanic-100-family";
+import type { DiagnosticComponentComparisonRequirement, DiagnosticMeasurementRequirement, DiagnosticObservationDefinition, DiagnosticReadingRequirement, MechanicArchitecture, MechanicTransmission } from "./mechanic-100-family";
 import { getMechanic100Family, MECHANIC_100_VERSION } from "./mechanic-100";
 import { mechanic100Sources } from "./mechanic-100-sources";
 
-export const HYPOTHESIS_RANKING_VERSION = "1.9.0";
+export const HYPOTHESIS_RANKING_VERSION = "1.10.0";
 export const HYPOTHESIS_WEIGHTS = {
   SYMPTOM: { supports: 2, contradicts: -3 },
   REPORTED_TEST: { supports: 3, contradicts: -4 },
@@ -40,6 +40,7 @@ type RankingInput = {
   familyId: string;
   safety: "IMMEDIATE" | "UNDETERMINED";
   architecture: MechanicArchitecture | null;
+  transmission?: MechanicTransmission;
   requirements: "CONFIRMED" | "UNKNOWN" | "CONFLICTING";
   findings: readonly DiagnosticFinding[];
   /** References resolved by a trusted repository for the same configuration and symptom. */
@@ -111,10 +112,11 @@ export function rankDiagnosticHypotheses(input: RankingInput) {
   const entry = getMechanic100Family(input.familyId);
   if (entry?.status !== "SOURCE_BACKED") return { ...version, status: "UNSUPPORTED_FAMILY", candidates: [] } as const;
   const { family } = entry;
-  if (input.requirements === "CONFLICTING" || (input.architecture && !family.architectures.includes(input.architecture))) {
+  if (input.requirements === "CONFLICTING" || (input.architecture && !family.architectures.includes(input.architecture))
+    || (family.transmission && input.transmission && family.transmission !== input.transmission)) {
     return { ...version, status: "INAPPLICABLE", candidates: [] } as const;
   }
-  if (!input.architecture || input.requirements !== "CONFIRMED") {
+  if (!input.architecture || input.requirements !== "CONFIRMED" || (family.transmission && !input.transmission)) {
     return { ...version, status: "NEEDS_CONFIGURATION", candidates: [], requirements: family.requirements } as const;
   }
 

@@ -137,9 +137,9 @@ test("transmission follow-ups distinguish manual shift conditions, flare, and lo
   assert.match(clutch.nextChecks?.[0] ?? "", /clutch release/);
   assert.match(getConsumerGuidance(manual, "It is hard to shift with the engine off").nextChecks?.[0] ?? "", /linkage and selector/);
   const flare = getConsumerGuidance("My transmission slips", "The RPM rises without accelerating on the 2-3 shift");
-  assert.match(flare.nextChecks?.[0] ?? "", /commanded gear with speed data/);
+  assert.match(flare.nextChecks?.[0] ?? "", /commanded gear with input and output speeds/);
   assert.equal(flare.showParts, undefined);
-  assert.match(getConsumerGuidance("It takes a few seconds to go into Drive").nextChecks?.[0] ?? "", /read the transmission module/);
+  assert.match(getConsumerGuidance("It takes a few seconds to go into Drive").nextChecks?.[0] ?? "", /range request, command, and actual engagement/);
   assert.equal(getConsumerGuidance(manual, "Now it won't engage any gear").urgency, "IMMEDIATE");
   assert.equal(getConsumerGuidance(manual, "It never lost drive").urgency, "UNDETERMINED");
   assert.equal(getConsumerGuidance(manual, "No dash warning says do not drive").urgency, "UNDETERMINED");
