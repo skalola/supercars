@@ -6,6 +6,16 @@ const fuelSources = ["kiaFuelSupply", "volvoLowFuelPressure"] as const;
 const dpfSources = ["gmDpfSoot"] as const;
 const defSetup = ["fitted-def-scr-configuration-confirmed", "exact-warning-and-code-status-documented", "applicable-def-diagnostic-procedure-used"];
 const dieselStartSetup = ["diesel-engine-configuration-confirmed", "cold-start-symptom-reproduced", "cranking-speed-meets-applicable-requirement"];
+const dieselRailSetup = ["diesel-common-rail-layout-confirmed", "same-pressure-event-reproduced", "applicable-rail-pressure-procedure-used"];
+
+const railSources = ["vwDieselRailDiagnostics", "gmDieselHardStart", "volvoLowFuelPressure"] as const;
+export const railPressureCheck = {
+  id: "verify-rail-pressure-request-and-signal", actor: "TECHNICIAN_TEST",
+  action: "Ask the shop to compare requested and reported rail pressure during the same event and validate the pressure signal against the vehicle’s procedure.",
+  prerequisite: "Keep both readings in the same units and operating state. Where the vehicle uses a separate feed circuit, check its pressure separately.",
+  safety: "Use saved scan data and leave pressurized fuel lines closed. Have a qualified technician perform fuel-system testing.",
+  distinguishes: ["diesel-rail-pressure-control-deviation", "diesel-rail-pressure-signal-implausible"], sources: railSources,
+} as const satisfies DiagnosticFamily["checks"][number];
 
 export const dieselColdStartChecks = {
   preheat: {
@@ -63,6 +73,24 @@ export function fuelAndDieselReferences(ids: readonly (keyof typeof fuelAndDiese
 }
 
 export const fuelAndDieselEvidence = {
+  "diesel-rail-pressure-disagreement": {
+    title: "Diesel rail pressure disagrees with the controller’s request", architectures: ["DIESEL"],
+    competencyIds: ["mixture-and-gas-exchange", "engine-control-feedback"],
+    requirements: ["Confirm the fitted common-rail system, identify the pressure circuit, and compare the same operating event."],
+    symptomVariants: ["diesel rail pressure does not match requested", "commanded rail pressure differs from actual", "rail pressure sensor range performance", "P0191 with P0088"],
+    relatedSystems: ["fuel-delivery", "electrical-electronics"],
+    hypotheses: [
+      { id: "diesel-rail-pressure-control-deviation", description: "Rail pressure may genuinely deviate from the requested pressure during the reported event.",
+        supports: [verifiedDiagnosticResult("diesel-rail-control-deviation-verified", "A validated pressure signal and the applicable procedure verify a rail-pressure deviation.", [...dieselRailSetup, "rail-pressure-signal-validated", "verified-pressure-differs-from-request"])],
+        contradicts: [verifiedDiagnosticResult("diesel-rail-pressure-tracks-request-verified", "A qualified check verifies acceptable pressure response during the reproduced event.", [...dieselRailSetup, "rail-pressure-signal-validated", "verified-pressure-tracks-request"])], sources: railSources },
+      { id: "diesel-rail-pressure-signal-implausible", description: "The pressure sensor or its circuit may report misleading data.",
+        supports: [verifiedDiagnosticResult("diesel-rail-pressure-signal-error-isolated", "The applicable comparison isolates an error in the sensing path.", [...dieselRailSetup, "pressure-reference-and-reported-signal-compared", "sensing-path-fault-localized"])],
+        contradicts: [verifiedDiagnosticResult("diesel-rail-pressure-sensor-path-verified", "The relevant sensor path agrees with the applicable reference during the fault.", [...dieselRailSetup, "pressure-reference-and-reported-signal-compared", "sensing-path-check-passes"])], sources: railSources },
+    ],
+    checks: [railPressureCheck],
+    verifiedFinding: "A qualified, matched comparison separates a true pressure-control deviation from an unreliable pressure reading.",
+    escalation: "A reported stop warning, fire or suspected fuel leak takes priority over routine pressure diagnosis.",
+  },
   "diesel-hard-cold-start": {
     title: "Diesel engine is hard to start when cold", architectures: ["DIESEL"],
     competencyIds: ["driveability-observations", "battery-starting-load"],

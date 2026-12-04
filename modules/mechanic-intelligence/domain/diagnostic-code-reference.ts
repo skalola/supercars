@@ -1,6 +1,6 @@
 import { MAX_DIAGNOSTIC_CODES } from "./diagnostic-catalog";
 import { mechanic100Sources } from "./mechanic-100-sources";
-import { defLevelCheck, defSystemCheck, dieselFilterCheck, fuelAndDieselReferences, lowFuelPressureCheck } from "./fuel-and-diesel-evidence";
+import { defLevelCheck, defSystemCheck, dieselFilterCheck, fuelAndDieselReferences, lowFuelPressureCheck, railPressureCheck } from "./fuel-and-diesel-evidence";
 
 const { subaruCatalystDiagnosis, toyotaCatalystLeak, gmCamReference, gmCamActuatorOil, hyundaiTransmissionTemperatureSensor } = mechanic100Sources;
 
@@ -82,6 +82,12 @@ const references: Readonly<Record<string, DiagnosticReference>> = {
   P008A: { family: "FUEL_PRESSURE", meaning: "Low-side fuel supply pressure too low",
     explanation: "This code reports low pressure on the feed side. The applicable tests distinguish a supply restriction or delivery fault from a pressure-sensing problem.",
     nextChecks: [lowFuelPressureCheck.action, lowFuelPressureCheck.safety], sources: fuelAndDieselReferences(lowFuelPressureCheck.sources) },
+  P0088: { family: "FUEL_PRESSURE", meaning: "Fuel rail or system pressure above target",
+    explanation: "The controller reported pressure above the expected range. The pressure-control system and the signal it relies on both need checking.",
+    nextChecks: [railPressureCheck.action, railPressureCheck.safety], sources: fuelAndDieselReferences(railPressureCheck.sources) },
+  P0191: { family: "FUEL_PRESSURE", meaning: "Fuel rail pressure sensor circuit range or performance",
+    explanation: "The rail pressure signal failed a plausibility or performance check. A real pressure change or a problem in the sensing circuit can produce this result.",
+    nextChecks: [railPressureCheck.action, railPressureCheck.safety], sources: fuelAndDieselReferences(railPressureCheck.sources) },
   P2463: { family: "DIESEL_AFTERTREATMENT", meaning: "Diesel particulate filter soot accumulation",
     explanation: "The controller reported high estimated soot loading. The technician checks the fitted system, the quality of its sensor data, and regeneration history before selecting a service procedure.",
     nextChecks: [dieselFilterCheck.action, dieselFilterCheck.safety], sources: fuelAndDieselReferences(dieselFilterCheck.sources) },

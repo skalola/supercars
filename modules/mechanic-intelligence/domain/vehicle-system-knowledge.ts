@@ -1,4 +1,5 @@
 import { transmissionTimingSymptoms } from "./powertrain-check-follow-up";
+import { reportedRailPressureProblem } from "./rail-pressure-guidance";
 
 export type VehicleSystemKnowledge = {
   id: string;
@@ -49,7 +50,7 @@ export const VEHICLE_SYSTEM_KNOWLEDGE: readonly VehicleSystemKnowledge[] = [
     id: "fuel-delivery", label: "Fuel delivery and injection",
     concepts: /\b(?:fuel systems?|fuel pumps?|fuel injectors?|fuel pressure|fuel rails?|fuel trims?)\b/i,
     principle: "The pump supplies fuel to the rail and the injectors meter it into the engine. The tests and pressures depend on the fuel type and injection system.",
-    symptom: /\b(?:low fuel pressure|fuel pressure drops?|fuel starvation|(?:stalls?|hard to start) after (?:refueling|filling up)|fuel injector warning)\b/i,
+    symptom: new RegExp(`${/\b(?:low fuel pressure|fuel pressure drops?|fuel starvation|(?:stalls?|hard to start) after (?:refueling|filling up)|fuel injector warning)\b/.source}|${reportedRailPressureProblem.source}`, "i"),
     title: "Check when fuel delivery or purge is affected",
     discriminator: "A problem after refueling calls for different checks than a problem under sustained engine load.",
     nextCheck: "Save the scan data and the timing of the symptom. Have the fuel or vapor system tested against the manufacturer’s specifications. Leave high-pressure lines closed.",

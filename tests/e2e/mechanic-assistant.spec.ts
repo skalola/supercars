@@ -448,6 +448,26 @@ test("changes the diesel cold-start check when cranking speed is corrected", asy
   await expect(answer.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
 
+test("checks that rail pressure readings share a capture and units before using them", async ({ page }) => {
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("My diesel rail pressure does not match the requested pressure.");
+  await first.press("Enter");
+  const answer = page.getByRole("region", { name: "Mechanic guidance" }).last();
+  await expect(answer).toContainText("in the same capture and shown in the same units?");
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("They were taken at different times.");
+  await follow.press("Enter");
+  await expect(answer).toContainText("in the same capture and shown in the same units?");
+  await follow.fill("Correction: They were from the same scan capture and both in bar.");
+  await follow.press("Enter");
+  await expect(answer).toContainText("saved readings reportedly cover the same event");
+  await expect(answer.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+  await follow.fill("New issue: P0191.");
+  await follow.press("Enter");
+  await expect(answer).toContainText("Fuel rail pressure sensor circuit range or performance");
+});
+
 test("retrieves a vehicle-specific bulletin from paraphrased symptoms", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 740 });
   await page.goto("/mechanic");

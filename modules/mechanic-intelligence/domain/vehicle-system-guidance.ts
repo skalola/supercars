@@ -7,6 +7,7 @@ import { weakVentAirflow } from "./hvac-airflow-guidance";
 import { mechanic100Sources } from "./mechanic-100-sources";
 import { getCabinElectricalGuidance } from "./cabin-electrical-guidance";
 import { repairOperations } from "./repair-operations";
+import { getRailPressureCheckProgress } from "./rail-pressure-guidance";
 
 const externalOilLeak = /\b(?:oil (?:leak\w*|drip\w*)|leak(?:ing|s)? (?:engine )?oil)\b/i;
 
@@ -53,6 +54,8 @@ export function getVehicleSystemGuidance(message: string, followUp?: string, veh
       sources: [{ label, href }],
     };
   }
+  const railPressure = getRailPressureCheckProgress(message);
+  if (railPressure) return { urgency: "UNDETERMINED", title: "Compare rail pressure in the same event", ...railPressure };
   const weakAirflowReported = weakVentAirflow.test(message);
   const symptom = VEHICLE_SYSTEM_KNOWLEDGE.find((system) => system.symptom.test(message) || (system.id === "hvac" && weakAirflowReported));
   if (symptom) {

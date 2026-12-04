@@ -71,6 +71,22 @@ test("diesel cold-start guidance distinguishes crank speed and keeps urgent sign
   assert.deepEqual(replayMechanicConversation([...corrected, unrelated], {})?.observations, [unrelated]);
 });
 
+test("rail pressure guidance requires a matched capture and units before advancing", () => {
+  const initial = "My diesel rail pressure does not match the requested pressure.";
+  const prior = [initial, "The readings were taken at different times."];
+  for (const report of ["I think it was the same capture and both in bar.", "They use different units."]) {
+    assert.match(replayMechanicConversation([...prior, report], {})?.guidance.question ?? "", /same capture/);
+  }
+  assert.match(replayMechanicConversation([initial, "They were from the same scan capture."], {})?.guidance.question ?? "", /same units/);
+  const corrected = [...prior, "Correction: They were from the same scan capture and both in bar."];
+  const result = replayMechanicConversation(corrected, {})?.guidance;
+  assert.match(result?.detail ?? "", /reportedly cover the same event/);
+  assert.equal(result?.question, undefined);
+  assert.equal(result?.showParts, undefined);
+  assert.match(replayMechanicConversation(["P0088"], {})?.guidance.title ?? "", /pressure above target/);
+  assert.equal(replayMechanicConversation([...corrected, "My car is on fire."], {})?.guidance.urgency, "IMMEDIATE");
+});
+
 test("driveline vibration checks depend on the reported outcome and comparable speed and gear", () => {
   const issue = "The car vibrates under throttle.";
   const fade = [issue, "It goes away when I lift off."];

@@ -1,4 +1,9 @@
 export const fuelAndDieselSources = {
+  vwDieselRailDiagnostics: {
+    sourceType: "OEM", title: "Volkswagen TDI rail-pressure and sensor diagnostic example", revision: "23 17 05 / 2041063, June 2017",
+    href: "https://static.nhtsa.gov/odi/tsbs/2017/MC-10157280-9999.pdf",
+    applicability: "Applies to the listed 2009–2012 TDI vehicles and engine codes. It distinguishes the code meanings and illustrates checking the supply side before a pump decision.", use: "PUBLIC_LINK_REFERENCE",
+  },
   fordDieselColdStart: {
     sourceType: "OEM", title: "Ford diesel cold-start owner guidance", revision: "Owner’s manual, starting a diesel engine, variant 3642",
     href: "https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G1730564&Uid=G1730560&buildType=web&countryCode=USA&div=f&languageCode=en&userMarket=USA&vFilteringEnabled=False&variantid=3642",

@@ -69,6 +69,9 @@ test("low fuel pressure and diesel filter loading retrieve separately and keep d
   const coldStart = retrieveDiagnosticFamily(["Diesel hard start when cold."], ["diesel"]);
   assert.equal(coldStart?.id, "diesel-hard-cold-start");
   assert.deepEqual(coldStart?.family.architectures, ["DIESEL"]);
+  const rail = retrieveDiagnosticFamily(["Commanded rail pressure differs from actual."], ["diesel"]);
+  assert.equal(rail?.id, "diesel-rail-pressure-disagreement");
+  assert.deepEqual(rail?.family.architectures, ["DIESEL"]);
 });
 
 test("diagnostic coverage counts explicit links separately from engineering candidates and technical review", () => {
