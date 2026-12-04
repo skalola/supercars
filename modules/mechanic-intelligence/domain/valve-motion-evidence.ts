@@ -2,6 +2,22 @@ import { reference } from "./mechanical-measurement-evidence";
 
 const competencyIds = ["head-valve-motion", "engine-mechanical-condition"];
 export const valveMotionEvidence = {
+  springLoad: {
+    id: "valve-spring-force-at-test-height", competencyIds,
+    relationship: "Seat force is measured at the closed valve's installed spring height. Open force is measured at the shorter height reached at maximum valve lift. Each force needs a reference for that spring and height.",
+    assumptions: ["Use the applicable spring assembly and retainer setup", "Distinguish compressed spring height from valve lift and unloaded free length", "A nominal load alone supplies no acceptance tolerance"],
+    sourceApplicability: "SCOPED_SOURCE_EXAMPLE",
+    source: reference("crower-spring-load-heights", "Crower", "Camshaft catalog, spring pressure and installed-height examples",
+      "https://www.crower.com/media/pdf/CompleteCatalog.pdf#page=41"),
+  },
+  springHeight: {
+    id: "valve-spring-open-height-and-bind-margin", competencyIds,
+    relationship: "Subtract net valve lift from installed spring height to get the spring height at full lift. Subtract the spring’s coil-bind height from that open height to find the remaining travel to bind.",
+    assumptions: ["Use net travel at the valve and the fitted spring geometry", "Compare remaining travel with the applicable supplier clearance", "An acceptable force reading alone does not establish clearance to bind"],
+    sourceApplicability: "SCOPED_SOURCE_EXAMPLE",
+    source: reference("comp-valve-spring-installation", "COMP Cams", "Valve Springs 101, installation and coil-bind checks",
+      "https://www.compcams.com/valve-springs-101/"),
+  },
   lash: {
     id: "base-circle-valve-lash", competencyIds,
     relationship: "Mechanical valve lash is the clearance in the unloaded valvetrain. Compare it with the intake or exhaust range for the installed engine at the specified temperature and cam position.",

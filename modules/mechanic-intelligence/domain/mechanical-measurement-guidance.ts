@@ -1,3 +1,4 @@
+import { valveSpringGuidance } from "./valve-spring-guidance";
 import { valveLashGuidance } from "./valve-lash-guidance";
 import { valveMotionGuidance } from "./valve-motion-guidance";
 import { cylinderSealingGuidance } from "./cylinder-sealing-guidance";
@@ -89,6 +90,8 @@ export function getMechanicalMeasurementGuidance(raw: string, earlier?: string):
     .replace(/\bplus\s+(?=[.\d])/g, "+");
   const sealing = cylinderSealingGuidance(text, earlier);
   if (sealing) return sealing;
+  const spring = valveSpringGuidance(text, earlier);
+  if (spring) return spring;
   const lash = valveLashGuidance(text, earlier);
   if (lash) return lash;
   const motion = valveMotionGuidance(text, earlier);

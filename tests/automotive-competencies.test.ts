@@ -6,7 +6,7 @@ import {
   listAutomotiveCompetenciesForSystem,
 } from "@/modules/mechanic-intelligence/domain/automotive-competencies";
 import { VEHICLE_SYSTEM_KNOWLEDGE } from "@/modules/mechanic-intelligence/domain/vehicle-system-knowledge";
-import { engineeringEvidenceCoverage, getEngineeringEvidenceForReview } from "@/modules/mechanic-intelligence/domain/engineering-assertions";
+import { engineeringEvidenceCoverage, getEngineeringEvidenceForReview, listEngineeringEvidenceForReview } from "@/modules/mechanic-intelligence/domain/engineering-assertions";
 
 test("A1 through A8 have original concepts across every specification category", () => {
   const report = automotiveCompetencyCoverage();
@@ -33,9 +33,9 @@ test("concept links resolve to existing guides, and missing links remain explici
 
 test("engineering assertions are indexed across competencies and carry bounded review scope", () => {
   const concepts = automotiveCompetencyCoverage().domains.flatMap(({ concepts }) => concepts);
-  const assertions = concepts.flatMap(({ id }) => getEngineeringEvidenceForReview(id)?.assertions ?? []);
+  const assertions = concepts.flatMap(({ id }) => listEngineeringEvidenceForReview(id));
   const distinct = new Map(assertions.map((assertion) => [assertion.id, assertion]));
-  assert.equal(distinct.size, 53);
+  assert.equal(distinct.size, 55);
   for (const assertion of distinct.values()) {
     assert.equal(assertion.reviewStatus, "PENDING_INDEPENDENT_REVIEW");
     assert.equal(assertion.source.use, "INTERNAL_REVIEW");
@@ -50,7 +50,7 @@ test("engineering assertions are indexed across competencies and carry bounded r
       assert.equal(assertion.source.rightsBasis, "Public reference link and original summary");
     }
     for (const id of assertion.competencyIds) {
-      assert.deepEqual(getEngineeringEvidenceForReview(id)?.assertions.find((entry) => entry.id === assertion.id), assertion);
+      assert.deepEqual(listEngineeringEvidenceForReview(id).find((entry) => entry.id === assertion.id), assertion);
     }
   }
   assert.equal(getEngineeringEvidenceForReview("unknown"), undefined);
@@ -60,8 +60,8 @@ test("engineering assertions are indexed across competencies and carry bounded r
 
 test("the evidence inventory separates staged relationships from provider-review candidates", () => {
   const report = engineeringEvidenceCoverage();
-  assert.equal(report.assertions, 53);
-  assert.equal(report.sources, 31);
+  assert.equal(report.assertions, 55);
+  assert.equal(report.sources, 33);
   for (const domain of report.domains.filter(({ code }) => ["A4", "A5", "A6"].includes(code))) {
     assert.equal(domain.conceptsWithoutCandidates, 0);
     assert.ok(domain.coverage.every(({ candidates, providerReviewCandidates }) => candidates > 0 && providerReviewCandidates === 0));
@@ -77,4 +77,15 @@ test("the evidence inventory separates staged relationships from provider-review
     assert.equal(assertions[0].applicability, "SCOPED_SOURCE_EXAMPLE");
     assert.equal("lookupPhrases" in assertions[0], false);
   }
+});
+
+test("reviewers can retrieve every assertion beyond the first twelve without overlap", () => {
+  const id = "head-valve-motion";
+  const first = getEngineeringEvidenceForReview(id)!;
+  assert.equal(first.nextOffset, 12);
+  const rest = getEngineeringEvidenceForReview(id, first.nextOffset!)!;
+  const ids = [...first.assertions, ...rest.assertions].map(entry => entry.id);
+  assert.equal(new Set(ids).size, first.total);
+  assert.equal(rest.nextOffset, null);
+  assert.throws(() => getEngineeringEvidenceForReview(id, -1), /offset/);
 });

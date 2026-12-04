@@ -59,8 +59,8 @@ async function main() {
     console.log(JSON.stringify({ catalogVersion: MECHANIC_100_VERSION, ...entry, sources }, null, 2));
     return;
   }
-  if (command === "engineering-evidence" && manifestFile && !first && !second && !extra.length) {
-    const result = getEngineeringEvidenceForReview(manifestFile);
+  if (command === "engineering-evidence" && manifestFile && !second && !extra.length) {
+    const result = getEngineeringEvidenceForReview(manifestFile, first === undefined ? 0 : Number(first));
     if (!result) throw new Error("Unknown competency ID. Use competency-coverage to list IDs.");
     const assertions = result.assertions.map(({ reviewStatus, ...assertion }) => ({
       ...assertion, reviewStatus,
@@ -134,7 +134,7 @@ async function main() {
     || (["prepare", "score", "compare-matrix", "engineering-preview", "prepare-five-arm", "score-five-arm"].includes(command) && first && !second)
     || (command === "compare" && first && second)
   )) {
-    throw new Error("Usage: tsx scripts/mechanic-model-lab.ts ase-task-coverage | ase-development-baseline FILE | competency-coverage | engineering-coverage | engineering-evidence COMPETENCY_ID | diagnostic-coverage | diagnostic-evidence FAMILY_ID | measurement-limits-check FILE | measurement-limits-review DRAFT NEW_DIRECTORY | measurement-limits-merge DRAFT SIGNOFF OUTPUT | engineering-review DOMAIN NEW_DIRECTORY | engineering-approvals FILE | engineering-preview MANIFEST APPROVALS | coverage | ranking-baseline | retrieval-baseline | check MANIFEST | training-readiness MANIFEST | prepare MANIFEST NEW_DIRECTORY | consumer-baseline MANIFEST | score MANIFEST RUN | compare MANIFEST BASELINE CANDIDATE | compare-matrix MANIFEST MATRIX | prepare-five-arm MANIFEST NEW_DIRECTORY | score-five-arm MANIFEST DIRECTORY");
+    throw new Error("Usage: tsx scripts/mechanic-model-lab.ts ase-task-coverage | ase-development-baseline FILE | competency-coverage | engineering-coverage | engineering-evidence COMPETENCY_ID [OFFSET] | diagnostic-coverage | diagnostic-evidence FAMILY_ID | measurement-limits-check FILE | measurement-limits-review DRAFT NEW_DIRECTORY | measurement-limits-merge DRAFT SIGNOFF OUTPUT | engineering-review DOMAIN NEW_DIRECTORY | engineering-approvals FILE | engineering-preview MANIFEST APPROVALS | coverage | ranking-baseline | retrieval-baseline | check MANIFEST | training-readiness MANIFEST | prepare MANIFEST NEW_DIRECTORY | consumer-baseline MANIFEST | score MANIFEST RUN | compare MANIFEST BASELINE CANDIDATE | compare-matrix MANIFEST MATRIX | prepare-five-arm MANIFEST NEW_DIRECTORY | score-five-arm MANIFEST DIRECTORY");
   }
 
   const manifestBytes = await readBounded(manifestFile);

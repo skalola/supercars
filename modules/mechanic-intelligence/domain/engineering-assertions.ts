@@ -401,15 +401,29 @@ export function getEngineeringAssertion(id: string) {
   return byId.get(id);
 }
 
-export function getEngineeringEvidenceForReview(competencyId: string) {
+export function getEngineeringEvidenceForReview(competencyId: string, offset = 0) {
+  if (!Number.isSafeInteger(offset) || offset < 0) throw new Error("Expected a nonnegative integer evidence offset.");
   const competency = getAutomotiveCompetency(competencyId);
   if (!competency) return undefined;
   const candidates = indexedAssertions.get(competency.id) ?? [];
+  const end = offset + 12;
   return {
     competency,
     total: candidates.length,
-    assertions: candidates.slice(0, 12).map((assertion) => ({ ...assertion, reviewStatus: "PENDING_INDEPENDENT_REVIEW" })),
+    nextOffset: end < candidates.length ? end : null,
+    assertions: candidates.slice(offset, end).map((assertion) => ({ ...assertion, reviewStatus: "PENDING_INDEPENDENT_REVIEW" })),
   };
+}
+
+export function listEngineeringEvidenceForReview(competencyId: string) {
+  let page = getEngineeringEvidenceForReview(competencyId);
+  const assertions = [];
+  while (page) {
+    assertions.push(...page.assertions);
+    if (page.nextOffset === null) break;
+    page = getEngineeringEvidenceForReview(competencyId, page.nextOffset);
+  }
+  return assertions;
 }
 
 export function engineeringEvidenceCoverage() {

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { z } from "zod";
-import { getEngineeringAssertion, getEngineeringEvidenceForReview, type EngineeringAssertion } from "../domain/engineering-assertions";
+import { getEngineeringAssertion, listEngineeringEvidenceForReview, type EngineeringAssertion } from "../domain/engineering-assertions";
 import { automotiveCompetencyCoverage } from "../domain/automotive-competencies";
 
 const approvalUse = "DEVELOPMENT_PROVIDER_REASONING";
@@ -23,7 +23,7 @@ export function engineeringAssertionDigest(assertion: EngineeringAssertion) {
 export function prepareEngineeringReview(domainCode: string) {
   const domain = automotiveCompetencyCoverage().domains.find(({ code }) => code === domainCode);
   if (!domain) throw new Error("Unknown competency domain.");
-  const candidates = new Map(domain.concepts.flatMap(({ id }) => getEngineeringEvidenceForReview(id)?.assertions ?? [])
+  const candidates = new Map(domain.concepts.flatMap(({ id }) => listEngineeringEvidenceForReview(id))
     .filter((candidate) => "lookupPhrases" in candidate).map(({ reviewStatus, ...assertion }) => [
       assertion.id, { ...assertion, reviewStatus, assertionSha256: engineeringAssertionDigest(assertion) },
     ] as const));

@@ -1454,3 +1454,17 @@ test("compares cold valve lash with the service range supplied in a mobile follo
   await expect(page.getByRole("heading", { name: "Valve lash is 0.03 mm below the supplied range" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("compares a valve spring seat reading with a supplied range on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("Intake valve spring seat measured 98 lbf at 1.75 inches.");
+  await first.press("Enter");
+  await expect(page.getByText(/what force range does the spring specification give/i)).toBeVisible();
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("Seat spec is 100 to 111 lbf at 1.75 inches.");
+  await follow.press("Enter");
+  await expect(page.getByText(/Seat load is 2 lbf below the supplied minimum/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
