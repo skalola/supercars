@@ -13,7 +13,7 @@ const drivingReply = /^(?:(?:yes|only)[, ]+)?(?:(?:it|this) (?:happens?|happened
 
 export function reportsElectricalSmoke(message: string) {
   return message.split(/[.!?;,\n]|\b(?:but|and)\b/i).some((clause) => {
-    const smoke = /\b(?:smoke (?:is )?(?:coming |pouring )?from (?:the )?(?:fuse ?box|fuse panel|wiring harness|(?:dash |cabin |air )?vents?)|(?:fuse ?box|fuse panel|wiring harness) (?:is |started )?smoking)\b/i.exec(clause);
+    const smoke = /\b(?:smoke (?:is )?(?:coming |pouring )?from (?:the )?(?:fuse ?box|fuse panel|wiring harness|(?:dash |cabin |air )?vents?)|(?:(?:traction |high[- ]voltage |ev )?battery|fuse ?box|fuse panel|wiring harness) (?:is |started )?smoking)\b/i.exec(clause);
     return smoke && !/\b(?:no|never|not|without|if|isn't|wasn't)\b/i.test(clause.slice(0, smoke.index));
   });
 }

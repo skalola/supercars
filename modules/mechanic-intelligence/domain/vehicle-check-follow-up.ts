@@ -1,3 +1,4 @@
+import { reportsElectricPropulsionCheck } from "./electric-propulsion-guidance";
 import { getSharedCoolingGuidance, unevenVents } from "./hvac-family-guidance";
 import { reportsWheelSpeedDropout } from "./brake-guidance";
 import { describeDiagnosticCheck } from "./family-symptom-guidance";
@@ -17,7 +18,7 @@ import { fuelAndDieselReferences, lowFuelPressureCheck } from "./fuel-and-diesel
 import { reportsDieselColdCranking } from "./diesel-cold-start-guidance";
 import { reportsRailPressureComparison } from "./rail-pressure-guidance";
 
-export type PendingVehicleCheck = "BATTERY_TESTS" | "VENT_TEMPERATURES" | "BRAKE_INSPECTION" | "COOLING_OBSERVATION" | "MISFIRE_TEST_RESULTS" | "TRANSMISSION_OBSERVATION" | "DRIVELINE_VIBRATION" | "DIESEL_WARNING" | "DIESEL_COLD_CRANK" | "RAIL_PRESSURE_CAPTURE" | "EV_CHARGING_RESULT";
+export type PendingVehicleCheck = "BATTERY_TESTS" | "VENT_TEMPERATURES" | "BRAKE_INSPECTION" | "COOLING_OBSERVATION" | "MISFIRE_TEST_RESULTS" | "TRANSMISSION_OBSERVATION" | "DRIVELINE_VIBRATION" | "DIESEL_WARNING" | "DIESEL_COLD_CRANK" | "RAIL_PRESSURE_CAPTURE" | "EV_CHARGING_RESULT" | "ELECTRIC_PROPULSION";
 
 const twoVents = /\b(?:both sides|all (?:the )?vents|same on both sides)\b[^.!?]{0,22}\b(?:warm|hot)\b|\b(?:warm|hot)\b[^.!?]{0,22}\b(?:both sides|all (?:the )?vents)\b/i;
 const batteryTest = /\b(?:battery|alternator|charging system)\b[^.!?]{0,36}\b(?:passed|failed|test(?:ed|s)? (?:good|bad|normal))\b/i;
@@ -52,6 +53,7 @@ export function reportsVehicleCheck(check: PendingVehicleCheck, rawMessage: stri
     case "DIESEL_WARNING": return reportsDieselCheck(message);
     case "DIESEL_COLD_CRANK": return reportsDieselColdCranking(message);
     case "RAIL_PRESSURE_CAPTURE": return reportsRailPressureComparison(message);
+    case "ELECTRIC_PROPULSION": return reportsElectricPropulsionCheck(message);
     case "EV_CHARGING_RESULT": return reportsEvCheck(message);
   }
 }

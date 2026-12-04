@@ -1,3 +1,4 @@
+import { getElectricPropulsionGuidance } from "./electric-propulsion-guidance";
 import { getExhaustGuidance } from "./exhaust-emissions-guidance";
 import { getHvacFamilyGuidance, getWindshieldVisibilityGuidance } from "./hvac-family-guidance";
 import { getTireDamageGuidance } from "./wheel-tire-guidance";
@@ -114,6 +115,8 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   if (electricalCircuit?.urgency === "IMMEDIATE") return electricalCircuit;
   const codeGuidance = getDiagnosticCodeGuidance(symptom, followUp, vehicle, codeCatalog, [rawSymptom, rawFollowUp].filter(Boolean).join(". "));
   if (codeGuidance?.urgency === "IMMEDIATE") return codeGuidance;
+  const propulsion = getElectricPropulsionGuidance(symptom, followUp);
+  if (propulsion?.urgency === "IMMEDIATE") return propulsion;
   const heavyDuty = getJ1939Guidance(rawSymptom, rawFollowUp);
   if (heavyDuty?.urgency === "IMMEDIATE") return heavyDuty;
   const legacy = getLegacyScanGuidance(rawSymptom, rawFollowUp);
@@ -149,6 +152,7 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
     sources: [],
   };
 
+  if (propulsion) return propulsion;
   if (electricalCircuit) return electricalCircuit;
   if (startingCharging) return startingCharging;
   const batteryMeasurement = getBatteryMeasurementGuidance(rawSymptom, rawFollowUp);

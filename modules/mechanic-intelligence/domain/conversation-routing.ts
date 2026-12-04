@@ -1,3 +1,4 @@
+import { matchElectricPropulsion } from "./electric-propulsion-guidance";
 import { matchExhaustFamily } from "./exhaust-emissions-guidance";
 import { matchHvacFamily } from "./hvac-family-guidance";
 import { matchWheelTire } from "./wheel-tire-guidance";
@@ -37,6 +38,7 @@ function subjectOf(message: string) {
   if (matchSteeringSuspension(text)) return "steering-suspension";
   if (matchDrivelineMotion(text)) return "driveline";
   if (matchExhaustFamily(text)) return "exhaust-emissions";
+  if (matchElectricPropulsion(text)) return "high-voltage";
   if (matchHvacFamily(text)) return "hvac";
   if (matchWheelTire(text)) return "wheels-tires";
   if (getElectricalCircuitGuidance(text)) return "electrical-electronics";

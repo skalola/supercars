@@ -1319,3 +1319,19 @@ test("uses the reported exhaust rattle pattern and escalates cabin exhaust on mo
   await expect(page.getByRole("heading", { name: "Get everyone into fresh air" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("uses a temperature warning and escalates loss of safe speed in the mobile EV conversation", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("My EV shows a turtle icon");
+  await first.press("Enter");
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("EV system cold");
+  await follow.press("Enter");
+  await expect(page.getByRole("list", { name: "What to check next" }).last()).toContainText("temperature warning");
+  await follow.fill("I can't keep up with traffic");
+  await follow.press("Enter");
+  await expect(page.getByRole("heading", { name: "Pull over safely for the loss of propulsion" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

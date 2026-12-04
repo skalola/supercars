@@ -388,3 +388,7 @@ Coverage is 95 of 101 families, with six planned. The five additions await owner
 Mechanic 100 version 2.40.0 completes all five planned exhaust and emissions families. The four additions cover EVAP containment, commanded purge flow, oxygen-sensor feedback and exhaust leaks or rattles. Driver observations select the next inspection. Ranking a cause requires evidence from a qualified test with the applicable conditions recorded.
 
 Coverage is 99 of 101 families. Hybrid Ready mode unavailable and electric power limitation remain planned. Owner review is pending. The deterministic baseline revision is `consumer-investigation-routing-v23`.
+
+Mechanic 100 version 2.41.0 completes the last two planned families. Hybrid Ready guidance distinguishes a silent but ready vehicle from a failed start request and a low-voltage control interruption. Electric power limitation guidance separates charge, temperature and propulsion-fault evidence and prioritizes an inability to maintain safe road speed.
+
+All 101 planned families now have source-backed definitions, including all five high-voltage families. Both new families await owner testing. The deterministic baseline revision is `consumer-investigation-routing-v24`. The next milestone is owner assessment with unfamiliar inquiries and a separate, authorized ASE-aligned knowledge evaluation.

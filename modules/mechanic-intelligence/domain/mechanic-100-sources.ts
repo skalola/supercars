@@ -1,3 +1,4 @@
+import { electricPropulsionSources } from "./electric-propulsion-sources";
 import { exhaustEmissionsSources } from "./exhaust-emissions-sources";
 import { hvacSources } from "./hvac-sources";
 import { wheelTireSources } from "./wheel-tire-sources";
@@ -28,6 +29,7 @@ export const mechanic100Sources = {
   ...oilLevelSources,
   ...startingChargingSources,
   ...exhaustEmissionsSources,
+  ...electricPropulsionSources,
   ...hvacSources,
   ...wheelTireSources,
   ...steeringSuspensionSources,
