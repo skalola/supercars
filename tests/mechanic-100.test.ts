@@ -66,6 +66,9 @@ test("low fuel pressure and diesel filter loading retrieve separately and keep d
   const def = retrieveDiagnosticFamily(["Exhaust fluid system fault."], ["diesel"]);
   assert.equal(def?.id, "def-warning-or-derate");
   assert.deepEqual(def?.family.architectures, ["DIESEL"]);
+  const coldStart = retrieveDiagnosticFamily(["Diesel hard start when cold."], ["diesel"]);
+  assert.equal(coldStart?.id, "diesel-hard-cold-start");
+  assert.deepEqual(coldStart?.family.architectures, ["DIESEL"]);
 });
 
 test("diagnostic coverage counts explicit links separately from engineering candidates and technical review", () => {

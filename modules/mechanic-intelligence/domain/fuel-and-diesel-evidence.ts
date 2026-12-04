@@ -5,6 +5,24 @@ import { fuelAndDieselSources } from "./fuel-and-diesel-sources";
 const fuelSources = ["kiaFuelSupply", "volvoLowFuelPressure"] as const;
 const dpfSources = ["gmDpfSoot"] as const;
 const defSetup = ["fitted-def-scr-configuration-confirmed", "exact-warning-and-code-status-documented", "applicable-def-diagnostic-procedure-used"];
+const dieselStartSetup = ["diesel-engine-configuration-confirmed", "cold-start-symptom-reproduced", "cranking-speed-meets-applicable-requirement"];
+
+export const dieselColdStartChecks = {
+  preheat: {
+    id: "verify-diesel-preheat-during-cold-start", actor: "TECHNICIAN_TEST",
+    action: "Ask the shop to verify the commanded and actual operation of the fitted preheat system during the cold-start fault.",
+    prerequisite: "Identify the fitted system and use the applicable test. The dashboard indicator alone cannot confirm that preheat operated.",
+    safety: "Follow your owner’s manual for starting. Leave electrical and fuel-system testing to qualified service.",
+    distinguishes: ["diesel-cold-preheat-insufficient"], sources: ["fordDieselColdStart", "gmDieselColdPreheat"],
+  },
+  fuel: {
+    id: "verify-diesel-fuel-pressure-during-cold-start", actor: "TECHNICIAN_TEST",
+    action: "If the engine uses common-rail injection, ask the shop to compare requested and reported rail pressure during the cold-start fault.",
+    prerequisite: "Use the exact engine procedure and verify the readings and fuel supply before choosing parts.",
+    safety: "Leave pressurized fuel lines closed and use saved scan data where available.",
+    distinguishes: ["diesel-cold-cranking-fuel-pressure-low"], sources: ["gmDieselHardStart", "volvoLowFuelPressure"],
+  },
+} as const satisfies Record<string, DiagnosticFamily["checks"][number]>;
 const fuelSetup = ["fuel-injection-layout-confirmed", "same-pressure-event-reproduced", "applicable-fuel-pressure-procedure-used"];
 const dpfSetup = ["equipped-dpf-confirmed", "applicable-pressure-and-soot-procedure-used", "conditions-match-warning-event"];
 
@@ -45,6 +63,24 @@ export function fuelAndDieselReferences(ids: readonly (keyof typeof fuelAndDiese
 }
 
 export const fuelAndDieselEvidence = {
+  "diesel-hard-cold-start": {
+    title: "Diesel engine is hard to start when cold", architectures: ["DIESEL"],
+    competencyIds: ["driveability-observations", "battery-starting-load"],
+    requirements: ["Identify the fitted diesel starting system and separate a slow crank or no crank from normal cranking without starting."],
+    symptomVariants: ["diesel hard start when cold", "diesel cranks normally but won't start cold", "diesel struggles to start on cold mornings"],
+    relatedSystems: ["starting-charging", "fuel-delivery"],
+    hypotheses: [
+      { id: "diesel-cold-preheat-insufficient", description: "The fitted cold-start heating system may fail to deliver the assistance the controller requests.",
+        supports: [verifiedDiagnosticResult("diesel-cold-preheat-fault-isolated", "The applicable test isolates insufficient preheat during the cold fault.", [...dieselStartSetup, "preheat-command-and-output-checked", "preheat-fault-localized"])],
+        contradicts: [verifiedDiagnosticResult("diesel-cold-preheat-verified-operating", "The fitted preheat system meets the applicable checks during the cold fault.", [...dieselStartSetup, "preheat-command-and-output-checked", "preheat-output-meets-applicable-criteria"])], sources: dieselColdStartChecks.preheat.sources },
+      { id: "diesel-cold-cranking-fuel-pressure-low", description: "A common-rail engine may fail to build the pressure required during cold cranking.",
+        supports: [verifiedDiagnosticResult("diesel-cold-crank-pressure-verified-low", "The applicable test verifies inadequate rail pressure during the cold fault.", [...dieselStartSetup, "common-rail-layout-confirmed", "rail-pressure-reading-validated", "cranking-pressure-below-applicable-requirement"])],
+        contradicts: [verifiedDiagnosticResult("diesel-cold-crank-pressure-verified-adequate", "Verified rail pressure meets the applicable requirement during the cold fault.", [...dieselStartSetup, "common-rail-layout-confirmed", "rail-pressure-reading-validated", "cranking-pressure-meets-applicable-requirement"])], sources: dieselColdStartChecks.fuel.sources },
+    ],
+    checks: [dieselColdStartChecks.preheat, dieselColdStartChecks.fuel],
+    verifiedFinding: "Measurements made during the cold fault isolate the affected system against the exact vehicle’s requirements.",
+    escalation: "A stop warning, visible smoke from the vehicle, or an unsafe location takes priority over further starting attempts.",
+  },
   "def-warning-or-derate": {
     title: "Diesel exhaust fluid warning or operating restriction", architectures: ["DIESEL"],
     competencyIds: ["emissions-reaction-and-containment", "engine-control-feedback"],

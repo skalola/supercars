@@ -430,6 +430,24 @@ test("changes the DEF check after a refill and reported restart restriction", as
   await expect(guidance.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
 
+test("changes the diesel cold-start check when cranking speed is corrected", async ({ page }) => {
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("My diesel is hard to start when cold.");
+  await first.press("Enter");
+  const answer = page.getByRole("region", { name: "Mechanic guidance" }).last();
+  await expect(answer).toContainText("did the engine crank slowly");
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("It cranks very slowly.");
+  await follow.press("Enter");
+  await expect(answer.getByRole("heading")).toHaveText("Check the starting circuit first");
+  await follow.fill("Correction: It cranks normally.");
+  await follow.press("Enter");
+  await expect(answer.getByRole("heading")).toHaveText("Check diesel preheat and fuel delivery");
+  await expect(answer).toContainText("If the engine uses common-rail injection");
+  await expect(answer.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
+
 test("retrieves a vehicle-specific bulletin from paraphrased symptoms", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 740 });
   await page.goto("/mechanic");

@@ -1,4 +1,19 @@
 export const fuelAndDieselSources = {
+  fordDieselColdStart: {
+    sourceType: "OEM", title: "Ford diesel cold-start owner guidance", revision: "Owner’s manual, starting a diesel engine, variant 3642",
+    href: "https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G1730564&Uid=G1730560&buildType=web&countryCode=USA&div=f&languageCode=en&userMarket=USA&vFilteringEnabled=False&variantid=3642",
+    applicability: "Illustrates preheat operation and starting safety on the vehicle covered by this manual. Use the exact vehicle manual for starting instructions.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  gmDieselColdPreheat: {
+    sourceType: "OEM", title: "GM diesel cold-start and glow-control example", revision: "PIP5562, March 2018",
+    href: "https://static.nhtsa.gov/odi/tsbs/2018/MC-10137192-9999.pdf",
+    applicability: "Listed L5P applications illustrate why an illuminated preheat indicator alone does not verify that the plugs were energized.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  gmDieselHardStart: {
+    sourceType: "OEM", title: "GM diesel hard-start and rail-pressure diagnostic example", revision: "16-NA-102, May 2021",
+    href: "https://static.nhtsa.gov/odi/tsbs/2021/MC-10198837-9999.pdf",
+    applicability: "The covered LML and LGH applications illustrate the need for vehicle-specific hard-start and rail-pressure diagnosis. Do not generalize the bulletin’s repairs or specifications.", use: "PUBLIC_LINK_REFERENCE",
+  },
   fordDefWarnings: {
     sourceType: "OEM", title: "Ford DEF level and system warning examples", revision: "Owner’s manual, information messages, variant 6686",
     href: "https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G1844055&Uid=G1844053&buildtype=web&countryCode=USA&div=f&languageCode=EN&userMarket=CAN&vFilteringEnabled=False&variantid=6686",

@@ -15,6 +15,7 @@ import { findVehicleDiagnosticReferences, type DiagnosticBulletinLink, type Diag
 import { capabilityAllowed, isDiagnosticObjective } from "@/modules/intelligence-orchestration/domain/agent-capability-policy";
 import { MECHANIC_GENERAL_PROFILES } from "./assistant-profiles";
 import { getModuleNetworkGuidance } from "./module-network-guidance";
+import { getDieselColdStartGuidance } from "./diesel-cold-start-guidance";
 
 export const CONSUMER_GUIDANCE_LIMIT = 500;
 const recallSource = { label: "NHTSA recall lookup", href: "https://www.nhtsa.gov/recalls" };
@@ -128,6 +129,9 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
     const references = findVehicleDiagnosticReferences(message, [], vehicle, "hvac");
     return references.length ? { ...hvacMeasurement, vehicleReferences: references } : hvacMeasurement;
   }
+
+  const dieselColdStart = getDieselColdStartGuidance(message);
+  if (dieselColdStart) return dieselColdStart;
 
   if (startingSymptom.test(message)) {
     if (noCrank.test(message)) {

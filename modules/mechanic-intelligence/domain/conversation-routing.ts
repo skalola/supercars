@@ -6,6 +6,7 @@ import { VEHICLE_SYSTEM_KNOWLEDGE } from "./vehicle-system-knowledge";
 import { readReportedVehicleIdentity, type DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
 import { reportsVehicleCheck } from "./vehicle-check-follow-up";
 import { getCabinElectricalGuidance } from "./cabin-electrical-guidance";
+import { isDieselColdStartIssue } from "./diesel-cold-start-guidance";
 
 const codeSystems = {
   MISFIRE: "engine-combustion", FUEL_TRIM: "fuel-delivery", FUEL_PRESSURE: "fuel-delivery", EVAP: "exhaust-emissions", DIESEL_AFTERTREATMENT: "diesel",
@@ -19,6 +20,7 @@ const standaloneReport = /\b(?:my|our|the|this) (?:car|truck|vehicle|engine|door
 function subjectOf(message: string) {
   const text = normalizeDiagnosticWording(message);
   if (getCabinElectricalGuidance(text)) return "body-interior";
+  if (isDieselColdStartIssue(text)) return "diesel";
   const code = extractDiagnosticCodes(text).map(getDiagnosticCodeReference).find(Boolean);
   return code ? codeSystems[code.family] : VEHICLE_SYSTEM_KNOWLEDGE.find(({ symptom }) => symptom.test(text))?.id;
 }

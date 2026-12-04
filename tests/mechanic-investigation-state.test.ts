@@ -56,6 +56,21 @@ test("coolant loss follows a reported pressure-test outcome without inferring a 
   assert.equal(replayMechanicConversation([...failed, "Steam coming from under the hood."], {})?.guidance.urgency, "IMMEDIATE");
 });
 
+test("diesel cold-start guidance distinguishes crank speed and keeps urgent signals first", () => {
+  const initial = "My diesel is hard to start when cold.";
+  const slow = [initial, "It cranks very slowly."];
+  assert.match(replayMechanicConversation(slow, {})?.guidance.title ?? "", /starting circuit first/);
+  assert.match(replayMechanicConversation([initial, "It stays silent."], {})?.guidance.title ?? "", /starting circuit first/);
+  assert.match(replayMechanicConversation([initial, "It never cranks normally."], {})?.guidance.question ?? "", /crank slowly/);
+  const conflict = [...slow, "It cranks normally."];
+  assert.match(replayMechanicConversation(conflict, {})?.guidance.detail ?? "", /different cranking speeds/);
+  const corrected = [...conflict, "Correction: It cranks normally."];
+  assert.match(replayMechanicConversation(corrected, {})?.guidance.title ?? "", /diesel preheat and fuel delivery/);
+  assert.equal(replayMechanicConversation([...corrected, "Smoke coming from the battery."], {})?.guidance.urgency, "IMMEDIATE");
+  const unrelated = "The door lock won’t open.";
+  assert.deepEqual(replayMechanicConversation([...corrected, unrelated], {})?.observations, [unrelated]);
+});
+
 test("driveline vibration checks depend on the reported outcome and comparable speed and gear", () => {
   const issue = "The car vibrates under throttle.";
   const fade = [issue, "It goes away when I lift off."];

@@ -10,8 +10,9 @@ import { getStartingCheckProgress } from "./starting-check-progression";
 import { getCoolingLossProgress, readCoolantPressureResults } from "./cooling-check-progression";
 import { reportsVibrationComparison } from "./driveline-check-progression";
 import { fuelAndDieselReferences, lowFuelPressureCheck } from "./fuel-and-diesel-evidence";
+import { reportsDieselColdCranking } from "./diesel-cold-start-guidance";
 
-export type PendingVehicleCheck = "BATTERY_TESTS" | "VENT_TEMPERATURES" | "BRAKE_INSPECTION" | "COOLING_OBSERVATION" | "MISFIRE_TEST_RESULTS" | "TRANSMISSION_OBSERVATION" | "DRIVELINE_VIBRATION" | "DIESEL_WARNING" | "EV_CHARGING_RESULT";
+export type PendingVehicleCheck = "BATTERY_TESTS" | "VENT_TEMPERATURES" | "BRAKE_INSPECTION" | "COOLING_OBSERVATION" | "MISFIRE_TEST_RESULTS" | "TRANSMISSION_OBSERVATION" | "DRIVELINE_VIBRATION" | "DIESEL_WARNING" | "DIESEL_COLD_CRANK" | "EV_CHARGING_RESULT";
 
 const twoVents = /\b(?:both sides|all (?:the )?vents|same on both sides)\b[^.!?]{0,22}\b(?:warm|hot)\b|\b(?:warm|hot)\b[^.!?]{0,22}\b(?:both sides|all (?:the )?vents)\b/i;
 const unevenVents = /\b(?:one side|only (?:the )?(?:driver(?:'s)?|passenger) side)\b[^.!?]{0,22}\b(?:warmer|warm|hot)\b|\b(?:driver(?:'s)?|passenger) side\b[^.!?]{0,15}\b(?:is |blows )?warmer\b/i;
@@ -45,6 +46,7 @@ export function reportsVehicleCheck(check: PendingVehicleCheck, rawMessage: stri
     case "TRANSMISSION_OBSERVATION": return reportsTransmissionCheck(message);
     case "DRIVELINE_VIBRATION": return reportsVibrationComparison(message);
     case "DIESEL_WARNING": return reportsDieselCheck(message);
+    case "DIESEL_COLD_CRANK": return reportsDieselColdCranking(message);
     case "EV_CHARGING_RESULT": return reportsEvCheck(message);
   }
 }
