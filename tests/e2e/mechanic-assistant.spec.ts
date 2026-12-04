@@ -1609,3 +1609,17 @@ test("follows up on the fluid at a cylinder head plug on mobile", async ({ page 
   await expect(page.getByText(/pitting across that sealing land/i)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("follows the mechanical fuel-pump drive inspection on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("P0087 on a cam-driven HPFP. Could it be the cam?");
+  await first.press("Enter");
+  await expect(page.getByText(/what did the inspection show at the pump follower/i)).toBeVisible();
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("The follower has a hole in its base.");
+  await follow.press("Enter");
+  await expect(page.getByText(/permits direct contact between the pump plunger tip/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

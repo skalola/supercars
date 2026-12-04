@@ -53,7 +53,7 @@ export function advanceDiagnosticInvestigation(message: string, identity: Diagno
   const reports = appendInvestigationReport(before, latest);
   const observations = scopeInvestigationReports(reports, continuing?.guidance.pendingCheck).map(({ text }) => text);
   const followUp = observations.slice(1).join(". ") || undefined;
-  const evaluated = getConsumerGuidance(observations[0], followUp, identity, catalog);
+  const evaluated = getConsumerGuidance(observations[0], followUp, identity, catalog, observations);
   const next = continuing?.guidance.question ? deferClarification(message, evaluated) : evaluated;
   const guidance = previous?.guidance.urgency === "IMMEDIATE" && next.urgency !== "IMMEDIATE" ? previous.guidance : next;
   return { observations, guidance, followUp, state: buildInvestigationState(reports, identity, guidance) };

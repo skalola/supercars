@@ -21,7 +21,7 @@ const flashingLightSource = {
   href: "https://techinfo.honda.com/rjanisis/pubs/om/ah/at202424iom/enu/details/131229047-15984.html",
 };
 
-export function getDiagnosticCodeGuidance(symptom: string, followUp: string | undefined, vehicle?: DiagnosticVehicleIdentity, catalog?: DiagnosticCatalogEntries, scanText?: string): ConsumerGuidance | undefined {
+export function getDiagnosticCodeGuidance(symptom: string, followUp: string | undefined, vehicle?: DiagnosticVehicleIdentity, catalog?: DiagnosticCatalogEntries, scanText?: string, fuelDrive?: ConsumerGuidance): ConsumerGuidance | undefined {
   const text = [symptom, followUp].filter(Boolean).join(". ");
   const codes = extractDiagnosticCodes(text);
   const originalMisfire = codes.find((entry) => getDiagnosticCodeReference(entry)?.family === "MISFIRE");
@@ -141,7 +141,8 @@ export function getDiagnosticCodeGuidance(symptom: string, followUp: string | un
     ...emissions, topic: "DIAGNOSTIC_CODE", title: `${displayCodes(code)} — ${emissions.title}`,
     otherCodes, vehicleReferences, sources: [...entry.sources, ...otherSources],
   };
-  const followUpProgress = misfireProgress ?? (coolingProgress?.nextChecks || coolingProgress?.question ? coolingProgress : undefined);
+  const pumpDrive = code === "P0087" ? fuelDrive : undefined;
+  const followUpProgress = misfireProgress ?? pumpDrive ?? (coolingProgress?.nextChecks || coolingProgress?.question ? coolingProgress : undefined);
   const leanUnderLoad = (code === "P0171" || code === "P0174")
     ? getAirAndBoostGuidance(text, (id) => id === "high-load-lean-condition") : undefined;
   const pattern = entry.family === "MISFIRE" && !misfireProgress && !vehicleReferences.length

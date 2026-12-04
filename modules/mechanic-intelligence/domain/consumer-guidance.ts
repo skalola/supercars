@@ -1,3 +1,4 @@
+import { camAccessoryGuidance } from "./cam-accessory-guidance";
 import { valveStemSealGuidance } from "./valve-stem-seal-guidance";
 import { valveRetentionGuidance } from "./valve-retention-guidance";
 import { getMechanicalMeasurementGuidance } from "./mechanical-measurement-guidance";
@@ -73,7 +74,7 @@ const topics: { match: RegExp; question: string }[] = [
     question: "From a safe distance, where did you first notice the fluid, and were there any warning lights?" },
 ];
 
-export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, vehicle?: DiagnosticVehicleIdentity, codeCatalog?: DiagnosticCatalogEntries): ConsumerGuidance {
+export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, vehicle?: DiagnosticVehicleIdentity, codeCatalog?: DiagnosticCatalogEntries, observations: readonly string[] = rawFollowUp ? [rawSymptom, rawFollowUp] : [rawSymptom]): ConsumerGuidance {
   const symptom = normalizeDiagnosticWording(rawSymptom);
   const followUp = rawFollowUp ? normalizeDiagnosticWording(rawFollowUp) : undefined;
   const message = [symptom, followUp].filter(Boolean).join(". ");
@@ -118,7 +119,9 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   if (steering?.urgency === "IMMEDIATE") return steering;
   const electricalCircuit = getElectricalCircuitGuidance(message, followUp);
   if (electricalCircuit?.urgency === "IMMEDIATE") return electricalCircuit;
-  const codeGuidance = getDiagnosticCodeGuidance(symptom, followUp, vehicle, codeCatalog, [rawSymptom, rawFollowUp].filter(Boolean).join(". "));
+  const accessory = camAccessoryGuidance(observations);
+  const codeGuidance = getDiagnosticCodeGuidance(symptom, followUp, vehicle, codeCatalog, [rawSymptom, rawFollowUp].filter(Boolean).join(". "),
+    accessory?.pump === "fuel" ? accessory.guidance : undefined);
   if (codeGuidance?.urgency === "IMMEDIATE") return codeGuidance;
   const propulsion = getElectricPropulsionGuidance(symptom, followUp, vehicle);
   if (propulsion?.urgency === "IMMEDIATE") return propulsion;
@@ -163,6 +166,7 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   const stemSeal = valveStemSealGuidance(rawFollowUp ?? rawSymptom, rawFollowUp ? rawSymptom : undefined);
   if (stemSeal) return stemSeal;
   if (retention) return retention;
+  if (accessory) return accessory.guidance;
   const mechanicalMeasurement = getMechanicalMeasurementGuidance(rawFollowUp ?? rawSymptom, rawFollowUp ? rawSymptom : undefined);
   if (mechanicalMeasurement) return mechanicalMeasurement;
   if (electricalCircuit) return electricalCircuit;

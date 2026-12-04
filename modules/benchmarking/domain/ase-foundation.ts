@@ -12,6 +12,7 @@ export const aseGuide = {
 // A candidate supports a part of this specific task. Other numbering in the
 // same category does not inherit that evidence. Model-specific scope travels with it.
 const taskEvidence: Record<string, string> = {
+  "A1.B.20": "fuel-pump-drive-stroke",
   "A1.B.19": "gallery-plug-leak-origin",
   "A1.B.18": "block-thread-insert-eligibility",
   "A1.B.17": "variable-lift-rocker-coupling",
@@ -59,6 +60,7 @@ const taskEvidence: Record<string, string> = {
 
 // Retain the existing diagnostic-family candidate alongside its measurement evidence.
 const supportingAssertions: Record<string, readonly string[]> = {
+  "A1.B.20": ["pump-follower-contact-path", "pump-follower-normal-surface", "vacuum-pump-cam-coupling", "rotary-vacuum-pump-lubrication-and-drive-load", "separate-cam-driven-coolant-pump-belt", "coolant-pump-drive-to-impeller", "cam-lobe-height-minus-base-circle"],
   "A1.B.19": ["head-cup-plug-bore-sealing-land", "rocker-shaft-end-plug-internal-loss", "gallery-closure-and-metered-head-feed", "head-feed-localization-by-port", "block-cup-plug-repair-location", "dd15-exhaust-side-water-jacket-plug", "head-coolant-jacket-leak-localization"],
   "A1.B.18": ["metric-thread-diameter-and-pitch", "head-fastener-obstructed-entry", "thread-cleaning-and-material-loss", "2az-fe-thread-repair-hole-location", "head-bolt-diameter-at-inspection-points", "head-bolt-bottoming-and-blind-hole-fluid"],
   "A1.B.17": ["variable-lift-operating-conditions", "rocker-oil-switch-evidence", "eccentric-shaft-variable-lift", "sliding-cam-profile-and-duration", "electrohydraulic-intake-lift-transmission", "variable-cam-phase-command-feedback", "valve-motion-measurement-location"],

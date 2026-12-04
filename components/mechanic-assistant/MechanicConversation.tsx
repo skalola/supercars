@@ -196,7 +196,7 @@ export function MechanicConversation({ initialVehicle, lockedMake, reasoningEnab
         <div className={styles.thread} role="log" aria-label="Conversation">
           {visibleTurns.map((turn, index) => {
             const guidance = turn.ownerId && turn.ownerId !== session?.userId
-              ? getConsumerGuidance(turn.observations[0], turn.observations.slice(1).join(". ") || undefined, { makeSlug: lockedMake?.slug })
+              ? getConsumerGuidance(turn.observations[0], turn.observations.slice(1).join(". ") || undefined, { makeSlug: lockedMake?.slug }, undefined, turn.observations)
               : turn.guidance;
             return <div className={styles.turn} key={turn.id} ref={index === visibleTurns.length - 1 ? latest : undefined}>
               <p className={styles.message}>{turn.message}</p>
