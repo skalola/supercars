@@ -1,4 +1,29 @@
 export const fuelAndDieselSources = {
+  bmwExtendedCrank: {
+    sourceType: "OEM", title: "BMW N54 extended-crank diagnostic example", revision: "SI B12 55 06, May 2013",
+    href: "https://static.nhtsa.gov/odi/tsbs/2013/MC-10149587-9999.pdf",
+    applicability: "Listed N54 vehicles illustrate investigating fuel pressure during an extended start after a soak. The test plan and pressure criteria are configuration-specific.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  gmHotFuelPressure: {
+    sourceType: "OEM", title: "GM hot restart and external fuel leak example", revision: "15-06-04-004A, July 2017",
+    href: "https://static.nhtsa.gov/odi/tsbs/2017/MC-10126069-9999.pdf",
+    applicability: "2011–2016 Chevrolet Cruze with LUW or LWE engines. The bulletin describes an external leak or hot restart problem and the possibility of excessive pressure after shutdown.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  gmHotDieselFuel: {
+    sourceType: "OEM", title: "GM hot diesel restart and fuel-quality example", revision: "PIP3504D, October 2015",
+    href: "https://static.nhtsa.gov/odi/tsbs/2015/MC-10114873-9999.pdf",
+    applicability: "Listed 6.6 L GM diesel configurations illustrate checking the fuel during a warm-restart complaint. Fuel properties and test criteria depend on the application.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  fordFuelOdor: {
+    sourceType: "OEM", title: "Ford owner notice on fuel odor and visible leaks", revision: "Recall 22S01, January 2022",
+    href: "https://static.nhtsa.gov/odi/tsbs/2022/MC-10208114-0001.pdf#page=4",
+    applicability: "Owner precautions from a recall of specified Ford 6.7 L diesel vehicles. Only a VIN-specific recall check establishes coverage.", use: "PUBLIC_LINK_REFERENCE",
+  },
+  fordWrongFuel: {
+    sourceType: "OEM", title: "Ford owner guidance on incorrect fuel", revision: "CG3964en, 2023 edition, fuel and refueling",
+    href: "https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/CG3964en-202307-20231024102400.pdf#page=248",
+    applicability: "The diesel/gasoline refueling section describes keeping the engine off after an incorrect fill. Refer to the manual for the actual vehicle.", use: "PUBLIC_LINK_REFERENCE",
+  },
   vwDieselRailDiagnostics: {
     sourceType: "OEM", title: "Volkswagen TDI rail-pressure and sensor diagnostic example", revision: "23 17 05 / 2041063, June 2017",
     href: "https://static.nhtsa.gov/odi/tsbs/2017/MC-10157280-9999.pdf",

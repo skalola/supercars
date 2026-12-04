@@ -1138,3 +1138,16 @@ test("a late diagnostic catalog response cannot replace a newer investigation", 
   await expect(answers.first().getByRole("heading", { name: /B0001-13.*driver frontal/i })).toBeVisible();
   await expect(answers.last()).not.toContainText("B0001");
 });
+
+test("changes a parked-start investigation to fuel leak precautions on a follow-up", async ({ page }) => {
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" }).fill("My engine cranks a long time after sitting overnight");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/capture fuel pressure from the first crank/i)).toBeVisible();
+  const composer = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await composer.fill("I smell raw gasoline now. Is it the fuel pump?");
+  await composer.press("Enter");
+  await expect(page.getByRole("heading", { name: "Raw fuel odor or a visible fuel leak" })).toBeVisible();
+  await expect(page.getByText(/get everyone clear/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

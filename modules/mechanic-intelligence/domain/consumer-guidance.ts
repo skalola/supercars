@@ -1,3 +1,4 @@
+import { getFuelDeliveryGuidance, getFuelSafetyGuidance } from "./fuel-delivery-guidance";
 import { getDiagnosticCodeGuidance } from "./diagnostic-code-guidance";
 import { getJ1939Guidance } from "./j1939-guidance";
 import { getLegacyScanGuidance } from "./legacy-scan-guidance";
@@ -83,7 +84,7 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
     sources: [coolingSource],
   };
 
-  const urgent = getAdditionalUrgentVehicleGuidance(message) ?? getDieselEvUrgency(message);
+  const urgent = getAdditionalUrgentVehicleGuidance(message) ?? getFuelSafetyGuidance(message) ?? getDieselEvUrgency(message);
   if (urgent) return urgent;
   if (hasLostTransmissionDrive(message)) return {
     urgency: "IMMEDIATE", title: "Stop safely if the vehicle loses drive",
@@ -132,6 +133,9 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
 
   const dieselColdStart = getDieselColdStartGuidance(message);
   if (dieselColdStart) return dieselColdStart;
+
+  const fuel = getFuelDeliveryGuidance(message);
+  if (fuel) return fuel;
 
   if (startingSymptom.test(message)) {
     if (noCrank.test(message)) {
