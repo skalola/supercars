@@ -1,5 +1,6 @@
 // Select an interpretation method from the question and evidence from the current
 // report. Selecting a method never verifies a vehicle specification or sensor.
+import { timingAcrossCaptures } from "./actuator-observations";
 import { actuatorEventGuidance, contextualizeActuatorMethod } from "./actuator-event-guidance";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { circuitReportFacts } from "./circuit-report-facts";
@@ -28,6 +29,12 @@ const methods = {
     nextChecks: ["Compare both endpoints against the same reference at the same instant and load, or have the shop measure directly across the path under that load."], sources: [dropSource] },
   loadedCapacity: { urgency: "UNDETERMINED", title: "Verify the path under load",
     detail: capacity.interpretation, nextTest: capacity.nextTest, nextChecks: [capacity.check], sources: [dropSource] },
+  differentRuns: { urgency: "UNDETERMINED", title: "Compare the command and travel in the same test",
+    detail: "The command and reported response came from different runs. The interval between those records is not the actuator’s response time.",
+    nextChecks: ["Capture the command transition and measured movement together on one synchronized trace during one test."], sources: [scopeSource] },
+  differentDays: { urgency: "UNDETERMINED", title: "The dates do not establish an opening or closing delay",
+    detail: "The command and response were reported on different days. There is no matched command and movement from a single test with a common time base.",
+    nextChecks: ["Record the command transition and measured movement together during one test, using synchronized timestamps."], sources: [scopeSource] },
   responseTiming: { urgency: "UNDETERMINED", title: "Compare request and response on one time base",
     detail: "One position sample cannot distinguish delayed motion from a failure to move. Separate clocks require synchronization before their timestamps can establish a delay.",
     nextChecks: ["Use aligned request and measured-response traces from the same event over the applicable observation interval. The vehicle procedure supplies any permitted response time."], sources: [scopeSource] },
@@ -56,8 +63,11 @@ function circuitMethod(report: string, question: string): Method | undefined {
 
 function feedbackMethod(report: string, question: string): Method | undefined {
   if (!/\b(?:request(?:ed)?|command(?:ed)?|setpoint|target|feedback|position|sensor)\b/i.test(report)) return;
-  if (/\b(?:delay\w*|latency|milliseconds?|response time|how long)\b/i.test(question)
-      && /\b(?:sample|trace|log|clock|recorder|timestamp|timeline)\b/i.test(report)) return "responseTiming";
+  if (/\b(?:delay\w*|latency|milliseconds?|response time|how long)\b/i.test(question)) {
+    const captures = timingAcrossCaptures(report);
+    if (captures) return captures === "day" ? "differentDays" : "differentRuns";
+    if (/\b(?:sample|trace|log|clock|recorder|timestamp|timeline)\b/i.test(report)) return "responseTiming";
+  }
   if (/\b(?:sensor|scan|scanner|display|pid|feedback)\b/i.test(report)
       && /\b(?:signal|position|observation|movement|reading|feedback)\b/i.test(question)
       && /\b(?:independent\w*|verif\w*|reconcil\w*|corroborat\w*)\b/i.test(question)) return "signalOrigin";

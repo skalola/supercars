@@ -52,3 +52,41 @@ test("uses a reported sensor comparison only for an identified physical observat
   }
   assert.doesNotMatch(answer("The controller never requested warm. Does this prove the blend door moved?")?.detail ?? "", /establishes the request/);
 });
+
+test("binds a visual no-travel report to the commanded assembly without assuming its starting position", () => {
+  const report = "We commanded the wastegate to close. Watching through an inspection camera for the entire sweep, its rod didn't move. Does that prove a motor fault?";
+  // Instrument wording can vary while the request and observed member retain their roles.
+  const result = answer(report);
+  assert.match(result!.detail, /wastegate closed.*rod stay still/);
+  assert.match(result!.detail, /started at the requested stop/);
+  const joined = report.replace("to close. Watching", "closed while watching");
+  assert.match(answer(joined)!.detail, /rod stay still/);
+  for (const invalid of [
+    report.replace("its rod", "the pintle"), report.replace("entire sweep", "first sample"),
+    report.replace("didn't move", "didn't move until the final second"),
+    report.replace("through an inspection camera", "on the scanner"),
+    report.replace("We commanded", "If we commanded"),
+    report.replace("to close.", "to close on Monday.").replace("Watching", "On Tuesday, watching"),
+  ]) assert.doesNotMatch(answer(invalid)?.title ?? "", /No travel was observed/);
+});
+
+test("locally interprets a steady idle target and a negative motion phrase without dropping other negations", () => {
+  const idle = "A/C came on at idle. Setpoint never came off 725, throttle duty rose and actual RPM came back to 725. We were in closed loop. Is this a fault?";
+  assert.match(answer(idle)!.detail, /unchanged 725 rpm target/);
+  for (const invalid of [idle.replace("came on", "never came on"), idle.replace("725,", "750,"),
+    idle.replace("closed loop", "closed loop fuel control"), idle.replace("actual RPM", "requested RPM"),
+    idle.replace("at idle", "at idle on Tuesday").replace("throttle duty", "on Thursday throttle duty")]) {
+    assert.doesNotMatch(answer(invalid)?.detail ?? "", /returned to the unchanged/);
+  }
+});
+
+test("requires event labels tied to the command and the response, independent of report order", () => {
+  const delay = " Can we determine the delay?";
+  assert.match(answer("On test 2 I observed the valve move. On test 1 the logger captured the opening command." + delay)!.detail, /different runs/);
+  const report = "Yesterday I logged the request. Today I watched the door reach the stop.";
+  assert.match(answer(report + delay)!.detail, /different days/);
+  for (const invalid of [report.replace("Yesterday", "Monday"), report.replace("Today", "Yesterday"),
+    report.replace("logged", "never logged"), report + " The recording was continuous across midnight."]) {
+    assert.doesNotMatch(answer(invalid + delay)?.detail ?? "", /different days/);
+  }
+});

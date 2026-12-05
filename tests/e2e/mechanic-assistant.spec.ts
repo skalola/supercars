@@ -1825,3 +1825,13 @@ test("uses a technician's physical observation on a mobile follow-up", async ({ 
   await expect(page.getByText(/applicable factory timing specification/)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("explains idle recovery from mechanic shorthand in the mobile assistant", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("A/C came on at idle. Target never moved off 725, throttle duty went up and actual revs settled back to 725. We were in closed loop. Is the extra duty a fault?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/returned to the unchanged 725 rpm target/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

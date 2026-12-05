@@ -1006,3 +1006,21 @@ For the two improved transfer replies, the wastegate answer retained the indepen
 The actuator scores are engineering reviews of end-user replies against the existing criteria. Both editions and their expected decisions were available during implementation. This supports regression testing. Performance on unfamiliar technician wording, real synchronized vehicle captures and ASE exam questions remains open. A useful next evaluation is a mixed, previously unseen set with contradictory readings, incomplete histories and paraphrases, scored before tuning.
 
 After freezing the implementation, we wrote five additional phrasing checks with a decision criterion for each, replayed them once, and left the implementation fixed. Two replies met the criterion: a mechanic witnessing a commanded valve remain open, and a single suspension sample at the instant of the request. The assistant gave generic replies to a borescope report that the pintle “never budged,” an idle report using “throttle duty” and “actual revs,” and a request to calculate delay from tests performed on different days. This small internal check identifies observation extraction and event matching as priorities for the next sprint.
+
+### Sprint 5 · Mechanic shorthand and test-event identity
+
+The v57 consumer path accepts a reported stationary member as a physical finding when the user describes watching the commanded assembly through a complete test. It distinguishes the absence of travel from proof of a failed actuator. If the starting position is unknown, the assistant asks for it. The existing control-recovery decision also accepts shop terms for target idle, throttle duty and measured revs. A held setpoint can contain a negation (“never moved off 700”) while a negated load or a hypothetical observation still prevents a conclusion.
+
+For timing questions the assistant binds the command and response to their reported day or numbered run. Different runs call for a synchronized recording of a single event. Calendar labels alone provide no actuator response time. These changes use the existing local consumer path, with no provider request or database read.
+
+| End-user reply review | v56 | v57 |
+|---|---:|---:|
+| Five wording checks carried forward from Sprint 4 | 2/5 | 5/5 |
+| Eight additional inquiries scored after implementation was frozen | 1/8 | 4/8 |
+| Original command/feedback and loaded-electrical inquiries | 10/10 | 10/10 |
+| Earlier air-door and ride-height decisions | 15/15 | 15/15 |
+| Fixed A1–A8 development assessment | 4/38 | 4/38 |
+
+The [eight-inquiry replay set](../examples/mechanic-training/actuator-language-transfer-v1.json) preserves the necessary conclusion for each inquiry. We reviewed the last consumer reply against that criterion on both revisions. S1, S3, S5 and S7 met it on v57, compared with S7 alone on v56. A generic request for more detail received no credit. The cases were written internally after the implementation freeze. They supply a small transfer check and are now available for regression testing.
+
+Four cases remain open for Sprint 6: a percentage command with the mechanism already at its stop, higher effort with idle still below target, command and response dates split across conversation turns, and a camera recording a scan display. The earlier electrical editions remained at 23/30 on exact next-test actions. Exam readiness and field performance still require separate evaluation.

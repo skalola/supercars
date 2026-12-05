@@ -1,3 +1,4 @@
+import { hasConflictingEventLabels, observedStationaryTravel } from "./actuator-observations";
 import { actuatorSegments, assessActuatorProvenance, planActuatorCheck } from "./actuator-provenance";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import chapter from "../../../examples/engineering-chapters/model-process-control-feedback.json";
@@ -14,8 +15,15 @@ const namedCommand = new RegExp(String.raw`\b(?:the )?(${mechanism}) (?:was )?(?
 const followingCommand = new RegExp(String.raw`^\s+after (?:the |its )?${endpoint} (?:request|command)\b`, "i");
 
 function positionResult(report: string, question: string): ConsumerGuidance | undefined {
-  if (!/\b(?:motion|movement|move|position|motor|timing|response time|follow\w*)\b/i.test(question)
-    || uncertainty.test(report)) return;
+  if (!/\b(?:motion|movement|move|position|motor|actuator|timing|response time|follow\w*)\b/i.test(question)) return;
+  const stationaryTravel = observedStationaryTravel(report);
+  if (stationaryTravel) {
+    const { part, member, target } = stationaryTravel;
+    return { urgency: "UNDETERMINED", title: "No travel was observed during the command",
+      detail: `You requested the ${part} ${target} and observed the ${member} stay still through the test. If it started at the requested stop, no travel was needed. A motor fault cannot be isolated from this observation alone.`,
+      nextChecks: ["Establish the starting position and compare the requested movement, actuator drive and physical travel during one sweep using the vehicle’s procedure."], sources };
+  }
+  if (uncertainty.test(report) || hasConflictingEventLabels(report)) return;
   // A second event or reversal makes the endpoint ambiguous in free text.
   if (/\b(?:then|subsequently|later|on a repeat|and then|before the request|other (?:bank|actuator))\b/i.test(report)) return;
   const statements = report.split(/[.!]\s+/);
@@ -44,22 +52,25 @@ function positionResult(report: string, question: string): ConsumerGuidance | un
 }
 
 const changedConditions = /\b(?:manual|override|simulated|(?:target|setpoint) (?:changed|moved|rose|fell)|(?:load|ballast|luggage) (?:was removed|came off)|(?:effort|load) (?:decreased|fell|dropped))\b/i;
-const setpoint = /\b(?:target|setpoint) (?:stayed|held|remained) (?:at )?(\d+(?:\.\d+)?)\s*(rpm)\b/gi;
-const speedRecovery = /\bmeasured (?:engine |idle )?speed (?:recovered|returned) to (\d+(?:\.\d+)?)(?:\s+rpm)?(?=[.!;,](?!\d)|$)/gi;
+const setpoint = /\b(?:target|setpoint) (?:(?:stayed|held|remained)(?: at)?|never (?:moved|came) off) (\d+(?:\.\d+)?)(?:\s+(rpm))?(?=[.,;!](?!\d)|$|\s+(?:and|while)\b)/gi;
+const speedRecovery = /\b(?:measured (?:engine |idle )?speed|actual (?:revs|rpm|idle speed)) (?:recovered|returned|settled back|came back) to (\d+(?:\.\d+)?)(?:\s+rpm)?(?=[.!;,](?!\d)|$)/gi;
 const fixedTarget = /\b(?:target|setpoint) (?:stayed|held|remained) (?:fixed|constant|unchanged)\b/i;
 const returned = /\b(?:measured (?:speed|height)|(?:independent )?(?:body[- ]|rear )?height(?: measurement)?) (?:recovered|returned|went back) to (?:the )?target\b/i;
-const addedLoad = /\b(?:load (?:came on|increased|was applied|was added)|(?:ballast|luggage|load) was added)\b/i;
+const addedLoad = /\b(?:load (?:came on|increased|was applied|was added)|(?:ballast|luggage|load) was added|(?:a\/?c|air conditioning|compressor) (?:kicked|came|switched) on)\b/i;
 const automatic = /\bautomatic (?:mode|control|(?:rear )?levelling)\b/i;
-const effort = /\b(?:(?:controller|regulator) increased (?:its )?(?:output|effort)|(?:output|control) effort increased)\b/i;
+const effort = /\b(?:(?:controller|regulator) increased (?:its )?(?:output|effort)|(?:output|control) effort increased|(?:throttle|idle(?: air)?(?: control)?) duty(?: cycle)? (?:climbed|rose|increased|went up))\b/i;
 
 function controlRecovery(report: string, question: string): ConsumerGuidance | undefined {
-  if (uncertainty.test(report) || !automatic.test(report) || !addedLoad.test(report) || !effort.test(report)
-    || !/\b(?:loop|effort|compensat\w*|fault|regulat\w*|control)\b/i.test(question)) return;
   const targets = [...report.matchAll(setpoint)], speeds = [...report.matchAll(speedRecovery)];
-  if (changedConditions.test(report)) return;
+  const idleSpeed = /\bidle\b/i.test(report) && /\b(?:actual (?:revs|rpm|idle speed)|measured (?:engine|idle) speed)\b/i.test(report);
+  const closedLoopIdle = idleSpeed && /\bclosed[- ]loop\b/i.test(report) && !/\b(?:open[- ]loop|fuel[- ]?(?:trim|control|loop)|oxygen sensor)\b/i.test(report);
+  // A negation inside a held setpoint has already been assigned to that fact.
+  if (uncertainty.test(report.replace(setpoint, "")) || !(automatic.test(report) || closedLoopIdle) || !addedLoad.test(report) || !effort.test(report)
+    || !/\b(?:loop|effort|compensat\w*|fault|regulat\w*|control)\b/i.test(question)) return;
+  if (changedConditions.test(report) || hasConflictingEventLabels(report)) return;
   let value = "the unchanged target";
   if (targets.length || speeds.length) {
-    if (targets.length !== 1 || speeds.length !== 1 || Number(targets[0][1]) !== Number(speeds[0][1])) return;
+    if (targets.length !== 1 || speeds.length !== 1 || (!targets[0][2] && !idleSpeed) || Number(targets[0][1]) !== Number(speeds[0][1])) return;
     value = `the unchanged ${targets[0][1]} rpm target`;
   } else if (!fixedTarget.test(report) || !returned.test(report)) return;
   return { urgency: "UNDETERMINED", title: "The response is consistent with load compensation",
