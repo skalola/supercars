@@ -954,3 +954,21 @@ The source CSV SHA-256 is `ee6cb0de742c17a568ad12871229fd0364f3095cdb531fc739de3
 The A8 engineering evidence index now links a published Toyota example to engine-control feedback and driveability observations. At the wide-open point in NASA’s plot, Techstream displays 65.0%, the VTA1 signal is at 81.5% of its 5 V reference, and the plate is at 90° absolute. The closed stop is 6° absolute, giving 84° of travel. A technician seeing 65% on this particular display could therefore be looking at a fully open plate. [NASA technical assessment, figure 6.4.2.3-2, p. 60](https://static.nhtsa.gov/odi/inv/2014/INRD-DP14003-60186P.pdf#page=60)
 
 The record supplies an original summary for internal review. The published figure gives a relationship between scales for the illustrated setup. Applying it to a field capture requires identifying the actual channel, its reference and its calibration. The BMW recording still lacks that information and a synchronized physical observation.
+
+### Sprint 2 · Selecting measurement methods on the consumer path
+
+Routing v54 uses the measurement question and its reported observations to select a common electrical or actuator interpretation method after the existing safety and specialist checks. The selector distinguishes a request for a circuit specification, resistance-test validity, incompatible voltage references, unloaded current capacity, actuator response timing and scan-signal origin. An identified unloaded blower test no longer prompts the user to repeat whether the blower was connected. The methods reuse existing circuit plans and public technical references. Selection requires no database read or model call.
+
+We replayed the Sprint 1 inquiries against v53 and v54 through the consumer conversation path. Scoring required the final reply to address the full decision without adding an unsupported observation. This was an engineering review, with the questions and criteria available during implementation.
+
+| Measure | v53 | v54 |
+|---|---:|---:|
+| Loaded electrical inquiries, full conclusion | 1/5 | 3/5 |
+| Command/feedback inquiries, full conclusion | 0/5 | 2/5 |
+| Four transfer inquiries reserved during Sprint 1, full conclusion | 0/4 | 2/4 |
+| Existing electrical editions v1–v5, exact next-test action | 22/30 | 23/30 |
+| Fixed A1–A8 development assessment | 4/38 | 4/38 |
+
+The revised replies rejected the externally powered washer resistance test, requested an applicable factory ground-drop specification, distinguished mirrored position displays from independent evidence, and selected a synchronized request/response trace for the single shutter sample. The cooling-fan inquiry with two different voltage references and the sliding-door inquiry with unverified harness isolation met their full transfer criteria. The wastegate and ride-height replies selected the relevant method but omitted the reported sticking rod and the recovery after the load change, respectively. These two are partial results.
+
+The next reasoning work is to bind the selected method to the actual endpoints, quantities, signal roles and prior observations. The rear-wiper inquiry still fails to calculate the 0.67 V drop, and the blower follow-up still fails to localize a return path already reported above its limit. Keep the published circuit and actuator methods distinct from an OEM specification or a verified vehicle finding. The partner API benchmark gate and hosted provider were outside this consumer-path change.

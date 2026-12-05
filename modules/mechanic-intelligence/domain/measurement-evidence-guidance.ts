@@ -1,0 +1,78 @@
+// Select an interpretation method from the question and evidence from the current
+// report. Selecting a method never verifies a vehicle specification or sensor.
+import type { ConsumerGuidance } from "./consumer-guidance";
+import { circuitReportFacts } from "./circuit-report-facts";
+import { electricalReading, otherCircuit, requestsLimit, resistanceTest } from "./circuit-measurement-method";
+import { circuitTestPlan } from "./circuit-test-plan";
+import { electricalCircuitSources, resistanceSource } from "./electrical-circuit-sources";
+import { measurementQuestionStart, splitMeasurementInquiry } from "./measurement-report";
+
+const voltage = electricalCircuitSources.flukeCircuitDrop;
+const dropSource = { label: voltage.title, href: voltage.href };
+const scopeSource = { label: "PicoScope automotive oscilloscope guide",
+  href: "https://www.picoauto.com/download/documents/manuals/DO253-12_oscilloscope_guide.pdf" };
+
+const limit = circuitTestPlan("missingSpec");
+const isolation = circuitTestPlan("energizedOhms");
+const capacity = circuitTestPlan("capacityBoth");
+
+const methods = {
+  circuitLimit: { urgency: "UNDETERMINED", title: "Use the service limit for this circuit",
+    detail: limit.interpretation, nextTest: limit.nextTest, nextChecks: [limit.check], sources: [] },
+  resistancePowerState: { urgency: "UNDETERMINED", title: "Check the power state of the measured wiring",
+    detail: "Unplugging a load can leave voltage at the harness. External power invalidates a resistance reading. Verify zero voltage at the isolated test points before interpreting it.",
+    nextTest: isolation.nextTest, nextChecks: [isolation.check], sources: [resistanceSource] },
+  voltageReference: { urgency: "UNDETERMINED", title: "Use a common voltage reference",
+    detail: "When readings use different references, their difference includes any voltage between those references.",
+    nextChecks: ["Compare both endpoints against the same reference at the same instant and load, or have the shop measure directly across the path under that load."], sources: [dropSource] },
+  loadedCapacity: { urgency: "UNDETERMINED", title: "Verify the path under load",
+    detail: capacity.interpretation, nextTest: capacity.nextTest, nextChecks: [capacity.check], sources: [dropSource] },
+  responseTiming: { urgency: "UNDETERMINED", title: "Compare request and response on one time base",
+    detail: "One position sample cannot distinguish delayed motion from a failure to move. Separate clocks require synchronization before their timestamps can establish a delay.",
+    nextChecks: ["Use aligned request and measured-response traces from the same event over the applicable observation interval. The vehicle procedure supplies any permitted response time."], sources: [scopeSource] },
+  signalOrigin: { urgency: "UNDETERMINED", title: "Establish which signal the display represents",
+    detail: "Two displays of one signal count as one observation. A displayed target alone cannot establish the mechanism’s position.",
+    nextChecks: ["Trace the displayed value to its underlying channel. Compare it to direct observation or an independent position instrument on the same mechanism during the same event before assigning a fault."], sources: [] },
+} as const satisfies Record<string, ConsumerGuidance>;
+
+type Method = keyof typeof methods;
+
+function circuitMethod(report: string, question: string): Method | undefined {
+  const inquiry = report + " " + question;
+  if (!/\b(?:circuit|harness|wiring|cable|feed|ground|terminal|voltmeter|ohmmeter|multimeter)\b/i.test(inquiry)) return;
+  if (requestsLimit.test(question) && electricalReading.test(inquiry)) return "circuitLimit";
+  if (resistanceTest.test(report) && /\b(?:reading|ohms|resistance|test|measurement)\b/i.test(question)
+      && /\b(?:trust|valid\w*|reliab\w*|repeat\w*|interpret\w*|isolat\w*)\b/i.test(question)) return "resistancePowerState";
+
+  if (electricalReading.test(report) && /\b(?:drop|difference|loss)\b/i.test(question)) {
+    const references = [...report.matchAll(/\b(?:relative|referenced) to (?:the |a )?(battery negative|negative battery post|chassis|body ground)\b/gi)]
+      .map(match => /battery/i.test(match[1]) ? "battery" : "chassis");
+    if (new Set(references).size > 1) return "voltageReference";
+  }
+  const facts = circuitReportFacts(inquiry);
+  if (facts.capacity && facts.load === "UNLOADED" && electricalReading.test(report)) return "loadedCapacity";
+}
+
+function feedbackMethod(report: string, question: string): Method | undefined {
+  if (!/\b(?:request(?:ed)?|command(?:ed)?|setpoint|target|feedback|position|sensor)\b/i.test(report)) return;
+  if (/\b(?:delay\w*|latency|milliseconds?|response time|how long)\b/i.test(question)
+      && /\b(?:sample|trace|log|clock|recorder|timestamp|timeline)\b/i.test(report)) return "responseTiming";
+  if (/\b(?:sensor|scan|scanner|display|pid|feedback)\b/i.test(report)
+      && /\b(?:signal|position|observation|movement|reading|feedback)\b/i.test(question)
+      && /\b(?:independent\w*|verif\w*|reconcil\w*|corroborat\w*)\b/i.test(question)) return "signalOrigin";
+}
+
+export function selectMeasurementMethod(observations: readonly string[]): Method | undefined {
+  const segments = splitMeasurementInquiry(observations.at(-1) ?? "");
+  const questions = segments.filter(segment => segment.endsWith("?") || measurementQuestionStart.test(segment));
+  if (questions.length !== 1) return;
+  const [question] = questions;
+  const report = segments.filter(segment => segment !== question).join(". ");
+  const circuit = observations.some(text => otherCircuit.test(text)) ? undefined : circuitMethod(report, question);
+  return circuit ?? feedbackMethod(report, question);
+}
+
+export function measurementEvidenceGuidance(observations: readonly string[]): ConsumerGuidance | undefined {
+  const method = selectMeasurementMethod(observations);
+  return method ? methods[method] : undefined;
+}

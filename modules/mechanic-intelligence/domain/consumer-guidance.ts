@@ -1,6 +1,7 @@
 import type { PressureAction } from "./transmission-line-pressure";
 import type { ReportedPressure } from "./line-pressure-observations";
 import type { circuitTestPlan } from "./circuit-test-plan";
+import { measurementEvidenceGuidance } from "./measurement-evidence-guidance";
 import { circuitMeasurementGuidance } from "./circuit-measurement-guidance";
 import { pistonOilDelivery } from "./piston-oil-delivery";
 import { engineFastenerReuse } from "./engine-fastener-reuse";
@@ -199,6 +200,8 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   if (electricalCircuit) return electricalCircuit;
   if (startingCharging) return startingCharging;
   if (circuitMeasurement) return circuitMeasurement;
+  const method = measurementEvidenceGuidance(observations);
+  if (method) return method;
   const batteryMeasurement = getBatteryMeasurementGuidance(rawSymptom, rawFollowUp);
   if (batteryMeasurement) return batteryMeasurement;
   const hvacMeasurement = getHvacMeasurementGuidance(rawSymptom, rawFollowUp);

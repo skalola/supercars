@@ -30,3 +30,8 @@ export const electricalCircuitSources = {
     applicability: "Listed crossovers and VIN ranges illustrate relating a water-entry path to affected terminals. Verify circuit function and the leak source for the actual vehicle.", use: "PUBLIC_LINK_REFERENCE",
   },
 } as const;
+
+export const resistanceSource = {
+  label: "Fluke resistance measurement guide",
+  href: "https://www.fluke.com/en/learn/blog/digital-multimeters/how-to-measure-resistance",
+};

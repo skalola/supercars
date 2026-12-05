@@ -71,7 +71,9 @@ export function reasonAboutCircuit(id: CircuitApplication, state: CircuitTestSta
       plan?.check ?? `Ask the shop to compare feed and return losses ${operation} with the service limits for this vehicle and the fitted circuit. ${principle.supports}`,
       `${principle.weakens} If both paths pass and ${response} is still low, check ${alternative}.`,
     ],
-    question: applicable?.result === "ABOVE_LIMIT"
+    question: state === "UNLOADED"
+      ? `What feed or return voltage drop did the shop record with the ${component} operating?`
+      : applicable?.result === "ABOVE_LIMIT"
       ? `Which section accounts for the excess drop ${operation}?`
       : applicable
       ? `How did the other side measure under the same load, and what happened to ${response}?`

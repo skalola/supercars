@@ -2,6 +2,7 @@ import { matchCircuitApplication, retrieveCircuitPrinciple, reasonAboutCircuit, 
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { measurementQuestionStem, measurementRevision, measurementStatements } from "./measurement-report";
 
+import { resistanceSource } from "./electrical-circuit-sources";
 import { circuitReportFacts } from "./circuit-report-facts";
 import { reportedProbeComparison } from "./circuit-probe-report";
 import { circuitTestPlan } from "./circuit-test-plan";
@@ -39,7 +40,7 @@ export function circuitMeasurementGuidance(observations: readonly string[]): Con
       detail: "An ohmmeter supplies its own test current. External voltage makes the resistance reading unreliable and can damage the meter. Even a valid continuity reading leaves the path’s ability to carry operating current unverified.",
       nextTest: plan.nextTest, nextChecks: [plan.check],
       question: facts.load === "ENERGIZED" || facts.load === "OPERATING" ? undefined : "Was the circuit isolated and checked for voltage before the resistance reading?",
-      sources: [{ label: "Fluke resistance measurement guide", href: "https://www.fluke.com/en/learn/blog/digital-multimeters/how-to-measure-resistance" }],
+      sources: [resistanceSource],
     };
   }
   if (method === "SERVICE_SPECIFICATION") {
