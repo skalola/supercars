@@ -27,7 +27,10 @@ function asPressure(raw: string, rawUnit: string) {
 }
 
 function observedPressure(text: string, label: string) {
-  const pattern = new RegExp(String.raw`\b(?:${label})${connector}${amount}\s*${unit}(?![/\w])`, "gi");
+  // A technician may give selector range and speed between the instrument and its reading.
+  // Limit this to operating conditions so another instrument cannot supply the value.
+  const operatingQualifier = String.raw`(?:\s+(?:in ${gearName}|at (?:idle|stall|[\d,]+\s*rpm))\b){0,2}`;
+  const pattern = new RegExp(String.raw`\b(?:${label})${operatingQualifier}${connector}${amount}\s*${unit}(?![/\w])`, "gi");
   const hits = [...text.matchAll(pattern)];
   if (hits.length !== 1) return undefined;
   const [hit] = hits;

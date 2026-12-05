@@ -109,3 +109,12 @@ test("uncertainty about the capture blocks comparison while preserving the recor
   assert.match(r.detail, /8 bar.*7 bar/);
   assert.doesNotMatch(r.detail, /below the command/);
 });
+
+test("binds intervening gear and speed qualifiers to each named measurement", () => {
+  const r = replay("Transmission line pressure. Target in drive at 900 rpm was 0.75 MPa; gauge in reverse read 780 kPa.");
+  assert.equal(r.nextTest, "MATCH_OPERATING_POINT");
+  assert.deepEqual(r.pressureReadings, { command: { value: 0.75, unit: "MPa" }, gauge: { value: 780, unit: "kPa" } });
+  const single = replay("Transmission line pressure: command in drive at idle unavailable; gauge at idle in drive was 74 psi.");
+  assert.equal(single.pressureReadings?.command, undefined);
+  assert.equal(single.pressureReadings?.gauge?.value, 74);
+});
