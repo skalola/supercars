@@ -80,21 +80,3 @@ export function previousDayCommand(prior: string, followUp: string) {
   return /^(?:the )?(?:following|next) (?:morning|day)\b/i.test(followUp)
     && responseRecord.test(followUp) && !/\b(?:not|never|might|if|would|didn['’]t|separate issue|other vehicle|continuous|replay|display|screen)\b/i.test(followUp);
 }
-
-const displayDevice = "(?:diagnostic tablet|scan tablet|scan tool|scanner|dashboard)";
-const displayChannel = "(?:numbers|values|readings|data|(?:live[- ]data|pid|position) (?:plot|graph|trace))";
-const displayContent = String.raw`(?:(?:the )?${displayChannel} (?:shown |displayed )?(?:on|from) (?:the |my |our )?${displayDevice}|(?:the |my |our )?${displayDevice} (?:display|screen))`;
-const recording = "(?:video|recording|clip|movie|photo|picture)";
-const recordedDisplay = new RegExp(String.raw`\b(?:(?:camera|phone) (?:was )?(?:pointed|aimed) at|(?:filmed|recorded|videoed)(?: only)?|${recording} (?:of|is of|shows|captures)) ${displayContent}(?: (?:the whole time|throughout))?$`, "i");
-
-export function filmingDisplay(report: string) {
-  // Match what the camera recorded. A tablet used as a camera can supply a
-  // separate physical view; the hardware name alone does not identify the signal.
-  const statements = report.split(/[.!;]+(?:\s+|$)/).filter(Boolean);
-  const recordings = statements.filter(statement => recordedDisplay.test(statement));
-  if (recordings.length !== 1 || /\b(?:never|not|might|if|would|could|didn['’]t|instead|then|afterward|direct(?:ly)? (?:observ\w*|footage|view)|both views)\b/i.test(report)) return false;
-  // A companion scan readout is still the same kind of evidence.
-  const scannerReport = /^(?:the |my |our )?(?:scan tool|scan tablet|scanner) (?:says|shows|reports) (?:the )?[\w-]+ (?:moved|opened|closed)$/i;
-  return statements.every(statement => statement === recordings[0] || scannerReport.test(statement)
-    || /^(?:the )?[\w -]{0,30}scan (?:value|reading) (?:rose|fell|changed)$/i.test(statement));
-}

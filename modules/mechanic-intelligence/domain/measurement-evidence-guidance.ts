@@ -1,13 +1,14 @@
 // Select an interpretation method from the question and evidence from the current
 // report. Selecting a method never verifies a vehicle specification or sensor.
-import { filmingDisplay, previousDayCommand, timingAcrossCaptures } from "./actuator-observations";
+import { previousDayCommand, timingAcrossCaptures } from "./actuator-observations";
 import { actuatorEventGuidance, contextualizeActuatorMethod } from "./actuator-event-guidance";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { circuitReportFacts } from "./circuit-report-facts";
 import { electricalReading, otherCircuit, requestsLimit, resistanceTest } from "./circuit-measurement-method";
 import { circuitTestPlan } from "./circuit-test-plan";
 import { electricalCircuitSources, resistanceSource } from "./electrical-circuit-sources";
-import { measurementQuestionStart, splitMeasurementInquiry } from "./measurement-report";
+import { readMeasurementObservations, type MeasurementObservation } from "./measurement-observations";
+import { measurementRevision, measurementQuestionStart, splitMeasurementInquiry } from "./measurement-report";
 
 const voltage = electricalCircuitSources.flukeCircuitDrop;
 const dropSource = { label: voltage.title, href: voltage.href };
@@ -64,9 +65,12 @@ function circuitMethod(report: string, question: string): Method | undefined {
   if (facts.capacity && facts.load === "UNLOADED" && electricalReading.test(report)) return "loadedCapacity";
 }
 
-function feedbackMethod(report: string, question: string): Method | undefined {
-  if (filmingDisplay(report) && /\b(?:independent(?:ly)?|corroborat\w*|verif\w*|confirm\w*|prove)\b/i.test(question)
-    && /\b(?:position|movement|motion|feedback|travel|rod|arm|flap|valve|opened|closed)\b/i.test(question)) return "filmedDisplay";
+function feedbackMethod(report: string, question: string, evidence: MeasurementObservation[]): Method | undefined {
+  if (evidence.some(item => item.source === "displayRecording")
+    && evidence.filter(item => item.source === "witness").length <= 1
+    && evidence.every(item => item.source === "displayRecording" || item.source === "scanReadout" || item.source === "witness")
+    && /\b(?:independent(?:ly)?|corroborat\w*|verif\w*|confirm\w*|prove)\b/i.test(question)
+    && /\b(?:position|movement|motion|feedback|travel|rod|arm|flap|valve|opened|closed|moved)\b/i.test(question)) return "filmedDisplay";
   if (!/\b(?:request(?:ed)?|command(?:ed)?|setpoint|target|feedback|position|sensor)\b/i.test(report)) return;
   if (/\b(?:delay\w*|latency|milliseconds?|response time|how long)\b/i.test(question)) {
     const captures = timingAcrossCaptures(report);
@@ -89,7 +93,16 @@ function measurementInquiry(observations: readonly string[]) {
     return { report, question, method: "differentDays" as const };
   }
   const circuit = observations.some(text => otherCircuit.test(text)) ? undefined : circuitMethod(report, question);
-  return { report, question, method: circuit ?? feedbackMethod(report, question) };
+  let evidence = readMeasurementObservations(report);
+  // Only an explicit additive witness follow-up can reuse a preceding display report.
+  if (prior && evidence.length === 1 && evidence[0].source === "witness" && /\balso\b/i.test(report)
+    && !measurementRevision(observations.at(-1) ?? "")) {
+    const precedingReport = splitMeasurementInquiry(prior).filter(segment => !segment.endsWith("?") && !measurementQuestionStart.test(segment)).join(". ");
+    const earlier = readMeasurementObservations(precedingReport);
+    if (earlier.some(item => item.source === "displayRecording")
+      && earlier.every(item => item.source === "displayRecording" || item.source === "scanReadout")) evidence = [...earlier, ...evidence];
+  }
+  return { report, question, evidence, method: circuit ?? feedbackMethod(report, question, evidence) };
 }
 
 export function selectMeasurementMethod(observations: readonly string[]): Method | undefined {
@@ -100,6 +113,12 @@ export function measurementEvidenceGuidance(observations: readonly string[]): Co
   const inquiry = measurementInquiry(observations);
   if (!inquiry) return;
   const { report, question, method } = inquiry;
+  if (method === "filmedDisplay") {
+    const witness = inquiry.evidence?.find(item => item.source === "witness");
+    if (witness) return { ...methods.filmedDisplay, title: `The ${witness.member} was observed directly`,
+      detail: `The recording preserves the scanner readout. Separately, the witness saw the ${witness.member} ${witness.movement}. That is direct evidence of the reported travel.`,
+      nextChecks: ["Check whether the displayed channel is commanded or measured position and whether it covers the same mechanism and sweep as the witness observation."] };
+  }
   if (method === "signalOrigin" || method === "responseTiming") return contextualizeActuatorMethod(method, report, methods[method]);
-  return method ? methods[method] : actuatorEventGuidance(report, question);
+  return method ? methods[method] : actuatorEventGuidance(report, question, inquiry.evidence ?? []);
 }

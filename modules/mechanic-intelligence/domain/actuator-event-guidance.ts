@@ -1,5 +1,6 @@
 import { hasConflictingEventLabels, observedStationaryTravel, travelFromStop } from "./actuator-observations";
 import { actuatorSegments, assessActuatorProvenance, planActuatorCheck } from "./actuator-provenance";
+import type { MeasurementObservation } from "./measurement-observations";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import chapter from "../../../examples/engineering-chapters/model-process-control-feedback.json";
 
@@ -82,18 +83,7 @@ function truncatedIdleReading(report: string) {
   if (measured < target) return { target, measured, inferredChannel: /^it /i.test(parts[1]) };
 }
 
-// Link an unnamed log sample only to a single, adjacent engine-speed observation.
-// Sampling frequency and later observations are different evidence.
-const engineSpeedDip = /^(?:the |my )?(?:engine speed|engine rpm|rpm|revs|idle speed) (?:briefly )?(?:dipped|fell|sagged|dropped|blipped down)(?: (?:when|after|as) (?:the )?(?:fans?|a\/?c|compressor|load) (?:came on|kicked in|switched on|was applied))?$/i;
-const singleSample = /^(?:(?:(?:my|our|the) (?:log|trace|recording) (?:only )?(?:has|shows|contains)|(?:I|we) (?:only )?(?:captured|recorded|logged)) (?:just |only )?(?:(?:that|the) first|one|a single) (?:speed |rpm )?(?:point|sample|reading))$/i;
-
-function singleSpeedObservation(report: string) {
-  const statements = report.split(/[.!;]+(?:\s+|$)/).filter(Boolean);
-  return statements.length === 2 && engineSpeedDip.test(statements[0]) && singleSample.test(statements[1])
-    && /\b(?:only|just|one|single)\b/i.test(statements[1]);
-}
-
-function controlRecovery(report: string, question: string): ConsumerGuidance | undefined {
+function controlRecovery(report: string, question: string, evidence: MeasurementObservation[]): ConsumerGuidance | undefined {
   if (/\b(?:idle|loop|control|recovery|compensation)\b/i.test(question) && /\b(?:fail\w*|fault|recover\w*|compensat\w*|stuck)\b/i.test(question)) {
     const dip = truncatedIdleReading(report);
     if (dip) return { urgency: "UNDETERMINED", title: "The idle trace ended during a brief dip",
@@ -103,10 +93,18 @@ function controlRecovery(report: string, question: string): ConsumerGuidance | u
         " The recording ended before it showed whether speed recovered or stayed low.",
       nextChecks: ["Record target and actual idle speed over the same load change through the vehicle’s specified observation interval before judging recovery."], sources };
   }
-  if (/\b(?:too long|too slow|how long|response time|recovery time|slow to recover)\b/i.test(question) && singleSpeedObservation(report)) {
-    return { urgency: "UNDETERMINED", title: "Recovery time needs a speed trace",
+  const capture = evidence.find(item => item.source === "logger");
+  const aboutSpeed = /\b(?:recover\w*|come back up|return\w*|engine speed|idle|rpm)\b/i.test(question)
+    || /^(?:is (?:it|that) (?:taking too long|too slow)|how long did (?:it|that) take)\??$/i.test(question);
+  if (capture && evidence.length === 2 && aboutSpeed
+    && /\b(?:too long|too slow|how long|response time|recovery time|slow to recover)\b/i.test(question)) {
+    if (capture.window.kind === "single") return { urgency: "UNDETERMINED", title: "Recovery time needs a speed trace",
       detail: "You saw the engine speed dip. One recorded speed point cannot show when it returned to target or how long it stayed low.",
       nextChecks: ["Record target and actual engine speed together from before the dip until speed settles. Compare the elapsed time with the procedure for this vehicle and operating condition."], sources };
+    const { spacing, duration } = capture.window;
+    return { urgency: "UNDETERMINED", title: "Use the timestamped speeds to judge recovery",
+      detail: `The log captured ${spacing} for ${duration}. That gives the sample spacing and recording duration. Recovery time depends on when engine speed dipped and when it returned to target.`,
+      nextChecks: ["Share timestamps with target and actual engine speed through the dip and return. If recovery falls between samples, report the interval between the bracketing readings."], sources };
   }
   const targets = [...report.matchAll(setpoint)], speeds = [...report.matchAll(speedRecovery)];
   const idleSpeed = /\bidle\b/i.test(report) && /\b(?:actual (?:revs|rpm|idle speed)|measured (?:engine|idle) speed)\b/i.test(report);
@@ -194,8 +192,8 @@ function incompleteObservation(report: string, question: string): ConsumerGuidan
   }
 }
 
-export function actuatorEventGuidance(report: string, question: string): ConsumerGuidance | undefined {
-  return positionResult(report, question) ?? sensorComparison(report, question) ?? controlRecovery(report, question) ?? incompleteObservation(report, question);
+export function actuatorEventGuidance(report: string, question: string, evidence: MeasurementObservation[]): ConsumerGuidance | undefined {
+  return positionResult(report, question) ?? sensorComparison(report, question) ?? controlRecovery(report, question, evidence) ?? incompleteObservation(report, question);
 }
 
 // Preserve a concrete observation even when its relationship to the scan channel

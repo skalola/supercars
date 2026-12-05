@@ -1868,3 +1868,17 @@ test("requests a speed trace when an idle recovery question supplies one point",
   await expect(page.getByText(/Record target and actual engine speed together/)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("keeps an independent witness observation alongside a recorded scan value", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("The video shows readings from my scan tool. Does the video independently prove the arm moved?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("heading", { name: "The recording repeats the displayed signal" })).toBeVisible();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" })
+    .fill("I also watched the arm reach its stop. Does the video independently verify the arm position?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("heading", { name: "The arm was observed directly" })).toBeVisible();
+  await expect(page.getByText(/whether the displayed channel is commanded or measured/)).toBeVisible();
+});

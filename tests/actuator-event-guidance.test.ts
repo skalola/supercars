@@ -183,3 +183,38 @@ test("distinguishes a single recorded engine-speed point from an observed recove
     assert.doesNotMatch(answer(report + ask)?.detail ?? "", /one recorded speed point/i);
   }
 });
+
+test("separates a scanner recording from a witness account, including on an additive follow-up", () => {
+  const scan = "I screen-recorded my scan app during a flap sweep.";
+  const witness = "I also watched the flap reach its closed stop.";
+  const question = " Does the video independently prove the flap moved?";
+  for (const turns of [[scan + " " + witness + question], [witness + " " + scan + question], [scan, witness + question]]) {
+    const reply = measurementEvidenceGuidance(turns);
+    assert.match(reply!.detail, /scanner readout.*witness saw the flap reach its closed stop/i);
+    assert.match(reply!.nextChecks![0], /commanded or measured.*same mechanism and sweep/i);
+  }
+  for (const turns of [[scan, "Correction: " + witness + question],
+    [scan, "I also watched the flap reach its closed stop on the display." + question],
+    [scan + " I might also have seen the flap move." + question],
+    [scan + " " + witness + " My helper watched the rod move." + question],
+    ["I watched the rod move while my helper recorded the values on the scanner." + question]]) {
+    assert.doesNotMatch(measurementEvidenceGuidance(turns)?.title ?? "", /observed directly|repeats the displayed signal/);
+  }
+});
+
+test("uses sampling metadata without treating the observation window as recovery time", () => {
+  const dip = "Idle sagged under load. ";
+  const ask = " How long was recovery?";
+  const trace = answer(dip + "We logged one sample per second for twenty seconds." + ask)!;
+  assert.match(trace.detail, /one sample per second for twenty seconds/);
+  assert.match(trace.nextChecks![0], /timestamps with target and actual engine speed/);
+  assert.match(answer(dip + "The datalog ended on the very first dot." + ask)!.detail, /one recorded speed point/i);
+  for (const report of ["The fuel pressure dipped. My log has one sample per second for twenty seconds.",
+    dip + "The fan log has one sample per second for twenty seconds.",
+    dip + "We logged one sample per second for zero seconds.",
+    dip + "We logged one sample per second for twenty seconds. It recovered in four seconds.",
+    "Suppose idle sagged under load. I captured just one sample."]) {
+    assert.doesNotMatch(answer(report + ask)?.title ?? "", /timestamped speeds|needs a speed trace/);
+  }
+  assert.doesNotMatch(answer(dip + "I captured one sample. How long should brake pads last?")?.title ?? "", /needs a speed trace/);
+});

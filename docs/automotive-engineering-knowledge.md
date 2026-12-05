@@ -1062,3 +1062,16 @@ The five previous wording checks improved from 3/5 to 5/5. The earlier six inqui
 | One sample per second for twenty seconds, assess recovery time | Generic | Generic |
 
 Two of the six new replies satisfied the full criterion. Four still requested unspecified information. The fixed A1–A8 development assessment scored 4/38. The next engineering gap is representing the source, measured quantity and time coverage of each observation separately, so the assistant can use multiple observations and ask for the specific missing evidence.
+
+### Post-release check · Sources and time coverage of individual observations
+
+Routing v61 reads the evidence in each statement before choosing guidance. A recording can preserve a displayed channel, and a person can separately witness a mechanism reaching a stop. The reply explains what each source established and asks whether the channel and witness covered the same mechanism and sweep. An explicitly additive witness follow-up can reference the immediately preceding display report. An engine-speed log can supply a single point or a sampling interval and recording duration. A duration alone does not give a recovery time. Unrecognized statements prevent this interpretation from silently discarding competing evidence.
+
+| Consumer replay | Previous | v61 |
+|---|---:|---:|
+| Six previously reviewed source and timing inquiries | 2/6 | 6/6 |
+| Earlier five, six and eight inquiry sets | 19/19 | 19/19 |
+| Six new inquiries written after freezing the implementation | 0/6 | 4/6 |
+| Fixed A1–A8 development assessment | 4/38 | 4/38 |
+
+The [six new inquiries and review criteria](../examples/mechanic-training/measurement-observation-transfer-v1.json) exercise witness-first wording, a follow-up, a clipped trace and sample rates. W2 (“screen grab” plus a witness account) and W5 (a ten-second log at 5 Hz) received generic replies. The next gap is recognizing equivalent descriptions of evidence, including rate units and alternate word order, and binding them to the right observation. These small internal checks measure language transfer within the consumer Assistant.
