@@ -1,5 +1,7 @@
 import { hasConflictingEventLabels, observedStationaryTravel, travelFromStop } from "./actuator-observations";
 import { actuatorSegments, assessActuatorProvenance, planActuatorCheck } from "./actuator-provenance";
+import { asksAboutSpeedTiming } from "./rpm-log-interval";
+import type { MeasurementObservation } from "./measurement-observations";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import chapter from "../../../examples/engineering-chapters/model-process-control-feedback.json";
 
@@ -66,7 +68,54 @@ const addedLoad = /\b(?:load (?:came on|increased|was applied|was added)|(?:ball
 const automatic = /\bautomatic (?:mode|control|(?:rear )?levelling)\b/i;
 const effort = /\b(?:(?:controller|regulator) increased (?:its )?(?:output|effort)|(?:output|control) effort increased|(?:throttle|idle(?: air)?(?: control| valve)?) duty(?: cycle)? (?:climbed|rose|increased|went up))\b/i;
 
-function controlRecovery(report: string, question: string): ConsumerGuidance | undefined {
+const rpmReading = String.raw`(\d+(?:\.\d+)?)(?:\s*rpm)?`;
+const idleRequest = new RegExp(String.raw`^(?:(?:the )?(?:ecu|ecm|controller) (?:wanted|requested|commanded) ${rpmReading} at idle|(?:the )?(?:target idle|idle target|desired idle)(?: speed)? (?:was|stayed at|held at) ${rpmReading})$`, "i");
+const briefDip = new RegExp(String.raw`^(?:it|(?:the )?(?:tach(?:ometer)?|actual (?:idle speed|rpm|revs)|engine speed|idle)) (briefly |momentarily )?(?:fell|dipped|dropped) to ${rpmReading}( for (?:a (?:split second|moment|second)|an instant))?$`, "i");
+const stoppedCapture = /^(?:(?:I|we) (?:stopped|quit) (?:logging|recording)|(?:the |my |our )?(?:trace|log|recording|capture) (?:ended|stopped|cut off))$/i;
+
+function truncatedIdleReading(report: string) {
+  // Anchor the target, observed speed and capture end in order. A subsequent
+  // recovery or a different quantity must not be folded into the same reading.
+  const parts = report.split(/(?:[.!;]+(?:\s+|$)|,?\s+(?:and|before)\s+)/i).filter(Boolean);
+  if (parts.length !== 3 || !stoppedCapture.test(parts[2])) return;
+  const request = idleRequest.exec(parts[0]), actual = briefDip.exec(parts[1]);
+  if (!request || !actual || !(actual[1] || actual[3])) return;
+  const target = Number(request[1] ?? request[2]), measured = Number(actual[2]);
+  if (measured < target) return { target, measured, inferredChannel: /^it /i.test(parts[1]) };
+}
+
+function controlRecovery(report: string, question: string, evidence: MeasurementObservation[]): ConsumerGuidance | undefined {
+  if (/\b(?:idle|loop|control|recovery|compensation)\b/i.test(question) && /\b(?:fail\w*|fault|recover\w*|compensat\w*|stuck)\b/i.test(question)) {
+    const dip = truncatedIdleReading(report);
+    if (dip) return { urgency: "UNDETERMINED", title: "The idle trace ended during a brief dip",
+      detail: (dip.inferredChannel
+        ? `If ${dip.measured} rpm was actual engine speed, it briefly fell below the ${dip.target} rpm target.`
+        : `Measured idle briefly fell to ${dip.measured} rpm against the ${dip.target} rpm target.`) +
+        " The recording ended before it showed whether speed recovered or stayed low.",
+      nextChecks: ["Record target and actual idle speed over the same load change through the vehicle’s specified observation interval before judging recovery."], sources };
+  }
+  const capture = evidence.find(item => item.source === "logger");
+  const setting = evidence.find(item => item.source === "loggerSetting");
+  const timingOfDip = evidence.length === 2 && evidence.some(item => item.source === "reported") && asksAboutSpeedTiming(question);
+  if (timingOfDip && setting) {
+    const period = Number(setting.periodSeconds.toPrecision(4));
+    return { urgency: "UNDETERMINED", title: "Check the timestamps in the RPM log",
+      detail: `The logger setting corresponds to a nominal interval of ${period} ${period === 1 ? "second" : "seconds"} per sample. The setting alone establishes neither the actual spacing of the readings nor how quickly engine speed recovered.`,
+      nextChecks: ["Check the saved timestamps and target and actual engine speed from the dip through the return to target."], sources };
+  }
+  if (capture && timingOfDip) {
+    if (capture.window.kind === "single") return { urgency: "UNDETERMINED", title: "Recovery time needs a speed trace",
+      detail: "You saw the engine speed dip. One recorded speed point cannot show when it returned to target or how long it stayed low.",
+      nextChecks: ["Record target and actual engine speed together from before the dip until speed settles. Compare the elapsed time with the procedure for this vehicle and operating condition."], sources };
+    const { spacing, duration, periodSeconds, afterDip } = capture.window;
+    const period = Number(periodSeconds.toPrecision(4));
+    const cadence = /^(?:every|once|twice)\b/i.test(spacing) ? spacing : `at ${spacing}`;
+    const span = duration ? ` for ${duration}` : "";
+    const onset = afterDip ? " Logging began after the dip, so its onset may be missing." : "";
+    return { urgency: "UNDETERMINED", title: "Use the timestamped speeds to judge recovery",
+      detail: `The logger sampled ${cadence}${span}, with a nominal interval of ${period} ${period === 1 ? "second" : "seconds"} between samples.${onset} Recovery time depends on when engine speed dipped and when it returned to target.`,
+      nextChecks: ["Share timestamps with target and actual engine speed through the dip and return. If the onset is missing, include it in the next capture. If recovery falls between samples, report the interval between the bracketing readings."], sources };
+  }
   const targets = [...report.matchAll(setpoint)], speeds = [...report.matchAll(speedRecovery)];
   const idleSpeed = /\bidle\b/i.test(report) && /\b(?:actual (?:revs|rpm|idle speed)|measured (?:engine|idle) speed)\b/i.test(report);
   const closedLoopIdle = idleSpeed && /\bclosed[- ]loop\b/i.test(report) && !/\b(?:open[- ]loop|fuel[- ]?(?:trim|control|loop)|oxygen sensor)\b/i.test(report);
@@ -153,8 +202,8 @@ function incompleteObservation(report: string, question: string): ConsumerGuidan
   }
 }
 
-export function actuatorEventGuidance(report: string, question: string): ConsumerGuidance | undefined {
-  return positionResult(report, question) ?? sensorComparison(report, question) ?? controlRecovery(report, question) ?? incompleteObservation(report, question);
+export function actuatorEventGuidance(report: string, question: string, evidence: MeasurementObservation[]): ConsumerGuidance | undefined {
+  return positionResult(report, question) ?? sensorComparison(report, question) ?? controlRecovery(report, question, evidence) ?? incompleteObservation(report, question);
 }
 
 // Preserve a concrete observation even when its relationship to the scan channel

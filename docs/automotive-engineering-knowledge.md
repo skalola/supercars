@@ -1039,3 +1039,80 @@ The consumer path now uses a reported starting stop when interpreting a percenta
 | A1–A8 fixed development assessment | 4/38 | 4/38 |
 
 On fresh wording, the assistant used the starting closed stop, recognized 710 rpm against a 900 rpm target, and rejected elapsed-time claims across days and numbered runs. It still returned generic replies to a phone recording described as “numbers on the diagnostic tablet” and to a brief idle dip where the user stopped logging. The fresh cases were written internally. This check measures language transfer on a small sample. Field diagnostic competence and ASE exam readiness remain unverified.
+
+### Post-release check · Diagnostic readouts and incomplete idle traces
+
+Routing v59 identifies a recording of a scanner or diagnostic-tablet readout as evidence from that displayed channel. It asks for an independent view or measurement of the mechanism. For idle speed, a target followed by a brief dip and an explicitly ended capture supports a request for a longer target-and-actual trace. If the second channel is identified only as “it,” the reply makes the interpretation conditional on that reading being actual engine speed.
+
+The six wording checks carried forward from Sprint 6 improved from 4/6 to 6/6. We wrote five further inquiries after freezing the recognition logic and reviewed the last consumer reply against a criterion for each. The previous release met 1/5 and the candidate met 3/5. It still gave generic replies when the video was described as a movie of a live-data graph and when the user reported only one point after a fan load change without naming an idle target. These are internal development checks. The fixed A1–A8 development score remained 4/38.
+
+### Post-release check · Scan graphs and single speed readings
+
+Routing v60 treats a filmed scan graph as another copy of the displayed channel and asks for an independent observation of travel. When a user reports an engine-speed dip and only one logged speed point, the assistant explains why recovery time is unknown and asks for the target and actual speed over the same event. The single-point conclusion requires the sample to belong to the reported engine-speed change. Sampling frequency, a different sensor and an explicitly observed recovery are excluded.
+
+The five previous wording checks improved from 3/5 to 5/5. The earlier six inquiries and the eight saved transfer inquiries retained their expected conclusions. We then reviewed six internally written inquiries through the consumer reply path against criteria set before replay. A later correction for a saved scanner-report regression left all six new replies identical.
+
+| New inquiry evidence and requested inference | Previous reply | v60 reply |
+|---|---|---|
+| Clip of scanner position trace, verify shutter travel | Asked for an independent measurement, without identifying the clip’s source | Identified the readout and requested independent observation |
+| Screen recording of a scan app, prove flap motion | Generic | Generic |
+| RPM sag and a single reading, estimate recovery time | Generic | Explained the missing interval and requested both speed traces |
+| Datalog ends on the first dot, assess slow recovery | Generic | Generic |
+| Filmed readout plus a witness who saw the arm reach its stop, distinguish the two | Generic | Generic |
+| One sample per second for twenty seconds, assess recovery time | Generic | Generic |
+
+Two of the six new replies satisfied the full criterion. Four still requested unspecified information. The fixed A1–A8 development assessment scored 4/38. The next engineering gap is representing the source, measured quantity and time coverage of each observation separately, so the assistant can use multiple observations and ask for the specific missing evidence.
+
+### Post-release check · Sources and time coverage of individual observations
+
+Routing v61 reads the evidence in each statement before choosing guidance. A recording can preserve a displayed channel, and a person can separately witness a mechanism reaching a stop. The reply explains what each source established and asks whether the channel and witness covered the same mechanism and sweep. An explicitly additive witness follow-up can reference the immediately preceding display report. An engine-speed log can supply a single point or a sampling interval and recording duration. A duration alone does not give a recovery time. Unrecognized statements prevent this interpretation from silently discarding competing evidence.
+
+| Consumer replay | Previous | v61 |
+|---|---:|---:|
+| Six previously reviewed source and timing inquiries | 2/6 | 6/6 |
+| Earlier five, six and eight inquiry sets | 19/19 | 19/19 |
+| Six new inquiries written after freezing the implementation | 0/6 | 4/6 |
+| Fixed A1–A8 development assessment | 4/38 | 4/38 |
+
+The [six new inquiries and review criteria](../examples/mechanic-training/measurement-observation-transfer-v1.json) exercise witness-first wording, a follow-up, a clipped trace and sample rates. W2 (“screen grab” plus a witness account) and W5 (a ten-second log at 5 Hz) received generic replies. The next gap is recognizing equivalent descriptions of evidence, including rate units and alternate word order, and binding them to the right observation. These small internal checks measure language transfer within the consumer Assistant.
+
+### Post-release check · Sampling units and screen-capture terminology
+
+Routing v62 interprets reported logger rates in hertz, samples per unit time, and time between samples. It converts each to a nominal sample interval in seconds and keeps any stated recording duration separate. A capture explicitly started after an RPM dip can miss its onset. The assistant asks for timestamped target and actual engine speed to judge recovery. Screen captures remain attached to their reported source, and a separately witnessed endpoint remains a distinct observation.
+
+| Consumer replay | Previous | v62 |
+|---|---:|---:|
+| Six inquiries from the previous source-and-timing check | 4/6 | 6/6 |
+| Earlier source, timing and actuator regression inquiries | 25/25 | 25/25 |
+| Seven new internal inquiries, written after the recognition code was frozen | 0/7 | 4/7 |
+| Fixed A1–A8 development assessment | 4/38 | 4/38 |
+
+The [new inquiries and review criteria](../examples/mechanic-training/measurement-observation-transfer-v2.json) include a fractional frequency, a period in milliseconds, an omitted duration, and several image sources. Three replies remained generic. T1 referred to “its PID plot” across sentences. T5 described a logger configured to 20 Hz in the same sentence as the dip. T7 described a screen grab of a borescope view, where the original signal is a physical image. The remaining work is to link references to their original source and distinguish configured rates from observed timing. The small commercial-assistant replay and the fixed internal assessment do not establish ASE exam readiness.
+
+### Post-release check · Origin of saved evidence and configured sample rates
+
+Routing v63 links a reference such as “its PID plot” to an adjacent scanner observation in the same inquiry or in the preceding turn. A plot with no identified source prompts a question about the instrument and channel. A borescope frame can support a visible position at one instant if the mechanism and capture time are verified. A logger setting determines its nominal period. The actual sample spacing and recovery time require the saved timestamps and engine speeds. Generic references to valve travel now require valvetrain context before the camshaft diagnostic path takes precedence.
+
+| Consumer replay | Before | Final |
+|---|---:|---:|
+| Previous seven origin and sampling inquiries | 4/7 | 7/7 |
+| Earlier source, timing and actuator inquiries | 31/31 | 31/31 |
+| Seven new inquiries (O1–O7) | 0/7 | 4/7 |
+| Fixed A1–A8 assessment | 4/38 | 4/38 |
+
+The first frozen implementation met 3/7 of the new criteria. Two prompts about images and “valve travel” selected a valvetrain answer. Scoping that route to engine-valve evidence recovered O1; O6 still gave a generic answer. The 4/7 score includes that correction. Two of three additional inquiries written afterward met their criteria (B1–B3). The remaining gaps include following a reference through several sentences, reconciling a configured rate with an observed gap, and recognizing an image of a scanner or a recorded command when no physical response is visible. [Inquiry text and criteria](../examples/mechanic-training/measurement-observation-transfer-v3.json)
+
+### Post-release check · Configured cadence and saved RPM rows
+
+Routing v64 records the logger setting, observed row interval, RPM readings and held idle target separately. It compares the nominal period with the reported gap or computes the elapsed time between two labeled timestamps, including mixed time units. A follow-up can carry the setting forward when the user identifies the same log. A comparison requires an unambiguous channel and event.
+
+For a logger set to 10 Hz with RPM rows spaced 0.4 seconds apart, the nominal period is 0.1 seconds and the reported rows are 0.4 seconds apart. Recovery still requires speed values and a reference. If successive supplied readings go from below a held target to the target, the row interval bounds the time from the low reading to the observed return. The onset of the dip can precede the low reading.
+
+| Consumer replay | Previous | v64 |
+|---|---:|---:|
+| Previous source-check packet, including three routing controls | 6/10 | 7/10 |
+| Earlier source, sampling and actuator inquiries | 38/38 | 38/38 |
+| Six new internal timing inquiries written after the implementation was frozen | 0/6 | 4/6 |
+| Fixed A1–A8 development assessment | 4/38 | 4/38 |
+
+The [new inquiry text and criteria](../examples/mechanic-training/measurement-observation-transfer-v4.json) cover mixed units, matching intervals, missing targets and bounds on return. R2 (“half-second hole”) and R5 (three irregular timestamps) still received generic replies. Tests also check that reversed timestamps, conflicting intervals, hypothetical readings and other channels cannot establish an RPM recovery interval.

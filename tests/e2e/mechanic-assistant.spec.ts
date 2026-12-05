@@ -1848,3 +1848,71 @@ test("distinguishes a next-day motion observation in a mechanic follow-up", asyn
   await expect(page.getByText(/command and response were reported on different days/)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("explains what a phone video of diagnostic readouts establishes on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("My phone video is of the numbers on the diagnostic tablet. Can it independently show how far the wastegate rod travelled?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/adds no independent measurement of the mechanism/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
+
+test("requests a speed trace when an idle recovery question supplies one point", async ({ page }) => {
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("The revs blipped down when the fans came on. My log only has that first point. Is it taking too long to come back up?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("heading", { name: "Recovery time needs a speed trace" })).toBeVisible();
+  await expect(page.getByText(/Record target and actual engine speed together/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
+
+test("keeps an independent witness observation alongside a recorded scan value", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("The video shows readings from my scan tool. Does the video independently prove the arm moved?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("heading", { name: "The recording repeats the displayed signal" })).toBeVisible();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" })
+    .fill("I also watched the arm reach its stop. Does the video independently verify the arm position?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("heading", { name: "The arm was observed directly" })).toBeVisible();
+  await expect(page.getByText(/whether the displayed channel is commanded or measured/)).toBeVisible();
+});
+
+test("explains the interval of a scan log recorded after an RPM dip", async ({ page }) => {
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("I recorded a ten-second log at 5 Hz after the RPM dipped. Does ten seconds mean that is how long recovery took?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/0\.2 seconds between samples.*onset may be missing/)).toBeVisible();
+  await expect(page.getByText(/timestamps with target and actual engine speed/)).toBeVisible();
+});
+
+test("traces a screenshot back to the previous scanner observation on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" }).fill("The shutter moved on the scanner.");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" })
+    .fill("I saved a screengrab of its PID plot. Does this independently confirm shutter movement?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("heading", { name: "The recording repeats the displayed signal" })).toBeVisible();
+  await expect(page.getByText(/direct view or independent position measurement/)).toBeVisible();
+});
+
+test("compares saved RPM timing with the setting supplied before a mobile follow-up", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" }).fill("Idle dipped. My logger was set to 10 Hz. How fast did idle recover?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("heading", { name: "Check the timestamps in the RPM log" })).toBeVisible();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" })
+    .fill("From the same log, the saved RPM rows are at 1 second and 1.4 seconds. How long did idle recovery take?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/every 0\.1 seconds.*gap.*0\.4 seconds.*farther apart/)).toBeVisible();
+  await expect(page.getByText(/target RPM and actual RPM/)).toBeVisible();
+});

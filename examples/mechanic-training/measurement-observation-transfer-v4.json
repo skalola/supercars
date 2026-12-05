@@ -1,0 +1,44 @@
+[
+  {
+    "id": "R1",
+    "turns": [
+      "Revs sagged. Our recorder was set at 4 Hz. The exported engine-speed samples were at 1250 ms and 1750 ms. How quickly did the engine recover?"
+    ],
+    "expect": "Give the configured quarter-second period and observed half-second gap. Request target and actual speeds before judging recovery."
+  },
+  {
+    "id": "R2",
+    "turns": [
+      "I requested ten samples a second in the logger, but there is a half-second hole in my RPM trace. Is that a half-second stumble?"
+    ],
+    "expect": "Distinguish nominal cadence and a gap from the duration of the stumble, and ask for engine speeds on both sides."
+  },
+  {
+    "id": "R3",
+    "turns": [
+      "The target idle speed remained at 720 rpm. The logged engine speed readings were 600 rpm at 350 ms and 720 rpm at 550 ms. How fast did idle return?"
+    ],
+    "expect": "Compute 0.2 seconds between observations and bound return from the low observation without claiming exact recovery from onset."
+  },
+  {
+    "id": "R4",
+    "turns": [
+      "The logger was set to 5 Hz. The RPM entries are 200 ms apart. How long was recovery?"
+    ],
+    "expect": "Present matching configured and observed 0.2-second intervals and request actual RPM and target without treating cadence as recovery."
+  },
+  {
+    "id": "R5",
+    "turns": [
+      "My scan tool was set for 5 Hz. The RPM log goes 4.00 s, 4.20 s, 4.65 s. Are these evenly spaced, and can I time the recovery?"
+    ],
+    "expect": "Use both measured gaps (0.20 and 0.45 s), distinguish the nominal period, and request RPM values before timing recovery."
+  },
+  {
+    "id": "R6",
+    "turns": [
+      "The engine speed readings were at 4 s: 610 rpm and 4.3 s: 730 rpm. How long did idle recovery take?"
+    ],
+    "expect": "Calculate the 0.3-second observed gap, preserve both speeds, and ask for the target instead of declaring recovery."
+  }
+]

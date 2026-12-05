@@ -119,5 +119,233 @@ test("compares only the adjacent dated capture with a reported next-day response
 test("traces a camera pointed at a scan display to the original channel", () => {
   const report = "The wastegate scan value rose. We filmed only the scanner screen.";
   assert.match(answer(report + " Can I verify rod position from that?")!.detail, /no independent measurement/);
-  assert.doesNotMatch(answer(report.replace("the scanner screen", "the wastegate rod") + " Can I verify rod position from that?")?.title ?? "", /camera recorded the displayed/);
+  assert.doesNotMatch(answer(report.replace("the scanner screen", "the wastegate rod") + " Can I verify rod position from that?")?.title ?? "", /displayed signal/);
+});
+
+test("distinguishes a video of diagnostic readouts from a physical position recording", () => {
+  const question = " Can it independently show how far the wastegate rod travelled?";
+  for (const report of ["My phone video is of the numbers on the diagnostic tablet.",
+    "The video shows readings from my scan tool.", "I recorded the values shown on the scanner."]) {
+    const result = answer(report + question);
+    assert.match(result!.title, /displayed signal/);
+    assert.match(result!.nextChecks![0], /direct view or independent position/);
+  }
+  for (const report of ["I filmed the rod with the diagnostic tablet.", "The tablet video shows the linkage moving.",
+    "I might have filmed the values on the scanner.", "The video shows readings from my scanner and direct footage of the rod."]) {
+    assert.doesNotMatch(answer(report + question)?.title ?? "", /displayed signal/);
+  }
+});
+
+test("bounds an idle dip to a trace that ends before recovery can be judged", () => {
+  const question = " Can I call the idle control a failure?";
+  for (const report of ["The ECU wanted 810 at idle. It fell to 650 for a split second and I stopped logging.",
+    "Target idle was 810 rpm. The tach briefly dropped to 650 rpm before the recording ended."]) {
+    const result = answer(report + question);
+    assert.match(result!.detail, /650 rpm.*810 rpm/);
+    assert.match(result!.nextChecks![0], /target and actual idle speed/);
+  }
+  for (const report of ["Target idle was 810 rpm. The tach stayed at 650 rpm until the recording ended.",
+    "Target idle was 810 rpm. Pressure briefly dropped to 650 kPa before the recording ended.",
+    "Target idle was 810 rpm. The tach briefly dropped to 650 rpm, then recovered to target before the recording ended.",
+    "Target idle was 810 rpm. If the tach briefly dropped to 650 rpm before the recording ended.",
+    "Target idle was 810 rpm. The tach briefly dropped to 950 rpm before the recording ended."]) {
+    assert.doesNotMatch(answer(report + question)?.title ?? "", /trace ended/i);
+  }
+});
+
+test("identifies the recorded graph as a scan channel independently of the camera used", () => {
+  const question = " Can that confirm that the wastegate arm physically opened?";
+  for (const report of ["A buddy took a movie of the live-data graph on my scan tablet.",
+    "The scanner reports the shutter opened. I took a photo of the position plot on the diagnostic tablet.", "My clip shows the PID graph from the scan tool."]) {
+    assert.match(answer(report + question)!.title, /displayed signal/);
+  }
+  for (const report of ["I took a movie of the wastegate rod using my scan tablet.",
+    "I took a movie of the live-data graph and the rod moving beside it.",
+    "I took a movie of the live-data graph on my scan tablet. My helper watched the arm move.",
+    "I might have taken a photo of the position plot on the diagnostic tablet."]) {
+    assert.doesNotMatch(answer(report + question)?.title ?? "", /displayed signal/);
+  }
+});
+
+test("distinguishes a single recorded engine-speed point from an observed recovery interval", () => {
+  const ask = " Is it taking too long to come back up?";
+  for (const report of ["The revs blipped down when the fans came on. My log only has that first point.",
+    "Engine speed dipped after the compressor came on. I captured just one sample."]) {
+    const r = answer(report + ask)!;
+    assert.match(r.detail, /one recorded speed point/i);
+    assert.match(r.nextChecks![0], /target and actual engine speed/i);
+  }
+  for (const report of ["Engine speed dipped. The pressure log only has one sample.",
+    "Engine speed dipped. My log has one sample per second.",
+    "Engine speed dipped. I captured just one sample. It recovered five seconds later.",
+    "If the revs fell when the fans came on. My log only has that first point.",
+    "Fan speed dipped. I captured just one sample."]) {
+    assert.doesNotMatch(answer(report + ask)?.detail ?? "", /one recorded speed point/i);
+  }
+});
+
+test("separates a scanner recording from a witness account, including on an additive follow-up", () => {
+  const scan = "I screen-recorded my scan app during a flap sweep.";
+  const witness = "I also watched the flap reach its closed stop.";
+  const question = " Does the video independently prove the flap moved?";
+  for (const turns of [[scan + " " + witness + question], [witness + " " + scan + question], [scan, witness + question]]) {
+    const reply = measurementEvidenceGuidance(turns);
+    assert.match(reply!.detail, /scanner readout.*witness saw the flap reach its closed stop/i);
+    assert.match(reply!.nextChecks![0], /commanded or measured.*same mechanism and sweep/i);
+  }
+  for (const turns of [[scan, "Correction: " + witness + question],
+    [scan, "I also watched the flap reach its closed stop on the display." + question],
+    [scan + " I might also have seen the flap move." + question],
+    [scan + " " + witness + " My helper watched the rod move." + question],
+    ["I watched the rod move while my helper recorded the values on the scanner." + question]]) {
+    assert.doesNotMatch(measurementEvidenceGuidance(turns)?.title ?? "", /observed directly|repeats the displayed signal/);
+  }
+});
+
+test("uses sampling metadata without treating the observation window as recovery time", () => {
+  const dip = "Idle sagged under load. ";
+  const ask = " How long was recovery?";
+  const trace = answer(dip + "We logged one sample per second for twenty seconds." + ask)!;
+  assert.match(trace.detail, /one sample per second for twenty seconds/);
+  assert.match(trace.nextChecks![0], /timestamps with target and actual engine speed/);
+  assert.match(answer(dip + "The datalog ended on the very first dot." + ask)!.detail, /one recorded speed point/i);
+  for (const report of ["The fuel pressure dipped. My log has one sample per second for twenty seconds.",
+    dip + "The fan log has one sample per second for twenty seconds.",
+    dip + "We logged one sample per second for zero seconds.",
+    dip + "We logged one sample per second for twenty seconds. It recovered in four seconds.",
+    "Suppose idle sagged under load. I captured just one sample."]) {
+    assert.doesNotMatch(answer(report + ask)?.title ?? "", /timestamped speeds|needs a speed trace/);
+  }
+  assert.doesNotMatch(answer(dip + "I captured one sample. How long should brake pads last?")?.title ?? "", /needs a speed trace/);
+});
+
+test("equates sampling frequencies and periods while identifying the actual measurement window", () => {
+  const ask = " How long did recovery take?";
+  for (const report of ["I recorded a ten-second log at 5 Hz after the RPM dipped.",
+    "After the RPM dipped, we logged at five samples per second for 10 s.",
+    "Engine speed dipped. We recorded every 200 ms for ten seconds.",
+    "Engine speed dipped. We recorded for 10 seconds at 300 samples/min."]) {
+    const reply = answer(report + ask)!;
+    assert.match(reply.detail, /0\.2 seconds between samples/);
+    assert.match(reply.nextChecks![0], /timestamps with target and actual engine speed/);
+    assert.equal(reply.detail.includes("onset may be missing"), /after the RPM dipped/i.test(report));
+  }
+  const rateOnly = answer("RPM dipped. We sampled at 8 Hz." + ask)!;
+  assert.match(rateOnly.detail, /0\.125 seconds between samples/);
+  assert.doesNotMatch(rateOnly.detail, /for .*seconds/);
+  const slow = answer("Idle dipped. We logged at 0.5 Hz for one minute." + ask)!;
+  assert.match(slow.detail, /2 seconds between samples/);
+  for (const report of ["I recorded a ten-second fan pressure log at 5 Hz after the RPM dipped.",
+    "I might have recorded a ten-second log at 5 Hz after the RPM dipped.",
+    "Engine speed dipped. I recorded at 0 Hz for ten seconds.",
+    "Engine speed dipped. The solenoid switched at 5 Hz for ten seconds.",
+    "Engine speed dipped. We logged at 5 Hz for 0 s.",
+    "Engine speed dipped. I recorded at 5 Hz or 10 Hz for five seconds.",
+    "Engine speed dipped. We recorded a ten-second log at 5 Hz. It recovered in two seconds."]) {
+    assert.doesNotMatch(answer(report + ask)?.detail ?? "", /between samples/);
+  }
+});
+
+test("keeps screen-capture aliases attached to a diagnostic source", () => {
+  const ask = " Is that independent evidence of valve travel?";
+  for (const medium of ["screenshot", "screen grab", "screen-grab", "screen capture"]) {
+    const result = answer(`In person, I watched the valve close. We saved a ${medium} of our scan data.` + ask)!;
+    assert.match(result.detail, /scanner readout.*witness saw the valve close/);
+  }
+  for (const report of ["I saved a screen grab of the inspection camera.",
+    "I saved a screen grab of the scanner and the rod beside it.",
+    "I might have saved a screen grab of the scan data."]) {
+    assert.doesNotMatch(answer(report + ask)?.title ?? "", /repeats the displayed signal/);
+  }
+});
+
+test("binds a saved plot only to the adjacent reported scanner channel", () => {
+  const display = "The shutter moved on the scanner.";
+  const followUp = "I saved a screenshot of its PID plot. Does it independently confirm shutter movement?";
+  for (const turns of [[display + " " + followUp], [display, followUp]]) {
+    const reply = measurementEvidenceGuidance(turns)!;
+    assert.match(reply.detail, /preserves the diagnostic readout/);
+    assert.match(reply.nextChecks![0], /direct view or independent position measurement/);
+  }
+  assert.match(answer(followUp)!.title, /Identify the source/);
+  for (const turns of [[display, "Correction: " + followUp], ["If the shutter moved on the scanner.", followUp],
+    [display + " We switched to another tool. " + followUp]]) {
+    assert.doesNotMatch(measurementEvidenceGuidance(turns)?.title ?? "", /repeats the displayed signal/);
+  }
+});
+
+test("attributes camera pixels to the inspected mechanism and limits one frame to an instant", () => {
+  const ask = " Does that independently confirm the position?";
+  for (const report of ["I saved a screengrab of a borescope feed showing the flap open.",
+    "The frame from our inspection camera shows the rod closed.", "We took a photo of the endoscope view showing the valve shut."]) {
+    const reply = answer(report + ask)!;
+    assert.match(reply.detail, /position at that instant/);
+    assert.match(reply.nextChecks![0], /mechanism in view.*frame time/);
+  }
+  for (const report of ["I might have saved a screengrab of a borescope feed showing the flap open.",
+    "I saved a screenshot of the borescope overlay saying the flap was open.",
+    "A frame from the inspection camera shows the scanner display.",
+    "I saved a screenshot of the borescope showing the flap open or closed."]) {
+    assert.doesNotMatch(answer(report + ask)?.detail ?? "", /position at that instant/);
+  }
+});
+
+test("converts configured logger cadence without claiming an observed trace", () => {
+  const ask = " Is that how fast the idle recovered?";
+  for (const report of ["Engine speed dipped and my logger was set to 20 Hz.",
+    "Revs fell. We configured the data logger for every 50 ms.", "Idle sagged. Our sample rate was set at 1200 samples/min."]) {
+    const reply = answer(report + ask)!;
+    assert.match(reply.detail, /setting.*0\.05 seconds per sample/i);
+    assert.match(reply.nextChecks![0], /saved timestamps.*target and actual/);
+    assert.doesNotMatch(reply.detail, /logger sampled|recorded for/i);
+  }
+  for (const report of ["Engine speed dipped and my logger might have been set to 20 Hz.",
+    "Fan speed dipped and my logger was set to 20 Hz.", "RPM dipped. The solenoid was set to 20 Hz.",
+    "RPM dipped and my logger was set to 0 Hz.", "RPM dipped. The logger was set to 20 Hz or 40 Hz."]) {
+    assert.doesNotMatch(answer(report + ask)?.detail ?? "", /nominal interval/i);
+  }
+});
+
+test("uses saved RPM spacing alongside a requested logger rate without inferring recovery or dropped samples", () => {
+  const setting = "The scan logger was configured for 10 Hz";
+  const rows = "the saved RPM rows are 400 ms apart";
+  const ask = " How fast did the engine recover?";
+  for (const report of [setting + ", but " + rows, rows + " while " + setting, setting + ". " + rows,
+    setting + ". The RPM timestamps are at 0 seconds and 400 milliseconds"]) {
+    const reply = answer("Idle dipped. " + report + "." + ask)!;
+    assert.match(reply.detail, /every 0\.1 seconds.*gap.*0\.4 seconds.*farther apart/);
+    assert.match(reply.nextChecks![0], /target RPM and actual RPM/);
+    assert.doesNotMatch(reply.detail, /dropped|missed samples/);
+  }
+  for (const report of [setting + ", but the saved pressure rows are 0.4 seconds apart",
+    setting + ". If the saved RPM rows are 0.4 seconds apart", setting + ". " + rows + " on a different run",
+    setting + ". The RPM timestamps are at 3 seconds and 1 second", setting + ". " + rows + ". The RPM rows are 0.9 seconds apart",
+    setting + ". The fan logger was set to 4 Hz. " + rows]) {
+    assert.doesNotMatch(answer("Idle dipped. " + report + "." + ask)?.detail ?? "", /gap between the saved RPM rows/);
+  }
+});
+
+test("bounds a return only when the timestamped RPM readings identify the held target", () => {
+  const ask = " How long did idle recovery take?";
+  const rows = "The saved RPM rows were 680 rpm at 2.0 s and 800 rpm at 2.4 s.";
+  const target = "The idle target stayed at 800 rpm. ";
+  const reply = answer(target + rows + ask)!;
+  assert.match(reply.detail, /680 to 800 rpm.*at most 0\.4 seconds/);
+  assert.match(reply.nextChecks![0], /onset timestamp.*stayed at target/);
+  const timeFirst = "The engine speed rows were at 2000 ms: 680 rpm and 2.4 s: 800 rpm.";
+  assert.equal(answer(target + timeFirst + ask)!.detail, reply.detail);
+  assert.match(answer(rows + ask)!.nextChecks![0], /What was the target RPM/);
+  for (const report of [target + rows.replace("800 rpm at", "790 rpm at"),
+    target + rows.replace("680 rpm at", "800 rpm at"), target + rows.replace("2.4 s", "2.0 s"),
+    target + rows + " The target changed.", target + rows.replace("680 rpm", "680 psi")]) {
+    assert.doesNotMatch(answer(report + ask)?.detail ?? "", /at most/);
+  }
+});
+
+test("carries a configuration into an explicitly linked RPM log follow-up", () => {
+  const preceding = "Idle dipped. I set the logger to 5 Hz. How fast did idle recover?";
+  const rows = "The saved RPM rows are 400 ms apart. How long did idle recovery take?";
+  const linked = measurementEvidenceGuidance([preceding, "From the same log, " + rows])!;
+  assert.match(linked.detail, /every 0\.2 seconds.*gap.*0\.4 seconds/);
+  assert.doesNotMatch(measurementEvidenceGuidance([preceding, rows])?.detail ?? "", /logger setting/);
 });
