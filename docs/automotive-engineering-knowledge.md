@@ -1142,3 +1142,15 @@ Routing v66 uses the same clock arithmetic for RPM and throttle-position sensor 
 | Fixed A1–A8 development assessment | 4/38 | 4/38 |
 
 The [six new inquiries and scoring criteria](../examples/mechanic-training/measurement-observation-transfer-v6.json) were written after freezing the parser and evaluated through the consumer reply path. T5 combined a commanded throttle change with a separately worded feedback gap. The Assistant requested aligned signals but omitted the 0.25-second gap. The next capability to evaluate is interpreting separately reported command and feedback intervals while retaining each signal's source and clock. These internal results measure a narrow skill and provide no estimate of an ASE exam score.
+
+### Post-release check · Command changes and gaps in throttle feedback
+
+Routing v67 tracks a reported throttle command transition separately from recorded position. It can describe a gap or sample spacing using timestamps from the channel that supplied them. It carries a previous command into a feedback inquiry when the user explicitly identifies the same log. A delay still requires the same event and an aligned time reference. Device labels such as “logger A” and “logger B” survive the step that removes multiple-choice answer options.
+
+| Consumer replay | v66 | Initial v67 | Final v67 |
+|---|---:|---:|---:|
+| Previous six RPM and throttle inquiries | 5/6 | 6/6 | 6/6 |
+| Six fresh command and feedback inquiries | 0/6 | 4/6 | 5/6 |
+| Fixed A1–A8 development assessment | 4/38 | 4/38 | 4/38 |
+
+Across 60 earlier source and timing inquiries all final replies matched v66. In the [new inquiries](../examples/mechanic-training/measurement-observation-transfer-v7.json), C6 exposed a parsing error: the Assistant treated logger labels as answer options and discarded the question about their clocks. The final result on C6 includes a fix made after seeing that case. C5 still drew a generic question for a “throttle demand PID” and unnamed “feedback PID.” The next evaluation should test how the Assistant identifies a scan-tool channel and what it asks when the label could refer to several signals.

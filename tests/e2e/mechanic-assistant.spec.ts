@@ -1936,3 +1936,13 @@ test("keeps a blank throttle reading unknown in a mobile diagnostic inquiry", as
   await expect(page.getByText(/0\.06 seconds, 0\.14 seconds.*0%, missing, 15%/)).toBeVisible();
   await expect(page.getByText(/Compare commanded throttle position with measured feedback/)).toBeVisible();
 });
+
+test("attributes a throttle feedback gap to the sensor on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("Commanded throttle goes from 5% to 25%. The TPS export is blank from 600 ms until 850 ms. Did the throttle lag the command by a quarter second?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/requested throttle position changed from 5% to 25%.*gap in measured throttle position lasted 0\.25 seconds/)).toBeVisible();
+  await expect(page.getByText(/common clock from the same sweep/)).toBeVisible();
+});

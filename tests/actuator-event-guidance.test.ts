@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { measurementEvidenceGuidance } from "../modules/mechanic-intelligence/domain/measurement-evidence-guidance";
 
+import { measurementQuestionStem } from "../modules/mechanic-intelligence/domain/measurement-report";
+
 const witness = "During the same sweep the shutter was commanded closed, but an independent camera confirmed the shutter stayed open.";
 const ask = " What does this show about movement?";
 const answer = (message: string) => measurementEvidenceGuidance([message]);
@@ -424,4 +426,51 @@ test("keeps clock formats, units and command channels distinct", () => {
   const mixed = answer("TPS sample times: 0s / 1s. RPM sample times: 1s / 4s. Are the samples evenly spaced?")!;
   assert.match(mixed.detail, /within each trace separately/);
   assert.doesNotMatch(mixed.detail, /consecutive gaps/);
+});
+
+test("assigns a feedback gap to its channel in either clause order", () => {
+  const command = "Commanded throttle goes from 5% to 25% at 0.6s";
+  const feedback = "the TPS export is blank from 600 ms until 850 ms";
+  for (const report of [command + ". " + feedback, feedback + ". " + command, command + ", but " + feedback,
+    feedback.replace("from 600 ms until", "between 600 ms and") + " and " + command]) {
+    const reply = answer(report + ". Did the throttle lag the command?")!;
+    assert.match(reply.detail, /requested throttle position changed from 5% to 25% at 0\.6s on the command clock/);
+    assert.match(reply.detail, /gap in measured throttle position lasted 0\.25 seconds.*cannot establish a response delay/);
+    assert.match(reply.nextChecks![0], /common clock.*same sweep/);
+  }
+});
+
+test("keeps command samples, feedback readings and missing spans distinct", () => {
+  const report = "The commanded throttle trace has a gap from 10s to 11s. TPS samples were at 1s: 0% / 1.2s: 18%.";
+  const reply = answer(report + " Is that a one-second delay?")!;
+  assert.match(reply.detail, /gap in commanded throttle position lasted 1 second.*measured throttle position readings are 0\.2 seconds.*0%, 18%/);
+  for (const other of [report.replace("commanded throttle", "pedal position"), report.replace("TPS samples", "RPM samples"),
+    report.replace("has a gap", "might have a gap"), report + " The TPS trace has a 100 ms gap."]) {
+    assert.doesNotMatch(answer(other + " Did it lag?")?.title ?? "", /Compare throttle command with measured position/);
+  }
+});
+
+test("links a prior command only when the feedback identifies the same log", () => {
+  const prior = "Requested throttle went from 10% to 40%. Did it move?";
+  const followUp = "The TPS trace was empty between 2s and 2.3s. Was the response delayed?";
+  const linked = measurementEvidenceGuidance([prior, "From the same log, " + followUp])!;
+  assert.match(linked.detail, /10% to 40%.*0\.3 seconds/);
+  for (const message of [followUp, "Correction. " + followUp]) {
+    assert.doesNotMatch(measurementEvidenceGuidance([prior, message])?.detail ?? "", /10% to 40%/);
+  }
+});
+
+test("requires a verified common time reference when the reported clocks were never synchronized", () => {
+  const report = "The commanded throttle changed on logger A. The actual position changed on logger B. ";
+  assert.match(answer(report + "The clocks were never synchronized. Is the delay 200ms?")!.detail, /unknown clock offset.*response delay is unknown/);
+  for (const condition of ["If the clocks were not synchronized", "Both clocks were synchronized", "I do not know if the clocks were aligned"]) {
+    assert.doesNotMatch(answer(report + condition + ". Is the delay 200ms?")?.detail ?? "", /unknown clock offset is part/);
+  }
+});
+
+test("retains named recording channels while excluding subsequent multiple-choice suggestions", () => {
+  const stem = "Command on logger A. Feedback on logger B. Which record shows motion?";
+  assert.equal(measurementQuestionStem(stem + " A. Command B. Feedback"), stem);
+  assert.equal(measurementQuestionStem("Choose one A. trace B. snapshot"), "Choose one");
+  assert.equal(measurementQuestionStem("Choose one A) trace B) snapshot"), "Choose one");
 });

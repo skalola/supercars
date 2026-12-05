@@ -37,6 +37,9 @@ const methods = {
   differentDays: { urgency: "UNDETERMINED", title: "The dates do not establish an opening or closing delay",
     detail: "The command and response were reported on different days. There is no matched command and movement from a single test with a common time base.",
     nextChecks: ["Record the command transition and measured movement together during one test, using synchronized timestamps."], sources: [scopeSource] },
+  unalignedClocks: { urgency: "UNDETERMINED", title: "Align the recording clocks before measuring delay",
+    detail: "Each timestamp is relative to its own recording clock. An unknown clock offset is part of the apparent time difference, so the response delay is unknown.",
+    nextChecks: ["Capture the command and measured response on a common clock during one event, or align both recordings using a verified timing reference."], sources: [scopeSource] },
   responseTiming: { urgency: "UNDETERMINED", title: "Compare request and response on one time base",
     detail: "One position sample cannot distinguish delayed motion from a failure to move. Separate clocks require synchronization before their timestamps can establish a delay.",
     nextChecks: ["Use aligned request and measured-response traces from the same event over the applicable observation interval. The vehicle procedure supplies any permitted response time."], sources: [scopeSource] },
@@ -86,6 +89,8 @@ function feedbackMethod(report: string, question: string, evidence: MeasurementO
   if (/\b(?:delay\w*|latency|milliseconds?|response time|how long)\b/i.test(question)) {
     const captures = timingAcrossCaptures(report);
     if (captures) return captures === "day" ? "differentDays" : "differentRuns";
+    const clocksUnaligned = /^(?:the |our |both )?(?:logger |recording )?clocks (?:were |are )(?:never |not |un)(?:synchroni[sz]ed|aligned)$/i;
+    if (splitMeasurementInquiry(report).some(statement => clocksUnaligned.test(statement.replace(/[.!]$/, "")))) return "unalignedClocks";
     if (/\b(?:sample|trace|log|clock|recorder|timestamp|timeline)\b/i.test(report)) return "responseTiming";
   }
   if (/\b(?:sensor|scan|scanner|display|pid|feedback)\b/i.test(report)

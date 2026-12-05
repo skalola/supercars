@@ -3,9 +3,10 @@ import { logTimePattern, logTimeUnit, readLogTime } from "./sampling-window";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import type { MeasurementObservation } from "./measurement-observations";
 
-type LogChannel = "rpm" | "throttlePosition";
+type LogChannel = "rpm" | "throttlePosition" | "throttleCommand";
 export type LogFact =
   | ({ source: "rowInterval"; channel: LogChannel; reportedHole?: boolean } & LogIntervals)
+  | { source: "commandChange"; channel: "throttleCommand"; from: number; to: number; at?: string }
   | { source: "idleTarget"; rpm: number }
   | { source: "loggerSetting"; periodSeconds: number };
 
@@ -15,22 +16,31 @@ function logPatterns(channel: string) {
   const subject = String.raw`${logName} (?:has|had|shows) `;
   const hole = "(?:hole|gap|dropout|empty stretch)";
   // Only explicit missing-data language makes two endpoints a coverage gap.
-  const endpoints = String.raw`(?:between (${logTimePattern}|\d+(?:\.\d+)?) and (${logTimePattern})|from (${logTimePattern}|\d+(?:\.\d+)?) to (${logTimePattern}))`;
+  const endpoints = String.raw`(?:between (${logTimePattern}|\d+(?:\.\d+)?) and (${logTimePattern})|from (${logTimePattern}|\d+(?:\.\d+)?) (?:to|until) (${logTimePattern}))`;
   return {
     stated: new RegExp(String.raw`^${rows} (?:are|were|appear) (?:spaced )?(.+?) apart$`, "i"),
     stamps: new RegExp(String.raw`^(?:${rows} (?:are|were|occurred|appear)(?: at)? |(?:${rows}|${logName})(?: goes| shows| reads| lists|:)\s*)(.+)$`, "i"),
     labeled: new RegExp(String.raw`^${rows}\s*(?:\((${logTimeUnit})\)|in (${logTimeUnit})):\s*(.+)$`, "i"),
     hole: new RegExp(String.raw`^(?:(?:there(?: is| was|['’]s)|I (?:see|saw|have)) (?:a |an )?(${logTimePattern}) ${hole} in ${logName}|${subject}(?:a |an )?(${logTimePattern}) ${hole})$`, "i"),
-    endpoints: new RegExp(String.raw`^${subject}(?:(?:a |an )?${hole}|no (?:samples|rows|readings)) ${endpoints}$`, "i"),
+    endpoints: new RegExp(String.raw`^${logName} (?:(?:has|had|shows) (?:(?:a |an )?${hole}|no (?:samples|rows|readings))|(?:is|was) (?:blank|empty|missing)) ${endpoints}$`, "i"),
   };
 }
+const commandName = "(?:(?:commanded|requested|target) throttle(?: (?:angle|position))?|throttle (?:command|request|target))";
 const channels = [
   { channel: "rpm", unit: "rpm", patterns: logPatterns("(?:rpm|engine[- ]speed)") },
-  { channel: "throttlePosition", unit: "%", patterns: logPatterns("(?:tps|throttle[- ]position sensor|measured throttle[- ]position)") },
+  { channel: "throttleCommand", unit: "%", patterns: logPatterns(commandName) },
+  { channel: "throttlePosition", unit: "%", patterns: logPatterns("(?:tps|throttle[- ]position sensor|(?:actual|measured) throttle[- ]position|throttle[- ]position feedback)") },
 ] as const;
+const commandStep = new RegExp(String.raw`^(?:the |my |our )?${commandName} (?:goes|went|steps?|stepped|changes?|changed|jumps?|jumped|moves?|moved) from (\d+(?:\.\d+)?)\s*% to (\d+(?:\.\d+)?)\s*%(?: at (${logTimePattern}))?$`, "i");
 const idleTarget = /^(?:the )?(?:idle target|target idle(?: speed)?) (?:stayed at|was held at|remained at) (\d+(?:\.\d+)?)\s*rpm$/i;
 
 export function readLogFact(statement: string): LogFact | undefined {
+  const step = commandStep.exec(statement);
+  if (step) {
+    const from = Number(step[1]), to = Number(step[2]);
+    if (from <= 100 && to <= 100 && from !== to) return { source: "commandChange", channel: "throttleCommand", from, to, at: step[3] };
+    return;
+  }
   const target = idleTarget.exec(statement);
   if (target && Number.isFinite(Number(target[1])) && Number(target[1]) > 0) return { source: "idleTarget", rpm: Number(target[1]) };
   for (const { channel, unit, patterns } of channels) {
@@ -68,7 +78,43 @@ function secondsText(seconds: number) {
   return `${rounded} ${rounded === 1 ? "second" : "seconds"}`;
 }
 
+type TimedRows = Extract<LogFact, { source: "rowInterval" }>;
+
+function describeThrottleTrace(row: TimedRows) {
+  const label = row.channel === "throttlePosition" ? "measured throttle position" : "commanded throttle position";
+  if (row.reportedHole) return `The gap in ${label} lasted ${secondsText(row.gaps[0])}. The channel has no readings inside that interval.`;
+  const spacing = row.gaps.map(secondsText).join(", ");
+  const values = row.values?.map(value => value === null ? "missing" : `${value}%`).join(", ");
+  const timing = row.gaps.length === 1 ? `The ${label} readings are ${spacing} apart.` : `The intervals between ${label} readings are ${spacing}.`;
+  return timing + (values ? ` The recorded values in order are ${values}.` : "");
+}
+
+function throttleComparison(evidence: MeasurementObservation[], question: string): ConsumerGuidance | undefined {
+  if (!/\b(?:lag\w*|delay\w*|late|response|respond\w*|latency|mov\w*|stuck|stick\w*|follow\w*|how long|timing|gap|missing|blank)\b/i.test(question)) return;
+  if (evidence.length !== 2) return;
+  const command = evidence.find((item): item is TimedRows | Extract<LogFact, { source: "commandChange" }> =>
+    item.source === "commandChange" || (item.source === "rowInterval" && item.channel === "throttleCommand"));
+  const feedback = evidence.find((item): item is TimedRows => item.source === "rowInterval" && item.channel === "throttlePosition");
+  if (!command || !feedback) return;
+  let request: string;
+  if (command.source === "commandChange") {
+    request = `The requested throttle position changed from ${command.from}% to ${command.to}%${command.at ? ` at ${command.at} on the command clock` : ""}.`;
+  } else {
+    request = describeThrottleTrace(command);
+  }
+  const conclusion = /\b(?:smooth\w*|stick\w*|stuck)\b/i.test(question)
+    ? "The throttle’s motion between feedback readings is unknown."
+    : "These observations alone cannot establish a response delay.";
+  return { urgency: "UNDETERMINED", title: "Compare throttle command with measured position",
+    detail: `${request} ${describeThrottleTrace(feedback)} ${conclusion}`,
+    nextChecks: ["Align the command transition and the first measured response on a common clock from the same sweep. Check whether the feedback trace covers that transition."], sources: [] };
+}
+
 export function logIntervalGuidance(evidence: MeasurementObservation[], question: string): ConsumerGuidance | undefined {
+  const paired = throttleComparison(evidence, question);
+  if (paired) return paired;
+  // Command-only logs cannot establish feedback or engine speed.
+  if (evidence.some(item => item.source === "commandChange" || (item.source === "rowInterval" && item.channel === "throttleCommand"))) return;
   const row = evidence.find(item => item.source === "rowInterval");
   if (!row) return;
   const throttle = row.channel === "throttlePosition";

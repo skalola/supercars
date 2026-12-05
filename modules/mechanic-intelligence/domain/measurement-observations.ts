@@ -48,11 +48,16 @@ function readStatement(statement: string, prior?: MeasurementObservation): Measu
 export function readMeasurementObservations(report: string, previous?: MeasurementObservation): MeasurementObservation[] {
   const statements = report.replace(/^from (?:the|that) same log,\s*/i, "").split(/[.!;]+(?:\s+|$)|,?\s+and\s+(?=(?:I|we|my helper|the technician) (?:also )?(?:saw|watched|directly observed)\b)/i).filter(Boolean);
   const result: MeasurementObservation[] = [];
-  // Split contrasting timing clauses only when both describe known evidence.
+  // Split only when both clauses independently identify their evidence. An
+  // "and" inside an endpoint range stays attached to its own channel.
   const clauses = statements.flatMap(statement => {
-    const pair = /^(.+?),?\s+(?:but|while|and)\s+(.+)$/i.exec(statement);
-    if (pair && ((readSamplingWindow(pair[1])?.kind === "setting" && readLogFact(pair[2]))
-      || (readLogFact(pair[1]) && readSamplingWindow(pair[2])?.kind === "setting"))) return pair.slice(1);
+    for (const join of statement.matchAll(/,?\s+(?:but|while|and)\s+/gi)) {
+      const left = statement.slice(0, join.index);
+      const right = statement.slice(join.index + join[0].length);
+      const first = readLogFact(left), second = readLogFact(right);
+      if ((first && second) || (first && readSamplingWindow(right)?.kind === "setting")
+        || (second && readSamplingWindow(left)?.kind === "setting")) return [left, right];
+    }
     return [statement];
   });
   for (const raw of clauses) {
@@ -90,6 +95,8 @@ export function previousEvidenceForFollowUp(previous: string | undefined, messag
   const current = readMeasurementObservations(report);
   if (current.some(item => item.source === "rowInterval") && /^from (?:the|that) same log,/i.test(report)) {
     const earlier = readMeasurementObservations(statements(previous));
+    if (earlier.length === 1 && earlier[0].source === "commandChange"
+      && current.length === 1 && current[0].source === "rowInterval" && current[0].channel === "throttlePosition") return earlier;
     if (earlier.some(item => item.source === "loggerSetting") && earlier.every(item => item.source === "loggerSetting" || item.source === "reported")) return earlier;
   }
   if (current.length !== 1) return;
