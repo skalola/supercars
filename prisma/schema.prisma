@@ -3008,8 +3008,23 @@ model MechanicKnowledgeSource {
   createdAt       DateTime                @default(now())
   rules           MechanicDiagnosticRule[]
   measurementLimits MechanicMeasurementLimit[]
+  educationalPrinciples MechanicEducationalPrinciple[]
 
   @@unique([code, revision])
+}
+
+model MechanicEducationalPrinciple {
+  sourceId   String
+  key        String
+  principle  String
+  locator    String
+  statement  String
+  condition  String
+  limitation String
+  taskIds    String[]
+  source     MechanicKnowledgeSource @relation(fields: [sourceId], references: [id], onDelete: Restrict)
+
+  @@id([sourceId, key])
 }
 
 model MechanicDiagnosticRule {

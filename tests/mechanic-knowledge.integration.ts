@@ -7,6 +7,7 @@ import { MECHANIC_GENERAL_PROFILES } from "@/modules/mechanic-intelligence/domai
 import type { ReportedSymptom, VehicleConfigurationReference } from "@/modules/mechanic-intelligence/domain/contracts";
 import type { MechanicKnowledgeBundle } from "@/modules/mechanic-intelligence/domain/knowledge-bundle";
 import { importReviewedMechanicKnowledge } from "@/modules/mechanic-intelligence/infrastructure/mechanic-knowledge-import";
+import { checkMechanicSourceRevision } from "@/modules/mechanic-intelligence/infrastructure/mechanic-source-revision";
 import { readReviewedMechanicKnowledge } from "@/modules/mechanic-intelligence/infrastructure/mechanic-knowledge-read";
 import { stageNhtsaCampaignReferences } from "@/modules/mechanic-intelligence/infrastructure/recall-staging";
 import type { VehicleResolution } from "@/modules/vehicle-resolution/domain/contracts";
@@ -169,4 +170,31 @@ test("reviewed limits persist immutably and load in one bounded lookup for ranki
   assert.equal(rank(await lookup()).status, "INSUFFICIENT_EVIDENCE");
   await db.mechanicKnowledgeSource.update({ where: { id: other.sourceId }, data: { active: false } });
   assert.equal(rank(await lookup()).status, "RANKED");
+});
+
+test("chapter replacement requires the active predecessor and rolls back retirement on failure", {
+  skip: !process.env.TEST_MECHANIC_KNOWLEDGE_DATABASE_URL,
+}, async (t) => {
+  const db = new PrismaClient({ datasources: { db: { url: process.env.TEST_MECHANIC_KNOWLEDGE_DATABASE_URL! } } });
+  const code = `fixture-chapter-${randomUUID()}`;
+  t.after(async () => {
+    await db.mechanicKnowledgeSource.deleteMany({ where: { code } });
+    await db.$disconnect();
+  });
+  const source = { code, name: "Integration fixture", url: "https://example.invalid/", license: "SYNTHETIC",
+    rightsReference: "fixture", approvedUses: ["INTERNAL_KNOWLEDGE_REVIEW"], sourceType: "EDUCATIONAL_CHAPTER" };
+  const insert = (revision: string, supersedes: string | null, fail = false) => db.$transaction(async tx => {
+    const existing = await checkMechanicSourceRevision(tx, { code, revision }, revision, supersedes);
+    if (existing) return existing.active;
+    if (fail) throw new Error("Simulated failure after retirement.");
+    await tx.mechanicKnowledgeSource.create({ data: { ...source, revision, digest: revision } });
+    return true;
+  });
+  await insert("first", null);
+  await assert.rejects(insert("second", "first", true), /Simulated failure/);
+  assert.equal(await insert("first", null), true);
+  await insert("second", "first");
+  assert.equal(await insert("first", null), false);
+  await assert.rejects(insert("third", "first"), /no longer active/);
+  assert.equal(await db.mechanicKnowledgeSource.count({ where: { code, active: true } }), 1);
 });
