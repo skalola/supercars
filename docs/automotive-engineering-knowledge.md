@@ -681,3 +681,30 @@ node --import tsx scripts/mechanic-model-lab.ts circuit-principle-review starter
 ```
 
 Sprint 4 compares answers on fresh problems with no evidence, automatically selected evidence and manually selected evidence. Keep saved customer inquiries out of development.
+
+### Foundation sprint 4 — controlled electrical transfer experiment
+
+**Hold expansion pending a successful transfer test.** Six new evaluation-only inquiries produced 18 real responses from the same on-device Apple SystemLanguageModel on macOS 26.6.2 (25G83). Each request used a fresh session, greedy decoding, a 384-token response budget, identical instructions and the same list of decisions and next tests. The order rotated across cases. The automatic arm selected a component from inquiry text using the Sprint 3 matcher. The reference arm used a claim selected before execution, including an empty selection for an unavailable specification. The model saw no answer key, case ID, retrieval-arm label or expected next test.
+
+| Evidence supplied | Schema-valid responses | Exact responses | Input / output text tokens | Mean generation time |
+|---|---:|---:|---:|---:|
+| None | 4/6 | 0/6 | 1,586 / 803 | 1.80 s |
+| Automatic | 4/6 | 0/6 | 2,016 / 1,238 | 2.75 s |
+| Manually selected | 3/6 | 0/6 | 2,005 / 918 | 2.13 s |
+
+The original run can be checked against the SHA-256 of its 18 raw receipts, `14983b06e20bc901759fdb52f40041f8dec15f4db239700ec2937d87aa853f30`.
+
+Exact scoring requires the expected conclusion, expected next test and valid supplied-source IDs, in the requested JSON schema. The prose still needs mechanic review. Token counts cover input and output text as counted by the local model. The external inference fee was zero. No production Groq credential was configured in the checkout.
+
+- **Retrieval.** Three of five inquiries with available evidence retrieved the reference claim. “In-tank lift unit” missed the fuel pump. “Heater fan” retrieved the voltage-drop principle for a resistance-meter question.
+- **Knowledge.** No source in the snapshot gave a factory limit for an unidentified, modified starting system. Its reference arm received empty evidence. The appropriate next step is to identify the installed system and its applicable source.
+- **Reasoning.** Given the selected resistance-test principle, the model explained why the powered measurement was invalid but selected configuration identification as its next test. The no-evidence starter answer proposed connecting the battery for a resistance test. That advice is unsafe.
+- **Output.** Seven responses failed the JSON contract. On the pump-feed case, all three began with the expected conclusion and next-test labels, then repeated prose and failed to produce a valid response. Those outputs earned zero exact credit.
+
+This is a small, labeled-choice experiment on a local model. It does not establish Groq behavior, ASE proficiency or production readiness. Keep the six cases out of ingestion and training. Before increasing source volume, compare on fresh cases with the intended pilot model, enforce structured output and evaluate retrieval of the measurement method as well as the component. The owner reviews the blinded answers and any safety failures before the investment gate is revisited.
+
+To reproduce, use a capable Mac with Apple Intelligence available, macOS 26.4 or later and the Swift toolchain. Point `DATABASE_URL` at the isolated development database containing the approved-for-internal-review Sprint 2 chapter, then run the command below. The output directory must be new. It contains the frozen inputs and evidence provenance, raw receipts, scores and a blinded worksheet. The model executes on-device. [Apple language-model sessions](https://developer.apple.com/documentation/foundationmodels/languagemodelsession)
+
+```sh
+node --import tsx scripts/mechanic-transfer/run.ts /private/tmp/scd-transfer-new
+```

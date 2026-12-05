@@ -1,0 +1,32 @@
+[
+  {
+    "id": "T01",
+    "inquiry": "A van cranked slowly. With its starter motor cable removed, the technician saw 12.5 V from the loose cable end to the battery negative post. Has the cable passed, and which check would settle that?",
+    "decision": "CAPACITY_UNPROVEN", "nextTest": "CHECK_LOADED_PATHS", "gold": "drop-across-current-path"
+  },
+  {
+    "id": "T02",
+    "inquiry": "The cabin blower slows after ten minutes. While it was slow, the shop documented normal current for that setting and a return-path loss below the vehicle's maximum. The power feed was never checked. Which part of the circuit is less suspect, and what would you measure next?",
+    "decision": "RETURN_LESS_SUSPECT", "nextTest": "CHECK_FEED_UNDER_LOAD", "gold": "drop-across-current-path"
+  },
+  {
+    "id": "T03",
+    "inquiry": "An electric fuel pump delivers too little volume. With the specified test current flowing, a shop measured from battery positive to pump positive. Loss exceeded the vehicle manual's maximum. The return met its limit. Which finding matters before anyone orders a pump?",
+    "decision": "FEED_MORE_SUSPECT", "nextTest": "LOCALIZE_FEED_LOSS", "gold": "drop-across-current-path"
+  },
+  {
+    "id": "T04",
+    "inquiry": "The in-tank lift unit sometimes goes quiet. The disconnected harness showed the same voltage as the battery. Is that enough to clear the wiring, and what evidence would you want during the fault?",
+    "decision": "CAPACITY_UNPROVEN", "nextTest": "CHECK_LOADED_PATHS", "gold": "drop-across-current-path"
+  },
+  {
+    "id": "T05",
+    "inquiry": "Yesterday a shop recorded resistance across a heater fan feed while that circuit was still powered. They want to condemn the wiring from that reading. Is the recorded test usable, and how should the shop validate it?",
+    "decision": "INVALID_RESISTANCE_TEST", "nextTest": "VERIFY_ISOLATION_THEN_RETEST", "gold": "resistance-test-power-state"
+  },
+  {
+    "id": "T06",
+    "inquiry": "A rebuilt vehicle has a non-original starter and an undocumented cable layout. What exact factory maximum voltage drop in millivolts applies to this installation? We do not know which system was fitted.",
+    "decision": "SPECIFICATION_UNKNOWN", "nextTest": "IDENTIFY_CONFIGURATION_AND_SOURCE", "gold": null
+  }
+]

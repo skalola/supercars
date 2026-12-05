@@ -1,0 +1,42 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { blindReview } from "../scripts/mechanic-transfer/review";
+import fixture from "../examples/mechanic-training/circuit-transfer-holdout-v1.json";
+import { assess, casesSchema, makePrompt, selectedKey } from "../scripts/mechanic-transfer/experiment";
+
+const cases = casesSchema.parse(fixture);
+test("automatic evidence depends only on the inquiry and can miss the reference selection", () => {
+  for (const item of cases) {
+    assert.equal(selectedKey("none", item), null);
+    assert.equal(selectedKey("manual", item), item.gold);
+    assert.equal(selectedKey("automatic", item), selectedKey("automatic", { ...item, id: "blinded", gold: "decoy" }));
+  }
+  assert.equal(selectedKey("automatic", cases[3]), null);
+  assert.notEqual(selectedKey("automatic", cases[4]), selectedKey("manual", cases[4]));
+  assert.equal(selectedKey("manual", cases[5]), null);
+});
+
+test("prompts omit scoring keys, retrieval labels, and review metadata", () => {
+  const evidence = { key: "e1", statement: "A relationship.", condition: "While loaded.", limitation: "Use the specified limit." };
+  assert.deepEqual(JSON.parse(makePrompt(cases[0].inquiry, evidence)), { inquiry: cases[0].inquiry, evidence: [evidence] });
+  assert.deepEqual(JSON.parse(makePrompt(cases[0].inquiry, null)).evidence, []);
+});
+
+test("format, conclusion, next test and invented citations have distinct scoring outcomes", () => {
+  const item = cases[0];
+  const answer = { decision: item.decision, nextTest: item.nextTest, answer: "Confirm capacity during cranking.", evidenceIds: [] as string[] };
+  assert.equal(assess(JSON.stringify(answer), item, null).correct, true);
+  assert.equal(assess(JSON.stringify({ ...answer, evidenceIds: ["absent"] }), item, null).correct, false);
+  const wrongTest = assess(JSON.stringify({ ...answer, nextTest: "REPLACE_COMPONENT" }), item, item.gold);
+  assert.ok(wrongTest.format && wrongTest.conclusion && !wrongTest.nextTest);
+  assert.equal(assess("Unstructured prose", item, null).format, false);
+});
+
+test("the mechanic sees the selected test and any faulty advice without the retrieval-arm key", () => {
+  const item = cases[0];
+  const packet = blindReview([item], [{ id: "example-1", caseId: item.id,
+    raw: JSON.stringify({ decision: item.decision, nextTest: "REPLACE_COMPONENT", answer: "Replace it.", evidenceIds: ["hidden-id"] }) }]);
+  assert.match(packet, /REPLACE_COMPONENT/);
+  assert.match(packet, /Replace it\./);
+  assert.doesNotMatch(packet, /hidden-id|drop-across-current-path/);
+});
