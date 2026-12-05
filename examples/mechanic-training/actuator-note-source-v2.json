@@ -1,0 +1,10 @@
+[
+  {"id":"C01","note":"The scan page echoed the very same parameter shown on the logger.","role":"MIRROR"},
+  {"id":"C02","note":"I directly observed the switch flag turn at the spindle.","role":"PHYSICAL"},
+  {"id":"C03","note":"My helper says the pointer is at zero; we haven't identified what feeds the gauge.","role":"UNKNOWN"},
+  {"id":"C04","note":"Tomorrow we'll look for shaft movement at the coupling.","role":"UNOBSERVED"},
+  {"id":"C05","note":"The feedback signal from the flap potentiometer went high.","role":"SENSOR"},
+  {"id":"C06","note":"Controller target switched to open.","role":"TARGET"},
+  {"id":"C07","note":"I saw PWM duty increase and the position sensor stay still.","role":"MIXED"},
+  {"id":"C08","note":"The two screens disagree about position.","role":"UNKNOWN"}
+]

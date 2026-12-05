@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
-import { randomUUID } from "node:crypto";
+import captureFixture from "../../examples/mechanic-training/actuator-capture-v1.json";
+import { randomBytes, randomUUID } from "node:crypto";
+import { hashEnterpriseApiSecret } from "../../lib/enterprise/api-credentials";
 import { fixtureDatabase, PASSWORD, USERS } from "./fixtures";
 
 test.beforeEach(async ({ context, baseURL }) => {
@@ -89,6 +91,15 @@ test("mechanic provider evaluation enforces admin, workspace, and idempotency bo
     expect((await page.request.post(endpoint, { headers: { ...headers, origin: "https://other.example" }, data })).status()).toBe(403);
     expect((await page.request.post(endpoint, { headers, data: { ...data, organizationId: randomUUID() } })).status()).toBe(403);
     expect((await page.request.post(endpoint, { headers, data: { ...data, profile: "consumer" } })).status()).toBe(400);
+    const capture = { ...captureFixture, organizationId };
+    const review = await page.request.post(endpoint, { headers, data: capture });
+    expect(review.status()).toBe(200);
+    expect(await review.json()).toMatchObject({ providerRequests: 0, result: { decision: "RECONCILE_FEEDBACK", selectedSamples: 3 } });
+    expect((await page.request.post(endpoint, { headers, data: { ...capture, organizationId: randomUUID() } })).status()).toBe(403);
+    expect((await page.request.post(endpoint, { headers, data: { ...capture, capture: { ...capture.capture, version: 99 } } })).status()).toBe(400);
+    const oneNote = await page.request.post(endpoint, { headers, data: { organizationId, mode: "ACTUATOR_NOTE", note: "Both readouts say closed." } });
+    expect(await oneNote.json()).toMatchObject({ providerRequests: 0, result: { suggestedRole: "UNKNOWN", followUp: expect.stringContaining("originate") } });
+    expect(await db.enterpriseRecoveryAgentRun.count({ where: { organizationId } })).toBe(0);
     const urgent = await page.request.post(endpoint, { headers, data: { ...data, message: "Flames coming from under the hood" } });
     expect((await urgent.json()).result.decision).toBe("DETERMINISTIC");
     const first = await page.request.post(endpoint, { headers, data });
@@ -184,6 +195,37 @@ test("a signed-in shop can issue, use, and revoke a bounded maintenance-only san
   } finally {
     await db.enterpriseOrganization.deleteMany({ where: { memberships: { some: { userId: shop.id } } } });
     await db.user.deleteMany({ where: { id: shop.id } });
+    await db.$disconnect();
+  }
+});
+
+test("a scoped sandbox partner can submit a structured capture with its own credential", async ({ request }) => {
+  const db = fixtureDatabase();
+  const organizationId = randomUUID();
+  const operation = "mechanic.capture.review";
+  const keyId = randomBytes(12).toString("hex");
+  const secret = randomBytes(24).toString("hex");
+  const vehicle = { mode: "MODEL", make: "Ferrari", model: "F430", year: 2008 };
+  const data = { product: "MECHANIC", vehicle, input: captureFixture };
+  const endpoint = "/api/v1/intelligence/evaluate";
+  const headers = { Authorization: `Bearer scd_test.${keyId}.${secret}` };
+  try {
+    await db.model.upsert({ where: { makeId_slug: { makeId: "e2e-ferrari", slug: "f430" } },
+      create: { id: "e2e-service-f430", makeId: "e2e-ferrari", name: "F430", slug: "f430" }, update: {} });
+    await db.enterpriseOrganization.create({ data: { id: organizationId, slug: organizationId, name: "Bench test", partnerType: "SERVICE_SHOP" } });
+    await db.enterpriseApiCredential.create({ data: { organizationId, name: "Bench reader", keyId,
+      secretHash: hashEnterpriseApiSecret(secret), scopes: ["mechanic:read"], manufacturerSlugs: ["ferrari"], environment: "test", status: "ACTIVE" } });
+    expect((await request.post(endpoint, { data })).status()).toBe(401);
+    expect((await request.post(endpoint, { data, headers })).status()).toBe(403);
+    await db.enterpriseEntitlement.create({ data: { organizationId, environment: "test", operation, startsAt: new Date(0) } });
+    await db.enterpriseQuotaPolicy.create({ data: { organizationId, environment: "test", operation, windowSeconds: 3600, requestLimit: 1 } });
+    const response = await request.post(endpoint, { data, headers });
+    expect(response.status()).toBe(200);
+    expect(await response.json()).toMatchObject({ data: { providerRequests: 0, result: { decision: "RECONCILE_FEEDBACK" } },
+      usage: { operation, units: 1, remaining: 0 } });
+    expect((await request.post(endpoint, { data, headers })).status()).toBe(429);
+  } finally {
+    await db.enterpriseOrganization.deleteMany({ where: { id: organizationId } });
     await db.$disconnect();
   }
 });

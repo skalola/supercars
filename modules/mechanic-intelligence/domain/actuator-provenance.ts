@@ -31,7 +31,7 @@ export function actuatorSegments(inquiry: string) {
   });
 }
 
-function chooseAction(question: Proposal["question"], facts: Set<z.infer<typeof actuatorFacts>>): z.infer<typeof actuatorActions> {
+function chooseAction(question: Proposal["question"], facts: ReadonlySet<z.infer<typeof actuatorFacts>>): z.infer<typeof actuatorActions> {
   if (question === "FACTORY_LIMIT") return "NEED_SERVICE_INFORMATION";
   if (question === "UNCLEAR") return "CLARIFY_EVENT";
   const observed = facts.has("PHYSICAL");
@@ -47,6 +47,11 @@ function chooseAction(question: Proposal["question"], facts: Set<z.infer<typeof 
   if (facts.has("MIRROR") || facts.has("SENSOR") && !observed) return "INDEPENDENT_REFERENCE";
   if (!observed && (facts.has("TARGET") || facts.has("DRIVE"))) return "REQUEST_RESPONSE";
   return "CLARIFY_EVENT";
+}
+
+export function planActuatorCheck(question: Proposal["question"], facts: ReadonlySet<z.infer<typeof actuatorFacts>>) {
+  const decision = chooseAction(question, facts);
+  return { decision, explanation: advice[decision] };
 }
 
 export function assessActuatorProvenance(inquiry: string, input: unknown) {
@@ -80,6 +85,5 @@ export function assessActuatorProvenance(inquiry: string, input: unknown) {
     if (o.fact === "SAME_EVENT_AGREES" && !/\b(?:agree(?:d|s)?|match(?:ed|es)?|correspond(?:ed|s)?)\b/i.test(o.text)) return fallback;
     if (o.fact === "SAME_EVENT_DISAGREES" && !/\b(?:disagree(?:d|s)?|contradict(?:ed|s|ing)?|mismatch(?:ed)?)\b/i.test(o.text)) return fallback;
   }
-  const decision = chooseAction(parsed.data.question, facts);
-  return { decision, explanation: advice[decision], accepted: true, observations };
+  return { ...planActuatorCheck(parsed.data.question, facts), accepted: true, observations };
 }

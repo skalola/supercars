@@ -7,10 +7,14 @@ import { hasSameCredentialOrigin } from "@/lib/security/credential-origin";
 import { CONSUMER_GUIDANCE_LIMIT } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
 import { MECHANIC_EVIDENCE_ARMS } from "@/lib/mechanic-assistant/evaluate-provider-trial";
 
+import { captureReview, noteReview, reviewActuatorInput } from "@/modules/mechanic-intelligence/application/review-actuator-input";
+
 const observation = z.string().trim().min(1).max(CONSUMER_GUIDANCE_LIMIT);
 const requestFields = { organizationId: z.string().trim().min(1).max(128), message: observation };
 const requestSchema = z.union([
   z.strictObject(requestFields),
+  captureReview.extend({ organizationId: requestFields.organizationId }),
+  noteReview.extend({ organizationId: requestFields.organizationId }),
   z.strictObject({
     ...requestFields, mode: z.literal("REASONING"), observations: z.array(observation).max(2).optional(),
     evidenceArm: z.enum(MECHANIC_EVIDENCE_ARMS).optional(),
@@ -35,6 +39,9 @@ export async function POST(request: Request) {
   const key = keySchema.safeParse(request.headers.get("Idempotency-Key"));
   if (!parsed.success || !key.success) return reject("INVALID_REQUEST", 400);
   if (!(await getPartnerImportMembership(userId, parsed.data.organizationId))) return reject("ORGANIZATION_ACCESS_DENIED", 403);
+  if ("mode" in parsed.data && (parsed.data.mode === "ACTUATOR_CAPTURE" || parsed.data.mode === "ACTUATOR_NOTE")) {
+    return Response.json(reviewActuatorInput(parsed.data), { headers });
+  }
   try {
     const evaluation = await runMechanicProviderEvaluation({ ...parsed.data, actorUserId: userId, idempotencyKey: key.data });
     return Response.json(evaluation, { headers });

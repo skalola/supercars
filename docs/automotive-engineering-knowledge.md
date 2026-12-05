@@ -902,3 +902,33 @@ With hand-labeled observations the shared planner selected the keyed action on 9
 On the nine new inquiries the model recovered the exact set of keyed fact types on 0/9. This strict metric requires both a sensor and its mirror when both are reported. D9 retained the mirror and reached the correct action but omitted its source signal. D8 asked for service information correctly while adding three unsupported facts. On D7 the technician had independently watched the door travel during the same sweep; the extraction omitted that observation and the planner requested a redundant check. Direct-model prose sometimes gave a better answer than its decision code. The blind packet keeps the full prose available for owner review.
 
 Keep free-text extraction in internal evaluation. In the next sprint, let bench or partner data supply signal identity, shared origin, actuator identity and capture time directly. Exercise the same planner on those records, then evaluate extraction of one observation at a time where only text is available. The fixed A1–A8 development result remains four correct and 34 unanswered.
+
+### Partner captures and single-observation technician notes
+
+Development clients can submit a version 1 actuator capture for one vehicle and run. Each sample names its actuator, UTC timestamp (millisecond precision), display channel, underlying physical or controller origin, and role. A channel identifies the readout. An origin identifies the signal it reads. Partners must use the same origin ID for all aliases of that signal. An unknown origin is explicit. A physical observation also declares direct visual inspection or an independent instrument.
+
+The evaluator selects one actuator and timestamp. It reports how many samples it excluded and counts shared origins once. For a position comparison, sensor and physical observations must use the same partner-defined discrete position scale. It asks about mismatched scales, conflicting readings or capture times. A result applies to the selected instant. Different origin IDs cannot prove that the partner’s channel mapping is correct. Numeric tolerances, acceptable response times and vehicle-specific procedures require separate evidence.
+
+The new modes use the existing non-production evaluation route, its admin session, same-origin check, organization membership, idempotency-key requirement and 4 KiB request limit. To post a capture, use the example below as the body and add the evaluator’s top-level `organizationId`. For a technician note send `mode: "ACTUATOR_NOTE"`, the organization ID and a single `note`. Both modes are stateless and return zero provider requests. The note response contains an advisory source label and a focused follow-up. It cannot establish that the actuator moved. The on-device model comparison runs offline only.
+
+```sh
+node --import tsx scripts/mechanic-model-lab.ts actuator-input-review examples/mechanic-training/actuator-capture-v1.json
+# On a supported Mac with the on-device model available:
+node --import tsx scripts/mechanic-transfer/actuator-notes.ts <new-private-directory>
+```
+
+The example is a synthetic intake-runner capture. Two displays repeat one position sensor’s “open” state while a separate camera records “closed” at the same instant. The result is `RECONCILE_FEEDBACK`. With only the two displays, the same planner requests an independent reference. Local checks also covered conflicting assignments to a single origin, matching physical evidence, a different actuator, a stale physical observation, an unknown channel, and an unsupported factory-limit request.
+
+**Partner integration.** A partner tool can POST to the existing `/api/v1/intelligence/evaluate` transport on an enabled non-production deployment. Use a test bearer credential with the `mechanic:read` scope, a `mechanic.capture.review` test entitlement and quota, and an allowed sandbox vehicle and manufacturer. The request body has `product: "MECHANIC"`, the existing `vehicle` object and `input` set to the complete example file. The `vehicleRef` in the capture is a partner-local reference. Vehicle authorization still uses the separately resolved sandbox vehicle. Each authorized evaluation uses the existing commercial request accounting. Capture reasoning uses zero LLM tokens and persists no observations. The separate admin evaluation route also accepts a single technician note for review.
+
+**Note evaluation.** Each synthetic note was classified individually using bounded text rules and, independently, Apple’s on-device SystemLanguageModel with greedy decoding. The model received the note and role definitions in a fresh session. The trial scores source identification only. It does not measure diagnosis, ChatGPT performance or GPT-OSS performance.
+
+| Edition | Notes | Rule matches | On-device model matches |
+|---|---:|---:|---:|
+| Development | 12 | 12 | 5 |
+| Calibration, after refinement | 8 | 8 | 4 |
+| Additional transfer set | 8 | 6 | 5 |
+
+Before refinement the rules matched 5/8 on the calibration set. On the additional transfer set the rules requested clarification for two statements whose origin was recoverable: a duplicate transducer readout and an ECU request phrased as “asked for.” The model recognized both but also treated an explicitly unperformed inspection as physical evidence. Keep model-proposed labels advisory. The local release receipt SHA-256 is `bdc3507239f9ee3a1987782cc6a4df4614f51fd2478b6785eae1231532b6591f`. The fixed A1–A8 development baseline remains four correct and 34 unanswered.
+
+For the next sprint, exercise one real de-identified scan-tool export on the bench. Verify the tool’s channel dictionary, clock, actuator identity, display aliases and position scale with a technician. Then test the adapter against an independent observation from the same capture before enabling a partner deployment.
