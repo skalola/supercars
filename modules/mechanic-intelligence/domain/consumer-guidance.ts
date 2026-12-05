@@ -1,3 +1,5 @@
+import type { PressureAction } from "./transmission-line-pressure";
+import type { ReportedPressure } from "./line-pressure-observations";
 import type { circuitTestPlan } from "./circuit-test-plan";
 import { circuitMeasurementGuidance } from "./circuit-measurement-guidance";
 import { pistonOilDelivery } from "./piston-oil-delivery";
@@ -56,7 +58,8 @@ export type ConsumerGuidance = {
   detail: string;
   topic?: "DIAGNOSTIC_CODE";
   nextChecks?: readonly string[];
-  nextTest?: ReturnType<typeof circuitTestPlan>["nextTest"];
+  nextTest?: ReturnType<typeof circuitTestPlan>["nextTest"] | PressureAction;
+  pressureReadings?: { command?: ReportedPressure; gauge?: ReportedPressure };
   repairPaths?: readonly string[];
   otherCodes?: readonly string[];
   vehicleReferences?: readonly DiagnosticBulletinLink[];

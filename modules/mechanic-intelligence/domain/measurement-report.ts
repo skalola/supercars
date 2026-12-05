@@ -30,3 +30,11 @@ export function measurementStatements(text: string) {
 export function measurementQuestionStem(text: string) {
   return text.split(/(?:^|\s)A[.)]\s+(?=[\s\S]*?\sB[.)]\s)/i)[0];
 }
+
+export const measurementQuestionStart = /^(?:can|could|does|will|would|is|are|should|what|why|where|which|how)\b/i;
+
+export function splitMeasurementInquiry(text: string) {
+  const stem = measurementQuestionStem(text);
+  return (measurementRevision(stem)?.text ?? stem).split(/(?<=[.!?])\s+|[,;]\s+(?=(?:can|could|does|will|would|should|what|where|which|how)\b)/i)
+    .map(part => part.trim()).filter(Boolean);
+}

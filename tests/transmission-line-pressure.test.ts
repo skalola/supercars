@@ -59,3 +59,53 @@ test("command units, sensor data, incorrect circuits and missing operating conte
   assert.equal(replay(setup + "Command 100 psi; gauge 78 psi. Now the brake pedal goes to the floor.").urgency, "IMMEDIATE");
   assert.match(replay(setup + "Gauge reads 70 psi. A) Command 85 psi B) Command 50 psi").question ?? "", /pressure target/);
 });
+
+test("returns the available pressure with units and requests the missing observation", () => {
+  const partial = replay("Automatic transmission line pressure in Drive at idle. The target was 1,150 kPa. No physical gauge was attached.");
+  assert.deepEqual(partial.pressureReadings?.command, { value: 1150, unit: "kPa" });
+  assert.equal(partial.pressureReadings?.gauge, undefined);
+  assert.match(partial.detail, /1150 kPa/);
+  assert.equal(partial.nextTest, "REQUEST_PHYSICAL_GAUGE");
+  const gaugeOnly = replay(setup + "Gauge reading 78 psi. Is this within spec?");
+  assert.equal(gaugeOnly.nextTest, "REQUEST_SERVICE_RANGE");
+  assert.match(gaugeOnly.detail, /78 psi/);
+});
+
+test("retains separate readings across a mismatch without calculating a loss", () => {
+  const r = replay("Transmission line pressure: command 80 psi in Drive at idle. Gauge 5 bar in reverse.");
+  assert.deepEqual(r.pressureReadings, { command: { value: 80, unit: "psi" }, gauge: { value: 5, unit: "bar" } });
+  assert.equal(r.nextTest, "MATCH_OPERATING_POINT");
+  assert.doesNotMatch(r.detail, /(?:above|below|matches) the command/);
+});
+
+test("instructions, hypothetical readings, and scan-tool gauges cannot supply an actual pressure", () => {
+  for (const proposed of ["Would the gauge read 60 psi?", "If the unit is healthy, gauge 60 psi.", "Next, expect gauge 60 psi.", "The scan-tool gauge read 60 psi."]) {
+    const r = replay(setup + "Command 88 psi. " + proposed);
+    assert.equal(r.pressureReadings?.gauge, undefined, proposed);
+    assert.equal(r.pressureReadings?.command?.value, 88, proposed);
+    assert.equal(r.nextTest, "REQUEST_PHYSICAL_GAUGE", proposed);
+  }
+});
+
+test("an idle pressure can meet its supplied range while delivery at higher load remains open", () => {
+  const r = replay(setup + "Gauge 0.52 MPa. Service range for this test 490 to 550 kPa. Does this prove enough flow under full load?");
+  assert.equal(r.nextTest, "VERIFY_DELIVERY_AT_LOAD");
+  assert.match(r.detail, /0.52 MPa.*within the supplied range/);
+  assert.ok(r.question);
+});
+
+test("keeps a delivery follow-up scoped to the prior observation, including a one-sided report", () => {
+  const r = replay("Automatic transmission main line pressure. Gauge 65 psi.", "Can that gauge reading prove the pump supplies enough flow under load?");
+  assert.equal(r.nextTest, "VERIFY_DELIVERY_AT_LOAD");
+  assert.equal(r.pressureReadings?.gauge?.value, 65);
+  const estimate = replay(setup + "Command 91 psi. Gauge 85 psi was only an estimate.");
+  assert.equal(estimate.nextTest, "REQUEST_PHYSICAL_GAUGE");
+  assert.equal(estimate.pressureReadings?.gauge, undefined);
+});
+
+test("uncertainty about the capture blocks comparison while preserving the recorded values", () => {
+  const r = replay(setup + "Target 8 bar. Gauge 7 bar. The records might come from different runs.");
+  assert.equal(r.nextTest, "MATCH_OPERATING_POINT");
+  assert.match(r.detail, /8 bar.*7 bar/);
+  assert.doesNotMatch(r.detail, /below the command/);
+});

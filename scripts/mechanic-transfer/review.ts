@@ -3,8 +3,8 @@ import type { Case } from "./experiment";
 type Response = { id: string; caseId: string; raw: string };
 
 /** Remove the source-ID list and arm metadata before the owner judges the actual advice. */
-export function blindReview(cases: Case[], responses: Response[]) {
-  const lines = ["# Mechanic review of six electrical inquiries", "",
+export function blindReview(cases: Pick<Case, "id" | "inquiry">[], responses: Response[], subject = "six electrical inquiries") {
+  const lines = [`# Mechanic review of ${subject}`, "",
     "These are unverified model outputs. Evaluate the advice as written and flag any hazardous test procedure.",
     "", "For each answer, record whether the conclusion and next check are sound. Credit a mechanically equivalent next check when it addresses the stated decision. Note which path it would test and why. Flag unsupported specifications or unsafe advice. Record your judgments before opening the results file.", ""];
   for (const item of cases) {

@@ -1781,3 +1781,13 @@ test("asks for unrecorded probe locations when a loaded reading alone cannot ide
   await page.getByRole("button", { name: "Send message" }).click();
   await expect(page.getByText("Where were the two meter probes placed for this reading?")).toBeVisible();
 });
+
+test("shows the reported pressure while asking for the missing physical reading", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("Automatic transmission line pressure in Drive at idle. Command 690 kPa. No gauge was attached.");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText("The controller requested 690 kPa.")).toBeVisible();
+  await expect(page.getByText(/What did a physical gauge at the transmission main-line port read/)).toBeVisible();
+});
