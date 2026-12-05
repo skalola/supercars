@@ -1,6 +1,6 @@
 import { hasConflictingEventLabels, observedStationaryTravel, travelFromStop } from "./actuator-observations";
 import { actuatorSegments, assessActuatorProvenance, planActuatorCheck } from "./actuator-provenance";
-import { asksAboutSpeedTiming } from "./rpm-log-interval";
+import { asksAboutSpeedTiming } from "./log-interval";
 import type { MeasurementObservation } from "./measurement-observations";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import chapter from "../../../examples/engineering-chapters/model-process-control-feedback.json";

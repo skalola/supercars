@@ -392,3 +392,36 @@ test("keeps an explicitly blank RPM unknown and bounds a return between measured
   assert.match(result.detail, /last observed low reading.*at most 0\.5 seconds/);
   assert.doesNotMatch(answer(target + rows.replace("1.5 s: 800 rpm", "1.5 s: blank") + " How long did recovery take?")!.detail, /at most/);
 });
+
+test("interprets slash-delimited clocks consistently across RPM and throttle feedback", () => {
+  for (const channel of ["RPM", "throttle-position sensor"]) {
+    for (const trace of [channel + " sample times: 2s/2100ms/2.4s", channel + " timestamps (ms): 2000 / 2100 / 2400"]) {
+      assert.match(answer(trace + ". Are they evenly spaced?")!.detail, /0\.1 seconds, 0\.3 seconds.*unevenly spaced/);
+    }
+  }
+  const percent = "TPS rows were 0% at 0s / N/A at 60ms / 15% at 200ms.";
+  const reply = answer(percent + " Did the throttle stick?")!;
+  assert.match(reply.detail, /0\.06 seconds, 0\.14 seconds.*0%, missing, 15%/);
+  assert.match(reply.nextChecks![0], /commanded throttle position with measured feedback/);
+});
+
+test("recognizes explicit gap endpoints, including a shared end unit", () => {
+  for (const span of ["between 6 and 7 seconds", "from 6000ms to 7s", "between six seconds and seven seconds"]) {
+    const reply = answer("My RPM export has an empty stretch " + span + ". Does that mean the car stalled?")!;
+    assert.match(reply.detail, /gap in the RPM trace is 1 second.*unknown/);
+  }
+  const tps = answer("My TPS log has no samples from 0.5s to 950ms. Did the throttle stick?")!;
+  assert.match(tps.detail, /0\.45 seconds.*unknown/);
+  assert.match(tps.nextChecks![0], /same clock/);
+});
+
+test("keeps clock formats, units and command channels distinct", () => {
+  for (const trace of ["Commanded throttle position rows were at 1 s and 2 s", "TPS rows were at 1s: 800 rpm / 2s: 850 rpm",
+    "RPM timestamps (s): 11/12/2026", "My TPS trace has a gap from 1s to 1s",
+    "If my TPS log has a gap between 1s and 3s", "RPM rows were at 0s // 2s", "RPM samples were at 0s / 2s on a different run"]) {
+    assert.doesNotMatch(answer(trace + ". Are they evenly spaced?")?.detail ?? "", /gaps are|gap (?:in|between)/);
+  }
+  const mixed = answer("TPS sample times: 0s / 1s. RPM sample times: 1s / 4s. Are the samples evenly spaced?")!;
+  assert.match(mixed.detail, /within each trace separately/);
+  assert.doesNotMatch(mixed.detail, /consecutive gaps/);
+});

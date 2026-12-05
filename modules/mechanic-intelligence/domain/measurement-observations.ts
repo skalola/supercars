@@ -1,4 +1,4 @@
-import { readRpmLogFact, type RpmLogFact } from "./rpm-log-interval";
+import { readLogFact, type LogFact } from "./log-interval";
 import { recordedMeasurement, type RecordedMeasurement } from "./recorded-measurement";
 import { readSamplingWindow, type SampledWindow } from "./sampling-window";
 import { measurementQuestionStart, measurementRevision, splitMeasurementInquiry } from "./measurement-report";
@@ -9,7 +9,7 @@ type CaptureWindow =
   | (SampledWindow & { afterDip?: boolean });
 
 export type MeasurementObservation =
-  | RpmLogFact
+  | LogFact
   | RecordedMeasurement
   | { source: "witness"; quantity: "travel"; member: string; movement: string }
   | { source: "reported"; quantity: "engineSpeed" }
@@ -30,8 +30,8 @@ function readStatement(statement: string, prior?: MeasurementObservation): Measu
   if (witness) return { source: "witness", quantity: "travel", member: witness[1].toLowerCase(), movement: witness[2].toLowerCase() };
   if (engineSpeedDip.test(statement)) return { source: "reported", quantity: "engineSpeed" };
 
-  const rpm = readRpmLogFact(statement);
-  if (rpm) return rpm;
+  const log = readLogFact(statement);
+  if (log) return log;
   const window = readSamplingWindow(statement);
   if (window?.kind === "setting") return { source: "loggerSetting", periodSeconds: window.periodSeconds };
 
@@ -51,8 +51,8 @@ export function readMeasurementObservations(report: string, previous?: Measureme
   // Split contrasting timing clauses only when both describe known evidence.
   const clauses = statements.flatMap(statement => {
     const pair = /^(.+?),?\s+(?:but|while|and)\s+(.+)$/i.exec(statement);
-    if (pair && ((readSamplingWindow(pair[1])?.kind === "setting" && readRpmLogFact(pair[2]))
-      || (readRpmLogFact(pair[1]) && readSamplingWindow(pair[2])?.kind === "setting"))) return pair.slice(1);
+    if (pair && ((readSamplingWindow(pair[1])?.kind === "setting" && readLogFact(pair[2]))
+      || (readLogFact(pair[1]) && readSamplingWindow(pair[2])?.kind === "setting"))) return pair.slice(1);
     return [statement];
   });
   for (const raw of clauses) {

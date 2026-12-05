@@ -1926,3 +1926,13 @@ test("explains irregular RPM sample intervals on the mobile consumer page", asyn
   await expect(page.getByText(/every 0\.2 seconds.*consecutive gaps are 0\.2 seconds, 0\.45 seconds.*unevenly spaced/)).toBeVisible();
   await expect(page.getByText(/target RPM and actual RPM/)).toBeVisible();
 });
+
+test("keeps a blank throttle reading unknown in a mobile diagnostic inquiry", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("TPS rows were 0% at 0s / N/A at 60ms / 15% at 200ms. Did the throttle stick?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/0\.06 seconds, 0\.14 seconds.*0%, missing, 15%/)).toBeVisible();
+  await expect(page.getByText(/Compare commanded throttle position with measured feedback/)).toBeVisible();
+});

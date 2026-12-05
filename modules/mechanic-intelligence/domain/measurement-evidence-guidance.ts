@@ -1,4 +1,4 @@
-import { rpmIntervalGuidance } from "./rpm-log-interval";
+import { logIntervalGuidance } from "./log-interval";
 // Select an interpretation method from the question and evidence from the current
 // report. Selecting a method never verifies a vehicle specification or sensor.
 import { previousDayCommand, timingAcrossCaptures } from "./actuator-observations";
@@ -117,7 +117,7 @@ export function measurementEvidenceGuidance(observations: readonly string[]): Co
   const inquiry = measurementInquiry(observations);
   if (!inquiry) return;
   const { report, question, method } = inquiry;
-  const interval = inquiry.evidence && rpmIntervalGuidance(inquiry.evidence, question);
+  const interval = inquiry.evidence && logIntervalGuidance(inquiry.evidence, question);
   if (interval) return interval;
   const frame = inquiry.evidence?.[0];
   if (method === "cameraFrame" && frame?.source === "cameraFrame") return { ...methods.cameraFrame,

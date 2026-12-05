@@ -1,12 +1,15 @@
 import { logTimePattern, readLogTime } from "./sampling-window";
 
-export type LogIntervals = { gaps: number[]; speeds?: (number | null)[] };
+export type LogIntervals = { gaps: number[]; values?: (number | null)[] };
 
-// A comma may separate a timestamp from its RPM value or two whole rows.
+// A comma may separate a timestamp from its reading or two whole rows.
 // Consume each row before its separator and require all rows to share one format.
-const speed = String.raw`(?:\d+(?:\.\d+)?\s*rpm|missing|blank|n\/a)`;
-const rowPattern = new RegExp(String.raw`(?:(${speed}) at (${logTimePattern})|(?:at )?(${logTimePattern})(?:\s*[:,=]\s*(${speed}))?)(?=\s*(?:,|\band\b|->|$))`, "iy");
-const separator = /\s*(?:,\s*(?:and\s+)?|\band\s+|->\s*)/iy;
+function rowWithUnit(unit: string) {
+  const value = String.raw`(?:\d+(?:\.\d+)?\s*${unit}|missing|blank|n\/a)`;
+  return new RegExp(String.raw`(?:(${value}) at (${logTimePattern})|(?:at )?(${logTimePattern})(?:\s*[:,=]\s*(${value}))?)(?=\s*(?:,|\/|\band\b|->|$))`, "iy");
+}
+const rowsByUnit = { rpm: rowWithUnit("rpm"), "%": rowWithUnit("%") };
+const separator = /\s*(?:,\s*(?:and\s+)?|\/\s*|\band\s+|->\s*)/iy;
 
 type Stamp = NonNullable<ReturnType<typeof readLogTime>>;
 
@@ -21,14 +24,15 @@ function elapsedSeconds(first: Stamp, second: Stamp) {
   return Number(`${end - start}e-${places + 3}`);
 }
 
-export function readTimestampSequence(text: string, headerUnit?: string): LogIntervals | undefined {
+export function readTimestampSequence(text: string, headerUnit?: string, valueUnit: keyof typeof rowsByUnit = "rpm"): LogIntervals | undefined {
   if (headerUnit) {
     // Bare numeric timestamps need the unit explicitly declared by the header.
-    const times = text.split(/,\s+(?:and\s+)?|\s+and\s+/i);
+    const times = text.split(/,\s*(?:and\s+)?|\s+and\s+|\s+\/\s+/i);
     if (!times.every(time => /^\d+(?:\.\d+)?$/.test(time))) return;
     text = times.map(time => `${time} ${headerUnit}`).join(", ");
   }
-  const gaps: number[] = [], speeds: (number | null)[] = [];
+  const rowPattern = rowsByUnit[valueUnit];
+  const gaps: number[] = [], values: (number | null)[] = [];
   let cursor = 0;
   let previous: Stamp | undefined;
   let hasValues: boolean | undefined;
@@ -44,13 +48,13 @@ export function readTimestampSequence(text: string, headerUnit?: string): LogInt
       gaps.push(elapsed);
     }
     previous = stamp;
-    const rawSpeed = row[1] ?? row[4];
-    if (hasValues !== undefined && hasValues !== Boolean(rawSpeed)) return;
-    hasValues = Boolean(rawSpeed);
-    if (rawSpeed) {
-      const rpm = /^\d/.test(rawSpeed) ? Number.parseFloat(rawSpeed) : null;
-      if (rpm !== null && !Number.isFinite(rpm)) return;
-      speeds.push(rpm);
+    const rawValue = row[1] ?? row[4];
+    if (hasValues !== undefined && hasValues !== Boolean(rawValue)) return;
+    hasValues = Boolean(rawValue);
+    if (rawValue) {
+      const value = /^\d/.test(rawValue) ? Number.parseFloat(rawValue) : null;
+      if (value !== null && !Number.isFinite(value)) return;
+      values.push(value);
     }
     cursor = rowPattern.lastIndex;
     if (cursor === text.length) break;
@@ -58,5 +62,5 @@ export function readTimestampSequence(text: string, headerUnit?: string): LogInt
     if (!separator.exec(text) || separator.lastIndex === text.length) return;
     cursor = separator.lastIndex;
   }
-  if (gaps.length) return hasValues ? { gaps, speeds } : { gaps };
+  if (gaps.length) return hasValues ? { gaps, values } : { gaps };
 }

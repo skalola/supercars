@@ -1,0 +1,32 @@
+[
+  {
+    "id": "T1",
+    "turns": ["The throttle-position sensor timestamps (ms): 40 / 90 / 190. Are the samples evenly spaced?"],
+    "expect": "Give the 0.05- and 0.10-second intervals and identify uneven spacing on the sensor channel."
+  },
+  {
+    "id": "T2",
+    "turns": ["My TPS trace has an empty stretch between 0.8 and 1.2 seconds. Was the blade stuck for that whole time?"],
+    "expect": "Report the 0.4-second gap, leave position during it unknown, and request time-aligned command and measured position."
+  },
+  {
+    "id": "T3",
+    "turns": ["The measured throttle position readings were at 0s: 9% / 0.2s: blank / 450ms: 21%. Did it move smoothly?"],
+    "expect": "Preserve both measured percentages and the missing reading. The motion between samples is undetermined."
+  },
+  {
+    "id": "T4",
+    "turns": ["RPM sample times: 900ms/1s/1.1s. Did it lose a sample?"],
+    "expect": "Give the two uniform 0.1-second gaps and avoid a definite loss count."
+  },
+  {
+    "id": "T5",
+    "turns": ["Commanded throttle goes from 5% to 25%. The TPS export is blank from 600 ms until 850 ms. Did the throttle lag the command by a quarter second?"],
+    "expect": "Identify the 0.25-second feedback coverage gap, distinguish command from measured position, and withhold any lag value without aligned feedback."
+  },
+  {
+    "id": "T6",
+    "turns": ["The RPM trace lists 4s / 4.3s. The TPS trace lists 9s / 9.1s. Do those sampling intervals tell us which signal moved first?"],
+    "expect": "Keep the channels separate and request a shared clock and event before inferring signal order."
+  }
+]

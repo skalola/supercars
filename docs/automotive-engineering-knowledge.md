@@ -1129,3 +1129,16 @@ Routing v65 calculates consecutive intervals for ordered RPM timestamps. Each ti
 | Fixed A1–A8 development assessment | 4/38 | 4/38 |
 
 The [new inquiries and criteria](../examples/mechanic-training/measurement-observation-transfer-v5.json) cover mixed units, uniform and irregular intervals, a fractionally described gap, and a blank row between measured speeds. G5 (slash-separated sample times) and G6 (an empty stretch described by its endpoints) received generic replies. The six new inquiries were written after freezing recognition logic. A final presentation change shortened replies to spacing-only questions and preserved the scores.
+
+### Post-release check · RPM and throttle-position log timing
+
+Routing v66 uses the same clock arithmetic for RPM and throttle-position sensor feedback. It accepts slash-separated rows and calculates the duration of an explicitly reported gap from its endpoints. For example, a TPS trace with no readings between 0.8 and 1.2 seconds has a 0.4-second gap. The throttle's position during that interval is unknown. The Assistant asks for commanded and measured position on the same clock before interpreting a delay. Blank readings retain their place in the sequence.
+
+| Consumer replay | v65 | v66 |
+|---|---:|---:|
+| Previous six uneven-spacing and coverage inquiries | 4/6 | 6/6 |
+| Earlier source and timing inquiries plus routing controls | 51/54 | 51/54 |
+| Six fresh RPM and throttle inquiries | 0/6 | 5/6 |
+| Fixed A1–A8 development assessment | 4/38 | 4/38 |
+
+The [six new inquiries and scoring criteria](../examples/mechanic-training/measurement-observation-transfer-v6.json) were written after freezing the parser and evaluated through the consumer reply path. T5 combined a commanded throttle change with a separately worded feedback gap. The Assistant requested aligned signals but omitted the 0.25-second gap. The next capability to evaluate is interpreting separately reported command and feedback intervals while retaining each signal's source and clock. These internal results measure a narrow skill and provide no estimate of an ASE exam score.
