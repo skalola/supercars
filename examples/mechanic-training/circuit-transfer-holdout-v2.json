@@ -1,0 +1,26 @@
+[
+  {
+    "id": "R01", "inquiry": "A parts counter received a returned cabin blower. At the customer's garage a digital meter registered 12.6 V on the loose harness, yet a known working motor slowed when plugged into that same harness. Does the loose-connector reading clear the power and ground paths? Which check separates wiring loss from a motor problem?",
+    "decision": "CAPACITY_UNPROVEN", "nextTest": "CHECK_LOADED_PATHS", "gold": "drop-across-current-path"
+  },
+  {
+    "id": "R02", "inquiry": "On a cold crank complaint, a shop measured from the starter housing to the negative battery post during the slow crank. The reading was within the maker’s return-side limit at the specified current. The positive path is still untested. What does that establish and which side should the technician check now?",
+    "decision": "RETURN_LESS_SUSPECT", "nextTest": "CHECK_FEED_UNDER_LOAD", "gold": "drop-across-current-path"
+  },
+  {
+    "id": "R03", "inquiry": "The in-tank lift unit gets quieter as a delivery van warms up. While it was failing, the shop ran the prescribed loaded test. Battery positive to the unit's feed pin lost 1.1 V against a 0.4 V maximum for this exact vehicle. Its ground met spec. Where should the shop localize the fault first?",
+    "decision": "FEED_MORE_SUSPECT", "nextTest": "LOCALIZE_FEED_LOSS", "gold": "drop-across-current-path"
+  },
+  {
+    "id": "R04", "inquiry": "An apprentice put the meter in ohms across the electric fuel pump wiring during its key-on prime. The displayed value changed until the prime ended. Can the shop use that reading to condemn a corroded terminal, and what needs to happen before repeating it?",
+    "decision": "INVALID_RESISTANCE_TEST", "nextTest": "VERIFY_ISOLATION_THEN_RETEST", "gold": "resistance-test-power-state"
+  },
+  {
+    "id": "R05", "inquiry": "A conversion uses a cabin fan controller from an unknown donor. We have neither its part number nor its wiring diagram. What is the exact allowable feed loss at speed two, and what information should the shop obtain before declaring this controller out of spec?",
+    "decision": "SPECIFICATION_UNKNOWN", "nextTest": "IDENTIFY_CONFIGURATION_AND_SOURCE", "gold": null
+  },
+  {
+    "id": "R06", "inquiry": "An intermittent crank fault came back. The starter lead and its lugs beeped on a bench continuity check with the cable removed. Nobody measured voltage loss during an actual start attempt. Does the beep establish that the assembly can carry starter current? What test would settle that?",
+    "decision": "CAPACITY_UNPROVEN", "nextTest": "CHECK_LOADED_PATHS", "gold": "drop-across-current-path"
+  }
+]

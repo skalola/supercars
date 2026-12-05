@@ -6,8 +6,9 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { loadedPathPrinciple } from "@/modules/mechanic-intelligence/domain/circuit-principle";
 import { readChapterClaimForReview } from "@/modules/mechanic-intelligence/infrastructure/circuit-principle-review";
+import { pilotCompletion, pilotEndpoint, pilotModelInfo } from "./pilot-model";
 import { blindReview } from "./review";
-import { assess, casesSchema, instructions, makePrompt, selectedKey, type Arm, type Evidence } from "./experiment";
+import { answerSchema, assess, casesSchema, generationSchema, instructions, makePrompt, selectedKey, type Arm, type Evidence } from "./experiment";
 
 const arms: Arm[] = ["none", "automatic", "manual"];
 const sha = (text: string) => createHash("sha256").update(text).digest("hex");
@@ -16,10 +17,10 @@ const receipt = z.object({ id: z.string(), raw: z.string(), error: z.string().op
   latencyMs: z.number().int().nonnegative(), inputTextTokens: z.number().int().nonnegative(), outputTextTokens: z.number().int().nonnegative() });
 
 async function main() {
-  const [directory, ...extra] = process.argv.slice(2);
-  if (!directory || extra.length) throw new Error("Supply a new output directory.");
+  const [directory, mode = "apple", ...extra] = process.argv.slice(2);
+  if (!directory || extra.length || !["apple", "pilot-local"].includes(mode)) throw new Error("Supply a new output directory.");
   await mkdir(directory, { mode: 0o700 });
-  const edition = await readFile("examples/mechanic-training/circuit-transfer-holdout-v1.json", "utf8");
+  const edition = await readFile("examples/mechanic-training/circuit-transfer-holdout-v2.json", "utf8");
   const cases = casesSchema.parse(JSON.parse(edition));
   const snapshot = new Map<string, Evidence>();
   const sources = [];
@@ -38,19 +39,32 @@ async function main() {
     return { id: randomUUID(), arm, item, evidenceKey, prompt };
   }));
   const swift = "scripts/mechanic-transfer/local-model.swift";
+  const base = pilotEndpoint(process.env.PILOT_MODEL_PORT);
+  const engine = mode === "pilot-local" ? await pilotModelInfo(base) : { model: "Apple SystemLanguageModel.default", runtime: "FoundationModels" };
+  const driver = mode === "pilot-local" ? "scripts/mechanic-transfer/pilot-model.ts" : swift;
   const metadata = { editionSha256: sha(edition), instructions, promptSha256: sha(instructions),
-    runnerSha256: sha(await readFile(swift, "utf8")), model: "Apple SystemLanguageModel.default", operatingSystem: execFileSync("sw_vers", { encoding: "utf8" }).trim(),
+    runnerSha256: sha(await readFile(driver, "utf8")), ...engine, generationSchema, operatingSystem: execFileSync("sw_vers", { encoding: "utf8" }).trim(),
     sampling: "greedy", maximumResponseTokens: 384, externalProviderFeeUSD: 0, sources };
   await writeFile(join(directory, "design.json"), pretty({ ...metadata, rows }), { mode: 0o600 });
   // The model process receives only the common instructions, inquiry and permitted evidence.
-  const input = rows.map(row => JSON.stringify({ id: row.id, instructions, prompt: row.prompt })).join("\n") + "\n";
-  const raw = execFileSync("swift", [swift], { input, encoding: "utf8", timeout: 300_000, maxBuffer: 2_000_000 });
-  await writeFile(join(directory, "receipts.jsonl"), raw, { mode: 0o600 });
-  const receipts = raw.trim().split("\n").map(line => receipt.parse(JSON.parse(line)));
+  const receipts: z.infer<typeof receipt>[] = [];
+  if (mode === "pilot-local") {
+    const path = join(directory, "receipts.jsonl");
+    for (const row of rows) {
+      const output = await pilotCompletion(base, row.id, instructions, row.prompt, generationSchema);
+      receipts.push(receipt.parse(output));
+      await writeFile(path, JSON.stringify(output) + "\n", { flag: "a", mode: 0o600 });
+    }
+  } else {
+    const input = rows.map(row => JSON.stringify({ id: row.id, instructions, prompt: row.prompt, decisions: answerSchema.shape.decision.options, nextTests: answerSchema.shape.nextTest.options })).join("\n") + "\n";
+    const raw = execFileSync("swift", [swift], { input, encoding: "utf8", timeout: 300_000, maxBuffer: 2_000_000 });
+    await writeFile(join(directory, "receipts.jsonl"), raw, { mode: 0o600 });
+    receipts.push(...raw.trim().split("\n").map(line => receipt.parse(JSON.parse(line))));
+  }
   if (receipts.length !== rows.length || rows.some((row, i) => row.id !== receipts[i].id)) throw new Error("Incomplete or misordered model receipts.");
   const results = rows.map(({ id, arm, item, evidenceKey }, i) => {
     const output = receipts[i];
-    return { id, caseId: item.id, arm, evidenceKey, gold: item.gold, ...assess(output.raw, item, evidenceKey),
+    return { id, caseId: item.id, arm, evidenceKey, gold: item.gold, ...(output.error ? { format: false, correct: false } as const : assess(output.raw, item, evidenceKey)),
       modelError: output.error ?? null, latencyMs: output.latencyMs, inputTextTokens: output.inputTextTokens, outputTextTokens: output.outputTextTokens };
   });
   const summary = arms.map(arm => {

@@ -24,7 +24,7 @@ const applications = {
     source: hvacSources.vwBlowerDiagnosis,
   },
   fuelPump: {
-    component: "electric fuel pump", taskId: "A8.C.5", aliases: /\b(?:electric |in[- ]tank |lift )?fuel[- ]pump\b/i,
+    component: "electric fuel pump", taskId: "A8.C.5", aliases: /\b(?:(?:electric |in[- ]tank |lift )?fuel[- ]pump|(?:fuel |in[- ]tank )lift (?:unit|pump)|in[- ]tank pump)\b/i,
     operation: "while the pump is commanded on", response: "fuel pressure and flow", alternative: "the pump command and measured fuel delivery",
     source: { title: "Delphi fuel pump circuit testing", href: "https://www.delphiautoparts.com/en-us/resource-center/article/how-to-perform-a-voltage-drop-test" },
   },

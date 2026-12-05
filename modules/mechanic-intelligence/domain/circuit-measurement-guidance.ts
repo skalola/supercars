@@ -1,24 +1,38 @@
-import { matchCircuitApplication, reasonAboutCircuit, type CircuitTestState } from "./circuit-principle";
+import { matchCircuitApplication, retrieveCircuitPrinciple, reasonAboutCircuit, type CircuitTestState } from "./circuit-principle";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { measurementQuestionStem, measurementRevision, measurementStatements } from "./measurement-report";
 
-const electricalReading = /\b(?:volt(?:age)?[- ]drop|voltage|battery volts?|\d+(?:\.\d+)?\s*(?:v|volts?)\b|(?:power|feed|positive|negative|ground|return)(?:[- ]side)?[- ](?:loss|drop))\b/i;
-const unloaded = /\b(?:unplugged|disconnected|open[- ]circuit|with(?:out| no) (?:a |the )?load|no current|unloaded)\b/i;
-const loaded = /\b(?:under (?:the specified |specified )?load|drawing current|carrying current|current (?:was |is )?flowing)\b/i;
+import { circuitMeasurementMethod, electricalReading, loaded, otherCircuit, requestsLimit, resistanceTest, unloaded } from "./circuit-measurement-method";
+
 const uncertain = /\b(?:if|maybe|possibly|unsure|either|never|not|wasn['’]t|isn['’]t)\b/i;
-const otherCircuit = /\b(?:high[- ]voltage|traction|starter[- ]generator|jump[- ]starter|starter (?:battery|fluid)|hybrid starter|mechanical (?:fuel )?pump|high[- ]pressure (?:fuel )?pump|hpfp|blower (?:door|resistor)|airbag|pyrotechnic|(?:24|48|400|800)[- ]?(?:v|volts?))\b/i;
 
 export function circuitMeasurementGuidance(observations: readonly string[]): ConsumerGuidance | undefined {
   const latest = measurementQuestionStem(observations.at(-1) ?? "");
   // Inherit the component only for a measurement follow-up in this investigation.
-  const continuation = !matchCircuitApplication(latest) && (electricalReading.test(latest) || unloaded.test(latest) || loaded.test(latest));
+  const continuation = !matchCircuitApplication(latest) && (electricalReading.test(latest) || unloaded.test(latest) || loaded.test(latest) || resistanceTest.test(latest) || requestsLimit.test(latest));
   // A standalone question about another electrical device must not inherit this load.
   if (continuation && /\b(?:alternator|headlamp|headlight|window|wiper|sensor|injector|battery (?:test|voltage at rest)|other (?:car|vehicle))\b/i.test(latest)) return;
   const previous = continuation ? observations.slice(0, -1).reverse().find(text => matchCircuitApplication(measurementQuestionStem(text))) : undefined;
   const scope = previous ? measurementQuestionStem(previous) + ". " + latest : latest;
-  if (otherCircuit.test(scope) || !electricalReading.test(scope)) return;
+  if (otherCircuit.test(scope)) return;
   const id = matchCircuitApplication(scope);
   if (!id) return;
+  const component = retrieveCircuitPrinciple(id).application.component;
+  const method = circuitMeasurementMethod(component + " " + latest) ?? circuitMeasurementMethod(scope);
+  if (method === "RESISTANCE") return {
+    urgency: "UNDETERMINED", title: "Verify how resistance was measured",
+    detail: "An ohmmeter supplies its own test current. External voltage makes the resistance reading unreliable and can damage the meter. Even a valid continuity reading leaves the path’s ability to carry operating current unverified.",
+    nextChecks: ["Have the shop isolate the circuit as specified for the vehicle, verify zero voltage, then repeat the resistance measurement at the specified terminals."],
+    question: "Was the circuit isolated and checked for voltage before the resistance reading?",
+    sources: [{ label: "Fluke resistance measurement guide", href: "https://www.fluke.com/en/learn/blog/digital-multimeters/how-to-measure-resistance" }],
+  };
+  if (method === "SERVICE_SPECIFICATION") return {
+    urgency: "UNDETERMINED", title: "Identify the circuit before selecting a limit",
+    detail: `The applicable voltage-drop limit depends on the fitted ${component} circuit, test points and operating load.`,
+    question: "Which vehicle, installed component and test path does the service information cover?",
+    sources: [],
+  };
+  if (method !== "LOADED_PATH" || !/volt|\b(?:v|mv|loss|drop|reading|meter|measured|current)\b|\d\s*v\b/i.test(scope)) return;
   const current = measurementRevision(latest)?.text ?? latest;
   const report = measurementStatements(current);
   const offline = unloaded.test(report);

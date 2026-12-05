@@ -1741,3 +1741,16 @@ test("explains an unplugged electric fuel pump reading and a loaded return measu
   await expect(page.getByText(/return side of the electric fuel pump/)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("keeps the component but switches to resistance-meter setup on a follow-up", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" }).fill("The cabin blower has battery voltage unplugged.");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("heading", { name: "Interpret the cabin blower circuit reading" })).toBeVisible();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" }).fill("The shop measured resistance while it was powered.");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("heading", { name: "Verify how resistance was measured" })).toBeVisible();
+  await expect(page.getByText(/verify zero voltage, then repeat/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

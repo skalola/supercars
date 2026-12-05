@@ -708,3 +708,33 @@ To reproduce, use a capable Mac with Apple Intelligence available, macOS 26.4 or
 ```sh
 node --import tsx scripts/mechanic-transfer/run.ts /private/tmp/scd-transfer-new
 ```
+
+### Foundation sprint 4 retest — measurement selection and constrained answers
+
+The reference Assistant distinguishes a resistance measurement from a voltage-loss observation and a request for an installation-specific limit. It recognizes an in-tank lift unit as an electric fuel pump. Resistance guidance asks the shop to isolate the circuit and verify zero voltage before retesting. A continuity reading alone leaves performance at operating current unresolved. [Fluke resistance measurement](https://www.fluke.com/en/learn/blog/digital-multimeters/how-to-measure-resistance)
+
+The development harness freezes six new inquiries and their keys in the v2 edition. Each model receives the same three evidence conditions, fresh sessions and a 384-token completion budget. The on-device Apple decoder uses a generation schema. For the pilot weights, llama.cpp constrains decoding to the JSON schema exported from the scoring contract. Scoring still checks the chosen conclusion, next test and citation validity. Human review assesses the explanation, unsupported specifications and safety. A correctly shaped answer can contain a mechanical error.
+
+Use a new private output directory for each run. For the Apple control, pass `apple` after the directory. For the local pilot, start a loopback llama.cpp server with the GPT-OSS-20B MXFP4 weights, the model's Harmony template and the `gpt-oss-20b` alias. Set `PILOT_MODEL_PORT` if the port differs from 18174. Point `DATABASE_URL` at the development review database with the Sprint 2 chapter.
+
+```sh
+node --import tsx scripts/mechanic-transfer/run.ts /private/tmp/scd-transfer-v2-new pilot-local
+```
+
+For the prior-system control on the same six inquiries, use a separate checkout of commit `123e0ee` and substitute the v2 evaluation file for that checkout's v1 fixture before running its original Apple driver. The current benchmark uses v2. The original v1 experiment is reproducible from that commit.
+
+**Results on the frozen v2 cases.** All 54 calls ran locally. The previous Apple implementation is the paired control on the same questions. Those two runs changed both retrieval and decoding. The three evidence arms within each run isolate the effect of supplying evidence.
+
+| Model and implementation | Schema-valid answers | Exact with no evidence | Exact with automatic evidence | Exact with manually selected evidence |
+|---|---:|---:|---:|---:|
+| Apple, previous implementation | 12/18 | 0/6 | 0/6 | 1/6 |
+| Apple, constrained decoder and revised retrieval | 18/18 | 1/6 | 1/6 | 1/6 |
+| Pilot GPT-OSS-20B, constrained decoder and revised retrieval | 18/18 | 2/6 | 3/6 | 3/6 |
+
+For the pilot, retrieving the loaded-path principle improved the fuel-feed loss decision on R03. It also correctly handled the powered resistance test and withheld the unknown controller specification. R02 exposed disagreement between the explanation and machine-readable action. The prose calls for checking the untested positive path, but the selected action calls for an isolation retest. On R06 the written key requires checking loaded paths, while a targeted starter-feed drop test could be reasonable for the removed cable. Keep the original score and have the owner adjudicate that distinction blind.
+
+Across the six cases, automatic evidence selection agreed with the prespecified selection on four, up from three. Both implementations found the selected evidence in three of five cases with available evidence. The revision recognized the in-tank lift unit and the powered ohms test, and withheld general evidence for an unknown factory limit. It missed a return-side comparison phrased by probe placement and selected resistance setup for a question about what a continuity beep proves under load. The pilot averaged 2.17 seconds per automatically grounded answer and used 2,265 prompt tokens and 989 completion tokens across those six calls. External inference fees were zero.
+
+The pilot used the verified MXFP4 weights (SHA-256 `8ecb5d4ad6172c63f9cbf1a07a04e525985a8a11a6e516da02b674c4010de716`) with llama.cpp build `b13002-e339c7d31`, the model's Harmony template, low reasoning effort and a reasoning budget of 128. Its 18 raw receipts have SHA-256 `0ed1ef7a88f1c8315a6c604a77ff3054e32899c68848d8dcf2a19a6efc8b1e08`. Hosted Groq latency, accounting and answer parity remain unmeasured. [Model distribution](https://ollama.com/library/gpt-oss:20b)
+
+**Continue to hold broad ingestion.** One additional exact answer on six cases warrants a follow-up. Review disagreement between the action label and the explanation, distinguish a completed test from the decision now being asked, and allow for mechanically equivalent next tests during blinded review. Use fresh cases for the next comparison. The fixed A1–A8 assessment remains at four correct and 34 unanswered.

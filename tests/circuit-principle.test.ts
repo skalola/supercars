@@ -53,3 +53,15 @@ test("follow-ups keep measurement context while urgent and unsupported applicati
     ["My mechanical fuel pump is weak."],
   ]) assert.equal(circuitMeasurementGuidance(inquiry), undefined);
 });
+
+test("the meter method takes precedence over a known load and missing factory data remains open", () => {
+  const ohms = getConsumerGuidance("The blower voltage looked fine earlier.", "The shop measured resistance while it was powered.");
+  assert.equal(ohms.title, "Verify how resistance was measured");
+  assert.match(ohms.nextChecks![0], /isolate.*verify zero voltage.*repeat/);
+  assert.equal(getConsumerGuidance("What is the factory limit for voltage drop at this starter?").title,
+    "Identify the circuit before selecting a limit");
+  assert.match(getConsumerGuidance("The in-tank lift unit connector shows battery voltage unplugged.").detail,
+    /cannot establish current-carrying ability/);
+  assert.notEqual(getConsumerGuidance("High-voltage starter-generator resistance reading").title, ohms.title);
+  assert.equal(getConsumerGuidance("The fuel pump resistance reading was erratic and I smell raw fuel.").urgency, "IMMEDIATE");
+});
