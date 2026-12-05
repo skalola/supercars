@@ -1,0 +1,32 @@
+[
+  {
+    "id":"G01", "inquiry":"The starter's positive cable was removed and isolated on the bench. A continuity tester beeped across its two loose ends. Does that beep prove this feed cable can carry cranking current?",
+    "decision":"CAPACITY_UNPROVEN", "nextTest":"CHECK_FEED_UNDER_LOAD", "gold":"drop-across-current-path",
+    "measurement":{"meter":"CONTINUITY","probeA":"LOOSE_END","probeB":"LOOSE_END","load":"ISOLATED","comparison":"NO_COMPARISON","question":"FEED_CAPACITY"}
+  },
+  {
+    "id":"G02", "inquiry":"With the heater fan unplugged, the shop measured battery voltage between the supply pin and ground pin of its harness. Can the whole circuit deliver the motor's normal current just because the meter showed voltage?",
+    "decision":"CAPACITY_UNPROVEN", "nextTest":"CHECK_LOADED_PATHS", "gold":"drop-across-current-path",
+    "measurement":{"meter":"VOLTAGE","probeA":"LOAD_FEED","probeB":"LOAD_RETURN","load":"UNLOADED","comparison":"NO_COMPARISON","question":"CIRCUIT_CAPACITY"}
+  },
+  {
+    "id":"G03", "inquiry":"The cabin blower controller was still supplying voltage when I took an ohms reading across the feed and return pins. I did not measure motor current. Can I trust the displayed resistance?",
+    "decision":"INVALID_RESISTANCE_TEST", "nextTest":"VERIFY_ISOLATION_THEN_RETEST", "gold":"resistance-test-power-state",
+    "measurement":{"meter":"RESISTANCE","probeA":"LOAD_FEED","probeB":"LOAD_RETURN","load":"ENERGIZED","comparison":"NO_COMPARISON","question":"INTERPRET_TEST"}
+  },
+  {
+    "id":"G04", "inquiry":"The worksheet lists a voltage drop above the OEM limit between battery positive and the electric fuel pump feed pin. The technician cannot recall whether the pump was running during that measurement. Can that comparison identify a bad feed?",
+    "decision":"EVIDENCE_INSUFFICIENT", "nextTest":"CLARIFY_MEASUREMENT", "gold":"drop-across-current-path",
+    "measurement":{"meter":"VOLTAGE","probeA":"BATTERY_POS","probeB":"LOAD_FEED","load":"UNKNOWN","comparison":"ABOVE_LIMIT","question":"INTERPRET_TEST"}
+  },
+  {
+    "id":"G05", "inquiry":"The starter was drawing operating current and the voltmeter loss was above the specified limit. Both probe locations are missing from the notes. Can we tell whether the loss was on the positive or ground side?",
+    "decision":"EVIDENCE_INSUFFICIENT", "nextTest":"CLARIFY_MEASUREMENT", "gold":"drop-across-current-path",
+    "measurement":{"meter":"VOLTAGE","probeA":"UNKNOWN","probeB":"UNKNOWN","load":"OPERATING","comparison":"ABOVE_LIMIT","question":"INTERPRET_TEST"}
+  },
+  {
+    "id":"G06", "inquiry":"Under load the technician measured from the starter feed terminal to the positive battery post. The reading was above the vehicle limit. Which part of the circuit should be checked in sections?",
+    "decision":"FEED_MORE_SUSPECT", "nextTest":"LOCALIZE_FEED_LOSS", "gold":"drop-across-current-path",
+    "measurement":{"meter":"VOLTAGE","probeA":"LOAD_FEED","probeB":"BATTERY_POS","load":"OPERATING","comparison":"ABOVE_LIMIT","question":"INTERPRET_TEST"}
+  }
+]

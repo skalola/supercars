@@ -89,7 +89,7 @@ export function MechanicConversation({ initialVehicle, lockedMake, reasoningEnab
     const text = observations.join(". ");
     const codes = getInvestigationCatalogCodes(text, guidance.urgency);
     const useReasoning = Boolean(mayReason && reasoningEnabled && viewer && !codes.length && guidance.urgency !== "IMMEDIATE"
-      && !guidance.showParts && !guidance.topic && !guidance.nextChecks?.length && !guidance.observationsUnavailable);
+      && !guidance.showParts && !guidance.topic && !guidance.nextTest && !guidance.nextChecks?.length && !guidance.observationsUnavailable);
     const eligibleScope = observations.length > 1 && prior?.checkpointScope !== checkpointScope ? null : checkpointScope;
     const investigationId = observations.length > 1 ? prior?.investigationId ?? id : id;
     const turn: Turn = { ...investigation, id, investigationId, message, ownerId: vehicle ? selection.ownerId : null,

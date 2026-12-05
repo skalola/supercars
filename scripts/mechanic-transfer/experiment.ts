@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { observationChoices, planForObservation, type CircuitObservation } from "@/modules/mechanic-intelligence/domain/circuit-observation";
+import { groundCircuitObservation } from "@/modules/mechanic-intelligence/domain/circuit-report-facts";
 import { circuitTestPlan } from "@/modules/mechanic-intelligence/domain/circuit-test-plan";
 import { circuitChapterKey } from "@/modules/mechanic-intelligence/domain/circuit-measurement-method";
 
@@ -27,12 +28,13 @@ export function proposalSchema(key: string | null) {
   return measurementSchema.extend({ citation: key ? z.enum(["NONE", key]) : z.literal("NONE") });
 }
 
-export function renderProposal(raw: string, suppliedKey: string | null) {
+export function renderProposal(raw: string, suppliedKey: string | null, inquiry?: string) {
   let input: unknown;
   try { input = JSON.parse(raw); } catch { return; }
   const parsed = proposalSchema(suppliedKey).safeParse(input);
   if (!parsed.success) return;
-  const { citation, ...measurement } = parsed.data;
+  const { citation, ...extracted } = parsed.data;
+  const measurement = inquiry === undefined ? extracted : groundCircuitObservation(inquiry, extracted);
   const { decision, nextTest, interpretation, check } = circuitTestPlan(planForObservation(measurement));
   return { measurement, answer: { decision, nextTest, answer: interpretation + " " + check, evidenceIds: citation === "NONE" ? [] : [citation] } };
 }

@@ -45,7 +45,7 @@ function redactObservation(text: string) {
 export type MechanicReasoningInput = { observations: readonly string[]; systems: typeof choices; engineeringEvidence?: readonly EngineeringReasoningEvidence[] };
 
 function needsReasoning(guidance: ConsumerGuidance) {
-  return guidance.urgency !== "IMMEDIATE" && !guidance.showParts && !guidance.topic && !guidance.nextChecks?.length
+  return guidance.urgency !== "IMMEDIATE" && !guidance.showParts && !guidance.topic && !guidance.nextTest && !guidance.nextChecks?.length
     && !guidance.observationsUnavailable && !guidance.vehicleReferences?.length;
 }
 

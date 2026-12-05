@@ -21,7 +21,7 @@ async function main() {
   const [directory, mode = "apple", ...extra] = process.argv.slice(2);
   if (!directory || extra.length || !["apple", "pilot-local"].includes(mode)) throw new Error("Supply a new output directory.");
   await mkdir(directory, { mode: 0o700 });
-  const edition = await readFile("examples/mechanic-training/circuit-transfer-holdout-v4.json", "utf8");
+  const edition = await readFile("examples/mechanic-training/circuit-transfer-holdout-v5.json", "utf8");
   const cases = casesSchema.parse(JSON.parse(edition));
   const snapshot = new Map<string, Evidence>();
   const sources = [];
@@ -63,7 +63,7 @@ async function main() {
     receipts.push(...raw.trim().split("\n").map(line => receipt.parse(JSON.parse(line))));
   }
   if (receipts.length !== rows.length || rows.some((row, i) => row.id !== receipts[i].id)) throw new Error("Incomplete or misordered model receipts.");
-  const rendered = receipts.map((output, i) => output.error ? undefined : renderProposal(output.raw, rows[i].evidenceKey));
+  const rendered = receipts.map((output, i) => output.error ? undefined : renderProposal(output.raw, rows[i].evidenceKey, rows[i].item.inquiry));
   const results = rows.map(({ id, arm, item, evidenceKey }, i) => {
     const output = receipts[i];
     const proposal = rendered[i];

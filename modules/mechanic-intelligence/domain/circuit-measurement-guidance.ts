@@ -2,6 +2,7 @@ import { matchCircuitApplication, retrieveCircuitPrinciple, reasonAboutCircuit, 
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { measurementQuestionStem, measurementRevision, measurementStatements } from "./measurement-report";
 
+import { circuitReportFacts } from "./circuit-report-facts";
 import { reportedProbeComparison } from "./circuit-probe-report";
 import { circuitTestPlan } from "./circuit-test-plan";
 import { asksAboutCapacity, circuitMeasurementMethod, electricalReading, loaded, otherCircuit, requestsLimit, resistanceTest, unloaded } from "./circuit-measurement-method";
@@ -29,13 +30,15 @@ export function circuitMeasurementGuidance(observations: readonly string[]): Con
   const method = previous && asksAboutCapacity(latest) && resistanceTest.test(previous)
     ? circuitMeasurementMethod(scope)
     : circuitMeasurementMethod(component + " " + latest) ?? circuitMeasurementMethod(scope);
+  const latestFacts = circuitReportFacts(latest, id);
+  const facts = previous && !latestFacts.hasReport ? circuitReportFacts(scope, id) : latestFacts;
   if (method === "RESISTANCE") {
     const plan = circuitTestPlan("energizedOhms");
     return {
       urgency: "UNDETERMINED", title: "Verify how resistance was measured",
       detail: "An ohmmeter supplies its own test current. External voltage makes the resistance reading unreliable and can damage the meter. Even a valid continuity reading leaves the path’s ability to carry operating current unverified.",
       nextTest: plan.nextTest, nextChecks: [plan.check],
-      question: "Was the circuit isolated and checked for voltage before the resistance reading?",
+      question: facts.load === "ENERGIZED" || facts.load === "OPERATING" ? undefined : "Was the circuit isolated and checked for voltage before the resistance reading?",
       sources: [{ label: "Fluke resistance measurement guide", href: "https://www.fluke.com/en/learn/blog/digital-multimeters/how-to-measure-resistance" }],
     };
   }
@@ -50,14 +53,19 @@ export function circuitMeasurementGuidance(observations: readonly string[]): Con
     };
   }
   if (method === "LOADED_PATH" && asksAboutCapacity(latest) && resistanceTest.test(scope)) {
-    const feed = /\b(?:feed|positive)\b/i.test(scope);
-    const ground = /\b(?:ground|return|negative)\b/i.test(scope);
-    const plan = circuitTestPlan(feed === ground ? "capacityBoth" : feed ? "capacityFeed" : "capacityReturn");
+    const plan = circuitTestPlan(facts.capacity === "FEED_CAPACITY" ? "capacityFeed" : facts.capacity === "RETURN_CAPACITY" ? "capacityReturn" : "capacityBoth");
     return { urgency: "UNDETERMINED", title: `Check the ${component} at operating current`,
       detail: "A continuity reading uses the meter’s small test current. " + plan.interpretation,
       nextTest: plan.nextTest, nextChecks: [plan.check], sources: [retrieveCircuitPrinciple(id).principle.source].map(source => ({ label: source.title, href: source.href })) };
   }
   if (method !== "LOADED_PATH" || !/volt|\b(?:v|mv|loss|drop|reading|meter|measured|current)\b|\d\s*v\b/i.test(scope)) return;
+  if (facts.missingPoints || facts.uncertainLoad) {
+    const plan = circuitTestPlan("unclear");
+    const question = facts.missingPoints ? "Where were the two meter probes placed for this reading?"
+      : "Was operating current flowing at the time of this measurement?";
+    return { urgency: "UNDETERMINED", title: `Clarify the ${component} measurement`, detail: plan.interpretation,
+      nextTest: plan.nextTest, question, sources: [] };
+  }
   const current = measurementRevision(latest)?.text ?? latest;
   const statements = current.split(/(?<=[.!?])\s+/).map(part => part.trim())
     .filter(part => !part.endsWith("?") && !noSecondReading.test(part));
@@ -68,7 +76,10 @@ export function circuitMeasurementGuidance(observations: readonly string[]): Con
   const hasOperatingLoad = (text: string) => loaded.test(text) || (id === "starter" && /\bduring (?:the |a )?(?:slow )?crank(?:ing)?\b/i.test(text));
   const onLoad = hasOperatingLoad(report);
   let state: CircuitTestState = "UNKNOWN";
-  if (!uncertain.test(report) && offline !== onLoad) state = offline ? "UNLOADED" : "UNDER_LOAD";
+  if (!uncertain.test(report) && offline !== onLoad) {
+    if (offline && (facts.load === "UNLOADED" || facts.load === "ISOLATED")) state = "UNLOADED";
+    if (onLoad && facts.load === "OPERATING") state = "UNDER_LOAD";
+  }
   // Accept an explicit technician comparison, never classify a bare number or borrow
   // a limit from another vehicle. Competing sides or readings need clarification.
   const matches = [...report.matchAll(/\b(feed|power|positive|ground|return|negative)(?:[- ]side)? (?:voltage )?(?:drop|loss) (?:was |is )?(above|within) (?:the )?(?:vehicle(?:'s|’s)? |manufacturer(?:'s|’s)? |oem |factory |specified )?(?:spec(?:ification)?|limit)\b/gi)];

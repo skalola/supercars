@@ -1772,3 +1772,12 @@ test("keeps the repeated loaded starter-feed measurement on the measured side", 
   await page.getByRole("button", { name: "Send message" }).click();
   await expect(page.getByText(/measure across sections of the positive path/)).toBeVisible();
 });
+
+test("asks for unrecorded probe locations when a loaded reading alone cannot identify the path", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("My starter was drawing current but the probe locations were never recorded for the voltage drop. Which side was bad?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText("Where were the two meter probes placed for this reading?")).toBeVisible();
+});

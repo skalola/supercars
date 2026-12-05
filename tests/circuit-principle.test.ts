@@ -107,3 +107,42 @@ test("a confirmation keeps a loaded comparison without borrowing a load state fr
   assert.equal(getConsumerGuidance("The starter feed loss was above the limit." + repeat).nextTest, undefined);
   assert.equal(getConsumerGuidance("The starter feed loss was above the limit under load. A repeat on different posts produced the same result.").nextTest, undefined);
 });
+
+test("keeps a requested current capacity separate from the actual test state", async () => {
+  const { groundCircuitObservation } = await import("@/modules/mechanic-intelligence/domain/circuit-report-facts");
+  const raw = { meter: "CONTINUITY", probeA: "LOOSE_END", probeB: "LOOSE_END", load: "OPERATING", comparison: "NO_COMPARISON", question: "INTERPRET_TEST" } as const;
+  const bench = groundCircuitObservation("The blower ground lead was isolated on the bench for the continuity test. Can it handle full current?", raw);
+  assert.equal(bench.load, "ISOLATED");
+  assert.equal(bench.question, "RETURN_CAPACITY");
+  for (const inquiry of [
+    "I used a continuity tester. What if it was isolated?",
+    "There was no evidence of the starter drawing operating current.",
+    "The note says no voltage was present when the ohmmeter was used.",
+    "A battery-powered meter recorded the resistance. Can we use this reading?",
+    "The meter was powered by its own battery. Can we use the ohms reading?",
+    "The starter feed drop was above the limit. The manual says to measure under load.",
+    "We saw a voltage drop across the starter cable. Next, check it under load.",
+    "We measured the starter feed drop. The shop will repeat this under load.",
+    "It was isolated yesterday. Can this feed cable carry operating current?",
+    "The shop does not know whether it was isolated.",
+    "I used the meter under load. Another reading was taken with the motor unplugged.",
+  ]) assert.equal(groundCircuitObservation(inquiry, raw).load, "UNKNOWN", inquiry);
+  const running = groundCircuitObservation("What if the fuel pump was running at the prescribed setting?", raw);
+  assert.equal(running.load, "UNKNOWN");
+  const prescribed = groundCircuitObservation("With the fuel pump running at the prescribed setting we measured voltage.", raw);
+  assert.equal(prescribed.load, "OPERATING");
+  const unsupported = groundCircuitObservation("The 48 V starter-generator feed drop was above the limit under load.", raw);
+  assert.equal(unsupported.question, "UNKNOWN");
+  assert.equal(unsupported.load, "UNKNOWN");
+  const live = groundCircuitObservation("The ohmmeter was attached while battery voltage was present. Nobody knows whether the motor was running.", raw);
+  assert.equal(live.load, "ENERGIZED");
+});
+
+test("asks for missing probe locations or an unrecorded load before attributing the loss", () => {
+  const missing = getConsumerGuidance("The starter was drawing current but the probe locations were never recorded for this voltage drop. Which side is at fault?");
+  assert.equal(missing.nextTest, "CLARIFY_MEASUREMENT");
+  assert.match(missing.question!, /meter probes/);
+  const uncertain = getConsumerGuidance("The starter feed voltage drop was above the limit. I cannot recall whether the motor was running. What next?");
+  assert.equal(uncertain.nextTest, "CLARIFY_MEASUREMENT");
+  assert.match(uncertain.question!, /operating current/);
+});
