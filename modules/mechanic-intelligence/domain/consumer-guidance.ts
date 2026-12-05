@@ -1,3 +1,4 @@
+import { pistonOilDelivery } from "./piston-oil-delivery";
 import { engineFastenerReuse } from "./engine-fastener-reuse";
 import { blockDeckGuidance } from "./block-deck-guidance";
 import { blockTeardownGuidance } from "./block-teardown-guidance";
@@ -172,6 +173,8 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   if (stemSeal) return stemSeal;
   if (retention) return retention;
   if (accessory) return accessory.guidance;
+  const pistonOil = pistonOilDelivery(observations);
+  if (pistonOil) return pistonOil;
   const fastener = engineFastenerReuse(observations);
   if (fastener) return fastener;
   const teardown = blockTeardownGuidance(observations);

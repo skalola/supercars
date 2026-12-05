@@ -1698,3 +1698,19 @@ test("compares unloaded ARP rod bolt lengths across turns on mobile", async ({ p
   await expect(page.getByText(/permanent growth is 0.001 in. replace this bolt/i)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("narrows a piston cooling jet inspection after neighboring outlets spray on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const start = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await start.fill("How do I check the piston oil squirters?");
+  await start.press("Enter");
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("One jet is dry.");
+  await follow.press("Enter");
+  await expect(page.getByText(/which other outlets delivered oil/i)).toBeVisible();
+  await follow.fill("The others spray.");
+  await follow.press("Enter");
+  await expect(page.getByText(/what did the inspection show at the dry nozzle and its feed/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

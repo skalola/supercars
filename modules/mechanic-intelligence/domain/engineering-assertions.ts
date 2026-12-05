@@ -1,3 +1,4 @@
+import { pistonOilDeliveryEvidence } from "./piston-oil-delivery-evidence";
 import { fastenerReuseEvidence } from "./engine-fastener-reuse-evidence";
 import { blockDeckEvidence } from "./block-deck-evidence";
 import { blockTeardownEvidence } from "./block-teardown-evidence";
@@ -123,6 +124,7 @@ const assertions: readonly Assertion[] = [
   ...Object.values(cylinderSealingEvidence),
   ...Object.values(valveMotionEvidence),
   ...Object.values(variableLiftEvidence),
+  ...Object.values(pistonOilDeliveryEvidence),
   ...Object.values(fastenerReuseEvidence),
   ...Object.values(blockDeckEvidence),
   ...Object.values(blockTeardownEvidence),
