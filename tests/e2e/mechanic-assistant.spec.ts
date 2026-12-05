@@ -1728,3 +1728,16 @@ test("checks the highest rear gallery plug measurement on mobile", async ({ page
   await expect(page.getByText(/1.2 mm exceeds the bulletin/i)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("explains an unplugged electric fuel pump reading and a loaded return measurement", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" }).fill("My electric fuel pump shows 12 V unplugged.");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("heading", { name: "Interpret the electric fuel pump circuit reading" })).toBeVisible();
+  await expect(page.getByText(/even through a poor connection/)).toBeVisible();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" }).fill("The ground drop was above the OEM limit under load.");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/return side of the electric fuel pump/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

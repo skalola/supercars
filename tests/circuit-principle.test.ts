@@ -1,0 +1,55 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import chapter from "../examples/engineering-chapters/basic-motor-control-meters.json";
+import { reasonAboutCircuit, retrieveCircuitPrinciple, type CircuitApplication } from "@/modules/mechanic-intelligence/domain/circuit-principle";
+import { circuitMeasurementGuidance } from "@/modules/mechanic-intelligence/domain/circuit-measurement-guidance";
+import { getConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
+
+const applications = [
+  ["starter", "starter", "cranking speed"],
+  ["blower", "cabin blower", "blower speed"],
+  ["fuelPump", "electric fuel pump", "fuel pressure and flow"],
+] as const satisfies readonly (readonly [CircuitApplication, string, string])[];
+
+test("three distinct applications retrieve one versioned principle and ask for the relevant output", () => {
+  for (const [id, name, output] of applications) {
+    const { principle } = retrieveCircuitPrinciple(id);
+    assert.equal(principle.id, "resistive-loaded-voltage-drop");
+    assert.equal(principle.reviewClaim.revision, chapter.revision);
+    assert.equal(principle.reviewClaim.sourceCode, chapter.sourceCode);
+    assert.ok(chapter.claims.some(claim => claim.key === principle.reviewClaim.key));
+    const result = getConsumerGuidance(`I read 12 V at the unplugged ${name} connector.`);
+    assert.equal(result.title, `Interpret the ${name} circuit reading`);
+    assert.match(result.detail, /even through a poor connection/);
+    assert.ok(result.nextChecks?.some(check => check.includes(output)));
+    assert.ok(result.sources.every(source => source.href !== chapter.url));
+    assert.equal(result.showParts, undefined);
+  }
+});
+
+test("a reported scoped comparison supports or weakens resistance on the tested side only", () => {
+  const answer = (text: string) => getConsumerGuidance(text).detail;
+  assert.match(answer("The electric fuel pump power drop was within the vehicle limit under load."), /weakens the case against this section/);
+  assert.match(answer("The blower motor ground drop was above the OEM limit under load."), /return side.*stronger suspect/);
+  for (const text of [
+    "The starter feed drop was 0.4 volts under load.",
+    "What if my starter feed drop was above the OEM limit under load?",
+    "My starter feed drop was not above the OEM limit under load.",
+    "My starter feed drop was above the limit unloaded.",
+    "My starter feed drop was above the limit under load or within the limit.",
+    "My starter feed drop was above the limit. A different test was under load.",
+  ]) assert.doesNotMatch(answer(text), /stronger suspect|weakens the case against this section/, text);
+  assert.match(reasonAboutCircuit("starter", "UNKNOWN", { side: "feed", result: "ABOVE_LIMIT" }).detail, /depends on where/);
+});
+
+test("follow-ups keep measurement context while urgent and unsupported applications retain their routes", () => {
+  assert.match(getConsumerGuidance("The cabin blower has battery voltage.", "I tested it unplugged.").detail, /even through a poor connection/);
+  assert.match(getConsumerGuidance("The starter voltage was checked.", "Correction: the connector was unplugged.").detail, /even through a poor connection/);
+  assert.equal(getConsumerGuidance("The electric fuel pump has 12 volts and I smell raw fuel.").urgency, "IMMEDIATE");
+  for (const inquiry of [
+    ["What is the voltage drop across a 48 V starter-generator?"],
+    ["The starter and blower both have a voltage drop."],
+    ["My starter connector had 12 volts.", "The alternator shows 14 volts."],
+    ["My mechanical fuel pump is weak."],
+  ]) assert.equal(circuitMeasurementGuidance(inquiry), undefined);
+});

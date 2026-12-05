@@ -667,3 +667,17 @@ The importer accepts up to 24 claims and 64 KiB per chapter. An editor checks th
 To apply, point `DATABASE_URL` at the intended development database, apply the repository migrations there, and append `--apply` to the preview command. One transaction writes the source and its principles. An exact replay inserts zero. For a replacement, register a new digest and revision and put the expected active revision in `supersedes`. Concurrent imports serialize on the existing source lock. Historical revisions retain their evidence and replaying a retired edition leaves it retired.
 
 The chapter contributes to nine of the 42 electrical decisions that lacked a primary candidate at the Sprint 1 baseline. It also adds evidence for three existing partial candidates. The 33 remaining decisions include alternator output under specified load and ignition secondary insulation. Neither can be resolved with a general meter reference alone. The development report distinguishes chapter support from demonstrated task completion.
+
+### Foundation sprint 3 — shared reasoning for loaded circuits
+
+The starter, cabin blower and electric fuel pump use one relationship between current, resistance and voltage loss. Each application supplies its operating condition and the output to observe. The shared reasoner distinguishes an unloaded observation, a loaded observation and an unknown test state. It can interpret an explicitly reported comparison with a service limit for a feed or return. A bare reading leaves the comparison open. The motor's terminal voltage and the drop across a cable answer different questions.
+
+The Assistant draws its public explanation from automotive reference links. A qualified shop can compare the paths under the specified load, then check cranking speed, blower operation or fuel delivery as appropriate. The reasoner does not set OEM limits. [Fluke voltage-drop diagnosis](https://www.fluke.com/en/learn/blog/automotive/electrical-automotive-troubleshooting) · [Delphi fuel pump electrical testing](https://www.delphiautoparts.com/en-us/resource-center/article/how-to-perform-a-voltage-drop-test)
+
+For internal evaluation, point `DATABASE_URL` at the development database containing the Sprint 2 chapter. Run the following lookup with `starter`, `blower` or `fuelPump`. It returns the active, permitted chapter claim with its locator and attribution. All three applications retrieve the same chapter claim. Of their three application tasks, only A6.B.11 has a direct mapping in the chapter. Blower task A7.C.2 and fuel-pump task A8.C.5 use the relationship by analogy. These links do not earn new coverage. Consumer conversations have no dependency on this database lookup.
+
+```sh
+node --import tsx scripts/mechanic-model-lab.ts circuit-principle-review starter
+```
+
+Sprint 4 compares answers on fresh problems with no evidence, automatically selected evidence and manually selected evidence. Keep saved customer inquiries out of development.

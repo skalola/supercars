@@ -33,6 +33,16 @@ const system = [
 
 async function main() {
   const [command, manifestFile, first, second, ...extra] = process.argv.slice(2);
+  if (command === "circuit-principle-review" && !first && (manifestFile === "starter" || manifestFile === "blower" || manifestFile === "fuelPump")) {
+    const { readCircuitPrincipleForReview } = await import("@/modules/mechanic-intelligence/infrastructure/circuit-principle-review");
+    const { prisma } = await import("@/lib/prisma");
+    try {
+      console.log(JSON.stringify(await readCircuitPrincipleForReview(prisma, manifestFile), null, 2));
+    } finally {
+      await prisma.$disconnect();
+    }
+    return;
+  }
   if (command === "ase-sourcing-plan" && !manifestFile) {
     console.log(JSON.stringify(aseSourcingPlan(), null, 2));
     return;
@@ -139,7 +149,7 @@ async function main() {
     || (["prepare", "score", "compare-matrix", "engineering-preview", "prepare-five-arm", "score-five-arm"].includes(command) && first && !second)
     || (command === "compare" && first && second)
   )) {
-    throw new Error("Usage: tsx scripts/mechanic-model-lab.ts ase-sourcing-plan | ase-task-coverage | ase-development-baseline FILE | competency-coverage | engineering-coverage | engineering-evidence COMPETENCY_ID [OFFSET] | diagnostic-coverage | diagnostic-evidence FAMILY_ID | measurement-limits-check FILE | measurement-limits-review DRAFT NEW_DIRECTORY | measurement-limits-merge DRAFT SIGNOFF OUTPUT | engineering-review DOMAIN NEW_DIRECTORY | engineering-approvals FILE | engineering-preview MANIFEST APPROVALS | coverage | ranking-baseline | retrieval-baseline | check MANIFEST | training-readiness MANIFEST | prepare MANIFEST NEW_DIRECTORY | consumer-baseline MANIFEST | score MANIFEST RUN | compare MANIFEST BASELINE CANDIDATE | compare-matrix MANIFEST MATRIX | prepare-five-arm MANIFEST NEW_DIRECTORY | score-five-arm MANIFEST DIRECTORY");
+    throw new Error("Usage: tsx scripts/mechanic-model-lab.ts circuit-principle-review starter|blower|fuelPump | ase-sourcing-plan | ase-task-coverage | ase-development-baseline FILE | competency-coverage | engineering-coverage | engineering-evidence COMPETENCY_ID [OFFSET] | diagnostic-coverage | diagnostic-evidence FAMILY_ID | measurement-limits-check FILE | measurement-limits-review DRAFT NEW_DIRECTORY | measurement-limits-merge DRAFT SIGNOFF OUTPUT | engineering-review DOMAIN NEW_DIRECTORY | engineering-approvals FILE | engineering-preview MANIFEST APPROVALS | coverage | ranking-baseline | retrieval-baseline | check MANIFEST | training-readiness MANIFEST | prepare MANIFEST NEW_DIRECTORY | consumer-baseline MANIFEST | score MANIFEST RUN | compare MANIFEST BASELINE CANDIDATE | compare-matrix MANIFEST MATRIX | prepare-five-arm MANIFEST NEW_DIRECTORY | score-five-arm MANIFEST DIRECTORY");
   }
 
   const manifestBytes = await readBounded(manifestFile);

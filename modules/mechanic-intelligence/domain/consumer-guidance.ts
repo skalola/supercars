@@ -1,3 +1,4 @@
+import { circuitMeasurementGuidance } from "./circuit-measurement-guidance";
 import { pistonOilDelivery } from "./piston-oil-delivery";
 import { engineFastenerReuse } from "./engine-fastener-reuse";
 import { blockDeckGuidance } from "./block-deck-guidance";
@@ -189,6 +190,8 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   if (mechanicalMeasurement) return mechanicalMeasurement;
   if (electricalCircuit) return electricalCircuit;
   if (startingCharging) return startingCharging;
+  const circuitMeasurement = circuitMeasurementGuidance(observations);
+  if (circuitMeasurement) return circuitMeasurement;
   const batteryMeasurement = getBatteryMeasurementGuidance(rawSymptom, rawFollowUp);
   if (batteryMeasurement) return batteryMeasurement;
   const hvacMeasurement = getHvacMeasurementGuidance(rawSymptom, rawFollowUp);
