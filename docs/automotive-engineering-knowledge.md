@@ -948,3 +948,9 @@ node --import tsx scripts/mechanic-transfer/capture-clock.ts /path/to/dataset1_c
 ```
 
 The source CSV SHA-256 is `ee6cb0de742c17a568ad12871229fd0364f3095cdb531fc739de3711521fe1ca`. For the outstanding physical check, provide a de-identified excerpt of a single actuator test, the tool/channel definition and scale, and a timestamped technician observation or independent instrument reading of the same mechanism. Include how the two timestamps reference the same event. A wall-clock time without an offset or a road-facing video alone leaves that comparison open.
+
+### Interpreting throttle feedback on different scales
+
+The A8 engineering evidence index now links a published Toyota example to engine-control feedback and driveability observations. At the wide-open point in NASA’s plot, Techstream displays 65.0%, the VTA1 signal is at 81.5% of its 5 V reference, and the plate is at 90° absolute. The closed stop is 6° absolute, giving 84° of travel. A technician seeing 65% on this particular display could therefore be looking at a fully open plate. [NASA technical assessment, figure 6.4.2.3-2, p. 60](https://static.nhtsa.gov/odi/inv/2014/INRD-DP14003-60186P.pdf#page=60)
+
+The record supplies an original summary for internal review. The published figure gives a relationship between scales for the illustrated setup. Applying it to a field capture requires identifying the actual channel, its reference and its calibration. The BMW recording still lacks that information and a synchronized physical observation.

@@ -18,7 +18,7 @@ import { valveStemSealEvidence } from "./valve-stem-seal-evidence";
 import { valveRetentionEvidence } from "./valve-retention-evidence";
 import { valveMotionEvidence } from "./valve-motion-evidence";
 import { cylinderSealingEvidence } from "./cylinder-sealing-evidence";
-import { mechanicalMeasurements, transmissionServiceEvidence } from "./mechanical-measurement-evidence";
+import { mechanicalMeasurements, reference, transmissionServiceEvidence } from "./mechanical-measurement-evidence";
 import { automotiveCompetencyCoverage, getAutomotiveCompetency } from "./automotive-competencies";
 
 const repository = "https://github.com/modelica/ModelicaStandardLibrary";
@@ -390,6 +390,18 @@ const assertions: readonly Assertion[] = [
     relationship: "A three-way catalyst treats engine exhaust downstream of combustion.",
     assumptions: ["Vehicle uses a three-way catalyst", "This component role supplies no conversion threshold"],
     lookupPhrases: ["three way catalyst", "catalytic converter"], source: gasolineReference,
+  },
+  {
+    id: "throttle-feedback-and-mechanical-angle",
+    competencyIds: ["engine-control-feedback", "driveability-observations"],
+    relationship: "At wide-open throttle in the Toyota investigation figure, the plate is at 90° absolute, Techstream displays 65.0% position, and VTA1 measures 81.5% of its 5 V reference. These describe the same operating point on three different scales.",
+    assumptions: ["Values apply to the throttle and channels plotted in figure 6.4.2.3-2",
+      "The plotted closed stop is 6° absolute, so the mechanical travel from closed to wide open is 84°",
+      "Comparing another tool or vehicle requires its channel definition, reference and calibration"],
+    sourceApplicability: "SCOPED_SOURCE_EXAMPLE",
+    source: reference("nesc-toyota-throttle-position-scales", "NASA Engineering and Safety Center",
+      "NESC TI-10-00618, version 1.0, figure 6.4.2.3-2, page 60",
+      "https://static.nhtsa.gov/odi/inv/2014/INRD-DP14003-60186P.pdf#page=60"),
   },
   {
     id: "engine-control-command-roles", competencyIds: ["engine-control-feedback"],

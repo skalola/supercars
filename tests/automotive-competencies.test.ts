@@ -35,7 +35,7 @@ test("engineering assertions are indexed across competencies and carry bounded r
   const concepts = automotiveCompetencyCoverage().domains.flatMap(({ concepts }) => concepts);
   const assertions = concepts.flatMap(({ id }) => listEngineeringEvidenceForReview(id));
   const distinct = new Map(assertions.map((assertion) => [assertion.id, assertion]));
-  assert.equal(distinct.size, 173);
+  assert.equal(distinct.size, 174);
   for (const assertion of distinct.values()) {
     assert.equal(assertion.reviewStatus, "PENDING_INDEPENDENT_REVIEW");
     assert.equal(assertion.source.use, "INTERNAL_REVIEW");
@@ -60,8 +60,8 @@ test("engineering assertions are indexed across competencies and carry bounded r
 
 test("the evidence inventory separates staged relationships from provider-review candidates", () => {
   const report = engineeringEvidenceCoverage();
-  assert.equal(report.assertions, 173);
-  assert.equal(report.sources, 112);
+  assert.equal(report.assertions, 174);
+  assert.equal(report.sources, 113);
   for (const domain of report.domains.filter(({ code }) => ["A4", "A5", "A6"].includes(code))) {
     assert.equal(domain.conceptsWithoutCandidates, 0);
     assert.ok(domain.coverage.every(({ candidates, providerReviewCandidates }) => candidates > 0 && providerReviewCandidates === 0));
@@ -76,6 +76,16 @@ test("the evidence inventory separates staged relationships from provider-review
     const { assertions } = getEngineeringEvidenceForReview(id)!;
     assert.equal(assertions[0].applicability, "SCOPED_SOURCE_EXAMPLE");
     assert.equal("lookupPhrases" in assertions[0], false);
+  }
+});
+
+test("the Toyota throttle plot is retrievable for A8 review with its calibration scope intact", () => {
+  for (const competency of ["engine-control-feedback", "driveability-observations"]) {
+    const figure = listEngineeringEvidenceForReview(competency).find(entry => entry.id === "throttle-feedback-and-mechanical-angle");
+    assert.ok(figure);
+    assert.equal(figure.applicability, "SCOPED_SOURCE_EXAMPLE");
+    assert.equal(figure.source.use, "INTERNAL_REVIEW");
+    assert.equal("lookupPhrases" in figure, false);
   }
 });
 
