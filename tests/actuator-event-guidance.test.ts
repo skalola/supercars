@@ -1,0 +1,123 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { measurementEvidenceGuidance } from "../modules/mechanic-intelligence/domain/measurement-evidence-guidance";
+
+const witness = "During the same sweep the shutter was commanded closed, but an independent camera confirmed the shutter stayed open.";
+const ask = " What does this show about movement?";
+const answer = (message: string) => measurementEvidenceGuidance([message]);
+test("compares actual endpoints in either direction, distinguishing rest from motion", () => {
+  assert.match(answer(witness + ask)!.detail, /requested closed.*stayed open/);
+  assert.match(answer(witness.replace("stayed open", "stayed shut") + ask)!.detail, /Remaining there does not demonstrate movement/);
+  assert.match(answer(witness.replace("stayed open", "reached the closed stop") + ask)!.title, /Movement was observed/);
+  for (const report of [
+    witness.replace("shutter stayed", "valve stayed"),
+    witness.replace("same sweep", "other sweep"),
+    witness.replace("confirmed", "might have confirmed"),
+    witness.replace("independent camera", "tablet display"),
+    witness.replace("During", "If during"),
+    witness.replace("stayed open", "initially stayed open"),
+    witness.replace("but an", "but on another run an"),
+    witness.replace("but an", "but the shutter was requested open and an"),
+    witness.replace("During the same sweep", "During the same sweep the engine ran. Separately"),
+  ]) assert.equal(answer(report + ask), undefined, report);
+});
+test("requires the same speed target and recovery under the applied load", () => {
+  const report = "Automatic mode was active. The target held at 820 rpm. When the load increased the regulator increased its output and the measured engine speed returned to 820 rpm.";
+  const question = " What does this tell us about the loop?";
+  assert.match(answer(report + question)!.detail, /returned to the unchanged 820 rpm/);
+  for (const variant of [report.replace("820 rpm.", "900 rpm."), report.replace("820 rpm.", "820.5 rpm."),
+    report.replace("returned to 820 rpm", "returned to 820 km/h"), report.replace("Automatic", "Manual"),
+    report.replace("load increased", "load came off"), report.replace("load increased", "load increased but the setpoint changed"),
+    report.replace("measured engine speed", "desired engine speed")]) {
+    assert.equal(answer(variant + question), undefined, variant);
+  }
+});
+test("keeps a second test distinct from a synchronized channel comparison", () => {
+  const inquiry = "The scan position tracks its target. On a second run an independent camera showed the shutter stopping mid-travel. Which observation should I reconcile?";
+  assert.match(answer(inquiry)!.detail, /shutter stopping mid-travel/);
+  assert.doesNotMatch(answer(inquiry.replace("camera showed", "camera might have showed"))!.detail, /shutter stopping/);
+  const observed = "The rear height returned to target after ballast was added in automatic mode.";
+  const timing = " The request log and height recorder used separate clocks with unknown offset. Can I quote the delay in milliseconds?";
+  assert.match(answer(observed + timing)!.detail, /return to target after load was added/);
+  assert.doesNotMatch(answer(observed + timing.replace("unknown offset", "verified alignment"))!.detail, /no established alignment/);
+});
+
+test("uses a reported sensor comparison only for an identified physical observation", () => {
+  const report = "The position sensor reports full cold. At the same instant a technician directly observed the door still at the warm stop, contradicting the sensor.";
+  const question = " Which evidence should we reconcile?";
+  assert.match(answer(report + question)!.detail, /physical observation and sensor disagree/);
+  for (const variant of [report.replace("same instant", "previous test"), report.replace("observed the door", "observed the scanner display"),
+    report.replace("directly observed", "might have directly observed")]) {
+    assert.doesNotMatch(answer(variant + question)?.detail ?? "", /physical observation and sensor disagree/);
+  }
+  assert.doesNotMatch(answer("The controller never requested warm. Does this prove the blend door moved?")?.detail ?? "", /establishes the request/);
+});
+
+test("binds a visual no-travel report to the commanded assembly without assuming its starting position", () => {
+  const report = "We commanded the wastegate to close. Watching through an inspection camera for the entire sweep, its rod didn't move. Does that prove a motor fault?";
+  // Instrument wording can vary while the request and observed member retain their roles.
+  const result = answer(report);
+  assert.match(result!.detail, /wastegate closed.*rod stay still/);
+  assert.match(result!.detail, /started at the requested stop/);
+  const joined = report.replace("to close. Watching", "closed while watching");
+  assert.match(answer(joined)!.detail, /rod stay still/);
+  for (const invalid of [
+    report.replace("its rod", "the pintle"), report.replace("entire sweep", "first sample"),
+    report.replace("didn't move", "didn't move until the final second"),
+    report.replace("through an inspection camera", "on the scanner"),
+    report.replace("We commanded", "If we commanded"),
+    report.replace("to close.", "to close on Monday.").replace("Watching", "On Tuesday, watching"),
+  ]) assert.doesNotMatch(answer(invalid)?.title ?? "", /No travel was observed/);
+});
+
+test("locally interprets a steady idle target and a negative motion phrase without dropping other negations", () => {
+  const idle = "A/C came on at idle. Setpoint never came off 725, throttle duty rose and actual RPM came back to 725. We were in closed loop. Is this a fault?";
+  assert.match(answer(idle)!.detail, /unchanged 725 rpm target/);
+  for (const invalid of [idle.replace("came on", "never came on"), idle.replace("725,", "750,"),
+    idle.replace("closed loop", "closed loop fuel control"), idle.replace("actual RPM", "requested RPM"),
+    idle.replace("at idle", "at idle on Tuesday").replace("throttle duty", "on Thursday throttle duty")]) {
+    assert.doesNotMatch(answer(invalid)?.detail ?? "", /returned to the unchanged/);
+  }
+});
+
+test("requires event labels tied to the command and the response, independent of report order", () => {
+  const delay = " Can we determine the delay?";
+  assert.match(answer("On test 2 I observed the valve move. On test 1 the logger captured the opening command." + delay)!.detail, /different runs/);
+  const report = "Yesterday I logged the request. Today I watched the door reach the stop.";
+  assert.match(answer(report + delay)!.detail, /different days/);
+  for (const invalid of [report.replace("Yesterday", "Monday"), report.replace("Today", "Yesterday"),
+    report.replace("logged", "never logged"), report + " The recording was continuous across midnight."]) {
+    assert.doesNotMatch(answer(invalid + delay)?.detail ?? "", /different days/);
+  }
+});
+
+test("makes a percentage command conditional on the scale and the identified starting stop", () => {
+  const report = "We requested the wastegate to 35.5%. Its rod was already at its closed stop before we ran the sweep. The rod stayed put.";
+  assert.match(answer(report + " Is the actuator faulty?")!.detail, /rod started against the closed stop.*35.5%/);
+  for (const variant of [report.replace("35.5%", "135%"), report.replace("Its rod", "Its plunger"), report.replace("The rod stayed", "The flap stayed"),
+    report.replace("already at", "possibly at")]) assert.doesNotMatch(answer(variant + " Is the actuator faulty?")?.title ?? "", /starting stop/);
+});
+
+test("compares persistent idle with its target without treating a brief dip as a failure", () => {
+  const report = "Desired idle held at 850 rpm while the compressor came on. The tachometer remained at 650 rpm even as the idle valve duty rose.";
+  assert.match(answer(report + " Did the loop compensate?")!.detail, /850 rpm.*650 rpm/);
+  for (const variant of [report.replace("remained", "briefly dipped"), report.replace("650 rpm", "650 km/h"), report.replace("duty rose", "duty never rose")]) {
+    assert.doesNotMatch(answer(variant + " Did the loop compensate?")?.title ?? "", /stayed below/);
+  }
+});
+
+test("compares only the adjacent dated capture with a reported next-day response", () => {
+  const prior = "The logger captured the command on Monday but we did not get a position trace.";
+  const next = "The next day we filmed the valve reaching its stop. How long did it take from the request?";
+  assert.match(measurementEvidenceGuidance([prior, next])!.detail, /different days/);
+  for (const history of [[prior, "We checked an unrelated problem.", next], [prior.replace("captured", "never captured"), next], [next],
+    [prior, next.replace("filmed the valve", "might have filmed the valve")]]) {
+    assert.doesNotMatch(measurementEvidenceGuidance(history)?.detail ?? "", /different days/);
+  }
+});
+
+test("traces a camera pointed at a scan display to the original channel", () => {
+  const report = "The wastegate scan value rose. We filmed only the scanner screen.";
+  assert.match(answer(report + " Can I verify rod position from that?")!.detail, /no independent measurement/);
+  assert.doesNotMatch(answer(report.replace("the scanner screen", "the wastegate rod") + " Can I verify rod position from that?")?.title ?? "", /camera recorded the displayed/);
+});

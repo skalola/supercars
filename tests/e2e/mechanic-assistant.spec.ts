@@ -382,3 +382,60 @@ test("uses diesel dash messages and EV charging results across turns", async ({ 
   await expect(page.getByRole("heading", { name: "Stop safely for an EV power-system warning" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("uses both reported path limits on a blower follow-up", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("My cabin blower is slow. The technician is checking which side loses voltage.");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" })
+    .fill("Update: under the same blower load the feed drop meets the service limit but the return drop exceeds it. What path should the technician localize next?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/measure across sections of the return path/)).toBeVisible();
+});
+
+test("shows the signed wiper supply drop on the consumer page", async ({ page }) => {
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("With the wiper running, the battery positive post reads 12.46 V and its supply stud reads 11.79 V, both measured relative to the same battery negative post at the same instant. What drop do those two numbers establish?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("heading", { name: /feed-path drop: 0.67 V/i })).toBeVisible();
+});
+
+test("uses a technician's physical observation on a mobile follow-up", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("The scanner shows a flap position that might just be the request. I cannot tell if the flap moved.");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" })
+    .fill("On that same sweep a technician directly observed the flap reach the closed stop after the closed command. What does that establish about movement and response time?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("heading", { name: "Movement was observed on this sweep" })).toBeVisible();
+  await expect(page.getByText(/applicable factory timing specification/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
+
+test("explains idle recovery from mechanic shorthand in the mobile assistant", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("A/C came on at idle. Target never moved off 725, throttle duty went up and actual revs settled back to 725. We were in closed loop. Is the extra duty a fault?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/returned to the unchanged 725 rpm target/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
+
+test("distinguishes a next-day motion observation in a mechanic follow-up", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("My logger recorded the request on Thursday but I didn't get a position trace.");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" })
+    .fill("The following morning we filmed the arm arriving at its stop. How long did it take from the request?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/command and response were reported on different days/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

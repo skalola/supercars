@@ -51,7 +51,7 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
     const identity = vehicle?.mode === "VIN" ? { ...vehicle.identity, vin: vehicle.vin }
       : vehicle ? { year: vehicle.year, makeSlug: vehicle.make.slug, modelSlug: vehicle.model.slug } : { makeSlug: lockedMake?.slug };
     const followUp = observations.slice(1).join(". ") || undefined;
-    const nextGuidance = getConsumerGuidance(observations[0], followUp, identity);
+    const nextGuidance = getConsumerGuidance(observations[0], followUp, identity, undefined, observations);
     const guidance = previous?.guidance.urgency === "IMMEDIATE" && nextGuidance.urgency !== "IMMEDIATE"
       ? previous.guidance : nextGuidance;
     const id = ++nextTurnId.current;
@@ -74,7 +74,7 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
       cache.set(key, lookup);
     }
     void lookup.then((catalog) => {
-      const resolved = getConsumerGuidance(observations[0], followUp, identity, catalog);
+      const resolved = getConsumerGuidance(observations[0], followUp, identity, catalog, observations);
       setTurns((current) => current.map((turn) => turn.id === id ? { ...turn, guidance: resolved, lookingUp: false } : turn));
     });
   }
@@ -96,7 +96,7 @@ export function MechanicConversation({ initialVehicle, lockedMake }: { initialVe
         <div className={styles.thread} role="log" aria-label="Conversation">
           {turns.map((turn, index) => {
             const guidance = turn.ownerId && turn.ownerId !== session?.userId
-              ? getConsumerGuidance(turn.observations[0], turn.observations.slice(1).join(". ") || undefined, { makeSlug: lockedMake?.slug })
+              ? getConsumerGuidance(turn.observations[0], turn.observations.slice(1).join(". ") || undefined, { makeSlug: lockedMake?.slug }, undefined, turn.observations)
               : turn.guidance;
             return <div className={styles.turn} key={turn.id} ref={index === turns.length - 1 ? latest : undefined}>
               <p className={styles.message}>{turn.message}</p>

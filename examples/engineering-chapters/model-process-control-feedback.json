@@ -1,0 +1,47 @@
+{
+  "sourceCode": "chapter-model-process-control-feedback",
+  "revision": "2026-08-07-adaptation-1",
+  "supersedes": null,
+  "edition": "7 August 2026. Publisher PDF SHA-256 0412968a3e64fbfac5eb4211febd75909841db8ef357efeab9ee47111332471b",
+  "chapter": "Introduction to Process Control, chapter 2 (ModEL)",
+  "url": "https://ibiblio.org/kuphaldt/socratic/model/mod_introinst.pdf",
+  "attribution": "Introduction to Process Control, © 2023–2026 Tony R. Kuphaldt, ModEL. SupercarDash paraphrased selected concepts, added automotive limits and mapped them to technician decisions.",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "exclusions": "Selected author-written tutorial prose only. Excludes illustrations, photographs, third-party examples, exercises, solutions and all vehicle-specific specifications.",
+  "principle": "command-and-feedback",
+  "claims": [
+    {
+      "key": "distinguish-loop-signals",
+      "locator": "2.1 What is Instrumentation? and 2.2 Terms and definitions",
+      "statement": "A target, the controller's output and the measured response describe different stages of a control loop.",
+      "condition": "Identify which stage each observation represents in the operating mode under test.",
+      "limitation": "A request alone cannot confirm physical response or locate a failed part. Vehicle documentation identifies the actual signals.",
+      "taskIds": ["A1.E.4", "A2.A.16", "A2.A.24", "A2.B.10", "A6.A.7", "A7.C.6", "A7.C.7", "A8.A.12", "A8.C.7"]
+    },
+    {
+      "key": "shared-sensor-dependence",
+      "locator": "2.4.3 Process switches and alarms, transmitter-driven versus directly sensed alarms",
+      "statement": "Several indications derived from one sensor can agree even when that sensor misrepresents the physical state.",
+      "condition": "Establish signal provenance before treating agreement as corroboration.",
+      "limitation": "An independent physical reference can test plausibility. It takes vehicle evidence to distinguish sensor, linkage and signal-path faults.",
+      "taskIds": ["A2.A.28", "A3.C.11", "A5.A.27", "A6.E.2", "A7.A.12", "A7.C.18", "A7.C.19"]
+    },
+    {
+      "key": "response-over-time",
+      "locator": "2.4.2 Recorders, discussion of controller output steps and delayed process response",
+      "statement": "A process may respond after its input changes. A common time trace distinguishes a delayed change from no observed response.",
+      "condition": "Compare command and feedback on the same event over the applicable observation interval.",
+      "limitation": "The source supplies no allowable response time or actuation procedure for a vehicle.",
+      "taskIds": ["A2.A.23", "A4.B.14", "A7.B.7", "A7.C.20", "A8.A.12"]
+    },
+    {
+      "key": "load-compensation",
+      "locator": "2.3.2 Boiler water level control system and 2.4.2 Recorders, automatic-mode trend",
+      "statement": "With an unchanged target, a regulator can change its output to counter a disturbance while the measured result stays steady.",
+      "condition": "Confirm automatic control, the load change and the response at the same time.",
+      "limitation": "This can explain a change in effort. Vehicle-specific measurements are required to judge capacity or remaining margin.",
+      "taskIds": ["A6.C.1", "A6.C.5", "A8.A.21"]
+    }
+  ]
+}

@@ -1,3 +1,7 @@
+import type { circuitTestPlan } from "./circuit-test-plan";
+import { voltagePathGuidance } from "./voltage-path-guidance";
+import { circuitMeasurementGuidance } from "./circuit-measurement-guidance";
+import { measurementEvidenceGuidance } from "./measurement-evidence-guidance";
 import { getDiagnosticCodeGuidance } from "./diagnostic-code-guidance";
 import type { DiagnosticCatalogEntries } from "./diagnostic-catalog";
 import { triageUnresolvedSymptom } from "./symptom-triage";
@@ -22,6 +26,7 @@ export type ConsumerGuidance = {
   detail: string;
   topic?: "DIAGNOSTIC_CODE";
   nextChecks?: readonly string[];
+  nextTest?: ReturnType<typeof circuitTestPlan>["nextTest"];
   otherCodes?: readonly string[];
   vehicleReferences?: readonly DiagnosticBulletinLink[];
   question?: string;
@@ -45,11 +50,11 @@ const topics: { match: RegExp; question: string }[] = [
     question: "From a safe distance, where did you first notice the fluid, and were there any warning lights?" },
 ];
 
-export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, vehicle?: DiagnosticVehicleIdentity, codeCatalog?: DiagnosticCatalogEntries): ConsumerGuidance {
+export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, vehicle?: DiagnosticVehicleIdentity, codeCatalog?: DiagnosticCatalogEntries, observations: readonly string[] = rawFollowUp ? [rawSymptom, rawFollowUp] : [rawSymptom]): ConsumerGuidance {
   const symptom = normalizeDiagnosticWording(rawSymptom);
   const followUp = rawFollowUp ? normalizeDiagnosticWording(rawFollowUp) : undefined;
   const message = [symptom, followUp].filter(Boolean).join(". ");
-  if (/\b(?:on fire|caught fire|flames|smoke (?:pouring |coming )?(?:from|out of) (?:under )?(?:the )?(?:hood|bonnet|dashboard|battery|engine bay))\b/i.test(message)) {
+  if (/\b(?:on fire|caught fire|flames|smoke (?:is )?(?:pouring |coming )?(?:from|out of) (?:under )?(?:the )?(?:hood|bonnet|dashboard|battery|engine bay))\b/i.test(message)) {
     return {
       urgency: "IMMEDIATE", title: "Get away from the vehicle",
       detail: "If you’re driving, pull over as soon as it’s safe. Turn off the vehicle, get everyone out, move well away from the vehicle and traffic, and call local emergency services. Leave the hood closed.",
@@ -100,6 +105,9 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
     question: "What exact code and module does the scanner show?",
     sources: [],
   };
+
+  const measurement = voltagePathGuidance(observations) ?? circuitMeasurementGuidance(observations) ?? measurementEvidenceGuidance(observations);
+  if (measurement) return measurement;
 
   if (startingSymptom.test(message)) {
     if (noCrank.test(message)) {
