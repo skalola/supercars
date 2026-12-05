@@ -63,14 +63,14 @@ function displayAnswer(raw: string, value: string, unit: string, name: string) {
     : `${name}: ${value} ${unit}`;
 }
 
-export function getMechanicalMeasurementGuidance(raw: string, earlier?: string): ConsumerGuidance | undefined {
+export function getMechanicalMeasurementGuidance(raw: string, earlier?: string, observations?: readonly string[]): ConsumerGuidance | undefined {
   // Choices are possible outputs. They never provide an operand, test condition or limit.
   const stem = measurementQuestionStem(raw);
   const text = stem.toLowerCase().replace(/[−–]/g, "-").replace(/\bminus\s+(?=[.\d])/g, "-")
     .replace(/\bplus\s+(?=[.\d])/g, "+");
   const sealing = cylinderSealingGuidance(text, earlier);
   if (sealing) return sealing;
-  const gallery = galleryPlugGuidance(text, earlier);
+  const gallery = galleryPlugGuidance(text, earlier, observations);
   if (gallery) return gallery;
   const threads = threadIntegrityGuidance(text, earlier);
   if (threads) return threads;

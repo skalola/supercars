@@ -5,6 +5,7 @@ import { blockTeardownEvidence } from "./block-teardown-evidence";
 import { engineInstallationEvidence } from "./engine-installation-evidence";
 import { headRemovalEvidence } from "./head-removal-evidence";
 import { camAccessoryEvidence } from "./cam-accessory-evidence";
+import { blockPlugEvidence } from "./block-plug-replacement-evidence";
 import { galleryPlugEvidence } from "./gallery-plug-evidence";
 import { threadIntegrityEvidence } from "./thread-integrity-evidence";
 import { variableLiftEvidence } from "./variable-lift-evidence";
@@ -131,6 +132,7 @@ const assertions: readonly Assertion[] = [
   ...Object.values(engineInstallationEvidence),
   ...Object.values(headRemovalEvidence),
   ...Object.values(camAccessoryEvidence),
+  ...Object.values(blockPlugEvidence),
   ...Object.values(galleryPlugEvidence),
   ...Object.values(threadIntegrityEvidence),
   ...Object.values(valveRetentionEvidence),

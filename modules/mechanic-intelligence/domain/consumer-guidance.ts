@@ -185,7 +185,7 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   if (removal) return removal;
   const blockDeck = blockDeckGuidance(observations);
   if (blockDeck) return blockDeck;
-  const mechanicalMeasurement = getMechanicalMeasurementGuidance(rawFollowUp ?? rawSymptom, rawFollowUp ? rawSymptom : undefined);
+  const mechanicalMeasurement = getMechanicalMeasurementGuidance(rawFollowUp ?? rawSymptom, rawFollowUp ? rawSymptom : undefined, observations);
   if (mechanicalMeasurement) return mechanicalMeasurement;
   if (electricalCircuit) return electricalCircuit;
   if (startingCharging) return startingCharging;

@@ -1,11 +1,11 @@
+import { blockPlugReplacement, plugOpening } from "./block-plug-replacement";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { galleryPlugEvidence as evidence } from "./gallery-plug-evidence";
 import { measurementQuestionStem } from "./measurement-report";
 
-const gallery = /\b(?:gall?ery|galley|oil passage|water[- ]jacket|core|freeze|expansion|cup)[- ](?:cup[- ])?plugs?\b/;
 const rocker = /\brocker(?: arm)?[- ]shaft (?:end )?plugs?\b/;
 const feed = /\b(?:oil[- ]feed (?:orifice|restrictor)|head (?:feed orifice|oil feed))\b/;
-const subject = (text: string) => gallery.test(text) || rocker.test(text) || feed.test(text);
+const subject = (text: string) => plugOpening.test(text) || rocker.test(text) || feed.test(text);
 const followUp = /^(?:(?:it['’]s|it is|the fluid is|i see) )?(?:engine oil|oil|antifreeze|coolant|block pressure|head pressure|both (?:gauges|readings|at)|gen(?:eration)? 5 dd15|the (?:bore|rim|plug edge))\b/;
 const repair = /\b(?:thread(?:ed|ing)?|tap(?:ping)?|convert|conversion|drill(?:ing)?|24csa-16)\b/;
 
@@ -15,7 +15,9 @@ function answer(key: keyof typeof evidence, title: string, question: string): Co
     sources: [{ label: source.publisher + " — " + source.revision, href: source.url }] };
 }
 
-export function galleryPlugGuidance(text: string, earlier?: string): ConsumerGuidance | undefined {
+export function galleryPlugGuidance(text: string, earlier?: string, observations?: readonly string[]): ConsumerGuidance | undefined {
+  const replacement = blockPlugReplacement(observations ?? (earlier ? [earlier, text] : [text]));
+  if (replacement) return replacement;
   const prior = measurementQuestionStem(earlier ?? "").toLowerCase();
   const continuation = !subject(text) && subject(prior) && followUp.test(text.trim())
     && !/\b(?:another|different|radiator|hose|reservoir|oil pan|drain plug|spark plug)\b/.test(text);

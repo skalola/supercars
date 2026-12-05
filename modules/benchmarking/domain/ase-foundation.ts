@@ -12,6 +12,7 @@ export const aseGuide = {
 // A candidate supports a part of this specific task. Other numbering in the
 // same category does not inherit that evidence. Model-specific scope travels with it.
 const taskEvidence: Record<string, string> = {
+  "A1.C.6": "block-plug-passage-and-design",
   "A1.C.5": "piston-cooling-oil-path",
   "A1.C.4": "engine-fastener-joint-specific-reuse",
   "A1.C.3": "block-deck-flatness-path-and-temperature",
@@ -66,6 +67,7 @@ const taskEvidence: Record<string, string> = {
 
 // Retain the existing diagnostic-family candidate alongside its measurement evidence.
 const supportingAssertions: Record<string, readonly string[]> = {
+  "A1.C.6": ["block-plug-extraction-and-bore-inspection", "block-plug-sealer-applicability", "block-plug-bore-fit", "block-cup-plug-driver-contact", "pressed-gallery-plug-seating-datum", "gallery-plug-repair-debris-control", "threaded-gallery-plug-projection-clearance", "water-jacket-plug-seal-verification", "block-cup-plug-repair-location", "gallery-plug-leak-origin", "replacement-engine-fill-and-prime"],
   "A1.C.5": ["piston-nozzle-local-restriction", "piston-nozzle-skirt-contact", "piston-nozzle-spray-target", "piston-nozzle-passage-test-scope", "piston-nozzle-retention-and-pressure-loss", "piston-cooling-gallery-pressure-and-outlet-flow", "ea888-piston-jet-command-and-feedback"],
   "A1.C.4": ["dd-main-cap-bolt-length-inspection", "dd-rod-cap-new-bolts", "vk56-rod-bolt-revision-and-pair", "arp-rod-bolt-unloaded-permanent-elongation", "arp-fastener-condition-and-history", "head-bolt-yield-and-reuse-policy", "head-bolt-diameter-at-inspection-points"],
   "A1.C.3": ["block-deck-erosion-sealing-land", "block-deck-machining-history-and-allowance", "block-liner-deck-leak-evidence", "block-porosity-and-shared-fluid-boundaries", "block-wall-external-leak-origin", "gallery-plug-leak-origin"],

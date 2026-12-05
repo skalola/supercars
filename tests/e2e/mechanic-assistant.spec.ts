@@ -1714,3 +1714,17 @@ test("narrows a piston cooling jet inspection after neighboring outlets spray on
   await expect(page.getByText(/what did the inspection show at the dry nozzle and its feed/i)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("checks the highest rear gallery plug measurement on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const first = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await first.fill("2012 Corolla 2ZR-FE. Replacing the leaking rear block oil galley plug using T-SB-0280-17.");
+  await first.press("Enter");
+  await expect(page.getByText(/what are the four heights above the boss/i)).toBeVisible();
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("Heights above the boss: 0.5, 0.6, 1.2, 0.5 mm.");
+  await follow.press("Enter");
+  await expect(page.getByText(/1.2 mm exceeds the bulletin/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
