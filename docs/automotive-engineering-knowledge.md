@@ -1088,3 +1088,16 @@ Routing v62 interprets reported logger rates in hertz, samples per unit time, an
 | Fixed A1–A8 development assessment | 4/38 | 4/38 |
 
 The [new inquiries and review criteria](../examples/mechanic-training/measurement-observation-transfer-v2.json) include a fractional frequency, a period in milliseconds, an omitted duration, and several image sources. Three replies remained generic. T1 referred to “its PID plot” across sentences. T5 described a logger configured to 20 Hz in the same sentence as the dip. T7 described a screen grab of a borescope view, where the original signal is a physical image. The remaining work is to link references to their original source and distinguish configured rates from observed timing. The small commercial-assistant replay and the fixed internal assessment do not establish ASE exam readiness.
+
+### Post-release check · Origin of saved evidence and configured sample rates
+
+Routing v63 links a reference such as “its PID plot” to an adjacent scanner observation in the same inquiry or in the preceding turn. A plot with no identified source prompts a question about the instrument and channel. A borescope frame can support a visible position at one instant if the mechanism and capture time are verified. A logger setting determines its nominal period. The actual sample spacing and recovery time require the saved timestamps and engine speeds. Generic references to valve travel now require valvetrain context before the camshaft diagnostic path takes precedence.
+
+| Consumer replay | Before | Final |
+|---|---:|---:|
+| Previous seven origin and sampling inquiries | 4/7 | 7/7 |
+| Earlier source, timing and actuator inquiries | 31/31 | 31/31 |
+| Seven new inquiries (O1–O7) | 0/7 | 4/7 |
+| Fixed A1–A8 assessment | 4/38 | 4/38 |
+
+The first frozen implementation met 3/7 of the new criteria. Two prompts about images and “valve travel” selected a valvetrain answer. Scoping that route to engine-valve evidence recovered O1; O6 still gave a generic answer. The 4/7 score includes that correction. Two of three additional inquiries written afterward met their criteria (B1–B3). The remaining gaps include following a reference through several sentences, reconciling a configured rate with an observed gap, and recognizing an image of a scanner or a recorded command when no physical response is visible. [Inquiry text and criteria](../examples/mechanic-training/measurement-observation-transfer-v3.json)

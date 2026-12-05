@@ -49,17 +49,22 @@ function periodSeconds(text: string) {
   if (rate) return (/^min/i.test(rate[2] ?? "") ? 60 : 1) / numeric(rate[1]);
 }
 
-export type SampledWindow = { kind: "series"; spacing: string; duration?: string; periodSeconds: number };
+const logger = "(?:(?:data |scan )?logger|recorder|logging rate|sample rate|sampling rate)";
+const configured = new RegExp(String.raw`^(?:(?:my|our|the) ${logger} (?:was |is )?(?:set|configured) (?:to|at|for)|(?:I|we) (?:set|configured) (?:my|our|the) ${logger} (?:to|at|for)) ${rate}$`, "i");
+
+const samplingFormats = [...formats, configured];
+
+export type SampledWindow = { kind: "series" | "setting"; spacing: string; duration?: string; periodSeconds: number };
 
 export function readSamplingWindow(statement: string): SampledWindow | undefined {
-  for (const format of formats) {
+  for (const format of samplingFormats) {
     const fields = format.exec(statement)?.groups;
     if (!fields) continue;
     const duration = fields.duration && readTime(fields.duration);
     if (fields.duration && !duration) continue;
     const seconds = periodSeconds(fields.rate);
     if (seconds !== undefined && Number.isFinite(seconds) && seconds > 0) {
-      return { kind: "series", spacing: fields.rate.replace(/hz/i, "Hz"), duration: duration ? duration.label : undefined, periodSeconds: seconds };
+      return { kind: format === configured ? "setting" : "series", spacing: fields.rate.replace(/hz/i, "Hz"), duration: duration ? duration.label : undefined, periodSeconds: seconds };
     }
   }
 }

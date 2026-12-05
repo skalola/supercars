@@ -258,3 +258,50 @@ test("keeps screen-capture aliases attached to a diagnostic source", () => {
     assert.doesNotMatch(answer(report + ask)?.title ?? "", /repeats the displayed signal/);
   }
 });
+
+test("binds a saved plot only to the adjacent reported scanner channel", () => {
+  const display = "The shutter moved on the scanner.";
+  const followUp = "I saved a screenshot of its PID plot. Does it independently confirm shutter movement?";
+  for (const turns of [[display + " " + followUp], [display, followUp]]) {
+    const reply = measurementEvidenceGuidance(turns)!;
+    assert.match(reply.detail, /preserves the diagnostic readout/);
+    assert.match(reply.nextChecks![0], /direct view or independent position measurement/);
+  }
+  assert.match(answer(followUp)!.title, /Identify the source/);
+  for (const turns of [[display, "Correction: " + followUp], ["If the shutter moved on the scanner.", followUp],
+    [display + " We switched to another tool. " + followUp]]) {
+    assert.doesNotMatch(measurementEvidenceGuidance(turns)?.title ?? "", /repeats the displayed signal/);
+  }
+});
+
+test("attributes camera pixels to the inspected mechanism and limits one frame to an instant", () => {
+  const ask = " Does that independently confirm the position?";
+  for (const report of ["I saved a screengrab of a borescope feed showing the flap open.",
+    "The frame from our inspection camera shows the rod closed.", "We took a photo of the endoscope view showing the valve shut."]) {
+    const reply = answer(report + ask)!;
+    assert.match(reply.detail, /position at that instant/);
+    assert.match(reply.nextChecks![0], /mechanism in view.*frame time/);
+  }
+  for (const report of ["I might have saved a screengrab of a borescope feed showing the flap open.",
+    "I saved a screenshot of the borescope overlay saying the flap was open.",
+    "A frame from the inspection camera shows the scanner display.",
+    "I saved a screenshot of the borescope showing the flap open or closed."]) {
+    assert.doesNotMatch(answer(report + ask)?.detail ?? "", /position at that instant/);
+  }
+});
+
+test("converts configured logger cadence without claiming an observed trace", () => {
+  const ask = " Is that how fast the idle recovered?";
+  for (const report of ["Engine speed dipped and my logger was set to 20 Hz.",
+    "Revs fell. We configured the data logger for every 50 ms.", "Idle sagged. Our sample rate was set at 1200 samples/min."]) {
+    const reply = answer(report + ask)!;
+    assert.match(reply.detail, /setting.*0\.05 seconds per sample/i);
+    assert.match(reply.nextChecks![0], /saved timestamps.*target and actual/);
+    assert.doesNotMatch(reply.detail, /logger sampled|recorded for/i);
+  }
+  for (const report of ["Engine speed dipped and my logger might have been set to 20 Hz.",
+    "Fan speed dipped and my logger was set to 20 Hz.", "RPM dipped. The solenoid was set to 20 Hz.",
+    "RPM dipped and my logger was set to 0 Hz.", "RPM dipped. The logger was set to 20 Hz or 40 Hz."]) {
+    assert.doesNotMatch(answer(report + ask)?.detail ?? "", /nominal interval/i);
+  }
+});

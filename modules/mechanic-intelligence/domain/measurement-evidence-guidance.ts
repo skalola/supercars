@@ -7,7 +7,7 @@ import { circuitReportFacts } from "./circuit-report-facts";
 import { electricalReading, otherCircuit, requestsLimit, resistanceTest } from "./circuit-measurement-method";
 import { circuitTestPlan } from "./circuit-test-plan";
 import { electricalCircuitSources, resistanceSource } from "./electrical-circuit-sources";
-import { previousDisplayForWitness, readMeasurementObservations, type MeasurementObservation } from "./measurement-observations";
+import { previousDisplayForFollowUp, readMeasurementObservations, type MeasurementObservation } from "./measurement-observations";
 import { measurementQuestionStart, splitMeasurementInquiry } from "./measurement-report";
 
 const voltage = electricalCircuitSources.flukeCircuitDrop;
@@ -39,6 +39,12 @@ const methods = {
   responseTiming: { urgency: "UNDETERMINED", title: "Compare request and response on one time base",
     detail: "One position sample cannot distinguish delayed motion from a failure to move. Separate clocks require synchronization before their timestamps can establish a delay.",
     nextChecks: ["Use aligned request and measured-response traces from the same event over the applicable observation interval. The vehicle procedure supplies any permitted response time."], sources: [scopeSource] },
+  cameraFrame: { urgency: "UNDETERMINED", title: "Check the physical position in the camera frame",
+    detail: "A camera frame can preserve the visible position at the moment of capture.",
+    nextChecks: ["Verify the mechanism in view and match the frame time to the command. Use a sequence of frames to assess travel or response time."], sources: [] },
+  unlinkedPlot: { urgency: "UNDETERMINED", title: "Identify the source of the saved plot",
+    detail: "The plot preserves the original channel. Its source determines what it can establish about the mechanism.",
+    nextChecks: ["Which instrument and channel produced the plot, and was it showing commanded or measured position?"], sources: [] },
   filmedDisplay: { urgency: "UNDETERMINED", title: "The recording repeats the displayed signal",
     detail: "The recording preserves the diagnostic readout. It adds no independent measurement of the mechanism’s position.",
     nextChecks: ["Compare the displayed value with a direct view or independent position measurement of the mechanism during the same command."], sources: [] },
@@ -66,11 +72,15 @@ function circuitMethod(report: string, question: string): Method | undefined {
 }
 
 function feedbackMethod(report: string, question: string, evidence: MeasurementObservation[]): Method | undefined {
-  if (evidence.some(item => item.source === "displayRecording")
-    && evidence.filter(item => item.source === "witness").length <= 1
-    && evidence.every(item => item.source === "displayRecording" || item.source === "scanReadout" || item.source === "witness")
-    && /\b(?:independent(?:ly)?|corroborat\w*|verif\w*|confirm\w*|prove)\b/i.test(question)
-    && /\b(?:position|movement|motion|feedback|travel|rod|arm|flap|valve|opened|closed|moved)\b/i.test(question)) return "filmedDisplay";
+  const asksAboutEvidence = /\b(?:independent(?:ly)?|corroborat\w*|verif\w*|confirm\w*|prove)\b/i.test(question)
+    && /\b(?:position|movement|motion|feedback|travel|rod|arm|flap|valve|shutter|opened|closed|moved)\b/i.test(question);
+  if (asksAboutEvidence) {
+    if (evidence.length === 1 && evidence[0].source === "cameraFrame") return "cameraFrame";
+    if (evidence.length === 1 && evidence[0].source === "unlinkedPlot") return "unlinkedPlot";
+    if (evidence.some(item => item.source === "displayRecording")
+      && evidence.filter(item => item.source === "witness").length <= 1
+      && evidence.every(item => item.source === "displayRecording" || item.source === "scanReadout" || item.source === "witness")) return "filmedDisplay";
+  }
   if (!/\b(?:request(?:ed)?|command(?:ed)?|setpoint|target|feedback|position|sensor)\b/i.test(report)) return;
   if (/\b(?:delay\w*|latency|milliseconds?|response time|how long)\b/i.test(question)) {
     const captures = timingAcrossCaptures(report);
@@ -93,8 +103,8 @@ function measurementInquiry(observations: readonly string[]) {
     return { report, question, method: "differentDays" as const };
   }
   const circuit = observations.some(text => otherCircuit.test(text)) ? undefined : circuitMethod(report, question);
-  const previousDisplay = previousDisplayForWitness(prior, observations.at(-1) ?? "");
-  const evidence = [...(previousDisplay ?? []), ...readMeasurementObservations(report)];
+  const previousDisplay = previousDisplayForFollowUp(prior, observations.at(-1) ?? "");
+  const evidence = [...(previousDisplay ?? []), ...readMeasurementObservations(report, previousDisplay?.at(-1))];
   return { report, question, evidence, method: circuit ?? feedbackMethod(report, question, evidence) };
 }
 
@@ -106,6 +116,9 @@ export function measurementEvidenceGuidance(observations: readonly string[]): Co
   const inquiry = measurementInquiry(observations);
   if (!inquiry) return;
   const { report, question, method } = inquiry;
+  const frame = inquiry.evidence?.[0];
+  if (method === "cameraFrame" && frame?.source === "cameraFrame") return { ...methods.cameraFrame,
+    detail: `If the ${frame.camera} was viewing the ${frame.member} itself, the frame supports the reported ${frame.position} position at that instant. One frame cannot show the path or elapsed time to get there.` };
   if (method === "filmedDisplay") {
     const witness = inquiry.evidence?.find(item => item.source === "witness");
     if (witness) return { ...methods.filmedDisplay, title: `The ${witness.member} was observed directly`,

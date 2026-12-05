@@ -40,3 +40,10 @@ test("pressure retention, phase and valve travel lead to different checks across
   assert.match(replay("Cylinder leak-down at exhaust TDC, low compression. Could valve timing be off?").title, /test position/);
   assert.equal(replay(retainer + "Now the brake pedal goes to the floor.").urgency, "IMMEDIATE");
 });
+
+test("routes questions about images of actuator travel separately from valvetrain lift", () => {
+  const question = " Does this independently confirm valve travel?";
+  assert.match(replay("The scanner reports the valve opened. I saved a screenshot of that PID plot." + question).title, /displayed signal/);
+  assert.doesNotMatch(replay("I saved a screenshot of a camera feed." + question).title, /from the lobe/);
+  assert.match(replay("The intake valve barely opens. The rocker has reduced travel. How can I compare valve travel?").title, /from the lobe/);
+});

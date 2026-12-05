@@ -1891,3 +1891,15 @@ test("explains the interval of a scan log recorded after an RPM dip", async ({ p
   await expect(page.getByText(/0\.2 seconds between samples.*onset may be missing/)).toBeVisible();
   await expect(page.getByText(/timestamps with target and actual engine speed/)).toBeVisible();
 });
+
+test("traces a screenshot back to the previous scanner observation on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" }).fill("The shutter moved on the scanner.");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" })
+    .fill("I saved a screengrab of its PID plot. Does this independently confirm shutter movement?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("heading", { name: "The recording repeats the displayed signal" })).toBeVisible();
+  await expect(page.getByText(/direct view or independent position measurement/)).toBeVisible();
+});
