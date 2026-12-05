@@ -1903,3 +1903,16 @@ test("traces a screenshot back to the previous scanner observation on mobile", a
   await expect(page.getByRole("heading", { name: "The recording repeats the displayed signal" })).toBeVisible();
   await expect(page.getByText(/direct view or independent position measurement/)).toBeVisible();
 });
+
+test("compares saved RPM timing with the setting supplied before a mobile follow-up", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" }).fill("Idle dipped. My logger was set to 10 Hz. How fast did idle recover?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("heading", { name: "Check the timestamps in the RPM log" })).toBeVisible();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" })
+    .fill("From the same log, the saved RPM rows are at 1 second and 1.4 seconds. How long did idle recovery take?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/every 0\.1 seconds.*gap.*0\.4 seconds.*farther apart/)).toBeVisible();
+  await expect(page.getByText(/target RPM and actual RPM/)).toBeVisible();
+});

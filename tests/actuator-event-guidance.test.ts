@@ -305,3 +305,47 @@ test("converts configured logger cadence without claiming an observed trace", ()
     assert.doesNotMatch(answer(report + ask)?.detail ?? "", /nominal interval/i);
   }
 });
+
+test("uses saved RPM spacing alongside a requested logger rate without inferring recovery or dropped samples", () => {
+  const setting = "The scan logger was configured for 10 Hz";
+  const rows = "the saved RPM rows are 400 ms apart";
+  const ask = " How fast did the engine recover?";
+  for (const report of [setting + ", but " + rows, rows + " while " + setting, setting + ". " + rows,
+    setting + ". The RPM timestamps are at 0 seconds and 400 milliseconds"]) {
+    const reply = answer("Idle dipped. " + report + "." + ask)!;
+    assert.match(reply.detail, /every 0\.1 seconds.*gap.*0\.4 seconds.*farther apart/);
+    assert.match(reply.nextChecks![0], /target RPM and actual RPM/);
+    assert.doesNotMatch(reply.detail, /dropped|missed samples/);
+  }
+  for (const report of [setting + ", but the saved pressure rows are 0.4 seconds apart",
+    setting + ". If the saved RPM rows are 0.4 seconds apart", setting + ". " + rows + " on a different run",
+    setting + ". The RPM timestamps are at 3 seconds and 1 second", setting + ". " + rows + ". The RPM rows are 0.9 seconds apart",
+    setting + ". The fan logger was set to 4 Hz. " + rows]) {
+    assert.doesNotMatch(answer("Idle dipped. " + report + "." + ask)?.detail ?? "", /gap between the saved RPM rows/);
+  }
+});
+
+test("bounds a return only when the timestamped RPM readings identify the held target", () => {
+  const ask = " How long did idle recovery take?";
+  const rows = "The saved RPM rows were 680 rpm at 2.0 s and 800 rpm at 2.4 s.";
+  const target = "The idle target stayed at 800 rpm. ";
+  const reply = answer(target + rows + ask)!;
+  assert.match(reply.detail, /680 to 800 rpm.*at most 0\.4 seconds/);
+  assert.match(reply.nextChecks![0], /onset timestamp.*stayed at target/);
+  const timeFirst = "The engine speed rows were at 2000 ms: 680 rpm and 2.4 s: 800 rpm.";
+  assert.equal(answer(target + timeFirst + ask)!.detail, reply.detail);
+  assert.match(answer(rows + ask)!.nextChecks![0], /What was the target RPM/);
+  for (const report of [target + rows.replace("800 rpm at", "790 rpm at"),
+    target + rows.replace("680 rpm at", "800 rpm at"), target + rows.replace("2.4 s", "2.0 s"),
+    target + rows + " The target changed.", target + rows.replace("680 rpm", "680 psi")]) {
+    assert.doesNotMatch(answer(report + ask)?.detail ?? "", /at most/);
+  }
+});
+
+test("carries a configuration into an explicitly linked RPM log follow-up", () => {
+  const preceding = "Idle dipped. I set the logger to 5 Hz. How fast did idle recover?";
+  const rows = "The saved RPM rows are 400 ms apart. How long did idle recovery take?";
+  const linked = measurementEvidenceGuidance([preceding, "From the same log, " + rows])!;
+  assert.match(linked.detail, /every 0\.2 seconds.*gap.*0\.4 seconds/);
+  assert.doesNotMatch(measurementEvidenceGuidance([preceding, rows])?.detail ?? "", /logger setting/);
+});

@@ -1,5 +1,6 @@
 import { hasConflictingEventLabels, observedStationaryTravel, travelFromStop } from "./actuator-observations";
 import { actuatorSegments, assessActuatorProvenance, planActuatorCheck } from "./actuator-provenance";
+import { asksAboutSpeedTiming } from "./rpm-log-interval";
 import type { MeasurementObservation } from "./measurement-observations";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import chapter from "../../../examples/engineering-chapters/model-process-control-feedback.json";
@@ -94,18 +95,20 @@ function controlRecovery(report: string, question: string, evidence: Measurement
       nextChecks: ["Record target and actual idle speed over the same load change through the vehicle’s specified observation interval before judging recovery."], sources };
   }
   const capture = evidence.find(item => item.source === "logger");
-  const aboutSpeed = /\b(?:recover\w*|come back up|return\w*|engine speed|idle|rpm)\b/i.test(question)
-    || /^(?:is (?:it|that) (?:taking too long|too slow)|how long did (?:it|that) take)\??$/i.test(question);
-  if (capture && evidence.length === 2 && aboutSpeed
-    && /\b(?:too long|too slow|how long|how fast|response time|recovery time|slow to recover)\b/i.test(question)) {
+  const setting = evidence.find(item => item.source === "loggerSetting");
+  const timingOfDip = evidence.length === 2 && evidence.some(item => item.source === "reported") && asksAboutSpeedTiming(question);
+  if (timingOfDip && setting) {
+    const period = Number(setting.periodSeconds.toPrecision(4));
+    return { urgency: "UNDETERMINED", title: "Check the timestamps in the RPM log",
+      detail: `The logger setting corresponds to a nominal interval of ${period} ${period === 1 ? "second" : "seconds"} per sample. The setting alone establishes neither the actual spacing of the readings nor how quickly engine speed recovered.`,
+      nextChecks: ["Check the saved timestamps and target and actual engine speed from the dip through the return to target."], sources };
+  }
+  if (capture && timingOfDip) {
     if (capture.window.kind === "single") return { urgency: "UNDETERMINED", title: "Recovery time needs a speed trace",
       detail: "You saw the engine speed dip. One recorded speed point cannot show when it returned to target or how long it stayed low.",
       nextChecks: ["Record target and actual engine speed together from before the dip until speed settles. Compare the elapsed time with the procedure for this vehicle and operating condition."], sources };
     const { spacing, duration, periodSeconds, afterDip } = capture.window;
     const period = Number(periodSeconds.toPrecision(4));
-    if (capture.window.kind === "setting") return { urgency: "UNDETERMINED", title: "Check the timestamps in the RPM log",
-      detail: `The logger setting corresponds to a nominal interval of ${period} ${period === 1 ? "second" : "seconds"} per sample. The setting alone establishes neither the actual spacing of the readings nor how quickly engine speed recovered.`,
-      nextChecks: ["Check the saved timestamps and target and actual engine speed from the dip through the return to target."], sources };
     const cadence = /^(?:every|once|twice)\b/i.test(spacing) ? spacing : `at ${spacing}`;
     const span = duration ? ` for ${duration}` : "";
     const onset = afterDip ? " Logging began after the dip, so its onset may be missing." : "";

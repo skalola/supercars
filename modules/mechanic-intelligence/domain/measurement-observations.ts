@@ -1,3 +1,4 @@
+import { readRpmLogFact, type RpmLogFact } from "./rpm-log-interval";
 import { recordedMeasurement, type RecordedMeasurement } from "./recorded-measurement";
 import { readSamplingWindow, type SampledWindow } from "./sampling-window";
 import { measurementQuestionStart, measurementRevision, splitMeasurementInquiry } from "./measurement-report";
@@ -8,6 +9,7 @@ type CaptureWindow =
   | (SampledWindow & { afterDip?: boolean });
 
 export type MeasurementObservation =
+  | RpmLogFact
   | RecordedMeasurement
   | { source: "witness"; quantity: "travel"; member: string; movement: string }
   | { source: "reported"; quantity: "engineSpeed" }
@@ -28,21 +30,32 @@ function readStatement(statement: string, prior?: MeasurementObservation): Measu
   if (witness) return { source: "witness", quantity: "travel", member: witness[1].toLowerCase(), movement: witness[2].toLowerCase() };
   if (engineSpeedDip.test(statement)) return { source: "reported", quantity: "engineSpeed" };
 
+  const rpm = readRpmLogFact(statement);
+  if (rpm) return rpm;
+  const window = readSamplingWindow(statement);
+  if (window?.kind === "setting") return { source: "loggerSetting", periodSeconds: window.periodSeconds };
+
   // An unnamed log inherits a quantity only from the immediately preceding dip.
   if (prior?.source === "reported" && prior.quantity === "engineSpeed") {
     if (endedAtFirst.test(statement) || (singleSample.test(statement) && /\b(?:only|just|one|single)\b/i.test(statement))) {
       return { source: "logger", quantity: "engineSpeed", window: { kind: "single" } };
     }
-    const window = readSamplingWindow(statement);
     if (window) return { source: "logger", quantity: "engineSpeed", window };
   }
   return { source: "unresolved" };
 }
 
 export function readMeasurementObservations(report: string, previous?: MeasurementObservation): MeasurementObservation[] {
-  const statements = report.split(/[.!;]+(?:\s+|$)|,?\s+and\s+(?=(?:I|we|my helper|the technician) (?:also )?(?:saw|watched|directly observed)\b)/i).filter(Boolean);
+  const statements = report.replace(/^from (?:the|that) same log,\s*/i, "").split(/[.!;]+(?:\s+|$)|,?\s+and\s+(?=(?:I|we|my helper|the technician) (?:also )?(?:saw|watched|directly observed)\b)/i).filter(Boolean);
   const result: MeasurementObservation[] = [];
-  for (const raw of statements) {
+  // Split contrasting timing clauses only when both describe known evidence.
+  const clauses = statements.flatMap(statement => {
+    const pair = /^(.+?),?\s+(?:but|while|and)\s+(.+)$/i.exec(statement);
+    if (pair && ((readSamplingWindow(pair[1])?.kind === "setting" && readRpmLogFact(pair[2]))
+      || (readRpmLogFact(pair[1]) && readSamplingWindow(pair[2])?.kind === "setting"))) return pair.slice(1);
+    return [statement];
+  });
+  for (const raw of clauses) {
     const statement = raw.trim();
     // "After X, I logged Y" and "I logged Y after X" bind to the same event.
     const leading = /^after (.+?),\s*(.+)$/i.exec(statement);
@@ -61,7 +74,7 @@ export function readMeasurementObservations(report: string, previous?: Measureme
     if (joined && engineSpeedDip.test(joined[1])) {
       const dip: MeasurementObservation = { source: "reported", quantity: "engineSpeed" };
       const logger = readStatement(joined[2], dip);
-      if (logger.source === "logger") { result.push(dip, logger); continue; }
+      if (logger.source === "logger" || logger.source === "loggerSetting") { result.push(dip, logger); continue; }
     }
     result.push(readStatement(statement, result.at(-1) ?? previous));
   }
@@ -69,12 +82,16 @@ export function readMeasurementObservations(report: string, previous?: Measureme
 }
 
 // Carry only an explicit plot reference or an additive witness report across turns.
-export function previousDisplayForFollowUp(previous: string | undefined, message: string) {
+export function previousEvidenceForFollowUp(previous: string | undefined, message: string) {
   if (!previous || measurementRevision(message)) return;
   const statements = (text: string) => splitMeasurementInquiry(text)
     .filter(segment => !segment.endsWith("?") && !measurementQuestionStart.test(segment)).join(". ");
   const report = statements(message);
   const current = readMeasurementObservations(report);
+  if (current.some(item => item.source === "rowInterval") && /^from (?:the|that) same log,/i.test(report)) {
+    const earlier = readMeasurementObservations(statements(previous));
+    if (earlier.some(item => item.source === "loggerSetting") && earlier.every(item => item.source === "loggerSetting" || item.source === "reported")) return earlier;
+  }
   if (current.length !== 1) return;
   const refersToPlot = current[0].source === "unlinkedPlot";
   if (!refersToPlot && !(current[0].source === "witness" && /\balso\b/i.test(report))) return;

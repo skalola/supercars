@@ -31,18 +31,18 @@ function numeric(text: string) {
   return wordNumbers[text.toLowerCase()] ?? Number(text);
 }
 
-function readTime(text: string) {
+export function readLogTime(text: string) {
   const match = timeValue.exec(text);
   if (!match) return;
   const value = numeric(match[1]);
   const label = /^min/i.test(match[2]) ? "minute" : /^(?:ms|mil)/i.test(match[2]) ? "millisecond" : "second";
   const seconds = value * (label === "minute" ? 60 : label === "millisecond" ? 0.001 : 1);
-  if (Number.isFinite(seconds) && seconds > 0) return { seconds, label: `${match[1].toLowerCase()} ${label}${value === 1 ? "" : "s"}` };
+  if (Number.isFinite(seconds) && seconds >= 0) return { seconds, label: `${match[1].toLowerCase()} ${label}${value === 1 ? "" : "s"}` };
 }
 
 function periodSeconds(text: string) {
   const fixed = interval.exec(text);
-  if (fixed) return readTime(fixed[1])?.seconds;
+  if (fixed) return readLogTime(fixed[1])?.seconds;
   const spoken = spelledRate.exec(text);
   if (spoken) return (spoken[2].toLowerCase() === "minute" ? 60 : 1) / (spoken[1].toLowerCase() === "twice" ? 2 : 1);
   const rate = rateValue.exec(text);
@@ -60,8 +60,8 @@ export function readSamplingWindow(statement: string): SampledWindow | undefined
   for (const format of samplingFormats) {
     const fields = format.exec(statement)?.groups;
     if (!fields) continue;
-    const duration = fields.duration && readTime(fields.duration);
-    if (fields.duration && !duration) continue;
+    const duration = fields.duration && readLogTime(fields.duration);
+    if (fields.duration && (!duration || duration.seconds === 0)) continue;
     const seconds = periodSeconds(fields.rate);
     if (seconds !== undefined && Number.isFinite(seconds) && seconds > 0) {
       return { kind: format === configured ? "setting" : "series", spacing: fields.rate.replace(/hz/i, "Hz"), duration: duration ? duration.label : undefined, periodSeconds: seconds };

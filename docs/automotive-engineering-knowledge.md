@@ -1101,3 +1101,18 @@ Routing v63 links a reference such as “its PID plot” to an adjacent scanner 
 | Fixed A1–A8 assessment | 4/38 | 4/38 |
 
 The first frozen implementation met 3/7 of the new criteria. Two prompts about images and “valve travel” selected a valvetrain answer. Scoping that route to engine-valve evidence recovered O1; O6 still gave a generic answer. The 4/7 score includes that correction. Two of three additional inquiries written afterward met their criteria (B1–B3). The remaining gaps include following a reference through several sentences, reconciling a configured rate with an observed gap, and recognizing an image of a scanner or a recorded command when no physical response is visible. [Inquiry text and criteria](../examples/mechanic-training/measurement-observation-transfer-v3.json)
+
+### Post-release check · Configured cadence and saved RPM rows
+
+Routing v64 records the logger setting, observed row interval, RPM readings and held idle target separately. It compares the nominal period with the reported gap or computes the elapsed time between two labeled timestamps, including mixed time units. A follow-up can carry the setting forward when the user identifies the same log. A comparison requires an unambiguous channel and event.
+
+For a logger set to 10 Hz with RPM rows spaced 0.4 seconds apart, the nominal period is 0.1 seconds and the reported rows are 0.4 seconds apart. Recovery still requires speed values and a reference. If successive supplied readings go from below a held target to the target, the row interval bounds the time from the low reading to the observed return. The onset of the dip can precede the low reading.
+
+| Consumer replay | Previous | v64 |
+|---|---:|---:|
+| Previous source-check packet, including three routing controls | 6/10 | 7/10 |
+| Earlier source, sampling and actuator inquiries | 38/38 | 38/38 |
+| Six new internal timing inquiries written after the implementation was frozen | 0/6 | 4/6 |
+| Fixed A1–A8 development assessment | 4/38 | 4/38 |
+
+The [new inquiry text and criteria](../examples/mechanic-training/measurement-observation-transfer-v4.json) cover mixed units, matching intervals, missing targets and bounds on return. R2 (“half-second hole”) and R5 (three irregular timestamps) still received generic replies. Tests also check that reversed timestamps, conflicting intervals, hypothetical readings and other channels cannot establish an RPM recovery interval.

@@ -1,3 +1,4 @@
+import { rpmIntervalGuidance } from "./rpm-log-interval";
 // Select an interpretation method from the question and evidence from the current
 // report. Selecting a method never verifies a vehicle specification or sensor.
 import { previousDayCommand, timingAcrossCaptures } from "./actuator-observations";
@@ -7,7 +8,7 @@ import { circuitReportFacts } from "./circuit-report-facts";
 import { electricalReading, otherCircuit, requestsLimit, resistanceTest } from "./circuit-measurement-method";
 import { circuitTestPlan } from "./circuit-test-plan";
 import { electricalCircuitSources, resistanceSource } from "./electrical-circuit-sources";
-import { previousDisplayForFollowUp, readMeasurementObservations, type MeasurementObservation } from "./measurement-observations";
+import { previousEvidenceForFollowUp, readMeasurementObservations, type MeasurementObservation } from "./measurement-observations";
 import { measurementQuestionStart, splitMeasurementInquiry } from "./measurement-report";
 
 const voltage = electricalCircuitSources.flukeCircuitDrop;
@@ -103,8 +104,8 @@ function measurementInquiry(observations: readonly string[]) {
     return { report, question, method: "differentDays" as const };
   }
   const circuit = observations.some(text => otherCircuit.test(text)) ? undefined : circuitMethod(report, question);
-  const previousDisplay = previousDisplayForFollowUp(prior, observations.at(-1) ?? "");
-  const evidence = [...(previousDisplay ?? []), ...readMeasurementObservations(report, previousDisplay?.at(-1))];
+  const previousEvidence = previousEvidenceForFollowUp(prior, observations.at(-1) ?? "");
+  const evidence = [...(previousEvidence ?? []), ...readMeasurementObservations(report, previousEvidence?.at(-1))];
   return { report, question, evidence, method: circuit ?? feedbackMethod(report, question, evidence) };
 }
 
@@ -116,6 +117,8 @@ export function measurementEvidenceGuidance(observations: readonly string[]): Co
   const inquiry = measurementInquiry(observations);
   if (!inquiry) return;
   const { report, question, method } = inquiry;
+  const interval = inquiry.evidence && rpmIntervalGuidance(inquiry.evidence, question);
+  if (interval) return interval;
   const frame = inquiry.evidence?.[0];
   if (method === "cameraFrame" && frame?.source === "cameraFrame") return { ...methods.cameraFrame,
     detail: `If the ${frame.camera} was viewing the ${frame.member} itself, the frame supports the reported ${frame.position} position at that instant. One frame cannot show the path or elapsed time to get there.` };
