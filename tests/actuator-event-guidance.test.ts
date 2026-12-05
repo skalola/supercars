@@ -90,3 +90,34 @@ test("requires event labels tied to the command and the response, independent of
     assert.doesNotMatch(answer(invalid + delay)?.detail ?? "", /different days/);
   }
 });
+
+test("makes a percentage command conditional on the scale and the identified starting stop", () => {
+  const report = "We requested the wastegate to 35.5%. Its rod was already at its closed stop before we ran the sweep. The rod stayed put.";
+  assert.match(answer(report + " Is the actuator faulty?")!.detail, /rod started against the closed stop.*35.5%/);
+  for (const variant of [report.replace("35.5%", "135%"), report.replace("Its rod", "Its plunger"), report.replace("The rod stayed", "The flap stayed"),
+    report.replace("already at", "possibly at")]) assert.doesNotMatch(answer(variant + " Is the actuator faulty?")?.title ?? "", /starting stop/);
+});
+
+test("compares persistent idle with its target without treating a brief dip as a failure", () => {
+  const report = "Desired idle held at 850 rpm while the compressor came on. The tachometer remained at 650 rpm even as the idle valve duty rose.";
+  assert.match(answer(report + " Did the loop compensate?")!.detail, /850 rpm.*650 rpm/);
+  for (const variant of [report.replace("remained", "briefly dipped"), report.replace("650 rpm", "650 km/h"), report.replace("duty rose", "duty never rose")]) {
+    assert.doesNotMatch(answer(variant + " Did the loop compensate?")?.title ?? "", /stayed below/);
+  }
+});
+
+test("compares only the adjacent dated capture with a reported next-day response", () => {
+  const prior = "The logger captured the command on Monday but we did not get a position trace.";
+  const next = "The next day we filmed the valve reaching its stop. How long did it take from the request?";
+  assert.match(measurementEvidenceGuidance([prior, next])!.detail, /different days/);
+  for (const history of [[prior, "We checked an unrelated problem.", next], [prior.replace("captured", "never captured"), next], [next],
+    [prior, next.replace("filmed the valve", "might have filmed the valve")]]) {
+    assert.doesNotMatch(measurementEvidenceGuidance(history)?.detail ?? "", /different days/);
+  }
+});
+
+test("traces a camera pointed at a scan display to the original channel", () => {
+  const report = "The wastegate scan value rose. We filmed only the scanner screen.";
+  assert.match(answer(report + " Can I verify rod position from that?")!.detail, /no independent measurement/);
+  assert.doesNotMatch(answer(report.replace("the scanner screen", "the wastegate rod") + " Can I verify rod position from that?")?.title ?? "", /camera recorded the displayed/);
+});

@@ -1024,3 +1024,18 @@ For timing questions the assistant binds the command and response to their repor
 The [eight-inquiry replay set](../examples/mechanic-training/actuator-language-transfer-v1.json) preserves the necessary conclusion for each inquiry. We reviewed the last consumer reply against that criterion on both revisions. S1, S3, S5 and S7 met it on v57, compared with S7 alone on v56. A generic request for more detail received no credit. The cases were written internally after the implementation freeze. They supply a small transfer check and are now available for regression testing.
 
 Four cases remain open for Sprint 6: a percentage command with the mechanism already at its stop, higher effort with idle still below target, command and response dates split across conversation turns, and a camera recording a scan display. The earlier electrical editions remained at 23/30 on exact next-test actions. Exam readiness and field performance still require separate evaluation.
+
+### Sprint 6 · Starting position, unsuccessful recovery and evidence across turns
+
+The consumer path now uses a reported starting stop when interpreting a percentage command, compares a sustained measured idle against its target despite increased control effort, distinguishes filming a display from observing the mechanism, and connects an adjacent dated command with a next-day movement observation. It supplies no assumed conversion from command percentage to physical travel. An earlier unrelated message, a negated capture or an uncertain observation cannot establish a response time.
+
+| Consumer replay | v57 | v58 |
+|---|---:|---:|
+| Eight saved Sprint 5 transfer inquiries, complete conclusions | 4/8 | 8/8 |
+| Six fresh internal inquiries scored after the code freeze | 1/6 | 4/6 |
+| Original electrical and command/feedback inquiries | 10/10 | 10/10 |
+| Earlier air-door and ride-height inquiries | 15/15 | 15/15 |
+| Electrical editions v1–v5, exact next-test action | 23/30 | 23/30 |
+| A1–A8 fixed development assessment | 4/38 | 4/38 |
+
+On fresh wording, the assistant used the starting closed stop, recognized 710 rpm against a 900 rpm target, and rejected elapsed-time claims across days and numbered runs. It still returned generic replies to a phone recording described as “numbers on the diagnostic tablet” and to a brief idle dip where the user stopped logging. The fresh cases were written internally. This check measures language transfer on a small sample. Field diagnostic competence and ASE exam readiness remain unverified.

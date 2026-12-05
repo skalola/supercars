@@ -28,7 +28,7 @@ export function observedStationaryTravel(report: string) {
 
 const eventLabel = /\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b|\b(yesterday|today)\b|\b(?:run|test|sweep)\s*#?\s*(\d+)\b/gi;
 const commandRecord = /\b(?:recorded|logged|captured) (?:the |a |its )?(?:opening |closing )?(?:command|request)\b/i;
-const responseRecord = /\b(?:(?:saw|watched|observed) (?:the |a |its )?[\w-]+ (?:hit|reach|move|open|close)|(?:recorded|logged|captured) (?:the |its )?(?:actual |measured )?(?:travel|position|movement))\b/i;
+const responseRecord = /\b(?:(?:saw|watched|observed|filmed) (?:the |a |its )?[\w-]+ (?:hit|reach|mov|open|clos|arriv)\w*|(?:recorded|logged|captured) (?:the |its )?(?:actual |measured )?(?:travel|position|movement))\b/i;
 
 function labelFor(statement: string) {
   const labels = [...statement.matchAll(eventLabel)];
@@ -50,4 +50,38 @@ export function timingAcrossCaptures(report: string) {
   if (commands.length !== 1 || responses.length !== 1) return;
   const command = labelFor(commands[0]), response = labelFor(responses[0]);
   if (command && response && command.kind === response.kind && command.value !== response.value) return command.kind === "run" ? "run" : "day";
+}
+
+// A displayed percentage identifies a command on the tool's scale. The position
+// at the start of the test must come from a separate physical observation.
+export function travelFromStop(report: string) {
+  const statements = report.split(/(?<=[.!;])\s+/).map(statement => statement.replace(/[.!;]+$/, "")).filter(Boolean);
+  if (statements.length !== 3) return;
+  const [request, initial, travel] = statements;
+  const command = /^(?:(?:I|we|the shop) )?(?:commanded|requested) (?:the )?(EGR(?: valve)?|purge valve|wastegate|shutter|flap) (?:to|at) (\d{1,3}(?:\.\d+)?)\s*%$/i.exec(request);
+  const stop = /^(?:the |its )?(?:little )?(plunger|pintle|valve|rod|flap|shutter) (?:was |sat )?(?:already )?(?:hard )?(?:against|at|on) (?:the |its )?(open|closed|shut) stop before (?:I |we )?(?:ran|started|starting) (?:the )?(?:test|sweep)$/i.exec(initial);
+  if (!command || Number(command[2]) > 100 || !stop) return;
+  const member = stop[1].toLowerCase(), assembly = command[1].toLowerCase();
+  if (!(assembly === member || (/egr|valve/.test(assembly) && /^(?:plunger|pintle|valve)$/.test(member)) || (assembly === "wastegate" && member === "rod"))) return;
+  const stationary = /^(it|(?:the |its )?(?:plunger|pintle|valve|rod|flap|shutter)) (?:never (?:budged|moved|twitched)|did(?:n['’]t| not) (?:budge|move|twitch)|stayed put)$/i.exec(travel);
+  if (!stationary) return;
+  const observed = stationary[1].toLowerCase().replace(/^(?:the|its) /, "");
+  if (observed !== "it" && observed !== member) return;
+  return { percent: command[2], member, stop: /^open$/i.test(stop[2]) ? "open" : "closed" };
+}
+
+export function previousDayCommand(prior: string, followUp: string) {
+  // Only an adjacent, dated command without a position trace is carried forward.
+  // Strip a specifically absent response, keeping any negated command intact.
+  const statement = prior.replace(/\s+(?:but|and) (?:I|we) (?:didn['’]t|did not) (?:get|record|capture) (?:a |the )?position trace[.!]?$/i, "");
+  const label = labelFor(statement);
+  if (!commandRecord.test(statement) || !label || label.kind === "run" || responseRecord.test(statement)
+    || /[?;]|\b(?:never|not|no|might|if|would|didn['’]t|continuous|overnight|other vehicle)\b/i.test(statement)) return false;
+  return /^(?:the )?(?:following|next) (?:morning|day)\b/i.test(followUp)
+    && responseRecord.test(followUp) && !/\b(?:not|never|might|if|would|didn['’]t|separate issue|other vehicle|continuous|replay|display|screen)\b/i.test(followUp);
+}
+
+export function filmingDisplay(report: string) {
+  const duplicate = /\b(?:camera|phone) (?:was )?(?:pointed|aimed) at (?:the )?(?:scanner|scan tool|dashboard) (?:display|screen)\b|\b(?:filmed|recorded|videoed) (?:only )?the (?:scanner|scan tool|dashboard) (?:screen|display)\b/i;
+  return duplicate.test(report) && !/\b(?:never|not|might|if|would|didn['’]t|instead|then|afterward|also (?:saw|watched|observed|filmed)|directly observed)\b/i.test(report);
 }

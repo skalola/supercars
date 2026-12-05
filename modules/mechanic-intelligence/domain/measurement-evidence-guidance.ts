@@ -1,6 +1,6 @@
 // Select an interpretation method from the question and evidence from the current
 // report. Selecting a method never verifies a vehicle specification or sensor.
-import { timingAcrossCaptures } from "./actuator-observations";
+import { filmingDisplay, previousDayCommand, timingAcrossCaptures } from "./actuator-observations";
 import { actuatorEventGuidance, contextualizeActuatorMethod } from "./actuator-event-guidance";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { circuitReportFacts } from "./circuit-report-facts";
@@ -38,6 +38,9 @@ const methods = {
   responseTiming: { urgency: "UNDETERMINED", title: "Compare request and response on one time base",
     detail: "One position sample cannot distinguish delayed motion from a failure to move. Separate clocks require synchronization before their timestamps can establish a delay.",
     nextChecks: ["Use aligned request and measured-response traces from the same event over the applicable observation interval. The vehicle procedure supplies any permitted response time."], sources: [scopeSource] },
+  filmedDisplay: { urgency: "UNDETERMINED", title: "The camera recorded the displayed signal",
+    detail: "The video preserves what the scanner or dashboard showed. It adds no independent measurement of the mechanism’s position.",
+    nextChecks: ["Compare the displayed value with a direct view or independent position measurement of the mechanism during the same command."], sources: [] },
   signalOrigin: { urgency: "UNDETERMINED", title: "Establish which signal the display represents",
     detail: "Two displays of one signal count as one observation. A displayed target alone cannot establish the mechanism’s position.",
     nextChecks: ["Trace the displayed value to its underlying channel. Compare it to direct observation or an independent position instrument on the same mechanism during the same event before assigning a fault."], sources: [] },
@@ -62,6 +65,8 @@ function circuitMethod(report: string, question: string): Method | undefined {
 }
 
 function feedbackMethod(report: string, question: string): Method | undefined {
+  if (filmingDisplay(report) && /\b(?:independent|corroborat\w*|verif\w*|prove)\b/i.test(question)
+    && /\b(?:position|movement|motion|feedback|travel|rod|flap|valve)\b/i.test(question)) return "filmedDisplay";
   if (!/\b(?:request(?:ed)?|command(?:ed)?|setpoint|target|feedback|position|sensor)\b/i.test(report)) return;
   if (/\b(?:delay\w*|latency|milliseconds?|response time|how long)\b/i.test(question)) {
     const captures = timingAcrossCaptures(report);
@@ -79,6 +84,10 @@ function measurementInquiry(observations: readonly string[]) {
   if (questions.length !== 1) return;
   const [question] = questions;
   const report = segments.filter(segment => segment !== question).join(". ");
+  const prior = observations.at(-2);
+  if (prior && /\b(?:delay|how long|response time|latency)\b/i.test(question) && previousDayCommand(prior, report)) {
+    return { report, question, method: "differentDays" as const };
+  }
   const circuit = observations.some(text => otherCircuit.test(text)) ? undefined : circuitMethod(report, question);
   return { report, question, method: circuit ?? feedbackMethod(report, question) };
 }

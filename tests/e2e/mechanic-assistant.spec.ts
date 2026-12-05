@@ -1835,3 +1835,16 @@ test("explains idle recovery from mechanic shorthand in the mobile assistant", a
   await expect(page.getByText(/returned to the unchanged 725 rpm target/)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("distinguishes a next-day motion observation in a mechanic follow-up", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("My logger recorded the request on Thursday but I didn't get a position trace.");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" })
+    .fill("The following morning we filmed the arm arriving at its stop. How long did it take from the request?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/command and response were reported on different days/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
