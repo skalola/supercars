@@ -3,7 +3,8 @@ import { z } from "zod";
 import { actuatorFacts, planActuatorCheck } from "./actuator-provenance";
 
 const id = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$/);
-const instant = z.iso.datetime({ precision: 3 }); // UTC, one canonical representation per millisecond.
+// Preserve source precision. Rounding distinct samples to milliseconds can falsely corroborate movement.
+const instant = z.iso.datetime().regex(/\.\d{3,9}Z$/, "Use UTC with three to nine fractional digits.");
 const role = z.enum(["TARGET", "DRIVE", "SENSOR", "PHYSICAL", "UNKNOWN"]);
 const sample = z.strictObject({
   actuatorId: id, at: instant, channelId: id, originId: id.nullable(), role,

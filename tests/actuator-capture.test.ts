@@ -38,6 +38,31 @@ test("partner channels preserve shared origins, independent observations and sco
   assert.ok(unknown.followUp);
 });
 
+test("shared-clock observations retain their original precision when selecting one instant", () => {
+  for (const fraction of ["123", "123456", "123456789"]) {
+    const at = `2026-12-04T12:00:00.${fraction}Z`;
+    const review = (physicalAt: string) => assessActuatorCapture(actuatorCapture.parse({ ...capture, at,
+      samples: [{ ...sensor, at }, { ...physical, at: physicalAt, position: sensor.position }] }));
+    assert.equal(review(at).decision, "RESPONSE_CORROBORATED");
+    const adjacent = review(at.slice(0, -2) + "0Z");
+    assert.equal(adjacent.decision, "CLARIFY_EVENT");
+    assert.equal(adjacent.selectedSamples, 1);
+    assert.equal(adjacent.excludedSamples, 1);
+    assert.match(adjacent.followUp!, /align/);
+  }
+  const at = "2026-12-04T12:00:00.123000Z";
+  const mixed = assessActuatorCapture(actuatorCapture.parse({ ...capture, at, samples: [
+    { ...sensor, at }, { ...physical, at: "2026-12-04T12:00:00.123Z", position: sensor.position },
+  ] }));
+  assert.equal(mixed.selectedSamples, 1);
+  assert.equal(mixed.decision, "CLARIFY_EVENT");
+  for (const invalid of ["2026-12-04 12:00:00.123456", "2026-12-04T12:00:00.12Z", "2026-12-04T12:00:00.1234567890Z",
+    "2026-02-30T12:00:00.123456Z"]) {
+    assert.equal(actuatorCapture.safeParse({ ...capture, at: invalid }).success, false);
+    assert.equal(actuatorCapture.safeParse({ ...capture, samples: [{ ...sensor, at: invalid }] }).success, false);
+  }
+});
+
 test("invalid records cannot relabel the same origin as an independent observation", () => {
   for (const samples of [
     [sensor, { ...physical, originId: sensor.originId }], [sensor, { ...mirror, channelId: sensor.channelId, originId: "another" }],

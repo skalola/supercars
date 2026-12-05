@@ -905,7 +905,7 @@ Keep free-text extraction in internal evaluation. In the next sprint, let bench 
 
 ### Partner captures and single-observation technician notes
 
-Development clients can submit a version 1 actuator capture for one vehicle and run. Each sample names its actuator, UTC timestamp (millisecond precision), display channel, underlying physical or controller origin, and role. A channel identifies the readout. An origin identifies the signal it reads. Partners must use the same origin ID for all aliases of that signal. An unknown origin is explicit. A physical observation also declares direct visual inspection or an independent instrument.
+Development clients can submit a version 1 actuator capture for one vehicle and run. Each sample names its actuator, UTC timestamp (three to nine fractional digits), display channel, underlying physical or controller origin, and role. A channel identifies the readout. An origin identifies the signal it reads. Partners must use the same origin ID for all aliases of that signal. An unknown origin is explicit. A physical observation also declares direct visual inspection or an independent instrument.
 
 The evaluator selects one actuator and timestamp. It reports how many samples it excluded and counts shared origins once. For a position comparison, sensor and physical observations must use the same partner-defined discrete position scale. It asks about mismatched scales, conflicting readings or capture times. A result applies to the selected instant. Different origin IDs cannot prove that the partner’s channel mapping is correct. Numeric tolerances, acceptable response times and vehicle-specific procedures require separate evidence.
 
@@ -932,3 +932,19 @@ The example is a synthetic intake-runner capture. Two displays repeat one positi
 Before refinement the rules matched 5/8 on the calibration set. On the additional transfer set the rules requested clarification for two statements whose origin was recoverable: a duplicate transducer readout and an ECU request phrased as “asked for.” The model recognized both but also treated an explicitly unperformed inspection as physical evidence. Keep model-proposed labels advisory. The local release receipt SHA-256 is `bdc3507239f9ee3a1987782cc6a4df4614f51fd2478b6785eae1231532b6591f`. The fixed A1–A8 development baseline remains four correct and 34 unanswered.
 
 For the next sprint, exercise one real de-identified scan-tool export on the bench. Verify the tool’s channel dictionary, clock, actuator identity, display aliases and position scale with a technician. Then test the adapter against an independent observation from the same capture before enabling a partner deployment.
+
+### Real export clock replay and outstanding bench evidence
+
+The first field-data review used Dataset 1 from the authors’ BMW M235i driving capture, revision `12ae2e804dcfbbf76b389f8af8ce726f0cb6a2e5`. The vehicle CSV has 4,708 rows, a wall-clock column with six fractional digits, an elapsed-seconds column, and a column labeled *Throttle Position*. The published description establishes a real vehicle recording. It does not identify the underlying throttle signal, whether the value represents a request or feedback, the position scale, or the time-zone offset. The synchronized images look through the windshield. They cannot confirm throttle-plate movement. The repository contains only aggregate results and source references for this capture. [Recording and camera setup](https://github.com/cloudpose/smartphone_driving_dataset/tree/12ae2e804dcfbbf76b389f8af8ce726f0cb6a2e5)
+
+The export spans 341.985119 elapsed seconds. It contains 4,708 distinct wall timestamps but only 4,700 distinct millisecond buckets. Eight buckets each contain two different samples. Rounding before correlation could make two measurements appear simultaneous. Version 1 now accepts UTC timestamps with three to nine fractional digits and selects the original timestamp string exactly. An adapter dealing with different clock resolutions needs evidence of synchronization before combining observations.
+
+The offline clock check reads the named column and rebases the whole-second component to a synthetic UTC origin. It preserves the source intervals and fractional digits without assigning a real UTC time to the vehicle. On that replay, the previous schema rejected all 4,708 six-digit timestamps. The revised capture path accepted all 4,708, preserved all eight distinctions, and asked for the unidentified signal source on every row. No physical samples were added. The replay does not establish calibration, clock accuracy or mechanical agreement.
+
+To reproduce from a locally supplied copy of the pinned CSV, run:
+
+```sh
+node --import tsx scripts/mechanic-transfer/capture-clock.ts /path/to/dataset1_car.csv Time
+```
+
+The source CSV SHA-256 is `ee6cb0de742c17a568ad12871229fd0364f3095cdb531fc739de3711521fe1ca`. For the outstanding physical check, provide a de-identified excerpt of a single actuator test, the tool/channel definition and scale, and a timestamped technician observation or independent instrument reading of the same mechanism. Include how the two timestamps reference the same event. A wall-clock time without an offset or a road-facing video alone leaves that comparison open.
