@@ -1075,3 +1075,16 @@ Routing v61 reads the evidence in each statement before choosing guidance. A rec
 | Fixed A1–A8 development assessment | 4/38 | 4/38 |
 
 The [six new inquiries and review criteria](../examples/mechanic-training/measurement-observation-transfer-v1.json) exercise witness-first wording, a follow-up, a clipped trace and sample rates. W2 (“screen grab” plus a witness account) and W5 (a ten-second log at 5 Hz) received generic replies. The next gap is recognizing equivalent descriptions of evidence, including rate units and alternate word order, and binding them to the right observation. These small internal checks measure language transfer within the consumer Assistant.
+
+### Post-release check · Sampling units and screen-capture terminology
+
+Routing v62 interprets reported logger rates in hertz, samples per unit time, and time between samples. It converts each to a nominal sample interval in seconds and keeps any stated recording duration separate. A capture explicitly started after an RPM dip can miss its onset. The assistant asks for timestamped target and actual engine speed to judge recovery. Screen captures remain attached to their reported source, and a separately witnessed endpoint remains a distinct observation.
+
+| Consumer replay | Previous | v62 |
+|---|---:|---:|
+| Six inquiries from the previous source-and-timing check | 4/6 | 6/6 |
+| Earlier source, timing and actuator regression inquiries | 25/25 | 25/25 |
+| Seven new internal inquiries, written after the recognition code was frozen | 0/7 | 4/7 |
+| Fixed A1–A8 development assessment | 4/38 | 4/38 |
+
+The [new inquiries and review criteria](../examples/mechanic-training/measurement-observation-transfer-v2.json) include a fractional frequency, a period in milliseconds, an omitted duration, and several image sources. Three replies remained generic. T1 referred to “its PID plot” across sentences. T5 described a logger configured to 20 Hz in the same sentence as the dip. T7 described a screen grab of a borescope view, where the original signal is a physical image. The remaining work is to link references to their original source and distinguish configured rates from observed timing. The small commercial-assistant replay and the fixed internal assessment do not establish ASE exam readiness.

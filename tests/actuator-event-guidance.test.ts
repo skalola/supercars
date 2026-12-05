@@ -218,3 +218,43 @@ test("uses sampling metadata without treating the observation window as recovery
   }
   assert.doesNotMatch(answer(dip + "I captured one sample. How long should brake pads last?")?.title ?? "", /needs a speed trace/);
 });
+
+test("equates sampling frequencies and periods while identifying the actual measurement window", () => {
+  const ask = " How long did recovery take?";
+  for (const report of ["I recorded a ten-second log at 5 Hz after the RPM dipped.",
+    "After the RPM dipped, we logged at five samples per second for 10 s.",
+    "Engine speed dipped. We recorded every 200 ms for ten seconds.",
+    "Engine speed dipped. We recorded for 10 seconds at 300 samples/min."]) {
+    const reply = answer(report + ask)!;
+    assert.match(reply.detail, /0\.2 seconds between samples/);
+    assert.match(reply.nextChecks![0], /timestamps with target and actual engine speed/);
+    assert.equal(reply.detail.includes("onset may be missing"), /after the RPM dipped/i.test(report));
+  }
+  const rateOnly = answer("RPM dipped. We sampled at 8 Hz." + ask)!;
+  assert.match(rateOnly.detail, /0\.125 seconds between samples/);
+  assert.doesNotMatch(rateOnly.detail, /for .*seconds/);
+  const slow = answer("Idle dipped. We logged at 0.5 Hz for one minute." + ask)!;
+  assert.match(slow.detail, /2 seconds between samples/);
+  for (const report of ["I recorded a ten-second fan pressure log at 5 Hz after the RPM dipped.",
+    "I might have recorded a ten-second log at 5 Hz after the RPM dipped.",
+    "Engine speed dipped. I recorded at 0 Hz for ten seconds.",
+    "Engine speed dipped. The solenoid switched at 5 Hz for ten seconds.",
+    "Engine speed dipped. We logged at 5 Hz for 0 s.",
+    "Engine speed dipped. I recorded at 5 Hz or 10 Hz for five seconds.",
+    "Engine speed dipped. We recorded a ten-second log at 5 Hz. It recovered in two seconds."]) {
+    assert.doesNotMatch(answer(report + ask)?.detail ?? "", /between samples/);
+  }
+});
+
+test("keeps screen-capture aliases attached to a diagnostic source", () => {
+  const ask = " Is that independent evidence of valve travel?";
+  for (const medium of ["screenshot", "screen grab", "screen-grab", "screen capture"]) {
+    const result = answer(`In person, I watched the valve close. We saved a ${medium} of our scan data.` + ask)!;
+    assert.match(result.detail, /scanner readout.*witness saw the valve close/);
+  }
+  for (const report of ["I saved a screen grab of the inspection camera.",
+    "I saved a screen grab of the scanner and the rod beside it.",
+    "I might have saved a screen grab of the scan data."]) {
+    assert.doesNotMatch(answer(report + ask)?.title ?? "", /repeats the displayed signal/);
+  }
+});

@@ -1882,3 +1882,12 @@ test("keeps an independent witness observation alongside a recorded scan value",
   await expect(page.getByRole("heading", { name: "The arm was observed directly" })).toBeVisible();
   await expect(page.getByText(/whether the displayed channel is commanded or measured/)).toBeVisible();
 });
+
+test("explains the interval of a scan log recorded after an RPM dip", async ({ page }) => {
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("I recorded a ten-second log at 5 Hz after the RPM dipped. Does ten seconds mean that is how long recovery took?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/0\.2 seconds between samples.*onset may be missing/)).toBeVisible();
+  await expect(page.getByText(/timestamps with target and actual engine speed/)).toBeVisible();
+});

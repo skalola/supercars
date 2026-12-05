@@ -101,10 +101,14 @@ function controlRecovery(report: string, question: string, evidence: Measurement
     if (capture.window.kind === "single") return { urgency: "UNDETERMINED", title: "Recovery time needs a speed trace",
       detail: "You saw the engine speed dip. One recorded speed point cannot show when it returned to target or how long it stayed low.",
       nextChecks: ["Record target and actual engine speed together from before the dip until speed settles. Compare the elapsed time with the procedure for this vehicle and operating condition."], sources };
-    const { spacing, duration } = capture.window;
+    const { spacing, duration, periodSeconds, afterDip } = capture.window;
+    const period = Number(periodSeconds.toPrecision(4));
+    const cadence = /^(?:every|once|twice)\b/i.test(spacing) ? spacing : `at ${spacing}`;
+    const span = duration ? ` for ${duration}` : "";
+    const onset = afterDip ? " Logging began after the dip, so its onset may be missing." : "";
     return { urgency: "UNDETERMINED", title: "Use the timestamped speeds to judge recovery",
-      detail: `The log captured ${spacing} for ${duration}. That gives the sample spacing and recording duration. Recovery time depends on when engine speed dipped and when it returned to target.`,
-      nextChecks: ["Share timestamps with target and actual engine speed through the dip and return. If recovery falls between samples, report the interval between the bracketing readings."], sources };
+      detail: `The logger sampled ${cadence}${span}, with a nominal interval of ${period} ${period === 1 ? "second" : "seconds"} between samples.${onset} Recovery time depends on when engine speed dipped and when it returned to target.`,
+      nextChecks: ["Share timestamps with target and actual engine speed through the dip and return. If the onset is missing, include it in the next capture. If recovery falls between samples, report the interval between the bracketing readings."], sources };
   }
   const targets = [...report.matchAll(setpoint)], speeds = [...report.matchAll(speedRecovery)];
   const idleSpeed = /\bidle\b/i.test(report) && /\b(?:actual (?:revs|rpm|idle speed)|measured (?:engine|idle) speed)\b/i.test(report);

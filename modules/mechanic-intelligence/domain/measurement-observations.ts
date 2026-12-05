@@ -1,9 +1,10 @@
+import { readSamplingWindow, type SampledWindow } from "./sampling-window";
 import { measurementQuestionStart, measurementRevision, splitMeasurementInquiry } from "./measurement-report";
 
 // Keep source and time coverage attached to the observation that supplied them.
 type CaptureWindow =
   | { kind: "single" }
-  | { kind: "series"; spacing: string; duration: string };
+  | (SampledWindow & { afterDip?: boolean });
 
 export type MeasurementObservation =
   | { source: "displayRecording" | "scanReadout"; quantity: "displayedChannel" }
@@ -24,13 +25,13 @@ const recordedDisplay = new RegExp(String.raw`^(?:${recordAction}|${recordingSub
 const engineSpeedDip = /^(?:the |my )?(?:engine speed|engine rpm|rpm|revs|idle(?: speed)?) (?:briefly )?(?:dipped|fell|sagged|dropped|blipped down)(?: under load)?(?: (?:when|after|as) (?:the )?(?:fans?|a\/?c|compressor|load) (?:came on|kicked in|switched on|was applied))?$/i;
 const singleSample = /^(?:(?:(?:my|our|the) (?:log|trace|recording) (?:only )?(?:has|shows|contains)|(?:I|we) (?:only )?(?:captured|recorded|logged)) (?:just |only )?(?:(?:that|the) first|one|a single) (?:speed |rpm )?(?:point|sample|reading))$/i;
 
-const screenCapture = /^(?:(?:I|we) (?:screen[- ]recorded|took a screen(?:shot| recording) of)|(?:the|my|our) screen recording (?:shows|captures)) (?:the|my|our) (?:scan app|scan tool|scanner|diagnostic tablet)(?: screen)?(?: during (?:a|the) [\w-]+ sweep)?$/i;
+const screenCopy = "(?:screen[- ]?(?:shot|grab|capture)|screen recording)";
+const scanSource = String.raw`(?:(?:the |my |our )?(?:scan data|scan[- ]tool (?:data|display)|scanner readings|diagnostic readout)|(?:the |my |our )?${displayDevice}(?: screen)?|${displayContent})`;
+const screenCapture = new RegExp(String.raw`^(?:${reporter} (?:screen[- ]recorded|(?:took|saved|captured|made) (?:a |the )?${screenCopy} of)|(?:the |my |our )?${screenCopy} (?:shows|captures|is of)) ${scanSource}(?: during (?:a|the) [\w-]+ sweep)?$`, "i");
 const scanReadout = /^(?:(?:the |my |our )?(?:scan tool|scan tablet|scanner) (?:says|shows|reports) (?:the )?[\w-]+ (?:moved|opened|closed)|(?:the )?[\w -]{0,30}scan (?:value|reading) (?:rose|fell|changed))$/i;
 const uncertain = /\b(?:never|not|might|if|would|could|perhaps|maybe|didn['’]t|instead|then|afterward|both views|pretend\w*|simulated)\b/i;
-const directTravel = /^(?:I|we|(?:the|my|our) (?:mechanic|technician|helper)) (?:also )?(?:saw|watched|directly observed) (?:the |its )?((?:wastegate |actuator )?(?:arm|rod|linkage)|flap|shutter|valve) (move|open|close|(?:reach|hit) (?:the |its )(?:open |closed )?stop)(?: (?:by eye|in person))?$/i;
+const directTravel = /^(?:(?:with (?:my|our) own eyes|in person|by eye),? )?(?:I|we|(?:the|my|our) (?:mechanic|technician|helper)) (?:also )?(?:saw|watched|directly observed) (?:the |its )?((?:wastegate |actuator )?(?:arm|rod|linkage)|flap|shutter|valve) (move|open|close|(?:reach|hit) (?:the |its )(?:open |closed )?stop)(?: (?:by eye|in person|with (?:my|our) own eyes))?$/i;
 const endedAtFirst = /^(?:the |my |our )?(?:log|datalog|trace|capture|recording) (?:stops?|ends?|stopped|ended|cuts? off) (?:on|at|after) (?:the |its )?(?:very )?first (?:dot|sample|point|reading)$/i;
-const sampledSeries = /^(?:(?:the|my|our) (?:log|datalog|trace|recording) (?:has|shows|contains)|(?:I|we) (?:logged|captured|recorded)) ((?:one|1) (?:reading|sample|point) (?:per|every) (?:second|minute)|(?:once|twice) (?:a|per) (?:second|minute)) for (\d+(?:\.\d+)?|one|two|three|four|five|ten|twenty|thirty|sixty) (seconds?|minutes?)$/i;
-
 function readStatement(statement: string, prior?: MeasurementObservation): MeasurementObservation {
   if (uncertain.test(statement)) return { source: "unresolved" };
   if (screenCapture.test(statement) || recordedDisplay.test(statement)) return { source: "displayRecording", quantity: "displayedChannel" };
@@ -44,9 +45,8 @@ function readStatement(statement: string, prior?: MeasurementObservation): Measu
     if (endedAtFirst.test(statement) || (singleSample.test(statement) && /\b(?:only|just|one|single)\b/i.test(statement))) {
       return { source: "logger", quantity: "engineSpeed", window: { kind: "single" } };
     }
-    const series = sampledSeries.exec(statement);
-    if (series && !/^0+(?:\.0+)?$/.test(series[2])) return { source: "logger", quantity: "engineSpeed",
-      window: { kind: "series", spacing: series[1].toLowerCase(), duration: series[2].toLowerCase() + " " + series[3].toLowerCase() } };
+    const window = readSamplingWindow(statement);
+    if (window) return { source: "logger", quantity: "engineSpeed", window };
   }
   return { source: "unresolved" };
 }
@@ -54,7 +54,23 @@ function readStatement(statement: string, prior?: MeasurementObservation): Measu
 export function readMeasurementObservations(report: string): MeasurementObservation[] {
   const statements = report.split(/[.!;]+(?:\s+|$)|,?\s+and\s+(?=(?:I|we|my helper|the technician) (?:also )?(?:saw|watched|directly observed)\b)/i).filter(Boolean);
   const result: MeasurementObservation[] = [];
-  for (const statement of statements) result.push(readStatement(statement.trim(), result.at(-1)));
+  for (const raw of statements) {
+    const statement = raw.trim();
+    // "After X, I logged Y" and "I logged Y after X" bind to the same event.
+    const leading = /^after (.+?),\s*(.+)$/i.exec(statement);
+    const trailing = leading ? undefined : /^(.+?) after (.+)$/i.exec(statement);
+    const dip = leading?.[1] ?? trailing?.[2];
+    const capture = leading?.[2] ?? trailing?.[1];
+    if (dip && capture && engineSpeedDip.test(dip)) {
+      const window = readSamplingWindow(capture);
+      if (window) {
+        result.push({ source: "reported", quantity: "engineSpeed" },
+          { source: "logger", quantity: "engineSpeed", window: { ...window, afterDip: true } });
+        continue;
+      }
+    }
+    result.push(readStatement(statement, result.at(-1)));
+  }
   return result;
 }
 
