@@ -6,6 +6,7 @@ import { omitPairedCoolantCodeFromLookup } from "./j1939-references";
 import { resolveConversationVehicle, selectConversationInvestigation, splitDistinctMechanicInquiries } from "./conversation-routing";
 import { isModuleScopedCode, type DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
 import { reportsVehicleCheck } from "./vehicle-check-follow-up";
+import { previousDisplayForWitness } from "./measurement-observations";
 import { measurementRevision } from "./measurement-report";
 import { appendInvestigationReport, buildInvestigationState, recordInvestigationReport, scopeInvestigationReports, type InvestigationState } from "./investigation-state";
 
@@ -45,7 +46,8 @@ export function advanceDiagnosticInvestigation(message: string, identity: Diagno
   const newCodeQuestion = (newObdQuestion || newHeavyDutyQuestion)
     && !/\b(?:also|alongside|along with|as well|too)\b/i.test(message);
   const relatedObservation = previous && !previous.guidance.showParts
-    && (observationFollowUp.test(message.trim()) || Boolean(measurementRevision(message)));
+    && (observationFollowUp.test(message.trim()) || Boolean(measurementRevision(message))
+      || Boolean(previousDisplayForWitness(previous.observations.at(-1), message)));
   const continuing = previous && !newCodeQuestion && (previous.guidance.question || previous.guidance.topic === "DIAGNOSTIC_CODE"
     || previous.guidance.urgency === "IMMEDIATE" || reportedCheck || relatedObservation) ? previous : undefined;
   const before = continuing?.state.reports ?? [];

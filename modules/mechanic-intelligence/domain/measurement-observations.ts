@@ -1,3 +1,5 @@
+import { measurementQuestionStart, measurementRevision, splitMeasurementInquiry } from "./measurement-report";
+
 // Keep source and time coverage attached to the observation that supplied them.
 type CaptureWindow =
   | { kind: "single" }
@@ -54,4 +56,18 @@ export function readMeasurementObservations(report: string): MeasurementObservat
   const result: MeasurementObservation[] = [];
   for (const statement of statements) result.push(readStatement(statement.trim(), result.at(-1)));
   return result;
+}
+
+// A witness can add a physical observation after a display-only answer closed the turn.
+export function previousDisplayForWitness(previous: string | undefined, message: string) {
+  if (!previous || !/\balso\b/i.test(message) || measurementRevision(message)) return;
+  const statements = (text: string) => splitMeasurementInquiry(text)
+    .filter(segment => !segment.endsWith("?") && !measurementQuestionStart.test(segment)).join(". ");
+  const report = statements(message);
+  if (!/\balso\b/i.test(report)) return;
+  const current = readMeasurementObservations(report);
+  if (current.length !== 1 || current[0].source !== "witness") return;
+  const earlier = readMeasurementObservations(statements(previous));
+  if (earlier.some(item => item.source === "displayRecording")
+    && earlier.every(item => item.source === "displayRecording" || item.source === "scanReadout")) return earlier;
 }

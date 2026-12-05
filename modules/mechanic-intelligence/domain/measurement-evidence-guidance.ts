@@ -7,8 +7,8 @@ import { circuitReportFacts } from "./circuit-report-facts";
 import { electricalReading, otherCircuit, requestsLimit, resistanceTest } from "./circuit-measurement-method";
 import { circuitTestPlan } from "./circuit-test-plan";
 import { electricalCircuitSources, resistanceSource } from "./electrical-circuit-sources";
-import { readMeasurementObservations, type MeasurementObservation } from "./measurement-observations";
-import { measurementRevision, measurementQuestionStart, splitMeasurementInquiry } from "./measurement-report";
+import { previousDisplayForWitness, readMeasurementObservations, type MeasurementObservation } from "./measurement-observations";
+import { measurementQuestionStart, splitMeasurementInquiry } from "./measurement-report";
 
 const voltage = electricalCircuitSources.flukeCircuitDrop;
 const dropSource = { label: voltage.title, href: voltage.href };
@@ -93,15 +93,8 @@ function measurementInquiry(observations: readonly string[]) {
     return { report, question, method: "differentDays" as const };
   }
   const circuit = observations.some(text => otherCircuit.test(text)) ? undefined : circuitMethod(report, question);
-  let evidence = readMeasurementObservations(report);
-  // Only an explicit additive witness follow-up can reuse a preceding display report.
-  if (prior && evidence.length === 1 && evidence[0].source === "witness" && /\balso\b/i.test(report)
-    && !measurementRevision(observations.at(-1) ?? "")) {
-    const precedingReport = splitMeasurementInquiry(prior).filter(segment => !segment.endsWith("?") && !measurementQuestionStart.test(segment)).join(". ");
-    const earlier = readMeasurementObservations(precedingReport);
-    if (earlier.some(item => item.source === "displayRecording")
-      && earlier.every(item => item.source === "displayRecording" || item.source === "scanReadout")) evidence = [...earlier, ...evidence];
-  }
+  const previousDisplay = previousDisplayForWitness(prior, observations.at(-1) ?? "");
+  const evidence = [...(previousDisplay ?? []), ...readMeasurementObservations(report)];
   return { report, question, evidence, method: circuit ?? feedbackMethod(report, question, evidence) };
 }
 
