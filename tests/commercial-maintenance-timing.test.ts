@@ -18,3 +18,24 @@ test("confirmed history supports elapsed-time and mileage calculations", () => {
   assert.equal(result.mileageRemaining, 4_000);
   assert.equal(result.status, "DUE");
 });
+
+test("never combines the mileage from one service event with the date of another", () => {
+  const result = evaluateMaintenanceTiming({ ...rule, intervalMonths: 12 }, { now, mileage: 40_000, serviceRecords: [
+    { mileage: 20_000, serviceDate: "2026-01-01", description: "[Fixture service] completed" },
+    { mileage: null, serviceDate: "2026-02-01", description: "[Fixture service] completed" },
+  ] });
+  assert.equal(result.status, "SCHEDULE_ONLY");
+  assert.equal(result.mileageRemaining, null);
+  assert.equal(result.calendarDate, "2027-02-01");
+});
+
+test("conflicting odometer readings require history confirmation and invalid intervals cannot establish due status", () => {
+  const input = { now, mileage: 12_000, serviceRecords: [
+    { mileage: 9_000, serviceDate: "2025-10-01", description: "[Fixture service] completed" },
+    { mileage: 6_000, serviceDate: "2025-11-01", description: "[Fixture service] completed" },
+  ] };
+  const conflict = evaluateMaintenanceTiming(rule, input);
+  assert.equal(conflict.status, "SCHEDULE_ONLY");
+  assert.equal(conflict.conflictingHistory, true);
+  assert.equal(evaluateMaintenanceTiming({ ...rule, intervalMiles: -10, intervalMonths: 0 }, { ...input, serviceRecords: [] }).interval, "");
+});

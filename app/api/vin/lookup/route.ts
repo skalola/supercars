@@ -26,7 +26,7 @@ export async function POST(request: Request) {
     });
 
     if (body?.identityOnly === true) {
-      const identity = await lookupPublicVinIdentity(parsedVin.data);
+      const identity = await lookupPublicVinIdentity(parsedVin.data, body.includeFactoryConfiguration === true);
       const headers = { "Cache-Control": "private, no-store" };
       if (!identity.ok) return NextResponse.json({ error: identity.error }, { status: identity.status, headers });
       const makeSlug = getMakerSlugFromHostname(request.headers.get("host") ?? "");

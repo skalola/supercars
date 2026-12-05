@@ -27,7 +27,7 @@ const rule = z.strictObject({
   evidenceLocator: reference,
 });
 
-export const mechanicKnowledgeBundleSchema = z.strictObject({
+export const mechanicReviewedMetadata = {
   source: z.strictObject({
     code, revision: reference, name: reference, url: shareableUrl,
     sourceType: z.enum(["OEM", "SERVICE_PROVIDER", "PART_MANUFACTURER", "TRUSTED_REFERENCE"]),
@@ -38,6 +38,10 @@ export const mechanicKnowledgeBundleSchema = z.strictObject({
     author: reference, reviewer: reference, reviewReference: reference,
     reviewedAt: z.string().datetime({ offset: true }), validUntil: z.string().datetime({ offset: true }),
   }),
+};
+
+export const mechanicKnowledgeBundleSchema = z.strictObject({
+  ...mechanicReviewedMetadata,
   rules: z.array(rule).min(1).max(50),
 }).superRefine(({ review, rules }, ctx) => {
   if (review.author.toLowerCase() === review.reviewer.toLowerCase()) {

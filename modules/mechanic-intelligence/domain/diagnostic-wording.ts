@@ -8,6 +8,10 @@ const mechanicalContext = /\b(?:car|truck|engine|pedal|wheel|dash|light|noise|co
 const protectedWords = new Set(["braking", "breaking", "cranking", "cracking", "grinding", "grinning", "flashing", "clashing", "thrashing", "pressure", "pleasure", "suspension", "suspicion", "warning"]);
 
 const aliases: readonly [RegExp, string][] = [
+  [/\bwill not (?=(?:enter|go into) ready\b)/g, "won't "],
+  [/\bev system (cold|hot)[.,;:]\s*power reduced\b/g, "ev system $1 power reduced"],
+  [/\b(?:cabin |heater )?blower (?:does not|doesn't) run (?:at|on) any speed\b/g, "cabin blower inoperative at all speeds"],
+  [/\bstarter (?:whirs|spins) (?:without turning (?:the |my )?engine|but (?:the |my )?engine (?:does not|doesn't|won't) (?:turn|crank))\b/g, "starter spins with engine stationary"],
   [/\b(?:ain't|isn't|wasn't|isnt|aint|wasnt)\b/g, "is not"],
   [/\b(?:cel|mil|check eng(?:ine)? (?:lite|light))\b/g, "check engine light"],
   [/\b(abs|srs|dpf|tpms|oil|battery) lite\b/g, "$1 light"],
@@ -56,4 +60,10 @@ export function normalizeDiagnosticWording(text: string) {
 export function hasAmbiguousScanCode(text: string) {
   return (text.toUpperCase().match(/\b[PBCU][0-3OIL][A-F0-9OIL]{3}\b/g) ?? []).some((candidate) =>
     /[OIL]/.test(candidate.slice(1)) && (candidate.match(/\d/g)?.length ?? 0) >= 2);
+}
+
+export function normalizeWheelTireWording(message: string) {
+  // Preserve the actual reading in the conversation. Only the family lookup needs an equivalent phrase.
+  return message.replace(/\btyre(s?)\b/gi, "tire$1")
+    .replace(/\b(shakes?|vibrates?|vibration) (?:at|above|around|between) (?:about )?\d+(?:\s*(?:-|to|and)\s*\d+)?\s*(?:mph|km\/h|kph)\b/gi, "$1 at road speed");
 }

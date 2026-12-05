@@ -1,9 +1,11 @@
 import { extractDiagnosticCodes } from "./diagnostic-code-reference";
+import { mechanic100Sources } from "./mechanic-100-sources";
 
 const coilSource = { label: "Honda service example for isolating a cylinder misfire", href: "https://static.nhtsa.gov/odi/tsbs/2016/SB-10084296-2280.pdf#page=3" };
 const cylinderSource = { label: "Honda service example for evaluating misfire causes", href: "https://static.nhtsa.gov/odi/tsbs/2021/MC-10191759-0001.pdf" };
 const manualSource = { label: "GM manual transmission and clutch symptom reference", href: "https://static.nhtsa.gov/odi/tsbs/2014/SB-10056256-9312.pdf" };
-const shiftSource = { label: "GM example of comparing transmission scan data during shifts", href: "https://static.nhtsa.gov/odi/tsbs/2024/MC-11010971-0001.pdf#page=5" };
+const { gmShiftTrace, gmDelayedEngagement, hondaConverterTrace, sachsClutchSlip, gmShiftAdaptation,
+  genesisShiftHarness, fordInternalClutchLeak } = mechanic100Sources;
 
 const movedMisfire = /\b(?:misfire|fault|(?:misfire )?code)\b[^.!?]{0,24}\b(?:moved|followed|changed cylinders)\b/i;
 const stayedMisfire = /\b(?:misfire|fault|code)\b[^.!?]{0,30}\b(?:stayed|didn't move|did not move|didn't follow|did not follow|on the same cylinder)\b|\b(?:same cylinder|still on cylinder)\b/i;
@@ -14,9 +16,17 @@ const engineOff = /\b(?:engine (?:is |was )?off|engine (?:is |was )?stopped|moto
 const engineRunning = /\b(?:engine (?:is |was )?(?:on|running)|when running|while running)\b/i;
 const easyShifting = /\b(?:shift\w* (?:fine|normally|smoothly|easily)|goes into gear (?:normally|easily))\b/i;
 const difficultShifting = /\b(?:grind\w*|hard to shift|hard shift|won't go into gear|difficult to shift|bind\w*)\b/i;
+const clutchEngagementObservation = /\b(?:already in gear|same gear|clutch pedal (?:was |is )?(?:up|released|fully released)|pedal fully released)\b/i;
 const rpmFlare = /\b(?:rpms?|engine speed|revs?)\s+(?:rises?|flares?|jumps?|shoots up|climbs?)\b[^.!?]{0,26}\b(?:without (?:the car |the truck )?(?:speed(?:ing|s)? up|accelerat\w*|more speed|speed increasing)|but (?:the car |the truck )?(?:speed )?doesn't (?:increase|speed up|rise|accelerate))\b/i;
 const delayInGear = /\b(?:takes (?:a few |several |\d+ )?(?:seconds|a while) to (?:engage|go into)|delayed engagement (?:into|in)) (?:drive|reverse)\b/i;
-const noDrive = /\b(?:(?:won't|doesn't|cannot|can't) (?:engage|go into) (?:any gear|drive or reverse)|(?:lost drive|stopped moving under its own power)|(?:dash|display|message|warning)\b[^.!?]{0,30}\b(?:do not drive|cannot be driven))\b/i;
+const flareDuringShift = /\b(?:rpms?|engine speed|revs?)\s+(?:rises?|flares?|jumps?|spikes?|shoots up)\b[^.!?]{0,45}\b(?:upshift|shift|between gears|(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth) gear)\b/i;
+const steadyShudder = /\b(?:shudder\w*|rumble strips)\b[^.!?]{0,55}\b(?:steady (?:throttle|speed)|light throttle|same gear)\b/i;
+const shudderShiftObservation = /\b(?:stays? in (?:the )?same gear|no gear change|during (?:a |the )?(?:gear change|shift))\b/i;
+const harshAutomaticShift = /\b(?:automatic(?: transmission)?\b[^.!?]{0,32}\b(?:shift(?:s|ed|ing)? (?:hard|harshly)|(?:bang|slam)\w* into gear|harsh shifts?)|(?:bang|slam)\w* (?:into|on) (?:an? |the )?(?:upshift|downshift|(?:first|second|third|fourth|fifth|sixth) gear)|harsh (?:upshifts?|downshifts?))\b/i;
+const installHistory = /\b(?:transmission (?:was |got )?(?:replaced|installed|rebuilt)|(?:replacement|rebuilt) transmission|transmission (?:replacement|installation|rebuild))\b/i;
+const setupObservation = /\b(?:relearn|adaptive learn|calibration|programming|shift adapts)\b/i;
+export const transmissionTimingSymptoms = new RegExp([rpmFlare, flareDuringShift, delayInGear, steadyShudder, harshAutomaticShift].map(({ source }) => source).join("|"), "i");
+const noDrive = /\b(?:(?:won't|doesn't|cannot|can't) (?:engage|go into) (?:any gear|drive or reverse)|(?:lost drive|stopped moving under its own power)|(?:dash(?:board)?|display|message|warning)\b[^.!?]{0,30}\b(?:do not drive|cannot be driven))\b/i;
 
 export const transmissionStopSource = { label: "Honda owner’s manual example for a do-not-drive warning", href: "https://techinfo.honda.com/rjanisis/pubs/om/ah/AT402525IOM/enu/details/131271047-3664.html" };
 
@@ -25,12 +35,13 @@ export function reportsMisfireCheck(message: string) {
 }
 
 export function reportsTransmissionCheck(message: string) {
-  return [engineOff, engineRunning, rpmFlare, delayInGear, noDrive].some((pattern) => pattern.test(message));
+  return [engineOff, engineRunning, transmissionTimingSymptoms, shudderShiftObservation, clutchEngagementObservation, installHistory, setupObservation, noDrive]
+    .some((pattern) => pattern.test(message));
 }
 
 export function hasLostTransmissionDrive(message: string) {
   return noDrive.test(message.replace(/\b(?:never|not|hadn't|haven't|hasn't|didn't|has not|have not|did not)\s+(?:lost|stopped)\b/gi, "")
-    .replace(/\b(?:no\s+|never saw (?:a )?|didn't see (?:a )?)(?:dash )?(?:message|warning)\b[^.!?]{0,30}\b(?:do not drive|cannot be driven)\b/gi, ""));
+    .replace(/\b(?:no\s+|never saw (?:a )?|didn't see (?:a )?)(?:dash(?:board)? )?(?:message|warning)\b[^.!?]{0,30}\b(?:do not drive|cannot be driven)\b/gi, ""));
 }
 
 export function movedMisfireCode(original: string, followUp?: string) {
@@ -104,10 +115,45 @@ export function getTransmissionCheckProgress(message: string) {
     nextChecks: ["Tell the shop which gears bind with the engine off. Have it inspect linkage and selector operation before choosing internal transmission parts."],
     sources: [manualSource],
   };
-  if (rpmFlare.test(message) || delayInGear.test(message)) return {
-    detail: "A rise in RPM without a matching rise in speed or a delay engaging gear gives the shop a specific event to investigate.",
-    nextChecks: ["Share the affected shift or gear and whether it happened cold. Ask the shop to read the transmission module and compare commanded gear with speed data using the procedure for your transmission."],
-    sources: [shiftSource],
+  if (/\b(?:manual(?: transmission)?|stick shift)\b/i.test(message) && rpmFlare.test(message)) return {
+    detail: "On a manual, rising RPM without matching speed can be a clutch-slip clue if the gear stayed selected and the pedal was fully released.",
+    nextChecks: ["Tell the shop which gear was selected and whether the clutch pedal was fully released. Ask it to check release-system operation and clutch holding capacity before choosing parts."],
+    question: clutchEngagementObservation.test(message) ? undefined : "Was it already in gear with the clutch pedal fully released when the RPM rose?",
+    sources: [{ label: sachsClutchSlip.title, href: sachsClutchSlip.href }],
   };
+  if (delayInGear.test(message)) return {
+    detail: "A delay after selecting Drive or Reverse can happen before the transmission receives the command or while it is applying the gear.",
+    nextChecks: ["Tell the shop which range is delayed, how long the vehicle had been parked, and whether later engagements behaved differently. A shop can compare the range request, command, and actual engagement."],
+    sources: [{ label: gmDelayedEngagement.title, href: gmDelayedEngagement.href }],
+  };
+  if (rpmFlare.test(message) || flareDuringShift.test(message)) return {
+    detail: "The direction of the shift matters. A downshift can raise engine speed as expected. An RPM flare during a commanded upshift calls for comparing the actual ratio with the requested gear.",
+    nextChecks: ["Share which shift was involved, whether it was the first shift after parking, and whether it happened again when warm. Ask the shop to compare commanded gear with input and output speeds from the same event."],
+    sources: [{ label: gmShiftTrace.title, href: gmShiftTrace.href }],
+  };
+  if (steadyShudder.test(message)) return {
+    detail: "A shudder at steady throttle can come from the converter clutch or another source of vibration. The gear and converter-clutch state during the shudder help narrow it down.",
+    nextChecks: ["Share when the shudder occurred on a drive you already took. A shop can compare the vibration with scan data from the same event before choosing a repair."],
+    question: shudderShiftObservation.test(message) ? undefined : "Was it holding the same gear when it shuddered, or did it happen during a shift?",
+    sources: [{ label: hondaConverterTrace.title, href: hondaConverterTrace.href }],
+  };
+  if (harshAutomaticShift.test(message) && !/\b(?:manual transmission|stick shift)\b/i.test(message)) {
+    const installed = installHistory.test(message);
+    const setupReported = setupObservation.test(message);
+    return {
+      detail: installed
+        ? "The timing makes the replacement and setup records worth checking. An external control fault or internal hydraulic fault can also make an automatic shift harshly."
+        : "A harsh shift can involve the controls, the fluid pressure that applies a clutch, or the clutch circuit itself. The exact shift helps the shop identify which circuit to check.",
+      nextChecks: [
+        installed
+          ? "Ask the installer to confirm the fitted unit, any required calibration and relearn, fluid level, and the transmission connector. If those checks pass, ask which clutch circuit is involved in the harsh shift and how it was tested."
+          : "Tell the shop which shift is harsh and when it happens. Ask it to compare commands and scan data from the event before recommending an internal repair.",
+      ],
+      question: installed
+        ? setupReported ? undefined : "Did the installer document any calibration or relearn required for the replacement?"
+        : "Did it begin after any transmission repair or replacement?",
+      sources: [gmShiftAdaptation, genesisShiftHarness, fordInternalClutchLeak].map(({ title: label, href }) => ({ label, href })),
+    };
+  }
   return undefined;
 }

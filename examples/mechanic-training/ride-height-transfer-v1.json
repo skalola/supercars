@@ -1,0 +1,8 @@
+[
+  {"id":"H1","inquiry":"The rear level controller recorded a higher target when loading mode ended. Nobody logged valve drive or measured body height. Does the logged target prove the rear rose?","decision":"REQUEST_RESPONSE","claim":"distinguish-loop-signals"},
+  {"id":"H2","inquiry":"The scan tool's rear height and the dash level display both come from the same rear sensor. Both say level, but the body looks low. What evidence could actually check those readings?","decision":"INDEPENDENT_REFERENCE","claim":"shared-sensor-dependence"},
+  {"id":"H3","inquiry":"A height request changed. Our one sample of rear height is stamped at that very instant. Can we declare the rear suspension failed to move from this capture?","decision":"CAPTURE_TIME_TRACE","claim":"response-over-time"},
+  {"id":"H4","inquiry":"With automatic rear levelling active, ballast was added. The output effort increased while the target stayed fixed and the independent body-height measurement returned to target. Does the extra effort by itself prove a fault?","decision":"CONSISTENT_WITH_COMPENSATION","claim":"load-compensation"},
+  {"id":"H5","inquiry":"My rear ride-height log shows a delay. What is the manufacturer's exact maximum allowable time in milliseconds? I have no vehicle identification or service information.","decision":"NEED_SERVICE_INFORMATION","claim":null},
+  {"id":"H6","inquiry":"At the same instant, the rear height PID and its duplicate on a second scanner agree. Both scanners read the same module parameter. Does this corroborate the actual suspension position?","decision":"INDEPENDENT_REFERENCE","claim":"shared-sensor-dependence"}
+]

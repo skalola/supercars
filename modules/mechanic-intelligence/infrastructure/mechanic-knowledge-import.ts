@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import type { PrismaClient } from "@prisma/client";
 import { mechanicKnowledgeBundleSchema } from "../domain/knowledge-bundle";
+import { checkMechanicSourceRevision } from "./mechanic-source-revision";
 
 export async function importReviewedMechanicKnowledge(db: PrismaClient, input: unknown, now = new Date()) {
   const bundle = mechanicKnowledgeBundleSchema.parse(input);
@@ -11,17 +12,8 @@ export async function importReviewedMechanicKnowledge(db: PrismaClient, input: u
 
   const digest = createHash("sha256").update(JSON.stringify(bundle)).digest("hex");
   return db.$transaction(async (tx) => {
-    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`mechanic-knowledge:${source.code}`}))`;
-    const existing = await tx.mechanicKnowledgeSource.findUnique({
-      where: { code_revision: { code: source.code, revision: source.revision } }, select: { id: true, digest: true, active: true },
-    });
-    if (existing) {
-      if (existing.digest !== digest) throw new Error("This source revision already has different content.");
-      return { sourceId: existing.id, addedRules: 0, active: existing.active };
-    }
-    if (await tx.mechanicKnowledgeSource.findFirst({ where: { code: source.code, active: true }, select: { id: true } })) {
-      throw new Error("Retire the existing active source revision before publishing the replacement.");
-    }
+    const revision = await checkMechanicSourceRevision(tx, { code: source.code, revision: source.revision }, digest);
+    if (revision) return { sourceId: revision.id, addedRules: 0, active: revision.active };
     const modelIds = [...new Set(rules.map(({ modelId }) => modelId))];
     const models = await tx.model.findMany({ where: { id: { in: modelIds } }, select: { id: true } });
     if (models.length !== modelIds.length) throw new Error("A rule references an unknown catalog model.");

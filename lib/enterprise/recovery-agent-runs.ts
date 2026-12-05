@@ -11,6 +11,13 @@ import { interpretRecoveryRequest, RecoveryAgentProviderError, type ProviderUsag
 import { previewPartnerImport } from "@/modules/demand-recovery/domain/partner-import";
 import { explicitProductConfiguration } from "@/modules/demand-recovery/domain/adviser-intent";
 import { planRecoveryCases } from "@/modules/demand-recovery/domain/recovery-case-planner";
+import { retailerRecoveryAllows } from "@/modules/demand-recovery/domain/retailer-capabilities";
+import { isDiagnosticObjective } from "@/modules/intelligence-orchestration/domain/agent-capability-policy";
+import { evaluateMechanicProviderTrial, evaluateMechanicReasoningTrial, prepareMechanicProviderTrial, prepareMechanicReasoningTrial, type MechanicEvidenceArm } from "@/lib/mechanic-assistant/evaluate-provider-trial";
+import { MECHANIC_REASONING_REVISION, prepareVehicleReasoning } from "@/modules/intelligence-orchestration/application/reason-about-vehicle";
+import { MECHANIC_GENERAL_PROFILES } from "@/modules/mechanic-intelligence/domain/assistant-profiles";
+import { DIAGNOSTIC_RETRIEVAL_REVISION } from "@/modules/mechanic-intelligence/domain/retrieve-diagnostic-family";
+import type { FactoryDiagnosticConfiguration } from "@/modules/mechanic-intelligence/domain/factory-diagnostic-configuration";
 import { resolveVehicle } from "@/modules/vehicle-resolution/application/resolve-vehicle";
 import { nhtsaVinIdentityProvider, prismaVehicleCatalogResolver } from "@/lib/vehicles/vehicle-resolution-adapters";
 
@@ -33,7 +40,75 @@ type RecoveryRunInput = {
   turn?: ConversationTurn;
   reserveExecutionUnit?: (tx: Prisma.TransactionClient, now: Date) => Promise<void>;
   snapshot?: Prisma.InputJsonObject;
+  adminEvaluation?: true;
 };
+
+type MechanicRunAdmission = { organizationId: string; actorUserId: string; idempotencyKey: string };
+type PreparedMechanicRun =
+  | { mode: "REASONING"; trial: ReturnType<typeof prepareMechanicReasoningTrial>; retrieval?: { configuration?: FactoryDiagnosticConfiguration } }
+  | { mode: "ORDER"; trial: ReturnType<typeof prepareMechanicProviderTrial> };
+
+export async function runMechanicProviderEvaluation(input: { organizationId: string; actorUserId: string; idempotencyKey: string; message: string; mode?: "REASONING"; observations?: readonly string[]; evidenceArm?: MechanicEvidenceArm }) {
+  const observations = [input.message, ...(input.observations ?? [])];
+  const evidenceArm = input.mode === "REASONING" ? input.evidenceArm : undefined;
+  const prepared = input.mode === "REASONING"
+    ? { mode: "REASONING", trial: prepareMechanicReasoningTrial(observations, evidenceArm) } as const
+    : { mode: "ORDER", trial: prepareMechanicProviderTrial(input.message) } as const;
+  if (!(prepared.mode === "REASONING" ? prepared.trial.input : prepared.trial.selection)) return {
+    result: { guidance: prepared.trial.guidance, decision: "DETERMINISTIC" }, replayed: false, providerRequests: 0,
+  };
+  const reasoningInput = prepared.mode === "REASONING" ? prepared.trial.input : null;
+  const evidence = reasoningInput?.engineeringEvidence;
+  if (evidenceArm === "CANDIDATE" && !evidence?.length) {
+    throw new RecoveryAgentRunError("ENGINEERING_EVIDENCE_UNAVAILABLE", 422);
+  }
+  const model = process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-20b";
+  const comparison = evidenceArm && reasoningInput ? {
+    arm: evidenceArm, model,
+    inquirySha256: fingerprint([reasoningInput.observations, reasoningInput.systems]),
+    evidenceIds: evidence?.map(({ id }) => id) ?? [],
+    inputSha256: fingerprint(reasoningInput),
+  } : undefined;
+  const source = {
+    version: comparison ? `${MECHANIC_REASONING_REVISION}-comparison`
+      : prepared.mode === "ORDER" ? "mechanic-evaluation-v1"
+        : evidence ? `${MECHANIC_REASONING_REVISION}-engineering` : MECHANIC_REASONING_REVISION,
+    records: [],
+  };
+  return runMeteredMechanic({ ...input, source, adminEvaluation: true,
+    idempotencyKey: `mechanic:${fingerprint([input.actorUserId, input.idempotencyKey])}`, inputHash: fingerprint([
+    source.version, input.actorUserId, prepared.mode === "REASONING" ? observations : input.message, ...(evidence ? [evidence] : []),
+    ...(comparison ? [comparison] : []),
+  ]), model }, prepared, comparison);
+}
+
+export async function runConsumerMechanicReasoning(input: MechanicRunAdmission, observations: readonly string[], configuration?: FactoryDiagnosticConfiguration) {
+  const trial = prepareVehicleReasoning(observations, { profile: MECHANIC_GENERAL_PROFILES.CONSUMER, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] });
+  if (!trial.input) return null;
+  const model = process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-20b";
+  const source = { version: `consumer-mechanic-reasoning-v3:${DIAGNOSTIC_RETRIEVAL_REVISION}`, records: [] };
+  return runMeteredMechanic({ ...input, source, model,
+    idempotencyKey: `consumer-mechanic:${fingerprint([input.actorUserId, input.idempotencyKey])}`,
+    inputHash: fingerprint([source.version, model, trial.input, configuration ?? null]),
+  }, { mode: "REASONING", trial, retrieval: { configuration } });
+}
+
+async function runMeteredMechanic(execution: RecoveryRunInput & { source: Source; inputHash: string; model: string },
+  prepared: PreparedMechanicRun, comparison?: { arm: MechanicEvidenceArm; model: string; inquirySha256: string; evidenceIds: string[]; inputSha256: string }) {
+  const run = await reserveRun({ ...execution, provider: "GROQ" });
+  if (run.replayed) return { result: run.value.result, status: run.value.status, replayed: true, providerRequests: run.value.providerRequests, totalTokens: run.value.totalTokens, durationMs: run.value.durationMs };
+  let reserved = 0;
+  const reservation = {
+    reserve: async (tokens: number) => { await reserveProviderCall(run.value.id, tokens); reserved = tokens; },
+  };
+  const { guidance, decision, usage, issue, retryAt } = prepared.mode === "REASONING"
+    ? await evaluateMechanicReasoningTrial(prepared.trial, reservation, Boolean(comparison), prepared.retrieval)
+    : await evaluateMechanicProviderTrial(prepared.trial, reservation);
+  const result = { guidance, decision, ...(issue ? { issue } : {}), ...(comparison ? { comparison } : {}) } as unknown as Prisma.InputJsonObject;
+  const completed = await finishRun(run.value, execution, { status: "COMPLETED", result, lastErrorCode: issue, retryAt,
+    ...settleUsage(usage, reserved), completedAt: new Date() }, Boolean(usage && !usage.unknownUsage));
+  return { result: completed.result, status: completed.status, replayed: false, providerRequests: completed.providerRequests, totalTokens: completed.totalTokens, durationMs: completed.durationMs };
+}
 
 export async function runRecoveryAgent(input: RecoveryRunInput) {
   const idempotencyKey = input.idempotencyKey.trim();
@@ -48,6 +123,8 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
   if (!initialPreview.valid) throw Object.assign(new RecoveryAgentRunError("IMPORT_VALIDATION_FAILED", 422), { issues: initialPreview.issues });
   const requestRecords = source.records.filter((record): record is Record<string, unknown> => isRecord(record) && record.kind === "UNRESOLVED_REQUEST");
   if (requestRecords.length !== 1) throw new RecoveryAgentRunError("ONE_UNRESOLVED_REQUEST_REQUIRED", 422);
+  const objective = isDiagnosticObjective(String(requestRecords[0].requestText)) ? "DIAGNOSIS" : "SHOPPING";
+  if (objective === "DIAGNOSIS") throw new RecoveryAgentRunError("CAPABILITY_NOT_ALLOWED", 403);
   const inputHash = fingerprint(input.turn ? { source, turn: input.turn, parentRunId: input.parentRunId, environment: input.credential?.environment } : source);
   const provider = "GROQ";
   const model = process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-20b";
@@ -62,7 +139,10 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
   try {
     const request = requestRecords[0];
     const providerResult = await interpretRecoveryRequest(String(request.requestText).replace(/\b[A-HJ-NPR-Z0-9]{17}\b/gi, "[VIN supplied separately]"),
-      (toolRequest) => retrieveEvidence(source, request, toolRequest, !input.turn), recoveryAiLimits().runTokens, {
+      async (toolRequest) => {
+        if (!retailerRecoveryAllows(toolRequest.toolPlan, objective)) throw new RecoveryAgentProviderError("CAPABILITY_NOT_ALLOWED");
+        return retrieveEvidence(source, request, toolRequest, !input.turn);
+      }, recoveryAiLimits().runTokens, {
         reserve: async (tokens) => { await reserveProviderCall(run.value.id, tokens); reserved = tokens; },
       });
     providerUsage = providerResult;
@@ -119,7 +199,7 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
     const allowance = run.allowance && !usage?.providerRequests
       ? { ...run.allowance, remaining: Math.min(run.allowance.limit, run.allowance.remaining + 1) } : run.allowance;
     if (error instanceof RecoveryAgentRunError) throw Object.assign(new RecoveryAgentRunError(code, error.status, retryAt, allowance, true), "issues" in error ? { issues: error.issues } : {});
-    if (error instanceof RecoveryAgentProviderError) throw new RecoveryAgentRunError(code, code === "PROVIDER_NOT_CONFIGURED" ? 503 : code === "PROVIDER_RATE_LIMITED" ? 429 : 502, retryAt, allowance, true);
+    if (error instanceof RecoveryAgentProviderError) throw new RecoveryAgentRunError(code, code === "CAPABILITY_NOT_ALLOWED" ? 403 : code === "PROVIDER_NOT_CONFIGURED" ? 503 : code === "PROVIDER_RATE_LIMITED" ? 429 : 502, retryAt, allowance, true);
     throw error;
   }
 }
@@ -160,6 +240,7 @@ async function reserveRun(input: RecoveryRunInput & { inputHash: string; source:
   return prisma.$transaction(async (tx) => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('recovery-agent-global'))`;
     const now = new Date();
+    if (input.adminEvaluation && !(await isCurrentAdmin(input.actorUserId, tx))) throw new RecoveryAgentRunError("ADMIN_REQUIRED", 403);
     if (!input.snapshot) await expireInterruptedPartsRuns(tx, now);
     const existing = await tx.enterpriseRecoveryAgentRun.findUnique({ where: { organizationId_idempotencyKey: { organizationId: input.organizationId, idempotencyKey: input.idempotencyKey } }, select: runSelect });
     if (existing) {
@@ -174,7 +255,7 @@ async function reserveRun(input: RecoveryRunInput & { inputHash: string; source:
       const count = await tx.enterpriseRecoveryAgentRun.count({ where: { actorUserId: input.actorUserId, provider: "NONE", createdAt: { gte: since } } });
       if (count >= 30) throw new RecoveryAgentRunError("ASSISTANT_READ_LIMIT", 429);
     } else if (!input.snapshot) {
-      siteAdminRun = !input.credential && await isCurrentAdmin(input.actorUserId, tx);
+      siteAdminRun = input.adminEvaluation === true || (!input.credential && await isCurrentAdmin(input.actorUserId, tx));
       const limits = recoveryAiLimits();
       const { start } = aiDay(now);
       const [usage] = await tx.$queryRaw<{

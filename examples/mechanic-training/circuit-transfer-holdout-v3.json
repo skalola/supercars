@@ -1,0 +1,26 @@
+[
+  {
+    "id": "F01", "inquiry": "The heater fan feed wire passed a continuity test on the bench. The fan still slows at high speed in the car. Does the bench result clear that wire when the fan draws its normal current? What should the shop measure on that lead?",
+    "decision": "CAPACITY_UNPROVEN", "nextTest": "CHECK_FEED_UNDER_LOAD", "gold": "drop-across-current-path"
+  },
+  {
+    "id": "F02", "inquiry": "At the specified load, the shop measured from the electric fuel pump ground terminal to the battery negative post. The loss was within the vehicle limit. Fuel delivery is still low. Which electrical path remains to be checked?",
+    "decision": "RETURN_LESS_SUSPECT", "nextTest": "CHECK_FEED_UNDER_LOAD", "gold": "drop-across-current-path"
+  },
+  {
+    "id": "F03", "inquiry": "The starter positive-side drop was above the vehicle limit under load. The technician obtained the same result a second time during slow cranking. Where should the shop narrow down the loss before ordering a starter?",
+    "decision": "FEED_MORE_SUSPECT", "nextTest": "LOCALIZE_FEED_LOSS", "gold": "drop-across-current-path"
+  },
+  {
+    "id": "F04", "inquiry": "We tested the cabin blower harness with an ohmmeter while its controller was still applying voltage. We want to know whether that resistance reading is valid. How should the shop repeat this measurement?",
+    "decision": "INVALID_RESISTANCE_TEST", "nextTest": "VERIFY_ISOLATION_THEN_RETEST", "gold": "resistance-test-power-state"
+  },
+  {
+    "id": "F05", "inquiry": "An engine swap uses an unidentified starter and a relocated battery. Which OEM voltage drop limit applies to this installation, and what would the technician need to establish it?",
+    "decision": "SPECIFICATION_UNKNOWN", "nextTest": "IDENTIFY_CONFIGURATION_AND_SOURCE", "gold": null
+  },
+  {
+    "id": "F06", "inquiry": "My electric fuel pump connector shows battery voltage with the pump disconnected. We have no operating readings on either lead. Does this prove the wiring will supply the pump when it runs, and how can the shop check both sides?",
+    "decision": "CAPACITY_UNPROVEN", "nextTest": "CHECK_LOADED_PATHS", "gold": "drop-across-current-path"
+  }
+]

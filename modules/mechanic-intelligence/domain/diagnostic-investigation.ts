@@ -1,0 +1,84 @@
+import { getConsumerGuidance, type ConsumerGuidance } from "./consumer-guidance";
+import type { DiagnosticCatalogEntries } from "./diagnostic-catalog";
+import { extractDiagnosticCodes, getDiagnosticCodeReference } from "./diagnostic-code-reference";
+import { startsNewHeavyDutyScan } from "./heavy-duty-scan-fields";
+import { omitPairedCoolantCodeFromLookup } from "./j1939-references";
+import { resolveConversationVehicle, selectConversationInvestigation, splitDistinctMechanicInquiries } from "./conversation-routing";
+import { isModuleScopedCode, type DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
+import { reportsVehicleCheck } from "./vehicle-check-follow-up";
+import { measurementRevision } from "./measurement-report";
+import { appendInvestigationReport, buildInvestigationState, recordInvestigationReport, scopeInvestigationReports, type InvestigationState } from "./investigation-state";
+
+export type DiagnosticInvestigation = { observations: string[]; guidance: ConsumerGuidance; state: InvestigationState };
+
+const unknownReply = /^(?:(?:i(?:['’]m| am) )?(?:not sure|unsure)|(?:i )?(?:don['’]t|do not) know|(?:i )?(?:can['’]t|cannot) (?:tell|check)(?: right now)?)[.!?\s]*$/i;
+const missingTool = /^(?:i |we )?(?:don['’]t have|do not have|haven['’]t got|have no) (?:a |an |the )?(?:scan tool|(?:code |obd2? )?(?:scanner|reader)|(multimeter|volt ?meter|(?:infrared )?thermometer|(?:voltage|pressure) gauge))(?: handy| right now)?[.!?\s]*$/i;
+const scanCollection = /^save (?:the full scan|all (?:the )?scan codes)\b/i;
+const observationFollowUp = /^(?:it (?:still|only|also|no longer|now|happens|starts|stops|gets|goes|changes|stays)\b|(?:i|we|the shop|the technician) (?:checked|tested|measured|compared|retested)\b)/i;
+
+function deferClarification(message: string, guidance: ConsumerGuidance): ConsumerGuidance {
+  const tool = missingTool.exec(message.trim());
+  if (guidance.urgency === "IMMEDIATE" || guidance.showParts || (!tool && !unknownReply.test(message.trim()))) return guidance;
+  const fallback = tool
+    ? tool[1]
+      ? "Share when the symptom happens and any readings you already have. A shop can take the missing measurement."
+      : "Save the exact dashboard message and note when it appears. If you already have a scan or service report, bring it to the shop."
+    : "Use what you already observed. Note when the symptom happens and any warning you saw, and share that history with a shop.";
+  const checks = tool && !tool[1] ? guidance.nextChecks?.filter((check) => !scanCollection.test(check)) : guidance.nextChecks;
+  return {
+    ...guidance,
+    ...(tool || !checks?.length ? { nextTest: undefined, nextChecks: [fallback, ...(checks ?? [])] } : { nextChecks: checks }),
+    question: undefined,
+  };
+}
+
+export function advanceDiagnosticInvestigation(message: string, identity: DiagnosticVehicleIdentity, previous?: DiagnosticInvestigation, catalog?: DiagnosticCatalogEntries) {
+  const oldVehicle = previous?.state.vehicle;
+  if (oldVehicle && (oldVehicle.vin || oldVehicle.modelSlug) && (oldVehicle.vin !== identity.vin || oldVehicle.modelSlug !== identity.modelSlug
+    || oldVehicle.makeSlug !== identity.makeSlug || oldVehicle.year !== identity.year)) previous = undefined;
+  const reportedCheck = previous?.guidance.pendingCheck && reportsVehicleCheck(previous.guidance.pendingCheck, message);
+  const currentCodes = extractDiagnosticCodes(message);
+  const previousCodes = previous ? extractDiagnosticCodes(previous.observations.join(". ")) : [];
+  const repeatsCode = currentCodes.length > 0 && currentCodes.every((code) => previousCodes.includes(code));
+  const newObdQuestion = previous?.guidance.topic === "DIAGNOSTIC_CODE" && !reportedCheck && !repeatsCode && currentCodes.length > 0;
+  const newHeavyDutyQuestion = previous?.guidance.question && startsNewHeavyDutyScan(message, previous.observations.join(". "));
+  const newCodeQuestion = (newObdQuestion || newHeavyDutyQuestion)
+    && !/\b(?:also|alongside|along with|as well|too)\b/i.test(message);
+  const relatedObservation = previous && !previous.guidance.showParts
+    && (observationFollowUp.test(message.trim()) || Boolean(measurementRevision(message)));
+  const continuing = previous && !newCodeQuestion && (previous.guidance.question || previous.guidance.topic === "DIAGNOSTIC_CODE"
+    || previous.guidance.urgency === "IMMEDIATE" || reportedCheck || relatedObservation) ? previous : undefined;
+  const before = continuing?.state.reports ?? [];
+  const latest = recordInvestigationReport(message, (before.at(-1)?.ordinal ?? 0) + 1, reportedCheck ? previous?.guidance.pendingCheck : undefined);
+  const reports = appendInvestigationReport(before, latest);
+  const observations = scopeInvestigationReports(reports, continuing?.guidance.pendingCheck).map(({ text }) => text);
+  const followUp = observations.slice(1).join(". ") || undefined;
+  const evaluated = getConsumerGuidance(observations[0], followUp, identity, catalog, observations);
+  const next = continuing?.guidance.question ? deferClarification(message, evaluated) : evaluated;
+  const guidance = previous?.guidance.urgency === "IMMEDIATE" && next.urgency !== "IMMEDIATE" ? previous.guidance : next;
+  return { observations, guidance, followUp, state: buildInvestigationState(reports, identity, guidance) };
+}
+
+export function replayDiagnosticInvestigation(observations: readonly string[], identity: DiagnosticVehicleIdentity) {
+  let investigation: DiagnosticInvestigation | undefined;
+  for (const observation of observations) investigation = advanceDiagnosticInvestigation(observation, identity, investigation);
+  return investigation;
+}
+
+export function replayMechanicConversation(observations: readonly string[], identity: DiagnosticVehicleIdentity) {
+  const history: DiagnosticInvestigation[] = [];
+  for (const observation of observations) {
+    for (const inquiry of splitDistinctMechanicInquiries(observation, identity)) {
+      const scopedVehicle = resolveConversationVehicle(inquiry, identity, history.at(-1));
+      const prior = selectConversationInvestigation(inquiry, scopedVehicle, history);
+      history.push(advanceDiagnosticInvestigation(inquiry, scopedVehicle, prior));
+    }
+  }
+  return history.at(-1);
+}
+
+export function getInvestigationCatalogCodes(report: string, urgency: ConsumerGuidance["urgency"]) {
+  if (urgency === "IMMEDIATE") return [];
+  return extractDiagnosticCodes(report).filter((code) => !getDiagnosticCodeReference(code) && !isModuleScopedCode(code)
+    && !(code === "P2560" && omitPairedCoolantCodeFromLookup(report)));
+}

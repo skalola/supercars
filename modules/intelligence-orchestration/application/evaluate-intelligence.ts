@@ -4,6 +4,14 @@ import { evaluatePartFitment } from "@/modules/parts-intelligence/domain/fitment
 import type { VehicleResolution, VehicleResolutionCandidate } from "@/modules/vehicle-resolution/domain/contracts";
 import { INTELLIGENCE_EVALUATION_VERSION, type IntelligenceEvaluation, type IntelligenceEvaluationRequest, type IntelligenceRepositories } from "../domain/contracts";
 import { hasCommercialBenchmarkGate } from "../domain/benchmark-gate";
+import { capabilityAllowed, type AgentIntent } from "../domain/agent-capability-policy";
+import { MECHANIC_GENERAL_PROFILES, type MechanicAssistantProfile, type MechanicCapability } from "@/modules/mechanic-intelligence/domain/assistant-profiles";
+
+const commercialDispatch = {
+  SERVICE: { profile: MECHANIC_GENERAL_PROFILES.SERVICE_SHOP, intent: "MAINTENANCE", capability: "EVALUATE_MAINTENANCE" },
+  MECHANIC: { profile: MECHANIC_GENERAL_PROFILES.SERVICE_SHOP, intent: "DIAGNOSIS", capability: "ASSESS_SYMPTOM" },
+  PARTS: { profile: MECHANIC_GENERAL_PROFILES.PARTS_RETAILER, intent: "FITMENT", capability: "CHECK_FITMENT" },
+} as const satisfies Record<IntelligenceEvaluationRequest["product"], { profile: MechanicAssistantProfile; intent: AgentIntent; capability: MechanicCapability }>;
 
 export async function evaluateCommercialIntelligence({
   request,
@@ -19,6 +27,10 @@ export async function evaluateCommercialIntelligence({
   if (!hasCommercialBenchmarkGate(request.product)) return base({
     request, resolution, vehicle, disposition: "ABSTAIN", codes: ["BENCHMARK_GATE_NOT_MET"], recommendations: [], fitment: null,
     evidence: [], unresolvedAttributes: ["independentlyValidatedBenchmark"],
+  });
+  const dispatch = commercialDispatch[request.product];
+  if (!capabilityAllowed({ ...dispatch, grants: [dispatch.capability] }, dispatch.capability)) return base({
+    request, resolution, vehicle, disposition: "ABSTAIN", codes: ["CAPABILITY_NOT_ALLOWED"], recommendations: [], fitment: null, evidence: [], unresolvedAttributes: [],
   });
   if (request.product === "SERVICE") return evaluateService(request, resolution, vehicle, repositories);
   if (request.product === "MECHANIC") return evaluateMechanic(request, resolution, vehicle, repositories);
@@ -57,10 +69,10 @@ async function evaluateService(request: IntelligenceEvaluationRequest, resolutio
       status: scheduleOnly ? "NEEDS_INFORMATION" as const : "ACTIONABLE" as const,
       priority: normalizePriority(rule.priority),
       title: rule.serviceName,
-      explanation: scheduleOnly ? `Documented interval: ${timing.interval}. Previous service or mileage is unknown, so due status cannot be established.`
+      explanation: scheduleOnly ? `Documented interval: ${timing.interval}. ${timing.conflictingHistory ? "Service records or odometer readings conflict. Confirm the history before declaring service due." : "Previous service or mileage is unknown, so due status cannot be established."}`
         : `Documented interval: ${timing.interval}.`,
       confidence: mechanicConfidence(rule.evidence), evidenceIds: [rule.evidence.id],
-      unresolvedAttributes: scheduleOnly ? ["serviceHistory"] : [], inspectionRuleIds: [], serviceProcedureIds: [], componentIds: [], relatedPartTypeIds: rule.relatedPartTypeIds,
+      unresolvedAttributes: scheduleOnly ? ["serviceHistory"] : [], inspectionRuleIds: [], serviceProcedureIds: [], componentIds: [], relatedPartTypeIds: scheduleOnly ? [] : rule.relatedPartTypeIds,
     }];
   });
   return base({

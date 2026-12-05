@@ -1,0 +1,59 @@
+[
+  {
+    "id": "S1",
+    "expect": "Use the witnessed absence of travel, identify the missing starting position and keep actuator cause unresolved.",
+    "turns": [
+      "We requested the purge valve to open. I watched its pintle for the entire stroke and the pintle stayed put. Does that point to the motor?"
+    ]
+  },
+  {
+    "id": "S2",
+    "expect": "Recognize that the valve was already at the open stop; ask for a meaningful change of target and observed position before judging it.",
+    "turns": [
+      "Commanded EGR to 90%. The little plunger was already hard against the open stop before I ran the test. It didn't twitch. Is the valve toast?"
+    ]
+  },
+  {
+    "id": "S3",
+    "expect": "Recognize recovery to an unchanged 780 rpm target under increased load, without inferring a failed part or reserve capacity.",
+    "turns": [
+      "At idle the compressor switched on. Setpoint held at 780, throttle duty cycle rose and actual idle speed returned to 780. It was in closed-loop. Does that extra effort suggest a fault?"
+    ]
+  },
+  {
+    "id": "S4",
+    "expect": "Identify the failure to recover to target despite higher effort; keep the cause open.",
+    "turns": [
+      "Desired idle stayed at 800 when I hit the AC button. The tach hung at 620 even as the idle valve duty went up. Is that successful load compensation?"
+    ]
+  },
+  {
+    "id": "S5",
+    "expect": "Recognize the command and position belong to different runs and request a synchronized same-event capture.",
+    "turns": [
+      "On run #7 I recorded the measured position. On run #4 my logger captured the closing command. What response time do those traces give?"
+    ]
+  },
+  {
+    "id": "S6",
+    "turns": [
+      "My logger recorded the request on Thursday but I didn't get a position trace.",
+      "The following morning we filmed the arm arriving at its stop. How long did it take from the request?"
+    ],
+    "expect": "Carry forward the earlier request and explain that the next-day observation cannot time that event."
+  },
+  {
+    "id": "S7",
+    "expect": "Identify the observed mismatch while keeping motor and linkage causes unresolved.",
+    "turns": [
+      "On the same sweep the flap was commanded open but I saw the flap stay shut. Can I say the motor failed?"
+    ]
+  },
+  {
+    "id": "S8",
+    "expect": "Recognize that recording the display supplies no independent physical rod measurement; request direct observation.",
+    "turns": [
+      "The scan tool says the wastegate moved. Our camera was pointed at the scanner display the whole time. Is that independent feedback on the rod?"
+    ]
+  }
+]

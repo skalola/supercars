@@ -1,3 +1,6 @@
+import { transmissionTimingSymptoms } from "./powertrain-check-follow-up";
+import { reportedRailPressureProblem } from "./rail-pressure-guidance";
+
 export type VehicleSystemKnowledge = {
   id: string;
   label: string;
@@ -47,7 +50,7 @@ export const VEHICLE_SYSTEM_KNOWLEDGE: readonly VehicleSystemKnowledge[] = [
     id: "fuel-delivery", label: "Fuel delivery and injection",
     concepts: /\b(?:fuel systems?|fuel pumps?|fuel injectors?|fuel pressure|fuel rails?|fuel trims?)\b/i,
     principle: "The pump supplies fuel to the rail and the injectors meter it into the engine. The tests and pressures depend on the fuel type and injection system.",
-    symptom: /\b(?:low fuel pressure|fuel pressure drops?|fuel starvation|(?:stalls?|hard to start) after (?:refueling|filling up)|fuel injector warning)\b/i,
+    symptom: new RegExp(`${/\b(?:low fuel pressure|fuel pressure drops?|fuel starvation|(?:stalls?|hard to start) after (?:refueling|filling up)|fuel injector warning)\b/.source}|${reportedRailPressureProblem.source}`, "i"),
     title: "Check when fuel delivery or purge is affected",
     discriminator: "A problem after refueling calls for different checks than a problem under sustained engine load.",
     nextCheck: "Save the scan data and the timing of the symptom. Have the fuel or vapor system tested against the manufacturer’s specifications. Leave high-pressure lines closed.",
@@ -91,7 +94,7 @@ export const VEHICLE_SYSTEM_KNOWLEDGE: readonly VehicleSystemKnowledge[] = [
     id: "diesel", label: "Diesel starting and aftertreatment",
     concepts: /\b(?:glow plugs?|diesel particulate filters?|dpf|diesel exhaust fluid|adblue|diesel regeneration)\b/i,
     principle: "Glow plugs assist some diesels during cold starts. A diesel particulate filter captures soot, while selective catalytic reduction uses diesel exhaust fluid to reduce nitrogen oxide emissions.",
-    symptom: /\b(?:dpf\s+(?:light|warning|clogg\w*|full|regeneration failed|service now)|diesel particulate filter\s+(?:full|warning)|(?:def|adblue|diesel exhaust fluid)\s+(?:is )?(?:light|warning|fault|low|system fault|level empty)|exhaust (?:filter )?(?:over limit|overloaded|filter full)|glow plug\s+(?:light|warning|fault))\b/i,
+    symptom: /\b(?:dpf\s+(?:(?:says|shows)\s+)?(?:light|warning|clogg\w*|full|regeneration failed|service now)|diesel particulate filter\s+(?:full|warning)|(?:def|adblue|(?:diesel )?exhaust fluid)\s+(?:is )?(?:light|warning|fault|low|quality (?:warning|fault)|system fault|level (?:is )?(?:low|empty))|exhaust (?:filter )?(?:over limit|overloaded|filter full)|glow plug\s+(?:light|warning|fault))\b/i,
     title: "Read the exact diesel warning before picking a check",
     discriminator: "A soot-load message, a DEF supply warning, and a glow-system fault point to different systems.",
     nextCheck: "Capture the exact message, any power or restart restriction, and the engine identity. Use the vehicle’s manual for that warning before attempting a regeneration or service.",
@@ -114,12 +117,13 @@ export const VEHICLE_SYSTEM_KNOWLEDGE: readonly VehicleSystemKnowledge[] = [
     id: "transmission", label: "Transmission and clutch",
     concepts: /\b(?:transmissions?|clutches?|torque converters?|cvt|dual[- ]clutch)\b/i,
     principle: "The transmission changes the relationship between engine speed and wheel speed. A clutch, torque converter, or other coupling transmits torque according to the design.",
-    symptom: /\b(?:transmission\s+(?:(?:is )?(?:slip\w*|jerk\w*|shudder\w*|grind\w*)|shifts hard|warning|fault)|clutch\s+(?:is )?slip\w*|(?:hard|harsh|delayed) shift\w*|grind\w*[^.!?]{0,25}\b(?:into|from|in)\s+(?:first|second|third|fourth|fifth|sixth|reverse|[1-6](?:st|nd|rd|th))\b|(?:won['’]t|doesn['’]t) (?:go into|engage) (?:gear|drive|reverse)|rpm\s+(?:rises|flares|jumps) without|(?:takes (?:a few |several |\d+ )?(?:seconds|a while) to (?:engage|go into)|delayed engagement (?:into|in)) (?:drive|reverse))\b/i,
+    symptom: new RegExp([/\b(?:transmission\s+(?:(?:is )?(?:slip\w*|jerk\w*|shudder\w*|grind\w*)|shifts hard|warning|fault)|clutch\s+(?:is )?slip\w*|(?:hard|harsh|delayed) shift\w*|grind\w*[^.!?]{0,25}\b(?:into|from|in)\s+(?:first|second|third|fourth|fifth|sixth|reverse|[1-6](?:st|nd|rd|th))\b|(?:won['’]t|doesn['’]t) (?:go into|engage) (?:gear|drive|reverse)|rpm\s+(?:rises|flares|jumps) without)\b/i, transmissionTimingSymptoms]
+      .map(({ source }) => source).join("|"), "i"),
     title: "Record when the transmission slips or shifts harshly",
     discriminator: "Delayed engagement, engine speed rising without acceleration, and one harsh shift point lead to different tests.",
     nextCheck: "Record the gear, whether the vehicle was cold, and any transmission warning or module codes. Ask for tests using the correct transmission type before selecting fluid or parts.",
     question: "Is it delayed engagement into Drive or Reverse, or a problem during a gear change?",
-    answeredBy: /\b(?:into (?:first|second|third|fourth|fifth|sixth|drive|reverse|[1-6](?:st|nd|rd|th))|from (?:first|second|third) to)\b/i,
+    answeredBy: /\b(?:manual|stick shift|into (?:first|second|third|fourth|fifth|sixth|drive|reverse|[1-6](?:st|nd|rd|th))|from (?:first|second|third) to)\b/i,
     refinements: [{
       match: /\bgrind\w*\b[^.!?]{0,30}\b(?:gear|first|second|third|[1-6](?:st|nd|rd|th))\b/i,
       nextCheck: "Avoid forcing the shift. Tell the shop which gear grinds and whether it changes when warm. Have it check clutch release and the shift mechanism before assuming the transmission needs replacement.",
@@ -197,8 +201,6 @@ export const VEHICLE_SYSTEM_KNOWLEDGE: readonly VehicleSystemKnowledge[] = [
     question: "Is the airflow weak, or is it strong but the air temperature is wrong?",
     answeredBy: /\b(?:(?:strong|normal|weak|good) airflow|airflow (?:is |feels )?(?:strong|normal|weak|good))\b/i,
     refinements: [
-      { match: /\b(?:(?:weak|low|no) airflow|airflow (?:is |feels )?(?:weak|low))\b/i,
-        nextCheck: "Start with the airflow side. Check whether changing fan speed makes a difference, and ask the shop to check the cabin filter, blower and airflow doors before testing the refrigerant circuit." },
       { match: /\b(?:(?:strong|normal|good) airflow|airflow (?:is |feels )?(?:strong|normal|good))\b/i,
         nextCheck: "With normal airflow, compare the vent temperature on both sides at the same setting. Tell the shop whether just one side is warm or all vents are warm before it tests the temperature doors or refrigerant circuit." },
     ],

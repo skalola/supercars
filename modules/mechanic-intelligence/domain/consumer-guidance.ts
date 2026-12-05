@@ -1,4 +1,38 @@
+import type { PressureAction } from "./transmission-line-pressure";
+import type { ReportedPressure } from "./line-pressure-observations";
+import type { circuitTestPlan } from "./circuit-test-plan";
+import { voltagePathGuidance } from "./voltage-path-guidance";
+import { measurementEvidenceGuidance } from "./measurement-evidence-guidance";
+import { circuitMeasurementGuidance } from "./circuit-measurement-guidance";
+import { pistonOilDelivery } from "./piston-oil-delivery";
+import { engineFastenerReuse } from "./engine-fastener-reuse";
+import { blockDeckGuidance } from "./block-deck-guidance";
+import { blockTeardownGuidance } from "./block-teardown-guidance";
+import { engineInstallationGuidance } from "./engine-installation-guidance";
+import { headRemovalGuidance } from "./head-removal-guidance";
+import { camAccessoryGuidance } from "./cam-accessory-guidance";
+import { valveStemSealGuidance } from "./valve-stem-seal-guidance";
+import { valveRetentionGuidance } from "./valve-retention-guidance";
+import { getMechanicalMeasurementGuidance } from "./mechanical-measurement-guidance";
+import { getStartAttemptGuidance } from "./start-attempt-guidance";
+import { getDriverObservationGuidance } from "./driver-observation-guidance";
+import { getElectricPropulsionGuidance } from "./electric-propulsion-guidance";
+import { getExhaustGuidance } from "./exhaust-emissions-guidance";
+import { getHvacFamilyGuidance, getWindshieldVisibilityGuidance } from "./hvac-family-guidance";
+import { getTireDamageGuidance } from "./wheel-tire-guidance";
+import { getSteeringSuspensionGuidance } from "./steering-suspension-guidance";
+import { getBrakeGuidance } from "./brake-guidance";
+import { getElectricalCircuitGuidance, reportsElectricalSmoke } from "./electrical-circuit-guidance";
+import { getStartingChargingGuidance } from "./starting-charging-guidance";
+import { getCoolingConfigurationQuestion, reportsActiveTemperatureWarning } from "./cooling-guidance";
+import { getAirAndBoostGuidance, getAirConfigurationQuestion } from "./air-and-boost-guidance";
+import { getEngineCombustionGuidance } from "./engine-combustion-guidance";
+import { getFuelDeliveryGuidance, getFuelSafetyGuidance } from "./fuel-delivery-guidance";
 import { getDiagnosticCodeGuidance } from "./diagnostic-code-guidance";
+import { getJ1939Guidance } from "./j1939-guidance";
+import { getLegacyScanGuidance } from "./legacy-scan-guidance";
+import { getBatteryMeasurementGuidance } from "./battery-measurement-guidance";
+import { getHvacMeasurementGuidance } from "./hvac-measurement-guidance";
 import type { DiagnosticCatalogEntries } from "./diagnostic-catalog";
 import { triageUnresolvedSymptom } from "./symptom-triage";
 import { getVehicleSystemGuidance } from "./vehicle-system-guidance";
@@ -7,7 +41,11 @@ import { hasLostTransmissionDrive, transmissionStopSource } from "./powertrain-c
 import { getDieselCheckProgress, getDieselEvUrgency, getEvCheckProgress } from "./diesel-ev-check-follow-up";
 import { getAdditionalUrgentVehicleGuidance } from "./vehicle-urgent-guidance";
 import { hasAmbiguousScanCode, normalizeDiagnosticWording } from "./diagnostic-wording";
-import type { DiagnosticBulletinLink, DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
+import { findVehicleDiagnosticReferences, type DiagnosticBulletinLink, type DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
+import { capabilityAllowed, isDiagnosticObjective } from "@/modules/intelligence-orchestration/domain/agent-capability-policy";
+import { MECHANIC_GENERAL_PROFILES } from "./assistant-profiles";
+import { getModuleNetworkGuidance } from "./module-network-guidance";
+import { getDieselColdStartGuidance } from "./diesel-cold-start-guidance";
 
 export const CONSUMER_GUIDANCE_LIMIT = 500;
 const recallSource = { label: "NHTSA recall lookup", href: "https://www.nhtsa.gov/recalls" };
@@ -22,10 +60,14 @@ export type ConsumerGuidance = {
   detail: string;
   topic?: "DIAGNOSTIC_CODE";
   nextChecks?: readonly string[];
+  nextTest?: ReturnType<typeof circuitTestPlan>["nextTest"] | PressureAction;
+  pressureReadings?: { command?: ReportedPressure; gauge?: ReportedPressure };
+  repairPaths?: readonly string[];
   otherCodes?: readonly string[];
   vehicleReferences?: readonly DiagnosticBulletinLink[];
   question?: string;
   pendingCheck?: PendingVehicleCheck;
+  observationsUnavailable?: true;
   showParts?: boolean;
   sources: readonly { label: string; href: string }[];
 };
@@ -35,6 +77,7 @@ const noCrank = /\b(?:(?:won['’]t|doesn['’]t|didn['’]t|never) (?:crank|tur
 const cranks = /\b(?:cranks?|turns? over) (?:normally|but (?:won['’]t|doesn['’]t) start)\b/i;
 const dashObservation = /\b(?:dash(?:board)?(?: lights?)?|headlights?)\b.{0,38}\b(dim\w*|flicker\w*|bright|normal|stay\w* on|go(?:es)? out|dead|off)\b/i;
 const partsRequest = /^(?:can you |please |help me )?(?:find|browse|look up|search for|shop for|buy)\s+(?:(?:me|an?|some|the|replacement)\s+)*(?:(?:[\w-]+\s+){0,5})(?:parts?|filters?|pads?|rotors?|wipers?|plugs?|belts?|batter(?:y|ies)|sensors?)\b/i;
+const unavailableSymptom = /\b(?:(?:could(?: not|n't)|can(?: not|'t)) describe (?:it|the (?:issue|problem|symptoms?))|(?:no|don['’]t have any) (?:usable |specific )?(?:details|symptom description|firsthand observations?)|(?:nobody|no one) (?:knows|could say) what (?:happened|the issue was))\b/i;
 
 const topics: { match: RegExp; question: string }[] = [
   { match: /\b(?:warning|check engine|dashboard|code [pbcu]\d{4})\b/i,
@@ -45,18 +88,18 @@ const topics: { match: RegExp; question: string }[] = [
     question: "From a safe distance, where did you first notice the fluid, and were there any warning lights?" },
 ];
 
-export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, vehicle?: DiagnosticVehicleIdentity, codeCatalog?: DiagnosticCatalogEntries): ConsumerGuidance {
+export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, vehicle?: DiagnosticVehicleIdentity, codeCatalog?: DiagnosticCatalogEntries, observations: readonly string[] = rawFollowUp ? [rawSymptom, rawFollowUp] : [rawSymptom]): ConsumerGuidance {
   const symptom = normalizeDiagnosticWording(rawSymptom);
   const followUp = rawFollowUp ? normalizeDiagnosticWording(rawFollowUp) : undefined;
   const message = [symptom, followUp].filter(Boolean).join(". ");
-  if (/\b(?:on fire|caught fire|flames|smoke (?:pouring |coming )?(?:from|out of) (?:under )?(?:the )?(?:hood|bonnet|dashboard|battery|engine bay))\b/i.test(message)) {
+  if (/\b(?:on fire|caught fire|flames|smoke (?:pouring |coming )?(?:from|out of) (?:under )?(?:the )?(?:hood|bonnet|dashboard|battery|engine bay))\b/i.test(message) || reportsElectricalSmoke(message)) {
     return {
       urgency: "IMMEDIATE", title: "Get away from the vehicle",
       detail: "If you’re driving, pull over as soon as it’s safe. Turn off the vehicle, get everyone out, move well away from the vehicle and traffic, and call local emergency services. Leave the hood closed.",
       sources: [fireSource],
     };
   }
-  if (/\b(?:brakes? (?:failed|stopped working|won['’]t work|don['’]t work)|brake pedal (?:went |goes |sank |sinks )?(?:all the way )?to (?:the )?floor|no resistance (?:in|at|from) (?:the )?brake pedal|(?:lost|no|loss of) (?:braking|steering)|can['’]t steer|steering (?:failed|stopped working))\b/i.test(message)
+  if (/\b(?:brakes? (?:failed|stopped working|won['’]t work|don['’]t work|barely work)|brake pedal (?:(?:just|suddenly|now) )?(?:went |goes |sank |sinks )?(?:all the way )?to (?:the )?floor|no resistance (?:in|at|from) (?:the )?brake pedal|(?:lost|loss of) (?:braking|steering)|no braking|no steering(?! (?:warnings?|lights?|codes?|issues?|problems?)\b)|can['’]t steer|steering (?:failed|stopped working))\b/i.test(message)
     || hasContextualSafetyChange("brakes", message, followUp)) {
     return {
       urgency: "IMMEDIATE", title: "Stop driving as soon as it’s safe",
@@ -66,13 +109,13 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   }
 
   if (/\b(?:engine (?:is )?(?:overheating|temperature (?:is )?too hot)|temperature gauge (?:is |went )?(?:in|into|at) the red|steam (?:is )?(?:coming |pouring )?(?:from|out of) (?:under )?(?:the )?(?:hood|bonnet))\b/i.test(message)
-    || hasContextualSafetyChange("cooling", message, followUp)) return {
+    || reportsActiveTemperatureWarning(message) || hasContextualSafetyChange("cooling", message, followUp)) return {
     urgency: "IMMEDIATE", title: "Pull over safely for an overheating engine",
     detail: "Stop driving and follow the overheating instructions in your owner’s manual. Leave the hood closed if steam is coming out, and leave cooling-system caps closed while the engine is hot. Arrange roadside help if the warning persists or there is a leak.",
     sources: [coolingSource],
   };
 
-  const urgent = getAdditionalUrgentVehicleGuidance(message) ?? getDieselEvUrgency(message);
+  const urgent = getAdditionalUrgentVehicleGuidance(message) ?? getFuelSafetyGuidance(message) ?? getDieselEvUrgency(message);
   if (urgent) return urgent;
   if (hasLostTransmissionDrive(message)) return {
     urgency: "IMMEDIATE", title: "Stop safely if the vehicle loses drive",
@@ -80,9 +123,41 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
     sources: [transmissionStopSource],
   };
 
-  const codeGuidance = getDiagnosticCodeGuidance(symptom, followUp, vehicle, codeCatalog, [rawSymptom, rawFollowUp].filter(Boolean).join(". "));
+  const visibility = getWindshieldVisibilityGuidance(message);
+  if (visibility) return visibility;
+  const damagedTire = getTireDamageGuidance(message);
+  if (damagedTire) return damagedTire;
+  const brake = getBrakeGuidance(message);
+  if (brake?.urgency === "IMMEDIATE") return brake;
+  const steering = getSteeringSuspensionGuidance(message, followUp);
+  if (steering?.urgency === "IMMEDIATE") return steering;
+  const electricalCircuit = getElectricalCircuitGuidance(message, followUp);
+  if (electricalCircuit?.urgency === "IMMEDIATE") return electricalCircuit;
+  const accessory = camAccessoryGuidance(observations);
+  const codeGuidance = getDiagnosticCodeGuidance(symptom, followUp, vehicle, codeCatalog, [rawSymptom, rawFollowUp].filter(Boolean).join(". "),
+    accessory?.pump === "fuel" ? accessory.guidance : undefined);
+  if (codeGuidance?.urgency === "IMMEDIATE") return codeGuidance;
+  const propulsion = getElectricPropulsionGuidance(symptom, followUp, vehicle);
+  if (propulsion?.urgency === "IMMEDIATE") return propulsion;
+  const heavyDuty = getJ1939Guidance(rawSymptom, rawFollowUp);
+  if (heavyDuty?.urgency === "IMMEDIATE") return heavyDuty;
+  const legacy = getLegacyScanGuidance(rawSymptom, rawFollowUp);
+  if (legacy) return legacy;
+  if (heavyDuty) return heavyDuty;
+  const startingCharging = getStartingChargingGuidance(message);
+  if (startingCharging?.urgency === "IMMEDIATE") return startingCharging;
+  const retention = valveRetentionGuidance(rawFollowUp ?? rawSymptom, rawFollowUp ? rawSymptom : undefined);
+  if (retention?.urgency === "IMMEDIATE") return retention;
+  const coolingConfiguration = getCoolingConfigurationQuestion(message);
+  if (coolingConfiguration) return coolingConfiguration;
+  const airConfiguration = getAirConfigurationQuestion(message);
+  if (airConfiguration) return airConfiguration;
+  const network = getModuleNetworkGuidance(message);
+  if (network) return codeGuidance ? {
+    ...codeGuidance, ...network,
+    sources: [...new Map([...codeGuidance.sources, ...network.sources].map((source) => [source.href, source])).values()],
+  } : network;
   if (codeGuidance) {
-    if (codeGuidance.urgency === "IMMEDIATE") return codeGuidance;
     const diesel = getDieselCheckProgress(message);
     const progress = diesel ?? getEvCheckProgress(message);
     return progress ? {
@@ -101,6 +176,51 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
     sources: [],
   };
 
+  if (propulsion) return propulsion;
+  const stemSeal = valveStemSealGuidance(rawFollowUp ?? rawSymptom, rawFollowUp ? rawSymptom : undefined);
+  if (stemSeal) return stemSeal;
+  if (retention) return retention;
+  const voltagePath = voltagePathGuidance(observations);
+  if (voltagePath) return voltagePath;
+  const circuitMeasurement = circuitMeasurementGuidance(observations);
+  // An explicit request for a circuit limit can mention the engine installation as context.
+  if (circuitMeasurement?.nextTest === "IDENTIFY_CONFIGURATION_AND_SOURCE") return circuitMeasurement;
+  if (accessory) return accessory.guidance;
+  const pistonOil = pistonOilDelivery(observations);
+  if (pistonOil) return pistonOil;
+  const fastener = engineFastenerReuse(observations);
+  if (fastener) return fastener;
+  const teardown = blockTeardownGuidance(observations);
+  if (teardown) return teardown;
+  const installation = engineInstallationGuidance(observations);
+  if (installation) return installation;
+  const removal = headRemovalGuidance(observations);
+  if (removal) return removal;
+  const blockDeck = blockDeckGuidance(observations);
+  if (blockDeck) return blockDeck;
+  const mechanicalMeasurement = getMechanicalMeasurementGuidance(rawFollowUp ?? rawSymptom, rawFollowUp ? rawSymptom : undefined, observations);
+  if (mechanicalMeasurement) return mechanicalMeasurement;
+  if (electricalCircuit) return electricalCircuit;
+  if (startingCharging) return startingCharging;
+  if (circuitMeasurement) return circuitMeasurement;
+  const method = measurementEvidenceGuidance(observations);
+  if (method) return method;
+  const batteryMeasurement = getBatteryMeasurementGuidance(rawSymptom, rawFollowUp);
+  if (batteryMeasurement) return batteryMeasurement;
+  const hvacMeasurement = getHvacMeasurementGuidance(rawSymptom, rawFollowUp);
+  if (hvacMeasurement) {
+    const references = findVehicleDiagnosticReferences(message, [], vehicle, "hvac");
+    return references.length ? { ...hvacMeasurement, vehicleReferences: references } : hvacMeasurement;
+  }
+
+  const dieselColdStart = getDieselColdStartGuidance(message);
+  if (dieselColdStart) return dieselColdStart;
+
+  const fuel = getFuelDeliveryGuidance(message);
+  if (fuel) return fuel;
+
+  const startAttempt = getStartAttemptGuidance(symptom, followUp);
+  if (startAttempt) return startAttempt;
   if (startingSymptom.test(message)) {
     if (noCrank.test(message)) {
       const lights = dashObservation.exec(message)?.[1];
@@ -112,6 +232,7 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
           detail: lostPower
             ? "The lights losing power during the attempt is a useful clue. A battery test and a voltage-drop check across the starting-circuit connections under load can help distinguish a weak battery from a poor connection."
             : "The lights staying on is a useful clue. Tell the shop the lights stayed on while the engine did not turn over so it can test the battery, connections, and starting circuit before you buy a part.",
+          pendingCheck: "BATTERY_TESTS",
           sources: [startingSource, circuitSource],
         };
       }
@@ -123,6 +244,8 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
         sources: [startingSource],
       };
     }
+    const engine = getEngineCombustionGuidance(message);
+    if (engine) return engine;
     if (cranks.test(message)) {
       return {
         urgency: "UNDETERMINED", title: "The engine turns but doesn’t start",
@@ -139,7 +262,8 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
     };
   }
 
-  if (partsRequest.test(symptom) && !topics.some(({ match }) => match.test(message)) && !/\b(?:because|after|fix|problem|symptom|failed|failing|broken|smell)\b/i.test(message)) return {
+  if (partsRequest.test(symptom) && !isDiagnosticObjective(message) && !topics.some(({ match }) => match.test(message)) && !/\b(?:because|after|fix|problem|symptom|failed|failing|broken|smell)\b/i.test(message)
+    && capabilityAllowed({ profile: MECHANIC_GENERAL_PROFILES.CONSUMER, intent: "SHOPPING", grants: ["FIND_PART"] }, "FIND_PART")) return {
     urgency: "UNDETERMINED", title: "Browse the parts catalog",
     detail: "Add your vehicle to narrow the catalog by make and model. Check the exact year, trim, and fitment before ordering.",
     showParts: true,
@@ -152,13 +276,37 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
     sources: [recallSource],
   };
 
-  const symptomGuidance = triageUnresolvedSymptom(message, Boolean(followUp)) ?? getVehicleSystemGuidance(message, followUp, vehicle);
+  const scopedReferences = findVehicleDiagnosticReferences(message, [], vehicle);
+  if (scopedReferences.length) {
+    const missing = [...new Set(scopedReferences.flatMap(({ missingDetails }) => missingDetails))];
+    return {
+      urgency: "UNDETERMINED",
+      title: "Check the vehicle-specific reference",
+      detail: "The reported conditions point to a manufacturer reference a shop can use to narrow the investigation.",
+      vehicleReferences: scopedReferences,
+      nextChecks: scopedReferences.flatMap(({ nextCheck }) => nextCheck ? [nextCheck] : []),
+      question: missing.length ? `Can you confirm the ${missing.join(" and ")} for this vehicle?` : undefined,
+      sources: [],
+    };
+  }
+
+  const symptomGuidance = brake ?? steering ?? getAirAndBoostGuidance(message) ?? getEngineCombustionGuidance(message) ?? getExhaustGuidance(message, followUp) ?? getHvacFamilyGuidance(message, followUp) ?? triageUnresolvedSymptom(message, followUp) ?? getVehicleSystemGuidance(message, followUp, vehicle);
   if (symptomGuidance) return symptomGuidance;
+  const observed = getDriverObservationGuidance(symptom, followUp);
+  if (observed) return observed;
+
+  const topic = topics.find(({ match }) => match.test(message));
+  if (!topic && unavailableSymptom.test(message)) return {
+    urgency: "UNDETERMINED", title: "There isn’t enough information to assess the vehicle",
+    detail: "An unspecified problem doesn’t point to a system or a test. Check whether there’s a written inspection, warning message, or service note. If you’re evaluating the vehicle and can’t verify its condition, arrange an independent inspection.",
+    observationsUnavailable: true,
+    sources: [],
+  };
 
   if (!followUp) return {
     urgency: "UNDETERMINED", title: "Gather one more detail",
     detail: "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
-    question: topics.find(({ match }) => match.test(symptom))?.question ?? "When does it happen, and what changed just before you noticed it?",
+    question: topic?.question ?? "When does it happen, and what changed just before you noticed it?",
     sources: [],
   };
 

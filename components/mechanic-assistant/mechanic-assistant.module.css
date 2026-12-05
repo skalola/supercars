@@ -12,14 +12,19 @@
 .workspace { min-width: 0; display: grid; gap: 1rem; }
 .empty { padding-top: clamp(50px, 16svh, 170px); padding-bottom: .65rem; text-align: center; }
 .empty h2 { font-size: clamp(1.65rem, 4vw, 2.15rem); line-height: 1.2; font-weight: 700; }
-.threadActions { display: flex; justify-content: flex-end; }
+.threadActions, .checkpointActions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.threadActions { justify-content: flex-end; }
+.checkpointActions { margin-block-start: .65rem; justify-content: center; }
 .thread { display: grid; gap: 1.5rem; }
 .turn { display: grid; gap: .85rem; scroll-margin-block: 90px 130px; }
 .message { width: fit-content; max-width: 88%; margin-inline-start: auto; border-radius: 1.15rem 1.15rem .35rem 1.15rem; padding: .7rem .9rem; background: #292930; white-space: pre-wrap; overflow-wrap: anywhere; }
-.assessment { min-width: 0; display: grid; gap: .5rem; padding: .2rem 0 .35rem; }
+.assessment { min-width: 0; display: grid; gap: .65rem; padding: .2rem 0 .35rem; overflow-wrap: anywhere; }
 .assessment[data-urgency="IMMEDIATE"] { border-inline-start: 3px solid #ff535f; padding-inline-start: .8rem; }
-.assessment h2, .question { font-weight: 700; }
+.assessment h2, .answerLabel, .question { font-weight: 700; }
 .assessment p { line-height: 1.6; }
+.answerSection { display: grid; gap: .2rem; }
+.answerLabel { font-size: .875rem; color: #e4e4e9; }
+.question { border-inline-start: 2px solid #686872; padding-inline-start: .65rem; }
 .checks { display: grid; gap: .35rem; padding-inline-start: 1.35rem; line-height: 1.5; }
 ol.checks { list-style: decimal; }
 ul.checks { list-style: disc; }

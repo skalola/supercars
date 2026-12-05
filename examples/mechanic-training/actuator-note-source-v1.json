@@ -1,0 +1,14 @@
+[
+  {"id":"N01","note":"The requested flap angle on the controller was 30 degrees.","role":"TARGET"},
+  {"id":"N02","note":"The scope at the motor connector recorded the actuator drive pulse.","role":"DRIVE"},
+  {"id":"N03","note":"The position sensor reported the shutter closed.","role":"SENSOR"},
+  {"id":"N04","note":"The tablet repeats the same position PID as the bench logger.","role":"MIRROR"},
+  {"id":"N05","note":"I watched the actual linkage move through the inspection window.","role":"PHYSICAL"},
+  {"id":"N06","note":"Both readouts say closed.","role":"UNKNOWN"},
+  {"id":"N07","note":"I saw the door move on the scanner display.","role":"UNKNOWN"},
+  {"id":"N08","note":"We could check the actual vane by eye on the next run.","role":"UNOBSERVED"},
+  {"id":"N09","note":"Nobody measured the shaft position independently.","role":"UNOBSERVED"},
+  {"id":"N10","note":"Command changed and I watched the flap open.","role":"MIXED"},
+  {"id":"N11","note":"Does the displayed position confirm it moved?","role":"UNOBSERVED"},
+  {"id":"N12","note":"Both screens show values from different modules; their underlying sensors are unknown.","role":"UNKNOWN"}
+]

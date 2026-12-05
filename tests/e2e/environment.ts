@@ -60,6 +60,7 @@ export function getE2eEnvironment(environment: Readonly<Record<string, string | 
     RECOVERY_AI_ALLOW_COMPANY_PROVIDER: "false",
     RECOVERY_AI_COMPANY_PROVIDER_ORGANIZATIONS: "",
     GROQ_API_KEY: "",
+    MECHANIC_PROVIDER_EVALUATION_ENABLED: "true",
     NEXT_TELEMETRY_DISABLED: "1",
   };
 

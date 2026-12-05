@@ -1,0 +1,12 @@
+{
+  "mode": "ACTUATOR_CAPTURE",
+  "capture": {
+    "version": 1, "vehicleRef": "bench-07", "captureId": "sweep-02", "actuatorId": "intake-runner",
+    "at": "2026-12-04T12:00:00.100Z", "question": "POSITION",
+    "samples": [
+      {"actuatorId":"intake-runner","at":"2026-12-04T12:00:00.100Z","channelId":"scan-a","originId":"runner-pot","role":"SENSOR","position":{"scaleId":"runner-stops","state":"open"}},
+      {"actuatorId":"intake-runner","at":"2026-12-04T12:00:00.100Z","channelId":"panel","originId":"runner-pot","role":"SENSOR","position":{"scaleId":"runner-stops","state":"open"}},
+      {"actuatorId":"intake-runner","at":"2026-12-04T12:00:00.100Z","channelId":"bench-camera","originId":"linkage-camera","role":"PHYSICAL","method":"DIRECT_VISUAL","position":{"scaleId":"runner-stops","state":"closed"}}
+    ]
+  }
+}

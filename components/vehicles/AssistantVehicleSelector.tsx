@@ -8,7 +8,7 @@ import { vinClaimSchema } from "@/lib/validation/transaction-inputs";
 
 type Option = { id: string; name: string; slug?: string; makeId?: string };
 export type AssistantMakeOption = { name: string; slug: string };
-type Identity = { make: string; model: string; year?: number; variant?: string | null; makeSlug?: string; modelSlug?: string };
+type Identity = { make: string; model: string; year?: number; variant?: string | null; makeSlug?: string; modelSlug?: string; factoryConfigurationProof?: string };
 export type AssistantVehicle = { mode: "MODEL"; make: Option; model: Option; year?: number; variant?: string; configuration?: string }
   | { mode: "VIN"; vin: string; identity: Identity; configuration?: string };
 
@@ -22,7 +22,8 @@ type Cache = Map<string, unknown>;
 type CatalogResult<T> = { query: string; value?: T; failed?: boolean };
 const endpoint = "/api/catalog/models";
 
-export function AssistantVehicleSelector({ vehicle, onChange, disabled, fitment = false, vinAccess = "ACCOUNT", lockedMake, renderVehicleSource, presentation = "anchored" }: {
+export function AssistantVehicleSelector({ vehicle, onChange, disabled, fitment = false, vinAccess = "ACCOUNT", lockedMake, renderVehicleSource, presentation = "anchored",
+  includeFactoryConfiguration = false }: {
   vehicle: AssistantVehicle | null;
   onChange: (value: AssistantVehicle | null) => void;
   disabled: boolean;
@@ -31,6 +32,7 @@ export function AssistantVehicleSelector({ vehicle, onChange, disabled, fitment 
   lockedMake?: AssistantMakeOption;
   renderVehicleSource?: (close: () => void) => ReactNode;
   presentation?: "anchored" | "modal";
+  includeFactoryConfiguration?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -53,16 +55,18 @@ export function AssistantVehicleSelector({ vehicle, onChange, disabled, fitment 
       requestAnimationFrame(() => trigger.current?.focus());
     }}>×</button>}
     {open && <VehiclePanel active={vehicle} fitment={fitment} vinAccess={vinAccess} lockedMake={lockedMake} trigger={trigger} cache={cache} onClose={close} renderVehicleSource={renderVehicleSource} presentation={presentation}
+      includeFactoryConfiguration={includeFactoryConfiguration}
       onApply={(selection) => { onChange(selection); close(); }} />}
   </div>;
 }
 
-function VehiclePanel({ active, trigger, cache, fitment, vinAccess, lockedMake, onClose, onApply, renderVehicleSource, presentation }: {
+function VehiclePanel({ active, trigger, cache, fitment, vinAccess, lockedMake, onClose, onApply, renderVehicleSource, presentation, includeFactoryConfiguration }: {
   active: AssistantVehicle | null; trigger: RefObject<HTMLButtonElement | null>; cache: Cache; fitment: boolean; vinAccess: "ACCOUNT" | "PUBLIC";
   onClose: () => void; onApply: (selection: AssistantVehicle) => void;
   lockedMake?: AssistantMakeOption;
   renderVehicleSource?: (close: () => void) => ReactNode;
   presentation: "anchored" | "modal";
+  includeFactoryConfiguration: boolean;
 }) {
   const titleId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -170,7 +174,7 @@ function VehiclePanel({ active, trigger, cache, fitment, vinAccess, lockedMake, 
       const response = vinAccess === "PUBLIC"
         ? await fetch("/api/vin/lookup", {
           method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ vin: parsedVin.data, identityOnly: true }), signal: controller.signal,
+          body: JSON.stringify({ vin: parsedVin.data, identityOnly: true, ...(includeFactoryConfiguration ? { includeFactoryConfiguration: true } : {}) }), signal: controller.signal,
         })
         : await fetch("/api/account/enterprise-parts-enquiries/vehicle", { method: "POST", body: parsedVin.data, signal: controller.signal });
       const result = await response.json();

@@ -1,17 +1,21 @@
 import type { ConsumerGuidance } from "./consumer-guidance";
+import { defLevelCheck, defSystemCheck, dieselFilterCheck, fuelAndDieselReferences } from "./fuel-and-diesel-evidence";
 
 const dieselSource = { label: "Ford Super Duty example of DPF and DEF warning messages", href: "https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2020-Ford-F-250_350_450_550_600-Owners-Manual-version-2_om_EN-US_03_2020.pdf#page=132" };
 const evSource = { label: "Tesla Model Y example of charging-equipment and vehicle alerts", href: "https://www.tesla.com/ownersmanual/2020_2024_modely/en_ae/GUID-9A3F0F72-71F4-433D-B68B-0A472A9359DF.html" };
 const evStopSource = { label: "Hyundai examples of EV stop and power-supply warnings", href: "https://ownersmanual.hyundai.com/full_webhelp/MEa/2026/en_US/topic_kz1_kw2_fcc.html" };
 
-const dieselContext = /\b(?:diesel|dpf|def|adblue|exhaust fluid|exhaust filter|particulate filter)\b/i;
+const dieselContext = /\b(?:diesel|dpf|def|adblue|exhaust fluid|exhaust filter|particulate filter|P203F|P207F)\b/i;
+const defContext = /\b(?:def|adblue|exhaust fluid|P203F|P207F)\b/i;
 const evContext = /\b(?:ev|hybrid|electric (?:car|vehicle)|tesla|charge port|charging station|traction battery)\b/i;
-const filterService = /\b(?:exhaust (?:filter )?over limit\b[^.!?]{0,16}\bservice now|(?:dpf|exhaust filter)\s+(?:service now|oversaturated|regeneration failed)|regeneration\s+(?:failed|was denied|was refused))\b/i;
+const filterService = /\b(?:exhaust (?:filter )?over limit\b[^.!?]{0,16}\bservice now|(?:dpf|exhaust filter)\s+(?:(?:says|shows)\s+)?(?:service now|oversaturated|regeneration failed)|regeneration\s+(?:failed|was denied|was refused))\b/i;
 const filterCleaning = /\b(?:drive to clean|drive to clean exhaust filter|exhaust filter (?:full|overloaded)|dpf full)\b/i;
-const defFull = /\b(?:def|adblue|(?:diesel )?exhaust fluid)(?: tank)? (?:is |was )?full\b/i;
+const defFull = /\b(?:def|adblue|(?:diesel )?exhaust fluid)(?: tank)? (?:is |was )?full\b|(?:^|[.!?;]\s*)(?:the )?tank (?:is|was) full\b/i;
 const defLow = /\b(?:def|adblue|(?:diesel )?exhaust fluid)(?: tank)? (?:level )?(?:is |was )?(?:low|empty)\b|\b(?:low|empty) (?:def|adblue)\b/i;
 const defFault = /\b(?:def|adblue|(?:diesel )?exhaust fluid) (?:quality (?:fault|warning)|system fault|fault)\b/i;
-const restartRestriction = /\b(?:no restart(?: in)?|(?:won't|will not) restart in|restart countdown|speed limited\b[^.!?]{0,30}\b(?:upon|on) restart|engine idled)\b/i;
+const defRefilled = /\b(?:refilled|topped up|filled) (?:the |my )?(?:def|adblue|(?:diesel )?exhaust fluid)(?: tank)?\b|\b(?:added|put in) (?:fresh |approved )?(?:def|adblue)\b/i;
+const warningPersists = /\b(?:(?:warning|message) (?:is still (?:on|there)|remains|still shows|didn['’]t clear|did not clear)|still (?:says|shows)\b[^.!?]{0,30}\b(?:low|empty|warning|fault))\b/i;
+const restartRestriction = /\b(?:no restart(?: in)?|(?:won['’]t|will not) restart in|restart countdown|speed limited\b[^.!?]{0,38}\b(?:upon|on) restart|\d+\s*(?:mph|km\/h) max (?:upon|on) restart|engine idled)\b/i;
 const dieselStop = /\bexhaust system (?:is )?over[- ]?heated[,: ]+stop safely now\b/i;
 const evStop = /\bstop (?:the )?(?:vehicle|safely) and check (?:the )?power supply\b|\b(?:ev|high[- ]voltage|traction) battery overheated[,:.!\s]+stop (?:the )?vehicle\b/i;
 const vehicleChargingAlert = /\b(?:propulsion (?:warning|fault)|traction battery (?:warning|fault)|check electric vehicle system|electrical system (?:fault|warning))\b/i;
@@ -29,7 +33,7 @@ type FollowUpProgress = {
 };
 
 export function reportsDieselCheck(message: string) {
-  return [filterService, filterCleaning, defFull, defLow, defFault, restartRestriction, dieselStop].some((pattern) => pattern.test(message));
+  return [filterService, filterCleaning, defFull, defLow, defFault, defRefilled, warningPersists, restartRestriction, dieselStop].some((pattern) => pattern.test(message));
 }
 
 export function reportsEvCheck(message: string) {
@@ -54,20 +58,35 @@ export function getDieselEvUrgency(message: string): ConsumerGuidance | undefine
 export function getDieselCheckProgress(message: string): FollowUpProgress | undefined {
   if (!dieselContext.test(message)) return undefined;
   const restricted = restartRestriction.test(message.replace(/\b(?:no|without|not showing) (?:a )?restart countdown\b/gi, ""));
-  if (defFault.test(message) || (restricted && (defLow.test(message) || defFull.test(message)))) return {
-    detail: "A DEF system fault or restart restriction needs the exact message and a check of the emissions system. A full tank can still show a system fault.",
-    nextChecks: ["Record the restriction and arrange diesel service. Have the shop check the DEF and SCR system against the vehicle procedure, including the level and stored faults, before choosing a part."],
-    sources: [dieselSource],
-  };
+  if (defContext.test(message)) {
+    const replenished = defFull.test(message) || defRefilled.test(message);
+    const low = defLow.test(message);
+    const fault = defFault.test(message.replace(/\b(?:no|without) (?:an? )?(?:def|adblue|(?:diesel )?exhaust fluid) (?:quality (?:fault|warning)|system fault|fault)\b/gi, ""));
+    if (fault || (restricted && replenished) || (/\bP207F\b/i.test(message) && (replenished || restricted))) return {
+      detail: restricted
+        ? "The restriction matters even with fluid in the tank. Arrange diesel service or roadside assistance before relying on another restart."
+        : "A full DEF tank can still show a system fault. Fluid quantity, quality and the vehicle’s readings need separate checks.",
+      nextChecks: [defSystemCheck.action],
+      sources: fuelAndDieselReferences(["fordDefWarnings", ...defSystemCheck.sources]),
+    };
+    if (replenished && warningPersists.test(message) && (low || /\bP203F\b/i.test(message))) return {
+      detail: "The reported refill leaves a persistent low-level message to verify. Report the refill and exact warning before adding more fluid.",
+      nextChecks: [defLevelCheck.action],
+      sources: fuelAndDieselReferences(defLevelCheck.sources),
+    };
+    if (low) return {
+      detail: restricted
+        ? "The display reports low fluid and an operating restriction. The vehicle’s manual explains what the restriction allows and how the correct refill is registered."
+        : "A low DEF level message calls for confirming the supply before assuming the system has failed.",
+      nextChecks: ["Use your vehicle’s manual to confirm the warning and approved fluid. If the level is already adequate or the warning remains after the manual’s refill procedure, report it as a possible DEF-system fault.",
+        ...(restricted ? [defLevelCheck.safety] : [])],
+      sources: fuelAndDieselReferences(defLevelCheck.sources),
+    };
+  }
   if (filterService.test(message)) return {
     detail: "A filter service warning or a failed regeneration calls for diagnosis before another cleaning attempt.",
-    nextChecks: ["Save the exact warning and any reduced-power status. Ask diesel service to check the soot-load reading, pressure-sensor data, and what blocked regeneration before deciding on service or replacement."],
-    sources: [dieselSource],
-  };
-  if (defLow.test(message)) return {
-    detail: "A low DEF level message calls for confirming the supply before assuming the system has failed.",
-    nextChecks: ["Use your vehicle’s manual to confirm the warning and approved fluid. If the level is already adequate or the warning remains after the manual’s refill procedure, report it as a possible DEF-system fault."],
-    sources: [dieselSource],
+    nextChecks: [dieselFilterCheck.action],
+    sources: [dieselSource, ...fuelAndDieselReferences(dieselFilterCheck.sources)],
   };
   if (restricted) return {
     detail: "A restart restriction changes what you should check first.",

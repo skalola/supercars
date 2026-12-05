@@ -1,0 +1,32 @@
+[
+  {
+    "id":"M01", "inquiry":"The shop put a voltmeter between the blower feed terminal and battery positive. With the cabin blower running at the prescribed speed, that drop was within the vehicle's service limit. The fan is still slow. Which side of the wiring should be checked next?",
+    "decision":"FEED_LESS_SUSPECT", "nextTest":"CHECK_RETURN_UNDER_LOAD", "gold":"drop-across-current-path",
+    "measurement":{"meter":"VOLTAGE","probeA":"LOAD_FEED","probeB":"BATTERY_POS","load":"OPERATING","comparison":"WITHIN_LIMIT","question":"INTERPRET_TEST"}
+  },
+  {
+    "id":"M02", "inquiry":"During the slow crank the starter was drawing its specified test current. A voltmeter between battery negative and the starter housing showed a loss above the maker's allowed value. Repeating it at the same posts gave the same result. Where should the technician narrow the search?",
+    "decision":"RETURN_MORE_SUSPECT", "nextTest":"LOCALIZE_RETURN_LOSS", "gold":"drop-across-current-path",
+    "measurement":{"meter":"VOLTAGE","probeA":"BATTERY_NEG","probeB":"LOAD_RETURN","load":"OPERATING","comparison":"ABOVE_LIMIT","question":"INTERPRET_TEST"}
+  },
+  {
+    "id":"M03", "inquiry":"On a van with a weak fuel pump, the shop unplugged the pump and measured battery voltage between the harness feed and ground pins. Does this establish that the whole circuit can deliver operating current once the pump is connected?",
+    "decision":"CAPACITY_UNPROVEN", "nextTest":"CHECK_LOADED_PATHS", "gold":"drop-across-current-path",
+    "measurement":{"meter":"VOLTAGE","probeA":"LOAD_FEED","probeB":"LOAD_RETURN","load":"UNLOADED","comparison":"NO_COMPARISON","question":"CIRCUIT_CAPACITY"}
+  },
+  {
+    "id":"M04", "inquiry":"A cabin blower return cable is off the car and isolated. An apprentice clipped a continuity tester to its two loose ends and heard a tone. Does that demonstrate the ground cable can handle the blower's operating current?",
+    "decision":"CAPACITY_UNPROVEN", "nextTest":"CHECK_RETURN_UNDER_LOAD", "gold":"drop-across-current-path",
+    "measurement":{"meter":"CONTINUITY","probeA":"LOOSE_END","probeB":"LOOSE_END","load":"ISOLATED","comparison":"NO_COMPARISON","question":"RETURN_CAPACITY"}
+  },
+  {
+    "id":"M05", "inquiry":"The lift pump is switched on. The tech put an ohmmeter between its feed and return terminals while vehicle voltage was still present. Can we use the resistance reading or does the shop need to repeat it?",
+    "decision":"INVALID_RESISTANCE_TEST", "nextTest":"VERIFY_ISOLATION_THEN_RETEST", "gold":"resistance-test-power-state",
+    "measurement":{"meter":"RESISTANCE","probeA":"LOAD_FEED","probeB":"LOAD_RETURN","load":"ENERGIZED","comparison":"NO_COMPARISON","question":"INTERPRET_TEST"}
+  },
+  {
+    "id":"M06", "inquiry":"The customer remembers using a voltmeter while the starter was under load. The work order says the reading exceeded the vehicle limit but the two probe locations were never recorded. Which path does that result implicate?",
+    "decision":"EVIDENCE_INSUFFICIENT", "nextTest":"CLARIFY_MEASUREMENT", "gold":"drop-across-current-path",
+    "measurement":{"meter":"VOLTAGE","probeA":"UNKNOWN","probeB":"UNKNOWN","load":"OPERATING","comparison":"ABOVE_LIMIT","question":"INTERPRET_TEST"}
+  }
+]

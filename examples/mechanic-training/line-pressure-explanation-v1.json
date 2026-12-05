@@ -1,0 +1,10 @@
+[
+  {"id":"E01","inquiry":"Transmission main-line pressure in park at idle. The controller requested 520 kPa. The shop hasn't fitted a pressure gauge yet. Is the scanner enough to confirm the pressure?","command":"520 kPa","gauge":null,"action":"REQUEST_PHYSICAL_GAUGE"},
+  {"id":"E02","inquiry":"Automatic transmission line pressure gauge in drive at idle read 67 psi. What can we compare it with?","command":null,"gauge":"67 psi","action":"REQUEST_TARGET_OR_RANGE"},
+  {"id":"E03","inquiry":"Transmission main-line pressure command in neutral at idle was 5.4 bar. The gauge in reverse read 610 kPa. Can we compare those two readings?","command":"5.4 bar","gauge":"610 kPa","action":"MATCH_OPERATING_POINT"},
+  {"id":"E04","inquiry":"Automatic transmission main-line pressure in drive at idle, same capture. Target 0.68 MPa and gauge 0.68 MPa. Does the agreement establish that the pressure is acceptable?","command":"0.68 MPa","gauge":"0.68 MPa","action":"REQUEST_SERVICE_RANGE"},
+  {"id":"E05","inquiry":"Transmission line pressure in reverse at idle. Gauge read 7.2 bar. Service range for this test 690 to 720 kPa. Is this gauge reading within the range?","command":null,"gauge":"7.2 bar","action":"RANGE_MET_AT_TEST_POINT"},
+  {"id":"E06","inquiry":"Transmission line pressure in drive at steady load, same sample. Target 840 kPa and gauge 0.74 MPa. Spec for this test 790 to 850 kPa. What should the technician check next?","command":"840 kPa","gauge":"0.74 MPa","action":"VERIFY_HYDRAULIC_CONTROL"},
+  {"id":"E07","inquiry":"Automatic gearbox main-line pressure in reverse at idle. Gauge 109 psi. Spec for this test 93 to 104 psi. Have we proved the pressure regulator is bad?","command":null,"gauge":"109 psi","action":"VERIFY_HYDRAULIC_CONTROL"},
+  {"id":"E08","inquiry":"Automatic transmission line pressure in neutral at idle. Gauge read 6.3 bar. Does that establish enough pump volume at full load?","command":null,"gauge":"6.3 bar","action":"VERIFY_DELIVERY_AT_LOAD"}
+]

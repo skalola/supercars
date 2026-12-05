@@ -1,0 +1,1077 @@
+[
+  {
+    "id": "A1.A",
+    "scored": 18,
+    "page": 5,
+    "groups": [
+      {
+        "concept": "engine-mechanical-condition",
+        "skills": [
+          "Reproduce a reported symptom",
+          "Match a service reference to the configuration",
+          "Separate rotational from combustion failure during starting",
+          "Trace escaping fluids to their origin",
+          "Localize engine vibration",
+          "Reconcile smoke with changes in fluid levels",
+          "Interpret an intake pressure trace",
+          "Compare cylinder contributions",
+          "Interpret differences between compression tests",
+          "Locate a cylinder sealing loss",
+          "Evaluate crankcase pressure control",
+          "Select a signal that separates competing causes"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A1.B",
+    "scored": 6,
+    "page": 5,
+    "groups": [
+      {
+        "concept": "head-valve-motion",
+        "skills": [
+          "Preserve inspection evidence during head removal",
+          "Assess head sealing and casting integrity",
+          "Evaluate valve contact geometry",
+          "Compare spring loading conditions",
+          "Assess valve retention",
+          "Choose a stem seal service method",
+          "Evaluate stem clearance",
+          "Trace lost motion in valve actuation",
+          "Interpret lash and preload",
+          "Evaluate lash compensation",
+          "Assess cam drive wear",
+          "Relate lobe geometry to measured lift",
+          "Check cam support alignment",
+          "Establish crank to cam phasing",
+          "Evaluate head joint sealing and clamping",
+          "Test variable phasing response",
+          "Evaluate variable lift actuation",
+          "Assess thread and fastener integrity",
+          "Check plugged gallery boundaries",
+          "Evaluate loads driven by the cam"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A1.C",
+    "scored": 4,
+    "page": 6,
+    "groups": [
+      {
+        "concept": "rotating-assembly-geometry",
+        "skills": [
+          "Plan engine installation and initial lubrication",
+          "Preserve matched components during teardown",
+          "Evaluate deck and casting condition",
+          "Determine fastener reusability",
+          "Check piston oil delivery",
+          "Restore plugged passages",
+          "Evaluate cylinder bore measurements",
+          "Assess crankshaft reference surfaces",
+          "Interpret main bearing wear",
+          "Compare bearing oil clearance to a limit",
+          "Evaluate drive train wear at the cam",
+          "Infer cam lift from lobe measurements",
+          "Assess cam support wear",
+          "Verify mechanical timing",
+          "Check balance shaft indexing",
+          "Interpret piston and bearing contact patterns",
+          "Assess connecting rod alignment",
+          "Evaluate crank damper attachment",
+          "Evaluate flywheel location and runout",
+          "Assess cover sealing surfaces",
+          "Choose joint sealing materials",
+          "Evaluate in-block cam phasing",
+          "Determine cylinder deactivation state"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A1.D",
+    "scored": 8,
+    "page": 7,
+    "groups": [
+      {
+        "concept": "oil-circulation",
+        "skills": [
+          "Interpret pressure under stated oil conditions",
+          "Isolate an external lubricant loss",
+          "Evaluate pump delivery and regulation",
+          "Distinguish cooler leakage from restriction",
+          "Select lubricant and filtration for a specified engine"
+        ]
+      },
+      {
+        "concept": "engine-heat-rejection",
+        "skills": [
+          "Localize cooling circuit pressure loss",
+          "Assess heat rejection and pressure retention",
+          "Evaluate coolant connections",
+          "Determine thermostat response",
+          "Assess coolant pump output",
+          "Establish coolant condition and fill state",
+          "Interpret fan response and airflow",
+          "Evaluate accessory drive alignment"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A1.E",
+    "scored": 9,
+    "page": 7,
+    "groups": [
+      {
+        "concept": "engine-support-systems",
+        "skills": [
+          "Separate fuel supply faults from core engine faults",
+          "Select a check for fuel hardware",
+          "Identify an intake contribution to poor running",
+          "Verify intake hardware operation",
+          "Isolate an electrical cause of engine symptoms",
+          "Validate a repaired electrical path",
+          "Recognize ignition-related combustion loss",
+          "Verify spark system operation",
+          "Identify an exhaust contribution to poor running",
+          "Verify exhaust hardware integrity"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A2.A",
+    "scored": 26,
+    "page": 10,
+    "groups": [
+      {
+        "concept": "automatic-shift-behavior",
+        "skills": [
+          "Identify torque transfer architecture",
+          "Reproduce a shift complaint",
+          "Select configuration-specific information",
+          "Interpret fluid level under specified conditions"
+        ]
+      },
+      {
+        "concept": "automatic-controls",
+        "skills": [
+          "Choose an instrument for a shift control fault",
+          "Interpret transmission monitor criteria",
+          "Verify a transmission monitor after service"
+        ]
+      },
+      {
+        "concept": "automatic-shift-behavior",
+        "skills": [
+          "Correlate a shift event with road load",
+          "Distinguish vibration from a change in ratio"
+        ]
+      },
+      {
+        "concept": "transmission-fluid-power",
+        "skills": [
+          "Trace fluid loss and degradation",
+          "Interpret measured apply pressure",
+          "Distinguish stator coupling states",
+          "Evaluate physical lockup operation",
+          "Compare a hydraulic result to a control state",
+          "Assess pressure storage during engine stop"
+        ]
+      },
+      {
+        "concept": "automatic-controls",
+        "skills": [
+          "Correlate shift commands with observed response",
+          "Separate pressure command from delivered pressure",
+          "Evaluate lockup command response",
+          "Trace an electronic shift control fault",
+          "Identify a control circuit or network fault",
+          "Verify low-voltage support for shift controls",
+          "Separate an external torque disturbance from a shift fault",
+          "Interpret a shift quality change after a command",
+          "Choose a bidirectional test",
+          "Determine module configuration requirements",
+          "Evaluate transmission sensor waveforms",
+          "Interpret control circuit measurements",
+          "Verify range selection signals"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A2.B",
+    "scored": 12,
+    "page": 11,
+    "groups": [
+      {
+        "concept": "automatic-installed-service",
+        "skills": [
+          "Verify mechanical range travel",
+          "Trace external sealing faults",
+          "Assess an output joint interface",
+          "Evaluate pan and cover condition",
+          "Check fluid heat exchange",
+          "Inspect valve body control surfaces",
+          "Determine valve body clamping sequence",
+          "Evaluate servo and accumulator leakage",
+          "Isolate an installed control circuit fault",
+          "Verify controller input and output",
+          "Check mount position under load",
+          "Establish service fluid quantity and grade"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A2.C",
+    "scored": 7,
+    "page": 12,
+    "groups": [
+      {
+        "concept": "automatic-unit-handling",
+        "skills": [
+          "Identify interfaces disturbed during removal",
+          "Check converter drive plate alignment",
+          "Verify pump engagement before assembly",
+          "Determine cooler serviceability",
+          "Inspect installation clearances and connections",
+          "Determine required post-install setup"
+        ]
+      },
+      {
+        "concept": "automatic-internal-reactions",
+        "skills": [
+          "Preserve internal inspection references",
+          "Evaluate pump operating clearances",
+          "Interpret differential bearing preload",
+          "Measure shaft axial freedom",
+          "Check shaft wear and lubrication paths",
+          "Evaluate thrust and radial supports",
+          "Trace planetary holding and driving members",
+          "Assess case hydraulic integrity",
+          "Identify valve body leakage paths",
+          "Inspect variable or fixed ratio drive elements",
+          "Trace final drive power flow"
+        ]
+      },
+      {
+        "concept": "automatic-unit-handling",
+        "skills": [
+          "Verify installed unit alignment"
+        ]
+      },
+      {
+        "concept": "automatic-internal-reactions",
+        "skills": [
+          "Inspect clutch apply surfaces",
+          "Evaluate friction stack clearance",
+          "Interpret an apply circuit air check",
+          "Determine one-direction coupling behavior",
+          "Assess band and drum contact"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A3.A",
+    "scored": 6,
+    "page": 16,
+    "groups": [
+      {
+        "concept": "clutch-torque-transfer",
+        "skills": [
+          "Separate incomplete release from slip",
+          "Trace pedal travel through linkage",
+          "Evaluate hydraulic release travel",
+          "Assess release bearing support",
+          "Evaluate clamping and friction surfaces",
+          "Assess pilot support alignment",
+          "Interpret flywheel condition",
+          "Evaluate bellhousing alignment and contamination",
+          "Distinguish crank movement from flywheel runout",
+          "Assess powertrain alignment at the mounts"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A3.B",
+    "scored": 7,
+    "page": 16,
+    "groups": [
+      {
+        "concept": "manual-gear-selection",
+        "skills": [
+          "Localize a gear-dependent symptom",
+          "Verify shift selection at the case",
+          "Inspect gearbox sealing interfaces",
+          "Evaluate unit support at removal",
+          "Preserve shaft and gear assembly order",
+          "Assess internal selector engagement",
+          "Inspect input support and retention",
+          "Check mainshaft axial location",
+          "Evaluate synchronizer engagement",
+          "Assess countershaft components",
+          "Evaluate reverse idler operation",
+          "Select shimming from a clearance measurement",
+          "Evaluate case support surfaces",
+          "Verify transmission sensor response",
+          "Trace gear lubrication flow",
+          "Establish correct gearbox fill",
+          "Trace a gearbox control circuit"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A3.C",
+    "scored": 7,
+    "page": 17,
+    "groups": [
+      {
+        "concept": "manual-transaxle",
+        "skills": [
+          "Separate gear noise from final drive noise",
+          "Verify external selector travel",
+          "Evaluate transaxle sealing",
+          "Plan cradle alignment at installation",
+          "Preserve integrated gearset orientation",
+          "Evaluate internal selector movement",
+          "Assess shaft supports and thrust elements",
+          "Evaluate speed matching at engagement",
+          "Evaluate the reverse idler assembly",
+          "Evaluate case and bearing seat condition",
+          "Verify a transaxle sensor input",
+          "Relate differential noise to load",
+          "Evaluate final drive installation",
+          "Determine differential gear clearance",
+          "Distinguish limited-slip chatter",
+          "Determine bearing adjustment from end float and preload",
+          "Evaluate transaxle lubrication flow",
+          "Determine required transaxle fill",
+          "Verify a transaxle electrical path"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A3.D",
+    "scored": 5,
+    "page": 17,
+    "groups": [
+      {
+        "concept": "shaft-joint-articulation",
+        "skills": [
+          "Relate driveline noise to speed and load",
+          "Evaluate articulation and slip travel",
+          "Assess intermediate shaft support",
+          "Distinguish imbalance from eccentricity",
+          "Interpret an indicator sweep on a shaft",
+          "Compare operating angles at two joints",
+          "Evaluate hub support and sealing"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A3.E",
+    "scored": 7,
+    "page": 18,
+    "groups": [
+      {
+        "concept": "axle-load-and-backlash",
+        "skills": [
+          "Localize drive axle noise or leakage",
+          "Evaluate pinion flange alignment",
+          "Interpret ring gear eccentricity",
+          "Establish matched final drive components",
+          "Evaluate pinion depth",
+          "Interpret pinion rotational preload",
+          "Set side preload and gear running clearance",
+          "Interpret a gear tooth contact pattern",
+          "Compare coast and drive noise",
+          "Plan carrier removal and installation",
+          "Assess differential internal clearance",
+          "Check carrier concentricity",
+          "Identify limited-slip chatter conditions",
+          "Determine axle lubricant suitability",
+          "Verify differential lock engagement",
+          "Verify axle actuator calibration",
+          "Localize shaft-end noise or leakage",
+          "Assess wheel stud retention",
+          "Evaluate axle spline and bearing condition",
+          "Separate flange runout from end float",
+          "Assess housing ventilation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A3.F",
+    "scored": 8,
+    "page": 18,
+    "groups": [
+      {
+        "concept": "multi-axle-torque",
+        "skills": [
+          "Relate binding to drive mode",
+          "Verify transfer range selection",
+          "Identify transfer unit installation interfaces",
+          "Assess internal transfer wear",
+          "Verify transfer unit reassembly",
+          "Determine transfer case fluid requirements",
+          "Inspect interaxle shaft articulation",
+          "Evaluate driven halfshaft joints",
+          "Check driven hub support",
+          "Trace vent and seal leakage",
+          "Compare requested with achieved engagement",
+          "Relate rolling circumference to driveline load"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A4.A",
+    "scored": 12,
+    "page": 21,
+    "groups": [
+      {
+        "concept": "steering-force-path",
+        "skills": [
+          "Localize steering column drag",
+          "Evaluate column coupling play",
+          "Identify restraint precautions at the column",
+          "Assess adjustable column engagement",
+          "Interpret steering box lash",
+          "Separate rack binding from external friction",
+          "Interpret steering fluid condition",
+          "Assess the pump drive",
+          "Distinguish pump noise from restriction",
+          "Check pulley alignment at installation",
+          "Compare hydraulic flow and pressure",
+          "Locate a steering line restriction",
+          "Evaluate steering box shaft seals",
+          "Check rack location and connections",
+          "Evaluate steering box mesh adjustment",
+          "Evaluate rack preload",
+          "Assess bellows integrity",
+          "Verify hydraulic air removal",
+          "Assess assist control response",
+          "Evaluate electronic steering inputs",
+          "Trace free play through linkage",
+          "Assess output arm attachment",
+          "Inspect relay link movement",
+          "Evaluate idler support",
+          "Verify tie rod movement and adjustment",
+          "Evaluate steering damper operation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A4.B",
+    "scored": 12,
+    "page": 22,
+    "groups": [
+      {
+        "concept": "suspension-wheel-motion",
+        "skills": [
+          "Relate front noise to suspension travel",
+          "Evaluate arm bushings and pivots",
+          "Assess front travel stops",
+          "Verify axle locating member position",
+          "Distinguish joint play from normal movement",
+          "Evaluate front axle geometry",
+          "Assess steering knuckle integrity",
+          "Evaluate front spring condition",
+          "Inspect strut load paths",
+          "Determine torsion spring adjustment",
+          "Evaluate roll control linkages",
+          "Assess damper mounting and response",
+          "Distinguish hub wear from suspension noise",
+          "Verify controlled front suspension operation",
+          "Check front cradle position",
+          "Relate rear noise to suspension travel",
+          "Evaluate rear spring support",
+          "Verify rear lateral and trailing links",
+          "Assess leaf spring location",
+          "Evaluate rear travel stops",
+          "Assess rear strut attachment",
+          "Evaluate rear beam geometry",
+          "Assess rear locating joint play",
+          "Inspect rear knuckle integrity",
+          "Evaluate rear damping",
+          "Check rear wheel support",
+          "Verify controlled rear suspension operation",
+          "Check rear cradle position"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A4.C",
+    "scored": 11,
+    "page": 23,
+    "groups": [
+      {
+        "concept": "alignment-geometry",
+        "skills": [
+          "Distinguish tracking from steering effort faults",
+          "Establish vehicle height before alignment",
+          "Interpret wheel tilt readings",
+          "Evaluate camber adjustment range",
+          "Interpret steering axis fore-aft tilt",
+          "Evaluate caster adjustment range",
+          "Calculate front total toe",
+          "Establish centered steering position",
+          "Compare inner and outer turning angles",
+          "Interpret steering axis inclination",
+          "Evaluate combined steering and wheel angles",
+          "Interpret rear toe readings",
+          "Interpret rear thrust direction",
+          "Compare left and right wheelbase",
+          "Check cradle location against datums",
+          "Determine sensor calibration after alignment",
+          "Identify structural causes of lost adjustment"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A4.D",
+    "scored": 5,
+    "page": 23,
+    "groups": [
+      {
+        "concept": "wheel-tire-uniformity",
+        "skills": [
+          "Interpret tread wear distribution",
+          "Match tire size and load requirements",
+          "Compare inflation to vehicle requirements",
+          "Localize speed-related tire vibration",
+          "Verify wheel rotation and attachment",
+          "Separate radial from lateral eccentricity",
+          "Isolate tire-induced drift",
+          "Verify tire and rim compatibility during mounting",
+          "Distinguish balance from runout",
+          "Interpret pressure monitor state after service"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A5.A",
+    "scored": 19,
+    "page": 27,
+    "groups": [
+      {
+        "concept": "brake-pedal-pressure",
+        "skills": [
+          "Relate pedal behavior to pressure generation",
+          "Evaluate booster rod clearance",
+          "Distinguish pressure bypass from external loss",
+          "Trace master cylinder leakage",
+          "Verify master cylinder hydraulic integrity",
+          "Relate drag to trapped line pressure",
+          "Assess rigid hydraulic line integrity",
+          "Identify flexible hose damage",
+          "Select a compatible line joint",
+          "Evaluate hydraulic line routing",
+          "Identify a brake pressure distribution fault",
+          "Evaluate brake pressure metering",
+          "Interpret load-sensitive proportioning",
+          "Verify pedal signals and warnings",
+          "Relate fluid condition to pedal travel",
+          "Select an air removal method for the circuit",
+          "Interpret circuit pressure measurements",
+          "Determine compatible fluid specification",
+          "Evaluate pedal linkage movement",
+          "Compare pedal response with assist available",
+          "Verify booster vacuum supply",
+          "Evaluate vacuum retention and assist",
+          "Trace hydraulic boost supply",
+          "Assess electronic pedal simulation"
+        ]
+      },
+      {
+        "concept": "stationary-brake-hold",
+        "skills": [
+          "Trace parking brake actuation",
+          "Verify holding adjustment",
+          "Check parking brake warning feedback",
+          "Identify the correct caliper service mode",
+          "Evaluate integrated parking brake adjustment"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A5.B",
+    "scored": 5,
+    "page": 28,
+    "groups": [
+      {
+        "concept": "drum-friction-geometry",
+        "skills": [
+          "Isolate hydraulic drum brake imbalance",
+          "Isolate a mechanical drum brake fault",
+          "Compare drum diameter to a service limit",
+          "Evaluate remaining machining allowance",
+          "Assess shoe return and adjustment hardware",
+          "Identify shoe support friction points",
+          "Evaluate wheel cylinder sealing",
+          "Verify shoe orientation and hardware",
+          "Establish initial shoe clearance",
+          "Verify wheel attachment after service",
+          "Distinguish bearing noise from shoe contact",
+          "Evaluate hub bearing adjustment and sealing"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A5.C",
+    "scored": 11,
+    "page": 29,
+    "groups": [
+      {
+        "concept": "disc-friction-and-runout",
+        "skills": [
+          "Distinguish pressure retention from a binding caliper",
+          "Interpret pad wear and mechanical drag",
+          "Determine compatible piston retraction method",
+          "Evaluate hydraulic sealing at the caliper",
+          "Verify free movement at the guides",
+          "Assess pad contact and retention",
+          "Determine caliper serviceability",
+          "Distinguish rotor runout from thickness variation",
+          "Evaluate rotor seating and replacement",
+          "Calculate available machining allowance",
+          "Verify pad and caliper assembly",
+          "Verify wheel retention after brake service",
+          "Determine friction surface bedding requirements",
+          "Separate hub noise from braking noise",
+          "Evaluate bearing support behind the disc",
+          "Compare braking vibration with a wheel-speed vibration"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A5.D",
+    "scored": 10,
+    "page": 29,
+    "groups": [
+      {
+        "concept": "braking-and-stability-feedback",
+        "skills": [
+          "Determine precautions for active brake control",
+          "Distinguish false intervention from friction loss",
+          "Interpret brake control warning behavior",
+          "Trace a brake controller input or output",
+          "Determine requirements for active hydraulic bleeding",
+          "Verify replacement controller initialization",
+          "Evaluate wheel and body motion signals",
+          "Relate tire configuration to intervention",
+          "Verify a repaired sensor circuit",
+          "Identify external inputs to brake intervention",
+          "Verify closed-loop operation after repair"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A6.A",
+    "scored": 13,
+    "page": 33,
+    "groups": [
+      {
+        "concept": "loaded-circuit-behavior",
+        "skills": [
+          "Reproduce an intermittent electrical symptom",
+          "Select the correct wiring information",
+          "Interpret voltage lost across a loaded connection",
+          "Relate branch current to dissipated power",
+          "Interpret a resistance measurement under valid conditions",
+          "Interpret a time-varying signal",
+          "Compare commanded and observed electrical output",
+          "Separate opens from resistive connections",
+          "Evaluate parked current after modules sleep",
+          "Distinguish protection device failure from overload",
+          "Trace a return path on a schematic"
+        ]
+      },
+      {
+        "concept": "vehicle-module-networks",
+        "skills": [
+          "Localize a missing network participant",
+          "Determine configuration required after module service"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A6.B",
+    "scored": 9,
+    "page": 33,
+    "groups": [
+      {
+        "concept": "battery-starting-load",
+        "skills": [
+          "Identify storage chemistry and voltage architecture",
+          "Distinguish storage failure from supply failure",
+          "Evaluate state of charge",
+          "Interpret a load or conductance result",
+          "Determine memory retention requirements",
+          "Select the specified charging mode",
+          "Evaluate battery cable interfaces",
+          "Identify auxiliary starting provisions",
+          "Separate command failure from cranking failure",
+          "Interpret starter draw under load",
+          "Compare voltage losses along the cranking path",
+          "Verify the starter command chain",
+          "Separate mechanical binding from insufficient current"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A6.C",
+    "scored": 5,
+    "page": 34,
+    "groups": [
+      {
+        "concept": "charging-and-energy-management",
+        "skills": [
+          "Interpret commanded versus delivered charging",
+          "Assess alternator drive condition",
+          "Evaluate regulated output voltage",
+          "Interpret output current under load",
+          "Verify regulation inputs and control",
+          "Localize loss across a charging connection",
+          "Check charging harness integrity",
+          "Evaluate generator installation and output"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A6.D",
+    "scored": 6,
+    "page": 34,
+    "groups": [
+      {
+        "concept": "visibility-circuit-control",
+        "skills": [
+          "Isolate external lamp output faults",
+          "Interpret aim and leveling requirements",
+          "Trace a lamp feed and return",
+          "Interpret turn and hazard operation",
+          "Verify directional signal actuation",
+          "Isolate a cabin illumination fault",
+          "Verify interior lighting controls",
+          "Separate trailer harness faults from vehicle lighting"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A6.E",
+    "scored": 17,
+    "page": 34,
+    "groups": [
+      {
+        "concept": "cabin-electrical-functions",
+        "skills": [
+          "Trace a missing driver information signal",
+          "Verify display and input hardware",
+          "Separate accessory command from motor response",
+          "Evaluate a convenience load circuit",
+          "Interpret a thermal accessory fault",
+          "Verify seat or glass heating output",
+          "Relate authorization state to access or starting",
+          "Assess an access control input",
+          "Identify a safety feature operating limitation",
+          "Verify safety feature interfaces using applicable precautions"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A7.A",
+    "scored": 21,
+    "page": 39,
+    "groups": [
+      {
+        "concept": "cabin-thermal-performance",
+        "skills": [
+          "Establish comparable HVAC test conditions",
+          "Interpret paired pressure and temperature readings",
+          "Relate sensory evidence to heat exchange",
+          "Select a compatible leak check",
+          "Identify refrigerant before recovery",
+          "Verify evacuation conditions",
+          "Evaluate contamination after component failure",
+          "Compare charge mass with the supplied target",
+          "Identify the correct lubricant and quantity",
+          "Evaluate cabin filtration restriction",
+          "Identify restraint precautions near the HVAC case",
+          "Interpret HVAC controller observations",
+          "Check applicability of HVAC service information",
+          "Select a test for a climate control signal",
+          "Verify service equipment is fit for use",
+          "Determine refrigerant disposition",
+          "Maintain refrigerant identity during storage",
+          "Identify contamination in stored refrigerant",
+          "Distinguish electrified HVAC service requirements",
+          "Separate heater supply from blend control faults",
+          "Relate fogging to airflow and moisture",
+          "Assess coolant heat delivery and condition",
+          "Evaluate heater circuit plumbing",
+          "Check coolant circulation and pressure retention",
+          "Interpret coolant temperature regulation",
+          "Verify air removal from a filled cooling system",
+          "Assess airflow across the heat exchangers",
+          "Evaluate heater valve response",
+          "Determine heater core flow",
+          "Assess supplemental electric heating or cooling"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A7.B",
+    "scored": 10,
+    "page": 40,
+    "groups": [
+      {
+        "concept": "refrigeration-heat-transfer",
+        "skills": [
+          "Distinguish protective shutdown from component failure",
+          "Interpret thermal or pressure protection response",
+          "Evaluate compressor drive alignment",
+          "Identify compressor drive and clutch architecture",
+          "Verify oil compatibility at the compressor",
+          "Assess compressor mounting and pumping",
+          "Evaluate displacement command response",
+          "Localize a refrigerant path restriction or leak",
+          "Assess condenser airflow",
+          "Evaluate heat rejection surfaces and sealing",
+          "Identify the moisture removal component",
+          "Evaluate variable refrigerant metering",
+          "Check fixed orifice condition",
+          "Assess evaporator airflow",
+          "Evaluate evaporator heat exchange",
+          "Determine condensate drainage condition",
+          "Interpret evaporator freeze protection",
+          "Evaluate service port sealing",
+          "Determine pressure relief integrity",
+          "Evaluate internal refrigerant heat exchange"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A7.C",
+    "scored": 19,
+    "page": 41,
+    "groups": [
+      {
+        "concept": "cabin-air-distribution",
+        "skills": [
+          "Localize a climate control circuit fault",
+          "Trace blower command and power",
+          "Trace compressor clutch control",
+          "Interpret climate control interlocks",
+          "Relate engine load to compressor control",
+          "Verify condenser fan command",
+          "Compare door request with actuator movement",
+          "Verify climate panel input",
+          "Distinguish linkage failure from vacuum loss",
+          "Evaluate manual control travel",
+          "Verify mechanical cable adjustment",
+          "Trace a vacuum actuator supply",
+          "Isolate a duct or door distribution fault",
+          "Compare zone temperature regulation",
+          "Evaluate blower response over its range",
+          "Locate uncommanded airflow diversion",
+          "Isolate a clutch command fault",
+          "Evaluate climate sensor plausibility",
+          "Verify door actuator feedback",
+          "Trace heater valve control",
+          "Evaluate vacuum and electric output devices",
+          "Determine climate module setup requirements",
+          "Verify actuator travel calibration",
+          "Trace missing network data for climate control"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A8.A",
+    "scored": 12,
+    "page": 44,
+    "groups": [
+      {
+        "concept": "driveability-observations",
+        "skills": [
+          "Reproduce a driveability condition",
+          "Select applicable engine control information",
+          "Separate mechanical from control faults",
+          "Relate vibration to engine operating state",
+          "Interpret abnormal exhaust observations",
+          "Interpret intake pressure behavior",
+          "Compare cylinder torque contributions",
+          "Interpret compression in test context",
+          "Localize an indicated cylinder leak",
+          "Select a waveform to resolve competing hypotheses",
+          "Evaluate valve clearance effects",
+          "Verify cam phase versus request",
+          "Relate oil condition to control response",
+          "Verify engine thermal state",
+          "Assess airflow and fan behavior",
+          "Trace a supporting circuit from a diagram",
+          "Evaluate supply stability under engine load",
+          "Separate starting from running faults",
+          "Interpret cranking current",
+          "Compare loaded starting and charging losses",
+          "Relate supply regulation to driveability",
+          "Evaluate generator drive integrity",
+          "Verify supply connections after repair"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A8.B",
+    "scored": 8,
+    "page": 45,
+    "groups": [
+      {
+        "concept": "spark-energy-and-timing",
+        "skills": [
+          "Separate spark loss from mixture or compression loss",
+          "Interpret ignition fault context",
+          "Trace coil primary control",
+          "Evaluate secondary insulation and conduction",
+          "Verify coil output under relevant conditions",
+          "Assess ignition reference signals",
+          "Evaluate ignition control module inputs"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A8.C",
+    "scored": 9,
+    "page": 45,
+    "groups": [
+      {
+        "concept": "mixture-and-gas-exchange",
+        "skills": [
+          "Isolate a mixture or flow fault",
+          "Compare fuel correction across operating loads",
+          "Evaluate tank and line integrity",
+          "Compare delivery capability with demand",
+          "Verify fuel pump command and supply",
+          "Interpret fuel pressure regulation",
+          "Evaluate throttle response and adaptation",
+          "Compare individual injector delivery",
+          "Assess intake filtration and restrictions",
+          "Check commanded airflow hardware",
+          "Isolate unmeasured air",
+          "Evaluate exhaust sealing and feedback components",
+          "Distinguish exhaust leakage from restriction",
+          "Compare requested and delivered boost"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A8.D1",
+    "scored": 1,
+    "page": 46,
+    "groups": [
+      {
+        "concept": "emissions-reaction-and-containment",
+        "skills": [
+          "Relate crankcase ventilation to mixture",
+          "Verify metered crankcase flow"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A8.D2",
+    "scored": 2,
+    "page": 46,
+    "groups": [
+      {
+        "concept": "emissions-reaction-and-containment",
+        "skills": [
+          "Relate recirculation flow to operating state",
+          "Interpret recirculation feedback",
+          "Trace recirculation actuation and passages"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A8.D3",
+    "scored": 2,
+    "page": 46,
+    "groups": [
+      {
+        "concept": "emissions-reaction-and-containment",
+        "skills": [
+          "Determine when secondary airflow should occur",
+          "Interpret air injection monitor data",
+          "Verify secondary air delivery",
+          "Evaluate catalyst monitor evidence under valid conditions"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A8.D4",
+    "scored": 3,
+    "page": 46,
+    "groups": [
+      {
+        "concept": "emissions-reaction-and-containment",
+        "skills": [
+          "Distinguish vapor leakage from uncommanded purge",
+          "Interpret vapor monitor conditions",
+          "Verify purge and containment hardware"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A8.E",
+    "scored": 13,
+    "page": 46,
+    "groups": [
+      {
+        "concept": "engine-control-feedback",
+        "skills": [
+          "Separate stored fault context from monitor completion",
+          "Determine monitor eligibility",
+          "Relate fault detection to the monitored condition",
+          "Choose a test when no fault code is stored",
+          "Compare commanded and actual control signals",
+          "Interpret sensor circuit readings",
+          "Verify controller supply under load",
+          "Determine controller setup requirements",
+          "Evaluate torque requests from related systems",
+          "Trace missing engine network information",
+          "Verify monitor completion after repair"
+        ]
+      }
+    ]
+  }
+]

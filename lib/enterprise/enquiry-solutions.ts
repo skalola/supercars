@@ -3,6 +3,7 @@ import type { Prisma } from "@prisma/client";
 import { runRecoveryAgent } from "./recovery-agent-runs";
 import { buildPartsSolution, expandSolutionContext, interpretSolutionRequest, reviseSolutionContext, type SolutionContext } from "@/modules/demand-recovery/domain/parts-solution";
 import type { SolutionVehicle } from "@/modules/demand-recovery/domain/parts-fitment";
+import { retailerAdviserAllows } from "@/modules/demand-recovery/domain/retailer-capabilities";
 
 export function prepareEnquirySolution(message: string, records: readonly unknown[], vehicle: SolutionVehicle, revision: string) {
   const context = interpretSolutionRequest(message, records, vehicle);
@@ -27,7 +28,7 @@ export async function continueEnquirySolution({ actor, key, input, previous, res
   const records = previous.records as unknown[];
   const revised = reviseSolutionContext(input.message, context, records, clarification);
   const next = expandSolutionContext(revised ?? context, records, revision);
-  const askingForQuote = /\b(?:prepare|draft|review)\b.*\bquote\b/i.test(input.message);
+  const askingForQuote = retailerAdviserAllows("PREPARE_DRAFT", "DRAFT") && /\b(?:prepare|draft|review)\b.*\bquote\b/i.test(input.message);
   const explanation = !askingForQuote && !revised
     ? "The saved selection is shown below. You can name a candidate, change a component quantity, or state a product preference." : undefined;
   return runRecoveryAgent({

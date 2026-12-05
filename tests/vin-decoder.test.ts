@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { decodeVinWithNhtsa } from "../lib/vehicles/vin-decoder";
-import { getDecodedVinIdentity } from "../lib/vehicles/public-vin-lookup";
+import { getDecodedVinIdentity } from "../lib/vehicles/vin-identity";
 
 test("VIN decoder returns the raw NHTSA record", async () => {
   let requestedUrl = "";

@@ -4,6 +4,7 @@ import { authorizeEnterpriseRoute } from "@/lib/enterprise/commercial-route";
 import { recordEnterpriseAudit } from "@/lib/enterprise/commercial-api-access";
 import { getPrismaIntelligenceRepositories } from "@/lib/enterprise/intelligence-repositories";
 import { nhtsaVinIdentityProvider, prismaVehicleCatalogResolver } from "@/lib/vehicles/vehicle-resolution-adapters";
+import { captureReview, reviewActuatorInput } from "@/modules/mechanic-intelligence/application/review-actuator-input";
 import { evaluateCommercialIntelligence } from "@/modules/intelligence-orchestration/application/evaluate-intelligence";
 import { sandboxIntelligenceRepositories } from "@/modules/intelligence-orchestration/infrastructure/sandbox-repositories";
 import type { IntelligenceProduct } from "@/modules/intelligence-orchestration/domain/contracts";
@@ -33,17 +34,26 @@ const requestSchema = z.object({
   symptoms: z.array(symptomSchema).max(20).optional(), findings: z.array(findingSchema).max(20).optional(), partId: z.string().uuid().optional(),
 }).strict();
 
+const pilotCapture = z.strictObject({ product: z.literal("MECHANIC"), vehicle: vehicleSchema, input: captureReview });
+const pilotRequests = z.union([requestSchema, pilotCapture]);
+
 export async function POST(request: Request) {
   const requestId = enterpriseRequestId(request.headers.get("x-request-id"));
-  const parsed = requestSchema.safeParse(await safeJson(request));
+  const enableCapture = process.env.MECHANIC_PROVIDER_EVALUATION_ENABLED === "true" && process.env.VERCEL_ENV !== "production";
+  const parsed = (enableCapture ? pilotRequests : requestSchema).safeParse(await safeJson(request));
   if (!parsed.success) return NextResponse.json(enterpriseError({
     requestId, code: "INVALID_REQUEST", message: "The intelligence evaluation request is invalid.",
     fieldIssues: parsed.error.issues.map((issue) => ({ field: issue.path.join("."), message: issue.message })),
   }), { status: 400 });
 
   const policy = productPolicy(parsed.data.product);
+  if ("input" in parsed.data) policy.operation = "mechanic.capture.review";
   const access = await authorizeEnterpriseRoute({ request, requestId, resource: policy.resource, operation: policy.operation });
   if (access instanceof Response) return access;
+  if ("input" in parsed.data && access.principal.environment !== "test") {
+    await audit(request, requestId, access.principal, policy, "DENIED", 403);
+    return NextResponse.json(enterpriseError({ requestId, code: "TEST_KEY_REQUIRED", message: "Capture review requires a sandbox credential." }), { status: 403 });
+  }
   const sandboxVehicleAllowed = parsed.data.product === "SERVICE" && access.principal.environment === "test"
     ? canEvaluateSandboxServiceVehicle(parsed.data.vehicle)
     : canResolveSandboxVehicle(access.principal.environment, parsed.data.vehicle);
@@ -62,6 +72,13 @@ export async function POST(request: Request) {
     return NextResponse.json(enterpriseError({ requestId, code: "MANUFACTURER_RESTRICTED", message: "The credential does not permit this manufacturer." }), { status: 403 });
   }
 
+  if ("input" in parsed.data) {
+    const data = reviewActuatorInput(parsed.data.input);
+    await audit(request, requestId, access.principal, policy, "ALLOWED", 200);
+    return NextResponse.json(enterpriseSuccess({ requestId, data,
+      usage: { operation: policy.operation, units: 1, remaining: access.remaining, resetsAt: access.resetsAt.toISOString() },
+    }), { headers: { "Cache-Control": "private, no-store" } });
+  }
   const evaluation = await evaluateCommercialIntelligence({
     request: parsed.data,
     resolution,

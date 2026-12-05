@@ -1,4 +1,9 @@
 import { getDiagnosticCodeReference } from "./diagnostic-code-reference";
+import { mechanic100Sources } from "./mechanic-100-sources";
+
+const { fordIdleTrim, epaMonitorReadiness } = mechanic100Sources;
+const leanIdleClue = /\b(?:rough|worse|surges?|stalls?)\s+at\s+idle\b|\b(?:fuel )?trims?\b[^.!?]{0,28}\b(?:high|positive) at idle\b/i;
+const catalystMonitorIncomplete = /\b(?:catalyst|cat) (?:readiness )?monitor (?:is |says |shows )?(?:not ready|incomplete|has not run|hasn't run)\b/i;
 
 type InspectionRule = {
   priority: number;
@@ -9,6 +14,12 @@ type InspectionRule = {
 
 const inspectionRules: readonly InspectionRule[] = [
   {
+    priority: 60,
+    applies: (codes) => codes.includes("P0234") && codes.includes("P0299"),
+    check: "Save the freeze frame and status for each boost code separately. Underboost and overboost may have occurred at different times. Compare the target, measured pressure and control command within each event.",
+    source: { label: mechanic100Sources.vwBoostSignals.title, href: mechanic100Sources.vwBoostSignals.href },
+  },
+  {
     priority: 30,
     applies: (codes) => codes.includes("P0171") && codes.includes("P0174"),
     check: "Both banks reported lean. Check what they share, such as the intake air path and fuel supply, before testing or replacing a sensor on either bank.",
@@ -16,9 +27,15 @@ const inspectionRules: readonly InspectionRule[] = [
   },
   {
     priority: 40,
-    applies: (codes, text) => codes.includes("P0171") && codes.includes("P0174") && /\b(?:rough|worse|surges?|stalls?)\s+at\s+idle\b/i.test(text),
-    check: "Since it runs worse at idle, tell the shop to compare fuel trims at idle and at higher engine speed. That pattern helps distinguish unmetered intake air from faults that persist under load.",
-    source: { label: "Ford example of using fuel trims to investigate intake leaks", href: "https://static.nhtsa.gov/odi/inv/2012/INRD-PE12033-57256P.PDF#page=12" },
+    applies: (codes, text) => (codes.includes("P0171") || codes.includes("P0174")) && leanIdleClue.test(text),
+    check: "Ask the shop to compare fuel trims at idle and at higher engine speed for the same bank. If the correction eases away from idle, have it look for an intake leak and verify the source.",
+    source: { label: fordIdleTrim.title, href: fordIdleTrim.href },
+  },
+  {
+    priority: 45,
+    applies: (codes, text) => (codes.includes("P0420") || codes.includes("P0430")) && catalystMonitorIncomplete.test(text),
+    check: "A catalyst monitor that is not ready has yet to finish its evaluation. Save the full scan and wait for a valid completed monitor result before judging the catalyst from this scan.",
+    source: { label: epaMonitorReadiness.title, href: epaMonitorReadiness.href },
   },
   {
     priority: 50,

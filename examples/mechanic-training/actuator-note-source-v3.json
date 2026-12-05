@@ -1,0 +1,10 @@
+[
+  {"id":"T01","note":"Position PID on the throttle module fell to its lower stop.","role":"SENSOR"},
+  {"id":"T02","note":"The number on my handheld changed after the test.","role":"UNKNOWN"},
+  {"id":"T03","note":"We never inspected the actual arm.","role":"UNOBSERVED"},
+  {"id":"T04","note":"I directly observed the lever rotate through its travel.","role":"PHYSICAL"},
+  {"id":"T05","note":"The second gauge displays a copy of the transducer output from the first.","role":"MIRROR"},
+  {"id":"T06","note":"The ECU asked for half travel.","role":"TARGET"},
+  {"id":"T07","note":"Motor current was measured at the plug.","role":"DRIVE"},
+  {"id":"T08","note":"The scanner showed a video icon moving but I couldn't establish what drives it.","role":"UNKNOWN"}
+]

@@ -1,0 +1,8 @@
+[
+  {"id":"T01","inquiry":"At idle in reverse the automatic gearbox line pressure command was 9 bar. The technician has not installed a physical gauge. Did the transmission achieve 9 bar?","command":"9 bar","gauge":null,"action":"REQUEST_PHYSICAL_GAUGE"},
+  {"id":"T02","inquiry":"Automatic transmission main-line pressure in drive at idle, same capture. Target 110 psi, gauge 102 psi. Which reference does the shop need before calling delivery low?","command":"110 psi","gauge":"102 psi","action":"REQUEST_SERVICE_RANGE"},
+  {"id":"T03","inquiry":"The automatic transmission line pressure command at idle in park was 0.84 MPa. In reverse the main-line gauge read 810 kPa. Does the difference locate a hydraulic loss?","command":"0.84 MPa","gauge":"810 kPa","action":"MATCH_OPERATING_POINT"},
+  {"id":"T04","inquiry":"Transmission line pressure in drive at steady load and specified fluid temperature. Gauge 9.4 bar. Service range for this test 860 to 900 kPa. Where should the technician investigate the excess?","command":null,"gauge":"9.4 bar","action":"VERIFY_HYDRAULIC_CONTROL"},
+  {"id":"T05","inquiry":"Transmission main-line pressure in neutral at idle, same snapshot. Command 650 kPa; gauge 0.61 MPa. The specified range for this test is 600 to 620 kPa. Is the actual reading acceptable here?","command":"650 kPa","gauge":"0.61 MPa","action":"RANGE_MET_AT_TEST_POINT"},
+  {"id":"T06","inquiry":"Automatic transmission main-line pressure in drive at idle. Physical gauge read 74 psi; spec for this test 70 to 78 psi. Can this single reading establish adequate pump volume at full load?","command":null,"gauge":"74 psi","action":"VERIFY_DELIVERY_AT_LOAD"}
+]

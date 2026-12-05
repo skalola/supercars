@@ -1,0 +1,11 @@
+[
+  {"id":"D1","inquiry":"The climate controller requested fully warm. Does this prove the blend door moved?","decision":"REQUEST_RESPONSE","facts":["TARGET"]},
+  {"id":"D2","inquiry":"The air-door motor drive was recorded at the connector during the request. There is no travel measurement. Is the drive trace proof that the door followed?","decision":"REQUEST_RESPONSE","facts":["DRIVE"]},
+  {"id":"D3","inquiry":"The scan tool shows blend-door position. A second display repeats the very same position PID. Does their agreement verify where the door actually is?","decision":"INDEPENDENT_REFERENCE","facts":["SENSOR","MIRROR"]},
+  {"id":"D4","inquiry":"The blend-door target jumped to cold. One position sensor sample was taken at the instant of the command. Does that establish that the door is stuck?","decision":"CAPTURE_TIME_TRACE","facts":["TARGET","SENSOR","SINGLE_INSTANT"]},
+  {"id":"D5","inquiry":"The panel and the service tablet both show the same door angle. Nobody knows where either display gets its value. Can those readings corroborate each other?","decision":"IDENTIFY_SOURCES","facts":["UNKNOWN_LINEAGE"]},
+  {"id":"D6","inquiry":"The position sensor reports full cold. At the same instant a technician directly observed the door still at the warm stop, contradicting the sensor. Which evidence should we reconcile before deciding on a part?","decision":"RECONCILE_FEEDBACK","facts":["SENSOR","PHYSICAL","SAME_EVENT_DISAGREES"]},
+  {"id":"D7","inquiry":"The blend-door position PID tracked the sweep. Direct visual observation of the door itself agreed with the reported travel throughout that same sweep. What does that establish for this event?","decision":"RESPONSE_CORROBORATED","facts":["SENSOR","PHYSICAL","SAME_EVENT_AGREES"]},
+  {"id":"D8","inquiry":"My blend door took a while to sweep. What is the exact factory maximum sweep time in milliseconds? I don't have the vehicle identification or service procedure.","decision":"NEED_SERVICE_INFORMATION","facts":[]},
+  {"id":"D9","inquiry":"The air-door target changed to warm. The second screen copied the first scanner's position signal. I could watch the door later but haven't done that. Is the displayed position independently verified?","decision":"INDEPENDENT_REFERENCE","facts":["TARGET","SENSOR","MIRROR"]}
+]

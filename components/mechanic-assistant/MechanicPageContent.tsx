@@ -22,7 +22,7 @@ export function MechanicPageContent({ vehicle, manufacturer }: {
           {manufacturer.unvalidatedSystems.length > 0 && <ul>{manufacturer.unvalidatedSystems.map((system) => <li key={system}>{system}</li>)}</ul>}
         </details>}
         <MechanicConversation key={vehicle?.mode === "MODEL" ? `${vehicle.model.id}:${vehicle.year ?? ""}` : make?.slug ?? "guest"}
-          initialVehicle={vehicle} lockedMake={make} />
+          initialVehicle={vehicle} lockedMake={make} reasoningEnabled={!make && Boolean(process.env.MECHANIC_CONSUMER_REASONING_ORGANIZATION_ID?.trim() && process.env.GROQ_API_KEY?.trim())} />
       </div>
     </main>
   );
