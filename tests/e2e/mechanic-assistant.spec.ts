@@ -1682,3 +1682,19 @@ test("compares a block deck gap with a follow-up limit on mobile", async ({ page
   await expect(page.getByText(/0.04 mm above the supplied limit/i)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("compares unloaded ARP rod bolt lengths across turns on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/mechanic");
+  const start = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await start.fill("Can I reuse this ARP connecting rod bolt?");
+  await start.press("Enter");
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("Original free length 2.5000 inch.");
+  await follow.press("Enter");
+  await expect(page.getByText(/what is the current free length/i)).toBeVisible();
+  await follow.fill("Current free length 2.5010 inch.");
+  await follow.press("Enter");
+  await expect(page.getByText(/permanent growth is 0.001 in. replace this bolt/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

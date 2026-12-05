@@ -12,6 +12,7 @@ export const aseGuide = {
 // A candidate supports a part of this specific task. Other numbering in the
 // same category does not inherit that evidence. Model-specific scope travels with it.
 const taskEvidence: Record<string, string> = {
+  "A1.C.4": "engine-fastener-joint-specific-reuse",
   "A1.C.3": "block-deck-flatness-path-and-temperature",
   "A1.C.2": "short-block-teardown-location-record",
   "A1.C.1": "replacement-engine-fill-and-prime",
@@ -64,6 +65,7 @@ const taskEvidence: Record<string, string> = {
 
 // Retain the existing diagnostic-family candidate alongside its measurement evidence.
 const supportingAssertions: Record<string, readonly string[]> = {
+  "A1.C.4": ["dd-main-cap-bolt-length-inspection", "dd-rod-cap-new-bolts", "vk56-rod-bolt-revision-and-pair", "arp-rod-bolt-unloaded-permanent-elongation", "arp-fastener-condition-and-history", "head-bolt-yield-and-reuse-policy", "head-bolt-diameter-at-inspection-points"],
   "A1.C.3": ["block-deck-erosion-sealing-land", "block-deck-machining-history-and-allowance", "block-liner-deck-leak-evidence", "block-porosity-and-shared-fluid-boundaries", "block-wall-external-leak-origin", "gallery-plug-leak-origin"],
   "A1.C.2": ["connecting-rod-cap-pair-and-orientation", "rod-big-end-size-code-and-cylinder-identity", "fracture-face-registration", "main-cap-machined-saddle-and-direction", "bearing-shell-as-found-half-and-journal", "bearing-shell-oil-feed-registration", "piston-cylinder-and-reference-direction", "installed-bearing-diametral-clearance"],
   "A1.C.1": ["distributor-drive-pump-priming", "external-preluber-and-gallery-response", "start-inhibited-engine-oil-priming", "prestart-priming-evidence", "replacement-engine-oil-circuit-carryover", "engine-transmission-mating-alignment"],

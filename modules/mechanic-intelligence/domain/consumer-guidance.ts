@@ -1,3 +1,4 @@
+import { engineFastenerReuse } from "./engine-fastener-reuse";
 import { blockDeckGuidance } from "./block-deck-guidance";
 import { blockTeardownGuidance } from "./block-teardown-guidance";
 import { engineInstallationGuidance } from "./engine-installation-guidance";
@@ -171,6 +172,8 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   if (stemSeal) return stemSeal;
   if (retention) return retention;
   if (accessory) return accessory.guidance;
+  const fastener = engineFastenerReuse(observations);
+  if (fastener) return fastener;
   const teardown = blockTeardownGuidance(observations);
   if (teardown) return teardown;
   const installation = engineInstallationGuidance(observations);
