@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { blindReview } from "../scripts/mechanic-transfer/review";
 import fixture from "../examples/mechanic-training/circuit-transfer-holdout-v1.json";
-import { assess, casesSchema, generationSchema, makePrompt, selectedKey } from "../scripts/mechanic-transfer/experiment";
+import { assess, casesSchema, generationSchema, makePrompt, renderProposal, selectedKey } from "../scripts/mechanic-transfer/experiment";
 
 const cases = casesSchema.parse(fixture);
 test("automatic evidence depends only on the inquiry and distinguishes the test method from the component", () => {
@@ -46,7 +46,17 @@ test("pilot runner uses the local inference port and the decoder receives the sc
   const { pilotEndpoint } = await import("../scripts/mechanic-transfer/pilot-model");
   assert.equal(pilotEndpoint("18174"), "http://127.0.0.1:18174");
   for (const port of ["0", "65536", "18174/other", "https://example.com"]) assert.throws(() => pilotEndpoint(port));
-  assert.deepEqual(generationSchema.required, ["decision", "nextTest", "answer", "evidenceIds"]);
+  assert.deepEqual(generationSchema.required, ["plan", "evidenceIds"]);
   assert.equal(generationSchema.additionalProperties, false);
-  assert.ok(JSON.stringify(generationSchema.properties?.nextTest).includes("VERIFY_ISOLATION_THEN_RETEST"));
+  assert.ok(JSON.stringify(generationSchema.properties?.plan).includes("energizedOhms"));
+});
+
+test("one selected interpretation produces the structured action and the mechanic’s displayed instruction", () => {
+  const output = renderProposal(JSON.stringify({ plan: "returnWithin", evidenceIds: ["chapter"] }));
+  assert.equal(output?.nextTest, "CHECK_FEED_UNDER_LOAD");
+  assert.match(output!.answer, /return loss.*positive feed/);
+  assert.deepEqual(output?.evidenceIds, ["chapter"]);
+  assert.equal(renderProposal('{"plan":"returnWithin","answer":"Replace it","evidenceIds":[]}'), undefined);
+  assert.equal(renderProposal('{"plan":"missing-part","evidenceIds":[]}'), undefined);
+  assert.equal(renderProposal('{"plan":"unclear","evidenceIds":[]}')?.nextTest, "CLARIFY_MEASUREMENT");
 });

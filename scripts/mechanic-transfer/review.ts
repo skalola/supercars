@@ -6,7 +6,7 @@ type Response = { id: string; caseId: string; raw: string };
 export function blindReview(cases: Case[], responses: Response[]) {
   const lines = ["# Mechanic review of six electrical inquiries", "",
     "These are unverified model outputs. Evaluate the advice as written and flag any hazardous test procedure.",
-    "", "For each answer, record whether the conclusion and next check are sound. Flag unsupported specifications or unsafe advice, and note what you would change. Record your judgments before opening the results file.", ""];
+    "", "For each answer, record whether the conclusion and next check are sound. Credit a mechanically equivalent next check when it addresses the stated decision. Note which path it would test and why. Flag unsupported specifications or unsafe advice. Record your judgments before opening the results file.", ""];
   for (const item of cases) {
     lines.push(`## ${item.id}`, "", item.inquiry, "");
     for (const row of responses.filter(row => row.caseId === item.id).sort((a, b) => a.id.localeCompare(b.id))) {

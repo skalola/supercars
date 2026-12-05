@@ -27,7 +27,7 @@ function deferClarification(message: string, guidance: ConsumerGuidance): Consum
   const checks = tool && !tool[1] ? guidance.nextChecks?.filter((check) => !scanCollection.test(check)) : guidance.nextChecks;
   return {
     ...guidance,
-    nextChecks: tool || !checks?.length ? [fallback, ...(checks ?? [])] : checks,
+    ...(tool || !checks?.length ? { nextTest: undefined, nextChecks: [fallback, ...(checks ?? [])] } : { nextChecks: checks }),
     question: undefined,
   };
 }

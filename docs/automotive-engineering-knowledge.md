@@ -721,7 +721,7 @@ Use a new private output directory for each run. For the Apple control, pass `ap
 node --import tsx scripts/mechanic-transfer/run.ts /private/tmp/scd-transfer-v2-new pilot-local
 ```
 
-For the prior-system control on the same six inquiries, use a separate checkout of commit `123e0ee` and substitute the v2 evaluation file for that checkout's v1 fixture before running its original Apple driver. The current benchmark uses v2. The original v1 experiment is reproducible from that commit.
+For the prior-system control on the same six inquiries, use a separate checkout of commit `123e0ee` and substitute the v2 evaluation file for that checkout's v1 fixture before running its original Apple driver. The v2 experiment is reproducible at `67529a9`. The original v1 experiment is reproducible at `123e0ee`.
 
 **Results on the frozen v2 cases.** All 54 calls ran locally. The previous Apple implementation is the paired control on the same questions. Those two runs changed both retrieval and decoding. The three evidence arms within each run isolate the effect of supplying evidence.
 
@@ -738,3 +738,24 @@ Across the six cases, automatic evidence selection agreed with the prespecified 
 The pilot used the verified MXFP4 weights (SHA-256 `8ecb5d4ad6172c63f9cbf1a07a04e525985a8a11a6e516da02b674c4010de716`) with llama.cpp build `b13002-e339c7d31`, the model's Harmony template, low reasoning effort and a reasoning budget of 128. Its 18 raw receipts have SHA-256 `0ed1ef7a88f1c8315a6c604a77ff3054e32899c68848d8dcf2a19a6efc8b1e08`. Hosted Groq latency, accounting and answer parity remain unmeasured. [Model distribution](https://ollama.com/library/gpt-oss:20b)
 
 **Continue to hold broad ingestion.** One additional exact answer on six cases warrants a follow-up. Review disagreement between the action label and the explanation, distinguish a completed test from the decision now being asked, and allow for mechanically equivalent next tests during blinded review. Use fresh cases for the next comparison. The fixed A1–A8 assessment remains at four correct and 34 unanswered.
+
+### Foundation sprint 4 follow-up — measurement intent and action consistency
+
+The reference Assistant distinguishes a completed continuity measurement from a question about operating current. For supported electrical readings, the admin evaluation response includes an optional `guidance.nextTest`. Its first displayed check uses the text associated with that action. A reported return loss within the vehicle limit under load directs the technician to the positive feed. A resistance reading on a powered circuit calls for isolation and a zero-voltage check before retesting. The deterministic route uses the existing source references.
+
+In the local transfer experiment, the model selects a bounded circuit plan and any evidence IDs it used. The selected plan supplies the conclusion, action code and technician-facing text. The vocabulary includes inconclusive evidence, both sides of the circuit, and both within-limit and excessive-loss findings. Raw model selections remain available in the receipts. A wrong selection produces consistent but mechanically wrong advice. Human review must assess that distinction.
+
+The six v3 inquiries and strict scoring keys were frozen before model execution (SHA-256 `6fe13e018527f96b659e904770d026e8128b2de7931647b98fcfb0796ebdb0d0`). They are fresh phrasings within the same narrow electrical scope. To reproduce the paired control, copy the v3 file over the v2 fixture in a clean checkout of `67529a9`. Run each checkout’s transfer driver against the same local model and internal review database, with a separate new output directory for each invocation. Each implementation makes 18 calls. The model sees the inquiry, its plan or response vocabulary, and the evidence selected for the arm. Scoring requires exact agreement on the conclusion and action plus valid citations. The blind review packet allows the owner to credit a mechanically equivalent test separately.
+
+The direct admin evaluation service produced the expected machine-readable next check in five of six v3 cases with zero provider calls. The repeated starter feed-loss measurement still produced general guidance. This is a regression check: inspection of the deterministic outputs informed a routing fix for an installation-specific voltage-drop limit and adjustments to how measurement reports are scoped. The fixed 38-item A1–A8 development assessment remained byte-for-byte identical at four correct and 34 unanswered.
+
+| Local GPT-OSS-20B on v3 | No evidence | Automatic evidence | Manually selected evidence | Valid format |
+|---|---:|---:|---:|---:|
+| Previous implementation | 3/6 | 3/6 | 3/6 | 18/18 |
+| Bounded plan selection | 2/6 | 1/6 | 1/6 | 18/18 |
+
+**Keep the model candidate in evaluation.** Automatic selection matched the prespecified evidence on six cases, up from four. In the revised automatic arm, F01 selected a broader loaded-path check, F02 reversed the measured side, and F03 chose the correct mechanical check but cited an ID it had not received. F04 was fully correct. F05 and F06 asked for clarification despite enough information to choose a more specific answer. The revised automatic arm used 3,928 prompt and 500 completion tokens, compared with 2,163 and 1,014. The shorter answers increased total tokens because the plan descriptions enlarged the prompt.
+
+Replaying the two previously observed failures produced the expected action on R02. On R06 the candidate recognized unproven capacity and chose a targeted feed test. Its exact score remains a miss against the original two-path key. Mechanic adjudication is pending. All inference ran locally. The v3 raw receipts have SHA-256 `b6c198740a62567e65e300dc93865860fb8c9e72614b7e52d0c7a03af24da0bb` for the control and `8b3a1ff62dbefc7b6e0d935f1e3dd65611f90055e4d7b1d49c03f2ce3a2e4575` for the candidate.
+
+The next comparison should extract the measured endpoints, load state, comparison and requested decision before selecting the next test. Constrain citations to evidence actually supplied, retain an explicit unknown state, and evaluate on unseen cases before expanding the source collection. These electrical checks do not establish ASE readiness.

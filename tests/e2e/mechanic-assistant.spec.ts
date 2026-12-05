@@ -1754,3 +1754,12 @@ test("keeps the component but switches to resistance-meter setup on a follow-up"
   await expect(page.getByText(/verify zero voltage, then repeat/)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("answers the operating-current question after a bench test", async ({ page }) => {
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("The starter feed lead passed a continuity test on the bench. Can it carry operating current?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/meter’s small test current/)).toBeVisible();
+  await expect(page.getByText(/check the positive feed voltage drop/)).toBeVisible();
+});

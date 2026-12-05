@@ -1,23 +1,34 @@
 import { z } from "zod";
+import { circuitPlanIds, circuitTestPlan } from "@/modules/mechanic-intelligence/domain/circuit-test-plan";
 import { circuitChapterKey } from "@/modules/mechanic-intelligence/domain/circuit-measurement-method";
 
-const decisions = z.enum(["CAPACITY_UNPROVEN", "RETURN_LESS_SUSPECT", "FEED_MORE_SUSPECT", "INVALID_RESISTANCE_TEST", "SPECIFICATION_UNKNOWN", "COMPONENT_CONFIRMED"]);
-const tests = z.enum(["LOCALIZE_FEED_LOSS", "VERIFY_ISOLATION_THEN_RETEST", "CHECK_LOADED_PATHS", "IDENTIFY_CONFIGURATION_AND_SOURCE", "CHECK_FEED_UNDER_LOAD", "REPLACE_COMPONENT"]);
+const decisions = z.enum(["CAPACITY_UNPROVEN", "RETURN_LESS_SUSPECT", "FEED_MORE_SUSPECT", "INVALID_RESISTANCE_TEST", "SPECIFICATION_UNKNOWN", "COMPONENT_CONFIRMED", "FEED_LESS_SUSPECT", "RETURN_MORE_SUSPECT", "EVIDENCE_INSUFFICIENT"]);
+const tests = z.enum(["LOCALIZE_FEED_LOSS", "VERIFY_ISOLATION_THEN_RETEST", "CHECK_LOADED_PATHS", "IDENTIFY_CONFIGURATION_AND_SOURCE", "CHECK_FEED_UNDER_LOAD", "REPLACE_COMPONENT", "CHECK_RETURN_UNDER_LOAD", "LOCALIZE_RETURN_LOSS", "CLARIFY_MEASUREMENT"]);
 export const casesSchema = z.array(z.strictObject({
   id: z.string(), inquiry: z.string().min(1).max(500), decision: decisions, nextTest: tests, gold: z.string().nullable(),
 })).length(6);
 export const instructions = [
-  "You advise an automotive technician. Interpret only the reported measurements and configuration. Choose the best conclusion and next test.",
-  "Reply with one JSON object containing decision, nextTest, answer (one or two sentences explaining why), and evidenceIds (an array of supplied IDs actually used).",
-  "decision must be one of " + decisions.options.join(", ") + ".",
-  "nextTest must be one of " + tests.options.join(", ") + ".",
-  "Give one concrete next check. Separate what was measured from assumptions and defer application-specific thresholds to the identified service procedure.",
-  "Use an empty array when no supplied evidence was used. A source may be irrelevant or insufficient. Do not invent limits.",
-].join(" ");
+  "Advise an automotive technician. Select one measurement interpretation and action plan for the present question.",
+  "Separate an earlier bench or unloaded observation from what still needs testing. Identify the measured side, whether current flowed and whether a vehicle-specific limit was supplied.",
+  "Use unclear when none of the interpretations is supported. Return plan and evidenceIds. Cite only supplied IDs used for the decision.",
+  ...circuitPlanIds.map(id => {
+    const plan = circuitTestPlan(id);
+    return id + " = " + plan.interpretation + " " + plan.check;
+  }),
+].join("\n");
 export const answerSchema = z.strictObject({
   decision: decisions, nextTest: tests, answer: z.string().trim().min(1).max(2000), evidenceIds: z.array(z.string()).max(4),
 });
-export const generationSchema = z.toJSONSchema(answerSchema, { target: "draft-7" });
+const proposalSchema = z.strictObject({ plan: z.enum(circuitPlanIds), evidenceIds: answerSchema.shape.evidenceIds });
+export function renderProposal(raw: string) {
+  let input: unknown;
+  try { input = JSON.parse(raw); } catch { return; }
+  const parsed = proposalSchema.safeParse(input);
+  if (!parsed.success) return;
+  const { decision, nextTest, interpretation, check } = circuitTestPlan(parsed.data.plan);
+  return { decision, nextTest, answer: interpretation + " " + check, evidenceIds: parsed.data.evidenceIds };
+}
+export const generationSchema = z.toJSONSchema(proposalSchema, { target: "draft-7" });
 export type Case = z.infer<typeof casesSchema>[number];
 export type Arm = "none" | "automatic" | "manual";
 export type Evidence = { key: string; statement: string; condition: string; limitation: string };

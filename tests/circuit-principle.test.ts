@@ -60,8 +60,34 @@ test("the meter method takes precedence over a known load and missing factory da
   assert.match(ohms.nextChecks![0], /isolate.*verify zero voltage.*repeat/);
   assert.equal(getConsumerGuidance("What is the factory limit for voltage drop at this starter?").title,
     "Identify the circuit before selecting a limit");
+  assert.equal(getConsumerGuidance("Which OEM voltage drop limit applies to the blower on this engine swap installation?").nextTest,
+    "IDENTIFY_CONFIGURATION_AND_SOURCE");
   assert.match(getConsumerGuidance("The in-tank lift unit connector shows battery voltage unplugged.").detail,
     /cannot establish current-carrying ability/);
   assert.notEqual(getConsumerGuidance("High-voltage starter-generator resistance reading").title, ohms.title);
   assert.equal(getConsumerGuidance("The fuel pump resistance reading was erratic and I smell raw fuel.").urgency, "IMMEDIATE");
+});
+
+test("bench continuity and the operating-current question select the same action for readers and clients", () => {
+  const bench = "The starter feed lead passed a continuity test on the bench.";
+  for (const observations of [[bench + " Does it carry operating current?"], [bench, "Does it carry operating current?"]]) {
+    const guidance = circuitMeasurementGuidance(observations)!;
+    assert.equal(guidance.nextTest, "CHECK_FEED_UNDER_LOAD");
+    assert.match(guidance.nextChecks![0], /positive feed voltage drop under/);
+    assert.match(guidance.detail, /small test current/);
+  }
+  const powered = circuitMeasurementGuidance(["The powered blower circuit had an ohms reading. Can it carry operating current?"]);
+  assert.equal(powered?.nextTest, "VERIFY_ISOLATION_THEN_RETEST");
+  const followUp = circuitMeasurementGuidance(["The starter ohms reading was taken while powered.", "Can it carry normal current?"]);
+  assert.equal(followUp?.nextTest, "VERIFY_ISOLATION_THEN_RETEST");
+});
+
+test("a measured return path within spec leads to checking the feed, while competing conditions stay unresolved", () => {
+  const measured = "Under load the shop measured from the starter housing to the negative battery post.";
+  const result = getConsumerGuidance(measured + " The reading was within the limit. What next?");
+  assert.equal(result.nextTest, "CHECK_FEED_UNDER_LOAD");
+  assert.match(result.nextChecks![0], /positive feed/);
+  for (const extra of ["The feed reading was within the limit.", "Was the reading within the limit?", "The reading was above the limit or within the limit."]) {
+    assert.equal(getConsumerGuidance(measured + " " + extra).nextTest, undefined);
+  }
 });

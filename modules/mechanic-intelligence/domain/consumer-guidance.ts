@@ -1,3 +1,4 @@
+import type { circuitTestPlan } from "./circuit-test-plan";
 import { circuitMeasurementGuidance } from "./circuit-measurement-guidance";
 import { pistonOilDelivery } from "./piston-oil-delivery";
 import { engineFastenerReuse } from "./engine-fastener-reuse";
@@ -55,6 +56,7 @@ export type ConsumerGuidance = {
   detail: string;
   topic?: "DIAGNOSTIC_CODE";
   nextChecks?: readonly string[];
+  nextTest?: ReturnType<typeof circuitTestPlan>["nextTest"];
   repairPaths?: readonly string[];
   otherCodes?: readonly string[];
   vehicleReferences?: readonly DiagnosticBulletinLink[];
@@ -173,6 +175,9 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   const stemSeal = valveStemSealGuidance(rawFollowUp ?? rawSymptom, rawFollowUp ? rawSymptom : undefined);
   if (stemSeal) return stemSeal;
   if (retention) return retention;
+  const circuitMeasurement = circuitMeasurementGuidance(observations);
+  // An explicit request for a circuit limit can mention the engine installation as context.
+  if (circuitMeasurement?.nextTest === "IDENTIFY_CONFIGURATION_AND_SOURCE") return circuitMeasurement;
   if (accessory) return accessory.guidance;
   const pistonOil = pistonOilDelivery(observations);
   if (pistonOil) return pistonOil;
@@ -190,7 +195,6 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   if (mechanicalMeasurement) return mechanicalMeasurement;
   if (electricalCircuit) return electricalCircuit;
   if (startingCharging) return startingCharging;
-  const circuitMeasurement = circuitMeasurementGuidance(observations);
   if (circuitMeasurement) return circuitMeasurement;
   const batteryMeasurement = getBatteryMeasurementGuidance(rawSymptom, rawFollowUp);
   if (batteryMeasurement) return batteryMeasurement;

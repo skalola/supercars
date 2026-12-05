@@ -8,7 +8,8 @@ import { loadedPathPrinciple } from "@/modules/mechanic-intelligence/domain/circ
 import { readChapterClaimForReview } from "@/modules/mechanic-intelligence/infrastructure/circuit-principle-review";
 import { pilotCompletion, pilotEndpoint, pilotModelInfo } from "./pilot-model";
 import { blindReview } from "./review";
-import { answerSchema, assess, casesSchema, generationSchema, instructions, makePrompt, selectedKey, type Arm, type Evidence } from "./experiment";
+import { circuitPlanIds } from "@/modules/mechanic-intelligence/domain/circuit-test-plan";
+import { renderProposal, assess, casesSchema, generationSchema, instructions, makePrompt, selectedKey, type Arm, type Evidence } from "./experiment";
 
 const arms: Arm[] = ["none", "automatic", "manual"];
 const sha = (text: string) => createHash("sha256").update(text).digest("hex");
@@ -20,7 +21,7 @@ async function main() {
   const [directory, mode = "apple", ...extra] = process.argv.slice(2);
   if (!directory || extra.length || !["apple", "pilot-local"].includes(mode)) throw new Error("Supply a new output directory.");
   await mkdir(directory, { mode: 0o700 });
-  const edition = await readFile("examples/mechanic-training/circuit-transfer-holdout-v2.json", "utf8");
+  const edition = await readFile("examples/mechanic-training/circuit-transfer-holdout-v3.json", "utf8");
   const cases = casesSchema.parse(JSON.parse(edition));
   const snapshot = new Map<string, Evidence>();
   const sources = [];
@@ -56,15 +57,16 @@ async function main() {
       await writeFile(path, JSON.stringify(output) + "\n", { flag: "a", mode: 0o600 });
     }
   } else {
-    const input = rows.map(row => JSON.stringify({ id: row.id, instructions, prompt: row.prompt, decisions: answerSchema.shape.decision.options, nextTests: answerSchema.shape.nextTest.options })).join("\n") + "\n";
+    const input = rows.map(row => JSON.stringify({ id: row.id, instructions, prompt: row.prompt, plans: circuitPlanIds })).join("\n") + "\n";
     const raw = execFileSync("swift", [swift], { input, encoding: "utf8", timeout: 300_000, maxBuffer: 2_000_000 });
     await writeFile(join(directory, "receipts.jsonl"), raw, { mode: 0o600 });
     receipts.push(...raw.trim().split("\n").map(line => receipt.parse(JSON.parse(line))));
   }
   if (receipts.length !== rows.length || rows.some((row, i) => row.id !== receipts[i].id)) throw new Error("Incomplete or misordered model receipts.");
+  const rendered = receipts.map(output => output.error ? undefined : renderProposal(output.raw));
   const results = rows.map(({ id, arm, item, evidenceKey }, i) => {
     const output = receipts[i];
-    return { id, caseId: item.id, arm, evidenceKey, gold: item.gold, ...(output.error ? { format: false, correct: false } as const : assess(output.raw, item, evidenceKey)),
+    return { id, caseId: item.id, arm, evidenceKey, gold: item.gold, ...(output.error ? { format: false, correct: false } as const : assess(JSON.stringify(rendered[i]) ?? "", item, evidenceKey)),
       modelError: output.error ?? null, latencyMs: output.latencyMs, inputTextTokens: output.inputTextTokens, outputTextTokens: output.outputTextTokens };
   });
   const summary = arms.map(arm => {
@@ -74,7 +76,7 @@ async function main() {
       outputTextTokens: group.reduce((sum, row) => sum + row.outputTextTokens, 0), elapsedMs: group.reduce((sum, row) => sum + row.latencyMs, 0) };
   });
   await writeFile(join(directory, "results.json"), pretty({ summary, results }), { mode: 0o600 });
-  const review = blindReview(cases, results.map((row, i) => ({ id: row.id, caseId: row.caseId, raw: receipts[i].raw })));
+  const review = blindReview(cases, results.map((row, i) => ({ id: row.id, caseId: row.caseId, raw: JSON.stringify(rendered[i]) ?? "" })));
   await writeFile(join(directory, "mechanic-review.md"), review, { mode: 0o600 });
   console.log(pretty(summary));
 }

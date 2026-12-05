@@ -1,3 +1,4 @@
+import { circuitTestPlan } from "./circuit-test-plan";
 import { electricalCircuitSources } from "./electrical-circuit-sources";
 import { hvacSources } from "./hvac-sources";
 import { startingChargingSources } from "./starting-charging-sources";
@@ -54,6 +55,9 @@ export function reasonAboutCircuit(id: CircuitApplication, state: CircuitTestSta
   };
   const applicable = state === "UNDER_LOAD" ? comparison : undefined;
   let interpretation = context[state] + " " + principle.hypothesis;
+  const plan = state === "UNLOADED" ? circuitTestPlan("capacityBoth") : applicable ? circuitTestPlan(applicable.side === "return"
+    ? (applicable.result === "ABOVE_LIMIT" ? "returnAbove" : "returnWithin")
+    : (applicable.result === "ABOVE_LIMIT" ? "feedAbove" : "feedWithin")) : undefined;
   if (applicable) {
     interpretation = applicable.result === "ABOVE_LIMIT"
       ? `The reported loaded loss exceeds the specified limit on the ${applicable.side} side of the ${component}. That makes the measured cable or its connections a stronger suspect.`
@@ -62,11 +66,14 @@ export function reasonAboutCircuit(id: CircuitApplication, state: CircuitTestSta
   return {
     principleId: principle.id, taskId: application.taskId, state, component,
     detail: interpretation,
+    ...(plan ? { nextTest: plan.nextTest } : {}),
     nextChecks: [
-      `Ask the shop to compare feed and return losses ${operation} with the service limits for this vehicle and the fitted circuit. ${principle.supports}`,
+      plan?.check ?? `Ask the shop to compare feed and return losses ${operation} with the service limits for this vehicle and the fitted circuit. ${principle.supports}`,
       `${principle.weakens} If both paths pass and ${response} is still low, check ${alternative}.`,
     ],
-    question: applicable
+    question: applicable?.result === "ABOVE_LIMIT"
+      ? `Which section accounts for the excess drop ${operation}?`
+      : applicable
       ? `How did the other side measure under the same load, and what happened to ${response}?`
       : state === "UNDER_LOAD"
       ? "Which two points were measured, and what limit does the service procedure give for that path and load?"
