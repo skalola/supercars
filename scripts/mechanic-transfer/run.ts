@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { loadedPathPrinciple } from "@/modules/mechanic-intelligence/domain/circuit-principle";
-import { readChapterClaimForReview } from "@/modules/mechanic-intelligence/infrastructure/circuit-principle-review";
+import { readChapterClaimForReview } from "@/modules/mechanic-intelligence/infrastructure/educational-principle-review";
 import { pilotCompletion, pilotEndpoint, pilotModelInfo } from "./pilot-model";
 import { blindReview } from "./review";
 import { observationChoices } from "@/modules/mechanic-intelligence/domain/circuit-observation";

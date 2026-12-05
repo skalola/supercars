@@ -845,3 +845,39 @@ The first explanation edition covers eight fresh inquiries and all seven pressur
 A developer reading of the free prose found a direct contradiction on E03. The model copied both values correctly but claimed that the neutral command and reverse gauge measurement came from the same neutral capture. E01 also prescribed reporting in kPa although another identified gauge unit was allowable, and E02 used “falls within” for a single target as well as for an acceptance interval. The prose remains available only for evaluation. The blinded packet contains 24 answers, including eight unmodified service controls. Owner judgments on usefulness and mechanical quality are pending.
 
 Edition SHA-256 is `fa9b72ad23de4589b1c7f15b0e171b0c1b0c9653e54b0da5f4ddfd9bdbb43ffd`. The 16 raw receipts from llama.cpp build `b13002-e339c7d31` have SHA-256 `124f0d752d6dc35d9506e9e3896b4b74064fc2ab5db4c5dd70824f6174139b60`. The fixed A1–A8 development benchmark remains four correct and 34 unanswered. Return the next knowledge sprint to broad source acquisition: map a reusable, commercially permitted command-and-feedback reference to uncovered competency decisions and test retrieval on an unseen application.
+
+### Command and feedback across vehicle systems
+
+The source registry now includes four attributed adaptations from chapter 2 of Tony R. Kuphaldt’s *Introduction to Process Control*, ModEL, 7 August 2026 edition. The original publisher PDF SHA-256 is recorded in the adaptation. The author licenses the chapter under CC BY 4.0, which permits commercial adaptation with attribution. The local importer grants internal knowledge review. It stores the authored relationships, conditions, limitations and locators, excluding diagrams, exercises, whole documents and vehicle specifications. [Publisher’s chapter](https://ibiblio.org/kuphaldt/socratic/model/mod_introinst.pdf) · [License](https://creativecommons.org/licenses/by/4.0/)
+
+| Reusable evidence | Example automotive decision | Evidence still needed |
+|---|---|---|
+| Distinguish target, controller effort and measured response | Did the cam or air door actually follow the request? | Vehicle signal definitions and measured travel |
+| Check whether indications share a sensor | Does actuator feedback agree with independent door position? | Signal provenance and an independent physical reference |
+| Compare command and response over time | Did a commanded change elicit a delayed response? | Synchronized capture and the applicable observation window |
+| Account for load compensation | Does increased charging effort account for an added load? | Control mode, measured load and operating limits |
+
+The chapter supplies partial support for **23 of the 72** previously unmapped primary command-and-feedback decisions, with at least one link in each A1–A8 subject. The other 49 have no direct support from this chapter. Mapping a principle leaves application-specific procedures, limits and exam performance to be established separately.
+
+Use the existing development database and chapter importer. The local run inserted four records and an exact replay inserted zero. The task lookup first checks explicit links. If there are none, it retrieves up to four claims for the primary principle and labels them as analogy. Each result carries the source revision, attribution, locator and scope. This lookup runs in the internal model lab. The rear suspension task A4.B.27 has no direct chapter link.
+
+```sh
+node --import tsx scripts/import-educational-chapter.ts examples/engineering-chapters/model-process-control-feedback.json
+# Append --apply with DATABASE_URL set to the intended development database.
+node --import tsx scripts/mechanic-model-lab.ts task-principle-review A7.C.19
+node --import tsx scripts/mechanic-model-lab.ts task-principle-review A4.B.27
+node --import tsx scripts/mechanic-transfer/feedback.ts <new-private-directory>
+```
+
+The lookup returned one directly mapped claim for A7.C.19, four analogous claims for A4.B.27, and none for the unrelated A1.C.7 decision. Local transaction tests excluded retired, tenant-specific, unapproved and non-chapter sources in both lookup paths. The review experiment uses a fixed task ID, so it tests retrieval **after** task identification. It does not evaluate automatic task routing from customer text.
+
+Six new synthetic rear-levelling inquiries were frozen before inference (SHA-256 `4d82578c74bcb8f0ce27140bb5a651f549a4a461815204cbb553d7d98d35c14a`). A loopback GPT-OSS-20B run alternated control and chapter order. Both arms received the same inquiry, instructions and response contract. The chapter arm also received four educational claims and their conditions and limitations. Neither arm received the answer key.
+
+| Local GPT-OSS-20B | Completed | Keyed decision | Decision and citation policy both met |
+|---|---:|---:|---:|
+| Inquiry alone | 6/6 | 1/6 | 0/6 |
+| Inquiry with chapter | 6/6 | 2/6 | 1/6 |
+
+Five of six chapter responses met the citation criterion, which credits an appropriate abstention on the unsupported specification. Citation scoring distinguishes JSON null from the string “null”. On H3 the model selected a time trace but cited the more general loop-signals claim. On H5 its prose correctly requested manufacturer information and declined to invent a delay, but its decision code called for an independent reference. On H6 the control incorrectly treated duplicate readings from one parameter as independent corroboration. The chapter arm recognized the shared sensor, then offered trending the shared signal as an alternative to measuring the physical position. The blind owner review packet preserves all 12 responses. Exact action scoring does not establish prose quality or diagnostic competence.
+
+Receipts SHA-256 is `162b0a7a9a0f5d775a5dc12983a7c0fcb2a2f6a16da5ad0b14d5fe4a7b2e8740` (llama.cpp `b13002-e339c7d31`). The fixed A1–A8 benchmark remains four correct and 34 unanswered. The next sprint should represent how observations were obtained (requested, sensor-derived, duplicated or independently measured) and use those relationships to choose the next check across systems. Evaluate transfer on a different actuator and retain the unsupported-specification case as a control.

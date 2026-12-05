@@ -5,6 +5,7 @@ import { aseSourcingPlan } from "./ase-sourcing-plan";
 // Register each permitted adaptation after inspecting the publisher's chapter, edition,
 // attribution, exceptions and individual claims. A license supplied by an input is insufficient.
 const registeredAdaptations: Record<string, string> = {
+  "chapter-model-process-control-feedback/2026-08-07-adaptation-1": "17f998e10ccb59347252c73e61aa0bd53fa7cecdf121f9ceb186a2b0043a0e99",
   "chapter-bc-basic-motor-control-meters/1.00-adaptation-1": "e6e0100dfb7f511add068f039b2663700d27057e7a077c5aabafed3f2403da17",
 };
 

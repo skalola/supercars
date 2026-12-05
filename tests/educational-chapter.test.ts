@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import chapter from "../examples/engineering-chapters/basic-motor-control-meters.json";
+import feedback from "../examples/engineering-chapters/model-process-control-feedback.json";
 import { prepareEducationalChapter } from "@/modules/benchmarking/domain/educational-chapter";
 
 test("each supported decision points to specific attributed and bounded chapter prose", () => {
@@ -23,4 +24,14 @@ test("only the registered adaptation can be imported, including its rights and m
     { claims: [{ ...chapter.claims[0], taskIds: ["A8.B.4"] }, ...chapter.claims.slice(1)] },
     { claims: [{ ...chapter.claims[0], statement: "Changed conclusion" }, ...chapter.claims.slice(1)] },
   ]) assert.throws(() => prepareEducationalChapter({ ...chapter, ...override }));
+});
+
+test("feedback evidence contributes only to the mapped decisions and holds rear levelling out", () => {
+  const { coverage, chapter } = prepareEducationalChapter(feedback);
+  assert.equal(chapter.claims.length, 4);
+  assert.equal(coverage.primaryGapsWithChapterSupport.length, 23);
+  assert.equal(coverage.primaryGapsWithoutChapterSupport.length, 49);
+  assert.ok(coverage.primaryGapsWithoutChapterSupport.includes("A4.B.27"));
+  assert.deepEqual(coverage.tasks.find(task => task.id === "A7.C.19")?.claims, ["shared-sensor-dependence"]);
+  assert.throws(() => prepareEducationalChapter({ ...feedback, edition: "different publisher edition" }));
 });
