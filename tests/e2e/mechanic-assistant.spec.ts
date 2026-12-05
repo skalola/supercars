@@ -1858,3 +1858,13 @@ test("explains what a phone video of diagnostic readouts establishes on mobile",
   await expect(page.getByText(/adds no independent measurement of the mechanism/)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("requests a speed trace when an idle recovery question supplies one point", async ({ page }) => {
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("The revs blipped down when the fans came on. My log only has that first point. Is it taking too long to come back up?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("heading", { name: "Recovery time needs a speed trace" })).toBeVisible();
+  await expect(page.getByText(/Record target and actual engine speed together/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

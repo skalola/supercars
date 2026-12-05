@@ -1045,3 +1045,20 @@ On fresh wording, the assistant used the starting closed stop, recognized 710 rp
 Routing v59 identifies a recording of a scanner or diagnostic-tablet readout as evidence from that displayed channel. It asks for an independent view or measurement of the mechanism. For idle speed, a target followed by a brief dip and an explicitly ended capture supports a request for a longer target-and-actual trace. If the second channel is identified only as “it,” the reply makes the interpretation conditional on that reading being actual engine speed.
 
 The six wording checks carried forward from Sprint 6 improved from 4/6 to 6/6. We wrote five further inquiries after freezing the recognition logic and reviewed the last consumer reply against a criterion for each. The previous release met 1/5 and the candidate met 3/5. It still gave generic replies when the video was described as a movie of a live-data graph and when the user reported only one point after a fan load change without naming an idle target. These are internal development checks. The fixed A1–A8 development score remained 4/38.
+
+### Post-release check · Scan graphs and single speed readings
+
+Routing v60 treats a filmed scan graph as another copy of the displayed channel and asks for an independent observation of travel. When a user reports an engine-speed dip and only one logged speed point, the assistant explains why recovery time is unknown and asks for the target and actual speed over the same event. The single-point conclusion requires the sample to belong to the reported engine-speed change. Sampling frequency, a different sensor and an explicitly observed recovery are excluded.
+
+The five previous wording checks improved from 3/5 to 5/5. The earlier six inquiries and the eight saved transfer inquiries retained their expected conclusions. We then reviewed six internally written inquiries through the consumer reply path against criteria set before replay. A later correction for a saved scanner-report regression left all six new replies identical.
+
+| New inquiry evidence and requested inference | Previous reply | v60 reply |
+|---|---|---|
+| Clip of scanner position trace, verify shutter travel | Asked for an independent measurement, without identifying the clip’s source | Identified the readout and requested independent observation |
+| Screen recording of a scan app, prove flap motion | Generic | Generic |
+| RPM sag and a single reading, estimate recovery time | Generic | Explained the missing interval and requested both speed traces |
+| Datalog ends on the first dot, assess slow recovery | Generic | Generic |
+| Filmed readout plus a witness who saw the arm reach its stop, distinguish the two | Generic | Generic |
+| One sample per second for twenty seconds, assess recovery time | Generic | Generic |
+
+Two of the six new replies satisfied the full criterion. Four still requested unspecified information. The fixed A1–A8 development assessment scored 4/38. The next engineering gap is representing the source, measured quantity and time coverage of each observation separately, so the assistant can use multiple observations and ask for the specific missing evidence.

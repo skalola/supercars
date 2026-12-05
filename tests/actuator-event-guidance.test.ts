@@ -152,3 +152,34 @@ test("bounds an idle dip to a trace that ends before recovery can be judged", ()
     assert.doesNotMatch(answer(report + question)?.title ?? "", /trace ended/i);
   }
 });
+
+test("identifies the recorded graph as a scan channel independently of the camera used", () => {
+  const question = " Can that confirm that the wastegate arm physically opened?";
+  for (const report of ["A buddy took a movie of the live-data graph on my scan tablet.",
+    "The scanner reports the shutter opened. I took a photo of the position plot on the diagnostic tablet.", "My clip shows the PID graph from the scan tool."]) {
+    assert.match(answer(report + question)!.title, /displayed signal/);
+  }
+  for (const report of ["I took a movie of the wastegate rod using my scan tablet.",
+    "I took a movie of the live-data graph and the rod moving beside it.",
+    "I took a movie of the live-data graph on my scan tablet. My helper watched the arm move.",
+    "I might have taken a photo of the position plot on the diagnostic tablet."]) {
+    assert.doesNotMatch(answer(report + question)?.title ?? "", /displayed signal/);
+  }
+});
+
+test("distinguishes a single recorded engine-speed point from an observed recovery interval", () => {
+  const ask = " Is it taking too long to come back up?";
+  for (const report of ["The revs blipped down when the fans came on. My log only has that first point.",
+    "Engine speed dipped after the compressor came on. I captured just one sample."]) {
+    const r = answer(report + ask)!;
+    assert.match(r.detail, /one recorded speed point/i);
+    assert.match(r.nextChecks![0], /target and actual engine speed/i);
+  }
+  for (const report of ["Engine speed dipped. The pressure log only has one sample.",
+    "Engine speed dipped. My log has one sample per second.",
+    "Engine speed dipped. I captured just one sample. It recovered five seconds later.",
+    "If the revs fell when the fans came on. My log only has that first point.",
+    "Fan speed dipped. I captured just one sample."]) {
+    assert.doesNotMatch(answer(report + ask)?.detail ?? "", /one recorded speed point/i);
+  }
+});

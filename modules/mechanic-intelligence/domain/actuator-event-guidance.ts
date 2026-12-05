@@ -82,6 +82,17 @@ function truncatedIdleReading(report: string) {
   if (measured < target) return { target, measured, inferredChannel: /^it /i.test(parts[1]) };
 }
 
+// Link an unnamed log sample only to a single, adjacent engine-speed observation.
+// Sampling frequency and later observations are different evidence.
+const engineSpeedDip = /^(?:the |my )?(?:engine speed|engine rpm|rpm|revs|idle speed) (?:briefly )?(?:dipped|fell|sagged|dropped|blipped down)(?: (?:when|after|as) (?:the )?(?:fans?|a\/?c|compressor|load) (?:came on|kicked in|switched on|was applied))?$/i;
+const singleSample = /^(?:(?:(?:my|our|the) (?:log|trace|recording) (?:only )?(?:has|shows|contains)|(?:I|we) (?:only )?(?:captured|recorded|logged)) (?:just |only )?(?:(?:that|the) first|one|a single) (?:speed |rpm )?(?:point|sample|reading))$/i;
+
+function singleSpeedObservation(report: string) {
+  const statements = report.split(/[.!;]+(?:\s+|$)/).filter(Boolean);
+  return statements.length === 2 && engineSpeedDip.test(statements[0]) && singleSample.test(statements[1])
+    && /\b(?:only|just|one|single)\b/i.test(statements[1]);
+}
+
 function controlRecovery(report: string, question: string): ConsumerGuidance | undefined {
   if (/\b(?:idle|loop|control|recovery|compensation)\b/i.test(question) && /\b(?:fail\w*|fault|recover\w*|compensat\w*|stuck)\b/i.test(question)) {
     const dip = truncatedIdleReading(report);
@@ -91,6 +102,11 @@ function controlRecovery(report: string, question: string): ConsumerGuidance | u
         : `Measured idle briefly fell to ${dip.measured} rpm against the ${dip.target} rpm target.`) +
         " The recording ended before it showed whether speed recovered or stayed low.",
       nextChecks: ["Record target and actual idle speed over the same load change through the vehicle’s specified observation interval before judging recovery."], sources };
+  }
+  if (/\b(?:too long|too slow|how long|response time|recovery time|slow to recover)\b/i.test(question) && singleSpeedObservation(report)) {
+    return { urgency: "UNDETERMINED", title: "Recovery time needs a speed trace",
+      detail: "You saw the engine speed dip. One recorded speed point cannot show when it returned to target or how long it stayed low.",
+      nextChecks: ["Record target and actual engine speed together from before the dip until speed settles. Compare the elapsed time with the procedure for this vehicle and operating condition."], sources };
   }
   const targets = [...report.matchAll(setpoint)], speeds = [...report.matchAll(speedRecovery)];
   const idleSpeed = /\bidle\b/i.test(report) && /\b(?:actual (?:revs|rpm|idle speed)|measured (?:engine|idle) speed)\b/i.test(report);

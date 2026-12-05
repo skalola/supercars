@@ -65,8 +65,8 @@ function circuitMethod(report: string, question: string): Method | undefined {
 }
 
 function feedbackMethod(report: string, question: string): Method | undefined {
-  if (filmingDisplay(report) && /\b(?:independent(?:ly)?|corroborat\w*|verif\w*|prove)\b/i.test(question)
-    && /\b(?:position|movement|motion|feedback|travel|rod|flap|valve)\b/i.test(question)) return "filmedDisplay";
+  if (filmingDisplay(report) && /\b(?:independent(?:ly)?|corroborat\w*|verif\w*|confirm\w*|prove)\b/i.test(question)
+    && /\b(?:position|movement|motion|feedback|travel|rod|arm|flap|valve|opened|closed)\b/i.test(question)) return "filmedDisplay";
   if (!/\b(?:request(?:ed)?|command(?:ed)?|setpoint|target|feedback|position|sensor)\b/i.test(report)) return;
   if (/\b(?:delay\w*|latency|milliseconds?|response time|how long)\b/i.test(question)) {
     const captures = timingAcrossCaptures(report);
