@@ -1,5 +1,6 @@
 // Select an interpretation method from the question and evidence from the current
 // report. Selecting a method never verifies a vehicle specification or sensor.
+import { actuatorEventGuidance, contextualizeActuatorMethod } from "./actuator-event-guidance";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { circuitReportFacts } from "./circuit-report-facts";
 import { electricalReading, otherCircuit, requestsLimit, resistanceTest } from "./circuit-measurement-method";
@@ -62,17 +63,24 @@ function feedbackMethod(report: string, question: string): Method | undefined {
       && /\b(?:independent\w*|verif\w*|reconcil\w*|corroborat\w*)\b/i.test(question)) return "signalOrigin";
 }
 
-export function selectMeasurementMethod(observations: readonly string[]): Method | undefined {
+function measurementInquiry(observations: readonly string[]) {
   const segments = splitMeasurementInquiry(observations.at(-1) ?? "");
   const questions = segments.filter(segment => segment.endsWith("?") || measurementQuestionStart.test(segment));
   if (questions.length !== 1) return;
   const [question] = questions;
   const report = segments.filter(segment => segment !== question).join(". ");
   const circuit = observations.some(text => otherCircuit.test(text)) ? undefined : circuitMethod(report, question);
-  return circuit ?? feedbackMethod(report, question);
+  return { report, question, method: circuit ?? feedbackMethod(report, question) };
+}
+
+export function selectMeasurementMethod(observations: readonly string[]): Method | undefined {
+  return measurementInquiry(observations)?.method;
 }
 
 export function measurementEvidenceGuidance(observations: readonly string[]): ConsumerGuidance | undefined {
-  const method = selectMeasurementMethod(observations);
-  return method ? methods[method] : undefined;
+  const inquiry = measurementInquiry(observations);
+  if (!inquiry) return;
+  const { report, question, method } = inquiry;
+  if (method === "signalOrigin" || method === "responseTiming") return contextualizeActuatorMethod(method, report, methods[method]);
+  return method ? methods[method] : actuatorEventGuidance(report, question);
 }

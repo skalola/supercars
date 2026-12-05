@@ -1811,3 +1811,17 @@ test("shows the signed wiper supply drop on the consumer page", async ({ page })
   await page.getByRole("button", { name: "Send message" }).click();
   await expect(page.getByRole("heading", { name: /feed-path drop: 0.67 V/i })).toBeVisible();
 });
+
+test("uses a technician's physical observation on a mobile follow-up", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("The scanner shows a flap position that might just be the request. I cannot tell if the flap moved.");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" })
+    .fill("On that same sweep a technician directly observed the flap reach the closed stop after the closed command. What does that establish about movement and response time?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("heading", { name: "Movement was observed on this sweep" })).toBeVisible();
+  await expect(page.getByText(/applicable factory timing specification/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

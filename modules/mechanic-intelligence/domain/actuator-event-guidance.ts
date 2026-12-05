@@ -1,0 +1,151 @@
+import { actuatorSegments, assessActuatorProvenance, planActuatorCheck } from "./actuator-provenance";
+import type { ConsumerGuidance } from "./consumer-guidance";
+import chapter from "../../../examples/engineering-chapters/model-process-control-feedback.json";
+
+const sources = [
+  { label: "Adapted from Tony R. Kuphaldt, Introduction to Process Control, ch. 2", href: chapter.url },
+  { label: chapter.license, href: chapter.licenseUrl },
+];
+const uncertainty = /\b(?:if|possibly|suppose|might|maybe|would|should|could|seems?|apparently|not|never|nobody|no one|cannot|without|didn['’]t|wasn['’]t|did not|yesterday|earlier|later test|hypothetical|perhaps|allegedly|(?:separate|different|previous|another|prior) (?:sweep|test|vehicle|event|run)|first sample|first instant|at first|initially)\b/i;
+const mechanism = "(?:flap|door|runner|shutter|valve|rod|vane|linkage)";
+const endpoint = "(open|closed|shut)";
+const witnessed = new RegExp(String.raw`\b(?:independent camera (?:confirmed|showed)|(?:technician|mechanic|I|we) (?:directly observed|visually confirmed|saw)) (?:that )?(?:the )?(${mechanism}) (stay(?:ed)?|remain(?:ed)?|reach(?:ed)?|move(?:d)? to) (?:the )?${endpoint}(?: (?:stop|position))?\b`, "gi");
+const namedCommand = new RegExp(String.raw`\b(?:the )?(${mechanism}) (?:was )?(?:requested|commanded) (?:to )?${endpoint}\b`, "gi");
+const followingCommand = new RegExp(String.raw`^\s+after (?:the |its )?${endpoint} (?:request|command)\b`, "i");
+
+function positionResult(report: string, question: string): ConsumerGuidance | undefined {
+  if (!/\b(?:motion|movement|move|position|motor|timing|response time|follow\w*)\b/i.test(question)
+    || uncertainty.test(report)) return;
+  // A second event or reversal makes the endpoint ambiguous in free text.
+  if (/\b(?:then|subsequently|later|on a repeat|and then|before the request|other (?:bank|actuator))\b/i.test(report)) return;
+  const statements = report.split(/[.!]\s+/);
+  const matches = statements.flatMap(statement => [...statement.matchAll(witnessed)].map(seen => ({ statement, seen })));
+  if (matches.length !== 1) return;
+  const [{ seen, statement }] = matches;
+  if (!/\b(?:same|that|this) (?:sweep|event|test|run)\b/i.test(statement)) return;
+  const part = seen[1].toLowerCase();
+  const commands = [...report.matchAll(namedCommand)];
+  const following = followingCommand.exec(statement.slice(seen.index + seen[0].length));
+  // A named request must be for the actual observed mechanism. A trailing request
+  // belongs to the observation only when it is in that same clause.
+  if (commands.length + Number(Boolean(following)) !== 1) return;
+  if (commands.length && (commands[0][1].toLowerCase() !== part || [...statement.matchAll(namedCommand)].length !== 1)) return;
+  const normalize = (word: string) => /^open$/i.test(word) ? "open" : "closed";
+  const target = normalize(following?.[1] ?? commands[0][2]);
+  const actual = normalize(seen[3]);
+  const stationary = /^(?:stay|remain)/i.test(seen[2]);
+  const observation = `The ${part} was requested ${target}. The reported physical observation shows it ${stationary ? "stayed" : "reached the"} ${actual}${stationary ? "" : " position"} during that test.`;
+  if (actual !== target) return { urgency: "UNDETERMINED", title: "The observed position differed from the request",
+    detail: observation + " That establishes a mismatch during the observed test. The observation alone cannot distinguish a motor fault from drive or linkage faults.",
+    nextChecks: ["Compare the actuator drive and the linkage response during the same commanded sweep using the vehicle’s procedure."], sources };
+  return { urgency: "UNDETERMINED", title: stationary ? "The mechanism was already at the requested position" : "Movement was observed on this sweep",
+    detail: observation + (stationary ? " Remaining there does not demonstrate movement." : "") +
+      " The observation gives neither elapsed time nor a factory limit. Compare a synchronized command and position trace with the applicable factory timing specification.", sources };
+}
+
+const changedConditions = /\b(?:manual|override|simulated|(?:target|setpoint) (?:changed|moved|rose|fell)|(?:load|ballast|luggage) (?:was removed|came off)|(?:effort|load) (?:decreased|fell|dropped))\b/i;
+const setpoint = /\b(?:target|setpoint) (?:stayed|held|remained) (?:at )?(\d+(?:\.\d+)?)\s*(rpm)\b/gi;
+const speedRecovery = /\bmeasured (?:engine |idle )?speed (?:recovered|returned) to (\d+(?:\.\d+)?)(?:\s+rpm)?(?=[.!;,](?!\d)|$)/gi;
+const fixedTarget = /\b(?:target|setpoint) (?:stayed|held|remained) (?:fixed|constant|unchanged)\b/i;
+const returned = /\b(?:measured (?:speed|height)|(?:independent )?(?:body[- ]|rear )?height(?: measurement)?) (?:recovered|returned|went back) to (?:the )?target\b/i;
+const addedLoad = /\b(?:load (?:came on|increased|was applied|was added)|(?:ballast|luggage|load) was added)\b/i;
+const automatic = /\bautomatic (?:mode|control|(?:rear )?levelling)\b/i;
+const effort = /\b(?:(?:controller|regulator) increased (?:its )?(?:output|effort)|(?:output|control) effort increased)\b/i;
+
+function controlRecovery(report: string, question: string): ConsumerGuidance | undefined {
+  if (uncertainty.test(report) || !automatic.test(report) || !addedLoad.test(report) || !effort.test(report)
+    || !/\b(?:loop|effort|compensat\w*|fault|regulat\w*|control)\b/i.test(question)) return;
+  const targets = [...report.matchAll(setpoint)], speeds = [...report.matchAll(speedRecovery)];
+  if (changedConditions.test(report)) return;
+  let value = "the unchanged target";
+  if (targets.length || speeds.length) {
+    if (targets.length !== 1 || speeds.length !== 1 || Number(targets[0][1]) !== Number(speeds[0][1])) return;
+    value = `the unchanged ${targets[0][1]} rpm target`;
+  } else if (!fixedTarget.test(report) || !returned.test(report)) return;
+  return { urgency: "UNDETERMINED", title: "The response is consistent with load compensation",
+    detail: `In automatic mode, control effort increased as the load came on and the measured response returned to ${value}. This shows recovery under the reported load. The remaining control capacity cannot be determined from that event alone.`, sources };
+}
+
+function sensorComparison(report: string, question: string): ConsumerGuidance | undefined {
+  if (!/\b(?:establish|reconcil\w*|corroborat\w*|conclude|evidence)\b/i.test(question) || uncertainty.test(report)) return;
+  const rows = actuatorSegments(report);
+  const sensors = rows.filter(row => /\bposition (?:sensor|pid)\b/i.test(row.text));
+  const physical = rows.filter(row => /\b(?:direct visual observation|directly observed)\b/i.test(row.text));
+  if (rows.length !== 2 || sensors.length !== 1 || physical.length !== 1 || sensors[0].id === physical[0].id) return;
+  const reference = physical[0];
+  const disagrees = /\b(?:contradict\w*|disagreed with) (?:the )?(?:sensor|reported (?:position|travel))\b/i.test(reference.text);
+  const agrees = /\b(?:agreed|matched) with (?:the )?reported (?:position|travel)\b/i.test(reference.text);
+  if (agrees === disagrees) return;
+  // Reuse the structured planner's event, role and provenance validation. No
+  // sensor-to-physical comparison is inferred solely from an open/close request.
+  const assessment = assessActuatorProvenance(report, { question: "POSITION", observations: [
+    { fact: "SENSOR", segment: sensors[0].id }, { fact: "PHYSICAL", segment: reference.id },
+    { fact: agrees ? "SAME_EVENT_AGREES" : "SAME_EVENT_DISAGREES", segment: reference.id },
+  ] });
+  if (assessment.accepted && ["RECONCILE_FEEDBACK", "RESPONSE_CORROBORATED"].includes(assessment.decision)) return { urgency: "UNDETERMINED", title: agrees ? "The observed travel supports the reported position"
+    : "Reconcile the observed position with the sensor", detail: assessment.explanation, sources };
+}
+
+// Select existing provenance decisions when the report only establishes a request,
+// a signal origin or an instant. None of these facts establishes actuator motion.
+function incompleteObservation(report: string, question: string): ConsumerGuidance | undefined {
+  const inquiry = report + " " + question;
+  if (!/\b(?:actuator|flap|blend[- ]door|air[- ]door|runner|shutter|ride[- ]height|rear (?:suspension|height|level)|wastegate|door (?:angle|position|motor))\b/i.test(inquiry)) return;
+  if (/\b(?:factory|manufacturer['’]s|allowable)\b/i.test(question) && /\b(?:time|milliseconds?|delay)\b/i.test(question)) {
+    return { urgency: "UNDETERMINED", title: "Identify the applicable response-time limit",
+      detail: planActuatorCheck("FACTORY_LIMIT", new Set()).explanation, sources };
+  }
+  if (!/\b(?:move[ds]?|rose|follow(?:ed)?|stuck|position|height|readings?|evidence|corroborat\w*|agree\w*|travel)\b/i.test(question)) return;
+
+  if (/\b(?:one|single|first) (?:position sensor |position |sensor )?sample\b/i.test(report)
+    && /\b(?:command|request|instant)\b/i.test(report) && !/\b(?:later|subsequent|more samples|complete trace)\b/i.test(report)) {
+    return { urgency: "UNDETERMINED", title: "Compare the response over the test interval",
+      detail: planActuatorCheck("TIMING", new Set(["SINGLE_INSTANT", "SENSOR"])).explanation, sources };
+  }
+
+  if (/\b(?:display|scanner|panel|tablet|scan tool|screen|pid)\b/i.test(report)) {
+    if (/\b(?:nobody knows where|unknown (?:source|origin)|(?:source|origin) is unknown)\b/i.test(report)) {
+      return { urgency: "UNDETERMINED", title: "Identify the source of each reading",
+        detail: planActuatorCheck("POSITION", new Set(["UNKNOWN_LINEAGE"])).explanation, sources };
+    }
+    if (!uncertainty.test(report) && /\bsame (?:\w+ ){0,2}(?:sensor|pid|module parameter)\b/i.test(report)) {
+      return { urgency: "UNDETERMINED", title: "Compare against an independent position observation",
+        detail: planActuatorCheck("POSITION", new Set(["MIRROR"])).explanation, sources };
+    }
+  }
+
+  // A statement containing just a command, or an explicitly unmeasured response.
+  const commandOnly = !uncertainty.test(report) && /^(?:the )?[\w -]+ (?:requested|commanded) (?:fully )?(?:warm|cold|open|closed)[.!]?$/i.test(report);
+  const missingResponse = /\b(?:no (?:travel|position|motion) measurement|nobody logged [^.!?]{0,40} or measured (?:body height|position|travel)|(?:position|travel) was (?:not measured|unrecorded))\b/i.test(report);
+  const applied = /\b(?:drive was recorded|controller (?:recorded|requested|commanded))\b/i.test(report);
+  if ((commandOnly || (missingResponse && applied))
+    && !/\b(?:directly observed|physically measured|independent (?:camera|instrument)|later|except|however)\b/i.test(report)) {
+    return { urgency: "UNDETERMINED", title: "Check the physical response to the request",
+      detail: planActuatorCheck("POSITION", new Set(["TARGET"])).explanation, sources };
+  }
+}
+
+export function actuatorEventGuidance(report: string, question: string): ConsumerGuidance | undefined {
+  return positionResult(report, question) ?? sensorComparison(report, question) ?? controlRecovery(report, question) ?? incompleteObservation(report, question);
+}
+
+// Preserve a concrete observation even when its relationship to the scan channel
+// or clock still needs verification. A repeat sweep is a separate event.
+export function contextualizeActuatorMethod(method: "signalOrigin" | "responseTiming", report: string, base: ConsumerGuidance): ConsumerGuidance {
+  if (method === "signalOrigin") {
+    const statements = report.split(/[.!]\s+/);
+    const sticking = new RegExp(String.raw`\b(?:independent|external) (?:position (?:instrument|gauge)|camera) (?:separately )?(?:recorded|showed|captured) (?:the )?(${mechanism}) (?:sticking|stopping|stalled) (halfway|mid[- ]travel)\b`, "gi");
+    const recordings = statements.flatMap(statement => [...statement.matchAll(sticking)].map(match => ({ statement, match })));
+    if (recordings.length === 1) {
+      const { statement, match } = recordings[0];
+      if (!uncertainty.test(statement) && /\b(?:repeat|second|subsequent) (?:sweep|test|run)\b/i.test(statement)) {
+        return { ...base, detail: `On the repeat sweep the independent recording showed the ${match[1].toLowerCase()} stopping ${match[2].toLowerCase()}. Identify what the scan value represents and compare the two on one sweep before attributing that sticking to a component.` };
+      }
+    }
+  } else if (!uncertainty.test(report) && !changedConditions.test(report) && automatic.test(report) && addedLoad.test(report) && returned.test(report)
+      && /\b(?:separate|different|unsynchronized) clocks?\b/i.test(report)
+      && /\b(?:unknown offset|un(?:aligned|synchronized)|offset (?:is )?unknown)\b/i.test(report)) {
+    return { ...base, detail: "The reported return to target after load was added is consistent with control action. The clocks have no established alignment, so the observations do not establish elapsed response time." };
+  }
+  return base;
+}

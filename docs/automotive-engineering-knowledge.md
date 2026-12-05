@@ -987,3 +987,22 @@ On the five Sprint 1 loaded-electrical inquiries, full conclusions increased fro
 | A1–A8 fixed development assessment, scored answers | 4/38 | 4/38 |
 
 The two A6 prompts about starter feed and alternator output now receive the correct arithmetic difference and endpoints. Both replies ask whether the readings describe the same operating point. The existing multiple-choice evaluation scores both as unanswered. The sample is small and available to the implementer. An ASE passing result and transfer to unfamiliar vehicles remain unverified. The next open consumer-path gap is relating command, feedback and independent physical observations in the same operating event.
+
+### Sprint 4 · Commands, physical response and control effort
+
+Routing v56 connects consumer inquiries to the existing actuator provenance planner and the ModEL process-control chapter. The assistant compares a named command with a physical observation scoped to the same test. An observed endpoint can show that a mechanism followed or missed a request. Assigning the fault to a motor or judging factory response time requires additional evidence. The assistant also recognizes when a controller increases effort after load is applied and the measured value recovers to an unchanged target. These decisions run locally without a database read or provider request.
+
+| Consumer replay | v55 | v56 |
+|---|---:|---:|
+| Original command/feedback inquiries, full conclusion | 2/5 | 5/5 |
+| Original electrical inquiries, full conclusion | 5/5 | 5/5 |
+| Four Sprint 1 transfer inquiries, full conclusion | 2/4 | 4/4 |
+| Earlier air-door and ride-height inquiries, expected decision expressed in the reply | 1/15 | 15/15 |
+| Electrical editions v1–v5, exact next-test action | 23/30 | 23/30 |
+| A1–A8 fixed development assessment, scored answers | 4/38 | 4/38 |
+
+For the two improved transfer replies, the wastegate answer retained the independent observation of a rod sticking halfway on a repeat sweep and asked for the scan channel’s source. The ride-height answer recognized recovery after luggage was added and requested aligned clocks before assigning a delay. The six additional Sprint 3 electrical control replies were identical on replay.
+
+The actuator scores are engineering reviews of end-user replies against the existing criteria. Both editions and their expected decisions were available during implementation. This supports regression testing. Performance on unfamiliar technician wording, real synchronized vehicle captures and ASE exam questions remains open. A useful next evaluation is a mixed, previously unseen set with contradictory readings, incomplete histories and paraphrases, scored before tuning.
+
+After freezing the implementation, we wrote five additional phrasing checks with a decision criterion for each, replayed them once, and left the implementation fixed. Two replies met the criterion: a mechanic witnessing a commanded valve remain open, and a single suspension sample at the instant of the request. The assistant gave generic replies to a borescope report that the pintle “never budged,” an idle report using “throttle duty” and “actual revs,” and a request to calculate delay from tests performed on different days. This small internal check identifies observation extraction and event matching as priorities for the next sprint.
