@@ -4,9 +4,8 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { aseSourcingPlan } from "@/modules/benchmarking/domain/ase-sourcing-plan";
-import { readTaskPrinciplesForReview } from "@/modules/mechanic-intelligence/infrastructure/educational-principle-review";
-import { pilotCompletion, pilotEndpoint, pilotModelInfo } from "./pilot-model";
+import { feedbackChapter, recordPilotAnswer } from "./feedback-chapter";
+import { pilotEndpoint, pilotModelInfo } from "./pilot-model";
 import { blindReview } from "./review";
 
 const decision = z.enum(["REQUEST_RESPONSE", "INDEPENDENT_REFERENCE", "CAPTURE_TIME_TRACE",
@@ -20,13 +19,7 @@ async function main() {
   if (!dir || rest.length) throw new Error("Supply a new private run directory.");
   const file = await readFile("examples/mechanic-training/ride-height-transfer-v1.json", "utf8");
   const cases = edition.parse(JSON.parse(file));
-  const task = aseSourcingPlan().tasks.find(t => t.id === "A4.B.27")!;
-  const evidence = await readTaskPrinciplesForReview(prisma, task);
-  if (evidence.basis !== "ANALOGY" || evidence.claims.length !== 4 || evidence.claims.some(c =>
-    c.source.code !== "chapter-model-process-control-feedback" || c.source.revision !== "2026-08-07-adaptation-1")) {
-    throw new Error("Expected the four active claims from the registered feedback edition by analogy.");
-  }
-  const cards = evidence.claims.map(({ key, statement, condition, limitation }) => ({ key, statement, condition, limitation }));
+  const { task, evidence, cards } = await feedbackChapter();
   const base = pilotEndpoint(process.env.PILOT_MODEL_PORT);
   const runtime = await pilotModelInfo(base);
   const schema = z.toJSONSchema(answer, { target: "draft-7" });
@@ -38,15 +31,7 @@ async function main() {
   await save("design.json", { editionSha256: createHash("sha256").update(file).digest("hex"), task: task.id, runtime, evidence, instructions, schema, rows });
   const results = [];
   for (const row of rows) {
-    let data: z.infer<typeof answer> | undefined;
-    let receipt;
-    try {
-      receipt = await pilotCompletion(base, row.id, instructions, row.prompt, schema, "feedback_interpretation");
-      if (!receipt.error) data = answer.parse(JSON.parse(receipt.raw));
-    } catch (error) {
-      receipt = { ...receipt, id: row.id, error: error instanceof Error ? error.message : "Failed completion" };
-    }
-    await writeFile(join(dir, "receipts.jsonl"), JSON.stringify(receipt) + "\n", { mode: 0o600, flag: "a" });
+    const data = await recordPilotAnswer(dir, base, row.id, instructions, row.prompt, schema, "feedback_interpretation", answer);
     const item = cases.find(c => c.id === row.caseId)!;
     const correct = data?.decision === item.decision;
     // A limitation can support declining an exact timing spec, even though no claim supplies the spec.

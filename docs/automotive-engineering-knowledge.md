@@ -881,3 +881,24 @@ Six new synthetic rear-levelling inquiries were frozen before inference (SHA-256
 Five of six chapter responses met the citation criterion, which credits an appropriate abstention on the unsupported specification. Citation scoring distinguishes JSON null from the string “null”. On H3 the model selected a time trace but cited the more general loop-signals claim. On H5 its prose correctly requested manufacturer information and declined to invent a delay, but its decision code called for an independent reference. On H6 the control incorrectly treated duplicate readings from one parameter as independent corroboration. The chapter arm recognized the shared sensor, then offered trending the shared signal as an alternative to measuring the physical position. The blind owner review packet preserves all 12 responses. Exact action scoring does not establish prose quality or diagnostic competence.
 
 Receipts SHA-256 is `162b0a7a9a0f5d775a5dc12983a7c0fcb2a2f6a16da5ad0b14d5fe4a7b2e8740` (llama.cpp `b13002-e339c7d31`). The fixed A1–A8 benchmark remains four correct and 34 unanswered. The next sprint should represent how observations were obtained (requested, sensor-derived, duplicated or independently measured) and use those relationships to choose the next check across systems. Evaluate transfer on a different actuator and retain the unsupported-specification case as a control.
+
+### Testing where actuator observations come from
+
+The internal feedback trial now represents the source of each observation. A request, electrical drive, position signal, second display of the same signal and independent physical measurement play different roles. The extraction includes pointers to whole statements in the inquiry. A deterministic planner uses those observations and the technician’s question to select a next check. A physical comparison applies only to the reported event. The planner has no OEM acceptance limits.
+
+The pilot rejects missing or question-only pointers, contradictory comparisons and a comparison detached from its physical observation. It also checks for explicit physical-observation wording and matched-event language before reporting corroboration. These checks can reject valid language. A valid pointer on its own cannot establish that the model correctly understood a statement.
+
+The evaluation pairs two local GPT-OSS-20B calls on each inquiry. Both receive the same numbered inquiry and four approved feedback claims. One chooses a decision directly; the other proposes observations for the planner. The scoring key stays outside both prompts. The six familiar rear-height inquiries are a regression set. Nine new HVAC air-door inquiries were frozen before inference (SHA-256 `3ce6ef0f8a2d3b9b6bf91fe222ada19add4de1e722bf997bb7571eb84c2a00d4`). They include unknown display ancestry, contradictory physical evidence, a corroborated sweep, a proposed future observation and an unsupported request for a factory time limit.
+
+Run `node --import tsx scripts/mechanic-transfer/actuator.ts <new-private-directory>` with the local feedback chapter and loopback inference server available. The private packet contains both answers per inquiry. The design and receipts retain the source revision, model build, prompts, output contract and token counts. The public Assistant has no new provider calls or database reads from this experiment.
+
+With hand-labeled observations the shared planner selected the keyed action on 9/9 new door inquiries and 6/6 familiar ride-height inquiries. On the actual local model run, all 30 calls returned a payload. The raw-receipt SHA-256 is `af135e8969fc2d39c5f3d704d1b8d7f66d4faa6c7ac010e644c537bbd02be20d` (llama.cpp `b13002-e339c7d31`).
+
+| Exact next action | Direct model decision | Model extraction followed by planner |
+|---|---:|---:|
+| Fresh HVAC blend-door inquiries | 2/9 | 3/9 |
+| Earlier rear ride-height inquiries | 2/6 | 0/6 |
+
+On the nine new inquiries the model recovered the exact set of keyed fact types on 0/9. This strict metric requires both a sensor and its mirror when both are reported. D9 retained the mirror and reached the correct action but omitted its source signal. D8 asked for service information correctly while adding three unsupported facts. On D7 the technician had independently watched the door travel during the same sweep; the extraction omitted that observation and the planner requested a redundant check. Direct-model prose sometimes gave a better answer than its decision code. The blind packet keeps the full prose available for owner review.
+
+Keep free-text extraction in internal evaluation. In the next sprint, let bench or partner data supply signal identity, shared origin, actuator identity and capture time directly. Exercise the same planner on those records, then evaluate extraction of one observation at a time where only text is available. The fixed A1–A8 development result remains four correct and 34 unanswered.
