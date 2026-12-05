@@ -1848,3 +1848,13 @@ test("distinguishes a next-day motion observation in a mechanic follow-up", asyn
   await expect(page.getByText(/command and response were reported on different days/)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
+
+test("explains what a phone video of diagnostic readouts establishes on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("My phone video is of the numbers on the diagnostic tablet. Can it independently show how far the wastegate rod travelled?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/adds no independent measurement of the mechanism/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});

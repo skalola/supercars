@@ -66,7 +66,32 @@ const addedLoad = /\b(?:load (?:came on|increased|was applied|was added)|(?:ball
 const automatic = /\bautomatic (?:mode|control|(?:rear )?levelling)\b/i;
 const effort = /\b(?:(?:controller|regulator) increased (?:its )?(?:output|effort)|(?:output|control) effort increased|(?:throttle|idle(?: air)?(?: control| valve)?) duty(?: cycle)? (?:climbed|rose|increased|went up))\b/i;
 
+const rpmReading = String.raw`(\d+(?:\.\d+)?)(?:\s*rpm)?`;
+const idleRequest = new RegExp(String.raw`^(?:(?:the )?(?:ecu|ecm|controller) (?:wanted|requested|commanded) ${rpmReading} at idle|(?:the )?(?:target idle|idle target|desired idle)(?: speed)? (?:was|stayed at|held at) ${rpmReading})$`, "i");
+const briefDip = new RegExp(String.raw`^(?:it|(?:the )?(?:tach(?:ometer)?|actual (?:idle speed|rpm|revs)|engine speed|idle)) (briefly |momentarily )?(?:fell|dipped|dropped) to ${rpmReading}( for (?:a (?:split second|moment|second)|an instant))?$`, "i");
+const stoppedCapture = /^(?:(?:I|we) (?:stopped|quit) (?:logging|recording)|(?:the |my |our )?(?:trace|log|recording|capture) (?:ended|stopped|cut off))$/i;
+
+function truncatedIdleReading(report: string) {
+  // Anchor the target, observed speed and capture end in order. A subsequent
+  // recovery or a different quantity must not be folded into the same reading.
+  const parts = report.split(/(?:[.!;]+(?:\s+|$)|,?\s+(?:and|before)\s+)/i).filter(Boolean);
+  if (parts.length !== 3 || !stoppedCapture.test(parts[2])) return;
+  const request = idleRequest.exec(parts[0]), actual = briefDip.exec(parts[1]);
+  if (!request || !actual || !(actual[1] || actual[3])) return;
+  const target = Number(request[1] ?? request[2]), measured = Number(actual[2]);
+  if (measured < target) return { target, measured, inferredChannel: /^it /i.test(parts[1]) };
+}
+
 function controlRecovery(report: string, question: string): ConsumerGuidance | undefined {
+  if (/\b(?:idle|loop|control|recovery|compensation)\b/i.test(question) && /\b(?:fail\w*|fault|recover\w*|compensat\w*|stuck)\b/i.test(question)) {
+    const dip = truncatedIdleReading(report);
+    if (dip) return { urgency: "UNDETERMINED", title: "The idle trace ended during a brief dip",
+      detail: (dip.inferredChannel
+        ? `If ${dip.measured} rpm was actual engine speed, it briefly fell below the ${dip.target} rpm target.`
+        : `Measured idle briefly fell to ${dip.measured} rpm against the ${dip.target} rpm target.`) +
+        " The recording ended before it showed whether speed recovered or stayed low.",
+      nextChecks: ["Record target and actual idle speed over the same load change through the vehicle’s specified observation interval before judging recovery."], sources };
+  }
   const targets = [...report.matchAll(setpoint)], speeds = [...report.matchAll(speedRecovery)];
   const idleSpeed = /\bidle\b/i.test(report) && /\b(?:actual (?:revs|rpm|idle speed)|measured (?:engine|idle) speed)\b/i.test(report);
   const closedLoopIdle = idleSpeed && /\bclosed[- ]loop\b/i.test(report) && !/\b(?:open[- ]loop|fuel[- ]?(?:trim|control|loop)|oxygen sensor)\b/i.test(report);

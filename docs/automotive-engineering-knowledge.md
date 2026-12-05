@@ -1039,3 +1039,9 @@ The consumer path now uses a reported starting stop when interpreting a percenta
 | A1–A8 fixed development assessment | 4/38 | 4/38 |
 
 On fresh wording, the assistant used the starting closed stop, recognized 710 rpm against a 900 rpm target, and rejected elapsed-time claims across days and numbered runs. It still returned generic replies to a phone recording described as “numbers on the diagnostic tablet” and to a brief idle dip where the user stopped logging. The fresh cases were written internally. This check measures language transfer on a small sample. Field diagnostic competence and ASE exam readiness remain unverified.
+
+### Post-release check · Diagnostic readouts and incomplete idle traces
+
+Routing v59 identifies a recording of a scanner or diagnostic-tablet readout as evidence from that displayed channel. It asks for an independent view or measurement of the mechanism. For idle speed, a target followed by a brief dip and an explicitly ended capture supports a request for a longer target-and-actual trace. If the second channel is identified only as “it,” the reply makes the interpretation conditional on that reading being actual engine speed.
+
+The six wording checks carried forward from Sprint 6 improved from 4/6 to 6/6. We wrote five further inquiries after freezing the recognition logic and reviewed the last consumer reply against a criterion for each. The previous release met 1/5 and the candidate met 3/5. It still gave generic replies when the video was described as a movie of a live-data graph and when the user reported only one point after a fan load change without naming an idle target. These are internal development checks. The fixed A1–A8 development score remained 4/38.

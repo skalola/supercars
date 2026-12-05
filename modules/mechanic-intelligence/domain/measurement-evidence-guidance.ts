@@ -38,8 +38,8 @@ const methods = {
   responseTiming: { urgency: "UNDETERMINED", title: "Compare request and response on one time base",
     detail: "One position sample cannot distinguish delayed motion from a failure to move. Separate clocks require synchronization before their timestamps can establish a delay.",
     nextChecks: ["Use aligned request and measured-response traces from the same event over the applicable observation interval. The vehicle procedure supplies any permitted response time."], sources: [scopeSource] },
-  filmedDisplay: { urgency: "UNDETERMINED", title: "The camera recorded the displayed signal",
-    detail: "The video preserves what the scanner or dashboard showed. It adds no independent measurement of the mechanism’s position.",
+  filmedDisplay: { urgency: "UNDETERMINED", title: "The recording repeats the displayed signal",
+    detail: "The recording preserves the diagnostic readout. It adds no independent measurement of the mechanism’s position.",
     nextChecks: ["Compare the displayed value with a direct view or independent position measurement of the mechanism during the same command."], sources: [] },
   signalOrigin: { urgency: "UNDETERMINED", title: "Establish which signal the display represents",
     detail: "Two displays of one signal count as one observation. A displayed target alone cannot establish the mechanism’s position.",
@@ -65,7 +65,7 @@ function circuitMethod(report: string, question: string): Method | undefined {
 }
 
 function feedbackMethod(report: string, question: string): Method | undefined {
-  if (filmingDisplay(report) && /\b(?:independent|corroborat\w*|verif\w*|prove)\b/i.test(question)
+  if (filmingDisplay(report) && /\b(?:independent(?:ly)?|corroborat\w*|verif\w*|prove)\b/i.test(question)
     && /\b(?:position|movement|motion|feedback|travel|rod|flap|valve)\b/i.test(question)) return "filmedDisplay";
   if (!/\b(?:request(?:ed)?|command(?:ed)?|setpoint|target|feedback|position|sensor)\b/i.test(report)) return;
   if (/\b(?:delay\w*|latency|milliseconds?|response time|how long)\b/i.test(question)) {

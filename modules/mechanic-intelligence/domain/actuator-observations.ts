@@ -81,7 +81,12 @@ export function previousDayCommand(prior: string, followUp: string) {
     && responseRecord.test(followUp) && !/\b(?:not|never|might|if|would|didn['’]t|separate issue|other vehicle|continuous|replay|display|screen)\b/i.test(followUp);
 }
 
+const displayDevice = "(?:diagnostic tablet|scan tool|scanner|dashboard)";
+const displayContent = String.raw`(?:(?:the )?(?:numbers|values|readings|data) (?:shown |displayed )?(?:on|from) (?:the |my |our )?${displayDevice}|(?:the |my |our )?${displayDevice} (?:display|screen))`;
+const recordedDisplay = new RegExp(String.raw`\b(?:(?:camera|phone) (?:was )?(?:pointed|aimed) at|(?:filmed|recorded|videoed)(?: only)?|(?:video|recording|clip) (?:is of|shows|captures)) ${displayContent}(?=\s+(?:the whole time|throughout)|[.!;,]|$)`, "i");
+
 export function filmingDisplay(report: string) {
-  const duplicate = /\b(?:camera|phone) (?:was )?(?:pointed|aimed) at (?:the )?(?:scanner|scan tool|dashboard) (?:display|screen)\b|\b(?:filmed|recorded|videoed) (?:only )?the (?:scanner|scan tool|dashboard) (?:screen|display)\b/i;
-  return duplicate.test(report) && !/\b(?:never|not|might|if|would|didn['’]t|instead|then|afterward|also (?:saw|watched|observed|filmed)|directly observed)\b/i.test(report);
+  // Match what the camera recorded. A tablet used as a camera can supply a
+  // separate physical view; the hardware name alone does not identify the signal.
+  return recordedDisplay.test(report) && !/\b(?:never|not|might|if|would|didn['’]t|instead|then|afterward|also (?:saw|watched|observed|filmed)|direct(?:ly)? (?:observ\w*|footage|view)|both views)\b/i.test(report);
 }

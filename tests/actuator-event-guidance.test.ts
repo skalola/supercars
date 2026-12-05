@@ -119,5 +119,36 @@ test("compares only the adjacent dated capture with a reported next-day response
 test("traces a camera pointed at a scan display to the original channel", () => {
   const report = "The wastegate scan value rose. We filmed only the scanner screen.";
   assert.match(answer(report + " Can I verify rod position from that?")!.detail, /no independent measurement/);
-  assert.doesNotMatch(answer(report.replace("the scanner screen", "the wastegate rod") + " Can I verify rod position from that?")?.title ?? "", /camera recorded the displayed/);
+  assert.doesNotMatch(answer(report.replace("the scanner screen", "the wastegate rod") + " Can I verify rod position from that?")?.title ?? "", /displayed signal/);
+});
+
+test("distinguishes a video of diagnostic readouts from a physical position recording", () => {
+  const question = " Can it independently show how far the wastegate rod travelled?";
+  for (const report of ["My phone video is of the numbers on the diagnostic tablet.",
+    "The video shows readings from my scan tool.", "I recorded the values shown on the scanner."]) {
+    const result = answer(report + question);
+    assert.match(result!.title, /displayed signal/);
+    assert.match(result!.nextChecks![0], /direct view or independent position/);
+  }
+  for (const report of ["I filmed the rod with the diagnostic tablet.", "The tablet video shows the linkage moving.",
+    "I might have filmed the values on the scanner.", "The video shows readings from my scanner and direct footage of the rod."]) {
+    assert.doesNotMatch(answer(report + question)?.title ?? "", /displayed signal/);
+  }
+});
+
+test("bounds an idle dip to a trace that ends before recovery can be judged", () => {
+  const question = " Can I call the idle control a failure?";
+  for (const report of ["The ECU wanted 810 at idle. It fell to 650 for a split second and I stopped logging.",
+    "Target idle was 810 rpm. The tach briefly dropped to 650 rpm before the recording ended."]) {
+    const result = answer(report + question);
+    assert.match(result!.detail, /650 rpm.*810 rpm/);
+    assert.match(result!.nextChecks![0], /target and actual idle speed/);
+  }
+  for (const report of ["Target idle was 810 rpm. The tach stayed at 650 rpm until the recording ended.",
+    "Target idle was 810 rpm. Pressure briefly dropped to 650 kPa before the recording ended.",
+    "Target idle was 810 rpm. The tach briefly dropped to 650 rpm, then recovered to target before the recording ended.",
+    "Target idle was 810 rpm. If the tach briefly dropped to 650 rpm before the recording ended.",
+    "Target idle was 810 rpm. The tach briefly dropped to 950 rpm before the recording ended."]) {
+    assert.doesNotMatch(answer(report + question)?.title ?? "", /trace ended/i);
+  }
 });
