@@ -38,7 +38,7 @@ export function retrieveCircuitPrinciple(id: CircuitApplication) {
   return { application: applications[id], principle: loadedPathPrinciple };
 }
 
-export const otherCircuit = /\b(?:high[- ]voltage|traction|starter[- ]generator|jump[- ]starter|starter (?:battery|fluid)|hybrid starter|mechanical (?:fuel )?pump|high[- ]pressure (?:fuel )?pump|hpfp|blower (?:door|resistor)|airbag|pyrotechnic|(?:24|48|400|800)[- ]?(?:v|volts?))\b/i;
+export const otherCircuit = /\b(?:high[- ]voltage|traction|starter[- ]generator|jump[- ]starter|starter (?:battery|fluid)|hybrid starter|mechanical (?:fuel )?pump|high[- ]pressure (?:fuel )?pump|hpfp|blower (?:door|resistor)|airbag|pyrotechnic|(?<![\d.,])(?:24|48|400|800)[- ]?(?:v|volts?))\b/i;
 
 export function matchCircuitApplication(text: string) {
   const matches = (Object.keys(applications) as CircuitApplication[]).filter(id => applications[id].aliases.test(text));

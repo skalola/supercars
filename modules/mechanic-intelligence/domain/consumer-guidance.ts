@@ -1,6 +1,7 @@
 import type { PressureAction } from "./transmission-line-pressure";
 import type { ReportedPressure } from "./line-pressure-observations";
 import type { circuitTestPlan } from "./circuit-test-plan";
+import { voltagePathGuidance } from "./voltage-path-guidance";
 import { measurementEvidenceGuidance } from "./measurement-evidence-guidance";
 import { circuitMeasurementGuidance } from "./circuit-measurement-guidance";
 import { pistonOilDelivery } from "./piston-oil-delivery";
@@ -179,6 +180,8 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   const stemSeal = valveStemSealGuidance(rawFollowUp ?? rawSymptom, rawFollowUp ? rawSymptom : undefined);
   if (stemSeal) return stemSeal;
   if (retention) return retention;
+  const voltagePath = voltagePathGuidance(observations);
+  if (voltagePath) return voltagePath;
   const circuitMeasurement = circuitMeasurementGuidance(observations);
   // An explicit request for a circuit limit can mention the engine installation as context.
   if (circuitMeasurement?.nextTest === "IDENTIFY_CONFIGURATION_AND_SOURCE") return circuitMeasurement;

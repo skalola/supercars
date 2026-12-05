@@ -972,3 +972,18 @@ We replayed the Sprint 1 inquiries against v53 and v54 through the consumer conv
 The revised replies rejected the externally powered washer resistance test, requested an applicable factory ground-drop specification, distinguished mirrored position displays from independent evidence, and selected a synchronized request/response trace for the single shutter sample. The cooling-fan inquiry with two different voltage references and the sliding-door inquiry with unverified harness isolation met their full transfer criteria. The wastegate and ride-height replies selected the relevant method but omitted the reported sticking rod and the recovery after the load change, respectively. These two are partial results.
 
 The next reasoning work is to bind the selected method to the actual endpoints, quantities, signal roles and prior observations. The rear-wiper inquiry still fails to calculate the 0.67 V drop, and the blower follow-up still fails to localize a return path already reported above its limit. Keep the published circuit and actuator methods distinct from an OEM specification or a verified vehicle finding. The partner API benchmark gate and hosted provider were outside this consumer-path change.
+
+### Sprint 3 · Reasoning from loaded circuit measurements
+
+Routing v55 can calculate the directed voltage difference between named low-voltage terminals and use two reported service-limit comparisons to choose the next check. Both operations run on the consumer conversation path and use the existing electrical evidence and service actions. The calculation preserves polarity, normalizes millivolts and ties each reading to its endpoint. When a common operating condition is reported but synchronization is unclear, it distinguishes the arithmetic difference from a confirmed path drop. It asks for the missing reference or a matched test when the measurements cannot be compared.
+
+On the five Sprint 1 loaded-electrical inquiries, full conclusions increased from 3/5 to 5/5. The rear-wiper answer calculated 12.46 V minus 11.79 V as 0.67 V along the positive feed. On the slow-blower follow-up, the assistant selected a sectional return-path test after the feed met its limit and the return exceeded its limit. Six additional development checks covered mixed units, reversed endpoints, reversed failing side, a missing reference, different measurement times and an unmeasured return. All six produced the intended calculation, test or clarification. Their criteria were available during development.
+
+| Other development checks | v54 | v55 |
+|---|---:|---:|
+| Command/feedback inquiries, full conclusion | 2/5 | 2/5 |
+| Sprint 1 transfer inquiries, full conclusion | 2/4 | 2/4 |
+| Electrical editions v1–v5, exact next-test action | 23/30 | 23/30 |
+| A1–A8 fixed development assessment, scored answers | 4/38 | 4/38 |
+
+The two A6 prompts about starter feed and alternator output now receive the correct arithmetic difference and endpoints. Both replies ask whether the readings describe the same operating point. The existing multiple-choice evaluation scores both as unanswered. The sample is small and available to the implementer. An ASE passing result and transfer to unfamiliar vehicles remain unverified. The next open consumer-path gap is relating command, feedback and independent physical observations in the same operating event.

@@ -1,3 +1,4 @@
+import { voltagePattern, voltsFromReading } from "./voltage-reading";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { latestMeasurementReport } from "./measurement-report";
 
@@ -7,7 +8,6 @@ const leadAcidSource = { label: "ODYSSEY example of battery-specific rest and vo
 const dropSource = { label: "Fluke starter circuit voltage-drop reference", href: "https://www.fluke.com/en-ca/learn/blog/digital-multimeters/how-to-check-starter-circuit-voltage-drop-with-a-multimeter" };
 const chargingSource = { label: "GM example of regulated charging voltage", href: "https://static.nhtsa.gov/odi/tsbs/2015/MC-10139409-9999.pdf#page=1" };
 
-const voltagePattern = /(?<![\w.,])[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)[ \t]*(?:millivolts?|mV|volts?|VDC|V)\b/gi;
 const measurementContext = /\b(?:batter(?:y|ies)|alternator|crank\w*|starter|multimeter|volt(?:age)? drop|test (?:at|across) the posts|no[- ]start|(?:won['’]t|doesn['’]t) start)\b/i;
 const postLocation = /\b(?:across|at|on|directly on) (?:both |the )?(?:battery )?(?:posts|terminals)\b/i;
 const otherLocation = /\b(?:OBD|scan(?:ner| tool)|dash(?:board)?|jump posts?|clamps?|cigarette lighter|accessory socket)\b/i;
@@ -43,7 +43,7 @@ export function readBatteryMeasurements(report: string) {
     return voltageReadings(part).map(([raw]) => ({
       raw,
       unit: /mV|millivolt/i.test(raw) ? "mV" as const : "V" as const,
-      volts: Number.parseFloat(raw.replace(",", ".")) / (/mV|millivolt/i.test(raw) ? 1000 : 1),
+      volts: voltsFromReading(raw),
       phase: phases.length === 1 ? phases[0].phase : undefined,
     }));
   });
