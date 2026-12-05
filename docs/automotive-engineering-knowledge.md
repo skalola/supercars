@@ -1116,3 +1116,16 @@ For a logger set to 10 Hz with RPM rows spaced 0.4 seconds apart, the nominal pe
 | Fixed A1–A8 development assessment | 4/38 | 4/38 |
 
 The [new inquiry text and criteria](../examples/mechanic-training/measurement-observation-transfer-v4.json) cover mixed units, matching intervals, missing targets and bounds on return. R2 (“half-second hole”) and R5 (three irregular timestamps) still received generic replies. Tests also check that reversed timestamps, conflicting intervals, hypothetical readings and other channels cannot establish an RPM recovery interval.
+
+### Post-release check · Uneven RPM samples and gaps in a trace
+
+Routing v65 calculates consecutive intervals for ordered RPM timestamps. Each timestamp needs a time unit unless the header declares one. The parser retains explicitly missing RPM values, compares the intervals with the nominal logger setting, and limits recovery conclusions to the observed speed readings and held target. A hole in the trace can establish a gap in coverage. Establishing a stumble or its duration requires evidence of engine behavior. A question solely about sample spacing receives the spacing result directly.
+
+| Consumer replay | Previous | v65 |
+|---|---:|---:|
+| Previous six timing inquiries | 4/6 | 6/6 |
+| Earlier source and timing inquiries plus routing controls | 45/48 | 45/48 |
+| Six new internal timing inquiries | 0/6 | 4/6 |
+| Fixed A1–A8 development assessment | 4/38 | 4/38 |
+
+The [new inquiries and criteria](../examples/mechanic-training/measurement-observation-transfer-v5.json) cover mixed units, uniform and irregular intervals, a fractionally described gap, and a blank row between measured speeds. G5 (slash-separated sample times) and G6 (an empty stretch described by its endpoints) received generic replies. The six new inquiries were written after freezing recognition logic. A final presentation change shortened replies to spacing-only questions and preserved the scores.

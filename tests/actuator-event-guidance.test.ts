@@ -349,3 +349,46 @@ test("carries a configuration into an explicitly linked RPM log follow-up", () =
   assert.match(linked.detail, /every 0\.2 seconds.*gap.*0\.4 seconds/);
   assert.doesNotMatch(measurementEvidenceGuidance([preceding, rows])?.detail ?? "", /logger setting/);
 });
+
+test("computes every RPM sample interval and preserves the clock units", () => {
+  const ask = " Are those evenly spaced, and can I time the recovery?";
+  for (const report of ["My scan tool was set for 5 Hz. The RPM log goes 4.00 s, 4.20 s, 4.65 s.",
+    "The logger was set to 5 Hz. The RPM timestamps (ms): 4000, 4200, 4650.",
+    "I set the logger to 5 Hz. The RPM samples were at 4 s, 4200 ms and 4.65 s."]) {
+    const reply = answer(report + ask)!;
+    assert.match(reply.detail, /every 0\.2 seconds.*consecutive gaps are 0\.2 seconds, 0\.45 seconds.*unevenly spaced/);
+    assert.match(reply.nextChecks![0], /actual RPM/);
+  }
+  assert.match(answer("The RPM timestamps in seconds: 4, 4.2, 4.4." + ask)!.detail, /timestamps are evenly spaced/);
+  const spacingOnly = answer("The RPM timestamps (ms): 0, 100, 350. Are they evenly spaced?")!;
+  assert.equal(spacingOnly.nextChecks, undefined);
+  assert.match(spacingOnly.detail, /unevenly spaced/);
+  const epoch = answer("The RPM log shows 1800000000.1 s, 1800000000.2 s, 1800000000.3 s." + ask)!;
+  assert.match(epoch.detail, /0\.1 seconds, 0\.1 seconds.*timestamps are evenly spaced/);
+  for (const rows of ["4 s, 4.2 s, 4.1 s", "4 s, 4.2 s, 4.2 s", "4 s, 4.2, 4.4 s",
+    "4 s, invalid, 4.4 s", "4 s, 4.2 s from another run, 4.65 s", "4 s, 4.2 s,"]) {
+    assert.doesNotMatch(answer("The RPM log shows " + rows + "." + ask)?.detail ?? "", /consecutive gaps/);
+  }
+});
+
+test("explains a reported hole without assigning it a symptom duration or lost-record count", () => {
+  for (const report of ["I requested ten samples a second in the logger, but there is a half-second hole in my RPM trace.",
+    "I set my scan tool to 10 Hz. My RPM log shows a 500 ms dropout."]) {
+    const reply = answer(report + " Is that a half-second stumble?")!;
+    assert.match(reply.detail, /every 0\.1 seconds.*trace is 0\.5 seconds.*unknown/);
+    assert.match(reply.nextChecks![0], /actual RPM and target RPM on both sides/);
+  }
+  for (const report of ["There might be a half-second gap in my RPM log.",
+    "There was a half-second gap in my pressure trace.", "There was a half-second stumble in my RPM trace."]) {
+    assert.doesNotMatch(answer(report + " Was that an engine stumble?")?.detail ?? "", /reported gap in the RPM trace/);
+  }
+});
+
+test("keeps an explicitly blank RPM unknown and bounds a return between measured rows", () => {
+  const target = "The idle target stayed at 800 rpm. ";
+  const rows = "The RPM rows were at 0 s: 800 rpm, 1 s: 610 rpm, 1.2 s: missing, and 1.5 s: 800 rpm.";
+  const result = answer(target + rows + " How long did idle recovery take?")!;
+  assert.match(result.detail, /800, 610, missing, 800/);
+  assert.match(result.detail, /last observed low reading.*at most 0\.5 seconds/);
+  assert.doesNotMatch(answer(target + rows.replace("1.5 s: 800 rpm", "1.5 s: blank") + " How long did recovery take?")!.detail, /at most/);
+});

@@ -1916,3 +1916,13 @@ test("compares saved RPM timing with the setting supplied before a mobile follow
   await expect(page.getByText(/every 0\.1 seconds.*gap.*0\.4 seconds.*farther apart/)).toBeVisible();
   await expect(page.getByText(/target RPM and actual RPM/)).toBeVisible();
 });
+
+test("explains irregular RPM sample intervals on the mobile consumer page", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("My scan tool was set for 5 Hz. The RPM log goes 4.00 s, 4.20 s, 4.65 s. Are these evenly spaced, and can I time the recovery?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/every 0\.2 seconds.*consecutive gaps are 0\.2 seconds, 0\.45 seconds.*unevenly spaced/)).toBeVisible();
+  await expect(page.getByText(/target RPM and actual RPM/)).toBeVisible();
+});

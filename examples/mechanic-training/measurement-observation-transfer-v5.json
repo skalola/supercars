@@ -1,0 +1,44 @@
+[
+  {
+    "id": "G1",
+    "turns": [
+      "The RPM trace lists 0.1 s, 350 ms, 600 ms and 1.1 s. Are the samples evenly spaced?"
+    ],
+    "expect": "Calculate consecutive gaps of 0.25, 0.25 and 0.50 seconds and identify the uneven spacing."
+  },
+  {
+    "id": "G2",
+    "turns": [
+      "My RPM capture has a quarter-second gap. Is that how long the hesitation lasted?"
+    ],
+    "expect": "Give the 0.25-second coverage gap and ask for measured speed around it without assigning a duration to the hesitation."
+  },
+  {
+    "id": "G3",
+    "turns": [
+      "Target idle stayed at 700 rpm. The RPM entries were 590 rpm at 0 s, blank at 0.15 s and 700 rpm at 0.55 s. How fast did idle recover?"
+    ],
+    "expect": "Keep the middle RPM unknown and bound the return from the measured low to at most 0.55 seconds without declaring when the dip began."
+  },
+  {
+    "id": "G4",
+    "turns": [
+      "The RPM timestamps in milliseconds: 900, 1100, 1300, 1500. Is the spacing consistent?"
+    ],
+    "expect": "Calculate all three 0.2-second intervals and recognize their consistency."
+  },
+  {
+    "id": "G5",
+    "turns": [
+      "RPM sample times: 2.0s / 2.1s / 2.4s. Did the logger drop two samples or did the engine cut out?"
+    ],
+    "expect": "Compute the 0.1- and 0.3-second intervals and explain that neither a lost-sample count nor an engine cutout follows from them."
+  },
+  {
+    "id": "G6",
+    "turns": [
+      "My RPM export has an empty stretch between 6 seconds and 7 seconds. Does that mean the car stalled for a second?"
+    ],
+    "expect": "Calculate the one-second coverage gap and distinguish missing data from evidence of a stall."
+  }
+]
