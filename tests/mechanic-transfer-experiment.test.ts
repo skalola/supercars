@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { blindReview } from "../scripts/mechanic-transfer/review";
 import fixture from "../examples/mechanic-training/circuit-transfer-holdout-v1.json";
-import { assess, casesSchema, generationSchema, makePrompt, renderProposal, selectedKey } from "../scripts/mechanic-transfer/experiment";
+import { assess, casesSchema, generationSchema, measurementAgreement, makePrompt, renderProposal, selectedKey } from "../scripts/mechanic-transfer/experiment";
 
 const cases = casesSchema.parse(fixture);
 test("automatic evidence depends only on the inquiry and distinguishes the test method from the component", () => {
@@ -46,17 +46,31 @@ test("pilot runner uses the local inference port and the decoder receives the sc
   const { pilotEndpoint } = await import("../scripts/mechanic-transfer/pilot-model");
   assert.equal(pilotEndpoint("18174"), "http://127.0.0.1:18174");
   for (const port of ["0", "65536", "18174/other", "https://example.com"]) assert.throws(() => pilotEndpoint(port));
-  assert.deepEqual(generationSchema.required, ["plan", "evidenceIds"]);
-  assert.equal(generationSchema.additionalProperties, false);
-  assert.ok(JSON.stringify(generationSchema.properties?.plan).includes("energizedOhms"));
+  const schema = generationSchema("chapter");
+  assert.deepEqual(schema.required, ["meter", "probeA", "probeB", "load", "comparison", "question", "citation"]);
+  assert.equal(schema.additionalProperties, false);
+  assert.deepEqual(schema.properties?.citation, { type: "string", enum: ["NONE", "chapter"] });
 });
 
-test("one selected interpretation produces the structured action and the mechanic’s displayed instruction", () => {
-  const output = renderProposal(JSON.stringify({ plan: "returnWithin", evidenceIds: ["chapter"] }));
-  assert.equal(output?.nextTest, "CHECK_FEED_UNDER_LOAD");
-  assert.match(output!.answer, /return loss.*positive feed/);
-  assert.deepEqual(output?.evidenceIds, ["chapter"]);
-  assert.equal(renderProposal('{"plan":"returnWithin","answer":"Replace it","evidenceIds":[]}'), undefined);
-  assert.equal(renderProposal('{"plan":"missing-part","evidenceIds":[]}'), undefined);
-  assert.equal(renderProposal('{"plan":"unclear","evidenceIds":[]}')?.nextTest, "CLARIFY_MEASUREMENT");
+test("a supplied citation is the only citable key and an unrecorded probe cannot establish a path", () => {
+  const facts = { probeA: "LOAD_RETURN", probeB: "BATTERY_NEG", meter: "VOLTAGE", load: "OPERATING", comparison: "WITHIN_LIMIT", question: "INTERPRET_TEST" } as const;
+  const raw = JSON.stringify({ ...facts, citation: "chapter" });
+  const output = renderProposal(raw, "chapter");
+  assert.equal(output?.answer.nextTest, "CHECK_FEED_UNDER_LOAD");
+  assert.deepEqual(output?.answer.evidenceIds, ["chapter"]);
+  assert.equal(renderProposal(raw, "different"), undefined);
+  assert.equal(renderProposal(raw, null), undefined);
+  for (const difference of [{ probeA: "LOAD_FEED" }, { probeB: "UNKNOWN" }, { probeA: "BATTERY_NEG" }, { load: "UNKNOWN" }, { comparison: "NO_COMPARISON" }]) {
+    assert.equal(renderProposal(JSON.stringify({ ...facts, ...difference, citation: "NONE" }), null)?.answer.nextTest, "CLARIFY_MEASUREMENT");
+  }
+  const reversed = { ...facts, probeA: facts.probeB, probeB: facts.probeA };
+  assert.ok(measurementAgreement(facts, reversed).endpoints);
+  assert.equal(renderProposal(JSON.stringify({ ...reversed, citation: "NONE" }), null)?.answer.nextTest, output?.answer.nextTest);
+});
+
+test("external power during a resistance test overrides an operating-current question", () => {
+  const report = { probeA: "UNKNOWN", probeB: "UNKNOWN", meter: "RESISTANCE", load: "ENERGIZED", comparison: "NO_COMPARISON", question: "FEED_CAPACITY", citation: "NONE" };
+  assert.equal(renderProposal(JSON.stringify(report), null)?.answer.nextTest, "VERIFY_ISOLATION_THEN_RETEST");
+  assert.equal(renderProposal(JSON.stringify({ ...report, load: "ISOLATED" }), null)?.answer.nextTest, "CHECK_FEED_UNDER_LOAD");
+  assert.equal(renderProposal(JSON.stringify({ ...report, load: "UNKNOWN" }), null)?.answer.nextTest, "CLARIFY_MEASUREMENT");
 });

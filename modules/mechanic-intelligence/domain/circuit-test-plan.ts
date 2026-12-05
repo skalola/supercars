@@ -35,7 +35,11 @@ const plans = {
 } as const satisfies Record<string, readonly [keyof typeof interpretations, keyof typeof checks]>;
 
 export type CircuitPlanId = keyof typeof plans;
-export const circuitPlanIds = Object.keys(plans) as CircuitPlanId[];
+export function pathComparisonPlan(side: "feed" | "return", result: "ABOVE_LIMIT" | "WITHIN_LIMIT"): CircuitPlanId {
+  if (side === "return") return result === "ABOVE_LIMIT" ? "returnAbove" : "returnWithin";
+  return result === "ABOVE_LIMIT" ? "feedAbove" : "feedWithin";
+}
+
 export function circuitTestPlan(id: CircuitPlanId) {
   const [decision, nextTest] = plans[id];
   return { decision, nextTest, interpretation: interpretations[decision], check: checks[nextTest] };

@@ -1,4 +1,4 @@
-import { circuitTestPlan } from "./circuit-test-plan";
+import { circuitTestPlan, pathComparisonPlan } from "./circuit-test-plan";
 import { electricalCircuitSources } from "./electrical-circuit-sources";
 import { hvacSources } from "./hvac-sources";
 import { startingChargingSources } from "./starting-charging-sources";
@@ -55,9 +55,7 @@ export function reasonAboutCircuit(id: CircuitApplication, state: CircuitTestSta
   };
   const applicable = state === "UNDER_LOAD" ? comparison : undefined;
   let interpretation = context[state] + " " + principle.hypothesis;
-  const plan = state === "UNLOADED" ? circuitTestPlan("capacityBoth") : applicable ? circuitTestPlan(applicable.side === "return"
-    ? (applicable.result === "ABOVE_LIMIT" ? "returnAbove" : "returnWithin")
-    : (applicable.result === "ABOVE_LIMIT" ? "feedAbove" : "feedWithin")) : undefined;
+  const plan = state === "UNLOADED" ? circuitTestPlan("capacityBoth") : applicable ? circuitTestPlan(pathComparisonPlan(applicable.side, applicable.result)) : undefined;
   if (applicable) {
     interpretation = applicable.result === "ABOVE_LIMIT"
       ? `The reported loaded loss exceeds the specified limit on the ${applicable.side} side of the ${component}. That makes the measured cable or its connections a stronger suspect.`

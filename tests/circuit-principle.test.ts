@@ -91,3 +91,19 @@ test("a measured return path within spec leads to checking the feed, while compe
     assert.equal(getConsumerGuidance(measured + " " + extra).nextTest, undefined);
   }
 });
+
+test("interprets the actual pair in either order and declines a conflicting side label", () => {
+  const placement = "The shop measured under load between battery positive and the starter feed terminal. ";
+  assert.equal(getConsumerGuidance(placement + "The drop was above the limit.").nextTest, "LOCALIZE_FEED_LOSS");
+  assert.equal(getConsumerGuidance(placement + "The drop was above the return-side limit.").nextTest, undefined);
+  assert.equal(getConsumerGuidance("We measured between the blower housing and battery negative under load. The drop was above the limit.").nextTest, undefined);
+  const reverse = "Under load we measured from the starter housing to battery negative. ";
+  assert.equal(getConsumerGuidance(reverse + "The loss was above the OEM limit.").nextTest, "LOCALIZE_RETURN_LOSS");
+});
+
+test("a confirmation keeps a loaded comparison without borrowing a load state from a repeat", () => {
+  const repeat = " The technician obtained the same result a second time during slow cranking.";
+  assert.equal(getConsumerGuidance("The starter feed loss was above the limit under load." + repeat).nextTest, "LOCALIZE_FEED_LOSS");
+  assert.equal(getConsumerGuidance("The starter feed loss was above the limit." + repeat).nextTest, undefined);
+  assert.equal(getConsumerGuidance("The starter feed loss was above the limit under load. A repeat on different posts produced the same result.").nextTest, undefined);
+});

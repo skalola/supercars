@@ -1763,3 +1763,12 @@ test("answers the operating-current question after a bench test", async ({ page 
   await expect(page.getByText(/meter’s small test current/)).toBeVisible();
   await expect(page.getByText(/check the positive feed voltage drop/)).toBeVisible();
 });
+
+test("keeps the repeated loaded starter-feed measurement on the measured side", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("The starter feed loss was above the limit under load. The shop got the same result again. What now?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/measure across sections of the positive path/)).toBeVisible();
+});

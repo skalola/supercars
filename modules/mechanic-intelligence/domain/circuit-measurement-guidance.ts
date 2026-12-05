@@ -2,6 +2,7 @@ import { matchCircuitApplication, retrieveCircuitPrinciple, reasonAboutCircuit, 
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { measurementQuestionStem, measurementRevision, measurementStatements } from "./measurement-report";
 
+import { reportedProbeComparison } from "./circuit-probe-report";
 import { circuitTestPlan } from "./circuit-test-plan";
 import { asksAboutCapacity, circuitMeasurementMethod, electricalReading, loaded, otherCircuit, requestsLimit, resistanceTest, unloaded } from "./circuit-measurement-method";
 
@@ -10,8 +11,8 @@ const uncertain = /\b(?:if|maybe|possibly|unsure|either|never|not|wasn['’]t|is
 // These statements add no second electrical reading. Preserve every other
 // declarative clause so negation, a correction or a competing test stays visible.
 const noSecondReading = /^(?:(?:the )?(?:positive|negative|feed|ground|return)(?:[- ]side)? path (?:is |was )?(?:still )?untested|(?:we have |there are )?no operating readings? on either (?:lead|side)|(?:fuel delivery|blower speed|cranking speed) is still low)[.!]?$/i;
-const returnEndpoints = /\bfrom (?:the )?(?:(?:starter|motor|pump|electric fuel pump) )?(?:housing|case|ground (?:pin|terminal)) to (?:the )?(?:negative battery post|battery negative (?:post|terminal))\b/i;
-const returnWithinLimit = /^(?:the |its )?(?:loss|drop|reading) (?:was |is )?within (?:the )?(?:(?:vehicle|factory|specified|oem|maker['’]s|manufacturer['’]s) )?(?:return[- ]side )?(?:limit|specification)(?: at the specified current)?[.!]?$/i;
+// A second report may confirm the first without supplying any new operands.
+const sameResult = /^(?:(?:the (?:shop|technician)|we|i) (?:got|obtained|recorded) the same result (?:again|a second time)|(?:a repeat|repeating (?:it|the test)) at the same (?:points|posts|load) (?:gave|produced) the same result)(?: during (?:slow )?cranking)?[.!]?$/i;
 
 export function circuitMeasurementGuidance(observations: readonly string[]): ConsumerGuidance | undefined {
   const latest = measurementQuestionStem(observations.at(-1) ?? "");
@@ -60,6 +61,7 @@ export function circuitMeasurementGuidance(observations: readonly string[]): Con
   const current = measurementRevision(latest)?.text ?? latest;
   const statements = current.split(/(?<=[.!?])\s+/).map(part => part.trim())
     .filter(part => !part.endsWith("?") && !noSecondReading.test(part));
+  if (statements.length === 2 && sameResult.test(statements[1]) && loaded.test(statements[0])) statements.pop();
   const observationsOnly = statements.join(" ");
   const report = measurementStatements(observationsOnly);
   const offline = unloaded.test(report);
@@ -79,10 +81,9 @@ export function circuitMeasurementGuidance(observations: readonly string[]): Con
   } : undefined;
   // Allow a probe description followed immediately by its result. Keep the load,
   // endpoints and comparison together and reject competing readings or qualifications.
-  if (!comparison && state === "UNDER_LOAD" && statements.length === 2 && !disputed
-    && !/\b(?:assum\w*|hypothetical\w*|suppos\w*|but|however|or|other|different|correction|above|exceed\w*|positive|feed)\b/i.test(report)
-    && returnEndpoints.test(statements[0]) && hasOperatingLoad(statements[0]) && returnWithinLimit.test(statements[1])) {
-    comparison = { side: "return", result: "WITHIN_LIMIT" };
+  if (!comparison && state === "UNDER_LOAD" && !disputed
+    && !/\b(?:assum\w*|hypothetical\w*|suppos\w*|but|however|or|other|different|correction)\b/i.test(report)) {
+    comparison = reportedProbeComparison(id, statements, hasOperatingLoad);
   }
   const reasoning = reasonAboutCircuit(id, state, comparison);
   return { urgency: "UNDETERMINED", title: `Interpret the ${reasoning.component} circuit reading`,

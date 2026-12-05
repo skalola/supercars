@@ -2,7 +2,8 @@
 import Foundation
 import FoundationModels
 
-struct Input: Decodable { let id, instructions, prompt: String; let plans: [String] }
+struct Field: Decodable { let name: String; let options: [String] }
+struct Input: Decodable { let id, instructions, prompt: String; let fields: [Field] }
 struct Output: Encodable {
     let id, raw: String
     let error: String?
@@ -20,11 +21,10 @@ func run() async throws {
         var raw = ""
         var failure: String?
         do {
-            let string = DynamicGenerationSchema(type: String.self)
-            let schema = try GenerationSchema(root: DynamicGenerationSchema(name: "ElectricalAssessment", properties: [
-                .init(name: "plan", schema: .init(name: "Plan", anyOf: input.plans)),
-                .init(name: "evidenceIds", schema: .init(arrayOf: string, maximumElements: 4))
-            ]), dependencies: [])
+            let properties = input.fields.map { field in
+                DynamicGenerationSchema.Property(name: field.name, schema: .init(name: field.name + "Value", anyOf: field.options))
+            }
+            let schema = try GenerationSchema(root: DynamicGenerationSchema(name: "ElectricalMeasurement", properties: properties), dependencies: [])
             let reply = try await session.respond(to: input.prompt, schema: schema, options: .init(sampling: .greedy, maximumResponseTokens: 384))
             raw = reply.content.jsonString
         } catch { failure = String(describing: error) }
