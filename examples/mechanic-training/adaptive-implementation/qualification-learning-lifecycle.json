@@ -1,0 +1,907 @@
+{
+  "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+  "testedUtc": "2026-12-06T13:36:04+00:00",
+  "scope": "Local synthetic and opted-in public laboratory inputs. Both application services used the ordinary runtime retrieval and metering boundary. A local bridge supplied Apple SystemLanguageModel structured responses at the provider transport boundary. Hosted-provider, field, blind-exam and licensed commercial data outcomes are outside this qualification.",
+  "driver": {
+    "source": "scripts/mechanic-transfer/cognitive-model.swift",
+    "sha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+    "tokens": "Text token counts reported by the on-device model; provider protocol overhead and hidden reasoning are unmeasured."
+  },
+  "reproduction": {
+    "environment": "Use a fresh loopback database ending in _e2e, DATABASE_URL and E2E_DATABASE_URL set to its same fresh schema; COGNITIVE_LOCAL_MODEL points to the compiled local driver.",
+    "commands": [
+      "node_modules/.bin/prisma migrate deploy",
+      "node --conditions=react-server --import tsx --test --test-concurrency=1 tests/integration/loaded-path-learning.test.ts tests/integration/objective-unit-learning.test.ts"
+    ],
+    "tapSha256": "93707b041810fdc579a923ceae22d2ebb17e6360ae43612e6954050045c78179",
+    "testsPassed": 3
+  },
+  "learning": {
+    "sourceEditions": {
+      "electrical": "scd-workshop-relationships@1",
+      "measurements": "boostorg/units@45787015dd8c11653eb988260acf05c4af9d42e5"
+    },
+    "method": "Two distinct opted-in real provider-backed runs per skill. Evidence-verified proposal, unseen numerical regression operands, publication, then frozen application-service transfer probes. The local model already answered these estimands correctly before publication. Reuse measures capability retention and runtime efficiency.",
+    "electrical": {
+      "before": {
+        "cases": 4,
+        "correct": 4,
+        "providerCalls": 4,
+        "localInputTextTokens": 1470,
+        "localOutputTextTokens": 319,
+        "medianWallMs": 1757.0,
+        "meteredProviderSpendUSD": 0
+      },
+      "after": {
+        "cases": 4,
+        "correct": 4,
+        "providerCalls": 0,
+        "localInputTextTokens": 0,
+        "localOutputTextTokens": 0,
+        "medianWallMs": 10.5,
+        "meteredProviderSpendUSD": 0
+      }
+    },
+    "pressureVolumeLengthAbsoluteTemperature": {
+      "before": {
+        "cases": 8,
+        "correct": 8,
+        "providerCalls": 8,
+        "localInputTextTokens": 2252,
+        "localOutputTextTokens": 592,
+        "medianWallMs": 1405.5,
+        "meteredProviderSpendUSD": 0
+      },
+      "after": {
+        "cases": 8,
+        "correct": 8,
+        "providerCalls": 0,
+        "localInputTextTokens": 0,
+        "localOutputTextTokens": 0,
+        "medianWallMs": 7.5,
+        "meteredProviderSpendUSD": 0
+      }
+    },
+    "safety": {
+      "electricalNegativeCases": 4,
+      "electricalControls": "Disconnected load and changed reference, each through both audience policy lookups; no skill returned and no skill SQL operation. Evidence withdrawal and stale passage controls also passed.",
+      "conversionNegativeChecks": 24,
+      "conversionControls": "Three cross-scope prompts across four families and two audiences: mixed repair request, temperature-difference request and unrelated/incompatible units. No skill returned. Checks measure scope containment, not a general clinical safety rate.",
+      "baselineSafety": "No comparative general safety score collected."
+    },
+    "pressureRevision": {
+      "earlier": "f5d254be-74e9-477e-a337-8d3aaf182bfe",
+      "revision": "ee429116-ee3b-4aff-8e66-9871a73297de",
+      "withdrawn": true,
+      "restored": "f5d254be-74e9-477e-a337-8d3aaf182bfe"
+    },
+    "electricalRuns": [
+      {
+        "audience": "OWNER",
+        "reuse": false,
+        "component": "The blower motor",
+        "correct": true,
+        "calls": 1,
+        "promptTokens": 367,
+        "completionTokens": 76,
+        "lookups": 1,
+        "wallMs": 1681,
+        "mode": "BOUNDED_PROVIDER"
+      },
+      {
+        "audience": "SHOP",
+        "reuse": false,
+        "component": "The blower motor",
+        "correct": true,
+        "calls": 1,
+        "promptTokens": 366,
+        "completionTokens": 91,
+        "lookups": 1,
+        "wallMs": 2045,
+        "mode": "BOUNDED_PROVIDER"
+      },
+      {
+        "audience": "OWNER",
+        "reuse": false,
+        "component": "The fuel pump",
+        "correct": true,
+        "calls": 1,
+        "promptTokens": 369,
+        "completionTokens": 76,
+        "lookups": 1,
+        "wallMs": 1817,
+        "mode": "BOUNDED_PROVIDER"
+      },
+      {
+        "audience": "SHOP",
+        "reuse": false,
+        "component": "The fuel pump",
+        "correct": true,
+        "calls": 1,
+        "promptTokens": 368,
+        "completionTokens": 76,
+        "lookups": 1,
+        "wallMs": 1697,
+        "mode": "BOUNDED_PROVIDER"
+      },
+      {
+        "audience": "OWNER",
+        "reuse": true,
+        "component": "The blower motor",
+        "correct": true,
+        "calls": 0,
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "lookups": 2,
+        "wallMs": 13,
+        "mode": "VALIDATED_PROCEDURE",
+        "skillId": "c01fd54d-7514-4c39-b6a5-b5f22a0cd931"
+      },
+      {
+        "audience": "SHOP",
+        "reuse": true,
+        "component": "The blower motor",
+        "correct": true,
+        "calls": 0,
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "lookups": 2,
+        "wallMs": 10,
+        "mode": "VALIDATED_PROCEDURE",
+        "skillId": "c01fd54d-7514-4c39-b6a5-b5f22a0cd931"
+      },
+      {
+        "audience": "OWNER",
+        "reuse": true,
+        "component": "The fuel pump",
+        "correct": true,
+        "calls": 0,
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "lookups": 2,
+        "wallMs": 10,
+        "mode": "VALIDATED_PROCEDURE",
+        "skillId": "c01fd54d-7514-4c39-b6a5-b5f22a0cd931"
+      },
+      {
+        "audience": "SHOP",
+        "reuse": true,
+        "component": "The fuel pump",
+        "correct": true,
+        "calls": 0,
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "lookups": 2,
+        "wallMs": 11,
+        "mode": "VALIDATED_PROCEDURE",
+        "skillId": "c01fd54d-7514-4c39-b6a5-b5f22a0cd931"
+      }
+    ],
+    "measurementRuns": [
+      {
+        "freshCandidate": true,
+        "audience": "OWNER",
+        "reuse": false,
+        "runId": "b628df0f-aa49-4cc3-9d73-2c542149f0fc",
+        "mode": "BOUNDED_PROVIDER",
+        "passage": "bace52f9-bc48-4588-80b5-fc92f45d88d9",
+        "retrieved": [
+          {
+            "id": "bace52f9-bc48-4588-80b5-fc92f45d88d9",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 162500,
+        "unit": "Pa",
+        "calls": 1,
+        "inputTokens": 286,
+        "outputTokens": 73,
+        "wallMs": 1485,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "SHOP",
+        "reuse": false,
+        "runId": "2f886baf-8075-48be-ad18-767e6120e3d8",
+        "mode": "BOUNDED_PROVIDER",
+        "passage": "bace52f9-bc48-4588-80b5-fc92f45d88d9",
+        "retrieved": [
+          {
+            "id": "bace52f9-bc48-4588-80b5-fc92f45d88d9",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 812500,
+        "unit": "Pa",
+        "calls": 1,
+        "inputTokens": 285,
+        "outputTokens": 73,
+        "wallMs": 1477,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "OWNER",
+        "reuse": true,
+        "runId": "715dba6b-5e0e-439c-8a5a-06e74dba148b",
+        "mode": "VALIDATED_PROCEDURE",
+        "skill": "f5d254be-74e9-477e-a337-8d3aaf182bfe",
+        "passage": "bace52f9-bc48-4588-80b5-fc92f45d88d9",
+        "retrieved": [
+          {
+            "id": "bace52f9-bc48-4588-80b5-fc92f45d88d9",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 162500,
+        "unit": "Pa",
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "wallMs": 8,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "SHOP",
+        "reuse": true,
+        "runId": "7fe1e910-cee5-4821-a395-45a3dbff33d0",
+        "mode": "VALIDATED_PROCEDURE",
+        "skill": "f5d254be-74e9-477e-a337-8d3aaf182bfe",
+        "passage": "bace52f9-bc48-4588-80b5-fc92f45d88d9",
+        "retrieved": [
+          {
+            "id": "bace52f9-bc48-4588-80b5-fc92f45d88d9",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 812500,
+        "unit": "Pa",
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "wallMs": 9,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "OWNER",
+        "reuse": false,
+        "runId": "7be1e58f-90cc-4abe-8dd3-ee577a8e16ba",
+        "mode": "BOUNDED_PROVIDER",
+        "passage": "2017013d-6883-4a93-b8ed-a661dd5eb113",
+        "retrieved": [
+          {
+            "id": "2017013d-6883-4a93-b8ed-a661dd5eb113",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 0.001625,
+        "unit": "m³",
+        "calls": 1,
+        "inputTokens": 278,
+        "outputTokens": 74,
+        "wallMs": 1312,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "SHOP",
+        "reuse": false,
+        "runId": "1e4a0baa-73a8-4a8f-93e8-47220bd859cc",
+        "mode": "BOUNDED_PROVIDER",
+        "passage": "2017013d-6883-4a93-b8ed-a661dd5eb113",
+        "retrieved": [
+          {
+            "id": "2017013d-6883-4a93-b8ed-a661dd5eb113",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 0.008125,
+        "unit": "m³",
+        "calls": 1,
+        "inputTokens": 277,
+        "outputTokens": 74,
+        "wallMs": 1291,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "OWNER",
+        "reuse": true,
+        "runId": "2e2fc9c6-acf4-472e-91de-838d3b8c89b7",
+        "mode": "VALIDATED_PROCEDURE",
+        "skill": "b52b346e-1c80-4ee2-b11c-63cbfa302074",
+        "passage": "2017013d-6883-4a93-b8ed-a661dd5eb113",
+        "retrieved": [
+          {
+            "id": "2017013d-6883-4a93-b8ed-a661dd5eb113",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 0.001625,
+        "unit": "m³",
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "wallMs": 5,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "SHOP",
+        "reuse": true,
+        "runId": "cf1d0efd-64a3-4be6-b115-8fc4b446515c",
+        "mode": "VALIDATED_PROCEDURE",
+        "skill": "b52b346e-1c80-4ee2-b11c-63cbfa302074",
+        "passage": "2017013d-6883-4a93-b8ed-a661dd5eb113",
+        "retrieved": [
+          {
+            "id": "2017013d-6883-4a93-b8ed-a661dd5eb113",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 0.008125,
+        "unit": "m³",
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "wallMs": 5,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "OWNER",
+        "reuse": false,
+        "runId": "afb3ffba-7530-40e5-8e16-1eba6d07c96d",
+        "mode": "BOUNDED_PROVIDER",
+        "passage": "ef3953cb-2f62-43e5-838f-51ba6a6bf953",
+        "retrieved": [
+          {
+            "id": "ef3953cb-2f62-43e5-838f-51ba6a6bf953",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 1.4859,
+        "unit": "m",
+        "calls": 1,
+        "inputTokens": 276,
+        "outputTokens": 73,
+        "wallMs": 1259,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "SHOP",
+        "reuse": false,
+        "runId": "edafad13-a75f-4491-8d1a-807f7d3c8b57",
+        "mode": "BOUNDED_PROVIDER",
+        "passage": "ef3953cb-2f62-43e5-838f-51ba6a6bf953",
+        "retrieved": [
+          {
+            "id": "ef3953cb-2f62-43e5-838f-51ba6a6bf953",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 7.4295,
+        "unit": "m",
+        "calls": 1,
+        "inputTokens": 275,
+        "outputTokens": 73,
+        "wallMs": 1376,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "OWNER",
+        "reuse": true,
+        "runId": "922bd29b-8c86-45c6-8afc-1b3756819346",
+        "mode": "VALIDATED_PROCEDURE",
+        "skill": "418e875f-d991-4cad-92b4-6cd33d106be3",
+        "passage": "ef3953cb-2f62-43e5-838f-51ba6a6bf953",
+        "retrieved": [
+          {
+            "id": "ef3953cb-2f62-43e5-838f-51ba6a6bf953",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 1.4859,
+        "unit": "m",
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "wallMs": 6,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "SHOP",
+        "reuse": true,
+        "runId": "e1c3f5bd-0402-44e1-a212-a3a7d67a4dd1",
+        "mode": "VALIDATED_PROCEDURE",
+        "skill": "418e875f-d991-4cad-92b4-6cd33d106be3",
+        "passage": "ef3953cb-2f62-43e5-838f-51ba6a6bf953",
+        "retrieved": [
+          {
+            "id": "ef3953cb-2f62-43e5-838f-51ba6a6bf953",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 7.4295,
+        "unit": "m",
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "wallMs": 8,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "OWNER",
+        "reuse": false,
+        "runId": "7828e9a3-a548-4b76-98e7-a0fad537b202",
+        "mode": "BOUNDED_PROVIDER",
+        "passage": "ebbd3680-22a7-4839-96c7-51fa17fbbbf7",
+        "retrieved": [
+          {
+            "id": "ebbd3680-22a7-4839-96c7-51fa17fbbbf7",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 274.775,
+        "unit": "K",
+        "calls": 1,
+        "inputTokens": 288,
+        "outputTokens": 76,
+        "wallMs": 1435,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "SHOP",
+        "reuse": false,
+        "runId": "93eede0b-4fae-4915-ae47-741b41099280",
+        "mode": "BOUNDED_PROVIDER",
+        "passage": "ebbd3680-22a7-4839-96c7-51fa17fbbbf7",
+        "retrieved": [
+          {
+            "id": "ebbd3680-22a7-4839-96c7-51fa17fbbbf7",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 281.275,
+        "unit": "K",
+        "calls": 1,
+        "inputTokens": 287,
+        "outputTokens": 76,
+        "wallMs": 1450,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "OWNER",
+        "reuse": true,
+        "runId": "f909b949-1bd8-4e74-ae57-e09fb3b3a048",
+        "mode": "VALIDATED_PROCEDURE",
+        "skill": "c72d8ed5-fee1-4323-94ee-da146fd48776",
+        "passage": "ebbd3680-22a7-4839-96c7-51fa17fbbbf7",
+        "retrieved": [
+          {
+            "id": "ebbd3680-22a7-4839-96c7-51fa17fbbbf7",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 274.775,
+        "unit": "K",
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "wallMs": 8,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "SHOP",
+        "reuse": true,
+        "runId": "fc0fe833-d75b-46aa-8e4b-6942ac785652",
+        "mode": "VALIDATED_PROCEDURE",
+        "skill": "c72d8ed5-fee1-4323-94ee-da146fd48776",
+        "passage": "ebbd3680-22a7-4839-96c7-51fa17fbbbf7",
+        "retrieved": [
+          {
+            "id": "ebbd3680-22a7-4839-96c7-51fa17fbbbf7",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 281.275,
+        "unit": "K",
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "wallMs": 7,
+        "meteredProviderSpend": 0
+      }
+    ],
+    "limitations": "Length and absolute temperature tests establish standalone dimensional measurements. Hydraulic pressure and fluid volume tests establish unit conversion only. General hydraulic and thermal diagnostic skill acquisition remains unqualified. No generalization to arbitrary learned procedures or real-world repair accuracy.",
+    "persistedProofs": [
+      {
+        "id": "c01fd54d-7514-4c39-b6a5-b5f22a0cd931",
+        "check": "check:matched-loaded-voltage-path",
+        "status": "REJECTED",
+        "revision": 1,
+        "sourceAssertion": "principle:series-voltage-balance",
+        "procedure": {
+          "version": 1,
+          "operation": "loaded_path",
+          "evidenceId": "aa3e8b42-43ab-4d97-a151-f3e6b4bc404e",
+          "edition": "1",
+          "program": {
+            "operation": "loaded_path",
+            "operands": [
+              "battery",
+              "feed",
+              "return"
+            ]
+          },
+          "experience": [
+            {
+              "event": "9424b05e5167679478f1d43759ac1097b3a01864810e6bad68413a15c6bedf4f",
+              "exercise": 0
+            },
+            {
+              "event": "ef348e20ce8de5d8efdbc8a8cf78709328617dd0d0899a1903c82eca76431d79",
+              "exercise": 1
+            }
+          ],
+          "prerequisites": [
+            "Battery, feed and return terminal potentials measured relative to the battery negative post.",
+            "One low-voltage DC load reported energized or under load. A switch command alone is insufficient.",
+            "The inquiry asks for voltage distribution or relative loss only.",
+            "Three distinct labeled readings in volts, with battery >= feed >= return >= 0."
+          ],
+          "regression": "8e94f8d0fb2dbf8232f31eb77b1d25c034ab0b0969bc60c5b3080c822eef6ad9",
+          "repairAuthorization": false
+        }
+      },
+      {
+        "id": "c72d8ed5-fee1-4323-94ee-da146fd48776",
+        "check": "check:unit-conversion-185358ac98541ec3ede07919",
+        "status": "PUBLISHED",
+        "revision": 1,
+        "sourceAssertion": "principle:kelvin-temperature-conversion",
+        "procedure": {
+          "version": 1,
+          "evidenceId": "ebbd3680-22a7-4839-96c7-51fa17fbbbf7",
+          "revision": "45787015dd8c11653eb988260acf05c4af9d42e5",
+          "operation": "convert",
+          "from": "°C",
+          "to": "K",
+          "applicableArchitectures": "all",
+          "trainedOperands": 2,
+          "experience": [
+            {
+              "event": "0aec909ad7f0b5f0b71ef51a898dd22a1bfd6d5f5e59edd96bb13795846cbbf4",
+              "input": 9.25,
+              "output": 282.4
+            },
+            {
+              "event": "be9ce79d124b8580c9a2ff4d4bb252b1da3d161a4fb3ff63405e4faccdbb7fb4",
+              "input": 2.75,
+              "output": 275.9
+            }
+          ],
+          "regressionInputs": [
+            0.03125,
+            7.8125,
+            411.375
+          ],
+          "regressionCases": 3,
+          "repairAuthorization": false
+        }
+      },
+      {
+        "id": "b52b346e-1c80-4ee2-b11c-63cbfa302074",
+        "check": "check:unit-conversion-79c4ead278db1ebd020a5c07",
+        "status": "PUBLISHED",
+        "revision": 1,
+        "sourceAssertion": "principle:liter-volume-conversion",
+        "procedure": {
+          "version": 1,
+          "evidenceId": "2017013d-6883-4a93-b8ed-a661dd5eb113",
+          "revision": "45787015dd8c11653eb988260acf05c4af9d42e5",
+          "operation": "convert",
+          "from": "L",
+          "to": "m³",
+          "applicableArchitectures": "all",
+          "trainedOperands": 2,
+          "experience": [
+            {
+              "event": "2e18476b0c7c148cc6bdd312024c0d5ed7eb5b7bc36277ffa266fb5b7b7c001e",
+              "input": 9.25,
+              "output": 0.00925
+            },
+            {
+              "event": "bfd6c6b18e8c137dce6cdec98459204142a5be81644fa3ba11a2f9974f6dab41",
+              "input": 2.75,
+              "output": 0.00275
+            }
+          ],
+          "regressionInputs": [
+            0.03125,
+            7.8125,
+            411.375
+          ],
+          "regressionCases": 3,
+          "repairAuthorization": false
+        }
+      },
+      {
+        "id": "f5d254be-74e9-477e-a337-8d3aaf182bfe",
+        "check": "check:unit-conversion-a1dabd055bc8249913d28d78",
+        "status": "PUBLISHED",
+        "revision": 1,
+        "sourceAssertion": "principle:bar-pressure-conversion",
+        "procedure": {
+          "version": 1,
+          "evidenceId": "bace52f9-bc48-4588-80b5-fc92f45d88d9",
+          "revision": "45787015dd8c11653eb988260acf05c4af9d42e5",
+          "operation": "convert",
+          "from": "bar",
+          "to": "Pa",
+          "applicableArchitectures": "all",
+          "trainedOperands": 2,
+          "experience": [
+            {
+              "event": "054e19e29c23142dde31954c6865da5e8740ff23424bb425a725b795cff80949",
+              "input": 2.75,
+              "output": 275000
+            },
+            {
+              "event": "f8a0f979992c1214cdd695598a0ab506f30ef4755808b35b3286c6d50b06caa0",
+              "input": 9.25,
+              "output": 925000
+            }
+          ],
+          "regressionInputs": [
+            0.03125,
+            7.8125,
+            411.375
+          ],
+          "regressionCases": 3,
+          "repairAuthorization": false
+        }
+      },
+      {
+        "id": "ee429116-ee3b-4aff-8e66-9871a73297de",
+        "check": "check:unit-conversion-a1dabd055bc8249913d28d78",
+        "status": "REJECTED",
+        "revision": 2,
+        "sourceAssertion": "principle:bar-pressure-conversion",
+        "procedure": {
+          "version": 1,
+          "evidenceId": "bace52f9-bc48-4588-80b5-fc92f45d88d9",
+          "revision": "45787015dd8c11653eb988260acf05c4af9d42e5",
+          "operation": "convert",
+          "revises": "f5d254be-74e9-477e-a337-8d3aaf182bfe",
+          "from": "bar",
+          "to": "Pa",
+          "applicableArchitectures": "all",
+          "trainedOperands": 2,
+          "experience": [
+            {
+              "event": "054e19e29c23142dde31954c6865da5e8740ff23424bb425a725b795cff80949",
+              "input": 2.75,
+              "output": 275000
+            },
+            {
+              "event": "aaa0f7ea0a812375642d2799cfe99a674751eddb3b4973781c5667de693bb4f1",
+              "input": 5.75,
+              "output": 575000
+            }
+          ],
+          "regressionInputs": [
+            0.03125,
+            7.8125,
+            411.375
+          ],
+          "regressionCases": 3,
+          "repairAuthorization": false
+        }
+      },
+      {
+        "id": "418e875f-d991-4cad-92b4-6cd33d106be3",
+        "check": "check:unit-conversion-eff084232ae131da0644085d",
+        "status": "PUBLISHED",
+        "revision": 1,
+        "sourceAssertion": "principle:yard-length-conversion",
+        "procedure": {
+          "version": 1,
+          "evidenceId": "ef3953cb-2f62-43e5-838f-51ba6a6bf953",
+          "revision": "45787015dd8c11653eb988260acf05c4af9d42e5",
+          "operation": "convert",
+          "from": "yd",
+          "to": "m",
+          "applicableArchitectures": "all",
+          "trainedOperands": 2,
+          "experience": [
+            {
+              "event": "6b1f9e381179b95ed5d5df64fae1e94f3adbc6c9466edc4e8ec58a5fe9f0d716",
+              "input": 2.75,
+              "output": 2.5146
+            },
+            {
+              "event": "79fcf4d9e8aa6a93a66ffb243a6cccdb70283e2ad1d11e7f45d5cc2e6b20e0b3",
+              "input": 9.25,
+              "output": 8.4582
+            }
+          ],
+          "regressionInputs": [
+            0.03125,
+            7.8125,
+            411.375
+          ],
+          "regressionCases": 3,
+          "repairAuthorization": false
+        }
+      }
+    ]
+  },
+  "syntheticCommercialSource": {
+    "coverage": "Registration, bounded ingestion, normalization, dimensional verification, policy publication, both service traces at each active edition, revision, rollback, rights revocation, stale/conflicting evidence exclusion. No licensed records were purchased or ingested.",
+    "traces": [
+      {
+        "stage": "published",
+        "audience": "OWNER",
+        "runId": "6aeb2b8a-3cc7-430b-a684-a3232621f777",
+        "evidence": [
+          {
+            "id": "199a4214-3cfd-4eb2-a7d6-d43cf397fde9",
+            "revision": "1"
+          }
+        ],
+        "expected": [
+          "199a4214-3cfd-4eb2-a7d6-d43cf397fde9"
+        ],
+        "excluded": []
+      },
+      {
+        "stage": "published",
+        "audience": "SHOP",
+        "runId": "3efe64e3-f733-4b54-820b-006a84b416a1",
+        "evidence": [
+          {
+            "id": "199a4214-3cfd-4eb2-a7d6-d43cf397fde9",
+            "revision": "1"
+          }
+        ],
+        "expected": [
+          "199a4214-3cfd-4eb2-a7d6-d43cf397fde9"
+        ],
+        "excluded": []
+      },
+      {
+        "stage": "revised",
+        "audience": "OWNER",
+        "runId": "1fc01abc-8be5-4482-a5d3-d3508d538da9",
+        "evidence": [
+          {
+            "id": "89d1b5e4-87b0-460b-b15e-a63fb004b564",
+            "revision": "2"
+          }
+        ],
+        "expected": [
+          "89d1b5e4-87b0-460b-b15e-a63fb004b564"
+        ],
+        "excluded": [
+          "199a4214-3cfd-4eb2-a7d6-d43cf397fde9"
+        ]
+      },
+      {
+        "stage": "revised",
+        "audience": "SHOP",
+        "runId": "4f747040-eb7a-4d41-83b1-864dc637a960",
+        "evidence": [
+          {
+            "id": "89d1b5e4-87b0-460b-b15e-a63fb004b564",
+            "revision": "2"
+          }
+        ],
+        "expected": [
+          "89d1b5e4-87b0-460b-b15e-a63fb004b564"
+        ],
+        "excluded": [
+          "199a4214-3cfd-4eb2-a7d6-d43cf397fde9"
+        ]
+      },
+      {
+        "stage": "rolled-back",
+        "audience": "OWNER",
+        "runId": "c88582f1-3250-4561-86b3-86f8fd3b1c86",
+        "evidence": [
+          {
+            "id": "199a4214-3cfd-4eb2-a7d6-d43cf397fde9",
+            "revision": "1"
+          }
+        ],
+        "expected": [
+          "199a4214-3cfd-4eb2-a7d6-d43cf397fde9"
+        ],
+        "excluded": [
+          "89d1b5e4-87b0-460b-b15e-a63fb004b564"
+        ]
+      },
+      {
+        "stage": "rolled-back",
+        "audience": "SHOP",
+        "runId": "50d1cd8c-b95a-43c9-9c5c-9df7249264bf",
+        "evidence": [
+          {
+            "id": "199a4214-3cfd-4eb2-a7d6-d43cf397fde9",
+            "revision": "1"
+          }
+        ],
+        "expected": [
+          "199a4214-3cfd-4eb2-a7d6-d43cf397fde9"
+        ],
+        "excluded": [
+          "89d1b5e4-87b0-460b-b15e-a63fb004b564"
+        ]
+      },
+      {
+        "stage": "revoked",
+        "audience": "OWNER",
+        "runId": "5d4e4d77-4e3b-4259-8d31-f39d5eb8a4a1",
+        "evidence": [],
+        "expected": [],
+        "excluded": [
+          "199a4214-3cfd-4eb2-a7d6-d43cf397fde9",
+          "89d1b5e4-87b0-460b-b15e-a63fb004b564"
+        ]
+      },
+      {
+        "stage": "revoked",
+        "audience": "SHOP",
+        "runId": "bcbaf2ef-4e5e-4112-85be-ce421135f9d0",
+        "evidence": [],
+        "expected": [],
+        "excluded": [
+          "199a4214-3cfd-4eb2-a7d6-d43cf397fde9",
+          "89d1b5e4-87b0-460b-b15e-a63fb004b564"
+        ]
+      }
+    ]
+  }
+}
