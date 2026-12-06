@@ -47,3 +47,19 @@ test("shutdown reasoning retains its state on a follow-up and rejects unrelated 
   assert.ok(branchOptions([...turns, "The pressure also drops under load."]).some(b => b.method === "delivery"));
   assert.equal(engineeringCalculation("Fuel pressure is steady. Oil pressure drops after shutdown. Which side should the shop isolate?"), undefined);
 });
+
+test("owner and shop bind a sinking pedal to the applied brakes without inferring a failed part", async () => {
+  const { getConsumerGuidance } = await import("../modules/mechanic-intelligence/domain/consumer-guidance");
+  const { reviewEngineeringInquiry } = await import("../modules/mechanic-intelligence/application/review-engineering-inquiry");
+  const msg = "When I hold the brakes, my pedal slowly sinks. Is this a bad master cylinder?";
+  const owner = getConsumerGuidance(msg);
+  const shop = reviewEngineeringInquiry({ mode: "ENGINEERING_INQUIRY", inquiry: msg });
+  assert.equal(owner.urgency, "IMMEDIATE");
+  assert.match(owner.detail, /towing.*hydraulic isolation/);
+  assert.equal(shop.providerRequests, 0);
+  assert.equal(shop.result.answer, owner.title);
+  assert.equal(shop.result.explanation, owner.detail);
+  for (const text of ["With the brakes applied, my clutch pedal slowly sinks.", "When I hold the brakes, my pedal does not sink."]) {
+    assert.notEqual(getConsumerGuidance(text).urgency, "IMMEDIATE");
+  }
+});
