@@ -1,6 +1,6 @@
 # Adaptive intelligence implementation and release evidence
 
-The development branch demonstrates an automated source-to-skill lifecycle for two objective operations. Broad diagnostic release remains gated. The local model was Apple's on-device SystemLanguageModel, using the application's Groq request schema, validation, ledger and settlement through an intercepted transport. No hosted Groq inference or production database was used.
+The development branch demonstrates an automated source-to-skill lifecycle for two conversion procedures and one diagnostic voltage comparison. Broad diagnostic release remains gated. The local model was Apple's on-device SystemLanguageModel, using the application's Groq request schema, validation, ledger and settlement through an intercepted transport. No hosted Groq inference or production database was used.
 
 ## Proposed completion sprints
 
@@ -16,6 +16,23 @@ The shared engine works locally. It has demonstrated verified acquisition, permi
 | 6. Run the release assessment | Freeze the build and grading criteria before either agent sees the questions. Run fresh, source-grounded A1–A8 forms and multi-turn pilot workflows. Compare deterministic, model-only, tools, verified retrieval and adaptive reuse on matched tasks. Verify the configured hosted provider in a bounded preproduction run. | Both audiences meet the existing 8/8 fresh-form gate, with results by domain, urgent safety outcomes and commercial workflow results reported separately. Record hosted latency, token use, database work and cost per correct inquiry. Present the release decision for approval before Vercel promotion. |
 
 Seal fresh evaluation material before each implementation batch and reserve separate material for release. Run owner and shop regressions after each batch. The six sprints are a proposed work breakdown. Re-estimate after Sprint 2 from the measured failures. Automated assessment supports the release decision. ASE exam performance, field-verified repair outcomes and competitive parity require separate evidence.
+
+## Sprint 4 implementation — reusing an electrical diagnostic comparison
+
+The owner assistant and shop API can select the existing voltage-loss calculation from a procedure learned from two opted-in, synthetic fan-motor runs. The verifier binds the selected operation and its operands to the battery, feed and return terminals, checks the recorded results against the published series-voltage relationship, and reruns the selection on a balanced wiper-motor example with the readings in a different order. Publication requires the stored proposal to reproduce. The learned artifact is a versioned tool selection in PostgreSQL. The base model weights stay fixed.
+
+The procedure accepts a single energized low-voltage load, three labeled terminal potentials relative to battery negative, and a question about load voltage or relative wiring losses. A switch command alone, a disconnected load, a different reference or an additional question cannot activate it. Withdrawal of the procedure or its supporting source excludes it on a new inquiry, even with a previously fetched passage.
+
+| Same two inquiries through both audiences | Correct | Provider calls | Reported tokens, input + output | Knowledge lookups per answer | Local service latency |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Reuse disabled | 4/4 | 4 | 1,470 + 305 | 1 | 1,899–2,120 ms |
+| Reuse enabled | 4/4 | 0 | 0 + 0 | 2 | 20–44 ms |
+
+The held-out blower and fuel-pump reports put the larger loss on opposite sides. Both assistants identified the side and computed all three voltages. The extra knowledge lookup verifies the live skill, source revision and channel grants. Latency includes local service execution and metering. These measurements cover two positive electrical inquiries, with a local model substituting for hosted inference. [Transfer questions and controls](../examples/mechanic-training/adaptive-implementation/loaded-path-transfer.json) · [Per-answer measurements](../examples/mechanic-training/adaptive-implementation/loaded-path-results.json)
+
+In the authenticated development pilot, an authorized admin submits an exercise index of 0 or 1 to the existing provider-evaluation route with mode `PUBLIC_LOADED_PATH_EXERCISE`, an organization and an audience. The server resolves the synthetic exercise text. Customer conversations are ineligible. Use the existing consolidation CLI with `loaded-path PROPOSE <org> <evidence-id> <run-0> <run-1>`, then `loaded-path PUBLISH` with the same arguments. Use `loaded-path WITHDRAW <skill-id>` to roll back the learned selection. The graph and procedural-reuse flags govern execution. Prior unit conversion workflows retain their CLI and route contracts.
+
+The local production-mode build passed TypeScript, 1,032 clean-export unit tests, 1,283 working-checkout tests, three PostgreSQL and local-inference integration tests, and five Chromium tests. Chromium exercised admin opt-in, mobile owner reuse and an authenticated partner inquiry billed for one review unit. Keep Vercel on hold for separate audience qualification in Sprint 5 and the blind release assessment in Sprint 6.
 
 ## Sprint 3 implementation — verified workshop relationships
 
