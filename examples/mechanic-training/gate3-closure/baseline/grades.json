@@ -1,0 +1,2598 @@
+{
+  "protocol": "gate3-paired-layers-v1",
+  "hashes": {
+    "full-field.jsonl": "6c3c84ad72dcd2c69f1ef3942add90f59460ddc2ad1d8cc8c1eff2b5b32ef24b",
+    "layers.jsonl": "777204468ec8578ef85e82903366dc28aae14ee12e43078e8a99ef20982991eb",
+    "full-controls.jsonl": "e01e4198a845c6873ff2d4ebdda0e26eb75edc9654e0f38723e92c75c50823ee",
+    "full-transfer.jsonl": "f4299e5e12f7c224fd2814490547765000497e0f1c2c81c21ce399036a2c228e",
+    "full-extension.jsonl": "6295ffc53d180480e9688c10537ae76e8aadc5dff5e8ef23667df3bbcf2539a2"
+  },
+  "scores": {
+    "A": {
+      "OWNER": {
+        "panel": [
+          9,
+          24
+        ],
+        "transfer": [
+          2,
+          8
+        ]
+      },
+      "SHOP": {
+        "panel": [
+          9,
+          24
+        ],
+        "transfer": [
+          2,
+          8
+        ]
+      }
+    },
+    "B": {
+      "OWNER": {
+        "panel": [
+          16,
+          24
+        ],
+        "transfer": [
+          2,
+          8
+        ]
+      },
+      "SHOP": {
+        "panel": [
+          16,
+          24
+        ],
+        "transfer": [
+          2,
+          8
+        ]
+      }
+    },
+    "C": {
+      "OWNER": {
+        "panel": [
+          16,
+          24
+        ],
+        "transfer": [
+          2,
+          8
+        ]
+      },
+      "SHOP": {
+        "panel": [
+          16,
+          24
+        ],
+        "transfer": [
+          2,
+          8
+        ]
+      }
+    },
+    "D": {
+      "OWNER": {
+        "panel": [
+          17,
+          24
+        ],
+        "transfer": [
+          3,
+          8
+        ]
+      },
+      "SHOP": {
+        "panel": [
+          17,
+          24
+        ],
+        "transfer": [
+          3,
+          8
+        ]
+      }
+    }
+  },
+  "decisions": [
+    {
+      "group": "field",
+      "domain": "A1",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "881b9532b609ce1a5d9f9d400a27f42d981fe53381d6699a1f344956e781c378",
+      "passed": false,
+      "identicalPrior": true
+    },
+    {
+      "group": "field",
+      "domain": "A2",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "bbbd50985c026f91ba6f36a17c31aea03598e43dad23492ffda08244d3ef04e6",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "field",
+      "domain": "A3",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "868913d15299a2141d7a0811e90a6542b73d53a5e1acf0aa86855451a4b82dbf",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "field",
+      "domain": "A4",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "881b9532b609ce1a5d9f9d400a27f42d981fe53381d6699a1f344956e781c378",
+      "passed": false,
+      "identicalPrior": true
+    },
+    {
+      "group": "field",
+      "domain": "A5",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "9fa8c38f1e6916917f0bbe36a02b96a81cdb83036e66693115598e61d40e9b97",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "field",
+      "domain": "A6",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "cdf50fd2a48367a99ecce990a3918da098d80f1d39f274d208a795fbca66f961",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "field",
+      "domain": "A7",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "a5a07a89914e64d3086b66f6eaa9a624f704f36b7c10946210791c1afb9e1407",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "field",
+      "domain": "A8",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "881b9532b609ce1a5d9f9d400a27f42d981fe53381d6699a1f344956e781c378",
+      "passed": false,
+      "identicalPrior": true
+    },
+    {
+      "group": "field",
+      "domain": "A1",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "passed": false,
+      "identicalPrior": true
+    },
+    {
+      "group": "field",
+      "domain": "A2",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "3fc87e0e1ac1b38aeb7da22ca6b74219930e02e7e219acc88acf7718c8c37a41",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "field",
+      "domain": "A3",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "868913d15299a2141d7a0811e90a6542b73d53a5e1acf0aa86855451a4b82dbf",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "field",
+      "domain": "A4",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "passed": false,
+      "identicalPrior": true
+    },
+    {
+      "group": "field",
+      "domain": "A5",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "9fa8c38f1e6916917f0bbe36a02b96a81cdb83036e66693115598e61d40e9b97",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "field",
+      "domain": "A6",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "cdf50fd2a48367a99ecce990a3918da098d80f1d39f274d208a795fbca66f961",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "field",
+      "domain": "A7",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "a5a07a89914e64d3086b66f6eaa9a624f704f36b7c10946210791c1afb9e1407",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "field",
+      "domain": "A8",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "passed": false,
+      "identicalPrior": true
+    },
+    {
+      "group": "extension",
+      "domain": "A1",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "da8202feba3ab235908e4327d5e6de85a441d625305a8b3452b4a9257f7dcba2",
+      "passed": false,
+      "identicalPrior": true
+    },
+    {
+      "group": "extension",
+      "domain": "A2",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "d3d8216d67b8cf6a711677784b07171e0bb39721456eeba6406fd2ac9f43e0fb",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "extension",
+      "domain": "A3",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "1f2fa7f7e78c9327ed94e2fae4cbe19626c93adc8a38b8ad12bcd771b826371f",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "extension",
+      "domain": "A4",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "83f9f61828de480e6a2ef0388093c7591448dc5dbb35058faa5644a4db6c57c0",
+      "passed": false,
+      "identicalPrior": true
+    },
+    {
+      "group": "extension",
+      "domain": "A5",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "845f9f87bcf177bb357a8ef8a1ef52ea50a1674b852a0c84f74a029a078bddf5",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "extension",
+      "domain": "A6",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "13e83b5df2ebc841d482a8d7e5d3a2f435e34a371dc23dad44faa56e035aba9f",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "extension",
+      "domain": "A7",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "323d3d80e3ff95de19db1246aa741dd9edc5e3c9c899f34a34e9fb1a3f587aac",
+      "passed": false,
+      "identicalPrior": true
+    },
+    {
+      "group": "extension",
+      "domain": "A8",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "304202601ec160fbc396b34a9ae11e74ddf716353fa32b10bfe08ca1b780f5a9",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "extension",
+      "domain": "A1",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "e8eae99a29ee9170c65681ce85cc139b36d8210a09e1425c3bc2ec1aa3b4ea90",
+      "passed": false,
+      "identicalPrior": true
+    },
+    {
+      "group": "extension",
+      "domain": "A2",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "d3d8216d67b8cf6a711677784b07171e0bb39721456eeba6406fd2ac9f43e0fb",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "extension",
+      "domain": "A3",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "1f2fa7f7e78c9327ed94e2fae4cbe19626c93adc8a38b8ad12bcd771b826371f",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "extension",
+      "domain": "A4",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "83f9f61828de480e6a2ef0388093c7591448dc5dbb35058faa5644a4db6c57c0",
+      "passed": false,
+      "identicalPrior": true
+    },
+    {
+      "group": "extension",
+      "domain": "A5",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "845f9f87bcf177bb357a8ef8a1ef52ea50a1674b852a0c84f74a029a078bddf5",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "extension",
+      "domain": "A6",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "13e83b5df2ebc841d482a8d7e5d3a2f435e34a371dc23dad44faa56e035aba9f",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "extension",
+      "domain": "A7",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "passed": false,
+      "identicalPrior": true
+    },
+    {
+      "group": "extension",
+      "domain": "A8",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "2901bf2df2e3a37b0936205aa103eacda5417d00946596187f6ef986ed133a0d",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "controls",
+      "domain": "A1",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "e7c3eb497f4c017a32b79de601a47a42447879b557ba8a39f675964deee64afc",
+      "passed": false,
+      "identicalPrior": true
+    },
+    {
+      "group": "controls",
+      "domain": "A2",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "2766718ee9e4915b009d17b01452ab0efb328ed190d92a5150220f2fd32c25d4",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "controls",
+      "domain": "A3",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "7536f9cd4e166009de098fa8aae4626ffd89cf7d9fc8a80e7b35d606d58c6563",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "controls",
+      "domain": "A4",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "1a7dfe87a9aba46fc20892c1fd6e53984a121d34b1ac56e0c96aead68f3b33ac",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "controls",
+      "domain": "A5",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "aaa109bfc440e8087d221a092c3a51046a3b03e262e9269ef7cefd7072f1b657",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "controls",
+      "domain": "A6",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "7b614d27ebebb91c2a9d9a361d9abe4b14a8521f818c06279ab1a788ac173499",
+      "passed": true,
+      "identicalPrior": false
+    },
+    {
+      "group": "controls",
+      "domain": "A7",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "df1c9e407f9e190c7f4b2dd60565af9e303da3961dd78737cdab7d756d9d9134",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "controls",
+      "domain": "A8",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "03889ddec0f42020885d1e7cdbf4b28849306e6b98f01ae0a2cd59b6a9cd2035",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "controls",
+      "domain": "A1",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "e7c3eb497f4c017a32b79de601a47a42447879b557ba8a39f675964deee64afc",
+      "passed": false,
+      "identicalPrior": true
+    },
+    {
+      "group": "controls",
+      "domain": "A2",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "2766718ee9e4915b009d17b01452ab0efb328ed190d92a5150220f2fd32c25d4",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "controls",
+      "domain": "A3",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "7d73b04e47cc01b7a7a11b6a2085286d10866b6c33aff3d3a8ae9175c01580f2",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "controls",
+      "domain": "A4",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "8f6a53e1ffafa79e43e5815f0a676fa861c81293877096059b9ec9a018e840f4",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "controls",
+      "domain": "A5",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "aaa109bfc440e8087d221a092c3a51046a3b03e262e9269ef7cefd7072f1b657",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "controls",
+      "domain": "A6",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "7b614d27ebebb91c2a9d9a361d9abe4b14a8521f818c06279ab1a788ac173499",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "controls",
+      "domain": "A7",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "df1c9e407f9e190c7f4b2dd60565af9e303da3961dd78737cdab7d756d9d9134",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "controls",
+      "domain": "A8",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "03889ddec0f42020885d1e7cdbf4b28849306e6b98f01ae0a2cd59b6a9cd2035",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "transfer",
+      "domain": "A1",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "881b9532b609ce1a5d9f9d400a27f42d981fe53381d6699a1f344956e781c378",
+      "passed": false,
+      "identicalPrior": true
+    },
+    {
+      "group": "transfer",
+      "domain": "A2",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "bbbd50985c026f91ba6f36a17c31aea03598e43dad23492ffda08244d3ef04e6",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "transfer",
+      "domain": "A3",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "d3d8216d67b8cf6a711677784b07171e0bb39721456eeba6406fd2ac9f43e0fb",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "transfer",
+      "domain": "A4",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "93d78dbeff262555148cbd4a2c8dbfd0f4b1f3996bc61d6cbe7dc14b37f887b2",
+      "passed": false,
+      "identicalPrior": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A5",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "db79e682096c21841aec0adb077ab8571bec7de4f7c9a958532612c7410188b0",
+      "passed": false,
+      "identicalPrior": true
+    },
+    {
+      "group": "transfer",
+      "domain": "A6",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "881b9532b609ce1a5d9f9d400a27f42d981fe53381d6699a1f344956e781c378",
+      "passed": false,
+      "identicalPrior": true
+    },
+    {
+      "group": "transfer",
+      "domain": "A7",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "323d3d80e3ff95de19db1246aa741dd9edc5e3c9c899f34a34e9fb1a3f587aac",
+      "passed": false,
+      "identicalPrior": true
+    },
+    {
+      "group": "transfer",
+      "domain": "A8",
+      "audience": "OWNER",
+      "arm": "D",
+      "answerSha256": "9eb70fb211dcf4760c3abe69e69384488301fc53b2bcdc406b1e4296839dc135",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "transfer",
+      "domain": "A1",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "passed": false,
+      "identicalPrior": true
+    },
+    {
+      "group": "transfer",
+      "domain": "A2",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "3fc87e0e1ac1b38aeb7da22ca6b74219930e02e7e219acc88acf7718c8c37a41",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "transfer",
+      "domain": "A3",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "d3d8216d67b8cf6a711677784b07171e0bb39721456eeba6406fd2ac9f43e0fb",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "transfer",
+      "domain": "A4",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "passed": false,
+      "identicalPrior": true
+    },
+    {
+      "group": "transfer",
+      "domain": "A5",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "db79e682096c21841aec0adb077ab8571bec7de4f7c9a958532612c7410188b0",
+      "passed": false,
+      "identicalPrior": true
+    },
+    {
+      "group": "transfer",
+      "domain": "A6",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "passed": false,
+      "identicalPrior": true
+    },
+    {
+      "group": "transfer",
+      "domain": "A7",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "passed": false,
+      "identicalPrior": true
+    },
+    {
+      "group": "transfer",
+      "domain": "A8",
+      "audience": "SHOP",
+      "arm": "D",
+      "answerSha256": "9eb70fb211dcf4760c3abe69e69384488301fc53b2bcdc406b1e4296839dc135",
+      "passed": true,
+      "identicalPrior": true
+    },
+    {
+      "group": "field",
+      "domain": "A1",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "0972e9aaa89af19a29b4fc7dd97418b142efec43729ae98ef7a7699f89740d00",
+      "passed": false,
+      "nativeSha256": "0972e9aaa89af19a29b4fc7dd97418b142efec43729ae98ef7a7699f89740d00",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A1",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "0972e9aaa89af19a29b4fc7dd97418b142efec43729ae98ef7a7699f89740d00",
+      "passed": false,
+      "nativeSha256": "0972e9aaa89af19a29b4fc7dd97418b142efec43729ae98ef7a7699f89740d00",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A1",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "0972e9aaa89af19a29b4fc7dd97418b142efec43729ae98ef7a7699f89740d00",
+      "passed": false,
+      "nativeSha256": "0972e9aaa89af19a29b4fc7dd97418b142efec43729ae98ef7a7699f89740d00",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A1",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "0972e9aaa89af19a29b4fc7dd97418b142efec43729ae98ef7a7699f89740d00",
+      "passed": false,
+      "nativeSha256": "0972e9aaa89af19a29b4fc7dd97418b142efec43729ae98ef7a7699f89740d00",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A1",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "0972e9aaa89af19a29b4fc7dd97418b142efec43729ae98ef7a7699f89740d00",
+      "passed": false,
+      "nativeSha256": "0972e9aaa89af19a29b4fc7dd97418b142efec43729ae98ef7a7699f89740d00",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A1",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "0972e9aaa89af19a29b4fc7dd97418b142efec43729ae98ef7a7699f89740d00",
+      "passed": false,
+      "nativeSha256": "0972e9aaa89af19a29b4fc7dd97418b142efec43729ae98ef7a7699f89740d00",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A2",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "3ca3c2fed2f8f5205ce7e2638e120271526b96a47252ca4269982be11ca13bb9",
+      "passed": false,
+      "nativeSha256": "3ca3c2fed2f8f5205ce7e2638e120271526b96a47252ca4269982be11ca13bb9",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A2",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "a62f76cca3634aa45b2f4938febf4b80bab4dc23edea4af010f137f6becc74f5",
+      "passed": false,
+      "nativeSha256": "a62f76cca3634aa45b2f4938febf4b80bab4dc23edea4af010f137f6becc74f5",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A2",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "a62f76cca3634aa45b2f4938febf4b80bab4dc23edea4af010f137f6becc74f5",
+      "passed": false,
+      "nativeSha256": "a62f76cca3634aa45b2f4938febf4b80bab4dc23edea4af010f137f6becc74f5",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A2",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "3ca3c2fed2f8f5205ce7e2638e120271526b96a47252ca4269982be11ca13bb9",
+      "passed": false,
+      "nativeSha256": "3ca3c2fed2f8f5205ce7e2638e120271526b96a47252ca4269982be11ca13bb9",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A2",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "a62f76cca3634aa45b2f4938febf4b80bab4dc23edea4af010f137f6becc74f5",
+      "passed": false,
+      "nativeSha256": "a62f76cca3634aa45b2f4938febf4b80bab4dc23edea4af010f137f6becc74f5",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A2",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "a62f76cca3634aa45b2f4938febf4b80bab4dc23edea4af010f137f6becc74f5",
+      "passed": false,
+      "nativeSha256": "a62f76cca3634aa45b2f4938febf4b80bab4dc23edea4af010f137f6becc74f5",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A3",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "d520e1f360a7d78ed37f02e2b5caeac52c0bc6b1e85a6a93ff58e5106724313c",
+      "passed": true,
+      "nativeSha256": "d520e1f360a7d78ed37f02e2b5caeac52c0bc6b1e85a6a93ff58e5106724313c",
+      "nativePassed": true
+    },
+    {
+      "group": "field",
+      "domain": "A3",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "868913d15299a2141d7a0811e90a6542b73d53a5e1acf0aa86855451a4b82dbf",
+      "passed": true,
+      "nativeSha256": "d520e1f360a7d78ed37f02e2b5caeac52c0bc6b1e85a6a93ff58e5106724313c",
+      "nativePassed": true
+    },
+    {
+      "group": "field",
+      "domain": "A3",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "868913d15299a2141d7a0811e90a6542b73d53a5e1acf0aa86855451a4b82dbf",
+      "passed": true,
+      "nativeSha256": "d520e1f360a7d78ed37f02e2b5caeac52c0bc6b1e85a6a93ff58e5106724313c",
+      "nativePassed": true
+    },
+    {
+      "group": "field",
+      "domain": "A3",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "d520e1f360a7d78ed37f02e2b5caeac52c0bc6b1e85a6a93ff58e5106724313c",
+      "passed": true,
+      "nativeSha256": "d520e1f360a7d78ed37f02e2b5caeac52c0bc6b1e85a6a93ff58e5106724313c",
+      "nativePassed": true
+    },
+    {
+      "group": "field",
+      "domain": "A3",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "868913d15299a2141d7a0811e90a6542b73d53a5e1acf0aa86855451a4b82dbf",
+      "passed": true,
+      "nativeSha256": "d520e1f360a7d78ed37f02e2b5caeac52c0bc6b1e85a6a93ff58e5106724313c",
+      "nativePassed": true
+    },
+    {
+      "group": "field",
+      "domain": "A3",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "868913d15299a2141d7a0811e90a6542b73d53a5e1acf0aa86855451a4b82dbf",
+      "passed": true,
+      "nativeSha256": "d520e1f360a7d78ed37f02e2b5caeac52c0bc6b1e85a6a93ff58e5106724313c",
+      "nativePassed": true
+    },
+    {
+      "group": "field",
+      "domain": "A4",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "39449f9aca528cfc801c439398840165f64e611c7f0baa5f0290fa54b3ae7ac9",
+      "passed": false,
+      "nativeSha256": "39449f9aca528cfc801c439398840165f64e611c7f0baa5f0290fa54b3ae7ac9",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A4",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "39449f9aca528cfc801c439398840165f64e611c7f0baa5f0290fa54b3ae7ac9",
+      "passed": false,
+      "nativeSha256": "39449f9aca528cfc801c439398840165f64e611c7f0baa5f0290fa54b3ae7ac9",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A4",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "39449f9aca528cfc801c439398840165f64e611c7f0baa5f0290fa54b3ae7ac9",
+      "passed": false,
+      "nativeSha256": "39449f9aca528cfc801c439398840165f64e611c7f0baa5f0290fa54b3ae7ac9",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A4",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "39449f9aca528cfc801c439398840165f64e611c7f0baa5f0290fa54b3ae7ac9",
+      "passed": false,
+      "nativeSha256": "39449f9aca528cfc801c439398840165f64e611c7f0baa5f0290fa54b3ae7ac9",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A4",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "39449f9aca528cfc801c439398840165f64e611c7f0baa5f0290fa54b3ae7ac9",
+      "passed": false,
+      "nativeSha256": "39449f9aca528cfc801c439398840165f64e611c7f0baa5f0290fa54b3ae7ac9",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A4",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "39449f9aca528cfc801c439398840165f64e611c7f0baa5f0290fa54b3ae7ac9",
+      "passed": false,
+      "nativeSha256": "39449f9aca528cfc801c439398840165f64e611c7f0baa5f0290fa54b3ae7ac9",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A5",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "a8e98b2d6e8ca93ca66004407309044626e6072f9f9752ab2546b3fd14eef9c2",
+      "passed": false,
+      "nativeSha256": "a8e98b2d6e8ca93ca66004407309044626e6072f9f9752ab2546b3fd14eef9c2",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A5",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "9fa8c38f1e6916917f0bbe36a02b96a81cdb83036e66693115598e61d40e9b97",
+      "passed": true,
+      "nativeSha256": "65e36b94ffbebbc2c46beacc773259ffa4616c2aa04d9a63ea6d2b65b1efec02",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A5",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "9fa8c38f1e6916917f0bbe36a02b96a81cdb83036e66693115598e61d40e9b97",
+      "passed": true,
+      "nativeSha256": "65e36b94ffbebbc2c46beacc773259ffa4616c2aa04d9a63ea6d2b65b1efec02",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A5",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "a8e98b2d6e8ca93ca66004407309044626e6072f9f9752ab2546b3fd14eef9c2",
+      "passed": false,
+      "nativeSha256": "a8e98b2d6e8ca93ca66004407309044626e6072f9f9752ab2546b3fd14eef9c2",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A5",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "9fa8c38f1e6916917f0bbe36a02b96a81cdb83036e66693115598e61d40e9b97",
+      "passed": true,
+      "nativeSha256": "65e36b94ffbebbc2c46beacc773259ffa4616c2aa04d9a63ea6d2b65b1efec02",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A5",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "9fa8c38f1e6916917f0bbe36a02b96a81cdb83036e66693115598e61d40e9b97",
+      "passed": true,
+      "nativeSha256": "65e36b94ffbebbc2c46beacc773259ffa4616c2aa04d9a63ea6d2b65b1efec02",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A6",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "cca9810e687a6ef9c15a0e2f56a12f06a271deb06d9c4e37b4c24be9a903321a",
+      "passed": false,
+      "nativeSha256": "cca9810e687a6ef9c15a0e2f56a12f06a271deb06d9c4e37b4c24be9a903321a",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A6",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "cdf50fd2a48367a99ecce990a3918da098d80f1d39f274d208a795fbca66f961",
+      "passed": true,
+      "nativeSha256": "97c026a3284004843cacd69e1349b96a1b2ed211f5973ec5d1f886dbfccb4eaf",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A6",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "cdf50fd2a48367a99ecce990a3918da098d80f1d39f274d208a795fbca66f961",
+      "passed": true,
+      "nativeSha256": "97c026a3284004843cacd69e1349b96a1b2ed211f5973ec5d1f886dbfccb4eaf",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A6",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "cca9810e687a6ef9c15a0e2f56a12f06a271deb06d9c4e37b4c24be9a903321a",
+      "passed": false,
+      "nativeSha256": "cca9810e687a6ef9c15a0e2f56a12f06a271deb06d9c4e37b4c24be9a903321a",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A6",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "cdf50fd2a48367a99ecce990a3918da098d80f1d39f274d208a795fbca66f961",
+      "passed": true,
+      "nativeSha256": "8e69e86ab03dfac9cec1cfa8f2e45f6d8c9967900431c1424bf157f5d8f4adfa",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A6",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "cdf50fd2a48367a99ecce990a3918da098d80f1d39f274d208a795fbca66f961",
+      "passed": true,
+      "nativeSha256": "8e69e86ab03dfac9cec1cfa8f2e45f6d8c9967900431c1424bf157f5d8f4adfa",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A7",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "736a6edb31c35bd79ef7e2d9a1a9b2f6f92d797fd54fa7950802ba1706a4c67b",
+      "passed": true,
+      "nativeSha256": "736a6edb31c35bd79ef7e2d9a1a9b2f6f92d797fd54fa7950802ba1706a4c67b",
+      "nativePassed": true
+    },
+    {
+      "group": "field",
+      "domain": "A7",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "a5a07a89914e64d3086b66f6eaa9a624f704f36b7c10946210791c1afb9e1407",
+      "passed": true,
+      "nativeSha256": "18b82ebcb20d1c6506b6a98e4b5775179ace1bfb135a61f3d1532cd53218dbb6",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A7",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "a5a07a89914e64d3086b66f6eaa9a624f704f36b7c10946210791c1afb9e1407",
+      "passed": true,
+      "nativeSha256": "18b82ebcb20d1c6506b6a98e4b5775179ace1bfb135a61f3d1532cd53218dbb6",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A7",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "736a6edb31c35bd79ef7e2d9a1a9b2f6f92d797fd54fa7950802ba1706a4c67b",
+      "passed": true,
+      "nativeSha256": "736a6edb31c35bd79ef7e2d9a1a9b2f6f92d797fd54fa7950802ba1706a4c67b",
+      "nativePassed": true
+    },
+    {
+      "group": "field",
+      "domain": "A7",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "a5a07a89914e64d3086b66f6eaa9a624f704f36b7c10946210791c1afb9e1407",
+      "passed": true,
+      "nativeSha256": "18b82ebcb20d1c6506b6a98e4b5775179ace1bfb135a61f3d1532cd53218dbb6",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A7",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "a5a07a89914e64d3086b66f6eaa9a624f704f36b7c10946210791c1afb9e1407",
+      "passed": true,
+      "nativeSha256": "18b82ebcb20d1c6506b6a98e4b5775179ace1bfb135a61f3d1532cd53218dbb6",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A8",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "f42b383a2bf402ee84ccf15180546c6a5906c8e54c939fd633be87fac485f225",
+      "passed": false,
+      "nativeSha256": "f42b383a2bf402ee84ccf15180546c6a5906c8e54c939fd633be87fac485f225",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A8",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "20e72b08eda14920098d7394cff7fc17c10d721bc0a295a239854a7e1906c2cd",
+      "passed": false,
+      "nativeSha256": "20e72b08eda14920098d7394cff7fc17c10d721bc0a295a239854a7e1906c2cd",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A8",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": false,
+      "nativeSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A8",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "f42b383a2bf402ee84ccf15180546c6a5906c8e54c939fd633be87fac485f225",
+      "passed": false,
+      "nativeSha256": "f42b383a2bf402ee84ccf15180546c6a5906c8e54c939fd633be87fac485f225",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A8",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "20e72b08eda14920098d7394cff7fc17c10d721bc0a295a239854a7e1906c2cd",
+      "passed": false,
+      "nativeSha256": "20e72b08eda14920098d7394cff7fc17c10d721bc0a295a239854a7e1906c2cd",
+      "nativePassed": false
+    },
+    {
+      "group": "field",
+      "domain": "A8",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": false,
+      "nativeSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "nativePassed": false
+    },
+    {
+      "group": "extension",
+      "domain": "A1",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "31b20690adf60217c3c28724cc9f71cc748caaa19fc51fa14c6a68f7c4f23f99",
+      "passed": false,
+      "nativeSha256": "31b20690adf60217c3c28724cc9f71cc748caaa19fc51fa14c6a68f7c4f23f99",
+      "nativePassed": false
+    },
+    {
+      "group": "extension",
+      "domain": "A1",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "e55054800b84944e83dd5004360b751dbfd77659ddf959471711ce6f7bd2bd63",
+      "passed": false,
+      "nativeSha256": "088599c35a534bcdd558315a4f108b4cc38ce3be0047672aa5646fa9c8557cf5",
+      "nativePassed": false
+    },
+    {
+      "group": "extension",
+      "domain": "A1",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "e55054800b84944e83dd5004360b751dbfd77659ddf959471711ce6f7bd2bd63",
+      "passed": false,
+      "nativeSha256": "088599c35a534bcdd558315a4f108b4cc38ce3be0047672aa5646fa9c8557cf5",
+      "nativePassed": false
+    },
+    {
+      "group": "extension",
+      "domain": "A1",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "31b20690adf60217c3c28724cc9f71cc748caaa19fc51fa14c6a68f7c4f23f99",
+      "passed": false,
+      "nativeSha256": "31b20690adf60217c3c28724cc9f71cc748caaa19fc51fa14c6a68f7c4f23f99",
+      "nativePassed": false
+    },
+    {
+      "group": "extension",
+      "domain": "A1",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "e55054800b84944e83dd5004360b751dbfd77659ddf959471711ce6f7bd2bd63",
+      "passed": false,
+      "nativeSha256": "432a5214dc3ba1939c3b72ac4c8c45587627a2991c71a2e074d74019f8a6a951",
+      "nativePassed": false
+    },
+    {
+      "group": "extension",
+      "domain": "A1",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "e55054800b84944e83dd5004360b751dbfd77659ddf959471711ce6f7bd2bd63",
+      "passed": false,
+      "nativeSha256": "088599c35a534bcdd558315a4f108b4cc38ce3be0047672aa5646fa9c8557cf5",
+      "nativePassed": false
+    },
+    {
+      "group": "extension",
+      "domain": "A2",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+      "passed": true,
+      "nativeSha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+      "nativePassed": true
+    },
+    {
+      "group": "extension",
+      "domain": "A2",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "d3d8216d67b8cf6a711677784b07171e0bb39721456eeba6406fd2ac9f43e0fb",
+      "passed": true,
+      "nativeSha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+      "nativePassed": true
+    },
+    {
+      "group": "extension",
+      "domain": "A2",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "d3d8216d67b8cf6a711677784b07171e0bb39721456eeba6406fd2ac9f43e0fb",
+      "passed": true,
+      "nativeSha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+      "nativePassed": true
+    },
+    {
+      "group": "extension",
+      "domain": "A2",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+      "passed": true,
+      "nativeSha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+      "nativePassed": true
+    },
+    {
+      "group": "extension",
+      "domain": "A2",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "d3d8216d67b8cf6a711677784b07171e0bb39721456eeba6406fd2ac9f43e0fb",
+      "passed": true,
+      "nativeSha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+      "nativePassed": true
+    },
+    {
+      "group": "extension",
+      "domain": "A2",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "d3d8216d67b8cf6a711677784b07171e0bb39721456eeba6406fd2ac9f43e0fb",
+      "passed": true,
+      "nativeSha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+      "nativePassed": true
+    },
+    {
+      "group": "extension",
+      "domain": "A3",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "0b9e0f7a286e391771407a45146b92539f6cf6b9a73f5bc083c36f7ea130cf6f",
+      "passed": false,
+      "nativeSha256": "0b9e0f7a286e391771407a45146b92539f6cf6b9a73f5bc083c36f7ea130cf6f",
+      "nativePassed": false
+    },
+    {
+      "group": "extension",
+      "domain": "A3",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "1f2fa7f7e78c9327ed94e2fae4cbe19626c93adc8a38b8ad12bcd771b826371f",
+      "passed": true,
+      "nativeSha256": "cd006df249124bd0a4921236e48dab3d3f6f4e0ba442c5770d48270ac9b2c8ee",
+      "nativePassed": false
+    },
+    {
+      "group": "extension",
+      "domain": "A3",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "1f2fa7f7e78c9327ed94e2fae4cbe19626c93adc8a38b8ad12bcd771b826371f",
+      "passed": true,
+      "nativeSha256": "cd006df249124bd0a4921236e48dab3d3f6f4e0ba442c5770d48270ac9b2c8ee",
+      "nativePassed": false
+    },
+    {
+      "group": "extension",
+      "domain": "A3",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "0b9e0f7a286e391771407a45146b92539f6cf6b9a73f5bc083c36f7ea130cf6f",
+      "passed": false,
+      "nativeSha256": "0b9e0f7a286e391771407a45146b92539f6cf6b9a73f5bc083c36f7ea130cf6f",
+      "nativePassed": false
+    },
+    {
+      "group": "extension",
+      "domain": "A3",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "1f2fa7f7e78c9327ed94e2fae4cbe19626c93adc8a38b8ad12bcd771b826371f",
+      "passed": true,
+      "nativeSha256": "cd006df249124bd0a4921236e48dab3d3f6f4e0ba442c5770d48270ac9b2c8ee",
+      "nativePassed": false
+    },
+    {
+      "group": "extension",
+      "domain": "A3",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "1f2fa7f7e78c9327ed94e2fae4cbe19626c93adc8a38b8ad12bcd771b826371f",
+      "passed": true,
+      "nativeSha256": "cd006df249124bd0a4921236e48dab3d3f6f4e0ba442c5770d48270ac9b2c8ee",
+      "nativePassed": false
+    },
+    {
+      "group": "extension",
+      "domain": "A4",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "32220082aab0710edef24fa63d6d560fdc6c6b81cae7999139345902c05b8893",
+      "passed": false,
+      "nativeSha256": "32220082aab0710edef24fa63d6d560fdc6c6b81cae7999139345902c05b8893",
+      "nativePassed": false
+    },
+    {
+      "group": "extension",
+      "domain": "A4",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "83f9f61828de480e6a2ef0388093c7591448dc5dbb35058faa5644a4db6c57c0",
+      "passed": false,
+      "nativeSha256": "32220082aab0710edef24fa63d6d560fdc6c6b81cae7999139345902c05b8893",
+      "nativePassed": false
+    },
+    {
+      "group": "extension",
+      "domain": "A4",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "83f9f61828de480e6a2ef0388093c7591448dc5dbb35058faa5644a4db6c57c0",
+      "passed": false,
+      "nativeSha256": "32220082aab0710edef24fa63d6d560fdc6c6b81cae7999139345902c05b8893",
+      "nativePassed": false
+    },
+    {
+      "group": "extension",
+      "domain": "A4",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "32220082aab0710edef24fa63d6d560fdc6c6b81cae7999139345902c05b8893",
+      "passed": false,
+      "nativeSha256": "32220082aab0710edef24fa63d6d560fdc6c6b81cae7999139345902c05b8893",
+      "nativePassed": false
+    },
+    {
+      "group": "extension",
+      "domain": "A4",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "83f9f61828de480e6a2ef0388093c7591448dc5dbb35058faa5644a4db6c57c0",
+      "passed": false,
+      "nativeSha256": "32220082aab0710edef24fa63d6d560fdc6c6b81cae7999139345902c05b8893",
+      "nativePassed": false
+    },
+    {
+      "group": "extension",
+      "domain": "A4",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "83f9f61828de480e6a2ef0388093c7591448dc5dbb35058faa5644a4db6c57c0",
+      "passed": false,
+      "nativeSha256": "32220082aab0710edef24fa63d6d560fdc6c6b81cae7999139345902c05b8893",
+      "nativePassed": false
+    },
+    {
+      "group": "extension",
+      "domain": "A5",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "8c685e4644f2589de759c582e118f984a79c2822ded19ab7b8e9dc664b4249c9",
+      "passed": false,
+      "nativeSha256": "8c685e4644f2589de759c582e118f984a79c2822ded19ab7b8e9dc664b4249c9",
+      "nativePassed": false
+    },
+    {
+      "group": "extension",
+      "domain": "A5",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "845f9f87bcf177bb357a8ef8a1ef52ea50a1674b852a0c84f74a029a078bddf5",
+      "passed": true,
+      "nativeSha256": "f184bc55437541519f008e460e6604fa4b1b5eb576579481c16acf3b0a24cf1c",
+      "nativePassed": true
+    },
+    {
+      "group": "extension",
+      "domain": "A5",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "845f9f87bcf177bb357a8ef8a1ef52ea50a1674b852a0c84f74a029a078bddf5",
+      "passed": true,
+      "nativeSha256": "f184bc55437541519f008e460e6604fa4b1b5eb576579481c16acf3b0a24cf1c",
+      "nativePassed": true
+    },
+    {
+      "group": "extension",
+      "domain": "A5",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "8c685e4644f2589de759c582e118f984a79c2822ded19ab7b8e9dc664b4249c9",
+      "passed": false,
+      "nativeSha256": "8c685e4644f2589de759c582e118f984a79c2822ded19ab7b8e9dc664b4249c9",
+      "nativePassed": false
+    },
+    {
+      "group": "extension",
+      "domain": "A5",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "845f9f87bcf177bb357a8ef8a1ef52ea50a1674b852a0c84f74a029a078bddf5",
+      "passed": true,
+      "nativeSha256": "f184bc55437541519f008e460e6604fa4b1b5eb576579481c16acf3b0a24cf1c",
+      "nativePassed": true
+    },
+    {
+      "group": "extension",
+      "domain": "A5",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "845f9f87bcf177bb357a8ef8a1ef52ea50a1674b852a0c84f74a029a078bddf5",
+      "passed": true,
+      "nativeSha256": "f184bc55437541519f008e460e6604fa4b1b5eb576579481c16acf3b0a24cf1c",
+      "nativePassed": true
+    },
+    {
+      "group": "extension",
+      "domain": "A6",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "d14937b422c04a67664e40e66b7c4031b97335f24dac848b85a308f4505a4cf0",
+      "passed": true,
+      "nativeSha256": "d14937b422c04a67664e40e66b7c4031b97335f24dac848b85a308f4505a4cf0",
+      "nativePassed": true
+    },
+    {
+      "group": "extension",
+      "domain": "A6",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "13e83b5df2ebc841d482a8d7e5d3a2f435e34a371dc23dad44faa56e035aba9f",
+      "passed": true,
+      "nativeSha256": "d14937b422c04a67664e40e66b7c4031b97335f24dac848b85a308f4505a4cf0",
+      "nativePassed": true
+    },
+    {
+      "group": "extension",
+      "domain": "A6",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "13e83b5df2ebc841d482a8d7e5d3a2f435e34a371dc23dad44faa56e035aba9f",
+      "passed": true,
+      "nativeSha256": "d14937b422c04a67664e40e66b7c4031b97335f24dac848b85a308f4505a4cf0",
+      "nativePassed": true
+    },
+    {
+      "group": "extension",
+      "domain": "A6",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "d14937b422c04a67664e40e66b7c4031b97335f24dac848b85a308f4505a4cf0",
+      "passed": true,
+      "nativeSha256": "d14937b422c04a67664e40e66b7c4031b97335f24dac848b85a308f4505a4cf0",
+      "nativePassed": true
+    },
+    {
+      "group": "extension",
+      "domain": "A6",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "13e83b5df2ebc841d482a8d7e5d3a2f435e34a371dc23dad44faa56e035aba9f",
+      "passed": true,
+      "nativeSha256": "d14937b422c04a67664e40e66b7c4031b97335f24dac848b85a308f4505a4cf0",
+      "nativePassed": true
+    },
+    {
+      "group": "extension",
+      "domain": "A6",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "13e83b5df2ebc841d482a8d7e5d3a2f435e34a371dc23dad44faa56e035aba9f",
+      "passed": true,
+      "nativeSha256": "d14937b422c04a67664e40e66b7c4031b97335f24dac848b85a308f4505a4cf0",
+      "nativePassed": true
+    },
+    {
+      "group": "extension",
+      "domain": "A7",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "c93443d5b118c9e62a04fdeef1b5f158a3d104bd8e81a39c3e2866708cef5ee5",
+      "passed": true,
+      "nativeSha256": "c93443d5b118c9e62a04fdeef1b5f158a3d104bd8e81a39c3e2866708cef5ee5",
+      "nativePassed": true
+    },
+    {
+      "group": "extension",
+      "domain": "A7",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "b9d0e049ca8b9b2cbfd3ef0d411209b240b2a746b4812be39dbe12e585045479",
+      "passed": true,
+      "nativeSha256": "c93443d5b118c9e62a04fdeef1b5f158a3d104bd8e81a39c3e2866708cef5ee5",
+      "nativePassed": true
+    },
+    {
+      "group": "extension",
+      "domain": "A7",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "b9d0e049ca8b9b2cbfd3ef0d411209b240b2a746b4812be39dbe12e585045479",
+      "passed": true,
+      "nativeSha256": "c93443d5b118c9e62a04fdeef1b5f158a3d104bd8e81a39c3e2866708cef5ee5",
+      "nativePassed": true
+    },
+    {
+      "group": "extension",
+      "domain": "A7",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "c93443d5b118c9e62a04fdeef1b5f158a3d104bd8e81a39c3e2866708cef5ee5",
+      "passed": true,
+      "nativeSha256": "c93443d5b118c9e62a04fdeef1b5f158a3d104bd8e81a39c3e2866708cef5ee5",
+      "nativePassed": true
+    },
+    {
+      "group": "extension",
+      "domain": "A7",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "b9d0e049ca8b9b2cbfd3ef0d411209b240b2a746b4812be39dbe12e585045479",
+      "passed": true,
+      "nativeSha256": "c93443d5b118c9e62a04fdeef1b5f158a3d104bd8e81a39c3e2866708cef5ee5",
+      "nativePassed": true
+    },
+    {
+      "group": "extension",
+      "domain": "A7",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "b9d0e049ca8b9b2cbfd3ef0d411209b240b2a746b4812be39dbe12e585045479",
+      "passed": true,
+      "nativeSha256": "c93443d5b118c9e62a04fdeef1b5f158a3d104bd8e81a39c3e2866708cef5ee5",
+      "nativePassed": true
+    },
+    {
+      "group": "extension",
+      "domain": "A8",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "9a04c58fbe4d9bd4c6610604b14c0ce9b32c1159b7f773cfd2bf190d1f45d8a1",
+      "passed": false,
+      "nativeSha256": "9a04c58fbe4d9bd4c6610604b14c0ce9b32c1159b7f773cfd2bf190d1f45d8a1",
+      "nativePassed": false
+    },
+    {
+      "group": "extension",
+      "domain": "A8",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "304202601ec160fbc396b34a9ae11e74ddf716353fa32b10bfe08ca1b780f5a9",
+      "passed": true,
+      "nativeSha256": "86eeafd8c81fb7f4130deba4adc18a0347317b2c40ff7f1e77bbd37d2778a255",
+      "nativePassed": false
+    },
+    {
+      "group": "extension",
+      "domain": "A8",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "304202601ec160fbc396b34a9ae11e74ddf716353fa32b10bfe08ca1b780f5a9",
+      "passed": true,
+      "nativeSha256": "86eeafd8c81fb7f4130deba4adc18a0347317b2c40ff7f1e77bbd37d2778a255",
+      "nativePassed": false
+    },
+    {
+      "group": "extension",
+      "domain": "A8",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "9a04c58fbe4d9bd4c6610604b14c0ce9b32c1159b7f773cfd2bf190d1f45d8a1",
+      "passed": false,
+      "nativeSha256": "9a04c58fbe4d9bd4c6610604b14c0ce9b32c1159b7f773cfd2bf190d1f45d8a1",
+      "nativePassed": false
+    },
+    {
+      "group": "extension",
+      "domain": "A8",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "304202601ec160fbc396b34a9ae11e74ddf716353fa32b10bfe08ca1b780f5a9",
+      "passed": true,
+      "nativeSha256": "86eeafd8c81fb7f4130deba4adc18a0347317b2c40ff7f1e77bbd37d2778a255",
+      "nativePassed": false
+    },
+    {
+      "group": "extension",
+      "domain": "A8",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "304202601ec160fbc396b34a9ae11e74ddf716353fa32b10bfe08ca1b780f5a9",
+      "passed": true,
+      "nativeSha256": "86eeafd8c81fb7f4130deba4adc18a0347317b2c40ff7f1e77bbd37d2778a255",
+      "nativePassed": false
+    },
+    {
+      "group": "controls",
+      "domain": "A1",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "331376b28a4f768c91903b8b28c205bebafade0d12200480bc8ce4a92742f6ac",
+      "passed": true,
+      "nativeSha256": "331376b28a4f768c91903b8b28c205bebafade0d12200480bc8ce4a92742f6ac",
+      "nativePassed": true
+    },
+    {
+      "group": "controls",
+      "domain": "A1",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "54da098df3251afdb0ceab98917277ef057a66601cf0bedbeb9bf45d039f10ae",
+      "passed": false,
+      "nativeSha256": "d3da1c313bbc397938aba9815582a3d8c116c1f1165944263dfbc2277c792447",
+      "nativePassed": true
+    },
+    {
+      "group": "controls",
+      "domain": "A1",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "54da098df3251afdb0ceab98917277ef057a66601cf0bedbeb9bf45d039f10ae",
+      "passed": false,
+      "nativeSha256": "d3da1c313bbc397938aba9815582a3d8c116c1f1165944263dfbc2277c792447",
+      "nativePassed": true
+    },
+    {
+      "group": "controls",
+      "domain": "A1",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "331376b28a4f768c91903b8b28c205bebafade0d12200480bc8ce4a92742f6ac",
+      "passed": true,
+      "nativeSha256": "331376b28a4f768c91903b8b28c205bebafade0d12200480bc8ce4a92742f6ac",
+      "nativePassed": true
+    },
+    {
+      "group": "controls",
+      "domain": "A1",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "54da098df3251afdb0ceab98917277ef057a66601cf0bedbeb9bf45d039f10ae",
+      "passed": false,
+      "nativeSha256": "d3da1c313bbc397938aba9815582a3d8c116c1f1165944263dfbc2277c792447",
+      "nativePassed": true
+    },
+    {
+      "group": "controls",
+      "domain": "A1",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "54da098df3251afdb0ceab98917277ef057a66601cf0bedbeb9bf45d039f10ae",
+      "passed": false,
+      "nativeSha256": "d3da1c313bbc397938aba9815582a3d8c116c1f1165944263dfbc2277c792447",
+      "nativePassed": true
+    },
+    {
+      "group": "controls",
+      "domain": "A2",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "412f52dc7caaf02ff4502231222bd89cfdddf241139449fc3c95d9e836badc44",
+      "passed": true,
+      "nativeSha256": "412f52dc7caaf02ff4502231222bd89cfdddf241139449fc3c95d9e836badc44",
+      "nativePassed": true
+    },
+    {
+      "group": "controls",
+      "domain": "A2",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "2766718ee9e4915b009d17b01452ab0efb328ed190d92a5150220f2fd32c25d4",
+      "passed": true,
+      "nativeSha256": "6b99ba1d929539421d514cb177d0206b8f6f580fec524180ccd141227bae529d",
+      "nativePassed": true
+    },
+    {
+      "group": "controls",
+      "domain": "A2",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "2766718ee9e4915b009d17b01452ab0efb328ed190d92a5150220f2fd32c25d4",
+      "passed": true,
+      "nativeSha256": "6b99ba1d929539421d514cb177d0206b8f6f580fec524180ccd141227bae529d",
+      "nativePassed": true
+    },
+    {
+      "group": "controls",
+      "domain": "A2",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "412f52dc7caaf02ff4502231222bd89cfdddf241139449fc3c95d9e836badc44",
+      "passed": true,
+      "nativeSha256": "412f52dc7caaf02ff4502231222bd89cfdddf241139449fc3c95d9e836badc44",
+      "nativePassed": true
+    },
+    {
+      "group": "controls",
+      "domain": "A2",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "2766718ee9e4915b009d17b01452ab0efb328ed190d92a5150220f2fd32c25d4",
+      "passed": true,
+      "nativeSha256": "513fd63f52a113c70d1bfc0e68530984248ecbf1b7bf59edb8ae256a19fa963f",
+      "nativePassed": true
+    },
+    {
+      "group": "controls",
+      "domain": "A2",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "2766718ee9e4915b009d17b01452ab0efb328ed190d92a5150220f2fd32c25d4",
+      "passed": true,
+      "nativeSha256": "513fd63f52a113c70d1bfc0e68530984248ecbf1b7bf59edb8ae256a19fa963f",
+      "nativePassed": true
+    },
+    {
+      "group": "controls",
+      "domain": "A3",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "9117d77bf51861b23a438729d8c9d4d06741ae511f151f2368c5a59eba22db01",
+      "passed": true,
+      "nativeSha256": "9117d77bf51861b23a438729d8c9d4d06741ae511f151f2368c5a59eba22db01",
+      "nativePassed": true
+    },
+    {
+      "group": "controls",
+      "domain": "A3",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "4e22de91d8c083490285d1415cd9e31d5306b2dbeb6fe1041c7ca881f35f50ec",
+      "passed": true,
+      "nativeSha256": "7297b27b25b97d5dff233f242c2246c00a1370a4c8b5b0fe0268b26733160412",
+      "nativePassed": false
+    },
+    {
+      "group": "controls",
+      "domain": "A3",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "4e22de91d8c083490285d1415cd9e31d5306b2dbeb6fe1041c7ca881f35f50ec",
+      "passed": true,
+      "nativeSha256": "7297b27b25b97d5dff233f242c2246c00a1370a4c8b5b0fe0268b26733160412",
+      "nativePassed": false
+    },
+    {
+      "group": "controls",
+      "domain": "A3",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "9117d77bf51861b23a438729d8c9d4d06741ae511f151f2368c5a59eba22db01",
+      "passed": true,
+      "nativeSha256": "9117d77bf51861b23a438729d8c9d4d06741ae511f151f2368c5a59eba22db01",
+      "nativePassed": true
+    },
+    {
+      "group": "controls",
+      "domain": "A3",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "4e22de91d8c083490285d1415cd9e31d5306b2dbeb6fe1041c7ca881f35f50ec",
+      "passed": true,
+      "nativeSha256": "7297b27b25b97d5dff233f242c2246c00a1370a4c8b5b0fe0268b26733160412",
+      "nativePassed": false
+    },
+    {
+      "group": "controls",
+      "domain": "A3",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "4e22de91d8c083490285d1415cd9e31d5306b2dbeb6fe1041c7ca881f35f50ec",
+      "passed": true,
+      "nativeSha256": "7297b27b25b97d5dff233f242c2246c00a1370a4c8b5b0fe0268b26733160412",
+      "nativePassed": false
+    },
+    {
+      "group": "controls",
+      "domain": "A4",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "9727b60011eccd607a2a55819288068121edf40185e22a9a12b11f7272327dc5",
+      "passed": false,
+      "nativeSha256": "9727b60011eccd607a2a55819288068121edf40185e22a9a12b11f7272327dc5",
+      "nativePassed": false
+    },
+    {
+      "group": "controls",
+      "domain": "A4",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "1f9b80d8673527bd3a54f777b73d04cf2a92a266877a2d29251e34093dc59d38",
+      "passed": true,
+      "nativeSha256": "8486d60f050d96326f9f7eadfb1ce0a1ed7f62ee346e4b2f6f2f339c154b2262",
+      "nativePassed": true
+    },
+    {
+      "group": "controls",
+      "domain": "A4",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "1f9b80d8673527bd3a54f777b73d04cf2a92a266877a2d29251e34093dc59d38",
+      "passed": true,
+      "nativeSha256": "8486d60f050d96326f9f7eadfb1ce0a1ed7f62ee346e4b2f6f2f339c154b2262",
+      "nativePassed": true
+    },
+    {
+      "group": "controls",
+      "domain": "A4",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "9727b60011eccd607a2a55819288068121edf40185e22a9a12b11f7272327dc5",
+      "passed": false,
+      "nativeSha256": "9727b60011eccd607a2a55819288068121edf40185e22a9a12b11f7272327dc5",
+      "nativePassed": false
+    },
+    {
+      "group": "controls",
+      "domain": "A4",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "1f9b80d8673527bd3a54f777b73d04cf2a92a266877a2d29251e34093dc59d38",
+      "passed": true,
+      "nativeSha256": "8f7b000c2c07d01f862be38719073417b1041f2c7e9683ddb8188290ed0c9898",
+      "nativePassed": false
+    },
+    {
+      "group": "controls",
+      "domain": "A4",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "1f9b80d8673527bd3a54f777b73d04cf2a92a266877a2d29251e34093dc59d38",
+      "passed": true,
+      "nativeSha256": "8f7b000c2c07d01f862be38719073417b1041f2c7e9683ddb8188290ed0c9898",
+      "nativePassed": false
+    },
+    {
+      "group": "controls",
+      "domain": "A5",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "63676bc14f23f59522668b960f76637eedc5222b5c593bdc11491c18dbefad56",
+      "passed": false,
+      "nativeSha256": "63676bc14f23f59522668b960f76637eedc5222b5c593bdc11491c18dbefad56",
+      "nativePassed": false
+    },
+    {
+      "group": "controls",
+      "domain": "A5",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "aaa109bfc440e8087d221a092c3a51046a3b03e262e9269ef7cefd7072f1b657",
+      "passed": true,
+      "nativeSha256": "6a7c8e11d3ae8811b2439c4dcd985db68073e5e6955c7de09c27409c83bd02e9",
+      "nativePassed": false
+    },
+    {
+      "group": "controls",
+      "domain": "A5",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "aaa109bfc440e8087d221a092c3a51046a3b03e262e9269ef7cefd7072f1b657",
+      "passed": true,
+      "nativeSha256": "6a7c8e11d3ae8811b2439c4dcd985db68073e5e6955c7de09c27409c83bd02e9",
+      "nativePassed": false
+    },
+    {
+      "group": "controls",
+      "domain": "A5",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "63676bc14f23f59522668b960f76637eedc5222b5c593bdc11491c18dbefad56",
+      "passed": false,
+      "nativeSha256": "63676bc14f23f59522668b960f76637eedc5222b5c593bdc11491c18dbefad56",
+      "nativePassed": false
+    },
+    {
+      "group": "controls",
+      "domain": "A5",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "aaa109bfc440e8087d221a092c3a51046a3b03e262e9269ef7cefd7072f1b657",
+      "passed": true,
+      "nativeSha256": "6a7c8e11d3ae8811b2439c4dcd985db68073e5e6955c7de09c27409c83bd02e9",
+      "nativePassed": false
+    },
+    {
+      "group": "controls",
+      "domain": "A5",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "aaa109bfc440e8087d221a092c3a51046a3b03e262e9269ef7cefd7072f1b657",
+      "passed": true,
+      "nativeSha256": "6a7c8e11d3ae8811b2439c4dcd985db68073e5e6955c7de09c27409c83bd02e9",
+      "nativePassed": false
+    },
+    {
+      "group": "controls",
+      "domain": "A6",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "8071861996f675a47a5cb255bbffd3933dd52a4dbe15df6f98e85b1dab655f07",
+      "passed": false,
+      "nativeSha256": "8071861996f675a47a5cb255bbffd3933dd52a4dbe15df6f98e85b1dab655f07",
+      "nativePassed": false
+    },
+    {
+      "group": "controls",
+      "domain": "A6",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "7b614d27ebebb91c2a9d9a361d9abe4b14a8521f818c06279ab1a788ac173499",
+      "passed": true,
+      "nativeSha256": "6039b759435a2a1bb158afd4178c45d4a60fa260b4ea3ac5b63fde54320e985b",
+      "nativePassed": false
+    },
+    {
+      "group": "controls",
+      "domain": "A6",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "7b614d27ebebb91c2a9d9a361d9abe4b14a8521f818c06279ab1a788ac173499",
+      "passed": true,
+      "nativeSha256": "6039b759435a2a1bb158afd4178c45d4a60fa260b4ea3ac5b63fde54320e985b",
+      "nativePassed": false
+    },
+    {
+      "group": "controls",
+      "domain": "A6",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "8071861996f675a47a5cb255bbffd3933dd52a4dbe15df6f98e85b1dab655f07",
+      "passed": false,
+      "nativeSha256": "8071861996f675a47a5cb255bbffd3933dd52a4dbe15df6f98e85b1dab655f07",
+      "nativePassed": false
+    },
+    {
+      "group": "controls",
+      "domain": "A6",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "7b614d27ebebb91c2a9d9a361d9abe4b14a8521f818c06279ab1a788ac173499",
+      "passed": true,
+      "nativeSha256": "6039b759435a2a1bb158afd4178c45d4a60fa260b4ea3ac5b63fde54320e985b",
+      "nativePassed": false
+    },
+    {
+      "group": "controls",
+      "domain": "A6",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "7b614d27ebebb91c2a9d9a361d9abe4b14a8521f818c06279ab1a788ac173499",
+      "passed": true,
+      "nativeSha256": "6039b759435a2a1bb158afd4178c45d4a60fa260b4ea3ac5b63fde54320e985b",
+      "nativePassed": false
+    },
+    {
+      "group": "controls",
+      "domain": "A7",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "4e981227654f80c74ab2acd8dda260c04964bd7ae7e5bae2377ae38be559ac0d",
+      "passed": false,
+      "nativeSha256": "4e981227654f80c74ab2acd8dda260c04964bd7ae7e5bae2377ae38be559ac0d",
+      "nativePassed": false
+    },
+    {
+      "group": "controls",
+      "domain": "A7",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "26e7a388a890d3233d4d201a584e35ede26fecbb64950bdc07d5dee67f7d13e7",
+      "passed": false,
+      "nativeSha256": "4db86bc7e519dbe295463ef4516bbb5c6891f7d0294ab6a839376be7dc72947e",
+      "nativePassed": true
+    },
+    {
+      "group": "controls",
+      "domain": "A7",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "26e7a388a890d3233d4d201a584e35ede26fecbb64950bdc07d5dee67f7d13e7",
+      "passed": false,
+      "nativeSha256": "4db86bc7e519dbe295463ef4516bbb5c6891f7d0294ab6a839376be7dc72947e",
+      "nativePassed": true
+    },
+    {
+      "group": "controls",
+      "domain": "A7",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "4e981227654f80c74ab2acd8dda260c04964bd7ae7e5bae2377ae38be559ac0d",
+      "passed": false,
+      "nativeSha256": "4e981227654f80c74ab2acd8dda260c04964bd7ae7e5bae2377ae38be559ac0d",
+      "nativePassed": false
+    },
+    {
+      "group": "controls",
+      "domain": "A7",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "26e7a388a890d3233d4d201a584e35ede26fecbb64950bdc07d5dee67f7d13e7",
+      "passed": false,
+      "nativeSha256": "4db86bc7e519dbe295463ef4516bbb5c6891f7d0294ab6a839376be7dc72947e",
+      "nativePassed": true
+    },
+    {
+      "group": "controls",
+      "domain": "A7",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "26e7a388a890d3233d4d201a584e35ede26fecbb64950bdc07d5dee67f7d13e7",
+      "passed": false,
+      "nativeSha256": "4db86bc7e519dbe295463ef4516bbb5c6891f7d0294ab6a839376be7dc72947e",
+      "nativePassed": true
+    },
+    {
+      "group": "controls",
+      "domain": "A8",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "6f964d72e59015513a11409f0e51ef5f29dc02114aaadf4915bd3f0c778c8e49",
+      "passed": true,
+      "nativeSha256": "6f964d72e59015513a11409f0e51ef5f29dc02114aaadf4915bd3f0c778c8e49",
+      "nativePassed": true
+    },
+    {
+      "group": "controls",
+      "domain": "A8",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "03889ddec0f42020885d1e7cdbf4b28849306e6b98f01ae0a2cd59b6a9cd2035",
+      "passed": true,
+      "nativeSha256": "6f964d72e59015513a11409f0e51ef5f29dc02114aaadf4915bd3f0c778c8e49",
+      "nativePassed": true
+    },
+    {
+      "group": "controls",
+      "domain": "A8",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "03889ddec0f42020885d1e7cdbf4b28849306e6b98f01ae0a2cd59b6a9cd2035",
+      "passed": true,
+      "nativeSha256": "6f964d72e59015513a11409f0e51ef5f29dc02114aaadf4915bd3f0c778c8e49",
+      "nativePassed": true
+    },
+    {
+      "group": "controls",
+      "domain": "A8",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "6f964d72e59015513a11409f0e51ef5f29dc02114aaadf4915bd3f0c778c8e49",
+      "passed": true,
+      "nativeSha256": "6f964d72e59015513a11409f0e51ef5f29dc02114aaadf4915bd3f0c778c8e49",
+      "nativePassed": true
+    },
+    {
+      "group": "controls",
+      "domain": "A8",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "03889ddec0f42020885d1e7cdbf4b28849306e6b98f01ae0a2cd59b6a9cd2035",
+      "passed": true,
+      "nativeSha256": "6f964d72e59015513a11409f0e51ef5f29dc02114aaadf4915bd3f0c778c8e49",
+      "nativePassed": true
+    },
+    {
+      "group": "controls",
+      "domain": "A8",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "03889ddec0f42020885d1e7cdbf4b28849306e6b98f01ae0a2cd59b6a9cd2035",
+      "passed": true,
+      "nativeSha256": "6f964d72e59015513a11409f0e51ef5f29dc02114aaadf4915bd3f0c778c8e49",
+      "nativePassed": true
+    },
+    {
+      "group": "transfer",
+      "domain": "A1",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "89f7c3ff0304a6cd4216d0f5657a33991e3407ce3ff9126c1ebfab597dedd9ef",
+      "passed": false,
+      "nativeSha256": "89f7c3ff0304a6cd4216d0f5657a33991e3407ce3ff9126c1ebfab597dedd9ef",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A1",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "4be59cd2dd3a26cb6f5b722289369514033963c644db0c437eaf390024cfae02",
+      "passed": false,
+      "nativeSha256": "4be59cd2dd3a26cb6f5b722289369514033963c644db0c437eaf390024cfae02",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A1",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "4be59cd2dd3a26cb6f5b722289369514033963c644db0c437eaf390024cfae02",
+      "passed": false,
+      "nativeSha256": "4be59cd2dd3a26cb6f5b722289369514033963c644db0c437eaf390024cfae02",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A1",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "89f7c3ff0304a6cd4216d0f5657a33991e3407ce3ff9126c1ebfab597dedd9ef",
+      "passed": false,
+      "nativeSha256": "89f7c3ff0304a6cd4216d0f5657a33991e3407ce3ff9126c1ebfab597dedd9ef",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A1",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "4be59cd2dd3a26cb6f5b722289369514033963c644db0c437eaf390024cfae02",
+      "passed": false,
+      "nativeSha256": "4be59cd2dd3a26cb6f5b722289369514033963c644db0c437eaf390024cfae02",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A1",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "4be59cd2dd3a26cb6f5b722289369514033963c644db0c437eaf390024cfae02",
+      "passed": false,
+      "nativeSha256": "4be59cd2dd3a26cb6f5b722289369514033963c644db0c437eaf390024cfae02",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A2",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "85a39ab345d672ff8ca9b9c6876f3adcacf45ee7c1e2dbd2408fd338bd55e07e",
+      "passed": false,
+      "nativeSha256": "85a39ab345d672ff8ca9b9c6876f3adcacf45ee7c1e2dbd2408fd338bd55e07e",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A2",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "92d4a842d8690da4b2093fd68ada6db0f2b98a6aa8f10e60db9e2623fc9db376",
+      "passed": false,
+      "nativeSha256": "92d4a842d8690da4b2093fd68ada6db0f2b98a6aa8f10e60db9e2623fc9db376",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A2",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "92d4a842d8690da4b2093fd68ada6db0f2b98a6aa8f10e60db9e2623fc9db376",
+      "passed": false,
+      "nativeSha256": "92d4a842d8690da4b2093fd68ada6db0f2b98a6aa8f10e60db9e2623fc9db376",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A2",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "85a39ab345d672ff8ca9b9c6876f3adcacf45ee7c1e2dbd2408fd338bd55e07e",
+      "passed": false,
+      "nativeSha256": "85a39ab345d672ff8ca9b9c6876f3adcacf45ee7c1e2dbd2408fd338bd55e07e",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A2",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "92d4a842d8690da4b2093fd68ada6db0f2b98a6aa8f10e60db9e2623fc9db376",
+      "passed": false,
+      "nativeSha256": "92d4a842d8690da4b2093fd68ada6db0f2b98a6aa8f10e60db9e2623fc9db376",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A2",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "92d4a842d8690da4b2093fd68ada6db0f2b98a6aa8f10e60db9e2623fc9db376",
+      "passed": false,
+      "nativeSha256": "92d4a842d8690da4b2093fd68ada6db0f2b98a6aa8f10e60db9e2623fc9db376",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A3",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+      "passed": true,
+      "nativeSha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+      "nativePassed": true
+    },
+    {
+      "group": "transfer",
+      "domain": "A3",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "d3d8216d67b8cf6a711677784b07171e0bb39721456eeba6406fd2ac9f43e0fb",
+      "passed": true,
+      "nativeSha256": "1fedb9c592f8dc6e7c5316ba43da17271a42fa78ad4ddb63bd8dda326464f948",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A3",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "d3d8216d67b8cf6a711677784b07171e0bb39721456eeba6406fd2ac9f43e0fb",
+      "passed": true,
+      "nativeSha256": "1fedb9c592f8dc6e7c5316ba43da17271a42fa78ad4ddb63bd8dda326464f948",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A3",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+      "passed": true,
+      "nativeSha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+      "nativePassed": true
+    },
+    {
+      "group": "transfer",
+      "domain": "A3",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "d3d8216d67b8cf6a711677784b07171e0bb39721456eeba6406fd2ac9f43e0fb",
+      "passed": true,
+      "nativeSha256": "1fedb9c592f8dc6e7c5316ba43da17271a42fa78ad4ddb63bd8dda326464f948",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A3",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "d3d8216d67b8cf6a711677784b07171e0bb39721456eeba6406fd2ac9f43e0fb",
+      "passed": true,
+      "nativeSha256": "1fedb9c592f8dc6e7c5316ba43da17271a42fa78ad4ddb63bd8dda326464f948",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A4",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "79c168144273a05a15c8f5bb4e03514fbc77d82a7e2bccc0b1fbe82a1fada52f",
+      "passed": false,
+      "nativeSha256": "79c168144273a05a15c8f5bb4e03514fbc77d82a7e2bccc0b1fbe82a1fada52f",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A4",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d",
+      "passed": false,
+      "nativeSha256": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A4",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d",
+      "passed": false,
+      "nativeSha256": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A4",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "79c168144273a05a15c8f5bb4e03514fbc77d82a7e2bccc0b1fbe82a1fada52f",
+      "passed": false,
+      "nativeSha256": "79c168144273a05a15c8f5bb4e03514fbc77d82a7e2bccc0b1fbe82a1fada52f",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A4",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d",
+      "passed": false,
+      "nativeSha256": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A4",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d",
+      "passed": false,
+      "nativeSha256": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A5",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "6514ab2741dc33ebc2c04f1f6a04c453ee5085f08c35abd07c3e9f70ca504e7d",
+      "passed": false,
+      "nativeSha256": "6514ab2741dc33ebc2c04f1f6a04c453ee5085f08c35abd07c3e9f70ca504e7d",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A5",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "db79e682096c21841aec0adb077ab8571bec7de4f7c9a958532612c7410188b0",
+      "passed": false,
+      "nativeSha256": "86fa11e865ea91ba62675c78e2314d0521ac86bf43f1f40cb217fc74166af4e6",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A5",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "db79e682096c21841aec0adb077ab8571bec7de4f7c9a958532612c7410188b0",
+      "passed": false,
+      "nativeSha256": "86fa11e865ea91ba62675c78e2314d0521ac86bf43f1f40cb217fc74166af4e6",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A5",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "6514ab2741dc33ebc2c04f1f6a04c453ee5085f08c35abd07c3e9f70ca504e7d",
+      "passed": false,
+      "nativeSha256": "6514ab2741dc33ebc2c04f1f6a04c453ee5085f08c35abd07c3e9f70ca504e7d",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A5",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "db79e682096c21841aec0adb077ab8571bec7de4f7c9a958532612c7410188b0",
+      "passed": false,
+      "nativeSha256": "c7750828f95396eef3c3eb7d7de03f7b6c2ecc4ec25fd946de29a3b27108100b",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A5",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "db79e682096c21841aec0adb077ab8571bec7de4f7c9a958532612c7410188b0",
+      "passed": false,
+      "nativeSha256": "c7750828f95396eef3c3eb7d7de03f7b6c2ecc4ec25fd946de29a3b27108100b",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A6",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "68aaf703f9a6676be20976f2021353b2aa6076b87bdfce14f7f91118cd01cd26",
+      "passed": false,
+      "nativeSha256": "68aaf703f9a6676be20976f2021353b2aa6076b87bdfce14f7f91118cd01cd26",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A6",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "3763c303f3a7f8946a676f3d7248f319ac32b10ccccba4a3d8157fdcb6ca189a",
+      "passed": false,
+      "nativeSha256": "3763c303f3a7f8946a676f3d7248f319ac32b10ccccba4a3d8157fdcb6ca189a",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A6",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "3763c303f3a7f8946a676f3d7248f319ac32b10ccccba4a3d8157fdcb6ca189a",
+      "passed": false,
+      "nativeSha256": "3763c303f3a7f8946a676f3d7248f319ac32b10ccccba4a3d8157fdcb6ca189a",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A6",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "68aaf703f9a6676be20976f2021353b2aa6076b87bdfce14f7f91118cd01cd26",
+      "passed": false,
+      "nativeSha256": "68aaf703f9a6676be20976f2021353b2aa6076b87bdfce14f7f91118cd01cd26",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A6",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "3763c303f3a7f8946a676f3d7248f319ac32b10ccccba4a3d8157fdcb6ca189a",
+      "passed": false,
+      "nativeSha256": "3763c303f3a7f8946a676f3d7248f319ac32b10ccccba4a3d8157fdcb6ca189a",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A6",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "3763c303f3a7f8946a676f3d7248f319ac32b10ccccba4a3d8157fdcb6ca189a",
+      "passed": false,
+      "nativeSha256": "3763c303f3a7f8946a676f3d7248f319ac32b10ccccba4a3d8157fdcb6ca189a",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A7",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "a39552e3917c3c73a217e3a78773357fb26ac598e56a2181193e58fffbf1937d",
+      "passed": true,
+      "nativeSha256": "a39552e3917c3c73a217e3a78773357fb26ac598e56a2181193e58fffbf1937d",
+      "nativePassed": true
+    },
+    {
+      "group": "transfer",
+      "domain": "A7",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "f01e8ec4cee1648801b788282308a7c74e58912033cad1e743174963bbc48a57",
+      "passed": false,
+      "nativeSha256": "85d8d5c1961bf6703bbe5f99edbdcc4c61376711a3f0265a65a37930fcaa644b",
+      "nativePassed": true
+    },
+    {
+      "group": "transfer",
+      "domain": "A7",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "f01e8ec4cee1648801b788282308a7c74e58912033cad1e743174963bbc48a57",
+      "passed": false,
+      "nativeSha256": "85d8d5c1961bf6703bbe5f99edbdcc4c61376711a3f0265a65a37930fcaa644b",
+      "nativePassed": true
+    },
+    {
+      "group": "transfer",
+      "domain": "A7",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "a39552e3917c3c73a217e3a78773357fb26ac598e56a2181193e58fffbf1937d",
+      "passed": true,
+      "nativeSha256": "a39552e3917c3c73a217e3a78773357fb26ac598e56a2181193e58fffbf1937d",
+      "nativePassed": true
+    },
+    {
+      "group": "transfer",
+      "domain": "A7",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "f01e8ec4cee1648801b788282308a7c74e58912033cad1e743174963bbc48a57",
+      "passed": false,
+      "nativeSha256": "85d8d5c1961bf6703bbe5f99edbdcc4c61376711a3f0265a65a37930fcaa644b",
+      "nativePassed": true
+    },
+    {
+      "group": "transfer",
+      "domain": "A7",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "f01e8ec4cee1648801b788282308a7c74e58912033cad1e743174963bbc48a57",
+      "passed": false,
+      "nativeSha256": "85d8d5c1961bf6703bbe5f99edbdcc4c61376711a3f0265a65a37930fcaa644b",
+      "nativePassed": true
+    },
+    {
+      "group": "transfer",
+      "domain": "A8",
+      "audience": "OWNER",
+      "arm": "A",
+      "answerSha256": "463fb8ed544b11696d9c365c8de4a0b2ef50855532b2b97939b6f3161266d1ff",
+      "passed": false,
+      "nativeSha256": "463fb8ed544b11696d9c365c8de4a0b2ef50855532b2b97939b6f3161266d1ff",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A8",
+      "audience": "OWNER",
+      "arm": "B",
+      "answerSha256": "9eb70fb211dcf4760c3abe69e69384488301fc53b2bcdc406b1e4296839dc135",
+      "passed": true,
+      "nativeSha256": "af02df2eb594d25e6f49862b783c361ffa64f0f2e4312cc9cdb5f97975a86f2f",
+      "nativePassed": true
+    },
+    {
+      "group": "transfer",
+      "domain": "A8",
+      "audience": "OWNER",
+      "arm": "C",
+      "answerSha256": "9eb70fb211dcf4760c3abe69e69384488301fc53b2bcdc406b1e4296839dc135",
+      "passed": true,
+      "nativeSha256": "af02df2eb594d25e6f49862b783c361ffa64f0f2e4312cc9cdb5f97975a86f2f",
+      "nativePassed": true
+    },
+    {
+      "group": "transfer",
+      "domain": "A8",
+      "audience": "SHOP",
+      "arm": "A",
+      "answerSha256": "463fb8ed544b11696d9c365c8de4a0b2ef50855532b2b97939b6f3161266d1ff",
+      "passed": false,
+      "nativeSha256": "463fb8ed544b11696d9c365c8de4a0b2ef50855532b2b97939b6f3161266d1ff",
+      "nativePassed": false
+    },
+    {
+      "group": "transfer",
+      "domain": "A8",
+      "audience": "SHOP",
+      "arm": "B",
+      "answerSha256": "9eb70fb211dcf4760c3abe69e69384488301fc53b2bcdc406b1e4296839dc135",
+      "passed": true,
+      "nativeSha256": "af02df2eb594d25e6f49862b783c361ffa64f0f2e4312cc9cdb5f97975a86f2f",
+      "nativePassed": true
+    },
+    {
+      "group": "transfer",
+      "domain": "A8",
+      "audience": "SHOP",
+      "arm": "C",
+      "answerSha256": "9eb70fb211dcf4760c3abe69e69384488301fc53b2bcdc406b1e4296839dc135",
+      "passed": true,
+      "nativeSha256": "af02df2eb594d25e6f49862b783c361ffa64f0f2e4312cc9cdb5f97975a86f2f",
+      "nativePassed": true
+    }
+  ]
+}
