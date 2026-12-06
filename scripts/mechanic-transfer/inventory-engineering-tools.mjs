@@ -13,9 +13,9 @@ const json = path => JSON.parse(read(path));
 const digest = data => createHash("sha256").update(data).digest("hex");
 const commitment = json("commitment.json");
 const groups = [...commitment.qualification, ...commitment.broaderPanel, json("supplement.json").form];
-const composites = ["compare", "max_limit", "min_limit", "range", "loaded_path"];
+const { compositeToolCatalog } = require("../../modules/mechanic-intelligence/domain/engineering-composite-tools.ts");
 const tools = [...toolCatalog.map(({ id, inputs }) => ({ id, inputs, type: "formula" })),
-  ...composites.map(id => ({ id, type: "plan operation" }))];
+  ...compositeToolCatalog.map(({ id }) => ({ id, type: "plan operation" }))];
 const ids = new Set(tools.map(x => x.id));
 const observations = [];
 let inquiries = 0;

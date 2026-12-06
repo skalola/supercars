@@ -1,3 +1,4 @@
+import { compositeToolCatalog, reportedCommonReference, reportedLoad } from "./engineering-composite-tools";
 import { timedVolumeOperands } from "./timed-volume";
 import { continuedWorkshopComparison, workshopComparisonPair } from "./workshop-comparison-pair";
 import { measurementSample, separateSamples } from "./measurement-sample";
@@ -25,7 +26,8 @@ export function planChoices(turns: readonly string[], audience: EngineeringAudie
   const samples = new Map(readings.map(q => [q.id, measurementSample(turns, q)]));
   const choices: string[] = [];
   const add = (op: string, ids: string[]) => {
-    if (conflictingUnit) return;
+    const composite = compositeToolCatalog.find(tool => tool.id === op);
+    if (conflictingUnit || (composite && (ids.length !== composite.maxOperands || !composite.audiences.includes(audience)))) return;
     const operands = ids.flatMap(id => samples.has(id) ? [samples.get(id)!] : []);
     // A requested change over time can legitimately compare separate runs. An instantaneous
     // result cannot. A diagnostic speed comparison also cannot mix fuel-trim banks.
@@ -48,12 +50,8 @@ export function planChoices(turns: readonly string[], audience: EngineeringAudie
   };
   const spanOf = (q: NumericObservation) =>
     spans.find((s) => s.turn === q.turn && s.start <= q.start && s.start + s.text.length >= q.end);
-  const ref = spans.find((s) =>
-    /negative (?:battery )?(?:post|terminal)|battery negative|common ground/i.test(s.text),
-  );
-  const underLoad = spans.find((s) =>
-    /switched on|energized|under load|running|turned on|operating|activated/i.test(s.text),
-  );
+  const ref = spans.find(s => reportedCommonReference(s.text));
+  const underLoad = spans.find(s => reportedLoad(s.text));
   // Preserve the nearest explicit label before each reading. Ambiguous bindings remain unresolved.
   const label = (q: NumericObservation) => {
     const span = spanOf(q);
@@ -114,7 +112,8 @@ export function planChoices(turns: readonly string[], audience: EngineeringAudie
     );
     if (rangeSpan) {
       const pair = readings.filter((q) => spanOf(q) === rangeSpan);
-      if (pair.length === 2)
+      const width = pair.length === 2 && calculateEngineering("difference", [pair[1], pair[0]]);
+      if (width && width.ok && width.value >= 0)
         for (const q of readings)
           if (!pair.includes(q) && pair.every((limit) => calculateEngineering("difference", [q, limit]).ok))
             add("range", [q.id, ...pair.map((v) => v.id)]);

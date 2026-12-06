@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { compositeOperandsSupported, reportedCommonReference, reportedLoad } from "./engineering-composite-tools";
 import { calculateEngineering } from "./engineering-tools";
 
 import { engineeringObservations } from "./engineering-perception";
@@ -142,6 +143,7 @@ export function executeCognitivePlan(
   const conflict = facts.some((f) => f.kind === "contradiction");
   if (conflict && steps.length) return null;
   for (const [i, step] of steps.entries()) {
+    if (!compositeOperandsSupported(step.op, step.args.length)) return null;
     const inputs = step.args.map((id) => values.get(id));
     if (inputs.some((v) => !v) || new Set(step.args).size !== step.args.length) return null;
     const args = inputs as Reading[],
@@ -152,9 +154,7 @@ export function executeCognitivePlan(
       const limits = step.args.slice(1).map((id) => observations.find((o) => o.id === id));
       if (
         args.length !== 3 ||
-        limits.some(
-          (q) => !q || !facts.some((f) => f.kind === "range" && f.turn === q.turn && f.quote.includes(q.quote)),
-        )
+        !facts.some(f => f.kind === "range" && limits.every(q => q && f.turn === q.turn && f.quote.includes(q.quote)))
       )
         return null;
       const outputUnit = step.unit || args[0].unit;
@@ -190,11 +190,13 @@ export function executeCognitivePlan(
       operation = "difference";
     }
     if (operation === "loaded_path") {
+      const sampleTurn = observations.find(q => q.id === step.args[0])?.turn;
       if (
         args.length !== 3 ||
         (step.unit && step.unit !== "V") ||
-        !reference.some((f) => /negative|ground/i.test(f.quote)) ||
-        !conditions.length
+        !reference.some((f) => f.turn === sampleTurn && reportedCommonReference(f.quote)) ||
+        !conditions.some((f) => f.turn === sampleTurn && reportedLoad(f.quote)) ||
+        step.args.some(id => !observations.some(q => q.id === id && q.turn === sampleTurn))
       )
         return null;
       const v = args.map((a) => calculateEngineering("convert", [a], "V"));
