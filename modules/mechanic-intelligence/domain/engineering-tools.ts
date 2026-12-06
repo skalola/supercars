@@ -140,6 +140,14 @@ const formulas: Record<string, Formula> = {
     positive: [1],
     compute: (p, a) => p * a,
   },
+  hydraulic_pressure: {
+    inputs: ["force", "area"],
+    output: "Pa",
+    equation: "Δp = F / A",
+    assumption: "Net piston force over effective area, neglecting friction.",
+    positive: [1],
+    compute: (f, a) => f / a,
+  },
   ratio: {
     inputs: ["rotation", "rotation"],
     output: "1",

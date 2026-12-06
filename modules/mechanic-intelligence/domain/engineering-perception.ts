@@ -1,3 +1,4 @@
+import { orderedReadings } from "./ordered-readings";
 import { canonicalUnit, measurementUnits, type Reading } from "./engineering-units";
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const quantities = new RegExp(
@@ -13,14 +14,21 @@ export type NumericObservation = Reading & {
   end: number;
   quote: string;
   unitInherited?: true;
+  seriesPosition?: number;
+  spreadLimit?: true;
 };
 export function engineeringObservations(turns: readonly string[]) {
   const readings: NumericObservation[] = [];
   turns.forEach((text, turn) => {
+    const series = orderedReadings(text);
     for (const m of text.matchAll(quantities)) {
       const unit = canonicalUnit(m[2]),
         value = Number(m[1].replaceAll(",", "").replace("−", "-"));
       if (!unit || !Number.isFinite(value)) continue;
+      const list = series.find((group) => group.values.at(-1)?.start === m.index);
+      for (const [index, reading] of (list?.values.slice(0, -1) ?? []).entries()) {
+        readings.push({ ...reading, turn, seriesPosition: index + 1, id: "q" + readings.length, unitInherited: true });
+      }
       // In "range 20 to 30 psi" the trailing unit applies to both bounds. Keep the original span.
       const prefix = text.slice(0, m.index);
       const first = prefix.match(
@@ -45,6 +53,8 @@ export function engineeringObservations(turns: readonly string[]) {
         start: m.index!,
         end: m.index! + m[0].length,
         quote: m[0],
+        ...(list && { seriesPosition: list.values.length }),
+        ...(/(?:maximum (?:allowed |permitted )?spread|(?:allowed|permitted) spread|spread limit)\s*(?:is\s+|of\s+|[:=]\s*)?$/i.test(prefix) && { spreadLimit: true as const }),
         value,
         unit,
       });

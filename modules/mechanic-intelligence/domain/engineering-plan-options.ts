@@ -19,6 +19,16 @@ export function planChoices(turns: readonly string[]) {
     spans = evidenceSpans(turns);
   const choices: string[] = [];
   const add = (op: string, ids: string[]) => {
+    if (requestedUnit) {
+      if (op === "loaded_path" && requestedUnit !== "V") return;
+      if (["range", "compare", "max_limit"].includes(op)) {
+        const first = readings.find(q => q.id === ids[0])!;
+        const compatible = op === "range"
+          ? calculateEngineering("convert", [first], requestedUnit)
+          : calculateEngineering("difference", [first, first], requestedUnit);
+        if (!compatible.ok) return;
+      }
+    }
     const choice = [op, ...ids].join(" ");
     if (!choices.includes(choice)) choices.push(choice);
   };
@@ -42,18 +52,20 @@ export function planChoices(turns: readonly string[]) {
   };
   const specific = (q: NumericObservation) =>
     /specif|target|limit|maximum|minimum|nominal|required|request/i.test(label(q));
+  // An explicit answer unit constrains both the offered operations and execution.
+  // Match the request clause only. A unit mentioned in the report is not a target.
+  const latest = turns.at(-1) ?? "";
+  const ask = latest.match(/(?:^|[.!?;]\s+|,\s*)((?:what|which|how|calculate|compute|convert|give|find|express)\b[^!?]*?)[?.!]?$/i)?.[1] ?? "";
+  const requested = measurementUnits.find((u) =>
+    new RegExp("(?:into|in|to)\\s+" + u.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?=$|[ ?.,;])", "u").test(ask),
+  );
+  const to = requested ? canonicalUnit(requested) : undefined;
+  const wantsRatio = /\b(?:input.to.output|shaft|gear|speed) ratio\b/i.test(ask) || /\bratio of input.*output\b/i.test(ask);
+  const requestedUnit = to ?? (wantsRatio ? "1" : undefined);
   if (readings.length <= 12) {
-    // Only offer conversions into an explicitly requested compatible unit.
-    const last = turns.at(-1) ?? "";
-    const requested = measurementUnits.find((u) =>
-      last.match(
-        new RegExp("(?:into|in|to)\\s+" + u.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?=$|[ ?.,;])", "u"),
-      ),
-    );
-    const to = requested && canonicalUnit(requested);
     if (to)
       for (const q of readings)
-        if (q.unit !== to && calculateEngineering("convert", [q], to).ok) add("convert", [q.id, to]);
+        if (!q.spreadLimit && q.unit !== to && calculateEngineering("convert", [q], to).ok) add("convert", [q.id, to]);
 
     if (ref && underLoad) {
       const volts = readings.filter((q) => calculateEngineering("convert", [q], "V").ok);
@@ -86,7 +98,7 @@ export function planChoices(turns: readonly string[]) {
     }
     for (const a of readings)
       for (const b of readings) {
-        if (a.id === b.id || !calculateEngineering("difference", [a, b]).ok) continue;
+        if (a.spreadLimit || b.spreadLimit || a.id === b.id || !calculateEngineering("difference", [a, b]).ok) continue;
         const spec = spanOf(b);
         if (spec && specific(b) && !specific(a))
           add(/maximum|max\.? limit|upper limit/i.test(label(b)) ? "max_limit" : "compare", [a.id, b.id]);
@@ -97,14 +109,16 @@ export function planChoices(turns: readonly string[]) {
       function select(args: NumericObservation[]) {
         if (choices.length >= 42) return;
         if (args.length === n) {
-          if (calculateEngineering(tool.id, args).ok)
+          if (tool.id === "ratio" && wantsRatio && args.some((q, i) =>
+            new RegExp(i === 0 ? "\\boutput\\b" : "\\b(?:input|turbine)\\b", "i").test(label(q)))) return;
+          if (calculateEngineering(tool.id, args, requestedUnit).ok)
             add(
               tool.id,
               args.map((a) => a.id),
             );
           return;
         }
-        for (const q of readings) if (!args.includes(q)) select([...args, q]);
+        for (const q of readings) if (!q.spreadLimit && !args.includes(q)) select([...args, q]);
       }
       select([]);
     }
@@ -121,7 +135,7 @@ export function planChoices(turns: readonly string[]) {
     const obsolete = readings
       .filter((q) => q.turn < correction.turn && corrected.some((c) => q.unit === c.unit))
       .map((q) => q.id);
-    valid = choices.filter(
+    valid = valid.filter(
       (choice) =>
         !choice
           .split(" ")
@@ -129,5 +143,5 @@ export function planChoices(turns: readonly string[]) {
           .some((id) => obsolete.includes(id)),
     );
   }
-  return { choices: valid.slice(0, 42), readings, spans, ref, underLoad, spanOf, label };
+  return { choices: valid.slice(0, 42), readings, spans, ref, underLoad, spanOf, label, requestedUnit };
 }

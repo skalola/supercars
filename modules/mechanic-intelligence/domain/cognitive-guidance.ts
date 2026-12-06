@@ -25,10 +25,13 @@ export function presentEngineeringInquiry(
     ]
       .filter(Boolean)
       .join(" ") || plan.calculations.map((c) => c.assumption).join(" ");
+  const needsNextCheck = !plan.conflict && plan.calculations.length > 0 && !plan.check &&
+    /\b(?:what (?:should (?:I|we) (?:test|check)|(?:to )?(?:test|check) next)|next (?:test|check)|how (?:can|do|would) (?:I|we) (?:distinguish|isolate|localize))\b/i.test(turns.at(-1) ?? "");
   const guidance: ConsumerGuidance = {
     urgency,
     title: plan.conflict ? "Reconcile the reported observations" : plan.finding || "What the observations suggest",
-    detail,
+    detail: needsNextCheck ? detail + " The measurement alone does not locate the fault." : detail,
+    ...(needsNextCheck && { question: "Which points did you measure and under what operating condition?" }),
     nextChecks: plan.check && !plan.conflict ? [plan.check] : undefined,
     sources: [
       ...plan.selected.map((p) => p.source),
@@ -45,7 +48,7 @@ export function presentEngineeringInquiry(
     calculations: plan.calculations,
     knowledge: plan.selected.flatMap((p) => p.assertionIds ?? []),
     observedFacts: plan.facts.length,
-    quantities: plan.observations.map(({ id, turn, start, end, value, unit, unitInherited }) => ({
+    quantities: plan.observations.map(({ id, turn, start, end, value, unit, unitInherited, seriesPosition, spreadLimit }) => ({
       id,
       turn,
       start,
@@ -53,6 +56,8 @@ export function presentEngineeringInquiry(
       value,
       unit,
       unitInherited: !!unitInherited,
+      ...(seriesPosition && { seriesPosition }),
+      ...(spreadLimit && { spreadLimit }),
     })),
     facts: plan.facts.map((f) => {
       const start = turns[f.turn].indexOf(f.quote);

@@ -156,12 +156,14 @@ export function executeCognitivePlan(
         )
       )
         return null;
-      const [low, high] = [
-        calculateEngineering("convert", [args[1]], args[0].unit),
-        calculateEngineering("convert", [args[2]], args[0].unit),
+      const outputUnit = step.unit || args[0].unit;
+      const [reading, low, high] = [
+        calculateEngineering("convert", [args[0]], outputUnit),
+        calculateEngineering("convert", [args[1]], outputUnit),
+        calculateEngineering("convert", [args[2]], outputUnit),
       ];
-      if (!low.ok || !high.ok || low.value > high.value) return null;
-      const { value, unit } = args[0];
+      if (!reading.ok || !low.ok || !high.ok || low.value > high.value) return null;
+      const { value, unit } = reading;
       const where = value < low.value ? "below" : value > high.value ? "above" : "within";
       calculations.push({
         ...step,
@@ -171,7 +173,7 @@ export function executeCognitivePlan(
         assumption: "The supplied limits must apply under the same test conditions.",
         text: `The measurement of ${value} ${unit} is ${where} the supplied range of ${low.value}–${high.value} ${unit}.`,
       });
-      values.set("r" + i, args[0]);
+      values.set("r" + i, reading);
       continue;
     }
     const compare = operation === "compare" || operation === "max_limit";
@@ -187,7 +189,7 @@ export function executeCognitivePlan(
     if (operation === "loaded_path") {
       if (
         args.length !== 3 ||
-        step.unit ||
+        (step.unit && step.unit !== "V") ||
         !reference.some((f) => /negative|ground/i.test(f.quote)) ||
         !conditions.length
       )
@@ -213,7 +215,7 @@ export function executeCognitivePlan(
     }
     const r = calculateEngineering(operation, args, step.unit || undefined);
     if (!r.ok) return null;
-    let text = `${r.formula} gives ${r.value} ${r.unit}.`;
+    let text = `${r.formula} gives ${r.unit === "1" ? r.value + ":1" : r.value + " " + r.unit}.`;
     if (compare)
       text =
         r.value === 0

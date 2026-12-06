@@ -159,3 +159,40 @@ test("a reported physical response narrows the next check even when the model su
   assert.equal(result?.prediction?.id, "response_present");
   assert.match(result?.check ?? "", /sensor/);
 });
+
+test("ordered measurement evidence keeps its unit, position, limit and exact source offsets", async () => {
+  const { engineeringCalculation } = await import("../modules/mechanic-intelligence/domain/engineering-calculation");
+  const input = "Probe voltages are -0.2, 0.6, and 0.6 V. The spread limit is 0.7 V. Which readings are highest and does the spread exceed the limit?";
+  const evidence = engineeringObservations([input]);
+  assert.deepEqual(evidence.map(q => [q.value, q.unit, q.seriesPosition, q.spreadLimit]), [
+    [-0.2, "V", 1, undefined], [0.6, "V", 2, undefined], [0.6, "V", 3, undefined], [0.7, "V", undefined, true],
+  ]);
+  for (const q of evidence) assert.equal(input.slice(q.start, q.end), q.quote);
+  const reply = engineeringCalculation(input);
+  assert.match(reply?.title ?? "", /0\.8 V/);
+  assert.match(reply?.detail ?? "", /readings 2 and 3/);
+  assert.match(reply?.detail ?? "", /exceeds.*by 0\.1 V/);
+  assert.equal(engineeringCalculation(input.replace("0.7 V", "0.7 A")), undefined);
+  assert.equal(engineeringCalculation(input.replace("the limit?", "the limit and should I replace the controller?")), undefined);
+  assert.equal(engineeringObservations(["Readings are 6,7,8 kPa."]).some(q => q.unitInherited), false);
+});
+
+test("requested output unit constrains operation choice and the executed output", () => {
+  const prompt = ["Bench readings: 0.8 kN acting over 4 cm². Express the ideal pressure in bar."];
+  assert.equal(apply(prompt, "hydraulic_pressure q0 q1")?.calculations[0].value, 20);
+  assert.equal(apply(prompt, "hydraulic_pressure q0 q1")?.calculations[0].unit, "bar");
+  assert.equal(apply(["Input is 200 rpm and output is 50 rpm. What is the shaft ratio?"], "ratio q1 q0"), null);
+  const load = ["The motor draws 4 A across 20 V. Calculate resistance in ohms."];
+  assert.equal(apply(load, "power q1 q0"), null);
+  assert.equal(apply(load, "resistance q1 q0")?.calculations[0].value, 5);
+});
+
+test("a calculation alone leaves an explicit request for the next check open", async () => {
+  const { presentEngineeringInquiry } = await import("../modules/mechanic-intelligence/domain/cognitive-guidance");
+  const turns = ["The blower has 10 V across it and draws 2 A. Calculate the power and give me the next check."];
+  const plan = apply(turns, "power q0 q1");
+  assert.ok(plan);
+  const { guidance } = presentEngineeringInquiry(plan, "UNDETERMINED", turns);
+  assert.match(guidance.title, /20 W/);
+  assert.ok(guidance.question);
+});

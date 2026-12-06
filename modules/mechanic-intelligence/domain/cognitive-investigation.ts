@@ -73,7 +73,7 @@ export function prepareCognitiveSelection(
     ...(alternatives.length ? { predictions: alternatives.map((b) => [b.id, b.when]) } : {}),
     ...(linked.length ? { links: linked.map((l) => [l.id, l.kind]) } : {}),
     spans: spans.map((s) => [s.id, s.text]),
-    readings: readings.map((q) => [q.id, label(q).slice(-68), q.quote]),
+    readings: readings.map((q) => [q.id, q.seriesPosition ? "series reading " + q.seriesPosition : q.spreadLimit ? "spread limit" : label(q).slice(-68), q.unitInherited ? q.quote + " " + q.unit : q.quote]),
     passages: passages.map((p, i) => ["e" + i, p.relation?.predicate, p.text]),
   });
   return { system, user, schema };
@@ -96,7 +96,7 @@ export function applyCognitiveSelection(
     })
     .safeParse(raw);
   if (!s.success) return null;
-  const { choices, readings, spans, ref, underLoad, spanOf } = planChoices(turns);
+  const { choices, readings, spans, ref, underLoad, spanOf, requestedUnit } = planChoices(turns);
   const p = s.data;
   const facts: CognitiveFact[] = [];
   const fact = (kind: CognitiveFact["kind"], s: Span | undefined) => {
@@ -144,7 +144,7 @@ export function applyCognitiveSelection(
     }
     if (op === "compare" || op === "max_limit")
       fact("specification", spanOf(readings.find((q) => q.id === args[1])!));
-    const unit = op === "convert" ? args.pop() : undefined;
+    const unit = op === "convert" ? args.pop() : requestedUnit;
     steps.push({ op, args, unit });
   }
   const evidence = p.passage === "none" ? [] : [passages.findIndex((_, i) => p.passage === "e" + i)];

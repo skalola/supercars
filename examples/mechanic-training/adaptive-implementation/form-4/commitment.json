@@ -1,0 +1,7 @@
+{
+  "assessment": "Original A1–A8 development Form 4",
+  "questionsSha256": "b54b9ec4abe50227f818c588ba4cf0a1bbb750d9f37a1816052389642af6ccb3",
+  "keySha256": "dd5f516fab4892d6cef9f06bc2b549a127a2c1d3a23b48e9ad1db00edce953d9",
+  "minimum": { "OWNER": 8, "SHOP": 8 },
+  "grading": "One first answer per domain per audience. All required findings must be present. Only normal application answers count toward the gate."
+}

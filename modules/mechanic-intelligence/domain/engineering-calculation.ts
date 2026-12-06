@@ -1,3 +1,4 @@
+import { describeOrderedReadings } from "./ordered-readings";
 import { workshopDrivetrainFeedback } from "./workshop-drivetrain-feedback";
 import { workshopQuantityBalance } from "./workshop-quantity-balance";
 import { serviceTestSetup } from "./service-test-setup";
@@ -301,6 +302,6 @@ export function engineeringCalculation(raw: string, previous?: string): Consumer
   const result = interpretMeasurementSeries(normalized, ask) ?? resistiveCircuit(report, question) ?? rotatingSystem(normalized, ask)
     ?? hydraulicPiston(report, question) ?? proportionalDamper(normalized, ask) ?? openCircuit(normalized, ask)
     ?? stopStartReserveInquiry(report, ask) ?? clutchApplyInquiry(report, ask) ?? shiftControlInquiry(normalized, ask) ?? transmissionMonitor(normalized, ask) ?? drivelineOperatingAngle(normalized, ask) ?? transmissionSpeedRatio(normalized, ask) ?? condenserAir(normalized, ask) ?? compressionInquiry(normalized, ask) ?? terminalVoltageInquiry(report, question) ?? transmissionServiceInquiry(`${normalized}. ${ask}`)
-    ?? wheelGeometry(normalized, ask) ?? misfireExchange(normalized, ask) ?? crankingControllerSupply(normalized, ask) ?? specifiedTestCondition(normalized, ask) ?? mechanicalAdjustment(normalized, ask) ?? signedInstrumentReading(normalized, ask);
+    ?? wheelGeometry(normalized, ask) ?? misfireExchange(normalized, ask) ?? crankingControllerSupply(normalized, ask) ?? specifiedTestCondition(normalized, ask) ?? mechanicalAdjustment(normalized, ask) ?? signedInstrumentReading(normalized, ask) ?? describeOrderedReadings(report, question);
   if (result) return { topic: "MEASUREMENT", urgency: "UNDETERMINED", sources: [], ...result };
 }
