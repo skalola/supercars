@@ -1,0 +1,61 @@
+{
+  "baseline": "0eabfa875d1b2516b372412527030d51e6113c9b",
+  "candidate": "255bd4b8d13897c0bfa61b9e0710abc595b02d18",
+  "method": "Three fresh Node/tsx processes per revision, alternating order. Cold imports include existing shared evaluator dependencies, optional solver and TS loader overhead. Four synthetic inputs; 20 warm-up cycles, 100 measured cycles per process. No HTTP, provider or database I/O. Times are descriptive with local concurrent qualification load.",
+  "runs": [
+    {
+      "full": false,
+      "loadMs": 655.8532080000001,
+      "rssDeltaMiB": 56.828125,
+      "medianMs": 0.06324999999992542,
+      "p95Ms": 0.2281669999999849,
+      "handled": 120,
+      "iterations": 480
+    },
+    {
+      "full": true,
+      "loadMs": 369.48220899999995,
+      "rssDeltaMiB": 55.578125,
+      "medianMs": 0.09183300000006511,
+      "p95Ms": 0.22520799999995234,
+      "handled": 480,
+      "iterations": 480
+    },
+    {
+      "full": false,
+      "loadMs": 261.69449999999995,
+      "rssDeltaMiB": 54.703125,
+      "medianMs": 0.05504200000001447,
+      "p95Ms": 0.0982089999999971,
+      "handled": 120,
+      "iterations": 480
+    },
+    {
+      "full": true,
+      "loadMs": 273.789708,
+      "rssDeltaMiB": 58.359375,
+      "medianMs": 0.08924999999999272,
+      "p95Ms": 0.224666999999954,
+      "handled": 480,
+      "iterations": 480
+    },
+    {
+      "full": false,
+      "loadMs": 262.65083300000003,
+      "rssDeltaMiB": 56.78125,
+      "medianMs": 0.055499999999995,
+      "p95Ms": 0.09783399999997755,
+      "handled": 120,
+      "iterations": 480
+    },
+    {
+      "full": true,
+      "loadMs": 295.96579099999997,
+      "rssDeltaMiB": 56.375,
+      "medianMs": 0.08745899999996709,
+      "p95Ms": 0.2092089999999871,
+      "handled": 480,
+      "iterations": 480
+    }
+  ]
+}
