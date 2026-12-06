@@ -38,6 +38,6 @@ test("the partner contract bounds history and isolates a new topic before retrie
 test("a diagnostic inference cannot subtract readings from separately numbered test sites", () => {
   const report = "I got 80 psi at #2. I got 115 psi at #3.";
   const candidate = "difference q1 q0";
-  assert.ok(!planChoices([report + " Is that evidence that the valve failed?"]).choices.includes(candidate));
+  assert.deepEqual(planChoices([report + " Is that evidence that the valve failed?"]).choices, []);
   assert.ok(planChoices([report + " What is the difference between the readings?"]).choices.includes(candidate));
 });

@@ -30,7 +30,6 @@ export function planChoices(turns: readonly string[]) {
     const instantaneous = ["power", "resistance", "voltage", "current", "loaded_path"].includes(op) || wantsRatio || qualitative;
     if (operands.some((a, i) => operands.slice(i + 1).some(b =>
       (instantaneous && separateSamples(a, b))
-      || (asksForFaultEvidence && ["difference", "sum", "ratio"].includes(op) && a.numberedSite && b.numberedSite && a.numberedSite !== b.numberedSite)
       || (qualitative && trimInquiry && a.bank && b.bank && a.bank !== b.bank)))) return;
     if (requestedUnit) {
       if (op === "loaded_path" && requestedUnit !== "V") return;
@@ -131,6 +130,7 @@ export function planChoices(turns: readonly string[]) {
       function select(args: NumericObservation[]) {
         if (choices.length >= 42) return;
         if (args.length === n) {
+          if (asksForFaultEvidence && new Set(args.map(q => samples.get(q.id)?.numberedSite).filter(Boolean)).size > 1) return;
           if (tool.id === "ratio" && wantsRatio && args.some((q, i) =>
             new RegExp(i === 0 ? "\\boutput\\b" : "\\b(?:input|turbine)\\b", "i").test(label(q)))) return;
           if (calculateEngineering(tool.id, args, requestedUnit).ok)
