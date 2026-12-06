@@ -43,3 +43,11 @@ test("an unqualified idle-heavy correction supports a conditional check only", (
   assert.doesNotMatch(engineeringCalculation(inquiry.replace("+16%", "+3%"))?.detail ?? "", /intake leak test/);
   assert.doesNotMatch(engineeringCalculation(inquiry.replace("at idle", "at idle on bank 1").replace("2000 rpm", "2000 rpm on bank 2"))?.detail ?? "", /intake leak test/);
 });
+
+test("reported outward airflow identifies the outlet without treating supplied air as leakage", async () => {
+  const { cylinderLeakFindings } = await import("../modules/mechanic-intelligence/domain/cylinder-leak-findings");
+  for (const phrase of ["air flowed out through the throttle opening", "air emerged from the inlet", "air came out of the intake"])
+    assert.deepEqual(cylinderLeakFindings(phrase).map(f => f.path.label), ["intake valve sealing"]);
+  for (const phrase of ["air flows into the intake", "if air came out of the intake", "air did not flow out of the intake", "air came out of the intake yesterday"])
+    assert.equal(cylinderLeakFindings(phrase).length, 0);
+});
