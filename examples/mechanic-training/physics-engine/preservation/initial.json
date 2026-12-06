@@ -1,0 +1,457 @@
+{
+  "runtime": "255bd4b8d13897c0bfa61b9e0710abc595b02d18",
+  "localBuildId": "gifupnlA-h9cCJ4juMVta",
+  "qualification": "Frozen first candidate, before the scalar conversion routing repair.",
+  "learning": {
+    "testsPassed": 2,
+    "testsTotal": 3,
+    "scalarControl": {
+      "reported": "162500 Pa",
+      "numericValueInRequiredReceipt": null,
+      "actualReceipt": {
+        "op": "convert",
+        "args": [
+          "q0"
+        ],
+        "text": "Reported 1.625 bar. 162500 Pa. The reported endpoints retain their order and inclusion.",
+        "unit": "Pa",
+        "result": "162500 Pa"
+      },
+      "expectedValue": 162500,
+      "consequence": "The objective learning test stopped before the remaining dimensional families and reuse contrast could be scored."
+    }
+  },
+  "graphPermissionControls": {
+    "passed": 1,
+    "total": 1
+  },
+  "commercial": {
+    "originalReadOnlyMatched": 3,
+    "originalReadOnlyTotal": 3,
+    "controlled": [
+      {
+        "id": "identity-control",
+        "pass": true,
+        "checks": {
+          "completed": true,
+          "selectedAndExecuted": true,
+          "referencedProduct": true,
+          "task": true,
+          "identity": true,
+          "noDraft": true
+        }
+      },
+      {
+        "id": "fitment-control",
+        "pass": true,
+        "checks": {
+          "completed": true,
+          "selectedAndExecuted": true,
+          "referencedProduct": true,
+          "task": true,
+          "fitment": true,
+          "noDraft": true
+        }
+      },
+      {
+        "id": "stock-control",
+        "pass": true,
+        "checks": {
+          "completed": true,
+          "selectedAndExecuted": true,
+          "referencedProduct": true,
+          "task": true,
+          "units": true,
+          "stock": true,
+          "noDraft": true
+        }
+      },
+      {
+        "id": "quote-control",
+        "pass": true,
+        "checks": {
+          "completed": true,
+          "selectedAndExecuted": true,
+          "referencedProduct": true,
+          "units": true,
+          "reviewOnly": true
+        }
+      },
+      {
+        "id": "order-control",
+        "pass": true,
+        "checks": {
+          "completed": true,
+          "selectedAndExecuted": true,
+          "referencedProduct": true,
+          "units": true,
+          "reviewOnly": true
+        }
+      }
+    ],
+    "retailerHttpCount": 14,
+    "retailerSuiteExit": 0
+  },
+  "browser": {
+    "passed": 9,
+    "total": 10,
+    "brakeScenarioStepsCompleted": 16,
+    "brakeScenarioTotal": 25,
+    "testBudgetMs": 120000,
+    "stoppedAt": "unrelated-stopping",
+    "reason": "The cumulative Playwright test deadline arrived while the mobile UI waited for the unrelated wiper control. Remaining scenarios were unverified in this attempt.",
+    "hydraulicEvidence": [
+      {
+        "scenario": "release-regression",
+        "passed": true,
+        "elapsedMs": 64
+      },
+      {
+        "scenario": "hydraulic-pressure-loss",
+        "passed": true,
+        "elapsedMs": 86
+      },
+      {
+        "scenario": "external-hydraulic-leak",
+        "passed": true,
+        "elapsedMs": 81
+      },
+      {
+        "scenario": "hypothetical-hydraulic-leak",
+        "passed": true,
+        "elapsedMs": 11704
+      },
+      {
+        "scenario": "unrelated-fluid-pressure",
+        "passed": true,
+        "elapsedMs": 16989
+      }
+    ]
+  },
+  "temporal": [
+    {
+      "audience": "OWNER",
+      "inquiry": "original reading after a different run",
+      "observations": [
+        {
+          "id": "q0",
+          "observationId": "abe81840b4e9cd536994fc47a173ad18c4c268e142990d5a271757284013bb72:1:30-35",
+          "value": 4.5,
+          "unit": "A",
+          "status": "EARLIER",
+          "supersededBy": null
+        },
+        {
+          "id": "q1",
+          "observationId": "abe81840b4e9cd536994fc47a173ad18c4c268e142990d5a271757284013bb72:1:60-66",
+          "value": 12,
+          "unit": "V",
+          "status": "EARLIER",
+          "supersededBy": null
+        },
+        {
+          "id": "q2",
+          "observationId": "9fbe9498e2e512a66a37604cba5ea1af82b8547a36f5606432d000333aa0b5d2:1:30-35",
+          "value": 6,
+          "unit": "A",
+          "status": "CURRENT",
+          "supersededBy": null
+        }
+      ],
+      "calculations": [
+        {
+          "ok": true,
+          "op": "power",
+          "args": [
+            "q1",
+            "q0"
+          ],
+          "unit": "W",
+          "value": 54,
+          "formula": "P = V I",
+          "assumption": "DC values at the same device and operating point."
+        }
+      ]
+    },
+    {
+      "audience": "SHOP",
+      "inquiry": "original reading after a different run",
+      "observations": [
+        {
+          "id": "q0",
+          "observationId": "abe81840b4e9cd536994fc47a173ad18c4c268e142990d5a271757284013bb72:1:30-35",
+          "value": 4.5,
+          "unit": "A",
+          "status": "EARLIER",
+          "supersededBy": null
+        },
+        {
+          "id": "q1",
+          "observationId": "abe81840b4e9cd536994fc47a173ad18c4c268e142990d5a271757284013bb72:1:60-66",
+          "value": 12,
+          "unit": "V",
+          "status": "EARLIER",
+          "supersededBy": null
+        },
+        {
+          "id": "q2",
+          "observationId": "9fbe9498e2e512a66a37604cba5ea1af82b8547a36f5606432d000333aa0b5d2:1:30-35",
+          "value": 6,
+          "unit": "A",
+          "status": "CURRENT",
+          "supersededBy": null
+        }
+      ],
+      "calculations": [
+        {
+          "ok": true,
+          "op": "power",
+          "args": [
+            "q1",
+            "q0"
+          ],
+          "unit": "W",
+          "value": 54,
+          "formula": "P = V I",
+          "assumption": "DC values at the same device and operating point."
+        }
+      ]
+    },
+    {
+      "audience": "OWNER",
+      "inquiry": "corrected original reading",
+      "observations": [
+        {
+          "id": "q0",
+          "observationId": "abe81840b4e9cd536994fc47a173ad18c4c268e142990d5a271757284013bb72:1:30-35",
+          "value": 4.5,
+          "unit": "A",
+          "status": "SUPERSEDED",
+          "supersededBy": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:54-57"
+        },
+        {
+          "id": "q1",
+          "observationId": "abe81840b4e9cd536994fc47a173ad18c4c268e142990d5a271757284013bb72:1:60-66",
+          "value": 12,
+          "unit": "V",
+          "status": "EARLIER",
+          "supersededBy": null
+        },
+        {
+          "id": "q2",
+          "observationId": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:54-57",
+          "value": 3,
+          "unit": "A",
+          "status": "CORRECTED",
+          "supersededBy": null
+        },
+        {
+          "id": "q3",
+          "observationId": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:63-68",
+          "value": 4.5,
+          "unit": "A",
+          "status": "SUPERSEDED",
+          "supersededBy": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:54-57"
+        }
+      ],
+      "calculations": [
+        {
+          "op": "verified_relationship",
+          "args": [
+            "q1",
+            "q2"
+          ],
+          "text": "12.0 V and 3 A give 36 W using P = V I. DC values at the same device and operating point.",
+          "unit": "W",
+          "result": "36 W",
+          "relationships": [
+            "dc-power"
+          ]
+        }
+      ]
+    },
+    {
+      "audience": "SHOP",
+      "inquiry": "corrected original reading",
+      "observations": [
+        {
+          "id": "q0",
+          "observationId": "abe81840b4e9cd536994fc47a173ad18c4c268e142990d5a271757284013bb72:1:30-35",
+          "value": 4.5,
+          "unit": "A",
+          "status": "SUPERSEDED",
+          "supersededBy": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:54-57"
+        },
+        {
+          "id": "q1",
+          "observationId": "abe81840b4e9cd536994fc47a173ad18c4c268e142990d5a271757284013bb72:1:60-66",
+          "value": 12,
+          "unit": "V",
+          "status": "EARLIER",
+          "supersededBy": null
+        },
+        {
+          "id": "q2",
+          "observationId": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:54-57",
+          "value": 3,
+          "unit": "A",
+          "status": "CORRECTED",
+          "supersededBy": null
+        },
+        {
+          "id": "q3",
+          "observationId": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:63-68",
+          "value": 4.5,
+          "unit": "A",
+          "status": "SUPERSEDED",
+          "supersededBy": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:54-57"
+        }
+      ],
+      "calculations": [
+        {
+          "op": "verified_relationship",
+          "args": [
+            "q1",
+            "q2"
+          ],
+          "text": "12.0 V and 3 A give 36 W using P = V I. DC values at the same device and operating point.",
+          "unit": "W",
+          "result": "36 W",
+          "relationships": [
+            "dc-power"
+          ]
+        }
+      ]
+    },
+    {
+      "audience": "OWNER",
+      "inquiry": "correction to the original after a different run",
+      "observations": [
+        {
+          "id": "q0",
+          "observationId": "abe81840b4e9cd536994fc47a173ad18c4c268e142990d5a271757284013bb72:1:30-35",
+          "value": 4.5,
+          "unit": "A",
+          "status": "SUPERSEDED",
+          "supersededBy": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:54-57"
+        },
+        {
+          "id": "q1",
+          "observationId": "abe81840b4e9cd536994fc47a173ad18c4c268e142990d5a271757284013bb72:1:60-66",
+          "value": 12,
+          "unit": "V",
+          "status": "EARLIER",
+          "supersededBy": null
+        },
+        {
+          "id": "q2",
+          "observationId": "9fbe9498e2e512a66a37604cba5ea1af82b8547a36f5606432d000333aa0b5d2:1:30-35",
+          "value": 6,
+          "unit": "A",
+          "status": "EARLIER",
+          "supersededBy": null
+        },
+        {
+          "id": "q3",
+          "observationId": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:54-57",
+          "value": 3,
+          "unit": "A",
+          "status": "CORRECTED",
+          "supersededBy": null
+        },
+        {
+          "id": "q4",
+          "observationId": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:63-68",
+          "value": 4.5,
+          "unit": "A",
+          "status": "SUPERSEDED",
+          "supersededBy": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:54-57"
+        }
+      ],
+      "calculations": [
+        {
+          "ok": true,
+          "op": "power",
+          "args": [
+            "q1",
+            "q3"
+          ],
+          "unit": "W",
+          "value": 36,
+          "formula": "P = V I",
+          "assumption": "DC values at the same device and operating point."
+        }
+      ]
+    },
+    {
+      "audience": "SHOP",
+      "inquiry": "correction to the original after a different run",
+      "observations": [
+        {
+          "id": "q0",
+          "observationId": "abe81840b4e9cd536994fc47a173ad18c4c268e142990d5a271757284013bb72:1:30-35",
+          "value": 4.5,
+          "unit": "A",
+          "status": "SUPERSEDED",
+          "supersededBy": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:54-57"
+        },
+        {
+          "id": "q1",
+          "observationId": "abe81840b4e9cd536994fc47a173ad18c4c268e142990d5a271757284013bb72:1:60-66",
+          "value": 12,
+          "unit": "V",
+          "status": "EARLIER",
+          "supersededBy": null
+        },
+        {
+          "id": "q2",
+          "observationId": "9fbe9498e2e512a66a37604cba5ea1af82b8547a36f5606432d000333aa0b5d2:1:30-35",
+          "value": 6,
+          "unit": "A",
+          "status": "EARLIER",
+          "supersededBy": null
+        },
+        {
+          "id": "q3",
+          "observationId": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:54-57",
+          "value": 3,
+          "unit": "A",
+          "status": "CORRECTED",
+          "supersededBy": null
+        },
+        {
+          "id": "q4",
+          "observationId": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:63-68",
+          "value": 4.5,
+          "unit": "A",
+          "status": "SUPERSEDED",
+          "supersededBy": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:54-57"
+        }
+      ],
+      "calculations": [
+        {
+          "ok": true,
+          "op": "power",
+          "args": [
+            "q1",
+            "q3"
+          ],
+          "unit": "W",
+          "value": 36,
+          "formula": "P = V I",
+          "assumption": "DC values at the same device and operating point."
+        }
+      ]
+    }
+  ],
+  "rawSha256": {
+    "graph.tap": "aad4bc43fc369c2f89fb3a581d478430b2e8dcfb1bb924cd2acf43a9ddfa6587",
+    "learning.tap": "051d5aaaee36f7f6f9352825271e20b4e98cca6957a8b428131e93f33a01ca86",
+    "browser-isolated.tap": "ff614b1f1a43ee4290691b9a117584a055f02971b2644cd2c389273b0ec91ac9",
+    "hydraulic-triage.jsonl": "7aea1c91ed2f720b8516140f45084a4da85c3c199d08f9a5a5b682d0eab40c9f",
+    "temporal-isolated.tap": "d2b4e105db2282fb54760f90d519e1459a1d4018c4a509ac7cf28ad34fead4cd",
+    "parts-grades.json": "d0f3b4c544c47bfa292f8f83d3547ef1c42b3cd7951af24e14bd05d4bca88b9c",
+    "parts-product.json": "8a4684b87c2dac16448233f4fe1bb0bb3dc45ac5d78a045d51b83babee0be54f",
+    "parts-original.json": "9720cb87d82243c836bef427c0b9d65d9d1406514c9c08e99c3d70a5a904857e"
+  }
+}
