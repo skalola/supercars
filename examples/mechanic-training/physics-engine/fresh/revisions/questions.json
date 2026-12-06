@@ -1,0 +1,46 @@
+[
+  {
+    "domain": "A1",
+    "question": "The supply fan draws 1.4 A at a measured 10 V. What electrical power goes into it?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation.",
+    "followUp": "I should have written 12 V across that same fan. My current reading stands. What is the corrected power?"
+  },
+  {
+    "domain": "A2",
+    "question": "A return-stream sample was 720 mL collected in 18 seconds. What rate is this in L/min?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation.",
+    "followUp": "I transposed the time: it really took 36 seconds for the same collection. Please update the rate."
+  },
+  {
+    "domain": "A3",
+    "question": "On fixture one a resistor takes 2 A when it has 6 V across it. What is its resistance?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation.",
+    "followUp": "On a different fixture I observed 3 A. Keep the original fixture for the calculation. What resistance should I enter?"
+  },
+  {
+    "domain": "A4",
+    "question": "Across the battery I wrote 13 V and across the pump I wrote 11 V. The worksheet says one of these voltages is revoked but does not identify which. Can we trust one precise drop?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A5",
+    "question": "My log shows the source was 14 V while the test lamp terminal was 12 V, both measured from the same return point under the same load. What was the voltage lost along supply?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation.",
+    "followUp": "Correction for the lamp terminal only: 11 V under the same load. What was the supply loss?"
+  },
+  {
+    "domain": "A6",
+    "question": "A cabin blower is labelled 12 V and has a 25 A fuse. No operating current was measured. Is actual power known?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A7",
+    "question": "A 10 A breaker protects my test pump. At fixed speed, the current clamp shows 2.2 A through it while the voltmeter across it shows 10 V. How many watts does it absorb?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A8",
+    "question": "At low mode I measured 1.8 A. Later at high mode I measured 13 V. Does multiplying those establish power in either mode?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  }
+]

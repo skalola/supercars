@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "An ohmmeter is across terminals W and Z. W connects to X through 7 ohms, X to Y through 13 ohms, and Y to Z through 5 ohms. Nothing else touches X or Y. What total should it read?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A2",
+    "question": "A 12 ohm lamp emulator sits between bus P and return Q. So does a separate 36 ohm emulator. What effective resistance appears across P and Q?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A3",
+    "question": "A 4 ohm lead feeds a junction, where a 10 ohm branch and a 15 ohm branch run back to the same ground. What input resistance results? Explain the grouping.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A4",
+    "question": "At nodes A and B, a 21 ohm resistor is the only path. A new 42 ohm shunt is connected directly across A and B. What is the new equivalent, and is it larger or smaller?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A5",
+    "question": "A sealed load bank has 8 ohm and 24 ohm elements. All the connection diagram shows is one end of the first element; it does not show how the second connects. Can you give one equivalent?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A6",
+    "question": "I measured 4 ohms on the actuator of one vehicle, and 9 ohms on a spare from another car. Does that establish a combined equivalent at the terminals on the first car?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A7",
+    "question": "The route from terminal C to D passes through two resistors of 11 and 18 ohms with no side branches. If I reverse their order without changing anything else, what total resistance results?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A8",
+    "question": "In my relay jig I know only the voltage across the relay coil, not its current or resistance. Is its resistance known from the voltage alone?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  }
+]

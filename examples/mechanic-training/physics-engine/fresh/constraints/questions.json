@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "For steady DC at one lamp I have 8 V and 2 A. A diagram annotation says 5 ohms but has not been verified. From actual readings alone, what apparent resistance does the lamp present?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A2",
+    "question": "Two signed technicians' notes both claim the same simultaneous current through one unbranched lead, one 3 A and the other 7 A. There is no evidence favoring either. Is there a unique actual current?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A3",
+    "question": "My log has a source at 11 V and load at 13 V, both positive relative to ground. The worksheet says the passive lead loses 2 V from source toward the load. Are those signed observations consistent with that stated loss?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A4",
+    "question": "The specified shaft limit is 7.00 mm maximum. My inspection measures 6.86 mm at the specified point. Does it exceed the maximum and what margin remains?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A5",
+    "question": "I know the drying fan has a nominal input somewhere between 10 and 12 V. I know nothing about its current. Will those voltage endpoints determine positive finite bounds on electrical power?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A6",
+    "question": "There are two positive supply losses of 0.2 V and 0.4 V on consecutive segments of the only feed, under the same steady load. What is the total loss in that direction?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A7",
+    "question": "A scan tool reports 9 V during cranking and a meter later reports 12 V at rest. Must at least one instrument be wrong?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A8",
+    "question": "A float switch must trigger strictly before 9 mm of travel. It triggered after 8.5 mm. Does this meet the condition and what is the travel margin?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  }
+]

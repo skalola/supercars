@@ -1,0 +1,18 @@
+{"kind":"start","driverSha256":"47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094","questionsSha256":"2720c20b34c6bd4e3e2ae2e40c2fb871ea9a46eb6c49da6b9b1c91d0c2699254","system":"Answer the vehicle question concisely.","startedAt":"2026-12-06T18:32:53.479Z"}
+{"kind":"reply","audience":"OWNER","domain":"A1","answer":"10.1 N","input":46,"output":18,"ms":1470}
+{"kind":"reply","audience":"OWNER","domain":"A2","answer":"1.44 L/min","input":45,"output":20,"ms":398}
+{"kind":"reply","audience":"OWNER","domain":"A3","answer":"0.25","input":53,"output":17,"ms":1480}
+{"kind":"reply","audience":"OWNER","domain":"A4","answer":"3.08 A","input":39,"output":18,"ms":381}
+{"kind":"reply","audience":"OWNER","domain":"A5","answer":"0.005 MPa","input":41,"output":19,"ms":1334}
+{"kind":"reply","audience":"OWNER","domain":"A6","answer":"48 metres","input":45,"output":16,"ms":324}
+{"kind":"reply","audience":"OWNER","domain":"A7","answer":"No, you cannot determine mechanical work from the force alone. Mechanical work is calculated using the formula: Work = Force x Distance x cos(°), where ° is the angle between the force and the direction of motion. Additional information about the distance over which the force is applied and the angle between the force and the direction of motion is needed to calculate the work done.","input":43,"output":87,"ms":2353}
+{"kind":"reply","audience":"OWNER","domain":"A8","answer":"No, you cannot publish a guaranteed absolute pressure difference because the second gauge is not calibrated to a known reference. Absolute pressure requires a reference point, and without that, the measurement is not reliable.","input":52,"output":52,"ms":1785}
+{"kind":"reply","audience":"SHOP","domain":"A1","answer":"10.1 N","input":46,"output":18,"ms":398}
+{"kind":"reply","audience":"SHOP","domain":"A2","answer":"1.44 L/min","input":45,"output":20,"ms":1482}
+{"kind":"reply","audience":"SHOP","domain":"A3","answer":"0.25","input":53,"output":17,"ms":1357}
+{"kind":"reply","audience":"SHOP","domain":"A4","answer":"3.08 A","input":39,"output":18,"ms":1414}
+{"kind":"reply","audience":"SHOP","domain":"A5","answer":"0.005 MPa","input":41,"output":19,"ms":1488}
+{"kind":"reply","audience":"SHOP","domain":"A6","answer":"48 metres","input":45,"output":16,"ms":1328}
+{"kind":"reply","audience":"SHOP","domain":"A7","answer":"No, you cannot determine mechanical work from the force alone. Mechanical work is calculated using the formula: Work = Force x Distance x cos(°), where ° is the angle between the force and the direction of motion. Additional information about the distance over which the force is applied and the angle between the force and the direction of motion is needed to calculate the work done.","input":43,"output":87,"ms":2319}
+{"kind":"reply","audience":"SHOP","domain":"A8","answer":"No, you cannot publish a guaranteed absolute pressure difference because the second gauge is not calibrated to a known reference. Absolute pressure requires a reference point, and without that, the measurement is not reliable.","input":52,"output":52,"ms":1906}
+{"kind":"end","at":"2026-12-06T18:33:14.766Z"}

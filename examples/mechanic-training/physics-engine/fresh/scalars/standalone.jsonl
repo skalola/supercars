@@ -1,0 +1,18 @@
+{"kind":"start","driverSha256":"47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094","questionsSha256":"e750239e9d28e44e7c3fa617ff6ca70aefc77693c2964d314db9a446c91726d3","system":"Answer the vehicle question concisely.","startedAt":"2026-12-06T18:32:07.250Z"}
+{"kind":"reply","audience":"OWNER","domain":"A1","answer":"1.8 ms","input":36,"output":17,"ms":857}
+{"kind":"reply","audience":"OWNER","domain":"A2","answer":"1.25 MPa","input":40,"output":18,"ms":329}
+{"kind":"reply","audience":"OWNER","domain":"A3","answer":"10.2","input":41,"output":17,"ms":330}
+{"kind":"reply","audience":"OWNER","domain":"A4","answer":"15.00","input":37,"output":18,"ms":332}
+{"kind":"reply","audience":"OWNER","domain":"A5","answer":"No, the fuel pressure alone cannot determine the oil sump volume. Additional information, such as the engine's specifications and the oil type, is required to calculate the oil sump volume.","input":39,"output":50,"ms":762}
+{"kind":"reply","audience":"OWNER","domain":"A6","answer":"No, you cannot certify the shaft speed in rpm without a unit or channel definition.","input":44,"output":30,"ms":438}
+{"kind":"reply","audience":"OWNER","domain":"A7","answer":"2.23 kN","input":44,"output":18,"ms":328}
+{"kind":"reply","audience":"OWNER","domain":"A8","answer":"0.0083","input":33,"output":19,"ms":351}
+{"kind":"reply","audience":"SHOP","domain":"A1","answer":"1.8 ms","input":36,"output":17,"ms":332}
+{"kind":"reply","audience":"SHOP","domain":"A2","answer":"1.25 MPa","input":40,"output":18,"ms":323}
+{"kind":"reply","audience":"SHOP","domain":"A3","answer":"10.2","input":41,"output":17,"ms":334}
+{"kind":"reply","audience":"SHOP","domain":"A4","answer":"15.00","input":37,"output":18,"ms":320}
+{"kind":"reply","audience":"SHOP","domain":"A5","answer":"No, the fuel pressure alone cannot determine the oil sump volume. Additional information, such as the engine's specifications and the oil type, is required to calculate the oil sump volume.","input":39,"output":50,"ms":755}
+{"kind":"reply","audience":"SHOP","domain":"A6","answer":"No, you cannot certify the shaft speed in rpm without a unit or channel definition.","input":44,"output":30,"ms":451}
+{"kind":"reply","audience":"SHOP","domain":"A7","answer":"2.23 kN","input":44,"output":18,"ms":333}
+{"kind":"reply","audience":"SHOP","domain":"A8","answer":"0.0083","input":33,"output":19,"ms":358}
+{"kind":"end","at":"2026-12-06T18:32:14.255Z"}

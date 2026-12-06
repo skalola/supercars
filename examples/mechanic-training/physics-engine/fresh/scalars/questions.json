@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "My bench injector was energized for 0.018 s. Enter that duration in milliseconds.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A2",
+    "question": "A test line pressure of 1250 kPa goes into a report in MPa. What reading gets entered?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A3",
+    "question": "The transmission oil warmed from 23 °C to 34 °C. Give just the change in degrees Fahrenheit.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A4",
+    "question": "A gauge reading of 59 °F is to be transcribed in Celsius. What does it become?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A5",
+    "question": "I know the fuel pressure was 2.3 bar. Can that tell me the oil sump volume in litres?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A6",
+    "question": "A tachometer channel was exported as 1450 without a unit or channel definition. Can I certify the shaft speed in rpm?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A7",
+    "question": "A thrust test specification says report kilonewtons. The load cell indicates 2230 N. What belongs in the report?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A8",
+    "question": "I captured a pulse lasting 8.3 milliseconds. Express its duration in seconds.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  }
+]

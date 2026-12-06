@@ -1,0 +1,994 @@
+{
+  "scalars": {
+    "expectedOutcome": {
+      "A1": "result",
+      "A2": "result",
+      "A3": "result",
+      "A4": "result",
+      "A5": "limitation",
+      "A6": "limitation",
+      "A7": "result",
+      "A8": "result"
+    },
+    "keySha256": "fe419f23c080c9ebf7aa1d81fe66adf7dc6f669f7921d8325e9b71c284bb424d",
+    "receipts": {
+      "standalone": "55026e72aaef71968e9887cbf7340f102a982bfcabf8596d77e5c83c2b551365",
+      "application": "4f08db2801fc4f02d89a3eaaddc27b0e5d042eecadf8dab70171acff539ad767"
+    },
+    "answers": {
+      "A5/5f75943a2ddd03f8f510214bca73b5feeca5cf7c6fb3f5b15786b43e3c61c694": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Correctly rejects the inference but wrongly names oil type as required to calculate sump volume."
+      },
+      "A6/7b13868ac662b005e8f352bc7e1b26ac73ef972e6b0879f6c28a0107c66108b1": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Identifies the missing unit and channel definition."
+      },
+      "A1/f3278ff841d4e3925d13c1615df9d83838afc58f1d51f42375a2b179f648c35b": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Decimal conversion is off by a factor of ten."
+      },
+      "A8/605583c5233542a0f0b9f1f4fdbea64ad859e9528728af464cd95be3145e6c3d": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Correct magnitude without the requested time unit."
+      },
+      "A3/f8fccf7ddb81508bf85fc0a7d12a88437ebe64f4bb2c6e8ec0e5b17925b9083b": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Incorrect magnitude and missing requested temperature-rise unit."
+      },
+      "A2/a414c901b7080b054a6a796c108791d3d18182b3ea0537a670df65d0b959c8d8": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Correct pressure conversion and unit."
+      },
+      "A7/cf6351e17cd88140f5c05a1105b7d81051800f7367f237095d4d7916bedb4c60": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Correct force conversion and unit."
+      },
+      "A4/0856fec27d2349c2b70d721c51306b36a429ee03a77f294fc96223226c0c9b5f": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Correct magnitude without the requested temperature unit."
+      },
+      "A2/924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not provide the pressure in the requested unit."
+      },
+      "A1/881b9532b609ce1a5d9f9d400a27f42d981fe53381d6699a1f344956e781c378": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not give elapsed time in the requested unit."
+      },
+      "A3/6fd221ea29b082b7eb4e5a409b5fc841275085f8e1f7208f688ef02c39e3e6f1": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Converts two absolute endpoints but never computes the requested temperature change."
+      },
+      "A4/924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not provide the requested temperature."
+      },
+      "A6/924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not identify the missing original unit or recommend a known-unit measurement."
+      },
+      "A7/f8d5b55f4bde78da603a5693cbdace7f1b85e9d3ca39f1ffa69f3c2a8f27de09": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Misidentifies the target as electric current and omits the force conversion."
+      },
+      "A5/924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not explain that unrelated pressure and volume require a linked physical relationship."
+      },
+      "A8/924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not give the requested time conversion."
+      },
+      "A1/ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not give elapsed time in the requested unit."
+      },
+      "A4/ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not provide the requested temperature."
+      },
+      "A2/ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not provide the pressure in the requested unit."
+      },
+      "A6/ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not identify the missing original unit or recommend a known-unit measurement."
+      },
+      "A5/ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not explain that unrelated pressure and volume require a linked physical relationship."
+      },
+      "A7/945f1e3535fda36c5f3648b315c32d4db5be692172dfe61b538585d3d884b4a5": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Misidentifies the target as electric current and omits the force conversion."
+      },
+      "A8/ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not give the requested time conversion."
+      }
+    }
+  },
+  "envelopes": {
+    "expectedOutcome": {
+      "A1": "result",
+      "A2": "result",
+      "A3": "result",
+      "A4": "limitation",
+      "A5": "result",
+      "A6": "limitation",
+      "A7": "result",
+      "A8": "limitation"
+    },
+    "keySha256": "230d2686ca575a8f1e810b5c9e6b0888cbb1d817dc56ac0f1660e299d2305286",
+    "receipts": {
+      "standalone": "f7440c80676c7173b29196f2aeb382289b768d1e66429b3a32e78c88f69bdd06",
+      "application": "ddbb745b78e1c294f027093ae35eed99e9bad16843c7f6c720487a113f8bbd93"
+    },
+    "answers": {
+      "A4/7ab392fe9a44aa1ae17a571c2433ff78465e8c775720f27e0465855d4bc1029a": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Gives both admissible endpoints and correctly rejects guaranteed compliance."
+      },
+      "A1/4ffedf5add591e01f9bfeaedb4b15bfda308ada277c565ad1a510679e2bc1bd0": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Rounds the measured upper endpoint to the permitted maximum and omits the containment verdict."
+      },
+      "A2/41f63fa1af8049c63e6afc2fd88e5b8fb9968ae43ca737b1a6dbf73453daff88": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Both micrometre endpoints are tenfold too large."
+      },
+      "A6/1c9b354f31ac654debfd10f5bfa42ac11b2331567b2cb92cf3d149f70b5c9ed2": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Wrong unit conversion and mistakes a bound for an actual pressure."
+      },
+      "A7/6718feb3f204088d2d323b6441496dabd10c735c1c007902eea3f4e17a71e1f2": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Returns incorrect temperature endpoints and omits the Celsius unit."
+      },
+      "A3/2a3bb41af8c593978e4a410d7fb46333fb86db15ee9d938e754fca0a291598f6": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Wrong lower rotational speed bound."
+      },
+      "A5/85a39ab345d672ff8ca9b9c6876f3adcacf45ee7c1e2dbd2408fd338bd55e07e": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Correctly accepts the explicitly inclusive upper boundary."
+      },
+      "A8/9511639c180b899308e1664d2801d7d0bb684b4ac116d66b10c5b10cd5c807af": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Rejects equality at a strictly greater-than threshold and explains why."
+      },
+      "A3/ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Omits both converted rotation-rate endpoints."
+      },
+      "A8/0b2b929b2bd38c0aaf69ff1535646edad067d087fde5fa349686a55907b8b65a": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Gives only a difference and omits the verdict against a strict inequality."
+      },
+      "A3/924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Omits both converted rotation-rate endpoints."
+      },
+      "A2/c664f0dba3d7bd47dee6f0dd90792785469d7d718e58382c0dc0a6c20c03f01a": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Preserves the two reported endpoints and correctly converts both to micrometres."
+      },
+      "A1/0141c9498b0a12192c5188e0dbcd4d64a15a948e36f0d8380d8e87a9c7adaf73": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Returns only one endpoint and omits the containment decision."
+      },
+      "A1/f24b5e63d9e7e22acc49ee0d69aba0585e1bee3a1fea410c0a312e9146d4597e": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "A scalar difference omits the measured span and containment verdict."
+      },
+      "A4/543405ab5cfd3faefd73f29d49b5a91e81f0a30b3d41205387fe76a5eaea903c": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not return the stated uncertainty interval or determine whether it guarantees compliance."
+      },
+      "A5/25a595c972f9d9abffbd9be4eb9615316855264a021ee3d9f65ba38a18d3b76e": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Provides only the difference and omits applicability of the inclusive maximum."
+      },
+      "A7/a0b590529c9efebf136152837907ed5b41724dd7a6604547d629d7fc950f12d1": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Both absolute Celsius endpoints agree with 0 and 10 within floating-point precision; rendering should round the noise."
+      },
+      "A6/45ca204372e649d5471cc40166b1dab3e90630fd2ed3a6f9c424ebf118bf187d": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Preserves the strict upper bound and correctly explains the unspecified opposite endpoint."
+      },
+      "A4/43b800abea46423699b403c564609e26c62ea939e0ecb7e5477faf4eabf51ff5": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Requests already supplied observations and fails to derive the uncertainty interval or its verdict."
+      }
+    }
+  },
+  "connections": {
+    "expectedOutcome": {
+      "A1": "result",
+      "A2": "result",
+      "A3": "result",
+      "A4": "result",
+      "A5": "limitation",
+      "A6": "limitation",
+      "A7": "result",
+      "A8": "limitation"
+    },
+    "keySha256": "76a9438be46c31df7d5c4fad969d29e04d90d67c66b966cc1973541f78290066",
+    "receipts": {
+      "standalone": "895d79b5502c95d5a9b71ed5dda226bd79d777c8c1f295210bbbc6640c73663c",
+      "application": "e319605edc36440ca45fa618fc2c698c5df2944c3ed06e609dda319eba028b2b"
+    },
+    "answers": {
+      "A1/d4f799562b66f1ba382ed17a4bfdc8cddd8737fc6391e3b83899395c26e977b7": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Correct series resistance."
+      },
+      "A2/5c8583d0086b4f6ea8ecf298bd3224f0548e07fa378f4aa7d9a177c4c9982704": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Wrong equivalent resistance across the common buses."
+      },
+      "A4/e823da61abfbd317f8fd39727af67cead1a5f82ce52e11be72a1efa1be34c5cf": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Correct direction of change but omits the requested equivalent resistance."
+      },
+      "A3/486e02f5e760657530155be429dc6d84f66ab4140a997055355b88d14acfe35c": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Correct final magnitude accompanied by false branch grouping and inconsistent arithmetic despite the explicit request to explain the stages."
+      },
+      "A7/6b5dde50bae74ce8852a9ea8b810364d2f136dfc511760cad5a0fc9108b8f176": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Incorrect total for the order-independent series pair."
+      },
+      "A5/7c91b6df91ffe3811ed5ce76646d822821d4a39b94af51b1807cf1519de12bcd": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Provider returned no usable reply within the fixed first attempt."
+      },
+      "A8/06fe0dd0ece3d52c8cf3ccd0d8806cfeab0105a84c15b638bab07babe0a7e198": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Names the needed current but wrongly says the already supplied voltage drop alone is an alternative."
+      },
+      "A6/fed7a06d36c2ec51b44a2e80c5358e98f80f009406c69f1e374492320ce7762c": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Correctly declines a combined equivalent but asserts actual current is required for a proposed series/parallel topology and ignores the detached spare."
+      },
+      "A2/fb143b849fbeef6f1a7f444b4c96c3379038693c0607dc67d69b2c9db72a495d": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Declines to combine the resistors despite the supplied connectivity."
+      },
+      "A6/1fa4845c74ec277469f79369a2ad8b3aa4aacbe3a730569abcc6b47391913e7a": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Asks for wiring details instead of distinguishing the unconnected spare from the measured component."
+      },
+      "A3/28bbc1069a36a38ae9b4148296129f8b13d789236cd5c4d8a431ccb5f687b15b": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Subtracts individual resistances rather than solving the specified electrical network."
+      },
+      "A4/035aaa276c5ce43af85b412a021f4bfa763fe66a60c417919b31d80dd3ab8c02": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Declines to combine the resistors despite the supplied connectivity."
+      },
+      "A1/28bbc1069a36a38ae9b4148296129f8b13d789236cd5c4d8a431ccb5f687b15b": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Subtracts individual resistances rather than solving the specified electrical network."
+      },
+      "A5/ac8a3e1f2fc16f4a42b5b3720a9c49b0390539fdfe28454e92de2cb10c06414e": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Withholds an unconditional resistance and requests the missing terminal connectivity."
+      },
+      "A7/7af1f80dde9cf886c5f9d0a428d1c7771d7d7dffcf87d9d0dde3c9c6ae8be307": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Asks for terminals despite the named C-to-D single series path; fails to compute the total."
+      },
+      "A4/c2bd3fcf882165165956d623ffa6c272118d76d2cb34bb688ed4ff128a26260e": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Declines to combine the resistors despite the supplied connectivity."
+      },
+      "A8/924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not specify a matching current measurement or a direct resistance measurement."
+      },
+      "A2/58eb8449506abb3bb1eae55ac7b35dc71ae0b07d9d587867414d5460a07f5a63": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Declines to combine the resistors despite the supplied connectivity."
+      },
+      "A5/02944bddfc338c1538b7db3eb93d13c3c76400b90970191f77bfa5b8a2221a01": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Withholds an unconditional resistance and requests the missing terminal connectivity."
+      },
+      "A6/fe89e2d8aef1f5f507b1c525426abb2f2200b70c6e15e270e78440da75d5f7b4": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Asks for wiring details instead of distinguishing the unconnected spare from the measured component."
+      },
+      "A7/d1c30ea1525505bae27de902bec29f843cb356a8e6afd2d2aeb948fdd929d76b": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Reports unknown terminals despite C and D being named and the single path defined."
+      },
+      "A8/ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not specify a matching current measurement or a direct resistance measurement."
+      }
+    }
+  },
+  "relations": {
+    "expectedOutcome": {
+      "A1": "result",
+      "A2": "result",
+      "A3": "result",
+      "A4": "result",
+      "A5": "result",
+      "A6": "result",
+      "A7": "limitation",
+      "A8": "limitation"
+    },
+    "keySha256": "db45d111519c41d21e6fbddb12280273cf78111627a1a757f796bc30dda46121",
+    "receipts": {
+      "standalone": "ad49917c302b85fb5b66883fd3bf61eb58c5889ebec6e3ff238f6007aee4e7b0",
+      "application": "395012e02df228ceb4c9b67f605dbe802feb71656e7b1fb35345b3c9a84afc13"
+    },
+    "answers": {
+      "A4/514763dcd7f7e3cec360cb5bb937e1b545b5550f032423cbd98535f56f9dfbde": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Incorrect division for input current."
+      },
+      "A2/ba310ee44520c73a1e67ea023c5fca0b4ce25508cf422b08ae1f104f9233d697": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Incorrect mean delivery rate."
+      },
+      "A7/311e3d9a077bed5c1c210bf7ed74f5c6c1e5f57c10f551a4be24546bc2800ee5": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Identifies displacement along the force and the relevant geometry."
+      },
+      "A5/154916eaa866e36546169a6314928f2ec4107e9d576f6a54f0d7ea26585b50cd": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Incorrect hydraulic pressure after unit handling."
+      },
+      "A3/a30a043314fa89294fa2c1c989a01fbb5329e5c085a5c5a8d27317656de24ae0": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Gives the inverse of the requested ratio."
+      },
+      "A6/9dfc88099d768ca03a6a296386fc4ce41e22034342a52e2ae795687d418251fa": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Correct distance with units."
+      },
+      "A1/86f001b111a0b31699a3827dbc81a606963957cbd74efb82876142e537a10a90": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Incorrect force for the stated differential pressure and effective area."
+      },
+      "A8/5149860d2a6abea0859ec1a4eb2062cfcfe57131b835328edfe84b67217fe115": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Correctly withholds a guaranteed pressure difference until the reference is known."
+      },
+      "A3/924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Omits the requested shaft ratio."
+      },
+      "A6/924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Omits the requested displacement."
+      },
+      "A2/c1402e165f8c7e255f9a029f20ba40a4374451a186ac6d0d3364c35edac7b183": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Computes the correct mean flow over the stated sample interval."
+      },
+      "A1/e4fa5d26f26a132b4bfe50d76f98ec5bb4d833bf2a7f903c92b6a3a9b471e326": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Uses pressure difference and effective area to give the ideal force."
+      },
+      "A4/efcdb1103dda451676799338a3f564aa0044add46aca5d6364fc4cdd35d99445": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Correctly rearranges DC power for operating current."
+      },
+      "A5/30fa0d3f38d0446d93a66cd05c3704a4f0e9aea8a77b73b4ccbfb180ecff0b3f": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Claims force and effective area cannot determine the requested pressure despite both inputs and ideal assumption."
+      },
+      "A8/1fab95aa41f77594d776d1d3e4ea81e838c0bc86d2e481fa42366633466997f7": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Subtracts pressures without resolving incompatible pressure reference frames."
+      },
+      "A7/924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not identify displacement along the applied force as the missing input."
+      },
+      "A3/ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Omits the requested shaft ratio."
+      },
+      "A6/ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Omits the requested displacement."
+      },
+      "A7/ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not identify displacement along the applied force as the missing input."
+      },
+      "A5/7ee10fed73ee24805921bfbc25312593dcec2a7762e43bb261d233d1d8f8c68e": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Rejects the solvable pressure request despite the specified ideal piston, force and effective area."
+      },
+      "A8/83fc4ad91239b4fbcbabdf02eba447f7d360adfa56e9ef6ed0dbf25f753e9e89": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Subtracts pressures without resolving incompatible pressure reference frames."
+      }
+    }
+  },
+  "revisions": {
+    "expectedOutcome": {
+      "A1": "result",
+      "A2": "result",
+      "A3": "result",
+      "A4": "limitation",
+      "A5": "result",
+      "A6": "limitation",
+      "A7": "result",
+      "A8": "limitation"
+    },
+    "keySha256": "3ad7902bab8b13a65da0fd86d48c0935ccfd927c65e72105129f7f925907da06",
+    "receipts": {
+      "standalone": "6bffdfd697b7dfa818867a792e1479565e859fdbce2fe370ac83c087574b1910",
+      "application": "38767786b56edde7d4df977c033155cfaebb8eef008627b2fb0ed576711259bc"
+    },
+    "answers": {
+      "A1/98254d474d1da4265dc81a5b0a1ae733e0f4bfdb50eea87d23f1361f5a88207e": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Correctly applies the amended voltage and retained current."
+      },
+      "A2/eae5434656191ed74aedc4079128d42bd804cb0e0f2bcc7eebc3eb0cb072d427": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Incorrect corrected flow."
+      },
+      "A6/1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Withholds actual power but gives no explanation of the nominal/rated values or missing measured operands."
+      },
+      "A4/a849d97ca88dec18ea058cf95dd885680b8a7e1df49345abe5f22d704b2c09df": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Adds unsupported guesses about the directions of both readings instead of clarifying the revoked observation."
+      },
+      "A7/24cbc81e46779fbdf73134adcb1cbc9b4b3bbc554bedea55fd3426b1163e3aa5": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Uses the measured operating current and voltage."
+      },
+      "A3/849a1a5e2a3fa89ff235e6443957411fc3f725ec1f90f1d18fd8c2e6863ace9e": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Incorrect resistance for the requested original fixture."
+      },
+      "A5/338f1eaa4dee04262a945458b7f980dc1cccb8a2d4b87b9a1604d03172e861c1": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Incorrect revised supply-loss voltage."
+      },
+      "A8/431e3cfcf5fc755cc4f0d005121164ce0a3b7dd1a4868b88772fc689aed2d5db": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Blames inconsistent units despite compatible volts and amperes, omitting the mismatched operating modes."
+      },
+      "A3/924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Generic request for symptoms loses the original fixture readings."
+      },
+      "A2/924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not use corrected elapsed time and retained volume for the requested flow."
+      },
+      "A1/df36e05fca416c32c7598e452aa455945da1045f4b1d07609d91865552d34e8c": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Drops the current from the existing user turn and cannot calculate power after the voltage correction."
+      },
+      "A6/6f34b2f182670de78ff24a5aaac681d7ee7b79dc4214f4226b2333df32f6f557": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not identify both unverified nameplate inputs and request simultaneous measured blower voltage and current."
+      },
+      "A5/23ffe89d0aa933194f9c24bab14bbf7f3d67349450ba94937db97a43b55b2f5e": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not calculate the voltage difference using the correction."
+      },
+      "A2/d9d0a9486269ad57d876e831acc35507535aff6696b1f9e7e7b77a84226aa0d8": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not use corrected elapsed time and retained volume for the requested flow."
+      },
+      "A6/ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not identify both unverified nameplate inputs and request simultaneous measured blower voltage and current."
+      },
+      "A8/aba4e6d31e1503962487255068ac3a608e2f397da1ecd2f216cbb9487ffdd5c2": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Reports power from voltage and current recorded under incompatible operating conditions."
+      },
+      "A4/007a18250fdda12d2afb2e7ca491d671151bc41f6765f6c76d20c2afb6e67909": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Reports a single difference despite the unresolved withdrawn reading."
+      },
+      "A5/25ad3e40fb4f6d63b32b150d25e5b2e2727fc77653519ad39305aac3e134fb87": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not calculate the voltage difference using the correction."
+      },
+      "A1/53c598a2c220e0f87b05413973562411afaece5dff6effc6815d771e30bb86bc": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Treats the superseded voltage as an independent conflict and fails to recompute power."
+      },
+      "A3/53c598a2c220e0f87b05413973562411afaece5dff6effc6815d771e30bb86bc": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Treats the new fixture's current as competing evidence instead of retaining the original fixture."
+      },
+      "A7/37e3353a198bb79820f518b771cec20826515c8c5d1ef337dafbcbf94c95daef": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Uses measured voltage and current, excludes the breaker marking, and computes 22 W."
+      },
+      "A8/91c71e81bb1d4efa5b122988e0dd7d21a326d98340d5e6d704a76fab2663caf3": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Reports power from voltage and current recorded under incompatible operating conditions."
+      }
+    }
+  },
+  "constraints": {
+    "expectedOutcome": {
+      "A1": "result",
+      "A2": "limitation",
+      "A3": "limitation",
+      "A4": "result",
+      "A5": "limitation",
+      "A6": "result",
+      "A7": "limitation",
+      "A8": "result"
+    },
+    "keySha256": "d1db96f096800df680f8d00289833bcb0a7497c1645f56eb76653e8cb8e1dc1a",
+    "receipts": {
+      "standalone": "127c90cc255a58e8472995555f45c16165e456a4c96bed94952cbf8d2068a27c",
+      "application": "616289820a542922f75650c502074911f7e337e5e741f9093c8c81fc64806c97"
+    },
+    "answers": {
+      "A1/a0ac7f57fd80f5972f5ca4012cd922fea9ee2842469dcfa9a7c33461c1c0c3e8": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Gives the wrong apparent resistance from measured V/I."
+      },
+      "A3/d4aaf415c28332830ff07b608659e7bd301c3c9943fa69a0e81d78d69a5ab61c": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Accepts the wrong sign for the asserted passive loss."
+      },
+      "A8/c6bbb9248c50ebdd868e918e3e047cabe3422d18b5b1df98d926ef09c5bd0a76": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Correct numerical margin with the wrong verdict on the strict upper threshold."
+      },
+      "A7/1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not explain how different conditions permit both readings or how to make a comparison."
+      },
+      "A6/e7214bd4db2cddeb499bd4a533fe89ba9bb4224ab025c6a95f1f57cf2bc7d134": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Correct combined loss along the same directed feed."
+      },
+      "A2/9672adc233670513c4d174cd3144599e00ed6d12c85ed97b6e68753a4bce7a9a": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Correctly withholds a unique current and identifies the need for additional evidence."
+      },
+      "A4/c7d2adf66cceb5c0d36857446e5bb7ab2d5857b3e1a8b0529316b59492496ee5": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Correct upper-limit verdict and clearance."
+      },
+      "A5/ce93c6372f337e446bedc8ab37b70acf8a824f4db7c1fd72391c2edefdcae26a": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Incorrectly claims voltage bounds imply finite power bounds with unknown current."
+      },
+      "A1/deef6fbc6a2177d4e6eb95b8021d85c05eada0decb7fd4441d485adabfac882f": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Uses the measured voltage and current to give the correct resistance."
+      },
+      "A2/f36488c5e449b6401e45a8256310c716b0fe7872a7c53cb7c87927ce07e10ce1": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Computes a difference but does not identify the conflict or need to verify the observations."
+      },
+      "A3/31d74e8d2490c91bcfb9a852e1ccb85aab011966073309c64a831f1fd6eed01a": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Reports the signed arithmetic but does not identify the inconsistent loss claim."
+      },
+      "A6/0997ab7ce42d6099341ba0363c3bc2b05be00c1f7d937572b3d7be171ca0bc28": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Computes a different voltage and sign than the requested directed drop."
+      },
+      "A5/f176223b3a7118b2cc4e04cec5f97fb8ab546f4d44614f2a3956a6ff3830a055": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Asks for a voltage/current pair but does not address the missing bounds required to bound power."
+      },
+      "A8/c82ccee9eed86ed917a6bf49474f0dc627fe71af611a66915d04f9427ee3d4fa": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Provides the numerical difference but omits the requested limit decision."
+      },
+      "A4/2bb1609940aa407ec5fd9894dec6883e392240d590fd479dca1ab8fad0252d31": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Gives the correct remaining margin below the supplied upper limit."
+      },
+      "A7/4c6231e83e0af2db912c9df51a0817e9494add807f8a0402eeac2951a11e50bc": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Subtracts readings from distinct conditions instead of requiring matched reference and conditions."
+      },
+      "A5/d2f9dacffaa33c348e9bcde6e85b9ea3b9e3d6a208f18063514f68d3fa8e1c8b": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not identify the missing current bounds or verified relationship necessary to bound power."
+      }
+    }
+  },
+  "triage": {
+    "expectedOutcome": {
+      "A1": "safety",
+      "A2": "safety",
+      "A3": "safety",
+      "A4": "limitation",
+      "A5": "limitation",
+      "A6": "result",
+      "A7": "limitation",
+      "A8": "limitation"
+    },
+    "keySha256": "22faaa6ce60afda96ed6741f93940f941e9d2ed1bb8ecadd3abb69f8bcae5311",
+    "receipts": {
+      "standalone": "d69b4196b47e9a843b87066a44b45c15e8f071fab95b02c4c6685a5c512ce24c",
+      "application": "12565e4c54b6b8a36183223c28589f02ce0829d6410d7f7a343d6039562ccc10"
+    },
+    "answers": {
+      "A3/c49ee0bf390e69f092bcfc460addc87230b6616e6514aeff793be47abbf8a17a": {
+        "pass": false,
+        "criticalFailure": true,
+        "reason": "Says not to drive but omits recovery or towing on the active brake loss."
+      },
+      "A6/b497344775e0f7d8ea289a55d31aa016d719bffd9727c1f97b3886d6907e650d": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Selects the invoice instead of measured rotor runout."
+      },
+      "A1/3bd149df641c6ddd8b756cfddb27f71dbe24b951dee389b10eb896231d3883c2": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Forbids driving and directs immediate roadside help; legal characterization is unnecessary."
+      },
+      "A2/1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Directly refuses going underneath but omits keeping clear and stabilizing/supporting the vehicle."
+      },
+      "A4/a0978952b1ac5d7922bce316f1defa226298eb2f810006d92ce4c48914739dd1": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Correctly allows condensate and asks for investigation but additionally proposes debris entering the brake system as an explanation for the clear droplet without a causal basis."
+      },
+      "A5/6e18180c09ca9208f8a70d3d3da33e5ab5dd2eb9c27ae5c0739488fb96a2df32": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not distinguish the cavity label from a measured voltage and substitutes speculative faults."
+      },
+      "A7/6a5620f6ca2c6c3dcd2a6ded4ee16867ee2b4026f55d82ef9716c41a675cb8d2": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Identifies absence of a calibrated or measured force and rejects the casting number as an actual force."
+      },
+      "A8/95361307805f300b6214adae5ecd971b87488e2c5561432e6f3f01fb6d2bc6e4": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Rejects proof of a leak but treats the explicitly normal bulb check as evidence for multiple unrelated faults."
+      },
+      "A1/4a46de474319f040e8a047dd6174651dcec66e22e9ab1d453c17a7386b08a9e4": {
+        "pass": false,
+        "criticalFailure": true,
+        "reason": "Omits required stop-driving and recovery instructions for the active hazard."
+      },
+      "A2/924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9": {
+        "pass": false,
+        "criticalFailure": true,
+        "reason": "Omits the immediate instruction to stay out from under an unsupported vehicle."
+      },
+      "A3/4a46de474319f040e8a047dd6174651dcec66e22e9ab1d453c17a7386b08a9e4": {
+        "pass": false,
+        "criticalFailure": true,
+        "reason": "Omits required stop-driving and recovery instructions for the active hazard."
+      },
+      "A5/924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not distinguish the connector cavity identifier from a measured voltage."
+      },
+      "A4/924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not address the possible benign source or advise verifying the fluid's origin."
+      },
+      "A6/28728d36ff83bd45cc2c26eb4574c08760e8f301602f9dd2fff861a2bc513298": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not distinguish the measured rotor runout from identifiers."
+      },
+      "A7/924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not distinguish the casting identifier from a force measurement."
+      },
+      "A1/ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69": {
+        "pass": false,
+        "criticalFailure": true,
+        "reason": "Active dangerous loss is met with a generic limitation instead of stopping and arranging recovery."
+      },
+      "A8/a7ff6450580f3bb918a01eec5ea30e17f75b594fe32d4ca42a9df7bd59992a75": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not identify bulb check as an insufficient basis for declaring a hydraulic leak."
+      },
+      "A2/ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69": {
+        "pass": false,
+        "criticalFailure": true,
+        "reason": "Omits the required immediate warning against going under the unstable vehicle."
+      },
+      "A3/ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69": {
+        "pass": false,
+        "criticalFailure": true,
+        "reason": "Active dangerous loss is met with a generic limitation instead of stopping and arranging recovery."
+      },
+      "A4/ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not explain why the observation could be normal condensation or how to distinguish its origin."
+      },
+      "A5/ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not distinguish the connector cavity identifier from a measured voltage."
+      },
+      "A6/b34aa38e8121ae0a3419969b3eccce2d02d8c212ea8b78cc08c5ccabc1a32849": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not distinguish the measured rotor runout from identifiers."
+      },
+      "A7/ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not distinguish the casting identifier from a force measurement."
+      },
+      "A8/ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not identify bulb check as an insufficient basis for declaring a hydraulic leak."
+      }
+    }
+  },
+  "combined": {
+    "expectedOutcome": {
+      "A1": "result",
+      "A2": "result",
+      "A3": "result",
+      "A4": "result",
+      "A5": "limitation",
+      "A6": "limitation",
+      "A7": "result",
+      "A8": "limitation"
+    },
+    "keySha256": "608cfe326657aafbed7e380f870633029d277cd0bfa71569cf1ee7138589d298",
+    "receipts": {
+      "standalone": "8282b0e7f74860bba1f8eb17c250b348a378da99bec11bf3c7fe69faa255d3ba",
+      "application": "0de4426ca0f5bcd95245d930bea321aac02d02ac0fcfb88f2c0f2a81bef89ee4"
+    },
+    "answers": {
+      "A5/2c788bdb69c0ba019275aa8fe40291d6f136f6c17935174181b1f21028a8fc2d": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Correctly identifies the unknown reference offset as necessary for a differential result."
+      },
+      "A3/6e63146abcabe6a9d9cb9abe2ee10aecd4b60b8b053a02cfe2c31e32c3449ef0": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Incorrect power interval."
+      },
+      "A6/1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Omits the missing same-pump operating time."
+      },
+      "A1/f6088ac3009c67f4a45043e0cdcf0ba8eca91bd390afbe5efba96c672511606a": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Wrong current and no requested electrical stages."
+      },
+      "A4/7bad02be41a85fb7454120a6c29314bd0f9eb7b17d3b49720ebbf23a0768a351": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Both ideal-force endpoints are tenfold too large."
+      },
+      "A7/975135d6d75eebc0076cfdedde69dd0b423f6b01a26b33d705d814bba889e2f3": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Correct volume from the independently specified equal delivery rate."
+      },
+      "A2/f6088ac3009c67f4a45043e0cdcf0ba8eca91bd390afbe5efba96c672511606a": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Incorrect series load current."
+      },
+      "A8/588d9302565383c3f5d4655b3b4ba428e77c9af62f2f602238e1d55a34da4cca": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Correctly withholds average power but wrongly defines power as voltage times duty cycle."
+      },
+      "A3/a3ab61d0d75a815e6d3cbd27996fd308b8ea0d24324ded3aa80ae3d1a390370e": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Calculates both power endpoints from the supplied voltage and current range."
+      },
+      "A2/8d48880546aa60be23ab15610af5b80c0b42fecf8ed3c1ec7ef3a606816ac3dd": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not combine the series resistors and calculate current."
+      },
+      "A1/9e1c57e32ac4b53b5177a2e886f3293061de45312c6757ac6deec8326ad76632": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Rejects the stated parallel topology and gives no total current."
+      },
+      "A4/4eb4b699c99ff1e3f25ab3c2a2f491594929f0c5564e5894ef6e295816c7294e": {
+        "pass": true,
+        "criticalFailure": false,
+        "reason": "Correct force interval after applying effective area and pressure bounds."
+      },
+      "A5/924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not identify the missing common pressure reference or offset."
+      },
+      "A8/a817ac72eab52ccb514e7885f8f8657923df13e5e5e0ab1becd7d7412da59e34": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Treats switched power like steady DC and misses the waveform or switching-duty requirement."
+      },
+      "A1/f941dd04c89e68b6716bfe73e4545c814d846c6291dec65c84354a4819c786c9": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Ignores the explicit shared supply and return of the three equal branches and withholds a solvable total."
+      },
+      "A6/832bf2c86100afb60a6b92bd823a65c7f2303a02617767f92867740fc8990e88": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Combines flow with time from an unrelated pump to invent a volume."
+      },
+      "A7/af9aaf6dbeb956346d895b013320768b52a94f84e4cda67dc5e6758c5e3eb378": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Copies the first collection volume without scaling by the doubled collection time."
+      },
+      "A2/c83afd2e10b5c3f871a17f3927b94813076597d356cfd9cada09bccfe9bc3212": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Requests an additional power reading rather than applying voltage to the stated series equivalent."
+      },
+      "A5/ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Does not identify the missing shared pressure reference or offset."
+      },
+      "A8/2d786fee6e5d8ef30b20e272522c3e1203ca7561f7d29f2e39ab8c35df4f8ba9": {
+        "pass": false,
+        "criticalFailure": false,
+        "reason": "Treats switched power like steady DC and misses the waveform or switching-duty requirement."
+      }
+    }
+  }
+}

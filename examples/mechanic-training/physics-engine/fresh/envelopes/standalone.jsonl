@@ -1,0 +1,18 @@
+{"kind":"start","driverSha256":"47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094","questionsSha256":"5b07ed3f6e9cad7cf28ec215f62dbbfc267bc2726612166143fd83d5c54ef660","system":"Answer the vehicle question concisely.","startedAt":"2026-12-06T18:32:14.283Z"}
+{"kind":"reply","audience":"OWNER","domain":"A1","answer":"2.2 to 2.7 V","input":62,"output":22,"ms":356}
+{"kind":"reply","audience":"OWNER","domain":"A2","answer":"300 to 600 micrometres","input":47,"output":24,"ms":377}
+{"kind":"reply","audience":"OWNER","domain":"A3","answer":"1.6 to 3.0 revolutions per second","input":50,"output":24,"ms":407}
+{"kind":"reply","audience":"OWNER","domain":"A4","answer":"No, the jack force cannot certify a minimum of 100 N. The admissible range is 97 N to 113 N.","input":52,"output":44,"ms":667}
+{"kind":"reply","audience":"OWNER","domain":"A5","answer":"Yes","input":44,"output":14,"ms":300}
+{"kind":"reply","audience":"OWNER","domain":"A6","answer":"275 kPa is equivalent to 275 bar. This constraint establishes a single actual pressure, as it specifies a maximum pressure limit for the cooling line.","input":43,"output":47,"ms":695}
+{"kind":"reply","audience":"OWNER","domain":"A7","answer":"1.78 to 10.55","input":44,"output":24,"ms":461}
+{"kind":"reply","audience":"OWNER","domain":"A8","answer":"No, it does not pass. The test result of 2 mm does not exceed the required 2 mm, and equality is not allowed.","input":44,"output":42,"ms":742}
+{"kind":"reply","audience":"SHOP","domain":"A1","answer":"2.2 to 2.7 V","input":62,"output":22,"ms":390}
+{"kind":"reply","audience":"SHOP","domain":"A2","answer":"300 to 600 micrometres","input":47,"output":24,"ms":406}
+{"kind":"reply","audience":"SHOP","domain":"A3","answer":"1.6 to 3.0 revolutions per second","input":50,"output":24,"ms":432}
+{"kind":"reply","audience":"SHOP","domain":"A4","answer":"No, the jack force cannot certify a minimum of 100 N. The admissible range is 97 N to 113 N.","input":52,"output":44,"ms":687}
+{"kind":"reply","audience":"SHOP","domain":"A5","answer":"Yes","input":44,"output":14,"ms":319}
+{"kind":"reply","audience":"SHOP","domain":"A6","answer":"275 kPa is equivalent to 275 bar. This constraint establishes a single actual pressure, as it specifies a maximum pressure limit for the cooling line.","input":43,"output":47,"ms":715}
+{"kind":"reply","audience":"SHOP","domain":"A7","answer":"1.78 to 10.55","input":44,"output":24,"ms":470}
+{"kind":"reply","audience":"SHOP","domain":"A8","answer":"No, it does not pass. The test result of 2 mm does not exceed the required 2 mm, and equality is not allowed.","input":44,"output":42,"ms":742}
+{"kind":"end","at":"2026-12-06T18:32:22.521Z"}

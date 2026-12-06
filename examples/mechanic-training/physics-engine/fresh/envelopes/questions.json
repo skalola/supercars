@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "The permissible sensor span is 2.1 to 2.7 V. A sweep gave 2200 to 2690 mV. Convert the observed endpoints to volts and decide if every point is permitted.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A2",
+    "question": "An axle dial gauge can read anywhere from 0.03 to 0.06 mm. Express the whole indicated interval in micrometres.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A3",
+    "question": "A test shaft can turn between 10 and 15 times in exactly 5 s. What range of average rotational speeds in revolutions per second does that imply?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A4",
+    "question": "The jack force is indicated as 105 N, plus or minus 8 N. Can that certify a minimum of 100 N? State the admissible range.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A5",
+    "question": "A compliant calibrator accepts 4 to 6 bar inclusive. The gauge reads exactly 6 bar. Is that within the stated band?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A6",
+    "question": "The cooling line stayed strictly below 275 kPa. Express that constraint in bar. Does it establish a single actual pressure?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A7",
+    "question": "A cold plate ranges from 32 to 50 °F over its cycle. What are both actual temperature endpoints in °C?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A8",
+    "question": "Travel must exceed 2 mm, with no equality allowed. An exact test result is 2 mm. Does that pass, and why?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  }
+]
