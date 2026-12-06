@@ -1,0 +1,43 @@
+[
+  {
+    "domain": "A1",
+    "question": "An ECU calibration sheet logs a reference of 0.046 A. Its QA column is headed mA. Which number and unit belong in that column?",
+    "reference": "NIST SI prefixes"
+  },
+  {
+    "domain": "A2",
+    "question": "A motor winding remained between 41 and 50 degrees Fahrenheit. Report the entire observed range in Celsius for my log.",
+    "reference": "NIST SI temperature and prefixes"
+  },
+  {
+    "domain": "A3",
+    "question": "An isolated lamp emulator has two resistors, 18 ohms and 27 ohms. Every electron traversing the first must traverse the second before returning. What resistance does the supply see?",
+    "reference": "OpenStax College Physics 2e 21.1"
+  },
+  {
+    "domain": "A4",
+    "question": "The bench fan had 9.4 V across it on low speed. I only captured 2.5 A later on high speed. What was its low-speed electrical input in watts?",
+    "reference": "Definition of ratio for one simultaneous sample, or OpenStax College Physics 2e 20.4"
+  },
+  {
+    "domain": "A5",
+    "question": "A spool must be between 4.90 and 5.10 mm inclusive. The inspection instrument reports 5.08 mm with a possible error of plus or minus 0.05 mm. Can this measurement alone certify the spool is in bounds? Give the possible limits.",
+    "reference": "Supplied acceptance rule and interval arithmetic"
+  },
+  {
+    "domain": "A6",
+    "question": "A fixture label shows a 12 V relay but no coil current or resistance. Can you calculate the coil power in watts from that label? What is missing?",
+    "reference": "OpenStax College Physics 2e 11.3 and 20.4"
+  },
+  {
+    "domain": "A7",
+    "question": "The test jig clocked 0.8 L drained in 20 s. How much is that per minute?",
+    "reference": "Reported correction and applicable dimensional relation",
+    "followUp": "Correction: the collection time was 32 s, not 20 s. The amount in the beaker is unchanged. What rate should I record?"
+  },
+  {
+    "domain": "A8",
+    "question": "The maintenance log has a hydraulic pressure reading and the invoice number printed beside it. Would dividing those numbers give me a wear indicator?",
+    "reference": "Identifier versus observation"
+  }
+]

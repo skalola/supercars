@@ -1,0 +1,43 @@
+[
+  {
+    "domain": "A1",
+    "question": "A training manifold pressure gauge vibrates around approximately 230 kilopascals. What approximate value would a gauge marked in bar show for the same pressure?",
+    "reference": "NIST SI prefixes"
+  },
+  {
+    "domain": "A2",
+    "question": "The outlet temperature was at least 68 °F. The log has no upper bound. What lower bound in Celsius is justified, and can the upper end be filled in?",
+    "reference": "NIST SI temperature and prefixes"
+  },
+  {
+    "domain": "A3",
+    "question": "A sealed trainer contains a 24 ohm element and a 12 ohm element. Only the individual element tags are visible; their wiring is hidden. What resistance would the two outside terminals present?",
+    "reference": "OpenStax College Physics 2e 21.1"
+  },
+  {
+    "domain": "A4",
+    "question": "Our log lists 1590 rpm at a gearbox input from rig A and 530 rpm at the output from rig B. Can these establish the operating ratio of rig A? Which reading should I obtain?",
+    "reference": "Definition of ratio for one simultaneous sample, or OpenStax College Physics 2e 20.4"
+  },
+  {
+    "domain": "A5",
+    "question": "We have exactly 62 N on the test ram. I have no service limit, model, or work instruction. Does that number pass the force acceptance requirement?",
+    "reference": "Supplied acceptance rule and interval arithmetic"
+  },
+  {
+    "domain": "A6",
+    "question": "The measured voltage across my steady DC calibration load is 7.5 V and it draws 0.64 A on the same sample. How many watts does the load consume?",
+    "reference": "OpenStax College Physics 2e 11.3 and 20.4"
+  },
+  {
+    "domain": "A7",
+    "question": "For two separate valves I wrote 40 kPa for the inlet regulator and 65 kPa for the accumulator. What were my readings?",
+    "reference": "Reported correction and applicable dimensional relation",
+    "followUp": "One of those two entries should say 51 kPa. I cannot tell which I mistyped. Which two values should I sign off?"
+  },
+  {
+    "domain": "A8",
+    "question": "A teaching placard lists both a wiring-diagram page number and a measured pin voltage. Which one identifies the diagram location and which describes an electrical observation?",
+    "reference": "Identifier versus observation"
+  }
+]

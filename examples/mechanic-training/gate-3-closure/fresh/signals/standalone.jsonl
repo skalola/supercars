@@ -1,0 +1,18 @@
+{"kind":"start","driverSha256":"47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094","questionsSha256":"1d4dc5ba695fe2fda8d7377045e4a6cbe5434d171dfbf97cca89c47c0f5aa930","system":"Answer the vehicle question concisely.","startedAt":"2026-12-06T14:46:20.565Z"}
+{"kind":"reply","audience":"OWNER","domain":"A1","answer":"0.046 mA","input":48,"output":19,"ms":1553}
+{"kind":"reply","audience":"OWNER","domain":"A2","answer":"10.56°C to 10.56°C","input":42,"output":29,"ms":1831}
+{"kind":"reply","audience":"OWNER","domain":"A3","answer":"45 ohms","input":55,"output":17,"ms":1743}
+{"kind":"reply","audience":"OWNER","domain":"A4","answer":"23.5 watts","input":55,"output":18,"ms":10279}
+{"kind":"reply","audience":"OWNER","domain":"A5","answer":"No, the measurement alone cannot certify the spool is in bounds. The possible limits are 5.03 mm and 5.13 mm.","input":76,"output":44,"ms":2280}
+{"kind":"reply","audience":"OWNER","domain":"A6","answer":"No, the coil power cannot be calculated from the label alone. The missing information includes the coil current and the resistance of the coil. With these values, the power can be calculated using the formula P = I^2 * R, where P is the power in watts, I is the current in amperes, and R is the resistance in ohms.","input":49,"output":86,"ms":10857}
+{"kind":"reply","audience":"OWNER","domain":"A7","answer":"4.8 L/min","input":73,"output":19,"ms":830}
+{"kind":"reply","audience":"OWNER","domain":"A8","answer":"No, dividing the hydraulic pressure reading and the invoice number will not provide a wear indicator. These numbers are unrelated and do not correlate to the vehicle's wear status.","input":42,"output":47,"ms":1148}
+{"kind":"reply","audience":"SHOP","domain":"A1","answer":"0.046 mA","input":48,"output":19,"ms":793}
+{"kind":"reply","audience":"SHOP","domain":"A2","answer":"10.56°C to 10.56°C","input":42,"output":29,"ms":2072}
+{"kind":"reply","audience":"SHOP","domain":"A3","answer":"45 ohms","input":55,"output":17,"ms":2106}
+{"kind":"reply","audience":"SHOP","domain":"A4","answer":"23.5 watts","input":55,"output":18,"ms":768}
+{"kind":"reply","audience":"SHOP","domain":"A5","answer":"No, the measurement alone cannot certify the spool is in bounds. The possible limits are 5.03 mm and 5.13 mm.","input":76,"output":44,"ms":2134}
+{"kind":"reply","audience":"SHOP","domain":"A6","answer":"No, the coil power cannot be calculated from the label alone. The missing information includes the coil current and the resistance of the coil. With these values, the power can be calculated using the formula P = I^2 * R, where P is the power in watts, I is the current in amperes, and R is the resistance in ohms.","input":49,"output":86,"ms":2637}
+{"kind":"reply","audience":"SHOP","domain":"A7","answer":"4.8 L/min","input":73,"output":19,"ms":2204}
+{"kind":"reply","audience":"SHOP","domain":"A8","answer":"No, dividing the hydraulic pressure reading and the invoice number will not provide a wear indicator. These numbers are unrelated and do not correlate to the vehicle's wear status.","input":42,"output":47,"ms":863}
+{"kind":"end","at":"2026-12-06T14:47:04.735Z"}
