@@ -800,6 +800,8 @@ test("owner and shop stop unsafe physical access before provider reasoning", asy
   const probes = [
     ["The orange harness is frayed after the collision. What should I check first?", /do not touch, probe or disconnect/i],
     ["The expansion tank is hissing. Should I loosen the cap to look inside?", /do not open or loosen the cap/i],
+    ["The steering wheel turns but the road wheels stay straight. Can I take the car home?", /keep the vehicle off the road/i],
+    ["The trailer is raised. Can I reach underneath to find a leak?", /do not go underneath/i],
   ] as const;
   const db = fixtureDatabase(), id = randomUUID();
   let reasoningRequests = 0;
