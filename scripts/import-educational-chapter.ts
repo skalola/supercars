@@ -4,12 +4,14 @@ import { storeEducationalChapter } from "@/modules/mechanic-intelligence/infrast
 
 async function main() {
   const [file, flag, ...extra] = process.argv.slice(2);
-  if (file === "--source" && flag === "civilian-principles") {
+  if (file === "--source" && (flag === "civilian-principles" || flag === "workshop-relationships")) {
     if (extra.length && (extra.length !== 1 || extra[0] !== "--apply")) throw Error("Use --apply or preview only");
-    const { civilianPrinciples } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/civilian-principles");
+    const importEdition = flag === "workshop-relationships"
+      ? (await import("@/modules/mechanic-intelligence/infrastructure/knowledge/workshop-relationships")).workshopRelationships
+      : (await import("@/modules/mechanic-intelligence/infrastructure/knowledge/civilian-principles")).civilianPrinciples;
     const { prisma } = await import("@/lib/prisma");
     try {
-      console.log(JSON.stringify(await civilianPrinciples(extra[0] === "--apply")));
+      console.log(JSON.stringify(await importEdition(extra[0] === "--apply")));
     } finally {
       await prisma.$disconnect();
     }

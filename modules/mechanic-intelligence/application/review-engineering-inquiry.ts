@@ -1,3 +1,4 @@
+import { workshopComparisonSubject } from "../domain/workshop-relationship-index";
 import { replayMechanicConversation } from "../domain/diagnostic-investigation";
 import { withoutTopicMarker } from "../domain/conversation-routing";
 import { roadNoiseComparison } from "../domain/road-noise-comparison";
@@ -82,10 +83,14 @@ export function reviewEngineeringInquiry(input: Inquiry, vehicle?: Configuration
   const examChoice = !update && initial.choices && answer && !answer.question && answer.urgency !== "IMMEDIATE"
     ? chooseExamAnswer(initial.stem, initial.choices, answer.title, answer.equivalentAnswers, answer.serviceDecision) : undefined;
   const missing = answer?.question ? `${answer.detail} ${answer.question}` : "The supplied observations do not establish a supported engineering relationship.";
-  if (!answer && !initial.choices && !references.length) {
-    const inquiry = update?.stem ?? initial.stem;
+  const inquiry = update?.stem ?? initial.stem;
+  const subject = manualInquiryKind(inquiry) === "WORKSHOP_COMPARISON" ? workshopComparisonSubject(inquiry) : undefined;
+  if (!initial.choices && (subject || (!answer && !references.length))) {
     const passage = retrieve(inquiry);
-    if (passage) {
+    if (subject && passage?.comparisonSubject === subject)
+      return { mode: input.mode, providerRequests: 0, result: { disposition: "ANSWERED" as const,
+        answer: "Compare measurements under matched conditions", explanation: passage.text, sources: [passage.source] } };
+    if (passage && !subject) {
       const sources = [passage.source];
       const kind = manualInquiryKind(inquiry);
       const inference = kind === "INPUT_OUTPUT" && manualInputOutputAnswer(inquiry, passage.text);

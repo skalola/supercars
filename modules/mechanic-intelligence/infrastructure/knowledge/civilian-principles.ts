@@ -2,10 +2,9 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import snapshot from "@/data/mechanic-manuals/tm-9-8000.json";
 import type edition from "@/data/mechanic-manuals/civilian-principles-v1.json";
-import { prisma } from "@/lib/prisma";
-import { assertGrants, digest, normalized } from "./contracts";
+import { digest, normalized } from "./contracts";
 import { registerSource } from "./workflow";
-import { publishVerifiedAssertion } from "./publish-verified-assertion";
+import { publishEdition } from "./publish-edition";
 
 const policy = "policy:civilian-principles-v1";
 const editionHash = "fe5254deb85b911a9f55501c57aee1993114dcef2a0466fd16b5ef2cfb868487";
@@ -64,15 +63,5 @@ export async function civilianPrinciples(apply: boolean) {
       "Only the six original summaries in the pinned edition; U.S. Army TM 9-8000 (1985, Change 1).",
     approvedUses,
   });
-  return prisma.$transaction(async (tx) => {
-    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('mechanic-knowledge-publication'))`;
-    const current = await tx.mechanicKnowledgeSource.findUniqueOrThrow({ where: { id: source.id } });
-    assertGrants(current, ...approvedUses);
-    const published = [];
-    for (const { row, receipt } of records) {
-      const result = await publishVerifiedAssertion(tx, current, row, receipt, policy, 1, "IMPORT");
-      published.push({ id: result.id, subject: row.subject, status: result.status });
-    }
-    return published;
-  });
+  return publishEdition(source.id, records, policy, approvedUses);
 }

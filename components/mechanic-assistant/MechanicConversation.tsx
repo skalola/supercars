@@ -121,7 +121,7 @@ export function MechanicConversation({ initialVehicle, lockedMake, reasoningEnab
         }));
       });
     }
-    if (manualKind && (!useReasoning || (!measuredInquiry && (manualKind === "OPERATING_PRINCIPLE" || manualKind === "IDENTIFICATION" || manualKind === "INPUT_OUTPUT")))) {
+    if (manualKind && (manualKind === "WORKSHOP_COMPARISON" || !useReasoning || (!measuredInquiry && (manualKind === "OPERATING_PRINCIPLE" || manualKind === "IDENTIFICATION" || manualKind === "INPUT_OUTPUT")))) {
       void lookupMechanicManual(message, observations.slice(-2), vehicle?.mode === "MODEL" ? vehicle.model.id : undefined).catch(() => null).then(passage => {
         if (!passage) {
           if (useReasoning) requestReasoning();

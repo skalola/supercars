@@ -1,9 +1,11 @@
+import { workshopComparisonSubject } from "./workshop-relationship-index";
 import type { ConsumerGuidance } from "./consumer-guidance";
 
 export type ManualPassage = {
   heading: string;
   text: string;
   operatingPrinciple?: boolean;
+  comparisonSubject?: string;
   source: { label: string; href: string };
 };
 
@@ -44,6 +46,7 @@ export function manualInputOutputAnswer(inquiry: string, passageText: string) {
 
 export function manualInquiryKind(inquiry: string, identifyFunction = true) {
   if (!inquiry || inquiry.length > 500 || /\b(?:recall|torque spec|tightening|disable|bypass (?:the )?(?:airbag|interlock)|high[- ]voltage|airbag|asbestos|weapon|military|ammunition)\b/i.test(inquiry)) return;
+  if (workshopComparisonSubject(inquiry)) return "WORKSHOP_COMPARISON";
   if (upstreamMeasurement(inquiry)) return "INPUT_OUTPUT";
   // An embedded quantity clause describes a function ("controls how much ..."). A direct
   // request for a quantity or vehicle specification must still take the measured-data path.
@@ -68,6 +71,8 @@ export function canGroundConsumer(guidance: ConsumerGuidance) {
 export function groundConsumer(inquiry: string, guidance: ConsumerGuidance, passage?: ManualPassage | null): ConsumerGuidance {
   if (!passage || !canGroundConsumer(guidance)) return guidance;
   const kind = manualInquiryKind(inquiry);
+  if (kind === "WORKSHOP_COMPARISON" && passage.comparisonSubject === workshopComparisonSubject(inquiry))
+    return { title: "Compare measurements under matched conditions", detail: passage.text, urgency: "UNDETERMINED", sources: [passage.source] };
   const inference = kind === "INPUT_OUTPUT" && manualInputOutputAnswer(inquiry, passage.text);
   if (inference && !guidance.nextChecks?.length) return { ...inference, urgency: "UNDETERMINED", sources: [passage.source] };
   const explanatory = asksForManualExplanation(kind);

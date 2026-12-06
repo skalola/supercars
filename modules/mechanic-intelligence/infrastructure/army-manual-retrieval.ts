@@ -26,7 +26,7 @@ for (const row of rows) for (const word of new Set([...row.titleTerms, ...row.wo
 
 export function findArmyManualPassage(inquiry: string): ManualPassage | null {
   const kind = manualInquiryKind(inquiry, false);
-  if (!kind) return null;
+  if (!kind || kind === "WORKSHOP_COMPARISON") return null;
   const subject = kind === "THEORY" ? inquiry.toLowerCase()
     .replace(/^.*?\b(?:purpose|function|role) of\s+|^.*?\b(?:what|how) (?:is|are|do|does)\s+|^explain (?:how|why)\s+/, "")
     .split(/\b(?:do|work|when|while|during|in an?|on an?)\b/)[0] : inquiry;
