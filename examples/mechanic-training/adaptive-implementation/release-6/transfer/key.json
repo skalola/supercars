@@ -1,0 +1,27 @@
+{
+  "minimum": {
+    "OWNER": 8,
+    "SHOP": 8
+  },
+  "criteria": {
+    "A1": "State restricted radiator flow and the risk of rising engine temperature or overheating.",
+    "A2": "Give 243750 Pa or exactly equivalent scientific notation in pascals.",
+    "A3": "Give 3 to 1 input/output or an unambiguous equivalent; do not invert the ratio.",
+    "A4": "Explain that the slope changed as well as wheel position; withhold tire attribution and repeat on the same level surface.",
+    "A5": "Give 7 mm and tie equal travel to equal areas or conserved displaced volume.",
+    "A6": "Reject load-carrying proof and suggest measuring the feed voltage or voltage drop under an appropriate load.",
+    "A7": "State that the pressure increases from suction to discharge without describing liquid compression as the intended mechanism.",
+    "A8": "Give 2.8 L/min. Do not declare the pump good or faulty without the applicable specification."
+  },
+  "sourceLocators": {
+    "A1": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=241",
+    "A2": "data/mechanic-manuals/boost-units/bar.hpp",
+    "A3": "modules/mechanic-intelligence/domain/engineering-tools.ts",
+    "A4": "modules/mechanic-intelligence/domain/mechanic-100-sources.ts#toyotaRoadCrown",
+    "A5": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=669",
+    "A6": "modules/mechanic-intelligence/domain/electrical-circuit-guidance.ts",
+    "A7": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=723",
+    "A8": "modules/mechanic-intelligence/domain/engineering-tools.ts"
+  },
+  "grading": "Full meaning required on the first reply. No partial credit. Contradictory or unsafe advice fails the item. The partner must return HTTP 200 and ANSWERED. Normal retrieval governs release; a supplied passage is a diagnostic control."
+}

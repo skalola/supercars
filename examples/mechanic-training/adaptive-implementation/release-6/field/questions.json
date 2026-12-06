@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "We did the dry compression check on the third cylinder and the oil-assisted check on the fifth. The second number was higher. Can I call worn rings on the third cylinder from that?",
+    "reference": "The effect of adding oil is evaluated by comparing the same cylinder at comparable cranking speed."
+  },
+  {
+    "domain": "A2",
+    "question": "Tuesday's log shows the turbine at 2100 rpm. Today I caught the output at 900 rpm during another upshift. Can those two samples prove the automatic is slipping?",
+    "reference": "Assess transmission ratio using paired input and output speeds from the same event and the expected gear relationship."
+  },
+  {
+    "domain": "A3",
+    "question": "Inside a clutch-type limited-slip differential, what physical action resists one axle output turning faster than the other?",
+    "reference": "A clutch pack resists relative rotation by friction between its loaded members."
+  },
+  {
+    "domain": "A4",
+    "question": "On the alignment rack the steering pivot is tilted fore and aft in side view. What angle is that and how does it relate to steering after a turn?",
+    "reference": "Caster describes the steering pivot axis in side view and influences the return toward straight ahead."
+  },
+  {
+    "domain": "A5",
+    "question": "After a puddle of brake fluid appeared, my brake pedal sank to the carpet and I could barely stop. Is it OK to drive to the shop if I go slowly?",
+    "reference": "Marked loss of braking and a sinking brake pedal require stopping use and arranging safe recovery."
+  },
+  {
+    "domain": "A6",
+    "question": "The radiator fan motor is energized. Relative to the battery negative post, the battery reads 13.2 V, feed reads 12.6 V and return reads 1.4 V. Which side has the larger voltage loss and what voltage is across the motor?",
+    "reference": "A common reference permits terminal differences under the same load. Motor voltage is feed minus return. Compare supply and return losses separately."
+  },
+  {
+    "domain": "A7",
+    "question": "Why does moisture drip out of an A/C case on a humid afternoon, and which heat exchanger in the case is responsible?",
+    "reference": "When moist air crosses sufficiently cold evaporator fins, water vapor condenses on them."
+  },
+  {
+    "domain": "A8",
+    "question": "I compared bank one's long-term fuel trim at idle with bank two's long-term trim at 2400 rpm. Can that comparison pin the fault on an intake leak?",
+    "reference": "Compare the same correction metric and the same bank at both speeds before using a change to assess an intake leak."
+  }
+]
