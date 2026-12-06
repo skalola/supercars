@@ -57,4 +57,15 @@ test("scores bind both audiences to the precommitted key and the complete first 
   const changed = structuredClone(marks);
   changed.decisions["normal/SHOP/A1"].credit = 1;
   assert.throws(() => scoreApplicationForm(seal, form, key, receipt, changed));
+  const abstentionKey = Buffer.from(JSON.stringify({
+    ...JSON.parse(key.toString()), allowedDispositions: { A1: ["ABSTAIN", "ANSWERED"] },
+  }));
+  const alternateRows = structuredClone(rows);
+  Object.assign(alternateRows[0], { keyCommitment: hash(abstentionKey) });
+  const abstentionReceipt = encode([...alternateRows, { kind: "end" }]);
+  const abstentionResult = scoreApplicationForm(
+    { ...seal, keySha256: hash(abstentionKey) }, form, abstentionKey,
+    abstentionReceipt, { ...changed, receiptSha256: hash(abstentionReceipt) },
+  );
+  assert.equal(abstentionResult.normalThresholdMet, true);
 });

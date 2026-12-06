@@ -161,7 +161,7 @@ async function main() {
   const { runConsumerMechanicReasoning, runShopEngineeringInquiry } = await import(
     "@/lib/enterprise/recovery-agent-runs"
   );
-  const { lookupAgentKnowledge } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/retrieval");
+  const { cognitivePassages, lookupAgentKnowledge } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/retrieval");
   const org = randomUUID(),
     user = randomUUID(),
     principal = {
@@ -209,30 +209,36 @@ async function main() {
             tools = 0,
             ids: string[] = [],
             mode = "DETERMINISTIC";
-          const initial = replayMechanicConversation(item.q, {})!.guidance;
-          const q = item.q.at(-1)!;
           const telemetry = { queries:0 };
-          const passage = ["D","E"].includes(arm) && (audience === "SHOP" || (canGroundConsumer(initial) && manualInquiryKind(q)))
-            ? await lookupAgentKnowledge(q, { channel: audience === "SHOP" ? "B2B_API" : "CONSUMER_DISPLAY", telemetry, observations:item.q.slice(0,-1) }) : null;
-          const g = groundConsumer(q,initial,passage);
-          const shop = reviewEngineeringInquiry(
-            { mode: "ENGINEERING_INQUIRY", inquiry: item.q[0], followUp: item.q[1] },
-            undefined,
-            () => passage,
-          ).result;
-          if (arm === "B") {
+          const retrievalOnly = arm === "D" && !!panelSha256;
+          if (arm === "B" || retrievalOnly) {
+            const retrieved = retrievalOnly ? await cognitivePassages(item.q, {
+              channel: audience === "SHOP" ? "B2B_API" : "CONSUMER_DISPLAY", tenant: org, telemetry,
+            }) : [];
+            ids = retrieved.flatMap(p => p.assertionIds);
+            const passages = retrieved.map(p => p.text);
             const r = infer(
               binary,
               { type: "object", required: ["answer"], properties: { answer: { type: "string" } } },
               "Answer the vehicle question concisely.",
-              item.q.join("\n"),
+              [...item.q, ...passages.map(text => "Authorized reference: " + text)].join("\n"),
             );
             answer = JSON.parse(r.raw).answer;
             calls = 1;
             input = r.inputTextTokens;
             output = r.outputTextTokens;
-            mode = "MODEL_ALONE";
+            mode = retrievalOnly ? "MODEL_WITH_RETRIEVAL" : "MODEL_ALONE";
           } else {
+            const initial = replayMechanicConversation(item.q, {})!.guidance;
+            const q = item.q.at(-1)!;
+            const passage = ["D","E"].includes(arm) && (audience === "SHOP" || (canGroundConsumer(initial) && manualInquiryKind(q)))
+              ? await lookupAgentKnowledge(q, { channel: audience === "SHOP" ? "B2B_API" : "CONSUMER_DISPLAY", telemetry, observations:item.q.slice(0,-1) }) : null;
+            const g = groundConsumer(q,initial,passage);
+            const shop = reviewEngineeringInquiry(
+              { mode: "ENGINEERING_INQUIRY", inquiry: item.q[0], followUp: item.q[1] },
+              undefined,
+              () => passage,
+            ).result;
             answer =
               audience === "OWNER"
                 ? [g.title, g.detail, g.question, ...(g.nextChecks ?? [])].join(" ")
@@ -267,11 +273,11 @@ async function main() {
                 ids = result.reasoningTrace?.retrieved?.map((x: { id: string }) => x.id) ?? [];
               }
             }
-          }
-          const directEvidence = audience === "OWNER" ? g.sources : shop.sources;
-          if (!calls && passage?.assertionId && directEvidence?.some(s => s.href === passage.source.href)) {
-            mode = "PUBLISHED_PASSAGE";
-            ids = [passage.assertionId];
+            const directEvidence = audience === "OWNER" ? g.sources : shop.sources;
+            if (!calls && passage?.assertionId && directEvidence?.some(s => s.href === passage.source.href)) {
+              mode = "PUBLISHED_PASSAGE";
+              ids = [passage.assertionId];
+            }
           }
           retrievalOperations = (retrievalOperations ?? 0) + telemetry.queries;
           rows.push({
