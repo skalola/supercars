@@ -12,10 +12,11 @@ import { aiAllowance, aiDay, aiQuotaBlock, recoveryAiLimits, type AiAllowance } 
 import { persistRecoveryCases } from "@/lib/enterprise/recovery-cases";
 import { admittedPartsShadowRate, expireInterruptedPartsRuns, settlePartsShadowUsage } from "./parts-shadow-settlement";
 import { reserveProviderCall } from "./recovery-provider-ledger";
-import { configuredGroqModel, interpretRecoveryRequest, RecoveryAgentProviderError, type ProviderUsage, type RecoveryToolRequest } from "@/lib/enterprise/recovery-agent-provider";
+import { configuredGroqModel, interpretRecoveryRequest, RecoveryAgentProviderError, type ProviderUsage, type RecoveryToolReceipt, type RecoveryToolRequest } from "@/lib/enterprise/recovery-agent-provider";
 import { previewPartnerImport } from "@/modules/demand-recovery/domain/partner-import";
 import { explicitProductConfiguration } from "@/modules/demand-recovery/domain/adviser-intent";
-import { planRecoveryCases } from "@/modules/demand-recovery/domain/recovery-case-planner";
+import { applicationMatches, planRecoveryCases } from "@/modules/demand-recovery/domain/recovery-case-planner";
+import { recoveryToolContract, recoveryToolRegistry, type RecoveryAgentTool } from "@/modules/demand-recovery/domain/agent-interpretation";
 import { retailerRecoveryAllows } from "@/modules/demand-recovery/domain/retailer-capabilities";
 import { isDiagnosticObjective } from "@/modules/intelligence-orchestration/domain/agent-capability-policy";
 import { evaluateMechanicProviderTrial, evaluateMechanicReasoningTrial, prepareMechanicProviderTrial, prepareMechanicReasoningTrial, type MechanicEvidenceArm } from "@/lib/mechanic-assistant/evaluate-provider-trial";
@@ -205,7 +206,7 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
     const providerResult = await interpretRecoveryRequest(String(request.requestText).replace(/\b[A-HJ-NPR-Z0-9]{17}\b/gi, "[VIN supplied separately]"),
       async (toolRequest) => {
         if (!retailerRecoveryAllows(toolRequest.toolPlan, objective)) throw new RecoveryAgentProviderError("CAPABILITY_NOT_ALLOWED");
-        return retrieveEvidence(source, request, toolRequest, !input.turn);
+        return retrievePartsToolEvidence(source, request, toolRequest, !input.turn);
       }, recoveryAiLimits().runTokens, {
         reserve: async (tokens) => { await reserveProviderCall(run.value.id, tokens); reserved = tokens; },
       });
@@ -248,9 +249,9 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
 
     const completed = await finishRun(run.value, input, {
       status: "COMPLETED", interpretation: interpretation as unknown as Prisma.InputJsonValue,
-      result: { preview, cases: saved, qualification, execution: "BLOCKED" } as unknown as Prisma.InputJsonValue,
+      result: { preview, cases: saved, qualification, toolReceipts: providerResult.evidence.receipts, execution: "BLOCKED" } as unknown as Prisma.InputJsonValue,
       recoveryCaseId: saved[0]?.id, ...settleUsage(providerResult, reserved),
-      toolCalls: providerResult.interpretation.toolPlan.length, completedAt: new Date(),
+      toolCalls: providerResult.evidence.receipts.filter((receipt) => receipt.status !== "MISSING_PREREQUISITE").length, completedAt: new Date(),
     }, !providerResult.unknownUsage);
     return { ...publicRun(completed), replayed: false, allowance: run.allowance };
   } catch (error) {
@@ -411,34 +412,63 @@ function costUsage(inputTokens: number | null, outputTokens: number | null) {
   if (inputTokens === null || outputTokens === null || inputRate === null || outputRate === null) return null;
   return Math.ceil((inputTokens * inputRate + outputTokens * outputRate) / 1_000_000);
 }
-async function retrieveEvidence(source: Source, request: Record<string, unknown>, toolRequest: RecoveryToolRequest, allowSharedCatalog: boolean) {
-  const resolvedVehicle = await resolveRequestVehicle(request, toolRequest.toolPlan.includes("RESOLVE_VEHICLE"));
+export async function retrievePartsToolEvidence(source: Source, request: Record<string, unknown>, toolRequest: RecoveryToolRequest, allowSharedCatalog: boolean) {
+  const selected = new Set(toolRequest.toolPlan);
+  const hasVehicleInput = Boolean(normalize(request.make) && normalize(request.model)) || Boolean(typeof request.vin === "string" && request.vin.trim());
+  const resolvedVehicle = selected.has("RESOLVE_VEHICLE") && hasVehicleInput ? await resolveRequestVehicle(request) : null;
   const vehicleRequest = { ...request, make: request.make || resolvedVehicle?.make, model: request.model || resolvedVehicle?.model, year: request.year || resolvedVehicle?.year };
   const requestedComponent = typeof request.requestedComponent === "string" ? request.requestedComponent : toolRequest.requestedComponent;
   const component = normalize(requestedComponent);
-  let applications = source.records.filter((record): record is Record<string, unknown> => isRecord(record) && record.kind === "APPLICATION" && Boolean(component) && normalize(record.component) === component && sameVehicle(record, vehicleRequest));
-  if (allowSharedCatalog && !applications.length && requestedComponent && toolRequest.toolPlan.includes("CHECK_APPLICATION") && typeof vehicleRequest.make === "string" && typeof vehicleRequest.model === "string") applications = await loadCatalogApplications(vehicleRequest, requestedComponent);
+  const hasApplicationInput = Boolean(component && normalize(vehicleRequest.make) && normalize(vehicleRequest.model));
+  // A stock-only request still needs a matching local application to establish which SKU may be inspected.
+  const needsApplications = selected.has("CHECK_APPLICATION") || selected.has("CHECK_INVENTORY");
+  const fitmentRequest = { ...vehicleRequest, requestedComponent };
+  let applications = hasApplicationInput && needsApplications
+    ? source.records.filter((record): record is Record<string, unknown> => isRecord(record) && record.kind === "APPLICATION" && (Number.isInteger(vehicleRequest.year) ? applicationMatches(record, fitmentRequest) : normalize(record.component) === component && sameVehicle(record, vehicleRequest)))
+    : [];
+  if (allowSharedCatalog && !applications.length && requestedComponent && hasApplicationInput && selected.has("CHECK_APPLICATION")) {
+    applications = await loadCatalogApplications(vehicleRequest, requestedComponent);
+  }
   const productReferences = new Set(applications.map((record) => String(record.productReference)));
-  const inventory = source.records.filter((record): record is Record<string, unknown> => isRecord(record) && record.kind === "INVENTORY" && productReferences.has(String(record.productReference)));
-  const records = [
-    ...(toolRequest.toolPlan.includes("RESOLVE_VEHICLE") ? [pick(vehicleRequest, ["externalId", "make", "model", "year"])] : []),
-    ...(toolRequest.toolPlan.includes("CHECK_APPLICATION") ? applications.map((record) => pick(record, ["kind", "externalId", "productReference", "component", "make", "model", "yearStart", "yearEnd", "requiredConfiguration", "supersedesProductReference", "evidenceReference"])) : []),
-    ...(toolRequest.toolPlan.includes("CHECK_INVENTORY") ? inventory.map((record) => pick(record, ["kind", "externalId", "productReference", "availableQuantity", "unitsPerPackage", "checkedAt", "deliveryDays", "unitPriceMinor", "currency"])) : []),
-  ].slice(0, 25);
-  const evidenceReferences = records.flatMap((record) => typeof record.evidenceReference === "string" ? [record.evidenceReference] : []);
-  return { records, evidenceReferences: [...new Set(evidenceReferences)].slice(0, 20), ...(resolvedVehicle ? { resolvedVehicle } : {}) };
+  const inventory = selected.has("CHECK_INVENTORY") && productReferences.size
+    ? source.records.filter((record): record is Record<string, unknown> => isRecord(record) && record.kind === "INVENTORY" && productReferences.has(String(record.productReference)))
+    : [];
+
+  const records: Record<string, unknown>[] = [];
+  const receipts: RecoveryToolReceipt[] = [];
+  function collect(tool: RecoveryAgentTool, eligible: boolean, matches: Record<string, unknown>[]) {
+    if (!selected.has(tool)) return;
+    const returned = matches.slice(0, recoveryToolContract.maxRecords - records.length);
+    records.push(...returned.map((row) => pick(row, recoveryToolRegistry[tool].fields)));
+    receipts.push({
+      tool, version: recoveryToolContract.version, status: !eligible ? "MISSING_PREREQUISITE" : matches.length ? "MATCHED" : "NO_MATCH",
+      matchedRecords: matches.length, returnedRecords: returned.length,
+    });
+  }
+  collect("RESOLVE_VEHICLE", hasVehicleInput, resolvedVehicle ? [vehicleRequest] : []);
+  collect("CHECK_APPLICATION", hasApplicationInput, applications);
+  collect("CHECK_INVENTORY", productReferences.size > 0, inventory);
+  const references = records.flatMap((row) => typeof row.evidenceReference === "string" ? [row.evidenceReference] : []);
+  return { records, receipts, evidenceReferences: [...new Set(references)].slice(0, recoveryToolContract.maxEvidenceReferences), ...(resolvedVehicle ? { resolvedVehicle } : {}) };
 }
 async function loadCatalogApplications(request: Record<string, unknown>, component: string) {
   const year = Number.isInteger(request.year) ? Number(request.year) : null;
+  const compatibility = {
+    make: { is: { name: { equals: String(request.make), mode: "insensitive" as const } } },
+    model: { is: { name: { equals: String(request.model), mode: "insensitive" as const } } },
+    ...(year ? { AND: [
+      { OR: [{ yearStart: null }, { yearStart: { lte: year } }] },
+      { OR: [{ yearEnd: null }, { yearEnd: { gte: year } }] },
+    ] } : {}),
+  };
   const parts = await prisma.performancePart.findMany({
-    where: { status: "ACTIVE", catalogPublished: true, OR: [{ componentType: { contains: component, mode: "insensitive" } }, { partType: { contains: component, mode: "insensitive" } }, { name: { contains: component, mode: "insensitive" } }, { canonicalComponent: { is: { name: { contains: component, mode: "insensitive" } } } }], compatibility: { some: { make: { is: { name: { equals: String(request.make), mode: "insensitive" } } }, model: { is: { name: { equals: String(request.model), mode: "insensitive" } } }, ...(year ? { AND: [{ OR: [{ yearStart: null }, { yearStart: { lte: year } }] }, { OR: [{ yearEnd: null }, { yearEnd: { gte: year } }] }] } : {}) } } },
+    where: { status: "ACTIVE", catalogPublished: true, OR: [{ componentType: { contains: component, mode: "insensitive" } }, { partType: { contains: component, mode: "insensitive" } }, { name: { contains: component, mode: "insensitive" } }, { canonicalComponent: { is: { name: { contains: component, mode: "insensitive" } } } }], compatibility: { some: compatibility } },
     orderBy: { updatedAt: "desc" }, take: 10,
-    select: { id: true, partNumber: true, oemPartNumber: true, componentType: true, partType: true, canonicalComponent: { select: { name: true } }, compatibility: { where: { make: { is: { name: { equals: String(request.make), mode: "insensitive" } } }, model: { is: { name: { equals: String(request.model), mode: "insensitive" } } } }, take: 3, select: { id: true, yearStart: true, yearEnd: true, notes: true, make: { select: { name: true } }, model: { select: { name: true } } } } },
+    select: { id: true, partNumber: true, oemPartNumber: true, componentType: true, partType: true, canonicalComponent: { select: { name: true } }, compatibility: { where: compatibility, take: 3, select: { id: true, yearStart: true, yearEnd: true, notes: true, make: { select: { name: true } }, model: { select: { name: true } } } } },
   });
   return parts.flatMap((part) => part.compatibility.map((fitment) => ({ kind: "APPLICATION", externalId: `catalog-application:${fitment.id}`, productReference: part.partNumber || part.oemPartNumber || part.id, component: part.canonicalComponent?.name || part.componentType || part.partType, make: fitment.make?.name, model: fitment.model?.name, yearStart: fitment.yearStart ?? undefined, yearEnd: fitment.yearEnd ?? undefined, requiredConfiguration: fitment.notes ?? undefined, evidenceReference: `catalog-application:${fitment.id}` })));
 }
-async function resolveRequestVehicle(request: Record<string, unknown>, enabled: boolean) {
-  if (!enabled) return null;
+async function resolveRequestVehicle(request: Record<string, unknown>) {
   if (typeof request.make === "string" && typeof request.model === "string") return { make: request.make, model: request.model, year: Number.isInteger(request.year) ? Number(request.year) : null };
   if (typeof request.vin !== "string") return null;
   const result = await resolveVehicle({ request: { mode: "VIN", vin: request.vin }, catalog: prismaVehicleCatalogResolver, vinProvider: nhtsaVinIdentityProvider });
@@ -446,7 +476,7 @@ async function resolveRequestVehicle(request: Record<string, unknown>, enabled: 
   return result.resolution.status === "RESOLVED" && candidate ? { make: candidate.makeName, model: candidate.modelName, year: candidate.year } : null;
 }
 function sameVehicle(application: Record<string, unknown>, request: Record<string, unknown>) { return normalize(application.make) === normalize(request.make) && normalize(application.model) === normalize(request.model); }
-function pick(record: Record<string, unknown>, fields: string[]) { return Object.fromEntries(fields.filter((field) => record[field] !== undefined).map((field) => [field, record[field]])); }
+function pick(record: Record<string, unknown>, fields: readonly string[]) { return Object.fromEntries(fields.filter((field) => record[field] !== undefined).map((field) => [field, record[field]])); }
 function normalize(value: unknown) { return typeof value === "string" ? value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() : ""; }
 function fingerprint(value: unknown) { return crypto.createHash("sha256").update(JSON.stringify(value)).digest("hex"); }
 function optionalNonNegative(raw: string | undefined) { const value = Number(raw); return raw && Number.isFinite(value) && value >= 0 ? value : null; }
