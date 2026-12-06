@@ -3,6 +3,7 @@ import type { ConsumerGuidance } from "./consumer-guidance";
 export type ManualPassage = {
   heading: string;
   text: string;
+  operatingPrinciple?: boolean;
   source: { label: string; href: string };
 };
 
@@ -41,12 +42,16 @@ export function manualInputOutputAnswer(inquiry: string, passageText: string) {
       " Verify actual travel or engagement during the same event before attributing a fault to a component." };
 }
 
-export function manualInquiryKind(inquiry: string) {
+export function manualInquiryKind(inquiry: string, identifyFunction = true) {
   if (!inquiry || inquiry.length > 500 || /\b(?:recall|torque spec|tightening|disable|bypass (?:the )?(?:airbag|interlock)|high[- ]voltage|airbag|asbestos|weapon|military|ammunition)\b/i.test(inquiry)) return;
   if (upstreamMeasurement(inquiry)) return "INPUT_OUTPUT";
-  if (!caseDecision.test(inquiry)) {
+  // An embedded quantity clause describes a function ("controls how much ..."). A direct
+  // request for a quantity or vehicle specification must still take the measured-data path.
+  const decisionText = inquiry.replace(/\b(regulates?|controls?|determines?) how (?:much|many)\b/gi, "$1 the amount of");
+  if (!caseDecision.test(decisionText)) {
     if (/\b(?:how (?:does|do) .+ work|what (?:is|are) (?:an? |the )?(?:purpose|function|role) of|what does (?:an? |the )?.+ do\b|explain (?:how|why|the function)|what (?:is|are) (?:an? |the )?[\w -]{3,50}\?\s*$)/i.test(inquiry)) return "THEORY";
     if (explanatoryRequest.test(inquiry) && operatingBehavior.test(inquiry)) return "OPERATING_PRINCIPLE";
+    if (identifyFunction && /\b(?:what|which)\s+(?:(?:vehicle|alignment|wheel|steering)\s+)?(?:mechanism|angle|component|device|heat exchanger|part|valve|coil)\b|\bwhat is this .{0,35}called\b/i.test(inquiry)) return "IDENTIFICATION";
   }
   if (/\b(?:engine|brakes?|pump|clutch|steering|transmission|coolant|alternator|differential|bearings?|radiator|suspension|hydraulic|piston|compressor)\b/i.test(inquiry)) return "CONTEXT";
 }
@@ -66,7 +71,8 @@ export function groundConsumer(inquiry: string, guidance: ConsumerGuidance, pass
   const inference = kind === "INPUT_OUTPUT" && manualInputOutputAnswer(inquiry, passage.text);
   if (inference && !guidance.nextChecks?.length) return { ...inference, urgency: "UNDETERMINED", sources: [passage.source] };
   const explanatory = asksForManualExplanation(kind);
-  if (explanatory && !guidance.sources.length && !guidance.nextChecks?.length) return {
+  const answersQuestion = passage.operatingPrinciple ? explanatory || kind === "IDENTIFICATION" : explanatory && !guidance.sources.length;
+  if (answersQuestion && !guidance.nextChecks?.length) return {
     urgency: "UNDETERMINED", title: passage.heading, detail: passage.text, sources: [passage.source],
   };
   // Background reading may accompany a case. A lexical match alone cannot establish its diagnosis.

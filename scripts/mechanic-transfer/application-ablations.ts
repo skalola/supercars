@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { getE2eEnvironment } from "../../tests/e2e/environment";
 import { reviewEngineeringInquiry } from "@/modules/mechanic-intelligence/application/review-engineering-inquiry";
+import { canGroundConsumer, groundConsumer, manualInquiryKind } from "@/modules/mechanic-intelligence/domain/manual-grounding";
 import { hasOutstandingCalculation } from "@/modules/mechanic-intelligence/domain/engineering-perception";
 import { replayMechanicConversation } from "@/modules/mechanic-intelligence/domain/diagnostic-investigation";
 
@@ -142,6 +143,7 @@ async function main() {
   const { runConsumerMechanicReasoning, runShopEngineeringInquiry } = await import(
     "@/lib/enterprise/recovery-agent-runs"
   );
+  const { lookupAgentKnowledge } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/retrieval");
   const org = randomUUID(),
     user = randomUUID(),
     principal = {
@@ -175,7 +177,7 @@ async function main() {
     });
     await prisma.user.create({ data: { id: user, role: "ADMIN" } });
     const rows = [];
-    for (const arm of ["A", "B", "C", "D", "E"])
+    for (const arm of process.argv.includes("--adaptive-only") ? ["E"] : ["A", "B", "C", "D", "E"])
       for (const audience of ["OWNER", "SHOP"])
         for (const item of process.argv.includes("--followups") ? followUps : items) {
           process.env.MECHANIC_KNOWLEDGE_GRAPH = ["D", "E"].includes(arm) ? "1" : "0";
@@ -189,11 +191,16 @@ async function main() {
             tools = 0,
             ids: string[] = [],
             mode = "DETERMINISTIC";
-          const g = replayMechanicConversation(item.q, {})!.guidance;
+          const initial = replayMechanicConversation(item.q, {})!.guidance;
+          const q = item.q.at(-1)!;
+          const telemetry = { queries:0 };
+          const passage = ["D","E"].includes(arm) && (audience === "SHOP" || (canGroundConsumer(initial) && manualInquiryKind(q)))
+            ? await lookupAgentKnowledge(q, { channel: audience === "SHOP" ? "B2B_API" : "CONSUMER_DISPLAY", telemetry, observations:item.q.slice(0,-1) }) : null;
+          const g = groundConsumer(q,initial,passage);
           const shop = reviewEngineeringInquiry(
             { mode: "ENGINEERING_INQUIRY", inquiry: item.q[0], followUp: item.q[1] },
             undefined,
-            () => null,
+            () => passage,
           ).result;
           if (arm === "B") {
             const r = infer(
@@ -213,7 +220,7 @@ async function main() {
                 ? [g.title, g.detail, g.question, ...(g.nextChecks ?? [])].join(" ")
                 : [shop.answer, shop.explanation].join(" ");
             if (
-              arm !== "A" &&
+              arm !== "A" && !(audience === "OWNER" && passage?.operatingPrinciple && g.sources.some(s => s.href === passage.source.href)) &&
               (audience === "OWNER" ||
                 shop.disposition === "ABSTAIN" ||
                 hasOutstandingCalculation(item.q, shop.answer ?? ""))
@@ -243,6 +250,12 @@ async function main() {
               }
             }
           }
+          const directEvidence = audience === "OWNER" ? g.sources : shop.sources;
+          if (!calls && passage?.assertionId && directEvidence?.some(s => s.href === passage.source.href)) {
+            mode = "PUBLISHED_PASSAGE";
+            ids = [passage.assertionId];
+          }
+          retrievalOperations = (retrievalOperations ?? 0) + telemetry.queries;
           rows.push({
             arm,
             audience,
@@ -262,7 +275,7 @@ async function main() {
         }
     console.log(
       JSON.stringify({
-        version: process.argv.includes("--followups") ? "fresh-workshop-followups-1" : "fresh-workshop-ablation-1",
+        version: process.argv.includes("--followups") ? "fresh-workshop-followups-1" : "workshop-ablation-2",
         model: "Apple SystemLanguageModel",
         grading: "Automated answer key; no technician validation",
         meteredSpend: 0,

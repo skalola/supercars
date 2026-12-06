@@ -1,3 +1,4 @@
+import { operatingPrincipleSubject } from "../../domain/operating-principle-index";
 import { directUnitConversion } from "../../domain/engineering-perception";
 import { units } from "../../domain/engineering-units";
 import { Prisma } from "@prisma/client";
@@ -32,6 +33,7 @@ export type PublishedEdge = {
   url: string;
   license: string;
   revision: string;
+  operatingPrinciple?: boolean;
 };
 
 const generalUse = ["EXPLAINED_BY", "DEPENDS_ON", "PRODUCES", "PERFORMS", "PART_OF"];
@@ -91,7 +93,9 @@ function access(context: KnowledgeContext) {
       WHERE n.status='PUBLISHED' AND NOT n.affirmed AND ns.active AND n.subject=a.subject AND n.predicate=a.predicate AND n.object=a.object
       AND n.scope IN (${Prisma.join(scopes)}) AND (ns."organizationId" IS NULL OR ns."organizationId"=${context.tenant ?? null}))`;
 }
-const projection = Prisma.sql`a.id,a.subject,a.predicate,a.object,a.scope,a.statement,a.conditions,a."publishedAt",a.locator,s.name,s.url,s.license,s.revision`;
+const civilianEdition = Prisma.sql`(a.author='policy:civilian-principles-v1' AND s.code='scd-civilian-principles' AND s.revision='1' AND s."organizationId" IS NULL)`;
+const projection = Prisma.sql`a.id,a.subject,a.predicate,a.object,a.scope,a.statement,a.conditions,a."publishedAt",a.locator,s.name,s.url,s.license,s.revision,
+  ${civilianEdition} AS "operatingPrinciple"`;
 export async function searchPublished(inquiry: string, context: KnowledgeContext, diagnostic = false) {
   if (process.env.MECHANIC_KNOWLEDGE_GRAPH !== "1") return [];
   const terms = searchExpression(inquiry, context);
@@ -106,13 +110,16 @@ export async function searchPublished(inquiry: string, context: KnowledgeContext
   if (!terms.length) return [];
   if (context.telemetry) context.telemetry.queries++;
   const expression = terms.join(" | ");
+  const concept = operatingPrincipleSubject(inquiry) ?? "";
+  const matchesConcept = Prisma.sql`(${civilianEdition} AND a.subject=${concept})`;
   return prisma.$queryRaw<
     PublishedEdge[]
   >`SELECT ${projection} FROM "MechanicAssertion" a JOIN "MechanicKnowledgeSource" s ON s.id=a."sourceId"
     CROSS JOIN to_tsquery('english',${expression}) q WHERE ${access(context)}
     AND a.predicate IN (${Prisma.join(diagnostic ? [...generalUse, "CAN_CAUSE", "CHECKED_BY", "REQUIRES"] : generalUse)})
-    AND to_tsvector('english',a.subject || ' ' || a.object || ' ' || a.statement) @@ q
-    ORDER BY ts_rank_cd(to_tsvector('english',a.subject || ' ' || a.object || ' ' || a.statement),q) DESC, a.id LIMIT 6`;
+    AND (a.author <> 'policy:civilian-principles-v1' OR ${matchesConcept})
+    AND (${matchesConcept} OR to_tsvector('english',a.subject || ' ' || a.object || ' ' || a.statement) @@ q)
+    ORDER BY ${matchesConcept} DESC, ts_rank_cd(to_tsvector('english',a.subject || ' ' || a.object || ' ' || a.statement),q) DESC, a.id LIMIT 6`;
 }
 
 export async function adjacentPublished(
@@ -140,13 +147,16 @@ export async function lookupAgentKnowledge(inquiry: string, context: KnowledgeCo
     const legacy = findArmyManualPassage(inquiry);
     return legacy ? { ...legacy, assertionId: null, assertionIds: [] as string[] } : null;
   }
-  if (!manualInquiryKind(inquiry) && !context.provider) return null;
+  const kind = manualInquiryKind(inquiry);
+  const identification = kind === "IDENTIFICATION";
+  if ((!kind && !context.provider) || (identification && !operatingPrincipleSubject(inquiry))) return null;
   const edges = await searchPublished(inquiry, context);
   const terms = new Set(searchExpression(inquiry, {}));
   const edge = edges.find((e) => {
     const words = new Set((e.subject + " " + e.object + " " + e.statement).toLowerCase().match(/[a-z0-9]+/g));
     if ([e.statement, ...e.conditions].join(" ").length > 950) return false;
-    return exactEndpoint(e, inquiryIdentifiers(inquiry)) || [...terms].filter((t) => words.has(t)).length >= 2;
+    if (identification) return e.operatingPrinciple === true;
+    return e.operatingPrinciple || exactEndpoint(e, inquiryIdentifiers(inquiry)) || [...terms].filter((t) => words.has(t)).length >= 2;
   });
   if (!edge) return null;
   const href = edge.locator.startsWith("https://") ? edge.locator : edge.url;
@@ -164,6 +174,7 @@ export async function lookupAgentKnowledge(inquiry: string, context: KnowledgeCo
     if (next) selected.push(next);
   }
   return {
+    operatingPrinciple: edge.operatingPrinciple,
     assertionId: edge.id,
     assertionIds: selected.map((row) => row.id),
     heading: edge.subject.slice(edge.subject.indexOf(":") + 1).replaceAll("-", " "),
@@ -181,7 +192,7 @@ export async function cognitivePassages(turns: readonly string[], context: Knowl
     source:{label:[e.name,e.revision,e.license,e.locator].join(" · "),href:e.locator.startsWith("https://")?e.locator:e.url}});
   const candidates=edges.flatMap(e => {
     const words=new Set((e.subject+" "+e.object+" "+e.statement).toLowerCase().match(/[a-z0-9]+/g));
-    if((terms.filter(t=>words.has(t)).length<2 && !exactEndpoint(e,inquiryIdentifiers(turns.at(-1) ?? ""))) || seen.has(e.statement))return [];
+    if((!e.operatingPrinciple && terms.filter(t=>words.has(t)).length<2 && !exactEndpoint(e,inquiryIdentifiers(turns.at(-1) ?? ""))) || seen.has(e.statement))return [];
     if(context.channel==="CONSUMER_DISPLAY" && (e.predicate==="CHECKED_BY" || e.predicate==="REQUIRES"))return [];
     const text=[e.statement,...e.conditions].join(" ");
     if (text.length > 440) return [];

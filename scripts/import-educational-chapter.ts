@@ -4,6 +4,17 @@ import { storeEducationalChapter } from "@/modules/mechanic-intelligence/infrast
 
 async function main() {
   const [file, flag, ...extra] = process.argv.slice(2);
+  if (file === "--source" && flag === "civilian-principles") {
+    if (extra.length && (extra.length !== 1 || extra[0] !== "--apply")) throw Error("Use --apply or preview only");
+    const { civilianPrinciples } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/civilian-principles");
+    const { prisma } = await import("@/lib/prisma");
+    try {
+      console.log(JSON.stringify(await civilianPrinciples(extra[0] === "--apply")));
+    } finally {
+      await prisma.$disconnect();
+    }
+    return;
+  }
   if (file === "--source") {
     if (
       !["boost-bar", "boost-liter", "synthetic-v1", "synthetic-v2"].some((key) => key === flag) ||

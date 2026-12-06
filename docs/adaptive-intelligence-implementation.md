@@ -2,6 +2,30 @@
 
 The development branch demonstrates an automated source-to-skill lifecycle for two objective operations. Broad diagnostic release remains gated. The local model was Apple's on-device SystemLanguageModel, using the application's Groq request schema, validation, ledger and settlement through an intercepted transport. No hosted Groq inference or production database was used.
 
+## Workshop retrieval follow-up
+
+Both agents scored 12/12 on the previous workshop panel, up from 8/12. The three previously missing definitions were present in the civilian TM 9-8000 snapshot, but had no published assertions the agents could use. The repeated-fuse inquiry exposed an existing safety requirement that neither application returned for the wording used. The owner and shop now share access to a pinned edition of six original, page-linked summaries covering alignment, air conditioning, differential operation and coolant regulation. Both use the existing fuse type and rating guidance even when the graph is disabled.
+
+The importer verifies the edition hash and the digest of each supporting excerpt. The publication transaction applies the same conflict and withdrawal checks as the unit adapter. The edition supplies vocabulary for finding a named component or identifying it by function. PostgreSQL enforces the current source, channel, scope and provider grants before returning the statement. The full archive retains its existing rights. The validation establishes provenance and byte integrity. It provides no independent engineering validation of the summaries.
+
+| Local comparison, per audience | Before publishing the six summaries | Normal search | Correct passage supplied |
+| --- | ---: | ---: | ---: |
+| Four previous misses | 1/4 | 4/4 | 4/4 |
+| Six additional prompts | 1/6 | 6/6 | 6/6 |
+| Three unsupported or alternate configurations excluded | 3/3 | 3/3 | 3/3 |
+
+The before-publication arm already included the fuse fix. In the first run, the coolant-valve question failed even with the reference supplied. The classifier was treating an embedded “how much” clause as a numerical inquiry. Both agents now distinguish that construction from a request for a specification. The six transfer questions include that retest. All scoring was automated, and all questions in this comparison are now development regressions. The three controls measure exclusion of an inapplicable summary.
+
+In the final 12-question run, both agents used six local model calls each. The four recovered answers used zero. Each agent used one graph query per published definition and zero for the fuse response. Those four paths took 2–35 ms in the local service harness. A separate Chromium check submitted all four through the guest mobile interface and the authenticated shop HTTP endpoint. It checked the displayed sources, API answers and one usage unit per shop inquiry. Withdrawing the source in a disposable schema removed the same assertion from display and provider context for both channels.
+
+Use the existing chapter importer with `--source civilian-principles` to preview and `--apply` to publish to the selected database. The paired evaluation is `scripts/mechanic-transfer/workshop-principles.ts` and requires a fresh, disposable local schema because its final check withdraws the edition. Use `scripts/mechanic-transfer/application-ablations.ts --adaptive-only` for the complete adaptive workshop panel after publishing the edition and the existing unit skills. The updated runner includes the same direct passage lookup used by the guest interface and shop API.
+
+[Paired answers and withdrawal evidence](../examples/mechanic-training/adaptive-implementation/workshop-principles-comparison.json) · [Complete workshop answers, calls and latency](../examples/mechanic-training/adaptive-implementation/workshop-principles-regression.json)
+
+Verification passed 1,237 unit tests and the production-mode build in the working checkout. A clean export of the staged code passed TypeScript and its 986 unit tests. Playwright passed 194 tests with the graph disabled. All four graph-only tests passed with the graph enabled, along with 16 repeated partner API regressions. The browser suite caught an early version of the fuse rule that interrupted the existing driver follow-up. After narrowing the rule, the assistant preserves the switched-blower investigation and still answers requests for a larger fuse.
+
+The owner-sealed blind A1–A8 gate, configuration-specific coverage and independent field outcomes remain open. The following measurements describe the earlier baseline.
+
 ## What changed since the audited revision
 
 The local checkout already contained a bounded tool planner, a published assertion graph, a consented episode store and a test-key shop inquiry. The older two-system selector still serves its narrower path. The fixed development assessment now returns 36 correct and two unanswered across 38 questions. The remaining items are A1.A.9 and A6.B.11. That repeatedly used assessment and the fresh workshop probes measure different things. Neither establishes ASE exam performance.

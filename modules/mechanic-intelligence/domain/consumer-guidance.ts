@@ -30,7 +30,7 @@ import { getHvacFamilyGuidance, getWindshieldVisibilityGuidance } from "./hvac-f
 import { getTireDamageGuidance } from "./wheel-tire-guidance";
 import { getSteeringSuspensionGuidance } from "./steering-suspension-guidance";
 import { getBrakeGuidance } from "./brake-guidance";
-import { getElectricalCircuitGuidance, reportsElectricalSmoke } from "./electrical-circuit-guidance";
+import { fuseProtectionGuidance, getElectricalCircuitGuidance, reportsElectricalSmoke } from "./electrical-circuit-guidance";
 import { getStartingChargingGuidance } from "./starting-charging-guidance";
 import { getCoolingConfigurationQuestion, reportsActiveTemperatureWarning } from "./cooling-guidance";
 import { getAirAndBoostGuidance, getAirConfigurationQuestion } from "./air-and-boost-guidance";
@@ -245,6 +245,8 @@ function evaluateConsumerGuidance(rawSymptom: string, rawFollowUp: string | unde
   if (blockDeck) return blockDeck;
   const mechanicalMeasurement = getMechanicalMeasurementGuidance(rawFollowUp ?? rawSymptom, rawFollowUp ? rawSymptom : undefined, observations);
   if (mechanicalMeasurement) return mechanicalMeasurement;
+  const protection = fuseProtectionGuidance(followUp ?? symptom, symptom);
+  if (protection) return protection;
   if (electricalCircuit) return electricalCircuit;
   if (startingCharging) return startingCharging;
   if (circuitMeasurement) return circuitMeasurement;

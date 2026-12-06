@@ -405,3 +405,44 @@ test("shop API meters transmission tests and module configuration checks", async
     await db.$disconnect();
   }
 });
+
+test("the guest assistant and metered shop API explain published operating principles and protect a recurring fuse", async ({page, request}) => {
+  test.skip(process.env.MECHANIC_KNOWLEDGE_GRAPH !== "1", "Requires graph rollout");
+  const { getE2eEnvironment } = await import("./environment");
+  process.env.DATABASE_URL = getE2eEnvironment().databaseUrl;
+  const { createRequire } = await import("node:module");
+  const { civilianPrinciples } = createRequire(__filename)(
+    "../../modules/mechanic-intelligence/infrastructure/knowledge/civilian-principles"
+  ) as typeof import("../../modules/mechanic-intelligence/infrastructure/knowledge/civilian-principles");
+  await civilianPrinciples(true);
+  const db = fixtureDatabase(), id = randomUUID(), operation = "mechanic.engineering.review";
+  const cases = [
+    ["Both tire tops lean out. Which wheel angle does that describe?", /positive camber/i, "643"],
+    ["Which coil removes moisture from the air entering the passenger compartment?", /cold fins.*moisture/i, "720"],
+    ["What mechanism lets a clutch-type limited-slip differential reduce the speed difference between its axle outputs?", /friction between clutch surfaces/i, "566"],
+    ["My radio fuse popped. Can I use a higher-rated one?", /do not bypass it, fit a larger fuse/i, ""],
+  ] as const;
+  try {
+    const headers = await setupPartner(db, id, "mechanic:read", operation, cases.length);
+    await page.setViewportSize({width:375,height:740});
+    for (const [i,[inquiry,expected,sourcePage]] of cases.entries()) {
+      await page.goto("/mechanic");
+      await page.getByRole("textbox", {name:"What’s happening with your car?"}).fill(inquiry);
+      await page.getByRole("button",{name:"Send message"}).click();
+      await expect(page.getByRole("log").getByText(expected).first()).toBeVisible();
+      const response = await request.post(evaluate, {headers, data:{product:"MECHANIC",vehicle,input:{mode:"ENGINEERING_INQUIRY",inquiry}}});
+      expect(response.status()).toBe(200);
+      const result = await response.json();
+      expect(result).toMatchObject({data:{providerRequests:0,result:{disposition:"ANSWERED"}},usage:{remaining:cases.length-i-1,units:1}});
+      expect(result.data.result.explanation).toMatch(expected);
+      if (sourcePage) {
+        await page.getByText("Sources and references").last().click();
+        await expect(page.locator('a[href$="#page=' + sourcePage + '"]').last()).toBeVisible();
+        expect(result.data.result.sources[0].href).toMatch(new RegExp("#page="+sourcePage+"$"));
+      }
+    }
+  } finally {
+    await db.enterpriseOrganization.deleteMany({where:{id}});
+    await db.$disconnect();
+  }
+});

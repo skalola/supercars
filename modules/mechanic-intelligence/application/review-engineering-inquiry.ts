@@ -1,3 +1,4 @@
+import { fuseProtectionGuidance } from "../domain/electrical-circuit-guidance";
 import { getConsumerGuidance } from "../domain/consumer-guidance";
 import { findArmyManualPassage } from "../infrastructure/army-manual-retrieval";
 import { asksForManualExplanation, manualInputOutputAnswer, manualInquiryKind } from "../domain/manual-grounding";
@@ -52,6 +53,9 @@ export function reviewEngineeringInquiry(input: Inquiry, vehicle?: Configuration
   const update = input.followUp ? readInquiryMessage(input.followUp) : undefined;
   const source = update?.references.length ? update : initial;
   const references = [...source.references, ...(input.reference ? [input.reference] : [])];
+  const protection = !initial.choices && !references.length && fuseProtectionGuidance(update?.stem ?? initial.stem, initial.stem);
+  if (protection) return { mode: input.mode, providerRequests: 0, result: { disposition: "ANSWERED" as const,
+    answer: protection.title, explanation: protection.detail, sources: protection.sources } };
   const referenced = referencedMeasurement(references, source.stem, source === initial ? update?.stem : undefined);
   const evaluated = evaluateInquiry({ ...input, inquiry: initial.stem, followUp: update?.stem }, vehicle)
     ?? referenced;
@@ -69,7 +73,7 @@ export function reviewEngineeringInquiry(input: Inquiry, vehicle?: Configuration
       const inference = kind === "INPUT_OUTPUT" && manualInputOutputAnswer(inquiry, passage.text);
       if (inference) return { mode: input.mode, providerRequests: 0,
         result: { disposition: "ANSWERED" as const, answer: inference.title, explanation: inference.detail, sources } };
-      if (asksForManualExplanation(kind)) return { mode: input.mode, providerRequests: 0,
+      if (asksForManualExplanation(kind) || (kind === "IDENTIFICATION" && passage.operatingPrinciple)) return { mode: input.mode, providerRequests: 0,
         result: { disposition: "ANSWERED" as const, answer: passage.heading, explanation: passage.text, sources } };
       return { mode: input.mode, providerRequests: 0, result: { disposition: "ABSTAIN" as const,
         answer: null, explanation: missing, sources } };

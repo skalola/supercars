@@ -11,6 +11,21 @@ const totalBlackout = /\b(?:all (?:the )?(?:electrical power|electrics) (?:cuts?
 const onRoad = /\b(?:while (?:i (?:was|am) )?driving|on the highway|at speed)\b/i;
 const drivingReply = /^(?:(?:yes|only)[, ]+)?(?:(?:it|this) (?:happens?|happened) )?(?:while (?:i (?:was|am) )?driving|on the highway|at speed)[.! ]*$/i;
 
+// A request to uprate a protective device can be answered without diagnosing a failed load.
+export function fuseProtectionGuidance(current: string, previous = ""): ConsumerGuidance | undefined {
+  if (!/\bfuses?\b/i.test(current + " " + previous)) return;
+  const unsafeSubstitution = /\b(?:larger|bigger|stronger|heavier|higher(?:[- ](?:amp(?:erage)?|rated|rating))?)\s+(?:one|fuse)\b|\b(?:upsize|uprate|bypass)\s+(?:it|(?:the |this |that )?fuse)\b/i.test(current);
+  if (!unsafeSubstitution) return;
+  if (tractionCircuit.test(current + " " + previous)) return {
+    urgency: "UNDETERMINED", title: "Leave the high-voltage protective device closed",
+    detail: "Do not bypass or uprate it. Have a qualified high-voltage technician identify the protected circuit.",
+    sources: [{ label: "NHTSA electric and hybrid vehicle safety", href: "https://www.nhtsa.gov/vehicle-safety/electric-and-hybrid-vehicles" }],
+  };
+  const guidance = describeFamilyGuidance(electricalCircuitEvidence["fuse-repeatedly-opens"]);
+  return { ...guidance, title: "Use the specified fuse type and rating",
+    detail: guidance.detail + " If the correct fuse opens again, a short circuit or an overloaded device could be drawing excessive current. The open fuse alone cannot distinguish them." };
+}
+
 export function reportsElectricalSmoke(message: string) {
   return message.split(/[.!?;,\n]|\b(?:but|and)\b/i).some((clause) => {
     const smoke = /\b(?:smoke (?:is )?(?:coming |pouring )?from (?:the )?(?:fuse ?box|fuse panel|wiring harness|dashboard|(?:dash |cabin |air )?vents?)|(?:(?:traction |high[- ]voltage |ev )?battery|fuse ?box|fuse panel|wiring harness) (?:is |started )?smoking)\b/i.exec(clause);
