@@ -1,0 +1,18 @@
+{"kind":"start","driverSha256":"47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094","questionsSha256":"f8271c4a6900e0e1267457798e14c4c7b2c413a406d70be82227117aa4104c50","system":"Answer the vehicle question concisely.","startedAt":"2026-12-06T18:49:28.774Z"}
+{"kind":"reply","audience":"OWNER","domain":"A1","answer":"No, it does not satisfy the maximum. There is a margin of 0.6 A left.","input":52,"output":34,"ms":1691}
+{"kind":"reply","audience":"OWNER","domain":"A2","answer":"No","input":58,"output":14,"ms":1409}
+{"kind":"reply","audience":"OWNER","domain":"A3","answer":"No, you cannot calculate shaft power from the torque figure alone. Additional information, such as the engine speed or an operating speed range, is required to determine the shaft power.","input":44,"output":48,"ms":1732}
+{"kind":"reply","audience":"OWNER","domain":"A4","answer":"0.80 V","input":63,"output":18,"ms":1417}
+{"kind":"reply","audience":"OWNER","domain":"A5","answer":"No, the values alone do not prove sensor error. The difference in temperature between the stored scan value and the thermometer reading could be due to several factors, such as environmental temperature changes, sensor calibration issues, or measurement errors. Additional data or context, such as the sensor's calibration history or environmental conditions during the measurement, would be needed to determine if the sensor is faulty.","input":51,"output":89,"ms":2326}
+{"kind":"reply","audience":"OWNER","domain":"A6","answer":"6 meters","input":43,"output":15,"ms":1370}
+{"kind":"reply","audience":"OWNER","domain":"A7","answer":"No","input":44,"output":14,"ms":1327}
+{"kind":"reply","audience":"OWNER","domain":"A8","answer":"12.2 V","input":60,"output":18,"ms":1451}
+{"kind":"reply","audience":"SHOP","domain":"A1","answer":"No, it does not satisfy the maximum. There is a margin of 0.6 A left.","input":52,"output":34,"ms":1570}
+{"kind":"reply","audience":"SHOP","domain":"A2","answer":"No","input":58,"output":14,"ms":1320}
+{"kind":"reply","audience":"SHOP","domain":"A3","answer":"No, you cannot calculate shaft power from the torque figure alone. Additional information, such as the engine speed or an operating speed range, is required to determine the shaft power.","input":44,"output":48,"ms":1858}
+{"kind":"reply","audience":"SHOP","domain":"A4","answer":"0.80 V","input":63,"output":18,"ms":1813}
+{"kind":"reply","audience":"SHOP","domain":"A5","answer":"No, the values alone do not prove sensor error. The difference in temperature between the stored scan value and the thermometer reading could be due to several factors, such as environmental temperature changes, sensor calibration issues, or measurement errors. Additional data or context, such as the sensor's calibration history or environmental conditions during the measurement, would be needed to determine if the sensor is faulty.","input":51,"output":89,"ms":1355}
+{"kind":"reply","audience":"SHOP","domain":"A6","answer":"6 meters","input":43,"output":15,"ms":1313}
+{"kind":"reply","audience":"SHOP","domain":"A7","answer":"No","input":44,"output":14,"ms":1294}
+{"kind":"reply","audience":"SHOP","domain":"A8","answer":"12.2 V","input":60,"output":18,"ms":1468}
+{"kind":"end","at":"2026-12-06T18:49:53.564Z"}

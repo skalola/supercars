@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "A 12 V DC supply powers three 4 ohm resistors in a single chain without branches. Calculate source current and show the electrical steps.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A2",
+    "question": "Two identical 16 ohm loads are each connected directly between a 24 V supply and return. How much electrical current do both draw together?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A3",
+    "question": "Output current varies from 0.4 to 0.7 A through a load whose DC terminal voltage remains 20 V. What interval bounds its input power?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A4",
+    "question": "The pressure difference over an ideal 100 mm² test piston varies between 0.6 and 0.8 MPa. What interval of piston force should we report?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A5",
+    "question": "A motor is specified to run somewhere between 1000 and 1500 rpm. Does that alone determine its shaft torque or mechanical output power?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A6",
+    "question": "The first branch on one vehicle has a measured resistance. The second branch on a separate vehicle has a measured current. May I multiply those to get the voltage of the first branch?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A7",
+    "question": "My test rig delivers a stable 2.5 L/min into a container. How many litres will it deliver in 90 seconds?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A8",
+    "question": "The fuse has a 7.5 A marking and blew on a prior drive. Does that establish a precise 7.5 A current peak or the failed component?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  }
+]

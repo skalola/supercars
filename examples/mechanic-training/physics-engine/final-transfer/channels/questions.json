@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "The vibration pickup logged 0.006 seconds between two edges. Convert the time gap to milliseconds.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A2",
+    "question": "Our load computer accepts inputs in A. The drive controller logged 420 mA on its reference circuit. What value belongs in that field?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A3",
+    "question": "A test bag captured 1.85 L of discharge. Enter the volume in millilitres.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A4",
+    "question": "My manifold temperature probe reads 68 °F. What actual temperature is that in °C?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A5",
+    "question": "A length of 12500 µm is marked on the fixture drawing. What does that represent in mm?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A6",
+    "question": "My meter printed 0.74 without the selector position, unit or symbol. Does that prove there is 0.74 V on the feed?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A7",
+    "question": "The customer has engine speed in rpm but wants the car's road speed. Is engine rpm enough by itself? Name the additional relationships.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A8",
+    "question": "A test drive changes air temperature from 5 °C to 20 °C. What was the rise in kelvins?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  }
+]

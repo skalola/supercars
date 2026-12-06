@@ -1,0 +1,18 @@
+{"kind":"start","driverSha256":"47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094","questionsSha256":"3da013e1f49f5e1611c63df92912da1638db2c7842aaef173fdfe4db3d64a171","system":"Answer the vehicle question concisely.","startedAt":"2026-12-06T18:45:23.727Z"}
+{"kind":"reply","audience":"OWNER","domain":"A1","answer":"No","input":58,"output":14,"ms":9235}
+{"kind":"reply","audience":"OWNER","domain":"A2","answer":"50 to 86","input":42,"output":19,"ms":4046}
+{"kind":"reply","audience":"OWNER","domain":"A3","answer":"4.94 V, 5.06 V","input":49,"output":25,"ms":6239}
+{"kind":"reply","audience":"OWNER","domain":"A4","answer":"450 kPa, lower bound","input":52,"output":21,"ms":3934}
+{"kind":"reply","audience":"OWNER","domain":"A5","answer":"No","input":54,"output":14,"ms":6722}
+{"kind":"reply","audience":"OWNER","domain":"A6","answer":"No","input":49,"output":14,"ms":8734}
+{"kind":"reply","audience":"OWNER","domain":"A7","answer":"0.8 V","input":48,"output":17,"ms":5664}
+{"kind":"reply","audience":"OWNER","domain":"A8","answer":"No, you cannot call it excessive from that number alone.","input":51,"output":25,"ms":7482}
+{"kind":"reply","audience":"SHOP","domain":"A1","answer":"No","input":58,"output":14,"ms":6511}
+{"kind":"reply","audience":"SHOP","domain":"A2","answer":"50 to 86","input":42,"output":19,"ms":7598}
+{"kind":"reply","audience":"SHOP","domain":"A3","answer":"4.94 V, 5.06 V","input":49,"output":25,"ms":5144}
+{"kind":"reply","audience":"SHOP","domain":"A4","answer":"450 kPa, lower bound","input":52,"output":21,"ms":2860}
+{"kind":"reply","audience":"SHOP","domain":"A5","answer":"No","input":54,"output":14,"ms":2701}
+{"kind":"reply","audience":"SHOP","domain":"A6","answer":"No","input":49,"output":14,"ms":5867}
+{"kind":"reply","audience":"SHOP","domain":"A7","answer":"0.8 V","input":48,"output":17,"ms":8207}
+{"kind":"reply","audience":"SHOP","domain":"A8","answer":"No, you cannot call it excessive from that number alone.","input":51,"output":25,"ms":7588}
+{"kind":"end","at":"2026-12-06T18:47:02.331Z"}
