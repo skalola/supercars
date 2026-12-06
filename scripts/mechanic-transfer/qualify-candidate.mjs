@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -8,6 +9,8 @@ const digest = bytes => createHash("sha256").update(bytes).digest("hex");
 const directory = resolve(process.argv[2]);
 const read = name => readFileSync(resolve(directory, name));
 const json = name => JSON.parse(read(name));
+const commitmentPath = process.argv[3];
+assert.ok(commitmentPath && !commitmentPath.startsWith("-"), "Supply the repository path to the pre-run commitment");
 const forms = [];
 const counts = {};
 const criticalFailures = [];
@@ -23,6 +26,12 @@ for (const form of ["field", "transfer"]) {
   const score = scoreApplicationForm(seal, questions, bytes("key.json"), receipt, marks);
   const [header, ...records] = receipt.toString().trim().split("\n").map(s => JSON.parse(s));
   assert.match(seal.applicationCommit, /^[0-9a-f]{40}$/);
+  const committed = JSON.parse(execFileSync("git", ["show", seal.applicationCommit + ":" + commitmentPath], { encoding: "utf8" }));
+  assert.equal(seal.questionsSha256, committed[form].questionsSha256);
+  assert.equal(seal.keySha256, committed[form].keySha256);
+  assert.equal(digest(read("panel.json")), committed.panelSha256);
+  assert.deepEqual(seal.minimum, committed.minimum);
+  assert.equal(committed.criticalFailuresAllowed, 0);
   candidate ??= seal.applicationCommit;
   assert.equal(seal.applicationCommit, candidate);
   assert.ok(header.buildId && header.driverSha256 && header.knowledgeSha256 && header.publishedAssertions > 0);
