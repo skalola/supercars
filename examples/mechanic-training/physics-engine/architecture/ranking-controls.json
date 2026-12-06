@@ -1,0 +1,128 @@
+[
+  {
+    "q": "An ohmic DC load has 12 V across the terminals, draws 2 A and measures 6 ohms. What is its power?",
+    "target": "power",
+    "roles": [
+      "REPORTED",
+      "MEASUREMENT",
+      "REPORTED"
+    ],
+    "paths": [
+      [
+        [
+          "dc-power"
+        ],
+        [
+          "q0",
+          "q1"
+        ],
+        false,
+        false,
+        24
+      ]
+    ],
+    "conflict": false,
+    "actual": "power: 24 W",
+    "priority": [
+      "q0",
+      "q1"
+    ],
+    "equalWeights": [
+      "q0",
+      "q1"
+    ],
+    "illustrativeWeights": [
+      "q0",
+      "q1"
+    ]
+  },
+  {
+    "q": "Across a DC load one estimate is 12 V. A meter logged 12 V at the same terminals. Operating current was measured at 2 A. What is its power?",
+    "target": "power",
+    "roles": [
+      "ESTIMATE",
+      "MEASUREMENT",
+      "MEASUREMENT"
+    ],
+    "paths": [
+      [
+        [
+          "dc-power"
+        ],
+        [
+          "q0",
+          "q2"
+        ],
+        false,
+        true,
+        24
+      ],
+      [
+        [
+          "dc-power"
+        ],
+        [
+          "q1",
+          "q2"
+        ],
+        false,
+        false,
+        24
+      ]
+    ],
+    "conflict": false,
+    "actual": "power: approximately 24 W",
+    "priority": [
+      "q0",
+      "q2"
+    ],
+    "equalWeights": [
+      "q1",
+      "q2"
+    ],
+    "illustrativeWeights": [
+      "q1",
+      "q2"
+    ]
+  },
+  {
+    "q": "Across a DC load one estimate is 8 V. A meter logged 12 V at the same terminals. Operating current was measured at 2 A. What is its power?",
+    "target": "power",
+    "roles": [
+      "ESTIMATE",
+      "MEASUREMENT",
+      "MEASUREMENT"
+    ],
+    "paths": [
+      [
+        [
+          "dc-power"
+        ],
+        [
+          "q0",
+          "q2"
+        ],
+        false,
+        true,
+        16
+      ],
+      [
+        [
+          "dc-power"
+        ],
+        [
+          "q1",
+          "q2"
+        ],
+        false,
+        false,
+        24
+      ]
+    ],
+    "conflict": true,
+    "actual": "The observations imply inconsistent results",
+    "priority": "withheld",
+    "equalWeights": "withheld",
+    "illustrativeWeights": "withheld"
+  }
+]

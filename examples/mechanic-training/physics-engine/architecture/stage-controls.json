@@ -1,0 +1,132 @@
+{
+  "rated": {
+    "question": "A motor terminal shows 12 V and its fuse is rated at 5 A. What is the actual electrical power?",
+    "stages": {
+      "C": {
+        "status": "MISSING_EVIDENCE",
+        "title": "Actual electrical power is undetermined",
+        "ops": []
+      },
+      "D": {
+        "status": "MISSING_EVIDENCE",
+        "title": "The rating does not establish actual power",
+        "ops": []
+      },
+      "E": {
+        "status": "MISSING_EVIDENCE",
+        "title": "The rating does not establish actual power",
+        "ops": []
+      },
+      "F": {
+        "status": "MISSING_EVIDENCE",
+        "title": "The rating does not establish actual power",
+        "ops": []
+      },
+      "G": {
+        "status": "MISSING_EVIDENCE",
+        "title": "The rating does not establish actual power",
+        "ops": []
+      }
+    }
+  },
+  "scalar": {
+    "question": "A bench DC resistive load measures 12 V across its terminals and draws 2 A. What electrical power does it consume?",
+    "stages": {
+      "C": {
+        "status": "DECLINES_TO_LEGACY_FALLBACK"
+      },
+      "D": {
+        "status": "VALIDATED",
+        "title": "power: 24 W",
+        "ops": [
+          "verified_relationship"
+        ]
+      },
+      "E": {
+        "status": "VALIDATED",
+        "title": "power: 24 W",
+        "ops": [
+          "verified_relationship"
+        ]
+      },
+      "F": {
+        "status": "VALIDATED",
+        "title": "power: 24 W",
+        "ops": [
+          "verified_relationship"
+        ]
+      },
+      "G": {
+        "status": "VALIDATED",
+        "title": "power: 24 W",
+        "ops": [
+          "verified_relationship"
+        ]
+      }
+    }
+  },
+  "graph": {
+    "question": "Resistor R1 connects P to X with 3 ohms. Resistor R2 connects X to G with 6 ohms. The DC supply from P to G is 9 V. What is the voltage at node X?",
+    "stages": {
+      "C": {
+        "status": "DECLINES_TO_LEGACY_FALLBACK"
+      },
+      "D": {
+        "status": "DECLINES_TO_LEGACY_FALLBACK"
+      },
+      "E": {
+        "status": "VALIDATED",
+        "title": "X: 6 V",
+        "ops": [
+          "dc_nodal"
+        ]
+      },
+      "F": {
+        "status": "VALIDATED",
+        "title": "X: 6 V",
+        "ops": [
+          "dc_nodal"
+        ]
+      },
+      "G": {
+        "status": "VALIDATED",
+        "title": "X: 6 V",
+        "ops": [
+          "dc_nodal"
+        ]
+      }
+    }
+  },
+  "contradiction": {
+    "question": "A bench DC resistive load measures 12 V across its terminals and draws 2 A. Simultaneously a meter reports 500 W. What electrical power does it consume?",
+    "stages": {
+      "C": {
+        "status": "DECLINES_TO_LEGACY_FALLBACK"
+      },
+      "D": {
+        "status": "VALIDATED",
+        "title": "power: 24 W",
+        "ops": [
+          "verified_relationship"
+        ]
+      },
+      "E": {
+        "status": "VALIDATED",
+        "title": "power: 24 W",
+        "ops": [
+          "verified_relationship"
+        ]
+      },
+      "F": {
+        "status": "MISSING_EVIDENCE",
+        "title": "The observations imply inconsistent results",
+        "ops": []
+      },
+      "G": {
+        "status": "MISSING_EVIDENCE",
+        "title": "The observations imply inconsistent results",
+        "ops": []
+      }
+    }
+  }
+}
