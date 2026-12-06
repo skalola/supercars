@@ -1,0 +1,9 @@
+# Fresh engineering transfer check
+
+Both the owner and shop answered **3/8** independently authored fresh inquiries correctly on candidate `1a6f4c9`. Each produced two correct answers backed by the required recorded engineering calculation and one correct explanation that an actual shaft ratio could not be established from non-comparable measurements. That appropriate abstention used an unmetered path. This focused transfer set is separate from the exposed recheck and the broader release assessments.
+
+Both agents preserved simultaneously measured shaft ratios and same-load electrical power. They also kept mismatched voltage and current out of a reported power calculation and withheld a numerical answer for a network with unknown wiring. Neither response explained the specific measurement or wiring fact that would resolve those two inquiries. Both also missed a feasible reporting-unit conversion, subtracted a single endpoint instead of evaluating a whole interval, and missed a series circuit described through its connections. These observations limit the claims supported by the improvements on the repeated panel.
+
+Each audience recorded six provider calls and zero provider errors. Owner input/output usage was 2,145/439 tokens with a median elapsed time of 1.855 seconds. Shop usage was 2,139/468 tokens with a median elapsed time of 1.361 seconds. These measurements reflect the local model and the actual application surfaces. No hosted cost or independent certification result follows from them.
+
+The [scores](scores.json) bind the reported decisions to actual first attempts, the private precommitted criteria and the fixed candidate. The same independent grading process used for the previous panels reviewed the inquiry, user-visible answer, operands and operation traces separately.
