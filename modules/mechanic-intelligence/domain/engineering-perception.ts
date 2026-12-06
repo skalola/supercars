@@ -35,6 +35,17 @@ function extractReadings(turns: readonly string[]) {
   const readings: NumericObservation[] = [];
   turns.forEach((text, turn) => {
     const series = orderedReadings(text);
+    // Bracket notation puts the shared unit after the closing delimiter.
+    // Retain each endpoint as an observation, including its exact source span.
+    const brackets = new RegExp("([\\[(])\\s*([+−-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+))\\s*,\\s*([+−-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+))\\s*([)\\]])\\s*("+measurementUnits.map(escape).join("|")+")(?![\\w²³/])","gu");
+    for (const match of text.matchAll(brackets)) {
+      const unit = canonicalUnit(match[5]);
+      if (!unit) continue;
+      const comma=match[0].indexOf(",");
+      for (const [token,start] of [[match[2],match[0].indexOf(match[2])],[match[3],match[0].indexOf(match[3],comma+1)]] as const) {
+        readings.push({id:"",turn,unit,value:Number(token.replace("−","-")),start:match.index!+start,end:match.index!+start+token.length,quote:token,unitInherited:true});
+      }
+    }
     for (const m of text.matchAll(quantities)) {
       const unit = canonicalUnit(m[2]),
         value = Number(m[1].replaceAll(",", "").replace("−", "-"));
@@ -79,7 +90,7 @@ function extractReadings(turns: readonly string[]) {
       });
     }
   });
-  return readings;
+  return readings.sort((a,b)=>a.turn-b.turn || a.start-b.start).map((q,i)=>({...q,id:"q"+i}));
 }
 // Keep the original reading and its source coordinates. Only live operands
 // may be passed to a tool. Ambiguous corrections invalidate competing operands.
@@ -168,7 +179,8 @@ export function hasEngineeringQuantities(turns: readonly string[]) {
 }
 export function hasOutstandingCalculation(turns: readonly string[], existingAnswer = "") {
   const latest = turns.at(-1) ?? "";
-  return /\b(?:calculate|convert|compute)\b/i.test(latest)
+  const quantitativeAsk = /\b(?:calculate|convert|compute|how (?:many|much)|(?:express|report|give) (?:both |the )?(?:interval|range|bounds)|(?:what|which) (?:is |was )?(?:the |its )?(?:actual |electrical |net |equivalent )?(?:resistance|power|force|voltage|current)|(?:range|interval) in)\b/i;
+  return quantitativeAsk.test(latest)
     && !/\b(?:factory|specification|torque spec|safe to|should I drive)\b/i.test(latest)
     && engineeringObservations([latest]).length > 0
     && !engineeringObservations([existingAnswer]).length && !workshopComparisonPair(latest);
@@ -208,6 +220,7 @@ export function cognitiveEligible(
     audience === "SHOP" || (nativeInquiry && !guidance.topic) ||
     (turns.length === 1 && asksForManualExplanation(manualInquiryKind(turns[0])) &&
       !!(operatingPrincipleSubject(turns[0]) || workshopTheorySubject(turns[0]))) ||
+    /\b(?:symbolically|rearrange the equation)\b/i.test(turns.at(-1) ?? "") ||
     hasEngineeringQuantities(turns) ||
     (/\bconvert\b/i.test(turns.at(-1) ?? "") && engineeringObservations(turns).length > 0)
   )

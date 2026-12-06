@@ -16,6 +16,9 @@ export const units: Record<string, string> = {
   psi: "pressure",
   m: "length",
   mm: "length",
+  "µm":"length",
+  "kΩ":"resistance",
+  "kJ":"energy",
   cm: "length",
   in: "length",
   ft: "length",
@@ -56,6 +59,7 @@ export const units: Record<string, string> = {
 };
 const aliases: Record<string, string> = {
   millivolt: "mV", millivolts: "mV", milliamp: "mA", milliamps: "mA", milliamperes: "mA",
+  micrometres:"µm", micrometers:"µm", microns:"µm", um:"µm", kiloohms:"kΩ", kohm:"kΩ",
   millimeters: "mm", millimetres: "mm", centimeters: "cm", centimetres: "cm", inches: "in",
   metres: "m", meters: "m", "degrees Celsius": "°C", "degrees Fahrenheit": "°F", Celsius: "°C", Fahrenheit: "°F",
   second: "s", seconds: "s", sec: "s", secs: "s",

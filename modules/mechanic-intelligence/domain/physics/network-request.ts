@@ -1,0 +1,249 @@
+import { convertPhysicalUnit } from "../engineering-tools";
+import { resistorConnections } from "../resistor-topology";
+import { solveDCNetwork, type Resistor } from "./dc-network";
+import type { PhysicsProblem } from "./problem";
+
+const label = "([A-Z][A-Z0-9_]{0,7}|[0-9]{1,2})";
+const pair = new RegExp(
+  "\\b(?:between|across|from|connects?)\\s+(?:(?:node|terminal|pin|point)s?\\s+)?" +
+    label +
+    "\\s*(?:and|to|[-–])\\s*(?:(?:node|terminal|pin|point)\\s+)?" +
+    label +
+    "\\b",
+);
+const shorthand = new RegExp(
+  "\\b" + label + "\\s*(?:[-–→]|to)\\s*" + label + "\\b",
+);
+const endpoints = (s: string) => pair.exec(s) ?? shorthand.exec(s);
+export function networkRequest(p: PhysicsProblem) {
+  const resistors = p.active.filter((q) => q.dimension === "resistance");
+  const text = p.turns.join(" ");
+  if (
+    !resistors.length ||
+    !/\b(?:network|resistors?|branches|equivalent resistance|resistive|resistance across)\b/i.test(
+      text,
+    ) ||
+    !/\b(?:equivalent|network|total|terminals?|nodes?|branches|branch|posts|supply|input resistance|end.to.end|across|between)\b/i.test(
+      p.ask,
+    ) ||
+    !["resistance", "power", "current", "voltage"].includes(p.target ?? "")
+  )
+    return;
+  const missing = (reason: string) => ({
+    title: "The circuit result is underdetermined",
+    detail: reason,
+    status: "MISSING_EVIDENCE" as const,
+    calculations: [],
+    request: {
+      target: p.target,
+      classification: "UNDERDETERMINED",
+      observationIds: resistors.map((q) => q.id),
+    },
+  });
+  if (
+    /\b(?:wiring|connection|topology|endpoints?) (?:is |are )?(?:missing|unknown|uncertain)|\b(?:might|may|could) be (?:in series|in parallel|connected)\b/i.test(
+      text,
+    )
+  )
+    return missing(
+      "Confirm the physical connections and the measurement terminals before reducing this network.",
+    );
+  if (
+    p.groups.some(
+      (g) => g.dimension === "resistance" && g.interval.low !== g.interval.high,
+    )
+  )
+    return missing(
+      "The branch values are bounded. A single exact network result requires point values or a qualified network bound.",
+    );
+  const graph: Resistor[] = [];
+  let previousEnd: string | undefined;
+  for (const q of resistors) {
+    const local = p.turns[q.turn];
+    const previous = resistors
+      .filter((r) => r.turn === q.turn && r.end <= q.start)
+      .at(-1);
+    const next = resistors.find((r) => r.turn === q.turn && r.start >= q.end);
+    const left =
+      local
+        .slice(previous?.end ?? 0, q.start)
+        .split(/[;!?,\n]|\.(?!\d)|\band\s+(?=(?:a |an |R\d))/)
+        .at(-1) ?? "";
+    const right = local
+      .slice(q.end, next?.start)
+      .split(/[;!?,\n]|\.(?!\d)|\band\s+(?=(?:a |an |R\d))/)[0];
+    let e: ReadonlyArray<string> | null = endpoints(left) ?? endpoints(right);
+    const start = left.match(
+      new RegExp("\\bfrom\\s+" + label + "\\s+(?:through|via)\\b"),
+    );
+    const finish = right.match(new RegExp("^\\s*to\\s+" + label + "\\b"));
+    if (
+      !e &&
+      finish &&
+      (start || (previousEnd && /\bthen (?:through|via)\b/i.test(left)))
+    )
+      e = ["", start?.[1] ?? previousEnd!, finish[1]];
+    previousEnd = e?.[2];
+    if (e)
+      graph.push({
+        id: left.match(/\b(R\d+)\b/)?.[1] ?? q.id,
+        from: e[1],
+        to: e[2],
+        ohms: q.normalized.value,
+        source: q.id,
+      });
+  }
+  const terminals = endpoints(p.ask);
+  let positive = terminals?.[1],
+    reference = terminals?.[2];
+  const source = p.active.filter(
+    (q) => q.dimension === "voltage" && !["UNKNOWN", "RATING"].includes(q.role),
+  );
+  const sourceNodes =
+    source.length === 1 ? endpoints(source[0].sentence) : undefined;
+  const explicitGraph = graph.length > 0;
+  if (graph.length === 0) {
+    const commonTerminals =
+      /\b(?:same|common) (?:pair of |two )?(?:binding )?(?:posts|terminals|nodes)\b/i.test(
+        text,
+      ) &&
+      /\b(?:branches|one branch)\b/i.test(text) &&
+      !/\b(?:unknown|might|series|additional|unconfirmed)\b/i.test(text);
+    const layout =
+      resistorConnections(text)?.layout ??
+      (commonTerminals ? "parallel" : undefined);
+    const multiple = text.match(
+      /\b(two|three|four|[2-8])\s+(?:identical|equal)\s+resistors?\b/i,
+    );
+    const count = multiple
+      ? (({ two: 2, three: 3, four: 4 } as Record<string, number>)[
+          multiple[1].toLowerCase()
+        ] ?? Number(multiple[1]))
+      : 0;
+    const parts =
+      resistors.length === 1 && count
+        ? Array.from({ length: count }, () => resistors[0])
+        : resistors;
+    if (
+      !layout ||
+      parts.length < 2 ||
+      /\b(?:bridge|mixed|then in|in series with|in parallel with)\b/i.test(text)
+    )
+      return missing(
+        "Identify both nodes of each resistor and the two external terminals. Individual resistance values alone cannot establish their connections.",
+      );
+    positive = "input";
+    reference = "return";
+    parts.forEach((q, i) =>
+      graph.push({
+        id: "R" + (i + 1),
+        from: layout === "parallel" || !i ? positive! : "j" + i,
+        to:
+          layout === "parallel" || i === parts.length - 1
+            ? reference!
+            : "j" + (i + 1),
+        ohms: q.normalized.value,
+        source: q.id,
+      }),
+    );
+  } else if (graph.length !== resistors.length)
+    return missing(
+      "The description supplies only some branch endpoints. Identify both endpoints of each remaining resistor.",
+    );
+  const driven = p.target !== "resistance";
+  if (driven && explicitGraph) {
+    if (!sourceNodes)
+      return missing(
+        "Identify the positive and reference nodes of the applied DC voltage.",
+      );
+    positive = sourceNodes[1];
+    reference = sourceNodes[2];
+  } else if (!positive || !reference) {
+    positive = sourceNodes?.[1];
+    reference = sourceNodes?.[2];
+  }
+  if (!positive || !reference)
+    return missing(
+      "Specify the two measurement terminals or the source and reference nodes.",
+    );
+  if (
+    driven &&
+    (!source.length ||
+      source.length !== 1 ||
+      (sourceNodes &&
+        (positive !== sourceNodes[1] || reference !== sourceNodes[2])))
+  )
+    return missing(
+      "Specify the applied DC voltage and polarity at the network boundary. A one-volt test excitation determines only equivalent resistance.",
+    );
+  const solved = solveDCNetwork({
+    branches: graph,
+    positive,
+    reference,
+    volts: driven ? source[0].normalized.value : undefined,
+  });
+  if (!solved.ok) return missing(solved.reason);
+  const branchId = p.ask.match(/\bR\d+\b/)?.[0];
+  const branch = solved.driven?.branches.find((b) => b.id === branchId);
+  if (branchId && !branch)
+    return missing("Identify the requested branch by its labeled endpoints.");
+  const node = p.ask.match(/\bnode\s+([A-Z][A-Z0-9_]{0,7})\b/)?.[1];
+  if (
+    driven &&
+    p.target === "voltage" &&
+    (!node || !Object.hasOwn(solved.driven!.nodes, node))
+  )
+    return missing(
+      "Identify the node whose voltage is requested relative to the reference node.",
+    );
+  if (driven && !branch && /\bbranch\b/i.test(p.ask))
+    return missing("Identify the requested branch.");
+  const unit =
+    p.target === "resistance"
+      ? "ohm"
+      : p.target === "current"
+        ? "A"
+        : p.target === "power"
+          ? "W"
+          : "V";
+  const value =
+    p.target === "resistance"
+      ? solved.ohms
+      : p.target === "current"
+        ? (branch?.amps ?? solved.driven!.supplyAmps)
+        : p.target === "power"
+          ? (branch?.watts ?? solved.driven!.watts)
+          : solved.driven!.nodes[node!];
+  const displayUnit = p.targetUnit ?? unit;
+  const displayed = convertPhysicalUnit(value, unit, displayUnit);
+  const title = `${p.target === "resistance" ? "Equivalent resistance" : (branchId ?? node ?? "Network input")}: ${Number(displayed.toPrecision(9))} ${displayUnit}`;
+  const detail = `Between ${positive} and ${reference}, solving the branch conductance equations gives ${title}. Node currents and power balance agree within the numerical tolerance. This assumes ideal linear DC resistors.`;
+  return {
+    title,
+    detail,
+    status: "VALIDATED" as const,
+    request: {
+      target: p.target,
+      classification: "UNIQUELY_SOLVABLE",
+      graph,
+      positive,
+      reference,
+      residual: solved.relativeResidual,
+      sourceRevision: "OpenStax College Physics 2e §21.3",
+    },
+    calculations: [
+      {
+        op: "dc_nodal",
+        args: [
+          ...resistors.map((q) => q.id),
+          ...(driven ? [source[0].id] : []),
+        ],
+        value: displayed,
+        unit: displayUnit,
+        text: title,
+        formula: "G v = i",
+        assumption: "Linear passive DC network.",
+      },
+    ],
+  };
+}

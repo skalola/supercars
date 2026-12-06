@@ -1,0 +1,313 @@
+import { engineeringBasis } from "../engineering-tools";
+import { resolveQuantityRequest } from "../engineering-quantity-request";
+import { resolveCircuitRequest } from "../circuit-request-result";
+import { verifiedInterpretation } from "../verified-interpretation";
+import { resolveBounds, displayInterval } from "./bounds-request";
+import { networkRequest } from "./network-request";
+import { describeProblem } from "./problem";
+import {
+  physicalRelationships,
+  physicsEdition,
+  authorizedRelationships,
+  rearrangedRelation,
+} from "./relationships";
+import { planPhysicalGoal } from "./goal-planner";
+import type { EngineeringAudience } from "../engineering-tools";
+
+export type PhysicsStage = "C" | "D" | "E" | "F" | "G";
+export function resolveEngineeringRequest(
+  turns: readonly string[],
+  audience: EngineeringAudience,
+  stage: PhysicsStage = "G",
+) {
+  const text = turns.join(" ");
+  if (
+    !text ||
+    text.length > 3500 ||
+    turns.length > 8 ||
+    /\b(?:safe|drive home|drive it|tow|smoke|fire|pedal|diagnos\w*|symptom|fault|replace|repair|install|what failed|where should|fault code|OEM procedure|part number)\b/i.test(
+      text,
+    )
+  )
+    return;
+  const p = describeProblem(turns);
+  if (
+    stage !== "C" &&
+    !p.observations.length &&
+    p.target &&
+    /\b(?:symbolically|in terms of|rearrang\w* the equation)\b/i.test(p.ask)
+  ) {
+    const relations = authorizedRelationships().filter(
+      (r) =>
+        p.target! in r.variables &&
+        r.premise.test(text) &&
+        !r.excludes?.test(text) &&
+        Object.keys(r.variables)
+          .filter((k) => k !== p.target)
+          .every((k) => new RegExp("\\b" + k + "\\b", "i").test(text)),
+    );
+    if (relations.length === 1) {
+      const r = relations[0],
+        equation = rearrangedRelation(r, p.target)!;
+      return {
+        title: equation,
+        detail:
+          r.assumptions +
+          " For an inverse calculation the denominator must be nonzero.",
+        status: "VALIDATED" as const,
+        request: {
+          target: p.target,
+          classification: "CONDITIONALLY_SOLVABLE",
+          source: r.source,
+          edition: r.edition,
+        },
+        calculations: [
+          {
+            op: "symbolic_rearrangement",
+            args: [] as string[],
+            equation,
+            relationship: r.id,
+          },
+        ],
+      };
+    }
+  }
+  if (
+    !p.asksCalculation ||
+    !p.explicitRequest ||
+    p.active.length > 20 ||
+    !p.observations.length ||
+    p.unresolved.length
+  )
+    return;
+  // The older compound interpreter binds limits, denominators and follow-up
+  // questions. Preserve its validated multi-output answers before scalar search.
+  const compound =
+    /\b(?:by how much|by how many|percent|headroom|margin|difference between|voltage drop|supply.side|return.side)\b/i.test(
+      p.ask,
+    );
+  if (compound) return;
+  const problem = {
+    target: p.target,
+    unit: p.targetUnit,
+    turnCount: turns.length,
+    request: p.ask,
+    edition: physicsEdition,
+    observations: p.observations.map((q) => ({
+      id: q.id,
+      source: q.source,
+      role: q.role,
+      dimension: q.dimension,
+      value: q.value,
+      unit: q.unit,
+      normalized: q.normalized,
+      component: q.component,
+      operatingCondition: q.sample,
+      supersededBy: p.revisions[q.id] ?? null,
+    })),
+  };
+  const missing = (
+    title: string,
+    detail: string,
+    classification = "UNDERDETERMINED",
+  ) => ({
+    title,
+    detail,
+    status: "MISSING_EVIDENCE" as const,
+    request: { ...problem, classification },
+    calculations: [],
+  });
+  if (
+    p.target &&
+    !p.targetUnit &&
+    /\b(?:report|convert|express|record|give)\b[^?.!]*?\b(?:into|in units of)\s+[A-Za-zµ°]/i.test(
+      p.ask,
+    )
+  )
+    return missing(
+      "Confirm the requested unit",
+      "The destination unit could not be bound. Supply a supported unit for the requested physical dimension.",
+    );
+  if (
+    p.target === "power" &&
+    /\b(?:unsure|unclear|cannot tell|can.t tell|unknown whether)\b/i.test(
+      text,
+    ) &&
+    /\b(?:rated|rating|protection|breaker|fuse)\b/i.test(text)
+  )
+    return missing(
+      "Actual power is undetermined",
+      "Confirm that the current is a measurement through the same load, rather than a protection or nameplate rating.",
+    );
+  if (p.inconsistency)
+    return missing(
+      "Check the interval endpoints",
+      "The stated bounds are inconsistent. Confirm the limits and their order.",
+      "CONTRADICTORY",
+    );
+  if (stage !== "C" && stage !== "D") {
+    const net = networkRequest(p);
+    if (net) return { ...net, request: { ...problem, ...net.request } };
+    if (
+      (p.intervalRequest || p.targetUnit) &&
+      (!p.target || p.groups.some((g) => g.dimension === p.target))
+    ) {
+      const prior = p.groups.some(
+        (g) =>
+          g.dimension === "interval" ||
+          g.interval.openLow ||
+          g.interval.openHigh,
+      )
+        ? undefined
+        : resolveQuantityRequest(turns, audience);
+      if (
+        prior?.status === "VALIDATED" &&
+        p.groups.every((g) => !g.interval.openLow && !g.interval.openHigh) &&
+        !/\b(?:above|below|less than|greater than|strictly|at least|at most|minimum|maximum)\b/i.test(
+          text,
+        )
+      )
+        return prior;
+      const result = resolveBounds(p);
+      if (result)
+        return { ...result, request: { ...problem, ...result.request } };
+    }
+  }
+  if (
+    !p.target ||
+    !physicalRelationships.some((r) => p.target! in r.variables) ||
+    (p.intervalRequest && p.groups.some((g) => g.dimension === p.target))
+  )
+    return;
+  const hasApplicable = physicalRelationships.some(
+    (r) => p.target! in r.variables && r.premise.test(text),
+  );
+  if (!hasApplicable) return;
+  // An explicit reference to the original run already has a scoped interpreter.
+  if (
+    turns.length > 1 &&
+    /\b(?:original|initial|first)\b/i.test(p.ask + " " + turns.at(-1))
+  ) {
+    const result = resolveCircuitRequest(turns, audience);
+    if (result) return result;
+  }
+  if (
+    /\b(?:AC|power factor|duty cycle|PWM)\b/i.test(text) &&
+    p.target === "power"
+  )
+    return missing(
+      "Actual real power is undetermined",
+      "DC multiplication is inapplicable here. Supply the applicable waveform and real-power basis or a measured real-power value.",
+      "INAPPLICABLE",
+    );
+  const rated = p.groups.filter(
+    (g) => g.role === "RATING" || g.role === "UNKNOWN",
+  );
+  if (stage === "C" && !rated.length) return;
+  if (stage === "C") {
+    if (
+      p.target === "power" &&
+      !p.groups.some((g) => g.dimension === "current" && !rated.includes(g)) &&
+      !p.groups.some((g) => g.dimension === "resistance" && !rated.includes(g))
+    )
+      return missing(
+        "Actual electrical power is undetermined",
+        "A protective rating cannot establish operating current. Supply actual voltage across and current through the same load at the same operating point.",
+      );
+    return;
+  }
+  if (/\b(?:ratio|revolutions per|gear ratio)\b/i.test(p.ask)) return;
+  const planned = planPhysicalGoal(p, stage);
+  if (planned.exhausted)
+    return missing(
+      "A verified result could not be obtained",
+      "The bounded calculation budget was exhausted.",
+      "EXECUTION_FAILURE",
+    );
+  if (planned.conflict)
+    return missing(
+      "The observations imply inconsistent results",
+      "Independent bindings disagree for the requested output. Confirm the readings, their units and the operating point.",
+      "CONTRADICTORY",
+    );
+  if (planned.ambiguous)
+    return missing(
+      "Identify the applicable operating point",
+      "Multiple observations describe different samples. Identify the component and matched operating condition.",
+    );
+  const solution = planned.selected;
+  if (!solution) {
+    if (p.groups.some((g) => g.dimension === p.target) && !rated.length) return;
+    const existing = resolveCircuitRequest(turns, audience);
+    if (existing?.status === "MISSING_EVIDENCE") return existing;
+    // Preserve independently validated legacy results (including relative units)
+    // only if their terminal operation actually yields the requested dimension.
+    const existingVerified = verifiedInterpretation(turns, [], audience);
+    if (
+      existingVerified?.calculations.length &&
+      existingVerified.calculations.at(-1)?.unit === engineeringBasis[p.target]
+    )
+      return;
+    const required =
+      p.target === "power"
+        ? "voltage across and current through the same load under one operating condition"
+        : p.target === "current" &&
+            !p.groups.some((g) =>
+              ["voltage", "resistance", "power"].includes(g.dimension),
+            )
+          ? "a measured current or a verified transfer relation connecting these quantities"
+          : p.target === "force" && /piston|hydraulic/i.test(text)
+            ? "effective piston area and differential pressure across the piston"
+            : planned.reasons.length
+              ? planned.reasons.join(", ")
+              : "the applicable relationship and its independent operands";
+    return missing(
+      `The requested ${p.target} is undetermined`,
+      `Reported ${p.active.map((q) => q.quote).join(", ")}. ${rated.length ? "A rating or unobserved figure cannot substitute for an operating measurement. " : ""}Establish ${required} before calculating ${p.target}.`,
+    );
+  }
+  const unit = p.targetUnit ?? planned.unit;
+  const value = displayInterval(solution.result, planned.unit, unit);
+  const relations = solution.steps.map(
+    (id) => physicalRelationships.find((r) => r.id === id)!,
+  );
+  const assumptions = [...new Set(relations.map((r) => r.assumptions))].join(
+    " ",
+  );
+  const receipt = {
+    ...problem,
+    classification: solution.conditional
+      ? "CONDITIONALLY_SOLVABLE"
+      : solution.result.low !== solution.result.high
+        ? "SOLVABLE_WITHIN_BOUNDS"
+        : "UNIQUELY_SOLVABLE",
+    pathways: planned.paths.map((s) => ({
+      relationships: s.steps,
+      observations: s.inputs.map((q) => q.id),
+    })),
+    expanded: planned.visits,
+    sources: relations.map((r) => ({
+      id: r.id,
+      version: r.version,
+      source: r.source,
+    })),
+  };
+  const title = `${solution.conditional ? "Conditional " : ""}${p.target}: ${solution.approximate ? "approximately " : ""}${value}`;
+  const detail = `${solution.inputs.map((q) => q.quote).join(" and ")} give ${value} using ${relations.map((r) => r.equation).join("; ")}. ${assumptions}`;
+  return {
+    title,
+    detail,
+    request: receipt,
+    status: "VALIDATED" as const,
+    calculations: [
+      {
+        op: "verified_relationship",
+        relationships: solution.steps,
+        args: solution.inputs.map((q) => q.id),
+        unit,
+        result: value,
+        text: detail,
+      },
+    ],
+  };
+}

@@ -1,3 +1,4 @@
+import { resolveEngineeringRequest, type PhysicsStage } from "@/modules/mechanic-intelligence/domain/physics/engineering-request";
 import { resolveCircuitRequest } from "@/modules/mechanic-intelligence/domain/circuit-request-result";
 import { resolveQuantityRequest } from "@/modules/mechanic-intelligence/domain/engineering-quantity-request";
 import { engineeringObservationTrace } from "./engineering-observation-trace";
@@ -80,7 +81,12 @@ async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof pr
         question:"Which component and test condition does the corrected measurement apply to?",sources:[]},
         trace:{...context,mode:"UNRESOLVED_COMPARISON",status:"MISSING_EVIDENCE",reason:"AMBIGUOUS_CORRECTION"},
         decision:"REASONED" as const,usage:undefined,issue:undefined,retryAt:undefined};
-      if (!controlledComparison && process.env.MECHANIC_PROCEDURAL_REUSE === "1") {
+      const arm = process.env.SCD_PHYSICS_QUALIFICATION_STAGE;
+      const stage: PhysicsStage = arm && ["C","D","E","F"].includes(arm) &&
+        process.env.E2E_DATABASE_URL === process.env.DATABASE_URL &&
+        /^postgres(?:ql)?:\/\/[^/]*@127\.0\.0\.1:\d+\/scd_knowledge_studio_e2e\?schema=qual_physics_[a-z0-9_]+$/.test(process.env.DATABASE_URL ?? "")
+        ? arm as PhysicsStage : "G";
+      if (!controlledComparison && stage === "G" && process.env.MECHANIC_PROCEDURAL_REUSE === "1") {
         const { reuseObjectiveSkill } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/procedural-consolidation");
         const reuse = await reuseObjectiveSkill(input.observations, input.passages ?? [], input.cognitive, () => {retrievalOperations++;}, tenant);
         if (reuse) {
@@ -90,9 +96,10 @@ async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof pr
             decision:"REASONED" as const, usage:undefined, issue:undefined, retryAt:undefined };
         }
       }
-      const resolvedRequest = !controlledComparison && !guidance.nextTest && !guidance.equivalentAnswers?.length
+      const physics = !controlledComparison ? resolveEngineeringRequest(input.observations, input.cognitive, stage) : undefined;
+      const resolvedRequest = physics ?? (!controlledComparison && !guidance.nextTest && !guidance.equivalentAnswers?.length
         ? resolveQuantityRequest(input.observations, input.cognitive) ?? resolveCircuitRequest(input.observations, input.cognitive)
-        : undefined;
+        : undefined);
       if (resolvedRequest) {
         const {title,detail,request,calculations,status} = resolvedRequest;
         const answer: ConsumerGuidance = {urgency:guidance.urgency,title,detail,sources:[]};

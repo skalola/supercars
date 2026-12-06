@@ -1,0 +1,201 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  bounds,
+  intervalOperation,
+  contains,
+  compareBounds,
+} from "../modules/mechanic-intelligence/domain/physics/interval";
+import {
+  solveDCNetwork,
+  type Resistor,
+} from "../modules/mechanic-intelligence/domain/physics/dc-network";
+import { resolveEngineeringRequest } from "../modules/mechanic-intelligence/domain/physics/engineering-request";
+import { describeProblem } from "../modules/mechanic-intelligence/domain/physics/problem";
+
+const edge = (
+  id: string,
+  from: string,
+  to: string,
+  ohms: number,
+): Resistor => ({ id, from, to, ohms, source: id });
+const near = (a: number, b: number) =>
+  assert.ok(Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b)), `${a} ≠ ${b}`);
+test("generative passive networks obey independent series, parallel and balanced-bridge oracles", () => {
+  for (let i = 1; i <= 80; i++) {
+    const a = i + 0.25,
+      b = i * 1.5 + 1,
+      c = 180 / i;
+    for (const [edges, expected] of [
+      [[edge("R1", "P", "X", a), edge("R2", "X", "G", b)], a + b],
+      [[edge("R1", "P", "G", a), edge("R2", "G", "P", b)], 1 / (1 / a + 1 / b)],
+      [
+        [
+          edge("R1", "P", "X", a),
+          edge("R2", "X", "G", b),
+          edge("R3", "P", "Y", a),
+          edge("R4", "Y", "G", b),
+          edge("R5", "X", "Y", c),
+        ],
+        (a + b) / 2,
+      ],
+    ] as const) {
+      for (const rename of [false, true]) {
+        const name = (s: string) => (rename ? "n-" + s : s);
+        const graph = [...edges]
+          .reverse()
+          .map((e) => ({ ...e, from: name(e.to), to: name(e.from) }));
+        const result = solveDCNetwork({
+          branches: graph,
+          positive: name("P"),
+          reference: name("G"),
+          volts: 7,
+        });
+        assert.ok(result.ok);
+        near(result.ohms, expected);
+        near(result.driven!.watts, 49 / expected);
+        const bridge = result.driven!.branches.find((e) => e.id === "R5");
+        if (bridge) near(bridge.amps, 0);
+      }
+    }
+  }
+});
+test("network rejects missing boundaries, degenerate and floating components", () => {
+  for (const bad of [
+    [edge("a", "P", "Y", 0)],
+    [edge("a", "P", "G", 2), edge("b", "x", "y", 4)],
+    [edge("a", "P", "P", 2)],
+  ])
+    assert.equal(
+      solveDCNetwork({ branches: bad, positive: "P", reference: "G" }).ok,
+      false,
+    );
+  const eq = solveDCNetwork({
+    branches: [edge("r", "P", "G", 5)],
+    positive: "P",
+    reference: "G",
+  });
+  assert.ok(eq.ok);
+  assert.equal(eq.driven, undefined);
+});
+test("generated finite enclosures contain admissible points with correlated and open endpoints", () => {
+  for (let i = 1; i <= 90; i++) {
+    const a = bounds(-i / 7, i / 9),
+      b = bounds(i / 3, i / 2);
+    for (const op of ["add", "subtract", "multiply", "divide"] as const) {
+      const r = intervalOperation(op, a, b);
+      assert.ok(r);
+      for (const x of [a.low, 0, a.high])
+        for (const y of [b.low, b.high]) {
+          const ans =
+            op === "add"
+              ? x + y
+              : op === "subtract"
+                ? x - y
+                : op === "multiply"
+                  ? x * y
+                  : x / y;
+          assert.ok(contains(r, ans));
+        }
+    }
+    assert.deepEqual(intervalOperation("subtract", a, a, true), bounds(0));
+    assert.equal(intervalOperation("divide", b, a), undefined);
+    const square = intervalOperation("multiply", a, a, true)!;
+    assert.equal(square.low, 0);
+    assert.equal(
+      compareBounds(bounds(i), bounds(i, Infinity, true, true)),
+      "OUTSIDE",
+    );
+    assert.equal(
+      compareBounds(bounds(i, i + 1), bounds(i, Infinity)),
+      "WITHIN",
+    );
+  }
+});
+test("the requested dimension survives rearrangement, intermediates and rating substitution", () => {
+  for (const role of ["OWNER", "SHOP"] as const)
+    for (let n = 1; n < 24; n++) {
+      const result = resolveEngineeringRequest(
+        [
+          `A DC resistive heater has ${n * 2} V across it and ${n} ohms resistance. Calculate power in watts.`,
+        ],
+        role,
+      );
+      assert.ok(result);
+      assert.equal(result.status, "VALIDATED");
+      assert.match(result.title, new RegExp(`power: ${4 * n} W$`));
+      const withheld = resolveEngineeringRequest(
+        [
+          `A motor has ${n * 2} V across it. The circuit uses a ${n} A circuit breaker. What actual power is it taking?`,
+        ],
+        role,
+      );
+      assert.ok(withheld);
+      assert.equal(withheld.status, "MISSING_EVIDENCE");
+      assert.equal(withheld.calculations.length, 0);
+    }
+});
+test("bracket and numerical graph arguments bind source observations", () => {
+  const bracket = describeProblem([
+    "The input interval was (2, 4] V. Give the bounds in mV.",
+  ]);
+  assert.deepEqual(bracket.groups[0].interval, bounds(2, 4, true, false));
+  const reply = resolveEngineeringRequest(
+    [
+      "A resistor connects A to B with 12 ohms. A resistor connects B to C with 3 ohms. Find the equivalent resistance between A and C.",
+    ],
+    "OWNER",
+  );
+  assert.ok(reply);
+  assert.equal(reply.status, "VALIDATED");
+  assert.match(reply.title, /15 ohm/);
+});
+
+test("revision, withdrawal, duplicate grants and rights constrain installed relationships before selection", async () => {
+  const { authorizedRelationships, computationalGrants } = await import(
+    "../modules/mechanic-intelligence/domain/physics/relationships"
+  );
+  const original = computationalGrants[0];
+  for (const invalid of [
+    { ...original, revision: "other" },
+    { ...original, state: "WITHDRAWN" as const },
+    { ...original, uses: ["EXPLAIN"] },
+  ]) {
+    assert.equal(authorizedRelationships([invalid]).length, 0);
+  }
+  assert.equal(authorizedRelationships([original, original]).length, 0);
+  assert.equal(authorizedRelationships([original])[0].id, original.relation);
+});
+test("interval propagation solves the requested power and cannot certify a zero-crossing divisor", () => {
+  const a = resolveEngineeringRequest(
+    [
+      "A DC load draws between 2 and 4 A at 6 V. What is its power range in watts?",
+    ],
+    "SHOP",
+  );
+  assert.ok(a);
+  assert.equal(a.status, "VALIDATED");
+  assert.match(a.title, /12, 24/);
+  assert.equal(
+    intervalOperation("divide", bounds(12), bounds(-1, 4)),
+    undefined,
+  );
+});
+test("a driven voltage-divider graph exposes the requested node voltage or branch current", () => {
+  const report =
+    "Resistor R1 connects P to X with 3 ohms. Resistor R2 connects X to G with 6 ohms. The DC source from P to G is 9 V. ";
+  assert.match(
+    resolveEngineeringRequest(
+      [report + "What is the voltage at node X?"],
+      "SHOP",
+    )?.title ?? "",
+    /6 V/,
+  );
+  assert.match(
+    resolveEngineeringRequest(
+      [report + "What is the branch current in R2?"],
+      "OWNER",
+    )?.title ?? "",
+    /1 A/,
+  );
+});

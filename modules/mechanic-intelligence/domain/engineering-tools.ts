@@ -5,6 +5,7 @@ import { create, unitDependencies } from "mathjs";
 const { unit: physicalUnit } = create(unitDependencies, {});
 const mathUnit: Record<string, string> = {
   Ω: "ohm",
+  "kΩ":"kohm", "µm":"um",
   "°C": "degC",
   "°F": "degF",
   "N·m": "N m",
@@ -20,7 +21,7 @@ const mathUnit: Record<string, string> = {
   "Δ°C": "degC",
   "Δ°F": "degF",
 };
-const basis: Record<string, string> = {
+export const engineeringBasis: Record<string, string> = {
   voltage: "V",
   current: "A",
   resistance: "ohm",
@@ -44,6 +45,10 @@ const basis: Record<string, string> = {
   percent: "%",
   ratio: "1",
 };
+export function convertPhysicalUnit(value: number, from: string, to: string) {
+  if (!units[from] || units[from] !== units[to]) throw Error("Incompatible physical dimensions");
+  return convertKnown(value,from,to);
+}
 function convertKnown(value: number, from: string, to: string) {
   if (from === to) return value;
   const source = mathUnit[from] ?? from, destination = mathUnit[to] ?? to;
@@ -255,7 +260,7 @@ export function calculateEngineering(op: string, readings: readonly Reading[], t
   });
   if (typed.some((u, i) => !u || !(f.inputs[i] === "*" || (f.inputs[i] === "=" ? typed[0] : f.inputs[i]) === u)))
     return { ok: false, reason: "INCOMPATIBLE_INPUT" } as const;
-  const values = typed.map((u, i) => convertKnown(readings[i].value, canonicalUnit(readings[i].unit)!, basis[u!]));
+  const values = typed.map((u, i) => convertKnown(readings[i].value, canonicalUnit(readings[i].unit)!, engineeringBasis[u!]));
   if (
     f.positive?.some((i) => values[i] <= 0) ||
     f.nonnegative?.some((i) => values[i] < 0) ||
@@ -274,7 +279,7 @@ export function calculateEngineering(op: string, readings: readonly Reading[], t
   // Suppress only roundoff at the scale of the operands when subtracting affine conversions.
   if (op === "difference" && Math.abs(computed) <= Number.EPSILON * Math.max(...values.map(Math.abs)))
     computed = 0;
-  const value = convertKnown(computed, basis[units[unit]], unit);
+  const value = convertKnown(computed, engineeringBasis[units[unit]], unit);
   return Number.isFinite(value)
     ? ({
         ok: true,
