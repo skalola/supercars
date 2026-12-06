@@ -27,7 +27,9 @@ test("relative pull comparisons preserve explicit controls and do not invent cor
   assert.match(finding?.detail ?? "", /Both moved/);
   assert.doesNotMatch(finding!.detail, /pulled (?:left|right)|undefined/);
   assert.match(frontTireExchange([move, same])!.title, /same side/);
-  assert.match(frontTireExchange([move, "the pull reversed"])!.question!, /same level/);
+  const missingRoad = frontTireExchange([move, "the pull reversed"]);
+  assert.ok(missingRoad && "question" in missingRoad);
+  assert.match(missingRoad.question ?? "", /same level/);
   assert.match(frontTireExchange([move, "we adjusted the front toe", reversal])!.detail, /cannot isolate/);
   assert.match(frontTireExchange(["we moved lf to rf", reversal])!.title, /Confirm which/);
   assert.match(frontTireExchange(["it pulled left", move, "it pulled left", reversal])!.title, /Clarify/);
