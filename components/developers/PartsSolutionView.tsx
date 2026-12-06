@@ -2,7 +2,7 @@
 
 import type { PartsSolution } from "@/modules/demand-recovery/domain/parts-solution";
 
-const labels = {
+export const fitmentLabels = {
   SUPPORTED: "Supported", CONDITIONAL: "Conditions to confirm", INCOMPATIBLE: "Explicitly incompatible",
   CONFLICTING: "Conflicting evidence", UNKNOWN: "Insufficient coverage",
 };
@@ -21,7 +21,7 @@ export function PartsSolutionView({ solution, onReply }: { solution: PartsSoluti
         {!requirement.candidates.length && <p>No application evidence in the selected catalog.</p>}
         <ul className="assistant-result-products">{requirement.candidates.map((candidate) => <li key={candidate.reference}>
           <div><strong>{candidate.name ?? candidate.reference}</strong> {candidate.name && <span>· {candidate.reference}</span>} {candidate.brand && <span>· {candidate.brand}</span>} {candidate.productType && <span>· {candidate.productType}</span>}
-            <p>{labels[candidate.fitment.status]}{candidate.fitment.conditions.length ? ` · ${candidate.fitment.conditions.join(", ")}` : ""}</p>
+            <p>{fitmentLabels[candidate.fitment.status]}{candidate.fitment.conditions.length ? ` · ${candidate.fitment.conditions.join(", ")}` : ""}</p>
             {candidate.commerce.availability === "RECORDED" ? <p>
               {candidate.commerce.packagesAvailable} packages recorded
               {candidate.commerce.unitsPerPackage && ` · ${candidate.commerce.unitsPerPackage} units/package`}

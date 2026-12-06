@@ -1,0 +1,42 @@
+[
+  {
+    "id": "confirmed",
+    "label": "Confirmed fit",
+    "message": "Does DEMO-458-PAD-A fit a 2014 Ferrari 458 Italia with demonstration brake package A?",
+    "response": {
+      "summary": "The dataset supports fitment for the supplied vehicle and configuration.",
+      "decisionState": null,
+      "productReference": "DEMO-458-PAD-A",
+      "evidenceReferences": [
+        "synthetic-demo-458-pad-a"
+      ]
+    }
+  },
+  {
+    "id": "clarify",
+    "label": "Missing detail",
+    "message": "I need four front brake pads for a 2014 Ferrari 458 Italia. OEM only.",
+    "response": {
+      "summary": "Confirm the documented vehicle detail to check these parts.",
+      "decisionState": "NEEDS_CLARIFICATION",
+      "productReference": null,
+      "evidenceReferences": [
+        "synthetic-demo-458-pad-a",
+        "synthetic-demo-458-pad-b"
+      ]
+    }
+  },
+  {
+    "id": "excluded",
+    "label": "Excluded fit",
+    "message": "Does DEMO-458-PAD-A fit a 2018 Ferrari 488 GTB?",
+    "response": {
+      "summary": "A reviewed application explicitly excludes this vehicle or configuration.",
+      "decisionState": "UNSUPPORTED",
+      "productReference": "DEMO-458-PAD-A",
+      "evidenceReferences": [
+        "synthetic-explicit-488-pad-exclusion"
+      ]
+    }
+  }
+]

@@ -1,0 +1,239 @@
+import { canonicalUnit, units, type Reading } from "./engineering-units";
+import { create, unitDependencies } from "mathjs";
+
+// Math.js receives only these internal unit tokens. Model text never reaches a math parser.
+const { unit: physicalUnit } = create(unitDependencies, {});
+const mathUnit: Record<string, string> = {
+  Ω: "ohm",
+  "°C": "degC",
+  "°F": "degF",
+  "N·m": "N m",
+  "lbf·ft": "lbf ft",
+  "m²": "m^2",
+  "cm²": "cm^2",
+  "mm²": "mm^2",
+  "m³": "m^3",
+  "m³/s": "m^3/s",
+  "J/(kg·K)": "J/(kg K)",
+  lb: "lbm",
+  ΔK: "K",
+};
+const basis: Record<string, string> = {
+  voltage: "V",
+  current: "A",
+  resistance: "ohm",
+  power: "W",
+  pressure: "Pa",
+  length: "m",
+  rotation: "rpm",
+  force: "N",
+  torque: "N·m",
+  area: "m²",
+  speed: "m/s",
+  temperature: "K",
+  mass: "kg",
+  massflow: "kg/s",
+  flow: "m³/s",
+  volume: "m³",
+  time: "s",
+  energy: "J",
+  heatcapacity: "J/(kg·K)",
+  interval: "ΔK",
+  percent: "%",
+  ratio: "1",
+};
+function convertKnown(value: number, from: string, to: string) {
+  if (from === to) return value;
+  return physicalUnit(value, mathUnit[from] ?? from).toNumber(mathUnit[to] ?? to);
+}
+type Formula = {
+  inputs: readonly string[];
+  output: string;
+  equation: string;
+  assumption: string;
+  compute: (...v: number[]) => number;
+  positive?: readonly number[];
+  nonnegative?: readonly number[];
+};
+const formulas: Record<string, Formula> = {
+  difference: {
+    inputs: ["*", "="],
+    output: "same",
+    equation: "a − b",
+    assumption: "Compatible quantities and reference basis.",
+    compute: (a, b) => a - b,
+  },
+  deviation: {
+    inputs: ["*", "="],
+    output: "%",
+    equation: "100 × (measured − reference) / |reference|",
+    assumption: "Reference is a supplied nonzero target.",
+    compute: (a, b) => (100 * (a - b)) / Math.abs(b),
+  },
+  imbalance: {
+    inputs: ["*", "="],
+    output: "%",
+    equation: "100 × |a − b| / max(a,b)",
+    assumption: "Procedure specifies the higher reading as denominator.",
+    nonnegative: [0, 1],
+    compute: (a, b) => (100 * Math.abs(a - b)) / Math.max(a, b),
+  },
+  voltage: {
+    inputs: ["current", "resistance"],
+    output: "V",
+    equation: "V = I R",
+    assumption: "One ohmic branch at a common operating point.",
+    nonnegative: [1],
+    compute: (i, r) => i * r,
+  },
+  current: {
+    inputs: ["voltage", "resistance"],
+    output: "A",
+    equation: "I = V / R",
+    assumption: "One ohmic branch.",
+    positive: [1],
+    compute: (v, r) => v / r,
+  },
+  resistance: {
+    inputs: ["voltage", "current"],
+    output: "ohm",
+    equation: "R = V / I",
+    assumption: "Voltage and current refer to the same resistive branch.",
+    compute: (v, i) => v / i,
+  },
+  power: {
+    inputs: ["voltage", "current"],
+    output: "W",
+    equation: "P = V I",
+    assumption: "DC values at the same device and operating point.",
+    compute: (v, i) => v * i,
+  },
+  series: {
+    inputs: ["resistance", "resistance"],
+    output: "ohm",
+    equation: "R = R1 + R2",
+    assumption: "Resistors in series.",
+    nonnegative: [0, 1],
+    compute: (a, b) => a + b,
+  },
+  parallel: {
+    inputs: ["resistance", "resistance"],
+    output: "ohm",
+    equation: "R = R1 R2 / (R1 + R2)",
+    assumption: "Two positive resistors in parallel.",
+    positive: [0, 1],
+    compute: (a, b) => (a * b) / (a + b),
+  },
+  torque: {
+    inputs: ["force", "length"],
+    output: "N·m",
+    equation: "T = F r",
+    assumption: "Perpendicular force at the stated lever arm.",
+    positive: [1],
+    compute: (f, r) => f * r,
+  },
+  hydraulic_force: {
+    inputs: ["pressure", "area"],
+    output: "N",
+    equation: "F = Δp A",
+    assumption: "Differential pressure over effective piston area, neglecting friction.",
+    positive: [1],
+    compute: (p, a) => p * a,
+  },
+  ratio: {
+    inputs: ["rotation", "rotation"],
+    output: "1",
+    equation: "ratio = input speed / output speed",
+    assumption: "Simultaneous shaft readings.",
+    compute: (a, b) => a / b,
+  },
+  surface_speed: {
+    inputs: ["rotation", "length"],
+    output: "m/s",
+    equation: "v = π D rpm / 60",
+    assumption: "Diameter at the surface, no slip for road speed.",
+    positive: [1],
+    compute: (rpm, d) => (Math.PI * d * rpm) / 60,
+  },
+  flow: {
+    inputs: ["volume", "time"],
+    output: "L/min",
+    equation: "Q = volume / time",
+    assumption: "Mean volumetric flow over the interval.",
+    positive: [1],
+    nonnegative: [0],
+    compute: (v, t) => v / t,
+  },
+  heat: {
+    inputs: ["mass", "heatcapacity", "interval"],
+    output: "J",
+    equation: "Q = m c ΔT",
+    assumption: "Constant specific heat, no phase change.",
+    positive: [0, 1],
+    compute: (m, c, t) => m * c * t,
+  },
+  convert: {
+    inputs: ["*"],
+    output: "same",
+    equation: "value in requested unit",
+    assumption: "Same physical dimension.",
+    compute: (v) => v,
+  },
+};
+export const toolCatalog = Object.entries(formulas).map(([id, f]) => ({ id, inputs: f.inputs }));
+export function calculateEngineering(op: string, readings: readonly Reading[], targetUnit?: string) {
+  const f = Object.hasOwn(formulas, op) ? formulas[op] : null;
+  if (!f || readings.length !== f.inputs.length)
+    return { ok: false, reason: "UNKNOWN_TOOL_OR_MISSING_INPUT" } as const;
+  const typed = readings.map((r) => {
+    const u = canonicalUnit(r.unit);
+    return u && Number.isFinite(r.value) ? units[u] : null;
+  });
+  if (typed.some((u, i) => !u || !(f.inputs[i] === "*" || (f.inputs[i] === "=" ? typed[0] : f.inputs[i]) === u)))
+    return { ok: false, reason: "INCOMPATIBLE_INPUT" } as const;
+  const values = typed.map((u, i) => convertKnown(readings[i].value, canonicalUnit(readings[i].unit)!, basis[u!]));
+  if (
+    f.positive?.some((i) => values[i] <= 0) ||
+    f.nonnegative?.some((i) => values[i] < 0) ||
+    (typed[0] === "temperature" && ["deviation", "imbalance"].includes(op))
+  )
+    return { ok: false, reason: "INVALID_DOMAIN" } as const;
+  const natural =
+    f.output === "same"
+      ? op === "difference" && typed[0] === "temperature"
+        ? "ΔK"
+        : canonicalUnit(readings[0].unit)!
+      : f.output;
+  const unit = targetUnit ? canonicalUnit(targetUnit) : natural;
+  if (!unit || units[unit] !== units[natural]) return { ok: false, reason: "INVALID_OUTPUT_UNIT" } as const;
+  let computed = f.compute(...values);
+  // Suppress only roundoff at the scale of the operands when subtracting affine conversions.
+  if (op === "difference" && Math.abs(computed) <= Number.EPSILON * Math.max(...values.map(Math.abs)))
+    computed = 0;
+  const value = convertKnown(computed, basis[units[unit]], unit);
+  return Number.isFinite(value)
+    ? ({
+        ok: true,
+        value: Number(value.toPrecision(9)),
+        unit,
+        formula: f.equation,
+        assumption: f.assumption,
+      } as const)
+    : ({ ok: false, reason: "UNDEFINED_RESULT" } as const);
+}
+
+export function applicableEngineeringTools(readings: readonly Reading[]) {
+  const dims = readings.map((r) => {
+    const name = canonicalUnit(r.unit);
+    return name ? units[name] : "unknown";
+  });
+  return toolCatalog.filter((tool) =>
+    tool.inputs.every((d, i) =>
+      d === "*"
+        ? dims.length > 0
+        : d === "="
+          ? dims.some((v, n) => dims.indexOf(v) !== n)
+          : dims.filter((x) => x === d).length >= tool.inputs.slice(0, i + 1).filter((x) => x === d).length,
+    ),
+  );
+}

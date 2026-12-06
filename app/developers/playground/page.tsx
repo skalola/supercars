@@ -5,8 +5,8 @@ export default async function PlaygroundPage({ searchParams }: { searchParams: P
   return (
     <main className="developer-main">
       <section className="developer-heading">
-        <p className="developer-kicker">Intelligence playground</p>
-        <h1>Test the production contract with bounded sandbox data.</h1>
+        <p className="developer-kicker">Vehicle API sandbox</p>
+        <h1>Test vehicle resolution</h1>
         <p>Responses come from the actual authenticated vehicle-resolution API. Unsupported conclusions remain explicit.</p>
       </section>
       <IntelligencePlayground partner={partner} />
