@@ -12,7 +12,7 @@ import { intelligenceRepositoriesFor } from "@/lib/enterprise/intelligence-repos
 import { nhtsaVinIdentityProvider, prismaVehicleCatalogResolver } from "@/lib/vehicles/vehicle-resolution-adapters";
 import { captureReview, reviewActuatorInput } from "@/modules/mechanic-intelligence/application/review-actuator-input";
 import { evaluateCommercialIntelligence } from "@/modules/intelligence-orchestration/application/evaluate-intelligence";
-import { ENGINEERING_REVIEW_OPERATION, engineeringInquiry, reviewEngineeringInquiry } from "@/modules/mechanic-intelligence/application/review-engineering-inquiry";
+import { ENGINEERING_REVIEW_OPERATION, engineeringInquiry, prepareEngineeringConversation, reviewEngineeringInquiry } from "@/modules/mechanic-intelligence/application/review-engineering-inquiry";
 import type { IntelligenceProduct } from "@/modules/intelligence-orchestration/domain/contracts";
 import { canAccessManufacturer, type EnterprisePrincipal } from "@/modules/enterprise/domain/api-client";
 import type { EnterpriseResource } from "@/modules/enterprise/domain/access-scopes";
@@ -77,20 +77,23 @@ export async function POST(request: Request) {
   if ("input" in parsed.data) {
     const { makeSlug, modelSlug, year, variant } = resolution.candidate;
     const input = parsed.data.input;
+    const identity = { makeSlug, modelSlug, year: year ?? undefined, variant };
+    const conversation = input.mode === "ENGINEERING_INQUIRY" ? prepareEngineeringConversation(input, identity) : undefined;
+    const turns = conversation?.turns ?? [];
     const passage = input.mode === "ENGINEERING_INQUIRY"
-      ? await lookupAgentKnowledge(input.followUp ?? input.inquiry, {
+      ? await lookupAgentKnowledge(turns.at(-1)!, {
         channel: "B2B_API", modelId: resolution.candidate.modelId,
-        observations: input.followUp ? [input.inquiry] : [],
+        observations: turns.slice(0, -1),
       }) : null;
     const deterministic = parsed.data.input.mode === "ENGINEERING_INQUIRY"
-      ? reviewEngineeringInquiry(parsed.data.input, { makeSlug, modelSlug, year: year ?? undefined, variant }, () => passage)
+      ? reviewEngineeringInquiry(parsed.data.input, identity, () => passage, conversation)
       : reviewActuatorInput(parsed.data.input);
     let data: unknown = deterministic;
     if (input.mode === "ENGINEERING_INQUIRY" && "disposition" in deterministic.result && !input.reference &&
-      (deterministic.result.disposition === "ABSTAIN" || hasOutstandingCalculation([input.followUp ?? input.inquiry],deterministic.result.answer ?? ""))) {
+      (deterministic.result.disposition === "ABSTAIN" || hasOutstandingCalculation([turns.at(-1)!],deterministic.result.answer ?? ""))) {
       try {
         const key=request.headers.get("idempotency-key")?.trim() || requestId;
-        const run=await runShopEngineeringInquiry(access.principal,[input.inquiry,...(input.followUp?[input.followUp]:[])],resolution.candidate.modelId,key);
+        const run=await runShopEngineeringInquiry(access.principal,turns,resolution.candidate.modelId,key);
         const result=run?.result;
         if(result && typeof result==="object" && !Array.isArray(result) && result.decision==="REASONED" && result.guidance && typeof result.guidance==="object" && !Array.isArray(result.guidance)){
           const g=result.guidance;

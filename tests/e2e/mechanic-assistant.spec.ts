@@ -1,3 +1,4 @@
+import { workshopConversation } from "./workshop-conversation-cases";
 import { expect, test } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { fixtureDatabase, OWNER_VIN, PASSWORD, USERS } from "./fixtures";
@@ -2319,4 +2320,15 @@ test("owner applies a supplied channel mapping and cites the independence princi
   await expect(page.getByRole("heading", { name: "The two readings share one sensor" })).toBeVisible();
   await page.getByText("Sources and references").click();
   await expect(page.getByRole("link", { name: /Kuphaldt/ })).toBeVisible();
+});
+
+test("mobile owner replays a workshop correction, topic switch and urgent update in the same chat", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto("/mechanic");
+  for (const [index, step] of workshopConversation.entries()) {
+    const composer = page.getByRole("textbox", { name: index ? "Message the Mechanic Assistant" : "What’s happening with your car?" });
+    await composer.fill(step.report);
+    await page.getByRole("button", { name: "Send message" }).click();
+    await expect(page.getByRole("region", { name: "Mechanic guidance" }).last()).toContainText(step.expected);
+  }
 });

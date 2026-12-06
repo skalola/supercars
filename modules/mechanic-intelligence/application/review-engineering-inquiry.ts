@@ -1,3 +1,6 @@
+import { replayMechanicConversation } from "../domain/diagnostic-investigation";
+import { withoutTopicMarker } from "../domain/conversation-routing";
+import { roadNoiseComparison } from "../domain/road-noise-comparison";
 import { fuseProtectionGuidance } from "../domain/electrical-circuit-guidance";
 import { getConsumerGuidance } from "../domain/consumer-guidance";
 import { findArmyManualPassage } from "../infrastructure/army-manual-retrieval";
@@ -20,14 +23,24 @@ const observation = z.string().trim().min(1).max(500);
 export const engineeringInquiry = z.strictObject({
   mode: z.literal("ENGINEERING_INQUIRY"),
   inquiry: observation,
-  followUp: observation.optional(),
+  followUp: z.union([observation, z.array(observation).min(1).max(4)]).optional(),
   reference: observation.regex(/^[^\r\n]+$/).optional(),
 });
 export const ENGINEERING_REVIEW_OPERATION = "mechanic.engineering.review";
 
 type Inquiry = z.infer<typeof engineeringInquiry>;
 
-function evaluateInquiry({ inquiry, followUp }: Inquiry, vehicle?: ConfigurationVehicle) {
+export function prepareEngineeringConversation(input: Inquiry, vehicle?: ConfigurationVehicle) {
+  const updates = input.followUp;
+  const messages = [input.inquiry, ...(typeof updates === "string" ? [updates] : updates ?? [])];
+  const boundary = messages.findLastIndex(turn => withoutTopicMarker(turn) !== turn);
+  const active = boundary < 0 ? messages : [withoutTopicMarker(messages[boundary]), ...messages.slice(boundary + 1)];
+  const replay = Array.isArray(updates) ? replayMechanicConversation(active, vehicle ?? {}) : undefined;
+  const turns = replay ? replay.state.reports.map(r => r.submitted ?? r.text) : active;
+  return { turns, replay, active };
+}
+
+function evaluateInquiry({ inquiry, followUp }: { inquiry: string; followUp?: string }, vehicle?: ConfigurationVehicle) {
   const setup = transmissionModuleConfiguration(inquiry, followUp ? [followUp] : [], vehicle);
   if (setup) return setup;
   const network = networkIsolationInquiry(inquiry, followUp ? [followUp] : []);
@@ -44,20 +57,25 @@ function evaluateInquiry({ inquiry, followUp }: Inquiry, vehicle?: Configuration
   }
 }
 
-export function reviewEngineeringInquiry(input: Inquiry, vehicle?: ConfigurationVehicle, retrieve = findArmyManualPassage) {
-  const urgent = [input.inquiry, ...(input.followUp ? [input.followUp] : [])]
-    .map(message => getConsumerGuidance(message)).find(guidance => guidance.urgency === "IMMEDIATE");
+export function reviewEngineeringInquiry(input: Inquiry, vehicle?: ConfigurationVehicle, retrieve = findArmyManualPassage,
+  conversation = prepareEngineeringConversation(input, vehicle)) {
+  const { turns, replay, active } = conversation;
+  const urgent = replay?.guidance.urgency === "IMMEDIATE" ? replay.guidance
+    : active.map(message => getConsumerGuidance(message)).find(guidance => guidance.urgency === "IMMEDIATE");
   if (urgent) return {mode:input.mode, providerRequests:0, result:{disposition:"ANSWERED" as const,
     answer:urgent.title, explanation:urgent.detail, sources:urgent.sources}};
-  const initial = readInquiryMessage(input.inquiry);
-  const update = input.followUp ? readInquiryMessage(input.followUp) : undefined;
+  const scoped = turns.map(readInquiryMessage);
+  const initial = scoped[0];
+  const update = scoped.length > 1 ? scoped.at(-1) : undefined;
   const source = update?.references.length ? update : initial;
   const references = [...source.references, ...(input.reference ? [input.reference] : [])];
   const protection = !initial.choices && !references.length && fuseProtectionGuidance(update?.stem ?? initial.stem, initial.stem);
   if (protection) return { mode: input.mode, providerRequests: 0, result: { disposition: "ANSWERED" as const,
     answer: protection.title, explanation: protection.detail, sources: protection.sources } };
   const referenced = referencedMeasurement(references, source.stem, source === initial ? update?.stem : undefined);
-  const evaluated = evaluateInquiry({ ...input, inquiry: initial.stem, followUp: update?.stem }, vehicle)
+  const evaluated = roadNoiseComparison(scoped.map(t => t.stem))
+    ?? (replay?.guidance.topic === "MEASUREMENT" ? replay.guidance : undefined)
+    ?? evaluateInquiry({ inquiry: scoped.at(-2)?.stem ?? initial.stem, followUp: update?.stem }, vehicle)
     ?? referenced;
   const comparison = !evaluated && !update && !references.length ? candidateComparison(initial.stem) : undefined;
   const answer = evaluated ?? comparison;

@@ -1,3 +1,4 @@
+import { roadNoiseComparison } from "./road-noise-comparison";
 import { readInquiryMessage } from "./inquiry-context";
 import { referencedMeasurement } from "./referenced-measurement";
 import { choiceLabels, chooseExamAnswer, type ExamChoice } from "./exam-choice";
@@ -216,6 +217,7 @@ function evaluateConsumerGuidance(rawSymptom: string, rawFollowUp: string | unde
   };
 
   const calculated = transmissionModuleConfiguration(observations[0], observations.slice(1), vehicle)
+    ?? roadNoiseComparison(observations)
     ?? continueEngineeringInvestigation(observations)
     ?? engineeringCalculation(observations.at(-1) ?? rawSymptom, observations.at(-2));
   if (calculated) return calculated;

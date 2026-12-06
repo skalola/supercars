@@ -40,7 +40,7 @@ export function separateSamples(a: ReturnType<typeof measurementSample>, b: Retu
 
 export function unmatchedShaftRatio(report: string, question: string) {
   const asksShaftRatio = /\b(?:(?:gear|speed|shaft|transmission|input[- ]to[- ]output) ratio|(?:the|this|that|measured) ratio)\b/i.test(question);
-  const asksSlip = /\b(?:slip|slips|slipping|slippage)\b/i.test(question) && asksForDiagnosticInterpretation(question);
+  const asksSlip = /\b(?:slip|slips|slipped|slipping|slippage)\b/i.test(question) && asksForDiagnosticInterpretation(question);
   if ((!asksShaftRatio && !asksSlip) || !/\b(?:input|turbine)\b/i.test(report) || !/\boutput\b/i.test(report)) return;
   if (workshopReport(report).some(s => s.role !== "observation" || /\b(?:not|never|didn't|expected|simulated)\b/.test(s.text))) return;
   const turns = [report];
@@ -57,17 +57,34 @@ export function unmatchedShaftRatio(report: string, question: string) {
   };
 }
 
+function differentTrimBanks(first: string, second: string) {
+  const source = mechanic100Sources.fordIdleTrim;
+  return { title: "Compare fuel correction on one bank",
+    detail: `The readings came from ${first} and ${second}. Changing banks and engine speed together prevents attributing the difference to an intake leak. Record the same trim metric on one bank at idle and at steady raised RPM under comparable warm closed-loop conditions.`,
+    testComparisonStatus: "INCOMPARABLE" as const, urgency: "UNDETERMINED" as const,
+    sources: [{ label: source.title, href: source.href }] };
+}
+
 export function unmatchedOperatingPoint(report: string, question: string) {
   const ratio = unmatchedShaftRatio(report, question);
   if (ratio) return ratio;
-  const power = requestedElectricalUnit(question) === "W";
-  const trim = asksForDiagnosticInterpretation(question) && /\b(?:fuel (?:trim|correction)|(?:total|combined) trim)\b/i.test(report);
+  const power = requestedElectricalUnit(question) === "W"
+    || /^can (?:i|we) use (?:these|those|the) (?:readings|measurements) to (?:calculate|find|get|determine) (?:the )?(?:electrical )?power\?$/i.test(question);
+  const trim = (asksForDiagnosticInterpretation(question) || /^do (?:these|those) (?:readings )?confirm (?:a |an )?(?:vacuum|intake) leak\?$/i.test(question)) && /\b(?:fuel (?:trim|correction)|(?:total|combined) trim)\b/i.test(report);
   if (!power && !trim) return;
   if (workshopReport(report).some(s => s.role !== "observation" || /\b(?:not|never|didn't|expected|simulated)\b/.test(s.text))) return;
   const turns = [report];
   const readings = engineeringObservations(turns).filter(q => power
     ? calculateEngineering("convert", [q], "V").ok || calculateEngineering("convert", [q], "A").ok
     : q.unit === "%");
+  if (trim && !readings.length) {
+    const entries = workshopReport(report).map(s =>
+      /^at (idle|\d+(?:\.\d+)? rpm) (?:we|i) (?:recorded|logged|measured) (?:the )?fuel trim (?:for|on) bank ([12])$/.exec(s.text));
+    if (entries.length === 2 && entries[0] && entries[1] && entries[0][2] !== entries[1][2]
+      && entries.some(e => e?.[1] === "idle") && entries.some(e => e?.[1].endsWith("rpm"))) {
+      return differentTrimBanks("bank " + entries[0][2], "bank " + entries[1][2]);
+    }
+  }
   if (readings.length !== 2) return;
   const [a, b] = readings.map(q => measurementSample(turns, q));
   const status = { testComparisonStatus: "INCOMPARABLE" as const, urgency: "UNDETERMINED" as const };
@@ -76,9 +93,6 @@ export function unmatchedOperatingPoint(report: string, question: string) {
       detail: "The load voltage and current came from different test conditions. Capture the voltage across the load and current through it together at the operating point of interest. Multiplying those paired readings gives DC power in watts.", sources: [] };
   }
   if (trim && a.bank && b.bank && a.bank !== b.bank && /\bidle\b/i.test(report) && /\brpm\b/i.test(report)) {
-    const source = mechanic100Sources.fordIdleTrim;
-    return { ...status, title: "Compare fuel correction on one bank",
-      detail: `The readings came from ${a.bank} and ${b.bank}. Changing banks and engine speed together prevents attributing the difference to an intake leak. Record the same trim metric on one bank at idle and at steady raised RPM under comparable warm closed-loop conditions.`,
-      sources: [{ label: source.title, href: source.href }] };
+    return differentTrimBanks(a.bank, b.bank);
   }
 }

@@ -1,3 +1,4 @@
+import { roadNoiseComparison } from "./road-noise-comparison";
 import { readInquiryMessage } from "./inquiry-context";
 import { clarifyOwnerObservation } from "./owner-observation";
 import { isCylinderOrderReport } from "./cylinder-sealing-guidance";
@@ -7,7 +8,7 @@ import type { DiagnosticCatalogEntries } from "./diagnostic-catalog";
 import { extractDiagnosticCodes, getDiagnosticCodeReference } from "./diagnostic-code-reference";
 import { startsNewHeavyDutyScan } from "./heavy-duty-scan-fields";
 import { omitPairedCoolantCodeFromLookup } from "./j1939-references";
-import { resolveConversationVehicle, selectConversationInvestigation, splitDistinctMechanicInquiries } from "./conversation-routing";
+import { resolveConversationVehicle, selectConversationInvestigation, splitDistinctMechanicInquiries, withoutTopicMarker } from "./conversation-routing";
 import { isModuleScopedCode, type DiagnosticVehicleIdentity } from "./vehicle-diagnostic-references";
 import { reportsVehicleCheck } from "./vehicle-check-follow-up";
 import { previousEvidenceForFollowUp } from "./measurement-observations";
@@ -39,7 +40,7 @@ function deferClarification(message: string, guidance: ConsumerGuidance, prompt:
 }
 
 export function advanceDiagnosticInvestigation(message: string, identity: DiagnosticVehicleIdentity, previous?: DiagnosticInvestigation, catalog?: DiagnosticCatalogEntries) {
-  const submitted = message;
+  const submitted = withoutTopicMarker(message);
   const inquiry = readInquiryMessage(submitted);
   message = inquiry.stem;
   const oldVehicle = previous?.state.vehicle;
@@ -55,6 +56,7 @@ export function advanceDiagnosticInvestigation(message: string, identity: Diagno
     && !/\b(?:also|alongside|along with|as well|too)\b/i.test(message);
   const relatedObservation = previous && !previous.guidance.showParts
     && (observationFollowUp.test(message.trim()) || (previous.guidance.topic === "MEASUREMENT" && (revisesCircuitReading(message) || isCylinderOrderReport(message))) || Boolean(measurementRevision(message))
+      || (previous.guidance.topic === "MEASUREMENT" && roadNoiseComparison([...previous.observations, message]))
       || Boolean(previousEvidenceForFollowUp(previous.observations.at(-1), message)));
   const continuing = previous && !newCodeQuestion && (previous.guidance.question || previous.guidance.topic === "DIAGNOSTIC_CODE"
     || previous.guidance.urgency === "IMMEDIATE" || reportedCheck || relatedObservation) ? previous : undefined;

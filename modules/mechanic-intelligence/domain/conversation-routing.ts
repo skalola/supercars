@@ -25,6 +25,10 @@ const codeSystems = {
   COOLING: "cooling", CATALYST: "exhaust-emissions", BOOST: "air-and-boost", INTAKE_AIR: "air-and-boost", CAM_CRANK: "engine-combustion", TRANSMISSION_TEMPERATURE: "transmission",
 };
 const newQuestion = /\b(?:new (?:issue|problem|question)|separate (?:issue|problem|question)|unrelated)\b/i;
+// Keep the transition marker for routing, then evaluate only the new inquiry.
+export function withoutTopicMarker(message: string) {
+  return message.replace(/^(?:(?:new|separate|unrelated) (?:issue|problem|question)|unrelated)\s*[:.\-]\s*/i, "");
+}
 const returnToIssue = /\b(?:back to|return to|about (?:the|that|my) earlier|revisit)\b/i;
 const educationQuestion = /^(?:can you |please )?(?:explain how|how (?:does|do)|what (?:is|are) (?:a |an |the )?|what (?:does|do).{1,55} do\b)/i;
 const standaloneReport = /\b(?:my|our|the|this) (?:car|truck|vehicle|engine|door|gearbox|transmission)\b[^.!?]{0,30}\b(?:makes?|has|started|keeps?|sounds? like|won['’]t|doesn['’]t)\b/i;

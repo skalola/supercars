@@ -8,6 +8,7 @@ type Observation = {
   position?: string;
   condition?: string;
   assembly?: string;
+  signal?: string;
   response?: string;
   target?: string;
   status: "observed" | "unperformed" | "performed" | "result-unknown" | "documented";
@@ -79,14 +80,21 @@ function mechanicalSignal(text: string): Observation | undefined {
 }
 
 // A road condition can localize an occurrence without identifying its source.
-const noise = /^(?:(?:i|we) (hear|heard)|(the|a|our|my)) (?:a |the )?(?:hum|whine|rattle|noise|vibration)(?: (is present|is audible|occurs|disappears|stops|is absent))? (?:only )?(while (?:driving|moving|parked|stopped)|at (?:rest|a standstill)|when (?:the car|the vehicle|we) (?:is |are )?(?:moving|stopped))$/;
+const noise = /^(?:(?:i|we) (hear|heard)|(the|a|our|my)) (?:a |the )?(hum|whine|rattle|noise|vibration)(?: (is present|is audible|occurs|disappears|stops|is absent))? (?:only )?(while (?:driving|moving|parked|stopped)|at (?:rest|a standstill)|when (?:the car|the vehicle|we) (?:is |are )?(?:moving|stopped))$/;
+// "It" supplies the occurrence and condition only. The conversation interpreter
+// must already have a single named symptom before it can bind this observation.
+const referredNoise = /^(?:(?:it|the sound) (goes away|disappears|stops|is absent|is audible|is present)|(?:i|we) (?:still )?(hear|heard|can hear|could hear|cannot hear|can't hear|couldn't hear|could not hear) it) (while (?:parked|stopped|driving|moving)|at (?:rest|a standstill)|when (?:i|we) (?:stop|stopped)|when (?:the car|the vehicle) is (?:moving|stopped))$/;
 function otherWorkshopTest(text: string): Observation | undefined {
   if (billedRotation(text)) return { component: "tire", test: "rotation", status: "documented" };
+  const referred = referredNoise.exec(text);
+  if (referred) return { component: "vehicle", test: "noise", status: "observed",
+    condition: /moving|driving/.test(referred[3]) ? "moving" : "stationary",
+    response: /away|disappears|stops|absent|cannot|could not|can.t|couldn.t/.test(referred[1] ?? referred[2]) ? "absent" : "present" };
   const match = noise.exec(text);
-  if (!match || (!match[1] && !match[3]) || (match[1] && match[3])) return;
-  return { component: "vehicle", test: "noise", status: "observed",
-    condition: /moving|driving/.test(match[4]) ? "moving" : "stationary",
-    response: /disappears|stops|absent/.test(match[3] ?? "") ? "absent" : "present" };
+  if (!match || (!match[1] && !match[4]) || (match[1] && match[4])) return;
+  return { component: "vehicle", test: "noise", signal: match[3], status: "observed",
+    condition: /moving|driving/.test(match[5]) ? "moving" : "stationary",
+    response: /disappears|stops|absent/.test(match[4] ?? "") ? "absent" : "present" };
 }
 
 export function workshopObservations(turns: readonly string[]) {

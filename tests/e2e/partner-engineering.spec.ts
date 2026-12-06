@@ -1,3 +1,4 @@
+import { workshopConversation } from "./workshop-conversation-cases";
 import { randomBytes, randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
 import { hashEnterpriseApiSecret } from "../../lib/enterprise/api-credentials";
@@ -443,6 +444,28 @@ test("the guest assistant and metered shop API explain published operating princ
     }
   } finally {
     await db.enterpriseOrganization.deleteMany({where:{id}});
+    await db.$disconnect();
+  }
+});
+
+test("shop replays a workshop correction, topic switch and urgent update within one inquiry", async ({ request }) => {
+  const db = fixtureDatabase(), id = randomUUID(), operation = "mechanic.engineering.review";
+  try {
+    const headers = await setupPartner(db, id, "mechanic:read", operation, workshopConversation.length);
+    const updates: string[] = [];
+    for (const [index, step] of workshopConversation.entries()) {
+      if (index) updates.push(step.report);
+      const input = { mode: "ENGINEERING_INQUIRY", inquiry: workshopConversation[0].report, ...(index && { followUp: updates }) };
+      const response = await request.post(evaluate, { headers, data: { product: "MECHANIC", vehicle, input } });
+      expect(response.status()).toBe(200);
+      const body = await response.json();
+      expect(body.data.result.explanation).toMatch(step.expected);
+      expect(body.data.result.disposition).toBe(index ? "ANSWERED" : "ABSTAIN");
+      expect(body.data.providerRequests).toBe(0);
+      expect(body.usage).toMatchObject({ units: 1, remaining: workshopConversation.length - index - 1 });
+    }
+  } finally {
+    await db.enterpriseOrganization.deleteMany({ where: { id } });
     await db.$disconnect();
   }
 });

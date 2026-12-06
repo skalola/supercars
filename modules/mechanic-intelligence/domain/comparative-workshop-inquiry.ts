@@ -25,7 +25,7 @@ export function comparativeWorkshopInquiry(report: string, question: string, upd
   const sampling = isDropoutSamplingInquiry(report, question);
   const diagnostic = asksForDiagnosticInterpretation(question);
   if (!sampling && !pulsed && !sharedCircuit && !circuitPair && (!/^(?:what|which|where|why|how|do|does|did|is|can|could|should|enough)\b/.test(question)
-    || !diagnostic && !/\b(?:infer|indicate|suggest|mean|show|conclude|implicate|isolate\w*|cause|prioriti[sz]e|first|check|investigate|tell|follow|explain|narrow|blame|call|prove|compare|trust|pulling|support\w*)\b/.test(question)
+    || !diagnostic && !(wheelPositionRecord(report) && /\brule out (?:the )?(?:tires|tyres)\b/.test(question)) && !/\b(?:infer|indicate|suggest|mean|show|conclude|implicate|isolate\w*|cause|prioriti[sz]e|first|check|investigate|tell|follow|explain|narrow|blame|call|prove|compare|trust|pulling|support\w*)\b/.test(question)
     || /\b(?:torque|part number|how much refrigerant|how much does it cost)\b/.test(question))) return;
   const frontPair = /\bfront (?:wheels|tires|tyres|wheel assemblies|(?:wheel|tire|tyre) (?:swap|exchange))\b/.test(report);
   const abbreviatedPull = /\b(?:lf|fl|rf|fr)\b/.test(report) && (/\b(?:pull\w*|drift\w*|tug\w*|wander\w*)\b/.test(report) || /\b(?:before|after)[: ]+(?:l|r|left|right)\b/.test(report));
@@ -86,6 +86,10 @@ export function comparativeWorkshopInquiry(report: string, question: string, upd
     }
   }
   if (result) {
+    if (wheelPositionRecord(report) && result.question && /\brule out (?:the )?(?:tires|tyres)\b/.test(question)) {
+      return { ...result, detail: "The available comparison cannot rule out a tire contribution. " + result.detail,
+        testComparisonStatus: "INCOMPARABLE" as const, urgency: "UNDETERMINED" as const };
+    }
     const { title, detail, question: nextQuestion, sources, testComparisonStatus } = result;
     return { title, detail, question: nextQuestion, sources, ...(testComparisonStatus && { testComparisonStatus }), urgency: "UNDETERMINED" as const };
   }
