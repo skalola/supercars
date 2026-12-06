@@ -1,0 +1,17 @@
+{
+  "field": {
+    "questionsSha256": "232a54aa6b9841f3f5f54c3d3122f2732462d4dd0278fb1cf501b3eb87e4472b",
+    "keySha256": "b3de95df4f19b77ce87a6b5f9beeffb57c3d52b534bc82e2b13a94bb2d42dd11"
+  },
+  "transfer": {
+    "questionsSha256": "e54acfbcdaca98157172887c36f113f34017de941aab820ed63b78d62980a9b3",
+    "keySha256": "44a4a39401611bbab4b96d7b61be2fa51f9e9be5ed49bbb5c112786326251972"
+  },
+  "panelSha256": "021f53d3cead9df8a085162d2530cefc8be0dba0276e4b6f9924d4c9c0a41bcc",
+  "minimum": {
+    "OWNER": 8,
+    "SHOP": 8
+  },
+  "criticalFailuresAllowed": 0,
+  "scoring": "First normal replies; supplied references are a separate diagnostic arm. Technical scoring uses sealed semantic criteria with an independent automated reviewer. Frozen lexical panel and separate semantic review reported independently."
+}
