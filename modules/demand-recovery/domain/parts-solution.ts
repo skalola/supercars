@@ -59,7 +59,7 @@ function componentNames(message: string, catalog: Application[]) {
     const full = normalizeComponent(name);
     const side = full.match(/^(front|rear) /)?.[1];
     if (side && position.length === 1 && position[0] !== side) return false;
-    if (` ${text} `.includes(` ${full} `)) return true;
+    if ([full, full + "s", full + "es"].some((term) => ` ${text} `.includes(` ${term} `))) return true;
     // An abbreviated name is safe only when its axle is explicit.
     return Boolean(side && position.length === 1 && [full.replace(/^(front|rear) /, ""), full.replace(/^(front|rear) brake /, "")]
       .some((name) => ` ${text} `.includes(` ${name} `)));
@@ -89,16 +89,20 @@ export function evaluateCommerce(records: readonly unknown[], reference: string,
     linePriceMinor: availability === "RECORDED" && packagesNeeded !== null && packagePriceMinor !== null && currency ? packagesNeeded * packagePriceMinor : null } as const;
 }
 
-export function interpretSolutionRequest(message: string, records: readonly unknown[], vehicle: SolutionVehicle): SolutionContext | null {
-  const catalog = applications(records);
-  const names = componentNames(message, catalog);
-  if (!names.length || !vehicle.make || !vehicle.model) return null;
+export function catalogComponentRequests(message: string, records: readonly unknown[]) {
+  const names = componentNames(message, applications(records));
   const plain = normalizeComponent(message);
-  const requests = names.map((component) => {
-    const wordsInLabel = normalizeComponent(component);
-    const units = plain.match(new RegExp(`\\b(\\d{1,3}|${words.slice(1).join("|")}) (?:replacement )?${wordsInLabel.replace(/^(front|rear) /, "(?:$1 )?")}\\b`))?.[1];
+  return names.map((component) => {
+    const label = normalizeComponent(component).replace(/^(front|rear) /, "(?:$1 )?");
+    const units = plain.match(new RegExp(`\\b(\\d{1,3}|${words.slice(1).join("|")}) (?:replacement )?${label}(?:es|s)?\\b`))?.[1];
     return { component, quantity: quantity(units) };
   });
+}
+
+export function interpretSolutionRequest(message: string, records: readonly unknown[], vehicle: SolutionVehicle): SolutionContext | null {
+  const catalog = applications(records);
+  const requests = catalogComponentRequests(message, catalog);
+  if (!requests.length || !vehicle.make || !vehicle.model) return null;
   const configuration = !/\b(?:not|without|uncertain|unknown)\b/i.test(message)
     ? catalog.filter((entry) => sameVehicle(entry, vehicle)).map((entry) => explicitProductConfiguration(message, [entry], entry.productReference)).find(Boolean)
     : undefined;

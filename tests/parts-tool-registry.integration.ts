@@ -57,3 +57,22 @@ test("provider argument validation rejects duplicate steps and unrecognized fiel
   assert.equal(transport.mock.callCount(), 2);
   assert.equal(retrievals, 0);
 });
+
+test("customer intent and stated inputs constrain the product result independently of a model's proposed tool or SKU", async () => {
+  const { groundedPartsRequest, partsReadIntent, readOnlyPartsResult } = await import("@/modules/demand-recovery/domain/parts-read-intent");
+  const extraction = { requestedComponent: "engine air filter", position: "front", quantity: 8 };
+  const identity = groundedPartsRequest({requestText:"Identify my car before I decide what to buy."}, source.records, extraction);
+  assert.deepEqual(identity, {purpose:"VEHICLE",requestedComponent:null,position:null,quantity:null});
+  const result = readOnlyPartsResult(identity.purpose as "VEHICLE", null, null, vehicle, undefined, [app,stock], source.records, ["RESOLVE_VEHICLE"]);
+  assert.deepEqual(result.cases, []);
+  assert.equal(result.summary, "2020 Honda Civic");
+  assert.equal(result.qualification.proposedAction, null);
+  const message = "Can you supply three engine air filters? Are they on hand?";
+  const supply = groundedPartsRequest({requestText:message}, source.records, {requestedComponent:null,position:null,quantity:null});
+  assert.deepEqual(supply, {purpose:"INVENTORY",requestedComponent:"engine air filter",position:null,quantity:3});
+  const stockRead = readOnlyPartsResult("INVENTORY",supply.requestedComponent,supply.quantity,vehicle,undefined,[stock],source.records,["CHECK_INVENTORY"]);
+  assert.equal(stockRead.qualification.proposedAction, null);
+  assert.equal(stockRead.cases[0].productReference, "F-1");
+  for (const read of ["Check stock before I order", "Do not order filters", "What would it cost to put in an order?", "What parts fit my car?", "Quote status for my filter?"]) assert.notEqual(partsReadIntent(read), "DRAFT");
+  for (const draft of ["Prepare a quote for three engine air filters.", "Please order three engine air filters."]) assert.equal(partsReadIntent(draft),"DRAFT");
+});

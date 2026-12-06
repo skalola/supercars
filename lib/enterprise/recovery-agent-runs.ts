@@ -14,6 +14,7 @@ import { admittedPartsShadowRate, expireInterruptedPartsRuns, settlePartsShadowU
 import { reserveProviderCall } from "./recovery-provider-ledger";
 import { configuredGroqModel, interpretRecoveryRequest, RecoveryAgentProviderError, type ProviderUsage, type RecoveryToolReceipt, type RecoveryToolRequest } from "@/lib/enterprise/recovery-agent-provider";
 import { previewPartnerImport } from "@/modules/demand-recovery/domain/partner-import";
+import { groundedPartsRequest, readOnlyPartsResult } from "@/modules/demand-recovery/domain/parts-read-intent";
 import { explicitProductConfiguration } from "@/modules/demand-recovery/domain/adviser-intent";
 import { applicationMatches, planRecoveryCases } from "@/modules/demand-recovery/domain/recovery-case-planner";
 import { recoveryToolContract, recoveryToolRegistry, type RecoveryAgentTool } from "@/modules/demand-recovery/domain/agent-interpretation";
@@ -206,7 +207,11 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
     const providerResult = await interpretRecoveryRequest(String(request.requestText).replace(/\b[A-HJ-NPR-Z0-9]{17}\b/gi, "[VIN supplied separately]"),
       async (toolRequest) => {
         if (!retailerRecoveryAllows(toolRequest.toolPlan, objective)) throw new RecoveryAgentProviderError("CAPABILITY_NOT_ALLOWED");
-        return retrievePartsToolEvidence(source, request, toolRequest, !input.turn);
+        const grounded = groundedPartsRequest(request, source.records, toolRequest);
+        const plan = toolRequest.toolPlan.filter((tool) => grounded.purpose === "VEHICLE" ? tool === "RESOLVE_VEHICLE"
+          : grounded.purpose === "APPLICATION" ? tool !== "CHECK_INVENTORY" : true);
+        const evidence = await retrievePartsToolEvidence(source, request, { ...toolRequest, ...grounded, toolPlan: plan }, !input.turn);
+        return { ...evidence, grounded };
       }, recoveryAiLimits().runTokens, {
         reserve: async (tokens) => { await reserveProviderCall(run.value.id, tokens); reserved = tokens; },
       });
@@ -218,16 +223,34 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
       ? source.records.filter(isRecord).filter((record) => record.kind === "APPLICATION" && typeof record.productReference === "string")
         .map((record) => explicitProductConfiguration(reportedText, [record], String(record.productReference))).find(Boolean)
       : undefined;
-    const interpretation = input.turn ? { ...providerResult.interpretation, currentConfiguration: explicitConfiguration ?? null } : providerResult.interpretation;
+    const { purpose, ...grounded } = providerResult.evidence.grounded;
+    const interpretation = { ...providerResult.interpretation, ...grounded,
+      currentConfiguration: input.turn ? explicitConfiguration ?? null : typeof request.currentConfiguration === "string" ? request.currentConfiguration : null };
     const enrichedSource = applyInterpretation(source, request, interpretation, providerResult.evidence.resolvedVehicle, providerResult.evidence.records);
     const preview = previewPartnerImport(enrichedSource);
     if (!preview.valid) throw Object.assign(new RecoveryAgentRunError("INTERPRETATION_VALIDATION_FAILED", 422), { issues: preview.issues });
-    const cases = planRecoveryCases(enrichedSource);
     const current = await prisma.enterpriseRecoveryAgentRun.findUnique({ where: { id: run.value.id }, select: { cancelRequestedAt: true } });
     if (current?.cancelRequestedAt) {
       const cancelled = await finishRun(run.value, input, { status: "CANCELLED", ...settleUsage(providerResult, reserved), completedAt: new Date() }, false);
       return { ...publicRun(cancelled), replayed: false, allowance: run.allowance };
     }
+    const accounting = { ...settleUsage(providerResult, reserved), completedAt: new Date(),
+      toolCalls: providerResult.evidence.receipts.filter((receipt) => receipt.status !== "MISSING_PREREQUISITE").length };
+    if (purpose !== "DRAFT") {
+      const resolved = providerResult.evidence.resolvedVehicle;
+      const vehicle = { make: typeof request.make === "string" ? request.make : resolved?.make,
+        model: typeof request.model === "string" ? request.model : resolved?.model,
+        year: Number.isInteger(request.year) ? Number(request.year) : resolved?.year ?? undefined };
+      const result = readOnlyPartsResult(purpose, grounded.requestedComponent, grounded.quantity, vehicle,
+        typeof interpretation.currentConfiguration === "string" ? interpretation.currentConfiguration : undefined,
+        providerResult.evidence.records, enrichedSource.records, providerResult.evidence.receipts.map((receipt) => receipt.tool));
+      const completed = await finishRun(run.value, input, { status: "COMPLETED", ...accounting,
+        interpretation: interpretation as unknown as Prisma.InputJsonValue,
+        result: { ...result, toolReceipts: providerResult.evidence.receipts, execution: "BLOCKED" } as unknown as Prisma.InputJsonValue,
+      }, !providerResult.unknownUsage);
+      return { ...publicRun(completed), replayed: false, allowance: run.allowance };
+    }
+    const cases = planRecoveryCases(enrichedSource);
     const saved = await persistRecoveryCases({ organizationId: input.organizationId, actorUserId: input.actorUserId, source: enrichedSource, cases });
     const decision = cases[0];
     const sourceRecords = enrichedSource.records.filter(isRecord);
@@ -250,8 +273,7 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
     const completed = await finishRun(run.value, input, {
       status: "COMPLETED", interpretation: interpretation as unknown as Prisma.InputJsonValue,
       result: { preview, cases: saved, qualification, toolReceipts: providerResult.evidence.receipts, execution: "BLOCKED" } as unknown as Prisma.InputJsonValue,
-      recoveryCaseId: saved[0]?.id, ...settleUsage(providerResult, reserved),
-      toolCalls: providerResult.evidence.receipts.filter((receipt) => receipt.status !== "MISSING_PREREQUISITE").length, completedAt: new Date(),
+      recoveryCaseId: saved[0]?.id, ...accounting,
     }, !providerResult.unknownUsage);
     return { ...publicRun(completed), replayed: false, allowance: run.allowance };
   } catch (error) {
