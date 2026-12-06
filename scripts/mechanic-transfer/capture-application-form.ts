@@ -241,9 +241,13 @@ async function main() {
           record({ kind: "attempt", arm, audience, domain: item.domain });
           const start = performance.now();
           let reply;
+          let initialOwnerReply: Awaited<ReturnType<typeof askOwner>> | undefined;
           if (audience === "OWNER") {
             reply = await askOwner(page, prompt);
-            if (item.followUp) reply = await askOwner(page, item.followUp, true);
+            if (item.followUp) {
+              initialOwnerReply = reply;
+              reply = await askOwner(page, item.followUp, true);
+            }
           }
           else {
             const response = await page.request.post("/api/v1/intelligence/evaluate", {
@@ -274,7 +278,7 @@ async function main() {
               trace:
                 result && typeof result === "object" && !Array.isArray(result) ? result.reasoningTrace : null,
             }));
-          record({ kind: "reply", arm, audience, domain: item.domain, reply, ms, runs });
+          record({ kind: "reply", arm, audience, domain: item.domain, reply, ...(initialOwnerReply && { initialOwnerReply }), ms, runs });
         }
     record({ kind: "end", completedAt: new Date().toISOString() });
   } finally {
