@@ -124,7 +124,7 @@ export function applyCognitiveSelection(
 ) {
   const s = cognitiveSelectionSchema.safeParse(raw);
   if (!s.success) return null;
-  const { choices, readings, spans, ref, underLoad, spanOf, requestedUnit, qualitative } = planChoices(turns, audience);
+  const { choices, readings, spans, ref, underLoad, spanOf, requestedUnit, qualitative, comparison } = planChoices(turns, audience);
   const p = s.data;
   const facts: CognitiveFact[] = [];
   const fact = (kind: CognitiveFact["kind"], s: Span | undefined) => {
@@ -165,6 +165,7 @@ export function applyCognitiveSelection(
       const complete = loaded.length === 1 ? loaded : compared;
       if (complete.length === 1) [op, ...args] = complete[0].split(" ");
     }
+    const completeComparison = comparison?.steps.some(step => step.op === op && step.args.join(" ") === args.join(" ")) ? comparison : undefined;
     if (op === "range") fact("range", spanOf(readings.find((q) => q.id === args[1])!));
     if (op === "loaded_path") {
       fact("reference", ref);
@@ -173,7 +174,12 @@ export function applyCognitiveSelection(
     if (op === "compare" || op === "max_limit" || op === "min_limit")
       fact("specification", spanOf(readings.find((q) => q.id === args[1])!));
     const unit = op === "convert" ? args.pop() : requestedUnit;
-    steps.push({ op, args, unit });
+    if (completeComparison) {
+      for (const step of completeComparison.steps) {
+        if (step.op !== "imbalance") fact("specification", spanOf(readings.find(q => q.id === step.args[1])!));
+        steps.push(step);
+      }
+    } else steps.push({ op, args, unit });
     // A provider nominates an equation. Only the verifier may compose its
     // result with a bound explicitly identified as applying to this test.
     // Re-evaluate dimensions before passing the prior result as r0.
@@ -263,7 +269,7 @@ export function applyCognitiveSelection(
       : undefined;
   return {
     ...calculated,
-    finding: calculated.finding || observed?.finding || "",
+    finding: [calculated.finding || observed?.finding, steps.length && comparison?.unresolved].filter(Boolean).join(" "),
     prediction: prediction
       ? {
           id: prediction.id,

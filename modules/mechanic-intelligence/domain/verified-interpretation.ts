@@ -35,7 +35,11 @@ export function verifiedInterpretation(
         audience,
       );
   }
-  const { choices, readings, spans } = planChoices(turns);
+  const { choices, readings, spans, comparison } = planChoices(turns, audience);
+  if (comparison) {
+    const step = comparison.steps[0];
+    return applyCognitiveSelection(turns, {...common, calculation:[step.op,...step.args].join(" "),passage:"none"}, passages, audience);
+  }
   const question = spans.at(-1)?.text ?? "";
   if (
     readings.length !== 2 ||

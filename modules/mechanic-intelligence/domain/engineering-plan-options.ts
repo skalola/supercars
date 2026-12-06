@@ -1,3 +1,4 @@
+import { requestedComparison } from "./requested-comparison";
 import { resistorTopology } from "./resistor-topology";
 import { compositeToolCatalog, reportedCommonReference, reportedLoad } from "./engineering-composite-tools";
 import { timedVolumeOperands } from "./timed-volume";
@@ -165,5 +166,12 @@ export function planChoices(turns: readonly string[], audience: EngineeringAudie
       select([]);
     }
   }
-  return { choices: choices.slice(0, ENGINEERING_DISCOVERY_LIMITS.maxChoices), readings, spans, ref, underLoad, spanOf, label, requestedUnit, qualitative };
+  const comparison = requestedComparison(turns, readings, spans);
+  if (comparison) {
+    for (const step of comparison.steps) {
+      const choice = [step.op, ...step.args].join(" ");
+      if (!choices.includes(choice)) choices.unshift(choice);
+    }
+  }
+  return { comparison, choices: choices.slice(0, ENGINEERING_DISCOVERY_LIMITS.maxChoices), readings, spans, ref, underLoad, spanOf, label, requestedUnit, qualitative };
 }
