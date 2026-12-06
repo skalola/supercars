@@ -95,10 +95,10 @@ export function MechanicConversation({ initialVehicle, lockedMake, reasoningEnab
     const text = observations.join(". ");
     const codes = getInvestigationCatalogCodes(text, guidance.urgency);
     const manualInquiry = continuedWorkshopComparison(observations.at(-2), message) ?? message;
-    const manualKind = !codes.length && canGroundConsumer(guidance) && !readInquiryMessage(message).choices && manualInquiryKind(manualInquiry);
+    const manualKind = !guidance.electricalPathFinding && !codes.length && canGroundConsumer(guidance) && !readInquiryMessage(message).choices && manualInquiryKind(manualInquiry);
     const engineering = cognitiveEligible(observations,guidance,"OWNER");
     const measuredInquiry = engineering && hasEngineeringQuantities(observations);
-    const useReasoning = Boolean(mayReason && guidance.testComparisonStatus !== "INCOMPARABLE" && (measuredInquiry || manualKind !== "THEORY") && reasoningEnabled && viewer && !codes.length && guidance.urgency !== "IMMEDIATE"
+    const useReasoning = Boolean(mayReason && !guidance.electricalPathFinding && guidance.testComparisonStatus !== "INCOMPARABLE" && (measuredInquiry || manualKind !== "THEORY") && reasoningEnabled && viewer && !codes.length && guidance.urgency !== "IMMEDIATE"
       && (engineering || (!(guidance.question && guidance.ownerPrompt) && !guidance.showParts && !guidance.topic && !guidance.nextTest && !guidance.nextChecks?.length && !guidance.observationsUnavailable)));
     const eligibleScope = observations.length > 1 && prior?.checkpointScope !== checkpointScope ? null : checkpointScope;
     const investigationId = observations.length > 1 ? prior?.investigationId ?? id : id;

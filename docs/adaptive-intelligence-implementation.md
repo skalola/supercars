@@ -32,6 +32,16 @@ Both the signed-in owner and the metered shop can now explain why a dry and an o
 
 These counts cover the identified measurement failures. The two exposed release forms remain regression material. Vercel promotion still requires fresh blind A1–A8 qualification. Next, make the evidence-backed loaded test for an unplugged window motor available through the shop response as well as the owner response. [Measurement tests](../tests/measurement-identity.test.ts) · [Application tests](../tests/e2e/partner-engineering.spec.ts)
 
+## Shared electrical checks after Sprint 6
+
+On the exposed A6 window-motor inquiry, the owner previously recommended a loaded voltage-drop test and the shop API abstained. The shop now returns the same sourced finding as the owner, with an explanation and structured next checks. A disconnected connector can show battery voltage on a meter while excessive resistance limits current under load. A feed-capacity question gets a feed-side check. A reported loaded comparison can identify which path to investigate, including when the user sends the results without a follow-up question.
+
+The signed-in mobile owner and authenticated shop API were exercised on the same two-turn inquiry. After the feed exceeded its service limit and the return met its limit under the same load, both directed the user to localize the feed loss. The owner made zero reasoning requests. The API charged one review unit and reported zero provider calls on the initial request and both follow-up formats. These electrical findings use an existing source and bypass graph retrieval.
+
+The domain regressions cover the original question, four other motor and pump descriptions, completed and missing checks, superseding safety reports and unsupported inputs. An additional eight-case probe covered feed and return capacity, excessive and missing loaded readings, manual-only information, a reading on a different component and a sensor circuit. Both entry points handled all eight as expected. [Shared rule regressions](../tests/shared-electrical-path-review.test.ts) · [Mobile and metered API workflow](../tests/e2e/partner-engineering.spec.ts)
+
+The local production build passed, along with 1,045 clean-export unit tests, 1,296 working-checkout unit tests and four Chromium/API regressions. The next qualification batch addresses unfamiliar explanations and unit wording before new blind A1–A8 forms. The exposed Sprint 6 questions continue to serve as regressions. Vercel remains on hold.
+
 ## Proposed completion sprints
 
 The shared engine works locally. It has demonstrated verified acquisition, permission-aware retrieval, bounded tool execution and reuse of two learned conversion procedures. Commercial diagnostic readiness remains open. The strongest reason to start with observation handling is that both applications scored 4/8 on the latest fresh holdout even when given the relevant passage. [Form 9 assessment](../examples/mechanic-training/adaptive-implementation/form-9/results.md)

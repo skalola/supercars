@@ -748,3 +748,50 @@ test("owner and shop compare cylinder, bank and shift identities before using re
     await db.$disconnect();
   }
 });
+
+test("owner and shop carry a disconnected motor check through a completed loaded test", async ({ page, request }) => {
+  const { USERS, PASSWORD } = await import("./fixtures");
+  const db = fixtureDatabase();
+  const id = process.env.MECHANIC_CONSUMER_REASONING_ORGANIZATION_ID || randomUUID();
+  const inquiry = transfer.find(item => item.domain === "A6")!.question;
+  const followUp = "Under the same motor load, the feed drop was above the service limit and the return drop was within the service limit.";
+  const reasoning: string[] = [];
+  page.on("request", req => {
+    if (new URL(req.url()).pathname === "/api/mechanic/reason") reasoning.push(req.url());
+  });
+  try {
+    const headers = await setupPartner(db, id, "mechanic:read", "mechanic.engineering.review", 3);
+    await page.setViewportSize({ width: 375, height: 740 });
+    await page.goto("/login?returnTo=%2Fmechanic");
+    await page.getByRole("textbox", { name: "Username or email" }).fill(USERS.owner.username);
+    await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
+    await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    await page.waitForURL("**/mechanic");
+    for (const [message, label, expectedCheck] of [
+      [inquiry, "What’s happening with your car?", /feed voltage drop under the prescribed operating load/i],
+      [followUp, "Message the Mechanic Assistant", /sections of the positive path under the same load/i],
+    ] as const) {
+      await page.getByRole("textbox", { name: label }).fill(message);
+      await page.getByRole("button", { name: "Send message" }).click();
+      const guidance = page.getByRole("region", { name: "Mechanic guidance" }).last();
+      await expect(guidance).toContainText(expectedCheck);
+      const title = await guidance.getByRole("heading").first().innerText();
+      for (const update of message === inquiry ? [undefined] : [followUp, [followUp]]) {
+        const response = await request.post(evaluate, { headers, data: { product: "MECHANIC", vehicle,
+          input: { mode: "ENGINEERING_INQUIRY", inquiry, followUp: update } } });
+        expect(response.status()).toBe(200);
+        const { data, usage } = await response.json();
+        expect(usage.units).toBe(1);
+        expect(data.providerRequests).toBe(0);
+        expect(data.result.disposition).toBe("ANSWERED");
+        expect(data.result.answer).toBe(title);
+        expect(data.result.nextChecks.join(" ")).toMatch(expectedCheck);
+        expect(data.result.sources[0].href).toContain("fluke.com/");
+      }
+    }
+    expect(reasoning).toHaveLength(0);
+  } finally {
+    await db.enterpriseOrganization.deleteMany({ where: { id } });
+    await db.$disconnect();
+  }
+});

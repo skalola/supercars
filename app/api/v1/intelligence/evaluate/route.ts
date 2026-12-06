@@ -102,7 +102,8 @@ export async function POST(request: Request) {
     const identity = { makeSlug, modelSlug, year: year ?? undefined, variant };
     const conversation = input.mode === "ENGINEERING_INQUIRY" ? prepareEngineeringConversation(input, identity) : undefined;
     const turns = conversation?.turns ?? [];
-    const passage = input.mode === "ENGINEERING_INQUIRY" && !conversation?.urgent
+    const needsKnowledge = input.mode === "ENGINEERING_INQUIRY" && !conversation?.urgent && !conversation?.electricalPath;
+    const passage = needsKnowledge
       ? await lookupAgentKnowledge(conversation?.pairedInquiry ?? turns.at(-1)!, {
         channel: "B2B_API", tenant: access.principal.tenantId, modelId: resolution.candidate.modelId,
         observations: turns.slice(0, -1),
@@ -111,7 +112,7 @@ export async function POST(request: Request) {
       ? reviewEngineeringInquiry(parsed.data.input, identity, () => passage, conversation)
       : reviewActuatorInput(parsed.data.input);
     let data: unknown = deterministic;
-    if (input.mode === "ENGINEERING_INQUIRY" && !conversation?.urgent && "disposition" in deterministic.result && !input.reference &&
+    if (needsKnowledge && "disposition" in deterministic.result && !input.reference &&
       (deterministic.result.disposition === "ABSTAIN" || hasOutstandingCalculation([conversation?.pairedInquiry ?? turns.at(-1)!],deterministic.result.answer ?? ""))) {
       try {
         const run=await runShopEngineeringInquiry(access.principal,turns,resolution.candidate.modelId,key ?? crypto.randomUUID());

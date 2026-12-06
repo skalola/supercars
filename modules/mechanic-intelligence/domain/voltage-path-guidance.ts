@@ -117,8 +117,8 @@ function terminalDifference(segments: readonly string[], question: string, timin
 
 const sideResult = /^(?:the )?(feed|return|ground|positive)(?:[- ]side)? (?:voltage )?(?:drop|loss) (?:is |was )?(above|exceeds|within|meets) (the (?:(?:service|factory|oem|specified) )?(?:limit|specification)|it)$/i;
 
-function pairedPathCheck(report: string, question: string): ConsumerGuidance | undefined {
-  if (!/\b(?:path|side|localiz\w*)\b/i.test(question) || !/\b(?:check\w*|test\w*|localiz\w*|inspect\w*|trac\w*|exceed\w*)\b/i.test(question)) return;
+function pairedPathCheck(report: string, question?: string): ConsumerGuidance | undefined {
+  if (question && (!/\b(?:path|side|localiz\w*)\b/i.test(question) || !/\b(?:check\w*|test\w*|localiz\w*|inspect\w*|trac\w*|exceed\w*)\b/i.test(question))) return;
   const loaded = /^(?:update:\s*)?(?:under|at) (?:the )?(?:(?:same|steady|specified|operating|full) )?(?:(?:blower|motor|pump|starter|wiper|fan) )?load[, ]+(.+?)[.!]?$/i.exec(report.trim());
   if (!loaded || differentEvent.test(report) || unloaded.test(report)) return;
   const clauses = loaded[1].split(/\s+(?:but|and)\s+|[.]\s+/i);
@@ -155,11 +155,14 @@ const excludedCircuit = (text: string) => otherCircuit.test(text) || /\b(?:PWM|m
 export function voltagePathGuidance(observations: readonly string[]): ConsumerGuidance | undefined {
   if (observations.some(excludedCircuit)) return;
   const segments = splitMeasurementInquiry(observations.at(-1) ?? "");
-  const question = segments.at(-1) ?? "";
-  if (!question.endsWith("?") && !measurementQuestionStart.test(question)) return;
-  const reports = segments.slice(0, -1);
+  const last = segments.at(-1) ?? "";
+  const question = last.endsWith("?") || measurementQuestionStart.test(last) ? last : undefined;
+  const reports = question ? segments.slice(0, -1) : segments;
   if (reports.some(text => text.endsWith("?") || measurementQuestionStart.test(text))) return;
-  return terminalDifference(reports, question) ?? pairedPathCheck(reports.join(" "), question);
+  const difference = question && terminalDifference(reports, question);
+  if (difference) return difference;
+  const comparison = pairedPathCheck(reports.join(" "), question);
+  return comparison && { ...comparison, electricalPathFinding: "LOADED_COMPARISON" };
 }
 
 const starterQuestion = /^(?:how much voltage (?:is|was) (?:lost|dropped) (?:between (?:them|these terminals)|on the (?:starter )?feed)|what (?:is|was) the (?:(?:signed|starter|feed[- ]side|feed[- ]path|feed|voltage) )*(?:drop|difference|loss))\?$/i;

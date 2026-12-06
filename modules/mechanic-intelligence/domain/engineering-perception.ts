@@ -81,6 +81,7 @@ export function cognitiveEligible(
     showParts?: boolean;
     observationsUnavailable?: boolean;
     testComparisonStatus?: string;
+    electricalPathFinding?: string;
     vehicleReferences?: readonly unknown[];
     topic?: string;
     question?: string;
@@ -93,7 +94,7 @@ export function cognitiveEligible(
     guidance.urgency === "IMMEDIATE" ||
     guidance.showParts ||
     guidance.observationsUnavailable ||
-    guidance.testComparisonStatus ||
+    guidance.testComparisonStatus || guidance.electricalPathFinding ||
     guidance.vehicleReferences?.length ||
     guidance.topic === "DIAGNOSTIC_CODE" ||
     guidance.topic === "OBD_RECORD"

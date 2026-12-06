@@ -1,10 +1,11 @@
+import { workshopReport } from "./workshop-report";
 import { logIntervalGuidance } from "./log-interval";
 // Select an interpretation method from the question and evidence from the current
 // report. Selecting a method never verifies a vehicle specification or sensor.
 import { previousDayCommand, timingAcrossCaptures } from "./actuator-observations";
 import { actuatorEventGuidance, contextualizeActuatorMethod } from "./actuator-event-guidance";
 import type { ConsumerGuidance } from "./consumer-guidance";
-import { circuitReportFacts } from "./circuit-report-facts";
+import { circuitReportFacts, requestedCapacity } from "./circuit-report-facts";
 import { electricalReading, otherCircuit, requestsLimit, resistanceTest } from "./circuit-measurement-method";
 import { circuitTestPlan } from "./circuit-test-plan";
 import { electricalCircuitSources, resistanceSource, scopeSource } from "./electrical-circuit-sources";
@@ -16,7 +17,6 @@ const dropSource = { label: voltage.title, href: voltage.href };
 
 const limit = circuitTestPlan("missingSpec");
 const isolation = circuitTestPlan("energizedOhms");
-const capacity = circuitTestPlan("capacityBoth");
 
 const methods = {
   circuitLimit: { urgency: "UNDETERMINED", title: "Use the service limit for this circuit",
@@ -28,7 +28,8 @@ const methods = {
     detail: "When readings use different references, their difference includes any voltage between those references.",
     nextChecks: ["Compare both endpoints against the same reference at the same instant and load, or have the shop measure directly across the path under that load."], sources: [dropSource] },
   loadedCapacity: { urgency: "UNDETERMINED", title: "Verify the path under load",
-    detail: capacity.interpretation, nextTest: capacity.nextTest, nextChecks: [capacity.check], sources: [dropSource] },
+    electricalPathFinding: "UNLOADED_VOLTAGE",
+    detail: "A voltmeter draws too little current to establish the path’s current-carrying capacity. Measure voltage drop under the prescribed operating load, when resistance in the path can cause a loss that the unloaded reading hides.", sources: [dropSource] },
   differentRuns: { urgency: "UNDETERMINED", title: "Compare the command and travel in the same test",
     detail: "The command and reported response came from different runs. The interval between those records is not the actuator’s response time.",
     nextChecks: ["Capture the command transition and measured movement together on one synchronized trace during one test."], sources: [scopeSource] },
@@ -70,7 +71,20 @@ function circuitMethod(report: string, question: string): Method | undefined {
     if (new Set(references).size > 1) return "voltageReference";
   }
   const facts = circuitReportFacts(inquiry);
-  if (facts.capacity && facts.load === "UNLOADED" && electricalReading.test(report)) return "loadedCapacity";
+  if (!facts.capacity || facts.load !== "UNLOADED" || !electricalReading.test(report)) return;
+  // Check that the load state and the voltage actually refer to the same power circuit.
+  if (/\b(?:sensor|signal|reference (?:pin|circuit)|pwm|modulated|data bus|substitute load|test (?:lamp|light)|parallel load)\b/i.test(inquiry)) return;
+  // Reconnecting the device changes the test condition. A battery-post
+  // reading also belongs to the source, not the disconnected load connector.
+  if (/\breconnect(?:ed|ing)?\b|\bplug(?:ged|ging) (?:it |the \w+ )?back in\b|\b(?:at|across) (?:the )?battery (?:posts|terminals)\b/i.test(report)) return;
+  const statements = workshopReport(report);
+  if (statements.some(s => s.role !== "observation" || /\b(?:never|not|didn't|supposed to|should|would|could|might|no reading)\b/.test(s.text))) return;
+  const loads = inquiry.toLowerCase().match(/\b(?:window|wiper|headlamp|headlight|blower|fan|pump|starter|lamp)\b/g) ?? [];
+  if (new Set(loads.map(name => name === "headlight" ? "headlamp" : name)).size > 1) return;
+  const reading = /\b(?:battery|supply) (?:voltage|volts?)\b|\b\d+(?:\.\d+)?\s*(?:mv|v|volts?|millivolts?)\b/i;
+  if (!statements.some(({ text }) => reading.test(text) &&
+    /\b(?:read|reads|reading|measur(?:e|ed|es)|show(?:s|ed)?|indicat(?:es|ed)|saw|got|recorded|registered|display(?:s|ed))\b/.test(text))) return;
+  return "loadedCapacity";
 }
 
 function feedbackMethod(report: string, question: string, evidence: MeasurementObservation[]): Method | undefined {
@@ -120,6 +134,11 @@ export function measurementEvidenceGuidance(observations: readonly string[]): Co
   const inquiry = measurementInquiry(observations);
   if (!inquiry) return;
   const { report, question, method } = inquiry;
+  if (method === "loadedCapacity") {
+    const side = requestedCapacity(report + ". " + question);
+    const plan = circuitTestPlan(side === "FEED_CAPACITY" ? "capacityFeed" : side === "RETURN_CAPACITY" ? "capacityReturn" : "capacityBoth");
+    return { ...methods.loadedCapacity, nextTest: plan.nextTest, nextChecks: [plan.check] };
+  }
   const interval = inquiry.evidence && logIntervalGuidance(inquiry.evidence, question);
   if (interval) return interval;
   const frame = inquiry.evidence?.[0];

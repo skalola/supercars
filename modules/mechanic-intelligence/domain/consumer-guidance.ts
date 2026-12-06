@@ -76,6 +76,7 @@ export type ConsumerGuidance = {
   topic?: "DIAGNOSTIC_CODE" | "MEASUREMENT" | "OBD_RECORD";
   nextChecks?: readonly string[];
   nextTest?: ReturnType<typeof circuitTestPlan>["nextTest"] | PressureAction;
+  electricalPathFinding?: "UNLOADED_VOLTAGE" | "LOADED_COMPARISON";
   testComparisonStatus?: "MISSING_CONTROL" | "MISSING_RESPONSE" | "INCOMPARABLE";
   pressureReadings?: { command?: ReportedPressure; gauge?: ReportedPressure };
   repairPaths?: readonly string[];
@@ -252,8 +253,12 @@ function evaluateConsumerGuidance(rawSymptom: string, rawFollowUp: string | unde
   if (protection) return protection;
   if (electricalCircuit) return electricalCircuit;
   if (startingCharging) return startingCharging;
-  if (circuitMeasurement) return circuitMeasurement;
+  // A capacity question with a confirmed unloaded reading already has a next
+  // check, including on the starter, blower and fuel-pump circuits.
+  if (circuitMeasurement && circuitMeasurement.nextTest !== "CHECK_LOADED_PATHS") return circuitMeasurement;
   const method = measurementEvidenceGuidance(observations);
+  if (method?.electricalPathFinding) return method;
+  if (circuitMeasurement) return circuitMeasurement;
   if (method) return method;
   const batteryMeasurement = getBatteryMeasurementGuidance(rawSymptom, rawFollowUp);
   if (batteryMeasurement) return batteryMeasurement;

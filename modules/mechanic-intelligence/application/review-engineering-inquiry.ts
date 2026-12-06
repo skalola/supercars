@@ -39,12 +39,16 @@ export function prepareEngineeringConversation(input: Inquiry, vehicle?: Configu
   const active = boundary < 0 ? messages : [withoutTopicMarker(messages[boundary]), ...messages.slice(boundary + 1)];
   const replay = Array.isArray(updates) ? replayMechanicConversation(active, vehicle ?? {}) : undefined;
   const turns = replay ? replay.state.reports.map(r => r.submitted ?? r.text) : active;
-  const urgent = replay?.guidance.urgency === "IMMEDIATE" ? replay.guidance
+  const checks = replay?.guidance.urgency === "IMMEDIATE" ? [replay.guidance]
     : active.map((message, index) => index === 1 && typeof updates === "string"
         ? getConsumerGuidance(active[0], message)
-        : getConsumerGuidance(message)).find(guidance => guidance.urgency === "IMMEDIATE");
+        : getConsumerGuidance(message));
+  const urgent = checks.find(guidance => guidance.urgency === "IMMEDIATE");
+  const current = replay?.guidance ?? checks.at(-1);
+  const electricalPath = current?.electricalPathFinding && !active.some(message => readInquiryMessage(message).choices)
+    ? current : undefined;
   const pairedInquiry = continuedWorkshopComparison(turns.at(-2), turns.at(-1)!);
-  return { turns, replay, active, urgent, pairedInquiry };
+  return { turns, replay, active, urgent, pairedInquiry, electricalPath };
 }
 
 function evaluateInquiry({ inquiry, followUp }: { inquiry: string; followUp?: string }, vehicle?: ConfigurationVehicle) {
@@ -69,6 +73,10 @@ export function reviewEngineeringInquiry(input: Inquiry, vehicle?: Configuration
   const { turns, replay, urgent } = conversation;
   if (urgent) return {mode:input.mode, providerRequests:0, result:{disposition:"ANSWERED" as const,
     answer:urgent.title, explanation:urgent.detail, sources:urgent.sources}};
+  const path = conversation.electricalPath;
+  if (path) return { mode: input.mode, providerRequests: 0, result: { disposition: "ANSWERED" as const,
+    answer: path.title, explanation: path.detail, sources: path.sources,
+    ...(path.nextChecks?.length ? { nextChecks: path.nextChecks } : {}) } };
   const scoped = turns.map(readInquiryMessage);
   const initial = scoped[0];
   const update = scoped.length > 1 ? scoped.at(-1) : undefined;
