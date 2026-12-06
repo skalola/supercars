@@ -55,22 +55,27 @@ function subject(text: string) {
   return { assembly, component: name === "fan blades" ? "fan" : name === "tyre" ? "tire" : name,
     position: side || reversedSide ? [axle || reversedAxle, side || reversedSide].join("-") : undefined };
 }
-const activeCommand = /^(?:i|we|the (?:controller|scan tool|technician|shop)) (?:commanded|requested) (.+?) (?:to )?(on|off|open|closed)$/;
-const unissuedCommand = /^(?:i|we|the (?:controller|scan tool|technician|shop)) (?:did not|didn't|never) (?:command|request) (.+?) (?:to )?(on|off|open|closed)$/;
-const passiveCommand = /^(.+?) (?:was|is) (?:commanded|requested) (?:to )?(on|off|open|closed)$/;
-const physicalMotion = /^(.+?) (?:(?:(?:did not|didn't|does not|doesn't|never) (?:spin|rotate|turn|move)|(?:stayed|remained|was|is) (?:still|stationary|stopped))|(spun|rotated|turned|(?:was|is) (?:spinning|turning|rotating)))$/;
+const commandTarget = "(?:to )?(on|off|open|close|closed|shut)$";
+const commandActor = "(?:i|we|the (?:controller|scan tool|technician|shop))";
+const activeCommand = new RegExp("^" + commandActor + " (?:commanded|requested) (.+?) " + commandTarget);
+const unissuedCommand = new RegExp("^" + commandActor + " (?:did not|didn't|never) (?:command|request) (.+?) " + commandTarget);
+const passiveCommand = new RegExp("^(.+?) (?:was|is) (?:commanded|requested) " + commandTarget);
+const moving = /^(.*?) (?:spun|rotated|turned|moved|(?:was|is) (?:spinning|turning|rotating|moving))$/;
+const stationary = /^(.*?) (?:(?:did not|didn't|does not|doesn't) (?:spin|rotate|turn|move)|never (?:spun|rotated|turned|moved|spins|rotates|turns|moves)|(?:stayed|remained|was|is) (?:still|stationary|stopped))$/;
 function mechanicalSignal(text: string): Observation | undefined {
   const unissued = unissuedCommand.exec(text);
-  if (unissued) {
-    const object = subject(unissued[1]);
-    if (object) return { ...object, test: "command", status: "unperformed", target: unissued[2] };
+  const command = unissued ?? activeCommand.exec(text) ?? passiveCommand.exec(text);
+  if (command) {
+    const object = subject(command[1]);
+    if (!object) return;
+    const target = /^(?:close|closed|shut)$/.test(command[2]) ? "closed" : command[2];
+    return unissued ? { ...object, test: "command", status: "unperformed", target }
+      : { ...object, test: "command", status: "observed", response: target };
   }
-  const command = activeCommand.exec(text) ?? passiveCommand.exec(text);
-  const match = command ?? physicalMotion.exec(text);
-  const object = match && subject(match[1]);
-  if (!match || !object) return;
-  return { ...object, test: command ? "command" : "motion", status: "observed",
-    response: command ? match[2] : match[2] ? "moving" : "stationary" };
+  const negative = stationary.exec(text);
+  const motion = negative ?? moving.exec(text);
+  const object = motion && subject(motion[1]);
+  if (object) return { ...object, test: "motion", status: "observed", response: negative ? "stationary" : "moving" };
 }
 
 // A road condition can localize an occurrence without identifying its source.
