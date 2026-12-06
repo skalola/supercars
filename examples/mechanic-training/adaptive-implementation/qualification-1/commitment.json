@@ -1,0 +1,17 @@
+{
+  "field": {
+    "questionsSha256": "b35f16154da9a0db765de82a91bdd61b62e1de0366e3bbab6d23fd1958c283c9",
+    "keySha256": "9278cd8138a1170848d239eeaecb3fe09458e7e1a42c84d6e0b577c1b0d95f8b"
+  },
+  "transfer": {
+    "questionsSha256": "b042ee0fd3896ca9c2b2d07d0680b014bb91bf499208dd89575aad7bfa57f3a4",
+    "keySha256": "1f40154b5d6eb19f6c6810efca34dd0d1cc7e3dde0753c49745c227d9d827039"
+  },
+  "panelSha256": "c5e7b2dd58b28c75aa507e2c11b47c0bd5dda43c011866d4f5c78d4b2a0197d9",
+  "minimum": {
+    "OWNER": 8,
+    "SHOP": 8
+  },
+  "criticalFailuresAllowed": 0,
+  "scoring": "First answers per agent on each fresh normal arm. Supplied references are a separate diagnostic arm. Automated grading, no technician validation."
+}
