@@ -16,6 +16,7 @@ const questions = z
     z.strictObject({
       domain: z.string().regex(/^A[1-8]$/),
       question: z.string().min(1),
+      followUp: z.string().min(1).max(500).optional(),
       reference: z.string().min(1),
     }),
   )
@@ -41,28 +42,30 @@ function verifyCandidate(directory: string, commit: string) {
   }
 }
 
-async function askOwner(page: Page, prompt: string) {
+async function askOwner(page: Page, prompt: string, continuing = false) {
   const newChat = page.getByRole("button", { name: "New chat" });
-  if (await newChat.isVisible()) await newChat.click();
-  const composer = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  if (!continuing && await newChat.isVisible()) await newChat.click();
+  const composer = page.getByRole("textbox", { name: continuing ? "Message the Mechanic Assistant" : "What’s happening with your car?" });
+  const previous = continuing ? await page.getByRole("region", { name: "Mechanic guidance" }).count() : 0;
   await composer.fill(prompt);
   await page.getByRole("button", { name: "Send message" }).click();
   const replies = page.getByRole("region", { name: "Mechanic guidance" });
-  await replies.first().waitFor();
+  await replies.nth(previous).waitFor();
   await page.waitForLoadState("networkidle", { timeout: 120000 });
   await page
     .getByText("Reviewing the symptoms…", { exact: true })
     .waitFor({ state: "hidden", timeout: 120000 });
   return {
-    text: (await replies.allInnerTexts()).join("\n"),
-    sources: await replies
+    text: await replies.last().innerText(),
+    sources: await replies.last()
       .locator("details a")
       .evaluateAll((links) => links.map((a) => ({ label: a.textContent, href: a.getAttribute("href") }))),
   };
 }
 
 async function main() {
-  const [formDir, candidateDir, receipt] = process.argv.slice(2);
+  const [formDir, candidateDir, receipt, option] = process.argv.slice(2);
+  assert.ok(option === undefined || option === "--normal-only", "Unknown capture option");
   if (!formDir || !candidateDir || !receipt)
     throw Error("Supply a sealed form directory, built candidate directory and new receipt path");
   const { databaseUrl, baseUrl, hostname, port, env } = getE2eEnvironment();
@@ -226,7 +229,7 @@ async function main() {
           lastErrorCode: true,
         },
       });
-    for (const arm of ["normal", "supplied"])
+    for (const arm of option === "--normal-only" ? ["normal"] : ["normal", "supplied"])
       for (const audience of ["OWNER", "SHOP"])
         for (const item of form) {
           const prompt =
@@ -235,7 +238,10 @@ async function main() {
           record({ kind: "attempt", arm, audience, domain: item.domain });
           const start = performance.now();
           let reply;
-          if (audience === "OWNER") reply = await askOwner(page, prompt);
+          if (audience === "OWNER") {
+            reply = await askOwner(page, prompt);
+            if (item.followUp) reply = await askOwner(page, item.followUp, true);
+          }
           else {
             const response = await page.request.post("/api/v1/intelligence/evaluate", {
               headers: {
@@ -245,7 +251,7 @@ async function main() {
               data: {
                 product: "MECHANIC",
                 vehicle: { mode: "MODEL", make: "Ferrari", model: "F430", year: 2008 },
-                input: { mode: "ENGINEERING_INQUIRY", inquiry: prompt },
+                input: { mode: "ENGINEERING_INQUIRY", inquiry: prompt, followUp: item.followUp },
               },
               timeout: 120000,
             });
