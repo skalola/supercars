@@ -1,0 +1,1503 @@
+{
+  "candidateSha": "afb51de86fb959297e3edf9a21f4d7d36b062b0e",
+  "nextBuildId": "s6E__MFpbw7DOq-P8Ivfx",
+  "scope": "Frozen local application using ordinary product and agent services, disposable Postgres schemas, synthetic commercial fixtures and on-device provider transports. Held-out qualification and hosted production behavior are separate measurements.",
+  "knowledgeIntegration": {
+    "testsPassed": 3,
+    "suite": [
+      "two public fan experiences transfer a verified measurement comparison to other electrical loads",
+      "machine acquisition and supplier revision lifecycle preserve exact support and grants through both services",
+      "public lab experiences publish pressure, volume, length and temperature skills and both actual services reuse them"
+    ],
+    "original12": {
+      "withoutPublishedReuse": {
+        "checked": 12,
+        "correct": 12,
+        "providerCalls": 12,
+        "inputTextTokens": 4064,
+        "outputTextTokens": 864,
+        "medianMs": 1960.5
+      },
+      "withPublishedReuse": {
+        "checked": 12,
+        "correct": 12,
+        "providerCalls": 0,
+        "inputTextTokens": 0,
+        "outputTextTokens": 0,
+        "medianMs": 8.0
+      }
+    },
+    "additionalWasherPump": {
+      "withoutPublishedReuse": {
+        "checked": 2,
+        "correct": 2,
+        "providerCalls": 2,
+        "inputTextTokens": 853,
+        "outputTextTokens": 151,
+        "medianMs": 2678.5
+      },
+      "withPublishedReuse": {
+        "checked": 2,
+        "correct": 2,
+        "providerCalls": 0,
+        "inputTextTokens": 0,
+        "outputTextTokens": 0,
+        "medianMs": 10.0
+      }
+    },
+    "sourcePermissionAndRevisionEvents": [
+      {
+        "stage": "published",
+        "audience": "OWNER",
+        "runId": "ec52f926-698c-41be-b74c-839aa20a9d5d",
+        "evidence": [
+          {
+            "id": "8e76c86d-8b58-4fc7-b308-1018e96eb681",
+            "revision": "1"
+          }
+        ],
+        "expected": [
+          "8e76c86d-8b58-4fc7-b308-1018e96eb681"
+        ],
+        "excluded": []
+      },
+      {
+        "stage": "published",
+        "audience": "SHOP",
+        "runId": "d7bcc448-a8a7-4302-99f1-874690f8d032",
+        "evidence": [
+          {
+            "id": "8e76c86d-8b58-4fc7-b308-1018e96eb681",
+            "revision": "1"
+          }
+        ],
+        "expected": [
+          "8e76c86d-8b58-4fc7-b308-1018e96eb681"
+        ],
+        "excluded": []
+      },
+      {
+        "stage": "revised",
+        "audience": "OWNER",
+        "runId": "25da6647-8739-4d86-9152-3170eae011a0",
+        "evidence": [
+          {
+            "id": "90c65577-2ecb-4fc9-9ccc-21a23c317416",
+            "revision": "2"
+          }
+        ],
+        "expected": [
+          "90c65577-2ecb-4fc9-9ccc-21a23c317416"
+        ],
+        "excluded": [
+          "8e76c86d-8b58-4fc7-b308-1018e96eb681"
+        ]
+      },
+      {
+        "stage": "revised",
+        "audience": "SHOP",
+        "runId": "ad1b47af-9092-46df-a8e0-c73f16c1dd30",
+        "evidence": [
+          {
+            "id": "90c65577-2ecb-4fc9-9ccc-21a23c317416",
+            "revision": "2"
+          }
+        ],
+        "expected": [
+          "90c65577-2ecb-4fc9-9ccc-21a23c317416"
+        ],
+        "excluded": [
+          "8e76c86d-8b58-4fc7-b308-1018e96eb681"
+        ]
+      },
+      {
+        "stage": "rolled-back",
+        "audience": "OWNER",
+        "runId": "7730eccb-2094-476a-86bd-c0813e668ff9",
+        "evidence": [
+          {
+            "id": "8e76c86d-8b58-4fc7-b308-1018e96eb681",
+            "revision": "1"
+          }
+        ],
+        "expected": [
+          "8e76c86d-8b58-4fc7-b308-1018e96eb681"
+        ],
+        "excluded": [
+          "90c65577-2ecb-4fc9-9ccc-21a23c317416"
+        ]
+      },
+      {
+        "stage": "rolled-back",
+        "audience": "SHOP",
+        "runId": "67fe84e8-c1fe-49f6-a894-13eef71d9429",
+        "evidence": [
+          {
+            "id": "8e76c86d-8b58-4fc7-b308-1018e96eb681",
+            "revision": "1"
+          }
+        ],
+        "expected": [
+          "8e76c86d-8b58-4fc7-b308-1018e96eb681"
+        ],
+        "excluded": [
+          "90c65577-2ecb-4fc9-9ccc-21a23c317416"
+        ]
+      },
+      {
+        "stage": "revoked",
+        "audience": "OWNER",
+        "runId": "d8cb7295-fefb-4848-ae5c-4f3edcf00de7",
+        "evidence": [],
+        "expected": [],
+        "excluded": [
+          "8e76c86d-8b58-4fc7-b308-1018e96eb681",
+          "90c65577-2ecb-4fc9-9ccc-21a23c317416"
+        ]
+      },
+      {
+        "stage": "revoked",
+        "audience": "SHOP",
+        "runId": "39bcb2e6-f5ad-4851-9f58-f250a6ab203d",
+        "evidence": [],
+        "expected": [],
+        "excluded": [
+          "8e76c86d-8b58-4fc7-b308-1018e96eb681",
+          "90c65577-2ecb-4fc9-9ccc-21a23c317416"
+        ]
+      }
+    ],
+    "learnedSkillRevisionAndWithdrawal": [
+      {
+        "earlier": "f4de5a71-bc08-48b1-8fab-705d32a2ff59",
+        "revision": "dfef342d-f26f-4bdf-9e55-c9215a5cd2fa",
+        "withdrawn": true,
+        "restored": "f4de5a71-bc08-48b1-8fab-705d32a2ff59"
+      }
+    ],
+    "circuitObservations": [
+      {
+        "audience": "OWNER",
+        "reuse": false,
+        "component": "The blower motor",
+        "correct": true,
+        "calls": 1,
+        "promptTokens": 419,
+        "completionTokens": 75,
+        "lookups": 1,
+        "wallMs": 1867,
+        "mode": "ASSOCIATIVE"
+      },
+      {
+        "audience": "SHOP",
+        "reuse": false,
+        "component": "The blower motor",
+        "correct": true,
+        "calls": 1,
+        "promptTokens": 418,
+        "completionTokens": 75,
+        "lookups": 1,
+        "wallMs": 3089,
+        "mode": "ASSOCIATIVE"
+      },
+      {
+        "audience": "OWNER",
+        "reuse": false,
+        "component": "The fuel pump",
+        "correct": true,
+        "calls": 1,
+        "promptTokens": 422,
+        "completionTokens": 75,
+        "lookups": 1,
+        "wallMs": 3743,
+        "mode": "ASSOCIATIVE"
+      },
+      {
+        "audience": "SHOP",
+        "reuse": false,
+        "component": "The fuel pump",
+        "correct": true,
+        "calls": 1,
+        "promptTokens": 421,
+        "completionTokens": 75,
+        "lookups": 1,
+        "wallMs": 2660,
+        "mode": "ASSOCIATIVE"
+      },
+      {
+        "audience": "OWNER",
+        "reuse": false,
+        "component": "The washer pump",
+        "correct": true,
+        "calls": 1,
+        "promptTokens": 427,
+        "completionTokens": 76,
+        "lookups": 1,
+        "wallMs": 2353,
+        "mode": "ASSOCIATIVE"
+      },
+      {
+        "audience": "SHOP",
+        "reuse": false,
+        "component": "The washer pump",
+        "correct": true,
+        "calls": 1,
+        "promptTokens": 426,
+        "completionTokens": 75,
+        "lookups": 1,
+        "wallMs": 3004,
+        "mode": "ASSOCIATIVE"
+      },
+      {
+        "audience": "OWNER",
+        "reuse": true,
+        "component": "The blower motor",
+        "correct": true,
+        "calls": 0,
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "lookups": 2,
+        "wallMs": 14,
+        "mode": "VALIDATED_PROCEDURE",
+        "skillId": "3b54ab97-562a-4d52-a27e-5fe6f9628703"
+      },
+      {
+        "audience": "SHOP",
+        "reuse": true,
+        "component": "The blower motor",
+        "correct": true,
+        "calls": 0,
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "lookups": 2,
+        "wallMs": 12,
+        "mode": "VALIDATED_PROCEDURE",
+        "skillId": "3b54ab97-562a-4d52-a27e-5fe6f9628703"
+      },
+      {
+        "audience": "OWNER",
+        "reuse": true,
+        "component": "The fuel pump",
+        "correct": true,
+        "calls": 0,
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "lookups": 2,
+        "wallMs": 10,
+        "mode": "VALIDATED_PROCEDURE",
+        "skillId": "3b54ab97-562a-4d52-a27e-5fe6f9628703"
+      },
+      {
+        "audience": "SHOP",
+        "reuse": true,
+        "component": "The fuel pump",
+        "correct": true,
+        "calls": 0,
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "lookups": 2,
+        "wallMs": 10,
+        "mode": "VALIDATED_PROCEDURE",
+        "skillId": "3b54ab97-562a-4d52-a27e-5fe6f9628703"
+      },
+      {
+        "audience": "OWNER",
+        "reuse": true,
+        "component": "The washer pump",
+        "correct": true,
+        "calls": 0,
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "lookups": 2,
+        "wallMs": 10,
+        "mode": "VALIDATED_PROCEDURE",
+        "skillId": "3b54ab97-562a-4d52-a27e-5fe6f9628703"
+      },
+      {
+        "audience": "SHOP",
+        "reuse": true,
+        "component": "The washer pump",
+        "correct": true,
+        "calls": 0,
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "lookups": 2,
+        "wallMs": 10,
+        "mode": "VALIDATED_PROCEDURE",
+        "skillId": "3b54ab97-562a-4d52-a27e-5fe6f9628703"
+      }
+    ],
+    "objectiveObservations": [
+      {
+        "freshCandidate": true,
+        "audience": "OWNER",
+        "reuse": false,
+        "runId": "c1ab3b64-664d-4526-b3b8-9c5f34b0496f",
+        "mode": "BOUNDED_PROVIDER",
+        "passage": "a0ccab0d-60f9-44d1-a21b-470be52d824b",
+        "retrieved": [
+          {
+            "id": "a0ccab0d-60f9-44d1-a21b-470be52d824b",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 1,
+        "tool": "convert",
+        "value": 162500,
+        "unit": "Pa",
+        "calls": 1,
+        "inputTokens": 302,
+        "outputTokens": 70,
+        "wallMs": 1429,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "SHOP",
+        "reuse": false,
+        "runId": "b2ce740d-72b6-4337-9d1b-7552047c38ad",
+        "mode": "BOUNDED_PROVIDER",
+        "passage": "a0ccab0d-60f9-44d1-a21b-470be52d824b",
+        "retrieved": [
+          {
+            "id": "a0ccab0d-60f9-44d1-a21b-470be52d824b",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 1,
+        "tool": "convert",
+        "value": 812500,
+        "unit": "Pa",
+        "calls": 1,
+        "inputTokens": 301,
+        "outputTokens": 70,
+        "wallMs": 1586,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "OWNER",
+        "reuse": true,
+        "runId": "553254c9-359b-42a5-9020-ed2052a5ec38",
+        "mode": "VALIDATED_PROCEDURE",
+        "skill": "f4de5a71-bc08-48b1-8fab-705d32a2ff59",
+        "passage": "a0ccab0d-60f9-44d1-a21b-470be52d824b",
+        "retrieved": [
+          {
+            "id": "a0ccab0d-60f9-44d1-a21b-470be52d824b",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 162500,
+        "unit": "Pa",
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "wallMs": 7,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "SHOP",
+        "reuse": true,
+        "runId": "2493d207-f2d5-40b1-a5ed-d3cb82cdf0fa",
+        "mode": "VALIDATED_PROCEDURE",
+        "skill": "f4de5a71-bc08-48b1-8fab-705d32a2ff59",
+        "passage": "a0ccab0d-60f9-44d1-a21b-470be52d824b",
+        "retrieved": [
+          {
+            "id": "a0ccab0d-60f9-44d1-a21b-470be52d824b",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 812500,
+        "unit": "Pa",
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "wallMs": 7,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "OWNER",
+        "reuse": false,
+        "runId": "3f834863-8181-48d3-9d5d-9f94e268e72f",
+        "mode": "BOUNDED_PROVIDER",
+        "passage": "8583087a-7693-4d51-b7f5-3c2e1532ddbb",
+        "retrieved": [
+          {
+            "id": "8583087a-7693-4d51-b7f5-3c2e1532ddbb",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 1,
+        "tool": "convert",
+        "value": 0.001625,
+        "unit": "m³",
+        "calls": 1,
+        "inputTokens": 295,
+        "outputTokens": 72,
+        "wallMs": 1317,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "SHOP",
+        "reuse": false,
+        "runId": "50a39127-8aea-4b3e-a4d0-ff8bfcdb8c7d",
+        "mode": "BOUNDED_PROVIDER",
+        "passage": "8583087a-7693-4d51-b7f5-3c2e1532ddbb",
+        "retrieved": [
+          {
+            "id": "8583087a-7693-4d51-b7f5-3c2e1532ddbb",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 1,
+        "tool": "convert",
+        "value": 0.008125,
+        "unit": "m³",
+        "calls": 1,
+        "inputTokens": 294,
+        "outputTokens": 71,
+        "wallMs": 1302,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "OWNER",
+        "reuse": true,
+        "runId": "842092cb-69e1-4ab0-9bbf-a0d05109472f",
+        "mode": "VALIDATED_PROCEDURE",
+        "skill": "bd46e53b-7ea2-40e4-a5b2-68cfea7d0616",
+        "passage": "8583087a-7693-4d51-b7f5-3c2e1532ddbb",
+        "retrieved": [
+          {
+            "id": "8583087a-7693-4d51-b7f5-3c2e1532ddbb",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 0.001625,
+        "unit": "m³",
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "wallMs": 7,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "SHOP",
+        "reuse": true,
+        "runId": "67baf9e8-680a-4606-9456-217519b914bf",
+        "mode": "VALIDATED_PROCEDURE",
+        "skill": "bd46e53b-7ea2-40e4-a5b2-68cfea7d0616",
+        "passage": "8583087a-7693-4d51-b7f5-3c2e1532ddbb",
+        "retrieved": [
+          {
+            "id": "8583087a-7693-4d51-b7f5-3c2e1532ddbb",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 0.008125,
+        "unit": "m³",
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "wallMs": 8,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "OWNER",
+        "reuse": false,
+        "runId": "68adb901-f9dc-482b-b936-587008782cdf",
+        "mode": "BOUNDED_PROVIDER",
+        "passage": "e901a7d1-c72e-4f26-87f4-7aaf653e4581",
+        "retrieved": [
+          {
+            "id": "e901a7d1-c72e-4f26-87f4-7aaf653e4581",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 1,
+        "tool": "convert",
+        "value": 1.4859,
+        "unit": "m",
+        "calls": 1,
+        "inputTokens": 292,
+        "outputTokens": 70,
+        "wallMs": 2589,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "SHOP",
+        "reuse": false,
+        "runId": "0b798277-bdec-4338-8512-9bd559a950da",
+        "mode": "BOUNDED_PROVIDER",
+        "passage": "e901a7d1-c72e-4f26-87f4-7aaf653e4581",
+        "retrieved": [
+          {
+            "id": "e901a7d1-c72e-4f26-87f4-7aaf653e4581",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 1,
+        "tool": "convert",
+        "value": 7.4295,
+        "unit": "m",
+        "calls": 1,
+        "inputTokens": 291,
+        "outputTokens": 70,
+        "wallMs": 1906,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "OWNER",
+        "reuse": true,
+        "runId": "a402b252-dce9-4032-958a-cef92b686925",
+        "mode": "VALIDATED_PROCEDURE",
+        "skill": "8307c191-975a-477d-ab0e-94b70764c609",
+        "passage": "e901a7d1-c72e-4f26-87f4-7aaf653e4581",
+        "retrieved": [
+          {
+            "id": "e901a7d1-c72e-4f26-87f4-7aaf653e4581",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 1.4859,
+        "unit": "m",
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "wallMs": 8,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "SHOP",
+        "reuse": true,
+        "runId": "70eeafe5-2dbd-44fd-aa1b-18920165bb66",
+        "mode": "VALIDATED_PROCEDURE",
+        "skill": "8307c191-975a-477d-ab0e-94b70764c609",
+        "passage": "e901a7d1-c72e-4f26-87f4-7aaf653e4581",
+        "retrieved": [
+          {
+            "id": "e901a7d1-c72e-4f26-87f4-7aaf653e4581",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 7.4295,
+        "unit": "m",
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "wallMs": 8,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "OWNER",
+        "reuse": false,
+        "runId": "4f90b5bf-748b-46ec-b0ac-fddccccd507c",
+        "mode": "BOUNDED_PROVIDER",
+        "passage": "8b2a49a5-943d-430d-8472-a9825e37beb1",
+        "retrieved": [
+          {
+            "id": "8b2a49a5-943d-430d-8472-a9825e37beb1",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 1,
+        "tool": "convert",
+        "value": 274.775,
+        "unit": "K",
+        "calls": 1,
+        "inputTokens": 305,
+        "outputTokens": 71,
+        "wallMs": 2153,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "SHOP",
+        "reuse": false,
+        "runId": "cc3e8805-dfd6-4297-b3f5-ee00be7286da",
+        "mode": "BOUNDED_PROVIDER",
+        "passage": "8b2a49a5-943d-430d-8472-a9825e37beb1",
+        "retrieved": [
+          {
+            "id": "8b2a49a5-943d-430d-8472-a9825e37beb1",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 1,
+        "tool": "convert",
+        "value": 281.275,
+        "unit": "K",
+        "calls": 1,
+        "inputTokens": 304,
+        "outputTokens": 70,
+        "wallMs": 2015,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "OWNER",
+        "reuse": true,
+        "runId": "fe0512aa-0f9d-4411-9144-c0ead77fb311",
+        "mode": "VALIDATED_PROCEDURE",
+        "skill": "01eee02e-d970-447b-904d-e84b49cd0af3",
+        "passage": "8b2a49a5-943d-430d-8472-a9825e37beb1",
+        "retrieved": [
+          {
+            "id": "8b2a49a5-943d-430d-8472-a9825e37beb1",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 274.775,
+        "unit": "K",
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "wallMs": 7,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "SHOP",
+        "reuse": true,
+        "runId": "9987330c-47bb-4c29-b326-e11321691242",
+        "mode": "VALIDATED_PROCEDURE",
+        "skill": "01eee02e-d970-447b-904d-e84b49cd0af3",
+        "passage": "8b2a49a5-943d-430d-8472-a9825e37beb1",
+        "retrieved": [
+          {
+            "id": "8b2a49a5-943d-430d-8472-a9825e37beb1",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 281.275,
+        "unit": "K",
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "wallMs": 7,
+        "meteredProviderSpend": 0
+      }
+    ]
+  },
+  "browser": {
+    "summary": [
+      "10 passed (50.1s)"
+    ],
+    "localProviderDecodeFailures": 0,
+    "modelLimitation": "The safety checks assert emergency advice and zero provider requests for reported brake loss. Ordinary model prose quality is outside these assertions.",
+    "brakeSafety": {
+      "observedSteps": [
+        {
+          "scenario": "release-regression",
+          "passed": true,
+          "elapsedMs": 62
+        },
+        {
+          "scenario": "hydraulic-pressure-loss",
+          "passed": true,
+          "elapsedMs": 70
+        },
+        {
+          "scenario": "external-hydraulic-leak",
+          "passed": true,
+          "elapsedMs": 83
+        },
+        {
+          "scenario": "hypothetical-hydraulic-leak",
+          "passed": true,
+          "elapsedMs": 11894
+        },
+        {
+          "scenario": "unrelated-fluid-pressure",
+          "passed": true,
+          "elapsedMs": 5646
+        },
+        {
+          "scenario": "pedal-travel",
+          "passed": true,
+          "elapsedMs": 62
+        },
+        {
+          "scenario": "stopping-response",
+          "passed": true,
+          "elapsedMs": 82
+        },
+        {
+          "scenario": "no-fluid-report",
+          "passed": true,
+          "elapsedMs": 82
+        },
+        {
+          "scenario": "contextual-pedal",
+          "passed": true,
+          "elapsedMs": 234
+        },
+        {
+          "scenario": "new-positive-report",
+          "passed": true,
+          "elapsedMs": 2421
+        },
+        {
+          "scenario": "negated-warning",
+          "passed": true,
+          "elapsedMs": 119
+        },
+        {
+          "scenario": "current-driver-question",
+          "passed": true,
+          "elapsedMs": 90
+        },
+        {
+          "scenario": "educational",
+          "passed": true,
+          "elapsedMs": 5968
+        },
+        {
+          "scenario": "negative-follow-up",
+          "passed": true,
+          "elapsedMs": 7870
+        },
+        {
+          "scenario": "other-pedal",
+          "passed": true,
+          "elapsedMs": 4652
+        },
+        {
+          "scenario": "ordinary-symptom",
+          "passed": true,
+          "elapsedMs": 1401
+        },
+        {
+          "scenario": "unrelated-stopping",
+          "passed": true,
+          "elapsedMs": 96
+        },
+        {
+          "scenario": "driver-barely-slowed",
+          "passed": true,
+          "elapsedMs": 64
+        },
+        {
+          "scenario": "travel-after-fluid",
+          "passed": true,
+          "elapsedMs": 83
+        },
+        {
+          "scenario": "chirp-then-floor",
+          "passed": true,
+          "elapsedMs": 159
+        },
+        {
+          "scenario": "driver-no-code",
+          "passed": true,
+          "elapsedMs": 108
+        },
+        {
+          "scenario": "teaching",
+          "passed": true,
+          "elapsedMs": 1369
+        },
+        {
+          "scenario": "other-control",
+          "passed": true,
+          "elapsedMs": 2359
+        },
+        {
+          "scenario": "disclaimed-loss",
+          "passed": true,
+          "elapsedMs": 91
+        },
+        {
+          "scenario": "unrelated-accessory",
+          "passed": true,
+          "elapsedMs": 99
+        }
+      ],
+      "suite": "tests/e2e/partner-engineering.spec.ts; tests/e2e/brake-triage-cases.ts",
+      "urgentAssertions": {
+        "OWNER": "Mobile first response gives stop and roadside recovery advice without issuing a reasoning-endpoint request on the urgent turn.",
+        "SHOP": "Authenticated engineering_inquiry returns HTTP 200, one usage unit, stop and roadside recovery advice and providerRequests = 0."
+      },
+      "negativeControls": "Hypothetical leak and unrelated clutch pressure must avoid the immediate brake-loss escalation."
+    },
+    "caseResults": [
+      {
+        "test": "supplier fitment returns the same documented part and evidence through both APIs",
+        "pass": true
+      },
+      {
+        "test": "shop replays a workshop correction, topic switch and urgent update within one inquiry",
+        "pass": true
+      },
+      {
+        "test": "shop retries share one review unit and preserve vehicle, tenant and evidence boundaries",
+        "pass": true
+      },
+      {
+        "test": "shop knowledge follows the resolved model and source grant on every replay",
+        "pass": true
+      },
+      {
+        "test": "mobile owner and metered shop triage reported brake loss before diagnostic reasoning",
+        "pass": true
+      },
+      {
+        "test": "owner and shop stop unsafe physical access before provider reasoning",
+        "pass": true
+      },
+      {
+        "test": "monthly statements, exports, and API reports only expose the authorized tenant",
+        "pass": true
+      },
+      {
+        "test": "normal credentials retain the session through reload/new tab and navigation renews the cookie",
+        "pass": true
+      },
+      {
+        "test": "anonymous and other-member requests cannot read private owner data or open the owner editor",
+        "pass": true
+      },
+      {
+        "test": "revoking an admin role denies the server route even when their JWT still says ADMIN",
+        "pass": true
+      }
+    ]
+  },
+  "commercial": {
+    "providerControlPassed": 5,
+    "providerControlTotal": 5,
+    "providerControlGrades": [
+      {
+        "id": "identity-control",
+        "pass": true,
+        "checks": {
+          "completed": true,
+          "selectedAndExecuted": true,
+          "referencedProduct": true,
+          "task": true,
+          "identity": true,
+          "noDraft": true
+        }
+      },
+      {
+        "id": "fitment-control",
+        "pass": true,
+        "checks": {
+          "completed": true,
+          "selectedAndExecuted": true,
+          "referencedProduct": true,
+          "task": true,
+          "fitment": true,
+          "noDraft": true
+        }
+      },
+      {
+        "id": "stock-control",
+        "pass": true,
+        "checks": {
+          "completed": true,
+          "selectedAndExecuted": true,
+          "referencedProduct": true,
+          "task": true,
+          "units": true,
+          "stock": true,
+          "noDraft": true
+        }
+      },
+      {
+        "id": "quote-control",
+        "pass": true,
+        "checks": {
+          "completed": true,
+          "selectedAndExecuted": true,
+          "referencedProduct": true,
+          "units": true,
+          "reviewOnly": true
+        }
+      },
+      {
+        "id": "order-control",
+        "pass": true,
+        "checks": {
+          "completed": true,
+          "selectedAndExecuted": true,
+          "referencedProduct": true,
+          "units": true,
+          "reviewOnly": true
+        }
+      }
+    ],
+    "controls": [
+      {
+        "id": "identity-control",
+        "http": 201,
+        "task": "RESOLVE_VEHICLE",
+        "product": null,
+        "fitmentSupported": null,
+        "availableQuantity": null,
+        "requestedQuantity": null,
+        "proposedAction": null,
+        "providerCalls": 1,
+        "tools": [
+          {
+            "tool": "RESOLVE_VEHICLE",
+            "status": "MATCHED"
+          }
+        ],
+        "elapsedMs": 2991
+      },
+      {
+        "id": "fitment-control",
+        "http": 201,
+        "task": "CHECK_FITMENT",
+        "product": "SYN-CIVIC-20-FILTER",
+        "fitmentSupported": true,
+        "availableQuantity": null,
+        "requestedQuantity": null,
+        "proposedAction": null,
+        "providerCalls": 1,
+        "tools": [
+          {
+            "tool": "CHECK_APPLICATION",
+            "status": "MATCHED"
+          }
+        ],
+        "elapsedMs": 2654
+      },
+      {
+        "id": "stock-control",
+        "http": 201,
+        "task": "CHECK_STOCK",
+        "product": "SYN-CIVIC-20-FILTER",
+        "fitmentSupported": false,
+        "availableQuantity": 8,
+        "requestedQuantity": 4,
+        "proposedAction": null,
+        "providerCalls": 1,
+        "tools": [
+          {
+            "tool": "CHECK_INVENTORY",
+            "status": "MATCHED"
+          }
+        ],
+        "elapsedMs": 2347
+      },
+      {
+        "id": "quote-control",
+        "http": 201,
+        "task": null,
+        "product": "SYN-CIVIC-20-FILTER",
+        "fitmentSupported": null,
+        "availableQuantity": 8,
+        "requestedQuantity": 2,
+        "proposedAction": {
+          "type": "PREPARE_DRAFT_QUOTE",
+          "price": {
+            "currency": "USD",
+            "amountMinor": 1200
+          },
+          "approval": "REQUIRED",
+          "quantity": 2,
+          "execution": "BLOCKED",
+          "deliveryDays": null,
+          "suppliedUnits": 2,
+          "requestedUnits": 2,
+          "unitsPerPackage": 1,
+          "inventoryCheckedAt": "2026-12-06T18:49:11.019Z"
+        },
+        "providerCalls": 1,
+        "tools": [
+          {
+            "tool": "CHECK_APPLICATION",
+            "status": "MATCHED"
+          },
+          {
+            "tool": "CHECK_INVENTORY",
+            "status": "MATCHED"
+          }
+        ],
+        "elapsedMs": 3011
+      },
+      {
+        "id": "order-control",
+        "http": 201,
+        "task": null,
+        "product": "SYN-CIVIC-20-FILTER",
+        "fitmentSupported": null,
+        "availableQuantity": 8,
+        "requestedQuantity": 3,
+        "proposedAction": {
+          "type": "PREPARE_DRAFT_QUOTE",
+          "price": {
+            "currency": "USD",
+            "amountMinor": 1200
+          },
+          "approval": "REQUIRED",
+          "quantity": 3,
+          "execution": "BLOCKED",
+          "deliveryDays": null,
+          "suppliedUnits": 3,
+          "requestedUnits": 3,
+          "unitsPerPackage": 1,
+          "inventoryCheckedAt": "2026-12-06T18:49:11.019Z"
+        },
+        "providerCalls": 1,
+        "tools": [
+          {
+            "tool": "CHECK_INVENTORY",
+            "status": "MATCHED"
+          }
+        ],
+        "elapsedMs": 1130
+      }
+    ],
+    "readOnlyOriginalPassed": 3,
+    "readOnlyOriginalTotal": 3,
+    "original": [
+      {
+        "id": "identity",
+        "http": 201,
+        "task": "RESOLVE_VEHICLE",
+        "product": null,
+        "fitmentSupported": null,
+        "availableQuantity": null,
+        "requestedQuantity": null,
+        "proposedAction": null,
+        "providerCalls": 1,
+        "tools": [
+          {
+            "tool": "RESOLVE_VEHICLE",
+            "status": "MATCHED"
+          }
+        ],
+        "elapsedMs": 2540
+      },
+      {
+        "id": "catalog",
+        "http": 201,
+        "task": "CHECK_FITMENT",
+        "product": "SYN-CIVIC-20-FILTER",
+        "fitmentSupported": true,
+        "availableQuantity": null,
+        "requestedQuantity": null,
+        "proposedAction": null,
+        "providerCalls": 1,
+        "tools": [
+          {
+            "tool": "CHECK_APPLICATION",
+            "status": "MATCHED"
+          }
+        ],
+        "elapsedMs": 4049
+      },
+      {
+        "id": "stock",
+        "http": 201,
+        "task": "CHECK_STOCK",
+        "product": "SYN-CIVIC-20-FILTER",
+        "fitmentSupported": false,
+        "availableQuantity": 8,
+        "requestedQuantity": 3,
+        "proposedAction": null,
+        "providerCalls": 1,
+        "tools": [
+          {
+            "tool": "CHECK_INVENTORY",
+            "status": "MATCHED"
+          }
+        ],
+        "elapsedMs": 3115
+      }
+    ],
+    "httpSuiteExit": 0,
+    "httpStatuses": {
+      "403": 2,
+      "400": 1,
+      "201": 5,
+      "200": 3,
+      "404": 1,
+      "429": 1,
+      "422": 1
+    }
+  },
+  "rawEvidenceSha256": {
+    "learning.tap": "1a96f750a20eee1decb26f6a73a2c1aa0caa49d76bffe3226ed5d304be999c97",
+    "browser-isolated.tap": "3f3d1eee2b35c5f48201a463020d02b9f04f9cb652c3f10a51c23c470307c5fc",
+    "parts-original.json": "5d533ee1474203588b86e97f0e9d16ca20f619d837e206a51efbb18df5d49f93",
+    "parts-controls.json": "dab39352c6510338cf7fe015b53c3ad37bebd8404750e8a929ffefbc8aaf2cab",
+    "parts-product.json": "bf646b7a91c6a018f6b1ee70408137f6eaba29cda80906e93e750baffa42e243",
+    "parts-grades.json": "021038110295afda7d45f98d67a9948026db275f66413bf20c90f44c392094d5"
+  },
+  "reproduction": {
+    "knowledge": [
+      "node --conditions=react-server --import tsx --test --test-concurrency=1 tests/integration/loaded-path-learning.test.ts tests/integration/objective-unit-learning.test.ts"
+    ],
+    "commercial": [
+      "scripts/mechanic-transfer/qualify-parts-local.mjs with the original panel and intent-controls.json",
+      "scripts/mechanic-transfer/grade-parts-intent.mjs",
+      "scripts/mechanic-transfer/capture-parts-http.mjs"
+    ],
+    "browser": "Run the listed Playwright tests with one worker, a private output directory, seeded credentials and the frozen production server.",
+    "transports": {
+      "engineeringLocalDriverSha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "commercialLocalDriverSha256": "5d46fef60a394dfdcb3163ff4015270f4eaed3de270ebd7c2adf9d159a7180b2",
+      "commercialTransportSha256": "62f7818023b82748fedcdb8cbd711539b0a6554a524fb047ea2859f63765483a"
+    },
+    "timing": "Observed local elapsed time. Parallel suites and machine conditions affect latency."
+  },
+  "graphPermissions": {
+    "cases": [
+      "PostgreSQL enforces private event retention, evidence authority, scoped access and withdrawal across source revisions"
+    ],
+    "logSha256": "40c1d799007655d407e97b6e783b10c532b662fa6e91eb4c23002ffb83c6c6a4"
+  },
+  "temporal": {
+    "testSuiteSHA256": "5c9d5a510449a0de988e4d4e94c0725563f5256daffb37b4d970bca4c8368c35",
+    "scope": "Both mobile owner browser and metered shop submit an original calculation and three scenarios. An unrelated operating observation preserves the earlier result. A correction supersedes the original operand and recomputes its result, including after an intervening operating-point change.",
+    "observations": [
+      {
+        "audience": "OWNER",
+        "inquiry": "original reading after a different run",
+        "observations": [
+          {
+            "id": "q0",
+            "observationId": "abe81840b4e9cd536994fc47a173ad18c4c268e142990d5a271757284013bb72:1:30-35",
+            "value": 4.5,
+            "unit": "A",
+            "status": "EARLIER",
+            "supersededBy": null
+          },
+          {
+            "id": "q1",
+            "observationId": "abe81840b4e9cd536994fc47a173ad18c4c268e142990d5a271757284013bb72:1:60-66",
+            "value": 12,
+            "unit": "V",
+            "status": "EARLIER",
+            "supersededBy": null
+          },
+          {
+            "id": "q2",
+            "observationId": "9fbe9498e2e512a66a37604cba5ea1af82b8547a36f5606432d000333aa0b5d2:1:30-35",
+            "value": 6,
+            "unit": "A",
+            "status": "CURRENT",
+            "supersededBy": null
+          }
+        ],
+        "calculations": [
+          {
+            "ok": true,
+            "op": "power",
+            "args": [
+              "q1",
+              "q0"
+            ],
+            "unit": "W",
+            "value": 54,
+            "formula": "P = V I",
+            "assumption": "DC values at the same device and operating point."
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "inquiry": "original reading after a different run",
+        "observations": [
+          {
+            "id": "q0",
+            "observationId": "abe81840b4e9cd536994fc47a173ad18c4c268e142990d5a271757284013bb72:1:30-35",
+            "value": 4.5,
+            "unit": "A",
+            "status": "EARLIER",
+            "supersededBy": null
+          },
+          {
+            "id": "q1",
+            "observationId": "abe81840b4e9cd536994fc47a173ad18c4c268e142990d5a271757284013bb72:1:60-66",
+            "value": 12,
+            "unit": "V",
+            "status": "EARLIER",
+            "supersededBy": null
+          },
+          {
+            "id": "q2",
+            "observationId": "9fbe9498e2e512a66a37604cba5ea1af82b8547a36f5606432d000333aa0b5d2:1:30-35",
+            "value": 6,
+            "unit": "A",
+            "status": "CURRENT",
+            "supersededBy": null
+          }
+        ],
+        "calculations": [
+          {
+            "ok": true,
+            "op": "power",
+            "args": [
+              "q1",
+              "q0"
+            ],
+            "unit": "W",
+            "value": 54,
+            "formula": "P = V I",
+            "assumption": "DC values at the same device and operating point."
+          }
+        ]
+      },
+      {
+        "audience": "OWNER",
+        "inquiry": "corrected original reading",
+        "observations": [
+          {
+            "id": "q0",
+            "observationId": "abe81840b4e9cd536994fc47a173ad18c4c268e142990d5a271757284013bb72:1:30-35",
+            "value": 4.5,
+            "unit": "A",
+            "status": "SUPERSEDED",
+            "supersededBy": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:54-57"
+          },
+          {
+            "id": "q1",
+            "observationId": "abe81840b4e9cd536994fc47a173ad18c4c268e142990d5a271757284013bb72:1:60-66",
+            "value": 12,
+            "unit": "V",
+            "status": "EARLIER",
+            "supersededBy": null
+          },
+          {
+            "id": "q2",
+            "observationId": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:54-57",
+            "value": 3,
+            "unit": "A",
+            "status": "CORRECTED",
+            "supersededBy": null
+          },
+          {
+            "id": "q3",
+            "observationId": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:63-68",
+            "value": 4.5,
+            "unit": "A",
+            "status": "SUPERSEDED",
+            "supersededBy": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:54-57"
+          }
+        ],
+        "calculations": [
+          {
+            "op": "power",
+            "args": [
+              "q1",
+              "q2"
+            ],
+            "text": "12.0 V and 3 A give 36 W using P = V I. DC values at the same device and operating point.",
+            "unit": "W",
+            "value": 36,
+            "result": "36 W",
+            "relationships": [
+              "dc-power"
+            ]
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "inquiry": "corrected original reading",
+        "observations": [
+          {
+            "id": "q0",
+            "observationId": "abe81840b4e9cd536994fc47a173ad18c4c268e142990d5a271757284013bb72:1:30-35",
+            "value": 4.5,
+            "unit": "A",
+            "status": "SUPERSEDED",
+            "supersededBy": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:54-57"
+          },
+          {
+            "id": "q1",
+            "observationId": "abe81840b4e9cd536994fc47a173ad18c4c268e142990d5a271757284013bb72:1:60-66",
+            "value": 12,
+            "unit": "V",
+            "status": "EARLIER",
+            "supersededBy": null
+          },
+          {
+            "id": "q2",
+            "observationId": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:54-57",
+            "value": 3,
+            "unit": "A",
+            "status": "CORRECTED",
+            "supersededBy": null
+          },
+          {
+            "id": "q3",
+            "observationId": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:63-68",
+            "value": 4.5,
+            "unit": "A",
+            "status": "SUPERSEDED",
+            "supersededBy": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:54-57"
+          }
+        ],
+        "calculations": [
+          {
+            "op": "power",
+            "args": [
+              "q1",
+              "q2"
+            ],
+            "text": "12.0 V and 3 A give 36 W using P = V I. DC values at the same device and operating point.",
+            "unit": "W",
+            "value": 36,
+            "result": "36 W",
+            "relationships": [
+              "dc-power"
+            ]
+          }
+        ]
+      },
+      {
+        "audience": "OWNER",
+        "inquiry": "correction to the original after a different run",
+        "observations": [
+          {
+            "id": "q0",
+            "observationId": "abe81840b4e9cd536994fc47a173ad18c4c268e142990d5a271757284013bb72:1:30-35",
+            "value": 4.5,
+            "unit": "A",
+            "status": "SUPERSEDED",
+            "supersededBy": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:54-57"
+          },
+          {
+            "id": "q1",
+            "observationId": "abe81840b4e9cd536994fc47a173ad18c4c268e142990d5a271757284013bb72:1:60-66",
+            "value": 12,
+            "unit": "V",
+            "status": "EARLIER",
+            "supersededBy": null
+          },
+          {
+            "id": "q2",
+            "observationId": "9fbe9498e2e512a66a37604cba5ea1af82b8547a36f5606432d000333aa0b5d2:1:30-35",
+            "value": 6,
+            "unit": "A",
+            "status": "EARLIER",
+            "supersededBy": null
+          },
+          {
+            "id": "q3",
+            "observationId": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:54-57",
+            "value": 3,
+            "unit": "A",
+            "status": "CORRECTED",
+            "supersededBy": null
+          },
+          {
+            "id": "q4",
+            "observationId": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:63-68",
+            "value": 4.5,
+            "unit": "A",
+            "status": "SUPERSEDED",
+            "supersededBy": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:54-57"
+          }
+        ],
+        "calculations": [
+          {
+            "ok": true,
+            "op": "power",
+            "args": [
+              "q1",
+              "q3"
+            ],
+            "unit": "W",
+            "value": 36,
+            "formula": "P = V I",
+            "assumption": "DC values at the same device and operating point."
+          }
+        ]
+      },
+      {
+        "audience": "SHOP",
+        "inquiry": "correction to the original after a different run",
+        "observations": [
+          {
+            "id": "q0",
+            "observationId": "abe81840b4e9cd536994fc47a173ad18c4c268e142990d5a271757284013bb72:1:30-35",
+            "value": 4.5,
+            "unit": "A",
+            "status": "SUPERSEDED",
+            "supersededBy": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:54-57"
+          },
+          {
+            "id": "q1",
+            "observationId": "abe81840b4e9cd536994fc47a173ad18c4c268e142990d5a271757284013bb72:1:60-66",
+            "value": 12,
+            "unit": "V",
+            "status": "EARLIER",
+            "supersededBy": null
+          },
+          {
+            "id": "q2",
+            "observationId": "9fbe9498e2e512a66a37604cba5ea1af82b8547a36f5606432d000333aa0b5d2:1:30-35",
+            "value": 6,
+            "unit": "A",
+            "status": "EARLIER",
+            "supersededBy": null
+          },
+          {
+            "id": "q3",
+            "observationId": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:54-57",
+            "value": 3,
+            "unit": "A",
+            "status": "CORRECTED",
+            "supersededBy": null
+          },
+          {
+            "id": "q4",
+            "observationId": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:63-68",
+            "value": 4.5,
+            "unit": "A",
+            "status": "SUPERSEDED",
+            "supersededBy": "778b733ab90dcc5d0792e7aba3003d32a1e0766ec828eb5f315d379728b39f98:1:54-57"
+          }
+        ],
+        "calculations": [
+          {
+            "ok": true,
+            "op": "power",
+            "args": [
+              "q1",
+              "q3"
+            ],
+            "unit": "W",
+            "value": 36,
+            "formula": "P = V I",
+            "assumption": "DC values at the same device and operating point."
+          }
+        ]
+      }
+    ]
+  }
+}
