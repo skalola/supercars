@@ -9,6 +9,7 @@ test("a learned path binds one measured circuit and respects terminal identities
   assert.equal(matchedLoadedPath([reversed])?.calculation,"loaded_path q2 q1 q0");
   for (const changed of [
     message.replace("is energized","is not energized"),
+    message.replace("is energized","was switched on"),
     message.replace("battery negative post","chassis"),
     message.replace("feed reads","feed previously read"),
     message.replace("13 V","48 V"),

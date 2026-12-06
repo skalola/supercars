@@ -2,7 +2,7 @@ import { planChoices } from "./engineering-plan-options";
 
 export const voltageBalance = "principle:series-voltage-balance";
 export const pathPrerequisites = [
-  "One energized low-voltage DC load in one observation.",
+  "One low-voltage DC load reported energized or under load. A switch command alone is insufficient.",
   "Battery, feed and return terminal potentials measured relative to the battery negative post.",
   "Three distinct labeled readings in volts, with battery >= feed >= return >= 0.",
   "The inquiry asks for voltage distribution or relative loss only.",
@@ -11,13 +11,12 @@ export const pathPrerequisites = [
 const component =
   "(?:(?:radiator |cooling |blower |wiper |fan )?motor|(?:fuel |washer |coolant )pump|blower|fan)";
 const load = new RegExp(
-  "^(?:the |my |our )?" + component + " (?:is|was) (?:energized|under load|switched on)$",
+  "^(?:the |my |our )?" + component + " (?:is|was) (?:energized|under load)$",
   "i",
 );
 const reference =
   /^(?:relative to|referenced to|measured from) (?:the )?(?:battery negative|negative battery) (?:post|terminal),?\s+/i;
 export const pathRoles = ["battery", "feed", "return"] as const;
-export type PathRole = (typeof pathRoles)[number];
 const terminal =
   /^(?:the )?(battery|feed|return)(?: terminal)? (?:reads?|was|is|measured) (\d+(?:\.\d+)?)\s*(?:v|volts?)$/i;
 const question =
