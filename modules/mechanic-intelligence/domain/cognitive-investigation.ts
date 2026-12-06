@@ -152,6 +152,31 @@ export function applyCognitiveSelection(
       fact("specification", spanOf(readings.find((q) => q.id === args[1])!));
     const unit = op === "convert" ? args.pop() : requestedUnit;
     steps.push({ op, args, unit });
+    // A provider nominates an equation. Only the verifier may compose its
+    // result with a bound explicitly identified as applying to this test.
+    // Re-evaluate dimensions before passing the prior result as r0.
+    const ask = spans.at(-1)?.text ?? "";
+    if (["power", "flow"].includes(op)
+      && /\b(?:meet|exceed|within|above|below|compare)\b/i.test(ask)) {
+      const inputs = args.flatMap(id => readings.filter(q => q.id === id));
+      const operandSpan = spanOf(inputs[0]);
+      const validSample = operandSpan && inputs.every(input => spanOf(input) === operandSpan)
+        && (op === "flow" || /\b(?:draws|carries)\b[^.!?]+\bacross (?:it|that (?:load|resistor)|the same (?:load|resistor))\b/i.test(operandSpan.text))
+        && !/\b(?:another|different|might|could|nominal|expected|instead|unloaded)\b/i.test(operandSpan.text);
+      const result = validSample && calculateEngineering(op, inputs, unit);
+      const limits = result && result.ok ? readings.filter(q => {
+        const bound = spanOf(q);
+        return bound?.turn === operandSpan!.turn && bound !== operandSpan && !args.includes(q.id)
+          && /^(?:the )?(?:minimum|maximum)(?: [a-z]+){0,3} for (?:this|that|the same) test (?:is|was)\s*$/i.test(bound.text.slice(0, q.start - bound.start).trimEnd())
+          && /^\s*[.!]?\s*$/.test(bound.text.slice(q.end - bound.start))
+          && calculateEngineering("difference", [result, q]).ok;
+      }) : [];
+      if (limits.length === 1) {
+        const bound = limits[0], source = spanOf(bound)!;
+        fact("specification", source);
+        steps.push({ op: /maximum/i.test(source.text) ? "max_limit" : "min_limit", args: ["r0", bound.id], unit: bound.unit });
+      }
+    }
   }
   const evidence = p.passage === "none" ? [] : [passages.findIndex((_, i) => p.passage === "e" + i)];
   const linked = p.link && p.link !== "none" ? linkedGraphPairs(passages).find((l) => l.id === p.link) : undefined;
@@ -188,7 +213,7 @@ export function applyCognitiveSelection(
   // A request for an arithmetic result alone does not warrant unsolicited diagnostic checks.
   if (
     steps.length &&
-    !steps.some((step) => ["loaded_path", "compare", "max_limit", "range"].includes(step.op)) &&
+    !steps.some((step) => ["loaded_path", "compare", "max_limit", "min_limit", "range"].includes(step.op)) &&
     !/why|fault|cause|where|lost|next|check|diagnos|explain|suggest|establish|interpret|investigate/i.test(
       turns.at(-1) ?? "",
     )
@@ -207,7 +232,7 @@ export function applyCognitiveSelection(
   if (!calculated) return null;
   // Arithmetic may support an interpretation. A bare number cannot answer a diagnostic request.
   if (qualitative && calculated.calculations.length && !calculated.conflict && !calculated.check && !calculated.selected.length
-    && !steps.some(step => ["loaded_path", "compare", "max_limit", "range"].includes(step.op))) return null;
+    && !steps.some(step => ["loaded_path", "compare", "max_limit", "min_limit", "range"].includes(step.op))) return null;
   const roleCheck =
     audience === "OWNER" && calculated.check
       ? "Ask a technician to verify the following under the reported conditions. " + calculated.check

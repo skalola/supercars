@@ -1,3 +1,4 @@
+import { timedVolumeOperands } from "./timed-volume";
 import { continuedWorkshopComparison, workshopComparisonPair } from "./workshop-comparison-pair";
 import { measurementSample, separateSamples } from "./measurement-sample";
 import { asksForDiagnosticInterpretation, requestedElectricalUnit } from "./engineering-question";
@@ -131,6 +132,13 @@ export function planChoices(turns: readonly string[]) {
       function select(args: NumericObservation[]) {
         if (choices.length >= 42) return;
         if (args.length === n) {
+          if (tool.id === "flow") {
+            const span = spanOf(args[0]);
+            if (!span || spanOf(args[1]) !== span) return;
+            const local = readings.filter(r => spanOf(r) === span)
+              .map(r => ({ ...r, start: r.start - span.start, end: r.end - span.start }));
+            if (!timedVolumeOperands(span.text, local)) return;
+          }
           if (asksForFaultEvidence && new Set(args.map(q => samples.get(q.id)?.numberedSite).filter(Boolean)).size > 1) return;
           if (tool.id === "ratio" && wantsRatio && args.some((q, i) =>
             new RegExp(i === 0 ? "\\boutput\\b" : "\\b(?:input|turbine)\\b", "i").test(label(q)))) return;

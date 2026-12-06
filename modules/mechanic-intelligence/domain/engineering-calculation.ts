@@ -1,3 +1,4 @@
+import { timedVolumeCalculation } from "./timed-volume";
 import { continuedWorkshopComparison } from "./workshop-comparison-pair";
 import { unmatchedOperatingPoint, unmatchedShaftRatio } from "./measurement-sample";
 import { requestedElectricalUnit } from "./engineering-question";
@@ -322,7 +323,7 @@ export function engineeringCalculation(raw: string, previous?: string): Consumer
   const normalized = report.toLowerCase(), ask = question.toLowerCase();
   const comparison = workshopComparison(report, question) ?? unmatchedOperatingPoint(report, question);
   if (comparison) return comparison;
-  const result = interpretMeasurementSeries(normalized, ask) ?? resistiveCircuit(report, question) ?? rotatingSystem(normalized, ask) ?? linkedShaftSpeed(normalized, ask)
+  const result = timedVolumeCalculation(report, question) ?? interpretMeasurementSeries(normalized, ask) ?? resistiveCircuit(report, question) ?? rotatingSystem(normalized, ask) ?? linkedShaftSpeed(normalized, ask)
     ?? hydraulicPiston(report, question) ?? proportionalDamper(normalized, ask) ?? openCircuit(normalized, ask)
     ?? stopStartReserveInquiry(report, ask) ?? clutchApplyInquiry(report, ask) ?? shiftControlInquiry(normalized, ask) ?? transmissionMonitor(normalized, ask) ?? drivelineOperatingAngle(normalized, ask) ?? transmissionSpeedRatio(normalized, ask) ?? condenserAir(normalized, ask) ?? compressionInquiry(normalized, ask) ?? terminalVoltageInquiry(report, question) ?? transmissionServiceInquiry(`${normalized}. ${ask}`)
     ?? wheelGeometry(normalized, ask) ?? misfireExchange(normalized, ask) ?? crankingControllerSupply(normalized, ask) ?? specifiedTestCondition(normalized, ask) ?? mechanicalAdjustment(normalized, ask) ?? signedInstrumentReading(normalized, ask) ?? describeOrderedReadings(report, question) ?? localizationEvidence(report, question) ?? interpretDiagnosticTest(raw);

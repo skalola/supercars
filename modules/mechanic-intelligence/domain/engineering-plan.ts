@@ -177,12 +177,14 @@ export function executeCognitivePlan(
       values.set("r" + i, reading);
       continue;
     }
-    const compare = operation === "compare" || operation === "max_limit";
+    const compare = ["compare", "max_limit", "min_limit"].includes(operation);
     if (compare) {
       const spec = observations.find((o) => o.id === step.args[1]);
       if (
         !spec ||
-        !facts.some((f) => f.kind === "specification" && f.turn === spec.turn && f.quote.includes(spec.quote))
+        !facts.some((f) => f.kind === "specification" && f.turn === spec.turn && f.quote.includes(spec.quote)
+          && (operation !== "min_limit" || /\bminimum\b/i.test(f.quote))
+          && (operation !== "max_limit" || /\b(?:maximum|max|upper limit)\b/i.test(f.quote)))
       )
         return null;
       operation = "difference";
@@ -222,7 +224,7 @@ export function executeCognitivePlan(
       text =
         r.value === 0
           ? "The measurement equals the supplied reference."
-          : `The measurement is ${Math.abs(r.value)} ${r.unit} ${r.value > 0 ? "above" : "below"} the supplied ${step.op === "max_limit" ? "maximum" : "reference"}.`;
+          : `The measurement is ${Math.abs(r.value)} ${r.unit} ${r.value > 0 ? "above" : "below"} the supplied ${step.op === "max_limit" ? "maximum" : step.op === "min_limit" ? "minimum" : "reference"}.`;
     calculations.push({ ...step, ...r, text });
     values.set("r" + i, r);
   }
