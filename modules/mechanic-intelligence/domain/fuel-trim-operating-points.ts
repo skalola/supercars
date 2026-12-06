@@ -34,7 +34,7 @@ function parsePoint(field: string, bank?: string): Sample | undefined {
   return { value, rpm: speed, bank, unitKnown, steady: /\bsteady\b/.test(text), resolution: 10 ** -(raw.split(".")[1]?.length ?? 0) };
 }
 
-export function fuelTrimOperatingPoints(statements: string[], replyStarts: ReadonlySet<number>, diagnostic = false): (Pick<ConsumerGuidance, "title" | "detail" | "sources" | "question"> & { confirmation?: string }) | undefined {
+export function fuelTrimOperatingPoints(statements: string[], replyStarts: ReadonlySet<number>, diagnostic = false): (Pick<ConsumerGuidance, "title" | "detail" | "sources" | "question" | "testComparisonStatus"> & { confirmation?: string }) | undefined {
   const starts = [...replyStarts];
   const initial = starts.length ? statements.slice(0, starts[0]) : statements;
   const incomplete = incompleteFuelTrimRecord(initial, starts.length ? statements.slice(starts[0]) : []);
@@ -70,7 +70,8 @@ export function fuelTrimOperatingPoints(statements: string[], replyStarts: Reado
   const samples: Sample[] = [];
   for (const [index, statement] of statements.entries()) {
     let line = statement.replace(/^(?:scan(?:ner)? log|scan tool data|scan data|fuel trim log):\s*/, "")
-      .replace(/\bb([12])\b/g, "bank $1");
+      .replace(/\bb([12])\b/g, "bank $1")
+      .replace(/^(bank (?:one|two|1|2)) ((?:total|combined) (?:fuel )?(?:trim|correction))\b/, "$2 on $1");
     if (/^at operating temperature(?:,? |$)/.test(line)) {
       operatingTemperature = true;
       line = line.replace(/^at operating temperature,? */, "");
@@ -143,6 +144,7 @@ export function fuelTrimOperatingPoints(statements: string[], replyStarts: Reado
         detail: `The reported correction is ${idle.value}% at idle and ${raised.value}% at ${raised.rpm} RPM. First verify that both are the same bank and trim metric on a warm MAF-equipped engine in closed loop. If that pattern repeats under those conditions, check for unmetered intake air downstream of the MAF using the vehicle’s intake leak test. A leak can have a larger proportional effect at idle. These readings alone do not locate a leak.`, sources };
     }
     return { title: "Compare fuel correction on one bank",
+      ...(different ? { testComparisonStatus: "INCOMPARABLE" as const } : {}),
       detail: different ? `The idle reading (${idle.value}%) was from bank ${idle.bank}. The ${raised.rpm}${raised.unitKnown ? " RPM" : " (unit unspecified)"} reading (${raised.value}%) was from bank ${raised.bank}. Changing banks prevents attributing the difference to engine speed.`
         : "The readings do not identify a common bank. Confirm which bank supplied each reading before comparing fuel correction.",
       question: different ? `What was the total correction at steady raised RPM on the same bank as idle (bank ${idle.bank})?`

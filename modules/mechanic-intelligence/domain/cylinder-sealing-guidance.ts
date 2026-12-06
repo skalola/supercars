@@ -40,6 +40,18 @@ function leakageComparison(text: string, reported: string[]) {
     : `Measured leakage of ${value}% is within the supplied maximum of ${limit}%.` };
 }
 
+function unperformedLeakageTest(text: string) {
+  const negative = /\b(?:no (?:cylinder )?(?:leak[- ]?down|leakage) test (?:has been|was) (?:done|performed)|(?:have not|haven't|did not|didn't|never) (?:yet )?(?:perform(?:ed)?|run|ran|done|do) (?:a |the )?(?:cylinder )?(?:leak[- ]?down|leakage) test)\b/;
+  if (!negative.test(text) || /\b(?:another|other|different) (?:car|vehicle|engine|cylinder)\b/.test(text)) return;
+  const parts = workshopReport(text);
+  const reports = parts.filter(part => part.role === "observation");
+  if (!reports.some(p => negative.test(p.text)) || !reports.some(p => !uncertain.test(p.text)
+    && /\blow (?:cranking )?compression\b|\bcompression gauge (?:reads|read) low\b/.test(p.text))) return;
+  if (!parts.some(p => p.role === "question" && /\b(?:rings?|valves?|leak path)\b/.test(p.text)) || cylinderLeakFindings(text).length) return;
+  return guidance(evidence.path, "Low compression does not locate the leak",
+    "Verify the cranking test under the prescribed conditions. The leakage test has not been performed. Have the shop compare cylinder leakage at compression top dead center with both valves closed, and locate escaping air at the intake, exhaust or crankcase before attributing the loss to a valve or rings.");
+}
+
 function leakDown(text: string) {
   const reported = observations(text);
   const position = workshopReport(text).some(s => s.role === "observation" && !uncertain.test(s.text) && compressionTdc.test(s.text));
@@ -224,6 +236,8 @@ export function cylinderSealingGuidance(stem: string, earlier?: string): Consume
     && (sameTest.test(stem) || suppliesObservation);
   const text = canContinue ? previous + ". " + stem : revision?.text ?? stem;
   if (otherCircuit.test(text)) return undefined;
+  const pending = unperformedLeakageTest(text);
+  if (pending) return pending;
   if (leakage.test(text) && /\b(?:cyl(?:inder)?|compression|tdc|piston|valves?|spark plug)\b/.test(text)) {
     const tested = text.replace(/\b(?:adjacent|neighbou?ring|next) cylinder\s*#?\s*\d+\b/g, "");
     const cylinders = new Set([...tested.matchAll(cylinderId)].map(match => match[1]));
@@ -238,6 +252,10 @@ export function cylinderSealingGuidance(stem: string, earlier?: string): Consume
 }
 
 export function cylinderLeakReportInquiry(report: string, question: string, updates: readonly string[]) {
+  if (!updates.length && /leak[- ]?down|leakage test/.test(report)) {
+    const pending = unperformedLeakageTest(report + ". " + question);
+    if (pending) return pending;
+  }
   if (!leakage.test(report) || !/\b(?:path|outlet|valve|sealing|escape)\b/.test(question)) return;
   let capture = report;
   let result = cylinderSealingGuidance(`${capture}. ${question}`);

@@ -74,7 +74,7 @@ export type ConsumerGuidance = {
   topic?: "DIAGNOSTIC_CODE" | "MEASUREMENT" | "OBD_RECORD";
   nextChecks?: readonly string[];
   nextTest?: ReturnType<typeof circuitTestPlan>["nextTest"] | PressureAction;
-  testComparisonStatus?: "MISSING_CONTROL" | "MISSING_RESPONSE";
+  testComparisonStatus?: "MISSING_CONTROL" | "MISSING_RESPONSE" | "INCOMPARABLE";
   pressureReadings?: { command?: ReportedPressure; gauge?: ReportedPressure };
   repairPaths?: readonly string[];
   otherCodes?: readonly string[];

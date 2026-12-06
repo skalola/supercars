@@ -11,7 +11,7 @@ import { frontTireExchange } from "./front-tire-exchange";
 import { condenserAirflowComparison, missingAirflowReading } from "./condenser-airflow-comparison";
 import { fuelTrimOperatingPoints } from "./fuel-trim-operating-points";
 
-type WorkshopFinding = Pick<ConsumerGuidance, "title" | "detail" | "sources" | "question"> & {
+type WorkshopFinding = Pick<ConsumerGuidance, "title" | "detail" | "sources" | "question" | "testComparisonStatus"> & {
   confirmation?: string;
   denial?: string;
 };
@@ -24,7 +24,7 @@ export function comparativeWorkshopInquiry(report: string, question: string, upd
   const pulsed = isPulsedLoadInquiry(report, question);
   const sampling = isDropoutSamplingInquiry(report, question);
   const diagnostic = asksForDiagnosticInterpretation(question);
-  if (!sampling && !pulsed && !sharedCircuit && !circuitPair && (!/^(?:what|which|where|why|how|does|did|is|can|could|should|enough)\b/.test(question)
+  if (!sampling && !pulsed && !sharedCircuit && !circuitPair && (!/^(?:what|which|where|why|how|do|does|did|is|can|could|should|enough)\b/.test(question)
     || !diagnostic && !/\b(?:infer|indicate|suggest|mean|show|conclude|implicate|isolate\w*|cause|prioriti[sz]e|first|check|investigate|tell|follow|explain|narrow|blame|call|prove|compare|trust|pulling|support\w*)\b/.test(question)
     || /\b(?:torque|part number|how much refrigerant|how much does it cost)\b/.test(question))) return;
   const frontPair = /\bfront (?:wheels|tires|tyres|wheel assemblies|(?:wheel|tire|tyre) (?:swap|exchange))\b/.test(report);
@@ -86,7 +86,7 @@ export function comparativeWorkshopInquiry(report: string, question: string, upd
     }
   }
   if (result) {
-    const { title, detail, question: nextQuestion, sources } = result;
-    return { title, detail, question: nextQuestion, sources, urgency: "UNDETERMINED" as const };
+    const { title, detail, question: nextQuestion, sources, testComparisonStatus } = result;
+    return { title, detail, question: nextQuestion, sources, ...(testComparisonStatus && { testComparisonStatus }), urgency: "UNDETERMINED" as const };
   }
 }

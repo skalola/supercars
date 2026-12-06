@@ -211,6 +211,7 @@ export function frontTireExchange(statements: string[]) {
     const observed = before && after ? `The pull was ${before} before the exchange and ${after} afterward.` : "";
     const road = differentSlope ? "Road slope and tire position both changed, so this comparison cannot isolate a tire." : "";
     return { title: differentSlope ? "The road slope changed between runs" : "Separate the wheel exchange from other changes",
+      ...(differentSlope || conditions.changed ? { testComparisonStatus: "INCOMPARABLE" as const } : {}),
       detail: [observed, road, conditions.detail, !differentSlope && "The front wheel positions changed as well. The comparison cannot isolate a tire."].filter(Boolean).join(" "),
       question: conditions.changed ? `With the ${conditions.changed} held at specification, which way did it pull before and after a permitted exchange on the same level stretch?`
         : "What did the shop observe before and after the exchange on the same level stretch?", ...conditions.clarification, sources };

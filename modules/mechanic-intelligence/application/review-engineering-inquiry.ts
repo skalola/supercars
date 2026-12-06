@@ -81,8 +81,8 @@ export function reviewEngineeringInquiry(input: Inquiry, vehicle?: Configuration
   }
   return {
     mode: input.mode, providerRequests: 0,
-    result: answer && !answer.question
-      ? { disposition: "ANSWERED" as const, answer: answer.title, explanation: answer.detail,
+    result: answer && (!answer.question || answer.testComparisonStatus === "INCOMPARABLE")
+      ? { disposition: "ANSWERED" as const, answer: answer.title, explanation: answer.question ? missing : answer.detail,
           ...((answer === comparison || answer === referenced || answer.topic === "OBD_RECORD" || answer.topic === "MEASUREMENT") && answer.sources.length ? { sources: answer.sources } : {}), ...(examChoice ? { examChoice } : {}) }
       : { disposition: "ABSTAIN" as const, answer: null, explanation: missing },
   };

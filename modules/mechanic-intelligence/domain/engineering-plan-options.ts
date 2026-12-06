@@ -1,3 +1,4 @@
+import { measurementSample, separateSamples } from "./measurement-sample";
 import { asksForDiagnosticInterpretation, requestedElectricalUnit } from "./engineering-question";
 import { asksAboutSeries } from "./ordered-readings";
 import { calculateEngineering, applicableEngineeringTools } from "./engineering-tools";
@@ -19,9 +20,16 @@ function evidenceSpans(turns: readonly string[]): Span[] {
 export function planChoices(turns: readonly string[]) {
   const readings = engineeringObservations(turns),
     spans = evidenceSpans(turns);
+  const samples = new Map(readings.map(q => [q.id, measurementSample(turns, q)]));
   const choices: string[] = [];
   const add = (op: string, ids: string[]) => {
     if (conflictingUnit) return;
+    const operands = ids.flatMap(id => samples.has(id) ? [samples.get(id)!] : []);
+    // A requested change over time can legitimately compare separate runs. An instantaneous
+    // result cannot. A diagnostic speed comparison also cannot mix fuel-trim banks.
+    const instantaneous = ["power", "resistance", "voltage", "current", "loaded_path"].includes(op) || wantsRatio;
+    if (operands.some((a, i) => operands.slice(i + 1).some(b =>
+      (instantaneous && separateSamples(a, b)) || (qualitative && trimInquiry && a.bank && b.bank && a.bank !== b.bank)))) return;
     if (requestedUnit) {
       if (op === "loaded_path" && requestedUnit !== "V") return;
       if (["range", "compare", "max_limit"].includes(op)) {
@@ -58,7 +66,7 @@ export function planChoices(turns: readonly string[]) {
   // An explicit answer unit constrains both the offered operations and execution.
   // Match the request clause only. A unit mentioned in the report is not a target.
   const latest = turns.at(-1) ?? "";
-  const ask = latest.match(/(?:^|[.!?;]\s+|,\s*)((?:what|which|how|calculate|compute|convert|give|find|express)\b[^!?]*?)[?.!]?$/i)?.[1] ?? "";
+  const ask = latest.match(/(?:^|[.!?;]\s+|,\s*)((?:what|which|how|is|are|can|could|do|does|did|should|calculate|compute|convert|give|find|express)\b[^!?]*?)[?.!]?$/i)?.[1] ?? "";
   const requested = measurementUnits.find((u) =>
     new RegExp("(?:into|in|to)\\s+" + u.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?=$|[ ?.,;])", "u").test(ask),
   );
@@ -67,6 +75,7 @@ export function planChoices(turns: readonly string[]) {
   const implied = wantsRatio ? "1" : requestedElectricalUnit(ask);
   const conflictingUnit = to && implied && !calculateEngineering("convert", [{ value: 1, unit: implied }], to).ok;
   const requestedUnit = to ?? implied;
+  const trimInquiry = /\b(?:fuel (?:trim|correction)|(?:total|combined) (?:trim|correction))\b/i.test(latest);
   const qualitative = asksForDiagnosticInterpretation(ask);
   const seriesRequest = readings.some(q => q.seriesPosition && q.turn === turns.length - 1) && asksAboutSeries(ask);
   if (readings.length <= 12 && !seriesRequest) {

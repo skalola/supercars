@@ -2,7 +2,7 @@ import { diagnosticTestPrinciples } from "./diagnostic-test-principles";
 import { workshopReport } from "./workshop-report";
 import type { ConsumerGuidance } from "./consumer-guidance";
 
-const seeksInterpretation = /\b(?:mean|indicate|imply|prove|establish|tell|identify|cause|suggest|conclude|rule out|suspect|support|confirm|diagnos\w*|enough|distinguish\w*|check|sensor|recommend|single out)\b/i;
+const seeksInterpretation = /\b(?:mean|indicate|imply|prove|establish|tell|identify|cause|suggest|conclude|rule out|suspect|support|confirm|diagnos\w*|enough|distinguish\w*|isolate|check|sensor|recommend|single out)\b/i;
 const unrelatedRequest = /\b(?:how (?:many|much)|compute|calculate|convert|specification|how (?:to|do i) replace|part number|torque spec|drive it|safe to drive)\b/i;
 const uncertain = /\b(?:if|would|might|maybe|could|plan(?:ned)? to|expected to|never|no(?! other change)|not|without|skipped|didn't|doesn't|failed to|unverified|unconfirmed)\b/;
 const confounded = /\b(?:also (?:changed|added|replaced|swapped|repaired|adjusted)|at the same time (?:we|i)|(?:added|changed|adjusted|topped up|recharged) (?:the )?refrigerant|multiple changes|different cylinder|unrelated test|another vehicle|correction|before (?:we |i )?(?:add(?:ing|ed)?|us(?:ing|ed)|chang(?:ing|ed)|switch(?:ing|ed)|the retest))\b/;

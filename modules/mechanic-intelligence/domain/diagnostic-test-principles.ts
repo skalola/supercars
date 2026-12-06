@@ -50,7 +50,7 @@ export const diagnosticTestPrinciples: readonly DiagnosticTestPrinciple[] = [
     focus: /vibrat|shaft|wheel|tire|tyre|engine|road speed/,
     subject: /\b(?:vibration|shake|shudder)\b/,
     intervention: /\b(?:different|two|another) gears?\b|\b(?:changed|changing|switched) (?:the )?gears?\b/,
-    controls: [/\bsame (?:road|vehicle) speed\b/, /\b(?:engine (?:rpm|speed|revs)|rpm)\b[^.;]{0,18}\b(?:changes?|changed|different|varied|higher|lower)\b/],
+    controls: [/\b(?:same|steady|constant) (?:road|vehicle) speed\b|\b(?:road|vehicle) speed (?:was )?held (?:steady|constant)\b/, /\b(?:engine (?:rpm|speed|revs)|rpm)\b[^.;]{0,18}\b(?:changes?|changed|different|varied|higher|lower)\b/],
     response: /\b(?:vibration|shake|shudder|frequency)\b[^.;]{0,30}\b(?:unchanged|same|persisted|remained|remains|stayed|follows road speed)\b|\bit remains at the same road speed\b/,
     contrary: /\b(?:vibration(?: frequency)?|frequency) (?:itself |also |actually )?(?:disappeared|vanished|shifted|changed)\b/,
     finding: "The vibration stayed tied to road speed",

@@ -1,0 +1,52 @@
+import { engineeringObservations, type NumericObservation } from "./engineering-perception";
+import { transmissionServiceEvidence } from "./mechanical-measurement-evidence";
+
+// Keep labels on their own observation. A number in a later question is never a measured speed.
+export function measurementSample(turns: readonly string[], reading: NumericObservation) {
+  const text = turns[reading.turn];
+  const boundary = /[;!?\n]|\.(?!\d)|\s+(?:and|but)\s+(?=(?:today|yesterday|(?:the |i |we )?(?:input|output|bank|recorded|measured)|[+-]?\d))/gi;
+  const breaks = [...text.matchAll(boundary)];
+  const prior = breaks.filter(m => m.index! < reading.start).at(-1);
+  const start = prior ? prior.index! + prior[0].length : 0;
+  const end = breaks.find(m => m.index! >= reading.end)?.index ?? text.length;
+  const clause = text.slice(start, end).toLowerCase();
+  const explicit = (pattern: RegExp) => {
+    const values = [...new Set(clause.match(pattern) ?? [])];
+    return values.length === 1 ? values[0] : undefined;
+  };
+  return {
+    turn: reading.turn,
+    clauseStart: start,
+    day: explicit(/\b(?:today|yesterday|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/g),
+    run: explicit(/\b(?:first|second|third) (?:run|pass|scan frame|snapshot)\b/g),
+    separate: !/\b(?:not|never|if|whether|wasn't|didn't)\b/.test(clause)
+      && /\b(?:separate|different|another) (?:loads?|runs?|days?|passes|snapshots?|scan frames?)\b/.test(clause),
+    bank: explicit(/\bbank [12]\b/g),
+    shaft: explicit(/\b(?:input|turbine|output)\b/g),
+  };
+}
+
+export function separateSamples(a: ReturnType<typeof measurementSample>, b: ReturnType<typeof measurementSample>) {
+  if (a.turn === b.turn && a.clauseStart === b.clauseStart) return false;
+  const relativeDay = (day: string) => day === "today" || day === "yesterday";
+  return a.separate || b.separate
+    || Boolean(a.day && b.day && relativeDay(a.day) === relativeDay(b.day) && a.day !== b.day)
+    || Boolean(a.run && b.run && a.run.split(" ")[0] !== b.run.split(" ")[0]);
+}
+
+export function unmatchedShaftRatio(report: string, question: string) {
+  const asksShaftRatio = /\b(?:(?:gear|speed|shaft|transmission|input[- ]to[- ]output) ratio|(?:the|this|that|measured) ratio)\b/i.test(question);
+  if (!asksShaftRatio || !/\b(?:input|turbine)\b/i.test(report) || !/\boutput\b/i.test(report)) return;
+  const turns = [report];
+  const speeds = engineeringObservations(turns).filter(q => q.unit === "rpm");
+  if (speeds.length !== 2) return;
+  const [a, b] = speeds.map(q => measurementSample(turns, q));
+  if (!a.shaft || !b.shaft || (a.shaft === "output") === (b.shaft === "output") || !separateSamples(a, b)) return;
+  const evidence = transmissionServiceEvidence.shaftRatio;
+  return {
+    title: "The two readings cannot establish a measured gear ratio",
+    detail: "The input and output speeds were recorded under different conditions. Capture both shaft speeds simultaneously in the same scan frame with the gear and load stable, then divide input speed by output speed.",
+    testComparisonStatus: "INCOMPARABLE" as const, urgency: "UNDETERMINED" as const,
+    sources: [{ label: "GM transmission speed signal reference", href: evidence.source.url }],
+  };
+}

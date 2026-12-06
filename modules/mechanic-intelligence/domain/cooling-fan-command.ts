@@ -1,3 +1,5 @@
+import { hvacEvidence } from "./hvac-evidence";
+import { hvacSources } from "./hvac-sources";
 import { coolingEvidence } from "./cooling-evidence";
 import { coolingSources } from "./cooling-sources";
 import { workshopReport } from "./workshop-report";
@@ -10,6 +12,18 @@ const command = new RegExp("^(?:(?:i|we|the shop|the technician|the controller) 
 const response = new RegExp("^(?:the )?(?:" + fan + "|blades|fan blades|it) " + stopped + "$");
 
 export function coolingFanCommand(report: string, question: string) {
+  if (/\b(?:confirm|prove|indicate|mean)\b/.test(question) && /\b(?:refrigerant|charge)\b/.test(question)
+    && !/\b(?:how much|add|amount|pressure|specification)\b/.test(question)) {
+    const parts = workshopReport(report);
+    const moving = /^(?:the )?(?:electric )?condenser fan (?:is |was )?(?:running|spinning|turning|runs|turns)(?: (?:while|when) commanded(?: on)?)?$/;
+    const warm = /^(?:the )?(?:vents|outlets|vent air) (?:still )?(?:blow|blew|stayed|remained|is) warm$/;
+    if (parts.length === 2 && parts.every(p => p.role === "observation") && parts.some(p => moving.test(p.text)) && parts.some(p => warm.test(p.text))) {
+      const check = hvacEvidence["both-sides-cooling-poorly"].checks[0];
+      return { title: "Fan rotation and vent warmth do not establish refrigerant charge",
+        detail: "Seeing the fan turn confirms motion. It does not measure airflow through the condenser or the quantity of refrigerant. " + check.action,
+        sources: [{ label: hvacSources.hellaCoolingCapacity.title, href: hvacSources.hellaCoolingCapacity.href }], urgency: "UNDETERMINED" as const };
+    }
+  }
   if (!/\b(?:prove|check|suggest|mean|diagnos\w*|condemn|replace)\b/.test(question)
     || /\b(?:price|cost|safe|drive|volts|amps|torque|pressure|charge|how to|should i replace the (?!fan|motor))\b/.test(question)
     || !/\b(?:electric|radiator|condenser|cooling)\b/.test(report)) return;
