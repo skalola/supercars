@@ -21,7 +21,7 @@ export function resistorConnections(report: string) {
   for (const raw of report.split(/(?<=[?!])\s*|[;!]\s*|\.(?!\d)\s*/)) {
     const sentence = raw.trim();
     if (!sentence || sentence.endsWith("?")) continue;
-    const relevant = /resistor|resistance|path|junction|branch|series|parallel|connection|terminal|nodes?|ends?|wired/i.test(sentence);
+    const relevant = /supply|source|return|feed|current|resistor|resistance|path|junction|branch|series|parallel|connection|terminal|nodes?|ends?|wired/i.test(sentence);
     if (!relevant) continue;
     if (uncertain.test(sentence)) return;
     observations.push(sentence);
@@ -29,13 +29,19 @@ export function resistorConnections(report: string) {
     if (/\bin series\b/i.test(sentence)) layouts.add("series");
   }
   const statement = observations.join(". ");
+  // A common feed alone says nothing about the return. Only reduce parallel
+  // branches when the report independently locates both ends on common rails.
+  const commonFeed = /\b(?:source positive|positive (?:rail|terminal)|supply feed) (?:splits?|branches?|feeds?)(?: directly)? (?:to |into )?(?:both|two)\b/i.test(statement);
+  const commonReturn = /\bboth (?:outlet wires|returns?|branches|elements) (?:return|connect|run) (?:straight|directly) to (?:the )?(?:negative|same return terminal)\b/i.test(statement);
+  const sharedRails = commonFeed && commonReturn;
+  if (sharedRails) layouts.add("parallel");
   const topology = namedConnections(statement);
   if (topology) layouts.add(topology.layout);
   if (singlePath.test(statement) && closedJunction.test(statement)) layouts.add("series");
   if (/\b(?:also|another|third|additional) (?:wire|branch|load)\b/i.test(statement.replace(/no (?:third|additional) (?:wire|branch|load)\b/gi, ""))) return;
   if (layouts.size !== 1) return;
   return {layout:[...layouts][0], edges:topology?.edges,
-    basis:topology ? "NAMED_NODE_PAIRS" : singlePath.test(statement) && closedJunction.test(statement) ? "UNBRANCHED_PATH" : "REPORTED_LAYOUT"};
+    basis:topology ? "NAMED_NODE_PAIRS" : sharedRails ? "COMMON_FEED_AND_RETURN" : singlePath.test(statement) && closedJunction.test(statement) ? "UNBRANCHED_PATH" : "REPORTED_LAYOUT"};
 }
 
 export function resistorTopology(report: string) {
@@ -48,8 +54,8 @@ export function asksForNetworkResistance(turns: readonly string[]) {
   const text = turns.join(" ");
   const latest = turns.at(-1) ?? "";
   const question = latest.split(/[;!]\s*|\.(?!\d)\s*/).at(-1) || latest;
-  const networkQuestion = /\b(?:total|combined|equivalent|network|pair|between|across|end[- ]to[- ]end|external terminals|two free ends)\b/i.test(question);
-  return /\b(?:resistors?|resistive (?:elements|loads))\b/i.test(text) && networkQuestion &&
+  const networkQuestion = /\b(?:total|combined|equivalent|network|pair|between|across|end[- ]to[- ]end|external terminals|outside terminals|supply|two free ends)\b/i.test(question);
+  return /\b(?:resistors?|resistive (?:elements|loads)|resistances?|ohms?)\b/i.test(text) && networkQuestion &&
     /\b(?:resistance|ohms?|equivalent|(?:pair|network).*present)\b/i.test(question) &&
     !/\b(?:voltage|drop|current|power|each resistor|first resistor|second resistor)\b/i.test(question) &&
     !/ohmmeter|continuity|probe|live circuit|energized circuit|while (?:connected|energized|powered)|meter (?:in|on|set to) (?:ohms|resistance)|measur\w* (?:live|energized)|can i (?:probe|connect|test)|is it safe/i.test(text);

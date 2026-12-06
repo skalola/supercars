@@ -57,11 +57,12 @@ export const units: Record<string, string> = {
 const aliases: Record<string, string> = {
   millivolt: "mV", millivolts: "mV", milliamp: "mA", milliamps: "mA", milliamperes: "mA",
   millimeters: "mm", millimetres: "mm", centimeters: "cm", centimetres: "cm", inches: "in",
-  metres: "m", meters: "m", "degrees Celsius": "°C", "degrees Fahrenheit": "°F",
+  metres: "m", meters: "m", "degrees Celsius": "°C", "degrees Fahrenheit": "°F", Celsius: "°C", Fahrenheit: "°F",
   second: "s", seconds: "s", sec: "s", secs: "s",
   minute: "min", minutes: "min", mins: "min",
   litre: "L", litres: "L", liter: "L", liters: "L",
   millilitre: "mL", millilitres: "mL", milliliter: "mL", milliliters: "mL",
+  "metres per second": "m/s", "meters per second": "m/s", "metre per second": "m/s", "meter per second": "m/s",
   "litres per minute": "L/min", "liters per minute": "L/min",
   "litres/min": "L/min", "liters/min": "L/min", "L per minute": "L/min",
   "millilitres per second": "mL/s", "milliliters per second": "mL/s",

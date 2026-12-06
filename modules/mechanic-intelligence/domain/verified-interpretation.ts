@@ -41,6 +41,23 @@ export function verifiedInterpretation(
     return applyCognitiveSelection(turns, {...common, calculation:[step.op,...step.args].join(" "),passage:"none"}, passages, audience);
   }
   const question = spans.at(-1)?.text ?? "";
+  // A uniquely bound equation can answer an explicitly quantitative request.
+  // Require the physical premise in the report as well as a validated choice.
+  const report = spans.slice(0, -1).map(span => span.text).join(" ");
+  if (readings.length === 2 && !/\b(?:safe|diagnos\w*|fault|replace|cause|limit|but|uncertain|maybe|unknown|not|if)\b/i.test(text)) {
+    const relation = /\binput (?:revolutions|turns)\b[^?!.]*(?:per|for|to) (?:one|a single|each) output\b/i.test(question) ? "ratio"
+      : /\b(?:how fast|surface speed|tangential speed|rim speed)\b/i.test(question)
+        && /\b(?:rim|surface|circumference)\b/i.test(question) && /\bdiameter\b/i.test(report) ? "surface_speed"
+      : /\b(?:what|how much) (?:net |hydraulic |fluid )*force\b/i.test(question)
+        && /\beffective area\b/i.test(report) && /\b(?:differential pressure|pressure difference|across (?:its|the|both) (?:two )?faces[^.!?;]*?difference|pressure drop)\b/i.test(report)
+        && /\b(?:disregard\w*|neglect\w*|ignor\w*|without) friction\b/i.test(text) ? "hydraulic_force"
+      : undefined;
+    if (relation) {
+      const operations = choices.filter(choice => choice.startsWith(relation + " "));
+      if (operations.length === 1)
+        return applyCognitiveSelection(turns, {...common, calculation:operations[0], passage:"none"}, passages, audience);
+    }
+  }
   if (
     readings.length !== 2 ||
     !/\b(?:meet|exceed|within|above|below|pass|fail)\b/i.test(question) ||

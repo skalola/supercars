@@ -34,3 +34,26 @@ test("supplied resistor specifications cannot suppress a real ohmmeter safety pr
   assert.equal(resolveCircuitRequest(action,"OWNER"),undefined);
   assert.match(circuitMeasurementGuidance(action)?.title ?? "",/resistance was measured/);
 });
+
+test("electrical readings retain the speed setting or operating rpm of their own sample", () => {
+  for (const role of ["OWNER", "SHOP"] as const) {
+    for (const [first, second] of [["on medium speed", "on low speed"], ["at 840 rpm", "at 1600 rpm"]]) {
+      const inquiry = `The pump measured 8 V ${first}. It drew 3 A ${second}. What was its electrical power?`;
+      const result = resolveCircuitRequest([inquiry], role);
+      assert.equal(result?.status, "MISSING_EVIDENCE");
+      assert.equal(result?.calculations.length, 0);
+      const matched = inquiry.replace(second, first);
+      assert.equal(resolveCircuitRequest([matched], role)?.status === "MISSING_EVIDENCE", false);
+    }
+  }
+});
+
+test("a common supply needs a common direct return before reducing parallel elements", () => {
+  const source = "The supply feed branches to both elements. The resistances are 40 ohms and 60 ohms.";
+  const request = "What resistance does the supply see?";
+  for (const role of ["OWNER", "SHOP"] as const) {
+    assert.equal(resolveCircuitRequest([source + " " + request], role)?.status, "MISSING_EVIDENCE");
+    const complete = source + " Both returns connect directly to the negative terminal. " + request;
+    assert.equal(resolveCircuitRequest([complete], role)?.calculations[0]?.value, 24);
+  }
+});

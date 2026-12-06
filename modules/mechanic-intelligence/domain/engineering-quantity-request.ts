@@ -28,9 +28,9 @@ type Range = {
 const reporting =
   /\b(?:report(?:ing)?|record(?:ing)?|worksheet|field|form|express|logbook|column|entry|enter|convert|conversion|equivalent|units?)\b/i;
 const verdict =
-  /\b(?:pass|fail|within|inside|outside|verdict|conform|acceptable|meets?|exceed|in tolerance|out of tolerance|out of spec)\b/i;
+  /\b(?:pass|fail|within|inside|outside|verdict|conform|acceptable|in bounds|meets?|exceed|in tolerance|out of tolerance|out of spec)\b/i;
 const reference =
-  /\b(?:allow(?:ed|able)|acceptable|permitted|permissible|required|tolerance|spec(?:ified|ification)?|manual|nominal|limits?|target)\b/i;
+  /\b(?:allow(?:ed|able)|acceptable|permitted|permissible|required|must be|tolerance|spec(?:ified|ification)?|manual|nominal|limits?|target)\b/i;
 const approx = /(?:\b(?:about|approximately|approx\.?|roughly|around|estimated)\b|[~≈])/i;
 const missing =
   /\b(?:not (?:measured|recorded|taken|available|known)|no (?:actual )?(?:reading|measurement)|only (?:an? )?example|hypothetical|example (?:gives|reads)|unsure|unknown reading)\b/i;
@@ -39,7 +39,7 @@ const unrelated =
 const protectedTask =
   /\b(?:safe to|safety|drive home|should [iw]e? drive|repair|replace|diagnos(?:e|is)|cause of|which (?:part|component) failed|factory (?:limit|spec)|adjust|torque spec|how (?:should|do) (?:i|we) (?:test|probe|install))\b/i;
 const reportingTarget =
-  /\b(?:field|worksheet|sheet|form|entry|display|column|record|log|report|card|template|enter|express|convert|conversion|in units of|equivalent|what is|what would)\b/i;
+  /\b(?:field|worksheet|sheet|form|entry|display|column|record|log|report|card|template|enter|express|convert|conversion|interval into|range into|in units of|equivalent|what is|what would)\b/i;
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const unitWords = new RegExp("(?<![\\w/])(" + measurementUnits.map(escape).join("|") + ")(?![\\w²³/])", "gu");
 const n = (x: number) => Number(x.toPrecision(9));
@@ -89,7 +89,7 @@ function extractShapes(segments: ReturnType<typeof reportSegments>, active: read
     if (members.length === 2) {
       const [a, b] = members,
         connector = s.text.slice(a.end - s.start, b.start - s.start).trim();
-      const tolerance = /^(?:±|\+\s*\/\s*-|plus or minus)$/i.test(connector);
+      const tolerance = /^(?:(?:with (?:a |an )?(?:possible |measurement )?(?:error|uncertainty) of)\s+)?(?:±|\+\s*\/\s*-|plus or minus)$/i.test(connector);
       const interval =
         /^(?:to|through|[-–—])$/i.test(connector) ||
         (/^and$/i.test(connector) && /\bbetween\s*$/i.test(s.text.slice(0, a.start - s.start)));
@@ -146,14 +146,15 @@ export function resolveQuantityRequest(turns: readonly string[], audience: Engin
   const state = engineeringObservationState(turns);
   const shapes = extractShapes(segments, state.active);
   const unit = targetUnit(segments, state.readings);
-  const isVerdict = verdict.test(final);
+  const requestClauses = segments.filter(s => s.turn === turns.length - 1 && s.text.includes("?"));
+  const isVerdict = verdict.test(final) || requestClauses.some(s => verdict.test(s.text));
   const widthRequest = /\b(?:width|how wide|span (?:width|size)|difference between)\b/i.test(final);
   const hasRange = shapes.some((s) => s.shape !== "SCALAR");
   const nominalWithoutLimits =
     /\b(?:nominal|target)\b/i.test(text) && /\b(?:no|without|unknown|missing)\b[^.?!;]{0,30}\btolerance\b/i.test(text);
   const incompatible = !!unit && state.active.length === 1 && units[state.active[0].unit] !== units[unit];
   const isReport =
-    (reporting.test(text) || widthRequest) &&
+    (reporting.test(text) || (hasRange && !!unit) || widthRequest) &&
     (!!unit || (widthRequest && hasRange)) &&
     (hasRange || incompatible || /\b(?:worksheet|field|form|entry|column|card|logbook|template)\b/i.test(text));
   if (!(isVerdict && (hasRange || nominalWithoutLimits)) && !isReport) return;

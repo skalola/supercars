@@ -9,6 +9,10 @@ export function requestedElectricalUnit(question: string) {
 }
 
 export function asksForDiagnosticInterpretation(question: string) {
+  // “What force does this imply?” asks for a quantity. “What does this
+  // force imply?” asks for an interpretation. Keep the grammatical target.
+  if (/\bwhat (?:net |fluid |electrical |linear |angular |hydraulic |output |input )*(?:force|power|torque|speed|pressure|current|voltage) (?:does|do|would|will)\b/i.test(question)
+    && !/\b(?:fault|failure|cause|diagnos\w*|safe|replace)\b/i.test(question)) return false;
   return /\b(?:interpret|evidence (?:of|for)|establish|prove|conclude|diagnos(?:is|tic direction)|(?:pattern|that|this|it|these readings) (?:suggest|indicate|mean|prove)|what (?:do|does) .+ (?:suggest|indicate|mean)|what should (?:i|we|the shop) check|which cause|what could cause)\b/i.test(question)
     && !/\b(?:calculate|quantify|how (?:much|many)|by how much|what (?:is|was) the difference)\b/i.test(question);
 }

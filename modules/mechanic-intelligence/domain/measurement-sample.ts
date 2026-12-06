@@ -43,6 +43,11 @@ export function measurementSample(turns: readonly string[], reading: NumericObse
     operatingChange: latestOperatingChange(turns, reading),
     // A bare numbered label identifies a test site without establishing its component type.
     numberedSite: explicit(/#\s*\d+\b/g)?.replace(/\s+/g, ""),
+    // Conditions label this observation only. Compare speed settings with settings
+    // and numerical operating speeds with speeds, never with shaft operands.
+    speedSetting: explicit(/\b(?:at|on|in) (?:the )?(?:low|medium|high)[ -]speed\b/g)
+      ?.match(/(?:low|medium|high)/)?.[0],
+    operatingRpm: reading.unit === "rpm" ? undefined : explicit(/\bat \d+(?:\.\d+)?\s*rpm\b/g)?.match(/\d+(?:\.\d+)?/)?.[0],
     ...timeSample(clause),
     bank: explicit(/\bbank [12]\b/g),
     shaft: explicit(/\b(?:input|turbine|output)\b/g),
@@ -51,6 +56,8 @@ export function measurementSample(turns: readonly string[], reading: NumericObse
 
 export function separateSamples(a: ReturnType<typeof measurementSample>, b: ReturnType<typeof measurementSample>) {
   if (a.operatingChange !== b.operatingChange) return true;
+  if (a.speedSetting && b.speedSetting && a.speedSetting !== b.speedSetting) return true;
+  if (a.operatingRpm && b.operatingRpm && Number(a.operatingRpm) !== Number(b.operatingRpm)) return true;
   if (a.turn === b.turn && a.clauseStart === b.clauseStart) return false;
   const aFirst = a.turn !== b.turn ? a.turn < b.turn : a.clauseStart < b.clauseStart;
   return aFirst ? differentEvents(a, b) : differentEvents(b, a);
@@ -59,7 +66,7 @@ export function separateSamples(a: ReturnType<typeof measurementSample>, b: Retu
 export function shaftPairingConfirmed(turns: readonly string[], first: NumericObservation, second: NumericObservation) {
   // Scope pairing evidence to the sentences containing these two readings.
   // A proposed recheck or a different pair in the conversation cannot supply it.
-  const pairing = /\b(?:simultaneous(?:ly)?|(?:same|one|single) (?:scan frame|sample|snapshot|instant|operating point|steady hold)|(?:captured|logged|recorded|measured) (?:them |both )?together|at the same time)\b/;
+  const pairing = /\b(?:simultaneous(?:ly)?|(?:same|one|single) (?:(?:captured |scan )?frame|sample|snapshot|instant|operating point|steady hold)|(?:captured|logged|recorded|measured) (?:them |both )?together|at the same time)\b/;
   // A scan list qualifies only the readings inside it. Do not borrow a shaft
   // from a different list or from a previously reported operating point.
   if (first.turn !== second.turn) return false;

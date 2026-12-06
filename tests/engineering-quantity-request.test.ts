@@ -177,3 +177,12 @@ test("report conversions preserve the nominal, tolerance and both endpoints acro
   assert.match(c.title, /2 cm ± 0.01 cm/);
   assert.match(c.detail, /1.99–2.01 cm/);
 });
+
+test("uncertainty crossing a limit survives a follow-up request for the endpoints", () => {
+  const report = "A rod must be between 11 and 12 mm inclusive. We measured 11.1 mm with a possible error of plus or minus 0.3 mm. Is it in bounds? Give the endpoints.";
+  for (const role of ["OWNER", "SHOP"] as const) {
+    const result = resolveQuantityRequest([report], role);
+    assert.match(result?.title ?? "", /partly outside/);
+    assert.match(result?.detail ?? "", /10.8–11.4/);
+  }
+});

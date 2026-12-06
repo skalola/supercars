@@ -22,10 +22,13 @@ export function resolveCircuitRequest(turns: readonly string[], audience: Engine
     title, detail, request:{...request, missing:reason}, status:"MISSING_EVIDENCE" as const, calculations:[],
   });
   if (wantsPower && !network) {
-    if (!readings.length || readings.some(q => !["voltage","current"].includes(units[q.unit]))) return;
+    // An operating speed can accompany the electrical readings. It labels a
+    // condition and is never an operand of the power calculation.
+    if (!readings.length || readings.some(q => !["voltage","current","rotation"].includes(units[q.unit]))) return;
     const voltages = readings.filter(q => units[q.unit] === "voltage");
     const currents = readings.filter(q => units[q.unit] === "current");
-    const supplied = readings.map(q=>q.quote).join(" and ");
+    if (!voltages.length && !currents.length) return;
+    const supplied = [...voltages, ...currents].map(q=>q.quote).join(" and ");
     if (/\b(?:AC|alternating current|power factor)\b/i.test(text)) {
       if (/\b(?:purely resistive|unity power factor)\b/i.test(text)) return;
       return missing("AC_POWER_BASIS","DC multiplication does not establish real AC power",

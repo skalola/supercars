@@ -82,7 +82,7 @@ export function engineeringObservationState(turns: readonly string[]) {
   const bound = (q: NumericObservation) => /\b(?:range|interval|tolerance|specifi(?:ed|cation)|minimum|maximum|target|limit|between)\b/i
     .test(turns[q.turn].slice(0, q.start).split(/[;!?]|\.(?!\d)/).at(-1) ?? "");
   for (const [turn, text] of turns.entries()) {
-    const marker = /\b(?:correction|actually|i meant|should (?:have )?read|copied the wrong (?:line|number|value)|disregard|ignore (?:my|the) (?:earlier|first|previous)|misread|mistyped|corrected reading)\b/i.exec(text);
+    const marker = /\b(?:correction|actually|i meant|should (?:have )?read|copied (?:the wrong|(?:the |an? )?adjacent) (?:meter )?(?:line|number|value|channel)|disregard|ignore (?:my|the) (?:earlier|first|previous)|misread|mistyped|corrected reading)\b/i.exec(text);
     if (!marker) continue;
     const mentions = readings.filter(q => q.turn === turn && q.start >= marker.index);
     const negated = mentions.filter(q => /(?:\bnot|\binstead of|\brather than)\s*$/i.test(text.slice(marker.index,q.start)));

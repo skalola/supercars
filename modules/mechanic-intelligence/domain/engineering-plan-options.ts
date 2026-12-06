@@ -76,7 +76,8 @@ export function planChoices(turns: readonly string[], audience: EngineeringAudie
   const fieldUnit = spans.length >= 2 && spans.at(-2)?.turn === turns.length - 1
     ? reportingFieldUnit(spans.at(-2)!.text, spans.at(-1)!.text) : undefined;
   const to = requested ? canonicalUnit(requested) : fieldUnit;
-  const wantsRatio = /\b(?:input.to.output|shaft|gear|speed) ratio\b/i.test(ask) || /\bratio of input.*output\b/i.test(ask);
+  const wantsRatio = /\b(?:input.to.output|shaft|gear|speed) ratio\b/i.test(ask) || /\bratio of input.*output\b/i.test(ask)
+    || /\b(?:how many )?input (?:turns|revolutions)\b[^?!.]*(?:per|for|to) (?:one|a single|each) output (?:turn|revolution)\b/i.test(ask);
   const implied = wantsRatio ? "1" : requestedElectricalUnit(ask);
   const conflictingUnit = to && implied && !calculateEngineering("convert", [{ value: 1, unit: implied }], to).ok;
   const requestedUnit = to ?? implied;
