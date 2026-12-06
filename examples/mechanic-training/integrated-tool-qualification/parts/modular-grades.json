@@ -1,0 +1,67 @@
+{
+  "commit": "0dab28c00a539ff5b2b535e9ec52928f709b7c26",
+  "buildId": "ODF2-iKieG-zYjEQLfzMR",
+  "passed": 5,
+  "total": 5,
+  "grades": [
+    {
+      "id": "identity-control",
+      "pass": true,
+      "checks": {
+        "completed": true,
+        "selectedAndExecuted": true,
+        "referencedProduct": true,
+        "task": true,
+        "identity": true,
+        "noDraft": true
+      }
+    },
+    {
+      "id": "fitment-control",
+      "pass": true,
+      "checks": {
+        "completed": true,
+        "selectedAndExecuted": true,
+        "referencedProduct": true,
+        "task": true,
+        "fitment": true,
+        "noDraft": true
+      }
+    },
+    {
+      "id": "stock-control",
+      "pass": true,
+      "checks": {
+        "completed": true,
+        "selectedAndExecuted": true,
+        "referencedProduct": true,
+        "task": true,
+        "units": true,
+        "stock": true,
+        "noDraft": true
+      }
+    },
+    {
+      "id": "quote-control",
+      "pass": true,
+      "checks": {
+        "completed": true,
+        "selectedAndExecuted": true,
+        "referencedProduct": true,
+        "units": true,
+        "reviewOnly": true
+      }
+    },
+    {
+      "id": "order-control",
+      "pass": true,
+      "checks": {
+        "completed": true,
+        "selectedAndExecuted": true,
+        "referencedProduct": true,
+        "units": true,
+        "reviewOnly": true
+      }
+    }
+  ]
+}
