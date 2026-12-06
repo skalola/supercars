@@ -17,6 +17,24 @@ The shared engine works locally. It has demonstrated verified acquisition, permi
 
 Seal fresh evaluation material before each implementation batch and reserve separate material for release. Run owner and shop regressions after each batch. The six sprints are a proposed work breakdown. Re-estimate after Sprint 2 from the measured failures. Automated assessment supports the release decision. ASE exam performance, field-verified repair outcomes and competitive parity require separate evidence.
 
+## Sprint 5 qualification — owner, shop and supplier workflows
+
+The owner can open the assistant on a manufacturer site, select its model or VIN, and start with a symptom. The owner workflow checks include a no-code coil comparison and a five-turn inquiry with a correction, a topic change and an urgent braking report. These exercises use the free owner experience.
+
+The shop engineering pilot uses a test credential at `POST /api/v1/intelligence/evaluate`. Supply an `Idempotency-Key` of 1–128 characters for each distinct review. Preserve the key and body on transport retries. Use a new key when adding a follow-up or changing the vehicle. A first admission consumes one review unit, including an accepted inquiry that needs more evidence. The receipt lasts for the lifetime of the credential and contains the credential identifier and two hashes. Unkeyed requests continue to consume one unit per admission.
+
+| Partner action | Expected outcome |
+| --- | --- |
+| Two identical requests compete for the final unit | One charge in PostgreSQL. Total reported units across the successful responses equals one. A provider run still in progress asks the client to retry with the same key. |
+| Change the inquiry under an accepted key | HTTP 409. A fresh key requires available quota. |
+| Retry after a grant or published source changes | Current permissions and vehicle applicability govern the response. A suspended entitlement denies access. A withdrawn learned procedure cannot be served from a previous shop run. |
+| Submit the same key under another credential | Independent accounting. An organization-specific passage is available only to the permitted shop for the applicable model. |
+| Report that a tire rotation was billed and the car still pulls | The shop receives the question about the starting and ending wheel positions. This evidence request uses zero provider calls. |
+
+Supplier qualification exercises fitment, stock and missing evidence using the existing synthetic retailer catalog. It includes four scenarios across five turns, a replay at quota and a check of the retailer's shadow billing records. These are local integration results. Fresh blind A1–A8 scores and hosted inference cost and latency belong to Sprint 6.
+
+The production-mode build passed TypeScript. All 1,032 unit tests passed in the clean export, and all 1,283 passed in the working checkout. All 32 Chromium and API checks passed against the local server. The supplier scenarios used zero model tokens. A separate shop electrical inquiry used one on-device inference on its first request and zero on its retry. After a learned procedure was withdrawn, retrying its key returned HTTP 409. The receipt migration was exercised on disposable PostgreSQL. Vercel promotion stays on hold for the Sprint 6 release assessment.
+
 ## Sprint 4 implementation — reusing an electrical diagnostic comparison
 
 The owner assistant and shop API can select the existing voltage-loss calculation from a procedure learned from two opted-in, synthetic fan-motor runs. The verifier binds the selected operation and its operands to the battery, feed and return terminals, checks the recorded results against the published series-voltage relationship, and reruns the selection on a balanced wiper-motor example with the readings in a different order. Publication requires the stored proposal to reproduce. The learned artifact is a versioned tool selection in PostgreSQL. The base model weights stay fixed.
@@ -91,7 +109,7 @@ Four planned sprints remain. Sprint 3 should prioritize publishing and retrievin
 
 ### Continuing a shop inquiry
 
-In the test-key engineering pilot, send the opening `inquiry` and the chronological user observations in `followUp`. The field accepts a single string or an array of one to four strings, each up to 500 characters. The partner retains the conversation and supplies the relevant turns with each request. Each accepted review consumes one review unit. The example below is the `input` object for the existing `POST /api/v1/intelligence/evaluate` request with the same vehicle.
+In the test-key engineering pilot, send the opening `inquiry` and the chronological user observations in `followUp`. The field accepts a single string or an array of one to four strings, each up to 500 characters. The partner retains the conversation and supplies the relevant turns with each request. Each new review consumes one review unit. The Sprint 5 retry contract applies when the integration supplies an idempotency key. The example below is the `input` object for the existing `POST /api/v1/intelligence/evaluate` request with the same vehicle.
 
 ```json
 {

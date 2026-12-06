@@ -7,7 +7,7 @@ import { lookupAgentKnowledge } from "@/modules/mechanic-intelligence/infrastruc
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { authorizeEnterpriseRoute } from "@/lib/enterprise/commercial-route";
-import { recordEnterpriseAudit } from "@/lib/enterprise/commercial-api-access";
+import { engineeringReviewUsage, recordEnterpriseAudit } from "@/lib/enterprise/commercial-api-access";
 import { intelligenceRepositoriesFor } from "@/lib/enterprise/intelligence-repositories";
 import { nhtsaVinIdentityProvider, prismaVehicleCatalogResolver } from "@/lib/vehicles/vehicle-resolution-adapters";
 import { captureReview, reviewActuatorInput } from "@/modules/mechanic-intelligence/application/review-actuator-input";
@@ -16,7 +16,7 @@ import { ENGINEERING_REVIEW_OPERATION, engineeringInquiry, prepareEngineeringCon
 import type { IntelligenceProduct } from "@/modules/intelligence-orchestration/domain/contracts";
 import { canAccessManufacturer, type EnterprisePrincipal } from "@/modules/enterprise/domain/api-client";
 import type { EnterpriseResource } from "@/modules/enterprise/domain/access-scopes";
-import { canEvaluateSandboxServiceVehicle, canResolveSandboxVehicle } from "@/modules/enterprise/domain/sandbox-policy";
+import { canEvaluateSandboxServiceVehicle, canResolveSandboxVehicle, sandboxServiceFixture } from "@/modules/enterprise/domain/sandbox-policy";
 import { enterpriseError, enterpriseRequestId, enterpriseSuccess } from "@/modules/enterprise/presentation/api-response";
 import { resolveVehicle } from "@/modules/vehicle-resolution/application/resolve-vehicle";
 
@@ -50,7 +50,29 @@ export async function POST(request: Request) {
 
   const policy = productPolicy(parsed.data.product);
   if ("input" in parsed.data) policy.operation = parsed.data.input.mode === "ENGINEERING_INQUIRY" ? ENGINEERING_REVIEW_OPERATION : "mechanic.capture.review";
-  const access = await authorizeEnterpriseRoute({ request, requestId, resource: policy.resource, operation: policy.operation });
+  const vehicleRequest = parsed.data.vehicle;
+  const resolve = () => resolveVehicle({ request: vehicleRequest, catalog: prismaVehicleCatalogResolver, vinProvider: nhtsaVinIdentityProvider });
+  let resolved: Awaited<ReturnType<typeof resolve>> | undefined;
+  const engineering = "input" in parsed.data && parsed.data.input.mode === "ENGINEERING_INQUIRY";
+  const key = engineering ? request.headers.get("idempotency-key")?.trim() : undefined;
+  if (typeof key === "string" && (!key.length || key.length > 128)) {
+    return NextResponse.json(enterpriseError({ requestId, code: "INVALID_REQUEST", message: "Idempotency-Key must contain 1 to 128 characters." }), { status: 400 });
+  }
+  const access = await authorizeEnterpriseRoute({
+    request, requestId, resource: policy.resource, operation: policy.operation,
+    usage: key ? engineeringReviewUsage(key, parsed.data) : undefined,
+    preflight: engineering ? async principal => {
+      if (principal.environment !== "test") return { ok: false, status: 403, code: "TEST_KEY_REQUIRED" };
+      const fixture = sandboxServiceFixture(vehicleRequest);
+      if (!fixture) return { ok: false, status: 403, code: "SANDBOX_FIXTURE_REQUIRED" };
+      if (!canAccessManufacturer(principal, fixture.make)) return { ok: false, status: 403, code: "MANUFACTURER_RESTRICTED" };
+      resolved = await resolve();
+      const candidate = resolved.resolution.candidate;
+      if (!candidate || candidate.match === "PARTIAL" || candidate.makeName.toLowerCase() !== fixture.make.toLowerCase()
+        || candidate.modelName.toLowerCase() !== fixture.model.toLowerCase() || (candidate.year !== null && candidate.year !== fixture.year)) return { ok: false, status: 422, code: "VEHICLE_NOT_RESOLVED" };
+      if (!canAccessManufacturer(principal, candidate.makeSlug)) return { ok: false, status: 403, code: "MANUFACTURER_RESTRICTED" };
+    } : undefined,
+  });
   if (access instanceof Response) return access;
   if ("input" in parsed.data && access.principal.environment !== "test") {
     await audit(request, requestId, access.principal, policy, "DENIED", 403);
@@ -64,7 +86,7 @@ export async function POST(request: Request) {
     return NextResponse.json(enterpriseError({ requestId, code: "SANDBOX_FIXTURE_REQUIRED", message: "Test credentials are limited to documented demonstration vehicles." }), { status: 403 });
   }
 
-  const { resolution } = await resolveVehicle({ request: parsed.data.vehicle, catalog: prismaVehicleCatalogResolver, vinProvider: nhtsaVinIdentityProvider });
+  const { resolution } = resolved ?? await resolve();
   if (!resolution.candidate) {
     await audit(request, requestId, access.principal, policy, "ERROR", 422);
     return NextResponse.json(enterpriseError({ requestId, code: "VEHICLE_NOT_RESOLVED", message: "Evaluation requires one resolved catalog vehicle." }), { status: 422 });
@@ -82,7 +104,7 @@ export async function POST(request: Request) {
     const turns = conversation?.turns ?? [];
     const passage = input.mode === "ENGINEERING_INQUIRY"
       ? await lookupAgentKnowledge(turns.at(-1)!, {
-        channel: "B2B_API", modelId: resolution.candidate.modelId,
+        channel: "B2B_API", tenant: access.principal.tenantId, modelId: resolution.candidate.modelId,
         observations: turns.slice(0, -1),
       }) : null;
     const deterministic = parsed.data.input.mode === "ENGINEERING_INQUIRY"
@@ -92,21 +114,26 @@ export async function POST(request: Request) {
     if (input.mode === "ENGINEERING_INQUIRY" && "disposition" in deterministic.result && !input.reference &&
       (deterministic.result.disposition === "ABSTAIN" || hasOutstandingCalculation([turns.at(-1)!],deterministic.result.answer ?? ""))) {
       try {
-        const key=request.headers.get("idempotency-key")?.trim() || requestId;
-        const run=await runShopEngineeringInquiry(access.principal,turns,resolution.candidate.modelId,key);
+        const run=await runShopEngineeringInquiry(access.principal,turns,resolution.candidate.modelId,key ?? crypto.randomUUID());
+        if (run?.replayed && ["RUNNING", "CANCEL_REQUESTED"].includes(run.status)) {
+          return NextResponse.json(enterpriseError({ requestId, code: "INQUIRY_IN_PROGRESS", message: "Retry this inquiry with the same Idempotency-Key.", retryable: true }),
+            { status: 409, headers: { "Retry-After": "1", "Cache-Control": "private, no-store" } });
+        }
+        const providerRequests = run?.replayed ? 0 : run?.providerRequests ?? 0;
         const result=run?.result;
         if(result && typeof result==="object" && !Array.isArray(result) && result.decision==="REASONED" && result.guidance && typeof result.guidance==="object" && !Array.isArray(result.guidance)){
           const g=result.guidance;
-          data={mode:input.mode,providerRequests:run?.providerRequests,result:{disposition:"ANSWERED",answer:g.title,explanation:deterministic.result.disposition === "ANSWERED" ? [g.detail, deterministic.result.answer, deterministic.result.explanation].filter(Boolean).join(" ") : g.detail,nextChecks:g.nextChecks,sources:g.sources},trace:result.reasoningTrace};
-        } else if(run) data={...deterministic,providerRequests:run.providerRequests};
+          data={mode:input.mode,providerRequests,result:{disposition:"ANSWERED",answer:g.title,explanation:deterministic.result.disposition === "ANSWERED" ? [g.detail, deterministic.result.answer, deterministic.result.explanation].filter(Boolean).join(" ") : g.detail,nextChecks:g.nextChecks,sources:g.sources},trace:result.reasoningTrace};
+        } else if(run) data={...deterministic,providerRequests};
       } catch(error) {
         if (!(error instanceof RecoveryAgentRunError)) throw error;
-        return NextResponse.json(enterpriseError({requestId,code:error.code,message:"The bounded reasoning run is unavailable."}),{status:error.status,headers:{"Cache-Control":"private, no-store",...(error.retryAt?{"Retry-After":String(Math.max(1,Math.ceil((error.retryAt.getTime()-Date.now())/1000)))}:{})}});
+        const message = error.code === "REVIEW_PROCEDURE_WITHDRAWN" ? "The procedure used for this review is no longer available. Submit a new inquiry for a current assessment." : "The bounded reasoning run is unavailable.";
+        return NextResponse.json(enterpriseError({requestId,code:error.code,message}),{status:error.status,headers:{"Cache-Control":"private, no-store",...(error.retryAt?{"Retry-After":String(Math.max(1,Math.ceil((error.retryAt.getTime()-Date.now())/1000)))}:{})}});
       }
     }
     await audit(request, requestId, access.principal, policy, "ALLOWED", 200);
     return NextResponse.json(enterpriseSuccess({ requestId, data,
-      usage: { operation: policy.operation, units: 1, remaining: access.remaining, resetsAt: access.resetsAt.toISOString() },
+      usage: { operation: policy.operation, units: access.units ?? 1, remaining: access.remaining, resetsAt: access.resetsAt.toISOString() },
     }), { headers: { "Cache-Control": "private, no-store" } });
   }
   const repositories = intelligenceRepositoriesFor(access.principal);

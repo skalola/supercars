@@ -602,6 +602,7 @@ model EnterpriseApiCredential {
   organization EnterpriseOrganization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   createdBy    User?                    @relation("EnterpriseCredentialCreator", fields: [createdById], references: [id], onDelete: SetNull)
   rotatedFrom  EnterpriseApiCredential? @relation("EnterpriseCredentialRotation", fields: [rotatedFromId], references: [id], onDelete: SetNull)
+  reviewReceipts EnterpriseReviewUsageReceipt[]
   rotatedTo    EnterpriseApiCredential? @relation("EnterpriseCredentialRotation")
   auditEvents  EnterpriseAuditEvent[]
 
@@ -646,6 +647,15 @@ model EnterpriseQuotaPolicy {
 
   @@unique([organizationId, environment, operation])
   @@index([organizationId, status])
+}
+
+model EnterpriseReviewUsageReceipt {
+  credentialId String
+  keyHash      String
+  inputHash    String
+  credential   EnterpriseApiCredential @relation(fields: [credentialId], references: [id], onDelete: Cascade)
+
+  @@id([credentialId, keyHash])
 }
 
 model EnterpriseUsageBucket {

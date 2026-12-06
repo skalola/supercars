@@ -178,7 +178,8 @@ export function frontTireExchange(statements: string[]) {
     confirmation: "between the runs, we swapped lf and rf", sources };
   if (invoice && !swapped && !outsideRuns && !untimedMove) return {
     title: "Confirm the rotation pattern",
-    detail: "The invoice records a tire rotation. It does not say which assemblies changed sides or axles.",
+    testComparisonStatus: "INCOMPARABLE" as const,
+    detail: "The invoice records a tire rotation. It does not say which assemblies changed sides or axles, so it cannot identify the tire responsible for the pull.",
     question: "What were the starting and ending positions of the wheels between the two observations?", sources };
   if (hasCard && !namedPull && swapped && !oneWay) return {
     title: "Confirm what the direction labels describe",

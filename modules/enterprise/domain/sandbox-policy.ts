@@ -23,8 +23,12 @@ export function canResolveSandboxVehicle(environment: EnterpriseEnvironment, req
 }
 
 export function canEvaluateSandboxServiceVehicle(request: VehicleResolutionRequest) {
-  if (request.mode === "VIN" || request.year === undefined) return canResolveSandboxVehicle("test", request);
-  return SANDBOX_VEHICLE_FIXTURES.some((fixture) => fixture.year === request.year
+  return Boolean(sandboxServiceFixture(request));
+}
+
+export function sandboxServiceFixture(request: VehicleResolutionRequest) {
+  if (request.mode === "VIN") return SANDBOX_VEHICLE_FIXTURES.find(fixture => fixture.vin === request.vin.trim().toUpperCase());
+  return SANDBOX_VEHICLE_FIXTURES.find((fixture) => (request.year === undefined || fixture.year === request.year)
     && normalizeVehicleIdentity(fixture.make) === normalizeVehicleIdentity(request.make)
     && normalizeVehicleIdentity(fixture.model) === normalizeVehicleIdentity(request.model));
 }

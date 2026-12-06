@@ -127,9 +127,21 @@ export async function runShopEngineeringInquiry(principal: import("@/modules/ent
   if (!trial.input?.cognitive) return null;
   const model=configuredGroqModel();
   const source={version:"shop-cognitive-v1",records:[]};
-  return runMeteredMechanic({ organizationId:principal.tenantId, actorUserId:null, credential:{id:principal.id,environment:principal.environment},
+  const run = await runMeteredMechanic({ organizationId:principal.tenantId, actorUserId:null, credential:{id:principal.id,environment:principal.environment},
     idempotencyKey:"shop-cognitive:"+fingerprint([principal.id,requestKey]), source,model,inputHash:fingerprint([source.version,trial.input,model,modelId]) },
     {mode:"REASONING",trial});
+  const result = run.result;
+  const trace = isRecord(result) ? result.reasoningTrace : undefined;
+  if (run.replayed && isRecord(trace) && trace.mode === "VALIDATED_PROCEDURE") {
+    const { reuseObjectiveSkill } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/procedural-consolidation");
+    const current = process.env.MECHANIC_PROCEDURAL_REUSE === "1"
+      ? await reuseObjectiveSkill(trial.input.observations, trial.input.passages ?? [], "SHOP", undefined, principal.tenantId)
+      : null;
+    if (!current || current.skillId !== trace.skillId || current.skillRevision !== trace.skillRevision) {
+      throw new RecoveryAgentRunError("REVIEW_PROCEDURE_WITHDRAWN", 409);
+    }
+  }
+  return run;
 }
 
 async function runMeteredMechanic(execution: RecoveryRunInput & { source: Source; inputHash: string; model: string },

@@ -492,7 +492,7 @@ test("published loaded-path procedure answers a mobile owner and a metered shop 
   let skillId: string | undefined;
   let createdOrg = false;
   try {
-    const headers = await setupPartner(db, organizationId, "mechanic:read", "mechanic.engineering.review", 1);
+    const headers = await setupPartner(db, organizationId, "mechanic:read", "mechanic.engineering.review", 2);
     createdOrg = true;
     await db.enterpriseOrganizationMembership.create({data:{organizationId,userId:USERS.revokedAdmin.id,role:"DEVELOPER"}});
     await workshopRelationships(true);
@@ -508,6 +508,14 @@ test("published loaded-path procedure answers a mobile owner and a metered shop 
       expect(body.providerRequests).toBe(1);
       ids.push(body.runId);
     }
+    const submit = (key: string) => page.request.post(evaluate, { headers: { ...headers, "Idempotency-Key": key }, data: {
+      product: "MECHANIC", vehicle, input: { mode: "ENGINEERING_INQUIRY", inquiry: panel[1].question },
+    } });
+    const providerKey = randomUUID();
+    const initial = await submit(providerKey);
+    expect(await initial.json()).toMatchObject({ usage: { units: 1 }, data: { providerRequests: 1, result: { disposition: "ANSWERED" } } });
+    const retried = await submit(providerKey);
+    expect(await retried.json()).toMatchObject({ usage: { units: 0 }, data: { providerRequests: 0, result: { disposition: "ANSWERED" } } });
     await consolidatePathRuns(organizationId,ids,edge.id,"PROPOSE");
     skillId = (await consolidatePathRuns(organizationId,ids,edge.id,"PUBLISH")).id;
     await page.context().clearCookies();
@@ -521,15 +529,107 @@ test("published loaded-path procedure answers a mobile owner and a metered shop 
     await expect(page.getByRole("log")).toContainText("Supply wiring accounts for the larger loss.");
     const run = await db.enterpriseRecoveryAgentRun.findUniqueOrThrow({where:{id:owner.runId}});
     expect(run).toMatchObject({providerRequests:0,result:{reasoningTrace:{skillId,mode:"VALIDATED_PROCEDURE"}}});
-    const shop = await page.request.post(evaluate,{headers,data:{product:"MECHANIC",vehicle,
-      input:{mode:"ENGINEERING_INQUIRY",inquiry:panel[1].question}}});
+    const skillKey = randomUUID();
+    const shop = await submit(skillKey);
     expect(shop.status()).toBe(200);
     expect(await shop.json()).toMatchObject({usage:{units:1},data:{providerRequests:0,
       result:{disposition:"ANSWERED",answer:expect.stringContaining("Return wiring accounts for the larger loss.")},
       trace:{skillId,mode:"VALIDATED_PROCEDURE"}}});
+    expect(await (await submit(skillKey)).json()).toMatchObject({ usage: { units: 0 }, data: { trace: { skillId } } });
+    await withdrawPathSkill(skillId);
+    skillId = undefined;
+    const withdrawn = await submit(skillKey);
+    expect(withdrawn.status()).toBe(409);
+    expect((await withdrawn.json()).error.code).toBe("REVIEW_PROCEDURE_WITHDRAWN");
   } finally {
     if (skillId) await withdrawPathSkill(skillId);
     if (createdOrg) await db.enterpriseOrganization.deleteMany({where:{id:organizationId}});
+    await db.$disconnect();
+  }
+});
+
+test("shop retries share one review unit and preserve vehicle, tenant and evidence boundaries", async ({ request }) => {
+  const db = fixtureDatabase(), first = randomUUID(), second = randomUUID();
+  const operation = "mechanic.engineering.review";
+  const input = { mode: "ENGINEERING_INQUIRY", inquiry: "My receipt says tire rotation. The car still pulls right. Which tire can I blame?" };
+  const data = { product: "MECHANIC", vehicle, input };
+  const key = { "Idempotency-Key": randomUUID() };
+  try {
+    const headers = { ...await setupPartner(db, first, "mechanic:read", operation, 1), ...key };
+    const other = { ...await setupPartner(db, second, "mechanic:read", operation, 1), ...key };
+    const restricted = await request.post(evaluate, { headers, data: { ...data, vehicle: { mode: "MODEL", make: "Acura", model: "NSX", year: 2017 } } });
+    expect((await restricted.json()).error.code).toBe("MANUFACTURER_RESTRICTED");
+    const replies = await Promise.all([1, 2].map(() => request.post(evaluate, { headers, data })));
+    const bodies = await Promise.all(replies.map(async response => {
+      expect(response.status()).toBe(200);
+      const body = await response.json();
+      expect(body.data).toMatchObject({ providerRequests: 0, result: {
+        disposition: "ANSWERED", question: expect.stringMatching(/starting and ending positions/i),
+      } });
+      expect(body.usage.remaining).toBe(0);
+      return body;
+    }));
+    expect(bodies.map(body => body.usage.units).sort()).toEqual([0, 1]);
+    const conflict = await request.post(evaluate, { headers, data: { ...data, input: { ...input, followUp: "Both front wheels changed sides." } } });
+    expect(conflict.status()).toBe(409);
+    expect((await conflict.json()).error.code).toBe("IDEMPOTENCY_KEY_REUSED");
+    expect((await request.post(evaluate, { headers: { ...headers, "Idempotency-Key": randomUUID() }, data })).status()).toBe(429);
+    const independent = await request.post(evaluate, { headers: other, data });
+    expect((await independent.json()).usage.units).toBe(1);
+    await db.enterpriseEntitlement.updateMany({ where: { organizationId: first }, data: { status: "SUSPENDED" } });
+    expect((await request.post(evaluate, { headers, data })).status()).toBe(403);
+    const buckets = await db.enterpriseUsageBucket.findMany({ where: { organizationId: { in: [first, second] } } });
+    expect(buckets.map(row => row.requestCount)).toEqual([1, 1]);
+  } finally {
+    await db.enterpriseOrganization.deleteMany({ where: { id: { in: [first, second] } } });
+    await db.$disconnect();
+  }
+});
+
+test("shop knowledge follows the resolved model and source grant on every replay", async ({ request }) => {
+  test.skip(process.env.MECHANIC_KNOWLEDGE_GRAPH !== "1", "Requires the published graph.");
+  const db = fixtureDatabase(), owner = randomUUID(), other = randomUUID();
+  const operation = "mechanic.engineering.review";
+  const inquiry = "What is the purpose of a torsion spring?";
+  const statement = "The synthetic workshop torsion spring stores energy when twisted.";
+  const sourceId = randomUUID();
+  try {
+    const permitted = await setupPartner(db, owner, "mechanic:read", operation, 5);
+    const foreign = await setupPartner(db, other, "mechanic:read", operation, 5);
+    await db.enterpriseApiCredential.updateMany({ where: { organizationId: owner }, data: { manufacturerSlugs: ["ferrari", "acura"] } });
+    const acura = await db.make.upsert({ where: { slug: "acura" }, create: { name: "Acura", slug: "acura" }, update: {} });
+    await db.model.upsert({ where: { makeId_slug: { makeId: acura.id, slug: "nsx" } }, create: { makeId: acura.id, name: "NSX", slug: "nsx" }, update: {} });
+    const model = await db.model.findUniqueOrThrow({ where: { makeId_slug: { makeId: "e2e-ferrari", slug: "f430" } } });
+    await db.mechanicKnowledgeSource.create({ data: {
+      id: sourceId, name: "Synthetic shop reference", code: sourceId, revision: "1", organizationId: owner,
+      url: "https://example.org/fixture", sourceType: "GRAPH_SOURCE", license: "Fixture", rightsReference: "Local test", digest: sourceId,
+      approvedUses: ["B2B_API"], assertions: { create: {
+        subject: "principle:torsion-spring", predicate: "PRODUCES", object: "quantity:elastic-torque", statement,
+        scope: "model:" + model.id, status: "PUBLISHED", reviewedAt: new Date(), publishedAt: new Date(), uses: ["B2B_API"],
+        author: "fixture-author", reviewer: "fixture-reviewer", locator: "Local fixture", digest: sourceId, conditions: [], competencies: [],
+      } },
+    } });
+    const submit = async (auth: typeof permitted, selected = vehicle, key = randomUUID()) => {
+      const res = await request.post(evaluate, { headers: { ...auth, "Idempotency-Key": key },
+        data: { product: "MECHANIC", vehicle: selected, input: { mode: "ENGINEERING_INQUIRY", inquiry } } });
+      expect(res.status()).toBe(200);
+      return res.json();
+    };
+    const key = randomUUID();
+    const allowed = await submit(permitted, vehicle, key);
+    expect(allowed.data.result.explanation).toContain(statement);
+    expect(allowed.usage.units).toBe(1);
+    const differentModel = await submit(permitted, { mode: "MODEL", make: "Acura", model: "NSX", year: 2017 });
+    expect(JSON.stringify(differentModel.data)).not.toContain(statement);
+    expect(JSON.stringify((await submit(foreign)).data)).not.toContain(statement);
+    await db.mechanicKnowledgeSource.update({ where: { id: sourceId }, data: { active: false } });
+    const replay = await submit(permitted, vehicle, key);
+    expect(replay.usage.units).toBe(0);
+    expect(JSON.stringify(replay.data)).not.toContain(statement);
+  } finally {
+    await db.mechanicAssertion.deleteMany({ where: { sourceId } });
+    await db.mechanicKnowledgeSource.deleteMany({ where: { id: sourceId } });
+    await db.enterpriseOrganization.deleteMany({ where: { id: { in: [owner, other] } } });
     await db.$disconnect();
   }
 });
