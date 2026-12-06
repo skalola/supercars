@@ -1,0 +1,45 @@
+{
+  "candidate": "74e56d2185b09b01a1defaca81ae294fa3759aca",
+  "evaluationHarness": "a20a080c8baf359c4af7f012177df7d637f608af",
+  "environment": "Disposable loopback PostgreSQL, Apple local test transport, Chromium and Next.js production build. No hosted provider calls or deployment.",
+  "checks": [
+    {
+      "command": "node --import tsx --test --test-concurrency=4 tests/*.test.ts",
+      "outputSha256": "66d2732570ebf6191d09e6b05c39a804985d3661d89df4dcc1971f5f2424d046",
+      "tests": 1054,
+      "pass": 1054,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "command": "node --conditions=react-server --import tsx --test --test-concurrency=1 (adaptive-memory, cognitive-inquiry, evidence-interpretation-transfer, loaded-path-learning, objective-unit-learning)",
+      "outputSha256": "268960ec0bb97c3a92f6d16c4d3ff1a6a65f15d2dae4b3b12bb1a77cb8d8597d",
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "command": "Playwright, mobile mechanic and shop engineering, billing and supplier checks",
+      "outputSha256": "996fcab2e9ad2dbde7ab7db892bf78b9d9bf0786803f4cac9d22a76bea033a6d",
+      "passed": 9,
+      "checks": [
+        "shop replays a workshop correction, topic switch and urgent update within one inquiry",
+        "shop retries share one review unit and preserve vehicle, tenant and evidence boundaries",
+        "shop knowledge follows the resolved model and source grant on every replay",
+        "mobile owner and metered shop triage reported brake loss before diagnostic reasoning",
+        "owner and shop compare cylinder, bank and shift identities before using readings",
+        "owner and shop carry a disconnected motor check through a completed loaded test",
+        "owner and shop stop unsafe physical access before provider reasoning",
+        "monthly statements, exports, and API reports only expose the authorized tenant",
+        "synthetic retailer acceptance reconciles live-path requests, replay, and quota with shadow billing"
+      ]
+    },
+    {
+      "command": "next build --webpack",
+      "outputSha256": "ac5ed065700c1ea8b441c4388e48c8a31d76fcbdb26d93ed2f7c19bfd7e1f4d8",
+      "exitCode": 0,
+      "buildId": "uunwIIQu3-3WrkiqG7eW3"
+    }
+  ]
+}
