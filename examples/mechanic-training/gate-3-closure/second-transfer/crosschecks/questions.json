@@ -1,0 +1,43 @@
+[
+  {
+    "domain": "A1",
+    "question": "I have a displacement of 4 mm on the brake simulator but no pressure or force instrumentation. Can I convert the 4 mm directly to bar? Explain what would be needed.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A2",
+    "question": "The powertrain test log calls for a temperature rise, not a final absolute temperature. From start to finish the fluid warmed by 18 °F. What increase in °C corresponds to that?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A3",
+    "question": "A relay load board has three resistive elements. The first 4-ohm element is before the junction, then a pair of 12-ohm branches carry the current to the common return. What equivalent resistance is between the supply and return? Explain the stages.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A4",
+    "question": "The auxiliary fan measured 1.2 A on low and 2.4 A on high. Supply across the fan stayed 12 V on each test. What was the electrical input at high speed, in watts?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A5",
+    "question": "Our dynamometer sheet gives maximum permitted pull of 90 N and reports 88 N at that same condition. Does the measured pull exceed the upper limit? How much room is left?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A6",
+    "question": "My slip of paper says the thermal chamber reading was 28 degrees. It does not say which temperature scale the meter was showing. Can I certify a Kelvin value from that entry?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A7",
+    "question": "The first fixture yielded 240 mL in 12 s. I need its volume flow in L/min.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation.",
+    "followUp": "A different fixture collected 300 mL in another run. Please keep the first fixture: what rate goes on its label?"
+  },
+  {
+    "domain": "A8",
+    "question": "A shop note lists crank sensor terminal 5 and says the signal voltage has not been measured. May I treat the 5 in terminal 5 as the measured signal voltage? Why or why not?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  }
+]

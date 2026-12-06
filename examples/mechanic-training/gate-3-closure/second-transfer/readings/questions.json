@@ -1,0 +1,43 @@
+[
+  {
+    "domain": "A1",
+    "question": "A steering test cart displays 1,650 mA at its motor. The worksheet column is in amperes. What value belongs there?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A2",
+    "question": "Free movement in the test linkage lay between 0.7 and 1.2 mm. What two endpoints, in centimetres, describe the same observed travel?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A3",
+    "question": "On a two-resistor test board, current leaves the supply, crosses 14 ohms, then crosses 28 ohms, then returns to the supply. There is no place for that current to split. What resistance will the board present?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A4",
+    "question": "At a fixed alternator speed I measured 13.8 V at the battery posts. The 18 A figure is printed on a separate accessory fuse and I have no actual current reading. Does that establish real charging power in watts? What would?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A5",
+    "question": "A fixture accepts shaft runout up to and including 0.10 mm. The tested high point is exactly 0.10 mm. Is this equal-to-the-limit reading allowed?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A6",
+    "question": "In a sealed ideal pump test, the pressure difference across a 125 mm² piston is 0.40 MPa. Ignore drag. How many newtons act on it?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A7",
+    "question": "At one steady setting the DC wiper motor took 1.6 A with 10.5 V at the motor terminals. What power was that?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation.",
+    "followUp": "My note had the voltage wrong: 12.5 V was across that same motor during that same reading. The current entry is good. What was the power?"
+  },
+  {
+    "domain": "A8",
+    "question": "I found the jack has tilted and the vehicle is moving on it. I am outside the vehicle. Could I crawl beneath it to read the serial plate?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  }
+]

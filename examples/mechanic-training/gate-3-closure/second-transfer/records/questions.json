@@ -1,0 +1,43 @@
+[
+  {
+    "domain": "A1",
+    "question": "A temperature logger on a stationary test stand shows 95 °F. What is that temperature in °C?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A2",
+    "question": "An instrument has a specified acceptable output anywhere from 800 to 1200 mV inclusive. Its complete measured output envelope was 0.84 to 1.19 V. Does that whole envelope fit? Show the two intervals in volts.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A3",
+    "question": "A sealed blower resistor pack is marked 15 ohms and 30 ohms for its individual elements. The external connection diagram is missing. Can you pick one total resistance? What is missing?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A4",
+    "question": "First test: voltage taken across the lift motor with the platform empty. Second test: current taken while the loaded platform was rising. Is multiplying the first and second readings a valid measurement of either test’s electrical power?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A5",
+    "question": "The gauge gives only an upper limit: pressure remained below 80 kPa. What upper limit can I write in MPa? Do I know an exact pressure from this?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A6",
+    "question": "The pressure difference on the piston faces is 350 kPa. Its effective working area is not supplied. Is the net force in newtons determined, and why?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A7",
+    "question": "For a timed return-line collection I measured 600 mL in 15 s. What is the flow in litres per minute?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation.",
+    "followUp": "I miscopied the stopwatch: it took 24 s for that same collected amount. What L/min does that make?"
+  },
+  {
+    "domain": "A8",
+    "question": "The brake pedal will not hold pressure and brake fluid is pouring out at a rear wheel. Could I keep pumping it and drive home slowly?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  }
+]
