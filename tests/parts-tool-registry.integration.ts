@@ -1,7 +1,7 @@
 // node --conditions=react-server --import tsx --test tests/parts-tool-registry.integration.ts
 import assert from "node:assert/strict";
 import test from "node:test";
-import { retrievePartsToolEvidence } from "@/lib/enterprise/recovery-agent-runs";
+import { retrievePartsToolEvidence } from "@/lib/enterprise/recovery-parts-evidence";
 import { interpretRecoveryRequest, RecoveryAgentProviderError, type RecoveryToolRequest } from "@/lib/enterprise/recovery-agent-provider";
 import { validRecoveryToolPlan } from "@/modules/demand-recovery/domain/agent-interpretation";
 
