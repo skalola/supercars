@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "Only the bare numeral 36 survived on a coolant pressure worksheet. Does that determine a reading in kPa? What is needed?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A2",
+    "question": "The shop wrote that the coolant pressure stayed above 0.2 MPa without recording its peak. Give the lower boundary in kPa. Can you determine the peak?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A3",
+    "question": "From the same pair of binding posts, one branch has 20 ohms and the other branch has 80 ohms. What single resistance do the two branches present at the posts?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A4",
+    "question": "The fan is on a 15 A fuse. At steady speed my meter measured 1.7 A through the fan and 14 V across its leads at the same instant. What actual electrical power does it take?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A5",
+    "question": "Required minimum push is 70 N. The instrument gives 71 N with possible error of 2 N either way. Does that guarantee the minimum? Include the range.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A6",
+    "question": "My piston gauge gives a 900 kPa pressure difference. The piston diameter and effective area are both unknown. Can I report net force on this piston from this alone?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A7",
+    "question": "I logged 36 V at the supply and 27 V at the device. An amendment says 31 V, without saying which point it refers to. Can I publish one corrected drop?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A8",
+    "question": "A casting tag has a foundry lot code and next to it an actual micrometer reading for the shaft diameter. Which entry should the wear-limit comparison use?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  }
+]
