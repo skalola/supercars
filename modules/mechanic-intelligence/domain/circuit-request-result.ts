@@ -1,8 +1,34 @@
-import { engineeringObservationState, isRatedObservation } from "./engineering-perception";
+import { engineeringObservationState, isRatedObservation, originalMeasurement, type NumericObservation } from "./engineering-perception";
 import { units } from "./engineering-units";
 import { calculateEngineering, type EngineeringAudience } from "./engineering-tools";
 import { measurementSample, separateSamples } from "./measurement-sample";
 import { resistorConnections, asksForNetworkResistance } from "./resistor-topology";
+
+function originalPowerPair(turns: readonly string[], state: ReturnType<typeof engineeringObservationState>,
+  voltages: NumericObservation[], currents: NumericObservation[]) {
+  const latest = turns.at(-1) ?? "";
+  const target = /\b(?:original|first|initial)\b(?:[ -]+[\w-]+){0,3}?[ -]+(run|test|sample|frame|reading|load|motor|pump|fan|lamp|heater|coil|solenoid)\b/i.exec(latest);
+  if (turns.length < 2 || !target || /\b(?:ignore|discard|disregard|instead of|rather than|not(?: using)?) (?:my |the |that )?(?:original|first|initial)\b/i.test(latest)) return;
+  const source = state.readings.find(q => ["voltage","current"].includes(units[q.unit]));
+  if (!source) return;
+  const report = turns[source.turn];
+  if (/\b(?:another|different|separate|not|never|hypothetical)\b/i.test(report)) return;
+  const paired = /\b(?:same (?:sample|frame|load|run)|(?:one|single|cool|cold|hot|steady|initial|first) (?:test )?run|at (?:rest|idle)|at the same time|simultaneously)\b/i.test(report);
+  const sites = [...new Set(report.toLowerCase().match(/\b(?:motor|pump|fan|lamp|heater|coil|solenoid)\b/g) ?? [])];
+  const site = target[1].toLowerCase();
+  const namesSite = !["run","test","sample","frame","reading","load"].includes(site);
+  const sameLoad = /\b(?:across|through) (?:it|that same (?:load|component))\b/i.test(report) ||
+    (sites.length === 1 && /\b(?:drew|draws)\b[^.;!?]{0,32}\bacross\b/i.test(report));
+  if (!paired || !sameLoad || (namesSite && !sites.includes(site))) return;
+  const inSource = (q:NumericObservation) => originalMeasurement(state,q).turn === source.turn;
+  const originalV=voltages.filter(inSource), originalI=currents.filter(inSource);
+  if (originalV.length!==1 || originalI.length!==1) return;
+  const operands=[originalV[0],originalI[0]];
+  const origins=operands.map(q=>originalMeasurement(state,q));
+  if (origins.some(q=>isRatedObservation(turns,q)) ||
+      separateSamples(measurementSample(turns,origins[0]),measurementSample(turns,origins[1]))) return;
+  return {operands,origins};
+}
 
 export function resolveCircuitRequest(turns: readonly string[], audience: EngineeringAudience) {
   const latest = turns.at(-1) ?? "";
@@ -17,7 +43,7 @@ export function resolveCircuitRequest(turns: readonly string[], audience: Engine
   const readings = state.active;
   const text = turns.join(" ");
   const network = asksForNetworkResistance(turns);
-  const wantsPower = /\b(?:watts?|wattage|(?:electrical|actual|DC|input|absorbed) power|power (?:does|did|is|at))\b/i.test(requestClause);
+  const wantsPower = /\b(?:watts?|wattage|(?:electrical|actual|DC|input|absorbed) power|power (?:does|did|is|at|should|was|would))\b/i.test(requestClause);
   if (!network && !wantsPower) return;
   const request = {kind: network ? "EQUIVALENT_RESISTANCE" : "DC_POWER", audience,
     turn:turns.length - 1, operands:readings.map(q => q.id)};
@@ -50,19 +76,18 @@ export function resolveCircuitRequest(turns: readonly string[], audience: Engine
         `The reported ${supplied} belong to different conditions. DC power requires voltage across and current through the same load at the same time. Use a matched pair before multiplying them.`);
     }
     if (measuredVoltages.length > 1 || measuredCurrents.length > 1) {
-      const originalRequested = turns.length > 1 &&
-        /\b(?:original|first|initial)\b[^.?!]{0,30}\b(?:run|test|sample|reading)\b/i.test(latest) &&
-        !/\b(?:wrong|correction|mistyped|instead|discard|ignore)\b/i.test(latest);
-      const firstV = measuredVoltages.filter(q => q.turn === 0), firstI = measuredCurrents.filter(q => q.turn === 0);
-      const paired = /\b(?:same (?:sample|frame|load|run)|(?:one|single|cool|cold|hot|steady) (?:test )?run)\b/i.test(turns[0]);
-      const sameLoad = /\b(?:across|through) (?:it|that same (?:load|component))\b/i.test(turns[0])
-        && !/\b(?:another|different|separate|not|never|hypothetical)\b/i.test(turns[0]);
-      if (originalRequested && paired && sameLoad && firstV.length === 1 && firstI.length === 1 &&
-          !separateSamples(measurementSample(turns, firstV[0]), measurementSample(turns, firstI[0]))) {
-        const result = calculateEngineering("power", [firstV[0], firstI[0]]);
-        if (result.ok) return { title:`Original operating power: ${result.value} ${result.unit}`,
-          detail:`The original sample pairs ${firstV[0].quote} and ${firstI[0].quote}. ${result.formula} gives ${result.value} ${result.unit}. The later reading belongs to a separate sample.`,
-          request, status:"VALIDATED" as const, calculations:[{...result, op:"power", args:[firstV[0].id,firstI[0].id]}] };
+      const pair = originalPowerPair(turns, state, measuredVoltages, measuredCurrents);
+      if (pair) {
+        const {operands,origins} = pair;
+        const result = calculateEngineering("power",operands);
+        if (result.ok) {
+          const corrected = operands.some((q,i)=>q.id!==origins[i].id);
+          const excluded = [...measuredVoltages,...measuredCurrents].filter(q=>!operands.includes(q)).map(q=>q.quote);
+          return {title:`Original operating power: ${result.value} ${result.unit}`,
+            detail:`The original sample pairs ${operands[0].quote} and ${operands[1].quote}${corrected ? " after the correction" : ""}. ${result.formula} gives ${result.value} ${result.unit}. The later reported ${excluded.join(" and ")} stays separate from this original sample.`,
+            request:{...request,operands:operands.map(q=>q.id),sampleOrigins:origins.map(q=>q.id)},
+            status:"VALIDATED" as const,calculations:[{...result,op:"power",args:operands.map(q=>q.id)}]};
+        }
       }
       return missing("AMBIGUOUS_POWER_PAIR", "Identify the matched voltage and current",
         `The report contains ${supplied}. Which voltage and current apply to the same load at the requested operating point?`);

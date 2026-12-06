@@ -54,3 +54,22 @@ test("readings on a cold and a hot test retain distinct operating conditions", a
   assert.equal(latest.temperatureState,"hot");
   assert.equal(separateSamples(first,latest),true);
 });
+
+test("revisions retain their source sample through multiple corrections and later runs", async () => {
+  const {resolveCircuitRequest} = await import("../modules/mechanic-intelligence/domain/circuit-request-result");
+  const reports=["On the first cold run I measured 9 V across the fan and 2 A through it.",
+    "On a separate hot run it drew 7 A. What watts did the original run show?",
+    "Correction: for the original cold test it was 3 A, not 2 A. What power in watts was that?",
+    "Correction: for the original cold test I actually measured 4 A, not 3 A. What power in watts was that?"];
+  for (const role of ["OWNER","SHOP"] as const) {
+    const outcome=resolveCircuitRequest(reports,role);
+    assert.equal(outcome?.calculations[0]?.value,36);
+    assert.deepEqual(outcome?.calculations[0]?.args,["q0","q5"]);
+    const state=engineeringObservationState(reports);
+    const trace=engineeringObservationTrace(reports,state);
+    assert.equal(trace[5].originalObservationId,trace[1].observationId);
+    const unselected=resolveCircuitRequest([...reports,"Ignore the original cold test. What power in watts did the new test show?"],role);
+    assert.equal(unselected?.status,"MISSING_EVIDENCE");
+    assert.deepEqual(unselected.calculations,[]);
+  }
+});

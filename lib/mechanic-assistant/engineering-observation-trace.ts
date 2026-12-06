@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import type { engineeringObservationState } from "@/modules/mechanic-intelligence/domain/engineering-perception";
+import { originalMeasurement, type engineeringObservationState } from "@/modules/mechanic-intelligence/domain/engineering-perception";
 import { measurementSample } from "@/modules/mechanic-intelligence/domain/measurement-sample";
 
 /** q-ids address this calculation. Source ids address a reading in the retained,
@@ -17,7 +17,7 @@ export function engineeringObservationTrace(turns: readonly string[], state: Ret
   return state.readings.map(q => {
     const supersededBy = state.superseded.get(q.id);
     return {
-      id:q.id, observationId:sourceIds.get(q.id)!, turn:q.turn, start:q.start, end:q.end,
+      id:q.id, observationId:sourceIds.get(q.id)!, originalObservationId:sourceIds.get(originalMeasurement(state,q).id)!, turn:q.turn, start:q.start, end:q.end,
       value:q.value, unit:q.unit, origin:"REPORTED",
       sample:measurementSample(turns,q), supersededBy:supersededBy ?? null,
       supersededByObservationId:supersededBy ? sourceIds.get(supersededBy) : null,

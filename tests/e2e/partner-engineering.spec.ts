@@ -849,9 +849,12 @@ test("owner and shop retain original and corrected measurement sources after a p
   const {PASSWORD, USERS} = await import("./fixtures");
   const db = fixtureDatabase(), organizationId = process.env.MECHANIC_CONSUMER_REASONING_ORGANIZATION_ID!;
   const original = "On the cool test run I logged 4.5 A in the blower motor and 12.0 V across it. What electrical power did it draw on that run?";
+  const hot = "On a separate hot run it drew 6.0 A. I still need the figure specifically for the original cool test. What watts should I enter?";
+  const corrected = "Correction: the current on the original cool test was 3 A, not 4.5 A. What electrical power did the blower draw on that run?";
   const cases = [
-    {followUp:"On a separate hot run it drew 6.0 A. I still need the figure specifically for the original cool test. What watts should I enter?", expected:54},
-    {followUp:"Correction: the current on the original cool test was 3 A, not 4.5 A. What electrical power did the blower draw on that run?", expected:36},
+    {updates:[hot], expected:54, label:"original reading after a different run"},
+    {updates:[corrected], expected:36, label:"corrected original reading"},
+    {updates:[hot,corrected], expected:36, label:"correction to the original after a different run"},
   ];
   type Observation = {id:string; observationId:string; value:number; unit:string; temporalStatus:string; supersededByObservationId:string|null};
   type Trace = {observations:Observation[]; calculations:{op:string; value?:number; result?:string; relationships?:string[]; args:string[]}[]};
@@ -870,20 +873,21 @@ test("owner and shop retain original and corrected measurement sources after a p
       if (index) await page.getByRole("button",{name:"New chat"}).click();
       const sourceIds:string[] = [];
       let owner:Trace|undefined;
-      for (const [turn,message] of [original,item.followUp].entries()) {
+      const sequence=[original,...item.updates];
+      for (const [turn,message] of sequence.entries()) {
         await page.getByRole("textbox",{name:turn ? "Message the Mechanic Assistant" : "What’s happening with your car?"}).fill(message);
         const completed = page.waitForResponse(r => r.url().endsWith("/api/mechanic/reason"));
         await page.getByRole("button",{name:"Send message"}).click();
         const response = await completed;
-        expect(response.request().postDataJSON().observations).toEqual(turn ? [original,item.followUp] : [original]);
+        expect(response.request().postDataJSON().observations).toEqual(sequence.slice(0,turn+1));
         const body=await response.json();
         expect(body.decision).toBe("REASONED");
-        await expect(page.getByRole("region",{name:"Mechanic guidance"}).last()).toContainText(new RegExp("\\b"+(turn ? item.expected : 54)+"\\s*W\\b"));
+        await expect(page.getByRole("region",{name:"Mechanic guidance"}).last()).toContainText(new RegExp("\\b"+(message === corrected ? 36 : 54)+"\\s*W\\b"));
         owner=await readTrace({id:body.runId});
         if (!turn) sourceIds.push(...owner.observations.map(q=>q.observationId));
       }
       const reply=await request.post(evaluate,{headers:{...headers,"Idempotency-Key":randomUUID()},data:{
-        product:"MECHANIC",vehicle,input:{ mode:"ENGINEERING_INQUIRY",inquiry:original,followUp:item.followUp },
+        product:"MECHANIC",vehicle,input:{ mode:"ENGINEERING_INQUIRY",inquiry:original,followUp:item.updates.length === 1 ? item.updates[0] : item.updates },
       }});
       expect(reply.status()).toBe(200);
       const shop=await reply.json();
@@ -891,7 +895,7 @@ test("owner and shop retain original and corrected measurement sources after a p
       const traces=[owner!,await readTrace({organizationId,actorUserId:null})];
       for (const [role,trace] of traces.entries()) {
         console.log("TEMPORAL_RECEIPT "+JSON.stringify({audience:role ? "SHOP" : "OWNER",
-          inquiry:index ? "corrected original reading" : "original reading after a different run",
+          inquiry:item.label,
           observations:trace.observations.map(q=>({id:q.id,observationId:q.observationId,value:q.value,unit:q.unit,
             status:q.temporalStatus,supersededBy:q.supersededByObservationId})),calculations:trace.calculations}));
         expect(trace.observations.slice(0,2).map(q=>q.observationId)).toEqual(sourceIds);

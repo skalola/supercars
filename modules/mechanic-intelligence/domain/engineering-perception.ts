@@ -86,6 +86,7 @@ function extractReadings(turns: readonly string[]) {
 export function engineeringObservationState(turns: readonly string[]) {
   const readings = extractReadings(turns);
   const superseded = new Map<string, string>();
+  const revisedFrom = new Map<string, string>();
   const unresolved = new Set<string>();
   const compatible = (a: NumericObservation, b: NumericObservation) =>
     units[a.unit] === units[b.unit];
@@ -122,6 +123,7 @@ export function engineeringObservationState(turns: readonly string[]) {
       }
       if (preceding.length === 1) {
         superseded.set(preceding[0].id, next.id);
+        revisedFrom.set(next.id, preceding[0].id);
         unresolved.delete(preceding[0].id);
         for (const rejected of negated) {
           superseded.set(rejected.id,next.id);
@@ -132,8 +134,20 @@ export function engineeringObservationState(turns: readonly string[]) {
       }
     }
   }
-  return {readings, superseded, unresolved,
+  return {readings, superseded, revisedFrom, unresolved,
     active: readings.filter(q => !superseded.has(q.id) && !unresolved.has(q.id))};
+}
+
+/** The first source observation revised by this value. The old number echoed in
+ * "3 A, not 4 A" is never a new source of operating-condition evidence. */
+export function originalMeasurement(state: ReturnType<typeof engineeringObservationState>, reading: NumericObservation) {
+  let source = reading;
+  while (state.revisedFrom.has(source.id)) {
+    const earlier = state.readings.find(q => q.id === state.revisedFrom.get(source.id));
+    if (!earlier) break;
+    source = earlier;
+  }
+  return source;
 }
 
 export function engineeringObservations(turns: readonly string[]) {
