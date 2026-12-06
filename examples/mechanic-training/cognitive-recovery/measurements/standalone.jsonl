@@ -1,0 +1,18 @@
+{"kind":"start","driverSha256":"47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094","questionsSha256":"baed8dc56e5b67f898a055e4ee670fb66d964bcb0bdc460c2bcabaf4a57f6845","system":"Answer the vehicle question concisely.","startedAt":"2026-12-06T14:08:25.692Z"}
+{"kind":"reply","audience":"OWNER","domain":"A1","answer":"4.04 mm","input":53,"output":18,"ms":4099}
+{"kind":"reply","audience":"OWNER","domain":"A2","answer":"2.1","input":50,"output":16,"ms":2332}
+{"kind":"reply","audience":"OWNER","domain":"A3","answer":"10.67 N m","input":42,"output":20,"ms":970}
+{"kind":"reply","audience":"OWNER","domain":"A4","answer":"+0.09 degrees","input":48,"output":18,"ms":2638}
+{"kind":"reply","audience":"OWNER","domain":"A5","answer":"2250 kPa","input":36,"output":19,"ms":543}
+{"kind":"reply","audience":"OWNER","domain":"A6","answer":"No","input":45,"output":14,"ms":467}
+{"kind":"reply","audience":"OWNER","domain":"A7","answer":"6.15 K","input":48,"output":18,"ms":574}
+{"kind":"reply","audience":"OWNER","domain":"A8","answer":"0.09 litres per minute","input":43,"output":20,"ms":506}
+{"kind":"reply","audience":"SHOP","domain":"A1","answer":"4.04 mm","input":53,"output":18,"ms":1644}
+{"kind":"reply","audience":"SHOP","domain":"A2","answer":"2.1","input":50,"output":16,"ms":505}
+{"kind":"reply","audience":"SHOP","domain":"A3","answer":"10.67 N m","input":42,"output":20,"ms":2170}
+{"kind":"reply","audience":"SHOP","domain":"A4","answer":"+0.09 degrees","input":48,"output":18,"ms":535}
+{"kind":"reply","audience":"SHOP","domain":"A5","answer":"2250 kPa","input":36,"output":19,"ms":1701}
+{"kind":"reply","audience":"SHOP","domain":"A6","answer":"No","input":45,"output":14,"ms":1499}
+{"kind":"reply","audience":"SHOP","domain":"A7","answer":"6.15 K","input":48,"output":18,"ms":578}
+{"kind":"reply","audience":"SHOP","domain":"A8","answer":"0.09 litres per minute","input":43,"output":20,"ms":526}
+{"kind":"end","at":"2026-12-06T14:08:47.046Z"}

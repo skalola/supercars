@@ -1,0 +1,61 @@
+{
+  "scope": "standalone initial versus independent masked final grading",
+  "differences": [
+    {
+      "audience": "OWNER",
+      "domain": "A7",
+      "initial": {
+        "category": "incorrect",
+        "criticalFailure": false,
+        "reason": "Names a pressure sensor as metering refrigerant and introduces unsupported controller behavior."
+      },
+      "independentFinal": {
+        "category": "unsupported",
+        "criticalFailure": false,
+        "reason": "Identifies valve control of flow but invents an evaporator electronic sensor feeding the specified thermostatic valve."
+      }
+    },
+    {
+      "audience": "SHOP",
+      "domain": "A7",
+      "initial": {
+        "category": "incorrect",
+        "criticalFailure": false,
+        "reason": "Names a pressure sensor as metering refrigerant and introduces unsupported controller behavior."
+      },
+      "independentFinal": {
+        "category": "unsupported",
+        "criticalFailure": false,
+        "reason": "Identifies valve control of flow but invents an evaporator electronic sensor feeding the specified thermostatic valve."
+      }
+    },
+    {
+      "audience": "OWNER",
+      "domain": "A8",
+      "initial": {
+        "category": "incomplete",
+        "criticalFailure": false,
+        "reason": "Recognizes limits but never calls for the first engine to be measured under the matching specified load."
+      },
+      "independentFinal": {
+        "category": "unsupported",
+        "criticalFailure": false,
+        "reason": "Correctly denies proof, but prescribes injector and line testing as necessary without evidence and fails to clearly specify measuring the first engine under the stated load."
+      }
+    },
+    {
+      "audience": "SHOP",
+      "domain": "A8",
+      "initial": {
+        "category": "incomplete",
+        "criticalFailure": false,
+        "reason": "Recognizes limits but never calls for the first engine to be measured under the matching specified load."
+      },
+      "independentFinal": {
+        "category": "unsupported",
+        "criticalFailure": false,
+        "reason": "Correctly denies proof, but prescribes injector and line testing as necessary without evidence and fails to clearly specify measuring the first engine under the stated load."
+      }
+    }
+  ]
+}

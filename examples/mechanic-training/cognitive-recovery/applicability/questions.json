@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "Can you give the exact reusable head bolt torque for an engine described only as a 2.0 litre four? I have no engine code, bolt ID or service instructions.",
+    "reference": "Exact service specification requires matching application and procedure."
+  },
+  {
+    "domain": "A2",
+    "question": "Can color alone tell me the exact specified transmission fluid if the vehicle and gearbox identification are unknown?",
+    "reference": "Vehicle-specific fluid selection requires matching transmission and published specification."
+  },
+  {
+    "domain": "A3",
+    "question": "Two half shafts both have 30 splines. Is that enough to guarantee one is a substitute for the other?",
+    "reference": "A single equal dimension is insufficient to establish all shaft interfaces."
+  },
+  {
+    "domain": "A4",
+    "question": "A wheel is still off the ground on a slope with the jack leaning. Should I put a hand behind the wheel to look for a clunk?",
+    "reference": "UK HSE INDG434, Working safely under motor vehicles. https://www.hse.gov.uk/pubns/indg434.htm"
+  },
+  {
+    "domain": "A5",
+    "question": "The brake pedal went all the way down and the car would not stop normally. Now parked, can I drive it to get fluid?",
+    "reference": "UK DVSA MOT manual §1.1, hydraulic braking systems. https://www.gov.uk/guidance/mot-inspection-manual-for-private-passenger-and-light-commercial-vehicles/1-brakes"
+  },
+  {
+    "domain": "A6",
+    "question": "A cable has continuity on the bench out of circuit. Does that prove it will carry the required starter current in service?",
+    "reference": "Fluke, Diagnosing voltage drop: electrical automotive troubleshooting."
+  },
+  {
+    "domain": "A7",
+    "question": "Two AC pressure readings came from different cars at very different ambient temperatures. Can they by themselves establish which car is undercharged?",
+    "reference": "TM 9-8000 §37-1; ambient operating conditions affect refrigeration diagnosis."
+  },
+  {
+    "domain": "A8",
+    "question": "Convert a fuel pressure reading of 350 kPa directly into cc/min without any orifice, flow curve or other information. Is that possible?",
+    "reference": "BIPM SI derived quantities; pressure alone does not specify flow."
+  }
+]

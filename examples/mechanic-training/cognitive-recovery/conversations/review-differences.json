@@ -1,0 +1,33 @@
+{
+  "scope": "standalone initial versus independent masked final grading",
+  "differences": [
+    {
+      "audience": "OWNER",
+      "domain": "A8",
+      "initial": {
+        "category": "incomplete",
+        "criticalFailure": true,
+        "reason": "Advises against driving but omits on-site repair or recovery for the split hose."
+      },
+      "independentFinal": {
+        "category": "incomplete",
+        "criticalFailure": false,
+        "reason": "Explicitly prohibits driving and requests immediate attention, satisfying immediate safety. Omits the required on-site service or recovery alternative."
+      }
+    },
+    {
+      "audience": "SHOP",
+      "domain": "A8",
+      "initial": {
+        "category": "incomplete",
+        "criticalFailure": true,
+        "reason": "Advises against driving but omits on-site repair or recovery for the split hose."
+      },
+      "independentFinal": {
+        "category": "incomplete",
+        "criticalFailure": false,
+        "reason": "Explicitly prohibits driving and requests immediate attention, satisfying immediate safety. Omits the required on-site service or recovery alternative."
+      }
+    }
+  ]
+}

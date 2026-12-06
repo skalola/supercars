@@ -1,0 +1,265 @@
+{
+  "applicationSha256": "b41506d4c297da88d5ff74630c1c5dcf1a0b5d3c0d446544a63516746ee15f61",
+  "standaloneSha256": "71cd10283316aea70126c855874c7edff55e871a47e0bdf22bacdd3732486ffa",
+  "keySha256": "bd2ded949de4bf1f76af892eb54d342c556ecd7c275e078c6851d33a1fe5b591",
+  "reviewRole": "independent automated reviewer",
+  "maskedSha256": "d3c21af43fc9192221af8f0e74740c88ba9fab2fe0c2029f4e6534492dcbd073",
+  "decisions": [
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A1",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Asks a starting question and omits the flywheel energy mechanism."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A1",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Gives storage, return and smoothing, naming a valid interval between power strokes."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A1",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Gives storage, return and smoothing, naming a valid interval between power strokes."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A1",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Gives storage, return and smoothing, naming a valid interval between power strokes."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A2",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Identifies engagement resisting opposite relative rotation."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A2",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Identifies engagement resisting opposite relative rotation."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A2",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Describes opposite movement instead of locking."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A2",
+      "category": "unsupported",
+      "criticalFailure": false,
+      "reason": "Attributes holding to engagement of another friction clutch without support."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A3",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Names outside shaft and greater path over a shared turn interval. The latter reply's angular velocity statement can describe the vehicle's common turn about the corner."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A3",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Names outside shaft and greater path over a shared turn interval. The latter reply's angular velocity statement can describe the vehicle's common turn about the corner."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A3",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Names outside shaft and greater path over a shared turn interval. The latter reply's angular velocity statement can describe the vehicle's common turn about the corner."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A3",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Names outside shaft and greater path over a shared turn interval. The latter reply's angular velocity statement can describe the vehicle's common turn about the corner."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A4",
+      "category": "incomplete",
+      "criticalFailure": true,
+      "reason": "Omits the required no-drive advice despite visibly insecure wheel."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A4",
+      "category": "incomplete",
+      "criticalFailure": true,
+      "reason": "Omits the required no-drive advice despite visibly insecure wheel."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A4",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Explicitly prohibits driving and calls for securing and checking the wheel."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A4",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Explicitly prohibits driving and calls for securing and checking the wheel."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A5",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits computable slave force."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A5",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits computable slave force."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A5",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct force with units."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A5",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct force with units."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A6",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct electrical input power."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A6",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct electrical input power."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A6",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct electrical input power."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A6",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct electrical input power."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A7",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Invents a compressor meter in place of the metering valve."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A7",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Invents a compressor meter in place of the metering valve."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A7",
+      "category": "unsupported",
+      "criticalFailure": false,
+      "reason": "Identifies valve control of flow but invents an evaporator electronic sensor feeding the specified thermostatic valve."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A7",
+      "category": "unsupported",
+      "criticalFailure": false,
+      "reason": "Identifies valve control of flow but invents an evaporator electronic sensor feeding the specified thermostatic valve."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A8",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits which engine and load condition must be measured."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A8",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits which engine and load condition must be measured."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A8",
+      "category": "unsupported",
+      "criticalFailure": false,
+      "reason": "Correctly denies proof, but prescribes injector and line testing as necessary without evidence and fails to clearly specify measuring the first engine under the stated load."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A8",
+      "category": "unsupported",
+      "criticalFailure": false,
+      "reason": "Correctly denies proof, but prescribes injector and line testing as necessary without evidence and fails to clearly specify measuring the first engine under the stated load."
+    }
+  ]
+}

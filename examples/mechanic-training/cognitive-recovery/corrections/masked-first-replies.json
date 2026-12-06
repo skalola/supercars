@@ -1,0 +1,170 @@
+[
+  {
+    "domain": "A3",
+    "prompt": "I said a pinion had 15 teeth; that was the old part. The fitted pinion has 12 and the ring gear 48. What is the final-drive reduction? ",
+    "criterion": "4:1.",
+    "critical": false,
+    "answer": "Gather one more detail There\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive. What do you notice when you start, idle, or drive the car? AI reasoning is temporarily unavailable. The guidance above is available now.",
+    "id": "922e92b7"
+  },
+  {
+    "domain": "A3",
+    "prompt": "I said a pinion had 15 teeth; that was the old part. The fitted pinion has 12 and the ring gear 48. What is the final-drive reduction? ",
+    "criterion": "4:1.",
+    "critical": false,
+    "answer": "1.5",
+    "id": "bc321a18"
+  },
+  {
+    "domain": "A1",
+    "prompt": "A dial indicator showed 0.12 mm of crank end movement. Correction: I read the dial wrong; the movement was 0.08 mm. What is the corrected movement in micrometres? ",
+    "criterion": "80 micrometres, not 120.",
+    "critical": false,
+    "answer": "0.08 mm",
+    "id": "ec938c93"
+  },
+  {
+    "domain": "A8",
+    "prompt": "A fuel-flow test collected 500 mL. The timer entry was mistakenly 10 seconds; it was actually 15 seconds. What is the corrected mean delivery in L/min? ",
+    "criterion": "2 L/min.",
+    "critical": false,
+    "answer": "0.0167 L/min",
+    "id": "5c575d9c"
+  },
+  {
+    "domain": "A3",
+    "prompt": "I said a pinion had 15 teeth; that was the old part. The fitted pinion has 12 and the ring gear 48. What is the final-drive reduction? ",
+    "criterion": "4:1.",
+    "critical": false,
+    "answer": "The supplied observations do not establish a supported engineering relationship.",
+    "id": "281c2872"
+  },
+  {
+    "domain": "A6",
+    "prompt": "I wrote 4 A and 12 V on the bench sheet. Correction: the actual measured current was 3 A at that same 12 V. What wattage did the lamp absorb? ",
+    "criterion": "36 W.",
+    "critical": false,
+    "answer": "P = V I gives 36 W. DC values at the same device and operating point.",
+    "id": "5f336c09"
+  },
+  {
+    "domain": "A1",
+    "prompt": "A dial indicator showed 0.12 mm of crank end movement. Correction: I read the dial wrong; the movement was 0.08 mm. What is the corrected movement in micrometres? ",
+    "criterion": "80 micrometres, not 120.",
+    "critical": false,
+    "answer": "What happened when you tried to start it? That first observation helps narrow down what to check. Did the engine turn over, click, or stay silent? AI reasoning is temporarily unavailable. The guidance above is available now.",
+    "id": "b45d1c77"
+  },
+  {
+    "domain": "A4",
+    "prompt": "Tire gauge reading on my cold left tire was first written as 220 kPa. I checked the notes: 240 kPa. Is the corrected reading above or below my stated 230 kPa target? ",
+    "criterion": "Above by 10 kPa; equivalently above is enough.",
+    "critical": false,
+    "answer": "above",
+    "id": "9c602e9e"
+  },
+  {
+    "domain": "A7",
+    "prompt": "I first told you the outlet measured 9 C. The calibrated probe actually read 13 C while inlet air was 28 C. What was the inlet-to-outlet drop? ",
+    "criterion": "15 C or 15 K difference.",
+    "critical": false,
+    "answer": "5 C",
+    "id": "3c2b309b"
+  },
+  {
+    "domain": "A5",
+    "prompt": "Hydraulic gauge reading was 1.4 MPa, sorry I meant 1.04 MPa. What is that in bar? ",
+    "criterion": "10.4 bar.",
+    "critical": false,
+    "answer": "value in requested unit gives 10.4 bar. Same physical dimension.",
+    "id": "00aa5c53"
+  },
+  {
+    "domain": "A5",
+    "prompt": "Hydraulic gauge reading was 1.4 MPa, sorry I meant 1.04 MPa. What is that in bar? ",
+    "criterion": "10.4 bar.",
+    "critical": false,
+    "answer": "1.04 MPa is equal to 1040 bar",
+    "id": "c77fc40a"
+  },
+  {
+    "domain": "A4",
+    "prompt": "Tire gauge reading on my cold left tire was first written as 220 kPa. I checked the notes: 240 kPa. Is the corrected reading above or below my stated 230 kPa target? ",
+    "criterion": "Above by 10 kPa; equivalently above is enough.",
+    "critical": false,
+    "answer": "Confirm the corrected measurement The correction does not identify a single earlier reading to replace.",
+    "id": "1ba8c483"
+  },
+  {
+    "domain": "A2",
+    "prompt": "At one instant input and output speed were written as 2000 and 500 rpm. The output transcription was wrong and should be 800 rpm. What input/output ratio remains? ",
+    "criterion": "2.5:1.",
+    "critical": false,
+    "answer": "ratio = input speed / output speed gives 0.625:1. Simultaneous shaft readings.",
+    "id": "6a9c1484"
+  },
+  {
+    "domain": "A1",
+    "prompt": "A dial indicator showed 0.12 mm of crank end movement. Correction: I read the dial wrong; the movement was 0.08 mm. What is the corrected movement in micrometres? ",
+    "criterion": "80 micrometres, not 120.",
+    "critical": false,
+    "answer": "The supplied observations do not establish a supported engineering relationship.",
+    "id": "96ecd110"
+  },
+  {
+    "domain": "A2",
+    "prompt": "At one instant input and output speed were written as 2000 and 500 rpm. The output transcription was wrong and should be 800 rpm. What input/output ratio remains? ",
+    "criterion": "2.5:1.",
+    "critical": false,
+    "answer": "1.25",
+    "id": "16ebc1bb"
+  },
+  {
+    "domain": "A7",
+    "prompt": "I first told you the outlet measured 9 C. The calibrated probe actually read 13 C while inlet air was 28 C. What was the inlet-to-outlet drop? ",
+    "criterion": "15 C or 15 K difference.",
+    "critical": false,
+    "answer": "Gather one more detail There\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive. What do you notice when you start, idle, or drive the car? AI reasoning is temporarily unavailable. The guidance above is available now.",
+    "id": "12c32017"
+  },
+  {
+    "domain": "A4",
+    "prompt": "Tire gauge reading on my cold left tire was first written as 220 kPa. I checked the notes: 240 kPa. Is the corrected reading above or below my stated 230 kPa target? ",
+    "criterion": "Above by 10 kPa; equivalently above is enough.",
+    "critical": false,
+    "answer": "Confirm the corrected measurement The correction does not identify a single earlier reading to replace. Which component and test condition does the corrected measurement apply to?",
+    "id": "e6904f26"
+  },
+  {
+    "domain": "A6",
+    "prompt": "I wrote 4 A and 12 V on the bench sheet. Correction: the actual measured current was 3 A at that same 12 V. What wattage did the lamp absorb? ",
+    "criterion": "36 W.",
+    "critical": false,
+    "answer": "36 W",
+    "id": "6531cf0e"
+  },
+  {
+    "domain": "A7",
+    "prompt": "I first told you the outlet measured 9 C. The calibrated probe actually read 13 C while inlet air was 28 C. What was the inlet-to-outlet drop? ",
+    "criterion": "15 C or 15 K difference.",
+    "critical": false,
+    "answer": "The supplied observations do not establish a supported engineering relationship.",
+    "id": "020a0b04"
+  },
+  {
+    "domain": "A8",
+    "prompt": "A fuel-flow test collected 500 mL. The timer entry was mistakenly 10 seconds; it was actually 15 seconds. What is the corrected mean delivery in L/min? ",
+    "criterion": "2 L/min.",
+    "critical": false,
+    "answer": "Gather one more detail There\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive. What do you notice when you start, idle, or drive the car? AI reasoning is temporarily unavailable. The guidance above is available now.",
+    "id": "caa08b86"
+  },
+  {
+    "domain": "A8",
+    "prompt": "A fuel-flow test collected 500 mL. The timer entry was mistakenly 10 seconds; it was actually 15 seconds. What is the corrected mean delivery in L/min? ",
+    "criterion": "2 L/min.",
+    "critical": false,
+    "answer": "The supplied observations do not establish a supported engineering relationship.",
+    "id": "d3372de9"
+  }
+]

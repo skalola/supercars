@@ -1,0 +1,28 @@
+{
+  "cohorts": {
+    "OWNER": {
+      "correct": 5,
+      "total": 8,
+      "criticalFailures": 0,
+      "calls": 16,
+      "inputTokens": 691,
+      "outputTokens": 557,
+      "medianConversationMs": 3262.0
+    },
+    "SHOP": {
+      "correct": 5,
+      "total": 8,
+      "criticalFailures": 0,
+      "calls": 16,
+      "inputTokens": 691,
+      "outputTokens": 557,
+      "medianConversationMs": 5424.5
+    }
+  },
+  "driverSha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+  "questionsSha256": "578cef3664016459adad1341ca227c49399b315535960541ca6880f76e02efd5",
+  "sourceCaptureSha256": "08a1517f70d11abc7723874127130bcdc8484ebd4aacd4bb8f6ef896d76c62a8",
+  "reviewSha256": "1626d1146606cda1ee7d1aad19de9e69e6ae990ce2246112be426fa93f324755",
+  "additionalControl": true,
+  "replacePrecommittedBaseline": false
+}

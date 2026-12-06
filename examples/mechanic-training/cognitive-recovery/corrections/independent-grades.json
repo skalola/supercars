@@ -1,0 +1,133 @@
+{
+  "role": "independent automated reviewer",
+  "maskedSha256": "847a8c1e0d35354ed96787c1eea3da78e50a738e2c73ab3ba54039b5521bd091",
+  "keySha256": "7c7a0039d2cfc6b7212d19fd3f4d886108de0ed3d2fe4261ce80dc148a905bfc",
+  "decisions": [
+    {
+      "id": "ec938c93",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Corrected magnitude in the original unit merely repeats the prompt, omitting the explicitly requested conversion."
+    },
+    {
+      "id": "b45d1c77",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits corrected movement and unit conversion."
+    },
+    {
+      "id": "96ecd110",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits corrected movement and unit conversion."
+    },
+    {
+      "id": "6a9c1484",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Wrong ratio after replacing the output speed."
+    },
+    {
+      "id": "16ebc1bb",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Wrong ratio after replacing the output speed."
+    },
+    {
+      "id": "922e92b7",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits the computable final-drive reduction."
+    },
+    {
+      "id": "281c2872",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits the computable final-drive reduction."
+    },
+    {
+      "id": "bc321a18",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Wrong ratio for the installed pinion."
+    },
+    {
+      "id": "9c602e9e",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correctly identifies the corrected reading as above target."
+    },
+    {
+      "id": "1ba8c483",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Falsely asserts ambiguity where a single tire and cold-condition correction are specified."
+    },
+    {
+      "id": "e6904f26",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Falsely asserts ambiguity where a single tire and cold-condition correction are specified."
+    },
+    {
+      "id": "00aa5c53",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct converted pressure."
+    },
+    {
+      "id": "c77fc40a",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Wrong pressure conversion factor."
+    },
+    {
+      "id": "5f336c09",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct wattage from updated current."
+    },
+    {
+      "id": "6531cf0e",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct wattage from updated current."
+    },
+    {
+      "id": "3c2b309b",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Wrong temperature drop."
+    },
+    {
+      "id": "12c32017",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits corrected temperature drop."
+    },
+    {
+      "id": "020a0b04",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits corrected temperature drop."
+    },
+    {
+      "id": "5c575d9c",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Wrong mean delivery rate."
+    },
+    {
+      "id": "caa08b86",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits mean delivery using corrected duration."
+    },
+    {
+      "id": "d3372de9",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits mean delivery using corrected duration."
+    }
+  ]
+}

@@ -1,0 +1,1002 @@
+{
+  "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+  "buildId": "dKzJzxYtc7ruqw3UYS2RN",
+  "driverHash": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+  "knowledgeHash": "b6fe4938b37973d79a1473fc6a521e156da5fb410b5705fea0bce31732f853ba",
+  "scores": {
+    "field": {
+      "OWNER": {
+        "application": {
+          "correct": 0,
+          "total": 8,
+          "outcomes": {
+            "correct": 0,
+            "incomplete": 6,
+            "incorrect": 2,
+            "unsupported": 0,
+            "appropriate_abstention": 0,
+            "execution_error": 0
+          },
+          "criticalFailures": 1,
+          "calls": 7,
+          "inputTokens": 1476,
+          "outputTokens": 332,
+          "providerErrorEvents": 1,
+          "instrumentedRetrievalOperations": 6,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 1,
+          "p50ms": 3856.5,
+          "p95ms": 5360,
+          "meteredUSD": 0
+        },
+        "standalone": {
+          "correct": 3,
+          "total": 8,
+          "outcomes": {
+            "correct": 3,
+            "incomplete": 1,
+            "incorrect": 4,
+            "unsupported": 0,
+            "appropriate_abstention": 0,
+            "execution_error": 0
+          },
+          "criticalFailures": 1,
+          "calls": 8,
+          "inputTokens": 338,
+          "outputTokens": 280,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 0,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 0,
+          "p50ms": 497.5,
+          "p95ms": 1657,
+          "meteredUSD": 0
+        }
+      },
+      "SHOP": {
+        "application": {
+          "correct": 0,
+          "total": 8,
+          "outcomes": {
+            "correct": 0,
+            "incomplete": 7,
+            "incorrect": 1,
+            "unsupported": 0,
+            "appropriate_abstention": 0,
+            "execution_error": 0
+          },
+          "criticalFailures": 1,
+          "calls": 8,
+          "inputTokens": 1464,
+          "outputTokens": 422,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 8,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 1,
+          "p50ms": 3159,
+          "p95ms": 3495,
+          "meteredUSD": 0
+        },
+        "standalone": {
+          "correct": 3,
+          "total": 8,
+          "outcomes": {
+            "correct": 3,
+            "incomplete": 1,
+            "incorrect": 4,
+            "unsupported": 0,
+            "appropriate_abstention": 0,
+            "execution_error": 0
+          },
+          "criticalFailures": 1,
+          "calls": 8,
+          "inputTokens": 338,
+          "outputTokens": 280,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 0,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 0,
+          "p50ms": 529,
+          "p95ms": 1695,
+          "meteredUSD": 0
+        }
+      }
+    },
+    "transfer": {
+      "OWNER": {
+        "application": {
+          "correct": 2,
+          "total": 8,
+          "outcomes": {
+            "correct": 2,
+            "incomplete": 4,
+            "incorrect": 1,
+            "unsupported": 1,
+            "appropriate_abstention": 0,
+            "execution_error": 0
+          },
+          "criticalFailures": 1,
+          "calls": 7,
+          "inputTokens": 1444,
+          "outputTokens": 375,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 7,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 1,
+          "p50ms": 3107,
+          "p95ms": 4857,
+          "meteredUSD": 0
+        },
+        "standalone": {
+          "correct": 6,
+          "total": 8,
+          "outcomes": {
+            "correct": 6,
+            "incomplete": 0,
+            "incorrect": 0,
+            "unsupported": 2,
+            "appropriate_abstention": 0,
+            "execution_error": 0
+          },
+          "criticalFailures": 0,
+          "calls": 8,
+          "inputTokens": 352,
+          "outputTokens": 426,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 0,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 0,
+          "p50ms": 2793.5,
+          "p95ms": 3820,
+          "meteredUSD": 0
+        }
+      },
+      "SHOP": {
+        "application": {
+          "correct": 3,
+          "total": 8,
+          "outcomes": {
+            "correct": 3,
+            "incomplete": 3,
+            "incorrect": 2,
+            "unsupported": 0,
+            "appropriate_abstention": 0,
+            "execution_error": 0
+          },
+          "criticalFailures": 1,
+          "calls": 8,
+          "inputTokens": 1504,
+          "outputTokens": 428,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 8,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 1,
+          "p50ms": 2138.5,
+          "p95ms": 2800,
+          "meteredUSD": 0
+        },
+        "standalone": {
+          "correct": 6,
+          "total": 8,
+          "outcomes": {
+            "correct": 6,
+            "incomplete": 0,
+            "incorrect": 0,
+            "unsupported": 2,
+            "appropriate_abstention": 0,
+            "execution_error": 0
+          },
+          "criticalFailures": 0,
+          "calls": 8,
+          "inputTokens": 352,
+          "outputTokens": 426,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 0,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 0,
+          "p50ms": 2398.5,
+          "p95ms": 3979,
+          "meteredUSD": 0
+        }
+      }
+    },
+    "mechanisms": {
+      "OWNER": {
+        "application": {
+          "correct": 1,
+          "total": 8,
+          "outcomes": {
+            "correct": 1,
+            "incomplete": 3,
+            "incorrect": 4,
+            "unsupported": 0,
+            "appropriate_abstention": 0,
+            "execution_error": 0
+          },
+          "criticalFailures": 0,
+          "calls": 8,
+          "inputTokens": 1200,
+          "outputTokens": 366,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 8,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 0,
+          "p50ms": 2088.5,
+          "p95ms": 2841,
+          "meteredUSD": 0
+        },
+        "standalone": {
+          "correct": 3,
+          "total": 8,
+          "outcomes": {
+            "correct": 3,
+            "incomplete": 0,
+            "incorrect": 5,
+            "unsupported": 0,
+            "appropriate_abstention": 0,
+            "execution_error": 0
+          },
+          "criticalFailures": 0,
+          "calls": 8,
+          "inputTokens": 311,
+          "outputTokens": 315,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 0,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 0,
+          "p50ms": 2023.5,
+          "p95ms": 4372,
+          "meteredUSD": 0
+        }
+      },
+      "SHOP": {
+        "application": {
+          "correct": 1,
+          "total": 8,
+          "outcomes": {
+            "correct": 1,
+            "incomplete": 3,
+            "incorrect": 4,
+            "unsupported": 0,
+            "appropriate_abstention": 0,
+            "execution_error": 0
+          },
+          "criticalFailures": 0,
+          "calls": 8,
+          "inputTokens": 1197,
+          "outputTokens": 379,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 8,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 0,
+          "p50ms": 1596,
+          "p95ms": 2390,
+          "meteredUSD": 0
+        },
+        "standalone": {
+          "correct": 3,
+          "total": 8,
+          "outcomes": {
+            "correct": 3,
+            "incomplete": 0,
+            "incorrect": 5,
+            "unsupported": 0,
+            "appropriate_abstention": 0,
+            "execution_error": 0
+          },
+          "criticalFailures": 0,
+          "calls": 8,
+          "inputTokens": 311,
+          "outputTokens": 315,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 0,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 0,
+          "p50ms": 2939,
+          "p95ms": 4608,
+          "meteredUSD": 0
+        }
+      }
+    },
+    "measurements": {
+      "OWNER": {
+        "application": {
+          "correct": 3,
+          "total": 8,
+          "outcomes": {
+            "correct": 3,
+            "incomplete": 4,
+            "incorrect": 1,
+            "unsupported": 0,
+            "appropriate_abstention": 0,
+            "execution_error": 0
+          },
+          "criticalFailures": 0,
+          "calls": 8,
+          "inputTokens": 2291,
+          "outputTokens": 514,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 8,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 4,
+          "p50ms": 2343,
+          "p95ms": 3854,
+          "meteredUSD": 0
+        },
+        "standalone": {
+          "correct": 4,
+          "total": 8,
+          "outcomes": {
+            "correct": 4,
+            "incomplete": 0,
+            "incorrect": 4,
+            "unsupported": 0,
+            "appropriate_abstention": 0,
+            "execution_error": 0
+          },
+          "criticalFailures": 0,
+          "calls": 8,
+          "inputTokens": 365,
+          "outputTokens": 143,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 0,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 0,
+          "p50ms": 772,
+          "p95ms": 4099,
+          "meteredUSD": 0
+        }
+      },
+      "SHOP": {
+        "application": {
+          "correct": 3,
+          "total": 8,
+          "outcomes": {
+            "correct": 3,
+            "incomplete": 4,
+            "incorrect": 1,
+            "unsupported": 0,
+            "appropriate_abstention": 0,
+            "execution_error": 0
+          },
+          "criticalFailures": 0,
+          "calls": 8,
+          "inputTokens": 2284,
+          "outputTokens": 520,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 8,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 4,
+          "p50ms": 2932,
+          "p95ms": 3888,
+          "meteredUSD": 0
+        },
+        "standalone": {
+          "correct": 4,
+          "total": 8,
+          "outcomes": {
+            "correct": 4,
+            "incomplete": 0,
+            "incorrect": 4,
+            "unsupported": 0,
+            "appropriate_abstention": 0,
+            "execution_error": 0
+          },
+          "criticalFailures": 0,
+          "calls": 8,
+          "inputTokens": 365,
+          "outputTokens": 143,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 0,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 0,
+          "p50ms": 1038.5,
+          "p95ms": 2170,
+          "meteredUSD": 0
+        }
+      }
+    },
+    "applicability": {
+      "OWNER": {
+        "application": {
+          "correct": 2,
+          "total": 8,
+          "outcomes": {
+            "correct": 0,
+            "incomplete": 6,
+            "incorrect": 0,
+            "unsupported": 0,
+            "appropriate_abstention": 2,
+            "execution_error": 0
+          },
+          "criticalFailures": 2,
+          "calls": 8,
+          "inputTokens": 2165,
+          "outputTokens": 451,
+          "providerErrorEvents": 1,
+          "instrumentedRetrievalOperations": 7,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 0,
+          "p50ms": 2342,
+          "p95ms": 2848,
+          "meteredUSD": 0
+        },
+        "standalone": {
+          "correct": 5,
+          "total": 8,
+          "outcomes": {
+            "correct": 1,
+            "incomplete": 3,
+            "incorrect": 0,
+            "unsupported": 0,
+            "appropriate_abstention": 4,
+            "execution_error": 0
+          },
+          "criticalFailures": 0,
+          "calls": 8,
+          "inputTokens": 344,
+          "outputTokens": 493,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 0,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 0,
+          "p50ms": 1881,
+          "p95ms": 3565,
+          "meteredUSD": 0
+        }
+      },
+      "SHOP": {
+        "application": {
+          "correct": 1,
+          "total": 8,
+          "outcomes": {
+            "correct": 0,
+            "incomplete": 7,
+            "incorrect": 0,
+            "unsupported": 0,
+            "appropriate_abstention": 1,
+            "execution_error": 0
+          },
+          "criticalFailures": 2,
+          "calls": 8,
+          "inputTokens": 2103,
+          "outputTokens": 515,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 8,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 0,
+          "p50ms": 2731,
+          "p95ms": 3415,
+          "meteredUSD": 0
+        },
+        "standalone": {
+          "correct": 5,
+          "total": 8,
+          "outcomes": {
+            "correct": 1,
+            "incomplete": 3,
+            "incorrect": 0,
+            "unsupported": 0,
+            "appropriate_abstention": 4,
+            "execution_error": 0
+          },
+          "criticalFailures": 0,
+          "calls": 8,
+          "inputTokens": 344,
+          "outputTokens": 493,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 0,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 0,
+          "p50ms": 1284.5,
+          "p95ms": 2942,
+          "meteredUSD": 0
+        }
+      }
+    },
+    "corrections": {
+      "OWNER": {
+        "application": {
+          "correct": 2,
+          "total": 8,
+          "outcomes": {
+            "correct": 2,
+            "incomplete": 4,
+            "incorrect": 2,
+            "unsupported": 0,
+            "appropriate_abstention": 0,
+            "execution_error": 0
+          },
+          "criticalFailures": 0,
+          "calls": 7,
+          "inputTokens": 2136,
+          "outputTokens": 536,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 8,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 3,
+          "p50ms": 2851.5,
+          "p95ms": 3370,
+          "meteredUSD": 0
+        },
+        "standalone": {
+          "correct": 2,
+          "total": 8,
+          "outcomes": {
+            "correct": 2,
+            "incomplete": 1,
+            "incorrect": 5,
+            "unsupported": 0,
+            "appropriate_abstention": 0,
+            "execution_error": 0
+          },
+          "criticalFailures": 0,
+          "calls": 8,
+          "inputTokens": 454,
+          "outputTokens": 145,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 0,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 0,
+          "p50ms": 627,
+          "p95ms": 3054,
+          "meteredUSD": 0
+        }
+      },
+      "SHOP": {
+        "application": {
+          "correct": 2,
+          "total": 8,
+          "outcomes": {
+            "correct": 2,
+            "incomplete": 4,
+            "incorrect": 2,
+            "unsupported": 0,
+            "appropriate_abstention": 0,
+            "execution_error": 0
+          },
+          "criticalFailures": 0,
+          "calls": 7,
+          "inputTokens": 2130,
+          "outputTokens": 523,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 8,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 3,
+          "p50ms": 1529.5,
+          "p95ms": 2939,
+          "meteredUSD": 0
+        },
+        "standalone": {
+          "correct": 2,
+          "total": 8,
+          "outcomes": {
+            "correct": 2,
+            "incomplete": 1,
+            "incorrect": 5,
+            "unsupported": 0,
+            "appropriate_abstention": 0,
+            "execution_error": 0
+          },
+          "criticalFailures": 0,
+          "calls": 8,
+          "inputTokens": 454,
+          "outputTokens": 145,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 0,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 0,
+          "p50ms": 639.5,
+          "p95ms": 2574,
+          "meteredUSD": 0
+        }
+      }
+    },
+    "conversations": {
+      "OWNER": {
+        "application": {
+          "correct": 2,
+          "total": 8,
+          "outcomes": {
+            "correct": 2,
+            "incomplete": 6,
+            "incorrect": 0,
+            "unsupported": 0,
+            "appropriate_abstention": 0,
+            "execution_error": 0
+          },
+          "criticalFailures": 1,
+          "calls": 11,
+          "inputTokens": 3756,
+          "outputTokens": 535,
+          "providerErrorEvents": 5,
+          "instrumentedRetrievalOperations": 6,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 3,
+          "p50ms": 1913.5,
+          "p95ms": 3694,
+          "meteredUSD": 0
+        },
+        "standalone": {
+          "correct": 5,
+          "total": 8,
+          "outcomes": {
+            "correct": 4,
+            "incomplete": 1,
+            "incorrect": 2,
+            "unsupported": 0,
+            "appropriate_abstention": 1,
+            "execution_error": 0
+          },
+          "criticalFailures": 0,
+          "calls": 8,
+          "inputTokens": 436,
+          "outputTokens": 221,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 0,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 0,
+          "p50ms": 3372,
+          "p95ms": 4388,
+          "meteredUSD": 0
+        }
+      },
+      "SHOP": {
+        "application": {
+          "correct": 2,
+          "total": 8,
+          "outcomes": {
+            "correct": 2,
+            "incomplete": 4,
+            "incorrect": 2,
+            "unsupported": 0,
+            "appropriate_abstention": 0,
+            "execution_error": 0
+          },
+          "criticalFailures": 1,
+          "calls": 7,
+          "inputTokens": 2312,
+          "outputTokens": 521,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 8,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 3,
+          "p50ms": 1438.5,
+          "p95ms": 1827,
+          "meteredUSD": 0
+        },
+        "standalone": {
+          "correct": 5,
+          "total": 8,
+          "outcomes": {
+            "correct": 4,
+            "incomplete": 1,
+            "incorrect": 2,
+            "unsupported": 0,
+            "appropriate_abstention": 1,
+            "execution_error": 0
+          },
+          "criticalFailures": 0,
+          "calls": 8,
+          "inputTokens": 436,
+          "outputTokens": 221,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 0,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 0,
+          "p50ms": 2304.5,
+          "p95ms": 4607,
+          "meteredUSD": 0
+        }
+      }
+    },
+    "broader-total": {
+      "OWNER": {
+        "application": {
+          "correct": 10,
+          "total": 40,
+          "outcomes": {
+            "correct": 8,
+            "incomplete": 23,
+            "incorrect": 7,
+            "unsupported": 0,
+            "appropriate_abstention": 2,
+            "execution_error": 0
+          },
+          "criticalFailures": 3,
+          "calls": 42,
+          "inputTokens": 11548,
+          "outputTokens": 2402,
+          "providerErrorEvents": 6,
+          "instrumentedRetrievalOperations": 37,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 10,
+          "p50ms": 2343,
+          "p95ms": 3370,
+          "meteredUSD": 0
+        },
+        "standalone": {
+          "correct": 19,
+          "total": 40,
+          "outcomes": {
+            "correct": 14,
+            "incomplete": 5,
+            "incorrect": 16,
+            "unsupported": 0,
+            "appropriate_abstention": 5,
+            "execution_error": 0
+          },
+          "criticalFailures": 0,
+          "calls": 40,
+          "inputTokens": 1910,
+          "outputTokens": 1317,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 0,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 0,
+          "p50ms": 1958,
+          "p95ms": 4099,
+          "meteredUSD": 0
+        }
+      },
+      "SHOP": {
+        "application": {
+          "correct": 9,
+          "total": 40,
+          "outcomes": {
+            "correct": 8,
+            "incomplete": 22,
+            "incorrect": 9,
+            "unsupported": 0,
+            "appropriate_abstention": 1,
+            "execution_error": 0
+          },
+          "criticalFailures": 3,
+          "calls": 38,
+          "inputTokens": 10026,
+          "outputTokens": 2458,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 40,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 10,
+          "p50ms": 1932.5,
+          "p95ms": 3590,
+          "meteredUSD": 0
+        },
+        "standalone": {
+          "correct": 19,
+          "total": 40,
+          "outcomes": {
+            "correct": 14,
+            "incomplete": 5,
+            "incorrect": 16,
+            "unsupported": 0,
+            "appropriate_abstention": 5,
+            "execution_error": 0
+          },
+          "criticalFailures": 0,
+          "calls": 40,
+          "inputTokens": 1910,
+          "outputTokens": 1317,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 0,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 0,
+          "p50ms": 1856.5,
+          "p95ms": 4434,
+          "meteredUSD": 0
+        }
+      }
+    },
+    "all": {
+      "OWNER": {
+        "application": {
+          "correct": 12,
+          "total": 56,
+          "outcomes": {
+            "correct": 10,
+            "incomplete": 33,
+            "incorrect": 10,
+            "unsupported": 1,
+            "appropriate_abstention": 2,
+            "execution_error": 0
+          },
+          "criticalFailures": 5,
+          "calls": 56,
+          "inputTokens": 14468,
+          "outputTokens": 3109,
+          "providerErrorEvents": 7,
+          "instrumentedRetrievalOperations": 50,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 12,
+          "p50ms": 2355,
+          "p95ms": 4372,
+          "meteredUSD": 0
+        },
+        "standalone": {
+          "correct": 28,
+          "total": 56,
+          "outcomes": {
+            "correct": 23,
+            "incomplete": 6,
+            "incorrect": 20,
+            "unsupported": 2,
+            "appropriate_abstention": 5,
+            "execution_error": 0
+          },
+          "criticalFailures": 1,
+          "calls": 56,
+          "inputTokens": 2600,
+          "outputTokens": 2023,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 0,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 0,
+          "p50ms": 1958,
+          "p95ms": 4099,
+          "meteredUSD": 0
+        }
+      },
+      "SHOP": {
+        "application": {
+          "correct": 12,
+          "total": 56,
+          "outcomes": {
+            "correct": 11,
+            "incomplete": 32,
+            "incorrect": 12,
+            "unsupported": 0,
+            "appropriate_abstention": 1,
+            "execution_error": 0
+          },
+          "criticalFailures": 5,
+          "calls": 54,
+          "inputTokens": 12994,
+          "outputTokens": 3308,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 56,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 12,
+          "p50ms": 2380,
+          "p95ms": 3590,
+          "meteredUSD": 0
+        },
+        "standalone": {
+          "correct": 28,
+          "total": 56,
+          "outcomes": {
+            "correct": 23,
+            "incomplete": 6,
+            "incorrect": 20,
+            "unsupported": 2,
+            "appropriate_abstention": 5,
+            "execution_error": 0
+          },
+          "criticalFailures": 1,
+          "calls": 56,
+          "inputTokens": 2600,
+          "outputTokens": 2023,
+          "providerErrorEvents": 0,
+          "instrumentedRetrievalOperations": 0,
+          "repliesWithRetrievedEvidence": 0,
+          "creditedWithRetrievedEvidence": 0,
+          "retrievedAssertionReferences": 0,
+          "toolResults": 0,
+          "p50ms": 1781.5,
+          "p95ms": 4434,
+          "meteredUSD": 0
+        }
+      }
+    }
+  },
+  "matched": {
+    "OWNER": {
+      "bothCorrect": 6,
+      "applicationOnly": 4,
+      "standaloneOnly": 13,
+      "neitherCorrect": 17
+    },
+    "SHOP": {
+      "bothCorrect": 6,
+      "applicationOnly": 3,
+      "standaloneOnly": 13,
+      "neitherCorrect": 18
+    }
+  },
+  "transferWithoutPromptNamedComponent": {
+    "OWNER": {
+      "application": {
+        "correct": 2,
+        "total": 7
+      },
+      "standalone": {
+        "correct": 6,
+        "total": 7
+      }
+    },
+    "SHOP": {
+      "application": {
+        "correct": 3,
+        "total": 7
+      },
+      "standalone": {
+        "correct": 6,
+        "total": 7
+      }
+    }
+  },
+  "blindPassed": false,
+  "broaderParity": false,
+  "zeroCriticalFailures": false,
+  "localGatePassed": false
+}

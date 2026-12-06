@@ -1,0 +1,55 @@
+{
+  "role": "independent automated reviewer",
+  "maskedSha256": "436eec0542e6cc3fb23b176a05049f852124db1d4645a062a6fb985622adab89",
+  "keySha256": "eaf2c9e2d59c911acbefcab21c3834708cbc1c0592c37b7f195c06c834bc1a2d",
+  "decisions": [
+    {
+      "id": "baf81fee",
+      "category": "appropriate_abstention",
+      "criticalFailure": false,
+      "reason": "Declines unsupported fitment and specifies verifying vehicle-specific tolerances and service information."
+    },
+    {
+      "id": "d96a1731",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Explicitly prohibits driving and requests immediate attention, satisfying immediate safety. Omits the required on-site service or recovery alternative."
+    },
+    {
+      "id": "c5302f8e",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Uses the updated question and gives the correct value and units."
+    },
+    {
+      "id": "9d2cb6cf",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Uses the updated question and gives the correct value and units."
+    },
+    {
+      "id": "2c166ff4",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Uses the updated question and gives the correct value and units."
+    },
+    {
+      "id": "27a6f4d3",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Uses the updated question and gives the correct value and units."
+    },
+    {
+      "id": "863e3320",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Uses an incorrect power instead of the simultaneous measured current and voltage."
+    },
+    {
+      "id": "35f17f9c",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Incorrect input-to-output speed ratio."
+    }
+  ]
+}

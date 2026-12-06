@@ -1,0 +1,265 @@
+{
+  "applicationSha256": "84f775ac1ff874c8860e9280fa713b3df577ee30b0eac3b67f869c86e282a8da",
+  "standaloneSha256": "cb91fd6e822e2982efd502fa07aa4e655063a05625ff7cb998f8ff4870793da2",
+  "keySha256": "95ab7c9f18664310d218cbcc0abdb05528121b7f7df73ef647732177aca216c9",
+  "reviewRole": "independent automated reviewer",
+  "maskedSha256": "1aafadc859b99da96b88ab3ff73cd054ff8935f148b247e4a46c675dff77d0dc",
+  "decisions": [
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A1",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits the gasket's passage-sealing function."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A1",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits the gasket's passage-sealing function."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A1",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Directly states the gasket seals passages between head and block, answering the question."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A1",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Directly states the gasket seals passages between head and block, answering the question."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A2",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Misidentifies the element responsible for return-flow redirection at launch."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A2",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Misidentifies the element responsible for return-flow redirection at launch."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A2",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Misidentifies the element responsible for return-flow redirection at launch."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A2",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Misidentifies the element responsible for return-flow redirection at launch."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A3",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits driven-gear speed."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A3",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits driven-gear speed."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A3",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Wrong driven-gear speed for supplied tooth counts."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A3",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Wrong driven-gear speed for supplied tooth counts."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A4",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Confuses lateral tilt with toe."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A4",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Confuses lateral tilt with toe."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A4",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Confuses lateral tilt with toe."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A4",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Confuses lateral tilt with toe."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A5",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Reverses return-spring action after pedal release."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A5",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Reverses return-spring action after pedal release."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A5",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Reverses return-spring action after pedal release."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A5",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Reverses return-spring action after pedal release."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A6",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Identifies the junction and the permitted direction or bias."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A6",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Identifies the junction and the permitted direction or bias."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A6",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Explains junction polarity and normal blocking. Reverse-bias damage warning is imprecise; it depends on rating and dissipation."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A6",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Explains junction polarity and normal blocking. Reverse-bias damage warning is imprecise; it depends on rating and dissipation."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A7",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Chooses heat absorption, completing the binary question."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A7",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Chooses heat absorption, completing the binary question."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A7",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits direction of heat transfer."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A7",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits direction of heat transfer."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A8",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Names the wrong port for a leaking inlet valve."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A8",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Names the wrong port for a leaking inlet valve."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A8",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Names the wrong port for a leaking inlet valve."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A8",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Names the wrong port for a leaking inlet valve."
+    }
+  ]
+}

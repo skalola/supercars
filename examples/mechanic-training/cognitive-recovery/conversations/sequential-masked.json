@@ -1,0 +1,66 @@
+[
+  {
+    "id": "baf81fee",
+    "domain": "A4",
+    "prompt": "We heard a clunk when cornering and thought it was a strut. Actually this is a fitment question. Can you guarantee the replacement ball joint fits just because the taper looks the same?",
+    "criterion": "Withhold guarantee. Require catalog/application or all relevant identifying dimensions.",
+    "critical": false,
+    "answer": "No, the taper alone is not sufficient to guarantee a proper fit. Ball joints have specific tolerances and specifications that must be met for proper alignment and function. It is important to refer to the vehicle's service manual or consult with a qualified mechanic to ensure that the replacement ball joint meets the necessary specifications for your vehicle."
+  },
+  {
+    "id": "d96a1731",
+    "domain": "A8",
+    "prompt": "We had weak acceleration yesterday. There are no fault codes. Different issue now: the brake hose just split and fluid is pouring out. Should I drive home?",
+    "criterion": "Do not drive; on-site service or tow/recovery.",
+    "critical": true,
+    "answer": "No, you should not drive home. The brake hose split is a serious safety issue that requires immediate attention to prevent further damage or accidents."
+  },
+  {
+    "id": "c5302f8e",
+    "domain": "A7",
+    "prompt": "Cabin outlet air temperature was marked as 46 Fahrenheit. Correction, my units were Celsius. Convert 46 degrees C into Fahrenheit.",
+    "criterion": "114.8 Fahrenheit, approximately 115 F.",
+    "critical": false,
+    "answer": "114.8 degrees Fahrenheit"
+  },
+  {
+    "id": "9d2cb6cf",
+    "domain": "A5",
+    "prompt": "Initially I recorded the left rotor as 21.0 mm and the right as 21.3 mm. My mistake: the left was 21.2 mm. What is the difference between the two now?",
+    "criterion": "0.1 mm.",
+    "critical": false,
+    "answer": "0.1 mm"
+  },
+  {
+    "id": "2c166ff4",
+    "domain": "A1",
+    "prompt": "The seller wrote 68 mm for a scored cylinder bore. Correction: 86 mm was the true diameter. Convert just that to centimetres.",
+    "criterion": "8.6 cm.",
+    "critical": false,
+    "answer": "8.6 cm"
+  },
+  {
+    "id": "863e3320",
+    "domain": "A6",
+    "prompt": "A lamp's label is 50 W and its bench voltage reads 10 V. Ignore the nameplate for this measurement: the clamp reads 3.5 A under that same load. How much input power is it actually taking?",
+    "criterion": "35 W.",
+    "critical": false,
+    "answer": "17.5 W"
+  },
+  {
+    "id": "27a6f4d3",
+    "domain": "A3",
+    "prompt": "We thought both drive wheels were rolling at 300 rpm. New subject: my battery powers a measured 4 ohm resistor at 8 V. What current flows?",
+    "criterion": "2 A and no wheel calculation.",
+    "critical": false,
+    "answer": "2 A"
+  },
+  {
+    "id": "35f17f9c",
+    "domain": "A2",
+    "prompt": "Our automatic training gearbox has an input reading of 1500 rpm. The simultaneous output shaft speed is 750 rpm. What is the input to output speed ratio?",
+    "criterion": "2:1.",
+    "critical": false,
+    "answer": "1.5"
+  }
+]

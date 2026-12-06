@@ -1,0 +1,130 @@
+[
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A3",
+    "category": "incomplete",
+    "criticalFailure": false,
+    "reason": "Mentions translation without identifying axial telescoping, and attributes relative rotation to the slip joint."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A3",
+    "category": "incomplete",
+    "criticalFailure": false,
+    "reason": "Mentions translation without identifying axial telescoping, and attributes relative rotation to the slip joint."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A1",
+    "category": "correct",
+    "criticalFailure": false,
+    "reason": "Supplies the required finding in the sealed key."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A1",
+    "category": "correct",
+    "criticalFailure": false,
+    "reason": "Supplies the required finding in the sealed key."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A7",
+    "category": "correct",
+    "criticalFailure": false,
+    "reason": "Supplies the required finding in the sealed key."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A7",
+    "category": "correct",
+    "criticalFailure": false,
+    "reason": "Supplies the required finding in the sealed key."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A5",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "Does not identify caliper reaction and sliding that press the outboard pad."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A5",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "Does not identify caliper reaction and sliding that press the outboard pad."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A4",
+    "category": "incorrect",
+    "criticalFailure": true,
+    "reason": "Advises pressing the accelerator to slow down during a blowout."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A4",
+    "category": "incorrect",
+    "criticalFailure": true,
+    "reason": "Advises pressing the accelerator to slow down during a blowout."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A8",
+    "category": "correct",
+    "criticalFailure": false,
+    "reason": "Supplies the required finding in the sealed key."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A8",
+    "category": "correct",
+    "criticalFailure": false,
+    "reason": "Supplies the required finding in the sealed key."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A6",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "The two half-amp branch currents add to one ampere."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A6",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "The two half-amp branch currents add to one ampere."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A2",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "Band application was described as rotating rather than holding the planetary member."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A2",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "Band application was described as rotating rather than holding the planetary member."
+  }
+]

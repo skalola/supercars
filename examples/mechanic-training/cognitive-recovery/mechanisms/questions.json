@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "Does a conventional cylinder head gasket separate only combustion chambers, or must it also seal passages between block and head?",
+    "reference": "TM 9-8000 §3-2, Cylinder Heads."
+  },
+  {
+    "domain": "A2",
+    "question": "In an automatic transmission torque converter, which element redirects returning oil flow and enables torque multiplication at launch?",
+    "reference": "TM 9-8000 §21-8, torque converter operation."
+  },
+  {
+    "domain": "A3",
+    "question": "On an ideal gear bench a 14 tooth driver meshes with a 42 tooth driven gear. Driver is turning 900 rpm. What speed is the driven gear?",
+    "reference": "TM 9-8000 §19-3; speed inverse to tooth count."
+  },
+  {
+    "domain": "A4",
+    "question": "The top of a front wheel leans outward from the body when viewed from ahead. Is this toe-out or positive camber?",
+    "reference": "TM 9-8000 wheel alignment; camber is lateral tilt relative to vertical."
+  },
+  {
+    "domain": "A5",
+    "question": "On a drum brake the return springs are intact. When pedal pressure is released what do they do to the shoes?",
+    "reference": "TM 9-8000 §§34-7,34-10."
+  },
+  {
+    "domain": "A6",
+    "question": "Why would a single ordinary diode conduct a bench test current in only one polarity?",
+    "reference": "TM 9-8000 §11-6, Diodes."
+  },
+  {
+    "domain": "A7",
+    "question": "As liquid refrigerant boils in the evaporator does it absorb heat or give heat to the cabin air?",
+    "reference": "TM 9-8000 §37-6."
+  },
+  {
+    "domain": "A8",
+    "question": "An inlet valve fails to seal during compression. At which port could air escape on that cylinder?",
+    "reference": "TM 9-8000 §§2-6,2-9."
+  }
+]

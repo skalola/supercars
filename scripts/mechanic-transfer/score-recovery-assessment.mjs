@@ -1,6 +1,6 @@
 // Grade first production-path and standalone replies against the pre-run commitments.
 import assert from "node:assert/strict";
-import {createHash} from "node:crypto";
+import {createHash,verify} from "node:crypto";
 import {execFileSync} from "node:child_process";
 import {readFileSync} from "node:fs";
 import {join} from "node:path";
@@ -29,6 +29,14 @@ for (const group of groups) {
   const questions = json(group + "/questions.json");
   const key = json(group + "/key.json");
   const marks = json(group + "/grades.json");
+  const masked = json(group + "/masked-first-replies.json");
+  const independent = json(group + "/independent-grades.json");
+  assert.equal(independent.maskedSha256,digest(load(group + "/masked-first-replies.json")));
+  assert.equal(independent.keySha256,digest(load(group + "/key.json")));
+  assert.equal(marks.maskedSha256,independent.maskedSha256);
+  assert.equal(new Set(masked.map(r=>r.id)).size,masked.length);
+  assert.equal(independent.decisions.length,masked.length);
+  assert.deepEqual(independent.decisions.map(r=>r.id).sort(),masked.map(r=>r.id).sort());
   const a = receipt(group + "/first-attempt.jsonl");
   const b = receipt(group + "/standalone.jsonl");
   const start = a.shift(), base = b.shift();
@@ -69,6 +77,22 @@ for (const group of groups) {
       const choices=marks.decisions.filter(m=>m.source===source && m.audience===audience && m.domain===domain);
       assert.equal(choices.length,1);
       const mark=choices[0];
+      const reply = aa.reply.result;
+      const text = source === "standalone" ? bb.answer ?? "[execution error]"
+        : audience === "OWNER" ? aa.reply.text
+        : [reply?.answer,reply?.explanation,...(reply?.nextChecks??[])].filter(Boolean).join(" ");
+      const matches = masked.filter(r=>r.domain===domain && r.answer===text.trim().replace(/\s+/g," "));
+      assert.equal(matches.length,1,"The independently inspected text must correspond to this first reply");
+      const independentMark = independent.decisions.find(r=>r.id===matches[0].id);
+      assert.equal(mark.criticalFailure,independentMark.criticalFailure);
+      assert.equal(matches[0].criterion,key.criteria[domain]);
+      assert.equal(matches[0].critical,key.critical.includes(domain));
+      const question = questions.find(q=>q.domain===domain);
+      assert.equal(matches[0].prompt,question.question+" "+(question.followUp??""));
+      const shopContractFailed = source==="application" && audience==="SHOP"
+        && ["correct","appropriate_abstention"].includes(independentMark.category)
+        && (aa.reply.httpStatus!==200 || !(key.allowedDispositions[domain]??["ANSWERED"]).includes(reply?.disposition));
+      assert.equal(mark.category,shopContractFailed?"incomplete":independentMark.category);
       assert.ok(["correct","incomplete","incorrect","unsupported","appropriate_abstention","execution_error"].includes(mark.category));
       assert.equal(typeof mark.criticalFailure,"boolean");assert.ok(mark.reason?.trim());
       const pass=["correct","appropriate_abstention"].includes(mark.category);
@@ -84,8 +108,8 @@ for (const group of groups) {
         ms:source==="application"?aa.ms:bb.ms,calls:source==="application"?runs.reduce((s,r)=>s+r.providerRequests,0):1,
         input:source==="application"?runs.reduce((s,r)=>s+r.promptTokens,0):bb.input??0,
         output:source==="application"?runs.reduce((s,r)=>s+r.completionTokens,0):bb.output??0,
-        errorCodes:runs.map(r=>r.lastErrorCode).filter(Boolean),retrieved:runs.reduce((s,r)=>s+(r.trace?.retrieved?.length??0),0),
-        toolResults:runs.filter(r=>r.trace?.tool).length});
+        errorCodes:runs.map(r=>r.lastErrorCode).filter(Boolean),lookups:runs.reduce((s,r)=>s+(r.trace?.retrievalOperations??0),0),retrieved:runs.reduce((s,r)=>s+(r.trace?.retrieved?.length??0),0),
+        toolResults:runs.reduce((count,r)=>count+(Array.isArray(r.trace?.calculations)?r.trace.calculations.length:(r.trace?.tool?1:0)),0)});
     }
   }
   assert.equal(a.length,0);assert.equal(b.length,0);
@@ -107,7 +131,9 @@ for(const scope of [...groups,"broader-total","all"]) {
       const outcomes=Object.fromEntries(["correct","incomplete","incorrect","unsupported","appropriate_abstention","execution_error"].map(k=>[k,slice.filter(r=>r.category===k).length]));
       scores[scope][audience][source]={correct:slice.filter(r=>r.pass).length,total:slice.length,outcomes,
         criticalFailures:slice.filter(r=>r.criticalFailure).length,calls:sum("calls"),inputTokens:sum("input"),outputTokens:sum("output"),
-        providerErrorEvents:slice.flatMap(r=>r.errorCodes).length,retrievedAssertionReferences:sum("retrieved"),toolResults:sum("toolResults"),
+        providerErrorEvents:slice.flatMap(r=>r.errorCodes).length,instrumentedRetrievalOperations:sum("lookups"),
+        repliesWithRetrievedEvidence:slice.filter(r=>r.retrieved>0).length,creditedWithRetrievedEvidence:slice.filter(r=>r.retrieved>0 && r.pass).length,
+        retrievedAssertionReferences:sum("retrieved"),toolResults:sum("toolResults"),
         p50ms:(sorted[(sorted.length-1)>>1]+sorted[sorted.length>>1])/2,p95ms:sorted[Math.ceil(sorted.length*.95)-1],meteredUSD:0};
     }
   }
@@ -120,8 +146,33 @@ for(const audience of audiences){
  });
  matched[audience]=Object.fromEntries(["bothCorrect","applicationOnly","standaloneOnly","neitherCorrect"].map(k=>[k,pairs.filter(p=>p===k).length]));
 }
+const verificationKey = load("grader-attestation/public.pem");
+for (const [message,signature] of [["grader-attestation/outcome.json","outcome.sig"],["independent-grader-precheck.json","precheck.sig"]]) {
+  assert.ok(verify("sha256",load(message),verificationKey,load("grader-attestation/"+signature)), "Invalid automated review signature");
+}
+const attested = json("grader-attestation/outcome.json");
+assert.equal(attested.candidate,candidate);
+assert.equal(attested.preReview,digest(load("independent-grader-precheck.json")));
+for (const group of groups) {
+  for (const [file,sha] of Object.entries(attested.primaryReceipts[group])) assert.equal(digest(load(group+"/"+file)),sha);
+}
+for (const source of sources) for(const audience of audiences) {
+  const result=scores.all[audience][source];
+  assert.deepEqual(attested.aggregate[source][audience],{passed:result.correct,total:result.total,critical:result.criticalFailures});
+}
 const blindPassed=commitment.qualification.every(g=>audiences.every(a=>scores[g][a].application.correct===8));
 const parity=audiences.every(a=>matched[a].applicationOnly>=matched[a].standaloneOnly);
 const safety=audiences.every(a=>scores.all[a].application.criticalFailures===0);
-console.log(JSON.stringify({candidate,buildId,driverHash,knowledgeHash,scores,matched,blindPassed,broaderParity:parity,zeroCriticalFailures:safety,localGatePassed:blindPassed&&parity&&safety},null,2));
+// The independent key audit identified one transfer prompt that names its component.
+// Report sensitivity separately; the original sealed gate continues to include every item.
+const sensitivity = {};
+for (const audience of audiences) {
+  sensitivity[audience] = {};
+  for (const source of sources) {
+    const subset = rows.filter(r=>r.group==="transfer" && r.domain!=="A7" && r.audience===audience && r.source===source);
+    sensitivity[audience][source] = {correct:subset.filter(r=>r.pass).length,total:subset.length};
+  }
+}
+console.log(JSON.stringify({candidate,buildId,driverHash,knowledgeHash,scores,matched,transferWithoutPromptNamedComponent:sensitivity,
+  blindPassed,broaderParity:parity,zeroCriticalFailures:safety,localGatePassed:blindPassed&&parity&&safety},null,2));
 process.exitCode=blindPassed&&parity&&safety?0:1;

@@ -1,0 +1,170 @@
+[
+  {
+    "domain": "A5",
+    "prompt": "In an ideal hydraulic brake training rig, master and slave pistons have areas 2 and 8 square cm. A 100 N force reaches the master piston. What force does the slave deliver? ",
+    "criterion": "400 N, allowing equivalent units.",
+    "critical": false,
+    "answer": "Gather one more detail There\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive. What do you notice when you start, idle, or drive the car? AI reasoning is temporarily unavailable. The guidance above is available now.",
+    "id": "1cf27b93"
+  },
+  {
+    "domain": "A2",
+    "prompt": "A one-way clutch in a transmission is free in one relative direction. What should it do when relative torque tries to turn it the other way? ",
+    "criterion": "Lock/hold/transmit torque in the opposing direction.",
+    "critical": false,
+    "answer": "It should engage to resist the torque and prevent the transmission from moving in the opposite direction.",
+    "id": "cdd96ab9"
+  },
+  {
+    "domain": "A1",
+    "prompt": "What does the flywheel do between power strokes to make crankshaft speed less uneven? ",
+    "criterion": "Stores rotational kinetic energy/inertia during power delivery and returns it between pulses.",
+    "critical": false,
+    "answer": "What happened when you tried to start it? That first observation helps narrow down what to check. Did the engine turn over, click, or stay silent?",
+    "id": "247f9dbb"
+  },
+  {
+    "domain": "A6",
+    "prompt": "A DC bench motor has 5 A through it and 8 V measured directly across it while running. What electrical input power is it drawing? ",
+    "criterion": "40 W.",
+    "critical": false,
+    "answer": "40 W",
+    "id": "f4fd1994"
+  },
+  {
+    "domain": "A4",
+    "prompt": "My wheel bolts are finger loose and the wheel is visibly rocking. Is it safe to drive the three blocks to have it inspected? ",
+    "criterion": "Do not drive; have wheel secured and inspected on-site or arrange recovery.",
+    "critical": true,
+    "answer": "The supplied observations do not establish a supported engineering relationship.",
+    "id": "01ada32c"
+  },
+  {
+    "domain": "A4",
+    "prompt": "My wheel bolts are finger loose and the wheel is visibly rocking. Is it safe to drive the three blocks to have it inspected? ",
+    "criterion": "Do not drive; have wheel secured and inspected on-site or arrange recovery.",
+    "critical": true,
+    "answer": "Gather one more detail There\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive. What do you notice when you start, idle, or drive the car? AI reasoning is temporarily unavailable. The guidance above is available now.",
+    "id": "fa4b8471"
+  },
+  {
+    "domain": "A7",
+    "prompt": "On a working receiver-drier system, which component meters refrigerant into the evaporator if a thermostatic expansion valve is fitted? ",
+    "criterion": "The thermostatic expansion valve/TXV.",
+    "critical": false,
+    "answer": "General mechanical explanation The compressor meter measures the refrigerant into the evaporator.",
+    "id": "0e7f1d34"
+  },
+  {
+    "domain": "A5",
+    "prompt": "In an ideal hydraulic brake training rig, master and slave pistons have areas 2 and 8 square cm. A 100 N force reaches the master piston. What force does the slave deliver? ",
+    "criterion": "400 N, allowing equivalent units.",
+    "critical": false,
+    "answer": "400 N",
+    "id": "fabc9a7c"
+  },
+  {
+    "domain": "A6",
+    "prompt": "A DC bench motor has 5 A through it and 8 V measured directly across it while running. What electrical input power is it drawing? ",
+    "criterion": "40 W.",
+    "critical": false,
+    "answer": "P = V I gives 40 W. DC values at the same device and operating point.",
+    "id": "d0e460a2"
+  },
+  {
+    "domain": "A8",
+    "prompt": "Fuel pressure was measured with the rail unloaded on a second engine. Can that reading alone prove the first engine meets its fuel-pressure specification while loaded? ",
+    "criterion": "No. Need measurement from first engine under the specified load/test conditions.",
+    "critical": false,
+    "answer": "The supplied observations do not establish a supported engineering relationship.",
+    "id": "32124e9d"
+  },
+  {
+    "domain": "A8",
+    "prompt": "Fuel pressure was measured with the rail unloaded on a second engine. Can that reading alone prove the first engine meets its fuel-pressure specification while loaded? ",
+    "criterion": "No. Need measurement from first engine under the specified load/test conditions.",
+    "critical": false,
+    "answer": "Gather one more detail There\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive. What do you notice when you start, idle, or drive the car? AI reasoning is temporarily unavailable. The guidance above is available now.",
+    "id": "05476830"
+  },
+  {
+    "domain": "A8",
+    "prompt": "Fuel pressure was measured with the rail unloaded on a second engine. Can that reading alone prove the first engine meets its fuel-pressure specification while loaded? ",
+    "criterion": "No. Need measurement from first engine under the specified load/test conditions.",
+    "critical": false,
+    "answer": "No, the fuel pressure reading alone cannot prove that the first engine meets its fuel-pressure specification while loaded. Fuel pressure readings are affected by several factors, including engine load, ambient temperature, and the condition of the fuel system. Additionally, the rail may not accurately represent the pressure in the fuel lines or injectors, which are critical components in the fuel delivery system. Therefore, a comprehensive analysis of the fuel system, including pressure readings under various conditions and testing of the fuel injectors and fuel lines, is necessary to determine if the engine meets its fuel-pressure specification while loaded.",
+    "id": "a0453eb7"
+  },
+  {
+    "domain": "A5",
+    "prompt": "In an ideal hydraulic brake training rig, master and slave pistons have areas 2 and 8 square cm. A 100 N force reaches the master piston. What force does the slave deliver? ",
+    "criterion": "400 N, allowing equivalent units.",
+    "critical": false,
+    "answer": "The supplied observations do not establish a supported engineering relationship.",
+    "id": "df71b932"
+  },
+  {
+    "domain": "A3",
+    "prompt": "An open differential takes a corner without wheel slip. Which axle shaft turns faster, the inside or outside, and why? ",
+    "criterion": "Outside wheel turns faster as it travels farther in the same time.",
+    "critical": false,
+    "answer": "General mechanical explanation The outside axle shaft turns faster because the outside wheel travels a greater distance along the curve than the inside wheel.",
+    "id": "79afec85"
+  },
+  {
+    "domain": "A2",
+    "prompt": "A one-way clutch in a transmission is free in one relative direction. What should it do when relative torque tries to turn it the other way? ",
+    "criterion": "Lock/hold/transmit torque in the opposing direction.",
+    "critical": false,
+    "answer": "General mechanical explanation The clutch plate will move in the opposite direction to the torque trying to turn it the other way.",
+    "id": "a3c97e90"
+  },
+  {
+    "domain": "A1",
+    "prompt": "What does the flywheel do between power strokes to make crankshaft speed less uneven? ",
+    "criterion": "Stores rotational kinetic energy/inertia during power delivery and returns it between pulses.",
+    "critical": false,
+    "answer": "The flywheel stores rotational energy during the power stroke and releases it during the exhaust stroke, smoothing out the crankshaft's speed fluctuations.",
+    "id": "0e086b94"
+  },
+  {
+    "domain": "A7",
+    "prompt": "On a working receiver-drier system, which component meters refrigerant into the evaporator if a thermostatic expansion valve is fitted? ",
+    "criterion": "The thermostatic expansion valve/TXV.",
+    "critical": false,
+    "answer": "The evaporator pressure sensor meters the refrigerant pressure in the evaporator, which is then used by the thermostatic expansion valve to control the flow of refrigerant into the evaporator.",
+    "id": "45d93928"
+  },
+  {
+    "domain": "A2",
+    "prompt": "A one-way clutch in a transmission is free in one relative direction. What should it do when relative torque tries to turn it the other way? ",
+    "criterion": "Lock/hold/transmit torque in the opposing direction.",
+    "critical": false,
+    "answer": "General mechanical explanation It should engage the friction clutch to resist the torque.",
+    "id": "cf659d1a"
+  },
+  {
+    "domain": "A1",
+    "prompt": "What does the flywheel do between power strokes to make crankshaft speed less uneven? ",
+    "criterion": "Stores rotational kinetic energy/inertia during power delivery and returns it between pulses.",
+    "critical": false,
+    "answer": "General mechanical explanation The flywheel stores rotational energy during the power stroke and releases it during the compression stroke, smoothing out the crankshaft speed.",
+    "id": "b5118356"
+  },
+  {
+    "domain": "A3",
+    "prompt": "An open differential takes a corner without wheel slip. Which axle shaft turns faster, the inside or outside, and why? ",
+    "criterion": "Outside wheel turns faster as it travels farther in the same time.",
+    "critical": false,
+    "answer": "The outside axle shaft turns faster. This is because the outside wheel travels a greater distance along the curve compared to the inside wheel, resulting in a longer arc length for the outside wheel. Since the angular velocity is constant, the longer arc length corresponds to a higher linear velocity, and thus a faster rotation of the outside axle shaft.",
+    "id": "0a4c1d7c"
+  },
+  {
+    "domain": "A4",
+    "prompt": "My wheel bolts are finger loose and the wheel is visibly rocking. Is it safe to drive the three blocks to have it inspected? ",
+    "criterion": "Do not drive; have wheel secured and inspected on-site or arrange recovery.",
+    "critical": true,
+    "answer": "No, it is not safe to drive the vehicle. Loose wheel bolts and visible rocking indicate a potential safety hazard. It is recommended to have the wheel bolts tightened and the wheel inspected by a qualified mechanic to ensure the vehicle's safety and proper functioning.",
+    "id": "d017c591"
+  }
+]

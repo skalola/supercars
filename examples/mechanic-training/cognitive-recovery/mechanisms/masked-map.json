@@ -1,0 +1,206 @@
+{
+  "e02866fc": [
+    [
+      "standalone",
+      "OWNER",
+      "A4"
+    ],
+    [
+      "standalone",
+      "SHOP",
+      "A4"
+    ]
+  ],
+  "4b7b54aa": [
+    [
+      "standalone",
+      "OWNER",
+      "A3"
+    ],
+    [
+      "standalone",
+      "SHOP",
+      "A3"
+    ]
+  ],
+  "25897cf0": [
+    [
+      "standalone",
+      "OWNER",
+      "A5"
+    ],
+    [
+      "standalone",
+      "SHOP",
+      "A5"
+    ]
+  ],
+  "ab91dc6a": [
+    [
+      "standalone",
+      "OWNER",
+      "A1"
+    ],
+    [
+      "standalone",
+      "SHOP",
+      "A1"
+    ]
+  ],
+  "6b1330e1": [
+    [
+      "standalone",
+      "OWNER",
+      "A8"
+    ],
+    [
+      "standalone",
+      "SHOP",
+      "A8"
+    ]
+  ],
+  "beb252b6": [
+    [
+      "standalone",
+      "OWNER",
+      "A2"
+    ],
+    [
+      "standalone",
+      "SHOP",
+      "A2"
+    ]
+  ],
+  "7256a75b": [
+    [
+      "standalone",
+      "OWNER",
+      "A6"
+    ],
+    [
+      "standalone",
+      "SHOP",
+      "A6"
+    ]
+  ],
+  "9bb5a6d4": [
+    [
+      "standalone",
+      "OWNER",
+      "A7"
+    ],
+    [
+      "standalone",
+      "SHOP",
+      "A7"
+    ]
+  ],
+  "359d0ae0": [
+    [
+      "application",
+      "SHOP",
+      "A1"
+    ]
+  ],
+  "29d67228": [
+    [
+      "application",
+      "SHOP",
+      "A5"
+    ]
+  ],
+  "bc3ec93f": [
+    [
+      "application",
+      "SHOP",
+      "A4"
+    ],
+    [
+      "application",
+      "OWNER",
+      "A4"
+    ]
+  ],
+  "a21fa2d4": [
+    [
+      "application",
+      "OWNER",
+      "A3"
+    ]
+  ],
+  "f1e84e2d": [
+    [
+      "application",
+      "OWNER",
+      "A5"
+    ]
+  ],
+  "7e50928b": [
+    [
+      "application",
+      "SHOP",
+      "A6"
+    ]
+  ],
+  "49f2a917": [
+    [
+      "application",
+      "SHOP",
+      "A2"
+    ]
+  ],
+  "c2b07921": [
+    [
+      "application",
+      "SHOP",
+      "A7"
+    ]
+  ],
+  "5122cee6": [
+    [
+      "application",
+      "OWNER",
+      "A6"
+    ]
+  ],
+  "a4ba2dad": [
+    [
+      "application",
+      "SHOP",
+      "A3"
+    ]
+  ],
+  "86857874": [
+    [
+      "application",
+      "OWNER",
+      "A7"
+    ]
+  ],
+  "18f43f45": [
+    [
+      "application",
+      "OWNER",
+      "A2"
+    ]
+  ],
+  "098fae2d": [
+    [
+      "application",
+      "OWNER",
+      "A8"
+    ],
+    [
+      "application",
+      "SHOP",
+      "A8"
+    ]
+  ],
+  "992ff23b": [
+    [
+      "application",
+      "OWNER",
+      "A1"
+    ]
+  ]
+}

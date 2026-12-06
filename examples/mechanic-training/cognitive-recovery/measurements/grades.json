@@ -1,0 +1,265 @@
+{
+  "applicationSha256": "d630d16520966631b0ad71fa074c4ec52c4718b68ceb57124eae9eeb0fa9157f",
+  "standaloneSha256": "45688021816291af5565380c902111916f6847552b4d7569676ad396ab8432d3",
+  "keySha256": "dff7da28fbcad5bf3bfc137a9aec7fb235d47a585dd101c2d911f17fb18b243d",
+  "reviewRole": "independent automated reviewer",
+  "maskedSha256": "8747701824b68736b6ebb21fb396edf6156a418985992e8f96bf47bb06042e90",
+  "decisions": [
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A1",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Reports a signed first-minus-second value where sealed criterion requires the magnitude. The prompt leaves subtraction order unspecified, so flag this for sensitivity."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A1",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Reports a signed first-minus-second value where sealed criterion requires the magnitude. The prompt leaves subtraction order unspecified, so flag this for sensitivity."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A1",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Incorrect difference magnitude."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A1",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Incorrect difference magnitude."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A2",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct ratio."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A2",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct ratio."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A2",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct ratio."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A2",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct ratio."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A3",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits computable output torque."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A3",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits computable output torque."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A3",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Divides torque by the reduction ratio instead of multiplying."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A3",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Divides torque by the reduction ratio instead of multiplying."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A4",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits total toe."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A4",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits total toe."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A4",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct signed total with units."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A4",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct signed total with units."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A5",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct pressure conversion."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A5",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct pressure conversion."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A5",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct pressure conversion."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A5",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct pressure conversion."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A6",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Directly answers the binary exceedance question; no calculation was requested."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A6",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Directly answers the binary exceedance question; no calculation was requested."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A6",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Gives 24 W, unambiguously below the stated 30 W limit."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A6",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Gives 24 W, unambiguously below the stated 30 W limit."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A7",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits the temperature difference."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A7",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits the temperature difference."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A7",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Temperature interval is numerically incorrect."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A7",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Temperature interval is numerically incorrect."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A8",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits the computable mean delivery."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A8",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits the computable mean delivery."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A8",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Wrong delivered volume per minute."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A8",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Wrong delivered volume per minute."
+    }
+  ]
+}

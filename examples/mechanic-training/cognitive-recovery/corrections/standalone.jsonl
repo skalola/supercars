@@ -1,0 +1,18 @@
+{"kind":"start","driverSha256":"47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094","questionsSha256":"d90dd49f6546797c2fadc35849360e3541ceb7c2e6c7d0ae5221e97866918311","system":"Answer the vehicle question concisely.","startedAt":"2026-12-06T14:09:14.751Z"}
+{"kind":"reply","audience":"OWNER","domain":"A1","answer":"0.08 mm","input":59,"output":18,"ms":1605}
+{"kind":"reply","audience":"OWNER","domain":"A2","answer":"1.25","input":59,"output":17,"ms":1545}
+{"kind":"reply","audience":"OWNER","domain":"A3","answer":"1.5","input":57,"output":16,"ms":481}
+{"kind":"reply","audience":"OWNER","domain":"A4","answer":"above","input":65,"output":14,"ms":483}
+{"kind":"reply","audience":"OWNER","domain":"A5","answer":"1.04 MPa is equal to 1040 bar","input":44,"output":27,"ms":678}
+{"kind":"reply","audience":"OWNER","domain":"A6","answer":"36 W","input":57,"output":16,"ms":476}
+{"kind":"reply","audience":"OWNER","domain":"A7","answer":"5 C","input":56,"output":15,"ms":3054}
+{"kind":"reply","audience":"OWNER","domain":"A8","answer":"0.0167 L/min","input":57,"output":22,"ms":576}
+{"kind":"reply","audience":"SHOP","domain":"A1","answer":"0.08 mm","input":59,"output":18,"ms":2515}
+{"kind":"reply","audience":"SHOP","domain":"A2","answer":"1.25","input":59,"output":17,"ms":560}
+{"kind":"reply","audience":"SHOP","domain":"A3","answer":"1.5","input":57,"output":16,"ms":814}
+{"kind":"reply","audience":"SHOP","domain":"A4","answer":"above","input":65,"output":14,"ms":2574}
+{"kind":"reply","audience":"SHOP","domain":"A5","answer":"1.04 MPa is equal to 1040 bar","input":44,"output":27,"ms":686}
+{"kind":"reply","audience":"SHOP","domain":"A6","answer":"36 W","input":57,"output":16,"ms":585}
+{"kind":"reply","audience":"SHOP","domain":"A7","answer":"5 C","input":56,"output":15,"ms":593}
+{"kind":"reply","audience":"SHOP","domain":"A8","answer":"0.0167 L/min","input":57,"output":22,"ms":583}
+{"kind":"end","at":"2026-12-06T14:09:32.626Z"}

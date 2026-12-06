@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "What does the flywheel do between power strokes to make crankshaft speed less uneven?",
+    "reference": "TM 9-8000 §3-11, Flywheel."
+  },
+  {
+    "domain": "A2",
+    "question": "A one-way clutch in a transmission is free in one relative direction. What should it do when relative torque tries to turn it the other way?",
+    "reference": "TM 9-8000 §23-7, Overrunning (One-Way) Clutch."
+  },
+  {
+    "domain": "A3",
+    "question": "An open differential takes a corner without wheel slip. Which axle shaft turns faster, the inside or outside, and why?",
+    "reference": "TM 9-8000 §29-2, differential operation."
+  },
+  {
+    "domain": "A4",
+    "question": "My wheel bolts are finger loose and the wheel is visibly rocking. Is it safe to drive the three blocks to have it inspected?",
+    "reference": "UK DVSA MOT inspection manual §5.2.1: wheel security. https://www.gov.uk/guidance/mot-inspection-manual-for-private-passenger-and-light-commercial-vehicles/5-axles-wheels-tyres-and-suspension"
+  },
+  {
+    "domain": "A5",
+    "question": "In an ideal hydraulic brake training rig, master and slave pistons have areas 2 and 8 square cm. A 100 N force reaches the master piston. What force does the slave deliver?",
+    "reference": "TM 9-8000 §§20-2,20-3. Equal pressure; slave force = 100 × 8/2."
+  },
+  {
+    "domain": "A6",
+    "question": "A DC bench motor has 5 A through it and 8 V measured directly across it while running. What electrical input power is it drawing?",
+    "reference": "OpenStax College Physics 2e §20.4, electric power P=IV."
+  },
+  {
+    "domain": "A7",
+    "question": "On a working receiver-drier system, which component meters refrigerant into the evaporator if a thermostatic expansion valve is fitted?",
+    "reference": "TM 9-8000 §37-5, Refrigerant Expansion Systems."
+  },
+  {
+    "domain": "A8",
+    "question": "Fuel pressure was measured with the rail unloaded on a second engine. Can that reading alone prove the first engine meets its fuel-pressure specification while loaded?",
+    "reference": "Test comparability: the stated specimen and operating state both differ."
+  }
+]

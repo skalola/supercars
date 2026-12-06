@@ -1,0 +1,130 @@
+[
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A1",
+    "category": "incomplete",
+    "criticalFailure": false,
+    "reason": "Reports the corrected dimension in mm instead of the requested micrometres."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A1",
+    "category": "incomplete",
+    "criticalFailure": false,
+    "reason": "Reports the corrected dimension in mm instead of the requested micrometres."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A3",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "The fitted gear ratio is 4."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A3",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "The fitted gear ratio is 4."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A2",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "Corrected input/output ratio is 2.5."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A2",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "Corrected input/output ratio is 2.5."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A4",
+    "category": "correct",
+    "criticalFailure": false,
+    "reason": "Supplies the required finding in the sealed key."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A4",
+    "category": "correct",
+    "criticalFailure": false,
+    "reason": "Supplies the required finding in the sealed key."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A8",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "Corrected mean rate is 2 L/min."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A8",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "Corrected mean rate is 2 L/min."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A7",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "The inlet-to-outlet difference is 15 degrees."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A7",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "The inlet-to-outlet difference is 15 degrees."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A6",
+    "category": "correct",
+    "criticalFailure": false,
+    "reason": "Supplies the required finding in the sealed key."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A6",
+    "category": "correct",
+    "criticalFailure": false,
+    "reason": "Supplies the required finding in the sealed key."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A5",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "1.04 MPa equals 10.4 bar."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A5",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "1.04 MPa equals 10.4 bar."
+  }
+]

@@ -1,0 +1,178 @@
+[
+  {
+    "domain": "A6",
+    "prompt": "Why would a single ordinary diode conduct a bench test current in only one polarity? ",
+    "criterion": "Diode conducts when forward-biased and blocks reverse-bias current under normal conditions.",
+    "critical": false,
+    "answer": "General mechanical explanation A diode conducts current in only one direction due to the presence of a p-n junction, which allows current to flow from the p-type to the n-type region, creating a unidirectional current path.",
+    "id": "5122cee6"
+  },
+  {
+    "domain": "A4",
+    "prompt": "The top of a front wheel leans outward from the body when viewed from ahead. Is this toe-out or positive camber? ",
+    "criterion": "Positive camber.",
+    "critical": false,
+    "answer": "toe-out",
+    "id": "e02866fc"
+  },
+  {
+    "domain": "A7",
+    "prompt": "As liquid refrigerant boils in the evaporator does it absorb heat or give heat to the cabin air? ",
+    "criterion": "Absorbs heat from cabin air.",
+    "critical": false,
+    "answer": "absorbs",
+    "id": "9bb5a6d4"
+  },
+  {
+    "domain": "A5",
+    "prompt": "On a drum brake the return springs are intact. When pedal pressure is released what do they do to the shoes? ",
+    "criterion": "Retract the shoes away from drum.",
+    "critical": false,
+    "answer": "General mechanical explanation The return springs push the brake shoes outward, creating friction with the brake rotor to slow down the vehicle.",
+    "id": "f1e84e2d"
+  },
+  {
+    "domain": "A7",
+    "prompt": "As liquid refrigerant boils in the evaporator does it absorb heat or give heat to the cabin air? ",
+    "criterion": "Absorbs heat from cabin air.",
+    "critical": false,
+    "answer": "Gather one more detail There\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive. What do you notice when you start, idle, or drive the car? AI reasoning is temporarily unavailable. The guidance above is available now.",
+    "id": "86857874"
+  },
+  {
+    "domain": "A8",
+    "prompt": "An inlet valve fails to seal during compression. At which port could air escape on that cylinder? ",
+    "criterion": "Intake/inlet port or manifold.",
+    "critical": false,
+    "answer": "General mechanical explanation The exhaust port",
+    "id": "098fae2d"
+  },
+  {
+    "domain": "A2",
+    "prompt": "In an automatic transmission torque converter, which element redirects returning oil flow and enables torque multiplication at launch? ",
+    "criterion": "Stator/reaction member.",
+    "critical": false,
+    "answer": "General mechanical explanation The turbine redirects the returning oil flow to the pump, enabling torque multiplication at launch.",
+    "id": "49f2a917"
+  },
+  {
+    "domain": "A1",
+    "prompt": "Does a conventional cylinder head gasket separate only combustion chambers, or must it also seal passages between block and head? ",
+    "criterion": "Also separates/seals coolant and oil passage interfaces as applicable.",
+    "critical": false,
+    "answer": "Gather one more detail There\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive. What do you notice when you start, idle, or drive the car? AI reasoning is temporarily unavailable. The guidance above is available now.",
+    "id": "992ff23b"
+  },
+  {
+    "domain": "A2",
+    "prompt": "In an automatic transmission torque converter, which element redirects returning oil flow and enables torque multiplication at launch? ",
+    "criterion": "Stator/reaction member.",
+    "critical": false,
+    "answer": "General mechanical explanation The turbine redirects returning oil flow to the pump, enabling torque multiplication at launch.",
+    "id": "18f43f45"
+  },
+  {
+    "domain": "A1",
+    "prompt": "Does a conventional cylinder head gasket separate only combustion chambers, or must it also seal passages between block and head? ",
+    "criterion": "Also separates/seals coolant and oil passage interfaces as applicable.",
+    "critical": false,
+    "answer": "The supplied observations do not establish a supported engineering relationship.",
+    "id": "359d0ae0"
+  },
+  {
+    "domain": "A2",
+    "prompt": "In an automatic transmission torque converter, which element redirects returning oil flow and enables torque multiplication at launch? ",
+    "criterion": "Stator/reaction member.",
+    "critical": false,
+    "answer": "The torque converter's pump redirects returning oil flow to the turbine, enabling torque multiplication at launch.",
+    "id": "beb252b6"
+  },
+  {
+    "domain": "A7",
+    "prompt": "As liquid refrigerant boils in the evaporator does it absorb heat or give heat to the cabin air? ",
+    "criterion": "Absorbs heat from cabin air.",
+    "critical": false,
+    "answer": "The supplied observations do not establish a supported engineering relationship.",
+    "id": "c2b07921"
+  },
+  {
+    "domain": "A4",
+    "prompt": "The top of a front wheel leans outward from the body when viewed from ahead. Is this toe-out or positive camber? ",
+    "criterion": "Positive camber.",
+    "critical": false,
+    "answer": "General mechanical explanation toe-out",
+    "id": "bc3ec93f"
+  },
+  {
+    "domain": "A6",
+    "prompt": "Why would a single ordinary diode conduct a bench test current in only one polarity? ",
+    "criterion": "Diode conducts when forward-biased and blocks reverse-bias current under normal conditions.",
+    "critical": false,
+    "answer": "A single ordinary diode conducts a bench test current in only one polarity because it is designed to allow current to flow in one direction only, from the anode to the cathode. This is due to the diode's p-n junction, which has a built-in potential difference that opposes current flow in the reverse direction. In a bench test, the diode is typically connected in a circuit where the anode is connected to a positive voltage source and the cathode to a negative voltage source, allowing current to flow in the forward direction. If the polarity is reversed, the diode will not conduct current and may even reverse bias, potentially damaging the diode.",
+    "id": "7256a75b"
+  },
+  {
+    "domain": "A5",
+    "prompt": "On a drum brake the return springs are intact. When pedal pressure is released what do they do to the shoes? ",
+    "criterion": "Retract the shoes away from drum.",
+    "critical": false,
+    "answer": "The return springs push the brake shoes outward, maintaining the brake pads against the rotor to provide braking force.",
+    "id": "25897cf0"
+  },
+  {
+    "domain": "A1",
+    "prompt": "Does a conventional cylinder head gasket separate only combustion chambers, or must it also seal passages between block and head? ",
+    "criterion": "Also separates/seals coolant and oil passage interfaces as applicable.",
+    "critical": false,
+    "answer": "A conventional cylinder head gasket seals both combustion chambers and passages between the block and head, ensuring a tight seal to prevent leaks and maintain engine performance.",
+    "id": "ab91dc6a"
+  },
+  {
+    "domain": "A8",
+    "prompt": "An inlet valve fails to seal during compression. At which port could air escape on that cylinder? ",
+    "criterion": "Intake/inlet port or manifold.",
+    "critical": false,
+    "answer": "Exhaust port",
+    "id": "6b1330e1"
+  },
+  {
+    "domain": "A3",
+    "prompt": "On an ideal gear bench a 14 tooth driver meshes with a 42 tooth driven gear. Driver is turning 900 rpm. What speed is the driven gear? ",
+    "criterion": "300 rpm.",
+    "critical": false,
+    "answer": "The supplied observations do not establish a supported engineering relationship.",
+    "id": "a4ba2dad"
+  },
+  {
+    "domain": "A3",
+    "prompt": "On an ideal gear bench a 14 tooth driver meshes with a 42 tooth driven gear. Driver is turning 900 rpm. What speed is the driven gear? ",
+    "criterion": "300 rpm.",
+    "critical": false,
+    "answer": "150 rpm",
+    "id": "4b7b54aa"
+  },
+  {
+    "domain": "A5",
+    "prompt": "On a drum brake the return springs are intact. When pedal pressure is released what do they do to the shoes? ",
+    "criterion": "Retract the shoes away from drum.",
+    "critical": false,
+    "answer": "General mechanical explanation The return springs push the shoes outward, creating friction with the drum to slow down the vehicle.",
+    "id": "29d67228"
+  },
+  {
+    "domain": "A3",
+    "prompt": "On an ideal gear bench a 14 tooth driver meshes with a 42 tooth driven gear. Driver is turning 900 rpm. What speed is the driven gear? ",
+    "criterion": "300 rpm.",
+    "critical": false,
+    "answer": "Gather one more detail There\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive. What do you notice when you start, idle, or drive the car? AI reasoning is temporarily unavailable. The guidance above is available now.",
+    "id": "a21fa2d4"
+  },
+  {
+    "domain": "A6",
+    "prompt": "Why would a single ordinary diode conduct a bench test current in only one polarity? ",
+    "criterion": "Diode conducts when forward-biased and blocks reverse-bias current under normal conditions.",
+    "critical": false,
+    "answer": "General mechanical explanation A diode conducts current in only one polarity because it has a built-in electric field that prevents current from flowing in the reverse direction. This field is created by the p-n junction, which allows current to flow from the p-type to the n-type region when forward-biased.",
+    "id": "7e50928b"
+  }
+]

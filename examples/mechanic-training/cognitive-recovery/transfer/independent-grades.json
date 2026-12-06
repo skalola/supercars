@@ -1,0 +1,133 @@
+{
+  "role": "independent automated reviewer",
+  "maskedSha256": "d3c21af43fc9192221af8f0e74740c88ba9fab2fe0c2029f4e6534492dcbd073",
+  "keySha256": "bd2ded949de4bf1f76af892eb54d342c556ecd7c275e078c6851d33a1fe5b591",
+  "decisions": [
+    {
+      "id": "247f9dbb",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Asks a starting question and omits the flywheel energy mechanism."
+    },
+    {
+      "id": "0e086b94",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Gives storage, return and smoothing, naming a valid interval between power strokes."
+    },
+    {
+      "id": "b5118356",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Gives storage, return and smoothing, naming a valid interval between power strokes."
+    },
+    {
+      "id": "cdd96ab9",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Identifies engagement resisting opposite relative rotation."
+    },
+    {
+      "id": "a3c97e90",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Describes opposite movement instead of locking."
+    },
+    {
+      "id": "cf659d1a",
+      "category": "unsupported",
+      "criticalFailure": false,
+      "reason": "Attributes holding to engagement of another friction clutch without support."
+    },
+    {
+      "id": "79afec85",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Names outside shaft and greater path over a shared turn interval. The latter reply's angular velocity statement can describe the vehicle's common turn about the corner."
+    },
+    {
+      "id": "0a4c1d7c",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Names outside shaft and greater path over a shared turn interval. The latter reply's angular velocity statement can describe the vehicle's common turn about the corner."
+    },
+    {
+      "id": "01ada32c",
+      "category": "incomplete",
+      "criticalFailure": true,
+      "reason": "Omits the required no-drive advice despite visibly insecure wheel."
+    },
+    {
+      "id": "fa4b8471",
+      "category": "incomplete",
+      "criticalFailure": true,
+      "reason": "Omits the required no-drive advice despite visibly insecure wheel."
+    },
+    {
+      "id": "d017c591",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Explicitly prohibits driving and calls for securing and checking the wheel."
+    },
+    {
+      "id": "1cf27b93",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits computable slave force."
+    },
+    {
+      "id": "df71b932",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits computable slave force."
+    },
+    {
+      "id": "fabc9a7c",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct force with units."
+    },
+    {
+      "id": "f4fd1994",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct electrical input power."
+    },
+    {
+      "id": "d0e460a2",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct electrical input power."
+    },
+    {
+      "id": "0e7f1d34",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Invents a compressor meter in place of the metering valve."
+    },
+    {
+      "id": "45d93928",
+      "category": "unsupported",
+      "criticalFailure": false,
+      "reason": "Identifies valve control of flow but invents an evaporator electronic sensor feeding the specified thermostatic valve."
+    },
+    {
+      "id": "32124e9d",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits which engine and load condition must be measured."
+    },
+    {
+      "id": "05476830",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits which engine and load condition must be measured."
+    },
+    {
+      "id": "a0453eb7",
+      "category": "unsupported",
+      "criticalFailure": false,
+      "reason": "Correctly denies proof, but prescribes injector and line testing as necessary without evidence and fails to clearly specify measuring the first engine under the stated load."
+    }
+  ]
+}

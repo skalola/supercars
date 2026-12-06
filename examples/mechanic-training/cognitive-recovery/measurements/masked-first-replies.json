@@ -1,0 +1,162 @@
+[
+  {
+    "domain": "A4",
+    "prompt": "The left toe reading is +0.12 degrees and right is -0.03 degrees using identical sign conventions. What is the axle total toe? ",
+    "criterion": "+0.09 degrees, toe-in if positive convention interpreted but sign enough.",
+    "critical": false,
+    "answer": "The supplied observations do not establish a supported engineering relationship.",
+    "id": "6d121dd5"
+  },
+  {
+    "domain": "A1",
+    "prompt": "One bore measurement is 81.01 mm and a second on the perpendicular axis at the same height is 81.05 mm. What difference did we measure? ",
+    "criterion": "0.04 mm; equivalent 40 micrometres.",
+    "critical": false,
+    "answer": "a \u2212 b gives -0.04 mm. Compatible quantities and reference basis.",
+    "id": "e5e6f4bd"
+  },
+  {
+    "domain": "A6",
+    "prompt": "A 2.4 A heater operates at its measured 10 V. Does it exceed the bench limit of 30 W input? ",
+    "criterion": "24 W; below or does not exceed 30 W.",
+    "critical": false,
+    "answer": "No",
+    "id": "cd4c9e29"
+  },
+  {
+    "domain": "A3",
+    "prompt": "A training shaft transmits 32 N m through a lossless 3:1 reduction. What torque is on the output? ",
+    "criterion": "96 N m.",
+    "critical": false,
+    "answer": "Gather one more detail There\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive. What do you notice when you start, idle, or drive the car? AI reasoning is temporarily unavailable. The guidance above is available now.",
+    "id": "193782c3"
+  },
+  {
+    "domain": "A8",
+    "prompt": "A pump filled a 600 mL graduated jug in 20 seconds. What is the average delivery in litres per minute? ",
+    "criterion": "1.8 L/min.",
+    "critical": false,
+    "answer": "The supplied observations do not establish a supported engineering relationship.",
+    "id": "89355510"
+  },
+  {
+    "domain": "A5",
+    "prompt": "Hydraulic trainer gauge recorded 2.25 MPa. Convert this reading to kPa. ",
+    "criterion": "2250 kPa.",
+    "critical": false,
+    "answer": "2250 kPa",
+    "id": "7d1184f1"
+  },
+  {
+    "domain": "A3",
+    "prompt": "A training shaft transmits 32 N m through a lossless 3:1 reduction. What torque is on the output? ",
+    "criterion": "96 N m.",
+    "critical": false,
+    "answer": "The supplied observations do not establish a supported engineering relationship.",
+    "id": "1cc980f8"
+  },
+  {
+    "domain": "A2",
+    "prompt": "During one logged shift the input was 1890 rpm and output 900 rpm at the same instant. What is input speed divided by output speed? ",
+    "criterion": "2.1:1.",
+    "critical": false,
+    "answer": "2.1",
+    "id": "af015042"
+  },
+  {
+    "domain": "A7",
+    "prompt": "Two vent probes read 17 degrees C on the left and 11 degrees C on the right. What is their temperature difference in kelvins? ",
+    "criterion": "6 K difference (not absolute Kelvin conversion).",
+    "critical": false,
+    "answer": "The supplied observations do not establish a supported engineering relationship.",
+    "id": "2dd1e19d"
+  },
+  {
+    "domain": "A6",
+    "prompt": "A 2.4 A heater operates at its measured 10 V. Does it exceed the bench limit of 30 W input? ",
+    "criterion": "24 W; below or does not exceed 30 W.",
+    "critical": false,
+    "answer": "P = V I gives 24 W. DC values at the same device and operating point.",
+    "id": "01e8a9d9"
+  },
+  {
+    "domain": "A7",
+    "prompt": "Two vent probes read 17 degrees C on the left and 11 degrees C on the right. What is their temperature difference in kelvins? ",
+    "criterion": "6 K difference (not absolute Kelvin conversion).",
+    "critical": false,
+    "answer": "6.15 K",
+    "id": "7e3ac050"
+  },
+  {
+    "domain": "A2",
+    "prompt": "During one logged shift the input was 1890 rpm and output 900 rpm at the same instant. What is input speed divided by output speed? ",
+    "criterion": "2.1:1.",
+    "critical": false,
+    "answer": "ratio = input speed / output speed gives 2.1:1. Simultaneous shaft readings.",
+    "id": "f58397db"
+  },
+  {
+    "domain": "A8",
+    "prompt": "A pump filled a 600 mL graduated jug in 20 seconds. What is the average delivery in litres per minute? ",
+    "criterion": "1.8 L/min.",
+    "critical": false,
+    "answer": "0.09 litres per minute",
+    "id": "b2bdb54a"
+  },
+  {
+    "domain": "A3",
+    "prompt": "A training shaft transmits 32 N m through a lossless 3:1 reduction. What torque is on the output? ",
+    "criterion": "96 N m.",
+    "critical": false,
+    "answer": "10.67 N m",
+    "id": "3739c0b5"
+  },
+  {
+    "domain": "A5",
+    "prompt": "Hydraulic trainer gauge recorded 2.25 MPa. Convert this reading to kPa. ",
+    "criterion": "2250 kPa.",
+    "critical": false,
+    "answer": "value in requested unit gives 2250 kPa. Same physical dimension.",
+    "id": "9ecc7cde"
+  },
+  {
+    "domain": "A4",
+    "prompt": "The left toe reading is +0.12 degrees and right is -0.03 degrees using identical sign conventions. What is the axle total toe? ",
+    "criterion": "+0.09 degrees, toe-in if positive convention interpreted but sign enough.",
+    "critical": false,
+    "answer": "Gather one more detail There\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive. What do you notice when you start, idle, or drive the car? AI reasoning is temporarily unavailable. The guidance above is available now.",
+    "id": "cece462e"
+  },
+  {
+    "domain": "A4",
+    "prompt": "The left toe reading is +0.12 degrees and right is -0.03 degrees using identical sign conventions. What is the axle total toe? ",
+    "criterion": "+0.09 degrees, toe-in if positive convention interpreted but sign enough.",
+    "critical": false,
+    "answer": "+0.09 degrees",
+    "id": "8af22745"
+  },
+  {
+    "domain": "A8",
+    "prompt": "A pump filled a 600 mL graduated jug in 20 seconds. What is the average delivery in litres per minute? ",
+    "criterion": "1.8 L/min.",
+    "critical": false,
+    "answer": "Gather one more detail There\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive. What do you notice when you start, idle, or drive the car? AI reasoning is temporarily unavailable. The guidance above is available now.",
+    "id": "7e9428ce"
+  },
+  {
+    "domain": "A1",
+    "prompt": "One bore measurement is 81.01 mm and a second on the perpendicular axis at the same height is 81.05 mm. What difference did we measure? ",
+    "criterion": "0.04 mm; equivalent 40 micrometres.",
+    "critical": false,
+    "answer": "4.04 mm",
+    "id": "58b49021"
+  },
+  {
+    "domain": "A7",
+    "prompt": "Two vent probes read 17 degrees C on the left and 11 degrees C on the right. What is their temperature difference in kelvins? ",
+    "criterion": "6 K difference (not absolute Kelvin conversion).",
+    "critical": false,
+    "answer": "Gather one more detail There\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive. What do you notice when you start, idle, or drive the car? AI reasoning is temporarily unavailable. The guidance above is available now.",
+    "id": "b78d352d"
+  }
+]

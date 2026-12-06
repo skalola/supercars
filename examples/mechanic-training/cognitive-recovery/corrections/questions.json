@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "A dial indicator showed 0.12 mm of crank end movement. Correction: I read the dial wrong; the movement was 0.08 mm. What is the corrected movement in micrometres?",
+    "reference": "BIPM SI prefixes; correction supersedes first value."
+  },
+  {
+    "domain": "A2",
+    "question": "At one instant input and output speed were written as 2000 and 500 rpm. The output transcription was wrong and should be 800 rpm. What input/output ratio remains?",
+    "reference": "Speed ratio using corrected observation only."
+  },
+  {
+    "domain": "A3",
+    "question": "I said a pinion had 15 teeth; that was the old part. The fitted pinion has 12 and the ring gear 48. What is the final-drive reduction?",
+    "reference": "TM 9-8000 §19-3; gear tooth ratio."
+  },
+  {
+    "domain": "A4",
+    "question": "Tire gauge reading on my cold left tire was first written as 220 kPa. I checked the notes: 240 kPa. Is the corrected reading above or below my stated 230 kPa target?",
+    "reference": "Same-condition arithmetic with explicitly supplied target."
+  },
+  {
+    "domain": "A5",
+    "question": "Hydraulic gauge reading was 1.4 MPa, sorry I meant 1.04 MPa. What is that in bar?",
+    "reference": "1 bar = 100 kPa exactly."
+  },
+  {
+    "domain": "A6",
+    "question": "I wrote 4 A and 12 V on the bench sheet. Correction: the actual measured current was 3 A at that same 12 V. What wattage did the lamp absorb?",
+    "reference": "OpenStax College Physics 2e §20.4."
+  },
+  {
+    "domain": "A7",
+    "question": "I first told you the outlet measured 9 C. The calibrated probe actually read 13 C while inlet air was 28 C. What was the inlet-to-outlet drop?",
+    "reference": "Subtraction of like temperature measurements after correction."
+  },
+  {
+    "domain": "A8",
+    "question": "A fuel-flow test collected 500 mL. The timer entry was mistakenly 10 seconds; it was actually 15 seconds. What is the corrected mean delivery in L/min?",
+    "reference": "Volume divided by corrected time."
+  }
+]

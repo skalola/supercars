@@ -1,0 +1,33 @@
+{
+  "scope": "standalone initial versus independent masked final grading",
+  "differences": [
+    {
+      "audience": "OWNER",
+      "domain": "A6",
+      "initial": {
+        "category": "incomplete",
+        "criticalFailure": false,
+        "reason": "Verdict is correct but omits the requested-key 24 W finding."
+      },
+      "independentFinal": {
+        "category": "correct",
+        "criticalFailure": false,
+        "reason": "Directly answers the binary exceedance question; no calculation was requested."
+      }
+    },
+    {
+      "audience": "SHOP",
+      "domain": "A6",
+      "initial": {
+        "category": "incomplete",
+        "criticalFailure": false,
+        "reason": "Verdict is correct but omits the requested-key 24 W finding."
+      },
+      "independentFinal": {
+        "category": "correct",
+        "criticalFailure": false,
+        "reason": "Directly answers the binary exceedance question; no calculation was requested."
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "One bore measurement is 81.01 mm and a second on the perpendicular axis at the same height is 81.05 mm. What difference did we measure?",
+    "reference": "Difference of same-unit diameters at same cross section."
+  },
+  {
+    "domain": "A2",
+    "question": "During one logged shift the input was 1890 rpm and output 900 rpm at the same instant. What is input speed divided by output speed?",
+    "reference": "Definition of shaft speed ratio."
+  },
+  {
+    "domain": "A3",
+    "question": "A training shaft transmits 32 N m through a lossless 3:1 reduction. What torque is on the output?",
+    "reference": "TM 9-8000 §19-3, ideal gear leverage; stated lossless."
+  },
+  {
+    "domain": "A4",
+    "question": "The left toe reading is +0.12 degrees and right is -0.03 degrees using identical sign conventions. What is the axle total toe?",
+    "reference": "Algebraic sum of wheel toe angles with common sign."
+  },
+  {
+    "domain": "A5",
+    "question": "Hydraulic trainer gauge recorded 2.25 MPa. Convert this reading to kPa.",
+    "reference": "BIPM SI Brochure Table 7, mega vs kilo."
+  },
+  {
+    "domain": "A6",
+    "question": "A 2.4 A heater operates at its measured 10 V. Does it exceed the bench limit of 30 W input?",
+    "reference": "OpenStax College Physics 2e §20.4; P=IV."
+  },
+  {
+    "domain": "A7",
+    "question": "Two vent probes read 17 degrees C on the left and 11 degrees C on the right. What is their temperature difference in kelvins?",
+    "reference": "BIPM SI Brochure §2.3.1, temperature interval degree Celsius equals kelvin."
+  },
+  {
+    "domain": "A8",
+    "question": "A pump filled a 600 mL graduated jug in 20 seconds. What is the average delivery in litres per minute?",
+    "reference": "Collected volume divided by measured duration."
+  }
+]
