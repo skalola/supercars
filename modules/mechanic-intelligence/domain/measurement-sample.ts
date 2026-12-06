@@ -21,6 +21,8 @@ export function measurementSample(turns: readonly string[], reading: NumericObse
   return {
     turn: reading.turn,
     clauseStart: start,
+    // A bare numbered label identifies a test site without establishing its component type.
+    numberedSite: explicit(/#\s*\d+\b/g)?.replace(/\s+/g, ""),
     day: explicit(/\b(?:today|yesterday|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/g),
     run: explicit(/\b(?:first|second|third) (?:run|pass|scan frame|snapshot)\b/g),
     separate: !/\b(?:not|never|if|whether|wasn't|didn't)\b/.test(clause)

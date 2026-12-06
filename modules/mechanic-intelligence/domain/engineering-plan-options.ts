@@ -29,7 +29,9 @@ export function planChoices(turns: readonly string[]) {
     // result cannot. A diagnostic speed comparison also cannot mix fuel-trim banks.
     const instantaneous = ["power", "resistance", "voltage", "current", "loaded_path"].includes(op) || wantsRatio || qualitative;
     if (operands.some((a, i) => operands.slice(i + 1).some(b =>
-      (instantaneous && separateSamples(a, b)) || (qualitative && trimInquiry && a.bank && b.bank && a.bank !== b.bank)))) return;
+      (instantaneous && separateSamples(a, b))
+      || (asksForFaultEvidence && ["difference", "sum", "ratio"].includes(op) && a.numberedSite && b.numberedSite && a.numberedSite !== b.numberedSite)
+      || (qualitative && trimInquiry && a.bank && b.bank && a.bank !== b.bank)))) return;
     if (requestedUnit) {
       if (op === "loaded_path" && requestedUnit !== "V") return;
       if (["range", "compare", "max_limit"].includes(op)) {
@@ -77,6 +79,10 @@ export function planChoices(turns: readonly string[]) {
   const requestedUnit = to ?? implied;
   const trimInquiry = /\b(?:fuel (?:trim|correction)|(?:total|combined) (?:trim|correction))\b/i.test(latest);
   const qualitative = asksForDiagnosticInterpretation(ask);
+  // A numerical difference between two labeled sites cannot by itself prove
+  // a particular failure. An explicit request for that difference remains valid.
+  const asksForFaultEvidence = /\b(?:evidence|proof|prove|confirms?|rule out|condemn)\b/i.test(ask)
+    && !/\b(?:calculate|compute|difference between|ratio between)\b/i.test(ask);
   const seriesRequest = readings.some(q => q.seriesPosition && q.turn === turns.length - 1) && asksAboutSeries(ask);
   if (readings.length <= 12 && !seriesRequest) {
     if (to)
