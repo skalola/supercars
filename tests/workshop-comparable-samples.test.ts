@@ -86,11 +86,15 @@ test("instantaneous calculations exclude changes of test conditions between read
 
 test("a denied or hypothetical transition does not taint a paired sample", () => {
   for (const note of ["I never moved the throttle.", "If I changed the load the current might vary.", "I did not change the load."]) {
-    const pair = "Same scan frame: input 1650 rpm. " + note + " Output was 550 rev/min. What is the measured gear ratio?";
+    const pair = note + " Same scan frame: input 1650 rpm and output 550 rev/min. What is the measured gear ratio?";
     assert.ok(planChoices([pair]).choices.includes("ratio q0 q1"), note);
   }
   const unverified = "Input was 1650 rpm. Output was 550 rpm. What is the measured ratio?";
   assert.ok(!planChoices([unverified]).choices.some(c => c.startsWith("ratio ")));
+  const separateList = "Input was 1650 rpm. A simultaneous scan recorded engine 1400 rpm and output 550 rpm. What is the measured ratio?";
+  assert.ok(!planChoices([separateList]).choices.includes("ratio q0 q2"));
+  const denied = "Input was 1650 rpm and output was 550 rpm. Both readings were not captured together. What is the measured ratio?";
+  assert.ok(!planChoices([denied]).choices.some(c => c.startsWith("ratio ")));
   const newEvent = ["I logged 10500 mV across the heater.", "I raised the load.", "I logged 2 A. What electrical power is it using?"];
   assert.deepEqual(planChoices(newEvent).choices, []);
 });

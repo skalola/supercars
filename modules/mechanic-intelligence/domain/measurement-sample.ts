@@ -60,15 +60,21 @@ export function shaftPairingConfirmed(turns: readonly string[], first: NumericOb
   // Scope pairing evidence to the sentences containing these two readings.
   // A proposed recheck or a different pair in the conversation cannot supply it.
   const pairing = /\b(?:simultaneous(?:ly)?|(?:same|one|single) (?:scan frame|sample|snapshot|instant|operating point|steady hold)|(?:captured|logged|recorded|measured) (?:them |both )?together|at the same time)\b/;
-  for (const turn of new Set([first.turn, second.turn])) {
-    const local = [first, second].filter(r => r.turn === turn);
-    for (const span of locatedWorkshopReport(turns[turn])) {
-      if (span.role !== "observation" || !local.some(r => r.start >= span.start && r.end <= span.end)) continue;
-      const match = pairing.exec(span.text);
-      if (match && !/\b(?:not|never|weren't|wasn't|without)\b[^,;]*$/.test(span.text.slice(0, match.index))) return true;
-    }
+  // A scan list qualifies only the readings inside it. Do not borrow a shaft
+  // from a different list or from a previously reported operating point.
+  if (first.turn !== second.turn) return false;
+  let paired = false;
+  for (const span of locatedWorkshopReport(turns[first.turn])) {
+    if (span.role !== "observation") continue;
+    const marker = pairing.exec(span.text);
+    if (!marker) continue;
+    const contains = (r: NumericObservation) => r.start >= span.start && r.end <= span.end;
+    const declaresBoth = /\bboth (?:shaft )?(?:speeds|readings|measurements)\b/.test(span.text);
+    if (!(contains(first) && contains(second)) && !declaresBoth) continue;
+    if (/\b(?:not|never|weren't|wasn't|without)\b[^,;]*$/.test(span.text.slice(0, marker.index))) return false;
+    paired = true;
   }
-  return false;
+  return paired;
 }
 
 export function unmatchedShaftRatio(report: string, question: string) {
@@ -85,7 +91,8 @@ export function unmatchedShaftRatio(report: string, question: string) {
   if (!shaftPairingConfirmed(turns, speeds[0], speeds[1])) {
     return {
       title: "Confirm whether these speeds were measured together",
-      detail: "An input-to-output ratio requires simultaneous shaft speeds. Were both readings captured in the same scan frame at the operating point of interest?",
+      detail: "An input-to-output ratio requires simultaneous shaft speeds.",
+      question: "Were both readings captured in the same scan frame at the operating point of interest?",
       urgency: "UNDETERMINED" as const, sources: [],
     };
   }
