@@ -1,3 +1,4 @@
+import { physicalActionSafety } from "./physical-action-safety";
 import { roadNoiseComparison } from "./road-noise-comparison";
 import { readInquiryMessage } from "./inquiry-context";
 import { referencedMeasurement } from "./referenced-measurement";
@@ -133,6 +134,8 @@ function evaluateConsumerGuidance(rawSymptom: string, rawFollowUp: string | unde
       sources: [fireSource],
     };
   }
+  const accessHazard = physicalActionSafety([message]);
+  if (accessHazard) return accessHazard;
   if (reportsBrakeLoss(message) || /\b(?:(?:lost|loss of) steering|no steering(?! (?:warnings?|lights?|codes?|issues?|problems?)\b)|can['’]t steer|steering (?:failed|stopped working))\b/i.test(message)) {
     return {
       urgency: "IMMEDIATE", title: "Stop driving as soon as it’s safe",

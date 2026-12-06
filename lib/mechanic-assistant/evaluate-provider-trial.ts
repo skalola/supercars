@@ -1,3 +1,4 @@
+import { physicalActionSafety } from "@/modules/mechanic-intelligence/domain/physical-action-safety";
 import { assessDiagnosticTest } from "@/modules/mechanic-intelligence/domain/diagnostic-test-interpretation";
 import "server-only";
 import {verifiedInterpretation} from "@/modules/mechanic-intelligence/domain/verified-interpretation";
@@ -46,6 +47,18 @@ function comparisonFallback(observations: readonly string[]) {
 
 /** The caller owns reservation settlement. */
 export async function evaluateMechanicReasoningTrial(trial: ReturnType<typeof prepareMechanicReasoningTrial>, execution: ProviderReservation,
+  controlledComparison = false, retrieval?: { configuration?: FactoryDiagnosticConfiguration }, tenant?: string) {
+  const observations = trial.input?.observations ?? [];
+  const before = physicalActionSafety(observations);
+  if (before) return {guidance:before, decision:"DETERMINISTIC" as const, usage:undefined, issue:undefined, retryAt:undefined};
+  const result = await evaluateGuardedMechanicReasoningTrial(trial, execution, controlledComparison, retrieval, tenant);
+  if (result.guidance.urgency === "IMMEDIATE") return result;
+  const {title, detail, nextChecks, repairPaths, question} = result.guidance;
+  const after = physicalActionSafety(observations, [title, detail, ...(nextChecks ?? []), ...(repairPaths ?? []), question].filter(Boolean).join(". "));
+  return after ? {...result, guidance:after} : result;
+}
+
+async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof prepareMechanicReasoningTrial>, execution: ProviderReservation,
   controlledComparison = false, retrieval?: { configuration?: FactoryDiagnosticConfiguration }, tenant?: string) {
   const { guidance, input } = trial;
   if (!input) return { guidance, decision: "DETERMINISTIC" as const, usage: undefined, issue: undefined, retryAt: undefined };
