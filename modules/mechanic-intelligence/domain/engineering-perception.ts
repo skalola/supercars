@@ -93,7 +93,7 @@ export function engineeringObservationState(turns: readonly string[]) {
         updates[0] !== next) continue;
       const candidates = readings.filter(q => (q.turn < turn || q.turn === turn && q.start < marker.index) &&
         !superseded.has(q.id) && compatible(q, next) && bound(q) === bound(next));
-      const named = (q: NumericObservation) => {
+      const named = (q: NumericObservation): readonly string[] => {
         const phrase = turns[q.turn].slice(0,q.start).split(/[;!?:]|\.(?!\d)/).at(-1) ?? "";
         return phrase.toLowerCase().match(/\b(?:left|right|front|rear|inlet|outlet|intake|exhaust|bank [12]|cylinder \d+|input|output|loaded|unloaded)\b/g) ?? [];
       };
