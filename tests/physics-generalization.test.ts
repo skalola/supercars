@@ -199,3 +199,19 @@ test("a driven voltage-divider graph exposes the requested node voltage or branc
     /1 A/,
   );
 });
+
+test("exact scalar conversions retain the objective learning route while estimates and intervals retain their shape", async () => {
+  const {resolveQuantityRequest} = await import("../modules/mechanic-intelligence/domain/engineering-quantity-request");
+  for (const audience of ["OWNER","SHOP"] as const) {
+    for (const inquiry of ["Convert 1.625 bar to Pa","Convert 8.125 L to m³","Convert 2.75 yd to m","Convert 9.25 °C to K"]) {
+      assert.equal(resolveEngineeringRequest([inquiry],audience),undefined);
+    }
+    assert.match(resolveEngineeringRequest(["Convert approximately 2 bar to Pa"],audience)?.title ?? "",/approximately.*200000 Pa/i);
+    assert.match(resolveEngineeringRequest(["Convert 1–2 bar to Pa"],audience)?.title ?? "",/100000–200000 Pa/);
+    const wrong=["Convert 2 bar to V"];
+    const rejection=resolveEngineeringRequest(wrong,audience) ?? resolveQuantityRequest(wrong,audience);
+    assert.equal(rejection?.status,"MISSING_EVIDENCE");
+    assert.match(rejection.title,/pressure.*voltage/);
+    assert.deepEqual(rejection.calculations,[]);
+  }
+});

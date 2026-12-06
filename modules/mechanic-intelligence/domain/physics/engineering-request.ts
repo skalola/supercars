@@ -1,4 +1,6 @@
 import { engineeringBasis } from "../engineering-tools";
+import { directUnitConversion } from "../engineering-perception";
+import { units } from "../engineering-units";
 import { resolveQuantityRequest } from "../engineering-quantity-request";
 import { resolveCircuitRequest } from "../circuit-request-result";
 import { verifiedInterpretation } from "../verified-interpretation";
@@ -30,6 +32,10 @@ export function resolveEngineeringRequest(
     )
   )
     return;
+  // The existing single-observation route checks source permission and can reuse
+  // a published conversion. Its before/after receipts share one numeric contract.
+  const scalar = directUnitConversion(turns);
+  if (scalar && units[scalar.from] === units[scalar.to]) return;
   const p = describeProblem(turns);
   if (
     stage !== "C" &&
