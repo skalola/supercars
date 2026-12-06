@@ -11,7 +11,7 @@ import { asksForManualExplanation, manualInputOutputAnswer, manualInquiryKind } 
 import { candidateComparison } from "../domain/candidate-comparison";
 import { readInquiryMessage } from "../domain/inquiry-context";
 import { referencedMeasurement } from "../domain/referenced-measurement";
-import { chooseExamAnswer } from "../domain/exam-choice";
+import { chooseExamAnswer, type ExamChoice } from "../domain/exam-choice";
 import { transmissionModuleConfiguration, type ConfigurationVehicle } from "../domain/transmission-module-configuration";
 import { networkIsolationInquiry } from "../domain/network-isolation-inquiry";
 import { z } from "zod";
@@ -32,6 +32,18 @@ export const engineeringInquiry = z.strictObject({
 export const ENGINEERING_REVIEW_OPERATION = "mechanic.engineering.review";
 
 type Inquiry = z.infer<typeof engineeringInquiry>;
+
+type EngineeringReview = {
+  mode: Inquiry["mode"];
+  providerRequests: number;
+  result: {
+    explanation: string;
+    sources?: readonly {label:string; href:string}[];
+    question?: string;
+    nextChecks?: readonly string[];
+    examChoice?: ExamChoice;
+  } & ({disposition:"ANSWERED"; answer:string} | {disposition:"ABSTAIN"; answer:null});
+};
 
 export function prepareEngineeringConversation(input: Inquiry, vehicle?: ConfigurationVehicle) {
   const updates = input.followUp;
@@ -70,7 +82,7 @@ function evaluateInquiry({ inquiry, followUp }: { inquiry: string; followUp?: st
 }
 
 export function reviewEngineeringInquiry(input: Inquiry, vehicle?: ConfigurationVehicle, retrieve = findArmyManualPassage,
-  conversation = prepareEngineeringConversation(input, vehicle)) {
+  conversation = prepareEngineeringConversation(input, vehicle)): EngineeringReview {
   const reviewed = composeEngineeringInquiry(input, vehicle, retrieve, conversation);
   if (conversation.urgent) return reviewed;
   const result = reviewed.result;
