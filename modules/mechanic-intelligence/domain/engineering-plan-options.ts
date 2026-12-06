@@ -3,7 +3,7 @@ import { continuedWorkshopComparison, workshopComparisonPair } from "./workshop-
 import { measurementSample, separateSamples } from "./measurement-sample";
 import { asksForDiagnosticInterpretation, requestedElectricalUnit } from "./engineering-question";
 import { asksAboutSeries } from "./ordered-readings";
-import { calculateEngineering, applicableEngineeringTools } from "./engineering-tools";
+import { calculateEngineering, applicableEngineeringTools, ENGINEERING_DISCOVERY_LIMITS, type EngineeringAudience } from "./engineering-tools";
 import { engineeringObservations, type NumericObservation } from "./engineering-perception";
 import { canonicalUnit, measurementUnits } from "./engineering-units";
 export type Span = { id: string; turn: number; text: string; start: number };
@@ -19,7 +19,7 @@ function evidenceSpans(turns: readonly string[]): Span[] {
   }
   return spans;
 }
-export function planChoices(turns: readonly string[]) {
+export function planChoices(turns: readonly string[], audience: EngineeringAudience = "OWNER") {
   const readings = engineeringObservations(turns),
     spans = evidenceSpans(turns);
   const samples = new Map(readings.map(q => [q.id, measurementSample(turns, q)]));
@@ -85,7 +85,7 @@ export function planChoices(turns: readonly string[]) {
   const asksForFaultEvidence = /\b(?:evidence|proof|prove|confirms?|rule out|condemn)\b/i.test(ask)
     && !/\b(?:calculate|compute|difference between|ratio between)\b/i.test(ask);
   const seriesRequest = readings.some(q => q.seriesPosition && q.turn === turns.length - 1) && asksAboutSeries(ask);
-  if (readings.length <= 12 && !seriesRequest && !workshopComparisonPair(latest) && !continuedWorkshopComparison(turns.at(-2), latest)) {
+  if (readings.length <= ENGINEERING_DISCOVERY_LIMITS.maxReadings && !seriesRequest && !workshopComparisonPair(latest) && !continuedWorkshopComparison(turns.at(-2), latest)) {
     if (to)
       for (const q of readings)
         if (!q.spreadLimit && q.unit !== to && calculateEngineering("convert", [q], to).ok) add("convert", [q.id, to]);
@@ -127,11 +127,11 @@ export function planChoices(turns: readonly string[]) {
           add(/maximum|max\.? limit|upper limit/i.test(label(b)) ? "max_limit"
             : /minimum|min\.? limit|lower limit/i.test(label(b)) ? "min_limit" : "compare", [a.id, b.id]);
       }
-    for (const tool of applicableEngineeringTools(readings)) {
+    for (const tool of applicableEngineeringTools(readings, audience)) {
       if (tool.id === "convert") continue;
       const n = tool.inputs.length;
       function select(args: NumericObservation[]) {
-        if (choices.length >= 42) return;
+        if (choices.length >= ENGINEERING_DISCOVERY_LIMITS.maxChoices) return;
         if (args.length === n) {
           // A branch resistance is not the equivalent resistance of a network.
           if (tool.id === "current" && /\b(?:series|parallel)\b/i.test(latest)
@@ -158,5 +158,5 @@ export function planChoices(turns: readonly string[]) {
       select([]);
     }
   }
-  return { choices: choices.slice(0, 42), readings, spans, ref, underLoad, spanOf, label, requestedUnit, qualitative };
+  return { choices: choices.slice(0, ENGINEERING_DISCOVERY_LIMITS.maxChoices), readings, spans, ref, underLoad, spanOf, label, requestedUnit, qualitative };
 }
