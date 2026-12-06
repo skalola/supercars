@@ -1,3 +1,4 @@
+import { resistorTopology } from "./resistor-topology";
 import { compositeToolCatalog, reportedCommonReference, reportedLoad } from "./engineering-composite-tools";
 import { timedVolumeOperands } from "./timed-volume";
 import { continuedWorkshopComparison, workshopComparisonPair } from "./workshop-comparison-pair";
@@ -128,7 +129,11 @@ export function planChoices(turns: readonly string[], audience: EngineeringAudie
           add(/maximum|max\.? limit|upper limit/i.test(label(b)) ? "max_limit"
             : /minimum|min\.? limit|lower limit/i.test(label(b)) ? "min_limit" : "compare", [a.id, b.id]);
       }
+    const topology = resistorTopology(latest);
     for (const tool of applicableEngineeringTools(readings, audience)) {
+      if (tool.id === "series" || tool.id === "parallel") {
+        if (topology !== tool.id || readings.length !== 2 || readings.some(q => q.turn !== turns.length - 1)) continue;
+      }
       if (tool.id === "convert") continue;
       const n = tool.inputs.length;
       function select(args: NumericObservation[]) {
