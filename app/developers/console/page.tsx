@@ -26,6 +26,7 @@ export default async function DeveloperConsolePage({ searchParams }: { searchPar
     <main className="developer-main">
       <section className="developer-heading"><p className="developer-kicker">Developer console</p><h1>Organizations, credentials, and bounded usage.</h1><p>Secret material is never displayed after credential creation.</p></section>
       {serviceShop && !hasPersonalWorkspace && <EnquiryPilotKey workflow="service" initiallyActive={false} />}
+      <nav className="developer-workflow-nav" aria-label="Organization tools"><Link href="/developers/data">Catalog data</Link><Link href="/developers/results">Results</Link><Link href="/developers/integrations">Integrations</Link><Link href="/developers/api">API tools</Link></nav>
       {memberships.map(({ role, organization }) => (
         <section className="developer-console" key={organization.id}>
           <header><div><p className="developer-kicker">{organization.partnerType}</p><h2>{organization.name}</h2></div><span>{role}</span></header>

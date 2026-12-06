@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { DeveloperNav } from "@/components/developers/DeveloperNav";
 import "./portal.css";
+import "./showcase.css";
 
 export const metadata: Metadata = {
   title: "Automotive Intelligence Developer Platform",

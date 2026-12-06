@@ -1,10 +1,12 @@
 "use client";
 
+import { PlaygroundProfiles } from "./showcase/PlaygroundProfiles";
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import Link from "next/link";
 import { prepareAssistantDemo, manageAssistantConversation } from "@/app/developers/assistant/start-pilot";
 import { AssistantVehicleSelector, vehicleLabel, type AssistantVehicle } from "@/components/vehicles/AssistantVehicleSelector";
-import { PartsSolutionView } from "./PartsSolutionView";
+import { EvidenceDetails } from "./showcase/EvidenceDetails";
+import { fitmentLabels, PartsSolutionView } from "./PartsSolutionView";
 import type { PartsSolution } from "@/modules/demand-recovery/domain/parts-solution";
 import type { PartsAssistantTask } from "@/modules/demand-recovery/domain/enquiry-contract";
 import { aiLimitMessages, type AiAllowance } from "@/modules/demand-recovery/domain/recovery-ai-quota";
@@ -57,7 +59,21 @@ const subscribeToLocalTime = () => () => undefined;
 const endpoint = "/api/account/enterprise-parts-enquiries";
 const taskOptions = { FIND_PART: "Find a part", CHECK_FITMENT: "Check fitment", CHECK_STOCK: "Check stock" } satisfies Record<PartsAssistantTask, string>;
 
-export function EnquiryAssistant({ allowance, organizations, initialOrganizationId, initialDatasetId }: { allowance: AiAllowance; organizations: Organization[]; initialOrganizationId?: string; initialDatasetId?: string }) {
+const inquiryErrors: Readonly<Record<string,string>> = {
+  VEHICLE_CONTEXT_REQUIRED: "Which vehicle is this for? Add its year, make and model to the message, or choose Add vehicle.",
+  COMPANY_PROVIDER_NOT_APPROVED: "Use an exact part number or catalog component. AI interpretation is unavailable for this company dataset.",
+  VEHICLE_CONTEXT_CONFLICT: "Which vehicle should I use? Edit the selected vehicle or update the vehicle in your message.",
+  CONVERSATION_VEHICLE_CONFLICT: "Is this for a different vehicle? Start a new inquiry to keep the answers in this conversation tied to its original vehicle.",
+  ENQUIRY_INTENT_REQUIRED: "Would you like price and stock, or vehicle compatibility? Add that to the inquiry.",
+  ONE_PRODUCT_REFERENCE_REQUIRED: "Which part number should we check first?",
+  SELECT_LISTED_PRODUCT: "Choose one of the listed products to continue.",
+  PROVIDER_NOT_CONFIGURED: "AI interpretation is unavailable in this workspace. You can still check an exact catalog reference.",
+  PROVIDER_UNAVAILABLE: "The AI provider is unavailable. Your draft is saved in this composer.",
+  PROVIDER_TIMEOUT: "The AI provider timed out. Your draft is still here.",
+  AUTHENTICATION_REQUIRED: "Your session has expired. Sign in again to continue.",
+};
+
+export function EnquiryAssistant({ allowance, organizations, initialOrganizationId, initialDatasetId, sampleDraft }: { sampleDraft?: string; allowance: AiAllowance; organizations: Organization[]; initialOrganizationId?: string; initialDatasetId?: string }) {
   const [usageUpdate, setUsageUpdate] = useState<AiAllowance>();
   const localTime = useSyncExternalStore(subscribeToLocalTime, () => true, () => false);
   const usage = usageUpdate && usageUpdate.resetsAt >= allowance.resetsAt ? usageUpdate : allowance;
@@ -70,13 +86,13 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
   const serverHistory = organization.enquiryConversations;
   const localHistory = (opened[organizationId] ?? []).filter((entry) => !serverHistory.some(({ id }) => id === entry.id));
   const history = [...serverHistory.filter(({ pinned }) => pinned), ...localHistory, ...serverHistory.filter(({ pinned }) => !pinned)].slice(0, 20);
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState(sampleDraft ?? "");
   const [busy, setBusy] = useState(false);
   const [submitted, setSubmitted] = useState("");
   const [drawer, setDrawer] = useState(false);
   const [evidence, setEvidence] = useState<Result | null>(null);
   const [datasetId, setDatasetId] = useState(initialDatasetId ?? "");
-  const [demoMode, setDemoMode] = useState<boolean>();
+  const [demoMode, setDemoMode] = useState<boolean | undefined>(sampleDraft ? true : undefined);
   const [demoRevisionId, setDemoRevisionId] = useState<string>();
   const companyCatalogId = organization.auditEvents[0]?.requestId;
   const selectedDataset = organization.enquiryDatasetRevisions.find(({ id }) => id === (datasetId || companyCatalogId));
@@ -153,15 +169,7 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
       if (!response.ok || result.executionState === "FAILED" || result.executionState === "CANCELLED") {
         const reason = typeof result.error === "string" ? result.error : "";
         const limitMessage = Object.hasOwn(aiLimitMessages, reason) ? aiLimitMessages[reason] : undefined;
-        const detail = limitMessage ?? (reason === "VEHICLE_CONTEXT_REQUIRED"
-          ? "Which vehicle is this for? Add its year, make and model to the message, or choose Add vehicle."
-          : reason === "COMPANY_PROVIDER_NOT_APPROVED" ? "Use an exact part number or catalog component. AI interpretation is unavailable for this company dataset."
-          : reason === "VEHICLE_CONTEXT_CONFLICT" ? "Which vehicle should I use? Edit the selected vehicle or update the vehicle in your message."
-          : reason === "CONVERSATION_VEHICLE_CONFLICT" ? "Is this for a different vehicle? Start a new inquiry to keep the answers in this conversation tied to its original vehicle."
-          : reason === "ENQUIRY_INTENT_REQUIRED" ? "Would you like price and stock, or vehicle compatibility? Add that to the inquiry."
-          : reason === "ONE_PRODUCT_REFERENCE_REQUIRED" ? "Which part number should we check first?"
-          : reason === "SELECT_LISTED_PRODUCT" ? "Choose one of the listed products to continue."
-          : "The inquiry could not be completed. Your draft is still here.");
+        const detail = limitMessage ?? (Object.hasOwn(inquiryErrors, reason) ? inquiryErrors[reason] : "The inquiry could not be completed. Your draft is still here.");
         setError(detail + (result.retryAt ? ` Try again after ${formatQuotaTime(result.retryAt)}.` : ""));
         if (response.status < 500 || result.runRecorded) pending.current = null;
         return;
@@ -247,7 +255,7 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
           ))}
         </div>
         <nav className="assistant-links" aria-label="Developer tools">
-          <Link href="/developers/data">Data</Link><Link href="/developers/results">Results</Link><Link href="/developers/api">API</Link>
+          <Link href="/developers">Intelligence overview</Link><Link href="/developers/data">Data</Link><Link href="/developers/results">Results</Link><Link href="/developers/api">API</Link>
           <Link href="/developers/console">Account & keys</Link><a href="https://supercardash.com/">Consumer site</a>
           {usage.admin && <><a href="https://supercardash.com/admin">Site admin</a><a href="https://supercardash.com/admin/ai-usage">AI diagnostics</a></>}
         </nav>
@@ -276,8 +284,10 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
         }}>
           <div className="assistant-thread">
             {!conversation && !submitted && <section className="assistant-welcome">
+              <p className="developer-kicker">Parts retailer playground</p>
               <h2>How can I help?</h2>
               <p>Find parts, check fitment and stock, or identify a vehicle.</p>
+              <PlaygroundProfiles />
               {demo && <div className="assistant-quick-replies" aria-label="Example inquiries">
                 {(selectedDataset?.classification === "SAMPLE" && !isAutomotiveDemoSource(selectedDataset.sourceReference) && demoMode !== true
                   ? [{ label: "Check sample stock", prompt: "Do you have two of SAMPLE-001?" }]
@@ -312,8 +322,8 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
                     setMessage(choice);
                     composer.current?.focus();
                   }} />}
-                  {(result.evidenceReferences.length > 0 || result.qualification?.stock) && <button className="assistant-secondary" type="button" onClick={() => setEvidence(result)}>View evidence</button>}
-                  {result.runId === last?.runId && result.executionState === "COMPLETED" && <ReplyDraft
+                  {(result.solution || result.evidenceReferences.length > 0 || result.qualification?.stock) && <button className="assistant-secondary" type="button" onClick={() => setEvidence(result)}>View evidence</button>}
+                  {!result.solution && result.runId === last?.runId && result.executionState === "COMPLETED" && <ReplyDraft
                     draft={createAdviserReply(result, conversation.datasetRevision.classification === "SAMPLE")}
                   />}
                 </article>
@@ -351,10 +361,26 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
         <div className="assistant-brand"><h2>Evidence</h2><button type="button" aria-label="Close evidence" onClick={() => setEvidence(null)}>Close</button></div>
         <p><strong>{conversation.datasetRevision.name}</strong></p>
         <p>{conversation.datasetRevision.sourceReference}</p>
-        {evidence.qualification?.applications.map((application, index) => <section key={index}>
+        {evidence.solution ? <>
+          <p>{[evidence.solution.vehicle.year, evidence.solution.vehicle.make, evidence.solution.vehicle.model].filter(Boolean).join(" ")}</p>
+          {evidence.solution.requirements.map(requirement => <section key={requirement.component}>
+            <h3>{requirement.component}</h3>
+            {requirement.candidates.map(candidate => <div key={candidate.reference} className="assistant-evidence-candidate">
+              <strong>{candidate.reference}</strong><p>{fitmentLabels[candidate.fitment.status]}</p>
+              {candidate.fitment.conditions.length > 0 && <p>{candidate.fitment.conditions.join(" · ")}</p>}
+              {candidate.fitment.evidence.length > 0 && <EvidenceDetails title="Application records" rows={candidate.fitment.evidence.map((ref,i)=>({label:`Record ${i+1}`,value:ref}))}/>}
+            </div>)}
+          </section>)}
+        </> : evidence.qualification?.applications.map((application, index) => <section key={index}>
           <h3>{application.productReference}</h3>
-          <p>{application.requiredConfiguration ?? "No configuration condition supplied."}</p>
+          {application.requiredConfiguration && <p>{application.requiredConfiguration}</p>}
+          {application.evidenceReference && <p>{application.evidenceReference}</p>}
         </section>)}
+        <EvidenceDetails title="Source and revision" rows={[
+          {label:"Catalog",value:conversation.datasetRevision.name},
+          {label:"Revision",value:conversation.datasetRevision.id},
+          {label:"Basis",value:conversation.datasetRevision.classification === "SAMPLE" ? "Machine evaluation of synthetic catalog records." : "Machine evaluation of the authorized company catalog."},
+        ]}/>
         {evidence.qualification?.stock && <section>
           <h3>Recorded inventory</h3>
           <p>{evidence.qualification.stock.availableQuantity ?? "Unknown"} packages recorded · {evidence.qualification.stock.unitsPerPackage ?? "Unknown"} units per package</p>

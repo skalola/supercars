@@ -1,15 +1,47 @@
 import Link from "next/link";
-import { PARTNER_EXPERIENCES } from "@/modules/enterprise/domain/partner-experiences";
+
+const applications = [
+  [
+    "Parts retailers",
+    "Customer inquiry → catalog match → availability",
+    "Open retail playground",
+    "/developers/assistant",
+  ],
+  [
+    "Parts manufacturers",
+    "Supplier catalog → application evidence → fitment",
+    "Evaluate a catalog",
+    "/developers/data",
+  ],
+  [
+    "Service networks",
+    "Measurements → diagnostic check → conditional repair",
+    "Try a shop case",
+    "/developers/workflows?workflow=service-shop&preview=diagnosis",
+  ],
+  [
+    "Software platforms",
+    "Server request → structured result → embedded experience",
+    "Explore embedding",
+    "/developers/api#parts-enquiries",
+  ],
+  [
+    "Vehicle manufacturers",
+    "Ownership record → maintenance context → aftersales",
+    "Explore a manufacturer pilot",
+    "/developers/pilots",
+  ],
+];
 
 export function PartnerExperienceGrid() {
   return (
-    <div className="developer-card-grid developer-workflow-grid">
-      {PARTNER_EXPERIENCES.map((experience) => (
-        <article className="developer-card" key={experience.slug}>
-          <h3>{experience.name}</h3>
-          <p className="developer-muted">{experience.outcome}</p>
-          <Link className="developer-workflow-cta" href={`/developers/playground?partner=${experience.slug}`} aria-label={`Try API for ${experience.name}`}>Try API <span aria-hidden="true">→</span></Link>
-        </article>
+    <div className="show-apps">
+      {applications.map(([title, flow, cta, href]) => (
+        <div key={title}>
+          <h3>{title}</h3>
+          <p>{flow}</p>
+          <Link href={href}>{cta} →</Link>
+        </div>
       ))}
     </div>
   );
