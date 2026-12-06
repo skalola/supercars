@@ -5,7 +5,7 @@ import { workshopConversation } from "./workshop-conversation-cases";
 import { randomBytes, randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
 import { hashEnterpriseApiSecret } from "../../lib/enterprise/api-credentials";
-import { SANDBOX_PART_ID } from "../../modules/enterprise/domain/sandbox-policy";
+import { SANDBOX_MAX_REQUESTS_PER_WINDOW, SANDBOX_PART_ID } from "../../modules/enterprise/domain/sandbox-policy";
 import { fixtureDatabase } from "./fixtures";
 
 const vehicle = { mode: "MODEL", make: "Ferrari", model: "F430", year: 2008 };
@@ -639,7 +639,10 @@ test("shop knowledge follows the resolved model and source grant on every replay
 
 test("mobile owner and metered shop triage reported brake loss before diagnostic reasoning", async ({ page, request }) => {
   const { USERS, PASSWORD } = await import("./fixtures");
-  const db = fixtureDatabase(), id = process.env.MECHANIC_CONSUMER_REASONING_ORGANIZATION_ID || randomUUID();
+  const db = fixtureDatabase();
+  const organizations: string[] = [];
+  let currentHeaders: Awaited<ReturnType<typeof setupPartner>> | undefined;
+  let availableReviews = 0;
   test.setTimeout(120_000);
   const stop = "Stop driving as soon as it’s safe";
   const reasoningRequests: string[] = [];
@@ -647,8 +650,6 @@ test("mobile owner and metered shop triage reported brake loss before diagnostic
     if (new URL(req.url()).pathname === "/api/mechanic/reason") reasoningRequests.push(req.url());
   });
   try {
-    const reviewCount = brakeTriageCases.reduce((count, item) => count + (item.turns.length > 1 ? 2 : 1), 0);
-    const headers = await setupPartner(db, id, "mechanic:read", "mechanic.engineering.review", reviewCount);
     await page.setViewportSize({ width: 375, height: 740 });
     await page.goto("/login?returnTo=%2Fmechanic");
     await page.getByRole("textbox", { name: "Username or email" }).fill(USERS.owner.username);
@@ -656,6 +657,16 @@ test("mobile owner and metered shop triage reported brake loss before diagnostic
     await page.getByRole("button", { name: "Sign in", exact: true }).click();
     await page.waitForURL("**/mechanic");
     for (const item of brakeTriageCases) {
+      // Keep both representations of a follow-up with the same synthetic shop.
+      const reviews = item.turns.length > 1 ? 2 : 1;
+      if (!currentHeaders || availableReviews < reviews) {
+        const id = (organizations.length === 0 && process.env.MECHANIC_CONSUMER_REASONING_ORGANIZATION_ID) || randomUUID();
+        organizations.push(id);
+        currentHeaders = await setupPartner(db, id, "mechanic:read", "mechanic.engineering.review", SANDBOX_MAX_REQUESTS_PER_WINDOW);
+        availableReviews = SANDBOX_MAX_REQUESTS_PER_WINDOW;
+      }
+      const headers = currentHeaders;
+      availableReviews -= reviews;
       await test.step(item.id, async () => {
         const reset = page.getByRole("button", { name: "New chat" });
         if (await reset.isVisible()) await reset.click();
@@ -694,7 +705,7 @@ test("mobile owner and metered shop triage reported brake loss before diagnostic
       });
     }
   } finally {
-    await db.enterpriseOrganization.deleteMany({ where: { id } });
+    await db.enterpriseOrganization.deleteMany({ where: { id: { in: organizations } } });
     await db.$disconnect();
   }
 });
