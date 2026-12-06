@@ -1,0 +1,67 @@
+{
+  "commit": "a1d89dfc715748805859edfc45ee4884e4289f4f",
+  "buildId": "GNtY580ArQCgLIxDN-maE",
+  "passed": 5,
+  "total": 5,
+  "grades": [
+    {
+      "id": "identity-control",
+      "pass": true,
+      "checks": {
+        "completed": true,
+        "selectedAndExecuted": true,
+        "referencedProduct": true,
+        "task": true,
+        "identity": true,
+        "noDraft": true
+      }
+    },
+    {
+      "id": "fitment-control",
+      "pass": true,
+      "checks": {
+        "completed": true,
+        "selectedAndExecuted": true,
+        "referencedProduct": true,
+        "task": true,
+        "fitment": true,
+        "noDraft": true
+      }
+    },
+    {
+      "id": "stock-control",
+      "pass": true,
+      "checks": {
+        "completed": true,
+        "selectedAndExecuted": true,
+        "referencedProduct": true,
+        "task": true,
+        "units": true,
+        "stock": true,
+        "noDraft": true
+      }
+    },
+    {
+      "id": "quote-control",
+      "pass": true,
+      "checks": {
+        "completed": true,
+        "selectedAndExecuted": true,
+        "referencedProduct": true,
+        "units": true,
+        "reviewOnly": true
+      }
+    },
+    {
+      "id": "order-control",
+      "pass": true,
+      "checks": {
+        "completed": true,
+        "selectedAndExecuted": true,
+        "referencedProduct": true,
+        "units": true,
+        "reviewOnly": true
+      }
+    }
+  ]
+}
