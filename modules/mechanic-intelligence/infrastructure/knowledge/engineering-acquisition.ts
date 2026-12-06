@@ -14,7 +14,7 @@ const publicEngineeringUse = {
   uses: ["B2B_API", "CONSUMER_DISPLAY", "PROVIDER_CONTEXT"],
 };
 const commit = "45787015dd8c11653eb988260acf05c4af9d42e5";
-function boostHeader(code: string, file: string, sha: string) {
+function boostHeader(code: string, file: string, sha: string, family = "metric") {
   return {
     code,
     revision: commit,
@@ -22,7 +22,7 @@ function boostHeader(code: string, file: string, sha: string) {
     name: "Boost.Units",
     license: "BSL-1.0",
     rightsReference: "https://www.boost.org/LICENSE_1_0.txt",
-    url: `https://github.com/boostorg/units/blob/${commit}/include/boost/units/base_units/metric/${file}`,
+    url: `https://github.com/boostorg/units/blob/${commit}/include/boost/units/base_units/${family}/${file}`,
     path: "data/mechanic-manuals/boost-units/" + file,
     sha,
     order: 1,
@@ -30,7 +30,10 @@ function boostHeader(code: string, file: string, sha: string) {
 }
 const synthetic = {
   code: "synthetic-bench-metrology",
-  access: { organizationId: null as string | null, uses: ["B2B_API", "CONSUMER_DISPLAY", "PROVIDER_CONTEXT"] },
+  access: {
+    organizationId: null as string | null,
+    uses: ["B2B_API", "CONSUMER_DISPLAY", "PROVIDER_CONTEXT"],
+  },
   name: "Synthetic bench provider",
   url: "https://example.invalid/synthetic-meter",
   license: "Internal synthetic test data",
@@ -46,6 +49,18 @@ const manifest = {
     "boost-units-volume",
     "liter.hpp",
     "037083ee7e38fd45d12a46d20b029979187e7d58c122da0c74267b62b8af5402",
+  ),
+  "boost-yard": boostHeader(
+    "boost-units-length",
+    "yard.hpp",
+    "4560582ca7cfa0d19902f50440d03155b882ed02569f659a398b62c935ce4c1f",
+    "imperial",
+  ),
+  "boost-celsius": boostHeader(
+    "boost-units-temperature",
+    "conversions.hpp",
+    "43441a903bf04503b4d40c96c46b650ce9b56390195bae83be7668fa2ade767f",
+    "temperature",
   ),
   "synthetic-v1": {
     ...synthetic,
@@ -63,6 +78,9 @@ const manifest = {
   },
 } as const;
 export type EngineeringSourceKey = keyof typeof manifest;
+export function isEngineeringSourceKey(key: string | undefined): key is EngineeringSourceKey {
+  return !!key && Object.hasOwn(manifest, key);
+}
 const author = "policy:engineering-units-v1";
 const meterRecord = z.strictObject({
   format: z.literal("synthetic-metrology/1"),
@@ -79,6 +97,66 @@ export function verifyEngineeringBytes(key: EngineeringSourceKey, bytes: Buffer)
     throw Error("Unauthorized source content or revision");
   const content = bytes.toString("utf8");
   const lines = content.split("\n");
+  if (key === "boost-yard" || key === "boost-celsius") {
+    const thermal = key === "boost-celsius";
+    const line = lines.findIndex((text) =>
+      thermal
+        ? text.includes(
+            "BOOST_UNITS_DEFINE_CONVERSION_OFFSET(boost::units::si::kelvin_base_unit, boost::units::temperature::celsius_base_unit",
+          )
+        : text.startsWith("BOOST_UNITS_DEFINE_BASE_UNIT_WITH_CONVERSIONS(imperial, yard,"),
+    );
+    const support = lines.slice(thermal ? line - 1 : line, line + 1).join("\n");
+    const value = thermal
+      ? /double, (-[\d.]+)\);/.exec(support)?.[1]
+      : /"yd", ([\d.]+), si::meter_base_unit/.exec(support)?.[1];
+    if (!value || (thermal && !support.includes("one, make_one()")))
+      throw Error("Unsupported source definition");
+    const from = thermal ? "K" : "yd",
+      to = thermal ? "°C" : "m";
+    const factor = thermal ? 1 : Number(value),
+      offset = thermal ? Number(value) : 0;
+    for (const input of [0, 1, 300]) {
+      const checked = calculateEngineering("convert", [{ value: input, unit: from }], to);
+      if (!checked.ok || checked.value !== Number((input * factor + offset).toPrecision(9))) {
+        throw Error("Source disagrees with dimensional calculation");
+      }
+    }
+    const locator = source.url + "#L" + (thermal ? line : line + 1);
+    const row = normalized({
+      subject: thermal ? "principle:kelvin-temperature-conversion" : "principle:yard-length-conversion",
+      predicate: "PRODUCES",
+      object: thermal ? "quantity:temperature-celsius" : "quantity:length-metres",
+      scope: "general",
+      statement: thermal
+        ? `For an absolute temperature convert kelvins to degrees Celsius by adding ${offset}.`
+        : `One yard of length equals ${factor} metres.`,
+      conditions: [
+        thermal
+          ? "Absolute temperature only. Exclude temperature intervals."
+          : "Standalone length conversion only.",
+      ],
+      uses: source.access.uses,
+      locator,
+      competencies: [],
+    });
+    return {
+      row,
+      receipt: {
+        policy: author,
+        hash: source.sha,
+        locator,
+        support,
+        scale: { from, to, factor, offset },
+        sourceBacked: true,
+        computationallyVerified: true,
+        machineEvaluated: false,
+        independentlyCorroborated: false,
+        technicianConfirmed: false,
+        outcomeVerified: false,
+      },
+    };
+  }
   const line = lines.findIndex((s) => s.startsWith("BOOST_UNITS_DEFINE_BASE_UNIT_WITH_CONVERSIONS("));
   const publicHeader = key.startsWith("boost-");
   const support = publicHeader ? lines[line] : content.trim();
@@ -97,7 +175,9 @@ export function verifyEngineeringBytes(key: EngineeringSourceKey, bytes: Buffer)
   if (!check.ok || factor !== check.value) throw Error("Dimensional or extraction mismatch");
   const locator = publicHeader ? source.url + "#L" + (line + 1) : "/bench-pressure";
   const row = normalized({
-    subject: publicHeader ? `principle:${macro![1]}-${dimension}-conversion` : "principle:bench-pressure-units",
+    subject: publicHeader
+      ? `principle:${macro![1]}-${dimension}-conversion`
+      : "principle:bench-pressure-units",
     predicate: "PRODUCES",
     object: dimension === "pressure" ? "quantity:pressure-pascals" : "quantity:volume-cubic-metres",
     scope: "general",
@@ -176,7 +256,9 @@ export async function acquireEngineeringSource(
   });
   return prisma.$transaction(async (tx) => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('mechanic-knowledge-publication'))`;
-    const current = await tx.mechanicKnowledgeSource.findUniqueOrThrow({ where: { id: source.id } });
+    const current = await tx.mechanicKnowledgeSource.findUniqueOrThrow({
+      where: { id: source.id },
+    });
     assertGrants(current, ...permissions);
     return publishVerifiedAssertion(tx, current, row, receipt, author, order, action);
   });

@@ -18,17 +18,12 @@ async function main() {
     return;
   }
   if (file === "--source") {
-    if (
-      !["boost-bar", "boost-liter", "synthetic-v1", "synthetic-v2"].some((key) => key === flag) ||
-      extra.length > 1 ||
-      (extra[0] && !["--apply", "--rollback"].includes(extra[0]))
-    )
-      throw Error("Choose a registered engineering source and optionally --apply or --rollback");
-    const key =
-      flag as import("@/modules/mechanic-intelligence/infrastructure/knowledge/engineering-acquisition").EngineeringSourceKey;
-    const { inspectEngineeringSource, acquireEngineeringSource } = await import(
+    const { inspectEngineeringSource, acquireEngineeringSource, isEngineeringSourceKey } = await import(
       "@/modules/mechanic-intelligence/infrastructure/knowledge/engineering-acquisition"
     );
+    if (!isEngineeringSourceKey(flag) || extra.length > 1 || (extra[0] && !["--apply", "--rollback"].includes(extra[0])))
+      throw Error("Choose a registered engineering source and optionally --apply or --rollback");
+    const key = flag;
     if (!extra.length) {
       console.log(JSON.stringify(await inspectEngineeringSource(key)));
       return;
