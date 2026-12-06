@@ -252,7 +252,7 @@ export function cylinderSealingGuidance(stem: string, earlier?: string): Consume
   return wetRetest(text) ?? crankingReadings(text);
 }
 
-export function cylinderLeakReportInquiry(report: string, question: string, updates: readonly string[]) {
+export function cylinderLeakReportInquiry(report: string, question: string, updates: readonly string[]): ConsumerGuidance | undefined {
   if (!updates.length && /\b(?:rings?|sealing|compression)\b/.test(question) && /\b(?:prove|confirm|compare|conclude|indicate|mean|show)\b/.test(question)
     && /\bwet\b/.test(report) && workshopReport(report).length === 2) {
     const [initial, retest] = workshopObservations([report]).facts;
