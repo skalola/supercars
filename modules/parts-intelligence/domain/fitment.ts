@@ -24,6 +24,7 @@ export type FitmentAssertion = {
 };
 
 export type FitmentPart = {
+  componentTypeId?: string | null;
   id: string;
   name: string;
   partNumber: string | null;
@@ -39,30 +40,29 @@ export function evaluatePartFitment({
 }) {
   const relevant = part.assertions.filter((assertion) =>
     (!assertion.makeId || assertion.makeId === vehicle.makeId)
-    && (!assertion.modelId || assertion.modelId === vehicle.modelId));
-  const explicitIncompatibility = relevant.find((assertion) =>
-    assertion.outcome === "INCOMPATIBLE" && baseRangeMatches(assertion, vehicle));
-  if (explicitIncompatibility) return decision("INCOMPATIBLE", part, [explicitIncompatibility], []);
+    && (!assertion.modelId || assertion.modelId === vehicle.modelId) && baseRangeMatches(assertion, vehicle));
+  const assessed = relevant
+    .map(assertion => evaluateConstraints(assertion, vehicle))
+    .filter(item => item.mismatches.length === 0);
+  const exclusions = assessed.filter(item => item.assertion.outcome === "INCOMPATIBLE");
+  const excluded = exclusions.find(item => item.missing.length === 0);
+  if (excluded) return decision("INCOMPATIBLE", part, [excluded.assertion], []);
+  if (exclusions.length) return decision("INSUFFICIENT_INFORMATION", part,
+    exclusions.map(item => item.assertion), exclusions.flatMap(item => item.missing));
 
-  const compatible = relevant.filter((assertion) =>
-    assertion.outcome === "COMPATIBLE" && baseRangeMatches(assertion, vehicle));
-  if (compatible.length === 0) {
-    return decision("INSUFFICIENT_INFORMATION", part, [], ["applicability"]);
-  }
-
-  const evaluated = compatible.map((assertion) => evaluateConstraints(assertion, vehicle));
-  const exact = evaluated.find((item) => item.mismatches.length === 0 && item.missing.length === 0);
+  const evaluated = assessed.filter(item => item.assertion.outcome === "COMPATIBLE");
+  const exact = evaluated.find((item) => item.missing.length === 0);
   if (exact) {
     const trusted = /^(VERIFIED|CONFIRMED|HIGH|OEM)$/i.test(exact.assertion.confidence)
       && Boolean(exact.assertion.source);
     return decision(trusted ? "VERIFIED_COMPATIBLE" : "CONDITIONALLY_COMPATIBLE", part, [exact.assertion], []);
   }
-  const possible = evaluated.find((item) => item.mismatches.length === 0);
+  const possible = evaluated[0];
   if (possible) return decision("CONDITIONALLY_COMPATIBLE", part, [possible.assertion], possible.missing);
 
   // Positive fitment records are not an exhaustive exclusion list. A mismatch
   // therefore remains unknown unless a source explicitly asserts incompatibility.
-  return decision("INSUFFICIENT_INFORMATION", part, compatible, ["applicability"]);
+  return decision("INSUFFICIENT_INFORMATION", part, relevant.filter(assertion => assertion.outcome === "COMPATIBLE"), ["applicability"]);
 }
 
 function baseRangeMatches(assertion: FitmentAssertion, vehicle: VehicleResolutionCandidate) {
@@ -74,6 +74,7 @@ function baseRangeMatches(assertion: FitmentAssertion, vehicle: VehicleResolutio
 function evaluateConstraints(assertion: FitmentAssertion, vehicle: VehicleResolutionCandidate) {
   const missing: string[] = [];
   const mismatches: string[] = [];
+  if (vehicle.year === null && (assertion.yearStart !== null || assertion.yearEnd !== null)) missing.push("year");
   compare("variant", assertion.variant, vehicle.variant, missing, mismatches);
   // The unified resolver does not yet expose normalized powertrain attributes.
   for (const [field, expected] of [

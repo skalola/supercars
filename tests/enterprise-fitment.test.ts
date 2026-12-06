@@ -39,3 +39,16 @@ test("only an explicit exclusion produces incompatible", () => {
   const result = evaluatePartFitment({ vehicle, part: part([assertion({ outcome: "INCOMPATIBLE" })]) });
   assert.equal(result.status, "INCOMPATIBLE");
 });
+
+test("applies a catalog exclusion only to its qualified configuration", () => {
+  const exclusion = assertion({ id: "convertible-only", outcome: "INCOMPATIBLE", variant: "Spider" });
+  const catalog = part([assertion({ variant: null }), exclusion]);
+  assert.equal(evaluatePartFitment({ vehicle, part: catalog }).status, "VERIFIED_COMPATIBLE");
+  assert.equal(evaluatePartFitment({ vehicle: { ...vehicle, variant: "Spider" }, part: catalog }).status, "INCOMPATIBLE");
+  const unresolved = evaluatePartFitment({ vehicle: { ...vehicle, variant: null }, part: catalog });
+  assert.equal(unresolved.status, "INSUFFICIENT_INFORMATION");
+  assert.deepEqual(unresolved.unresolvedAttributes, ["variant"]);
+  const undated = evaluatePartFitment({ vehicle: { ...vehicle, year: null }, part: part([assertion()]) });
+  assert.equal(undated.status, "CONDITIONALLY_COMPATIBLE");
+  assert.deepEqual(undated.unresolvedAttributes, ["year"]);
+});
