@@ -1,0 +1,34 @@
+[
+  {
+    "domain": "A1",
+    "question": "At one warmed operating point the oil-pressure fixture produced 184 kPa; its supplied reference is 160 kPa. How far above or below nominal is that, in both kPa and percent of nominal?"
+  },
+  {
+    "domain": "A2",
+    "question": "A training transmission has simultaneous shaft readings of 1332 rpm at the input and 444 rpm at the output during one steady hold. How many input turns occur per output turn?"
+  },
+  {
+    "domain": "A3",
+    "question": "A differential training rig rotates a bare cylindrical sleeve 0.12 m in diameter at 300 rpm. How fast is a mark on its outer circumference moving in metres per second?"
+  },
+  {
+    "domain": "A4",
+    "question": "At equal commanded assist two steering actuators gave 88 N and 80 N. The lab defines unevenness as absolute difference divided by the larger reading. What percent should I report?"
+  },
+  {
+    "domain": "A5",
+    "question": "In an ideal brake trainer net piston force was 840 N on 350 mm² of effective area. What pressure difference did the fluid sustain in MPa?"
+  },
+  {
+    "domain": "A6",
+    "question": "On an isolated power-window training board I have two resistors connected end to end with no branch at their junction. One is 37 ohms and one is 68 ohms. What resistance is presented across the two free ends?"
+  },
+  {
+    "domain": "A7",
+    "question": "While the blower runs, the bench shunt carries 2.6 A and its resistance stays 0.45 ohm. How many volts appear across that shunt at this operating point?"
+  },
+  {
+    "domain": "A8",
+    "question": "A return-flow test on a trainer collected 425 mL over 15 seconds during one steady run. What delivery rate does that correspond to in L/min?"
+  }
+]
