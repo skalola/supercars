@@ -13,15 +13,6 @@ export const oilPressureWarningGuidance = {
   sources: [{ label: "Honda owner’s manual example for low oil pressure", href: "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT902525IOM/enu/details/131247047-15984.html" }],
 } as const satisfies ConsumerGuidance;
 
-// An applied-brake clause can establish what “the pedal” refers to. Keep the
-// binding local so a clutch pedal elsewhere in the report cannot inherit it.
-function bindBrakePedal(message: string) {
-  return message.replace(
-    /\b((?:with (?:the |my )?brakes? (?:applied|held|on)|(?:when|while) (?:I |we )?(?:hold|apply|press) (?:the |my )?brakes?|under (?:steady|constant) brake pressure)\s*,?\s*(?:the |my )?)pedal\b/gi,
-    "$1brake pedal",
-  );
-}
-
 const brakePedalChange = /\bbrake pedal (?:(?:now |suddenly )?(?:feels|became|went|is) (?:very |much |unusually )?(?:soft(?:er)?|spongy)|(?:(?:keeps? |slowly )?sink(?:s|ing)|(?:slowly |gradually |keeps? )(?:travel(?:s|ing)|mov(?:es|ing)|creep(?:s|ing)) (?:down|lower))\b)/i;
 
 const urgentSignals: readonly { match: RegExp; guidance: ConsumerGuidance }[] = [
@@ -104,7 +95,7 @@ const urgentSignals: readonly { match: RegExp; guidance: ConsumerGuidance }[] = 
 ];
 
 export function getAdditionalUrgentVehicleGuidance(message: string) {
-  const activeReport = bindBrakePedal(message).replace(/\b(?:no|without) (?:red )?(?:low[- ]oil[- ]pressure|oil[- ]pressure|oil) (?:warning|light)\b|\b(?:oil[- ]pressure (?:light|warning)|red oil light) (?:is (?:not on|off)|never came on)\b(?! (?:and on|steadily|continuously))/gi, "");
+  const activeReport = message.replace(/\b(?:no|without) (?:red )?(?:low[- ]oil[- ]pressure|oil[- ]pressure|oil) (?:warning|light)\b|\b(?:oil[- ]pressure (?:light|warning)|red oil light) (?:is (?:not on|off)|never came on)\b(?! (?:and on|steadily|continuously))/gi, "");
   const signal = urgentSignals.find(({ match }) => {
     if (match === oilPressureWarning && zeroPressureReading.test(activeReport)
       && /\b(?:engine (?:is )?running|while (?:driving|idling)|during priming|while priming)\b/i.test(activeReport)

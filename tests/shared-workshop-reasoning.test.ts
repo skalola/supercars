@@ -59,6 +59,11 @@ test("owner and shop bind a sinking pedal to the applied brakes without inferrin
   assert.equal(shop.providerRequests, 0);
   assert.equal(shop.result.answer, owner.title);
   assert.equal(shop.result.explanation, owner.detail);
+  for (const phrase of ["When I press the brakes", "While braking", "When I step on the brakes"]) {
+    const input = msg.replace("When I hold the brakes", phrase);
+    assert.equal(getConsumerGuidance(input).urgency, "IMMEDIATE");
+    assert.equal(reviewEngineeringInquiry({ mode: "ENGINEERING_INQUIRY", inquiry: input }).result.answer, owner.title);
+  }
   for (const text of ["With the brakes applied, my clutch pedal slowly sinks.", "When I hold the brakes, my pedal does not sink."]) {
     assert.notEqual(getConsumerGuidance(text).urgency, "IMMEDIATE");
   }

@@ -23,6 +23,8 @@ const aliases: readonly [RegExp, string][] = [
   [/\b(?:regen failed|failed regen)\b/g, "dpf regeneration failed"],
   [/\b(?:tern|trun) (?:over|ovr)\b/g, "turn over"],
   [/\bbreaks (?=(?:are )?(?:grind|scrap|squeal|pulsat))/g, "brakes "],
+  // Bind the reported pedal before a braking idiom is collapsed to "braking".
+  [/\b((?:with (?:the |my )?brakes? (?:applied|held|on)|(?:when|while) (?:i |we )?(?:hold|apply|press|step on|hit) (?:the |my )?brakes?|(?:when|while) braking|under (?:steady|constant) brake pressure)\s*,?\s*(?:the |my )?)pedal\b/g, "$1brake pedal"],
   [/\b(?:grind\w*|scrap\w*) noise when (?:i )?(?:hit|step on|press) the brakes?\b/g, "grinding when braking"],
   [/\b(?:hit(?:ting)?|press(?:ing)?|stepp(?:ing|ed) on|step on|stomp(?:ing)? on) the brakes?\b/g, "braking"],
   [/\b(?:from )?1\s*[-–—]\s*2\s+upshift\b/g, "from first to second gear"],
