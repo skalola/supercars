@@ -52,7 +52,7 @@ export const diagnosticTestPrinciples: readonly DiagnosticTestPrinciple[] = [
     intervention: /\b(?:different|two|another) gears?\b|\b(?:changed|changing|switched) (?:the )?gears?\b/,
     controls: [/\bsame (?:road|vehicle) speed\b/, /\b(?:engine (?:rpm|speed|revs)|rpm)\b[^.;]{0,18}\b(?:changes?|changed|different|varied|higher|lower)\b/],
     response: /\b(?:vibration|shake|shudder|frequency)\b[^.;]{0,30}\b(?:unchanged|same|persisted|remained|remains|stayed|follows road speed)\b|\bit remains at the same road speed\b/,
-    contrary: /\b(?:vibration|frequency)\b[^.;]{0,25}\b(?:disappeared|vanished|shifted|changed)\b/,
+    contrary: /\b(?:vibration(?: frequency)?|frequency) (?:itself |also |actually )?(?:disappeared|vanished|shifted|changed)\b/,
     finding: "The vibration stayed tied to road speed",
     inference: "Persistence at the same vehicle speed as engine rpm changes weakens an engine-speed-only explanation. Wheel, tire and fitted driveshaft sources can all track road speed.",
     limitation: "This comparison cannot identify a particular rotating component.",

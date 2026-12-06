@@ -59,3 +59,18 @@ test("a negative test history and a different sensor cannot supply a causal link
   assert.notEqual(assessDiagnosticTest("The oxygen sensor was lean. There was no verified enrichment. The signal went rich. " + ask).status, "SUPPORTED");
   assert.equal(assessDiagnosticTest("The oxygen sensor was lean on bank 1. We performed a known enrichment test on bank 1. The signal went rich on bank 2. " + ask).status, "CONFLICTING_EVIDENCE");
 });
+
+test("a change to the independent variable does not imply the observed frequency changed", () => {
+  const report = "At the same vehicle speed the frequency stayed the same when I changed gears and engine speed varied. The driveline vibration persists.";
+  assert.equal(assessDiagnosticTest(report + " Does this prove the shaft is worn?").status, "SUPPORTED");
+  assert.equal(assessDiagnosticTest(report + " The vibration frequency actually changed. Does this prove the shaft is worn?").status, "CONFLICTING_EVIDENCE");
+});
+
+test("a proposed comparison cannot establish a completed test outcome", () => {
+  const question = "If exchanging the coils would move the miss, have we already confirmed its cause?";
+  const prior = "The engine misses at idle.";
+  assert.equal(assessDiagnosticTest(prior + " " + question).status, "PROPOSED_TEST");
+  assert.notEqual(assessDiagnosticTest(prior + " We swapped the coils and the miss stayed on cylinder 2. " + question).status, "PROPOSED_TEST");
+  const review = reviewEngineeringInquiry({ mode: "ENGINEERING_INQUIRY", inquiry: prior + " " + question });
+  assert.match(review.result.explanation, /before and after the single change/);
+});

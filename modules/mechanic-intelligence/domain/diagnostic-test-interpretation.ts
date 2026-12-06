@@ -7,10 +7,28 @@ const unrelatedRequest = /\b(?:how (?:many|much)|compute|calculate|convert|speci
 const uncertain = /\b(?:if|would|might|maybe|could|plan(?:ned)? to|expected to|never|no(?! other change)|not|without|skipped|didn't|doesn't|failed to|unverified|unconfirmed)\b/;
 const confounded = /\b(?:also (?:changed|added|replaced|swapped|repaired|adjusted)|at the same time (?:we|i)|(?:added|changed|adjusted|topped up|recharged) (?:the )?refrigerant|multiple changes|different cylinder|unrelated test|another vehicle|correction|before (?:we |i )?(?:add(?:ing|ed)?|us(?:ing|ed)|chang(?:ing|ed)|switch(?:ing|ed)|the retest))\b/;
 
+// A question can ask whether an imagined outcome has already established a cause.
+// Keep that statement out of the observation set, even when it names a plausible test.
+function proposedTestConclusion(statements: ReturnType<typeof workshopReport>, question: string) {
+  const possible = /\bif\b[^?]{0,150}\b(?:would|were to|might|could)\b/i.test(question)
+    || statements.some(s => s.role === "planned");
+  const asksForProof = /\b(?:already (?:shown|proved?|confirmed|established)|have (?:i|we) (?:proved|confirmed|established)|enough to (?:confirm|condemn))\b/i.test(question);
+  const action = /\b(?:swap(?:ping)?|exchang(?:e|ing)|repeat(?:ing)?|isolat(?:e|ing)|disconnect(?:ing)?|test(?:ing)?)\b/i;
+  if (!possible || !asksForProof || !statements.some(s => s.role !== "observation" && action.test(s.text))) return;
+  const facts = statements.filter(s => s.role === "observation");
+  if (!facts.length || facts.some(s => /\b(?:swapped|exchanged|isolated|retested|disconnected|reconnected|after (?:the )?(?:swap|test|exchange)|test (?:showed|confirmed))\b/.test(s.text))) return;
+  const title = "The proposed test still needs an observed result";
+  return { title, detail: "The predicted outcome is a hypothesis. Have the shop verify that the comparison is approved for the fitted equipment, record the symptom before and after the single change, and keep the operating conditions comparable. Only a repeatable change that follows the tested item supports attributing the symptom to it.",
+    equivalentAnswers: [title], topic: "MEASUREMENT", urgency: "UNDETERMINED", sources: [],
+  } satisfies ConsumerGuidance;
+}
+
 export function assessDiagnosticTest(message: string) {
   const statements = workshopReport(message);
   const question = statements.filter(s => s.role === "question").map(s => s.text).join(" ");
   if (!seeksInterpretation.test(question) || unrelatedRequest.test(question)) return { status: "OUT_OF_SCOPE" } as const;
+  const proposed = proposedTestConclusion(statements, question);
+  if (proposed) return { status: "PROPOSED_TEST", guidance: proposed } as const;
   const facts = statements.filter(s => s.role === "observation");
   const matches = diagnosticTestPrinciples.filter(p => facts.some(s => p.subject.test(s.text)));
   if (matches.length !== 1) return { status: matches.length ? "AMBIGUOUS_SYSTEM" : "NO_MATCHING_SYSTEM" } as const;
