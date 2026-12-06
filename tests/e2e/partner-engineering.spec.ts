@@ -854,7 +854,7 @@ test("owner and shop retain original and corrected measurement sources after a p
     {followUp:"Correction: the current on the original cool test was 3 A, not 4.5 A. What electrical power did the blower draw on that run?", expected:36},
   ];
   type Observation = {id:string; observationId:string; value:number; unit:string; temporalStatus:string; supersededByObservationId:string|null};
-  type Trace = {observations:Observation[]; calculations:{op:string; value:number; args:string[]}[]};
+  type Trace = {observations:Observation[]; calculations:{op:string; value?:number; result?:string; relationships?:string[]; args:string[]}[]};
   async function readTrace(where: {id:string}|{organizationId:string; actorUserId:null}) {
     const run = await db.enterpriseRecoveryAgentRun.findFirstOrThrow({where,orderBy:{createdAt:"desc"},select:{result:true}});
     return (run.result as unknown as {reasoningTrace:Trace}).reasoningTrace;
@@ -889,9 +889,15 @@ test("owner and shop retain original and corrected measurement sources after a p
       const shop=await reply.json();
       expect(shop.data.result.answer+" "+shop.data.result.explanation).toMatch(new RegExp("\\b"+item.expected+"\\s*W\\b"));
       const traces=[owner!,await readTrace({organizationId,actorUserId:null})];
-      for (const trace of traces) {
+      for (const [role,trace] of traces.entries()) {
+        console.log("TEMPORAL_RECEIPT "+JSON.stringify({audience:role ? "SHOP" : "OWNER",
+          inquiry:index ? "corrected original reading" : "original reading after a different run",
+          observations:trace.observations.map(q=>({id:q.id,observationId:q.observationId,value:q.value,unit:q.unit,
+            status:q.temporalStatus,supersededBy:q.supersededByObservationId})),calculations:trace.calculations}));
         expect(trace.observations.slice(0,2).map(q=>q.observationId)).toEqual(sourceIds);
-        const power=trace.calculations.find(c=>c.value===item.expected && c.op==="power");
+        const power=trace.calculations.find(c =>
+          (c.op === "power" && c.value === item.expected) ||
+          (c.relationships?.includes("dc-power") && Number.parseFloat(c.result ?? "") === item.expected));
         expect(power).toBeDefined();
         const operands=power!.args.map(id=>trace.observations.find(q=>q.id===id));
         expect(operands.map(q=>q?.value).sort((a,b)=>a!-b!)).toEqual([index ? 3 : 4.5,12]);
