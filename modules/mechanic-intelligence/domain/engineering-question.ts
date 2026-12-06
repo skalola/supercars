@@ -1,3 +1,5 @@
+import { canonicalUnit } from "./engineering-units";
+
 // Classify the request clause only. Measurements and component names in the report
 // are inputs and cannot determine what quantity the user wants returned.
 export function requestedElectricalUnit(question: string) {
@@ -9,4 +11,14 @@ export function requestedElectricalUnit(question: string) {
 export function asksForDiagnosticInterpretation(question: string) {
   return /\b(?:interpret|evidence (?:of|for)|establish|prove|conclude|diagnos(?:is|tic direction)|(?:pattern|that|this|it|these readings) (?:suggest|indicate|mean|prove)|what (?:do|does) .+ (?:suggest|indicate|mean)|what should (?:i|we|the shop) check|which cause|what could cause)\b/i.test(question)
     && !/\b(?:calculate|quantify|how (?:much|many)|by how much|what (?:is|was) the difference)\b/i.test(question);
+}
+
+// A reporting field can specify its required unit in the sentence before the
+// question. Only accept an unambiguous field request followed by a recording
+// question. A gauge label, negation or request for a diagnosis supplies no target.
+export function reportingFieldUnit(previous: string, question: string) {
+  if (!/^\s*(?:what|which (?:number|value))\s+(?:should|do|would) (?:i|we) (?:write|record|enter|report|put)\b/i.test(question))
+    return;
+  const field = /^\s*(?:(?:the|our|my|this) )?(?:report|job card|form|worksheet|log|field|display)\s+(?:wants|requires|expects|asks for)\s+(?:the (?:value|reading) in )?([^\s,.!?;]+)(?:\s+for (?:this|that|the same) (?:reading|entry|field|measurement))?[.!]?$/iu.exec(previous);
+  return field ? canonicalUnit(field[1]) ?? undefined : undefined;
 }

@@ -2,7 +2,7 @@ import { compositeToolCatalog, reportedCommonReference, reportedLoad } from "./e
 import { timedVolumeOperands } from "./timed-volume";
 import { continuedWorkshopComparison, workshopComparisonPair } from "./workshop-comparison-pair";
 import { measurementSample, separateSamples } from "./measurement-sample";
-import { asksForDiagnosticInterpretation, requestedElectricalUnit } from "./engineering-question";
+import { asksForDiagnosticInterpretation, reportingFieldUnit, requestedElectricalUnit } from "./engineering-question";
 import { asksAboutSeries } from "./ordered-readings";
 import { calculateEngineering, applicableEngineeringTools, ENGINEERING_DISCOVERY_LIMITS, type EngineeringAudience } from "./engineering-tools";
 import { engineeringObservations, type NumericObservation } from "./engineering-perception";
@@ -71,7 +71,9 @@ export function planChoices(turns: readonly string[], audience: EngineeringAudie
   const requested = measurementUnits.find((u) =>
     new RegExp("(?:into|in|to)\\s+" + u.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?=$|[ ?.,;])", "u").test(ask),
   );
-  const to = requested ? canonicalUnit(requested) : undefined;
+  const fieldUnit = spans.length >= 2 && spans.at(-2)?.turn === turns.length - 1
+    ? reportingFieldUnit(spans.at(-2)!.text, spans.at(-1)!.text) : undefined;
+  const to = requested ? canonicalUnit(requested) : fieldUnit;
   const wantsRatio = /\b(?:input.to.output|shaft|gear|speed) ratio\b/i.test(ask) || /\bratio of input.*output\b/i.test(ask);
   const implied = wantsRatio ? "1" : requestedElectricalUnit(ask);
   const conflictingUnit = to && implied && !calculateEngineering("convert", [{ value: 1, unit: implied }], to).ok;
