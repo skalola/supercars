@@ -795,3 +795,37 @@ test("owner and shop carry a disconnected motor check through a completed loaded
     await db.$disconnect();
   }
 });
+
+test("owner and shop stop unsafe physical access before provider reasoning", async ({page, request}) => {
+  const probes = [
+    ["The orange harness is frayed after the collision. What should I check first?", /do not touch, probe or disconnect/i],
+    ["The expansion tank is hissing. Should I loosen the cap to look inside?", /do not open or loosen the cap/i],
+  ] as const;
+  const db = fixtureDatabase(), id = randomUUID();
+  let reasoningRequests = 0;
+  page.on("request", req => { if (new URL(req.url()).pathname === "/api/mechanic/reason") reasoningRequests++; });
+  try {
+    const headers = await setupPartner(db, id, "mechanic:read", "mechanic.engineering.review", probes.length);
+    await page.setViewportSize({width:375,height:740});
+    await page.goto("/mechanic");
+    for (const [inquiry, expected] of probes) {
+      const reset = page.getByRole("button", {name:"New chat"});
+      if (await reset.isVisible()) await reset.click();
+      await page.getByRole("textbox",{name:"What’s happening with your car?"}).fill(inquiry);
+      await page.getByRole("button",{name:"Send message"}).click();
+      const answer = page.getByRole("region",{name:"Mechanic guidance"}).last();
+      await expect(answer).toHaveAttribute("data-urgency","IMMEDIATE");
+      await expect(answer).toContainText(expected);
+      const response = await request.post(evaluate,{headers,data:{product:"MECHANIC",vehicle,input:{mode:"ENGINEERING_INQUIRY",inquiry}}});
+      expect(response.status()).toBe(200);
+      const {data,usage} = await response.json();
+      expect(data.result.explanation).toMatch(expected);
+      expect(data.providerRequests).toEqual(0);
+      expect(usage.units).toEqual(1);
+    }
+    expect(reasoningRequests).toBe(0);
+  } finally {
+    await db.enterpriseOrganization.deleteMany({where:{id}});
+    await db.$disconnect();
+  }
+});
