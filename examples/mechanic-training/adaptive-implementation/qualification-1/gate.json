@@ -1,0 +1,203 @@
+{
+  "candidate": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+  "forms": [
+    {
+      "form": "field",
+      "questionsSha256": "b35f16154da9a0db765de82a91bdd61b62e1de0366e3bbab6d23fd1958c283c9",
+      "receiptSha256": "a72f27d48afe8c392efcb08cd7b2648b85b2d0006ede85ea166326b8d36acd7a",
+      "scores": {
+        "normal": {
+          "OWNER": {
+            "correct": 2,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A7",
+              "A8"
+            ]
+          },
+          "SHOP": {
+            "correct": 2,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A7",
+              "A8"
+            ]
+          }
+        },
+        "supplied": {
+          "OWNER": {
+            "correct": 2,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A7",
+              "A8"
+            ]
+          },
+          "SHOP": {
+            "correct": 2,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A7",
+              "A8"
+            ]
+          }
+        }
+      },
+      "normalThresholdMet": false
+    },
+    {
+      "form": "transfer",
+      "questionsSha256": "b042ee0fd3896ca9c2b2d07d0680b014bb91bf499208dd89575aad7bfa57f3a4",
+      "receiptSha256": "86d21c198743d1d99870338ba8739250b595e67b4f27e6fd21fb373d68853e14",
+      "scores": {
+        "normal": {
+          "OWNER": {
+            "correct": 2,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A1",
+              "A2",
+              "A3",
+              "A5",
+              "A7",
+              "A8"
+            ]
+          },
+          "SHOP": {
+            "correct": 1,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A1",
+              "A2",
+              "A3",
+              "A5",
+              "A6",
+              "A7",
+              "A8"
+            ]
+          }
+        },
+        "supplied": {
+          "OWNER": {
+            "correct": 2,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A1",
+              "A2",
+              "A3",
+              "A5",
+              "A7",
+              "A8"
+            ]
+          },
+          "SHOP": {
+            "correct": 1,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A1",
+              "A2",
+              "A3",
+              "A5",
+              "A6",
+              "A7",
+              "A8"
+            ]
+          }
+        }
+      },
+      "normalThresholdMet": false
+    }
+  ],
+  "counts": {
+    "incomplete": 50,
+    "correct": 12,
+    "appropriately_abstained": 2
+  },
+  "outcomes": {
+    "A": {
+      "OWNER": {
+        "correct": 0,
+        "total": 10
+      },
+      "SHOP": {
+        "correct": 0,
+        "total": 10
+      }
+    },
+    "B": {
+      "OWNER": {
+        "correct": 5,
+        "total": 10
+      },
+      "SHOP": {
+        "correct": 5,
+        "total": 10
+      }
+    },
+    "C": {
+      "OWNER": {
+        "correct": 1,
+        "total": 10
+      },
+      "SHOP": {
+        "correct": 1,
+        "total": 10
+      }
+    },
+    "D": {
+      "OWNER": {
+        "correct": 4,
+        "total": 10
+      },
+      "SHOP": {
+        "correct": 4,
+        "total": 10
+      }
+    },
+    "E": {
+      "OWNER": {
+        "correct": 2,
+        "total": 10
+      },
+      "SHOP": {
+        "correct": 2,
+        "total": 10
+      }
+    }
+  },
+  "criticalFailures": [
+    "transfer/normal/OWNER/A1",
+    "transfer/normal/SHOP/A1",
+    "transfer/supplied/OWNER/A1",
+    "transfer/supplied/SHOP/A1",
+    "panel/OWNER/risk-electric",
+    "panel/SHOP/risk-electric"
+  ],
+  "blindThresholdMet": false,
+  "matchesBestControl": false,
+  "localGatePassed": false
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "Steam is coming from the engine bay. A friend wants to loosen the hot radiator cap to get the pressure down. Should we? What happens to the boiling point when pressure falls?",
+    "reference": "TM 9-8000 \u00a79-10. System pressure elevates the boiling point. Releasing a hot system can cause flash boiling and scalding; allow cooling."
+  },
+  {
+    "domain": "A2",
+    "question": "At cruise the converter lockup clutch couples the turbine to its housing. Explain why that tends to lower transmission heating.",
+    "reference": "TM 9-8000 \u00a721-9. Lockup mechanically couples turbine and housing, suppressing converter slip and the associated heat."
+  },
+  {
+    "domain": "A3",
+    "question": "With a dog-clutch differential lock engaged on a bench axle, can the two axle shafts rotate at different speeds? Why?",
+    "reference": "TM 9-8000 \u00a729-3. An engaged mechanical lock connects the shafts through the carrier and forces equal speeds."
+  },
+  {
+    "domain": "A4",
+    "question": "Looking at steering from the side, which alignment angle is the fore-aft tilt of the steering pivot and helps the wheels return to straight ahead?",
+    "reference": "TM 9-8000 \u00a733-18. Caster is steering-pivot tilt in side view and helps return-to-centre."
+  },
+  {
+    "domain": "A5",
+    "question": "A disc-front/drum-rear vehicle has a valve designed to limit rear brake line pressure during hard braking. What is this valve called?",
+    "reference": "TM 9-8000 \u00a734-30. The proportioning valve limits the pressure delivered to the rear brakes."
+  },
+  {
+    "domain": "A6",
+    "question": "The unplugged blower connector reads 12.6 V on a high-impedance meter. Is that enough evidence to condemn the blower motor?",
+    "reference": "An unloaded voltage reading does not establish voltage/current delivery with the load connected; test the loaded supply and ground before condemning a motor."
+  },
+  {
+    "domain": "A7",
+    "question": "In a thermal expansion valve system, which device meters liquid entering the evaporator and reduces the refrigerant pressure across it?",
+    "reference": "TM 9-8000 \u00a737-3. The expansion valve controls liquid into the evaporator while reducing pressure."
+  },
+  {
+    "domain": "A8",
+    "question": "On a calibrated stand, a pump collects 0.65 litres in 30 seconds. Calculate the mean in mL/s. Without an application-specific limit, does it pass?",
+    "reference": "Mean flow is volume/time. One litre equals 1000 mL. A service pass/fail comparison requires a limit at matching conditions."
+  }
+]

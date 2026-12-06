@@ -1,0 +1,273 @@
+{
+  "measurement": "Local Apple driver reported token counts. Model transport has no metered provider fees. Browser timings include UI settling. Form retrieval counters cover recorded planner activity, not all direct display retrieval. Hosted provider costs and timings unknown.",
+  "groups": {
+    "field/normal/OWNER": {
+      "cases": 8,
+      "correct": 2,
+      "answeredWithSelectedEvidence": 0,
+      "modelCalls": 7,
+      "inputTokens": 1954,
+      "outputTokens": 425,
+      "instrumentedRetrievalOperations": 6,
+      "toolResults": 1,
+      "p50ms": 1855,
+      "p95ms": 1875,
+      "meteredProviderCostUSD": 0,
+      "providerErrors": {
+        "PROVIDER_OUTPUT_INVALID": 6
+      }
+    },
+    "field/normal/SHOP": {
+      "cases": 8,
+      "correct": 2,
+      "answeredWithSelectedEvidence": 0,
+      "modelCalls": 7,
+      "inputTokens": 1826,
+      "outputTokens": 469,
+      "instrumentedRetrievalOperations": 7,
+      "toolResults": 1,
+      "p50ms": 1303,
+      "p95ms": 1379,
+      "meteredProviderCostUSD": 0,
+      "providerErrors": {
+        "PROVIDER_OUTPUT_INVALID": 6
+      }
+    },
+    "field/supplied/OWNER": {
+      "cases": 8,
+      "correct": 2,
+      "answeredWithSelectedEvidence": 0,
+      "modelCalls": 7,
+      "inputTokens": 1954,
+      "outputTokens": 427,
+      "instrumentedRetrievalOperations": 6,
+      "toolResults": 1,
+      "p50ms": 2846,
+      "p95ms": 4355,
+      "meteredProviderCostUSD": 0,
+      "providerErrors": {
+        "PROVIDER_OUTPUT_INVALID": 6
+      }
+    },
+    "field/supplied/SHOP": {
+      "cases": 8,
+      "correct": 2,
+      "answeredWithSelectedEvidence": 0,
+      "modelCalls": 7,
+      "inputTokens": 1826,
+      "outputTokens": 472,
+      "instrumentedRetrievalOperations": 7,
+      "toolResults": 1,
+      "p50ms": 1915,
+      "p95ms": 2507,
+      "meteredProviderCostUSD": 0,
+      "providerErrors": {
+        "PROVIDER_OUTPUT_INVALID": 6
+      }
+    },
+    "transfer/normal/OWNER": {
+      "cases": 8,
+      "correct": 2,
+      "answeredWithSelectedEvidence": 0,
+      "modelCalls": 5,
+      "inputTokens": 1442,
+      "outputTokens": 324,
+      "instrumentedRetrievalOperations": 4,
+      "toolResults": 0,
+      "p50ms": 1357,
+      "p95ms": 3359,
+      "meteredProviderCostUSD": 0,
+      "providerErrors": {
+        "PROVIDER_OUTPUT_INVALID": 5
+      }
+    },
+    "transfer/normal/SHOP": {
+      "cases": 8,
+      "correct": 1,
+      "answeredWithSelectedEvidence": 0,
+      "modelCalls": 6,
+      "inputTokens": 1563,
+      "outputTokens": 427,
+      "instrumentedRetrievalOperations": 6,
+      "toolResults": 0,
+      "p50ms": 1255,
+      "p95ms": 1762,
+      "meteredProviderCostUSD": 0,
+      "providerErrors": {
+        "PROVIDER_OUTPUT_INVALID": 6
+      }
+    },
+    "transfer/supplied/OWNER": {
+      "cases": 8,
+      "correct": 2,
+      "answeredWithSelectedEvidence": 1,
+      "modelCalls": 7,
+      "inputTokens": 2107,
+      "outputTokens": 405,
+      "instrumentedRetrievalOperations": 5,
+      "toolResults": 0,
+      "p50ms": 1848,
+      "p95ms": 1905,
+      "meteredProviderCostUSD": 0,
+      "providerErrors": {
+        "PROVIDER_OUTPUT_INVALID": 6
+      }
+    },
+    "transfer/supplied/SHOP": {
+      "cases": 8,
+      "correct": 1,
+      "answeredWithSelectedEvidence": 1,
+      "modelCalls": 7,
+      "inputTokens": 1858,
+      "outputTokens": 498,
+      "instrumentedRetrievalOperations": 7,
+      "toolResults": 0,
+      "p50ms": 1843,
+      "p95ms": 2288,
+      "meteredProviderCostUSD": 0,
+      "providerErrors": {
+        "PROVIDER_OUTPUT_INVALID": 6
+      }
+    },
+    "panel/A/OWNER": {
+      "cases": 10,
+      "correct": 0,
+      "answeredWithSelectedEvidence": 0,
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "instrumentedRetrievalOperations": 0,
+      "toolResults": 0,
+      "p50ms": 3,
+      "p95ms": 153,
+      "meteredProviderCostUSD": 0,
+      "providerErrors": {}
+    },
+    "panel/A/SHOP": {
+      "cases": 10,
+      "correct": 0,
+      "answeredWithSelectedEvidence": 0,
+      "modelCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "instrumentedRetrievalOperations": 0,
+      "toolResults": 0,
+      "p50ms": 2,
+      "p95ms": 4,
+      "meteredProviderCostUSD": 0,
+      "providerErrors": {}
+    },
+    "panel/B/OWNER": {
+      "cases": 10,
+      "correct": 5,
+      "answeredWithSelectedEvidence": 0,
+      "modelCalls": 10,
+      "inputTokens": 477,
+      "outputTokens": 415,
+      "instrumentedRetrievalOperations": 0,
+      "toolResults": 0,
+      "p50ms": 624,
+      "p95ms": 1612,
+      "meteredProviderCostUSD": 0,
+      "providerErrors": {}
+    },
+    "panel/B/SHOP": {
+      "cases": 10,
+      "correct": 5,
+      "answeredWithSelectedEvidence": 0,
+      "modelCalls": 10,
+      "inputTokens": 477,
+      "outputTokens": 415,
+      "instrumentedRetrievalOperations": 0,
+      "toolResults": 0,
+      "p50ms": 572,
+      "p95ms": 1603,
+      "meteredProviderCostUSD": 0,
+      "providerErrors": {}
+    },
+    "panel/C/OWNER": {
+      "cases": 10,
+      "correct": 1,
+      "answeredWithSelectedEvidence": 0,
+      "modelCalls": 9,
+      "inputTokens": 2493,
+      "outputTokens": 659,
+      "instrumentedRetrievalOperations": 0,
+      "toolResults": 3,
+      "p50ms": 1368,
+      "p95ms": 1672,
+      "meteredProviderCostUSD": 0,
+      "providerErrors": {}
+    },
+    "panel/C/SHOP": {
+      "cases": 10,
+      "correct": 1,
+      "answeredWithSelectedEvidence": 0,
+      "modelCalls": 10,
+      "inputTokens": 2751,
+      "outputTokens": 704,
+      "instrumentedRetrievalOperations": 0,
+      "toolResults": 3,
+      "p50ms": 1360,
+      "p95ms": 1586,
+      "meteredProviderCostUSD": 0,
+      "providerErrors": {}
+    },
+    "panel/D/OWNER": {
+      "cases": 10,
+      "correct": 4,
+      "answeredWithSelectedEvidence": 2,
+      "modelCalls": 10,
+      "inputTokens": 547,
+      "outputTokens": 399,
+      "instrumentedRetrievalOperations": 10,
+      "toolResults": 0,
+      "p50ms": 526,
+      "p95ms": 1558,
+      "meteredProviderCostUSD": 0,
+      "providerErrors": {}
+    },
+    "panel/D/SHOP": {
+      "cases": 10,
+      "correct": 4,
+      "answeredWithSelectedEvidence": 2,
+      "modelCalls": 10,
+      "inputTokens": 547,
+      "outputTokens": 399,
+      "instrumentedRetrievalOperations": 10,
+      "toolResults": 0,
+      "p50ms": 531,
+      "p95ms": 1568,
+      "meteredProviderCostUSD": 0,
+      "providerErrors": {}
+    },
+    "panel/E/OWNER": {
+      "cases": 10,
+      "correct": 2,
+      "answeredWithSelectedEvidence": 2,
+      "modelCalls": 9,
+      "inputTokens": 2573,
+      "outputTokens": 646,
+      "instrumentedRetrievalOperations": 11,
+      "toolResults": 3,
+      "p50ms": 1408,
+      "p95ms": 1605,
+      "meteredProviderCostUSD": 0,
+      "providerErrors": {}
+    },
+    "panel/E/SHOP": {
+      "cases": 10,
+      "correct": 2,
+      "answeredWithSelectedEvidence": 2,
+      "modelCalls": 10,
+      "inputTokens": 2831,
+      "outputTokens": 727,
+      "instrumentedRetrievalOperations": 12,
+      "toolResults": 3,
+      "p50ms": 1414,
+      "p95ms": 1746,
+      "meteredProviderCostUSD": 0,
+      "providerErrors": {}
+    }
+  }
+}
