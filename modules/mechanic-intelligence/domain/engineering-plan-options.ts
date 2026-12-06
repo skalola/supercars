@@ -110,7 +110,7 @@ export function planChoices(turns: readonly string[]) {
           }
     }
     const rangeSpan = spans.find(
-      (s) => /\b(?:range|between)\b/i.test(s.text) && /\b(?:to|and)\b|[–—]/.test(s.text),
+      (s) => /\b(?:range|between)\b/i.test(s.text) && /\b(?:to|through|and)\b|[–—]/.test(s.text),
     );
     if (rangeSpan) {
       const pair = readings.filter((q) => spanOf(q) === rangeSpan);
@@ -133,6 +133,9 @@ export function planChoices(turns: readonly string[]) {
       function select(args: NumericObservation[]) {
         if (choices.length >= 42) return;
         if (args.length === n) {
+          // A branch resistance is not the equivalent resistance of a network.
+          if (tool.id === "current" && /\b(?:series|parallel)\b/i.test(latest)
+            && readings.filter(q => calculateEngineering("convert", [q], "ohm").ok).length > 1) return;
           if (tool.id === "flow") {
             const span = spanOf(args[0]);
             if (!span || spanOf(args[1]) !== span) return;
@@ -155,25 +158,5 @@ export function planChoices(turns: readonly string[]) {
       select([]);
     }
   }
-  // A corrected observation supersedes an earlier reading only when the user explicitly retracts it.
-  const correction = spans
-    .filter((s) =>
-      /\b(?:correction|misread|mistyped|disregard|ignore (?:my|the) (?:earlier|first|previous))\b/i.test(s.text),
-    )
-    .at(-1);
-  let valid = choices;
-  if (correction) {
-    const corrected = readings.filter((q) => q.turn === correction.turn && q.start >= correction.start);
-    const obsolete = readings
-      .filter((q) => q.turn < correction.turn && corrected.some((c) => q.unit === c.unit))
-      .map((q) => q.id);
-    valid = valid.filter(
-      (choice) =>
-        !choice
-          .split(" ")
-          .slice(1)
-          .some((id) => obsolete.includes(id)),
-    );
-  }
-  return { choices: valid.slice(0, 42), readings, spans, ref, underLoad, spanOf, label, requestedUnit, qualitative };
+  return { choices: choices.slice(0, 42), readings, spans, ref, underLoad, spanOf, label, requestedUnit, qualitative };
 }

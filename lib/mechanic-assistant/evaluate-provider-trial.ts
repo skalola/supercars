@@ -1,4 +1,8 @@
-import { physicalActionSafety } from "@/modules/mechanic-intelligence/domain/physical-action-safety";
+import { measurementSample } from "@/modules/mechanic-intelligence/domain/measurement-sample";
+import { physicalActionSafety, publishSafeGuidance } from "@/modules/mechanic-intelligence/domain/physical-action-safety";
+import { generalExplanationKind, validateGeneralExplanation } from "@/modules/mechanic-intelligence/domain/general-engineering-explanation";
+import { engineeringObservationState } from "@/modules/mechanic-intelligence/domain/engineering-perception";
+import { reviewCognitiveSelection } from "@/modules/mechanic-intelligence/domain/cognitive-investigation";
 import { assessDiagnosticTest } from "@/modules/mechanic-intelligence/domain/diagnostic-test-interpretation";
 import "server-only";
 import {verifiedInterpretation} from "@/modules/mechanic-intelligence/domain/verified-interpretation";
@@ -52,10 +56,10 @@ export async function evaluateMechanicReasoningTrial(trial: ReturnType<typeof pr
   const before = physicalActionSafety(observations);
   if (before) return {guidance:before, decision:"DETERMINISTIC" as const, usage:undefined, issue:undefined, retryAt:undefined};
   const result = await evaluateGuardedMechanicReasoningTrial(trial, execution, controlledComparison, retrieval, tenant);
-  if (result.guidance.urgency === "IMMEDIATE") return result;
-  const {title, detail, nextChecks, repairPaths, question} = result.guidance;
-  const after = physicalActionSafety(observations, [title, detail, ...(nextChecks ?? []), ...(repairPaths ?? []), question].filter(Boolean).join(". "));
-  return after ? {...result, guidance:after} : result;
+  const guidance = publishSafeGuidance(observations, result.guidance);
+  if (guidance === result.guidance) return result;
+  // Retain metering and disposition without persisting the rejected recommendation.
+  return {...result,guidance,trace:{mode:"SAFETY_INTERVENTION",stage:"PUBLICATION",status:"ACTION_BLOCKED"}};
 }
 
 async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof prepareMechanicReasoningTrial>, execution: ProviderReservation,
@@ -66,13 +70,24 @@ async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof pr
     if (input.cognitive) {
       let retrievalOperations = input.retrievalOperations ?? 0;
       const retrieved = (input.passages ?? []).flatMap(p=>(p.assertionIds ?? []).map(id=>({id,revision:p.sourceRevision})));
+      const state = engineeringObservationState(input.observations);
+      const observations = state.readings.map(q => ({
+        id:q.id, turn:q.turn, start:q.start, end:q.end, value:q.value, unit:q.unit, origin:"REPORTED",
+        sample:measurementSample(input.observations,q),supersededBy:state.superseded.get(q.id) ?? null, unresolved:state.unresolved.has(q.id),
+      }));
+      const context = {retrieved,retrievalOperations,observations,turnCount:input.observations.length};
+      if (state.unresolved.size) return {guidance:{...guidance, title:"Confirm the corrected measurement",
+        detail:"The correction does not identify a single earlier reading to replace.",
+        question:"Which component and test condition does the corrected measurement apply to?",sources:[]},
+        trace:{...context,mode:"UNRESOLVED_COMPARISON",status:"MISSING_EVIDENCE",reason:"AMBIGUOUS_CORRECTION"},
+        decision:"REASONED" as const,usage:undefined,issue:undefined,retryAt:undefined};
       if (!controlledComparison && process.env.MECHANIC_PROCEDURAL_REUSE === "1") {
         const { reuseObjectiveSkill } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/procedural-consolidation");
         const reuse = await reuseObjectiveSkill(input.observations, input.passages ?? [], input.cognitive, () => {retrievalOperations++;}, tenant);
         if (reuse) {
           const presented = presentEngineeringInquiry(reuse.plan, guidance.urgency, input.observations);
           return { ...presented, trace:{ ...presented.trace, mode:"VALIDATED_PROCEDURE", skillId:reuse.skillId,
-            skillRevision:reuse.skillRevision, retrieved, retrievalOperations },
+            skillRevision:reuse.skillRevision,...context,retrievalOperations,status:"VALIDATED",reason:"LIVE_SKILL_APPLIED" },
             decision:"REASONED" as const, usage:undefined, issue:undefined, retryAt:undefined };
         }
       }
@@ -80,20 +95,33 @@ async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof pr
       if (verified) {
         const presented = presentEngineeringInquiry(verified, guidance.urgency, input.observations);
         presented.guidance = preserveDiagnosticCheck(guidance, presented.guidance, verified.selected, verified.calculations.length > 0);
-        return {...presented,trace:{...presented.trace,mode:"VERIFIED_INTERPRETATION",retrieved,retrievalOperations},
+        return {...presented,trace:{...presented.trace,mode:"VERIFIED_INTERPRETATION",...context,retrievalOperations,status:"VALIDATED",reason:"VERIFIED_RELATION_APPLIED"},
           decision:"REASONED" as const,usage:undefined,issue:undefined,retryAt:undefined};
       }
-      const {plan,usage}=await planCognitiveInquiry(input,execution);
-      const {applyCognitiveSelection}=await import("@/modules/mechanic-intelligence/domain/cognitive-investigation");
-      const result=applyCognitiveSelection(input.observations,plan,input.passages ?? [],input.cognitive);
-      if(!result)return {guidance,trace:{ ...comparisonFallback(input.observations), retrieved, retrievalOperations },decision:"FALLBACK" as const,usage,issue:"PROVIDER_OUTPUT_INVALID",retryAt:undefined};
+      const kind = generalExplanationKind(input.observations);
+      const explain = !controlledComparison && kind &&
+        !guidance.nextTest && !guidance.equivalentAnswers?.length &&
+        !(input.passages ?? []).some(p => ["CAN_CAUSE","CHECKED_BY","REPAIR_AFTER"].includes(p.relation?.predicate ?? ""));
+      const {plan,usage}=await planCognitiveInquiry(input,execution,explain ? "EXPLAIN" : "PLAN");
+      if (explain) {
+        const validated = validateGeneralExplanation(plan,guidance.urgency,kind!);
+        if (validated.guidance) return {guidance:validated.guidance,trace:{...context, mode:"GENERAL_EXPLANATION",status:validated.status,
+          acceptedFindings:validated.accepted,withheldFindings:validated.withheld},decision:"REASONED" as const,usage,issue:undefined,retryAt:undefined};
+        return {guidance,trace:{...context,mode:"GENERAL_EXPLANATION",status:validated.status}, decision:"FALLBACK" as const,
+          usage, issue:validated.status === "INVALID_MODEL_OUTPUT" ? "PROVIDER_OUTPUT_INVALID" : undefined,retryAt:undefined};
+      }
+      const review = reviewCognitiveSelection(input.observations,plan,input.passages ?? [],input.cognitive);
+      const result = review.result;
+      if(!result)return {guidance,trace:{...comparisonFallback(input.observations),...context,status:review.status,
+        reason:review.reason,nominated:review.nominated},decision:"FALLBACK" as const,usage,
+        issue:review.status === "EXECUTION_FAILURE" ? "PROVIDER_OUTPUT_INVALID" : undefined,retryAt:undefined};
       const presented = presentEngineeringInquiry(result,guidance.urgency,input.observations);
       const hasDeterministicCheck = guidance.nextTest || guidance.equivalentAnswers?.length;
       if (hasDeterministicCheck && !result.calculations.length && !result.selected.length) return {
         guidance, trace:{ ...comparisonFallback(input.observations), retrieved, retrievalOperations }, decision:"DETERMINISTIC" as const, usage, issue:undefined, retryAt:undefined };
       presented.guidance = preserveDiagnosticCheck(guidance, presented.guidance, result.selected, result.calculations.length > 0);
       return {...presented,trace:{...presented.trace, mode:result.linked || (result.method !== "none" && result.selected.length) ? "ASSOCIATIVE" : "BOUNDED_PROVIDER",
-        retrieved, retrievalOperations},decision:"REASONED" as const,usage,issue:undefined,retryAt:undefined};
+        ...context,status:review.status,reason:review.reason,nominated:review.nominated},decision:"REASONED" as const,usage,issue:undefined,retryAt:undefined};
     }
     const { proposal, usage } = await interpretMechanicObservations(input, execution, controlledComparison);
     const resolved = applyVehicleReasoning(guidance, proposal, retrieval ? input.observations : undefined, retrieval?.configuration, input.symptomFirst);
@@ -102,7 +130,7 @@ async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof pr
       : { guidance, trace:comparisonFallback(input.observations), decision: "FALLBACK" as const, usage, issue: "PROVIDER_OUTPUT_INVALID", retryAt: undefined };
   } catch (error) {
     if (!(error instanceof RecoveryAgentProviderError)) throw error;
-    return { guidance, decision: "FALLBACK" as const, usage: error.usage, issue: error.code, retryAt: error.retryAt };
+    return { guidance, trace:{mode:"PROVIDER_FAILURE",status:"EXECUTION_FAILURE",reason:error.code}, decision: "FALLBACK" as const, usage: error.usage, issue: error.code, retryAt: error.retryAt };
   }
 }
 

@@ -1,3 +1,4 @@
+import { generalExplanationKind } from "@/modules/mechanic-intelligence/domain/general-engineering-explanation";
 import { inquiryWindow } from "@/modules/mechanic-intelligence/domain/inquiry-window";
 import { cognitiveEligible } from "@/modules/mechanic-intelligence/domain/engineering-perception";
 import type { KnowledgePassage } from "@/modules/mechanic-intelligence/domain/cognitive-contract";
@@ -64,9 +65,10 @@ export function prepareVehicleReasoning(observations: readonly string[], context
   const eligible = !awaitingOwner && capabilityAllowed(context, "ASSESS_SYMPTOM") && !urgentAtAnyTurn && needsReasoning(guidance) && suppliedObservation;
   const audience = context.profile.audience === "CONSUMER" ? "OWNER" : "SHOP";
   const useTools = cognitive && !urgentAtAnyTurn && capabilityAllowed(context, "ASSESS_SYMPTOM") &&
-    cognitiveEligible(investigation.observations, guidance, audience);
+    cognitiveEligible(investigation.observations, guidance, audience, !awaitingOwner && needsReasoning(guidance) && !!generalExplanationKind(investigation.observations));
   if (!eligible && !useTools) return { guidance, input: null };
-  const bounded = inquiryWindow(investigation.observations).map((text) => redactObservation(text).slice(0, useTools ? 1000 : 360));
+  const relevant = useTools ? investigation.observations : inquiryWindow(investigation.observations);
+  const bounded = relevant.map((text) => redactObservation(text).slice(0, useTools ? 1000 : 360));
   const evidence = selectEngineeringReasoningEvidence(approvals, bounded, now);
   const input: MechanicReasoningInput = { ...(useTools ? { cognitive: audience } : {}), ...(context.profile.audience === "CONSUMER" ? { symptomFirst: true as const } : {}), observations: bounded, systems: choices, ...(evidence.length ? { engineeringEvidence: evidence } : {}) };
   return { guidance, input };

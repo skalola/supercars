@@ -128,19 +128,22 @@ export async function selectMechanicCheck(checks: readonly string[], execution: 
   });
 }
 
-export async function planCognitiveInquiry(input: MechanicReasoningInput, execution: ProviderReservation) {
+export async function planCognitiveInquiry(input: MechanicReasoningInput, execution: ProviderReservation, mode: "PLAN" | "EXPLAIN" = "PLAN") {
   if (!input.cognitive || typeof execution?.reserve !== "function") throw new RecoveryAgentProviderError("MECHANIC_SELECTION_INVALID");
   const {prepareCognitiveSelection}=await import("@/modules/mechanic-intelligence/domain/cognitive-investigation");
-  const prompt = prepareCognitiveSelection(input.observations, input.passages ?? [], input.cognitive);
+  const prompt = mode === "EXPLAIN"
+    ? (await import("@/modules/mechanic-intelligence/domain/general-engineering-explanation")).generalExplanationPrompt(input.observations, input.cognitive)
+    : prepareCognitiveSelection(input.observations, input.passages ?? [], input.cognitive);
   const budget = boundedNumber(process.env.MECHANIC_COGNITIVE_MAX_TOKENS, 4900, 2000, 6500);
   return withGroqRun(budget, execution, async ({call, model, usage, startedAt}) => {
     const response = await call("mechanic-reasoning", { model, stream:false, temperature:0, include_reasoning:false, reasoning_effort:"low",
       messages:[{role:"system",content:prompt.system},{role:"user",content:prompt.user}],
-      response_format:{type:"json_schema",json_schema:{name:"engineering_plan",strict:true,schema:prompt.schema}},max_completion_tokens:850 });
+      response_format:{type:"json_schema",json_schema:{name:mode === "EXPLAIN" ? "engineering_explanation" : "engineering_plan",strict:true,schema:prompt.schema}},max_completion_tokens:850 });
     const content=readContent(response);
-    if(!content || usage.totalTokens>budget) throw new RecoveryAgentProviderError("PROVIDER_OUTPUT_INVALID");
+    if (!content) throw new RecoveryAgentProviderError("PROVIDER_CONTENT_MISSING");
+    if (usage.totalTokens > budget) throw new RecoveryAgentProviderError("RUN_TOKEN_LIMIT_EXCEEDED");
     let plan:unknown;
-    try { plan=JSON.parse(content); } catch { throw new RecoveryAgentProviderError("PROVIDER_OUTPUT_INVALID"); }
+    try { plan=JSON.parse(content); } catch { throw new RecoveryAgentProviderError("PROVIDER_JSON_INVALID"); }
     return { plan, usage:{...usage,durationMs:Date.now()-startedAt} };
   });
 }

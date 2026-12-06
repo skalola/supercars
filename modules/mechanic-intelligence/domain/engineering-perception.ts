@@ -3,7 +3,7 @@ import { workshopTheorySubject } from "./workshop-relationship-index";
 import { asksForManualExplanation, manualInquiryKind } from "./manual-grounding";
 import { workshopComparisonPair } from "./workshop-comparison-pair";
 import { orderedReadings } from "./ordered-readings";
-import { canonicalUnit, measurementUnits, type Reading } from "./engineering-units";
+import { canonicalUnit, measurementUnits, units, type Reading } from "./engineering-units";
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const quantities = new RegExp(
   "(?<![\\w.,+−-])([+−-]?(?:\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.\\d+)?|[+−-]?\\.\\d+)\\s*(" +
@@ -21,7 +21,7 @@ export type NumericObservation = Reading & {
   seriesPosition?: number;
   spreadLimit?: true;
 };
-export function engineeringObservations(turns: readonly string[]) {
+function extractReadings(turns: readonly string[]) {
   const readings: NumericObservation[] = [];
   turns.forEach((text, turn) => {
     const series = orderedReadings(text);
@@ -36,7 +36,7 @@ export function engineeringObservations(turns: readonly string[]) {
       // In "range 20 to 30 psi" the trailing unit applies to both bounds. Keep the original span.
       const prefix = text.slice(0, m.index);
       const first = prefix.match(
-        /\b(?:range(?:\s+is|\s+of)?|between|from)\s+([+−-]?\d+(?:\.\d+)?)\s*(?:to|and|–|—)\s*$/iu,
+        /\b(?:range(?:\s+is|\s+of)?|between|from)\s+([+−-]?\d+(?:\.\d+)?)\s*(?:to|through|and|–|—)\s*$/iu,
       );
       if (first && first.index !== undefined) {
         const start = first.index + first[0].indexOf(first[1]);
@@ -66,6 +66,65 @@ export function engineeringObservations(turns: readonly string[]) {
   });
   return readings;
 }
+// Keep the original reading and its source coordinates. Only live operands
+// may be passed to a tool. Ambiguous corrections invalidate competing operands.
+export function engineeringObservationState(turns: readonly string[]) {
+  const readings = extractReadings(turns);
+  const superseded = new Map<string, string>();
+  const unresolved = new Set<string>();
+  const compatible = (a: NumericObservation, b: NumericObservation) =>
+    units[a.unit] === units[b.unit];
+  const bound = (q: NumericObservation) => /\b(?:range|specifi(?:ed|cation)|minimum|maximum|target|limit|between)\b/i
+    .test(turns[q.turn].slice(0, q.start).split(/[;!?]|\.(?!\d)/).at(-1) ?? "");
+  for (const [turn, text] of turns.entries()) {
+    const marker = /\b(?:correction|actually|i meant|should (?:have )?read|copied the wrong (?:line|number|value)|disregard|ignore (?:my|the) (?:earlier|first|previous)|misread|mistyped|corrected reading)\b/i.exec(text);
+    if (!marker) continue;
+    const mentions = readings.filter(q => q.turn === turn && q.start >= marker.index);
+    const negated = mentions.filter(q => /(?:\bnot|\binstead of|\brather than)\s*$/i.test(text.slice(marker.index,q.start)));
+    const updates = mentions.filter(q => !negated.includes(q));
+    for (const rejected of negated) unresolved.add(rejected.id);
+    if (!updates.length) {
+      for (const q of readings) if (q.turn < turn && !bound(q)) unresolved.add(q.id);
+      continue;
+    }
+    for (const next of updates) {
+      const clause = text.slice(0, next.start).split(/[;!?]|\.(?!\d)/).at(-1) ?? "";
+      if (!/\b(?:correction|actually|meant|should (?:have )?read|wrong|misread|mistyped|corrected)\b/i.test(clause) &&
+        updates[0] !== next) continue;
+      const candidates = readings.filter(q => (q.turn < turn || q.turn === turn && q.start < marker.index) &&
+        !superseded.has(q.id) && compatible(q, next) && bound(q) === bound(next));
+      const named = (q: NumericObservation) => {
+        const phrase = turns[q.turn].slice(0,q.start).split(/[;!?:]|\.(?!\d)/).at(-1) ?? "";
+        return phrase.toLowerCase().match(/\b(?:left|right|front|rear|inlet|outlet|intake|exhaust|bank [12]|cylinder \d+|input|output|loaded|unloaded)\b/g) ?? [];
+      };
+      const qualifiers = named(next);
+      const preceding = candidates.filter(q =>
+        (!negated.length || negated.some(old => old.unit === q.unit && old.value === q.value)) &&
+        (!qualifiers.length || qualifiers.every(label => named(q).includes(label))));
+      if (candidates.length && !preceding.length) {
+        for (const q of [...candidates, next]) unresolved.add(q.id);
+        continue;
+      }
+      if (preceding.length === 1) {
+        superseded.set(preceding[0].id, next.id);
+        unresolved.delete(preceding[0].id);
+        for (const rejected of negated) {
+          superseded.set(rejected.id,next.id);
+          unresolved.delete(rejected.id);
+        }
+      } else if (preceding.length > 1) {
+        for (const q of [...preceding, next]) unresolved.add(q.id);
+      }
+    }
+  }
+  return {readings, superseded, unresolved,
+    active: readings.filter(q => !superseded.has(q.id) && !unresolved.has(q.id))};
+}
+
+export function engineeringObservations(turns: readonly string[]) {
+  return engineeringObservationState(turns).active;
+}
+
 export function hasEngineeringQuantities(turns: readonly string[]) {
   return engineeringObservations(turns).length >= 2;
 }
@@ -92,6 +151,7 @@ export function cognitiveEligible(
     equivalentAnswers?: readonly string[];
   },
   audience: "OWNER" | "SHOP",
+  nativeInquiry = false,
 ) {
   if (
     guidance.urgency === "IMMEDIATE" ||
@@ -107,7 +167,7 @@ export function cognitiveEligible(
     return hasOutstandingCalculation(turns,guidance.title);
   }
   if (
-    audience === "SHOP" ||
+    audience === "SHOP" || (nativeInquiry && !guidance.topic) ||
     (turns.length === 1 && asksForManualExplanation(manualInquiryKind(turns[0])) &&
       !!(operatingPrincipleSubject(turns[0]) || workshopTheorySubject(turns[0]))) ||
     hasEngineeringQuantities(turns) ||
@@ -116,7 +176,7 @@ export function cognitiveEligible(
     return true;
   return Boolean(
     guidance.question &&
-      /[?]|\b(?:explain|calculate|diagnose|measure|compare|interpret)\b/i.test(turns.at(-1) ?? ""),
+      /[?]|\b(?:explain|calculate|diagnose|measure|compare|interpret|describe|identify|purpose|function|principle|mechanism|name|what|why|how|hesitat\w*|stalls?|vibrat\w*|intermittent)\b/i.test(turns.at(-1) ?? ""),
   );
 }
 

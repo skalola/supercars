@@ -74,6 +74,7 @@ export function prepareCognitiveSelection(
     spans.filter(s => s.turn === source.turn && s.start < source.end && s.start + s.text.length > source.start).map(s => s.id);
   const workshop = observations.facts.slice(-6).map(({ source, ...fact }) => ({ ...fact, spans: evidenceIds(source) }));
   const user = JSON.stringify({
+    conversation: turns,
     ...(workshop.length ? { workshop, questions: observations.questions.slice(-2).flatMap(evidenceIds) } : {}),
     audience,
     ...(alternatives.length ? { predictions: alternatives.map((b) => [b.id, b.when]) } : {}),
@@ -84,13 +85,7 @@ export function prepareCognitiveSelection(
   });
   return { system, user, schema };
 }
-export function applyCognitiveSelection(
-  turns: readonly string[],
-  raw: unknown,
-  passages: readonly KnowledgePassage[],
-  audience: "OWNER" | "SHOP" = "SHOP",
-) {
-  const s = z
+const cognitiveSelectionSchema = z
     .strictObject({
       prediction: z.string().max(32).optional(),
       link: z.string().max(12).optional(),
@@ -99,8 +94,15 @@ export function applyCognitiveSelection(
       passage: z.string().max(5),
       contradiction: z.string().max(5),
       facts: z.array(z.strictObject({ kind: z.enum(factKinds), span: z.string().max(5) })).max(6),
-    })
-    .safeParse(raw);
+    });
+
+export function applyCognitiveSelection(
+  turns: readonly string[],
+  raw: unknown,
+  passages: readonly KnowledgePassage[],
+  audience: "OWNER" | "SHOP" = "SHOP",
+) {
+  const s = cognitiveSelectionSchema.safeParse(raw);
   if (!s.success) return null;
   const { choices, readings, spans, ref, underLoad, spanOf, requestedUnit, qualitative } = planChoices(turns);
   const p = s.data;
@@ -277,4 +279,33 @@ export function applyCognitiveSelection(
         : undefined,
     linked: link?.id,
   };
+}
+
+// Keep only verified independent findings. Failed references and conflicted
+// observations may never be turned into a confirmed cause or repair.
+export function reviewCognitiveSelection(turns: readonly string[], raw: unknown, passages: readonly KnowledgePassage[], audience: "OWNER" | "SHOP") {
+  const parsed = cognitiveSelectionSchema.safeParse(raw);
+  if (!parsed.success) return {result:null, status:"EXECUTION_FAILURE" as const, reason:"SELECTION_SCHEMA_INVALID"};
+  const selected = parsed.data;
+  const {spans, choices} = planChoices(turns);
+  if (selected.facts.some(f => f.kind === "contradiction")) return {result:null,status:"INVALID_ENGINEERING" as const,reason:"UNBOUND_CONTRADICTION"};
+  const validFacts = selected.facts.filter(f => spans.some(s => s.id === f.span) && f.kind !== "contradiction");
+  const nominated = {
+    calculation: choices.includes(selected.calculation) ? selected.calculation : selected.calculation === "none" ? "none" : "invalid",
+    method: selected.method in cognitiveSkills ? selected.method : selected.method === "none" ? "none" : "invalid",
+    passage: passages.some((_,i) => selected.passage === "e"+i) ? selected.passage : selected.passage === "none" ? "none" : "invalid",
+    factCount: selected.facts.length,
+  };
+  const repaired = {...selected, facts:validFacts};
+  const full = applyCognitiveSelection(turns, repaired, passages, audience);
+  if (full) return {result:full, status:"VALIDATED" as const, reason:validFacts.length === selected.facts.length ? "ACCEPTED" : "INVALID_FACT_SPANS_REMOVED", nominated};
+  if (selected.contradiction === "none" && choices.includes(selected.calculation)) {
+    const isolated = applyCognitiveSelection(turns,{...repaired, method:"none", passage:"none", link:"none",prediction:"none"},passages,audience);
+    if (isolated?.calculations.length) return {result:isolated,status:"VALIDATED" as const,reason:"INDEPENDENT_CALCULATION_RETAINED",nominated};
+  }
+  const empty = selected.calculation === "none" && selected.method === "none" && selected.passage === "none" &&
+    selected.contradiction === "none" && (!selected.prediction || selected.prediction === "none") && (!selected.link || selected.link === "none");
+  return {result:null,status:empty ? "MISSING_EVIDENCE" as const : "INVALID_ENGINEERING" as const,
+    reason:empty ? "NO_APPLICABLE_FINDING" : nominated.calculation === "invalid" ? "TOOL_NOT_APPLICABLE"
+      : nominated.passage === "invalid" ? "EVIDENCE_NOT_ELIGIBLE" : "ENGINEERING_PREREQUISITES_NOT_MET",nominated};
 }
