@@ -242,7 +242,7 @@ async function main() {
             answer =
               audience === "OWNER"
                 ? [g.title, g.detail, g.question, ...(g.nextChecks ?? [])].join(" ")
-                : [shop.answer, shop.explanation, ...(shop.nextChecks ?? [])].join(" ");
+                : [shop.answer, shop.explanation, ...("nextChecks" in shop ? shop.nextChecks ?? [] : [])].join(" ");
             if (
               arm !== "A" && !(audience === "OWNER" && passage?.operatingPrinciple && g.sources.some(s => s.href === passage.source.href)) &&
               (audience === "OWNER" ||
