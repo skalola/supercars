@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-05",
+  "scope": "Local development; preexisting transfer questions, isolated Postgres, on-device model, no external calls.",
+  "model": "Apple SystemLanguageModel",
+  "sourceRevisions": [
+    "1.00-adaptation-1",
+    "2026-08-07-adaptation-1"
+  ],
+  "cases": [
+    {
+      "audience": "OWNER",
+      "inquiry": "With the accessory motor running on a DC test bench, it has 8 V across it and draws 3 A. What electrical power does it absorb?",
+      "reference": "24 W",
+      "deterministic": {
+        "reply": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "combinedProbeMs": 131
+      },
+      "unaided": {
+        "answer": "24 W",
+        "calls": 1,
+        "inputTextTokens": 71,
+        "outputTextTokens": 16,
+        "generationMs": 713
+      },
+      "tools": {
+        "answer": "P = V I gives 24 W.",
+        "calls": 1,
+        "inputTextTokens": 292,
+        "outputTextTokens": 73,
+        "generationMs": 1365
+      },
+      "hybrid": {
+        "answer": "P = V I gives 24 W.",
+        "calls": 1,
+        "inputTextTokens": 353,
+        "outputTextTokens": 74,
+        "generationMs": 1855,
+        "passage": "resistance-test-power-state"
+      },
+      "graph": {
+        "answer": "P = V I gives 24 W.",
+        "calls": 1,
+        "inputTextTokens": 292,
+        "outputTextTokens": 73,
+        "generationMs": 1744,
+        "eligiblePassages": 0
+      },
+      "adaptive": {
+        "route": "BOUNDED_PROVIDER",
+        "retrievalReads": 0
+      }
+    },
+    {
+      "audience": "SHOP",
+      "inquiry": "With the accessory motor running on a DC test bench, it has 8 V across it and draws 3 A. What electrical power does it absorb?",
+      "reference": "24 W",
+      "deterministic": {
+        "reply": "The supplied observations do not establish a supported engineering relationship.",
+        "combinedProbeMs": 2
+      },
+      "unaided": {
+        "answer": "24 W",
+        "calls": 1,
+        "inputTextTokens": 70,
+        "outputTextTokens": 16,
+        "generationMs": 368
+      },
+      "tools": {
+        "answer": "P = V I gives 24 W.",
+        "calls": 1,
+        "inputTextTokens": 291,
+        "outputTextTokens": 77,
+        "generationMs": 1474
+      },
+      "hybrid": {
+        "answer": "P = V I gives 24 W.",
+        "calls": 1,
+        "inputTextTokens": 352,
+        "outputTextTokens": 74,
+        "generationMs": 1388,
+        "passage": "resistance-test-power-state"
+      },
+      "graph": {
+        "answer": "P = V I gives 24 W.",
+        "calls": 1,
+        "inputTextTokens": 291,
+        "outputTextTokens": 73,
+        "generationMs": 1341,
+        "eligiblePassages": 0
+      },
+      "adaptive": {
+        "route": "BOUNDED_PROVIDER",
+        "retrievalReads": 0
+      }
+    },
+    {
+      "audience": "OWNER",
+      "inquiry": "The coolant thermometer changes from 20 °C to 68 °F. How much did the temperature change?",
+      "reference": "0 K difference",
+      "deterministic": {
+        "reply": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "combinedProbeMs": 8
+      },
+      "unaided": {
+        "answer": "48.67 °C",
+        "calls": 1,
+        "inputTextTokens": 64,
+        "outputTextTokens": 20,
+        "generationMs": 414
+      },
+      "tools": {
+        "answer": "a − b gives 0 ΔK.",
+        "calls": 1,
+        "inputTextTokens": 278,
+        "outputTextTokens": 77,
+        "generationMs": 1510
+      },
+      "hybrid": {
+        "answer": "a − b gives 0 ΔK.",
+        "calls": 1,
+        "inputTextTokens": 336,
+        "outputTextTokens": 77,
+        "generationMs": 1446,
+        "passage": "response-over-time"
+      },
+      "graph": {
+        "answer": "a − b gives 0 ΔK.",
+        "calls": 1,
+        "inputTextTokens": 278,
+        "outputTextTokens": 77,
+        "generationMs": 1487,
+        "eligiblePassages": 0
+      },
+      "adaptive": {
+        "route": "BOUNDED_PROVIDER",
+        "retrievalReads": 0
+      }
+    },
+    {
+      "audience": "SHOP",
+      "inquiry": "I collected 2 L of coolant in 30 s on the flow bench. What is the average flow in L/min?",
+      "reference": "4 L/min",
+      "deterministic": {
+        "reply": "The supplied observations do not establish a supported engineering relationship.",
+        "combinedProbeMs": 8
+      },
+      "unaided": {
+        "answer": "6.67 L/min",
+        "calls": 1,
+        "inputTextTokens": 66,
+        "outputTextTokens": 20,
+        "generationMs": 380
+      },
+      "tools": {
+        "answer": "Q = volume / time gives 4 L/min.",
+        "calls": 1,
+        "inputTextTokens": 276,
+        "outputTextTokens": 73,
+        "generationMs": 1373
+      },
+      "hybrid": {
+        "answer": "Q = volume / time gives 4 L/min.",
+        "calls": 1,
+        "inputTextTokens": 339,
+        "outputTextTokens": 74,
+        "generationMs": 1340,
+        "passage": "voltage-between-points"
+      },
+      "graph": {
+        "answer": "Q = volume / time gives 4 L/min.",
+        "calls": 1,
+        "inputTextTokens": 276,
+        "outputTextTokens": 73,
+        "generationMs": 1241,
+        "eligiblePassages": 0
+      },
+      "adaptive": {
+        "route": "BOUNDED_PROVIDER",
+        "retrievalReads": 0
+      }
+    }
+  ]
+}

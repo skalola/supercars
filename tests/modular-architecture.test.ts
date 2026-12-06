@@ -102,3 +102,17 @@ function collectSourceFiles(directory: string): string[] {
   }
   return files;
 }
+
+test("hosted Groq requests share one transport and automotive domains stay independent of the UI", () => {
+  const transports: string[] = [];
+  const uiDependencies: string[] = [];
+  for (const file of sourceFiles) {
+    const path = relative(root, file);
+    const source = readFileSync(file, "utf8");
+    if (source.includes("api.groq.com")) transports.push(path);
+    if (/^modules\/(mechanic-intelligence|intelligence-orchestration|vehicle-resolution)\/domain\//.test(path)
+      && /(?:from\s+|import\()['"]@\/(?:app|components)\//.test(source)) uiDependencies.push(path);
+  }
+  assert.deepEqual(transports, ["lib/enterprise/recovery-agent-provider.ts"]);
+  assert.deepEqual(uiDependencies, []);
+});

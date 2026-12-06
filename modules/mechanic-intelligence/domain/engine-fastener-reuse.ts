@@ -1,3 +1,4 @@
+import { convertWorkshopLength } from "./workshop-units";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { detroitMainCapMaxMm, fastenerReuseEvidence as evidence } from "./engine-fastener-reuse-evidence";
 import { connector, numeral, reading } from "./measurement-quantity";
@@ -32,7 +33,7 @@ function permanentSet(reports: readonly string[]) {
       if (!hit || values.has(hit[1])) return { question };
       const length = reading(hit[2], hit[3]);
       if (!Number.isFinite(length.value) || length.value <= 0) return { question };
-      values.set(hit[1], length.unit === "in" ? length.value : length.value / 25.4);
+      values.set(hit[1], convertWorkshopLength(length.value, length.unit === "in" ? "in" : "mm", "in"));
     }
   }
   const original = values.get("original"), current = values.get("current");
@@ -53,7 +54,7 @@ function detroitLengthFinding(report: string, lastTurn: string) {
   const model = [...engines][0] as keyof typeof detroitMainCapMaxMm;
   const limit = detroitMainCapMaxMm[model];
   const length = reading(sample[1], sample[2]);
-  const mm = Number((length.value * (length.unit === "in" ? 25.4 : 1)).toFixed(9));
+  const mm = Number((convertWorkshopLength(length.value, length.unit === "in" ? "in" : "mm")).toFixed(9));
   if (!Number.isFinite(mm) || mm <= 0) return "";
   return mm > limit ? `At ${mm} mm this bolt exceeds the ${model.toUpperCase()} maximum of ${limit} mm. Replace it.`
     : `At ${mm} mm this bolt meets the ${model.toUpperCase()} maximum-length check of ${limit} mm. Confirm the rest of the inspection before reuse.`;

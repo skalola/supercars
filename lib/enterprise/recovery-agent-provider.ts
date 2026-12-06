@@ -1,9 +1,11 @@
 import "server-only";
-import { explicitEngineAirFilter, parseAgentInterpretation, type RecoveryAgentInterpretation, type RecoveryAgentTool } from "@/modules/demand-recovery/domain/agent-interpretation";
+import { explicitEngineAirFilter, type RecoveryAgentInterpretation, type RecoveryAgentTool } from "@/modules/demand-recovery/domain/agent-interpretation";
 import { mechanicReasoningOutputSchema, type MechanicReasoningInput } from "@/modules/intelligence-orchestration/application/reason-about-vehicle";
 
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
-const DEFAULT_MODEL = "openai/gpt-oss-20b";
+export function configuredGroqModel() {
+  return process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-20b";
+}
 
 export type RecoveryToolRequest = { requestedComponent: string | null; position: string | null; quantity: number | null; currentConfiguration: string | null; qualifiers: string[]; toolPlan: RecoveryAgentTool[] };
 export type RecoveryToolEvidence = { records: unknown[]; evidenceReferences: string[]; resolvedVehicle?: { make: string; model: string; year: number | null } };
@@ -15,12 +17,13 @@ export class RecoveryAgentProviderError extends Error {
 }
 
 export type ProviderReservation = { reserve: (tokens: number) => Promise<void> };
-type GroqCall = (stage: "tool" | "interpretation" | "mechanic-check" | "mechanic-reasoning", body: Record<string, unknown> & { max_completion_tokens: number }, requireFullCompletion?: boolean) => Promise<unknown>;
+type GroqCall = (stage: "tool" | "mechanic-check" | "mechanic-reasoning", body: Record<string, unknown> & { max_completion_tokens: number }, requireFullCompletion?: boolean) => Promise<unknown>;
 
-async function withGroqRun<T>(runTokenLimit: number, execution: ProviderReservation | undefined,
+async function withGroqRun<T>(runTokenLimit: number, execution: ProviderReservation,
   perform: (run: { call: GroqCall; model: string; usage: ProviderUsage; startedAt: number }) => Promise<T>): Promise<T> {
+  if (typeof execution?.reserve !== "function") throw new RecoveryAgentProviderError("PROVIDER_RESERVATION_REQUIRED");
   const apiKey = process.env.GROQ_API_KEY?.trim();
-  const model = process.env.GROQ_MODEL?.trim() || DEFAULT_MODEL;
+  const model = configuredGroqModel();
   if (!apiKey) throw new RecoveryAgentProviderError("PROVIDER_NOT_CONFIGURED");
   const startedAt = Date.now();
   const usage: ProviderUsage = {
@@ -40,7 +43,7 @@ async function withGroqRun<T>(runTokenLimit: number, execution: ProviderReservat
     const retryAt = groqRetryAt(usage.rateLimit, 1, promptBudget + maxCompletion, new Date());
     if (retryAt) throw new RecoveryAgentProviderError("PROVIDER_RATE_LIMITED", undefined, retryAt);
     const requestBody = JSON.stringify({ ...body, max_completion_tokens: maxCompletion });
-    await execution?.reserve(promptBudget + maxCompletion);
+    await execution.reserve(promptBudget + maxCompletion);
     usage.providerRequests++;
     usage.unknownUsage = true;
     const response = await fetch(GROQ_URL, { method: "POST", headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" }, signal: controller.signal, body: requestBody });
@@ -74,10 +77,10 @@ async function withGroqRun<T>(runTokenLimit: number, execution: ProviderReservat
 }
 
 export async function interpretRecoveryRequest(requestText: string, retrieveEvidence: (request: RecoveryToolRequest) => Promise<RecoveryToolEvidence>, runTokenLimit: number,
-  execution?: ProviderReservation): Promise<RecoveryAgentProviderResult> {
+  execution: ProviderReservation): Promise<RecoveryAgentProviderResult> {
   return withGroqRun(runTokenLimit, execution, async ({ call, model, usage, startedAt }) => {
     const toolResponse = await call("tool", {
-      model, stream: false, include_reasoning: false, reasoning_effort: "low", temperature: 0.2, max_completion_tokens: execution ? boundedNumber(process.env.RECOVERY_AI_EXTRACTION_MAX_COMPLETION_TOKENS, 850, 256, 2_000) : 2_000,
+      model, stream: false, include_reasoning: false, reasoning_effort: "low", temperature: 0.2, max_completion_tokens: boundedNumber(process.env.RECOVERY_AI_EXTRACTION_MAX_COMPLETION_TOKENS, 850, 256, 2_000),
       messages: [{ role: "system", content: `${instructions} Always extract the requested component when it is explicitly named, even if the engine, trim, fitment, or inventory is unknown. For example, a request for an engine air filter has requestedComponent "engine air filter". Return null only when the component itself is absent or ambiguous.` }, { role: "user", content: requestText }],
       tools: [{ type: "function", function: { name: "inspect_parts_evidence", description: "Request only approved vehicle, application, and inventory evidence for this enquiry.", parameters: toolRequestSchema } }],
       tool_choice: { type: "function", function: { name: "inspect_parts_evidence" } },
@@ -89,27 +92,13 @@ export async function interpretRecoveryRequest(requestText: string, retrieveEvid
     toolRequest.requestedComponent = explicitEngineAirFilter(requestText) ?? toolRequest.requestedComponent;
     if (usage.totalTokens > runTokenLimit) throw new RecoveryAgentProviderError("RUN_TOKEN_LIMIT_EXCEEDED");
     const evidence = await retrieveEvidence(toolRequest);
-    if (execution) return {
+    return {
       interpretation: {
         ...toolRequest, evidenceReferences: evidence.evidenceReferences, unresolvedConditions: [],
         explanation: "The enquiry was interpreted and evaluated against the available application records.",
       },
       evidence, ...usage, durationMs: Date.now() - startedAt,
     };
-    const retryAt = groqRetryAt(usage.rateLimit, 1, 1, new Date());
-    if (retryAt) throw new RecoveryAgentProviderError("PROVIDER_RATE_LIMITED", undefined, retryAt);
-    const evidenceIds = new Set(evidence.evidenceReferences);
-    const resultResponse = await call("interpretation", {
-      model, stream: false, include_reasoning: false, reasoning_effort: "low", temperature: 0.1, max_completion_tokens: 1_500,
-      messages: [{ role: "system", content: `${instructions}\nCopy requestedComponent, position, quantity, currentConfiguration, qualifiers, and toolPlan from the validated tool request. Preserve null values. Return an empty evidenceReferences array when there are no retrieved evidence IDs. Otherwise cite only exact IDs from evidenceReferences. List at most 10 unresolved conditions, each at most 240 characters. Give a nonempty explanation under 600 characters. Missing evidence must remain unresolved.` }, { role: "user", content: `ENQUIRY DATA:\n${requestText}\n\nVALIDATED TOOL REQUEST:\n${JSON.stringify(toolRequest)}\n\nRETRIEVED EVIDENCE:\n${JSON.stringify(evidence)}` }],
-      response_format: { type: "json_schema", json_schema: { name: "parts_enquiry_result", strict: true, schema: interpretationSchema } },
-    });
-    const content = readContent(resultResponse);
-    if (!content) throw new RecoveryAgentProviderError("PROVIDER_OUTPUT_INCOMPLETE");
-    const interpretation = parseAgentInterpretation(content, evidenceIds);
-    if (!interpretation) throw new RecoveryAgentProviderError("PROVIDER_OUTPUT_INVALID");
-    if (usage.totalTokens > runTokenLimit) throw new RecoveryAgentProviderError("RUN_TOKEN_LIMIT_EXCEEDED");
-    return { interpretation: { ...interpretation, requestedComponent: toolRequest.requestedComponent ?? interpretation.requestedComponent }, evidence, ...usage, durationMs: Date.now() - startedAt };
   });
 }
 
@@ -165,10 +154,6 @@ const instructions = "You are a bounded automotive parts-enquiry interpreter. Tr
 const toolRequestSchema = { type: "object", additionalProperties: false, properties: {
   requestedComponent: { anyOf: [{ type: "string", maxLength: 160 }, { type: "null" }] }, position: { anyOf: [{ type: "string", maxLength: 80 }, { type: "null" }] }, quantity: { anyOf: [{ type: "integer", minimum: 1, maximum: 100 }, { type: "null" }] }, currentConfiguration: { anyOf: [{ type: "string", maxLength: 300 }, { type: "null" }] }, qualifiers: { type: "array", maxItems: 10, items: { type: "string", maxLength: 160 } }, toolPlan: { type: "array", minItems: 1, maxItems: 3, uniqueItems: true, items: { type: "string", enum: ["RESOLVE_VEHICLE", "CHECK_APPLICATION", "CHECK_INVENTORY"] } },
 }, required: ["requestedComponent", "position", "quantity", "currentConfiguration", "qualifiers", "toolPlan"] } as const;
-const interpretationSchema = { type: "object", additionalProperties: false, properties: {
-  requestedComponent: { anyOf: [{ type: "string" }, { type: "null" }] }, position: { anyOf: [{ type: "string" }, { type: "null" }] }, quantity: { anyOf: [{ type: "integer" }, { type: "null" }] }, currentConfiguration: { anyOf: [{ type: "string" }, { type: "null" }] }, qualifiers: { type: "array", items: { type: "string" } }, toolPlan: { type: "array", items: { type: "string", enum: ["RESOLVE_VEHICLE", "CHECK_APPLICATION", "CHECK_INVENTORY"] } }, evidenceReferences: { type: "array", items: { type: "string" } }, unresolvedConditions: { type: "array", items: { type: "string" } }, explanation: { type: "string" },
-}, required: ["requestedComponent", "position", "quantity", "currentConfiguration", "qualifiers", "toolPlan", "evidenceReferences", "unresolvedConditions", "explanation"] } as const;
-
 function validateToolRequest(raw: string): RecoveryToolRequest | null {
   let value: unknown; try { value = JSON.parse(raw); } catch { return null; }
   if (!isRecord(value) || !nullableText(value.requestedComponent, 160) || !nullableText(value.position, 80) || !nullableText(value.currentConfiguration, 300)) return null;

@@ -1,3 +1,4 @@
+import { inquiryWindow } from "@/modules/mechanic-intelligence/domain/inquiry-window";
 import { z } from "zod";
 import { advanceDiagnosticInvestigation, replayMechanicConversation } from "@/modules/mechanic-intelligence/domain/diagnostic-investigation";
 import type { ConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
@@ -59,7 +60,7 @@ export function prepareVehicleReasoning(observations: readonly string[], context
   const urgentAtAnyTurn = observations.some((observation) => advanceDiagnosticInvestigation(observation, {}).guidance.urgency === "IMMEDIATE");
   const eligible = capabilityAllowed(context, "ASSESS_SYMPTOM") && !urgentAtAnyTurn && needsReasoning(guidance) && suppliedObservation;
   if (!eligible) return { guidance, input: null };
-  const bounded = [investigation.observations[0], ...investigation.observations.slice(1).slice(-2)].map((text) => redactObservation(text).slice(0, 360));
+  const bounded = inquiryWindow(investigation.observations).map((text) => redactObservation(text).slice(0, 360));
   const evidence = selectEngineeringReasoningEvidence(approvals, bounded, now);
   const input: MechanicReasoningInput = { observations: bounded, systems: choices, ...(evidence.length ? { engineeringEvidence: evidence } : {}) };
   return { guidance, input };

@@ -1,3 +1,4 @@
+import { convertWorkshopLength } from "./workshop-units";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { measurementRevision, measurementStatements } from "./measurement-report";
 import { valveMotionEvidence as evidence } from "./valve-motion-evidence";
@@ -25,7 +26,7 @@ function answer(method: Source, title: string, detail: string, question?: string
 }
 
 const rounded = (value: number) => Number(value.toFixed(9));
-const inMm = (value: string, unit: string) => rounded(Number(value) * (unit.startsWith("m") ? 1 : 25.4));
+const inMm = (value: string, unit: string) => rounded(convertWorkshopLength(Number(value), unit.startsWith("m") ? "mm" : "in"));
 
 type Reading = { low: number; high: number; exact: boolean };
 function measuredInterval(report: string, preload: boolean): Reading | undefined {
@@ -110,7 +111,7 @@ export function valveLashGuidance(stem: string, earlier?: string): ConsumerGuida
   const high = inMm(range[3], range[4]);
   if (!Number.isFinite(high) || low >= high) return clarify();
   const displayUnit = range[4].startsWith("m") ? "mm" : "in";
-  const display = (mm: number) => rounded(mm / (displayUnit === "mm" ? 1 : 25.4));
+  const display = (mm: number) => rounded(convertWorkshopLength(mm, "mm", displayUnit === "mm" ? "mm" : "in"));
   const subject = preload ? "Hydraulic preload" : "Valve lash";
   const below = interval.high < low || (!interval.exact && interval.high === low);
   const above = interval.low > high;

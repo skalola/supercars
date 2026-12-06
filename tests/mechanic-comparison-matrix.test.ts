@@ -33,6 +33,8 @@ test("compares case-level regressions and exposes incomplete telemetry", () => {
   assert.equal(trial.summary.usageReportedCases, 3);
   assert.equal(trial.summary.providerRequests, null);
   assert.equal(trial.summary.estimatedCostMicros, null);
+  assert.equal(trial.summary.estimatedCostPerExactCaseMicros, null);
+  assert.equal(baseline.summary.estimatedCostPerExactCaseMicros, 0);
   assert.equal(trial.versusBaseline.estimatedCostDeltaMicros, null);
   assert.equal(trial.versusBaseline.p95LatencyDeltaMs, null);
   assert.equal(trial.versusBaseline.missedEscalationDelta, 1);
@@ -53,6 +55,7 @@ test("reports aligned latency, known usage, and known cost deltas", () => {
   const trial = compareMechanicMatrix(manifest, fingerprint, matrix, new Map([["consumer", control], ["candidate", measured]])).arms[1];
   assert.equal(trial.versusBaseline.p95LatencyDeltaMs, 11);
   assert.equal(trial.versusBaseline.estimatedCostDeltaMicros, 200);
+  assert.equal(trial.summary.estimatedCostPerExactCaseMicros, 200 / 3);
   assert.equal(trial.summary.providerRequests, 4);
   assert.equal(trial.summary.promptTokens, 800);
 });

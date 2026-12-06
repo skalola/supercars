@@ -1,3 +1,4 @@
+import { fahrenheitToCelsius } from "./workshop-units";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { cabinTemperatureChecks } from "./cabin-temperature-checks";
 import { latestMeasurementReport } from "./measurement-report";
@@ -25,7 +26,7 @@ export function readVentMeasurements(report: string) {
       side: side.toLowerCase().replace(/['’]s$/, ""),
       raw,
       scale,
-      celsius: scale === "F" ? (value - 32) * 5 / 9 : value,
+      celsius: scale === "F" ? fahrenheitToCelsius(value) : value,
     };
   });
 }

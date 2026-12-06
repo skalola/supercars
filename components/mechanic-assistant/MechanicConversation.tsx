@@ -1,5 +1,6 @@
 "use client";
 
+import { inquiryWindow } from "@/modules/mechanic-intelligence/domain/inquiry-window";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useNavigationSession } from "@/components/site/use-navigation-session";
 import { refreshNavigationSession } from "@/components/site/navigation-session-cache";
@@ -98,7 +99,7 @@ export function MechanicConversation({ initialVehicle, lockedMake, reasoningEnab
     if (useReasoning) {
       void fetch("/api/mechanic/reason", {
         method: "POST", headers: { "Content-Type": "application/json", "Idempotency-Key": crypto.randomUUID() },
-        body: JSON.stringify({ observations: [observations[0], ...observations.slice(1).slice(-2)],
+        body: JSON.stringify({ observations: inquiryWindow(observations),
           ...(vehicle?.mode === "VIN" && vehicle.identity.factoryConfigurationProof
             ? { factoryConfigurationProof: vehicle.identity.factoryConfigurationProof } : {}) }),
       }).then(async (response) => {

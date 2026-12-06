@@ -1,5 +1,5 @@
+import { vehicleResolutionRequestSchema } from "@/modules/vehicle-resolution/domain/request-schema";
 import { NextResponse } from "next/server";
-import { z } from "zod";
 import { authorizeEnterpriseRoute } from "@/lib/enterprise/commercial-route";
 import { recordEnterpriseAudit } from "@/lib/enterprise/commercial-api-access";
 import { prismaVehicleCatalogResolver, nhtsaVinIdentityProvider } from "@/lib/vehicles/vehicle-resolution-adapters";
@@ -9,13 +9,6 @@ import type { EnterprisePrincipal } from "@/modules/enterprise/domain/api-client
 import { canResolveSandboxVehicle } from "@/modules/enterprise/domain/sandbox-policy";
 import { enterpriseError, enterpriseRequestId, enterpriseSuccess } from "@/modules/enterprise/presentation/api-response";
 
-const requestSchema = z.discriminatedUnion("mode", [
-  z.object({ mode: z.literal("VIN"), vin: z.string().trim().min(1).max(32) }).strict(),
-  z.object({
-    mode: z.literal("MODEL"), make: z.string().trim().min(1).max(100), model: z.string().trim().min(1).max(140),
-    year: z.number().int().min(1886).max(2200).optional(), variant: z.string().trim().max(140).optional(),
-  }).strict(),
-]);
 
 export function GET() {
   return NextResponse.json({
@@ -35,7 +28,7 @@ export async function POST(request: Request) {
   const access = await authorizeEnterpriseRoute({ request, requestId, resource: "VEHICLE_RESOLUTION", operation: "vehicle.resolve" });
   if (access instanceof Response) return access;
 
-  const parsed = requestSchema.safeParse(await safeJson(request));
+  const parsed = vehicleResolutionRequestSchema.safeParse(await safeJson(request));
   if (!parsed.success) {
     await audit(request, requestId, access.principal, "DENIED", 400);
     return NextResponse.json(enterpriseError({

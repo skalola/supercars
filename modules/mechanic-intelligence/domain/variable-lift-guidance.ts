@@ -1,3 +1,4 @@
+import { convertWorkshopLength } from "./workshop-units";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { numeral, reading } from "./measurement-quantity";
 import { measurementQuestionStem, measurementRevision, measurementStatements } from "./measurement-report";
@@ -41,7 +42,7 @@ function compareTravel(report: string) {
     const found = liftMeasurement.exec(clause.trim());
     if (!found || values.has(found[1])) return { question: ask };
     const value = reading(found[2], found[3]);
-    const mm = round(value.value * (value.unit === "in" ? 25.4 : 1));
+    const mm = round(convertWorkshopLength(value.value, value.unit === "in" ? "in" : "mm"));
     if (mm < 0 || !Number.isFinite(mm)) return { question: ask };
     values.set(found[1], mm);
   }

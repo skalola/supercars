@@ -1,3 +1,4 @@
+import { convertWorkshopLength } from "./workshop-units";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { camSupportEvidence as evidence } from "./cam-support-evidence";
 import { lengthUnit, named, numeral, reading, sweepPair, upperLimit } from "./measurement-quantity";
@@ -18,7 +19,7 @@ const quantity = /[+-]?(?:\d+(?:\.\d+)?|\.\d+)\s*(?:mm|millimet(?:er|re)s?|in(?:
 const unsafeOperand = /\b(?:if|possibly|maybe|estimated|might|would|could|no|without|either|or|hypothetical|instead|unsure|approx\w*|about|not|never|half|partial|minimum|nominal|under|below|less than|greater than|different|another|more than|at least|range)\b|n['’]t\b|[±<>~]/;
 const round = (value: number) => Number(value.toFixed(9));
 type Reading = NonNullable<ReturnType<typeof named>>;
-const mm = (r: Reading) => round(r.value * (r.unit === "in" ? 25.4 : 1));
+const mm = (r: Reading) => round(convertWorkshopLength(r.value, r.unit === "in" ? "in" : "mm"));
 
 function shaftInspection(report: string) {
   const statements = report.split(/[;\n]|\.(?=\s|$)/).map(measurementStatements).filter(Boolean);

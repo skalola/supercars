@@ -1,3 +1,4 @@
+import { vehicleResolutionRequestSchema } from "@/modules/vehicle-resolution/domain/request-schema";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { authorizeEnterpriseRoute } from "@/lib/enterprise/commercial-route";
@@ -14,10 +15,6 @@ import { canEvaluateSandboxServiceVehicle, canResolveSandboxVehicle } from "@/mo
 import { enterpriseError, enterpriseRequestId, enterpriseSuccess } from "@/modules/enterprise/presentation/api-response";
 import { resolveVehicle } from "@/modules/vehicle-resolution/application/resolve-vehicle";
 
-const vehicleSchema = z.discriminatedUnion("mode", [
-  z.object({ mode: z.literal("VIN"), vin: z.string().trim().min(1).max(32) }).strict(),
-  z.object({ mode: z.literal("MODEL"), make: z.string().trim().min(1).max(100), model: z.string().trim().min(1).max(140), year: z.number().int().min(1886).max(2200).optional(), variant: z.string().trim().max(140).optional() }).strict(),
-]);
 const symptomSchema = z.object({
   code: z.string().trim().min(1).max(80), description: z.string().trim().min(1).max(500),
   reportedBy: z.enum(["OWNER", "TECHNICIAN", "IMPORTED"]), observedAt: z.coerce.date().nullable(), mileage: z.number().int().min(0).max(10_000_000).nullable(),
@@ -28,13 +25,13 @@ const findingSchema = z.object({
   providerName: z.string().trim().min(1).max(160), observedAt: z.coerce.date(), evidenceIds: z.array(z.string().trim().min(1).max(128)).max(20),
 }).strict();
 const requestSchema = z.object({
-  product: z.enum(["SERVICE", "MECHANIC", "PARTS"]), vehicle: vehicleSchema,
+  product: z.enum(["SERVICE", "MECHANIC", "PARTS"]), vehicle: vehicleResolutionRequestSchema,
   mileage: z.number().int().min(0).max(10_000_000).nullable().optional(),
   serviceRecords: z.array(z.object({ mileage: z.number().int().min(0).max(10_000_000).nullable(), serviceDate: z.string().datetime().optional(), description: z.string().trim().max(500).nullable() }).strict()).max(50).optional(),
   symptoms: z.array(symptomSchema).max(20).optional(), findings: z.array(findingSchema).max(20).optional(), partId: z.string().uuid().optional(),
 }).strict();
 
-const pilotCapture = z.strictObject({ product: z.literal("MECHANIC"), vehicle: vehicleSchema, input: captureReview });
+const pilotCapture = z.strictObject({ product: z.literal("MECHANIC"), vehicle: vehicleResolutionRequestSchema, input: captureReview });
 const pilotRequests = z.union([requestSchema, pilotCapture]);
 
 export async function POST(request: Request) {

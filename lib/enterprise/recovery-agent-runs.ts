@@ -7,7 +7,7 @@ import { aiAllowance, aiDay, aiQuotaBlock, recoveryAiLimits, type AiAllowance } 
 import { persistRecoveryCases } from "@/lib/enterprise/recovery-cases";
 import { admittedPartsShadowRate, expireInterruptedPartsRuns, settlePartsShadowUsage } from "./parts-shadow-settlement";
 import { reserveProviderCall } from "./recovery-provider-ledger";
-import { interpretRecoveryRequest, RecoveryAgentProviderError, type ProviderUsage, type RecoveryToolRequest } from "@/lib/enterprise/recovery-agent-provider";
+import { configuredGroqModel, interpretRecoveryRequest, RecoveryAgentProviderError, type ProviderUsage, type RecoveryToolRequest } from "@/lib/enterprise/recovery-agent-provider";
 import { previewPartnerImport } from "@/modules/demand-recovery/domain/partner-import";
 import { explicitProductConfiguration } from "@/modules/demand-recovery/domain/adviser-intent";
 import { planRecoveryCases } from "@/modules/demand-recovery/domain/recovery-case-planner";
@@ -62,7 +62,7 @@ export async function runMechanicProviderEvaluation(input: { organizationId: str
   if (evidenceArm === "CANDIDATE" && !evidence?.length) {
     throw new RecoveryAgentRunError("ENGINEERING_EVIDENCE_UNAVAILABLE", 422);
   }
-  const model = process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-20b";
+  const model = configuredGroqModel();
   const comparison = evidenceArm && reasoningInput ? {
     arm: evidenceArm, model,
     inquirySha256: fingerprint([reasoningInput.observations, reasoningInput.systems]),
@@ -85,7 +85,7 @@ export async function runMechanicProviderEvaluation(input: { organizationId: str
 export async function runConsumerMechanicReasoning(input: MechanicRunAdmission, observations: readonly string[], configuration?: FactoryDiagnosticConfiguration) {
   const trial = prepareVehicleReasoning(observations, { profile: MECHANIC_GENERAL_PROFILES.CONSUMER, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] });
   if (!trial.input) return null;
-  const model = process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-20b";
+  const model = configuredGroqModel();
   const source = { version: `consumer-mechanic-reasoning-v3:${DIAGNOSTIC_RETRIEVAL_REVISION}`, records: [] };
   return runMeteredMechanic({ ...input, source, model,
     idempotencyKey: `consumer-mechanic:${fingerprint([input.actorUserId, input.idempotencyKey])}`,
@@ -127,7 +127,7 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
   if (objective === "DIAGNOSIS") throw new RecoveryAgentRunError("CAPABILITY_NOT_ALLOWED", 403);
   const inputHash = fingerprint(input.turn ? { source, turn: input.turn, parentRunId: input.parentRunId, environment: input.credential?.environment } : source);
   const provider = "GROQ";
-  const model = process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-20b";
+  const model = configuredGroqModel();
   const run = await reserveRun({ ...input, idempotencyKey, inputHash, source, provider, model });
   if (run.replayed) {
     const allowance = input.actorUserId && !input.credential ? await getAiAllowance(input.actorUserId) : undefined;

@@ -1,3 +1,4 @@
+import { convertWorkshopLength } from "./workshop-units";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { blockPlugEvidence as evidence } from "./block-plug-replacement-evidence";
 import { engineInstallationEvidence } from "./engine-installation-evidence";
@@ -41,7 +42,7 @@ function projectionFinding(report: string) {
   const sample = /^heights? above (?:the )?boss\s*:\s*((?:\d*\.?\d+\s*,\s*){3}\d*\.?\d+)\s*(mm|inches|inch|in)\.?$/.exec(measurements[0]);
   if (!sample) return;
   const highest = Math.max(...sample[1].split(",").map(Number));
-  const mm = Number((highest * (sample[2] === "mm" ? 1 : 25.4)).toFixed(8));
+  const mm = Number((convertWorkshopLength(highest, sample[2] === "mm" ? "mm" : "in")).toFixed(8));
   if (!Number.isFinite(mm)) return;
   return mm > 1 ? `The highest point at ${mm} mm exceeds the bulletin’s 1 mm maximum. Resolve the clearance before reassembly.`
     : `The highest point at ${mm} mm meets the bulletin’s 1 mm maximum. This checks projection only.`;
