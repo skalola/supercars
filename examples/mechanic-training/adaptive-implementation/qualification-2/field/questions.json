@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "A cutaway shows piston rings between piston and cylinder. How does excessive combustion-gas leakage past these rings affect the crankcase oil?",
+    "reference": "TM 9-8000 \u00a73-6. Blowby past the rings contaminates the lubricating oil."
+  },
+  {
+    "domain": "A2",
+    "question": "In a fluid coupling on a transmission trainer, which member is driven directly by the engine and which member takes torque out to the transmission?",
+    "reference": "TM 9-8000 \u00a721-6. The engine drives the impeller, which moves oil into the turbine attached to the driven shaft."
+  },
+  {
+    "domain": "A3",
+    "question": "In an off-road drivetrain, what assembly sends torque to both front and rear drive axles downstream of the transmission?",
+    "reference": "TM 9-8000 \u00a727-1. A transfer case distributes transmission output between the driving axles."
+  },
+  {
+    "domain": "A4",
+    "question": "A multileaf spring pack slides leaf against leaf when it flexes. What does this friction do to repeated oscillation?",
+    "reference": "TM 9-8000 \u00a730-2. Friction between leaves dissipates energy and introduces damping into spring movement."
+  },
+  {
+    "domain": "A5",
+    "question": "A hydraulic brake bench piston has 300 mm\u00b2 area with 2.4 MPa on one side and negligible pressure on the other. Calculate the ideal piston force in newtons.",
+    "reference": "F = pressure difference times effective area; 1 MPa equals 1 N/mm\u00b2."
+  },
+  {
+    "domain": "A6",
+    "question": "Two resistors of 2 and 6 ohms are in series across an ideal 12 volt source. How much current does the 6 ohm resistor carry?",
+    "reference": "For an ideal series circuit the current is the same through both resistors. Total resistance is their sum. I = V/R."
+  },
+  {
+    "domain": "A7",
+    "question": "A sealed A/C trainer circulates refrigerant. At the condenser, does heat flow from the refrigerant into the outside air, or the other way around?",
+    "reference": "TM 9-8000 \u00a737-3. The condenser releases refrigerant heat to the surrounding air."
+  },
+  {
+    "domain": "A8",
+    "question": "On a carburetor flow stand, what happens to air speed and static pressure at the narrowest section of the venturi?",
+    "reference": "TM 9-8000 \u00a74-10. With flow through the venturi throat, air speed increases while static pressure decreases."
+  }
+]

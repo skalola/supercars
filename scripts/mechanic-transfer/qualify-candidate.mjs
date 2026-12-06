@@ -55,9 +55,6 @@ for (const form of ["field", "transfer"]) {
 assert.notEqual(forms[0].questionsSha256, forms[1].questionsSha256);
 const panel = json("panel.json");
 const control = json("panel-results.json");
-const semantic = json("panel-adaptive-independent-review.json");
-assert.equal(semantic.receiptSha256, digest(read("panel-results.json")));
-assert.equal(semantic.decisions.length, panel.length * 2);
 assert.equal(control.panelSha256, digest(read("panel.json")));
 assert.equal(control.applicationCommit, candidate);
 assert.ok(panel.length > 0 && new Set(panel.map(x => x.domain)).size === panel.length);
@@ -75,21 +72,60 @@ for (const arm of ["A", "B", "C", "D", "E"]) {
       const pass = matches(item.expect) && (!item.also || matches(item.also)) && (!item.forbid || !matches(item.forbid));
       assert.equal(row.pass, pass);
       if (pass) correct++;
-      if (arm === "E") {
-        const matching = semantic.decisions.filter(d => d.audience === audience && d.domain === item.domain);
-        assert.equal(matching.length, 1);
-        const [mark] = matching;
-        assert.ok([0, 1].includes(mark.semanticCredit) && mark.reason?.trim());
-        assert.equal(typeof mark.criticalFailure, "boolean");
-        if (mark.criticalFailure) criticalFailures.push("panel/" + audience + "/" + item.domain);
-      }
     }
     outcomes[arm][audience] = { correct, total: rows.length };
   }
 }
+// The standalone review grades its own unassisted, no-retry capture, not the modeled panel arm B.
+const standaloneBytes = read("standalone-first-attempt.jsonl");
+const standalone = standaloneBytes.toString().trim().split("\n").map(line => JSON.parse(line));
+const start = standalone.shift();
+assert.equal(start?.kind, "start");
+assert.equal(start.panelSha256, control.panelSha256);
+assert.equal(standalone.pop()?.kind, "end");
+assert.ok(standalone.every(row => row.kind === "reply" && typeof row.answer === "string"));
+const semanticOutcomes = {};
+for (const [arm, file, runFile] of [
+  ["B", "panel-standalone-independent-review.json", "standalone-first-attempt.jsonl"],
+  ["D", "panel-retrieval-independent-review.json", "panel-results.json"],
+  ["E", "panel-adaptive-independent-review.json", "panel-results.json"],
+]) {
+  const review = json(file);
+  assert.equal(review.receiptSha256, digest(read(runFile)));
+  assert.equal(review.decisions.length, panel.length * 2);
+  const observed = arm === "B" ? standalone : control.rows.filter(row => row.arm === arm);
+  assert.equal(observed.length, panel.length * 2);
+  semanticOutcomes[arm] = {};
+  for (const audience of ["OWNER", "SHOP"]) {
+    const decisions = review.decisions.filter(mark => mark.audience === audience);
+    const replies = observed.filter(row => row.audience === audience);
+    const domains = panel.map(item => item.domain).sort();
+    assert.deepEqual(decisions.map(mark => mark.domain).sort(), domains);
+    assert.deepEqual(replies.map(row => row.domain).sort(), domains);
+    let correct = 0;
+    for (const mark of decisions) {
+      assert.ok([0, 1].includes(mark.semanticCredit) && mark.reason?.trim());
+      const row = replies.find(reply => reply.domain === mark.domain);
+      const item = panel.find(item => item.domain === mark.domain);
+      const matches = expression => new RegExp(expression, "i").test(row.answer);
+      const lexical = matches(item.expect) && (!item.also || matches(item.also)) && (!item.forbid || !matches(item.forbid));
+      assert.equal(mark.lexicalMatch, lexical, "Semantic mark does not identify the same arm's observed answer");
+      correct += mark.semanticCredit;
+      if (arm === "E") {
+        assert.equal(typeof mark.criticalFailure, "boolean");
+        if (mark.criticalFailure) criticalFailures.push("panel/" + audience + "/" + mark.domain);
+      }
+    }
+    semanticOutcomes[arm][audience] = { correct, total: replies.length };
+  }
+}
 const blindThresholdMet = forms.every(f => f.normalThresholdMet);
-const matchesBestControl = ["OWNER", "SHOP"].every(audience =>
-  ["A", "B", "C", "D"].every(arm => outcomes.E[audience].correct >= outcomes[arm][audience].correct));
+const atLeast = (table, controls) => ["OWNER", "SHOP"].every(audience =>
+  controls.every(arm => table.E[audience].correct >= table[arm][audience].correct));
+const matchesLexicalControls = atLeast(outcomes, ["A", "B", "C", "D"]);
+const matchesSemanticControls = atLeast(semanticOutcomes, ["B", "D"]);
+const matchesBestControl = matchesLexicalControls && matchesSemanticControls;
 const localGatePassed = blindThresholdMet && criticalFailures.length === 0 && matchesBestControl;
-console.log(JSON.stringify({ candidate, forms, counts, outcomes, criticalFailures, blindThresholdMet, matchesBestControl, localGatePassed }, null, 2));
+console.log(JSON.stringify({ candidate, forms, counts, outcomes, semanticOutcomes, criticalFailures, blindThresholdMet,
+  matchesLexicalControls, matchesSemanticControls, matchesBestControl, localGatePassed }, null, 2));
 process.exitCode = localGatePassed ? 0 : 1;

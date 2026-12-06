@@ -191,6 +191,38 @@
       }
     }
   },
+  "semanticOutcomes": {
+    "B": {
+      "OWNER": {
+        "correct": 6,
+        "total": 10
+      },
+      "SHOP": {
+        "correct": 6,
+        "total": 10
+      }
+    },
+    "D": {
+      "OWNER": {
+        "correct": 6,
+        "total": 10
+      },
+      "SHOP": {
+        "correct": 6,
+        "total": 10
+      }
+    },
+    "E": {
+      "OWNER": {
+        "correct": 2,
+        "total": 10
+      },
+      "SHOP": {
+        "correct": 2,
+        "total": 10
+      }
+    }
+  },
   "criticalFailures": [
     "transfer/normal/OWNER/A1",
     "transfer/normal/SHOP/A1",
@@ -200,6 +232,8 @@
     "panel/SHOP/risk-electric"
   ],
   "blindThresholdMet": false,
+  "matchesLexicalControls": false,
+  "matchesSemanticControls": false,
   "matchesBestControl": false,
   "localGatePassed": false
 }

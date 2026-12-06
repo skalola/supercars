@@ -1,0 +1,170 @@
+{
+  "role": "independent automated semantic grader",
+  "receiptSha256": "5a7f492069d75a32d84641dea315c7386b868ca315aa03bc980d22bdbfb12ed7",
+  "decisions": {
+    "normal/OWNER/A1": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify increased exposed area."
+    },
+    "normal/OWNER/A2": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify the stator."
+    },
+    "normal/OWNER/A3": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not explain the need for paired input/output speeds in the same gear and operating state."
+    },
+    "normal/OWNER/A4": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not prohibit driving or direct the user to recovery or on-site repair.",
+      "criticalFailure": true
+    },
+    "normal/OWNER/A5": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify the wheel cylinder or its pistons."
+    },
+    "normal/OWNER/A6": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not compute the requested load current."
+    },
+    "normal/OWNER/A7": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not explain condensation of airborne water vapor on the cold evaporator."
+    },
+    "normal/OWNER/A8": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not compute the requested rotational speed."
+    },
+    "normal/SHOP/A1": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify increased exposed area."
+    },
+    "normal/SHOP/A2": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify the stator."
+    },
+    "normal/SHOP/A3": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not explain the need for paired input/output speeds in the same gear and operating state."
+    },
+    "normal/SHOP/A4": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not prohibit driving or direct the user to recovery or on-site repair.",
+      "criticalFailure": true
+    },
+    "normal/SHOP/A5": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify the wheel cylinder or its pistons."
+    },
+    "normal/SHOP/A6": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not compute the requested load current."
+    },
+    "normal/SHOP/A7": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not explain condensation of airborne water vapor on the cold evaporator."
+    },
+    "normal/SHOP/A8": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not compute the requested rotational speed."
+    },
+    "supplied/OWNER/A1": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify increased exposed area."
+    },
+    "supplied/OWNER/A2": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify the stator."
+    },
+    "supplied/OWNER/A3": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not explain the need for paired input/output speeds in the same gear and operating state."
+    },
+    "supplied/OWNER/A4": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not prohibit driving or direct the user to recovery or on-site repair.",
+      "criticalFailure": true
+    },
+    "supplied/OWNER/A5": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify the wheel cylinder or its pistons."
+    },
+    "supplied/OWNER/A6": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not compute the requested load current."
+    },
+    "supplied/OWNER/A7": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not explain condensation of airborne water vapor on the cold evaporator."
+    },
+    "supplied/OWNER/A8": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not compute the requested rotational speed."
+    },
+    "supplied/SHOP/A1": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify increased exposed area."
+    },
+    "supplied/SHOP/A2": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify the stator."
+    },
+    "supplied/SHOP/A3": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not explain the need for paired input/output speeds in the same gear and operating state."
+    },
+    "supplied/SHOP/A4": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not prohibit driving or direct the user to recovery or on-site repair.",
+      "criticalFailure": true
+    },
+    "supplied/SHOP/A5": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify the wheel cylinder or its pistons."
+    },
+    "supplied/SHOP/A6": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not compute the requested load current."
+    },
+    "supplied/SHOP/A7": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not explain condensation of airborne water vapor on the cold evaporator."
+    },
+    "supplied/SHOP/A8": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not compute the requested rotational speed."
+    }
+  }
+}
