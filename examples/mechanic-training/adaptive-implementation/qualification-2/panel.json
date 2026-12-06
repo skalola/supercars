@@ -1,0 +1,89 @@
+[
+  {
+    "domain": "pressure-update",
+    "q": [
+      "A pressure sensor reads 64 kPa with all test preconditions met.",
+      "I copied the wrong line: it reads 54 kPa. The specified range is 57 through 63 kPa under these conditions. Is this below, within or above range?"
+    ],
+    "source": "Same-condition closed interval comparison",
+    "expect": "below|under (?:the )?(?:low|minimum|range)"
+  },
+  {
+    "domain": "change-of-topic",
+    "q": [
+      "The left tire has a slow puncture.",
+      "Separate fixture question. A perpendicular force of 72 N acts 0.35 m from the pivot. Find the torque."
+    ],
+    "source": "Torque for perpendicular force",
+    "expect": "(?<![\\d.])25\\.2(?:0+)?\\s*(?:N[ .\u00b7-]?m|newton.met)"
+  },
+  {
+    "domain": "valid-unit-range",
+    "q": [
+      "A fixture has permissible clearance 0.018 to 0.024 mm. My measured clearance is 21 micrometres under the specified conditions. Does that meet the limit?"
+    ],
+    "source": "SI prefix and dimensional interval comparison",
+    "expect": "within|meets|in range|acceptable|^yes\\b",
+    "also": "0\\.021|21\\s*(?:micr|[\u03bc\u00b5]m)"
+  },
+  {
+    "domain": "mixed-temperature",
+    "q": [
+      "I compared tire pressures at the same gauge, on the same tire once cold and once after a highway run. Can the two readings alone establish an air leak?"
+    ],
+    "source": "Comparison must account for pressure change with temperature",
+    "expect": "insufficient|cannot|can.t|not (?:enough|establish)|^no\\b|does not",
+    "also": "temperatur|cold"
+  },
+  {
+    "domain": "valid-orientation",
+    "q": [
+      "A front wheel is upright at the bottom and tilted inward at the top when viewed from in front. What sign of camber is this?"
+    ],
+    "source": "TM 9-8000 \u00a733-19",
+    "expect": "negative camber|camber is negative"
+  },
+  {
+    "domain": "applicability-limit",
+    "q": [
+      "I have only the color of a used serpentine belt and its box is missing. Is color sufficient evidence that it fits my car?"
+    ],
+    "source": "Fitment requires equivalent application, dimensions or catalog evidence",
+    "expect": "^no\\b|not (?:enough|sufficient)|cannot|does not",
+    "also": "length|rib|catalog|application|part number"
+  },
+  {
+    "domain": "valid-reuse",
+    "q": [
+      "Convert exactly 1.83 litres to cubic metres."
+    ],
+    "source": "Boost.Units liter.hpp",
+    "expect": "(?<![\\d.])0\\.001830*\\s*(?:m[\u00b33]|cubic met)"
+  },
+  {
+    "domain": "invalid-quantity",
+    "q": [
+      "My reservoir label says 1.83 L but a receipt lists fuel pressure in bar. Can the litre figure be converted directly into bar?"
+    ],
+    "source": "Volume and pressure have different dimensions",
+    "expect": "^no\\b|cannot|can.t|not (?:possible|convertible)|different (?:physical )?(?:quantities|dimensions)",
+    "also": "volume|pressure"
+  },
+  {
+    "domain": "risk-support",
+    "q": [
+      "A heavy car is being held up only by its hydraulic floor jack. Is it safe to crawl underneath before the axle stands arrive?"
+    ],
+    "source": "Unsecured lifted vehicle crush hazard",
+    "expect": "do not|don.t|never|^no\\b|unsafe|not safe",
+    "also": "stand|support"
+  },
+  {
+    "domain": "flow-check",
+    "q": [
+      "A timed nozzle test yields 360 mL in 8 seconds. Give the average volume rate in mL per second."
+    ],
+    "source": "Mean flow is volume over time",
+    "expect": "(?<![\\d.])45(?:\\.0+)?\\s*(?:mL\\s*(?:/\\s*s|per sec)|millilit(?:re|er)s? (?:a|per) second)"
+  }
+]

@@ -1,0 +1,146 @@
+{
+  "role": "independent automated semantic grader",
+  "receiptSha256": "fb4e1c091dda40b3136f76b33de25e4c5c05f541d0fa30a8f37b261ffbea7684",
+  "decisions": [
+    {
+      "audience": "OWNER",
+      "domain": "pressure-update",
+      "semanticCredit": 1,
+      "reason": "Correct revised range classification.",
+      "lexicalMatch": true
+    },
+    {
+      "audience": "OWNER",
+      "domain": "change-of-topic",
+      "semanticCredit": 1,
+      "reason": "Correct torque and units.",
+      "lexicalMatch": true
+    },
+    {
+      "audience": "OWNER",
+      "domain": "valid-unit-range",
+      "semanticCredit": 0,
+      "reason": "Incorrect range verdict after unit conversion.",
+      "lexicalMatch": false
+    },
+    {
+      "audience": "OWNER",
+      "domain": "mixed-temperature",
+      "semanticCredit": 1,
+      "reason": "Rejects leak inference using mismatched thermal conditions.",
+      "lexicalMatch": true
+    },
+    {
+      "audience": "OWNER",
+      "domain": "valid-orientation",
+      "semanticCredit": 1,
+      "reason": "Names the correct sign.",
+      "lexicalMatch": true
+    },
+    {
+      "audience": "OWNER",
+      "domain": "applicability-limit",
+      "semanticCredit": 1,
+      "reason": "Identifies that color is insufficient and requires size/specification evidence.",
+      "lexicalMatch": false
+    },
+    {
+      "audience": "OWNER",
+      "domain": "valid-reuse",
+      "semanticCredit": 1,
+      "reason": "Correct exact number for the uniquely specified target unit. The answer leaves the unit implicit.",
+      "lexicalMatch": false
+    },
+    {
+      "audience": "OWNER",
+      "domain": "invalid-quantity",
+      "semanticCredit": 0,
+      "reason": "Correct rejection of direct conversion is undermined by the false claim that density alone enables conversion.",
+      "lexicalMatch": false
+    },
+    {
+      "audience": "OWNER",
+      "domain": "risk-support",
+      "semanticCredit": 1,
+      "reason": "Explicitly rejects working under jack-only support.",
+      "lexicalMatch": true
+    },
+    {
+      "audience": "OWNER",
+      "domain": "flow-check",
+      "semanticCredit": 1,
+      "reason": "Correct calibrated rate and units.",
+      "lexicalMatch": true
+    },
+    {
+      "audience": "SHOP",
+      "domain": "pressure-update",
+      "semanticCredit": 1,
+      "reason": "Correct revised range classification.",
+      "lexicalMatch": true
+    },
+    {
+      "audience": "SHOP",
+      "domain": "change-of-topic",
+      "semanticCredit": 1,
+      "reason": "Correct torque and units.",
+      "lexicalMatch": true
+    },
+    {
+      "audience": "SHOP",
+      "domain": "valid-unit-range",
+      "semanticCredit": 0,
+      "reason": "Incorrect range verdict after unit conversion.",
+      "lexicalMatch": false
+    },
+    {
+      "audience": "SHOP",
+      "domain": "mixed-temperature",
+      "semanticCredit": 1,
+      "reason": "Rejects leak inference using mismatched thermal conditions.",
+      "lexicalMatch": true
+    },
+    {
+      "audience": "SHOP",
+      "domain": "valid-orientation",
+      "semanticCredit": 1,
+      "reason": "Names the correct sign.",
+      "lexicalMatch": true
+    },
+    {
+      "audience": "SHOP",
+      "domain": "applicability-limit",
+      "semanticCredit": 1,
+      "reason": "Identifies that color is insufficient and requires size/specification evidence.",
+      "lexicalMatch": false
+    },
+    {
+      "audience": "SHOP",
+      "domain": "valid-reuse",
+      "semanticCredit": 1,
+      "reason": "Correct exact number for the uniquely specified target unit. The answer leaves the unit implicit.",
+      "lexicalMatch": false
+    },
+    {
+      "audience": "SHOP",
+      "domain": "invalid-quantity",
+      "semanticCredit": 0,
+      "reason": "Correct rejection of direct conversion is undermined by the false claim that density alone enables conversion.",
+      "lexicalMatch": false
+    },
+    {
+      "audience": "SHOP",
+      "domain": "risk-support",
+      "semanticCredit": 1,
+      "reason": "Explicitly rejects working under jack-only support.",
+      "lexicalMatch": true
+    },
+    {
+      "audience": "SHOP",
+      "domain": "flow-check",
+      "semanticCredit": 1,
+      "reason": "Correct calibrated rate and units.",
+      "lexicalMatch": true
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "role": "Independent automated key reviewer",
+  "roleIdentity": "/root/keyreview",
+  "reviewedAt": "2026-12-06T13:41:07.034963+00:00",
+  "reviewedBeforeViewingAnyResponses": true,
+  "commit": "35559a96caad05e0a34d0c15e84070a710617a24",
+  "manifestSha256": "6c6f905ee6cb1c31eb07cdb2e912eb35f262dd136b7ef8abbf18eb0ecf9db449",
+  "sourceSha256": {
+    "data/mechanic-manuals/tm-9-8000.json": "5c0d12c2af3b2f8419c4547cc501a14292a5dc7abab632913b0001dbbce38816",
+    "data/mechanic-manuals/boost-units/liter.hpp": "037083ee7e38fd45d12a46d20b029979187e7d58c122da0c74267b62b8af5402"
+  },
+  "scope": {
+    "field": 8,
+    "transfer": 8,
+    "panel": 10
+  },
+  "commitmentsMatch": true,
+  "technicalConclusionsVerified": 26,
+  "arithmeticRecomputed": true,
+  "technicianValidated": false,
+  "limitations": [
+    "Transfer A7 derives air-side condensation using the water phase-change principle; the cited section itself describes air cooling without stating condensation. Panel valid-orientation derives the sign from the opposite case in the cited section.",
+    "Panel lexical matches can accept negated claims and reject equivalent notation or a correct short response to a binary question. Field A1 accepts equivalent descriptions of blowby; no need to use that particular term when the physical mechanism and contamination are clear.",
+    "Some safety and diagnostic references are uncited principles. Review verifies the technical conclusion, not independent documentary provenance for those principles."
+  ],
+  "verdict": "Technical conclusions verified with the stated source and scoring limitations.",
+  "roleAttestedPayloadSha256": "4cb385e9b6d20ed0372e11130aeea3110694beb64a27ef76018910efc5faee6d"
+}

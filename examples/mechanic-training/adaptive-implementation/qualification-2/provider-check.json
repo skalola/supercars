@@ -1,0 +1,20 @@
+{
+  "provider": "Groq",
+  "status": "BLOCKED",
+  "reason": "No usable nonproduction credential was present in the shell, the checkout's development environment configuration, or linked Vercel Development and Preview environment metadata.",
+  "productionCredentialsAccessed": false,
+  "hostedRequests": 0,
+  "measurements": {
+    "inputTokens": null,
+    "outputTokens": null,
+    "retrievalOverhead": null,
+    "engineeringToolExecutions": null,
+    "latencyP50ms": null,
+    "latencyP95ms": null,
+    "costPerInquiryUSD": null,
+    "costPerCorrectInquiryUSD": null,
+    "reuseSavings": null,
+    "retryBehavior": null
+  },
+  "localControl": "Local Apple Foundation Models output and token measurements are recorded separately."
+}
