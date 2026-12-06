@@ -1,3 +1,4 @@
+import { startingLightObservation } from "./owner-observation";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { observedDiagnosticFamilies } from "./driver-observations";
 import { engineCombustionEvidence } from "./engine-combustion-evidence";
@@ -18,14 +19,23 @@ const dim = /\b(?:headlights?|(?:dash|dashboard) lights?)\s+(?:(?:go|went|become
 const notReported = /\b(?:if|hypothetically|never|not|doesn't|didn't|no longer)\b/;
 const unloaded = /\b(?:(?:everything|engine|ignition|accessories) (?:was |were )?(?:switched |turned )?off|at rest|before (?:starting|cranking)|open[- ]circuit)\b/;
 
+function lightLossDuringStart(symptom: string, followUp?: string) {
+  if (!followUp || !/\b(?:won't start|doesn't start|no[- ]start|start attempt)\b/.test(symptom)) return false;
+  const startControl = /\b(?:press(?:ed|ing)?|push(?:ed|ing)?) (?:the |my )?(?:start |ignition )?button\b/.test(symptom)
+    && !/\b(?:window|brake|horn|radio|lock|hazard|accessory)\b/.test(symptom);
+  return followUp.split(/(?<=[.!?;])/).some(statement =>
+    !/\b(?:and|but)\b/.test(statement) && startingLightObservation(statement) === "lost power"
+    && (/\b(?:during (?:the|that) (?:start )?attempt|(?:as|when|while) (?:i|we) (?:tried to start|pressed the start button|turned the key))\b/.test(statement)
+      || (startControl && /\b(?:as|when) (?:i|we) (?:pressed|pushed) it[.!]?\s*$/.test(statement))));
+}
+
 export function getStartAttemptGuidance(symptom: string, followUp?: string): ConsumerGuidance | undefined {
   const report = [symptom, followUp].filter(Boolean).join(". ");
   const current = measurementRevision(report)?.text ?? report;
   const events = current.split(/[!?;\n]|\.(?!\d)/).filter(sentence =>
     !notReported.test(sentence) && (startAttempt.test(sentence) || starterRotation.test(sentence)
       || (keyTurn.test(sentence) && !keyOtherUse.test(sentence))));
-  if (!events.length) return undefined;
-  if (events.some(s => instrumentLoss.test(s) || dim.test(s))) {
+  if (lightLossDuringStart(symptom, followUp) || events.some(s => instrumentLoss.test(s) || dim.test(s))) {
     const off = (followUp ?? current).split(/[!?;]|\.(?!\d)/).some(s => unloaded.test(s) && !notReported.test(s));
     return { urgency: "UNDETERMINED", title: "Check the low-voltage supply during the start attempt",
       detail: off ? "A reading taken with the vehicle switched off cannot rule out a poor connection. A cable or ground can show excessive voltage drop under starting load even if the resting voltage looks normal."

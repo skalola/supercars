@@ -33,7 +33,8 @@ export function measurementQuestionStem(text: string) {
   const choices = /(?:^|\s)A[.)]\s+(?=[\s\S]*?\sB[.)]\s)/gi;
   for (const match of text.matchAll(choices)) {
     const stem = text.slice(0, match.index);
-    if (/\b(?:logger|recorder|clock|channel|sensor|instrument|scope)\s*$/i.test(stem) && match[0].includes(".")) continue;
+    if (match[0].includes(".") && (/\b(?:logger|recorder|clock|channel|sensor|instrument|scope)\s*$/i.test(stem)
+      || (/\d$/.test(stem.trimEnd()) && /^\s*A[.)]\s/m.test(text.slice(match.index + match[0].length))))) continue;
     return stem;
   }
   return text;

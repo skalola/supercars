@@ -41,6 +41,7 @@ export const units: Record<string, string> = {
   "L/min": "flow",
   "m³": "volume",
   L: "volume",
+  mL: "volume",
   s: "time",
   min: "time",
   J: "energy",

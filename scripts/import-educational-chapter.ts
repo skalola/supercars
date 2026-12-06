@@ -1,9 +1,41 @@
 import { open } from "node:fs/promises";
 import { prepareEducationalChapter } from "@/modules/benchmarking/domain/educational-chapter";
-import { checkMechanicSourceRevision } from "@/modules/mechanic-intelligence/infrastructure/mechanic-source-revision";
+import { storeEducationalChapter } from "@/modules/mechanic-intelligence/infrastructure/educational-chapter-store";
 
 async function main() {
   const [file, flag, ...extra] = process.argv.slice(2);
+  if (file === "--source") {
+    if (
+      !["boost-bar", "boost-liter", "synthetic-v1", "synthetic-v2"].some((key) => key === flag) ||
+      extra.length > 1 ||
+      (extra[0] && !["--apply", "--rollback"].includes(extra[0]))
+    )
+      throw Error("Choose a registered engineering source and optionally --apply or --rollback");
+    const key =
+      flag as import("@/modules/mechanic-intelligence/infrastructure/knowledge/engineering-acquisition").EngineeringSourceKey;
+    const { inspectEngineeringSource, acquireEngineeringSource } = await import(
+      "@/modules/mechanic-intelligence/infrastructure/knowledge/engineering-acquisition"
+    );
+    if (!extra.length) {
+      console.log(JSON.stringify(await inspectEngineeringSource(key)));
+      return;
+    }
+    const { prisma } = await import("@/lib/prisma");
+    try {
+      const row = await acquireEngineeringSource(key, extra[0] === "--rollback" ? "ROLLBACK" : "IMPORT");
+      console.log(
+        JSON.stringify({
+          id: row.id,
+          source: row.sourceId,
+          status: row.status,
+          receipt: JSON.parse(row.reviewNote!),
+        }),
+      );
+    } finally {
+      await prisma.$disconnect();
+    }
+    return;
+  }
   if (!file || (flag !== undefined && flag !== "--apply") || extra.length) {
     throw new Error("Usage: tsx scripts/import-educational-chapter.ts CHAPTER_JSON [--apply]");
   }
@@ -21,8 +53,15 @@ async function main() {
     await handle.close();
   }
   if (size === buffer.length) throw new Error("A chapter adaptation must fit in 64 KiB.");
-  const { chapter, digest, coverage } = prepareEducationalChapter(JSON.parse(buffer.toString("utf8", 0, size)));
-  const summary = { source: chapter.sourceCode, revision: chapter.revision, digest, claims: chapter.claims.length, coverage };
+  const edition = prepareEducationalChapter(JSON.parse(buffer.toString("utf8", 0, size)));
+  const { chapter, digest, coverage } = edition;
+  const summary = {
+    source: chapter.sourceCode,
+    revision: chapter.revision,
+    digest,
+    claims: chapter.claims.length,
+    coverage,
+  };
   if (!flag) {
     console.log(JSON.stringify({ mode: "PREVIEW", ...summary }, null, 2));
     return;
@@ -30,25 +69,15 @@ async function main() {
 
   const { prisma } = await import("@/lib/prisma");
   try {
-    const result = await prisma.$transaction(async tx => {
-      const source = { code: chapter.sourceCode, revision: chapter.revision };
-      const existing = await checkMechanicSourceRevision(tx, source, digest, chapter.supersedes);
-      if (existing) return { added: 0, active: existing.active };
-      await tx.mechanicKnowledgeSource.create({ data: {
-        ...source, name: chapter.chapter, url: chapter.url, sourceType: "EDUCATIONAL_CHAPTER", license: chapter.license,
-        rightsReference: [chapter.edition, chapter.attribution, chapter.licenseUrl, chapter.exclusions].join("\n"),
-        approvedUses: ["INTERNAL_KNOWLEDGE_REVIEW"], digest,
-        educationalPrinciples: { createMany: { data: chapter.claims.map(claim => ({ ...claim, principle: chapter.principle })) } },
-      } });
-      return { added: chapter.claims.length, active: true };
-    });
+    const { added, active } = await prisma.$transaction((tx) => storeEducationalChapter(tx, edition));
+    const result = { added, active };
     console.log(JSON.stringify({ mode: "APPLY", ...summary, ...result }, null, 2));
   } finally {
     await prisma.$disconnect();
   }
 }
 
-main().catch(error => {
+main().catch((error) => {
   console.error(error instanceof Error ? error.message : "Chapter import failed.");
   process.exitCode = 1;
 });

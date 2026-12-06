@@ -36,7 +36,7 @@ const shield = finding("exhaust-shield-or-mount-contact", "Movement at a shield 
 export const exhaustEmissionsEvidence = {
   "evap-leak-code": {
     ...common, title: "Locate the loss of fuel-vapor containment", architectures: gasoline, relatedSystems: ["fuel-delivery"],
-    requirements: ["On a gasoline-equipped vehicle, a failed EVAP leak monitor identifies a sealing or test-flow problem. Save the code and note whether it appeared after refueling."],
+    requirements: ["On a gasoline-equipped vehicle, a failed EVAP leak monitor identifies a sealing or test-flow problem. Note whether the warning appeared after refueling."],
     symptomVariants: ["EVAP leak warning", "fuel vapor leak code", "scan shows P0456", "scan shows P0455", "scan shows P0442"],
     hypotheses: [containment, sealing], checks: [
       technicianCheck("localize-vapor-containment-loss", "Ask the shop to check the filler seal, line connections and whether the purge and vent paths seal during the vehicle’s prescribed leak test.",
@@ -47,7 +47,7 @@ export const exhaustEmissionsEvidence = {
   },
   "evap-purge-flow-disagreement": {
     ...common, title: "Compare commanded purge with actual flow", architectures: gasoline, relatedSystems: ["fuel-delivery"],
-    requirements: ["The gasoline vapor monitor saw unexpected purge flow. Save the exact code so the shop can tell whether the mismatch occurred during purge or when the valve should seal."],
+    requirements: ["The gasoline vapor monitor saw unexpected purge flow. The useful distinction is whether the flow occurred during purge or when the valve should seal."],
     symptomVariants: ["incorrect purge flow", "purge flow during non purge", "EVAP purge flow fault", "scan shows P0441", "scan shows P0496"],
     hypotheses: [purge, path], checks: [technicianCheck("compare-purge-command-to-flow", "Have the shop compare commanded purge with actual flow and check how the valve seals when closed. Inspect the connected vapor lines for routing, leaks and restriction.",
       "Identify the valve command and monitor feedback method used on this vehicle. A command displayed on a scanner alone cannot prove flow.", vaporSafety, [purge, path]),

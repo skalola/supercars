@@ -15,7 +15,7 @@ type Stamp = NonNullable<ReturnType<typeof readLogTime>>;
 
 // Subtract at the precision of the original timestamps. Subtracting absolute
 // epoch seconds as floats can make a uniformly sampled log look irregular.
-function elapsedSeconds(first: Stamp, second: Stamp) {
+export function elapsedSeconds(first: Stamp, second: Stamp) {
   const [a, af = ""] = first.decimal.split(".");
   const [b, bf = ""] = second.decimal.split(".");
   const places = Math.max(af.length, bf.length);

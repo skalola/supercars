@@ -1,3 +1,7 @@
+import { readInquiryMessage } from "./inquiry-context";
+import { clarifyOwnerObservation } from "./owner-observation";
+import { isCylinderOrderReport } from "./cylinder-sealing-guidance";
+import { revisesCircuitReading } from "./engineering-calculation";
 import { getConsumerGuidance, type ConsumerGuidance } from "./consumer-guidance";
 import type { DiagnosticCatalogEntries } from "./diagnostic-catalog";
 import { extractDiagnosticCodes, getDiagnosticCodeReference } from "./diagnostic-code-reference";
@@ -12,14 +16,15 @@ import { appendInvestigationReport, buildInvestigationState, recordInvestigation
 
 export type DiagnosticInvestigation = { observations: string[]; guidance: ConsumerGuidance; state: InvestigationState };
 
-const unknownReply = /^(?:(?:i(?:['’]m| am) )?(?:not sure|unsure)|(?:i )?(?:don['’]t|do not) know|(?:i )?(?:can['’]t|cannot) (?:tell|check)(?: right now)?)[.!?\s]*$/i;
+const unknownReply = /^(?:(?:i(?:['’]m| am) )?(?:not sure|unsure)|(?:i )?(?:don['’]t|do not) know|(?:i )?(?:didn['’]t|did not) (?:notice|see|hear)|(?:i )?(?:can['’]t|cannot) (?:tell|check)(?: right now)?)[.!?\s]*$/i;
 const missingTool = /^(?:i |we )?(?:don['’]t have|do not have|haven['’]t got|have no) (?:a |an |the )?(?:scan tool|(?:code |obd2? )?(?:scanner|reader)|(multimeter|volt ?meter|(?:infrared )?thermometer|(?:voltage|pressure) gauge))(?: handy| right now)?[.!?\s]*$/i;
 const scanCollection = /^save (?:the full scan|all (?:the )?scan codes)\b/i;
-const observationFollowUp = /^(?:it (?:still|only|also|no longer|now|happens|starts|stops|gets|goes|changes|stays)\b|(?:i|we|the shop|the technician) (?:checked|tested|measured|compared|retested)\b)/i;
+const observationFollowUp = /^(?:it (?:still|only|also|no longer|now|happens|starts|stops|gets|goes|changes|stays|cranks|turns over|smooths out)\b|(?:i|we|the shop|the technician) (?:checked|tested|measured|compared|retested)\b)/i;
 
-function deferClarification(message: string, guidance: ConsumerGuidance): ConsumerGuidance {
+function deferClarification(message: string, guidance: ConsumerGuidance, prompt: ConsumerGuidance["ownerPrompt"]): ConsumerGuidance {
   const tool = missingTool.exec(message.trim());
-  if (guidance.urgency === "IMMEDIATE" || guidance.showParts || (!tool && !unknownReply.test(message.trim()))) return guidance;
+  const unavailableLights = prompt === "DASH_LIGHTS" && /^(?:i )?(?:didn['’]t|did not|couldn['’]t|could not) (?:see|notice|tell) (?:what (?:the )?(?:dash(?:board)? )?lights did|whether (?:they|the lights) (?:dimmed|stayed on))[.!]?$/i.test(message.trim());
+  if (guidance.urgency === "IMMEDIATE" || guidance.showParts || (!tool && !unavailableLights && !unknownReply.test(message.trim()))) return guidance;
   const fallback = tool
     ? tool[1]
       ? "Share when the symptom happens and any readings you already have. A shop can take the missing measurement."
@@ -34,6 +39,9 @@ function deferClarification(message: string, guidance: ConsumerGuidance): Consum
 }
 
 export function advanceDiagnosticInvestigation(message: string, identity: DiagnosticVehicleIdentity, previous?: DiagnosticInvestigation, catalog?: DiagnosticCatalogEntries) {
+  const submitted = message;
+  const inquiry = readInquiryMessage(submitted);
+  message = inquiry.stem;
   const oldVehicle = previous?.state.vehicle;
   if (oldVehicle && (oldVehicle.vin || oldVehicle.modelSlug) && (oldVehicle.vin !== identity.vin || oldVehicle.modelSlug !== identity.modelSlug
     || oldVehicle.makeSlug !== identity.makeSlug || oldVehicle.year !== identity.year)) previous = undefined;
@@ -46,17 +54,23 @@ export function advanceDiagnosticInvestigation(message: string, identity: Diagno
   const newCodeQuestion = (newObdQuestion || newHeavyDutyQuestion)
     && !/\b(?:also|alongside|along with|as well|too)\b/i.test(message);
   const relatedObservation = previous && !previous.guidance.showParts
-    && (observationFollowUp.test(message.trim()) || Boolean(measurementRevision(message))
+    && (observationFollowUp.test(message.trim()) || (previous.guidance.topic === "MEASUREMENT" && (revisesCircuitReading(message) || isCylinderOrderReport(message))) || Boolean(measurementRevision(message))
       || Boolean(previousEvidenceForFollowUp(previous.observations.at(-1), message)));
   const continuing = previous && !newCodeQuestion && (previous.guidance.question || previous.guidance.topic === "DIAGNOSTIC_CODE"
     || previous.guidance.urgency === "IMMEDIATE" || reportedCheck || relatedObservation) ? previous : undefined;
   const before = continuing?.state.reports ?? [];
-  const latest = recordInvestigationReport(message, (before.at(-1)?.ordinal ?? 0) + 1, reportedCheck ? previous?.guidance.pendingCheck : undefined);
+  const clarified = continuing?.guidance.question ? clarifyOwnerObservation(continuing.guidance.ownerPrompt, message) : undefined;
+  const latest = recordInvestigationReport(message, (before.at(-1)?.ordinal ?? 0) + 1, reportedCheck ? previous?.guidance.pendingCheck : undefined, clarified, inquiry.references.length ? submitted : undefined);
   const reports = appendInvestigationReport(before, latest);
-  const observations = scopeInvestigationReports(reports, continuing?.guidance.pendingCheck).map(({ text }) => text);
+  const scoped = scopeInvestigationReports(reports, continuing?.guidance.pendingCheck);
+  const observations = scoped.map(({ text }) => text);
   const followUp = observations.slice(1).join(". ") || undefined;
-  const evaluated = getConsumerGuidance(observations[0], followUp, identity, catalog, observations);
-  const next = continuing?.guidance.question ? deferClarification(message, evaluated) : evaluated;
+  const contextualFollowUp = scoped.slice(1).map(report => report.clarified ?? report.text).join(". ") || undefined;
+  const evaluated = observations.length === 1
+    ? getConsumerGuidance(submitted, undefined, identity, catalog)
+    : getConsumerGuidance(scoped[0].submitted ?? observations[0], contextualFollowUp, identity, catalog,
+      scoped.map(report => report.submitted ?? report.text));
+  const next = continuing?.guidance.question ? deferClarification(message, evaluated, continuing.guidance.ownerPrompt) : evaluated;
   const guidance = previous?.guidance.urgency === "IMMEDIATE" && next.urgency !== "IMMEDIATE" ? previous.guidance : next;
   return { observations, guidance, followUp, state: buildInvestigationState(reports, identity, guidance) };
 }

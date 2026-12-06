@@ -7,6 +7,12 @@ export const lossOfSafeRoadSpeed = /\b(?:cannot|can't|can no longer|unable to) (
 const cabinExhaust = /\b(?:exhaust(?: fumes| smell| odor)?\s+(?:(?:is|are) )?(?:inside|in|entering|coming into)|smells? (?:like )?exhaust (?:inside|in)) (?:the |my |our )?(?:car|cabin|truck)\b/i;
 const oilPressureWarning = /\b(?:(?:low|zero) oil pressure|no oil pressure(?! (?:issues?|problems?|codes?|faults?|sensor)\b)|oil[- ]pressure (?:(?:is|was) low|low|warning|light)|red oil (?:light|warning))\b/i;
 const zeroPressureReading = /\boil[- ]pressure (?:gauge )?(?:shows?|reads?|is(?: at)?) (?:zero|0(?:\.0+)?)(?!\d|\.\d)\b/i;
+export const oilPressureWarningGuidance = {
+  urgency: "IMMEDIATE", title: "Stop safely for an oil-pressure warning",
+  detail: "If the oil-pressure warning is on while the engine is running, pull over safely and switch off the engine. Follow the owner’s manual and arrange service before driving again if the warning remains or returns.",
+  sources: [{ label: "Honda owner’s manual example for low oil pressure", href: "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT902525IOM/enu/details/131247047-15984.html" }],
+} as const satisfies ConsumerGuidance;
+
 const urgentSignals: readonly { match: RegExp; guidance: ConsumerGuidance }[] = [
   {
     match: /\b(?:both )?(?:my )?headlights? (?:suddenly )?(?:went out|cut out|failed|stopped working)\b[^.!?]{0,45}\b(?:at night|in the dark|in poor visibility)\b/i,
@@ -42,11 +48,7 @@ const urgentSignals: readonly { match: RegExp; guidance: ConsumerGuidance }[] = 
   },
   {
     match: oilPressureWarning,
-    guidance: {
-      urgency: "IMMEDIATE", title: "Stop safely for an oil-pressure warning",
-      detail: "If the oil-pressure warning is on while the engine is running, pull over safely and switch off the engine. Follow the owner’s manual and arrange service before driving again if the warning remains or returns.",
-      sources: [{ label: "Honda owner’s manual example for low oil pressure", href: "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT902525IOM/enu/details/131247047-15984.html" }],
-    },
+    guidance: oilPressureWarningGuidance,
   },
   {
     match: /\btransmission (?:over[- ]?temp(?:erature)?|overheat\w*|too hot)\b[^.!?]{0,30}\bstop (?:safely|(?:the )?vehicle)\b/i,

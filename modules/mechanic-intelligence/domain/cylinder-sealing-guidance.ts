@@ -1,5 +1,7 @@
+import { cylinderLeakFindings } from "./cylinder-leak-findings";
+import { workshopReport } from "./workshop-report";
 import type { ConsumerGuidance } from "./consumer-guidance";
-import { cylinderLeakPaths, cylinderSealingEvidence as evidence } from "./cylinder-sealing-evidence";
+import { cylinderSealingEvidence as evidence } from "./cylinder-sealing-evidence";
 import { measurementRevision } from "./measurement-report";
 
 const leakage = /\b(?:leak[- ]?down|cylinder leakage)\b/;
@@ -16,7 +18,6 @@ function guidance(source: (typeof evidence)[keyof typeof evidence], title: strin
   return { urgency: "UNDETERMINED", title, detail, question, sources: [{ label: source.source.publisher + " cylinder test reference", href: source.source.url }] };
 }
 
-const escapeSignal = /\b(?:air (?:was |is )?(?:coming|escaping|escapes?|escaped|leaks?|leaking|hisses?|heard|at|from)|(?:heard|hear|felt|feel) air|hiss(?:ing)? (?:at|from)|bubbles? (?:appear\w* |seen |formed |were |are )?(?:in|at|from))\b/;
 const cylinderId = /\bcyl(?:inder)?\s*#?\s*(\d+)\b/g;
 
 function observations(text: string) {
@@ -41,22 +42,26 @@ function leakageComparison(text: string, reported: string[]) {
 
 function leakDown(text: string) {
   const reported = observations(text);
-  const position = reported.some(clause => compressionTdc.test(clause));
+  const position = workshopReport(text).some(s => s.role === "observation" && !uncertain.test(s.text) && compressionTdc.test(s.text));
   if (!position || wrongSetup.test(text) || /\b(?:not|never|unsure|uncertain)\b.{0,20}\b(?:tdc|top dead cent(?:er|re))\b/.test(text))
     return guidance(evidence.static, "Confirm the leak-down test position", "An open valve or a piston that moved during the test can produce a misleading escape path.",
       "Was the piston at top dead center on the compression stroke with both valves closed, and what leakage reference applies to this tester and engine?");
 
-  const paths = cylinderLeakPaths.filter(path => reported.some(clause => {
-    if (/\b(?:while running|before the test|yesterday|another test|while idling)\b/.test(clause)) return false;
-    const escape = escapeSignal.exec(clause);
-    return escape && path.outlet.test(clause.slice(escape.index + escape[0].length));
-  }));
+  const findings = cylinderLeakFindings(text);
+  const paths = [...new Set(findings.filter(f => f.present).map(f => f.path))];
+  const absent = new Set(findings.filter(f => !f.present).map(f => f.path));
+  if (paths.some(path => absent.has(path))) return guidance(evidence.path, "Confirm the conflicting outlet observations",
+    "The same outlet was reported both quiet and leaking.", "Which outlet actually passed air during this cylinder's test?");
+  const asksForPath = workshopReport(text).some(s => s.role === "question" && /\b(?:path|seal(?:ing)?|valve|leak(?:ing)?|outlet|investigate|suspect|point to)\b/.test(s.text)
+    && !/\b(?:limit|percent|how much|replace|safe|severity|acceptable)\b/.test(s.text));
   const comparison = leakageComparison(text, reported);
   const numeric = comparison ? comparison.detail + " " : "";
   if (paths.length === 1) return guidance(evidence.path, comparison?.within ? "Leakage meets the supplied limit" : "Check " + paths[0].label, numeric + paths[0].interpretation,
-    comparison ? "Was the outlet repeatable under the specified test conditions?" : "How does the measured leakage compare with the applicable limit or the other cylinders on the same tester?");
+    asksForPath ? undefined : comparison ? "Was the outlet repeatable under the specified test conditions?" : "How does the measured leakage compare with the applicable limit or the other cylinders on the same tester?");
   if (paths.length > 1) return guidance(evidence.path, "More than one leakage path was reported",
     numeric + "The reported outlets point toward " + paths.map(path => path.label).join(" and ") + ". Verify the test position and each outlet separately before choosing a repair.");
+  if (!paths.length && absent.size) return guidance(evidence.path, "Locate a positive leak-down finding",
+    "A quiet outlet alone does not identify the leakage path.", "At which other outlet, if any, was escaping air or bubbling actually observed?");
   const lowCompression = reported.some(clause => /\blow (?:cranking )?compression\b/.test(clause));
   const withinLeakageLimit = comparison?.within ?? reported.some(clause => /\b(?:leak[- ]?down|leakage) (?:was |is )?(?:within (?:the )?(?:limit|specification)|normal|acceptable)\b/.test(clause));
   if (lowCompression && withinLeakageLimit)
@@ -87,42 +92,127 @@ function wetRetest(text: string): ConsumerGuidance | undefined {
     : `Wet compression is ${Math.abs(difference)} ${unitLabel[pairs[0][3]]} ${difference > 0 ? "higher" : "lower"}`, detail);
 }
 
-function crankingReadings(text: string): ConsumerGuidance | undefined {
-  const list = /(?:^|[\s:])((?:\d+(?:\.\d+)?\s*(?:,\s*(?:and\s+)?|\/\s*|and\s+)){1,15}\d+(?:\.\d+)?)\s*(psi|kpa|mpa|bar)\b/g;
+const numberList = String.raw`\d+(?:\.\d+)?(?:\s*(?:,\s*(?:and\s+)?|/\s*|and\s+)\d+(?:\.\d+)?){1,15}`;
+const pressure = "(?:psi|kpa|mpa|bar)";
+const label = String.raw`cyl(?:inder)?\s*#?\s*\d+\s*(?:[:=]|was|read|reads|at)\s*\d+(?:\.\d+)?\s*${pressure}`;
+const missingLabels = /\b(?:no cylinder labels|unlabeled|unlabelled)\b/;
+const inCylinderOrder = /\b(?:in )?cylinder (?:number )?order\b/;
+const pressureList = new RegExp(String.raw`^${numberList}\s*${pressure}$`);
+const measured = new RegExp(String.raw`^(?:(?:in )?cylinder (?:number )?order[:,] )?(?:${numberList}\s*${pressure}|${label}(?:(?:, (?:and )?| and |; )${label}){1,15})$`);
+
+function crankingReadings(text: string, cylinderOrder?: number[]): ConsumerGuidance | undefined {
+  const list = new RegExp(String.raw`(?:^|[\s:])(${numberList})\s*(${pressure})\b`, "g");
   const lists = [...text.matchAll(list)];
   const labels = [...text.matchAll(/\bcyl(?:inder)?\s*#?\s*(\d+)\s*(?:[:=]|was|read|reads|at)\s*(\d+(?:\.\d+)?)\s*(psi|kpa|mpa|bar)\b/g)];
   if (!lists.length && labels.length < 2) return undefined;
+  if (missingLabels.test(text) && (labels.length || inCylinderOrder.test(text))) {
+    return guidance(evidence.cranking, "Confirm the cylinder labels", "The sheet is described as unlabeled, but the report also assigns cylinder identities.",
+      "Which cylinder, if known, belongs to each pressure reading in sheet order?");
+  }
   const matched = observations(text).some(clause => matchedConditions.test(clause));
   const allUnits = [...text.matchAll(unitPattern)].map(hit => hit[1]);
   const comparison = guidance(evidence.cranking, "Confirm comparable cylinder readings", evidence.cranking.relationship,
     "What did each labeled cylinder measure with the same gauge, cranking speed and test setup?");
-  if (!matched || /\b(?:firing order|different|unequal|slowing|not|wet|retest|expected|hypothetical|instead|if)\b/.test(text)
+  if (!matched || /\b(?:possibly|maybe|might|uncertain|unsure|unknown)\b/.test(text) || /\b(?:firing order|different|unequal|slowing|not|wet|retest|expected|hypothetical|instead|if)\b/.test(text)
     || new Set(allUnits).size !== 1 || (lists.length && labels.length)) return comparison;
 
   let values: number[];
   let positions: number[];
   if (labels.length) {
     positions = labels.map(hit => Number(hit[1]));
-    if (new Set(positions).size !== labels.length || allUnits.length !== labels.length || positions.includes(0)
+    if (new Set(positions).size !== labels.length || allUnits.length !== labels.length || positions.some(id => !Number.isSafeInteger(id) || id < 1)
       || [...text.matchAll(cylinderId)].length !== labels.length) return comparison;
     values = labels.map(hit => Number(hit[2]));
   } else {
     if (lists.length !== 1 || allUnits.length !== 1 || /\d\s*[,/]\s*$/.test(text.slice(0, lists[0].index))
       || /(?:^|[\s,:/])-\s*\d/.test(text)) return comparison;
     values = lists[0][1].match(/\d+(?:\.\d+)?/g)!.map(Number);
-    positions = values.map((_, i) => i + 1);
+    if (cylinderOrder && (cylinderOrder.length !== values.length || new Set(cylinderOrder).size !== values.length
+      || cylinderOrder.some(id => !Number.isSafeInteger(id) || id < 1))) return comparison;
+    positions = cylinderOrder ?? values.map((_, i) => i + 1);
   }
   if (!values.every(Number.isFinite)) return comparison;
   const low = Math.min(...values);
   const high = Math.max(...values);
   const ids = positions.filter((_, i) => values[i] === low);
   const unit = unitLabel[allUnits[0]];
-  const ordered = labels.length > 0 || /\b(?:in )?cylinder (?:number )?order\b/.test(text);
+  const ordered = Boolean(cylinderOrder) || labels.length > 0 || inCylinderOrder.test(text);
   const name = ordered ? "Cylinder" : "Reading";
   const title = high === low ? "All reported cylinder pressures are equal" : name + (ids.length > 1 ? "s " : " ") + ids.join(" and ") + (ids.length > 1 ? " are lowest" : " is lowest");
   return guidance(evidence.cranking, title,
     `The readings span ${low} to ${high} ${unit}, a spread of ${Number((high - low).toFixed(5))} ${unit}. ` +
     (ordered ? "Compare the minimum and spread with the engine’s service limits." : "Match each position on the sheet to its cylinder and check the engine’s minimum pressure and permitted spread."));
+}
+
+const relativeReport = /^(?:(?:during|in|on) (?:a|the|my) )?relative compression(?: comparison| test| trace| waveform)?[:,]? (.+)$/;
+const evenPeaks = /^(?:(?:all (?:the )?cylinders (?:give|gave|show|showed|have|had)|(?:showed|shows|had|has)) (?:similar|even|uniform|equal) peaks|(?:all |the )?peaks (?:are|were|look|looked) (?:similar|even|uniform|equal))$/;
+const weakPeak = /^(?:(?:showed|shows|had|has) one (?:repeatably|repeatedly|consistently) (?:weak|lower) peak|one peak (?:is|was) (?:repeatably|repeatedly|consistently) (?:weak|lower))$/;
+const compressionQuestion = /^(?:can (?:we|i) tell which cylinder is (?:low|lowest)|what (?:does (?:this|that) (?:show|mean)|result has the test established|do these readings (?:show|mean)|can (?:we|i) conclude)|which (?:cylinder|reading) (?:warrants confirmation first|is lowest|should (?:we|i) (?:confirm|check) first))\?$/;
+const sheetPrefix = /^(?:(?:a|the|my|our) )?(?:cranking )?compression(?: sheet| readings| test| check)?(?: lists| shows| reads| were| are)?[:,]? /;
+const recordedSheet = /^(?:i|we|(?:the|my|our) shop) (?:wrote|recorded|listed) (.+?) on (?:a|the|my|our) (?:cranking )?compression sheet(?=\. |$)/;
+const comparableSetup = /^(?:(?:under|with) (?:the )?)?(?:same|matched|identical|consistent) (?:test conditions|conditions|setup|cranking speed)$/;
+
+function pressureSheet(report: string) {
+  const written = recordedSheet.exec(report);
+  if (!written && !sheetPrefix.test(report)) return;
+  const body = written ? written[1] + report.slice(written[0].length) : report.replace(sheetPrefix, "");
+  // Separators inside a pressure list belong to the readings, including decimal points.
+  const clauses = body.split(/\. | under | with /);
+  let values: string | undefined;
+  let comparable = false;
+  let unlabeled = false;
+  for (const clause of clauses) {
+    if (measured.test(clause)) {
+      if (values) return;
+      values = clause;
+      continue;
+    }
+    for (const qualifier of clause.split(", ")) {
+      if (comparableSetup.test(qualifier)) comparable = true;
+      else if (/^(?:no cylinder labels|unlabeled|unlabelled)$/.test(qualifier)) unlabeled = true;
+      else return;
+    }
+  }
+  if (values) return { values, comparable, unlabeled };
+}
+
+const sheetOrder = /^(?:the |my )?sheet lists cylinders (\d+(?:(?:, (?:and )?| and )\d+)+) in that order[.!]?$/i;
+
+export function isCylinderOrderReport(message: string) {
+  return sheetOrder.test(message.trim());
+}
+
+export function compressionInquiry(report: string, question: string, followUp?: string) {
+  if (!compressionQuestion.test(question)) return;
+  const relative = relativeReport.exec(report);
+  if (relative) {
+    if (followUp || !question.startsWith("what ")) return;
+    const observation = relative[1];
+    if (evenPeaks.test(observation)) return guidance(evidence.relative, "Relative uniformity under these test conditions", evidence.relative.relationship);
+    if (weakPeak.test(observation)) return guidance(evidence.relative, "Uneven relative cranking effort",
+      "A reproducibly lower peak warrants cylinder identification and confirmation. " + evidence.relative.relationship);
+    return;
+  }
+  const sheet = pressureSheet(report);
+  if (!sheet) return;
+  const measurements = [sheet.values, sheet.comparable && "same conditions", sheet.unlabeled && "no cylinder labels"].filter(Boolean).join(". ");
+  if (!followUp) return crankingReadings(measurements);
+  const update = followUp.trim().toLowerCase().replace(/[.!]$/, "");
+  if (!sheet.comparable && /^(?:all (?:readings|cylinders) were (?:measured|tested) )?(?:under|with) (?:the )?(?:same|matched|identical) (?:conditions|setup)$/.test(update)) {
+    return crankingReadings(measurements + ". same conditions");
+  }
+  if (!sheet.comparable) return;
+  const order = sheetOrder.exec(update);
+  if (!order) return;
+  const confirmed = order[1].match(/\d+/g)!.map(Number);
+  if (pressureList.test(sheet.values)) return crankingReadings(measurements, confirmed);
+  if (!sheet.unlabeled) return;
+  // A new order can confirm disputed labels only if every row agrees.
+  const labels = [...sheet.values.matchAll(cylinderId)].map(hit => Number(hit[1]));
+  if (labels.length === confirmed.length && labels.every((id, i) => id === confirmed[i])) {
+    return crankingReadings(sheet.values + ". same conditions");
+  }
+  return crankingReadings(measurements);
 }
 
 export function cylinderSealingGuidance(stem: string, earlier?: string): ConsumerGuidance | undefined {
@@ -145,4 +235,19 @@ export function cylinderSealingGuidance(stem: string, earlier?: string): Consume
     "Similar peaks indicate balance across the cylinders. A repeatably weak peak calls for cylinder identification and confirmation. " + evidence.relative.relationship);
   if (!/\bcompression\b/.test(text)) return undefined;
   return wetRetest(text) ?? crankingReadings(text);
+}
+
+export function cylinderLeakReportInquiry(report: string, question: string, updates: readonly string[]) {
+  if (!leakage.test(report) || !/\b(?:path|outlet|valve|sealing|escape)\b/.test(question)) return;
+  let capture = report;
+  let result = cylinderSealingGuidance(`${capture}. ${question}`);
+  for (const raw of updates) {
+    const update = raw.trim().toLowerCase().replace(/[.!]$/, "");
+    if (!result?.question || update.includes("?") || measurementRevision(update)
+      || /\b(?:new|different|another|previous|other) (?:test|vehicle|cylinder|engine)\b/.test(update)
+      || (!sameTest.test(update) && !compressionTdc.test(update) && !cylinderLeakFindings(update).length)) return;
+    capture += ". " + update;
+    result = cylinderSealingGuidance(`${capture}. ${question}`);
+  }
+  return result;
 }

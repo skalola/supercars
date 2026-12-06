@@ -15,12 +15,12 @@ export const INVESTIGATION_REPORT_LIMIT = 12;
 type BatteryMeasurement = ReturnType<typeof readBatteryMeasurements>[number];
 type VentMeasurement = ReturnType<typeof readVentMeasurements>[number];
 
-export function recordInvestigationReport(text: string, ordinal: number, reportedCheck?: PendingVehicleCheck) {
+export function recordInvestigationReport(text: string, ordinal: number, reportedCheck?: PendingVehicleCheck, clarified?: string, submitted?: string) {
   const revision = measurementRevision(text);
   const battery = readBatteryMeasurements(text);
   const vents = readVentMeasurements(text);
   return {
-    ordinal, text, reportedCheck,
+    ordinal, text, submitted, reportedCheck, ...(clarified ? { clarified } : {}),
     reportedRepairs: text.split(/\.(?=\s|$)|[!?;\n]/)
       .map((part) => part.trim())
       .filter((part) => /\b(?:I|we|the shop|my mechanic) (?:recently |already |just )?(?:replaced|repaired|installed|serviced)\b/i.test(part)),

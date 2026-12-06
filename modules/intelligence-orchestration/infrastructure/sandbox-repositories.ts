@@ -1,5 +1,5 @@
 import type { IntelligenceRepositories } from "../domain/contracts";
-import { SANDBOX_PART_ID } from "@/modules/enterprise/domain/sandbox-policy";
+import { SANDBOX_PART_ID, SANDBOX_VEHICLE_FIXTURES } from "@/modules/enterprise/domain/sandbox-policy";
 
 export const sandboxIntelligenceRepositories: IntelligenceRepositories = {
   async maintenanceRules() {
@@ -27,24 +27,25 @@ export const sandboxIntelligenceRepositories: IntelligenceRepositories = {
   },
   async fitmentPart(partId, vehicle) {
     if (partId !== SANDBOX_PART_ID) return null;
+    const fixture = SANDBOX_VEHICLE_FIXTURES.find(row => row.make.toLowerCase() === vehicle.makeSlug && row.model.toLowerCase() === vehicle.modelSlug);
     return {
       id: SANDBOX_PART_ID,
       name: "Synthetic demonstration component",
       partNumber: "SCD-DEMO-001",
-      assertions: [{
+      assertions: fixture ? [{
         id: "synthetic-fitment-catalog",
         outcome: "COMPATIBLE",
         makeId: vehicle.makeId,
         modelId: vehicle.modelId,
-        yearStart: vehicle.year,
-        yearEnd: vehicle.year,
-        variant: vehicle.variant,
+        yearStart: fixture.year,
+        yearEnd: fixture.year,
+        variant: null,
         engine: null,
         transmission: null,
         drivetrain: null,
         confidence: "VERIFIED",
         source: "SupercarDash synthetic benchmark fixture",
-      }],
+      }] : [],
     };
   },
 };

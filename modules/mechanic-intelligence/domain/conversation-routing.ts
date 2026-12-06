@@ -1,3 +1,4 @@
+import { readInquiryMessage } from "./inquiry-context";
 import { matchElectricPropulsion } from "./electric-propulsion-guidance";
 import { matchExhaustFamily } from "./exhaust-emissions-guidance";
 import { matchHvacFamily } from "./hvac-family-guidance";
@@ -49,6 +50,8 @@ function subjectOf(message: string) {
 }
 
 export function splitDistinctMechanicInquiries(message: string, identity: DiagnosticVehicleIdentity) {
+  const inquiry = readInquiryMessage(message);
+  if (inquiry.references.length || inquiry.choices) return [message];
   if (getConsumerGuidance(message, undefined, identity).urgency === "IMMEDIATE") return [message];
   const pieces = message.split(/\s+(?:and|also)\s+|[;\n]+/i).map((piece) => piece.trim()).filter(Boolean);
   if (pieces.length !== 2) return [message];
@@ -64,7 +67,7 @@ function sameVehicle(current: DiagnosticVehicleIdentity, prior: DiagnosticVehicl
 
 export function resolveConversationVehicle(message: string, selected: DiagnosticVehicleIdentity, previous?: DiagnosticInvestigation) {
   if (selected.modelSlug || selected.vin) return selected;
-  const reported = readReportedVehicleIdentity(message) ?? previous?.state.vehicle;
+  const reported = readReportedVehicleIdentity(readInquiryMessage(message).stem) ?? previous?.state.vehicle;
   return reported && (!selected.makeSlug || reported.makeSlug === selected.makeSlug) ? reported : selected;
 }
 
@@ -74,6 +77,7 @@ export function selectConversationInvestigation<T extends DiagnosticInvestigatio
 ): T | undefined {
   const active = history.at(-1);
   if (!active || !sameVehicle(identity, active.state.vehicle)) return undefined;
+  message = readInquiryMessage(message).stem;
   const codes = extractDiagnosticCodes(message);
   if (!newQuestion.test(message) && codes.length) {
     const matching = history.findLast((turn) => sameVehicle(identity, turn.state.vehicle)

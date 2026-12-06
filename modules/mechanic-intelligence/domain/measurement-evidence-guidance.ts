@@ -7,14 +7,12 @@ import type { ConsumerGuidance } from "./consumer-guidance";
 import { circuitReportFacts } from "./circuit-report-facts";
 import { electricalReading, otherCircuit, requestsLimit, resistanceTest } from "./circuit-measurement-method";
 import { circuitTestPlan } from "./circuit-test-plan";
-import { electricalCircuitSources, resistanceSource } from "./electrical-circuit-sources";
+import { electricalCircuitSources, resistanceSource, scopeSource } from "./electrical-circuit-sources";
 import { previousEvidenceForFollowUp, readMeasurementObservations, type MeasurementObservation } from "./measurement-observations";
 import { measurementQuestionStart, splitMeasurementInquiry } from "./measurement-report";
 
 const voltage = electricalCircuitSources.flukeCircuitDrop;
 const dropSource = { label: voltage.title, href: voltage.href };
-const scopeSource = { label: "PicoScope automotive oscilloscope guide",
-  href: "https://www.picoauto.com/download/documents/manuals/DO253-12_oscilloscope_guide.pdf" };
 
 const limit = circuitTestPlan("missingSpec");
 const isolation = circuitTestPlan("energizedOhms");

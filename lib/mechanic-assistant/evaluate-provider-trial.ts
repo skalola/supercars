@@ -1,5 +1,6 @@
 import "server-only";
-import { interpretMechanicObservations, RecoveryAgentProviderError, selectMechanicCheck, type ProviderReservation } from "@/lib/enterprise/recovery-agent-provider";
+import {presentEngineeringInquiry} from "@/modules/mechanic-intelligence/domain/cognitive-guidance";
+import { planCognitiveInquiry, interpretMechanicObservations, RecoveryAgentProviderError, selectMechanicCheck, type ProviderReservation } from "@/lib/enterprise/recovery-agent-provider";
 import { capabilityAllowed } from "@/modules/intelligence-orchestration/domain/agent-capability-policy";
 import { MECHANIC_GENERAL_PROFILES } from "@/modules/mechanic-intelligence/domain/assistant-profiles";
 import { CONSUMER_GUIDANCE_LIMIT, getConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
@@ -40,8 +41,33 @@ export async function evaluateMechanicReasoningTrial(trial: ReturnType<typeof pr
   const { guidance, input } = trial;
   if (!input) return { guidance, decision: "DETERMINISTIC" as const, usage: undefined, issue: undefined, retryAt: undefined };
   try {
+    if (input.cognitive) {
+      let retrievalOperations = input.retrievalOperations ?? 0;
+      const retrieved = (input.passages ?? []).flatMap(p=>(p.assertionIds ?? []).map(id=>({id,revision:p.sourceRevision})));
+      if (!controlledComparison && process.env.MECHANIC_PROCEDURAL_REUSE === "1") {
+        const { reuseObjectiveSkill } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/procedural-consolidation");
+        const reuse = await reuseObjectiveSkill(input.observations, input.passages ?? [], input.cognitive, () => {retrievalOperations++;});
+        if (reuse) {
+          const presented = presentEngineeringInquiry(reuse.plan, guidance.urgency, input.observations);
+          return { ...presented, trace:{ ...presented.trace, mode:"VALIDATED_PROCEDURE", skillId:reuse.skillId,
+            skillRevision:reuse.skillRevision, retrieved, retrievalOperations },
+            decision:"REASONED" as const, usage:undefined, issue:undefined, retryAt:undefined };
+        }
+      }
+      const {plan,usage}=await planCognitiveInquiry(input,execution);
+      const {applyCognitiveSelection}=await import("@/modules/mechanic-intelligence/domain/cognitive-investigation");
+      const result=applyCognitiveSelection(input.observations,plan,input.passages ?? [],input.cognitive);
+      if(!result)return {guidance,decision:"FALLBACK" as const,usage,issue:"PROVIDER_OUTPUT_INVALID",retryAt:undefined};
+      const presented = presentEngineeringInquiry(result,guidance.urgency,input.observations);
+      const hasDeterministicCheck = guidance.nextTest || guidance.equivalentAnswers?.length;
+      if (hasDeterministicCheck && !result.calculations.length) return { guidance, decision: "DETERMINISTIC" as const, usage, issue: undefined, retryAt: undefined };
+      if (hasDeterministicCheck) presented.guidance = { ...guidance, detail: [presented.guidance.title, guidance.detail].filter(Boolean).join(" "),
+        sources: [...(guidance.sources ?? []), ...(presented.guidance.sources ?? [])] };
+      return {...presented,trace:{...presented.trace, mode:result.linked || (result.method !== "none" && result.selected.length) ? "ASSOCIATIVE" : "BOUNDED_PROVIDER",
+        retrieved, retrievalOperations},decision:"REASONED" as const,usage,issue:undefined,retryAt:undefined};
+    }
     const { proposal, usage } = await interpretMechanicObservations(input, execution, controlledComparison);
-    const resolved = applyVehicleReasoning(guidance, proposal, retrieval ? input.observations : undefined, retrieval?.configuration);
+    const resolved = applyVehicleReasoning(guidance, proposal, retrieval ? input.observations : undefined, retrieval?.configuration, input.symptomFirst);
     return resolved
       ? { guidance: resolved, decision: resolved === guidance ? "DETERMINISTIC" as const : "REASONED" as const, usage, issue: undefined, retryAt: undefined }
       : { guidance, decision: "FALLBACK" as const, usage, issue: "PROVIDER_OUTPUT_INVALID", retryAt: undefined };

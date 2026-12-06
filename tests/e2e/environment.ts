@@ -61,6 +61,7 @@ export function getE2eEnvironment(environment: Readonly<Record<string, string | 
     RECOVERY_AI_COMPANY_PROVIDER_ORGANIZATIONS: "",
     GROQ_API_KEY: "",
     MECHANIC_PROVIDER_EVALUATION_ENABLED: "true",
+    KNOWLEDGE_REVIEWER_IDS: "e2e-admin-revoked",
     NEXT_TELEMETRY_DISABLED: "1",
   };
 

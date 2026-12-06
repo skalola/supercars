@@ -1,13 +1,18 @@
+import { hasOutstandingCalculation } from "@/modules/mechanic-intelligence/domain/engineering-perception";
 import { vehicleResolutionRequestSchema } from "@/modules/vehicle-resolution/domain/request-schema";
+import { RecoveryAgentRunError, runShopEngineeringInquiry } from "@/lib/enterprise/recovery-agent-runs";
+import { findEnterpriseFitmentPart } from "@/lib/parts/enterprise-fitment";
+import { verifiedOperationParts } from "@/modules/mechanic-intelligence/infrastructure/knowledge/commercial";
+import { lookupAgentKnowledge } from "@/modules/mechanic-intelligence/infrastructure/knowledge/retrieval";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { authorizeEnterpriseRoute } from "@/lib/enterprise/commercial-route";
 import { recordEnterpriseAudit } from "@/lib/enterprise/commercial-api-access";
-import { getPrismaIntelligenceRepositories } from "@/lib/enterprise/intelligence-repositories";
+import { intelligenceRepositoriesFor } from "@/lib/enterprise/intelligence-repositories";
 import { nhtsaVinIdentityProvider, prismaVehicleCatalogResolver } from "@/lib/vehicles/vehicle-resolution-adapters";
 import { captureReview, reviewActuatorInput } from "@/modules/mechanic-intelligence/application/review-actuator-input";
 import { evaluateCommercialIntelligence } from "@/modules/intelligence-orchestration/application/evaluate-intelligence";
-import { sandboxIntelligenceRepositories } from "@/modules/intelligence-orchestration/infrastructure/sandbox-repositories";
+import { ENGINEERING_REVIEW_OPERATION, engineeringInquiry, reviewEngineeringInquiry } from "@/modules/mechanic-intelligence/application/review-engineering-inquiry";
 import type { IntelligenceProduct } from "@/modules/intelligence-orchestration/domain/contracts";
 import { canAccessManufacturer, type EnterprisePrincipal } from "@/modules/enterprise/domain/api-client";
 import type { EnterpriseResource } from "@/modules/enterprise/domain/access-scopes";
@@ -28,30 +33,30 @@ const requestSchema = z.object({
   product: z.enum(["SERVICE", "MECHANIC", "PARTS"]), vehicle: vehicleResolutionRequestSchema,
   mileage: z.number().int().min(0).max(10_000_000).nullable().optional(),
   serviceRecords: z.array(z.object({ mileage: z.number().int().min(0).max(10_000_000).nullable(), serviceDate: z.string().datetime().optional(), description: z.string().trim().max(500).nullable() }).strict()).max(50).optional(),
-  symptoms: z.array(symptomSchema).max(20).optional(), findings: z.array(findingSchema).max(20).optional(), partId: z.string().uuid().optional(),
+  symptoms: z.array(symptomSchema).max(20).optional(), findings: z.array(findingSchema).max(20).optional(), partId: z.string().uuid().optional(), operationId:z.string().regex(/^[a-zA-Z0-9_.-]{1,120}$/).optional(),
 }).strict();
 
-const pilotCapture = z.strictObject({ product: z.literal("MECHANIC"), vehicle: vehicleResolutionRequestSchema, input: captureReview });
-const pilotRequests = z.union([requestSchema, pilotCapture]);
+const pilotReview = z.strictObject({ product: z.literal("MECHANIC"), vehicle: vehicleResolutionRequestSchema, input: z.discriminatedUnion("mode", [captureReview, engineeringInquiry]) });
+const pilotRequests = z.union([requestSchema, pilotReview]);
 
 export async function POST(request: Request) {
   const requestId = enterpriseRequestId(request.headers.get("x-request-id"));
-  const enableCapture = process.env.MECHANIC_PROVIDER_EVALUATION_ENABLED === "true" && process.env.VERCEL_ENV !== "production";
-  const parsed = (enableCapture ? pilotRequests : requestSchema).safeParse(await safeJson(request));
+  const enablePilot = process.env.MECHANIC_PROVIDER_EVALUATION_ENABLED === "true" && process.env.VERCEL_ENV !== "production";
+  const parsed = (enablePilot ? pilotRequests : requestSchema).safeParse(await safeJson(request));
   if (!parsed.success) return NextResponse.json(enterpriseError({
     requestId, code: "INVALID_REQUEST", message: "The intelligence evaluation request is invalid.",
     fieldIssues: parsed.error.issues.map((issue) => ({ field: issue.path.join("."), message: issue.message })),
   }), { status: 400 });
 
   const policy = productPolicy(parsed.data.product);
-  if ("input" in parsed.data) policy.operation = "mechanic.capture.review";
+  if ("input" in parsed.data) policy.operation = parsed.data.input.mode === "ENGINEERING_INQUIRY" ? ENGINEERING_REVIEW_OPERATION : "mechanic.capture.review";
   const access = await authorizeEnterpriseRoute({ request, requestId, resource: policy.resource, operation: policy.operation });
   if (access instanceof Response) return access;
   if ("input" in parsed.data && access.principal.environment !== "test") {
     await audit(request, requestId, access.principal, policy, "DENIED", 403);
-    return NextResponse.json(enterpriseError({ requestId, code: "TEST_KEY_REQUIRED", message: "Capture review requires a sandbox credential." }), { status: 403 });
+    return NextResponse.json(enterpriseError({ requestId, code: "TEST_KEY_REQUIRED", message: "Mechanic pilot review requires a sandbox credential." }), { status: 403 });
   }
-  const sandboxVehicleAllowed = parsed.data.product === "SERVICE" && access.principal.environment === "test"
+  const sandboxVehicleAllowed = (parsed.data.product === "SERVICE" || ("input" in parsed.data && parsed.data.input.mode === "ENGINEERING_INQUIRY")) && access.principal.environment === "test"
     ? canEvaluateSandboxServiceVehicle(parsed.data.vehicle)
     : canResolveSandboxVehicle(access.principal.environment, parsed.data.vehicle);
   if (!sandboxVehicleAllowed) {
@@ -70,25 +75,59 @@ export async function POST(request: Request) {
   }
 
   if ("input" in parsed.data) {
-    const data = reviewActuatorInput(parsed.data.input);
+    const { makeSlug, modelSlug, year, variant } = resolution.candidate;
+    const input = parsed.data.input;
+    const passage = input.mode === "ENGINEERING_INQUIRY"
+      ? await lookupAgentKnowledge(input.followUp ?? input.inquiry, {
+        channel: "B2B_API", modelId: resolution.candidate.modelId,
+        observations: input.followUp ? [input.inquiry] : [],
+      }) : null;
+    const deterministic = parsed.data.input.mode === "ENGINEERING_INQUIRY"
+      ? reviewEngineeringInquiry(parsed.data.input, { makeSlug, modelSlug, year: year ?? undefined, variant }, () => passage)
+      : reviewActuatorInput(parsed.data.input);
+    let data: unknown = deterministic;
+    if (input.mode === "ENGINEERING_INQUIRY" && "disposition" in deterministic.result && !input.reference &&
+      (deterministic.result.disposition === "ABSTAIN" || hasOutstandingCalculation([input.followUp ?? input.inquiry],deterministic.result.answer ?? ""))) {
+      try {
+        const key=request.headers.get("idempotency-key")?.trim() || requestId;
+        const run=await runShopEngineeringInquiry(access.principal,[input.inquiry,...(input.followUp?[input.followUp]:[])],resolution.candidate.modelId,key);
+        const result=run?.result;
+        if(result && typeof result==="object" && !Array.isArray(result) && result.decision==="REASONED" && result.guidance && typeof result.guidance==="object" && !Array.isArray(result.guidance)){
+          const g=result.guidance;
+          data={mode:input.mode,providerRequests:run?.providerRequests,result:{disposition:"ANSWERED",answer:g.title,explanation:deterministic.result.disposition === "ANSWERED" ? [g.detail, deterministic.result.answer, deterministic.result.explanation].filter(Boolean).join(" ") : g.detail,nextChecks:g.nextChecks,sources:g.sources},trace:result.reasoningTrace};
+        } else if(run) data={...deterministic,providerRequests:run.providerRequests};
+      } catch(error) {
+        if (!(error instanceof RecoveryAgentRunError)) throw error;
+        return NextResponse.json(enterpriseError({requestId,code:error.code,message:"The bounded reasoning run is unavailable."}),{status:error.status,headers:{"Cache-Control":"private, no-store",...(error.retryAt?{"Retry-After":String(Math.max(1,Math.ceil((error.retryAt.getTime()-Date.now())/1000)))}:{})}});
+      }
+    }
     await audit(request, requestId, access.principal, policy, "ALLOWED", 200);
     return NextResponse.json(enterpriseSuccess({ requestId, data,
       usage: { operation: policy.operation, units: 1, remaining: access.remaining, resetsAt: access.resetsAt.toISOString() },
     }), { headers: { "Cache-Control": "private, no-store" } });
   }
+  const repositories = intelligenceRepositoriesFor(access.principal);
   const evaluation = await evaluateCommercialIntelligence({
     request: parsed.data,
     resolution,
-    repositories: access.principal.environment === "test" ? sandboxIntelligenceRepositories : getPrismaIntelligenceRepositories(access.principal.tenantId),
+    repositories,
   });
   if ("error" in evaluation) {
     const status = evaluation.error === "PART_NOT_FOUND" ? 404 : 422;
     await audit(request, requestId, access.principal, policy, "DENIED", status);
     return NextResponse.json(enterpriseError({ requestId, code: evaluation.error, message: evaluationErrorMessage(evaluation.error) }), { status });
   }
+  let operationParts;
+  if (process.env.MECHANIC_KNOWLEDGE_GRAPH === "1" && parsed.data.product === "PARTS" && parsed.data.operationId && parsed.data.partId
+    && evaluation.fitment?.status === "VERIFIED_COMPATIBLE" && access.principal.environment === "live" && access.principal.scopes.includes("parts:read")) {
+    const vehicle=resolution.candidate;
+    const lookup=(id:string)=>findEnterpriseFitmentPart(id, vehicle.makeId, vehicle.modelId, true);
+    const part=await lookup(parsed.data.partId);
+    if(part) operationParts=await verifiedOperationParts(parsed.data.operationId,part,vehicle,access.principal.tenantId,lookup);
+  }
   await audit(request, requestId, access.principal, policy, "ALLOWED", 200);
   return NextResponse.json(enterpriseSuccess({
-    requestId, data: evaluation, evidence: evaluation.evidence, warnings: evaluation.warnings,
+    requestId, data: operationParts ? {...evaluation,operationParts} : evaluation, evidence: evaluation.evidence, warnings: evaluation.warnings,
     unresolvedAttributes: evaluation.unresolvedAttributes,
     usage: { operation: policy.operation, units: 1, remaining: access.remaining, resetsAt: access.resetsAt.toISOString() },
   }));

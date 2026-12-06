@@ -1,3 +1,7 @@
+import { cognitiveRevision } from "@/modules/mechanic-intelligence/domain/cognitive-contract";
+import { directUnitConversion } from "@/modules/mechanic-intelligence/domain/engineering-perception";
+import { prepareSharedInquiry } from "@/lib/mechanic-assistant/prepare-shared-inquiry";
+import { lookupAgentKnowledge } from "@/modules/mechanic-intelligence/infrastructure/knowledge/retrieval";
 import "server-only";
 import crypto from "node:crypto";
 import { Prisma } from "@prisma/client";
@@ -14,8 +18,7 @@ import { planRecoveryCases } from "@/modules/demand-recovery/domain/recovery-cas
 import { retailerRecoveryAllows } from "@/modules/demand-recovery/domain/retailer-capabilities";
 import { isDiagnosticObjective } from "@/modules/intelligence-orchestration/domain/agent-capability-policy";
 import { evaluateMechanicProviderTrial, evaluateMechanicReasoningTrial, prepareMechanicProviderTrial, prepareMechanicReasoningTrial, type MechanicEvidenceArm } from "@/lib/mechanic-assistant/evaluate-provider-trial";
-import { MECHANIC_REASONING_REVISION, prepareVehicleReasoning } from "@/modules/intelligence-orchestration/application/reason-about-vehicle";
-import { MECHANIC_GENERAL_PROFILES } from "@/modules/mechanic-intelligence/domain/assistant-profiles";
+import { MECHANIC_REASONING_REVISION } from "@/modules/intelligence-orchestration/application/reason-about-vehicle";
 import { DIAGNOSTIC_RETRIEVAL_REVISION } from "@/modules/mechanic-intelligence/domain/retrieve-diagnostic-family";
 import type { FactoryDiagnosticConfiguration } from "@/modules/mechanic-intelligence/domain/factory-diagnostic-configuration";
 import { resolveVehicle } from "@/modules/vehicle-resolution/application/resolve-vehicle";
@@ -58,15 +61,21 @@ export async function runMechanicProviderEvaluation(input: { organizationId: str
     result: { guidance: prepared.trial.guidance, decision: "DETERMINISTIC" }, replayed: false, providerRequests: 0,
   };
   const reasoningInput = prepared.mode === "REASONING" ? prepared.trial.input : null;
+  const passage = reasoningInput && evidenceArm !== "BASELINE"
+    ? await lookupAgentKnowledge(reasoningInput.observations.at(-1) ?? "", {
+      channel:"B2B_API", tenant:input.organizationId, provider:true,
+      observations: reasoningInput.observations,
+    }) : null;
+  if (passage && reasoningInput) reasoningInput.manualBackground = { text:passage.text, citation:passage.source.label };
   const evidence = reasoningInput?.engineeringEvidence;
-  if (evidenceArm === "CANDIDATE" && !evidence?.length) {
+  if (evidenceArm === "CANDIDATE" && !evidence?.length && !passage) {
     throw new RecoveryAgentRunError("ENGINEERING_EVIDENCE_UNAVAILABLE", 422);
   }
   const model = configuredGroqModel();
   const comparison = evidenceArm && reasoningInput ? {
     arm: evidenceArm, model,
     inquirySha256: fingerprint([reasoningInput.observations, reasoningInput.systems]),
-    evidenceIds: evidence?.map(({ id }) => id) ?? [],
+    evidenceIds: [...(evidence?.map(({id})=>id) ?? []), ...(passage?.assertionIds ?? [])],
     inputSha256: fingerprint(reasoningInput),
   } : undefined;
   const source = {
@@ -78,36 +87,68 @@ export async function runMechanicProviderEvaluation(input: { organizationId: str
   return runMeteredMechanic({ ...input, source, adminEvaluation: true,
     idempotencyKey: `mechanic:${fingerprint([input.actorUserId, input.idempotencyKey])}`, inputHash: fingerprint([
     source.version, input.actorUserId, prepared.mode === "REASONING" ? observations : input.message, ...(evidence ? [evidence] : []),
-    ...(comparison ? [comparison] : []),
+    ...(passage?.assertionIds ?? []), ...(comparison ? [comparison] : []),
   ]), model }, prepared, comparison);
 }
 
 export async function runConsumerMechanicReasoning(input: MechanicRunAdmission, observations: readonly string[], configuration?: FactoryDiagnosticConfiguration) {
-  const trial = prepareVehicleReasoning(observations, { profile: MECHANIC_GENERAL_PROFILES.CONSUMER, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] });
+  const trial = await prepareSharedInquiry(observations, "CONSUMER");
   if (!trial.input) return null;
   const model = configuredGroqModel();
-  const source = { version: `consumer-mechanic-reasoning-v3:${DIAGNOSTIC_RETRIEVAL_REVISION}`, records: [] };
+  const source = { version: `consumer-mechanic-reasoning-v5:${cognitiveRevision}:${DIAGNOSTIC_RETRIEVAL_REVISION}`, records: [] };
   return runMeteredMechanic({ ...input, source, model,
     idempotencyKey: `consumer-mechanic:${fingerprint([input.actorUserId, input.idempotencyKey])}`,
     inputHash: fingerprint([source.version, model, trial.input, configuration ?? null]),
   }, { mode: "REASONING", trial, retrieval: { configuration } });
 }
 
+// Called by the local, authenticated pilot only after shared safety and capability admission.
+export async function runAdaptiveProviderPilot(admission: MechanicRunAdmission, audience: "CONSUMER" | "SERVICE_SHOP", messages: readonly string[], publicUnitExercise = false) {
+  if (publicUnitExercise && !directUnitConversion(messages)) throw Error("Only public scalar conversions can train this skill");
+  const trial = await prepareSharedInquiry(messages, audience, admission.organizationId);
+  if (!trial.input) return { result: { guidance: trial.guidance }, providerRequests: 0, promptTokens: 0, completionTokens: 0 };
+  const source = { version: "adaptive-lab-v1:" + MECHANIC_REASONING_REVISION, ...(publicUnitExercise ? {purpose:"OBJECTIVE_PUBLIC_UNIT_LAB"} : {}), records: [] };
+  const model = configuredGroqModel();
+  return runMeteredMechanic({ ...admission, model, source, adminEvaluation: true,
+    idempotencyKey: "adaptive-pilot:" + fingerprint([admission.actorUserId, admission.idempotencyKey]),
+    inputHash: fingerprint([source, audience, model, trial.input]) },
+    { mode: "REASONING", trial });
+}
+
+export async function runShopEngineeringInquiry(principal: import("@/modules/enterprise/domain/api-client").EnterprisePrincipal, messages: readonly string[],
+  modelId: string, requestKey: string) {
+  if (principal.environment !== "test" || !principal.scopes.includes("mechanic:read") || process.env.VERCEL_ENV === "production" ||
+    process.env.MECHANIC_PROVIDER_EVALUATION_ENABLED !== "true" || !process.env.GROQ_API_KEY?.trim() ||
+    !process.env.MECHANIC_PROVIDER_ORGANIZATIONS?.split(",").map(x=>x.trim()).includes(principal.tenantId)) return null;
+  const trial = await prepareSharedInquiry(messages, "SERVICE_SHOP", principal.tenantId, modelId);
+  if (!trial.input?.cognitive) return null;
+  const model=configuredGroqModel();
+  const source={version:"shop-cognitive-v1",records:[]};
+  return runMeteredMechanic({ organizationId:principal.tenantId, actorUserId:null, credential:{id:principal.id,environment:principal.environment},
+    idempotencyKey:"shop-cognitive:"+fingerprint([principal.id,requestKey]), source,model,inputHash:fingerprint([source.version,trial.input,model,modelId]) },
+    {mode:"REASONING",trial});
+}
+
 async function runMeteredMechanic(execution: RecoveryRunInput & { source: Source; inputHash: string; model: string },
   prepared: PreparedMechanicRun, comparison?: { arm: MechanicEvidenceArm; model: string; inquirySha256: string; evidenceIds: string[]; inputSha256: string }) {
   const run = await reserveRun({ ...execution, provider: "GROQ" });
-  if (run.replayed) return { result: run.value.result, status: run.value.status, replayed: true, providerRequests: run.value.providerRequests, totalTokens: run.value.totalTokens, durationMs: run.value.durationMs };
+  if (run.replayed) return { runId:run.value.id,result: run.value.result, status: run.value.status, replayed: true, providerRequests: run.value.providerRequests, promptTokens: run.value.promptTokens, completionTokens: run.value.completionTokens, totalTokens: run.value.totalTokens, durationMs: run.value.durationMs };
+  const started = performance.now();
   let reserved = 0;
   const reservation = {
     reserve: async (tokens: number) => { await reserveProviderCall(run.value.id, tokens); reserved = tokens; },
   };
-  const { guidance, decision, usage, issue, retryAt } = prepared.mode === "REASONING"
+  const evaluation = prepared.mode === "REASONING"
     ? await evaluateMechanicReasoningTrial(prepared.trial, reservation, Boolean(comparison), prepared.retrieval)
     : await evaluateMechanicProviderTrial(prepared.trial, reservation);
-  const result = { guidance, decision, ...(issue ? { issue } : {}), ...(comparison ? { comparison } : {}) } as unknown as Prisma.InputJsonObject;
+  const {guidance,decision,usage,issue,retryAt}=evaluation;
+  const result = { guidance, decision, ...("trace" in evaluation && evaluation.trace ? {reasoningTrace:{...evaluation.trace,executionClass:execution.adminEvaluation?"EVALUATION":execution.credential?.environment==="test"?"SANDBOX":execution.credential?"PARTNER_INQUIRY":"OWNER_INQUIRY"}} : {}), ...(issue ? { issue } : {}), ...(comparison ? { comparison } : {}) } as unknown as Prisma.InputJsonObject;
+  const localProcedure = "trace" in evaluation && evaluation.trace?.mode === "VALIDATED_PROCEDURE";
+  const accounting = localProcedure ? {provider:"NONE", model:"VALIDATED_PROCEDURE", providerRequests:0, promptTokens:0,
+    completionTokens:0, totalTokens:0, reservedTokens:0, estimatedCostMicros:0, durationMs:Math.round(performance.now()-started)} : settleUsage(usage, reserved);
   const completed = await finishRun(run.value, execution, { status: "COMPLETED", result, lastErrorCode: issue, retryAt,
-    ...settleUsage(usage, reserved), completedAt: new Date() }, Boolean(usage && !usage.unknownUsage));
-  return { result: completed.result, status: completed.status, replayed: false, providerRequests: completed.providerRequests, totalTokens: completed.totalTokens, durationMs: completed.durationMs };
+    ...accounting, completedAt: new Date() }, localProcedure || Boolean(usage && !usage.unknownUsage));
+  return { runId:completed.id,result: completed.result, status: completed.status, replayed: false, providerRequests: completed.providerRequests, promptTokens: completed.promptTokens, completionTokens: completed.completionTokens, totalTokens: completed.totalTokens, durationMs: completed.durationMs };
 }
 
 export async function runRecoveryAgent(input: RecoveryRunInput) {

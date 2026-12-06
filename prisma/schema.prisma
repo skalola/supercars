@@ -3009,6 +3009,9 @@ model MechanicKnowledgeSource {
   rules           MechanicDiagnosticRule[]
   measurementLimits MechanicMeasurementLimit[]
   educationalPrinciples MechanicEducationalPrinciple[]
+  assertions MechanicAssertion[]
+  knowledgeReports MechanicKnowledgeReport[]
+  diagnosticEpisodes MechanicDiagnosticEpisode[]
 
   @@unique([code, revision])
 }
@@ -3088,4 +3091,90 @@ model MechanicRecallSnapshot {
   campaignIds    String[]
   checkedAt      DateTime
   sourceRevision String
+}
+
+// Endpoints refer to canonical catalog IDs or stable IDs in the engineering catalog.
+// Each revision is immutable after review; a publication can supersede its predecessor.
+model MechanicAssertion {
+  id           String                  @id @default(uuid())
+  sourceId     String
+  source       MechanicKnowledgeSource @relation(fields: [sourceId], references: [id], onDelete: Restrict)
+  subject      String
+  predicate    String
+  affirmed     Boolean                 @default(true)
+  object       String
+  scope        String
+  statement    String
+  conditions   String[]
+  locator      String
+  competencies String[]
+  uses         String[]
+  digest       String
+  status       String                  @default("PENDING")
+  author       String
+  revision     Int                     @default(1)
+  replaces     String?                 @unique
+  reviewer     String?
+  reviewNote   String?
+  reviewedAt   DateTime?
+  publishedAt  DateTime?
+  createdAt    DateTime                @default(now())
+
+  @@unique([sourceId, digest])
+  @@index([subject, predicate, scope, status])
+  @@index([object, predicate, status])
+  @@index([status, id])
+}
+
+model MechanicKnowledgeReport {
+  id          String                  @id @default(uuid())
+  sourceId    String
+  source      MechanicKnowledgeSource @relation(fields: [sourceId], references: [id], onDelete: Restrict)
+  externalKey String
+  kind        String
+  subject     String
+  object      String
+  recordedBy  String
+  state       String                  @default("REPORTED")
+  reviewedBy  String?
+  reviewedAt  DateTime?
+  createdAt   DateTime                @default(now())
+
+  @@unique([sourceId, externalKey])
+}
+
+// Private, structured evidence. One event per contract across its source revisions.
+model MechanicDiagnosticEpisode {
+  id               String @id @default(uuid())
+  sourceId         String
+  source           MechanicKnowledgeSource @relation(fields: [sourceId], references: [id], onDelete: Restrict)
+  contractScope    String
+  repairEvent      String
+  familyId         String
+  skillDigest      String
+  reasoningRunId   String? @unique
+  reasoningRecord  Json?
+  variantId        String
+  hypothesisId     String
+  checks           String[]
+  observations     String[]
+  disposition      String
+  origin           String
+  consentRef       String
+  authorizedUses   String[] @default([])
+  evidenceRef      String?
+  expiresAt        DateTime
+  recordedBy       String
+  reviewedBy       String?
+  reviewedAt       DateTime?
+  createdAt        DateTime @default(now())
+
+  @@unique([contractScope, repairEvent])
+  @@index([contractScope, familyId, variantId, id], map: "MechanicDiagnosticEpisode_scope_page_idx")
+  @@index([expiresAt])
+}
+
+model MechanicWithdrawnConsent {
+  digest String @id
+  withdrawnAt DateTime @default(now())
 }

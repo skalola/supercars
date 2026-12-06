@@ -1,0 +1,213 @@
+{
+  "model": "Apple SystemLanguageModel via local transport",
+  "billingCurrency": "USD",
+  "meteredProviderSpend": 0,
+  "tuples": [
+    {
+      "freshCandidate": true,
+      "audience": "OWNER",
+      "reuse": false,
+      "runId": "bab03d6c-0b0c-4d86-8722-3269014171da",
+      "mode": "BOUNDED_PROVIDER",
+      "passage": "0de299a9-3017-4975-894a-e5564235da55",
+      "retrieved": [
+        {
+          "id": "0de299a9-3017-4975-894a-e5564235da55",
+          "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+        }
+      ],
+      "retrievalOperations": 2,
+      "tool": "convert",
+      "value": 162500,
+      "unit": "Pa",
+      "calls": 1,
+      "inputTokens": 286,
+      "outputTokens": 73,
+      "wallMs": 1360,
+      "meteredProviderSpend": 0
+    },
+    {
+      "freshCandidate": true,
+      "audience": "SHOP",
+      "reuse": false,
+      "runId": "74ddade9-afb8-49b4-ac6a-d6a21094c04d",
+      "mode": "BOUNDED_PROVIDER",
+      "passage": "0de299a9-3017-4975-894a-e5564235da55",
+      "retrieved": [
+        {
+          "id": "0de299a9-3017-4975-894a-e5564235da55",
+          "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+        }
+      ],
+      "retrievalOperations": 2,
+      "tool": "convert",
+      "value": 812500,
+      "unit": "Pa",
+      "calls": 1,
+      "inputTokens": 285,
+      "outputTokens": 73,
+      "wallMs": 1348,
+      "meteredProviderSpend": 0
+    },
+    {
+      "freshCandidate": true,
+      "audience": "OWNER",
+      "reuse": true,
+      "runId": "fe4172e6-2793-4602-815e-9c0b6ccc4018",
+      "mode": "VALIDATED_PROCEDURE",
+      "skill": "bed7930e-01fc-4640-b7a1-cc5ad3444108",
+      "passage": "0de299a9-3017-4975-894a-e5564235da55",
+      "retrieved": [
+        {
+          "id": "0de299a9-3017-4975-894a-e5564235da55",
+          "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+        }
+      ],
+      "retrievalOperations": 2,
+      "tool": "convert",
+      "value": 162500,
+      "unit": "Pa",
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "wallMs": 7,
+      "meteredProviderSpend": 0
+    },
+    {
+      "freshCandidate": true,
+      "audience": "SHOP",
+      "reuse": true,
+      "runId": "5faf21c0-13ac-4580-a00a-7491e5c5f987",
+      "mode": "VALIDATED_PROCEDURE",
+      "skill": "bed7930e-01fc-4640-b7a1-cc5ad3444108",
+      "passage": "0de299a9-3017-4975-894a-e5564235da55",
+      "retrieved": [
+        {
+          "id": "0de299a9-3017-4975-894a-e5564235da55",
+          "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+        }
+      ],
+      "retrievalOperations": 2,
+      "tool": "convert",
+      "value": 812500,
+      "unit": "Pa",
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "wallMs": 6,
+      "meteredProviderSpend": 0
+    },
+    {
+      "freshCandidate": true,
+      "audience": "OWNER",
+      "reuse": false,
+      "runId": "d760356f-1ee7-469d-893b-8e333c89f18d",
+      "mode": "BOUNDED_PROVIDER",
+      "passage": "4bbfc5b6-da88-4e4d-8018-c5ce67428561",
+      "retrieved": [
+        {
+          "id": "4bbfc5b6-da88-4e4d-8018-c5ce67428561",
+          "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+        }
+      ],
+      "retrievalOperations": 2,
+      "tool": "convert",
+      "value": 0.001625,
+      "unit": "m\u00b3",
+      "calls": 1,
+      "inputTokens": 278,
+      "outputTokens": 74,
+      "wallMs": 1471,
+      "meteredProviderSpend": 0
+    },
+    {
+      "freshCandidate": true,
+      "audience": "SHOP",
+      "reuse": false,
+      "runId": "47a912d0-5a44-43af-9e0a-35c4ba6e9f96",
+      "mode": "BOUNDED_PROVIDER",
+      "passage": "4bbfc5b6-da88-4e4d-8018-c5ce67428561",
+      "retrieved": [
+        {
+          "id": "4bbfc5b6-da88-4e4d-8018-c5ce67428561",
+          "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+        }
+      ],
+      "retrievalOperations": 2,
+      "tool": "convert",
+      "value": 0.008125,
+      "unit": "m\u00b3",
+      "calls": 1,
+      "inputTokens": 277,
+      "outputTokens": 75,
+      "wallMs": 1297,
+      "meteredProviderSpend": 0
+    },
+    {
+      "freshCandidate": true,
+      "audience": "OWNER",
+      "reuse": true,
+      "runId": "6a0e56e7-2394-4aa0-82f9-598685ebea9d",
+      "mode": "VALIDATED_PROCEDURE",
+      "skill": "b9fe03cb-ff80-41b6-9967-4527264710ff",
+      "passage": "4bbfc5b6-da88-4e4d-8018-c5ce67428561",
+      "retrieved": [
+        {
+          "id": "4bbfc5b6-da88-4e4d-8018-c5ce67428561",
+          "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+        }
+      ],
+      "retrievalOperations": 2,
+      "tool": "convert",
+      "value": 0.001625,
+      "unit": "m\u00b3",
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "wallMs": 14,
+      "meteredProviderSpend": 0
+    },
+    {
+      "freshCandidate": true,
+      "audience": "SHOP",
+      "reuse": true,
+      "runId": "f9080501-ad64-43f6-b4f2-2820f2e4368c",
+      "mode": "VALIDATED_PROCEDURE",
+      "skill": "b9fe03cb-ff80-41b6-9967-4527264710ff",
+      "passage": "4bbfc5b6-da88-4e4d-8018-c5ce67428561",
+      "retrieved": [
+        {
+          "id": "4bbfc5b6-da88-4e4d-8018-c5ce67428561",
+          "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+        }
+      ],
+      "retrievalOperations": 2,
+      "tool": "convert",
+      "value": 0.008125,
+      "unit": "m\u00b3",
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "wallMs": 6,
+      "meteredProviderSpend": 0
+    }
+  ],
+  "associative": [
+    {
+      "mode": "ASSOCIATIVE",
+      "edges": [
+        {
+          "id": "b34b5994-e257-4b5a-a7a9-1a6305e84f7b",
+          "revision": "1"
+        },
+        {
+          "id": "2d8bcaa3-8cf5-4f4b-8599-afb7dc50ac87",
+          "revision": "1"
+        }
+      ],
+      "providerCalls": 1,
+      "input": 406,
+      "output": 91
+    }
+  ]
+}

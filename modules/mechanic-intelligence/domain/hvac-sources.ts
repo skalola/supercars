@@ -1,3 +1,5 @@
+import { reference } from "./mechanical-measurement-evidence";
+
 export const hvacSources = {
   hellaCoolingCapacity: {
     sourceType: "PART_MANUFACTURER", title: "HELLA A/C cooling capacity diagnosis", revision: "Car air-conditioning service, testing the cooling capacity",
@@ -39,4 +41,12 @@ export const hvacSources = {
     href: "https://www.fordservicecontent.com/ford_content/catalog/owner_guides/99f23og1e.pdf#page=26",
     applicability: "Owner guidance on demisting and unobstructed windshield outlets. Follow the vehicle's defrost controls and restore visibility before travel.", use: "PUBLIC_LINK_REFERENCE",
   },
+} as const;
+
+export const condenserAirEvidence = {
+  id: "condenser-air-stream-temperature-change", competencyIds: ["refrigeration-heat-transfer"],
+  relationship: "Compare the outlet air temperature with the inlet air temperature in the same condenser test. A rise indicates sensible heating of that air stream.",
+  assumptions: ["Both probes measure air across the same condenser under comparable conditions",
+    "Temperature change alone does not quantify heat flow or establish refrigerant charge or condenser serviceability"],
+  source: reference("hella-condenser-heat-transfer", "HELLA", hvacSources.hellaCoolingCapacity.revision, hvacSources.hellaCoolingCapacity.href),
 } as const;

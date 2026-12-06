@@ -1,3 +1,4 @@
+import { incompleteMonitorDescription } from "./obd-record-guidance";
 import { getDiagnosticCodeReference } from "./diagnostic-code-reference";
 import { mechanic100Sources } from "./mechanic-100-sources";
 
@@ -34,7 +35,7 @@ const inspectionRules: readonly InspectionRule[] = [
   {
     priority: 45,
     applies: (codes, text) => (codes.includes("P0420") || codes.includes("P0430")) && catalystMonitorIncomplete.test(text),
-    check: "A catalyst monitor that is not ready has yet to finish its evaluation. Save the full scan and wait for a valid completed monitor result before judging the catalyst from this scan.",
+    check: incompleteMonitorDescription + " Save the full scan and wait for a valid completed monitor result before judging the catalyst from this scan.",
     source: { label: epaMonitorReadiness.title, href: epaMonitorReadiness.href },
   },
   {

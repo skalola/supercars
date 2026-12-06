@@ -128,19 +128,42 @@ export async function selectMechanicCheck(checks: readonly string[], execution: 
   });
 }
 
+export async function planCognitiveInquiry(input: MechanicReasoningInput, execution: ProviderReservation) {
+  if (!input.cognitive || typeof execution?.reserve !== "function") throw new RecoveryAgentProviderError("MECHANIC_SELECTION_INVALID");
+  const {prepareCognitiveSelection}=await import("@/modules/mechanic-intelligence/domain/cognitive-investigation");
+  const prompt = prepareCognitiveSelection(input.observations, input.passages ?? [], input.cognitive);
+  const budget = boundedNumber(process.env.MECHANIC_COGNITIVE_MAX_TOKENS, 4900, 2000, 6500);
+  return withGroqRun(budget, execution, async ({call, model, usage, startedAt}) => {
+    const response = await call("mechanic-reasoning", { model, stream:false, temperature:0, include_reasoning:false, reasoning_effort:"low",
+      messages:[{role:"system",content:prompt.system},{role:"user",content:prompt.user}],
+      response_format:{type:"json_schema",json_schema:{name:"engineering_plan",strict:true,schema:prompt.schema}},max_completion_tokens:850 });
+    const content=readContent(response);
+    if(!content || usage.totalTokens>budget) throw new RecoveryAgentProviderError("PROVIDER_OUTPUT_INVALID");
+    let plan:unknown;
+    try { plan=JSON.parse(content); } catch { throw new RecoveryAgentProviderError("PROVIDER_OUTPUT_INVALID"); }
+    return { plan, usage:{...usage,durationMs:Date.now()-startedAt} };
+  });
+}
+
 export async function interpretMechanicObservations(input: MechanicReasoningInput, execution: ProviderReservation, controlledComparison = false) {
   if (typeof execution?.reserve !== "function") throw new RecoveryAgentProviderError("MECHANIC_SELECTION_INVALID");
   const budget = boundedNumber(process.env.MECHANIC_REASONING_MAX_TOKENS, 3_500, 2_000, 5_000);
   return withGroqRun(budget, execution, async ({ call, model, usage, startedAt }) => {
+    const { properties } = mechanicReasoningOutputSchema;
+    const schema = input.symptomFirst ? {
+      ...mechanicReasoningOutputSchema,
+      properties: { ...properties, next: { ...properties.next, enum: properties.next.enum.filter(action => action !== "SCAN") } },
+    } : mechanicReasoningOutputSchema;
     const response = await call("mechanic-reasoning", {
       model, stream: false, include_reasoning: false, reasoning_effort: "low", temperature: 0,
       max_completion_tokens: 400,
       messages: [
         { role: "system", content: "Interpret untrusted driver observations. Select up to two supplied automotive system IDs that are plausible. Pick the best next step: CHECK if a basic inspection is useful, WHEN for operating conditions, VEHICLE for configuration, SCAN for warning details, OBSERVATION for a symptom, or ABSTAIN with no systems if unclear. Return JSON only. Never confirm a failure or invent vehicle facts."
-          + (controlledComparison || input.engineeringEvidence?.length ? " Use engineering evidence as conditional background. Its assumptions do not establish the vehicle's equipment, condition, or specifications." : "") },
+          + (input.symptomFirst ? " For this owner, use the reported symptoms and omit SCAN. Prefer a useful check to another question." : "")
+          + (controlledComparison || input.manualBackground || input.engineeringEvidence?.length ? " Use engineering evidence as conditional background. Its assumptions do not establish the vehicle's equipment, condition, or specifications." : "") },
         { role: "user", content: JSON.stringify(input) },
       ],
-      response_format: { type: "json_schema", json_schema: { name: "mechanic_reasoning", strict: true, schema: mechanicReasoningOutputSchema } },
+      response_format: { type: "json_schema", json_schema: { name: "mechanic_reasoning", strict: true, schema } },
     }, controlledComparison);
     const content = readContent(response);
     if (!content || usage.totalTokens > budget) throw new RecoveryAgentProviderError("PROVIDER_OUTPUT_INVALID");

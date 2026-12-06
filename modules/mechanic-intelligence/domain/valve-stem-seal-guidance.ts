@@ -7,7 +7,9 @@ const sealSubject = /\b(?:(?:valve[- ])?(?:stem|valve guide)[- ](?:oil[- ])?seal
 const unrelated = /\b(?:tyre|tire|tpms|schrader|rim|fork seal|brake caliper|hydraulic cylinder)\b/;
 const blueExhaust = /\bblue(?:[- ]grey|[- ]gray)? (?:puff|smoke|haze)\b/;
 function inScope(text: string) {
-  return !unrelated.test(text) && (sealSubject.test(text) || blueExhaust.test(text) && !/\b(?:no|never|without) (?:any )?blue\b/.test(text) && /\b(?:exhaust|tailpipe)\b/.test(text));
+  // In "did the purge valve seal?", seal describes the EVAP valve's action.
+  const engineText = text.replace(/\b(?:purge|vent|evap)[- ]valve\b/g, "");
+  return !unrelated.test(text) && (sealSubject.test(engineText) || blueExhaust.test(text) && !/\b(?:no|never|without) (?:any )?blue\b/.test(text) && /\b(?:exhaust|tailpipe)\b/.test(text));
 }
 function reply(title: string, detail: string, keys: readonly (keyof typeof evidence)[], question?: string): ConsumerGuidance {
   const references = new Set(keys.map(key => evidence[key].source));

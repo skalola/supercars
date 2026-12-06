@@ -13,6 +13,7 @@ const adminTabs = [
   { href: "/admin/listings", label: "Listings" },
   { href: "/admin/models", label: "Models" },
   { href: "/admin/parts", label: "Parts" },
+  { href: "/admin/knowledge", label: "Knowledge Studio" },
   { href: "/admin/ai-usage", label: "AI diagnostics" },
   { href: "/admin/parts-billing", label: "Parts billing" },
   { href: "/admin/marketing", label: "Marketing" },

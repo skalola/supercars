@@ -28,3 +28,13 @@ export function sweepPair(text: string) {
   return [named(text, "(?:highest|high|maximum) (?:reading|indication)", lengthUnit),
     named(text, "(?:lowest|low|minimum) (?:reading|indication)", lengthUnit)];
 }
+
+export function formatMeasurementAnswer(raw: string, value: string, unit: string, name: string) {
+  const choices = [...raw.matchAll(/(?:^|\s)([A-D])[.)]\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+))\s*(mm|rpm|inches|inch)\b(?=\s*(?:$|[A-D][.)]|\n))/gi)];
+  const matching = choices.filter(choice => {
+    const result = reading(choice[2], choice[3]);
+    return result.unit === unit && result.value === Number(value);
+  });
+  return matching.length === 1 ? `${matching[0][1].toUpperCase()}) ${matching[0][2]} ${matching[0][3]}`
+    : `${name}: ${value} ${unit}`;
+}

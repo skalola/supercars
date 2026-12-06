@@ -1,0 +1,85 @@
+import { getConsumerGuidance } from "../domain/consumer-guidance";
+import { findArmyManualPassage } from "../infrastructure/army-manual-retrieval";
+import { asksForManualExplanation, manualInputOutputAnswer, manualInquiryKind } from "../domain/manual-grounding";
+import { candidateComparison } from "../domain/candidate-comparison";
+import { readInquiryMessage } from "../domain/inquiry-context";
+import { referencedMeasurement } from "../domain/referenced-measurement";
+import { chooseExamAnswer } from "../domain/exam-choice";
+import { transmissionModuleConfiguration, type ConfigurationVehicle } from "../domain/transmission-module-configuration";
+import { networkIsolationInquiry } from "../domain/network-isolation-inquiry";
+import { z } from "zod";
+import { continueEngineeringCalculation, engineeringCalculation } from "../domain/engineering-calculation";
+import { suppliedMeasurementRange } from "../domain/supplied-measurement-range";
+import { measurementQuestionStem } from "../domain/measurement-report";
+import { converterSlipInquiry } from "../domain/converter-slip";
+import { dimensionalInquiry } from "../domain/paired-measurement";
+import { obdRecordGuidance } from "../domain/obd-record-guidance";
+
+const observation = z.string().trim().min(1).max(500);
+export const engineeringInquiry = z.strictObject({
+  mode: z.literal("ENGINEERING_INQUIRY"),
+  inquiry: observation,
+  followUp: observation.optional(),
+  reference: observation.regex(/^[^\r\n]+$/).optional(),
+});
+export const ENGINEERING_REVIEW_OPERATION = "mechanic.engineering.review";
+
+type Inquiry = z.infer<typeof engineeringInquiry>;
+
+function evaluateInquiry({ inquiry, followUp }: Inquiry, vehicle?: ConfigurationVehicle) {
+  const setup = transmissionModuleConfiguration(inquiry, followUp ? [followUp] : [], vehicle);
+  if (setup) return setup;
+  const network = networkIsolationInquiry(inquiry, followUp ? [followUp] : []);
+  if (network) return network;
+  const record = obdRecordGuidance(inquiry, followUp);
+  if (record) return record;
+  if (followUp === undefined) return engineeringCalculation(inquiry) ?? suppliedMeasurementRange(measurementQuestionStem(inquiry)) ?? dimensionalInquiry(inquiry) ?? converterSlipInquiry(inquiry);
+  const continuation = continueEngineeringCalculation(followUp, inquiry) ?? dimensionalInquiry(inquiry, followUp) ?? converterSlipInquiry(inquiry, followUp);
+  if (continuation) return continuation;
+  if (/\bunder (?:that|the same) (?:load|conditions?)\b/i.test(followUp) && !/[?;]/.test(followUp) && !/\.\s+/.test(followUp)) {
+    const stem = measurementQuestionStem(inquiry);
+    // Only the range interpreter that requested this missing reading may carry its limit forward.
+    if (suppliedMeasurementRange(stem)?.question) return suppliedMeasurementRange(followUp, stem);
+  }
+}
+
+export function reviewEngineeringInquiry(input: Inquiry, vehicle?: ConfigurationVehicle, retrieve = findArmyManualPassage) {
+  const urgent = [input.inquiry, ...(input.followUp ? [input.followUp] : [])]
+    .map(message => getConsumerGuidance(message)).find(guidance => guidance.urgency === "IMMEDIATE");
+  if (urgent) return {mode:input.mode, providerRequests:0, result:{disposition:"ANSWERED" as const,
+    answer:urgent.title, explanation:urgent.detail, sources:urgent.sources}};
+  const initial = readInquiryMessage(input.inquiry);
+  const update = input.followUp ? readInquiryMessage(input.followUp) : undefined;
+  const source = update?.references.length ? update : initial;
+  const references = [...source.references, ...(input.reference ? [input.reference] : [])];
+  const referenced = referencedMeasurement(references, source.stem, source === initial ? update?.stem : undefined);
+  const evaluated = evaluateInquiry({ ...input, inquiry: initial.stem, followUp: update?.stem }, vehicle)
+    ?? referenced;
+  const comparison = !evaluated && !update && !references.length ? candidateComparison(initial.stem) : undefined;
+  const answer = evaluated ?? comparison;
+  const examChoice = !update && initial.choices && answer && !answer.question && answer.urgency !== "IMMEDIATE"
+    ? chooseExamAnswer(initial.stem, initial.choices, answer.title, answer.equivalentAnswers, answer.serviceDecision) : undefined;
+  const missing = answer?.question ? `${answer.detail} ${answer.question}` : "The supplied observations do not establish a supported engineering relationship.";
+  if (!answer && !initial.choices && !references.length) {
+    const inquiry = update?.stem ?? initial.stem;
+    const passage = retrieve(inquiry);
+    if (passage) {
+      const sources = [passage.source];
+      const kind = manualInquiryKind(inquiry);
+      const inference = kind === "INPUT_OUTPUT" && manualInputOutputAnswer(inquiry, passage.text);
+      if (inference) return { mode: input.mode, providerRequests: 0,
+        result: { disposition: "ANSWERED" as const, answer: inference.title, explanation: inference.detail, sources } };
+      if (asksForManualExplanation(kind)) return { mode: input.mode, providerRequests: 0,
+        result: { disposition: "ANSWERED" as const, answer: passage.heading, explanation: passage.text, sources } };
+      return { mode: input.mode, providerRequests: 0, result: { disposition: "ABSTAIN" as const,
+        answer: null, explanation: missing, sources } };
+    }
+  }
+  return {
+    mode: input.mode, providerRequests: 0,
+    result: answer && !answer.question
+      ? { disposition: "ANSWERED" as const, answer: answer.title, explanation: answer.detail,
+          ...((answer === comparison || answer === referenced || answer.topic === "OBD_RECORD") && answer.sources.length ? { sources: answer.sources } : {}), ...(examChoice ? { examChoice } : {}) }
+      : { disposition: "ABSTAIN" as const, answer: null, explanation: missing },
+  };
+}

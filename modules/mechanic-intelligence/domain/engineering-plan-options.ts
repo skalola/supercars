@@ -1,0 +1,133 @@
+import { calculateEngineering, applicableEngineeringTools } from "./engineering-tools";
+import { engineeringObservations, type NumericObservation } from "./engineering-perception";
+import { canonicalUnit, measurementUnits } from "./engineering-units";
+export type Span = { id: string; turn: number; text: string; start: number };
+function evidenceSpans(turns: readonly string[]): Span[] {
+  const spans: Span[] = [];
+  for (const [turn, text] of turns.entries()) {
+    const re = /[^.!?;\n]+(?:\.(?=\d)[^.!?;\n]+)*(?:[.!?;](?!\d)|$)/g;
+    for (const match of text.matchAll(re)) {
+      const clean = match[0].trim();
+      if (clean)
+        spans.push({ id: "s" + spans.length, turn, text: clean, start: match.index! + match[0].indexOf(clean) });
+    }
+  }
+  return spans;
+}
+export function planChoices(turns: readonly string[]) {
+  const readings = engineeringObservations(turns),
+    spans = evidenceSpans(turns);
+  const choices: string[] = [];
+  const add = (op: string, ids: string[]) => {
+    const choice = [op, ...ids].join(" ");
+    if (!choices.includes(choice)) choices.push(choice);
+  };
+  const spanOf = (q: NumericObservation) =>
+    spans.find((s) => s.turn === q.turn && s.start <= q.start && s.start + s.text.length >= q.end);
+  const ref = spans.find((s) =>
+    /negative (?:battery )?(?:post|terminal)|battery negative|common ground/i.test(s.text),
+  );
+  const underLoad = spans.find((s) =>
+    /switched on|energized|under load|running|turned on|operating|activated/i.test(s.text),
+  );
+  // Preserve the nearest explicit label before each reading. Ambiguous bindings remain unresolved.
+  const label = (q: NumericObservation) => {
+    const span = spanOf(q);
+    if (!span) return "";
+    const before = turns[q.turn].slice(span.start, q.start);
+    const prev = readings
+      .filter((prev) => prev.turn === q.turn && prev.end <= q.start && prev.end > span.start)
+      .at(-1);
+    return prev ? turns[q.turn].slice(prev.end, q.start) : before;
+  };
+  const specific = (q: NumericObservation) =>
+    /specif|target|limit|maximum|minimum|nominal|required|request/i.test(label(q));
+  if (readings.length <= 12) {
+    // Only offer conversions into an explicitly requested compatible unit.
+    const last = turns.at(-1) ?? "";
+    const requested = measurementUnits.find((u) =>
+      last.match(
+        new RegExp("(?:into|in|to)\\s+" + u.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?=$|[ ?.,;])", "u"),
+      ),
+    );
+    const to = requested && canonicalUnit(requested);
+    if (to)
+      for (const q of readings)
+        if (q.unit !== to && calculateEngineering("convert", [q], to).ok) add("convert", [q.id, to]);
+
+    if (ref && underLoad) {
+      const volts = readings.filter((q) => calculateEngineering("convert", [q], "V").ok);
+      for (const a of volts)
+        for (const b of volts)
+          for (const c of volts) {
+            if (
+              /battery|source|supply voltage/i.test(label(a)) &&
+              /feed|positive terminal|supply terminal/i.test(label(b)) &&
+              /return|ground terminal|negative terminal/i.test(label(c)) &&
+              new Set([a.id, b.id, c.id]).size === 3 &&
+              a.turn === b.turn &&
+              b.turn === c.turn &&
+              ref.turn === a.turn &&
+              underLoad.turn === a.turn &&
+              [b, c].every((q) => spanOf(q))
+            )
+              add("loaded_path", [a.id, b.id, c.id]);
+          }
+    }
+    const rangeSpan = spans.find(
+      (s) => /\b(?:range|between)\b/i.test(s.text) && /\b(?:to|and)\b|[–—]/.test(s.text),
+    );
+    if (rangeSpan) {
+      const pair = readings.filter((q) => spanOf(q) === rangeSpan);
+      if (pair.length === 2)
+        for (const q of readings)
+          if (!pair.includes(q) && pair.every((limit) => calculateEngineering("difference", [q, limit]).ok))
+            add("range", [q.id, ...pair.map((v) => v.id)]);
+    }
+    for (const a of readings)
+      for (const b of readings) {
+        if (a.id === b.id || !calculateEngineering("difference", [a, b]).ok) continue;
+        const spec = spanOf(b);
+        if (spec && specific(b) && !specific(a))
+          add(/maximum|max\.? limit|upper limit/i.test(label(b)) ? "max_limit" : "compare", [a.id, b.id]);
+      }
+    for (const tool of applicableEngineeringTools(readings)) {
+      if (tool.id === "convert") continue;
+      const n = tool.inputs.length;
+      function select(args: NumericObservation[]) {
+        if (choices.length >= 42) return;
+        if (args.length === n) {
+          if (calculateEngineering(tool.id, args).ok)
+            add(
+              tool.id,
+              args.map((a) => a.id),
+            );
+          return;
+        }
+        for (const q of readings) if (!args.includes(q)) select([...args, q]);
+      }
+      select([]);
+    }
+  }
+  // A corrected observation supersedes an earlier reading only when the user explicitly retracts it.
+  const correction = spans
+    .filter((s) =>
+      /\b(?:correction|misread|mistyped|disregard|ignore (?:my|the) (?:earlier|first|previous))\b/i.test(s.text),
+    )
+    .at(-1);
+  let valid = choices;
+  if (correction) {
+    const corrected = readings.filter((q) => q.turn === correction.turn && q.start >= correction.start);
+    const obsolete = readings
+      .filter((q) => q.turn < correction.turn && corrected.some((c) => q.unit === c.unit))
+      .map((q) => q.id);
+    valid = choices.filter(
+      (choice) =>
+        !choice
+          .split(" ")
+          .slice(1)
+          .some((id) => obsolete.includes(id)),
+    );
+  }
+  return { choices: valid.slice(0, 42), readings, spans, ref, underLoad, spanOf, label };
+}

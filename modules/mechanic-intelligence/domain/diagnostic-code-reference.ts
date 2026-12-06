@@ -1,3 +1,4 @@
+import { freezeFrameDescription } from "./obd-record-guidance";
 import type { ExhaustFamilyId } from "./exhaust-emissions-guidance";
 import { exhaustEmissionsEvidence } from "./exhaust-emissions-evidence";
 import { describeDiagnosticCheck } from "./family-symptom-guidance";
@@ -26,7 +27,7 @@ const misfire = {
   family: "MISFIRE",
   explanation: "The engine computer saw uneven combustion. A fault code alone cannot tell which part or system caused it.",
   nextChecks: [
-    "Save all the scan codes and any freeze-frame data, which records conditions such as engine speed and temperature when the fault was logged.",
+    "Save all the scan codes and any freeze-frame data. " + freezeFrameDescription,
     "A shop can use the misfire pattern and vehicle-specific tests to check ignition, fuel delivery, or compression before replacing parts.",
   ],
   sources: [{ label: "GM misfire code reference (scope listed in bulletin)", href: "https://static.nhtsa.gov/odi/tsbs/2023/MC-10234141-0001.pdf" }],

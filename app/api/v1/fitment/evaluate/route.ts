@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { authorizeEnterpriseRoute } from "@/lib/enterprise/commercial-route";
 import { recordEnterpriseAudit } from "@/lib/enterprise/commercial-api-access";
-import { findEnterpriseFitmentPart } from "@/lib/parts/enterprise-fitment";
+import { intelligenceRepositoriesFor } from "@/lib/enterprise/intelligence-repositories";
 import { prismaVehicleCatalogResolver, nhtsaVinIdentityProvider } from "@/lib/vehicles/vehicle-resolution-adapters";
 import { canAccessManufacturer } from "@/modules/enterprise/domain/api-client";
 import { canResolveSandboxVehicle } from "@/modules/enterprise/domain/sandbox-policy";
@@ -49,7 +49,7 @@ export async function POST(request: Request) {
     }), { status: 403 });
   }
 
-  const part = await findEnterpriseFitmentPart(parsed.data.partId, resolution.candidate.makeId, resolution.candidate.modelId);
+  const part = await intelligenceRepositoriesFor(access.principal).fitmentPart(parsed.data.partId, resolution.candidate);
   if (!part) {
     await audit(request, requestId, access.principal, "DENIED", 404);
     return NextResponse.json(enterpriseError({ requestId, code: "PART_NOT_FOUND", message: "The requested part was not found." }), { status: 404 });

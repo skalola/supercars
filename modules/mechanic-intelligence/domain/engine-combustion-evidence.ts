@@ -71,10 +71,10 @@ export const engineCombustionEvidence = {
   "cranks-without-starting": {
     title: "The engine turns but doesn’t start", architectures: engines, reviewTrack: "OWNER_TEST",
     competencyIds: ["engine-support-systems", "engine-control-feedback"],
-    requirements: ["Confirm the engine physically turns and fails to fire. Identify the powertrain and any start authorization warning."],
+    requirements: ["The starter turns the engine, but it fails to run. Fuel delivery and engine timing are among the checks that can narrow the cause."],
     symptomVariants: ["cranks but won't start", "cranks without starting", "turns over but won't start", "cranks but will not start", "cranks but doesn't start", "cranks normally but won't start"],
     relatedSystems: ["starting-charging", "fuel-delivery", "electrical-electronics"], hypotheses: [crankSignal, crankFuel],
-    checks: [technicianCheck("verify-speed-during-no-start", "Share the exact warning and any saved scan. Have the shop verify that the controller sees engine speed during cranking. With speed present, the engine-specific next checks include fuel delivery, compression and spark on gasoline engines.", "A missing scan reading alone cannot distinguish sensor, wiring, module power or tool support.", shopSafety, [crankSignal, crankFuel])],
+    checks: [technicianCheck("verify-speed-during-no-start", "Have the shop verify that the controller sees engine speed during cranking. With speed present, the engine-specific next checks include fuel delivery, compression and spark on gasoline engines.", "A missing scan reading alone cannot distinguish sensor, wiring, module power or tool support.", shopSafety, [crankSignal, crankFuel])],
     verifiedFinding: "The speed signal is independently verified during actual engine rotation.", escalation: "Stop attempting to start if fuel is leaking, smoke appears or there is a new mechanical rattle.",
   },
   "stall-at-idle": {

@@ -33,7 +33,7 @@ export async function POST(request: Request) {
     const result = run?.result;
     if (result && typeof result === "object" && !Array.isArray(result)) {
       return result.decision === "REASONED"
-        ? reply({ decision: "REASONED", guidance: result.guidance })
+        ? reply({ decision: "REASONED", guidance: result.guidance, runId: run?.runId })
         : reply({ decision: result.decision === "FALLBACK" ? "FALLBACK" : "DETERMINISTIC" });
     }
     return reply({ decision: "DETERMINISTIC" });

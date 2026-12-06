@@ -3,8 +3,8 @@ import { measurementQuestionStart, splitMeasurementInquiry } from "./measurement
 export const kPaPerUnit = { kpa: 1, mpa: 1000, bar: 100, psi: 6.894757 };
 export type PressureUnit = keyof typeof kPaPerUnit;
 export const pressureUnitLabels = { kpa: "kPa", mpa: "MPa", bar: "bar", psi: "psi" } as const;
-const amount = String.raw`((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)`;
-const unit = String.raw`(kpa|mpa|bar|psig?)\b`;
+export const pressureAmount = String.raw`((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)`;
+export const pressureUnit = String.raw`(kpa|mpa|bar|psig?)\b`;
 const connector = String.raw`\s*(?:(?:read(?:s|ing)?|show(?:s|ed)?|was reading|registered|indicates?|is|was|of|at|to)\s+|[:=]\s*)?`;
 export const lineContext = /\b(?:main[- ]line|line|hydraulic) pressure\b/;
 export const transmission = /\b(?:transmission|gearbox|transaxle|automatic|tranny|tcm|atf)\b/;
@@ -16,11 +16,11 @@ const gearName = String.raw`(?:drive|reverse|park|neutral|[drpn]|[1-9](?:st|nd|r
 const gearSetting = new RegExp(String.raw`\b(?:in|gear[:=]?) ${gearName}\b`);
 const stableLoad = /\b(?:idle|stall|steady load|same load|steady throttle|\d+\s*rpm)\b/;
 const rangeLabel = String.raw`(?:spec(?:ification)?|(?:allowed|acceptable|specified|service|gauge) (?:pressure )?range)`;
-const interval = new RegExp(String.raw`\b${rangeLabel}(?: for (?:this|that|the same) (?:test|condition|sample|setup|operating point)s?)?${connector}${amount}\s*(?:${unit}\s*)?(?:to|through|[-–])\s*${amount}\s*${unit}`, "gi");
+const interval = new RegExp(String.raw`\b${rangeLabel}(?: for (?:this|that|the same) (?:test|condition|sample|setup|operating point)s?)?${connector}${pressureAmount}\s*(?:${pressureUnit}\s*)?(?:to|through|[-–])\s*${pressureAmount}\s*${pressureUnit}`, "gi");
 const control = String.raw`(?:calls?|calling) for|(?:commanded|requested|desired|target|command)(?: (?:main[- ]line |line )?pressure)?|(?:line )?pressure (?:target|command)`;
 const gauge = String.raw`(?:physical |mechanical |main[- ]line |line[- ]port )?(?:gauge|gage)(?: pressure| reading)?`;
 
-function asPressure(raw: string, rawUnit: string) {
+export function asPressure(raw: string, rawUnit: string) {
   const value = Number(raw.replaceAll(",", ""));
   const unit = rawUnit.toLowerCase().replace("psig", "psi") as PressureUnit;
   return { value, unit, kPa: value * kPaPerUnit[unit] };
@@ -30,7 +30,7 @@ function observedPressure(text: string, label: string) {
   // A technician may give selector range and speed between the instrument and its reading.
   // Limit this to operating conditions so another instrument cannot supply the value.
   const operatingQualifier = String.raw`(?:\s+(?:in ${gearName}|at (?:idle|stall|[\d,]+\s*rpm))\b){0,2}`;
-  const pattern = new RegExp(String.raw`\b(?:${label})${operatingQualifier}${connector}${amount}\s*${unit}(?![/\w])`, "gi");
+  const pattern = new RegExp(String.raw`\b(?:${label})${operatingQualifier}${connector}${pressureAmount}\s*${pressureUnit}(?![/\w])`, "gi");
   const hits = [...text.matchAll(pattern)];
   if (hits.length !== 1) return undefined;
   const [hit] = hits;

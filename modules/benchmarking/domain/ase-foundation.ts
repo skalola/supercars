@@ -12,6 +12,25 @@ export const aseGuide = {
 // A candidate supports a part of this specific task. Other numbering in the
 // same category does not inherit that evidence. Model-specific scope travels with it.
 const taskEvidence: Record<string, string> = {
+  "A2.A.25": "transmission-module-replacement-configuration",
+  "A2.A.24": "transmission-output-control-independent-feedback",
+  "A2.A.23": "matched-shift-feel-command-and-response",
+  "A2.A.22": "engine-torque-versus-shift-response",
+  "A2.A.20": "controller-reachability-and-shared-network-paths",
+  "A2.A.21": "transmission-controller-loaded-power-and-ground",
+  "A2.A.10": "transmission-external-fluid-leak-origin",
+  "A2.A.15": "transmission-engine-off-hydraulic-reserve",
+  "A2.A.11": "clutch-apply-pressure-at-shift-point",
+  "A2.A.5": "shift-request-command-and-loaded-control-path",
+  "A2.A.19": "shift-request-command-and-loaded-control-path",
+  "A2.A.6": "transmission-monitor-entry-and-result",
+  "A2.A.7": "transmission-monitor-entry-and-result",
+  "A2.A.16": "transmission-input-output-speed-ratio",
+  "A2.A.2": "delayed-gear-engagement",
+  "A5.A.4": "brake-master-cylinder-rear-leak-path",
+  "A7.A.3": "condenser-air-stream-temperature-change",
+  "A7.B.9": "condenser-air-stream-temperature-change",
+  "A4.D.6": "rim-runout-indicator-direction",
   "A1.C.6": "block-plug-passage-and-design",
   "A1.C.5": "piston-cooling-oil-path",
   "A1.C.4": "engine-fastener-joint-specific-reuse",
@@ -67,6 +86,14 @@ const taskEvidence: Record<string, string> = {
 
 // Retain the existing diagnostic-family candidate alongside its measurement evidence.
 const supportingAssertions: Record<string, readonly string[]> = {
+  "A2.A.24": ["transmission-line-pressure-command-and-gauge"],
+  "A2.A.23": ["transmission-line-pressure-command-and-gauge", "clutch-apply-pressure-at-shift-point"],
+  "A2.A.22": ["shift-flare", "misfire-under-load"],
+  "A2.A.10": ["transmission-fluid-sample-condition"],
+  "A2.A.19": ["resistive-loaded-voltage-drop"],
+  "A2.A.16": ["ideal-gear-speed-ratio"],
+  "A3.D.6": ["coplanar-shaft-operating-angle"],
+  "A3.F.12": ["rolling-distance-and-wheel-revolutions"],
   "A1.C.6": ["block-plug-extraction-and-bore-inspection", "block-plug-sealer-applicability", "block-plug-bore-fit", "block-cup-plug-driver-contact", "pressed-gallery-plug-seating-datum", "gallery-plug-repair-debris-control", "threaded-gallery-plug-projection-clearance", "water-jacket-plug-seal-verification", "block-cup-plug-repair-location", "gallery-plug-leak-origin", "replacement-engine-fill-and-prime"],
   "A1.C.5": ["piston-nozzle-local-restriction", "piston-nozzle-skirt-contact", "piston-nozzle-spray-target", "piston-nozzle-passage-test-scope", "piston-nozzle-retention-and-pressure-loss", "piston-cooling-gallery-pressure-and-outlet-flow", "ea888-piston-jet-command-and-feedback"],
   "A1.C.4": ["dd-main-cap-bolt-length-inspection", "dd-rod-cap-new-bolts", "vk56-rod-bolt-revision-and-pair", "arp-rod-bolt-unloaded-permanent-elongation", "arp-fastener-condition-and-history", "head-bolt-yield-and-reuse-policy", "head-bolt-diameter-at-inspection-points"],

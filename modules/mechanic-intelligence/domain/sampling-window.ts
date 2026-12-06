@@ -44,7 +44,7 @@ export function readLogTime(text: string) {
   if (Number.isFinite(seconds) && seconds >= 0) return { seconds, decimal, msPerUnit, label: `${match[1].toLowerCase()} ${label}${value === 1 ? "" : "s"}` };
 }
 
-function periodSeconds(text: string) {
+export function readSamplePeriodSeconds(text: string) {
   const fixed = interval.exec(text);
   if (fixed) return readLogTime(fixed[1])?.seconds;
   const spoken = spelledRate.exec(text);
@@ -67,7 +67,7 @@ export function readSamplingWindow(statement: string): SampledWindow | undefined
     if (!fields) continue;
     const duration = fields.duration && readLogTime(fields.duration);
     if (fields.duration && (!duration || duration.seconds === 0)) continue;
-    const seconds = periodSeconds(fields.rate);
+    const seconds = readSamplePeriodSeconds(fields.rate);
     if (seconds !== undefined && Number.isFinite(seconds) && seconds > 0) {
       return { kind: format === configured || format === requested ? "setting" : "series", spacing: fields.rate.replace(/hz/i, "Hz"), duration: duration ? duration.label : undefined, periodSeconds: seconds };
     }

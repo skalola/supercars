@@ -1,0 +1,56 @@
+# Adaptive intelligence implementation and release evidence
+
+The development branch demonstrates an automated source-to-skill lifecycle for two objective operations. Broad diagnostic release remains gated. The local model was Apple's on-device SystemLanguageModel, using the application's Groq request schema, validation, ledger and settlement through an intercepted transport. No hosted Groq inference or production database was used.
+
+## What changed since the audited revision
+
+The local checkout already contained a bounded tool planner, a published assertion graph, a consented episode store and a test-key shop inquiry. The older two-system selector still serves its narrower path. The fixed development assessment now returns 36 correct and two unanswered across 38 questions. The remaining items are A1.A.9 and A6.B.11. That repeatedly used assessment and the fresh workshop probes measure different things. Neither establishes ASE exam performance.
+
+| Workstream | Actual callers and implementation | Evidence and boundary |
+| --- | --- | --- |
+| Shared cognition | The owner reason route, shop engineering API and admin pilot call the same preparation service in `lib/mechanic-assistant/prepare-shared-inquiry.ts` and metered executor in `lib/enterprise/recovery-agent-runs.ts`. | A known next check can coexist with an explicitly requested unanswered calculation. Immediate safety guidance takes priority in the shop service. Actual local inference selected tools and used a synthetic authorized cause-and-check pair. Shop inference remains scoped to enrolled test credentials. Development-only human approvals never acquire consumer or partner rights. |
+| Verification | `scripts/import-educational-chapter.ts --source` invokes `engineering-acquisition.ts` in the mechanic knowledge infrastructure. Preview reads the pinned file. Apply registers the revision and publishes an eligible assertion. | Boost.Units pressure and volume records were published in the isolated database. Each receipt retains the immutable hash, exact macro, locator, allowed channels, scale and independent Math.js check. Independent corroboration, model evaluation, technician and outcome flags remain false. Changed bytes are rejected and opposing evidence quarantines the record. This policy covers dimensionally checked linear definitions. |
+| Retrieval | Both reasoning services invoke `knowledge/retrieval.ts`. Tenant, revision, scope, channel and provider permissions constrain the query. Exact DTC and explicit part identifiers require matching endpoints. | Traces separate retrieved IDs/revisions from selected evidence. A local comparison used 71 passages and 20 queries. Exact IDs matched 2/2 identifier requests. Top-one correct across all 20 was 7 for PostgreSQL full-text, 12 for BGE, 8 for reciprocal rank fusion and 10 for fusion with exact IDs first. This measures passage ranking. Shipping embeddings requires measured downstream answer improvement and an acceptable resource budget. |
+| Experience and consolidation | `knowledge/diagnostic-experience.ts` handles consented private episodes. `knowledge/procedural-consolidation.ts` and `scripts/consolidate-engineering-experiences.ts` derive an operation and operand units from completed, explicitly opted-in admin lab runs. | Two different observed values, matching evidence revision, reproducible arithmetic and unseen regression operands are required. The candidate and published skill are persisted as graph assertions. The receipt contains only public exercise values and hashed event references. End-user traffic, inferred hypotheses and unverified repairs cannot supply this training input. Withdrawals and expiry apply to private episodes. |
+| Adaptive execution | The shared evaluator in `lib/mechanic-assistant/evaluate-provider-trial.ts` supports bounded reasoning, associative selection of related evidence, and a verified procedure. | The local shop used a permitted causal assertion and linked test. The learned pressure and volume operations each resolved new operands through both agents. Reuse rechecks current source and skill status, audience grants and the incoming single-unit request. No procedure authorizes a repair or predicts failure probability. |
+| Release validation and licensed adapters | `scripts/mechanic-transfer/application-ablations.ts` exercises the owner and shop services. `scripts/commercial-benchmark-receipt.mjs` runs the service and fitment domain checks. The production-mode build verifies the receipt against its current evaluator, policy and suite sources. | Nine named regression checks cover maintenance and fitment. A synthetic supplier completed registration, normalization, verification, publication, retrieval by each channel, revision, rollback, revocation and exclusion of withdrawn data. The synthetic adapter accepts only disposable loopback databases. No commercial mechanic approval or new supplier contract was created. |
+
+## Measurements
+
+The workshop panel contained 12 original prompts per audience, including one from each A1–A8 area, a pressure follow-up, a separate pressure transfer, repeat-fuse guidance, driveline behavior and urgent brake loss. The same questions were evaluated across all arms. The deterministic grader checks expected answers, including units and specified concepts. It can miss alternative wording and does not independently certify diagnostic safety.
+
+| Mode | Owner correct | Shop correct | Inference calls across both |
+| --- | ---: | ---: | ---: |
+| Deterministic baseline | 1/12 | 1/12 | 0 |
+| Unassisted local model | 3/12 | 3/12 | 24 |
+| Shared model and tools | 8/12 | 8/12 | 21 |
+| Tools and verified retrieval | 8/12 | 8/12 | 21 |
+| Tools, retrieval and adaptive reuse | 8/12 | 8/12 | 19 |
+
+Both adaptive agents answered the torque, pressure, shaft-ratio, hydraulic-force, DC-power, volume-flow and independent conversion questions. Both returned urgent guidance on the brake-loss case. Neither delivered a passing answer on positive camber, evaporator function, repeat fuse failure or the clutch-type differential. Published evidence coverage and its application to open-ended questions remain the primary release gaps. A separately generated two-case panel checked a voltage reading carried into a later current measurement, and a switch from wheel alignment to bench torque. Both agents answered both correctly in the adaptive arm. The workshop panels are now regression sets. Keep it out of future blind grading.
+
+In a separate paired experiment, pressure and volume conversions across both audiences returned four correct answers before consolidation and four after. The first four used four model calls, 1,126 reported input-text tokens and 295 output-text tokens. Their end-to-end times ranged from 1,297 to 1,471 ms. Reuse took 6–14 ms, zero model calls and zero tokens. In the fresh schema, reuse was enabled throughout. Both arms performed two knowledge lookups per answer. Before publication, the skill lookup missed and the model selected the operation. A pending candidate also failed the reuse check. Each answer executed one engineering tool. In both arms the metered provider spend per correct task was $0 locally. The text-token counts exclude hidden schema or provider overhead. Hosted pricing, throughput and latency remain unmeasured.
+
+Separate lifecycle checks also tested publication and rollback, repeated request handling, tenant separation and missing or withdrawn rights. Laboratory user and run fixtures are cleaned up after the tests. The public source and learned skill rows remain in the isolated database. Archived execution receipts retain local identifiers for correlation.
+
+## Reproduction
+
+Use a disposable loopback PostgreSQL database ending in `_e2e` with the development migrations and normal test fixtures. Use the repository's e2e environment guard. For inference, compile `scripts/mechanic-transfer/cognitive-model.swift` on a Mac with FoundationModels available and set `COGNITIVE_LOCAL_MODEL` to that executable. The integration harness intercepts inference locally. No production credential is needed.
+
+- Preview a source with `node --import tsx scripts/import-educational-chapter.ts --source boost-liter`. The controlled importer accepts `--apply` and `--rollback` for eligible revisions.
+- An authorized admin can record a public scalar exercise through the existing nonproduction provider-evaluation endpoint using mode `PUBLIC_UNIT_EXERCISE`, an authorized organization, audience and standalone conversion message. The normal idempotency and quota checks apply. The consolidation command takes `PROPOSE` or `PUBLISH`, the lab organization, the assertion ID and the explicitly opted-in run IDs.
+- Run the PostgreSQL and actual-inference checks with `node --conditions=react-server --import tsx --test --test-concurrency=1 tests/integration/adaptive-memory.test.ts tests/integration/cognitive-inquiry.test.ts tests/integration/objective-unit-learning.test.ts`.
+- Run the workshop comparison with `node --conditions=react-server --import tsx scripts/mechanic-transfer/application-ablations.ts` after the learning integration has published the test skills.
+- Run the retrieval comparison with `node --import tsx scripts/mechanic-transfer/bge-retrieval-lab.ts <offline-lab-directory>`. The exact BGE model hash and Transformers.js version are checked by the runner.
+- Regenerate domain receipts with `node scripts/commercial-benchmark-receipt.mjs`. The normal test suite and prebuild command reject stale evaluator receipts.
+
+[Workshop answers and telemetry](../examples/mechanic-training/adaptive-implementation/workshop-ablations.json) · [Paired reuse and associative receipts](../examples/mechanic-training/adaptive-implementation/objective-learning.json) · [Follow-up and topic-switch results](../examples/mechanic-training/adaptive-implementation/followups.json) · [Retrieval results](../examples/mechanic-training/adaptive-implementation/retrieval.json) · [Fixed assessment by subject](../examples/mechanic-training/adaptive-implementation/fixed-assessment-summary.json)
+
+## Remaining release evidence
+
+A fresh owner-sealed assessment, broader externally sourced general principles eligible for both audiences, manufacturer-specific applicability and real-world conditionally supported repairs remain unverified. More evidence is needed to decide between lexical and semantic retrieval on actual answers. Source ranking and the four successful conversion holdouts alone cannot establish broad diagnostic competence. Keep live mechanic decisions and Vercel promotion gated.
+
+
+## Regression verification
+
+The final working checkout passed 1,234 unit tests and its production-mode build. Playwright passed 194 browser tests with the normal rollout configuration. All three remaining Knowledge Studio tests passed with the graph explicitly enabled. The browser checks include supplier fitment through both APIs, session and admin boundaries, and owner interactions at mobile widths. A clean export containing the selected development changes also passed TypeScript and its 983 unit tests. Four PostgreSQL integration tests exercised the actual reasoning services, consent controls and adapter lifecycle. An additional fresh-schema run verified both publications with the procedural lookup enabled from the first inquiry.
