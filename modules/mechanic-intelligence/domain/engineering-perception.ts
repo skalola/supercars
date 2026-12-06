@@ -35,9 +35,14 @@ function extractReadings(turns: readonly string[]) {
       }
       // In "range 20 to 30 psi" the trailing unit applies to both bounds. Keep the original span.
       const prefix = text.slice(0, m.index);
-      const first = prefix.match(
-        /\b(?:range(?:\s+is|\s+of)?|between|from)\s+([+−-]?\d+(?:\.\d+)?)\s*(?:to|through|and|–|—)\s*$/iu,
+      const explicitInterval = prefix.match(
+        /\b(?:(?:range|interval)(?:\s+is|\s+of)?|between|from)\s+([+−-]?\d+(?:\.\d+)?)\s*(?:to|through|and|–|—)\s*$/iu,
       );
+      // A numeric en dash or a plus/minus symbol itself states the relationship;
+      // neither requires a preceding noun. Preserve a shared trailing unit on
+      // both operands. Do not treat subtraction or a negated value as a range.
+      const compactInterval = prefix.match(/(?<![\w.,+−-])([+−-]?(?:\d+(?:\.\d+)?|\.\d+))\s*(?:[–—±]|\+\s*\/\s*-)\s*$/u);
+      const first = explicitInterval ?? compactInterval;
       if (first && first.index !== undefined) {
         const start = first.index + first[0].indexOf(first[1]);
         readings.push({
@@ -74,7 +79,7 @@ export function engineeringObservationState(turns: readonly string[]) {
   const unresolved = new Set<string>();
   const compatible = (a: NumericObservation, b: NumericObservation) =>
     units[a.unit] === units[b.unit];
-  const bound = (q: NumericObservation) => /\b(?:range|specifi(?:ed|cation)|minimum|maximum|target|limit|between)\b/i
+  const bound = (q: NumericObservation) => /\b(?:range|interval|tolerance|specifi(?:ed|cation)|minimum|maximum|target|limit|between)\b/i
     .test(turns[q.turn].slice(0, q.start).split(/[;!?]|\.(?!\d)/).at(-1) ?? "");
   for (const [turn, text] of turns.entries()) {
     const marker = /\b(?:correction|actually|i meant|should (?:have )?read|copied the wrong (?:line|number|value)|disregard|ignore (?:my|the) (?:earlier|first|previous)|misread|mistyped|corrected reading)\b/i.exec(text);

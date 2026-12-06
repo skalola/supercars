@@ -49,10 +49,15 @@ export const units: Record<string, string> = {
   J: "energy",
   "J/(kg·K)": "heatcapacity",
   ΔK: "interval",
+  "Δ°C": "interval",
+  "Δ°F": "interval",
   "%": "percent",
   "1": "ratio",
 };
 const aliases: Record<string, string> = {
+  millivolt: "mV", millivolts: "mV", milliamp: "mA", milliamps: "mA", milliamperes: "mA",
+  millimeters: "mm", millimetres: "mm", centimeters: "cm", centimetres: "cm", inches: "in",
+  metres: "m", meters: "m", "degrees Celsius": "°C", "degrees Fahrenheit": "°F",
   second: "s", seconds: "s", sec: "s", secs: "s",
   minute: "min", minutes: "min", mins: "min",
   litre: "L", litres: "L", liter: "L", liters: "L",

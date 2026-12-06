@@ -17,6 +17,8 @@ const mathUnit: Record<string, string> = {
   "J/(kg·K)": "J/(kg K)",
   lb: "lbm",
   ΔK: "K",
+  "Δ°C": "degC",
+  "Δ°F": "degF",
 };
 const basis: Record<string, string> = {
   voltage: "V",
@@ -44,7 +46,13 @@ const basis: Record<string, string> = {
 };
 function convertKnown(value: number, from: string, to: string) {
   if (from === to) return value;
-  return physicalUnit(value, mathUnit[from] ?? from).toNumber(mathUnit[to] ?? to);
+  const source = mathUnit[from] ?? from, destination = mathUnit[to] ?? to;
+  if (units[from] === "interval" && units[to] === "interval") {
+    // Temperature differences use the scale factor without the absolute zero offset.
+    const scale = physicalUnit(1, source).toNumber(destination) - physicalUnit(0, source).toNumber(destination);
+    return value * scale;
+  }
+  return physicalUnit(value, source).toNumber(destination);
 }
 type Formula = {
   purpose: string;
