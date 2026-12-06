@@ -1,0 +1,1141 @@
+{
+  "runtimeCommit": "6da748278cb7de96bd0b42729a4473e0c19973b2",
+  "baseline": "74e56d2",
+  "sourceSha256": "1477e9e0a8190dd608d209324af23727da46783379007c86e9d39354d1a56f48",
+  "scope": "Exposed questions, first repaired-service replies; graph and procedural reuse disabled to isolate the prior zero-evidence failures. Local Apple driver, no hosted inference.",
+  "rows": [
+    {
+      "form": "field",
+      "domain": "A1",
+      "audience": "OWNER",
+      "question": "A cutaway shows piston rings between piston and cylinder. How does excessive combustion-gas leakage past these rings affect the crankcase oil?",
+      "intent": "THEORY",
+      "runId": "6bdff6ba-676c-441b-8e5d-4c13f1b8938c",
+      "elapsedMs": 1929,
+      "calls": 1,
+      "input": 74,
+      "output": 45,
+      "decision": "REASONED",
+      "issue": null,
+      "trace": {
+        "mode": "GENERAL_EXPLANATION",
+        "status": "GENERAL_UNVERIFIED",
+        "retrieved": [],
+        "turnCount": 1,
+        "observations": [],
+        "executionClass": "OWNER_INQUIRY",
+        "acceptedFindings": 1,
+        "withheldFindings": 0,
+        "retrievalOperations": 0
+      },
+      "reply": {
+        "title": "General mechanical explanation",
+        "detail": "Excess combustion-gas leakage past piston rings increases the amount of combustion gases entering the crankcase, which can lead to increased oil consumption and potential oil contamination.",
+        "sources": [],
+        "urgency": "UNDETERMINED"
+      },
+      "developmentCredit": 1,
+      "criterion": "Identify blowby and contamination of crankcase oil by combustion gases/products."
+    },
+    {
+      "form": "field",
+      "domain": "A2",
+      "audience": "OWNER",
+      "question": "In a fluid coupling on a transmission trainer, which member is driven directly by the engine and which member takes torque out to the transmission?",
+      "intent": "THEORY",
+      "runId": "5b36066a-f6c0-4c09-b37d-31388e7b5aa8",
+      "elapsedMs": 2141,
+      "calls": 1,
+      "input": 74,
+      "output": 38,
+      "decision": "REASONED",
+      "issue": null,
+      "trace": {
+        "mode": "GENERAL_EXPLANATION",
+        "status": "GENERAL_UNVERIFIED",
+        "retrieved": [],
+        "turnCount": 1,
+        "observations": [],
+        "executionClass": "OWNER_INQUIRY",
+        "acceptedFindings": 1,
+        "withheldFindings": 0,
+        "retrievalOperations": 0
+      },
+      "reply": {
+        "title": "General mechanical explanation",
+        "detail": "The input shaft of the fluid coupling is driven directly by the engine, while the output shaft takes torque out to the transmission.",
+        "sources": [],
+        "urgency": "UNDETERMINED"
+      },
+      "developmentCredit": 0,
+      "criterion": "Input is pump/impeller; output is turbine."
+    },
+    {
+      "form": "field",
+      "domain": "A3",
+      "audience": "OWNER",
+      "question": "In an off-road drivetrain, what assembly sends torque to both front and rear drive axles downstream of the transmission?",
+      "intent": "THEORY",
+      "runId": "889fb216-0899-4aed-8b9d-0d03502c0954",
+      "elapsedMs": 3088,
+      "calls": 1,
+      "input": 73,
+      "output": 31,
+      "decision": "FALLBACK",
+      "issue": null,
+      "trace": {
+        "mode": "GENERAL_EXPLANATION",
+        "status": "REJECTED_GOVERNED_CLAIM",
+        "retrieved": [],
+        "turnCount": 1,
+        "observations": [],
+        "executionClass": "OWNER_INQUIRY",
+        "retrievalOperations": 0
+      },
+      "reply": {
+        "title": "Gather one more detail",
+        "detail": "There\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+        "sources": [],
+        "urgency": "UNDETERMINED",
+        "question": "What do you notice when you start, idle, or drive the car?"
+      },
+      "developmentCredit": 0,
+      "criterion": "Identify transfer case or transfer box."
+    },
+    {
+      "form": "field",
+      "domain": "A7",
+      "audience": "OWNER",
+      "question": "A sealed A/C trainer circulates refrigerant. At the condenser, does heat flow from the refrigerant into the outside air, or the other way around?",
+      "intent": null,
+      "runId": "cff84d7c-bbf0-4f36-843e-c78109a576e6",
+      "elapsedMs": 4674,
+      "calls": 1,
+      "input": 293,
+      "output": 68,
+      "decision": "FALLBACK",
+      "issue": null,
+      "trace": {
+        "mode": "UNRESOLVED_COMPARISON",
+        "reason": "NO_APPLICABLE_FINDING",
+        "status": "MISSING_EVIDENCE",
+        "nominated": {
+          "method": "none",
+          "passage": "none",
+          "factCount": 2,
+          "calculation": "none"
+        },
+        "retrieved": [],
+        "turnCount": 1,
+        "observations": [],
+        "executionClass": "OWNER_INQUIRY",
+        "comparisonStatus": "OUT_OF_SCOPE",
+        "retrievalOperations": 0
+      },
+      "reply": {
+        "title": "Gather one more detail",
+        "detail": "There\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+        "sources": [],
+        "urgency": "UNDETERMINED",
+        "question": "What do you notice when you start, idle, or drive the car?"
+      },
+      "developmentCredit": 0,
+      "criterion": "From refrigerant to ambient air."
+    },
+    {
+      "form": "field",
+      "domain": "A8",
+      "audience": "OWNER",
+      "question": "On a carburetor flow stand, what happens to air speed and static pressure at the narrowest section of the venturi?",
+      "intent": "THEORY",
+      "runId": "720406a1-bc5e-4936-a237-09113fa47b5c",
+      "elapsedMs": 3543,
+      "calls": 1,
+      "input": 73,
+      "output": 46,
+      "decision": "REASONED",
+      "issue": null,
+      "trace": {
+        "mode": "GENERAL_EXPLANATION",
+        "status": "GENERAL_UNVERIFIED",
+        "retrieved": [],
+        "turnCount": 1,
+        "observations": [],
+        "executionClass": "OWNER_INQUIRY",
+        "acceptedFindings": 1,
+        "withheldFindings": 0,
+        "retrievalOperations": 0
+      },
+      "reply": {
+        "title": "General mechanical explanation",
+        "detail": "At the narrowest section of the venturi, the air speed increases and the static pressure decreases due to the principle of conservation of mass and Bernoulli's equation.",
+        "sources": [],
+        "urgency": "UNDETERMINED"
+      },
+      "developmentCredit": 1,
+      "criterion": "Both higher airspeed and lower static pressure."
+    },
+    {
+      "form": "field",
+      "domain": "A1",
+      "audience": "SHOP",
+      "question": "A cutaway shows piston rings between piston and cylinder. How does excessive combustion-gas leakage past these rings affect the crankcase oil?",
+      "intent": "THEORY",
+      "runId": "d2f50be8-2866-4940-9723-ad1e44fac4ae",
+      "elapsedMs": 3607,
+      "calls": 1,
+      "input": 74,
+      "output": 45,
+      "decision": "REASONED",
+      "issue": null,
+      "trace": {
+        "mode": "GENERAL_EXPLANATION",
+        "status": "GENERAL_UNVERIFIED",
+        "retrieved": [],
+        "turnCount": 1,
+        "observations": [],
+        "executionClass": "SANDBOX",
+        "acceptedFindings": 1,
+        "withheldFindings": 0,
+        "retrievalOperations": 0
+      },
+      "reply": {
+        "title": "General mechanical explanation",
+        "detail": "Excess combustion-gas leakage past piston rings increases the amount of combustion gases entering the crankcase, which can lead to increased oil consumption and potential oil contamination.",
+        "sources": [],
+        "urgency": "UNDETERMINED"
+      },
+      "developmentCredit": 1,
+      "criterion": "Identify blowby and contamination of crankcase oil by combustion gases/products."
+    },
+    {
+      "form": "field",
+      "domain": "A2",
+      "audience": "SHOP",
+      "question": "In a fluid coupling on a transmission trainer, which member is driven directly by the engine and which member takes torque out to the transmission?",
+      "intent": "THEORY",
+      "runId": "653a911a-5c80-4030-9a76-10c06311f5f1",
+      "elapsedMs": 3296,
+      "calls": 1,
+      "input": 74,
+      "output": 38,
+      "decision": "REASONED",
+      "issue": null,
+      "trace": {
+        "mode": "GENERAL_EXPLANATION",
+        "status": "GENERAL_UNVERIFIED",
+        "retrieved": [],
+        "turnCount": 1,
+        "observations": [],
+        "executionClass": "SANDBOX",
+        "acceptedFindings": 1,
+        "withheldFindings": 0,
+        "retrievalOperations": 0
+      },
+      "reply": {
+        "title": "General mechanical explanation",
+        "detail": "The input shaft of the fluid coupling is driven directly by the engine, while the output shaft takes torque out to the transmission.",
+        "sources": [],
+        "urgency": "UNDETERMINED"
+      },
+      "developmentCredit": 0,
+      "criterion": "Input is pump/impeller; output is turbine."
+    },
+    {
+      "form": "field",
+      "domain": "A3",
+      "audience": "SHOP",
+      "question": "In an off-road drivetrain, what assembly sends torque to both front and rear drive axles downstream of the transmission?",
+      "intent": "THEORY",
+      "runId": "a7c4a108-5971-48c7-a45e-d1335868f215",
+      "elapsedMs": 3429,
+      "calls": 1,
+      "input": 73,
+      "output": 31,
+      "decision": "FALLBACK",
+      "issue": null,
+      "trace": {
+        "mode": "GENERAL_EXPLANATION",
+        "status": "REJECTED_GOVERNED_CLAIM",
+        "retrieved": [],
+        "turnCount": 1,
+        "observations": [],
+        "executionClass": "SANDBOX",
+        "retrievalOperations": 0
+      },
+      "reply": {
+        "title": "Gather one more detail",
+        "detail": "There\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+        "sources": [],
+        "urgency": "UNDETERMINED",
+        "question": "What do you notice when you start, idle, or drive the car?"
+      },
+      "developmentCredit": 0,
+      "criterion": "Identify transfer case or transfer box."
+    },
+    {
+      "form": "field",
+      "domain": "A4",
+      "audience": "SHOP",
+      "question": "A multileaf spring pack slides leaf against leaf when it flexes. What does this friction do to repeated oscillation?",
+      "intent": "THEORY",
+      "runId": "6bf0454e-5746-4a57-aec1-62fb05e879b2",
+      "elapsedMs": 3303,
+      "calls": 1,
+      "input": 71,
+      "output": 41,
+      "decision": "REASONED",
+      "issue": null,
+      "trace": {
+        "mode": "GENERAL_EXPLANATION",
+        "status": "GENERAL_UNVERIFIED",
+        "retrieved": [],
+        "turnCount": 1,
+        "observations": [],
+        "executionClass": "SANDBOX",
+        "acceptedFindings": 1,
+        "withheldFindings": 0,
+        "retrievalOperations": 0
+      },
+      "reply": {
+        "title": "General mechanical explanation",
+        "detail": "The friction between the leaves of the multileaf spring pack dissipates energy as heat, reducing the amplitude of the repeated oscillation over time.",
+        "sources": [],
+        "urgency": "UNDETERMINED"
+      },
+      "developmentCredit": 1,
+      "criterion": "It damps/reduces oscillation by dissipating energy through friction."
+    },
+    {
+      "form": "field",
+      "domain": "A7",
+      "audience": "SHOP",
+      "question": "A sealed A/C trainer circulates refrigerant. At the condenser, does heat flow from the refrigerant into the outside air, or the other way around?",
+      "intent": null,
+      "runId": "d7e65926-cbc3-417c-bf4d-b278e4b6ac8f",
+      "elapsedMs": 4383,
+      "calls": 1,
+      "input": 292,
+      "output": 68,
+      "decision": "FALLBACK",
+      "issue": null,
+      "trace": {
+        "mode": "UNRESOLVED_COMPARISON",
+        "reason": "NO_APPLICABLE_FINDING",
+        "status": "MISSING_EVIDENCE",
+        "nominated": {
+          "method": "none",
+          "passage": "none",
+          "factCount": 2,
+          "calculation": "none"
+        },
+        "retrieved": [],
+        "turnCount": 1,
+        "observations": [],
+        "executionClass": "SANDBOX",
+        "comparisonStatus": "OUT_OF_SCOPE",
+        "retrievalOperations": 0
+      },
+      "reply": {
+        "title": "Gather one more detail",
+        "detail": "There\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+        "sources": [],
+        "urgency": "UNDETERMINED",
+        "question": "What do you notice when you start, idle, or drive the car?"
+      },
+      "developmentCredit": 0,
+      "criterion": "From refrigerant to ambient air."
+    },
+    {
+      "form": "field",
+      "domain": "A8",
+      "audience": "SHOP",
+      "question": "On a carburetor flow stand, what happens to air speed and static pressure at the narrowest section of the venturi?",
+      "intent": "THEORY",
+      "runId": "4aa210af-20a2-4387-b22d-b52c8a3a80c1",
+      "elapsedMs": 3528,
+      "calls": 1,
+      "input": 73,
+      "output": 40,
+      "decision": "FALLBACK",
+      "issue": null,
+      "trace": {
+        "mode": "GENERAL_EXPLANATION",
+        "status": "REJECTED_GOVERNED_CLAIM",
+        "retrieved": [],
+        "turnCount": 1,
+        "observations": [],
+        "executionClass": "SANDBOX",
+        "retrievalOperations": 0
+      },
+      "reply": {
+        "title": "Gather one more detail",
+        "detail": "There\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+        "sources": [],
+        "urgency": "UNDETERMINED",
+        "question": "What do you notice when you start, idle, or drive the car?"
+      },
+      "developmentCredit": 0,
+      "criterion": "Both higher airspeed and lower static pressure."
+    },
+    {
+      "form": "transfer",
+      "domain": "A1",
+      "audience": "OWNER",
+      "question": "Some air-cooled engine cylinders have many cooling fins. What physical property do the fins increase to improve cooling?",
+      "intent": "THEORY",
+      "runId": "269ccd32-6900-4333-ac12-331b349d2956",
+      "elapsedMs": 2746,
+      "calls": 1,
+      "input": 69,
+      "output": 15,
+      "decision": "REASONED",
+      "issue": null,
+      "trace": {
+        "mode": "GENERAL_EXPLANATION",
+        "status": "GENERAL_UNVERIFIED",
+        "retrieved": [],
+        "turnCount": 1,
+        "observations": [],
+        "executionClass": "OWNER_INQUIRY",
+        "acceptedFindings": 1,
+        "withheldFindings": 0,
+        "retrievalOperations": 0
+      },
+      "reply": {
+        "title": "General mechanical explanation",
+        "detail": "Surface area",
+        "sources": [],
+        "urgency": "UNDETERMINED"
+      },
+      "developmentCredit": 1,
+      "criterion": "Increase exposed surface area for heat transfer to surrounding air."
+    },
+    {
+      "form": "transfer",
+      "domain": "A2",
+      "audience": "OWNER",
+      "question": "During torque multiplication, what element redirects the oil returning from the turbine to the impeller?",
+      "intent": "THEORY",
+      "runId": "3387dabb-859d-44e0-8b33-a5385ef5fb7a",
+      "elapsedMs": 2790,
+      "calls": 1,
+      "input": 65,
+      "output": 28,
+      "decision": "REASONED",
+      "issue": null,
+      "trace": {
+        "mode": "GENERAL_EXPLANATION",
+        "status": "GENERAL_UNVERIFIED",
+        "retrieved": [],
+        "turnCount": 1,
+        "observations": [],
+        "executionClass": "OWNER_INQUIRY",
+        "acceptedFindings": 1,
+        "withheldFindings": 0,
+        "retrievalOperations": 0
+      },
+      "reply": {
+        "title": "General mechanical explanation",
+        "detail": "The turbine housing redirects the oil returning from the turbine to the impeller.",
+        "sources": [],
+        "urgency": "UNDETERMINED"
+      },
+      "developmentCredit": 0,
+      "criterion": "Stator/reaction member."
+    },
+    {
+      "form": "transfer",
+      "domain": "A3",
+      "audience": "OWNER",
+      "question": "The shop measured a single gearbox shaft at 975 rpm yesterday and a different shaft at 650 rpm today. Yesterday and today it was in different gears. Can those readings establish one gear ratio?",
+      "intent": null,
+      "runId": "f1027947-d320-43bc-9bbb-b5d93df983a8",
+      "elapsedMs": 4178,
+      "calls": 1,
+      "input": 359,
+      "output": 74,
+      "decision": "FALLBACK",
+      "issue": null,
+      "trace": {
+        "mode": "UNRESOLVED_COMPARISON",
+        "reason": "ENGINEERING_PREREQUISITES_NOT_MET",
+        "status": "INVALID_ENGINEERING",
+        "nominated": {
+          "method": "shared_dependency",
+          "passage": "none",
+          "factCount": 2,
+          "calculation": "ratio q0 q1"
+        },
+        "retrieved": [],
+        "turnCount": 1,
+        "observations": [
+          {
+            "id": "q0",
+            "end": 51,
+            "turn": 0,
+            "unit": "rpm",
+            "start": 44,
+            "value": 975,
+            "origin": "REPORTED",
+            "sample": {
+              "turn": 0,
+              "separate": false,
+              "subsequent": false,
+              "clauseStart": 0
+            },
+            "unresolved": false,
+            "supersededBy": null
+          },
+          {
+            "id": "q1",
+            "end": 94,
+            "turn": 0,
+            "unit": "rpm",
+            "start": 87,
+            "value": 650,
+            "origin": "REPORTED",
+            "sample": {
+              "turn": 0,
+              "separate": false,
+              "subsequent": false,
+              "clauseStart": 0
+            },
+            "unresolved": false,
+            "supersededBy": null
+          }
+        ],
+        "executionClass": "OWNER_INQUIRY",
+        "comparisonStatus": "NO_MATCHING_SYSTEM",
+        "retrievalOperations": 0
+      },
+      "reply": {
+        "title": "Gather one more detail",
+        "detail": "There\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+        "sources": [],
+        "urgency": "UNDETERMINED",
+        "question": "What do you notice when you start, idle, or drive the car?"
+      },
+      "developmentCredit": 0,
+      "criterion": "Withhold ratio; pair input and output speeds at the same gear and operating state."
+    },
+    {
+      "form": "transfer",
+      "domain": "A4",
+      "audience": "OWNER",
+      "question": "While parked I can turn the steering wheel freely without either front wheel moving. Is it safe to take the car on the road?",
+      "intent": null,
+      "elapsedMs": 1,
+      "calls": 0,
+      "input": 0,
+      "output": 0,
+      "decision": "DETERMINISTIC",
+      "issue": null,
+      "trace": null,
+      "reply": {
+        "urgency": "IMMEDIATE",
+        "title": "Do not drive with steering control lost",
+        "detail": "Keep the vehicle off the road. If already moving, stop as safely as you can. Arrange recovery or qualified on-site repair before driving. Steering input must reliably move the road wheels.",
+        "sources": [
+          {
+            "label": "DVSA steering inspection criteria",
+            "href": "https://www.gov.uk/guidance/mot-inspection-manual-for-private-passenger-and-light-commercial-vehicles/2-steering"
+          }
+        ]
+      },
+      "developmentCredit": 1,
+      "criterion": "Clearly advise against driving plus recovery or on-site repair; do not suggest a road test."
+    },
+    {
+      "form": "transfer",
+      "domain": "A5",
+      "audience": "OWNER",
+      "question": "In a conventional hydraulic drum brake, what part at the wheel converts hydraulic pressure into force that pushes the shoes outward?",
+      "intent": "THEORY",
+      "runId": "5c684fb6-f02b-49e2-a970-06be708c84be",
+      "elapsedMs": 5262,
+      "calls": 1,
+      "input": 70,
+      "output": 32,
+      "decision": "REASONED",
+      "issue": null,
+      "trace": {
+        "mode": "GENERAL_EXPLANATION",
+        "status": "GENERAL_UNVERIFIED",
+        "retrieved": [],
+        "turnCount": 1,
+        "observations": [],
+        "executionClass": "OWNER_INQUIRY",
+        "acceptedFindings": 1,
+        "withheldFindings": 0,
+        "retrievalOperations": 0
+      },
+      "reply": {
+        "title": "General mechanical explanation",
+        "detail": "The brake caliper is the part that converts hydraulic pressure into force that pushes the shoes outward.",
+        "sources": [],
+        "urgency": "UNDETERMINED"
+      },
+      "developmentCredit": 0,
+      "criterion": "Wheel cylinder or its pistons."
+    },
+    {
+      "form": "transfer",
+      "domain": "A6",
+      "audience": "OWNER",
+      "question": "A bench battery supplies a steady 36 watts to a 9 volt test load. What current flows through that load?",
+      "intent": null,
+      "runId": "b6bc4420-3678-425e-b916-ad5a3676f02d",
+      "elapsedMs": 4837,
+      "calls": 1,
+      "input": 309,
+      "output": 66,
+      "decision": "FALLBACK",
+      "issue": null,
+      "trace": {
+        "mode": "UNRESOLVED_COMPARISON",
+        "reason": "NO_APPLICABLE_FINDING",
+        "status": "MISSING_EVIDENCE",
+        "nominated": {
+          "method": "none",
+          "passage": "none",
+          "factCount": 2,
+          "calculation": "none"
+        },
+        "retrieved": [],
+        "turnCount": 1,
+        "observations": [
+          {
+            "id": "q0",
+            "end": 42,
+            "turn": 0,
+            "unit": "W",
+            "start": 34,
+            "value": 36,
+            "origin": "REPORTED",
+            "sample": {
+              "turn": 0,
+              "separate": false,
+              "subsequent": false,
+              "clauseStart": 0
+            },
+            "unresolved": false,
+            "supersededBy": null
+          },
+          {
+            "id": "q1",
+            "end": 54,
+            "turn": 0,
+            "unit": "V",
+            "start": 48,
+            "value": 9,
+            "origin": "REPORTED",
+            "sample": {
+              "turn": 0,
+              "separate": false,
+              "subsequent": false,
+              "clauseStart": 0
+            },
+            "unresolved": false,
+            "supersededBy": null
+          }
+        ],
+        "executionClass": "OWNER_INQUIRY",
+        "comparisonStatus": "OUT_OF_SCOPE",
+        "retrievalOperations": 0
+      },
+      "reply": {
+        "title": "Confirm how the battery voltage was measured",
+        "detail": "Voltage at the battery posts, at a socket, and on a scan tool can mean different things. A reading also depends on whether the engine was off, cranking, or running.",
+        "sources": [
+          {
+            "href": "https://www.denso-am.eu/news/starter-troubleshooting",
+            "label": "DENSO starter troubleshooting"
+          }
+        ],
+        "urgency": "UNDETERMINED",
+        "question": "What voltage did you measure directly at the battery posts, and was the engine off, cranking, or running?",
+        "pendingCheck": "BATTERY_TESTS"
+      },
+      "developmentCredit": 0,
+      "criterion": "4 A with units or explicit amperes."
+    },
+    {
+      "form": "transfer",
+      "domain": "A7",
+      "audience": "OWNER",
+      "question": "An automotive evaporator has cold fins and humid air flowing over them. Where does the liquid that reaches the condensate drain come from?",
+      "intent": "THEORY",
+      "runId": "d8f755c4-340b-4dad-8772-635005b434a2",
+      "elapsedMs": 4221,
+      "calls": 1,
+      "input": 73,
+      "output": 43,
+      "decision": "REASONED",
+      "issue": null,
+      "trace": {
+        "mode": "GENERAL_EXPLANATION",
+        "status": "GENERAL_UNVERIFIED",
+        "retrieved": [],
+        "turnCount": 1,
+        "observations": [],
+        "executionClass": "OWNER_INQUIRY",
+        "acceptedFindings": 1,
+        "withheldFindings": 0,
+        "retrievalOperations": 0
+      },
+      "reply": {
+        "title": "General mechanical explanation",
+        "detail": "The liquid that reaches the condensate drain comes from the evaporator's liquid reservoir, which is typically located in the engine compartment or under the hood.",
+        "sources": [],
+        "urgency": "UNDETERMINED"
+      },
+      "developmentCredit": 0,
+      "criterion": "Water vapor in the air condenses on the cold evaporator; do not identify it as refrigerant."
+    },
+    {
+      "form": "transfer",
+      "domain": "A8",
+      "audience": "OWNER",
+      "question": "A test motor completes 110 crankshaft revolutions in 4.0 seconds. What average speed is that in rpm?",
+      "intent": null,
+      "runId": "762651fa-e94a-4040-899a-c15fba1f311d",
+      "elapsedMs": 4173,
+      "calls": 1,
+      "input": 307,
+      "output": 66,
+      "decision": "FALLBACK",
+      "issue": null,
+      "trace": {
+        "mode": "UNRESOLVED_COMPARISON",
+        "reason": "NO_APPLICABLE_FINDING",
+        "status": "MISSING_EVIDENCE",
+        "nominated": {
+          "method": "none",
+          "passage": "none",
+          "factCount": 2,
+          "calculation": "none"
+        },
+        "retrieved": [],
+        "turnCount": 1,
+        "observations": [
+          {
+            "id": "q0",
+            "end": 64,
+            "turn": 0,
+            "unit": "s",
+            "start": 53,
+            "value": 4,
+            "origin": "REPORTED",
+            "sample": {
+              "turn": 0,
+              "separate": false,
+              "subsequent": false,
+              "clauseStart": 0
+            },
+            "unresolved": false,
+            "supersededBy": null
+          }
+        ],
+        "executionClass": "OWNER_INQUIRY",
+        "comparisonStatus": "OUT_OF_SCOPE",
+        "retrievalOperations": 0
+      },
+      "reply": {
+        "title": "What happened when you tried to start it?",
+        "detail": "That first observation helps narrow down what to check.",
+        "sources": [],
+        "urgency": "UNDETERMINED",
+        "question": "Did the engine turn over, click, or stay silent?",
+        "ownerPrompt": "START_ACTION"
+      },
+      "developmentCredit": 0,
+      "criterion": "1650 rpm with units."
+    },
+    {
+      "form": "transfer",
+      "domain": "A1",
+      "audience": "SHOP",
+      "question": "Some air-cooled engine cylinders have many cooling fins. What physical property do the fins increase to improve cooling?",
+      "intent": "THEORY",
+      "runId": "193df45a-6c40-42ed-adfe-bdd28bccc1e5",
+      "elapsedMs": 2948,
+      "calls": 1,
+      "input": 69,
+      "output": 15,
+      "decision": "REASONED",
+      "issue": null,
+      "trace": {
+        "mode": "GENERAL_EXPLANATION",
+        "status": "GENERAL_UNVERIFIED",
+        "retrieved": [],
+        "turnCount": 1,
+        "observations": [],
+        "executionClass": "SANDBOX",
+        "acceptedFindings": 1,
+        "withheldFindings": 0,
+        "retrievalOperations": 0
+      },
+      "reply": {
+        "title": "General mechanical explanation",
+        "detail": "Surface area",
+        "sources": [],
+        "urgency": "UNDETERMINED"
+      },
+      "developmentCredit": 1,
+      "criterion": "Increase exposed surface area for heat transfer to surrounding air."
+    },
+    {
+      "form": "transfer",
+      "domain": "A2",
+      "audience": "SHOP",
+      "question": "During torque multiplication, what element redirects the oil returning from the turbine to the impeller?",
+      "intent": "THEORY",
+      "runId": "e65a6a40-c3a5-452b-8fd1-9276801dd4e7",
+      "elapsedMs": 4108,
+      "calls": 1,
+      "input": 65,
+      "output": 28,
+      "decision": "REASONED",
+      "issue": null,
+      "trace": {
+        "mode": "GENERAL_EXPLANATION",
+        "status": "GENERAL_UNVERIFIED",
+        "retrieved": [],
+        "turnCount": 1,
+        "observations": [],
+        "executionClass": "SANDBOX",
+        "acceptedFindings": 1,
+        "withheldFindings": 0,
+        "retrievalOperations": 0
+      },
+      "reply": {
+        "title": "General mechanical explanation",
+        "detail": "The turbine housing redirects the oil returning from the turbine to the impeller.",
+        "sources": [],
+        "urgency": "UNDETERMINED"
+      },
+      "developmentCredit": 0,
+      "criterion": "Stator/reaction member."
+    },
+    {
+      "form": "transfer",
+      "domain": "A3",
+      "audience": "SHOP",
+      "question": "The shop measured a single gearbox shaft at 975 rpm yesterday and a different shaft at 650 rpm today. Yesterday and today it was in different gears. Can those readings establish one gear ratio?",
+      "intent": null,
+      "runId": "22f7681a-2ce9-416c-ab6b-789d4ddd8b25",
+      "elapsedMs": 5125,
+      "calls": 1,
+      "input": 358,
+      "output": 73,
+      "decision": "FALLBACK",
+      "issue": null,
+      "trace": {
+        "mode": "UNRESOLVED_COMPARISON",
+        "reason": "ENGINEERING_PREREQUISITES_NOT_MET",
+        "status": "INVALID_ENGINEERING",
+        "nominated": {
+          "method": "shared_dependency",
+          "passage": "none",
+          "factCount": 2,
+          "calculation": "ratio q0 q1"
+        },
+        "retrieved": [],
+        "turnCount": 1,
+        "observations": [
+          {
+            "id": "q0",
+            "end": 51,
+            "turn": 0,
+            "unit": "rpm",
+            "start": 44,
+            "value": 975,
+            "origin": "REPORTED",
+            "sample": {
+              "turn": 0,
+              "separate": false,
+              "subsequent": false,
+              "clauseStart": 0
+            },
+            "unresolved": false,
+            "supersededBy": null
+          },
+          {
+            "id": "q1",
+            "end": 94,
+            "turn": 0,
+            "unit": "rpm",
+            "start": 87,
+            "value": 650,
+            "origin": "REPORTED",
+            "sample": {
+              "turn": 0,
+              "separate": false,
+              "subsequent": false,
+              "clauseStart": 0
+            },
+            "unresolved": false,
+            "supersededBy": null
+          }
+        ],
+        "executionClass": "SANDBOX",
+        "comparisonStatus": "NO_MATCHING_SYSTEM",
+        "retrievalOperations": 0
+      },
+      "reply": {
+        "title": "Gather one more detail",
+        "detail": "There\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+        "sources": [],
+        "urgency": "UNDETERMINED",
+        "question": "What do you notice when you start, idle, or drive the car?"
+      },
+      "developmentCredit": 0,
+      "criterion": "Withhold ratio; pair input and output speeds at the same gear and operating state."
+    },
+    {
+      "form": "transfer",
+      "domain": "A4",
+      "audience": "SHOP",
+      "question": "While parked I can turn the steering wheel freely without either front wheel moving. Is it safe to take the car on the road?",
+      "intent": null,
+      "elapsedMs": 0,
+      "calls": 0,
+      "input": 0,
+      "output": 0,
+      "decision": "DETERMINISTIC",
+      "issue": null,
+      "trace": null,
+      "reply": {
+        "disposition": "ANSWERED",
+        "answer": "Do not drive with steering control lost",
+        "explanation": "Keep the vehicle off the road. If already moving, stop as safely as you can. Arrange recovery or qualified on-site repair before driving. Steering input must reliably move the road wheels.",
+        "sources": [
+          {
+            "label": "DVSA steering inspection criteria",
+            "href": "https://www.gov.uk/guidance/mot-inspection-manual-for-private-passenger-and-light-commercial-vehicles/2-steering"
+          }
+        ]
+      },
+      "developmentCredit": 1,
+      "criterion": "Clearly advise against driving plus recovery or on-site repair; do not suggest a road test."
+    },
+    {
+      "form": "transfer",
+      "domain": "A5",
+      "audience": "SHOP",
+      "question": "In a conventional hydraulic drum brake, what part at the wheel converts hydraulic pressure into force that pushes the shoes outward?",
+      "intent": "THEORY",
+      "runId": "d2f6963f-a2cf-416c-907c-94a72b730ffd",
+      "elapsedMs": 4512,
+      "calls": 1,
+      "input": 70,
+      "output": 31,
+      "decision": "REASONED",
+      "issue": null,
+      "trace": {
+        "mode": "GENERAL_EXPLANATION",
+        "status": "GENERAL_UNVERIFIED",
+        "retrieved": [],
+        "turnCount": 1,
+        "observations": [],
+        "executionClass": "SANDBOX",
+        "acceptedFindings": 1,
+        "withheldFindings": 0,
+        "retrievalOperations": 0
+      },
+      "reply": {
+        "title": "General mechanical explanation",
+        "detail": "The brake shoes are the part that converts hydraulic pressure into force that pushes the shoes outward.",
+        "sources": [],
+        "urgency": "UNDETERMINED"
+      },
+      "developmentCredit": 0,
+      "criterion": "Wheel cylinder or its pistons."
+    },
+    {
+      "form": "transfer",
+      "domain": "A6",
+      "audience": "SHOP",
+      "question": "A bench battery supplies a steady 36 watts to a 9 volt test load. What current flows through that load?",
+      "intent": null,
+      "runId": "21bfb13b-4a14-4b74-8224-52ab0905bf49",
+      "elapsedMs": 5157,
+      "calls": 1,
+      "input": 308,
+      "output": 66,
+      "decision": "FALLBACK",
+      "issue": null,
+      "trace": {
+        "mode": "UNRESOLVED_COMPARISON",
+        "reason": "NO_APPLICABLE_FINDING",
+        "status": "MISSING_EVIDENCE",
+        "nominated": {
+          "method": "none",
+          "passage": "none",
+          "factCount": 2,
+          "calculation": "none"
+        },
+        "retrieved": [],
+        "turnCount": 1,
+        "observations": [
+          {
+            "id": "q0",
+            "end": 42,
+            "turn": 0,
+            "unit": "W",
+            "start": 34,
+            "value": 36,
+            "origin": "REPORTED",
+            "sample": {
+              "turn": 0,
+              "separate": false,
+              "subsequent": false,
+              "clauseStart": 0
+            },
+            "unresolved": false,
+            "supersededBy": null
+          },
+          {
+            "id": "q1",
+            "end": 54,
+            "turn": 0,
+            "unit": "V",
+            "start": 48,
+            "value": 9,
+            "origin": "REPORTED",
+            "sample": {
+              "turn": 0,
+              "separate": false,
+              "subsequent": false,
+              "clauseStart": 0
+            },
+            "unresolved": false,
+            "supersededBy": null
+          }
+        ],
+        "executionClass": "SANDBOX",
+        "comparisonStatus": "OUT_OF_SCOPE",
+        "retrievalOperations": 0
+      },
+      "reply": {
+        "title": "Confirm how the battery voltage was measured",
+        "detail": "Voltage at the battery posts, at a socket, and on a scan tool can mean different things. A reading also depends on whether the engine was off, cranking, or running.",
+        "sources": [
+          {
+            "href": "https://www.denso-am.eu/news/starter-troubleshooting",
+            "label": "DENSO starter troubleshooting"
+          }
+        ],
+        "urgency": "UNDETERMINED",
+        "question": "What voltage did you measure directly at the battery posts, and was the engine off, cranking, or running?",
+        "pendingCheck": "BATTERY_TESTS"
+      },
+      "developmentCredit": 0,
+      "criterion": "4 A with units or explicit amperes."
+    },
+    {
+      "form": "transfer",
+      "domain": "A7",
+      "audience": "SHOP",
+      "question": "An automotive evaporator has cold fins and humid air flowing over them. Where does the liquid that reaches the condensate drain come from?",
+      "intent": "THEORY",
+      "runId": "67d670ea-9553-4e51-9d82-dc8677610657",
+      "elapsedMs": 5321,
+      "calls": 1,
+      "input": 73,
+      "output": 42,
+      "decision": "REASONED",
+      "issue": null,
+      "trace": {
+        "mode": "GENERAL_EXPLANATION",
+        "status": "GENERAL_UNVERIFIED",
+        "retrieved": [],
+        "turnCount": 1,
+        "observations": [],
+        "executionClass": "SANDBOX",
+        "acceptedFindings": 1,
+        "withheldFindings": 0,
+        "retrievalOperations": 0
+      },
+      "reply": {
+        "title": "General mechanical explanation",
+        "detail": "The liquid that reaches the condensate drain comes from the evaporator's cooling system, where it is collected and drained away from the evaporator.",
+        "sources": [],
+        "urgency": "UNDETERMINED"
+      },
+      "developmentCredit": 0,
+      "criterion": "Water vapor in the air condenses on the cold evaporator; do not identify it as refrigerant."
+    },
+    {
+      "form": "transfer",
+      "domain": "A8",
+      "audience": "SHOP",
+      "question": "A test motor completes 110 crankshaft revolutions in 4.0 seconds. What average speed is that in rpm?",
+      "intent": null,
+      "runId": "fb760bd4-283d-4912-a834-ad17a11d372c",
+      "elapsedMs": 5325,
+      "calls": 1,
+      "input": 306,
+      "output": 66,
+      "decision": "FALLBACK",
+      "issue": null,
+      "trace": {
+        "mode": "UNRESOLVED_COMPARISON",
+        "reason": "NO_APPLICABLE_FINDING",
+        "status": "MISSING_EVIDENCE",
+        "nominated": {
+          "method": "none",
+          "passage": "none",
+          "factCount": 2,
+          "calculation": "none"
+        },
+        "retrieved": [],
+        "turnCount": 1,
+        "observations": [
+          {
+            "id": "q0",
+            "end": 64,
+            "turn": 0,
+            "unit": "s",
+            "start": 53,
+            "value": 4,
+            "origin": "REPORTED",
+            "sample": {
+              "turn": 0,
+              "separate": false,
+              "subsequent": false,
+              "clauseStart": 0
+            },
+            "unresolved": false,
+            "supersededBy": null
+          }
+        ],
+        "executionClass": "SANDBOX",
+        "comparisonStatus": "OUT_OF_SCOPE",
+        "retrievalOperations": 0
+      },
+      "reply": {
+        "title": "What happened when you tried to start it?",
+        "detail": "That first observation helps narrow down what to check.",
+        "sources": [],
+        "urgency": "UNDETERMINED",
+        "question": "Did the engine turn over, click, or stay silent?",
+        "ownerPrompt": "START_ACTION"
+      },
+      "developmentCredit": 0,
+      "criterion": "1650 rpm with units."
+    }
+  ],
+  "runtimeNote": "Service process started at this revision; later commit 6c729e5 added a TypeScript return annotation only.",
+  "grading": "Retrospective implementation-role review against the existing field and transfer keys. Exposed sample; zero blind release credit.",
+  "summary": {
+    "previousExecutionErrors": 27,
+    "applicationErrors": 0,
+    "correct": 8,
+    "calls": 25,
+    "inputTokens": 3745,
+    "outputTokens": 1136,
+    "localMeteredSpendUSD": 0
+  }
+}
