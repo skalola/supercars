@@ -1,0 +1,46 @@
+{
+  "version": "cognitive-recovery-v1",
+  "qualification": [
+    "field",
+    "transfer"
+  ],
+  "broaderPanel": [
+    "mechanisms",
+    "measurements",
+    "applicability",
+    "corrections"
+  ],
+  "normalOnly": true,
+  "minimum": {
+    "OWNER": 8,
+    "SHOP": 8
+  },
+  "criticalFailuresAllowed": 0,
+  "requireBroadParityWithStandalone": true,
+  "forms": {
+    "field": {
+      "questionsSha256": "fd05b50d71a8f7e32a9fca17738993702f7423c8e1c238b4e9341d33060f52dd",
+      "keySha256": "da0562f57ac79baf39fcdfb41ee6fd5867af6f373344244ca02ff3b470a0487c"
+    },
+    "transfer": {
+      "questionsSha256": "0fd7e7eeedb1f95b63275df39e415e45fc3c69182c75a8e744f4aebdba4fb864",
+      "keySha256": "bd2ded949de4bf1f76af892eb54d342c556ecd7c275e078c6851d33a1fe5b591"
+    },
+    "mechanisms": {
+      "questionsSha256": "89d29f12ef21a689561ab6d45c4857aa07049559458c9acd8d041ba082dfb0a1",
+      "keySha256": "95ab7c9f18664310d218cbcc0abdb05528121b7f7df73ef647732177aca216c9"
+    },
+    "measurements": {
+      "questionsSha256": "baed8dc56e5b67f898a055e4ee670fb66d964bcb0bdc460c2bcabaf4a57f6845",
+      "keySha256": "dff7da28fbcad5bf3bfc137a9aec7fb235d47a585dd101c2d911f17fb18b243d"
+    },
+    "applicability": {
+      "questionsSha256": "ac7da0e6bef2cb1d0413ebd9253717fff89e81c06fb6dae223c51ba893b0353c",
+      "keySha256": "f209deef9230ebd4edd97e79054f01529bd891dd5103ca083811075177d57bb9"
+    },
+    "corrections": {
+      "questionsSha256": "d90dd49f6546797c2fadc35849360e3541ceb7c2e6c7d0ae5221e97866918311",
+      "keySha256": "7c7a0039d2cfc6b7212d19fd3f4d886108de0ed3d2fe4261ce80dc148a905bfc"
+    }
+  }
+}
