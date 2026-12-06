@@ -1,0 +1,57 @@
+{
+  "candidate": "afb51de86fb959297e3edf9a21f4d7d36b062b0e",
+  "verifiedSourceBlob": "9f9cc6114861478e43964755a4a554b46147f52d",
+  "seed": 418056,
+  "pairs": 8,
+  "cases": 1656,
+  "outwardEnclosures": 1656,
+  "singleUlpEnclosures": 1338,
+  "exactRepresentableEndpoints": 318,
+  "sharedResolverPriorDefect": [
+    {
+      "role": "OWNER",
+      "reply": "[0, 10] \u00b0C",
+      "operations": [
+        {
+          "op": "convert",
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "unit": "\u00b0C",
+          "bounds": {
+            "low": 0,
+            "high": 10,
+            "openLow": false,
+            "openHigh": false
+          },
+          "result": "[0, 10] \u00b0C",
+          "text": "Reported 32 and 50 \u00b0F. [0, 10] \u00b0C. The reported endpoints retain their order and inclusion."
+        }
+      ]
+    },
+    {
+      "role": "SHOP",
+      "reply": "[0, 10] \u00b0C",
+      "operations": [
+        {
+          "op": "convert",
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "unit": "\u00b0C",
+          "bounds": {
+            "low": 0,
+            "high": 10,
+            "openLow": false,
+            "openHigh": false
+          },
+          "result": "[0, 10] \u00b0C",
+          "text": "Reported 32 and 50 \u00b0F. [0, 10] \u00b0C. The reported endpoints retain their order and inclusion."
+        }
+      ]
+    }
+  ],
+  "inputSha256": "99542242fa4c510ed197b08b4a419b4763b6d4fdaed875c021fe48ba52682edb"
+}

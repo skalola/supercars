@@ -1,0 +1,351 @@
+{
+  "node": "v20.20.2",
+  "platform": "darwin",
+  "arch": "arm64",
+  "measurements": [
+    {
+      "package": "Math.js",
+      "samples": [
+        {
+          "name": "Math.js",
+          "initializationMs": 413.044,
+          "workMs": 6.361,
+          "initRssDeltaBytes": 46235648,
+          "peakProcessRssKiB": 172576,
+          "results": {
+            "unitConversion": true,
+            "dimensionalRejection": true,
+            "expressionTree": true,
+            "simplification": true,
+            "linearSystem": [
+              [
+                2
+              ],
+              [
+                1
+              ]
+            ],
+            "substitution": true,
+            "positiveDomainRoot": [
+              3
+            ],
+            "decimalAddition": "0.3"
+          }
+        },
+        {
+          "name": "Math.js",
+          "initializationMs": 467.407,
+          "workMs": 6.828,
+          "initRssDeltaBytes": 47693824,
+          "peakProcessRssKiB": 174384,
+          "results": {
+            "unitConversion": true,
+            "dimensionalRejection": true,
+            "expressionTree": true,
+            "simplification": true,
+            "linearSystem": [
+              [
+                2
+              ],
+              [
+                1
+              ]
+            ],
+            "substitution": true,
+            "positiveDomainRoot": [
+              3
+            ],
+            "decimalAddition": "0.3"
+          }
+        },
+        {
+          "name": "Math.js",
+          "initializationMs": 477.492,
+          "workMs": 35.444,
+          "initRssDeltaBytes": 45219840,
+          "peakProcessRssKiB": 174480,
+          "results": {
+            "unitConversion": true,
+            "dimensionalRejection": true,
+            "expressionTree": true,
+            "simplification": true,
+            "linearSystem": [
+              [
+                2
+              ],
+              [
+                1
+              ]
+            ],
+            "substitution": true,
+            "positiveDomainRoot": [
+              3
+            ],
+            "decimalAddition": "0.3"
+          }
+        }
+      ]
+    },
+    {
+      "package": "interval-arithmetic",
+      "samples": [
+        {
+          "name": "interval-arithmetic",
+          "initializationMs": 20.357,
+          "workMs": 0.371,
+          "initRssDeltaBytes": 2228224,
+          "peakProcessRssKiB": 129824,
+          "results": {
+            "third": [
+              0.33333333333333326,
+              0.33333333333333337
+            ],
+            "pointThirdBelowExact": true,
+            "uncertainProduct": [
+              16.499999999999996,
+              32.50000000000001
+            ],
+            "repeatedOperandDifference": [
+              -2.0000000000000004,
+              2.0000000000000004
+            ],
+            "divisorCrossesZero": "unbounded hull"
+          }
+        },
+        {
+          "name": "interval-arithmetic",
+          "initializationMs": 6.554,
+          "workMs": 0.285,
+          "initRssDeltaBytes": 1769472,
+          "peakProcessRssKiB": 129552,
+          "results": {
+            "third": [
+              0.33333333333333326,
+              0.33333333333333337
+            ],
+            "pointThirdBelowExact": true,
+            "uncertainProduct": [
+              16.499999999999996,
+              32.50000000000001
+            ],
+            "repeatedOperandDifference": [
+              -2.0000000000000004,
+              2.0000000000000004
+            ],
+            "divisorCrossesZero": "unbounded hull"
+          }
+        },
+        {
+          "name": "interval-arithmetic",
+          "initializationMs": 7.155,
+          "workMs": 0.269,
+          "initRssDeltaBytes": 2064384,
+          "peakProcessRssKiB": 134272,
+          "results": {
+            "third": [
+              0.33333333333333326,
+              0.33333333333333337
+            ],
+            "pointThirdBelowExact": true,
+            "uncertainProduct": [
+              16.499999999999996,
+              32.50000000000001
+            ],
+            "repeatedOperandDifference": [
+              -2.0000000000000004,
+              2.0000000000000004
+            ],
+            "divisorCrossesZero": "unbounded hull"
+          }
+        }
+      ]
+    },
+    {
+      "package": "fast-check",
+      "samples": [
+        {
+          "name": "fast-check",
+          "initializationMs": 16.084,
+          "workMs": 602.947,
+          "initRssDeltaBytes": 6012928,
+          "peakProcessRssKiB": 194528,
+          "results": {
+            "seed": 823036,
+            "properties": {
+              "samePowerAfterScale": 300,
+              "independentPower": 300,
+              "wrongQuantity": 300,
+              "invalidDimension": 300,
+              "seriesPermutation": 300,
+              "positiveSeries": 300,
+              "positiveParallel": 300,
+              "twoIndependentDivisionEnclosures": 300,
+              "renamedReorderedMixedNetworks": 300
+            },
+            "deliberateFailedInvariant": {
+              "shrinks": 2,
+              "minimalOperands": [
+                1,
+                1
+              ],
+              "path": "0:0:0"
+            }
+          }
+        },
+        {
+          "name": "fast-check",
+          "initializationMs": 17.312,
+          "workMs": 578.649,
+          "initRssDeltaBytes": 5816320,
+          "peakProcessRssKiB": 189776,
+          "results": {
+            "seed": 823036,
+            "properties": {
+              "samePowerAfterScale": 300,
+              "independentPower": 300,
+              "wrongQuantity": 300,
+              "invalidDimension": 300,
+              "seriesPermutation": 300,
+              "positiveSeries": 300,
+              "positiveParallel": 300,
+              "twoIndependentDivisionEnclosures": 300,
+              "renamedReorderedMixedNetworks": 300
+            },
+            "deliberateFailedInvariant": {
+              "shrinks": 2,
+              "minimalOperands": [
+                1,
+                1
+              ],
+              "path": "0:0:0"
+            }
+          }
+        },
+        {
+          "name": "fast-check",
+          "initializationMs": 16.257,
+          "workMs": 628.579,
+          "initRssDeltaBytes": 5750784,
+          "peakProcessRssKiB": 184720,
+          "results": {
+            "seed": 823036,
+            "properties": {
+              "samePowerAfterScale": 300,
+              "independentPower": 300,
+              "wrongQuantity": 300,
+              "invalidDimension": 300,
+              "seriesPermutation": 300,
+              "positiveSeries": 300,
+              "positiveParallel": 300,
+              "twoIndependentDivisionEnclosures": 300,
+              "renamedReorderedMixedNetworks": 300
+            },
+            "deliberateFailedInvariant": {
+              "shrinks": 2,
+              "minimalOperands": [
+                1,
+                1
+              ],
+              "path": "0:0:0"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "package": "z3-solver",
+      "samples": [
+        {
+          "name": "z3-solver",
+          "initializationMs": 145.857,
+          "workMs": 1071.216,
+          "initRssDeltaBytes": 105889792,
+          "peakProcessRssKiB": 437120,
+          "results": {
+            "satisfiableButIncomplete": {
+              "status": "underdetermined",
+              "candidate": "1.0"
+            },
+            "fullyBound": {
+              "status": "unique",
+              "candidate": "36.0"
+            },
+            "inconsistent": {
+              "status": "unsat"
+            },
+            "forbiddenProcedure": "unsat",
+            "nonPolynomial": {
+              "outcome": "unknown",
+              "reason": "unknown"
+            },
+            "constrainedBudget": {
+              "milliseconds": 1,
+              "outcome": "unknown",
+              "reason": "timeout"
+            }
+          }
+        },
+        {
+          "name": "z3-solver",
+          "initializationMs": 120.588,
+          "workMs": 1481.254,
+          "initRssDeltaBytes": 105676800,
+          "peakProcessRssKiB": 441024,
+          "results": {
+            "satisfiableButIncomplete": {
+              "status": "underdetermined",
+              "candidate": "1.0"
+            },
+            "fullyBound": {
+              "status": "unique",
+              "candidate": "36.0"
+            },
+            "inconsistent": {
+              "status": "unsat"
+            },
+            "forbiddenProcedure": "unsat",
+            "nonPolynomial": {
+              "outcome": "unknown",
+              "reason": "unknown"
+            },
+            "constrainedBudget": {
+              "milliseconds": 1,
+              "outcome": "unknown",
+              "reason": "timeout"
+            }
+          }
+        },
+        {
+          "name": "z3-solver",
+          "initializationMs": 108.288,
+          "workMs": 1235.228,
+          "initRssDeltaBytes": 105971712,
+          "peakProcessRssKiB": 434688,
+          "results": {
+            "satisfiableButIncomplete": {
+              "status": "underdetermined",
+              "candidate": "1.0"
+            },
+            "fullyBound": {
+              "status": "unique",
+              "candidate": "36.0"
+            },
+            "inconsistent": {
+              "status": "unsat"
+            },
+            "forbiddenProcedure": "unsat",
+            "nonPolynomial": {
+              "outcome": "unknown",
+              "reason": "unknown"
+            },
+            "constrainedBudget": {
+              "milliseconds": 1,
+              "outcome": "unknown",
+              "reason": "timeout"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
