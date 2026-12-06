@@ -9,6 +9,7 @@ import { hashEnterpriseApiSecret } from "../../lib/enterprise/api-credentials";
 import { fixtureDatabase, PASSWORD, seedE2eFixtures, USERS } from "../../tests/e2e/fixtures";
 import { getE2eEnvironment } from "../../tests/e2e/environment";
 import { z } from "zod";
+import { ownsEvaluationListener } from "./evaluation-listener.mjs";
 
 const hash = (bytes: string | Buffer) => createHash("sha256").update(bytes).digest("hex");
 const questions = z
@@ -137,6 +138,7 @@ async function main() {
       )
     )
       throw Error("Port already in use");
+    const listenerNonce = randomUUID();
     server = spawn(
       process.execPath,
       [
@@ -156,6 +158,7 @@ async function main() {
           ...process.env,
           ...env,
           GROQ_API_KEY: "offline-intercept-only",
+          SCD_EVALUATION_LISTENER_NONCE: listenerNonce,
           MECHANIC_KNOWLEDGE_GRAPH: "1",
           MECHANIC_PROCEDURAL_REUSE: "1",
           MECHANIC_PROVIDER_ORGANIZATIONS: org,
@@ -169,15 +172,11 @@ async function main() {
     );
     for (let i = 0; i < 120; i++) {
       if (server.exitCode !== null) throw Error("Candidate server exited");
-      if (
-        await fetch(baseUrl + "/login").then(
-          (r) => r.ok,
-          () => false,
-        )
-      )
+      if (await ownsEvaluationListener(baseUrl, listenerNonce).catch(() => false))
         break;
       await delay(250);
     }
+    assert.ok(await ownsEvaluationListener(baseUrl, listenerNonce), "The current evaluation process does not own the listener");
     browser = await chromium.launch();
     const page = await browser.newPage({ baseURL: baseUrl });
     await page.route("**/*", (route) =>
@@ -235,6 +234,7 @@ async function main() {
     for (const arm of option === "--normal-only" ? ["normal"] : ["normal", "supplied"])
       for (const audience of ["OWNER", "SHOP"])
         for (const item of form) {
+          assert.ok(await ownsEvaluationListener(baseUrl, listenerNonce), "Evaluation listener changed before the next first attempt");
           const prompt =
             arm === "normal" ? item.question : "Reference: " + item.reference + "\n" + item.question;
           const prior = new Set((await readRuns()).map((r) => r.id));

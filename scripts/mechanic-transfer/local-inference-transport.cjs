@@ -10,6 +10,19 @@ if (
   throw Error("The local inference transport requires a disposable loopback database and dummy provider key");
 }
 const localFetch = globalThis.fetch;
+const listenerNonce = process.env.SCD_EVALUATION_LISTENER_NONCE;
+if (listenerNonce) {
+  const { Server } = require("node:http");
+  const emit = Server.prototype.emit;
+  Server.prototype.emit = function (event, ...args) {
+    if (event === "request" && args[0].url === "/.well-known/scd-evaluation-listener") {
+      args[1].writeHead(200, { "Cache-Control": "no-store", "Content-Type": "text/plain" });
+      args[1].end(listenerNonce);
+      return true;
+    }
+    return emit.call(this, event, ...args);
+  };
+}
 globalThis.fetch = async (input, init) => {
   const req = new Request(input, init);
   const url = new URL(req.url);
