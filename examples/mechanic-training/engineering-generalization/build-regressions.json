@@ -1,0 +1,22 @@
+{
+  "runtimeCandidate": "05e7e16848df814abbf8d3128525f1073d672b54",
+  "workingCheckout": {
+    "tests": 1338,
+    "pass": 1338,
+    "fail": 0,
+    "skipped": 0,
+    "rawTapSha256": "33e27f521e9c847dc6c09f2815926f75570f31d4ca4383c7fb6a7ce798fde5b7"
+  },
+  "frozenExport": {
+    "tests": 1087,
+    "pass": 1086,
+    "fail": 0,
+    "skipped": 1,
+    "rawTapSha256": "e0fe8a6cef2dd769f7dca0ac63b5e5c4e5f3a2924945c37c339a2b68fe47a721"
+  },
+  "exportSkip": "Historical candidate Git object unavailable in git archive; the same named test passed in the working checkout.",
+  "productionBuild": {
+    "exit": 0,
+    "logSha256": "6eee63ceaececf50bc03a560b6e74b21286129f82392e26f9d273cc59b06ccd0"
+  }
+}
