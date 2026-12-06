@@ -13,6 +13,7 @@ const side = (label: string) => label.includes("l") ? "left" : "right";
 export function frontWheelMove(text: string) {
   const line = text.replace(/^(?:wheel (?:change|exchange)|completed move|wheels moved):\s*/, "").replace(/(<->|->|↔|→)/g, " $1 ").replace(/\s+/g, " ").trim();
   if (/^(?:the |both |the two )?front (?:wheel assemblies|wheels|tires|tyres) (?:traded|swapped|exchanged|switched) (?:places|positions|sides)$/.test(line)) return "exchange";
+  if (/^(?:(?:we|i|the shop) )?moved (?:both |the (?:two )?)front (?:wheel assemblies|wheels|tires|tyres) (?:left to right|side[- ]to[- ]side)(?: (?:in|using) (?:an approved|a permitted) test)?$/.test(line)) return "exchange";
   const pair = swap.exec(line) ?? doubleArrow.exec(line);
   if (pair && side(pair[1]) !== side(pair[2])) return "exchange";
   const labels = listed.exec(line);

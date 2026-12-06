@@ -1,3 +1,4 @@
+import { stationaryRotation } from "./stationary-rotation";
 import { interpretDiagnosticTest } from "./diagnostic-test-interpretation";
 import { localizationEvidence } from "./localization-evidence";
 import { linkedShaftSpeed, shaftTurnRelationship } from "./shaft-turn-relationship";
@@ -234,7 +235,7 @@ function workshopComparison(report: string, question: string, updates: readonly 
   if (validity) return validity;
   const brake = brakePressureRelief(facts, ask, replies);
   if (brake) return brake;
-  const reviewed = comparativeWorkshopInquiry(facts, ask, replies) ?? cylinderLeakReportInquiry(facts, ask, replies) ?? (!replies.length ? unloadedPathReport(facts, ask) : undefined);
+  const reviewed = comparativeWorkshopInquiry(facts, ask, replies) ?? cylinderLeakReportInquiry(facts, ask, replies) ?? (!replies.length ? stationaryRotation(facts, ask) ?? unloadedPathReport(facts, ask) : undefined);
   if (reviewed) return { ...reviewed, topic: "MEASUREMENT" };
   const feedback = !replies.length && workshopDrivetrainFeedback(facts, ask);
   if (feedback) return { ...feedback, topic: "MEASUREMENT", urgency: "UNDETERMINED" };

@@ -43,6 +43,7 @@ export function frontTireExchange(statements: string[]) {
   let laterObservationRecorded = false, invoice = false;
   let namedPull = false, hasCard = false;
   let swapped = false, level = false, repeat = false;
+  let relative: "reversed" | "unchanged" | undefined;
   let before: string | undefined, after: string | undefined;
   let slopeChanged = false;
   const controls = new WorkshopComparisonControls("wheel");
@@ -130,6 +131,16 @@ export function frontTireExchange(statements: string[]) {
       swapped = true;
       continue;
     }
+    // A relative observation records the relationship even when neither compass side is known.
+    const relation = /^(?:the |our |my )?(?:steering )?pull (reversed|changed direction|switched sides|stayed the same|stayed on the same side)(?: (?:after the (?:swap|exchange)|afterward))?(?: on the same (?:flat|level) (?:road|surface|stretch|lane))?(?: with (?:tire |tyre )?pressures matched)?$/.exec(line);
+    if (relation) {
+      if (!swapped || relative) return;
+      relative = relation[1].startsWith("stayed") ? "unchanged" : "reversed";
+      laterObservationRecorded = namedPull = true;
+      level ||= surface.test(line);
+      repeat ||= repeated.test(line);
+      continue;
+    }
     const locationFirst = /^on (a|the) ((?:level|flat|same) (?:road|lane|stretch|surface)),? (.+)$/.exec(line);
     const located = locationFirst ? `${locationFirst[3]} on ${locationFirst[1]} ${locationFirst[2]}` : line;
     const observation = located.replace(/ (?:later|on the (?:second|next) (?:run|pass))$/, "");
@@ -204,10 +215,15 @@ export function frontTireExchange(statements: string[]) {
       question: conditions.changed ? `With the ${conditions.changed} held at specification, which way did it pull before and after a permitted exchange on the same level stretch?`
         : "What did the shop observe before and after the exchange on the same level stretch?", ...conditions.clarification, sources };
   }
-  if (!before || !after) return { title: "Compare the pull before and after the exchange", detail: "Swapping the front pair changes their positions.",
+  if (relative && before && after && (relative === "unchanged") !== (before === after)) return {
+    title: "Clarify the pull direction on each run", detail: "The recorded directions disagree with the reported change after the exchange.",
+    question: "Which direction did the steering pull on each pass?", sources };
+  if (!relative && (!before || !after)) return { title: "Compare the pull before and after the exchange", detail: "Swapping the front pair changes their positions.",
     question: `Which way did the vehicle pull ${!before ? "before" : "after"} the front wheels were exchanged?`, sources };
-  if (!level || !repeat) return { title: "Confirm the road condition", detail: `The pull was ${before} before the exchange and ${after} afterward. Road slope can also change steering pull.`,
+  const observed = before && after ? `The pull was ${before} before the exchange and ${after} afterward.`
+    : relative === "reversed" ? "The pull changed direction after the exchange." : "The pull kept the same direction after the exchange.";
+  if (!level || !repeat) return { title: "Confirm the road condition", detail: `${observed} Road slope can also change steering pull.`,
     question: "Were both checks on the same level stretch under comparable conditions?", confirmation: "both checks were on the same level surface", sources };
-  if (before === after) return { title: "The pull stayed on the same side", detail: `It pulled ${before} in both runs. The exchange did not isolate a front tire as the source of the pull. Have the shop check road, tire and chassis contributions before selecting a part.`, sources };
-  return { title: "The pull follows the front tire positions", detail: `It pulled ${before} before the exchange and ${after} afterward on the same level surface. That implicates the front tire/wheel pair. Both moved, so this test alone cannot identify which one. A shop can isolate the individual assembly with a permitted comparison against a known-good one.`, sources };
+  if (relative === "unchanged" || (before && before === after)) return { title: "The pull stayed on the same side", detail: `${before && after ? `It pulled ${before} in both runs.` : observed} The exchange did not isolate a front tire as the source of the pull. Have the shop check road, tire and chassis contributions before selecting a part.`, sources };
+  return { title: "The pull follows the front tire positions", detail: `${before && after ? `It pulled ${before} before the exchange and ${after} afterward on the same level surface.` : observed} That implicates the front tire/wheel pair. Both moved, so this test alone cannot identify which one. Alignment needs its own measurement. A shop can isolate the individual assembly with a permitted comparison against a known-good one.`, sources };
 }
