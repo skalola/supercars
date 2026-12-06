@@ -32,7 +32,7 @@ export function requestedComparison(turns: readonly string[], readings: NumericO
     return report.slice(preceding,q.start);
   });
   // The reference's physical site must match the measured site when both are named.
-  const sites = (s: string) => s.toLowerCase().match(/\b(?:inlet|outlet|upstream|downstream|left|right|front|rear|feed|return)\b/g) ?? [];
+  const sites = (s: string): string[] => s.toLowerCase().match(/\b(?:inlet|outlet|upstream|downstream|left|right|front|rear|feed|return)\b/g) ?? [];
   const roles = prefixes.map(suppliedRole);
   const percent = /\bpercent(?:age)?\b|%/i.test(question);
   if (!roles[0] && !roles[1]) {
