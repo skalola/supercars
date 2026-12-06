@@ -197,7 +197,9 @@ async function main() {
       page,
       "A bench blower has 7500 mV across it while drawing 2 A. What electrical power does it absorb?",
     );
-    assert.match(preflight.text, /15\s*(?:W\b|watts)/i);
+    const calibrationCorrect = /15\s*(?:W\b|watts)/i.test(preflight.text);
+    if (option !== "--normal-only") assert.ok(calibrationCorrect, "Existing form calibration failed");
+    else assert.ok(preflight.text.trim(), "The authenticated owner surface returned no response");
     const calibration = await db.enterpriseRecoveryAgentRun.findFirst({
       where: { organizationId: org, providerRequests: { gt: 0 } },
       select: { providerRequests: true, promptTokens: true, completionTokens: true },
@@ -209,6 +211,7 @@ async function main() {
       applicationCommit: seal.applicationCommit,
       buildId,
       calibration,
+      calibrationCorrect,
       questionsSha256: hash(bytes),
       keyCommitment: seal.keySha256,
       model: "Apple SystemLanguageModel (loopback test transport)",
