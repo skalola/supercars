@@ -35,7 +35,7 @@ export function circuitMeasurementGuidance(observations: readonly string[]): Con
   const latestFacts = circuitReportFacts(latest, id);
   const facts = previous && !latestFacts.hasReport ? circuitReportFacts(scope, id) : latestFacts;
   if (method === "RESISTANCE") {
-    const givenResistance = /\b(?:resistor|shunt)\b/i.test(latest) &&
+    const givenResistance = /(?:\b(?:ohms?|Ω)\s+resistors?\b|\bresistors?\b.{0,70}\b(?:rated|marked|specified)\b|\bshunt\b.{0,80}\bresistance (?:is|stays|remains)\b)/i.test(latest) &&
       !/ohmmeter|meter (?:set|on)|probe|continuity|energized ohms|(?:measur\w*|check\w*|test\w*) (?:the |its )?resistance/i.test(latest);
     if (givenResistance && (asksForNetworkResistance(observations) ||
         /\b(?:how (?:many volts|much voltage)|what voltage)\b/i.test(latest))) return;
