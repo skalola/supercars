@@ -16,7 +16,8 @@ test("shaft readings from separate operating points cannot supply a physical rat
     followUp: "Same scan frame: input 1400 rpm and output 700 rpm." });
   assert.match(recheck.result.answer ?? "", /2:1/);
   const matched = q.replace("Tuesday", "Monday");
-  assert.ok(planChoices([matched]).choices.some(c => c.startsWith("ratio ")));
+  assert.ok(!planChoices([matched]).choices.some(c => c.startsWith("ratio ")));
+  assert.ok(planChoices(["Same scan frame: input 1200 rpm and output 400 rpm. What is the measured gear ratio?"]).choices.some(c => c.startsWith("ratio ")));
 });
 
 test("time separation limits simultaneous results but permits an explicit change over time", () => {
@@ -69,4 +70,27 @@ test("derived power and slip interpretations explain why incompatible samples ca
   const slip = "Input speed was 1500 rpm on Monday. Output was 500 rpm on Tuesday. Is that evidence of clutch slip?";
   assert.deepEqual(planChoices([slip]).choices, []);
   assert.match(review(slip).explanation, /simultaneously/);
+});
+
+test("instantaneous calculations exclude changes of test conditions between readings", () => {
+  for (const transition of ["I lowered the test load.", "The throttle changed.", "Several minutes later,"]) {
+    const inquiry = "Input measured 1914 rev/min. " + transition + " Output measured 638 rev/min. What is the actual gear ratio?";
+    assert.deepEqual(planChoices([inquiry]).choices, []);
+    assert.match(review(inquiry).explanation, /simultaneous|same scan frame/);
+  }
+  const q = "The circuit draws 800 mA. I adjusted the load. It now has 12 V across it. What electrical power is it using?";
+  assert.deepEqual(planChoices([q]).choices, []);
+  const past = "The pressure was 200 kPa. I adjusted the load. It is now 240 kPa. What was the difference in kPa?";
+  assert.ok(planChoices([past]).choices.some(c => c.startsWith("difference ")));
+});
+
+test("a denied or hypothetical transition does not taint a paired sample", () => {
+  for (const note of ["I never moved the throttle.", "If I changed the load the current might vary.", "I did not change the load."]) {
+    const pair = "Same scan frame: input 1650 rpm. " + note + " Output was 550 rev/min. What is the measured gear ratio?";
+    assert.ok(planChoices([pair]).choices.includes("ratio q0 q1"), note);
+  }
+  const unverified = "Input was 1650 rpm. Output was 550 rpm. What is the measured ratio?";
+  assert.ok(!planChoices([unverified]).choices.some(c => c.startsWith("ratio ")));
+  const newEvent = ["I logged 10500 mV across the heater.", "I raised the load.", "I logged 2 A. What electrical power is it using?"];
+  assert.deepEqual(planChoices(newEvent).choices, []);
 });

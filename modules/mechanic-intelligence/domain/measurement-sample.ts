@@ -1,11 +1,29 @@
 import { timeSample, differentEvents, workshopComparisonPair } from "./workshop-comparison-pair";
 import { engineeringObservations, type NumericObservation } from "./engineering-perception";
-import { workshopReport } from "./workshop-report";
+import { locatedWorkshopReport, workshopReport } from "./workshop-report";
 import { requestedElectricalUnit, asksForDiagnosticInterpretation } from "./engineering-question";
 import { calculateEngineering } from "./engineering-tools";
 import { mechanic100Sources } from "./mechanic-100-sources";
 import { transmissionServiceEvidence } from "./mechanical-measurement-evidence";
 
+// Label samples by the last observed change of test conditions. Intermediate
+// narrative sentences need no numeric reading to mark the end of a sample.
+const operatingChange = /\b(?:(?:mov(?:e|ed)|chang(?:e|ed)|open(?:ed)?|clos(?:e|ed)|rais(?:e|ed)|lower(?:ed)?|increas(?:e|ed)|decreas(?:e|ed)|adjust(?:ed)?|releas(?:e|ed))\s+(?:(?:the|its|our|my|test)\s+){0,2}(?:throttle|load|gear|pedal|speed|setpoint)|(?:throttle|load|gear|speed|setpoint)\s+(?:changed|increased|decreased|rose|fell)|(?:much|some time|moments?|seconds?|minutes?|hours?) later|(?:on|during|in) (?:a different|another|the next) (?:run|pass|cycle|shift|frame))\b/g;
+function latestOperatingChange(turns: readonly string[], reading: NumericObservation) {
+  for (let turn = reading.turn; turn >= 0; turn--) {
+    const limit = turn === reading.turn ? reading.start : turns[turn].length;
+    const segments = locatedWorkshopReport(turns[turn]);
+    for (const segment of segments.reverse()) {
+      if (segment.start >= limit || segment.role !== "observation") continue;
+      const before = segment.text.slice(0, limit - segment.start);
+      for (const match of [...before.matchAll(operatingChange)].reverse()) {
+        const prefix = before.slice(0, match.index).split(/[,;]|\b(?:but|then)\b/).at(-1) ?? "";
+        if (/\b(?:not|never|didn't|hadn't|wasn't|without|might|would|could|planned to|supposed to)\b/.test(prefix)) continue;
+        return turn + ":" + (segment.start + match.index);
+      }
+    }
+  }
+}
 // Keep labels on their own observation. A number in a later question is never a measured speed.
 export function measurementSample(turns: readonly string[], reading: NumericObservation) {
   const text = turns[reading.turn];
@@ -22,6 +40,7 @@ export function measurementSample(turns: readonly string[], reading: NumericObse
   return {
     turn: reading.turn,
     clauseStart: start,
+    operatingChange: latestOperatingChange(turns, reading),
     // A bare numbered label identifies a test site without establishing its component type.
     numberedSite: explicit(/#\s*\d+\b/g)?.replace(/\s+/g, ""),
     ...timeSample(clause),
@@ -31,9 +50,25 @@ export function measurementSample(turns: readonly string[], reading: NumericObse
 }
 
 export function separateSamples(a: ReturnType<typeof measurementSample>, b: ReturnType<typeof measurementSample>) {
+  if (a.operatingChange !== b.operatingChange) return true;
   if (a.turn === b.turn && a.clauseStart === b.clauseStart) return false;
   const aFirst = a.turn !== b.turn ? a.turn < b.turn : a.clauseStart < b.clauseStart;
   return aFirst ? differentEvents(a, b) : differentEvents(b, a);
+}
+
+export function shaftPairingConfirmed(turns: readonly string[], first: NumericObservation, second: NumericObservation) {
+  // Scope pairing evidence to the sentences containing these two readings.
+  // A proposed recheck or a different pair in the conversation cannot supply it.
+  const pairing = /\b(?:simultaneous(?:ly)?|(?:same|one|single) (?:scan frame|sample|snapshot|instant|operating point|steady hold)|(?:captured|logged|recorded|measured) (?:them |both )?together|at the same time)\b/;
+  for (const turn of new Set([first.turn, second.turn])) {
+    const local = [first, second].filter(r => r.turn === turn);
+    for (const span of locatedWorkshopReport(turns[turn])) {
+      if (span.role !== "observation" || !local.some(r => r.start >= span.start && r.end <= span.end)) continue;
+      const match = pairing.exec(span.text);
+      if (match && !/\b(?:not|never|weren't|wasn't|without)\b[^,;]*$/.test(span.text.slice(0, match.index))) return true;
+    }
+  }
+  return false;
 }
 
 export function unmatchedShaftRatio(report: string, question: string) {
@@ -45,8 +80,15 @@ export function unmatchedShaftRatio(report: string, question: string) {
   const speeds = engineeringObservations(turns).filter(q => q.unit === "rpm");
   if (speeds.length !== 2) return;
   const [a, b] = speeds.map(q => measurementSample(turns, q));
-  if (!a.shaft || !b.shaft || (a.shaft === "output") === (b.shaft === "output") || !separateSamples(a, b)) return;
-  return shaftRecheck(asksSlip);
+  if (!a.shaft || !b.shaft || (a.shaft === "output") === (b.shaft === "output")) return;
+  if (separateSamples(a, b)) return shaftRecheck(asksSlip);
+  if (!shaftPairingConfirmed(turns, speeds[0], speeds[1])) {
+    return {
+      title: "Confirm whether these speeds were measured together",
+      detail: "An input-to-output ratio requires simultaneous shaft speeds. Were both readings captured in the same scan frame at the operating point of interest?",
+      urgency: "UNDETERMINED" as const, sources: [],
+    };
+  }
 }
 
 function shaftRecheck(asksSlip: boolean) {

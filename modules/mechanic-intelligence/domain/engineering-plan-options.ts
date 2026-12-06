@@ -1,7 +1,7 @@
 import { compositeToolCatalog, reportedCommonReference, reportedLoad } from "./engineering-composite-tools";
 import { timedVolumeOperands } from "./timed-volume";
 import { continuedWorkshopComparison, workshopComparisonPair } from "./workshop-comparison-pair";
-import { measurementSample, separateSamples } from "./measurement-sample";
+import { measurementSample, separateSamples, shaftPairingConfirmed } from "./measurement-sample";
 import { asksForDiagnosticInterpretation, reportingFieldUnit, requestedElectricalUnit } from "./engineering-question";
 import { asksAboutSeries } from "./ordered-readings";
 import { calculateEngineering, applicableEngineeringTools, ENGINEERING_DISCOVERY_LIMITS, type EngineeringAudience } from "./engineering-tools";
@@ -31,7 +31,7 @@ export function planChoices(turns: readonly string[], audience: EngineeringAudie
     const operands = ids.flatMap(id => samples.has(id) ? [samples.get(id)!] : []);
     // A requested change over time can legitimately compare separate runs. An instantaneous
     // result cannot. A diagnostic speed comparison also cannot mix fuel-trim banks.
-    const instantaneous = ["power", "resistance", "voltage", "current", "loaded_path"].includes(op) || wantsRatio || qualitative;
+    const instantaneous = ["power", "resistance", "voltage", "current", "ratio", "loaded_path"].includes(op) || wantsRatio || qualitative;
     if (operands.some((a, i) => operands.slice(i + 1).some(b =>
       (instantaneous && separateSamples(a, b))
       || (qualitative && trimInquiry && a.bank && b.bank && a.bank !== b.bank)))) return;
@@ -145,6 +145,7 @@ export function planChoices(turns: readonly string[], audience: EngineeringAudie
             if (!timedVolumeOperands(span.text, local)) return;
           }
           if (asksForFaultEvidence && new Set(args.map(q => samples.get(q.id)?.numberedSite).filter(Boolean)).size > 1) return;
+          if (tool.id === "ratio" && !shaftPairingConfirmed(turns, args[0], args[1])) return;
           if (tool.id === "ratio" && wantsRatio && args.some((q, i) =>
             new RegExp(i === 0 ? "\\boutput\\b" : "\\b(?:input|turbine)\\b", "i").test(label(q)))) return;
           if (calculateEngineering(tool.id, args, requestedUnit).ok)
