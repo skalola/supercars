@@ -32,24 +32,44 @@ function conflictCandidates(spans: readonly Span[]) {
       (s.turn > 0 && /inconsistent|different reading|disagree|not reproducible/i.test(s.text)),
   );
 }
+// Discovery and validation share the same conditions. A proposed method may be
+// ignored without losing an unrelated verified calculation or source finding.
+function eligibleMethods(turns: readonly string[], readings: ReturnType<typeof planChoices>["readings"],
+  branches: ReturnType<typeof branchOptions>) {
+  const text = turns.join(" ");
+  const matches: Record<keyof typeof cognitiveSkills, boolean> = {
+    shared_dependency: branches.some(b => b.method === "shared_dependency"),
+    loaded_supply: readings.some(q => calculateEngineering("convert", [q], "V").ok),
+    command_feedback: /command|request|feedback/i.test(text),
+    identify_layout: /layout|option|diagram|configuration|which|variant/i.test(text),
+    release_travel: /clutch|disengag/i.test(text),
+    compare_axes: /axis|axes|bore|diameter|out.of.round/i.test(text),
+    relative_motion: /motion|mov(e|ing)|play|revers|backlash/i.test(text),
+    isolate_force: /force|imbalance/i.test(text),
+    delivery: hasDeliveryContext(turns),
+  };
+  return Object.keys(matches).filter(id => matches[id as keyof typeof matches]);
+}
+
 export function prepareCognitiveSelection(
   turns: readonly string[],
   passages: readonly KnowledgePassage[],
   audience: "OWNER" | "SHOP",
 ) {
-  const { choices, readings, spans, label } = planChoices(turns);
+  const { choices, readings, spans, label } = planChoices(turns, audience);
   const choice = (options: string[]) => ({ type: "string", enum: options });
-  const linked = linkedGraphPairs(passages);
+  const linked = audience === "SHOP" ? linkedGraphPairs(passages) : [];
   const branches = branchOptions(turns);
   const askForDiagnosis =
     /why|how (?:can|would|could)|cause|next|distinguish|isolate|separate|diagnos|fault/i.test(turns.at(-1) ?? "");
-  const alternatives = askForDiagnosis ? branches : [];
+  const methods = eligibleMethods(turns, readings, branches);
+  const alternatives = askForDiagnosis ? branches.filter(b => methods.includes(b.method)) : [];
 
   const p = {
     ...(alternatives.length ? { prediction: choice(["none", ...alternatives.map((b) => b.id)]) } : {}),
     ...(linked.length ? { link: choice(["none", ...linked.map((pair) => pair.id)]) } : {}),
     calculation: choice(["none", ...choices]),
-    method: choice(["none", ...Object.keys(cognitiveSkills).filter(method => method !== "delivery" || hasDeliveryContext(turns))]),
+    method: choice(["none", ...methods]),
     passage: choice(["none", ...passages.map((_, i) => "e" + i)]),
     contradiction: choice(["none", ...conflictCandidates(spans).map((s) => s.id)]),
     facts: {
@@ -104,7 +124,7 @@ export function applyCognitiveSelection(
 ) {
   const s = cognitiveSelectionSchema.safeParse(raw);
   if (!s.success) return null;
-  const { choices, readings, spans, ref, underLoad, spanOf, requestedUnit, qualitative } = planChoices(turns);
+  const { choices, readings, spans, ref, underLoad, spanOf, requestedUnit, qualitative } = planChoices(turns, audience);
   const p = s.data;
   const facts: CognitiveFact[] = [];
   const fact = (kind: CognitiveFact["kind"], s: Span | undefined) => {
@@ -185,19 +205,11 @@ export function applyCognitiveSelection(
   if (p.link && p.link !== "none" && (!linked || linked.cause !== evidence[0] || audience !== "SHOP")) return null;
   if (linked) evidence.push(linked.action);
   const text = turns.join(" ");
+  const branches = branchOptions(turns);
+  const methods = eligibleMethods(turns, readings, branches);
   // A selected conditional branch specifies its parent method unambiguously.
-  const requestedBranch = branchOptions(turns).find((b) => b.id === p.prediction);
+  const requestedBranch = branches.find((b) => b.id === p.prediction);
   let method = p.method === "none" && requestedBranch ? requestedBranch.method : p.method;
-  if (method === "shared_dependency" && !branchOptions(turns).some((b) => b.method === method)) method = "none";
-  if (method === "loaded_supply" && !readings.some((q) => calculateEngineering("convert", [q], "V").ok))
-    method = "none";
-  if (method === "command_feedback" && !/command|request|feedback/i.test(text)) method = "none";
-  if (method === "identify_layout" && !/layout|option|diagram|configuration|which|variant/i.test(text))
-    method = "none";
-  if (method === "release_travel" && !/clutch|disengag/i.test(text)) method = "none";
-  if (method === "compare_axes" && !/axis|axes|bore|diameter|out.of.round/i.test(text)) method = "none";
-  if (method === "relative_motion" && !/motion|mov(e|ing)|play|revers|backlash/i.test(text)) method = "none";
-  if (method === "isolate_force" && !/force|imbalance/i.test(text)) method = "none";
   if (
     steps.some(
       (s) =>
@@ -211,7 +223,7 @@ export function applyCognitiveSelection(
     /fuel/i.test(text)
   )
     method = "delivery";
-  if (method === "delivery" && !hasDeliveryContext(turns)) method = "none";
+  if (!methods.includes(method)) method = "none";
   // A request for an arithmetic result alone does not warrant unsolicited diagnostic checks.
   if (
     steps.length &&
@@ -287,7 +299,7 @@ export function reviewCognitiveSelection(turns: readonly string[], raw: unknown,
   const parsed = cognitiveSelectionSchema.safeParse(raw);
   if (!parsed.success) return {result:null, status:"EXECUTION_FAILURE" as const, reason:"SELECTION_SCHEMA_INVALID"};
   const selected = parsed.data;
-  const {spans, choices} = planChoices(turns);
+  const {spans, choices} = planChoices(turns, audience);
   if (selected.facts.some(f => f.kind === "contradiction")) return {result:null,status:"INVALID_ENGINEERING" as const,reason:"UNBOUND_CONTRADICTION"};
   const validFacts = selected.facts.filter(f => spans.some(s => s.id === f.span) && f.kind !== "contradiction");
   const nominated = {
