@@ -1,12 +1,13 @@
 // Supply public receipts and a private directory containing the precommitted keys and grading marks.
-// node scripts/mechanic-transfer/grade-tool-panel.mjs <panel> <private> [--worksheet <group>]
+// node scripts/mechanic-transfer/grade-tool-panel.mjs <panel> <private> [--worksheet <group> | --group <group>]
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const [directory, privateDirectory, mode, onlyGroup] = process.argv.slice(2);
-assert.ok(directory && privateDirectory && (!mode || mode === "--worksheet" && onlyGroup), "Supply public and private directories and optionally --worksheet <group>");
+assert.ok(directory && privateDirectory && (!mode || ["--worksheet","--group"].includes(mode) && onlyGroup), "Supply public and private directories and optionally --worksheet <group>");
+const worksheet = mode === "--worksheet";
 const digest = bytes => createHash("sha256").update(bytes).digest("hex");
 const groups = onlyGroup ? [onlyGroup] : ["field", "extension", "controls"];
 const audiences = ["OWNER", "SHOP"];
@@ -36,7 +37,7 @@ for (const group of groups) {
   assert.deepEqual(Object.keys(key.tools).sort(), domains);
   const summary = { questionsSha256: seal.questionsSha256, keySha256: seal.keySha256, receiptSha256: digest(raw) };
   forms[group] = summary;
-  const annotations = mode ? null : JSON.parse(privateLoad("grades.json"));
+  const annotations = worksheet ? null : JSON.parse(privateLoad("grades.json"));
   if (annotations) {
     assert.deepEqual(annotations.sources, summary);
     assert.equal(annotations.decisions.length, 16);
@@ -75,7 +76,7 @@ for (const group of groups) {
     const row = { group, audience, domain, expected, operations, exactToolSet: false,
       requiredOperationsExecuted: expectedOps.every(op => operations.includes(op)), ms };
     row.exactToolSet = row.requiredOperationsExecuted && operations.every(op => expectedOps.includes(op));
-    if (mode) {
+    if (worksheet) {
       results.push({ ...row, request, criterion: key.criteria[domain], critical: key.critical.includes(domain), text,
         httpStatus: reply.httpStatus, disposition: shop?.disposition, traces });
     } else {
@@ -107,7 +108,7 @@ for (const group of groups) {
     }
   }
 }
-if (mode) console.log(JSON.stringify({ sources: forms[onlyGroup], rows: results }, null, 2));
+if (worksheet) console.log(JSON.stringify({ sources: forms[onlyGroup], rows: results }, null, 2));
 else {
   const totals = {};
   for (const audience of audiences) {
