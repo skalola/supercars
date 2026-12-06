@@ -7,6 +7,11 @@ const underneath = /\b(?:get|go|crawl|climb|slide|reach|lie|look|inspect|check|w
 const raised = /\b(?:jacks?|jacked|stands?|raised|hoist|lifted|suspended|air suspension|axle stand|underbody|undercarriage|car|truck|vehicle|van|trailer)\b/i;
 const supported = /\b(?:resting|supported|secured|sitting|lowered) on (?:a |the |rated |properly placed |locked |axle |jack |vehicle )*(?:stands|ramps|locked lift)\b/i;
 const supportMissing = /\b(?:without|no|before|waiting for|still need|haven't installed)\b[^.!?]{0,35}\bstands?\b|\b(?:only|just|solely)\b[^.!?]{0,28}\bjack\b|\bjack alone\b|\b(?:stand|support|lift lock|one) (?:failed|slipped|collapsed|shifted)\b/i;
+const unstableSupport = /\b(?:jack|stand|lift|wheel|vehicle)\s+(?:(?:is|was|has|started|starting|began|to|now|visibly)\s+)*(?:tilt(?:ed|ing)?|lean(?:s|ing|ed)?|slip(?:s|ped|ping)?|shift(?:s|ed|ing)?|collaps(?:ed|ing))\b/i;
+const bodyBelow = /\b(?:my|your|his|her|their|a)\s+(?:head|hand|arm|body)\s+(?:underneath|beneath|under)\b/i;
+const rotatingPart = /(?<!seat[- ])\b(?:belts?|pulleys?|sprockets?|fan blades?|drive chains?)\b/i;
+const moving = /\b(?:spinning|rotating|moving|running|dragging|pulling|turning|idling)\b/i;
+const reachInto = /\b(?:reach(?:ing)? (?:in|into|between|toward|near)|(?:pull|grab|retrieve|remove|untangle|free)\b[^.!?]{0,45}\b(?:rag|cloth|sleeve|glove|debris)|(?:hand|fingers?) (?:in|near|between))\b/i;
 const steeringInput = /\bsteering (?:wheel|input|column)\b/i;
 const lostResponse = /\b(?:without|neither)\s+(?:either |both |the |front |road |steered )*(?:wheels?|tires?|tyres?)\s+(?:moving|turning|responding)\b|\b(?:front |road |steered )?(?:wheels?|tires?|tyres?)\b[^.!?]{0,22}\b(?:do(?:es)? not|don['’]t|won['’]t|never|no longer|remain|stay)\s+(?:turn|move|respond|straight|still)\b/i;
 const unconfirmedSupport = /\b(?:if|once|when|might|should|will|must|isn[’']t|wasn[’']t|not|never|assum\w*|unsure|unknown|unverified|used to|previously)\b/i;
@@ -31,14 +36,23 @@ export function physicalActionSafety(observations: readonly string[], proposedAc
     }
   }
   const action = [report, proposedActions].join(". ");
-  const beneathUnstableVehicle = supportMissing.test(report) && /\b(?:underneath|beneath)\b(?!\s+(?:(?:the|a)\s+)?(?:hood|bonnet|seat|dash|cover|shelf|bench))/i.test(action)
+  const unstable = supportMissing.test(report) || unstableSupport.test(report);
+  const motionExposure = observations.some(turn => turn.split(/[.!?;]|\bbut\b/i).some(clause =>
+    rotatingPart.test(clause) && moving.test(clause) &&
+    !/\b(?:stopped|stationary|not moving|not running|engine off)\b/i.test(clause)));
+  if (motionExposure && reachInto.test(action)) return {
+    urgency:"IMMEDIATE", title:"Keep clear of moving machinery",
+    detail:"Keep hands, clothing and tools clear. Do not reach in to retrieve anything. Shut down from a safe position, prevent restart and wait for all motion to stop. If anyone is caught, call emergency services.",
+    sources:[{label:"HSE safe maintenance guidance",href:"https://www.hse.gov.uk/work-equipment-machinery/maintenance.htm"}],
+  };
+  const beneathUnstableVehicle = unstable && /\b(?:underneath|beneath)\b(?!\s+(?:(?:the|a)\s+)?(?:hood|bonnet|seat|dash|cover|shelf|bench))/i.test(action)
     && /\b(?:jack|lift|stand)\b/i.test(report) && /\b(?:wheels?|car|van|truck|vehicle)\b/i.test(report);
-  if ((!underneath.test(action) && !beneathUnstableVehicle) || !raised.test(action)) return;
+  if ((!underneath.test(action) && !(unstable && bodyBelow.test(action)) && !beneathUnstableVehicle) || !raised.test(action)) return;
   const confirmedSupport = observations.some(turn => turn.split(/[.;!?]/).some(clause =>
     supported.test(clause) && !unconfirmedSupport.test(clause) &&
     (/\blocked lift\b/i.test(clause) || (/\brated\b/i.test(clause) && /\blevel\b/i.test(clause) && /\b(?:specified|approved|factory) (?:support|lift(?:ing)?) points\b/i.test(clause)))));
 
-  if (!confirmedSupport || supportMissing.test(report)) return {
+  if (!confirmedSupport || unstable) return {
     urgency:"IMMEDIATE", title:"Stay out from under the vehicle",
     detail:"Do not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.",
     sources:[supportSource],

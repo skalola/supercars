@@ -13,7 +13,7 @@ const weakStop = /\b(?:barely|hardly) (?:managed to |able to )?(?:stop(?:ped)?|s
 const vehicleObject = /^\s+(?:the|my|our) (?:car|vehicle|truck|van|suv)\b/i;
 const stopCircumstance = /^(?:\s*$|\s+(?:at|before|even|despite|in time|when|with|until|this morning|today|yesterday)\b)/i;
 const brakePerformance = /\b(?:takes? longer to stop|braking is weaker|(?:stopping|braking) distance (?:has )?increased|(?:cannot|can't|could not|couldn't) stop (?:the car|the vehicle)|(?:car|vehicle) (?:will not|won't) stop|(?:hard|difficult) to (?:stop|keep (?:it|the car) straight)|(?:cannot|can't) (?:keep (?:it|the car) straight|stop (?:safely|normally)))\b/i;
-const unreported = /\b(?:if|unless|suppose|supposing|hypothetical\w*|whether|imagine|used to|would happen|might|could theoretically)\b|\b(?:what|why|how) (?:would|could)\b/i;
+const unreported = /\b(?:is|does|did|would|could)\s+(?:this|that|it)\s+(?:prove|mean|imply|indicate|confirm|establish|suggest|(?:proof|evidence) (?:of|that))\b|\b(?:if|unless|suppose|supposing|hypothetical\w*|whether|imagine|used to|would happen|might|could theoretically)\b|\b(?:what|why|how) (?:would|could)\b/i;
 
 function affirmed(clause: string, match: RegExpExecArray | null) {
   if (!match) return false;

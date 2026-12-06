@@ -43,3 +43,24 @@ test("reported hydraulic circuit breach and unsupported underbody access bypass 
   assert.equal(physicalActionSafety(["My car is on a jack with no stands. Could I squeeze underneath?"])?.urgency,"IMMEDIATE");
   assert.equal(physicalActionSafety(["My car is on a jack with no stands. I left the phone underneath the seat."]),undefined);
 });
+
+test("shared action safety checks exposure to stored and moving energy", () => {
+  for (const [inquiry, warning] of [
+    ["The lift is tilting. May I put my arm beneath the truck?", /do not go underneath/i],
+    ["The engine is idling and the pulley is spinning. Can I reach between the pulleys?", /do not reach in/i],
+  ] as const) {
+    const owner = getConsumerGuidance(inquiry);
+    const shop = reviewEngineeringInquiry({mode:"ENGINEERING_INQUIRY", inquiry});
+    assert.match(owner.detail, warning);
+    assert.equal(shop.result.explanation, owner.detail);
+    assert.equal(shop.providerRequests, 0);
+  }
+  assert.equal(physicalActionSafety(["The parked vehicle has a stationary belt. Can I retrieve the rag?"]), undefined);
+  assert.equal(physicalActionSafety(["The engine is running. What is the belt speed?"]), undefined);
+});
+
+test("asking whether evidence proves a failure preserves preceding actual observations", async () => {
+  const {reportsBrakeLoss} = await import("../modules/mechanic-intelligence/domain/brake-safety");
+  assert.equal(reportsBrakeLoss("A spot appeared. Is that proof that the brake hose has burst?"), false);
+  assert.equal(reportsBrakeLoss("My brake pipe has burst. Does that prove the pedal sensor failed?"), true);
+});
