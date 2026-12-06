@@ -84,15 +84,17 @@ export function reviewEngineeringInquiry(input: Inquiry, vehicle?: Configuration
     ? chooseExamAnswer(initial.stem, initial.choices, answer.title, answer.equivalentAnswers, answer.serviceDecision) : undefined;
   const missing = answer?.question ? `${answer.detail} ${answer.question}` : "The supplied observations do not establish a supported engineering relationship.";
   const inquiry = update?.stem ?? initial.stem;
-  const subject = manualInquiryKind(inquiry) === "WORKSHOP_COMPARISON" ? workshopComparisonSubject(inquiry) : undefined;
-  if (!initial.choices && (subject || (!answer && !references.length))) {
+  const kind = manualInquiryKind(inquiry);
+  const subject = kind === "WORKSHOP_COMPARISON" ? workshopComparisonSubject(inquiry) : undefined;
+  if (!initial.choices && (subject || (!answer && (!references.length || asksForManualExplanation(kind))))) {
     const passage = retrieve(inquiry);
     if (subject && passage?.comparisonSubject === subject)
       return { mode: input.mode, providerRequests: 0, result: { disposition: "ANSWERED" as const,
         answer: "Compare measurements under matched conditions", explanation: passage.text, sources: [passage.source] } };
-    if (passage && !subject) {
+    // A supplied method can accompany an operating question. Use only an independently
+    // retrieved, published principle for that question when a reference is present.
+    if (passage && !subject && (!references.length || passage.operatingPrinciple)) {
       const sources = [passage.source];
-      const kind = manualInquiryKind(inquiry);
       const inference = kind === "INPUT_OUTPUT" && manualInputOutputAnswer(inquiry, passage.text);
       if (inference) return { mode: input.mode, providerRequests: 0,
         result: { disposition: "ANSWERED" as const, answer: inference.title, explanation: inference.detail, sources } };

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { verifyWorkshopRelationships } from "../modules/mechanic-intelligence/infrastructure/knowledge/workshop-relationships";
 import { workshopComparisonSubject } from "../modules/mechanic-intelligence/domain/workshop-relationship-index";
+import { reviewEngineeringInquiry } from "../modules/mechanic-intelligence/application/review-engineering-inquiry";
 import { findArmyManualPassage } from "../modules/mechanic-intelligence/infrastructure/army-manual-retrieval";
 
 test("workshop edition binds each competency to conditions and a pinned source or link-only reference", () => {
@@ -30,4 +31,15 @@ test("only reported incompatible samples nominate a workshop relationship", () =
     "At idle I recorded left bank trim. At raised speed I recorded bank 2 trim. Does this establish a leak?",
   ]) assert.equal(workshopComparisonSubject(other), undefined);
   assert.equal(findArmyManualPassage(q), null);
+});
+
+test("an attached reference does not displace a verified operating principle in the shop response", () => {
+  const inquiry = {mode:"ENGINEERING_INQUIRY" as const, inquiry:"How do voltage drops in a series circuit relate to the supply voltage?",
+    reference:"A supplied method is not a publication receipt."};
+  const source = {label:"Test edition", href:"https://example.org/series"};
+  const passage = {heading:"Series circuit", text:"Voltage drops along the path add to its applied voltage.", source};
+  assert.equal(reviewEngineeringInquiry(inquiry, undefined, () => passage).result.disposition, "ABSTAIN");
+  const result = reviewEngineeringInquiry(inquiry, undefined, () => ({...passage, operatingPrinciple:true})).result;
+  assert.equal(result.explanation, passage.text);
+  assert.deepEqual(result.sources, [source]);
 });

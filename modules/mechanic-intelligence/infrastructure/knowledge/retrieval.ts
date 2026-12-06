@@ -1,3 +1,4 @@
+import { readInquiryMessage } from "../../domain/inquiry-context";
 import { workshopComparisonSubject, workshopTheorySubject } from "../../domain/workshop-relationship-index";
 import { operatingPrincipleSubject } from "../../domain/operating-principle-index";
 import { directUnitConversion } from "../../domain/engineering-perception";
@@ -154,6 +155,12 @@ export async function adjacentPublished(
 }
 
 export async function lookupAgentKnowledge(inquiry: string, context: KnowledgeContext) {
+  // User-provided references are not observations or search authority. Search the
+  // actual question for a display passage, preserving ordinary multiple-choice handling.
+  if (inquiry.length <= 500 && inquiry.startsWith("Reference:")) {
+    const parsed = readInquiryMessage(inquiry);
+    if (!parsed.choices) inquiry = parsed.stem;
+  }
   // Disabled rollout preserves the previously shipped civilian manual paths only.
   if (process.env.MECHANIC_KNOWLEDGE_GRAPH !== "1") {
     if (context.channel === "B2B_API" && context.provider) return null;

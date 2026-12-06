@@ -50,6 +50,8 @@ test("machine acquisition and supplier revision lifecycle preserve exact support
         statement: "Synthetic pressure circuit code fixture.",
         locator: "lab",
         author: "test",
+        reviewer: "independent-fixture-reviewer",
+        reviewedAt: new Date(),
         digest: randomUUID(),
         affirmed: true,
         status: "PUBLISHED",

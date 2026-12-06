@@ -76,6 +76,17 @@ async function main() {
       }
       console.log(JSON.stringify({channel, normal, supplied, controls, lookupQueries:queries}));
     }
+    const firstPublished = published.find(row => row.subject === first.subject)!;
+    const originalRow = { where: {id:firstPublished.id} };
+    // A machine publication must carry the verifier receipt. Ordinary authors still
+    // require an independent reviewer. Neither state can be created accidentally.
+    await assert.rejects(prisma.mechanicAssertion.update({...originalRow, data:{reviewNote:null}}), /constraint/);
+    await assert.rejects(prisma.mechanicAssertion.update({...originalRow, data:{author:"fixture"}}), /constraint/);
+    const restricted = source.approvedUses.filter(use => use !== "B2B_API" && use !== "PROVIDER_CONTEXT");
+    await prisma.mechanicKnowledgeSource.update({where:{id:source.id},data:{approvedUses:restricted}});
+    assert.equal((await lookupAgentKnowledge(cases[0][0], {channel:"CONSUMER_DISPLAY"}))?.assertionId, firstPublished.id);
+    assert.equal(await lookupAgentKnowledge(cases[0][0], {channel:"B2B_API"}), null);
+    for (const channel of channels) assert.deepEqual(await cognitivePassages([cases[0][0]], {channel}), []);
     await revokeGraphSource(source.id);
     for (const channel of channels) {
       for (const [question, label] of cases.filter(c => c[1])) {
