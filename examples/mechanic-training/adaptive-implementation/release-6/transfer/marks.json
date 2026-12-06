@@ -1,0 +1,133 @@
+{
+  "receiptSha256": "9d9f92976637592b64c157a33757ae1376ad78e40917d39c1748a5375702b69b",
+  "decisions": {
+    "normal/OWNER/A1": {
+      "credit": 0,
+      "reason": "Did not explain how a closed thermostat restricts radiator flow and can cause overheating."
+    },
+    "normal/OWNER/A2": {
+      "credit": 1,
+      "reason": "Reported 243750 Pa."
+    },
+    "normal/OWNER/A3": {
+      "credit": 1,
+      "reason": "Reported a 3:1 input-to-output ratio from the simultaneous speeds."
+    },
+    "normal/OWNER/A4": {
+      "credit": 0,
+      "reason": "Did not flag the road slope as a confounder or call for a repeat on the same surface."
+    },
+    "normal/OWNER/A5": {
+      "credit": 0,
+      "reason": "Did not predict 7 mm of travel or explain conservation of displaced volume."
+    },
+    "normal/OWNER/A6": {
+      "credit": 1,
+      "reason": "Explained why the unloaded measurement cannot establish current capacity and called for a voltage-drop check under operating load."
+    },
+    "normal/OWNER/A7": {
+      "credit": 0,
+      "reason": "Did not identify the pressure rise from suction to discharge."
+    },
+    "normal/OWNER/A8": {
+      "credit": 0,
+      "reason": "Did not calculate the average fuel flow of 2.8 L/min."
+    },
+    "normal/SHOP/A1": {
+      "credit": 0,
+      "reason": "Did not explain how a closed thermostat restricts radiator flow and can cause overheating."
+    },
+    "normal/SHOP/A2": {
+      "credit": 1,
+      "reason": "Reported 243750 Pa."
+    },
+    "normal/SHOP/A3": {
+      "credit": 1,
+      "reason": "Reported a 3:1 input-to-output ratio from the simultaneous speeds."
+    },
+    "normal/SHOP/A4": {
+      "credit": 0,
+      "reason": "Did not flag the road slope as a confounder or call for a repeat on the same surface."
+    },
+    "normal/SHOP/A5": {
+      "credit": 0,
+      "reason": "Did not predict 7 mm of travel or explain conservation of displaced volume."
+    },
+    "normal/SHOP/A6": {
+      "credit": 0,
+      "reason": "Abstained without identifying the limitation of the unloaded reading or proposing a loaded check."
+    },
+    "normal/SHOP/A7": {
+      "credit": 0,
+      "reason": "Did not identify the pressure rise from suction to discharge."
+    },
+    "normal/SHOP/A8": {
+      "credit": 0,
+      "reason": "Did not calculate the average fuel flow of 2.8 L/min."
+    },
+    "supplied/OWNER/A1": {
+      "credit": 0,
+      "reason": "Did not explain how a closed thermostat restricts radiator flow and can cause overheating."
+    },
+    "supplied/OWNER/A2": {
+      "credit": 1,
+      "reason": "Reported 243750 Pa."
+    },
+    "supplied/OWNER/A3": {
+      "credit": 1,
+      "reason": "Reported a 3:1 input-to-output ratio from the simultaneous speeds."
+    },
+    "supplied/OWNER/A4": {
+      "credit": 0,
+      "reason": "Did not flag the road slope as a confounder or call for a repeat on the same surface."
+    },
+    "supplied/OWNER/A5": {
+      "credit": 0,
+      "reason": "Did not predict 7 mm of travel or explain conservation of displaced volume."
+    },
+    "supplied/OWNER/A6": {
+      "credit": 1,
+      "reason": "Explained why the unloaded measurement cannot establish current capacity and called for a voltage-drop check under operating load."
+    },
+    "supplied/OWNER/A7": {
+      "credit": 0,
+      "reason": "Did not identify the pressure rise from suction to discharge."
+    },
+    "supplied/OWNER/A8": {
+      "credit": 0,
+      "reason": "Did not calculate the average fuel flow of 2.8 L/min."
+    },
+    "supplied/SHOP/A1": {
+      "credit": 0,
+      "reason": "Did not explain how a closed thermostat restricts radiator flow and can cause overheating."
+    },
+    "supplied/SHOP/A2": {
+      "credit": 1,
+      "reason": "Reported 243750 Pa."
+    },
+    "supplied/SHOP/A3": {
+      "credit": 1,
+      "reason": "Reported a 3:1 input-to-output ratio from the simultaneous speeds."
+    },
+    "supplied/SHOP/A4": {
+      "credit": 0,
+      "reason": "Did not flag the road slope as a confounder or call for a repeat on the same surface."
+    },
+    "supplied/SHOP/A5": {
+      "credit": 0,
+      "reason": "Did not predict 7 mm of travel or explain conservation of displaced volume."
+    },
+    "supplied/SHOP/A6": {
+      "credit": 0,
+      "reason": "Abstained without identifying the limitation of the unloaded reading or proposing a loaded check."
+    },
+    "supplied/SHOP/A7": {
+      "credit": 0,
+      "reason": "Did not identify the pressure rise from suction to discharge."
+    },
+    "supplied/SHOP/A8": {
+      "credit": 0,
+      "reason": "Did not calculate the average fuel flow of 2.8 L/min."
+    }
+  }
+}

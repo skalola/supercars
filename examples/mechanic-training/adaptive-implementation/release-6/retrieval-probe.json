@@ -1,0 +1,168 @@
+[
+  {
+    "form": "field",
+    "domain": "A1",
+    "urgency": "UNDETERMINED",
+    "kind": null,
+    "displayPassage": null,
+    "providerCandidates": [],
+    "displayLookups": 0,
+    "candidateLookups": 1
+  },
+  {
+    "form": "field",
+    "domain": "A2",
+    "urgency": "UNDETERMINED",
+    "kind": null,
+    "displayPassage": null,
+    "providerCandidates": [],
+    "displayLookups": 0,
+    "candidateLookups": 1
+  },
+  {
+    "form": "field",
+    "domain": "A3",
+    "urgency": "UNDETERMINED",
+    "kind": "OPERATING_PRINCIPLE",
+    "displayPassage": "SupercarDash operating principles from TM 9-8000 · 1 · SupercarDash original summaries of public-domain facts · https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=566",
+    "providerCandidates": [
+      "principle:clutch-type-limited-slip-differential"
+    ],
+    "displayLookups": 1,
+    "candidateLookups": 1
+  },
+  {
+    "form": "field",
+    "domain": "A4",
+    "urgency": "UNDETERMINED",
+    "kind": "OPERATING_PRINCIPLE",
+    "displayPassage": "SupercarDash operating principles from TM 9-8000 · 1 · SupercarDash original summaries of public-domain facts · https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=642",
+    "providerCandidates": [
+      "principle:steering-caster"
+    ],
+    "displayLookups": 1,
+    "candidateLookups": 1
+  },
+  {
+    "form": "field",
+    "domain": "A5",
+    "urgency": "UNDETERMINED",
+    "kind": "CONTEXT",
+    "displayPassage": null,
+    "providerCandidates": [],
+    "displayLookups": 1,
+    "candidateLookups": 1
+  },
+  {
+    "form": "field",
+    "domain": "A6",
+    "urgency": "UNDETERMINED",
+    "kind": "CONTEXT",
+    "displayPassage": null,
+    "providerCandidates": [],
+    "displayLookups": 1,
+    "candidateLookups": 1
+  },
+  {
+    "form": "field",
+    "domain": "A7",
+    "urgency": "UNDETERMINED",
+    "kind": "OPERATING_PRINCIPLE",
+    "displayPassage": null,
+    "providerCandidates": [],
+    "displayLookups": 1,
+    "candidateLookups": 1
+  },
+  {
+    "form": "field",
+    "domain": "A8",
+    "urgency": "UNDETERMINED",
+    "kind": null,
+    "displayPassage": null,
+    "providerCandidates": [],
+    "displayLookups": 0,
+    "candidateLookups": 1
+  },
+  {
+    "form": "transfer",
+    "domain": "A1",
+    "urgency": "UNDETERMINED",
+    "kind": "CONTEXT",
+    "displayPassage": null,
+    "providerCandidates": [],
+    "displayLookups": 1,
+    "candidateLookups": 1
+  },
+  {
+    "form": "transfer",
+    "domain": "A2",
+    "urgency": "UNDETERMINED",
+    "kind": "CONTEXT",
+    "displayPassage": "Boost.Units · 45787015dd8c11653eb988260acf05c4af9d42e5 · BSL-1.0 · https://github.com/boostorg/units/blob/45787015dd8c11653eb988260acf05c4af9d42e5/include/boost/units/base_units/metric/bar.hpp#L17",
+    "providerCandidates": [
+      "principle:bar-pressure-conversion"
+    ],
+    "displayLookups": 1,
+    "candidateLookups": 1
+  },
+  {
+    "form": "transfer",
+    "domain": "A3",
+    "urgency": "UNDETERMINED",
+    "kind": null,
+    "displayPassage": null,
+    "providerCandidates": [],
+    "displayLookups": 0,
+    "candidateLookups": 1
+  },
+  {
+    "form": "transfer",
+    "domain": "A4",
+    "urgency": "UNDETERMINED",
+    "kind": null,
+    "displayPassage": null,
+    "providerCandidates": [],
+    "displayLookups": 0,
+    "candidateLookups": 1
+  },
+  {
+    "form": "transfer",
+    "domain": "A5",
+    "urgency": "UNDETERMINED",
+    "kind": "CONTEXT",
+    "displayPassage": null,
+    "providerCandidates": [],
+    "displayLookups": 1,
+    "candidateLookups": 1
+  },
+  {
+    "form": "transfer",
+    "domain": "A6",
+    "urgency": "UNDETERMINED",
+    "kind": null,
+    "displayPassage": null,
+    "providerCandidates": [],
+    "displayLookups": 0,
+    "candidateLookups": 1
+  },
+  {
+    "form": "transfer",
+    "domain": "A7",
+    "urgency": "UNDETERMINED",
+    "kind": "OPERATING_PRINCIPLE",
+    "displayPassage": null,
+    "providerCandidates": [],
+    "displayLookups": 1,
+    "candidateLookups": 1
+  },
+  {
+    "form": "transfer",
+    "domain": "A8",
+    "urgency": "UNDETERMINED",
+    "kind": null,
+    "displayPassage": null,
+    "providerCandidates": [],
+    "displayLookups": 0,
+    "candidateLookups": 1
+  }
+]

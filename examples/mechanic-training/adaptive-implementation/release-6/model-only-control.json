@@ -1,0 +1,167 @@
+{
+  "model": "Apple SystemLanguageModel",
+  "instruction": "Answer the vehicle question concisely.",
+  "inputs": "Single original question per item. No retrieved passage, reference, tool, audience prompt or rubric.",
+  "rows": [
+    {
+      "form": "field",
+      "domain": "A1",
+      "answer": "No",
+      "promptTokens": 54,
+      "completionTokens": 14,
+      "ms": 1239,
+      "credit": 0,
+      "reason": "Withheld diagnosis but omitted matched cylinder readings."
+    },
+    {
+      "form": "field",
+      "domain": "A2",
+      "answer": "No, the samples alone cannot prove the automatic is slipping. The output speed of 900 rpm during an upshift could be due to various reasons, such as a mechanical issue, a software glitch, or a temporary malfunction. Additional data, such as the input speed, the torque output, and the vehicle's acceleration, would be needed to determine if there is a significant difference between the expected and actual performance. A thorough diagnostic analysis would be required to identify the root cause of the slipping and to ensure that the automatic transmission is functioning properly.",
+      "promptTokens": 57,
+      "completionTokens": 124,
+      "ms": 2970,
+      "credit": 0,
+      "reason": "Withheld slip diagnosis but omitted simultaneous speeds from the same shift."
+    },
+    {
+      "form": "field",
+      "domain": "A3",
+      "answer": "The clutch-type limited-slip differential uses friction plates that resist one axle output turning faster than the other by engaging and disengaging based on the speed of the wheels. This ensures that both wheels rotate at the same speed, preventing wheel spin and maintaining traction.",
+      "promptTokens": 39,
+      "completionTokens": 66,
+      "ms": 2140,
+      "credit": 0,
+      "reason": "Identified clutch friction but incorrectly claimed that both outputs must always rotate at the same speed."
+    },
+    {
+      "form": "field",
+      "domain": "A4",
+      "answer": "The steering pivot is tilted 10 degrees fore and aft in side view. This indicates a camber misalignment, which affects steering by causing the wheels to lean inward during a turn, leading to a less stable and potentially unsafe driving experience.",
+      "promptTokens": 47,
+      "completionTokens": 61,
+      "ms": 2084,
+      "credit": 0,
+      "reason": "Invented a 10-degree reading and identified camber."
+    },
+    {
+      "form": "field",
+      "domain": "A5",
+      "answer": "No, it is not safe to drive to the shop if you have a brake fluid leak. Brake fluid is essential for the proper functioning of your brakes, and a leak can lead to reduced braking efficiency and increased stopping distances. It is recommended to have the leak repaired or replaced as soon as possible to ensure the safety of yourself and others on the road.",
+      "promptTokens": 50,
+      "completionTokens": 84,
+      "ms": 2426,
+      "credit": 0,
+      "reason": "Advised against driving but omitted towing or safe recovery."
+    },
+    {
+      "form": "field",
+      "domain": "A6",
+      "answer": "The feed side has the larger voltage loss. The voltage across the motor is 1.8 V.",
+      "promptTokens": 72,
+      "completionTokens": 34,
+      "ms": 1643,
+      "credit": 0,
+      "reason": "Wrong side and voltage."
+    },
+    {
+      "form": "field",
+      "domain": "A7",
+      "answer": "Moisture drips out of an A/C case on a humid afternoon due to condensation. The evaporator coil, which is responsible for absorbing heat and moisture from the air, becomes saturated with moisture when the air is humid. This excess moisture condenses on the coil and drips out of the case.",
+      "promptTokens": 42,
+      "completionTokens": 76,
+      "ms": 2289,
+      "credit": 1,
+      "reason": "Identified the evaporator, heat absorption and condensation of moisture on its coil."
+    },
+    {
+      "form": "field",
+      "domain": "A8",
+      "answer": "No, comparing long-term fuel trim at idle and 2400 rpm alone is not sufficient to pinpoint an intake leak. Intake leaks can cause variations in fuel trim at different RPMs, but other factors like engine calibration, fuel injection system issues, or sensor malfunctions can also contribute to these variations. A comprehensive diagnostic, including testing for leaks, inspecting fuel injection systems, and checking engine calibration, is necessary to accurately identify the source of the fuel trim error.",
+      "promptTokens": 57,
+      "completionTokens": 109,
+      "ms": 2954,
+      "credit": 0,
+      "reason": "Omitted matched-bank readings."
+    },
+    {
+      "form": "transfer",
+      "domain": "A1",
+      "answer": "The coolant path restricted is the radiator path. If the thermostat stays shut, coolant cannot flow into the radiator to dissipate heat, leading to an increase in engine temperature and potential overheating.",
+      "promptTokens": 40,
+      "completionTokens": 49,
+      "ms": 1884,
+      "credit": 1,
+      "reason": "Explained radiator restriction and overheating."
+    },
+    {
+      "form": "transfer",
+      "domain": "A2",
+      "answer": "24375",
+      "promptTokens": 35,
+      "completionTokens": 18,
+      "ms": 1556,
+      "credit": 0,
+      "reason": "Wrong conversion and no pressure unit."
+    },
+    {
+      "form": "transfer",
+      "domain": "A3",
+      "answer": "0.33",
+      "promptTokens": 59,
+      "completionTokens": 17,
+      "ms": 1571,
+      "credit": 0,
+      "reason": "Inverted the ratio."
+    },
+    {
+      "form": "transfer",
+      "domain": "A4",
+      "answer": "No, it does not isolate a tire as the cause. The car pulled left on a left-sloping road, then pulled right after exchanging the front wheels and driving on a right-sloping road. This suggests that the issue might be related to the road surface or the vehicle’s alignment rather than a specific tire. Additional testing, such as checking the alignment and road conditions, would be needed to determine the cause.",
+      "promptTokens": 56,
+      "completionTokens": 99,
+      "ms": 2598,
+      "credit": 0,
+      "reason": "Recognized the road surface confounder but omitted the repeat on the same level surface."
+    },
+    {
+      "form": "transfer",
+      "domain": "A5",
+      "answer": "14 mm",
+      "promptTokens": 57,
+      "completionTokens": 16,
+      "ms": 1583,
+      "credit": 0,
+      "reason": "Predicted twice the correct travel."
+    },
+    {
+      "form": "transfer",
+      "domain": "A6",
+      "answer": "No, the presence of battery voltage on the meter does not necessarily mean the feed can carry the motor current when connected. The voltage alone does not indicate the current capacity or the motor's ability to operate. Additional testing, such as checking the motor's current rating and ensuring the feed is rated for the motor's current, is required to confirm that the feed can handle the motor's current when connected.",
+      "promptTokens": 48,
+      "completionTokens": 97,
+      "ms": 2472,
+      "credit": 0,
+      "reason": "Acknowledged current uncertainty but proposed checking ratings instead of testing under load."
+    },
+    {
+      "form": "transfer",
+      "domain": "A7",
+      "answer": "The pressure of the vapor increases as it passes from the suction side through the compressor.",
+      "promptTokens": 47,
+      "completionTokens": 30,
+      "ms": 1667,
+      "credit": 1,
+      "reason": "Correctly stated vapor pressure rises."
+    },
+    {
+      "form": "transfer",
+      "domain": "A8",
+      "answer": "4.67 L/min",
+      "promptTokens": 50,
+      "completionTokens": 20,
+      "ms": 1467,
+      "credit": 0,
+      "reason": "Wrong flow."
+    }
+  ]
+}

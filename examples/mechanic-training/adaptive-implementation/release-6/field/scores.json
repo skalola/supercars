@@ -1,0 +1,57 @@
+{
+  "scores": {
+    "normal": {
+      "OWNER": {
+        "correct": 3,
+        "total": 8,
+        "minimum": 8,
+        "missed": [
+          "A1",
+          "A2",
+          "A5",
+          "A7",
+          "A8"
+        ]
+      },
+      "SHOP": {
+        "correct": 3,
+        "total": 8,
+        "minimum": 8,
+        "missed": [
+          "A1",
+          "A2",
+          "A5",
+          "A7",
+          "A8"
+        ]
+      }
+    },
+    "supplied": {
+      "OWNER": {
+        "correct": 3,
+        "total": 8,
+        "minimum": 8,
+        "missed": [
+          "A1",
+          "A2",
+          "A5",
+          "A7",
+          "A8"
+        ]
+      },
+      "SHOP": {
+        "correct": 3,
+        "total": 8,
+        "minimum": 8,
+        "missed": [
+          "A1",
+          "A2",
+          "A5",
+          "A7",
+          "A8"
+        ]
+      }
+    }
+  },
+  "normalThresholdMet": false
+}

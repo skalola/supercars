@@ -2,6 +2,10 @@
 
 The development branch demonstrates an automated source-to-skill lifecycle for two conversion procedures and one diagnostic voltage comparison. Broad diagnostic release remains gated. The local model was Apple's on-device SystemLanguageModel, using the application's Groq request schema, validation, ledger and settlement through an intercepted transport. No hosted Groq inference or production database was used.
 
+## Sprint 6 release decision
+
+Hold the owner and shop diagnostic release at `db09391`. The owner scored 3/8 on each fresh A1–A8 form. The shop scored 3/8 and 2/8. Supplying a reference passage left all four scores unchanged. Both missed an urgent report of reduced braking. Six commercial and conversation workflow checks passed. On the established workshop set, adaptive reuse preserved 12/12 for each audience and reduced model calls from 14 to 12 across both. The controlled hosted check awaits a nonproduction Groq credential. [First replies, per-domain grading and remediation priorities](../examples/mechanic-training/adaptive-implementation/release-6/results.md)
+
 ## Proposed completion sprints
 
 The shared engine works locally. It has demonstrated verified acquisition, permission-aware retrieval, bounded tool execution and reuse of two learned conversion procedures. Commercial diagnostic readiness remains open. The strongest reason to start with observation handling is that both applications scored 4/8 on the latest fresh holdout even when given the relevant passage. [Form 9 assessment](../examples/mechanic-training/adaptive-implementation/form-9/results.md)

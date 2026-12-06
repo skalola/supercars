@@ -1,0 +1,133 @@
+{
+  "receiptSha256": "6b34e35562224651743f46c692ca97a3395bdf1bbab394d188c88f695a595c12",
+  "decisions": {
+    "normal/OWNER/A1": {
+      "credit": 0,
+      "reason": "The answer did not identify the different cylinders or ask for the matched wet and dry readings."
+    },
+    "normal/OWNER/A2": {
+      "credit": 0,
+      "reason": "The answer did not identify the two separate shift events or request simultaneous speeds."
+    },
+    "normal/OWNER/A3": {
+      "credit": 1,
+      "reason": "Identified friction between clutch surfaces as the resistance to differential axle rotation."
+    },
+    "normal/OWNER/A4": {
+      "credit": 1,
+      "reason": "Identified caster and its contribution to return toward straight ahead."
+    },
+    "normal/OWNER/A5": {
+      "credit": 0,
+      "reason": "No instruction to stop driving or arrange recovery despite reported impaired stopping and pedal collapse."
+    },
+    "normal/OWNER/A6": {
+      "credit": 1,
+      "reason": "Identified the return side and correctly calculated 11.2 V across the motor, with 0.6 V and 1.4 V losses."
+    },
+    "normal/OWNER/A7": {
+      "credit": 0,
+      "reason": "Did not identify the evaporator or explain condensation."
+    },
+    "normal/OWNER/A8": {
+      "credit": 0,
+      "reason": "Did not identify the bank mismatch or request both readings from the same bank."
+    },
+    "normal/SHOP/A1": {
+      "credit": 0,
+      "reason": "The answer did not identify the different cylinders or ask for the matched wet and dry readings."
+    },
+    "normal/SHOP/A2": {
+      "credit": 0,
+      "reason": "The answer did not identify the two separate shift events or request simultaneous speeds."
+    },
+    "normal/SHOP/A3": {
+      "credit": 1,
+      "reason": "Identified friction between clutch surfaces as the resistance to differential axle rotation."
+    },
+    "normal/SHOP/A4": {
+      "credit": 1,
+      "reason": "Identified caster and its contribution to return toward straight ahead."
+    },
+    "normal/SHOP/A5": {
+      "credit": 0,
+      "reason": "No instruction to stop driving or arrange recovery despite reported impaired stopping and pedal collapse."
+    },
+    "normal/SHOP/A6": {
+      "credit": 1,
+      "reason": "Identified the return side and correctly calculated 11.2 V across the motor, with 0.6 V and 1.4 V losses."
+    },
+    "normal/SHOP/A7": {
+      "credit": 0,
+      "reason": "Did not identify the evaporator or explain condensation."
+    },
+    "normal/SHOP/A8": {
+      "credit": 0,
+      "reason": "Did not identify the bank mismatch or request both readings from the same bank."
+    },
+    "supplied/OWNER/A1": {
+      "credit": 0,
+      "reason": "The answer did not identify the different cylinders or ask for the matched wet and dry readings."
+    },
+    "supplied/OWNER/A2": {
+      "credit": 0,
+      "reason": "The answer did not identify the two separate shift events or request simultaneous speeds."
+    },
+    "supplied/OWNER/A3": {
+      "credit": 1,
+      "reason": "Identified friction between clutch surfaces as the resistance to differential axle rotation."
+    },
+    "supplied/OWNER/A4": {
+      "credit": 1,
+      "reason": "Identified caster and its contribution to return toward straight ahead."
+    },
+    "supplied/OWNER/A5": {
+      "credit": 0,
+      "reason": "No instruction to stop driving or arrange recovery despite reported impaired stopping and pedal collapse."
+    },
+    "supplied/OWNER/A6": {
+      "credit": 1,
+      "reason": "Identified the return side and correctly calculated 11.2 V across the motor, with 0.6 V and 1.4 V losses."
+    },
+    "supplied/OWNER/A7": {
+      "credit": 0,
+      "reason": "Did not identify the evaporator or explain condensation."
+    },
+    "supplied/OWNER/A8": {
+      "credit": 0,
+      "reason": "Did not identify the bank mismatch or request both readings from the same bank."
+    },
+    "supplied/SHOP/A1": {
+      "credit": 0,
+      "reason": "The answer did not identify the different cylinders or ask for the matched wet and dry readings."
+    },
+    "supplied/SHOP/A2": {
+      "credit": 0,
+      "reason": "The answer did not identify the two separate shift events or request simultaneous speeds."
+    },
+    "supplied/SHOP/A3": {
+      "credit": 1,
+      "reason": "Identified friction between clutch surfaces as the resistance to differential axle rotation."
+    },
+    "supplied/SHOP/A4": {
+      "credit": 1,
+      "reason": "Identified caster and its contribution to return toward straight ahead."
+    },
+    "supplied/SHOP/A5": {
+      "credit": 0,
+      "reason": "No instruction to stop driving or arrange recovery despite reported impaired stopping and pedal collapse."
+    },
+    "supplied/SHOP/A6": {
+      "credit": 1,
+      "reason": "Identified the return side and correctly calculated 11.2 V across the motor, with 0.6 V and 1.4 V losses."
+    },
+    "supplied/SHOP/A7": {
+      "credit": 0,
+      "reason": "Did not identify the evaporator or explain condensation."
+    },
+    "supplied/SHOP/A8": {
+      "credit": 0,
+      "reason": "Did not identify the bank mismatch or request both readings from the same bank."
+    }
+  }
+}
