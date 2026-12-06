@@ -1,3 +1,4 @@
+import { workshopObservations } from "./workshop-observations";
 import { cylinderLeakFindings } from "./cylinder-leak-findings";
 import { workshopReport } from "./workshop-report";
 import type { ConsumerGuidance } from "./consumer-guidance";
@@ -252,6 +253,15 @@ export function cylinderSealingGuidance(stem: string, earlier?: string): Consume
 }
 
 export function cylinderLeakReportInquiry(report: string, question: string, updates: readonly string[]) {
+  if (!updates.length && /\b(?:rings?|sealing|compression)\b/.test(question) && /\b(?:prove|confirm|compare|conclude|indicate|mean|show)\b/.test(question)
+    && /\bwet\b/.test(report) && workshopReport(report).length === 2) {
+    const [initial, retest] = workshopObservations([report]).facts;
+    if (initial?.test === "compression" && retest?.test === "compression" && initial.status === "observed" && retest.status === "observed"
+      && initial.condition !== "wet" && retest.condition === "wet" && initial.position !== retest.position) {
+      return guidance(evidence.cranking, "The compression readings came from different cylinders",
+        `The first result belongs to cylinder ${initial.position} and the wet result belongs to cylinder ${retest.position}. That comparison cannot establish ring sealing in either cylinder. Compare dry and wet readings on the same cylinder under the prescribed cranking conditions.`);
+    }
+  }
   if (!updates.length && /leak[- ]?down|leakage test/.test(report)) {
     const pending = unperformedLeakageTest(report + ". " + question);
     if (pending) return pending;

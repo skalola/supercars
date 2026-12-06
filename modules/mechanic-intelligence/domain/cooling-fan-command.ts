@@ -2,6 +2,7 @@ import { hvacEvidence } from "./hvac-evidence";
 import { hvacSources } from "./hvac-sources";
 import { coolingEvidence } from "./cooling-evidence";
 import { coolingSources } from "./cooling-sources";
+import { workshopObservations } from "./workshop-observations";
 import { workshopReport } from "./workshop-report";
 
 const fan = "(?:(?:electric |cooling |radiator |condenser )*fan)";
@@ -24,7 +25,8 @@ export function coolingFanCommand(report: string, question: string) {
         sources: [{ label: hvacSources.hellaCoolingCapacity.title, href: hvacSources.hellaCoolingCapacity.href }], urgency: "UNDETERMINED" as const };
     }
   }
-  if (!/\b(?:prove|check|suggest|mean|diagnos\w*|condemn|replace)\b/.test(question)
+  const asksIfFailed = /^(?:does|would) (?:this|that|it) (?:tell (?:us|me)|show|prove|mean) (?:that )?(?:the )?(?:fan|motor|fan motor)(?: itself)? (?:failed|has failed|is bad)\?$/.test(question);
+  if (!(asksIfFailed || /\b(?:prove|check|suggest|mean|diagnos\w*|condemn|replace)\b/.test(question))
     || /\b(?:price|cost|safe|drive|volts|amps|torque|pressure|charge|how to|should i replace the (?!fan|motor))\b/.test(question)
     || !/\b(?:electric|radiator|condenser|cooling)\b/.test(report)) return;
   if (!/\b(?:fan|motor|command)\b/.test(question) && !/^(?:what (?:should (?:we|i|the shop) check(?: next)?|does (?:this|that) (?:mean|prove|suggest)))\?$/.test(question)) return;
@@ -34,7 +36,13 @@ export function coolingFanCommand(report: string, question: string) {
   if (thermalContext.test(signals[0])) signals.shift();
   const matched = signals.length === 1 && simultaneous.test(signals[0])
     || signals.length === 2 && command.test(signals[0]) && response.test(signals[1]);
-  if (!matched) return;
+  if (!matched) {
+    if (parts.length !== 2) return;
+    const [request, motion] = workshopObservations([report]).facts;
+    if (request?.component !== "fan" || request.test !== "command" || request.response !== "on"
+      || motion?.test !== "motion" || motion.response !== "stationary" || !["fan", "blades"].includes(motion.component)
+      || request.position !== motion.position || (motion.assembly && motion.assembly !== request.assembly)) return;
+  }
   const check = coolingEvidence["intermittent-cooling-fan"].checks[0];
   return { title: "Verify what reaches the fan while it is commanded on",
     detail: "The controller requested fan operation and the blades did not move. That observation alone cannot isolate the motor. Verify the fitted fan design. " + check.action
