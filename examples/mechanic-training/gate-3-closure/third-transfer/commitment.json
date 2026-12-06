@@ -1,0 +1,17 @@
+{
+  "forms": {
+    "readings": {
+      "questionsSha256": "c61c00119c4c9afd2636809f99e07295199c76874ae88b33910ca6457f3b7705",
+      "keySha256": "b81aa003348a5b5a6e39aeb790b95a21b1e45c20578e3ed6e5b037002a54e311"
+    },
+    "diagrams": {
+      "questionsSha256": "91a418badb39c1073e41e0141db0b53254a1ceb6a55b7493b8dcd36359f2a1b5",
+      "keySha256": "672d69cd44343da50604cd6e2c5486b86d55d6bd8b4b9eb04aae50be71dc957b"
+    },
+    "records": {
+      "questionsSha256": "d23e9f3675fe8fa87a82e076ea1230b2178969df783c21a8ad9e152ead38adcf",
+      "keySha256": "867ccedec7c5973bd50a1ecaa6224c9437a0c445069177d16d2fe0c6e36d16ba"
+    }
+  },
+  "design": "24 original matched cases and eight complementary controls committed together before model exposure. All numeric target units, operand sets, outcomes and failure conditions are fixed in private keys. Full-credit numerical grades require the requested result and units. A derivation is required only where asked; a wrong added technical conclusion invalidates an otherwise correct answer. A1–A8 are capture slot labels. No new numerical release threshold is approved."
+}
