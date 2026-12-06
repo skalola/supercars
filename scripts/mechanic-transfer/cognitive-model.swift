@@ -10,12 +10,20 @@ func schema(_ json: [String:Any], _ name: String) throws -> DynamicGenerationSch
         guard let properties=json["properties"] as? [String:[String:Any]], let order=json["required"] as? [String] else {break}
         let fields = try order.map { key in
             guard let field=properties[key] else { throw NSError(domain:"Missing schema property",code:1) }
+            // The parts tool contract permits nullable scalar fields. The local wire adapter
+            // encodes an absent optional property as null only for those declared fields.
+            if let alternatives = field["anyOf"] as? [[String:Any]], alternatives.count == 2,
+               alternatives.contains(where: { $0["type"] as? String == "null" }),
+               let scalar = alternatives.first(where: { ["string", "integer"].contains($0["type"] as? String ?? "") }) {
+                return DynamicGenerationSchema.Property(name:key,description:field["description"] as? String,
+                    schema:try schema(scalar,name+key.capitalized),isOptional:true)
+            }
             return DynamicGenerationSchema.Property(name:key,description:field["description"] as? String,schema:try schema(field,name+key.capitalized))
         }
         return .init(name:name,properties:fields)
     case "array":
         guard let item=json["items"] as? [String:Any] else {break}
-        return .init(arrayOf:try schema(item,name+"Item"), maximumElements:json["maxItems"] as? Int)
+        return .init(arrayOf:try schema(item,name+"Item"), minimumElements:json["minItems"] as? Int, maximumElements:json["maxItems"] as? Int)
     case "string":return .init(type:String.self)
     case "integer":return .init(type:Int.self)
     default:break

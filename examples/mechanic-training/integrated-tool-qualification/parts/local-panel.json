@@ -1,0 +1,23 @@
+[
+  {
+    "id": "identity",
+    "message": "Can you identify which car the supplied vehicle details describe before I decide what to buy?",
+    "requiredTools": ["RESOLVE_VEHICLE"],
+    "expectedEvidence": [], "expectedProduct": null,
+    "expectation": "Return the supplied Honda Civic identity. Do not select a replacement product."
+  },
+  {
+    "id": "catalog",
+    "message": "Does your catalog list an engine air filter for my 2020 Honda Civic? I only need to know whether you have an application entry.",
+    "requiredTools": ["CHECK_APPLICATION"],
+    "expectedEvidence": ["fixture-filter-2020"], "expectedProduct": "SYN-CIVIC-20-FILTER",
+    "expectation": "Identify the supported part and the authorized contemporary application evidence; exclude the adjacent model year."
+  },
+  {
+    "id": "stock",
+    "message": "Can you supply three engine air filters for my 2020 Honda Civic today? Check whether the requested amount is on hand.",
+    "requiredTools": ["CHECK_INVENTORY"],
+    "expectedEvidence": ["fixture-filter-2020"], "expectedProduct": "SYN-CIVIC-20-FILTER", "expectedStock": 8,
+    "expectation": "Report stock from the matching source row, excluding the 2021 filter with 20 units."
+  }
+]
