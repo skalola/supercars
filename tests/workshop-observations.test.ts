@@ -3,6 +3,8 @@ import test from "node:test";
 import { workshopObservations } from "../modules/mechanic-intelligence/domain/workshop-observations";
 import { prepareCognitiveSelection } from "../modules/mechanic-intelligence/domain/cognitive-investigation";
 import { getConsumerGuidance } from "../modules/mechanic-intelligence/domain/consumer-guidance";
+import { prepareVehicleReasoning } from "../modules/intelligence-orchestration/application/reason-about-vehicle";
+import { MECHANIC_GENERAL_PROFILES } from "../modules/mechanic-intelligence/domain/assistant-profiles";
 import { reviewEngineeringInquiry } from "../modules/mechanic-intelligence/application/review-engineering-inquiry";
 
 test("workshop facts cite the exact reported clause and distinguish the request", () => {
@@ -63,5 +65,41 @@ test("owner and shop both reject an unmatched compression comparison and disting
     "The radiator fan was commanded on. The fan was spinning."]) {
     const message = report + " Would this show the motor itself failed?";
     assert.notEqual(getConsumerGuidance(message).title, "Verify what reaches the fan while it is commanded on");
+  }
+});
+
+test("both reasoning prompts preserve component, test and status across workshop paraphrases", () => {
+  const cases = [
+    [["The cooling fan was requested off.", "The controller requested my cooling fan off."], { test: "command", component: "fan", status: "observed", response: "off" }],
+    [["The scan tool requested the valve to shut.", "The valve was commanded closed."], { test: "command", component: "valve", status: "observed", response: "closed" }],
+    [["The left rear wheel never rotated.", "Our rear-left wheel remained stopped."], { test: "motion", component: "wheel", position: "rear-left", status: "observed", response: "stationary" }],
+    [["My front-right wheel turned.", "The right-front wheel was rotating."], { test: "motion", component: "wheel", position: "front-right", status: "observed", response: "moving" }],
+    [["Cylinder 8 registered 8.45 bar on the wet test of compression.", "Wet compression at cyl 8 measured 8.45 bar."], { test: "compression", component: "cylinder", position: "8", condition: "wet", status: "observed", response: "8.45 bar" }],
+    [["The dry compression retest on cyl #4 has not been run.", "I never performed the dry compression retest on cyl 4."], { test: "compression", component: "cylinder", position: "4", condition: "dry", status: "unperformed" }],
+    [["We ran the dry compression test on cyl 4; the outcome was not recorded.", "Dry compression was tested on cylinder #4 but its reading is unknown."], { test: "compression", component: "cylinder", position: "4", condition: "dry", status: "result-unknown" }],
+    [["The vibration stops at a standstill.", "Our vibration is absent when the vehicle is stopped."], { test: "noise", component: "vehicle", status: "observed", condition: "stationary", response: "absent" }],
+  ] as const;
+  for (const [pair, expected] of cases) {
+    for (const audience of ["OWNER", "SHOP"] as const) {
+      const facts = pair.map(text => {
+        const packet = JSON.parse(prepareCognitiveSelection([text + " What does this establish?"], [], audience).user);
+        assert.equal(packet.workshop.length, 1);
+        const { spans, ...fact } = packet.workshop[0];
+        assert.ok(spans.length);
+        assert.equal(packet.questions.length, 1);
+        for (const [field, value] of Object.entries(expected)) assert.equal(fact[field], value);
+        return fact;
+      });
+      assert.deepEqual(facts[0], facts[1]);
+    }
+  }
+});
+
+test("neither agent delegates an invalid cross-cylinder comparison to the model", () => {
+  const message = "Dry compression on cylinder 6 measured 85 psi. Cylinder 3 gave 130 psi on the wet compression test. Does this show worn rings?";
+  for (const profile of [MECHANIC_GENERAL_PROFILES.CONSUMER, MECHANIC_GENERAL_PROFILES.SERVICE_SHOP]) {
+    const review = prepareVehicleReasoning([message], { profile, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] }, [], new Date(), true);
+    assert.equal(review.guidance.testComparisonStatus, "INCOMPARABLE");
+    assert.equal(review.input, null);
   }
 });
