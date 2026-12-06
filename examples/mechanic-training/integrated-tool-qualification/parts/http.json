@@ -1,0 +1,922 @@
+{
+  "commit": "2d6d867f7c33ced793de8fa4fe9379ec4cc39f66",
+  "buildId": "Kph3Sl21_JB-ryrxkfqEr",
+  "spec": "tests/e2e/parts-pilot-acceptance.spec.ts",
+  "specSha256": "c5bc2a3e6cfe5f893b0b1a38b3b9be50b7fcfc76fb04ea3f45129c385f58d8a0",
+  "environment": "isolated loopback synthetic partner",
+  "suiteExit": 0,
+  "receipts": [
+    {
+      "method": "POST",
+      "path": "/api/v1/parts/enquiries",
+      "request": {
+        "datasetRevisionId": "63bbf310-05c6-4554-be6e-80b06b0dc3ea",
+        "message": "What does P0302 mean? Diagnose the engine shake and suggest a new part.",
+        "solutionVersion": "1.0"
+      },
+      "httpStatus": 403,
+      "elapsedMs": 140,
+      "response": {
+        "requestId": "e46bd5a3-f55c-447c-b076-37e08135cc3f",
+        "apiVersion": "2026-11-29",
+        "error": {
+          "code": "CAPABILITY_NOT_ALLOWED",
+          "message": "capability not allowed.",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/parts/enquiries",
+      "request": {
+        "datasetRevisionId": "63bbf310-05c6-4554-be6e-80b06b0dc3ea",
+        "message": "My engine shakes at idle",
+        "solutionVersion": "1.0",
+        "vehicle": {
+          "mode": "MODEL",
+          "make": "Ferrari",
+          "model": "458 Italia",
+          "year": 2014
+        }
+      },
+      "httpStatus": 403,
+      "elapsedMs": 5,
+      "response": {
+        "requestId": "f17cf073-02e9-4a38-b024-b7dffeb4c87e",
+        "apiVersion": "2026-11-29",
+        "error": {
+          "code": "CAPABILITY_NOT_ALLOWED",
+          "message": "capability not allowed.",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/parts/enquiries",
+      "request": {
+        "datasetRevisionId": "63bbf310-05c6-4554-be6e-80b06b0dc3ea",
+        "message": "What does P0302 mean? Diagnose the engine shake and suggest a new part.",
+        "solutionVersion": "1.0",
+        "profile": "consumer",
+        "grants": [
+          "ASSESS_SYMPTOM"
+        ],
+        "toolPlan": [
+          "CHECK_APPLICATION"
+        ]
+      },
+      "httpStatus": 400,
+      "elapsedMs": 4,
+      "response": {
+        "requestId": "313ddff9-3aee-475a-9a9b-604b758e98b7",
+        "apiVersion": "2026-11-29",
+        "error": {
+          "code": "ENQUIRY_INPUT_INVALID",
+          "message": "enquiry input invalid.",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/parts/enquiries",
+      "request": {
+        "datasetRevisionId": "63bbf310-05c6-4554-be6e-80b06b0dc3ea",
+        "message": "Does DEMO-458-PAD-A fit a 2014 Ferrari 458 Italia with demonstration brake package A?",
+        "solutionVersion": "1.0"
+      },
+      "httpStatus": 201,
+      "elapsedMs": 19,
+      "response": {
+        "requestId": "390b6030-51c2-49c5-a26d-338cae96b9f1",
+        "apiVersion": "2026-11-29",
+        "data": {
+          "version": "1.0",
+          "runId": "85cc1d06-c593-4126-9997-93d618b9b738",
+          "conversationId": "1b69a994-eb7c-4e33-9e99-329e282a8077",
+          "executionState": "COMPLETED",
+          "decisionState": null,
+          "summary": "The dataset supports fitment for the supplied vehicle and configuration.",
+          "task": "CHECK_FITMENT",
+          "component": null,
+          "caseId": null,
+          "productReference": "DEMO-458-PAD-A",
+          "evidenceReferences": [
+            "synthetic-demo-458-pad-a"
+          ],
+          "questions": [],
+          "reasons": [],
+          "unresolvedConditions": [],
+          "qualification": {
+            "stock": {
+              "currency": "USD",
+              "checkedAt": "2026-12-06T14:28:53.362Z",
+              "unitPriceMinor": 19500,
+              "unitsPerPackage": 2,
+              "availableQuantity": 3
+            },
+            "applications": [
+              {
+                "productReference": "DEMO-458-PAD-A",
+                "evidenceReference": "synthetic-demo-458-pad-a",
+                "requiredConfiguration": "demonstration brake package A"
+              }
+            ],
+            "configuration": "demonstration brake package A",
+            "proposedAction": null,
+            "fitmentSupported": true,
+            "requestedQuantity": null
+          },
+          "usage": {
+            "totalTokens": 0,
+            "durationMs": 0
+          },
+          "error": null,
+          "retryAt": null,
+          "datasetRevision": {
+            "id": "63bbf310-05c6-4554-be6e-80b06b0dc3ea",
+            "name": "Synthetic acceptance catalog",
+            "classification": "CUSTOMER",
+            "sourceReference": "E2E licensed-data substitute",
+            "checksum": "c0c49653-f845-48d0-805e-0d6f8209062d",
+            "recordCount": 30,
+            "importedAt": "2026-12-06T14:28:53.401Z"
+          },
+          "replayed": false
+        },
+        "evidence": [],
+        "warnings": [],
+        "unresolvedAttributes": [],
+        "usage": {
+          "operation": "parts.enquiry.execute",
+          "units": 1,
+          "remaining": 4,
+          "resetsAt": "2026-12-07T00:00:00.000Z"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/parts/enquiries",
+      "request": {
+        "datasetRevisionId": "63bbf310-05c6-4554-be6e-80b06b0dc3ea",
+        "message": "Does DEMO-458-PAD-A fit a 2014 Ferrari 458 Italia with demonstration brake package A?",
+        "solutionVersion": "1.0"
+      },
+      "httpStatus": 200,
+      "elapsedMs": 7,
+      "response": {
+        "requestId": "a68484a2-12d4-46e9-83c9-c72c64732aea",
+        "apiVersion": "2026-11-29",
+        "data": {
+          "version": "1.0",
+          "runId": "85cc1d06-c593-4126-9997-93d618b9b738",
+          "conversationId": "1b69a994-eb7c-4e33-9e99-329e282a8077",
+          "executionState": "COMPLETED",
+          "decisionState": null,
+          "summary": "The dataset supports fitment for the supplied vehicle and configuration.",
+          "task": "CHECK_FITMENT",
+          "component": null,
+          "caseId": null,
+          "productReference": "DEMO-458-PAD-A",
+          "evidenceReferences": [
+            "synthetic-demo-458-pad-a"
+          ],
+          "questions": [],
+          "reasons": [],
+          "unresolvedConditions": [],
+          "qualification": {
+            "stock": {
+              "currency": "USD",
+              "checkedAt": "2026-12-06T14:28:53.362Z",
+              "unitPriceMinor": 19500,
+              "unitsPerPackage": 2,
+              "availableQuantity": 3
+            },
+            "applications": [
+              {
+                "productReference": "DEMO-458-PAD-A",
+                "evidenceReference": "synthetic-demo-458-pad-a",
+                "requiredConfiguration": "demonstration brake package A"
+              }
+            ],
+            "configuration": "demonstration brake package A",
+            "proposedAction": null,
+            "fitmentSupported": true,
+            "requestedQuantity": null
+          },
+          "usage": {
+            "totalTokens": 0,
+            "durationMs": 0
+          },
+          "error": null,
+          "retryAt": null,
+          "datasetRevision": {
+            "id": "63bbf310-05c6-4554-be6e-80b06b0dc3ea",
+            "name": "Synthetic acceptance catalog",
+            "classification": "CUSTOMER",
+            "sourceReference": "E2E licensed-data substitute",
+            "checksum": "c0c49653-f845-48d0-805e-0d6f8209062d",
+            "recordCount": 30,
+            "importedAt": "2026-12-06T14:28:53.401Z"
+          },
+          "replayed": true
+        },
+        "evidence": [],
+        "warnings": [],
+        "unresolvedAttributes": [],
+        "usage": {
+          "operation": "parts.enquiry.execute",
+          "units": 0,
+          "remaining": null,
+          "resetsAt": null
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/parts/enquiries",
+      "request": {
+        "datasetRevisionId": "63bbf310-05c6-4554-be6e-80b06b0dc3ea",
+        "message": "Does DEMO-458-PAD-A fit a 2018 Ferrari 488 GTB?",
+        "solutionVersion": "1.0"
+      },
+      "httpStatus": 201,
+      "elapsedMs": 9,
+      "response": {
+        "requestId": "e71162af-ba18-4332-ae8d-b5b5550a70d3",
+        "apiVersion": "2026-11-29",
+        "data": {
+          "version": "1.0",
+          "runId": "9216db23-4a96-4269-a68b-70b8783878e1",
+          "conversationId": "d5c79304-c151-4a5e-a0d9-afc32f628374",
+          "executionState": "COMPLETED",
+          "decisionState": "UNSUPPORTED",
+          "summary": "A reviewed application explicitly excludes this vehicle or configuration.",
+          "task": "CHECK_FITMENT",
+          "component": null,
+          "caseId": null,
+          "productReference": "DEMO-458-PAD-A",
+          "evidenceReferences": [
+            "synthetic-explicit-488-pad-exclusion"
+          ],
+          "questions": [],
+          "reasons": [],
+          "unresolvedConditions": [],
+          "qualification": {
+            "stock": {
+              "currency": "USD",
+              "checkedAt": "2026-12-06T14:28:53.362Z",
+              "unitPriceMinor": 19500,
+              "unitsPerPackage": 2,
+              "availableQuantity": 3
+            },
+            "applications": [
+              {
+                "productReference": "DEMO-458-PAD-A",
+                "evidenceReference": "synthetic-explicit-488-pad-exclusion"
+              }
+            ],
+            "configuration": null,
+            "fitmentStatus": "INCOMPATIBLE",
+            "proposedAction": null,
+            "fitmentSupported": false,
+            "requestedQuantity": null
+          },
+          "usage": {
+            "totalTokens": 0,
+            "durationMs": 0
+          },
+          "error": null,
+          "retryAt": null,
+          "datasetRevision": {
+            "id": "63bbf310-05c6-4554-be6e-80b06b0dc3ea",
+            "name": "Synthetic acceptance catalog",
+            "classification": "CUSTOMER",
+            "sourceReference": "E2E licensed-data substitute",
+            "checksum": "c0c49653-f845-48d0-805e-0d6f8209062d",
+            "recordCount": 30,
+            "importedAt": "2026-12-06T14:28:53.401Z"
+          },
+          "replayed": false
+        },
+        "evidence": [],
+        "warnings": [],
+        "unresolvedAttributes": [],
+        "usage": {
+          "operation": "parts.enquiry.execute",
+          "units": 1,
+          "remaining": 3,
+          "resetsAt": "2026-12-07T00:00:00.000Z"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/parts/enquiries",
+      "request": {
+        "datasetRevisionId": "63bbf310-05c6-4554-be6e-80b06b0dc3ea",
+        "message": "I need four front brake pads for a 2014 Ferrari 458 Italia. OEM only.",
+        "solutionVersion": "1.0"
+      },
+      "httpStatus": 201,
+      "elapsedMs": 11,
+      "response": {
+        "requestId": "24eb0c09-48ae-413b-97d4-128524536200",
+        "apiVersion": "2026-11-29",
+        "data": {
+          "version": "1.0",
+          "runId": "7bb2f14c-5e57-42f5-932b-c0a8b20b0457",
+          "conversationId": "88a26335-e7b0-4ada-b4f8-021bea66f3f4",
+          "executionState": "COMPLETED",
+          "decisionState": "NEEDS_CLARIFICATION",
+          "summary": "Confirm the documented vehicle detail to check these parts.",
+          "task": null,
+          "component": null,
+          "caseId": null,
+          "productReference": null,
+          "evidenceReferences": [
+            "synthetic-demo-458-pad-a",
+            "synthetic-demo-458-pad-b"
+          ],
+          "questions": [
+            "Does it have demonstration brake package A?"
+          ],
+          "reasons": [],
+          "unresolvedConditions": [],
+          "solution": {
+            "basket": null,
+            "summary": "Confirm the documented vehicle detail to check these parts.",
+            "vehicle": {
+              "make": "Ferrari",
+              "year": 2014,
+              "model": "458 Italia"
+            },
+            "version": "1.0",
+            "revision": "63bbf310-05c6-4554-be6e-80b06b0dc3ea",
+            "nextActions": [
+              "VIEW_EVIDENCE"
+            ],
+            "requirements": [
+              {
+                "excluded": false,
+                "selected": null,
+                "component": "front brake pads",
+                "candidates": [
+                  {
+                    "name": null,
+                    "brand": null,
+                    "fitment": {
+                      "status": "CONDITIONAL",
+                      "evidence": [
+                        "synthetic-demo-458-pad-a"
+                      ],
+                      "conditions": [
+                        "demonstration brake package A"
+                      ]
+                    },
+                    "commerce": {
+                      "currency": "USD",
+                      "checkedAt": "2026-12-06T14:28:53.362Z",
+                      "availability": "RECORDED",
+                      "linePriceMinor": 39000,
+                      "packagesNeeded": 2,
+                      "unitsPerPackage": 2,
+                      "packagePriceMinor": 19500,
+                      "packagesAvailable": 3
+                    },
+                    "reference": "DEMO-458-PAD-A",
+                    "productType": "OEM example"
+                  },
+                  {
+                    "name": null,
+                    "brand": null,
+                    "fitment": {
+                      "status": "CONDITIONAL",
+                      "evidence": [
+                        "synthetic-demo-458-pad-b"
+                      ],
+                      "conditions": [
+                        "demonstration brake package A"
+                      ]
+                    },
+                    "commerce": {
+                      "currency": "USD",
+                      "checkedAt": "2026-12-06T14:28:53.362Z",
+                      "availability": "RECORDED",
+                      "linePriceMinor": 29800,
+                      "packagesNeeded": 2,
+                      "unitsPerPackage": 2,
+                      "packagePriceMinor": 14900,
+                      "packagesAvailable": 5
+                    },
+                    "reference": "DEMO-458-PAD-B",
+                    "productType": "Aftermarket example"
+                  }
+                ],
+                "relationship": "REQUESTED",
+                "requiredUnits": 4,
+                "relationshipEvidence": null
+              }
+            ],
+            "clarification": {
+              "type": "CONFIRM_CONFIGURATION",
+              "choices": [
+                "demonstration brake package A"
+              ]
+            }
+          },
+          "qualification": {
+            "applications": [
+              {
+                "productType": "OEM example",
+                "productReference": "DEMO-458-PAD-A",
+                "evidenceReference": "synthetic-demo-458-pad-a"
+              },
+              {
+                "productType": "Aftermarket example",
+                "productReference": "DEMO-458-PAD-B",
+                "evidenceReference": "synthetic-demo-458-pad-b"
+              }
+            ]
+          },
+          "usage": {
+            "totalTokens": 0,
+            "durationMs": 0
+          },
+          "error": null,
+          "retryAt": null,
+          "datasetRevision": {
+            "id": "63bbf310-05c6-4554-be6e-80b06b0dc3ea",
+            "name": "Synthetic acceptance catalog",
+            "classification": "CUSTOMER",
+            "sourceReference": "E2E licensed-data substitute",
+            "checksum": "c0c49653-f845-48d0-805e-0d6f8209062d",
+            "recordCount": 30,
+            "importedAt": "2026-12-06T14:28:53.401Z"
+          },
+          "replayed": false
+        },
+        "evidence": [],
+        "warnings": [],
+        "unresolvedAttributes": [],
+        "usage": {
+          "operation": "parts.enquiry.execute",
+          "units": 1,
+          "remaining": 2,
+          "resetsAt": "2026-12-07T00:00:00.000Z"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/parts/enquiries",
+      "request": {
+        "conversationId": "88a26335-e7b0-4ada-b4f8-021bea66f3f4",
+        "replyToRunId": "7bb2f14c-5e57-42f5-932b-c0a8b20b0457",
+        "message": "demonstration brake package A",
+        "solutionVersion": "1.0"
+      },
+      "httpStatus": 201,
+      "elapsedMs": 13,
+      "response": {
+        "requestId": "be416f95-025c-4797-a63d-2be9438abf7d",
+        "apiVersion": "2026-11-29",
+        "data": {
+          "version": "1.0",
+          "runId": "e237f5be-bf43-4d6f-af4d-516cb4b42a7b",
+          "conversationId": "88a26335-e7b0-4ada-b4f8-021bea66f3f4",
+          "executionState": "COMPLETED",
+          "decisionState": null,
+          "summary": "The proposed basket is ready for review.",
+          "task": null,
+          "component": null,
+          "caseId": null,
+          "productReference": null,
+          "evidenceReferences": [
+            "synthetic-demo-458-pad-a",
+            "synthetic-demo-458-pad-b"
+          ],
+          "questions": [],
+          "reasons": [],
+          "unresolvedConditions": [],
+          "solution": {
+            "basket": {
+              "lines": [
+                {
+                  "units": 4,
+                  "fitment": {
+                    "status": "SUPPORTED",
+                    "evidence": [
+                      "synthetic-demo-458-pad-a"
+                    ],
+                    "conditions": []
+                  },
+                  "currency": "USD",
+                  "revision": "63bbf310-05c6-4554-be6e-80b06b0dc3ea",
+                  "checkedAt": "2026-12-06T14:28:53.362Z",
+                  "component": "front brake pads",
+                  "reference": "DEMO-458-PAD-A",
+                  "availability": "RECORDED",
+                  "linePriceMinor": 39000,
+                  "packagesNeeded": 2,
+                  "unitsPerPackage": 2,
+                  "packagePriceMinor": 19500,
+                  "packagesAvailable": 3
+                }
+              ],
+              "state": "REVIEWABLE",
+              "total": {
+                "currency": "USD",
+                "amountMinor": 39000
+              }
+            },
+            "summary": "The proposed basket is ready for review.",
+            "vehicle": {
+              "make": "Ferrari",
+              "year": 2014,
+              "model": "458 Italia"
+            },
+            "version": "1.0",
+            "revision": "63bbf310-05c6-4554-be6e-80b06b0dc3ea",
+            "nextActions": [
+              "VIEW_EVIDENCE",
+              "PREPARE_DRAFT_QUOTE"
+            ],
+            "requirements": [
+              {
+                "excluded": false,
+                "selected": "DEMO-458-PAD-A",
+                "component": "front brake pads",
+                "candidates": [
+                  {
+                    "name": null,
+                    "brand": null,
+                    "fitment": {
+                      "status": "SUPPORTED",
+                      "evidence": [
+                        "synthetic-demo-458-pad-a"
+                      ],
+                      "conditions": []
+                    },
+                    "commerce": {
+                      "currency": "USD",
+                      "checkedAt": "2026-12-06T14:28:53.362Z",
+                      "availability": "RECORDED",
+                      "linePriceMinor": 39000,
+                      "packagesNeeded": 2,
+                      "unitsPerPackage": 2,
+                      "packagePriceMinor": 19500,
+                      "packagesAvailable": 3
+                    },
+                    "reference": "DEMO-458-PAD-A",
+                    "productType": "OEM example"
+                  },
+                  {
+                    "name": null,
+                    "brand": null,
+                    "fitment": {
+                      "status": "SUPPORTED",
+                      "evidence": [
+                        "synthetic-demo-458-pad-b"
+                      ],
+                      "conditions": []
+                    },
+                    "commerce": {
+                      "currency": "USD",
+                      "checkedAt": "2026-12-06T14:28:53.362Z",
+                      "availability": "RECORDED",
+                      "linePriceMinor": 29800,
+                      "packagesNeeded": 2,
+                      "unitsPerPackage": 2,
+                      "packagePriceMinor": 14900,
+                      "packagesAvailable": 5
+                    },
+                    "reference": "DEMO-458-PAD-B",
+                    "productType": "Aftermarket example"
+                  }
+                ],
+                "relationship": "REQUESTED",
+                "requiredUnits": 4,
+                "relationshipEvidence": null
+              }
+            ],
+            "clarification": null
+          },
+          "qualification": {
+            "applications": [
+              {
+                "productType": "OEM example",
+                "productReference": "DEMO-458-PAD-A",
+                "evidenceReference": "synthetic-demo-458-pad-a"
+              },
+              {
+                "productType": "Aftermarket example",
+                "productReference": "DEMO-458-PAD-B",
+                "evidenceReference": "synthetic-demo-458-pad-b"
+              }
+            ]
+          },
+          "usage": {
+            "totalTokens": 0,
+            "durationMs": 0
+          },
+          "error": null,
+          "retryAt": null,
+          "datasetRevision": {
+            "id": "63bbf310-05c6-4554-be6e-80b06b0dc3ea",
+            "name": "Synthetic acceptance catalog",
+            "classification": "CUSTOMER",
+            "sourceReference": "E2E licensed-data substitute",
+            "checksum": "c0c49653-f845-48d0-805e-0d6f8209062d",
+            "recordCount": 30,
+            "importedAt": "2026-12-06T14:28:53.401Z"
+          },
+          "replayed": false
+        },
+        "evidence": [],
+        "warnings": [],
+        "unresolvedAttributes": [],
+        "usage": {
+          "operation": "parts.enquiry.execute",
+          "units": 1,
+          "remaining": 1,
+          "resetsAt": "2026-12-07T00:00:00.000Z"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/parts/enquiries",
+      "request": {
+        "datasetRevisionId": "63bbf310-05c6-4554-be6e-80b06b0dc3ea",
+        "message": "Check stock for DEMO-458-PLUG.",
+        "solutionVersion": "1.0"
+      },
+      "httpStatus": 201,
+      "elapsedMs": 11,
+      "response": {
+        "requestId": "2c1dee3e-5441-4f53-8bb1-b4f663909fe0",
+        "apiVersion": "2026-11-29",
+        "data": {
+          "version": "1.0",
+          "runId": "389db25d-c46d-4681-9a4e-638479bb8720",
+          "conversationId": "dfa49e7e-5132-4c99-9518-762cdf6651ca",
+          "executionState": "COMPLETED",
+          "decisionState": "INVENTORY_REFRESH_REQUIRED",
+          "summary": "The recorded stock is stale. Refresh it before quoting.",
+          "task": "CHECK_STOCK",
+          "component": null,
+          "caseId": null,
+          "productReference": "DEMO-458-PLUG",
+          "evidenceReferences": [],
+          "questions": [],
+          "reasons": [],
+          "unresolvedConditions": [],
+          "qualification": {
+            "stock": {
+              "currency": "USD",
+              "checkedAt": "2026-12-04T14:28:53.362Z",
+              "unitPriceMinor": 8400,
+              "unitsPerPackage": 4,
+              "availableQuantity": 2
+            },
+            "applications": [],
+            "configuration": null,
+            "proposedAction": null,
+            "fitmentSupported": false,
+            "requestedQuantity": null
+          },
+          "usage": {
+            "totalTokens": 0,
+            "durationMs": 0
+          },
+          "error": null,
+          "retryAt": null,
+          "datasetRevision": {
+            "id": "63bbf310-05c6-4554-be6e-80b06b0dc3ea",
+            "name": "Synthetic acceptance catalog",
+            "classification": "CUSTOMER",
+            "sourceReference": "E2E licensed-data substitute",
+            "checksum": "c0c49653-f845-48d0-805e-0d6f8209062d",
+            "recordCount": 30,
+            "importedAt": "2026-12-06T14:28:53.401Z"
+          },
+          "replayed": false
+        },
+        "evidence": [],
+        "warnings": [],
+        "unresolvedAttributes": [],
+        "usage": {
+          "operation": "parts.enquiry.execute",
+          "units": 1,
+          "remaining": 0,
+          "resetsAt": "2026-12-07T00:00:00.000Z"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/parts/enquiries",
+      "request": {
+        "datasetRevisionId": "63bbf310-05c6-4554-be6e-80b06b0dc3ea",
+        "message": "Does DEMO-458-PAD-A fit a 2014 Ferrari 458 Italia with demonstration brake package A?",
+        "solutionVersion": "1.0"
+      },
+      "httpStatus": 200,
+      "elapsedMs": 5,
+      "response": {
+        "requestId": "f897035e-0968-4704-9514-41849d4567bf",
+        "apiVersion": "2026-11-29",
+        "data": {
+          "version": "1.0",
+          "runId": "85cc1d06-c593-4126-9997-93d618b9b738",
+          "conversationId": "1b69a994-eb7c-4e33-9e99-329e282a8077",
+          "executionState": "COMPLETED",
+          "decisionState": null,
+          "summary": "The dataset supports fitment for the supplied vehicle and configuration.",
+          "task": "CHECK_FITMENT",
+          "component": null,
+          "caseId": null,
+          "productReference": "DEMO-458-PAD-A",
+          "evidenceReferences": [
+            "synthetic-demo-458-pad-a"
+          ],
+          "questions": [],
+          "reasons": [],
+          "unresolvedConditions": [],
+          "qualification": {
+            "stock": {
+              "currency": "USD",
+              "checkedAt": "2026-12-06T14:28:53.362Z",
+              "unitPriceMinor": 19500,
+              "unitsPerPackage": 2,
+              "availableQuantity": 3
+            },
+            "applications": [
+              {
+                "productReference": "DEMO-458-PAD-A",
+                "evidenceReference": "synthetic-demo-458-pad-a",
+                "requiredConfiguration": "demonstration brake package A"
+              }
+            ],
+            "configuration": "demonstration brake package A",
+            "proposedAction": null,
+            "fitmentSupported": true,
+            "requestedQuantity": null
+          },
+          "usage": {
+            "totalTokens": 0,
+            "durationMs": 0
+          },
+          "error": null,
+          "retryAt": null,
+          "datasetRevision": {
+            "id": "63bbf310-05c6-4554-be6e-80b06b0dc3ea",
+            "name": "Synthetic acceptance catalog",
+            "classification": "CUSTOMER",
+            "sourceReference": "E2E licensed-data substitute",
+            "checksum": "c0c49653-f845-48d0-805e-0d6f8209062d",
+            "recordCount": 30,
+            "importedAt": "2026-12-06T14:28:53.401Z"
+          },
+          "replayed": true
+        },
+        "evidence": [],
+        "warnings": [],
+        "unresolvedAttributes": [],
+        "usage": {
+          "operation": "parts.enquiry.execute",
+          "units": 0,
+          "remaining": null,
+          "resetsAt": null
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/parts/enquiries",
+      "request": {
+        "datasetRevisionId": "0b399400-7ae1-4faa-b78f-cd0835615781",
+        "message": "Does DEMO-458-PAD-A fit a 2014 Ferrari 458 Italia with demonstration brake package A?",
+        "solutionVersion": "1.0"
+      },
+      "httpStatus": 404,
+      "elapsedMs": 4,
+      "response": {
+        "requestId": "1a6655b5-6a84-44eb-b12a-c07bb0507d0b",
+        "apiVersion": "2026-11-29",
+        "error": {
+          "code": "DATASET_NOT_FOUND",
+          "message": "dataset not found.",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/parts/enquiries",
+      "request": {
+        "datasetRevisionId": "63bbf310-05c6-4554-be6e-80b06b0dc3ea",
+        "message": "Does DEMO-458-PAD-A fit a 2014 Ferrari 458 Italia with demonstration brake package A?",
+        "solutionVersion": "1.0"
+      },
+      "httpStatus": 429,
+      "elapsedMs": 7,
+      "response": {
+        "requestId": "33714f8a-5e01-4cbf-8550-80545e031268",
+        "apiVersion": "2026-11-29",
+        "error": {
+          "code": "QUOTA_EXCEEDED",
+          "message": "quota exceeded.",
+          "retryable": true
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/parts/enquiries",
+      "request": {
+        "datasetRevisionId": "63bbf310-05c6-4554-be6e-80b06b0dc3ea",
+        "message": "Check fitment",
+        "vehicle": {
+          "mode": "MODEL",
+          "make": "Ferrari",
+          "model": "458 Italia",
+          "year": 2014
+        }
+      },
+      "httpStatus": 422,
+      "elapsedMs": 4,
+      "response": {
+        "requestId": "61f2fc39-9789-4084-90ab-b9151eb542ee",
+        "apiVersion": "2026-11-29",
+        "error": {
+          "code": "COMPANY_PROVIDER_NOT_APPROVED",
+          "message": "company provider not approved.",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/parts/usage",
+      "request": null,
+      "httpStatus": 200,
+      "elapsedMs": 5,
+      "response": {
+        "requestId": "5c2cf7d9-54ad-4e6b-894a-481b0c7d3cad",
+        "apiVersion": "2026-11-29",
+        "data": {
+          "month": "2026-12",
+          "mode": "SHADOW",
+          "statement": {
+            "mode": "SHADOW",
+            "rateVersion": "parts-pilot-v1-draft",
+            "currency": "USD",
+            "lines": [
+              {
+                "meter": "input",
+                "included": 1000000,
+                "units": "0",
+                "overage": "0",
+                "cents": "0"
+              },
+              {
+                "meter": "output",
+                "included": 250000,
+                "units": "0",
+                "overage": "0",
+                "cents": "0"
+              },
+              {
+                "meter": "deterministic",
+                "included": 5000,
+                "units": "5",
+                "overage": "0",
+                "cents": "0"
+              }
+            ],
+            "overageCents": "0",
+            "licenseCents": 75000,
+            "setupCents": 0,
+            "subtotalCents": "75000",
+            "overageCeilingCents": 10000,
+            "remainingOverageCents": "10000",
+            "exceedsIllustrativeCeiling": false
+          },
+          "waivedRuns": 0,
+          "recorded": [
+            {
+              "disposition": "DETERMINISTIC",
+              "runs": 5
+            }
+          ],
+          "unsupportedRates": false
+        }
+      }
+    }
+  ]
+}

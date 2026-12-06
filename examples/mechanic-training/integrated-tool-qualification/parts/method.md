@@ -1,0 +1,7 @@
+# Commercial parts API qualification
+
+Frozen application `2d6d867`, local production build. The existing four-scenario acceptance suite exercised the authenticated parts endpoint with synthetic catalog and billing fixtures in a disposable schema. The transport recorded 14 HTTP responses with request bodies. Credential headers were excluded. [Raw HTTP receipts](http.json)
+
+Five new runs and two replays covered supported fitment, explicit exclusion, clarification followed by the correct quoted basket, and stale inventory. The suite checked the authorized evidence IDs and rejected unsupported positive fitment. The remaining requests exercised diagnosis restrictions, forged input rejection, tenant boundaries, quota exhaustion, company provider approval and the reconciled usage statement. Five new runs consumed five commercial execution units and zero reported provider tokens. These fixture expectations measure deterministic commercial behavior. No request in this suite selected a tool through a model. The blocked fallback returned `COMPANY_PROVIDER_NOT_APPROVED` before inference.
+
+Run `scripts/mechanic-transfer/capture-parts-http.mjs` via Node with `--import tsx`, an absolute clean build directory named for its full commit SHA, and a new output path. Use a migrated loopback E2E database schema named `parts_tools_<commit prefix>` and two unused sequential ports beginning at `E2E_BASE_URL`. The runner loads the existing E2E environment that disables remote providers and runs the unchanged product API acceptance suite against the frozen Next build.
