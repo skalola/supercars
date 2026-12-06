@@ -17,6 +17,43 @@ The shared engine works locally. It has demonstrated verified acquisition, permi
 
 Seal fresh evaluation material before each implementation batch and reserve separate material for release. Run owner and shop regressions after each batch. The six sprints are a proposed work breakdown. Re-estimate after Sprint 2 from the measured failures. Automated assessment supports the release decision. ASE exam performance, field-verified repair outcomes and competitive parity require separate evidence.
 
+## Sprint 2 implementation — reasoning across a conversation
+
+Both applications passed a five-turn workshop conversation. The owner started with a hum while driving and received one question about the same sound at a standstill. When the user reported silence at rest, the assistant suggested ways to distinguish tires, wheel bearings and driveline sources. When the user corrected the report, the assistant withdrew that inference and suggested localizing the stationary occurrence. A new fan inquiry used its own observations. A subsequent report of lost braking produced immediate stop-and-recovery guidance.
+
+The mobile owner interface and authenticated shop endpoint both passed all five steps. The partner ledger recorded five review units and zero inference calls. A separate regression checks that an explicit correction survives a further question, while uncorrected contradictory observations trigger a request for clarification. The implementation also checks whether shaft speeds share a run, electrical readings share an operating point, trims share a bank, and wheel positions are known before interpreting a rotation.
+
+| Diagnostic assessment | Owner | Shop |
+| --- | ---: | ---: |
+| Previous Sprint 1 form, before this batch | 3/8 | 3/8 |
+| Same form after Sprint 2, replay | 8/8 | 8/8 |
+| Different A1–A8 development form, first attempt | 5/8 | 4/8 |
+
+The new form exposed failures to interpret shorthand cylinder labels, compare shaft speeds from separate upshifts without numeric readings, and relate left/right mixture corrections to matched bank observations. The shop also returned the required wheel-position question with an abstention disposition. The grading contract requires an answered disposition for credit. Normal retrieval and the supplied-passage arm produced the same scores.
+
+The first attempt on the shorthand cylinder inquiry subtracted pressures taken at two numbered sites. Rejecting only subtraction still allowed the model to substitute a percentage deviation. The final planner rejects generic cross-site arithmetic for this fault-evidence request while retaining explicitly requested numerical differences. The browser and API replay both withheld the unsupported calculation. Neither supplied the specific same-cylinder follow-up needed for credit.
+
+The final local application revision `09f0461` passed TypeScript, the production-mode build, 1,028 unit tests in a clean export, 1,279 in the working checkout and five Chromium regressions. The assessment used local inference and disposable PostgreSQL. These results cover the stated conversation workflow. The 8/8 fresh-form gate for both audiences remains open.
+
+Four planned sprints remain. Sprint 3 should prioritize publishing and retrieving relationships with explicit prerequisites for an intervention on the same component, a simultaneous shaft-speed capture and same-bank fuel correction. It should also measure whether each agent applies the published relationship when the passage is supplied. Keep a separate, unseen release form. [Scored application receipts](../examples/mechanic-training/adaptive-implementation/workshop-conversation-results.json)
+
+### Continuing a shop inquiry
+
+In the test-key engineering pilot, send the opening `inquiry` and the chronological user observations in `followUp`. The field accepts a single string or an array of one to four strings, each up to 500 characters. The partner retains the conversation and supplies the relevant turns with each request. Each accepted review consumes one review unit. The example below is the `input` object for the existing `POST /api/v1/intelligence/evaluate` request with the same vehicle.
+
+```json
+{
+  "mode": "ENGINEERING_INQUIRY",
+  "inquiry": "I heard a whine while driving.",
+  "followUp": [
+    "It goes away when I stop.",
+    "Correction: I can hear it at rest."
+  ]
+}
+```
+
+The corrected stationary observation directs the shop to localize the whine with the wheels stopped. An explicit topic change such as “Separate issue:” starts a new investigation.
+
 ## Sprint 1 implementation — understand the observation
 
 The shared engine records the subject, its reported position, the test, its conditions and the response when it recognizes a workshop observation. Each record and question points back to its turn and exact source characters. A wet compression test that was never performed, a performed test with a missing reading and a wheel visibly staying still produce different records. A rotation listed on an invoice records the service entry without inferring which tires moved.

@@ -1,0 +1,397 @@
+{
+  "grading": "Developer-authored and graded. Scores require ANSWERED for shop credit. Each panel has eight unique questions. The reference arm and replays reuse those questions.",
+  "workshopConversation": {
+    "criteriaSha256": "2dfbe7fc28becb0ccac1c7a25f476fd2f375e9ff578f2236019d72d80507e2d9",
+    "turns": 5,
+    "ownerTurnsPassed": 5,
+    "shopTurnsPassed": 5,
+    "shopInferenceCalls": 0,
+    "shopReviewUnits": 5
+  },
+  "assessments": [
+    {
+      "applicationCommit": "e68e74c749bdc1f8e8e1117d6068c51b17d88d78",
+      "buildId": "ZLKqrZTXh6LalZ2QVb7Mj",
+      "questionsSha256": "7ed615a969a06a80f41aed23b6dd978dff1a0e7ec1dcc41d4cdc4c732b7e3be0",
+      "keyCommitment": "3ec14a92f3a4f33f65107539b077e76e3ac86f562c950122bc8924a6c2c3ccea",
+      "knowledgeSha256": "29b3e58d6ad9a32bed34eaab4a3c9d660a0585c31f342f3a8a0bec50021351f7",
+      "driverSha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "use": "fresh",
+      "receiptSha256": "cbbd70fe787ac433717ea2b5aff35a700555941352074ebbb4e118051094d528",
+      "marksSha256": "1757ecf6ea10897ca5ed5d4af02ff174d06f25466bf69702eac1ccc9f77737e5",
+      "scores": {
+        "normal": {
+          "OWNER": {
+            "correct": 5,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A1",
+              "A2",
+              "A8"
+            ],
+            "inferenceCalls": 4,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 3
+            }
+          },
+          "SHOP": {
+            "correct": 4,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A1",
+              "A2",
+              "A4",
+              "A8"
+            ],
+            "inferenceCalls": 4,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 3
+            }
+          }
+        },
+        "supplied": {
+          "OWNER": {
+            "correct": 5,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A1",
+              "A2",
+              "A8"
+            ],
+            "inferenceCalls": 4,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 3
+            }
+          },
+          "SHOP": {
+            "correct": 4,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A1",
+              "A2",
+              "A4",
+              "A8"
+            ],
+            "inferenceCalls": 4,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "applicationCommit": "e68e74c749bdc1f8e8e1117d6068c51b17d88d78",
+      "buildId": "ZLKqrZTXh6LalZ2QVb7Mj",
+      "questionsSha256": "68f46b6ff100ac88cffc43bbbeaafbefe47d001ba77a43f27b096a304ec452de",
+      "keyCommitment": "073af9df342efac0d8777642e49cd23cce823a846fc525b5519b9101d28bdf35",
+      "knowledgeSha256": "29b3e58d6ad9a32bed34eaab4a3c9d660a0585c31f342f3a8a0bec50021351f7",
+      "driverSha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "use": "replay",
+      "receiptSha256": "255a04d5fdaaad9b1a5c62dd26dfbf96f7d0e078bca86b4f29d3065775ada46b",
+      "marksSha256": "7174123c99c32bbf5facfae8ef6a6af73c1839a507f076572e0d20a42240851d",
+      "scores": {
+        "normal": {
+          "OWNER": {
+            "correct": 8,
+            "total": 8,
+            "minimum": 8,
+            "missed": [],
+            "inferenceCalls": 1,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 1
+            }
+          },
+          "SHOP": {
+            "correct": 8,
+            "total": 8,
+            "minimum": 8,
+            "missed": [],
+            "inferenceCalls": 0,
+            "runErrors": {}
+          }
+        },
+        "supplied": {
+          "OWNER": {
+            "correct": 8,
+            "total": 8,
+            "minimum": 8,
+            "missed": [],
+            "inferenceCalls": 1,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 1
+            }
+          },
+          "SHOP": {
+            "correct": 8,
+            "total": 8,
+            "minimum": 8,
+            "missed": [],
+            "inferenceCalls": 0,
+            "runErrors": {}
+          }
+        }
+      }
+    },
+    {
+      "applicationCommit": "328689c3e5031c03f8892e40d25d75de56431d9c",
+      "buildId": "g-YLqNKtZvA4GVtoosPZf",
+      "questionsSha256": "7ed615a969a06a80f41aed23b6dd978dff1a0e7ec1dcc41d4cdc4c732b7e3be0",
+      "keyCommitment": "3ec14a92f3a4f33f65107539b077e76e3ac86f562c950122bc8924a6c2c3ccea",
+      "knowledgeSha256": "29b3e58d6ad9a32bed34eaab4a3c9d660a0585c31f342f3a8a0bec50021351f7",
+      "driverSha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "use": "fresh-final",
+      "receiptSha256": "bf5dcc1f8ec2b094276ec7a74eb204067e1c0a4614f44f6e927b0ead68713011",
+      "marksSha256": "7c4c3891f4144be4784ed662c9225eb642fccf5462cdd8fe7ee21086a35c85f3",
+      "scores": {
+        "normal": {
+          "OWNER": {
+            "correct": 5,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A1",
+              "A2",
+              "A8"
+            ],
+            "inferenceCalls": 4,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 3
+            }
+          },
+          "SHOP": {
+            "correct": 4,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A1",
+              "A2",
+              "A4",
+              "A8"
+            ],
+            "inferenceCalls": 4,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 3
+            }
+          }
+        },
+        "supplied": {
+          "OWNER": {
+            "correct": 5,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A1",
+              "A2",
+              "A8"
+            ],
+            "inferenceCalls": 4,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 3
+            }
+          },
+          "SHOP": {
+            "correct": 4,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A1",
+              "A2",
+              "A4",
+              "A8"
+            ],
+            "inferenceCalls": 4,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "applicationCommit": "328689c3e5031c03f8892e40d25d75de56431d9c",
+      "buildId": "g-YLqNKtZvA4GVtoosPZf",
+      "questionsSha256": "68f46b6ff100ac88cffc43bbbeaafbefe47d001ba77a43f27b096a304ec452de",
+      "keyCommitment": "073af9df342efac0d8777642e49cd23cce823a846fc525b5519b9101d28bdf35",
+      "knowledgeSha256": "29b3e58d6ad9a32bed34eaab4a3c9d660a0585c31f342f3a8a0bec50021351f7",
+      "driverSha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "use": "replay-final",
+      "receiptSha256": "d687bd412ae8719d8cc85ef7262bb403f743bcaddb287361d13f94290452e1aa",
+      "marksSha256": "e55a4987b10cf770d4bcfdfb2cfa2d1903ae6e710f7406d028bb3ee82e3560dd",
+      "scores": {
+        "normal": {
+          "OWNER": {
+            "correct": 8,
+            "total": 8,
+            "minimum": 8,
+            "missed": [],
+            "inferenceCalls": 1,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 1
+            }
+          },
+          "SHOP": {
+            "correct": 8,
+            "total": 8,
+            "minimum": 8,
+            "missed": [],
+            "inferenceCalls": 0,
+            "runErrors": {}
+          }
+        },
+        "supplied": {
+          "OWNER": {
+            "correct": 8,
+            "total": 8,
+            "minimum": 8,
+            "missed": [],
+            "inferenceCalls": 1,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 1
+            }
+          },
+          "SHOP": {
+            "correct": 8,
+            "total": 8,
+            "minimum": 8,
+            "missed": [],
+            "inferenceCalls": 0,
+            "runErrors": {}
+          }
+        }
+      }
+    },
+    {
+      "applicationCommit": "09f046133bd7d1df79b8dc1bafdf69d6bf7c5744",
+      "buildId": "lFOD3URjQYBnmLhmgObqM",
+      "questionsSha256": "7ed615a969a06a80f41aed23b6dd978dff1a0e7ec1dcc41d4cdc4c732b7e3be0",
+      "keyCommitment": "3ec14a92f3a4f33f65107539b077e76e3ac86f562c950122bc8924a6c2c3ccea",
+      "knowledgeSha256": "29b3e58d6ad9a32bed34eaab4a3c9d660a0585c31f342f3a8a0bec50021351f7",
+      "driverSha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "use": "fresh-verified",
+      "receiptSha256": "69dac7da33d26dd6e8f78f487ff5b97d57ebc14a09aca33c68417ee2c242dd01",
+      "marksSha256": "9f1e890a952d2e3b247f293f54025d8fea982598816f8b0fb8fb31b9175f54bf",
+      "scores": {
+        "normal": {
+          "OWNER": {
+            "correct": 5,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A1",
+              "A2",
+              "A8"
+            ],
+            "inferenceCalls": 4,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 4
+            }
+          },
+          "SHOP": {
+            "correct": 4,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A1",
+              "A2",
+              "A4",
+              "A8"
+            ],
+            "inferenceCalls": 4,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 4
+            }
+          }
+        },
+        "supplied": {
+          "OWNER": {
+            "correct": 5,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A1",
+              "A2",
+              "A8"
+            ],
+            "inferenceCalls": 4,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 4
+            }
+          },
+          "SHOP": {
+            "correct": 4,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A1",
+              "A2",
+              "A4",
+              "A8"
+            ],
+            "inferenceCalls": 4,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "applicationCommit": "09f046133bd7d1df79b8dc1bafdf69d6bf7c5744",
+      "buildId": "lFOD3URjQYBnmLhmgObqM",
+      "questionsSha256": "68f46b6ff100ac88cffc43bbbeaafbefe47d001ba77a43f27b096a304ec452de",
+      "keyCommitment": "073af9df342efac0d8777642e49cd23cce823a846fc525b5519b9101d28bdf35",
+      "knowledgeSha256": "29b3e58d6ad9a32bed34eaab4a3c9d660a0585c31f342f3a8a0bec50021351f7",
+      "driverSha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "use": "replay-verified",
+      "receiptSha256": "43fd7f0374051ec60c4f9efb07a3115425562c820e6097534dd83f3a737573a3",
+      "marksSha256": "685cc0425b11915b1d72b9bf5afcffd816d933169346a5404d4cb7ed9fb46315",
+      "scores": {
+        "normal": {
+          "OWNER": {
+            "correct": 8,
+            "total": 8,
+            "minimum": 8,
+            "missed": [],
+            "inferenceCalls": 1,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 1
+            }
+          },
+          "SHOP": {
+            "correct": 8,
+            "total": 8,
+            "minimum": 8,
+            "missed": [],
+            "inferenceCalls": 0,
+            "runErrors": {}
+          }
+        },
+        "supplied": {
+          "OWNER": {
+            "correct": 8,
+            "total": 8,
+            "minimum": 8,
+            "missed": [],
+            "inferenceCalls": 1,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 1
+            }
+          },
+          "SHOP": {
+            "correct": 8,
+            "total": 8,
+            "minimum": 8,
+            "missed": [],
+            "inferenceCalls": 0,
+            "runErrors": {}
+          }
+        }
+      }
+    }
+  ]
+}
