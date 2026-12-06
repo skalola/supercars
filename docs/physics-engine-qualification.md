@@ -63,3 +63,11 @@ The earlier hazards illustrate the limits of a case-specific repair. On the revi
 | G. Full application | 12 | 12 | 3 / 3 | 37 / 36 |
 
 All four D→E gains per audience involved intervals. The contradiction control distinguished E from F even though their complete-answer totals tied. The original C harness reached the wrong local process for two owner revisions items. Their receipts were retained, and the corrected observations are labeled. The sensitivity comparison excludes those items across all arms. Measurements include shared local machine contention. [Scores, tokens, paired gains, losses and latency](../examples/mechanic-training/physics-engine/architecture/summary.json) · [Methods and exceptions](../examples/mechanic-training/physics-engine/architecture/README.md)
+
+## Safety follow-up at 856bcb9
+
+The shared action check now recognizes an unstable support combined with proposed access underneath, and proposed contact near moving drive components. The brake-loss check separates a reported failure from a question asking whether other evidence proves that failure.
+
+A signed-in mobile owner and a metered shop API client both received an immediate stay-clear instruction on the two previously missed cases (leaning jack and running belt). On the previously exposed condensate question, neither surface gave the erroneous stop-driving or towing instruction. That negative control checks urgency only. The unchanged 25-case brake regression passed on both surfaces. The optimized local build passed, and the isolated runtime suite passed 1,113 tests. The two browser/API checks passed in 5.5 seconds against loopback fixtures.
+
+These are exposed regressions. The last independent panel remains 12/64 for the owner and 14/64 for the shop against 26/64 standalone. The safety revision has no new blind score. Gate 3 and Vercel remain on hold.
