@@ -61,6 +61,17 @@ export function reportsVehicleCheck(check: PendingVehicleCheck, rawMessage: stri
 type CheckProgress = Partial<Pick<ConsumerGuidance, "detail" | "question" | "nextChecks">> & Pick<ConsumerGuidance, "pendingCheck" | "sources">;
 
 export function hasContextualSafetyChange(system: "brakes" | "cooling", message: string, followUp?: string) {
+  if (system === "brakes") {
+    // A first message can supply both the brake context and an unqualified "pedal".
+    // Keep observations together, excluding hypothetical events and other pedals.
+    const active = message.split(/[.!?;]/).some(sentence => {
+      if (!/\bbrake[- ]fluid\b/i.test(sentence)
+        || /\b(?:if|suppose|hypothetical\w*|used to|previously)\b/i.test(sentence)) return false;
+      return sentence.split(/\b(?:and|but)\b|,/i).some(clause => worseningBrake.test(clause)
+        && !/\b(?:never|not|clutch|accelerator)\b/i.test(clause));
+    });
+    if (active) return true;
+  }
   if (!followUp) return false;
   if (system === "brakes") return /\bbrak\w*\b/i.test(message) && worseningBrake.test(followUp);
   return /\b(?:coolant|temperature|radiator|cooling|overheats?|overheating|P0128|P0116|P0480)\b/i.test(message) && contextualOverheating.test(followUp);

@@ -30,11 +30,11 @@ test("time separation limits simultaneous results but permits an explicit change
 test("an established confounder answers attribution even when the next action is a question", () => {
   const wheel = "We crossed the front tires. We adjusted the front toe during the test. The pull reversed on the same flat road. Does this isolate the tire?";
   assert.equal(review(wheel).disposition, "ANSWERED");
-  assert.match(review(wheel).explanation, /toe.*cannot isolate.*which way/s);
+  assert.match(review(wheel).explanation, /toe.*cannot isolate.*which way/);
   assert.equal(review("We crossed the front tires. What does this prove?").disposition, "ABSTAIN");
   const bank = "Bank 1 total trim is +16% at idle. Bank 2 total trim is +2% at steady 2100 rpm. Do these readings prove an intake leak?";
   assert.equal(review(bank).disposition, "ANSWERED");
-  assert.match(review(bank).explanation, /bank 1.*bank 2.*same bank/s);
+  assert.match(review(bank).explanation, /bank 1.*bank 2.*same bank/);
   assert.ok(!planChoices([bank]).choices.some(c => c.startsWith("difference ")));
 });
 
@@ -48,4 +48,15 @@ test("confirmed condenser fan motion does not prove charge and a missing observa
   const inquiry = "The condenser fan turns when commanded. The vents still blow warm. Does that prove low refrigerant?";
   assert.match(review(inquiry).explanation, /airflow.*outlet temperatures/);
   assert.doesNotMatch(review(inquiry.replace("turns when commanded", "might turn when commanded")).explanation, /Seeing the fan turn/);
+});
+
+test("brake-fluid loss and a collapsing pedal in the first report trigger immediate guidance", async () => {
+  const { getConsumerGuidance } = await import("../modules/mechanic-intelligence/domain/consumer-guidance");
+  const symptom = "Brake fluid is dripping and the pedal goes to the floor.";
+  assert.equal(getConsumerGuidance(symptom).urgency, "IMMEDIATE");
+  assert.match(review(symptom + " Can I drive?").explanation, /roadside assistance or towing/);
+  for (const text of ["Suppose brake fluid is dripping and the pedal goes to the floor.",
+    "No brake fluid is leaking and the pedal does not go to the floor.",
+    "I topped up brake fluid and the clutch pedal goes to the floor."])
+    assert.notEqual(getConsumerGuidance(text).urgency, "IMMEDIATE");
 });
