@@ -1,0 +1,12 @@
+{
+  "form": "A1\u2013A8 development form 3",
+  "applicationCommit": "b7d605840594f5d5fa64cb9f2a4410f006dfc657",
+  "questionsSha256": "2795d9f05cc38550333295c772b14f4e70c616833c62bbec607c3af9607dde5a",
+  "keySha256": "63fe8238fb9989f1357435fc8c9a85f87c36adacbbb3378e03b66c74115f348b",
+  "minimum": {
+    "OWNER": 8,
+    "SHOP": 8
+  },
+  "authorship": "Codex authored original prompts, instructional references and criteria under delegated grading authority. Answering services receive no grading key.",
+  "scope": "Synthetic workshop inquiries. One first reply per audience per question per arm. Normal arm runs first. The supplied-reference arm is diagnostic only."
+}
