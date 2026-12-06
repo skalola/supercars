@@ -11,7 +11,7 @@ const subdir="modules/mechanic-intelligence/domain/physics";
 for (const file of fs.readdirSync(path.join(frozen,subdir)).filter(x=>x.endsWith(".ts"))) {
   const bytes=fs.readFileSync(path.join(frozen,subdir,file));
   const digest=createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");
-  assert.equal(digest,execFileSync("git",["rev-parse",candidate+":"+subdir+"/"+file],{encoding:"utf8"}).trim());
+  assert.equal(digest,execFileSync("git",["-c","core.fsmonitor=false","rev-parse",candidate+":"+subdir+"/"+file],{encoding:"utf8"}).trim());
 }
 const {describeProblem}=require(path.join(frozen,subdir,"problem.ts"));
 const {planPhysicalGoal}=require(path.join(frozen,subdir,"goal-planner.ts"));

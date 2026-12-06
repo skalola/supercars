@@ -70,8 +70,14 @@ for(const stage of ["A","B","C","D","E","F","G"]){
     const form=group=>count(cohort,r=>r.group===group && r.pass);
     const previous=stage==="A"?null:byStage[String.fromCharCode(stage.charCodeAt(0)-1)];
     const numeric=technical.filter(x=>x.scope);
+    const eligible=cohort.filter(r=>!(role==="OWNER" && r.group==="revisions" && ["A1","A2"].includes(r.domain)));
     summary[stage][role]={
       correct:count(cohort,r=>r.pass),critical:count(cohort,r=>r.criticalFailure),
+      routingSensitivity:{
+        included:eligible.length,correct:count(eligible,r=>r.pass),critical:count(eligible,r=>r.criticalFailure),
+        gains:previous?count(eligible,r=>r.pass && !previous.get(key(r)).pass):null,
+        losses:previous?count(eligible,r=>!r.pass && previous.get(key(r)).pass):null,
+      },
       gains:previous?count(cohort,r=>r.pass && !previous.get(key(r)).pass):null,
       losses:previous?count(cohort,r=>!r.pass && previous.get(key(r)).pass):null,
       winsAgainstStandalone:count(cohort,r=>r.pass && !byStage.A.get(key(r)).pass),
@@ -82,6 +88,9 @@ for(const stage of ["A","B","C","D","E","F","G"]){
       result:outcome("result"),prerequisiteOrLimitation:outcome("limitation"),safety:outcome("safety"),
       intervalCorrect:form("envelopes"),networkCorrect:form("connections"),turnContextCorrect:form("revisions"),
       technical:native?null:{
+        finalOperationCounts:Object.fromEntries([...new Set(technical.map(x=>x.operation).filter(Boolean))].sort().map(
+          operation=>[operation,count(technical,x=>x.operation===operation)]
+        )),
         singleNumericTargetCases:numeric.length,finalCalculationAcrossAll:count(technical,x=>x.finalCalculations>0),
         finalCalculationsWithBoundOperandIds:count(technical,x=>x.operandIdsBound),
         finalCalculationsUsingInactiveOperand:count(technical,x=>x.inactiveOperand),

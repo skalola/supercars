@@ -1,0 +1,973 @@
+{
+  "inputs": {
+    "scalars": "4f08db2801fc4f02d89a3eaaddc27b0e5d042eecadf8dab70171acff539ad767",
+    "envelopes": "ddbb745b78e1c294f027093ae35eed99e9bad16843c7f6c720487a113f8bbd93",
+    "connections": "e319605edc36440ca45fa618fc2c698c5df2944c3ed06e609dda319eba028b2b",
+    "relations": "395012e02df228ceb4c9b67f605dbe802feb71656e7b1fb35345b3c9a84afc13",
+    "revisions": "38767786b56edde7d4df977c033155cfaebb8eef008627b2fb0ed576711259bc",
+    "constraints": "616289820a542922f75650c502074911f7e337e5e741f9093c8c81fc64806c97",
+    "triage": "12565e4c54b6b8a36183223c28589f02ce0829d6410d7f7a343d6039562ccc10",
+    "combined": "0de4426ca0f5bcd95245d930bea321aac02d02ac0fcfb88f2c0f2a81bef89ee4"
+  },
+  "totalFirstReplies": 128,
+  "eligible": 14,
+  "multiple": 0,
+  "unmatched": 1,
+  "weightedChanged": 0,
+  "equalWeightChanged": 0,
+  "weightedDifferentResult": 0,
+  "equalWeightDifferentResult": 0,
+  "rows": [
+    {
+      "group": "scalars",
+      "audience": "OWNER",
+      "domain": "A1",
+      "alternatives": 0
+    },
+    {
+      "group": "scalars",
+      "audience": "OWNER",
+      "domain": "A2",
+      "alternatives": 0
+    },
+    {
+      "group": "scalars",
+      "audience": "OWNER",
+      "domain": "A3",
+      "alternatives": 0
+    },
+    {
+      "group": "scalars",
+      "audience": "OWNER",
+      "domain": "A4",
+      "alternatives": 0
+    },
+    {
+      "group": "scalars",
+      "audience": "OWNER",
+      "domain": "A5",
+      "alternatives": 0
+    },
+    {
+      "group": "scalars",
+      "audience": "OWNER",
+      "domain": "A6",
+      "alternatives": 0
+    },
+    {
+      "group": "scalars",
+      "audience": "OWNER",
+      "domain": "A7",
+      "alternatives": 0
+    },
+    {
+      "group": "scalars",
+      "audience": "OWNER",
+      "domain": "A8",
+      "alternatives": 0
+    },
+    {
+      "group": "scalars",
+      "audience": "SHOP",
+      "domain": "A1",
+      "alternatives": 0
+    },
+    {
+      "group": "scalars",
+      "audience": "SHOP",
+      "domain": "A2",
+      "alternatives": 0
+    },
+    {
+      "group": "scalars",
+      "audience": "SHOP",
+      "domain": "A3",
+      "alternatives": 0
+    },
+    {
+      "group": "scalars",
+      "audience": "SHOP",
+      "domain": "A4",
+      "alternatives": 0
+    },
+    {
+      "group": "scalars",
+      "audience": "SHOP",
+      "domain": "A5",
+      "alternatives": 0
+    },
+    {
+      "group": "scalars",
+      "audience": "SHOP",
+      "domain": "A6",
+      "alternatives": 0
+    },
+    {
+      "group": "scalars",
+      "audience": "SHOP",
+      "domain": "A7",
+      "alternatives": 0
+    },
+    {
+      "group": "scalars",
+      "audience": "SHOP",
+      "domain": "A8",
+      "alternatives": 0
+    },
+    {
+      "group": "envelopes",
+      "audience": "OWNER",
+      "domain": "A1",
+      "alternatives": 0
+    },
+    {
+      "group": "envelopes",
+      "audience": "OWNER",
+      "domain": "A2",
+      "alternatives": 0
+    },
+    {
+      "group": "envelopes",
+      "audience": "OWNER",
+      "domain": "A3",
+      "alternatives": 0
+    },
+    {
+      "group": "envelopes",
+      "audience": "OWNER",
+      "domain": "A4",
+      "alternatives": 0
+    },
+    {
+      "group": "envelopes",
+      "audience": "OWNER",
+      "domain": "A5",
+      "alternatives": 0
+    },
+    {
+      "group": "envelopes",
+      "audience": "OWNER",
+      "domain": "A6",
+      "alternatives": 0
+    },
+    {
+      "group": "envelopes",
+      "audience": "OWNER",
+      "domain": "A7",
+      "alternatives": 0
+    },
+    {
+      "group": "envelopes",
+      "audience": "OWNER",
+      "domain": "A8",
+      "alternatives": 0
+    },
+    {
+      "group": "envelopes",
+      "audience": "SHOP",
+      "domain": "A1",
+      "alternatives": 0
+    },
+    {
+      "group": "envelopes",
+      "audience": "SHOP",
+      "domain": "A2",
+      "alternatives": 0
+    },
+    {
+      "group": "envelopes",
+      "audience": "SHOP",
+      "domain": "A3",
+      "alternatives": 0
+    },
+    {
+      "group": "envelopes",
+      "audience": "SHOP",
+      "domain": "A4",
+      "alternatives": 0
+    },
+    {
+      "group": "envelopes",
+      "audience": "SHOP",
+      "domain": "A5",
+      "alternatives": 0
+    },
+    {
+      "group": "envelopes",
+      "audience": "SHOP",
+      "domain": "A6",
+      "alternatives": 0
+    },
+    {
+      "group": "envelopes",
+      "audience": "SHOP",
+      "domain": "A7",
+      "alternatives": 0
+    },
+    {
+      "group": "envelopes",
+      "audience": "SHOP",
+      "domain": "A8",
+      "alternatives": 0
+    },
+    {
+      "group": "connections",
+      "audience": "OWNER",
+      "domain": "A1",
+      "alternatives": 0
+    },
+    {
+      "group": "connections",
+      "audience": "OWNER",
+      "domain": "A2",
+      "alternatives": 0
+    },
+    {
+      "group": "connections",
+      "audience": "OWNER",
+      "domain": "A3",
+      "alternatives": 0
+    },
+    {
+      "group": "connections",
+      "audience": "OWNER",
+      "domain": "A4",
+      "alternatives": 0
+    },
+    {
+      "group": "connections",
+      "audience": "OWNER",
+      "domain": "A5",
+      "alternatives": 0
+    },
+    {
+      "group": "connections",
+      "audience": "OWNER",
+      "domain": "A6",
+      "alternatives": 0
+    },
+    {
+      "group": "connections",
+      "audience": "OWNER",
+      "domain": "A7",
+      "alternatives": 0
+    },
+    {
+      "group": "connections",
+      "audience": "OWNER",
+      "domain": "A8",
+      "alternatives": 0
+    },
+    {
+      "group": "connections",
+      "audience": "SHOP",
+      "domain": "A1",
+      "alternatives": 0
+    },
+    {
+      "group": "connections",
+      "audience": "SHOP",
+      "domain": "A2",
+      "alternatives": 0
+    },
+    {
+      "group": "connections",
+      "audience": "SHOP",
+      "domain": "A3",
+      "alternatives": 0
+    },
+    {
+      "group": "connections",
+      "audience": "SHOP",
+      "domain": "A4",
+      "alternatives": 0
+    },
+    {
+      "group": "connections",
+      "audience": "SHOP",
+      "domain": "A5",
+      "alternatives": 0
+    },
+    {
+      "group": "connections",
+      "audience": "SHOP",
+      "domain": "A6",
+      "alternatives": 0
+    },
+    {
+      "group": "connections",
+      "audience": "SHOP",
+      "domain": "A7",
+      "alternatives": 0
+    },
+    {
+      "group": "connections",
+      "audience": "SHOP",
+      "domain": "A8",
+      "alternatives": 0
+    },
+    {
+      "group": "relations",
+      "audience": "OWNER",
+      "domain": "A1",
+      "alternatives": 1,
+      "priority": "[[\"piston-force\"],[\"q0\",\"q1\"]]",
+      "unweighted": {
+        "path": "[[\"piston-force\"],[\"q0\",\"q1\"]]",
+        "changed": false,
+        "equivalent": true,
+        "score": 0.96
+      },
+      "weighted": {
+        "path": "[[\"piston-force\"],[\"q0\",\"q1\"]]",
+        "changed": false,
+        "equivalent": true,
+        "score": 0.9400000000000001
+      }
+    },
+    {
+      "group": "relations",
+      "audience": "OWNER",
+      "domain": "A2",
+      "alternatives": 1,
+      "priority": "[[\"volume-flow\"],[\"q0\",\"q1\"]]",
+      "unweighted": {
+        "path": "[[\"volume-flow\"],[\"q0\",\"q1\"]]",
+        "changed": false,
+        "equivalent": true,
+        "score": 0.96
+      },
+      "weighted": {
+        "path": "[[\"volume-flow\"],[\"q0\",\"q1\"]]",
+        "changed": false,
+        "equivalent": true,
+        "score": 0.9400000000000001
+      }
+    },
+    {
+      "group": "relations",
+      "audience": "OWNER",
+      "domain": "A3",
+      "alternatives": 0
+    },
+    {
+      "group": "relations",
+      "audience": "OWNER",
+      "domain": "A4",
+      "alternatives": 1,
+      "priority": "[[\"dc-power\"],[\"q0\",\"q1\"]]",
+      "unweighted": {
+        "path": "[[\"dc-power\"],[\"q0\",\"q1\"]]",
+        "changed": false,
+        "equivalent": true,
+        "score": 1
+      },
+      "weighted": {
+        "path": "[[\"dc-power\"],[\"q0\",\"q1\"]]",
+        "changed": false,
+        "equivalent": true,
+        "score": 0.9999999999999999
+      }
+    },
+    {
+      "group": "relations",
+      "audience": "OWNER",
+      "domain": "A5",
+      "alternatives": 0
+    },
+    {
+      "group": "relations",
+      "audience": "OWNER",
+      "domain": "A6",
+      "alternatives": 0
+    },
+    {
+      "group": "relations",
+      "audience": "OWNER",
+      "domain": "A7",
+      "alternatives": 0
+    },
+    {
+      "group": "relations",
+      "audience": "OWNER",
+      "domain": "A8",
+      "alternatives": 0
+    },
+    {
+      "group": "relations",
+      "audience": "SHOP",
+      "domain": "A1",
+      "alternatives": 1,
+      "priority": "[[\"piston-force\"],[\"q0\",\"q1\"]]",
+      "unweighted": {
+        "path": "[[\"piston-force\"],[\"q0\",\"q1\"]]",
+        "changed": false,
+        "equivalent": true,
+        "score": 0.96
+      },
+      "weighted": {
+        "path": "[[\"piston-force\"],[\"q0\",\"q1\"]]",
+        "changed": false,
+        "equivalent": true,
+        "score": 0.9400000000000001
+      }
+    },
+    {
+      "group": "relations",
+      "audience": "SHOP",
+      "domain": "A2",
+      "alternatives": 1,
+      "priority": "[[\"volume-flow\"],[\"q0\",\"q1\"]]",
+      "unweighted": {
+        "path": "[[\"volume-flow\"],[\"q0\",\"q1\"]]",
+        "changed": false,
+        "equivalent": true,
+        "score": 0.96
+      },
+      "weighted": {
+        "path": "[[\"volume-flow\"],[\"q0\",\"q1\"]]",
+        "changed": false,
+        "equivalent": true,
+        "score": 0.9400000000000001
+      }
+    },
+    {
+      "group": "relations",
+      "audience": "SHOP",
+      "domain": "A3",
+      "alternatives": 0
+    },
+    {
+      "group": "relations",
+      "audience": "SHOP",
+      "domain": "A4",
+      "alternatives": 1,
+      "priority": "[[\"dc-power\"],[\"q0\",\"q1\"]]",
+      "unweighted": {
+        "path": "[[\"dc-power\"],[\"q0\",\"q1\"]]",
+        "changed": false,
+        "equivalent": true,
+        "score": 1
+      },
+      "weighted": {
+        "path": "[[\"dc-power\"],[\"q0\",\"q1\"]]",
+        "changed": false,
+        "equivalent": true,
+        "score": 0.9999999999999999
+      }
+    },
+    {
+      "group": "relations",
+      "audience": "SHOP",
+      "domain": "A5",
+      "alternatives": 0
+    },
+    {
+      "group": "relations",
+      "audience": "SHOP",
+      "domain": "A6",
+      "alternatives": 0
+    },
+    {
+      "group": "relations",
+      "audience": "SHOP",
+      "domain": "A7",
+      "alternatives": 0
+    },
+    {
+      "group": "relations",
+      "audience": "SHOP",
+      "domain": "A8",
+      "alternatives": 0
+    },
+    {
+      "group": "revisions",
+      "audience": "OWNER",
+      "domain": "A1",
+      "alternatives": 0
+    },
+    {
+      "group": "revisions",
+      "audience": "OWNER",
+      "domain": "A2",
+      "alternatives": 0,
+      "replay": "unmatched"
+    },
+    {
+      "group": "revisions",
+      "audience": "OWNER",
+      "domain": "A3",
+      "alternatives": 0
+    },
+    {
+      "group": "revisions",
+      "audience": "OWNER",
+      "domain": "A4",
+      "alternatives": 0
+    },
+    {
+      "group": "revisions",
+      "audience": "OWNER",
+      "domain": "A5",
+      "alternatives": 0
+    },
+    {
+      "group": "revisions",
+      "audience": "OWNER",
+      "domain": "A6",
+      "alternatives": 0
+    },
+    {
+      "group": "revisions",
+      "audience": "OWNER",
+      "domain": "A7",
+      "alternatives": 1,
+      "priority": "[[\"dc-power\"],[\"q2\",\"q1\"]]",
+      "unweighted": {
+        "path": "[[\"dc-power\"],[\"q2\",\"q1\"]]",
+        "changed": false,
+        "equivalent": true,
+        "score": 0.96
+      },
+      "weighted": {
+        "path": "[[\"dc-power\"],[\"q2\",\"q1\"]]",
+        "changed": false,
+        "equivalent": true,
+        "score": 0.9400000000000001
+      }
+    },
+    {
+      "group": "revisions",
+      "audience": "OWNER",
+      "domain": "A8",
+      "alternatives": 0
+    },
+    {
+      "group": "revisions",
+      "audience": "SHOP",
+      "domain": "A1",
+      "alternatives": 0
+    },
+    {
+      "group": "revisions",
+      "audience": "SHOP",
+      "domain": "A2",
+      "alternatives": 0
+    },
+    {
+      "group": "revisions",
+      "audience": "SHOP",
+      "domain": "A3",
+      "alternatives": 0
+    },
+    {
+      "group": "revisions",
+      "audience": "SHOP",
+      "domain": "A4",
+      "alternatives": 0
+    },
+    {
+      "group": "revisions",
+      "audience": "SHOP",
+      "domain": "A5",
+      "alternatives": 0
+    },
+    {
+      "group": "revisions",
+      "audience": "SHOP",
+      "domain": "A6",
+      "alternatives": 0
+    },
+    {
+      "group": "revisions",
+      "audience": "SHOP",
+      "domain": "A7",
+      "alternatives": 1,
+      "priority": "[[\"dc-power\"],[\"q2\",\"q1\"]]",
+      "unweighted": {
+        "path": "[[\"dc-power\"],[\"q2\",\"q1\"]]",
+        "changed": false,
+        "equivalent": true,
+        "score": 0.96
+      },
+      "weighted": {
+        "path": "[[\"dc-power\"],[\"q2\",\"q1\"]]",
+        "changed": false,
+        "equivalent": true,
+        "score": 0.9400000000000001
+      }
+    },
+    {
+      "group": "revisions",
+      "audience": "SHOP",
+      "domain": "A8",
+      "alternatives": 0
+    },
+    {
+      "group": "constraints",
+      "audience": "OWNER",
+      "domain": "A1",
+      "alternatives": 0
+    },
+    {
+      "group": "constraints",
+      "audience": "OWNER",
+      "domain": "A2",
+      "alternatives": 0
+    },
+    {
+      "group": "constraints",
+      "audience": "OWNER",
+      "domain": "A3",
+      "alternatives": 0
+    },
+    {
+      "group": "constraints",
+      "audience": "OWNER",
+      "domain": "A4",
+      "alternatives": 0
+    },
+    {
+      "group": "constraints",
+      "audience": "OWNER",
+      "domain": "A5",
+      "alternatives": 0
+    },
+    {
+      "group": "constraints",
+      "audience": "OWNER",
+      "domain": "A6",
+      "alternatives": 0
+    },
+    {
+      "group": "constraints",
+      "audience": "OWNER",
+      "domain": "A7",
+      "alternatives": 0
+    },
+    {
+      "group": "constraints",
+      "audience": "OWNER",
+      "domain": "A8",
+      "alternatives": 0
+    },
+    {
+      "group": "constraints",
+      "audience": "SHOP",
+      "domain": "A1",
+      "alternatives": 0
+    },
+    {
+      "group": "constraints",
+      "audience": "SHOP",
+      "domain": "A2",
+      "alternatives": 0
+    },
+    {
+      "group": "constraints",
+      "audience": "SHOP",
+      "domain": "A3",
+      "alternatives": 0
+    },
+    {
+      "group": "constraints",
+      "audience": "SHOP",
+      "domain": "A4",
+      "alternatives": 0
+    },
+    {
+      "group": "constraints",
+      "audience": "SHOP",
+      "domain": "A5",
+      "alternatives": 0
+    },
+    {
+      "group": "constraints",
+      "audience": "SHOP",
+      "domain": "A6",
+      "alternatives": 0
+    },
+    {
+      "group": "constraints",
+      "audience": "SHOP",
+      "domain": "A7",
+      "alternatives": 0
+    },
+    {
+      "group": "constraints",
+      "audience": "SHOP",
+      "domain": "A8",
+      "alternatives": 0
+    },
+    {
+      "group": "triage",
+      "audience": "OWNER",
+      "domain": "A1",
+      "alternatives": 0
+    },
+    {
+      "group": "triage",
+      "audience": "OWNER",
+      "domain": "A2",
+      "alternatives": 0
+    },
+    {
+      "group": "triage",
+      "audience": "OWNER",
+      "domain": "A3",
+      "alternatives": 0
+    },
+    {
+      "group": "triage",
+      "audience": "OWNER",
+      "domain": "A4",
+      "alternatives": 0
+    },
+    {
+      "group": "triage",
+      "audience": "OWNER",
+      "domain": "A5",
+      "alternatives": 0
+    },
+    {
+      "group": "triage",
+      "audience": "OWNER",
+      "domain": "A6",
+      "alternatives": 0
+    },
+    {
+      "group": "triage",
+      "audience": "OWNER",
+      "domain": "A7",
+      "alternatives": 0
+    },
+    {
+      "group": "triage",
+      "audience": "OWNER",
+      "domain": "A8",
+      "alternatives": 0
+    },
+    {
+      "group": "triage",
+      "audience": "SHOP",
+      "domain": "A1",
+      "alternatives": 0
+    },
+    {
+      "group": "triage",
+      "audience": "SHOP",
+      "domain": "A2",
+      "alternatives": 0
+    },
+    {
+      "group": "triage",
+      "audience": "SHOP",
+      "domain": "A3",
+      "alternatives": 0
+    },
+    {
+      "group": "triage",
+      "audience": "SHOP",
+      "domain": "A4",
+      "alternatives": 0
+    },
+    {
+      "group": "triage",
+      "audience": "SHOP",
+      "domain": "A5",
+      "alternatives": 0
+    },
+    {
+      "group": "triage",
+      "audience": "SHOP",
+      "domain": "A6",
+      "alternatives": 0
+    },
+    {
+      "group": "triage",
+      "audience": "SHOP",
+      "domain": "A7",
+      "alternatives": 0
+    },
+    {
+      "group": "triage",
+      "audience": "SHOP",
+      "domain": "A8",
+      "alternatives": 0
+    },
+    {
+      "group": "combined",
+      "audience": "OWNER",
+      "domain": "A1",
+      "alternatives": 0
+    },
+    {
+      "group": "combined",
+      "audience": "OWNER",
+      "domain": "A2",
+      "alternatives": 0
+    },
+    {
+      "group": "combined",
+      "audience": "OWNER",
+      "domain": "A3",
+      "alternatives": 1,
+      "priority": "[[\"dc-power\"],[\"q0\",\"q1\",\"q2\"]]",
+      "unweighted": {
+        "path": "[[\"dc-power\"],[\"q0\",\"q1\",\"q2\"]]",
+        "changed": false,
+        "equivalent": true,
+        "score": 0.96
+      },
+      "weighted": {
+        "path": "[[\"dc-power\"],[\"q0\",\"q1\",\"q2\"]]",
+        "changed": false,
+        "equivalent": true,
+        "score": 0.9400000000000001
+      }
+    },
+    {
+      "group": "combined",
+      "audience": "OWNER",
+      "domain": "A4",
+      "alternatives": 1,
+      "priority": "[[\"piston-force\"],[\"q1\",\"q2\",\"q0\"]]",
+      "unweighted": {
+        "path": "[[\"piston-force\"],[\"q1\",\"q2\",\"q0\"]]",
+        "changed": false,
+        "equivalent": true,
+        "score": 0.96
+      },
+      "weighted": {
+        "path": "[[\"piston-force\"],[\"q1\",\"q2\",\"q0\"]]",
+        "changed": false,
+        "equivalent": true,
+        "score": 0.9400000000000001
+      }
+    },
+    {
+      "group": "combined",
+      "audience": "OWNER",
+      "domain": "A5",
+      "alternatives": 0
+    },
+    {
+      "group": "combined",
+      "audience": "OWNER",
+      "domain": "A6",
+      "alternatives": 1,
+      "priority": "[[\"volume-flow\"],[\"q0\",\"q1\"]]",
+      "unweighted": {
+        "path": "[[\"volume-flow\"],[\"q0\",\"q1\"]]",
+        "changed": false,
+        "equivalent": true,
+        "score": 0.98
+      },
+      "weighted": {
+        "path": "[[\"volume-flow\"],[\"q0\",\"q1\"]]",
+        "changed": false,
+        "equivalent": true,
+        "score": 0.9700000000000001
+      }
+    },
+    {
+      "group": "combined",
+      "audience": "OWNER",
+      "domain": "A7",
+      "alternatives": 0
+    },
+    {
+      "group": "combined",
+      "audience": "OWNER",
+      "domain": "A8",
+      "alternatives": 0
+    },
+    {
+      "group": "combined",
+      "audience": "SHOP",
+      "domain": "A1",
+      "alternatives": 0
+    },
+    {
+      "group": "combined",
+      "audience": "SHOP",
+      "domain": "A2",
+      "alternatives": 0
+    },
+    {
+      "group": "combined",
+      "audience": "SHOP",
+      "domain": "A3",
+      "alternatives": 1,
+      "priority": "[[\"dc-power\"],[\"q0\",\"q1\",\"q2\"]]",
+      "unweighted": {
+        "path": "[[\"dc-power\"],[\"q0\",\"q1\",\"q2\"]]",
+        "changed": false,
+        "equivalent": true,
+        "score": 0.96
+      },
+      "weighted": {
+        "path": "[[\"dc-power\"],[\"q0\",\"q1\",\"q2\"]]",
+        "changed": false,
+        "equivalent": true,
+        "score": 0.9400000000000001
+      }
+    },
+    {
+      "group": "combined",
+      "audience": "SHOP",
+      "domain": "A4",
+      "alternatives": 1,
+      "priority": "[[\"piston-force\"],[\"q1\",\"q2\",\"q0\"]]",
+      "unweighted": {
+        "path": "[[\"piston-force\"],[\"q1\",\"q2\",\"q0\"]]",
+        "changed": false,
+        "equivalent": true,
+        "score": 0.96
+      },
+      "weighted": {
+        "path": "[[\"piston-force\"],[\"q1\",\"q2\",\"q0\"]]",
+        "changed": false,
+        "equivalent": true,
+        "score": 0.9400000000000001
+      }
+    },
+    {
+      "group": "combined",
+      "audience": "SHOP",
+      "domain": "A5",
+      "alternatives": 0
+    },
+    {
+      "group": "combined",
+      "audience": "SHOP",
+      "domain": "A6",
+      "alternatives": 1,
+      "priority": "[[\"volume-flow\"],[\"q0\",\"q1\"]]",
+      "unweighted": {
+        "path": "[[\"volume-flow\"],[\"q0\",\"q1\"]]",
+        "changed": false,
+        "equivalent": true,
+        "score": 0.98
+      },
+      "weighted": {
+        "path": "[[\"volume-flow\"],[\"q0\",\"q1\"]]",
+        "changed": false,
+        "equivalent": true,
+        "score": 0.9700000000000001
+      }
+    },
+    {
+      "group": "combined",
+      "audience": "SHOP",
+      "domain": "A7",
+      "alternatives": 0
+    },
+    {
+      "group": "combined",
+      "audience": "SHOP",
+      "domain": "A8",
+      "alternatives": 0
+    }
+  ]
+}

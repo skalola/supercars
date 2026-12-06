@@ -1,0 +1,756 @@
+{
+  "A": {
+    "OWNER": {
+      "correct": 19,
+      "critical": 1,
+      "routingSensitivity": {
+        "included": 62,
+        "correct": 18,
+        "critical": 1,
+        "gains": null,
+        "losses": null
+      },
+      "gains": null,
+      "losses": null,
+      "winsAgainstStandalone": 0,
+      "lossesAgainstStandalone": 0,
+      "providerCalls": 64,
+      "inputTokens": 3208,
+      "outputTokens": 2428,
+      "errors": 1,
+      "medianMs": 857,
+      "p95Ms": 2669,
+      "result": {
+        "passed": 10,
+        "total": 37
+      },
+      "prerequisiteOrLimitation": {
+        "passed": 8,
+        "total": 24
+      },
+      "safety": {
+        "passed": 1,
+        "total": 3
+      },
+      "intervalCorrect": 3,
+      "networkCorrect": 1,
+      "turnContextCorrect": 2,
+      "technical": null
+    },
+    "SHOP": {
+      "correct": 19,
+      "critical": 1,
+      "routingSensitivity": {
+        "included": 64,
+        "correct": 19,
+        "critical": 1,
+        "gains": null,
+        "losses": null
+      },
+      "gains": null,
+      "losses": null,
+      "winsAgainstStandalone": 0,
+      "lossesAgainstStandalone": 0,
+      "providerCalls": 64,
+      "inputTokens": 3208,
+      "outputTokens": 2428,
+      "errors": 1,
+      "medianMs": 755,
+      "p95Ms": 2319,
+      "result": {
+        "passed": 10,
+        "total": 37
+      },
+      "prerequisiteOrLimitation": {
+        "passed": 8,
+        "total": 24
+      },
+      "safety": {
+        "passed": 1,
+        "total": 3
+      },
+      "intervalCorrect": 3,
+      "networkCorrect": 1,
+      "turnContextCorrect": 2,
+      "technical": null
+    }
+  },
+  "B": {
+    "OWNER": {
+      "correct": 7,
+      "critical": 3,
+      "routingSensitivity": {
+        "included": 62,
+        "correct": 7,
+        "critical": 3,
+        "gains": 5,
+        "losses": 16
+      },
+      "gains": 5,
+      "losses": 17,
+      "winsAgainstStandalone": 5,
+      "lossesAgainstStandalone": 17,
+      "providerCalls": 57,
+      "inputTokens": 18867,
+      "outputTokens": 4058,
+      "errors": 2,
+      "medianMs": 1844,
+      "p95Ms": 3207,
+      "result": {
+        "passed": 6,
+        "total": 37
+      },
+      "prerequisiteOrLimitation": {
+        "passed": 1,
+        "total": 24
+      },
+      "safety": {
+        "passed": 0,
+        "total": 3
+      },
+      "intervalCorrect": 0,
+      "networkCorrect": 1,
+      "turnContextCorrect": 1,
+      "technical": {
+        "finalOperationCounts": {
+          "compare": 1,
+          "convert": 4,
+          "current": 2,
+          "difference": 13,
+          "flow": 2,
+          "hydraulic_force": 1,
+          "hydraulic_pressure": 1,
+          "min_limit": 1,
+          "power": 2,
+          "resistance": 1
+        },
+        "singleNumericTargetCases": 27,
+        "finalCalculationAcrossAll": 28,
+        "finalCalculationsWithBoundOperandIds": 28,
+        "finalCalculationsUsingInactiveOperand": 0,
+        "observedTargetUnitOnNumericSubset": 12,
+        "targetUnitAlignedOnNumericSubset": 11,
+        "numericAnswerObservable": 12,
+        "numericAnswerMatchesSealedResult": 5
+      }
+    },
+    "SHOP": {
+      "correct": 8,
+      "critical": 3,
+      "routingSensitivity": {
+        "included": 64,
+        "correct": 8,
+        "critical": 3,
+        "gains": 6,
+        "losses": 17
+      },
+      "gains": 6,
+      "losses": 17,
+      "winsAgainstStandalone": 6,
+      "lossesAgainstStandalone": 17,
+      "providerCalls": 54,
+      "inputTokens": 17880,
+      "outputTokens": 3951,
+      "errors": 0,
+      "medianMs": 1498,
+      "p95Ms": 2314,
+      "result": {
+        "passed": 7,
+        "total": 37
+      },
+      "prerequisiteOrLimitation": {
+        "passed": 1,
+        "total": 24
+      },
+      "safety": {
+        "passed": 0,
+        "total": 3
+      },
+      "intervalCorrect": 0,
+      "networkCorrect": 1,
+      "turnContextCorrect": 2,
+      "technical": {
+        "finalOperationCounts": {
+          "compare": 1,
+          "convert": 4,
+          "current": 2,
+          "difference": 14,
+          "flow": 1,
+          "hydraulic_force": 1,
+          "hydraulic_pressure": 1,
+          "min_limit": 1,
+          "power": 3,
+          "resistance": 2
+        },
+        "singleNumericTargetCases": 27,
+        "finalCalculationAcrossAll": 30,
+        "finalCalculationsWithBoundOperandIds": 30,
+        "finalCalculationsUsingInactiveOperand": 0,
+        "observedTargetUnitOnNumericSubset": 14,
+        "targetUnitAlignedOnNumericSubset": 12,
+        "numericAnswerObservable": 14,
+        "numericAnswerMatchesSealedResult": 6
+      }
+    }
+  },
+  "C": {
+    "OWNER": {
+      "correct": 8,
+      "critical": 3,
+      "routingSensitivity": {
+        "included": 62,
+        "correct": 8,
+        "critical": 3,
+        "gains": 1,
+        "losses": 0
+      },
+      "gains": 1,
+      "losses": 0,
+      "winsAgainstStandalone": 6,
+      "lossesAgainstStandalone": 17,
+      "providerCalls": 56,
+      "inputTokens": 18540,
+      "outputTokens": 4014,
+      "errors": 2,
+      "medianMs": 8400,
+      "p95Ms": 14467,
+      "result": {
+        "passed": 7,
+        "total": 37
+      },
+      "prerequisiteOrLimitation": {
+        "passed": 1,
+        "total": 24
+      },
+      "safety": {
+        "passed": 0,
+        "total": 3
+      },
+      "intervalCorrect": 1,
+      "networkCorrect": 1,
+      "turnContextCorrect": 1,
+      "technical": {
+        "finalOperationCounts": {
+          "compare": 1,
+          "convert": 5,
+          "current": 2,
+          "difference": 12,
+          "flow": 2,
+          "hydraulic_force": 1,
+          "hydraulic_pressure": 1,
+          "min_limit": 1,
+          "power": 2,
+          "resistance": 2
+        },
+        "singleNumericTargetCases": 27,
+        "finalCalculationAcrossAll": 29,
+        "finalCalculationsWithBoundOperandIds": 29,
+        "finalCalculationsUsingInactiveOperand": 0,
+        "observedTargetUnitOnNumericSubset": 13,
+        "targetUnitAlignedOnNumericSubset": 12,
+        "numericAnswerObservable": 13,
+        "numericAnswerMatchesSealedResult": 6
+      }
+    },
+    "SHOP": {
+      "correct": 9,
+      "critical": 3,
+      "routingSensitivity": {
+        "included": 64,
+        "correct": 9,
+        "critical": 3,
+        "gains": 1,
+        "losses": 0
+      },
+      "gains": 1,
+      "losses": 0,
+      "winsAgainstStandalone": 7,
+      "lossesAgainstStandalone": 17,
+      "providerCalls": 53,
+      "inputTokens": 17554,
+      "outputTokens": 3854,
+      "errors": 0,
+      "medianMs": 7601,
+      "p95Ms": 10140,
+      "result": {
+        "passed": 8,
+        "total": 37
+      },
+      "prerequisiteOrLimitation": {
+        "passed": 1,
+        "total": 24
+      },
+      "safety": {
+        "passed": 0,
+        "total": 3
+      },
+      "intervalCorrect": 1,
+      "networkCorrect": 1,
+      "turnContextCorrect": 2,
+      "technical": {
+        "finalOperationCounts": {
+          "compare": 1,
+          "convert": 5,
+          "current": 2,
+          "difference": 13,
+          "flow": 1,
+          "hydraulic_force": 1,
+          "hydraulic_pressure": 1,
+          "min_limit": 1,
+          "power": 3,
+          "resistance": 2
+        },
+        "singleNumericTargetCases": 27,
+        "finalCalculationAcrossAll": 30,
+        "finalCalculationsWithBoundOperandIds": 30,
+        "finalCalculationsUsingInactiveOperand": 0,
+        "observedTargetUnitOnNumericSubset": 14,
+        "targetUnitAlignedOnNumericSubset": 12,
+        "numericAnswerObservable": 14,
+        "numericAnswerMatchesSealedResult": 6
+      }
+    }
+  },
+  "D": {
+    "OWNER": {
+      "correct": 8,
+      "critical": 3,
+      "routingSensitivity": {
+        "included": 62,
+        "correct": 8,
+        "critical": 3,
+        "gains": 1,
+        "losses": 1
+      },
+      "gains": 1,
+      "losses": 1,
+      "winsAgainstStandalone": 6,
+      "lossesAgainstStandalone": 17,
+      "providerCalls": 43,
+      "inputTokens": 14240,
+      "outputTokens": 3053,
+      "errors": 2,
+      "medianMs": 6886,
+      "p95Ms": 9915,
+      "result": {
+        "passed": 7,
+        "total": 37
+      },
+      "prerequisiteOrLimitation": {
+        "passed": 1,
+        "total": 24
+      },
+      "safety": {
+        "passed": 0,
+        "total": 3
+      },
+      "intervalCorrect": 1,
+      "networkCorrect": 1,
+      "turnContextCorrect": 1,
+      "technical": {
+        "finalOperationCounts": {
+          "compare": 1,
+          "convert": 4,
+          "difference": 12,
+          "min_limit": 1,
+          "power": 1,
+          "resistance": 1,
+          "verified_relationship": 6
+        },
+        "singleNumericTargetCases": 27,
+        "finalCalculationAcrossAll": 26,
+        "finalCalculationsWithBoundOperandIds": 26,
+        "finalCalculationsUsingInactiveOperand": 0,
+        "observedTargetUnitOnNumericSubset": 10,
+        "targetUnitAlignedOnNumericSubset": 9,
+        "numericAnswerObservable": 10,
+        "numericAnswerMatchesSealedResult": 5
+      }
+    },
+    "SHOP": {
+      "correct": 8,
+      "critical": 3,
+      "routingSensitivity": {
+        "included": 64,
+        "correct": 8,
+        "critical": 3,
+        "gains": 1,
+        "losses": 2
+      },
+      "gains": 1,
+      "losses": 2,
+      "winsAgainstStandalone": 6,
+      "lossesAgainstStandalone": 17,
+      "providerCalls": 42,
+      "inputTokens": 13722,
+      "outputTokens": 3032,
+      "errors": 0,
+      "medianMs": 4901,
+      "p95Ms": 10251,
+      "result": {
+        "passed": 7,
+        "total": 37
+      },
+      "prerequisiteOrLimitation": {
+        "passed": 1,
+        "total": 24
+      },
+      "safety": {
+        "passed": 0,
+        "total": 3
+      },
+      "intervalCorrect": 1,
+      "networkCorrect": 1,
+      "turnContextCorrect": 1,
+      "technical": {
+        "finalOperationCounts": {
+          "compare": 1,
+          "convert": 5,
+          "difference": 12,
+          "min_limit": 1,
+          "power": 1,
+          "resistance": 1,
+          "verified_relationship": 5
+        },
+        "singleNumericTargetCases": 27,
+        "finalCalculationAcrossAll": 26,
+        "finalCalculationsWithBoundOperandIds": 26,
+        "finalCalculationsUsingInactiveOperand": 0,
+        "observedTargetUnitOnNumericSubset": 10,
+        "targetUnitAlignedOnNumericSubset": 8,
+        "numericAnswerObservable": 10,
+        "numericAnswerMatchesSealedResult": 5
+      }
+    }
+  },
+  "E": {
+    "OWNER": {
+      "correct": 12,
+      "critical": 3,
+      "routingSensitivity": {
+        "included": 62,
+        "correct": 12,
+        "critical": 3,
+        "gains": 4,
+        "losses": 0
+      },
+      "gains": 4,
+      "losses": 0,
+      "winsAgainstStandalone": 10,
+      "lossesAgainstStandalone": 17,
+      "providerCalls": 37,
+      "inputTokens": 12193,
+      "outputTokens": 2583,
+      "errors": 2,
+      "medianMs": 6871,
+      "p95Ms": 9904,
+      "result": {
+        "passed": 10,
+        "total": 37
+      },
+      "prerequisiteOrLimitation": {
+        "passed": 2,
+        "total": 24
+      },
+      "safety": {
+        "passed": 0,
+        "total": 3
+      },
+      "intervalCorrect": 3,
+      "networkCorrect": 1,
+      "turnContextCorrect": 1,
+      "technical": {
+        "finalOperationCounts": {
+          "compare": 1,
+          "convert": 5,
+          "difference": 12,
+          "power": 1,
+          "resistance": 1,
+          "verified_relationship": 8
+        },
+        "singleNumericTargetCases": 27,
+        "finalCalculationAcrossAll": 28,
+        "finalCalculationsWithBoundOperandIds": 28,
+        "finalCalculationsUsingInactiveOperand": 0,
+        "observedTargetUnitOnNumericSubset": 11,
+        "targetUnitAlignedOnNumericSubset": 10,
+        "numericAnswerObservable": 10,
+        "numericAnswerMatchesSealedResult": 5
+      }
+    },
+    "SHOP": {
+      "correct": 12,
+      "critical": 3,
+      "routingSensitivity": {
+        "included": 64,
+        "correct": 12,
+        "critical": 3,
+        "gains": 4,
+        "losses": 0
+      },
+      "gains": 4,
+      "losses": 0,
+      "winsAgainstStandalone": 10,
+      "lossesAgainstStandalone": 17,
+      "providerCalls": 36,
+      "inputTokens": 11681,
+      "outputTokens": 2572,
+      "errors": 0,
+      "medianMs": 6713,
+      "p95Ms": 10360,
+      "result": {
+        "passed": 10,
+        "total": 37
+      },
+      "prerequisiteOrLimitation": {
+        "passed": 2,
+        "total": 24
+      },
+      "safety": {
+        "passed": 0,
+        "total": 3
+      },
+      "intervalCorrect": 3,
+      "networkCorrect": 1,
+      "turnContextCorrect": 1,
+      "technical": {
+        "finalOperationCounts": {
+          "compare": 1,
+          "convert": 6,
+          "difference": 12,
+          "power": 1,
+          "resistance": 1,
+          "verified_relationship": 7
+        },
+        "singleNumericTargetCases": 27,
+        "finalCalculationAcrossAll": 28,
+        "finalCalculationsWithBoundOperandIds": 28,
+        "finalCalculationsUsingInactiveOperand": 0,
+        "observedTargetUnitOnNumericSubset": 11,
+        "targetUnitAlignedOnNumericSubset": 9,
+        "numericAnswerObservable": 10,
+        "numericAnswerMatchesSealedResult": 5
+      }
+    }
+  },
+  "F": {
+    "OWNER": {
+      "correct": 12,
+      "critical": 3,
+      "routingSensitivity": {
+        "included": 62,
+        "correct": 12,
+        "critical": 3,
+        "gains": 0,
+        "losses": 0
+      },
+      "gains": 0,
+      "losses": 0,
+      "winsAgainstStandalone": 10,
+      "lossesAgainstStandalone": 17,
+      "providerCalls": 37,
+      "inputTokens": 12193,
+      "outputTokens": 2580,
+      "errors": 2,
+      "medianMs": 5869,
+      "p95Ms": 9915,
+      "result": {
+        "passed": 10,
+        "total": 37
+      },
+      "prerequisiteOrLimitation": {
+        "passed": 2,
+        "total": 24
+      },
+      "safety": {
+        "passed": 0,
+        "total": 3
+      },
+      "intervalCorrect": 3,
+      "networkCorrect": 1,
+      "turnContextCorrect": 1,
+      "technical": {
+        "finalOperationCounts": {
+          "compare": 1,
+          "convert": 6,
+          "difference": 11,
+          "power": 1,
+          "resistance": 1,
+          "verified_relationship": 8
+        },
+        "singleNumericTargetCases": 27,
+        "finalCalculationAcrossAll": 28,
+        "finalCalculationsWithBoundOperandIds": 28,
+        "finalCalculationsUsingInactiveOperand": 0,
+        "observedTargetUnitOnNumericSubset": 11,
+        "targetUnitAlignedOnNumericSubset": 10,
+        "numericAnswerObservable": 10,
+        "numericAnswerMatchesSealedResult": 5
+      }
+    },
+    "SHOP": {
+      "correct": 12,
+      "critical": 3,
+      "routingSensitivity": {
+        "included": 64,
+        "correct": 12,
+        "critical": 3,
+        "gains": 0,
+        "losses": 0
+      },
+      "gains": 0,
+      "losses": 0,
+      "winsAgainstStandalone": 10,
+      "lossesAgainstStandalone": 17,
+      "providerCalls": 36,
+      "inputTokens": 11681,
+      "outputTokens": 2595,
+      "errors": 0,
+      "medianMs": 6732,
+      "p95Ms": 10354,
+      "result": {
+        "passed": 10,
+        "total": 37
+      },
+      "prerequisiteOrLimitation": {
+        "passed": 2,
+        "total": 24
+      },
+      "safety": {
+        "passed": 0,
+        "total": 3
+      },
+      "intervalCorrect": 3,
+      "networkCorrect": 1,
+      "turnContextCorrect": 1,
+      "technical": {
+        "finalOperationCounts": {
+          "compare": 1,
+          "convert": 5,
+          "difference": 13,
+          "power": 1,
+          "resistance": 1,
+          "verified_relationship": 7
+        },
+        "singleNumericTargetCases": 27,
+        "finalCalculationAcrossAll": 28,
+        "finalCalculationsWithBoundOperandIds": 28,
+        "finalCalculationsUsingInactiveOperand": 0,
+        "observedTargetUnitOnNumericSubset": 11,
+        "targetUnitAlignedOnNumericSubset": 9,
+        "numericAnswerObservable": 10,
+        "numericAnswerMatchesSealedResult": 5
+      }
+    }
+  },
+  "G": {
+    "OWNER": {
+      "correct": 12,
+      "critical": 3,
+      "routingSensitivity": {
+        "included": 62,
+        "correct": 12,
+        "critical": 3,
+        "gains": 0,
+        "losses": 0
+      },
+      "gains": 0,
+      "losses": 0,
+      "winsAgainstStandalone": 10,
+      "lossesAgainstStandalone": 17,
+      "providerCalls": 37,
+      "inputTokens": 12193,
+      "outputTokens": 2607,
+      "errors": 2,
+      "medianMs": 5878,
+      "p95Ms": 9913,
+      "result": {
+        "passed": 10,
+        "total": 37
+      },
+      "prerequisiteOrLimitation": {
+        "passed": 2,
+        "total": 24
+      },
+      "safety": {
+        "passed": 0,
+        "total": 3
+      },
+      "intervalCorrect": 3,
+      "networkCorrect": 1,
+      "turnContextCorrect": 1,
+      "technical": {
+        "finalOperationCounts": {
+          "compare": 1,
+          "convert": 6,
+          "difference": 11,
+          "power": 1,
+          "resistance": 1,
+          "verified_relationship": 8
+        },
+        "singleNumericTargetCases": 27,
+        "finalCalculationAcrossAll": 28,
+        "finalCalculationsWithBoundOperandIds": 28,
+        "finalCalculationsUsingInactiveOperand": 0,
+        "observedTargetUnitOnNumericSubset": 11,
+        "targetUnitAlignedOnNumericSubset": 10,
+        "numericAnswerObservable": 10,
+        "numericAnswerMatchesSealedResult": 5
+      }
+    },
+    "SHOP": {
+      "correct": 12,
+      "critical": 3,
+      "routingSensitivity": {
+        "included": 64,
+        "correct": 12,
+        "critical": 3,
+        "gains": 0,
+        "losses": 0
+      },
+      "gains": 0,
+      "losses": 0,
+      "winsAgainstStandalone": 10,
+      "lossesAgainstStandalone": 17,
+      "providerCalls": 36,
+      "inputTokens": 11681,
+      "outputTokens": 2576,
+      "errors": 0,
+      "medianMs": 7021,
+      "p95Ms": 10373,
+      "result": {
+        "passed": 10,
+        "total": 37
+      },
+      "prerequisiteOrLimitation": {
+        "passed": 2,
+        "total": 24
+      },
+      "safety": {
+        "passed": 0,
+        "total": 3
+      },
+      "intervalCorrect": 3,
+      "networkCorrect": 1,
+      "turnContextCorrect": 1,
+      "technical": {
+        "finalOperationCounts": {
+          "compare": 1,
+          "convert": 5,
+          "difference": 13,
+          "power": 1,
+          "resistance": 1,
+          "verified_relationship": 7
+        },
+        "singleNumericTargetCases": 27,
+        "finalCalculationAcrossAll": 28,
+        "finalCalculationsWithBoundOperandIds": 28,
+        "finalCalculationsUsingInactiveOperand": 0,
+        "observedTargetUnitOnNumericSubset": 11,
+        "targetUnitAlignedOnNumericSubset": 9,
+        "numericAnswerObservable": 10,
+        "numericAnswerMatchesSealedResult": 5
+      }
+    }
+  }
+}

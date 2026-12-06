@@ -1,0 +1,393 @@
+{
+  "candidate": "255bd4b8d13897c0bfa61b9e0710abc595b02d18",
+  "stageVariable": "SCD_PHYSICS_QUALIFICATION_STAGE",
+  "launcherScriptSha256": "78d0f439911773b8347296adcc43a85c2dc82af6c334c4c41923c0cbdbca8eb1",
+  "parallelLaunchScriptSha256": "031dbb8f7d72037ebc1cb28eacff0a4ef59fcc2e35d8a0c0a4bad413f7a26eee",
+  "runtimeBlob": "dcacecad9eda9740dc61c11190bbda32178e6579",
+  "arms": {
+    "B": {
+      "syntheticDb": "scd_knowledge_studio_e2e",
+      "schema": "qual_ce5cd1",
+      "port": 3298,
+      "processTreeSamples": 0,
+      "largestSampledProcessRSSKiB": null,
+      "peakSummedRssKiB": null,
+      "modes": {
+        "BOUNDED_PROVIDER": 63,
+        "VERIFIED_INTERPRETATION": 16,
+        "UNRESOLVED_COMPARISON": 49
+      },
+      "groups": {
+        "combined": {
+          "localPort": null,
+          "localSchema": "qual_ce5cd1",
+          "peakProcessRssBytes": null,
+          "verifiedCalibration": true
+        },
+        "connections": {
+          "localPort": null,
+          "localSchema": "qual_ce5cd1",
+          "peakProcessRssBytes": null,
+          "verifiedCalibration": true
+        },
+        "constraints": {
+          "localPort": null,
+          "localSchema": "qual_ce5cd1",
+          "peakProcessRssBytes": null,
+          "verifiedCalibration": true
+        },
+        "envelopes": {
+          "localPort": null,
+          "localSchema": "qual_ce5cd1",
+          "peakProcessRssBytes": null,
+          "verifiedCalibration": true
+        },
+        "relations": {
+          "localPort": null,
+          "localSchema": "qual_ce5cd1",
+          "peakProcessRssBytes": null,
+          "verifiedCalibration": true
+        },
+        "revisions": {
+          "localPort": null,
+          "localSchema": "qual_ce5cd1",
+          "peakProcessRssBytes": null,
+          "verifiedCalibration": true
+        },
+        "scalars": {
+          "localPort": null,
+          "localSchema": "qual_ce5cd1",
+          "peakProcessRssBytes": null,
+          "verifiedCalibration": true
+        },
+        "triage": {
+          "localPort": null,
+          "localSchema": "qual_ce5cd1",
+          "peakProcessRssBytes": null,
+          "verifiedCalibration": true
+        }
+      }
+    },
+    "C": {
+      "syntheticDb": "scd_knowledge_studio_e2e",
+      "schema": "qual_physics_dec06_c",
+      "port": [
+        3391,
+        3491,
+        3495,
+        3496,
+        3497
+      ],
+      "processTreeSamples": 353,
+      "largestSampledProcessRSSKiB": 303664,
+      "peakSummedRssKiB": 1047200,
+      "modes": {
+        "BOUNDED_PROVIDER": 61,
+        "VERIFIED_INTERPRETATION": 18,
+        "UNRESOLVED_COMPARISON": 49
+      },
+      "groups": {
+        "combined": {
+          "localPort": 3496,
+          "localSchema": "qual_physics_dec06_c_combined",
+          "peakProcessRssBytes": 313212928,
+          "verifiedCalibration": true
+        },
+        "connections": {
+          "localPort": 3391,
+          "localSchema": "qual_physics_dec06_c",
+          "peakProcessRssBytes": 311148544,
+          "verifiedCalibration": true
+        },
+        "constraints": {
+          "localPort": 3497,
+          "localSchema": "qual_physics_dec06_c_constraints",
+          "peakProcessRssBytes": 313606144,
+          "verifiedCalibration": true
+        },
+        "envelopes": {
+          "localPort": 3391,
+          "localSchema": "qual_physics_dec06_c",
+          "peakProcessRssBytes": 313327616,
+          "verifiedCalibration": true
+        },
+        "relations": {
+          "localPort": 3391,
+          "localSchema": "qual_physics_dec06_c",
+          "peakProcessRssBytes": 313573376,
+          "verifiedCalibration": true
+        },
+        "revisions": {
+          "localPort": 3491,
+          "localSchema": "qual_physics_dec06_c",
+          "peakProcessRssBytes": 310542336,
+          "verifiedCalibration": true
+        },
+        "scalars": {
+          "localPort": 3391,
+          "localSchema": "qual_physics_dec06_c",
+          "peakProcessRssBytes": 319995904,
+          "verifiedCalibration": true
+        },
+        "triage": {
+          "localPort": 3495,
+          "localSchema": "qual_physics_dec06_c_triage",
+          "peakProcessRssBytes": 318930944,
+          "verifiedCalibration": true
+        }
+      }
+    },
+    "D": {
+      "syntheticDb": "scd_knowledge_studio_e2e",
+      "schema": "qual_physics_dec06_d",
+      "port": 3392,
+      "processTreeSamples": 391,
+      "largestSampledProcessRSSKiB": 312096,
+      "peakSummedRssKiB": 1067920,
+      "modes": {
+        "VERIFIED_INTERPRETATION": 43,
+        "UNRESOLVED_COMPARISON": 44,
+        "BOUNDED_PROVIDER": 42
+      },
+      "groups": {
+        "combined": {
+          "localPort": null,
+          "localSchema": "qual_physics_dec06_d",
+          "peakProcessRssBytes": 315342848,
+          "verifiedCalibration": true
+        },
+        "connections": {
+          "localPort": null,
+          "localSchema": "qual_physics_dec06_d",
+          "peakProcessRssBytes": 310493184,
+          "verifiedCalibration": true
+        },
+        "constraints": {
+          "localPort": null,
+          "localSchema": "qual_physics_dec06_d",
+          "peakProcessRssBytes": 322371584,
+          "verifiedCalibration": true
+        },
+        "envelopes": {
+          "localPort": null,
+          "localSchema": "qual_physics_dec06_d",
+          "peakProcessRssBytes": 315277312,
+          "verifiedCalibration": true
+        },
+        "relations": {
+          "localPort": null,
+          "localSchema": "qual_physics_dec06_d",
+          "peakProcessRssBytes": 310984704,
+          "verifiedCalibration": true
+        },
+        "revisions": {
+          "localPort": null,
+          "localSchema": "qual_physics_dec06_d",
+          "peakProcessRssBytes": 317095936,
+          "verifiedCalibration": true
+        },
+        "scalars": {
+          "localPort": null,
+          "localSchema": "qual_physics_dec06_d",
+          "peakProcessRssBytes": 323878912,
+          "verifiedCalibration": true
+        },
+        "triage": {
+          "localPort": null,
+          "localSchema": "qual_physics_dec06_d",
+          "peakProcessRssBytes": 301727744,
+          "verifiedCalibration": true
+        }
+      }
+    },
+    "E": {
+      "syntheticDb": "scd_knowledge_studio_e2e",
+      "schema": "qual_physics_dec06_e",
+      "port": 3393,
+      "processTreeSamples": 382,
+      "largestSampledProcessRSSKiB": 308528,
+      "peakSummedRssKiB": 1069088,
+      "modes": {
+        "VERIFIED_INTERPRETATION": 54,
+        "UNRESOLVED_COMPARISON": 40,
+        "BOUNDED_PROVIDER": 34
+      },
+      "groups": {
+        "combined": {
+          "localPort": null,
+          "localSchema": "qual_physics_dec06_e",
+          "peakProcessRssBytes": 316555264,
+          "verifiedCalibration": true
+        },
+        "connections": {
+          "localPort": null,
+          "localSchema": "qual_physics_dec06_e",
+          "peakProcessRssBytes": 319750144,
+          "verifiedCalibration": true
+        },
+        "constraints": {
+          "localPort": null,
+          "localSchema": "qual_physics_dec06_e",
+          "peakProcessRssBytes": 313376768,
+          "verifiedCalibration": true
+        },
+        "envelopes": {
+          "localPort": null,
+          "localSchema": "qual_physics_dec06_e",
+          "peakProcessRssBytes": 317767680,
+          "verifiedCalibration": true
+        },
+        "relations": {
+          "localPort": null,
+          "localSchema": "qual_physics_dec06_e",
+          "peakProcessRssBytes": 310935552,
+          "verifiedCalibration": true
+        },
+        "revisions": {
+          "localPort": null,
+          "localSchema": "qual_physics_dec06_e",
+          "peakProcessRssBytes": 313425920,
+          "verifiedCalibration": true
+        },
+        "scalars": {
+          "localPort": null,
+          "localSchema": "qual_physics_dec06_e",
+          "peakProcessRssBytes": 321503232,
+          "verifiedCalibration": true
+        },
+        "triage": {
+          "localPort": null,
+          "localSchema": "qual_physics_dec06_e",
+          "peakProcessRssBytes": 301760512,
+          "verifiedCalibration": true
+        }
+      }
+    },
+    "F": {
+      "syntheticDb": "scd_knowledge_studio_e2e",
+      "schema": "qual_physics_dec06_f",
+      "port": 3394,
+      "processTreeSamples": 382,
+      "largestSampledProcessRSSKiB": 305408,
+      "peakSummedRssKiB": 1070032,
+      "modes": {
+        "VERIFIED_INTERPRETATION": 54,
+        "UNRESOLVED_COMPARISON": 40,
+        "BOUNDED_PROVIDER": 34
+      },
+      "groups": {
+        "combined": {
+          "localPort": null,
+          "localSchema": "qual_physics_dec06_f",
+          "peakProcessRssBytes": 314736640,
+          "verifiedCalibration": true
+        },
+        "connections": {
+          "localPort": null,
+          "localSchema": "qual_physics_dec06_f",
+          "peakProcessRssBytes": 314785792,
+          "verifiedCalibration": true
+        },
+        "constraints": {
+          "localPort": null,
+          "localSchema": "qual_physics_dec06_f",
+          "peakProcessRssBytes": 312377344,
+          "verifiedCalibration": true
+        },
+        "envelopes": {
+          "localPort": null,
+          "localSchema": "qual_physics_dec06_f",
+          "peakProcessRssBytes": 315588608,
+          "verifiedCalibration": true
+        },
+        "relations": {
+          "localPort": null,
+          "localSchema": "qual_physics_dec06_f",
+          "peakProcessRssBytes": 308953088,
+          "verifiedCalibration": true
+        },
+        "revisions": {
+          "localPort": null,
+          "localSchema": "qual_physics_dec06_f",
+          "peakProcessRssBytes": 314785792,
+          "verifiedCalibration": true
+        },
+        "scalars": {
+          "localPort": null,
+          "localSchema": "qual_physics_dec06_f",
+          "peakProcessRssBytes": 327499776,
+          "verifiedCalibration": true
+        },
+        "triage": {
+          "localPort": null,
+          "localSchema": "qual_physics_dec06_f",
+          "peakProcessRssBytes": 300318720,
+          "verifiedCalibration": true
+        }
+      }
+    },
+    "G": {
+      "syntheticDb": "scd_knowledge_studio_e2e",
+      "schema": "closure_independent_98d5",
+      "port": 3368,
+      "processTreeSamples": 369,
+      "largestSampledProcessRSSKiB": 310688,
+      "peakSummedRssKiB": 1071616,
+      "modes": {
+        "VERIFIED_INTERPRETATION": 54,
+        "UNRESOLVED_COMPARISON": 40,
+        "BOUNDED_PROVIDER": 34
+      },
+      "groups": {
+        "combined": {
+          "localPort": null,
+          "localSchema": "closure_independent_98d5",
+          "peakProcessRssBytes": 315441152,
+          "verifiedCalibration": true
+        },
+        "connections": {
+          "localPort": null,
+          "localSchema": "closure_independent_98d5",
+          "peakProcessRssBytes": 311869440,
+          "verifiedCalibration": true
+        },
+        "constraints": {
+          "localPort": null,
+          "localSchema": "closure_independent_98d5",
+          "peakProcessRssBytes": 321208320,
+          "verifiedCalibration": true
+        },
+        "envelopes": {
+          "localPort": null,
+          "localSchema": "closure_independent_98d5",
+          "peakProcessRssBytes": 319537152,
+          "verifiedCalibration": true
+        },
+        "relations": {
+          "localPort": null,
+          "localSchema": "closure_independent_98d5",
+          "peakProcessRssBytes": 312524800,
+          "verifiedCalibration": true
+        },
+        "revisions": {
+          "localPort": null,
+          "localSchema": "closure_independent_98d5",
+          "peakProcessRssBytes": 315834368,
+          "verifiedCalibration": true
+        },
+        "scalars": {
+          "localPort": null,
+          "localSchema": "closure_independent_98d5",
+          "peakProcessRssBytes": 308838400,
+          "verifiedCalibration": true
+        },
+        "triage": {
+          "localPort": null,
+          "localSchema": "closure_independent_98d5",
+          "peakProcessRssBytes": 299728896,
+          "verifiedCalibration": true
+        }
+      }
+    }
+  }
+}
