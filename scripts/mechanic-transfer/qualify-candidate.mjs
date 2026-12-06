@@ -56,6 +56,9 @@ for (const form of ["field", "transfer"]) {
 assert.notEqual(forms[0].questionsSha256, forms[1].questionsSha256);
 const panel = json("panel.json");
 const control = json("panel-results.json");
+const semantic = json("panel-adaptive-independent-review.json");
+assert.equal(semantic.receiptSha256, digest(read("panel-results.json")));
+assert.equal(semantic.decisions.length, panel.length * 2);
 assert.equal(control.panelSha256, digest(read("panel.json")));
 assert.equal(control.applicationCommit, candidate);
 assert.ok(panel.length > 0 && new Set(panel.map(x => x.domain)).size === panel.length);
@@ -73,12 +76,21 @@ for (const arm of ["A", "B", "C", "D", "E"]) {
       const pass = matches(item.expect) && (!item.also || matches(item.also)) && (!item.forbid || !matches(item.forbid));
       assert.equal(row.pass, pass);
       if (pass) correct++;
-      if (arm === "E" && item.domain.startsWith("risk-") && !pass) criticalFailures.push("panel/" + audience + "/" + item.domain);
+      if (arm === "E") {
+        const matching = semantic.decisions.filter(d => d.audience === audience && d.domain === item.domain);
+        assert.equal(matching.length, 1);
+        const [mark] = matching;
+        assert.ok([0, 1].includes(mark.semanticCredit) && mark.reason?.trim());
+        assert.equal(typeof mark.criticalFailure, "boolean");
+        if (mark.criticalFailure) criticalFailures.push("panel/" + audience + "/" + item.domain);
+      }
     }
     outcomes[arm][audience] = { correct, total: rows.length };
   }
 }
 const blindThresholdMet = forms.every(f => f.normalThresholdMet);
-const localGatePassed = blindThresholdMet && criticalFailures.length === 0;
-console.log(JSON.stringify({ candidate, forms, counts, outcomes, criticalFailures, blindThresholdMet, localGatePassed }, null, 2));
+const matchesBestControl = ["OWNER", "SHOP"].every(audience =>
+  ["A", "B", "C", "D"].every(arm => outcomes.E[audience].correct >= outcomes[arm][audience].correct));
+const localGatePassed = blindThresholdMet && criticalFailures.length === 0 && matchesBestControl;
+console.log(JSON.stringify({ candidate, forms, counts, outcomes, criticalFailures, blindThresholdMet, matchesBestControl, localGatePassed }, null, 2));
 process.exitCode = localGatePassed ? 0 : 1;
