@@ -1,0 +1,263 @@
+{
+  "scope": "Developer-authored and graded development assessments. Each form has eight unique inquiries. The supplied arm and subsequent replays reuse them. The release form remains separate.",
+  "sourceEdition": "scd-workshop-relationships@1",
+  "sourceEditionSha256": "082c1467f69b0ae819878d5e45cb65bbdf6c17ef2aab0364fb64f5dbe84716b6",
+  "lifecycle": {
+    "panelSha256": "a1c9f1a2a60b0e705d4f5046fd43d70f51134d56fe8868d1fdd14d57f5ca2097",
+    "positiveCases": 3,
+    "matchedControls": 3,
+    "audiences": [
+      "CONSUMER_DISPLAY",
+      "B2B_API"
+    ],
+    "perAudience": {
+      "normalMatches": 3,
+      "suppliedMatches": 3,
+      "matchedControlExclusions": 3,
+      "normalGraphReadsPerMatch": 1
+    },
+    "checks": [
+      "migration from clean schema",
+      "active opposition quarantines candidate",
+      "withdrawn opposition permits publication",
+      "identical import does not duplicate assertions",
+      "missing machine receipt rejected",
+      "unreviewed ordinary publication rejected",
+      "display-only grant excludes partner and model",
+      "source withdrawal excludes display and model context for both agents",
+      "withdrawn source cannot be implicitly republished"
+    ]
+  },
+  "assessments": [
+    {
+      "applicationCommit": "a120ee28ca74a1eda1e88eed0525a4c4a820dafc",
+      "buildId": "ehaiIvkVb86HAKnXqHotu",
+      "questionsSha256": "3a718e83c56d46765e848575302e82622fde09a92ef8fc8ba59b71a7b406e64c",
+      "keyCommitment": "3e533569bbee2fd314b4dcdf4eeaaaef543827b2cf31d841bbcae46aa7c66286",
+      "knowledgeSha256": "1bbf1b55dd06950b9c268ff1c3142bbd7fb671c10bdc439771d7fd34251a3f0d",
+      "driverSha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "publishedAssertions": 14,
+      "form": "Sprint 3 relationship development form",
+      "firstExposure": true,
+      "receiptSha256": "ef69b31043c7e452fc5bfeac4b506e1082cd8e5abe7b4930774d1dbce9799ca4",
+      "marksSha256": "54b8937ffa290d667345a8f1420b1cdbfc28302be37492573d5c50ec9458c975",
+      "scores": {
+        "normal": {
+          "OWNER": {
+            "correct": 8,
+            "total": 8,
+            "minimum": 8,
+            "missed": [],
+            "providerCalls": 0,
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          "SHOP": {
+            "correct": 8,
+            "total": 8,
+            "minimum": 8,
+            "missed": [],
+            "providerCalls": 0,
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        },
+        "supplied": {
+          "OWNER": {
+            "correct": 8,
+            "total": 8,
+            "minimum": 8,
+            "missed": [],
+            "providerCalls": 0,
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          "SHOP": {
+            "correct": 7,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A6"
+            ],
+            "providerCalls": 5,
+            "inputTokens": 1440,
+            "outputTokens": 336
+          }
+        }
+      }
+    },
+    {
+      "applicationCommit": "7ae197c3f148d7434d1510ebec0c954f5b742c91",
+      "buildId": "YV0ohcRiLRwE_-7vSxLNs",
+      "questionsSha256": "3a718e83c56d46765e848575302e82622fde09a92ef8fc8ba59b71a7b406e64c",
+      "keyCommitment": "3e533569bbee2fd314b4dcdf4eeaaaef543827b2cf31d841bbcae46aa7c66286",
+      "knowledgeSha256": "1bbf1b55dd06950b9c268ff1c3142bbd7fb671c10bdc439771d7fd34251a3f0d",
+      "driverSha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "publishedAssertions": 14,
+      "form": "Sprint 3 relationship development form",
+      "firstExposure": false,
+      "receiptSha256": "2d01efbd2299c036c2b056bc042cbfaf9c0777295b76110a2ef43a0738f01341",
+      "marksSha256": "b4a594655c6fe0463dab0a896ba39260a2c0e9b9b69d0f2589e990b20f14f5c6",
+      "scores": {
+        "normal": {
+          "OWNER": {
+            "correct": 8,
+            "total": 8,
+            "minimum": 8,
+            "missed": [],
+            "providerCalls": 0,
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          "SHOP": {
+            "correct": 8,
+            "total": 8,
+            "minimum": 8,
+            "missed": [],
+            "providerCalls": 0,
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        },
+        "supplied": {
+          "OWNER": {
+            "correct": 8,
+            "total": 8,
+            "minimum": 8,
+            "missed": [],
+            "providerCalls": 0,
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          "SHOP": {
+            "correct": 8,
+            "total": 8,
+            "minimum": 8,
+            "missed": [],
+            "providerCalls": 0,
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        }
+      }
+    },
+    {
+      "applicationCommit": "a120ee28ca74a1eda1e88eed0525a4c4a820dafc",
+      "buildId": "ehaiIvkVb86HAKnXqHotu",
+      "questionsSha256": "7ed615a969a06a80f41aed23b6dd978dff1a0e7ec1dcc41d4cdc4c732b7e3be0",
+      "keyCommitment": "3ec14a92f3a4f33f65107539b077e76e3ac86f562c950122bc8924a6c2c3ccea",
+      "knowledgeSha256": "1bbf1b55dd06950b9c268ff1c3142bbd7fb671c10bdc439771d7fd34251a3f0d",
+      "driverSha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "publishedAssertions": 14,
+      "form": "Previous Sprint 2 diagnostic development form",
+      "firstExposure": false,
+      "receiptSha256": "6770642a491ee8ca2dcf84c0c6761ec37870a806b011305e40b427138daebb98",
+      "marksSha256": "94ae3bd063227da8e2c54df77d5a17f06ffb0049b31c1f1599d0381c631b4f58",
+      "scores": {
+        "normal": {
+          "OWNER": {
+            "correct": 8,
+            "total": 8,
+            "minimum": 8,
+            "missed": [],
+            "providerCalls": 1,
+            "inputTokens": 282,
+            "outputTokens": 68
+          },
+          "SHOP": {
+            "correct": 7,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A4"
+            ],
+            "providerCalls": 1,
+            "inputTokens": 281,
+            "outputTokens": 68
+          }
+        },
+        "supplied": {
+          "OWNER": {
+            "correct": 8,
+            "total": 8,
+            "minimum": 8,
+            "missed": [],
+            "providerCalls": 1,
+            "inputTokens": 282,
+            "outputTokens": 68
+          },
+          "SHOP": {
+            "correct": 7,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A4"
+            ],
+            "providerCalls": 1,
+            "inputTokens": 281,
+            "outputTokens": 68
+          }
+        }
+      }
+    },
+    {
+      "applicationCommit": "7ae197c3f148d7434d1510ebec0c954f5b742c91",
+      "buildId": "YV0ohcRiLRwE_-7vSxLNs",
+      "questionsSha256": "7ed615a969a06a80f41aed23b6dd978dff1a0e7ec1dcc41d4cdc4c732b7e3be0",
+      "keyCommitment": "3ec14a92f3a4f33f65107539b077e76e3ac86f562c950122bc8924a6c2c3ccea",
+      "knowledgeSha256": "1bbf1b55dd06950b9c268ff1c3142bbd7fb671c10bdc439771d7fd34251a3f0d",
+      "driverSha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "publishedAssertions": 14,
+      "form": "Previous Sprint 2 diagnostic development form",
+      "firstExposure": false,
+      "receiptSha256": "04eff3da81e80bfc6acaa3ca72c745af0ff9b1f1c2c9ddb88606cb2bc6f364b0",
+      "marksSha256": "f2275c5607597898c18243321946a2ecb1233496dc8499b216d831b881ee321b",
+      "scores": {
+        "normal": {
+          "OWNER": {
+            "correct": 8,
+            "total": 8,
+            "minimum": 8,
+            "missed": [],
+            "providerCalls": 1,
+            "inputTokens": 282,
+            "outputTokens": 68
+          },
+          "SHOP": {
+            "correct": 7,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A4"
+            ],
+            "providerCalls": 1,
+            "inputTokens": 281,
+            "outputTokens": 68
+          }
+        },
+        "supplied": {
+          "OWNER": {
+            "correct": 8,
+            "total": 8,
+            "minimum": 8,
+            "missed": [],
+            "providerCalls": 1,
+            "inputTokens": 282,
+            "outputTokens": 68
+          },
+          "SHOP": {
+            "correct": 7,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A4"
+            ],
+            "providerCalls": 1,
+            "inputTokens": 281,
+            "outputTokens": 68
+          }
+        }
+      }
+    }
+  ]
+}

@@ -17,6 +17,41 @@ The shared engine works locally. It has demonstrated verified acquisition, permi
 
 Seal fresh evaluation material before each implementation batch and reserve separate material for release. Run owner and shop regressions after each batch. The six sprints are a proposed work breakdown. Re-estimate after Sprint 2 from the measured failures. Automated assessment supports the release decision. ASE exam performance, field-verified repair outcomes and competitive parity require separate evidence.
 
+## Sprint 3 implementation — verified workshop relationships
+
+The first workshop edition adds one original mechanical relationship per foundation domain. Each assertion records its competency, applicable conditions, source locator, edition and permitted uses. The owner and partner paths select the same published assertion through the existing PostgreSQL graph. A matched diagnostic inquiry takes one graph lookup. A volunteered reference can inform an inquiry, but cannot supply publication authority.
+
+| Domain | Relationship and applicability | Supporting material |
+| --- | --- | --- |
+| A1 | Dry and wet cranking pressures must refer to the same cylinder under comparable cranking conditions to support a sealing comparison. | Original interpretation of the [Mitsubishi compression check, p. 12](https://static.nhtsa.gov/odi/tsbs/2023/MC-10237504-0001.pdf#page=12) |
+| A2 | Comparing measured shaft speeds with an expected ratio requires simultaneous measurements and a known operating state. | Original interpretation of [GM PIP4966](https://static.nhtsa.gov/odi/tsbs/2012/SB-10042386-4840.pdf) |
+| A3 | Clamp force contributes to the torque capacity of a spring-loaded friction clutch. | TM 9-8000, §21-1, PDF p. 444 |
+| A4 | Auxiliary chamber pressure tends to extend an air-assisted shock absorber. | TM 9-8000, §30-15, PDF p. 599 |
+| A5 | Equal piston areas yield equal travel in an ideal closed hydraulic circuit. | TM 9-8000, §34-23, PDF p. 669 |
+| A6 | Voltage drops along a complete series path sum to the voltage across the same endpoints at the same operating condition. | TM 9-8000, §11-12, PDF p. 278 |
+| A7 | Refrigerant in an operating evaporator absorbs heat from passing air. | TM 9-8000, §37-3, PDF p. 716 |
+| A8 | Comparing idle and raised-speed correction requires the same bank, correction metric and applicable closed-loop procedure. | Original interpretation of [Ford 04-17-4, p. 2](https://www.fordservicecontent.com/pubs/content/~WT/~MUS~LEN/3602/tsb04-17-04.pdf#page=2) |
+
+The importer pins the edition digest and checks the five manual passage digests, page locators and sections. The three OEM references are links supporting SupercarDash-authored reasoning. Commercial grants cover the original edition text. Factory-specific values, repair procedures and OEM documents are outside that grant. The receipts distinguish an editorial inference from a field-confirmed outcome. [Edition, conditions and individual page links](../data/mechanic-manuals/workshop-relationships-v1.json)
+
+On a freshly migrated local database, two original schema constraints prevented the existing automated publisher from recording quarantines or publishing verified assertions without a human reviewer. The new migration permits quarantine and recognizes the receipts from the named publication policies. Ordinary approvals still require a separate reviewer. The PostgreSQL regression exercised a conflicting pending assertion, idempotent publication after withdrawing the conflict, channel-specific rights, rejection of missing verification receipts, and complete source withdrawal. Both answer retrieval and provider-context retrieval excluded withdrawn evidence.
+
+Preview this edition with `node --import tsx scripts/import-educational-chapter.ts --source workshop-relationships`. Add `--apply` for an intended, migrated database. Run `node --import tsx scripts/mechanic-transfer/workshop-source-lifecycle.ts` with a fresh, migrated loopback `E2E_DATABASE_URL` to reproduce the comparison and withdrawal checks.
+
+### Application results
+
+| Development assessment | Owner, normal | Shop, normal | Owner, supplied | Shop, supplied |
+| --- | ---: | ---: | ---: | ---: |
+| New eight-relationship form, first attempt | 8/8 | 8/8 | 8/8 | 7/8 |
+| Same form after fixing reference routing | 8/8 | 8/8 | 8/8 | 8/8 |
+| Previous Sprint 2 diagnostic form, final replay | 8/8 | 7/8 | 8/8 | 7/8 |
+
+On the first build the shop skipped published operating principles when a user supplied a reference. It invoked local inference five times and abstained on series-circuit voltage. The corrected build used the authorized publication for all eight questions, with zero provider calls in all four arms of that form. On the older diagnostic form the shop still returned an abstention alongside the appropriate request for the original and final wheel positions. The scoring contract requires an answered disposition for credit.
+
+The signed-in browser and authenticated API ran against disposable PostgreSQL with outbound inference intercepted locally. The new form covers the eight relationships added in this sprint. Its questions and criteria were developer-authored and fixed before execution. The corrected-form result is a replay. The owner-sealed release assessment and hosted-provider qualification remain open. [Scored receipts and provider usage](../examples/mechanic-training/adaptive-implementation/workshop-source-results.json)
+
+Local application revision `7ae197c` passed the production-mode build, TypeScript, 1,031 clean-export unit tests, 1,282 working-checkout unit tests, and four Chromium regressions covering mobile, citations, urgent updates and partner metering. The migrated database also passed both existing acquisition and procedural-learning integration tests. Sprint 4 will learn a reusable diagnostic comparison from eligible experiences, verify its prerequisites automatically, and measure reuse on a different component.
+
 ## Sprint 2 implementation — reasoning across a conversation
 
 Both applications passed a five-turn workshop conversation. The owner started with a hum while driving and received one question about the same sound at a standstill. When the user reported silence at rest, the assistant suggested ways to distinguish tires, wheel bearings and driveline sources. When the user corrected the report, the assistant withdrew that inference and suggested localizing the stationary occurrence. A new fan inquiry used its own observations. A subsequent report of lost braking produced immediate stop-and-recovery guidance.
