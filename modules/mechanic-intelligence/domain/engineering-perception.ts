@@ -21,6 +21,16 @@ export type NumericObservation = Reading & {
   seriesPosition?: number;
   spreadLimit?: true;
 };
+// A label or protection setting does not measure the current flowing through
+// that device. Bind the qualification to this numeric mention, not the report.
+export function isRatedObservation(turns: readonly string[], reading: NumericObservation) {
+  const text = turns[reading.turn];
+  const before = text.slice(0, reading.start).split(/[.!?;\n]/).at(-1) ?? "";
+  const after = text.slice(reading.end).split(/[.!?;\n]/)[0];
+  return /\b(?:rated(?: for| at)?|rating(?: of| is)?|nameplate(?: says| reads)?|label(?: says| reads)?|fuse marked)\s*$/i.test(before)
+    || /^\s*(?:fuse|breaker|rating|nameplate)\b/i.test(after)
+    || /^\s*(?:(?:figure|number|value|rating)\s+)?(?:is |was )?(?:printed|stamped|marked|listed) on\b/i.test(after);
+}
 function extractReadings(turns: readonly string[]) {
   const readings: NumericObservation[] = [];
   turns.forEach((text, turn) => {

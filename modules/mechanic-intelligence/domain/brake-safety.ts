@@ -4,6 +4,9 @@ const brakeContext = /\b(?:brakes?|braking|abs)\b/i;
 const pedalSystem = /\b(?:brakes?|braking|abs|clutch|accelerator|throttle|gas pedal)\b/gi;
 const lossOfBrakes = /\b(?:brakes? (?:failed|stopped working|won't work|don't work|barely work|gave out)|(?:have|had|got) no brakes|(?:lost|loss of) (?:my |the )?brakes|(?:lost|loss of|no) braking(?![- ](?:power |force |response )?(?:issues?|problems?|warnings?|noise|required|needed)\b)(?: power| force| response)?\b)/i;
 const noPedalResistance = /\bno resistance (?:in|at|from) (?:the |my )?(?:brake )?pedal\b/i;
+// Hydraulic pressure loss can occur before the pedal reaches the floor.
+const pressureLoss = /\b(?:pedal|brakes?)\s+(?:(?:will|would|can|could|does|did) not|won't|wouldn't|can't|cannot|couldn't|doesn't|didn't|fails? to)\s+(?:build|hold|maintain) (?:any |hydraulic |brake )?pressure\b/i;
+const fluidEscape = /\bbrake fluid (?:is |was |keeps )?(?:pouring|streaming|gushing|pours|streams|gushes|leaking|leaks) (?:out of|out at|out from|out by|from|at|by)\b/i;
 const pedalTravel = /\b(?:pedal|foot)\s+(?:(?:just|suddenly|now|go|went|goes|sink|sank|sinks|drop|dropped|drops|fall|fell|falls|straight|right|all the way)\s+)*(?:to (?:the )?(?:floor(?:board)?|carpet)|bottom(?:s|ed)? out)\b/i;
 const weakStop = /\b(?:barely|hardly) (?:managed to |able to )?(?:stop(?:ped)?|slow(?:ed)?(?: down)?|bring (?:the |my |our )?(?:car|vehicle|truck|van) to a stop)\b/i;
 const vehicleObject = /^\s+(?:the|my|our) (?:car|vehicle|truck|van|suv)\b/i;
@@ -36,7 +39,9 @@ export function reportsBrakeLoss(report: string, priorBrakeContext = "") {
       const pedal = pedalTravel.exec(clause);
       if (pedal && affirmed(clause, pedal) && brakePedalContext(clause.slice(0, pedal.index), braking)) return true;
       braking = brakePedalContext(clause, braking);
-      if (braking && affirmed(clause, noPedalResistance.exec(clause))) return true;
+      if (affirmed(clause, fluidEscape.exec(clause))) return true;
+      if (braking && (affirmed(clause, noPedalResistance.exec(clause)) ||
+        affirmed(clause, pressureLoss.exec(clause)))) return true;
       const weak = weakStop.exec(clause);
       if (weak && affirmed(clause, weak)) {
         const after = clause.slice(weak.index + weak[0].length);

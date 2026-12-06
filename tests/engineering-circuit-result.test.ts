@@ -57,3 +57,24 @@ test("a common supply needs a common direct return before reducing parallel elem
     assert.equal(resolveCircuitRequest([complete], role)?.calculations[0]?.value, 24);
   }
 });
+
+test("a protection rating cannot be substituted for measured current in the power equation", () => {
+  const question = "The pump had 20 V. Its breaker is rated at 7 A. Does that establish DC power in watts? What would?";
+  for (const role of ["OWNER", "SHOP"] as const) {
+    const invalid = resolveCircuitRequest([question], role);
+    assert.equal(invalid?.status, "MISSING_EVIDENCE");
+    assert.equal(invalid?.calculations.length, 0);
+    assert.match(invalid?.detail ?? "", /current through the same load/i);
+  }
+});
+
+test("an additional run leaves the original matched power retrievable only when requested", () => {
+  const original = "On the first cool run I logged 9 V across the fan and 2 A through it.";
+  for (const role of ["OWNER", "SHOP"] as const) {
+    const result = resolveCircuitRequest([original, "On a new run it drew 4 A. For the original run, what power in watts should I record?"], role);
+    assert.equal(result?.calculations[0]?.value, 18);
+    assert.deepEqual(result?.calculations[0]?.args, ["q0", "q1"]);
+    const unknown = resolveCircuitRequest([original, "On a new run it drew 4 A. What power in watts should I record?"], role);
+    assert.equal(unknown?.status, "MISSING_EVIDENCE");
+  }
+});

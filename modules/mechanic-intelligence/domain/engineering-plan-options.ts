@@ -7,7 +7,7 @@ import { measurementSample, separateSamples, shaftPairingConfirmed } from "./mea
 import { asksForDiagnosticInterpretation, reportingFieldUnit, requestedElectricalUnit } from "./engineering-question";
 import { asksAboutSeries } from "./ordered-readings";
 import { calculateEngineering, applicableEngineeringTools, ENGINEERING_DISCOVERY_LIMITS, type EngineeringAudience } from "./engineering-tools";
-import { engineeringObservations, type NumericObservation } from "./engineering-perception";
+import { engineeringObservations, isRatedObservation, type NumericObservation } from "./engineering-perception";
 import { canonicalUnit, measurementUnits } from "./engineering-units";
 export type Span = { id: string; turn: number; text: string; start: number };
 function evidenceSpans(turns: readonly string[]): Span[] {
@@ -141,6 +141,7 @@ export function planChoices(turns: readonly string[], audience: EngineeringAudie
       function select(args: NumericObservation[]) {
         if (choices.length >= ENGINEERING_DISCOVERY_LIMITS.maxChoices) return;
         if (args.length === n) {
+          if (tool.id === "power" && args.some(q => isRatedObservation(turns, q))) return;
           // A branch resistance is not the equivalent resistance of a network.
           if (tool.id === "current" && /\b(?:series|parallel)\b/i.test(latest)
             && readings.filter(q => calculateEngineering("convert", [q], "ohm").ok).length > 1) return;

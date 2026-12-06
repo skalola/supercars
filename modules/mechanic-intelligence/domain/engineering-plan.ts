@@ -2,7 +2,7 @@ import { z } from "zod";
 import { compositeOperandsSupported, reportedCommonReference, reportedLoad } from "./engineering-composite-tools";
 import { calculateEngineering } from "./engineering-tools";
 
-import { engineeringObservations } from "./engineering-perception";
+import { engineeringObservations, isRatedObservation } from "./engineering-perception";
 import type { Reading } from "./engineering-units";
 export const factKinds = [
   "vehicle",
@@ -146,6 +146,7 @@ export function executeCognitivePlan(
     if (!compositeOperandsSupported(step.op, step.args.length)) return null;
     const inputs = step.args.map((id) => values.get(id));
     if (inputs.some((v) => !v) || new Set(step.args).size !== step.args.length) return null;
+    if (step.op === "power" && observations.some(q => step.args.includes(q.id) && isRatedObservation(turns, q))) return null;
     const args = inputs as Reading[],
       reference = facts.filter((f) => f.kind === "reference"),
       conditions = facts.filter((f) => f.kind === "condition");

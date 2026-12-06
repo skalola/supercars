@@ -1,4 +1,4 @@
-import { engineeringObservationState } from "./engineering-perception";
+import { engineeringObservationState, isRatedObservation } from "./engineering-perception";
 import { units } from "./engineering-units";
 import { calculateEngineering, type EngineeringAudience } from "./engineering-tools";
 import { measurementSample, separateSamples } from "./measurement-sample";
@@ -6,7 +6,10 @@ import { resistorConnections, asksForNetworkResistance } from "./resistor-topolo
 
 export function resolveCircuitRequest(turns: readonly string[], audience: EngineeringAudience) {
   const latest = turns.at(-1) ?? "";
-  const requestClause = latest.split(/[;!]\s*|\.(?!\d)\s*/).filter(Boolean).at(-1) ?? "";
+  const lastClause = latest.split(/[;!]\s*|\.(?!\d)\s*/).filter(Boolean).at(-1) ?? "";
+  // A short request for the missing premise can follow the substantive question.
+  const requestClause = /^\s*(?:what (?:would|is missing|else)|why(?: not)?)\s*\?\s*$/i.test(lastClause)
+    ? latest.split("?").slice(-3, -2)[0]?.split(/[;!]\s*|\.(?!\d)\s*/).at(-1) ?? lastClause : lastClause;
   // A numerical relationship cannot authorize diagnosis, a repair, a physical test or a limit.
   if (/\b(?:should I (?:replace|drive|install)|safe|factory|OEM|tolerance|maximum|minimum|rated power|percent|voltage drop test)\b/i.test(requestClause)) return;
   const state = engineeringObservationState(turns);
@@ -29,14 +32,40 @@ export function resolveCircuitRequest(turns: readonly string[], audience: Engine
     const currents = readings.filter(q => units[q.unit] === "current");
     if (!voltages.length && !currents.length) return;
     const supplied = [...voltages, ...currents].map(q=>q.quote).join(" and ");
+    const rated = [...voltages, ...currents].filter(q => isRatedObservation(turns, q));
+    const measuredVoltages = voltages.filter(q => !rated.includes(q));
+    const measuredCurrents = currents.filter(q => !rated.includes(q));
+    if (rated.length && (!measuredVoltages.length || !measuredCurrents.length) && !/\b(?:rated|nameplate|nominal) (?:power|wattage)\b/i.test(requestClause)) {
+      const required = !measuredCurrents.length ? "current through" : "voltage across";
+      return missing("RATING_IS_NOT_MEASUREMENT", "The rating does not establish actual power",
+        `The supplied ${rated.map(q => q.quote).join(" and ")} is a rating. For actual DC power, obtain the operating ${required} the same load, paired with its other electrical measurement at the same operating point.`);
+    }
     if (/\b(?:AC|alternating current|power factor)\b/i.test(text)) {
       if (/\b(?:purely resistive|unity power factor)\b/i.test(text)) return;
       return missing("AC_POWER_BASIS","DC multiplication does not establish real AC power",
         `The supplied ${supplied} alone cannot establish average real power. For a single-phase load use matched RMS voltage and current and the applicable power factor, or a measured real-power value.`);
     }
-    if (voltages.length === 1 && currents.length === 1 && separateSamples(measurementSample(turns,voltages[0]),measurementSample(turns,currents[0]))) {
+    if (measuredVoltages.length === 1 && measuredCurrents.length === 1 && separateSamples(measurementSample(turns,measuredVoltages[0]),measurementSample(turns,measuredCurrents[0]))) {
       return missing("DIFFERENT_OPERATING_CONDITIONS","Actual power is undetermined across different operating points",
         `The reported ${supplied} belong to different conditions. DC power requires voltage across and current through the same load at the same time. Use a matched pair before multiplying them.`);
+    }
+    if (measuredVoltages.length > 1 || measuredCurrents.length > 1) {
+      const originalRequested = turns.length > 1 &&
+        /\b(?:original|first|initial)\b[^.?!]{0,30}\b(?:run|test|sample|reading)\b/i.test(latest) &&
+        !/\b(?:wrong|correction|mistyped|instead|discard|ignore)\b/i.test(latest);
+      const firstV = measuredVoltages.filter(q => q.turn === 0), firstI = measuredCurrents.filter(q => q.turn === 0);
+      const paired = /\b(?:same (?:sample|frame|load|run)|(?:one|single|cool|cold|hot|steady) (?:test )?run)\b/i.test(turns[0]);
+      const sameLoad = /\b(?:across|through) (?:it|that same (?:load|component))\b/i.test(turns[0])
+        && !/\b(?:another|different|separate|not|never|hypothetical)\b/i.test(turns[0]);
+      if (originalRequested && paired && sameLoad && firstV.length === 1 && firstI.length === 1 &&
+          !separateSamples(measurementSample(turns, firstV[0]), measurementSample(turns, firstI[0]))) {
+        const result = calculateEngineering("power", [firstV[0], firstI[0]]);
+        if (result.ok) return { title:`Original operating power: ${result.value} ${result.unit}`,
+          detail:`The original sample pairs ${firstV[0].quote} and ${firstI[0].quote}. ${result.formula} gives ${result.value} ${result.unit}. The later reading belongs to a separate sample.`,
+          request, status:"VALIDATED" as const, calculations:[{...result, op:"power", args:[firstV[0].id,firstI[0].id]}] };
+      }
+      return missing("AMBIGUOUS_POWER_PAIR", "Identify the matched voltage and current",
+        `The report contains ${supplied}. Which voltage and current apply to the same load at the requested operating point?`);
     }
     if (!voltages.length || !currents.length) {
       const absent = !voltages.length ? "voltage across" : "current through";
