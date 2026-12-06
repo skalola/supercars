@@ -35,3 +35,13 @@ test("relative pull comparisons preserve explicit controls and do not invent cor
   assert.match(frontTireExchange(["it pulled left", move, "it pulled left", reversal])!.title, /Clarify/);
   assert.equal(frontTireExchange([reversal, move]), undefined);
 });
+
+test("a narrated wheel intervention retains the surface for each observation", () => {
+  for (const [first, second] of [["left-sloping", "right-sloping"], ["level", "left-sloping"]]) {
+    const inquiry = `The truck drifted right on a ${first} lane, then drifted left after the shop swapped the front tires and drove on a ${second} lane. Does that isolate a tire as the cause?`;
+    const owner = getConsumerGuidance(inquiry);
+    const shop = reviewEngineeringInquiry({mode: "ENGINEERING_INQUIRY", inquiry});
+    assert.match(owner.detail, /slope and tire position both changed/i);
+    assert.equal(shop.result.explanation, [owner.detail, owner.question].join(" "));
+  }
+});

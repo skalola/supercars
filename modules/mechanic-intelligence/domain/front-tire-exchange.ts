@@ -49,7 +49,15 @@ export function frontTireExchange(statements: string[]) {
   const controls = new WorkshopComparisonControls("wheel");
   const grades: { before?: string; after?: string } = {};
   const clauses = statements.flatMap(s => s.split(/,? and (?:then )?(?=(?:it|the car|the vehicle) )|, (?=(?:now|afterward) )/));
-  for (const line of clauses) {
+  // An observation can date an intervention even when the writer describes
+  // its result first ("then drifted right after ..."). Feed the same ordered
+  // facts to the comparison used for separate workshop statements.
+  const ordered = clauses.flatMap(line => {
+    const joined = /^(.+?),? then (pulled|drifted|tugged) (left|right) after ((?:we|they|the shop|i) (?:exchanged|swapped|crossed) (?:the )?front (?:wheels|tires|tyres)) and drove on ((?:a|the) (?:left-sloping|right-sloping|flat|level) (?:road|lane|surface|stretch))$/.exec(line);
+    if (!joined || !direction.test(joined[1])) return [line];
+    return [joined[1], "the front wheels exchanged places", `it ${joined[2]} ${joined[3]} on ${joined[5]}`];
+  });
+  for (const line of ordered) {
     if (controls.record(line, swapped && !after)) continue;
     if (/^(?:(?:the (?:second|return|later)|that) (?:run|test|pass) (?:was|took place) on (?:a |the )?(?:opposite|different|reverse) (?:camber|road crown|slope|crossfall)|(?:the )?(?:road (?:slope|crown)|camber|crossfall) (?:changed|was different|was reversed)(?: between (?:runs|tests|passes))?)$/.test(line)) {
       if (line.startsWith("that ") && !laterObservationRecorded) return;
