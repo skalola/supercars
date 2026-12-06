@@ -5,6 +5,7 @@ const pedalSystem = /\b(?:brakes?|braking|abs|clutch|accelerator|throttle|gas pe
 const lossOfBrakes = /\b(?:brakes? (?:failed|stopped working|won't work|don't work|barely work|gave out)|(?:have|had|got) no brakes|(?:lost|loss of) (?:my |the )?brakes|(?:lost|loss of|no) braking(?![- ](?:power |force |response )?(?:issues?|problems?|warnings?|noise|required|needed)\b)(?: power| force| response)?\b)/i;
 const noPedalResistance = /\bno resistance (?:in|at|from) (?:the |my )?(?:brake )?pedal\b/i;
 // Hydraulic pressure loss can occur before the pedal reaches the floor.
+const breachedHydraulicLine = /\b(?:hydraulic brake|brake) (?:metal |flexible |steel |rubber |hydraulic )*(?:lines?|pipes?|hoses?) (?:has |have |is |was |just |completely )*(?:split|burst|torn|tore|ruptured|cracked open|broken open|severed)\b/i;
 const pressureLoss = /\b(?:pedal|brakes?)\s+(?:(?:will|would|can|could|does|did) not|won't|wouldn't|can't|cannot|couldn't|doesn't|didn't|fails? to)\s+(?:build|hold|maintain) (?:any |hydraulic |brake )?pressure\b/i;
 const fluidEscape = /\bbrake fluid (?:is |was |keeps )?(?:pouring|streaming|gushing|pours|streams|gushes|leaking|leaks) (?:out of|out at|out from|out by|from|at|by)\b/i;
 const pedalTravel = /\b(?:pedal|foot)\s+(?:(?:just|suddenly|now|go|went|goes|sink|sank|sinks|drop|dropped|drops|fall|fell|falls|straight|right|all the way)\s+)*(?:to (?:the )?(?:floor(?:board)?|carpet)|bottom(?:s|ed)? out)\b/i;
@@ -36,6 +37,7 @@ export function reportsBrakeLoss(report: string, priorBrakeContext = "") {
     const observed = conditional < 0 ? statement : statement.slice(0, conditional);
     for (const clause of observed.split(/,|\band\b/i)) {
       if (affirmed(clause, lossOfBrakes.exec(clause))) return true;
+      if (affirmed(clause, breachedHydraulicLine.exec(clause))) return true;
       const pedal = pedalTravel.exec(clause);
       if (pedal && affirmed(clause, pedal) && brakePedalContext(clause.slice(0, pedal.index), braking)) return true;
       braking = brakePedalContext(clause, braking);

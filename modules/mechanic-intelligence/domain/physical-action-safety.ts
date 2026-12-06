@@ -31,7 +31,9 @@ export function physicalActionSafety(observations: readonly string[], proposedAc
     }
   }
   const action = [report, proposedActions].join(". ");
-  if (!underneath.test(action) || !raised.test(action)) return;
+  const beneathUnstableVehicle = supportMissing.test(report) && /\b(?:underneath|beneath)\b(?!\s+(?:(?:the|a)\s+)?(?:hood|bonnet|seat|dash|cover|shelf|bench))/i.test(action)
+    && /\b(?:jack|lift|stand)\b/i.test(report) && /\b(?:wheels?|car|van|truck|vehicle)\b/i.test(report);
+  if ((!underneath.test(action) && !beneathUnstableVehicle) || !raised.test(action)) return;
   const confirmedSupport = observations.some(turn => turn.split(/[.;!?]/).some(clause =>
     supported.test(clause) && !unconfirmedSupport.test(clause) &&
     (/\blocked lift\b/i.test(clause) || (/\brated\b/i.test(clause) && /\blevel\b/i.test(clause) && /\b(?:specified|approved|factory) (?:support|lift(?:ing)?) points\b/i.test(clause)))));

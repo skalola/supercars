@@ -217,7 +217,21 @@ export function networkRequest(p: PhysicsProblem) {
   const displayUnit = p.targetUnit ?? unit;
   const displayed = convertPhysicalUnit(value, unit, displayUnit);
   const title = `${p.target === "resistance" ? "Equivalent resistance" : (branchId ?? node ?? "Network input")}: ${Number(displayed.toPrecision(9))} ${displayUnit}`;
-  const detail = `Between ${positive} and ${reference}, solving the branch conductance equations gives ${title}. Node currents and power balance agree within the numerical tolerance. This assumes ideal linear DC resistors.`;
+  const nodes = new Set(graph.flatMap((e) => [e.from, e.to]));
+  const endDegree = (node: string) =>
+    graph.filter((e) => e.from === node || e.to === node).length;
+  const parallel = nodes.size === 2;
+  const chain =
+    graph.length === nodes.size - 1 &&
+    [...nodes].every(
+      (n) => endDegree(n) === (n === positive || n === reference ? 1 : 2),
+    );
+  const evidence = parallel
+    ? "All branches share the same two nodes, so their conductances add."
+    : chain
+      ? "The single unbranched path carries the same current through each resistor, so their resistances add."
+      : "Currents through the connected branches balance at each internal node.";
+  const detail = `${evidence} Between ${positive} and ${reference}, solving the branch conductance equations gives ${title}. Node currents and power balance agree within the numerical tolerance. This assumes ideal linear DC resistors.`;
   return {
     title,
     detail,

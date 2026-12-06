@@ -44,7 +44,7 @@ export function adjacent(x: number, up: boolean) {
   );
   return buffer.getFloat64(0);
 }
-function fraction(x: number): [bigint, bigint] {
+export function binaryFraction(x: number): [bigint, bigint] {
   buffer.setFloat64(0, Math.abs(x));
   const bits = buffer.getBigUint64(0),
     exponent = Number(bits >> BigInt(52));
@@ -70,9 +70,9 @@ function directed(x: number, y: number, op: Op, up: boolean) {
   if (Number.isNaN(z) && op === "multiply" && (x === 0 || y === 0)) return 0;
   if (!Number.isFinite(x) || !Number.isFinite(y)) return z;
   if (!Number.isFinite(z)) return adjacent(z, up);
-  const [a, b] = fraction(x),
-    [c, d] = fraction(y),
-    [m, n] = fraction(z);
+  const [a, b] = binaryFraction(x),
+    [c, d] = binaryFraction(y),
+    [m, n] = binaryFraction(z);
   const numerator =
     op === "multiply"
       ? a * c

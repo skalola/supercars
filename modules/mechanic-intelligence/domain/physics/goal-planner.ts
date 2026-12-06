@@ -17,6 +17,12 @@ type Path = {
   result: Bounds;
   inputs: PhysicsObservation[];
   steps: string[];
+  operations: {
+    relation: string;
+    target: string;
+    inputs: { dimension: string; sourceIds: string[]; bounds: Bounds }[];
+    result: Bounds;
+  }[];
   approximate: boolean;
   conditional: boolean;
 };
@@ -132,6 +138,7 @@ export function planPhysicalGoal(p: PhysicsProblem, stage: Stage) {
         result: g.interval,
         inputs: g.points,
         steps: [] as string[],
+        operations: [] as Path["operations"],
         approximate: g.approximate,
         conditional: g.role === "ASSUMPTION",
       }));
@@ -182,6 +189,19 @@ export function planPhysicalGoal(p: PhysicsProblem, stage: Stage) {
           result,
           inputs,
           steps: [...combo.flatMap((c) => c.steps), rel.id],
+          operations: [
+            ...combo.flatMap((c) => c.operations),
+            {
+              relation: rel.id,
+              target: dim,
+              inputs: combo.map((c) => ({
+                dimension: c.dimension,
+                sourceIds: c.inputs.map((q) => q.id),
+                bounds: c.result,
+              })),
+              result,
+            },
+          ],
           approximate: combo.some((c) => c.approximate),
           conditional:
             combo.some((c) => c.conditional) ||

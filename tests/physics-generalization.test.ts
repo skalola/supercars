@@ -201,17 +201,87 @@ test("a driven voltage-divider graph exposes the requested node voltage or branc
 });
 
 test("exact scalar conversions retain the objective learning route while estimates and intervals retain their shape", async () => {
-  const {resolveQuantityRequest} = await import("../modules/mechanic-intelligence/domain/engineering-quantity-request");
-  for (const audience of ["OWNER","SHOP"] as const) {
-    for (const inquiry of ["Convert 1.625 bar to Pa","Convert 8.125 L to m³","Convert 2.75 yd to m","Convert 9.25 °C to K"]) {
-      assert.equal(resolveEngineeringRequest([inquiry],audience),undefined);
+  const { resolveQuantityRequest } = await import(
+    "../modules/mechanic-intelligence/domain/engineering-quantity-request"
+  );
+  for (const audience of ["OWNER", "SHOP"] as const) {
+    for (const inquiry of [
+      "Convert 1.625 bar to Pa",
+      "Convert 8.125 L to m³",
+      "Convert 2.75 yd to m",
+      "Convert 9.25 °C to K",
+    ]) {
+      assert.equal(resolveEngineeringRequest([inquiry], audience), undefined);
     }
-    assert.match(resolveEngineeringRequest(["Convert approximately 2 bar to Pa"],audience)?.title ?? "",/approximately.*200000 Pa/i);
-    assert.match(resolveEngineeringRequest(["Convert 1–2 bar to Pa"],audience)?.title ?? "",/100000–200000 Pa/);
-    const wrong=["Convert 2 bar to V"];
-    const rejection=resolveEngineeringRequest(wrong,audience) ?? resolveQuantityRequest(wrong,audience);
-    assert.equal(rejection?.status,"MISSING_EVIDENCE");
-    assert.match(rejection.title,/pressure.*voltage/);
-    assert.deepEqual(rejection.calculations,[]);
+    assert.match(
+      resolveEngineeringRequest(["Convert approximately 2 bar to Pa"], audience)
+        ?.title ?? "",
+      /approximately.*200000 Pa/i,
+    );
+    assert.match(
+      resolveEngineeringRequest(["Convert 1–2 bar to Pa"], audience)?.title ??
+        "",
+      /^(?:100000–200000|\[100000, 200000\]) Pa$/,
+    );
+    const wrong = ["Convert 2 bar to V"];
+    const rejection =
+      resolveEngineeringRequest(wrong, audience) ??
+      resolveQuantityRequest(wrong, audience);
+    assert.equal(rejection?.status, "MISSING_EVIDENCE");
+    assert.match(rejection.title, /pressure.*voltage/);
+    assert.deepEqual(rejection.calculations, []);
   }
+});
+
+test("a derived result preserves numeric receipts for each directed intermediate", () => {
+  const result = resolveEngineeringRequest(
+    [
+      "The DC resistive heater has 24 V across it and 8 ohms. Calculate its electrical power in watts.",
+    ],
+    "OWNER",
+  );
+  assert.ok(result && result.status === "VALIDATED");
+  const calc = result.calculations[0];
+  assert.ok("value" in calc);
+  assert.equal(calc.value, 72);
+  assert.ok("computation" in result.request);
+  const steps = result.request.computation;
+  assert.deepEqual(
+    steps.map((s) => s.target),
+    ["current", "power"],
+  );
+  assert.equal(steps[0].result.low, 3);
+  assert.deepEqual(
+    new Set(steps[0].inputs.flatMap((i) => i.sourceIds)),
+    new Set(["q0", "q1"]),
+  );
+});
+
+test("absolute-temperature intervals enclose the independent freezing-point reference, including displayed endpoints", async () => {
+  const { convertEndpoint } = await import(
+    "../modules/mechanic-intelligence/domain/physics/interval-units"
+  );
+  for (let i = -30; i <= 70; i++) {
+    const f = 32 + 9 * i,
+      c = 5 * i;
+    assert.equal(convertEndpoint(f, "°F", "°C", false, true), c);
+    assert.equal(convertEndpoint(f, "°F", "°C", true, true), c);
+  }
+  const result = resolveEngineeringRequest(
+    ["The probe ranged from 32 to 50 °F. Express the interval in Celsius."],
+    "SHOP",
+  );
+  assert.ok(result);
+  assert.match(result.title, /\[0, 10\] °C/);
+  const calc = result.calculations[0];
+  assert.ok("bounds" in calc && calc.bounds);
+  assert.equal(calc.bounds.low, 0);
+  assert.equal(calc.bounds.high, 10);
+});
+
+test("publication checks the requested physical quantity after inference and learning",async()=>{
+  const {incompatiblePublishedQuantity}=await import("../modules/mechanic-intelligence/domain/physics/engineering-request");
+  const t=["The circuit runs at 9 V. Its breaker reads 3 A. How many watts does the load consume?"];
+  assert.equal(incompatiblePublishedQuantity(t,[{unit:"ohm",value:3}])?.target,"power");
+  assert.equal(incompatiblePublishedQuantity(t,[{unit:"W",value:3}]),undefined);
 });

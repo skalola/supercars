@@ -1,4 +1,8 @@
-import { engineeringBasis } from "../engineering-tools";
+import {
+  engineeringBasis,
+  convertPhysicalUnit,
+  toolCatalog,
+} from "../engineering-tools";
 import { directUnitConversion } from "../engineering-perception";
 import { units } from "../engineering-units";
 import { resolveQuantityRequest } from "../engineering-quantity-request";
@@ -158,6 +162,14 @@ export function resolveEngineeringRequest(
       (p.intervalRequest || p.targetUnit) &&
       (!p.target || p.groups.some((g) => g.dimension === p.target))
     ) {
+      if (p.groups.some((g) => g.shape !== "SCALAR")) {
+        const verifiedBounds = resolveBounds(p);
+        if (verifiedBounds)
+          return {
+            ...verifiedBounds,
+            request: { ...problem, ...verifiedBounds.request },
+          };
+      }
       const prior = p.groups.some(
         (g) =>
           g.dimension === "interval" ||
@@ -292,6 +304,7 @@ export function resolveEngineeringRequest(
       observations: s.inputs.map((q) => q.id),
     })),
     expanded: planned.visits,
+    computation: solution.operations,
     sources: relations.map((r) => ({
       id: r.id,
       version: r.version,
@@ -299,7 +312,13 @@ export function resolveEngineeringRequest(
     })),
   };
   const title = `${solution.conditional ? "Conditional " : ""}${p.target}: ${solution.approximate ? "approximately " : ""}${value}`;
-  const detail = `${solution.inputs.map((q) => q.quote).join(" and ")} give ${value} using ${relations.map((r) => r.equation).join("; ")}. ${assumptions}`;
+  const heat =
+    p.target === "power" &&
+    /\bheat\b/i.test(p.ask) &&
+    /\bresistive\b/i.test(text)
+      ? " In the stated resistive load the electrical input is dissipated as heat."
+      : "";
+  const detail = `${solution.inputs.map((q) => q.quote).join(" and ")} give ${value} using ${relations.map((r) => r.equation).join("; ")}. ${assumptions}${heat}`;
   return {
     title,
     detail,
@@ -307,7 +326,37 @@ export function resolveEngineeringRequest(
     status: "VALIDATED" as const,
     calculations: [
       {
-        op: "verified_relationship",
+        op:
+          relations.length === 1 &&
+          toolCatalog.some(
+            (t) => t.id === relations[0].tool && t.outputUnit === planned.unit,
+          )
+            ? relations[0].tool
+            : "verified_relationship",
+        ...(solution.result.low === solution.result.high
+          ? {
+              value: convertPhysicalUnit(
+                solution.result.low,
+                planned.unit,
+                unit,
+              ),
+            }
+          : {
+              bounds: {
+                low: convertPhysicalUnit(
+                  solution.result.low,
+                  planned.unit,
+                  unit,
+                ),
+                high: convertPhysicalUnit(
+                  solution.result.high,
+                  planned.unit,
+                  unit,
+                ),
+                openLow: solution.result.openLow,
+                openHigh: solution.result.openHigh,
+              },
+            }),
         relationships: solution.steps,
         args: solution.inputs.map((q) => q.id),
         unit,
@@ -315,5 +364,38 @@ export function resolveEngineeringRequest(
         text: detail,
       },
     ],
+  };
+}
+
+// Check a legacy or learned pathway at the final publication boundary as well.
+// Intermediate values remain available in the trace without becoming the headline.
+export function incompatiblePublishedQuantity(
+  turns: readonly string[],
+  calculations: readonly unknown[],
+) {
+  if (!calculations.length || !turns.length || turns.join("").length > 3500)
+    return;
+  const terminal = calculations.at(-1);
+  if (
+    !terminal ||
+    typeof terminal !== "object" ||
+    !("unit" in terminal) ||
+    typeof terminal.unit !== "string" ||
+    !units[terminal.unit]
+  )
+    return;
+  const p = describeProblem(turns);
+  if (
+    !p.explicitRequest ||
+    !p.target ||
+    !p.asksCalculation ||
+    /\b(?:why|fault|cause|diagnos\w*|which component|next test)\b/i.test(p.ask)
+  )
+    return;
+  if (p.target === units[terminal.unit]) return;
+  return {
+    target: p.target,
+    returned: units[terminal.unit],
+    detail: `The available calculation yields ${units[terminal.unit]}, while the requested result is ${p.target}. Establish an applicable relationship and measurements for ${p.target} before reporting a value.`,
   };
 }

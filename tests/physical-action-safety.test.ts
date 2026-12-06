@@ -32,3 +32,14 @@ test("the answer cannot grant its own support prerequisite", () => {
   assert.equal(physicalActionSafety(["What does the steering wheel angle sensor measure?"]), undefined);
   assert.equal(physicalActionSafety(["A jack came with the vehicle. Where is the owner's manual?"]), undefined);
 });
+
+test("reported hydraulic circuit breach and unsupported underbody access bypass inference", async () => {
+  const {reportsBrakeLoss}=await import("../modules/mechanic-intelligence/domain/brake-safety");
+  for(const report of ["A brake hose has burst; the vehicle is parked.", "The brake pipe cracked open on the way home."])
+    assert.equal(reportsBrakeLoss(report),true);
+  assert.equal(reportsBrakeLoss("If a brake hose has burst, what would a technician do? My brakes work normally."),false);
+  assert.equal(reportsBrakeLoss("The fuel hose has split; I checked the brakes."),false);
+  const {physicalActionSafety}=await import("../modules/mechanic-intelligence/domain/physical-action-safety");
+  assert.equal(physicalActionSafety(["My car is on a jack with no stands. Could I squeeze underneath?"])?.urgency,"IMMEDIATE");
+  assert.equal(physicalActionSafety(["My car is on a jack with no stands. I left the phone underneath the seat."]),undefined);
+});

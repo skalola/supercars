@@ -1,4 +1,4 @@
-import { resolveEngineeringRequest, type PhysicsStage } from "@/modules/mechanic-intelligence/domain/physics/engineering-request";
+import { resolveEngineeringRequest, incompatiblePublishedQuantity, type PhysicsStage } from "@/modules/mechanic-intelligence/domain/physics/engineering-request";
 import { resolveCircuitRequest } from "@/modules/mechanic-intelligence/domain/circuit-request-result";
 import { resolveQuantityRequest } from "@/modules/mechanic-intelligence/domain/engineering-quantity-request";
 import { engineeringObservationTrace } from "./engineering-observation-trace";
@@ -59,6 +59,15 @@ export async function evaluateMechanicReasoningTrial(trial: ReturnType<typeof pr
   const before = physicalActionSafety(observations);
   if (before) return {guidance:before, decision:"DETERMINISTIC" as const, usage:undefined, issue:undefined, retryAt:undefined};
   const result = await evaluateGuardedMechanicReasoningTrial(trial, execution, controlledComparison, retrieval, tenant);
+  const trace=result.trace;
+  if(!controlledComparison && result.guidance.urgency!=="IMMEDIATE" && trace && "calculations" in trace && Array.isArray(trace.calculations)){
+    const mismatch=incompatiblePublishedQuantity(observations,trace.calculations);
+    if(mismatch) {
+      const guidance: ConsumerGuidance = {urgency:result.guidance.urgency,title:"The requested "+mismatch.target+" is undetermined",detail:mismatch.detail,sources:[]};
+      return {...result,decision:"REASONED" as const,guidance,
+      trace:{...trace,reason:"REQUESTED_RESULT_WITHHELD",status:"MISSING_EVIDENCE",intermediates:trace.calculations,calculations:[],target:mismatch.target}};
+    }
+  }
   const guidance = publishSafeGuidance(observations, result.guidance);
   if (guidance === result.guidance) return result;
   // Retain metering and disposition without persisting the rejected recommendation.

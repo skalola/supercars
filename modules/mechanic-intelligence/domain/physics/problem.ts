@@ -1,3 +1,4 @@
+import { convertEndpoint } from "./interval-units";
 import {
   engineeringObservationState,
   isRatedObservation,
@@ -176,6 +177,7 @@ export type QuantityGroup = {
   points: PhysicsObservation[];
   role: EvidenceRole;
   approximate: boolean;
+  shape: "SCALAR" | "INTERVAL" | "TOLERANCE" | "BOUND";
 };
 const symmetric =
   /^(?:(?:with (?:a |an )?(?:possible |measurement )?(?:error|uncertainty) of)|±|\+\s*\/\s*-|(?:with (?:a |an )?(?:possible |measurement )?(?:error|uncertainty) of )?plus or minus)$/i;
@@ -184,6 +186,7 @@ function grouped(turns: readonly string[], observations: PhysicsObservation[]) {
   for (let i = 0; i < observations.length; i++) {
     const a = observations[i],
       b = observations[i + 1];
+    let shape: QuantityGroup["shape"] = "SCALAR";
     let interval = bounds(a.normalized.value),
       points = [a];
     if (
@@ -204,24 +207,45 @@ function grouped(turns: readonly string[], observations: PhysicsObservation[]) {
           /\bbetween\s*$/i.test(turns[a.turn].slice(0, a.start)));
       if (between || symmetric.test(connector)) {
         points = [a, b];
+        shape = between ? "INTERVAL" : "TOLERANCE";
         i++;
+        const endpoint = (q: PhysicsObservation, up: boolean) =>
+          convertEndpoint(
+            q.value,
+            q.dimension === "interval" && units[q.unit] === "temperature"
+              ? "Δ" + q.unit
+              : q.unit,
+            engineeringBasis[q.dimension],
+            up,
+            true,
+          );
         if (between)
           interval = bounds(
-            a.normalized.value,
-            b.normalized.value,
+            endpoint(a, false),
+            endpoint(b, true),
             bracket && /\(\s*$/.test(turns[a.turn].slice(0, a.start)),
             bracket && /^\s*\)/.test(turns[a.turn].slice(b.end)),
           );
         else {
-          const width =
+          const width = convertEndpoint(
+            b.value,
+            a.dimension === "temperature" ? "Δ" + b.unit : b.unit,
             a.dimension === "temperature"
-              ? convertPhysicalUnit(b.value, "Δ" + b.unit, "ΔK")
-              : b.normalized.value;
+              ? "ΔK"
+              : engineeringBasis[a.dimension],
+            true,
+            true,
+          );
           if (width < 0)
             throw Error("A symmetric tolerance cannot have negative width.");
           interval = bounds(
-            intervalOperation("subtract", interval, bounds(width))!.low,
-            intervalOperation("add", interval, bounds(width))!.high,
+            intervalOperation(
+              "subtract",
+              bounds(endpoint(a, false)),
+              bounds(width),
+            )!.low,
+            intervalOperation("add", bounds(endpoint(a, true)), bounds(width))!
+              .high,
           );
         }
       }
@@ -258,7 +282,31 @@ function grouped(turns: readonly string[], observations: PhysicsObservation[]) {
       if (/\bmaximum\b/i.test(prefix))
         interval = bounds(-Infinity, a.normalized.value);
     }
+    if (!Number.isFinite(interval.low) || !Number.isFinite(interval.high)) {
+      shape = "BOUND";
+      const u =
+        a.dimension === "interval" && units[a.unit] === "temperature"
+          ? "Δ" + a.unit
+          : a.unit;
+      if (Number.isFinite(interval.low))
+        interval.low = convertEndpoint(
+          a.value,
+          u,
+          engineeringBasis[a.dimension],
+          false,
+          true,
+        );
+      if (Number.isFinite(interval.high))
+        interval.high = convertEndpoint(
+          a.value,
+          u,
+          engineeringBasis[a.dimension],
+          true,
+          true,
+        );
+    }
     groups.push({
+      shape,
       dimension: a.dimension,
       interval,
       points,
@@ -282,6 +330,20 @@ export function describeProblem(turns: readonly string[]) {
     requests.map((s) => s.text).join(" ") || segments.at(-1)?.text || "";
   const state = engineeringObservationState(turns);
   const observations = state.readings.map((q) => inspect(turns, q));
+  // Resolve an explicit anaphoric reference only in a single-component context.
+  // A new branch label or two plausible predecessors requires clarification.
+  for (const q of observations) {
+    if (
+      !/\b(?:that|the same|this) (?:branch|load|component)\b/i.test(q.fragment)
+    )
+      continue;
+    const previous = new Set(
+      observations
+        .filter((o) => o.turn < q.turn && o.component)
+        .map((o) => o.component),
+    );
+    if (previous.size === 1) q.component = [...previous][0];
+  }
   const active = observations.filter(
     (q) => !state.superseded.has(q.id) && !state.unresolved.has(q.id),
   );

@@ -1,12 +1,11 @@
 import { convertPhysicalUnit, engineeringBasis } from "../engineering-tools";
-import { compareBounds, type Bounds } from "./interval";
+import { convertEndpoint } from "./interval-units";
+import { bounds, compareBounds, type Bounds } from "./interval";
 import type { PhysicsProblem, QuantityGroup } from "./problem";
 
 export function displayInterval(v: Bounds, from: string, to: string) {
-  const cv = (x: number) =>
-    Number.isFinite(x) ? convertPhysicalUnit(x, from, to) : x;
-  const low = cv(v.low),
-    high = cv(v.high);
+  const low = convertEndpoint(v.low, from, to, false),
+    high = convertEndpoint(v.high, from, to, true);
   if (low === high) return String(Number(low.toPrecision(12))) + " " + to;
   if (low === -Infinity)
     return `${v.openHigh ? "less than" : "at most"} ${high} ${to} (no finite lower bound supplied)`;
@@ -133,9 +132,39 @@ export function resolveBounds(p: PhysicsProblem) {
       ],
     };
   }
+  const nativeUnit = (q: (typeof g.points)[number]) =>
+    q.dimension === "interval" && !q.unit.startsWith("Δ")
+      ? "Δ" + q.unit
+      : q.unit;
+  const displayBounds =
+    g.shape === "INTERVAL"
+      ? bounds(
+          convertEndpoint(
+            g.points[0].value,
+            nativeUnit(g.points[0]),
+            unit,
+            false,
+            true,
+          ),
+          convertEndpoint(
+            g.points[1].value,
+            nativeUnit(g.points[1]),
+            unit,
+            true,
+            true,
+          ),
+          b.openLow,
+          b.openHigh,
+        )
+      : bounds(
+          convertEndpoint(b.low, engineeringBasis[dimension], unit, false),
+          convertEndpoint(b.high, engineeringBasis[dimension], unit, true),
+          b.openLow,
+          b.openHigh,
+        );
   const title =
     (g.approximate ? "Approximately " : "") +
-    displayInterval(b, engineeringBasis[dimension], unit);
+    displayInterval(displayBounds, unit, unit);
   const detail = `Reported ${g.points.map((q) => q.quote).join(" and ")}. ${title}. ${Number.isFinite(b.low) && Number.isFinite(b.high) ? "The reported endpoints retain their order and inclusion." : "The unreported opposite endpoint cannot be determined."}`;
   return {
     title,
@@ -151,6 +180,26 @@ export function resolveBounds(p: PhysicsProblem) {
         op: "convert",
         args: req.observationIds,
         unit,
+        ...(b.low === b.high
+          ? {
+              value: convertPhysicalUnit(
+                b.low,
+                engineeringBasis[dimension],
+                unit,
+              ),
+            }
+          : {
+              bounds: {
+                low: Number.isFinite(displayBounds.low)
+                  ? displayBounds.low
+                  : null,
+                high: Number.isFinite(displayBounds.high)
+                  ? displayBounds.high
+                  : null,
+                openLow: b.openLow,
+                openHigh: b.openHigh,
+              },
+            }),
         result: title,
         text: detail,
       },
