@@ -1,3 +1,4 @@
+import { shutdownPressureLoss } from "./localization-evidence";
 import { branchOptions, reportedResponseMismatch } from "./diagnostic-branches";
 import { z } from "zod";
 import { calculateEngineering } from "./engineering-tools";
@@ -179,6 +180,7 @@ export function applyCognitiveSelection(
     /fuel/i.test(text)
   )
     method = "delivery";
+  if (method === "delivery" && shutdownPressureLoss(turns.join(". "))) method = "none";
   // A request for an arithmetic result alone does not warrant unsolicited diagnostic checks.
   if (
     steps.length &&

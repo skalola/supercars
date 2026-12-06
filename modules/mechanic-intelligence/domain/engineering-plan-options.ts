@@ -1,3 +1,4 @@
+import { asksAboutSeries } from "./ordered-readings";
 import { calculateEngineering, applicableEngineeringTools } from "./engineering-tools";
 import { engineeringObservations, type NumericObservation } from "./engineering-perception";
 import { canonicalUnit, measurementUnits } from "./engineering-units";
@@ -62,7 +63,8 @@ export function planChoices(turns: readonly string[]) {
   const to = requested ? canonicalUnit(requested) : undefined;
   const wantsRatio = /\b(?:input.to.output|shaft|gear|speed) ratio\b/i.test(ask) || /\bratio of input.*output\b/i.test(ask);
   const requestedUnit = to ?? (wantsRatio ? "1" : undefined);
-  if (readings.length <= 12) {
+  const seriesRequest = readings.some(q => q.seriesPosition && q.turn === turns.length - 1) && asksAboutSeries(ask);
+  if (readings.length <= 12 && !seriesRequest) {
     if (to)
       for (const q of readings)
         if (!q.spreadLimit && q.unit !== to && calculateEngineering("convert", [q], to).ok) add("convert", [q.id, to]);

@@ -1,3 +1,4 @@
+import { shutdownPressureLoss } from "./localization-evidence";
 // General engineering comparisons. These are qualitative predictions under stated conditions.
 export const diagnosticBranches = {
   loaded_supply: [
@@ -65,7 +66,7 @@ export function branchOptions(turns: readonly string[]) {
         case "loaded_supply":
           return /feed|return|ground|voltage (?:drop|loss)/i.test(text);
         case "delivery":
-          return /pressure|hydraulic|pump/i.test(text);
+          return /pressure|hydraulic|pump/i.test(text) && !shutdownPressureLoss(turns.join(". "));
         case "command_feedback":
           return /command|feedback|actuat/i.test(text);
         case "shared_dependency":

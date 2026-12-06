@@ -1,3 +1,5 @@
+import { localizationEvidence } from "./localization-evidence";
+import { linkedShaftSpeed, shaftTurnRelationship } from "./shaft-turn-relationship";
 import { describeOrderedReadings } from "./ordered-readings";
 import { workshopDrivetrainFeedback } from "./workshop-drivetrain-feedback";
 import { workshopQuantityBalance } from "./workshop-quantity-balance";
@@ -139,16 +141,14 @@ function revisedCircuit(previous: string, message: string): Result | undefined {
   return solveCircuit(values, wanted);
 }
 
-const gearRatio = new RegExp(String.raw`^(?:the )?(pinion|carrier|input|output)(?: shaft)? (?:turns|rotates) (${numeral}) (?:times|turns|revolutions) (?:per|for each) (pinion|carrier|input|output)(?: shaft)? (?:turn|revolution)$`, "i");
 const rotation = new RegExp(String.raw`^at (${numeral}) (pinion|carrier|input|output)(?: shaft)? rpm, (.+)$`, "i");
 const pulse = /^(?:(?:a|the) [\w -]{1,30} (?:repeats|occurs)|(?:i count|there is)) (once|twice|one pulse|two pulses) per (pinion|carrier|input|output)(?: shaft)? (?:turn|revolution)(?: in this example)?$/i;
 function rotatingSystem(report: string, question: string): Result | undefined {
   const statements = report.split(/\.\s+/);
-  const ratio = gearRatio.exec(statements.at(-1)!);
+  const ratio = shaftTurnRelationship(statements.at(-1)!);
   const speed = rotation.exec(question);
   if (!ratio || !speed || statements.length > 2) return;
-  const [, numerator, amount, denominator] = ratio;
-  const rate = parse(amount);
+  const { numerator, denominator, rate } = ratio;
   const known = speed[2];
   if (rate <= 0 || !Number.isFinite(rate) || numerator === denominator || (known !== numerator && known !== denominator)) return;
   const other = known === numerator ? denominator : numerator;
@@ -171,7 +171,7 @@ function rotatingSystem(report: string, question: string): Result | undefined {
 // shaft must come from the inquiry itself.
 export function shaftSpeedFromReference(reference: string, inquiry: string): ConsumerGuidance | undefined {
   const ratio = reference.trim().replace(/\.$/, "").toLowerCase();
-  if (!gearRatio.test(ratio)) return;
+  if (!shaftTurnRelationship(ratio)) return;
   const result = rotatingSystem(ratio, inquiry.trim().toLowerCase());
   if (result) return { ...result, topic: "MEASUREMENT", urgency: "UNDETERMINED",
     detail: "Using the supplied shaft ratio. " + result.detail, sources: [] };
@@ -299,9 +299,9 @@ export function engineeringCalculation(raw: string, previous?: string): Consumer
   const normalized = report.toLowerCase(), ask = question.toLowerCase();
   const comparison = workshopComparison(report, question);
   if (comparison) return comparison;
-  const result = interpretMeasurementSeries(normalized, ask) ?? resistiveCircuit(report, question) ?? rotatingSystem(normalized, ask)
+  const result = interpretMeasurementSeries(normalized, ask) ?? resistiveCircuit(report, question) ?? rotatingSystem(normalized, ask) ?? linkedShaftSpeed(normalized, ask)
     ?? hydraulicPiston(report, question) ?? proportionalDamper(normalized, ask) ?? openCircuit(normalized, ask)
     ?? stopStartReserveInquiry(report, ask) ?? clutchApplyInquiry(report, ask) ?? shiftControlInquiry(normalized, ask) ?? transmissionMonitor(normalized, ask) ?? drivelineOperatingAngle(normalized, ask) ?? transmissionSpeedRatio(normalized, ask) ?? condenserAir(normalized, ask) ?? compressionInquiry(normalized, ask) ?? terminalVoltageInquiry(report, question) ?? transmissionServiceInquiry(`${normalized}. ${ask}`)
-    ?? wheelGeometry(normalized, ask) ?? misfireExchange(normalized, ask) ?? crankingControllerSupply(normalized, ask) ?? specifiedTestCondition(normalized, ask) ?? mechanicalAdjustment(normalized, ask) ?? signedInstrumentReading(normalized, ask) ?? describeOrderedReadings(report, question);
+    ?? wheelGeometry(normalized, ask) ?? misfireExchange(normalized, ask) ?? crankingControllerSupply(normalized, ask) ?? specifiedTestCondition(normalized, ask) ?? mechanicalAdjustment(normalized, ask) ?? signedInstrumentReading(normalized, ask) ?? describeOrderedReadings(report, question) ?? localizationEvidence(report, question);
   if (result) return { topic: "MEASUREMENT", urgency: "UNDETERMINED", sources: [], ...result };
 }
