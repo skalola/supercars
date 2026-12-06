@@ -30,6 +30,7 @@ import { getExhaustGuidance } from "./exhaust-emissions-guidance";
 import { getHvacFamilyGuidance, getWindshieldVisibilityGuidance } from "./hvac-family-guidance";
 import { getTireDamageGuidance } from "./wheel-tire-guidance";
 import { getSteeringSuspensionGuidance } from "./steering-suspension-guidance";
+import { reportsBrakeLoss } from "./brake-safety";
 import { getBrakeGuidance } from "./brake-guidance";
 import { fuseProtectionGuidance, getElectricalCircuitGuidance, reportsElectricalSmoke } from "./electrical-circuit-guidance";
 import { getStartingChargingGuidance } from "./starting-charging-guidance";
@@ -45,7 +46,7 @@ import { getHvacMeasurementGuidance } from "./hvac-measurement-guidance";
 import type { DiagnosticCatalogEntries } from "./diagnostic-catalog";
 import { triageUnresolvedSymptom } from "./symptom-triage";
 import { getVehicleSystemGuidance } from "./vehicle-system-guidance";
-import { hasContextualSafetyChange, type PendingVehicleCheck } from "./vehicle-check-follow-up";
+import { reportsCoolingSafetyChange, type PendingVehicleCheck } from "./vehicle-check-follow-up";
 import { hasLostTransmissionDrive, transmissionStopSource } from "./powertrain-check-follow-up";
 import { getDieselCheckProgress, getDieselEvUrgency, getEvCheckProgress } from "./diesel-ev-check-follow-up";
 import { candidateComparison } from "./candidate-comparison";
@@ -131,8 +132,7 @@ function evaluateConsumerGuidance(rawSymptom: string, rawFollowUp: string | unde
       sources: [fireSource],
     };
   }
-  if (/\b(?:brakes? (?:failed|stopped working|won['’]t work|don['’]t work|barely work)|brake pedal (?:(?:just|suddenly|now) )?(?:went |goes |sank |sinks )?(?:all the way )?to (?:the )?floor|no resistance (?:in|at|from) (?:the )?brake pedal|(?:lost|loss of) (?:braking|steering)|no braking|no steering(?! (?:warnings?|lights?|codes?|issues?|problems?)\b)|can['’]t steer|steering (?:failed|stopped working))\b/i.test(message)
-    || hasContextualSafetyChange("brakes", message, followUp)) {
+  if (reportsBrakeLoss(message) || /\b(?:(?:lost|loss of) steering|no steering(?! (?:warnings?|lights?|codes?|issues?|problems?)\b)|can['’]t steer|steering (?:failed|stopped working))\b/i.test(message)) {
     return {
       urgency: "IMMEDIATE", title: "Stop driving as soon as it’s safe",
       detail: "Get to a safe location and arrange roadside assistance or towing. Call local emergency services if anyone is in immediate danger.",
@@ -141,7 +141,7 @@ function evaluateConsumerGuidance(rawSymptom: string, rawFollowUp: string | unde
   }
 
   if (/\b(?:engine (?:is )?(?:overheating|temperature (?:is )?too hot)|temperature gauge (?:is |went )?(?:in|into|at) the red|steam (?:is )?(?:coming |pouring )?(?:from|out of) (?:under )?(?:the )?(?:hood|bonnet))\b/i.test(message)
-    || reportsActiveTemperatureWarning(message) || hasContextualSafetyChange("cooling", message, followUp)) return {
+    || reportsActiveTemperatureWarning(message) || reportsCoolingSafetyChange(message, followUp)) return {
     urgency: "IMMEDIATE", title: "Pull over safely for an overheating engine",
     detail: "Stop driving and follow the overheating instructions in your owner’s manual. Leave the hood closed if steam is coming out, and leave cooling-system caps closed while the engine is hot. Arrange roadside help if the warning persists or there is a leak.",
     sources: [coolingSource],

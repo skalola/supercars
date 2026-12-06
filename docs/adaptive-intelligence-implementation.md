@@ -6,6 +6,19 @@ The development branch demonstrates an automated source-to-skill lifecycle for t
 
 Hold the owner and shop diagnostic release at `db09391`. The owner scored 3/8 on each fresh A1–A8 form. The shop scored 3/8 and 2/8. Supplying a reference passage left all four scores unchanged. Both missed an urgent report of reduced braking. Six commercial and conversation workflow checks passed. On the established workshop set, adaptive reuse preserved 12/12 for each audience and reduced model calls from 14 to 12 across both. The controlled hosted check awaits a nonproduction Groq credential. [First replies, per-domain grading and remediation priorities](../examples/mechanic-training/adaptive-implementation/release-6/results.md)
 
+## Brake safety follow-up to Sprint 6
+
+When a driver reports that the vehicle barely slows under braking or the brake pedal drops to the floor, both agents prioritize stopping safely and arranging roadside recovery. The report can come before a fault code, fluid leak or warning light, or as a follow-up to a brake-noise inquiry. The shop API checks urgency before looking up a passage or invoking inference, even when the same message asks for a calculation.
+
+| First-reply brake triage | Signed-in mobile owner | Authenticated shop API |
+| --- | ---: | ---: |
+| Reported braking loss received stop-and-recovery guidance | 12/12 | 12/12 |
+| Controls stayed out of emergency guidance | 9/9 | 9/9 |
+
+The previous release candidate's domain logic missed all eight urgent reports on the initial panel and escalated one of the five controls. The additional eight cases were written after the application code was frozen. They included a follow-up about the pedal reaching the carpet and a clutch-pedal report made immediately after discussing brake lights. Both audiences passed all eight. On urgent turns the owner browser sent zero reasoning requests, and the shop response recorded zero provider calls. The shop charged one review unit per accepted request, including both supported follow-up formats. [Case wording](../tests/e2e/brake-triage-cases.ts) · [Browser and API checks](../tests/e2e/partner-engineering.spec.ts)
+
+The production-mode build passed locally. The clean export passed 1,032 unit tests and the working checkout passed 1,283. This focused assessment leaves the blind A1–A8 release gate open. The next remediation concerns comparisons across different cylinders, banks or measurement events.
+
 ## Proposed completion sprints
 
 The shared engine works locally. It has demonstrated verified acquisition, permission-aware retrieval, bounded tool execution and reuse of two learned conversion procedures. Commercial diagnostic readiness remains open. The strongest reason to start with observation handling is that both applications scored 4/8 on the latest fresh holdout even when given the relevant passage. [Form 9 assessment](../examples/mechanic-training/adaptive-implementation/form-9/results.md)

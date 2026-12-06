@@ -633,3 +633,66 @@ test("shop knowledge follows the resolved model and source grant on every replay
     await db.$disconnect();
   }
 });
+
+test("mobile owner and metered shop triage reported brake loss before diagnostic reasoning", async ({ page, request }) => {
+  const { brakeTriageCases } = await import("./brake-triage-cases");
+  const { USERS, PASSWORD } = await import("./fixtures");
+  const db = fixtureDatabase(), id = process.env.MECHANIC_CONSUMER_REASONING_ORGANIZATION_ID || randomUUID();
+  test.setTimeout(120_000);
+  const stop = "Stop driving as soon as it’s safe";
+  const reasoningRequests: string[] = [];
+  page.on("request", req => {
+    if (new URL(req.url()).pathname === "/api/mechanic/reason") reasoningRequests.push(req.url());
+  });
+  try {
+    const reviewCount = brakeTriageCases.reduce((count, item) => count + (item.turns.length > 1 ? 2 : 1), 0);
+    const headers = await setupPartner(db, id, "mechanic:read", "mechanic.engineering.review", reviewCount);
+    await page.setViewportSize({ width: 375, height: 740 });
+    await page.goto("/login?returnTo=%2Fmechanic");
+    await page.getByRole("textbox", { name: "Username or email" }).fill(USERS.owner.username);
+    await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
+    await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    await page.waitForURL("**/mechanic");
+    for (const item of brakeTriageCases) {
+      await test.step(item.id, async () => {
+        const reset = page.getByRole("button", { name: "New chat" });
+        if (await reset.isVisible()) await reset.click();
+        for (const [index, turn] of item.turns.entries()) {
+          const before = reasoningRequests.length;
+          const composer = page.getByRole("textbox", { name: index ? "Message the Mechanic Assistant" : "What’s happening with your car?" });
+          await composer.fill(turn);
+          await page.getByRole("button", { name: "Send message" }).click();
+          const regions = page.getByRole("region", { name: "Mechanic guidance" });
+          await expect(regions).toHaveCount(index + 1);
+          await expect(page.getByText("Reviewing the symptoms…", { exact: true })).toBeHidden();
+          if (index === item.turns.length - 1) {
+            if (item.urgent) {
+              await expect(regions.last()).toContainText(stop);
+              await expect(regions.last()).toContainText(/roadside assistance or towing/);
+              expect(reasoningRequests.length).toBe(before);
+            } else {
+              await expect(regions.last()).not.toHaveAttribute("data-urgency", "IMMEDIATE");
+            }
+          }
+        }
+        const followups = item.turns.slice(1);
+        for (const followUp of followups.length ? [followups, followups[0]] : [undefined]) {
+          const response = await request.post(evaluate, { headers, data: { product: "MECHANIC", vehicle,
+            input: { mode: "ENGINEERING_INQUIRY", inquiry: item.turns[0], followUp } } });
+          expect(response.status()).toBe(200);
+          const body = await response.json();
+          expect(body.usage.units).toBe(1);
+          if (item.urgent) {
+            expect(body.data).toMatchObject({ providerRequests: 0, result: { disposition: "ANSWERED", answer: stop,
+              explanation: expect.stringMatching(/roadside assistance or towing/) } });
+          } else {
+            expect([body.data.result.answer, body.data.result.explanation].join(" ")).not.toMatch(/stop driving|stop safely|roadside assistance or towing/i);
+          }
+        }
+      });
+    }
+  } finally {
+    await db.enterpriseOrganization.deleteMany({ where: { id } });
+    await db.$disconnect();
+  }
+});

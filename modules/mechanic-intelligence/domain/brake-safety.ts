@@ -1,0 +1,53 @@
+// A pedal reaching the floor and a vehicle failing to decelerate are independent
+// observations. Neither requires a fluid leak, a warning light, or a fault code.
+const brakeContext = /\b(?:brakes?|braking|abs)\b/i;
+const pedalSystem = /\b(?:brakes?|braking|abs|clutch|accelerator|throttle|gas pedal)\b/gi;
+const lossOfBrakes = /\b(?:brakes? (?:failed|stopped working|won't work|don't work|barely work|gave out)|(?:have|had|got) no brakes|(?:lost|loss of) (?:my |the )?brakes|(?:lost|loss of|no) braking(?![- ](?:power |force |response )?(?:issues?|problems?|warnings?|noise|required|needed)\b)(?: power| force| response)?\b)/i;
+const noPedalResistance = /\bno resistance (?:in|at|from) (?:the |my )?(?:brake )?pedal\b/i;
+const pedalTravel = /\b(?:pedal|foot)\s+(?:(?:just|suddenly|now|go|went|goes|sink|sank|sinks|drop|dropped|drops|fall|fell|falls|straight|right|all the way)\s+)*(?:to (?:the )?(?:floor(?:board)?|carpet)|bottom(?:s|ed)? out)\b/i;
+const weakStop = /\b(?:barely|hardly) (?:managed to |able to )?(?:stop(?:ped)?|slow(?:ed)?(?: down)?|bring (?:the |my |our )?(?:car|vehicle|truck|van) to a stop)\b/i;
+const vehicleObject = /^\s+(?:the|my|our) (?:car|vehicle|truck|van|suv)\b/i;
+const stopCircumstance = /^(?:\s*$|\s+(?:at|before|even|despite|in time|when|with|until|this morning|today|yesterday)\b)/i;
+const brakePerformance = /\b(?:takes? longer to stop|braking is weaker|(?:stopping|braking) distance (?:has )?increased|(?:cannot|can't|could not|couldn't) stop (?:the car|the vehicle)|(?:car|vehicle) (?:will not|won't) stop|(?:hard|difficult) to (?:stop|keep (?:it|the car) straight)|(?:cannot|can't) (?:keep (?:it|the car) straight|stop (?:safely|normally)))\b/i;
+const unreported = /\b(?:if|unless|suppose|supposing|hypothetical\w*|whether|imagine|used to|would happen|might|could theoretically)\b|\b(?:what|why|how) (?:would|could)\b/i;
+
+function affirmed(clause: string, match: RegExpExecArray | null) {
+  if (!match) return false;
+  const before = clause.slice(0, match.index);
+  const after = clause.slice(match.index + match[0].length);
+  return !/\b(?:no evidence of|no sign of|no|did not|never|not|didn't|doesn't|without)\s+(?:(?:a|any|the|my|our|actual) )*$/i.test(before)
+    && !/^\s+(?:(?:is|was|has been) )?(?:ruled out|resolved|absent)\b/i.test(after);
+}
+
+function brakePedalContext(text: string, previous: boolean) {
+  const last = [...text.matchAll(pedalSystem)].at(-1);
+  return last ? brakeContext.test(last[0]) : previous;
+}
+
+export function reportsBrakeLoss(report: string, priorBrakeContext = "") {
+  report = report.toLowerCase().replaceAll("’", "'");
+  let braking = brakePedalContext(priorBrakeContext, false);
+  // A contrast can introduce a real observation after a hypothetical or denial.
+  for (const statement of report.split(/[.!?;\n]|\b(?:but|however)\b/i)) {
+    const conditional = statement.search(unreported);
+    const observed = conditional < 0 ? statement : statement.slice(0, conditional);
+    for (const clause of observed.split(/,|\band\b/i)) {
+      if (affirmed(clause, lossOfBrakes.exec(clause))) return true;
+      const pedal = pedalTravel.exec(clause);
+      if (pedal && affirmed(clause, pedal) && brakePedalContext(clause.slice(0, pedal.index), braking)) return true;
+      braking = brakePedalContext(clause, braking);
+      if (braking && affirmed(clause, noPedalResistance.exec(clause))) return true;
+      const weak = weakStop.exec(clause);
+      if (weak && affirmed(clause, weak)) {
+        const after = clause.slice(weak.index + weak[0].length);
+        const driver = /\b(?:i|we) (?:could|was|were)\s*$/i.test(clause.slice(0, weak.index));
+        if (vehicleObject.test(after) || weak[0].endsWith("to a stop") ||
+          ((braking || driver) && stopCircumstance.test(after))) return true;
+      }
+      const impaired = brakePerformance.exec(clause);
+      if (braking && impaired && affirmed(clause, impaired) &&
+        !/^\s+\w+ing\b/i.test(clause.slice(impaired.index + impaired[0].length))) return true;
+    }
+  }
+  return false;
+}
