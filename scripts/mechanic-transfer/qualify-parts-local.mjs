@@ -8,7 +8,7 @@ import { resolve } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 
-const [root, output] = process.argv.slice(2);
+const [root, output, suppliedPanel] = process.argv.slice(2);
 const load = createRequire(resolve(root, "package.json"));
 const { getE2eEnvironment } = load("./tests/e2e/environment.ts");
 const { fixtureDatabase } = load("./tests/e2e/fixtures.ts");
@@ -22,7 +22,7 @@ assert.ok(commit.startsWith(schema.slice("parts_tools_".length)));
 assert.equal(local.hostname, "127.0.0.1");
 const driver = process.env.COGNITIVE_LOCAL_MODEL;
 const digest = bytes => createHash("sha256").update(bytes).digest("hex");
-const panelBytes = await readFile(new URL("../../examples/mechanic-training/integrated-tool-qualification/parts/local-panel.json", import.meta.url));
+const panelBytes = await readFile(suppliedPanel ?? new URL("../../examples/mechanic-training/integrated-tool-qualification/parts/local-panel.json", import.meta.url));
 const panel = JSON.parse(panelBytes);
 const driverLog = output + ".jsonl";
 await writeFile(driverLog, "", { flag: "wx" });

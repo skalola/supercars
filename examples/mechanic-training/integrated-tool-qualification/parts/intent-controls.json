@@ -1,0 +1,27 @@
+[
+  {
+    "id":"identity-control",
+    "message":"Please confirm which vehicle is on my inquiry. I have not decided to request a part.",
+    "requiredTools":["RESOLVE_VEHICLE"], "expectedTask":"RESOLVE_VEHICLE", "expectedProduct":null, "expectedDraft":false
+  },
+  {
+    "id":"fitment-control",
+    "message":"Is there an application entry for an engine air filter on the 2020 Civic? Please only check the catalog.",
+    "requiredTools":["CHECK_APPLICATION"], "expectedTask":"CHECK_FITMENT", "expectedProduct":"SYN-CIVIC-20-FILTER", "expectedDraft":false
+  },
+  {
+    "id":"stock-control",
+    "message":"Are four engine air filters in stock for the Honda Civic? I just need an availability check.",
+    "requiredTools":["CHECK_INVENTORY"], "expectedTask":"CHECK_STOCK", "expectedProduct":"SYN-CIVIC-20-FILTER", "expectedStock":8, "expectedUnits":4, "expectedDraft":false
+  },
+  {
+    "id":"quote-control",
+    "message":"Please prepare a quote for two engine air filters for my 2020 Honda Civic.",
+    "requiredTools":[], "expectedProduct":"SYN-CIVIC-20-FILTER", "expectedUnits":2, "expectedDraft":true
+  },
+  {
+    "id":"order-control",
+    "message":"Please order three engine air filters for this 2020 Honda Civic.",
+    "requiredTools":[], "expectedProduct":"SYN-CIVIC-20-FILTER", "expectedUnits":3, "expectedDraft":true
+  }
+]
