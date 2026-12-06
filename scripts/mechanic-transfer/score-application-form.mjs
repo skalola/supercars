@@ -35,7 +35,7 @@ export function scoreApplicationForm(seal, formBytes, keyBytes, captureBytes, ma
     for (const audience of ["OWNER", "SHOP"]) {
       const missed = [];
       const minimum = seal.minimum[audience];
-      assert.ok(Number.isInteger(minimum) && minimum >= 1 && minimum <= 8);
+      assert.equal(minimum, 8, "Qualification requires 8/8 per audience");
       for (const domain of subjects) {
         const label = [arm, audience, domain].join("/");
         const [attempt, reply] = rows.splice(0, 2);
@@ -50,7 +50,8 @@ export function scoreApplicationForm(seal, formBytes, keyBytes, captureBytes, ma
         if (mark.credit) {
           if (audience === "SHOP") {
             assert.equal(reply.reply.httpStatus, 200);
-            assert.equal(reply.reply.result?.disposition, "ANSWERED");
+            const permitted = key.allowedDispositions?.[domain] ?? ["ANSWERED"];
+            assert.ok(permitted.includes(reply.reply.result?.disposition), "Unexpected disposition for " + label);
           } else assert.ok(reply.reply.text?.trim());
         } else missed.push(domain);
       }

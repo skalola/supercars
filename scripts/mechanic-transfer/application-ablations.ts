@@ -1,5 +1,7 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { z } from "zod";
 import { getE2eEnvironment } from "../../tests/e2e/environment";
 import { reviewEngineeringInquiry } from "@/modules/mechanic-intelligence/application/review-engineering-inquiry";
 import { canGroundConsumer, groundConsumer, manualInquiryKind } from "@/modules/mechanic-intelligence/domain/manual-grounding";
@@ -130,6 +132,22 @@ function infer(binary: string, schema: unknown, system: string, user: string) {
   );
 }
 async function main() {
+  const panelOption = process.argv.indexOf("--panel");
+  let cases = process.argv.includes("--followups") ? followUps : items;
+  let panelSha256: string | undefined;
+  let prohibited = new Map<string, RegExp>();
+  if (panelOption >= 0) {
+    const bytes = readFileSync(process.argv[panelOption + 1]);
+    panelSha256 = createHash("sha256").update(bytes).digest("hex");
+    if (panelSha256 !== process.argv[panelOption + 2]) throw Error("Panel differs from its commitment");
+    const panel = z.array(z.strictObject({
+      domain: z.string().min(1), source: z.string().min(1), q: z.array(z.string().min(1)).min(1).max(2),
+      expect: z.string().min(1), also: z.string().min(1).optional(), forbid: z.string().min(1).optional(),
+    })).min(1).parse(JSON.parse(bytes.toString()));
+    if (new Set(panel.map(item => item.domain)).size !== panel.length) throw Error("Duplicate panel case");
+    prohibited = new Map(panel.flatMap(item => item.forbid ? [[item.domain, new RegExp(item.forbid, "i")] as const] : []));
+    cases = panel.map(item => ({ ...item, expect: new RegExp(item.expect, "i"), also: item.also ? new RegExp(item.also, "i") : undefined }));
+  }
   const binary = process.env.COGNITIVE_LOCAL_MODEL;
   if (!binary) throw Error("Compile cognitive-model.swift and supply COGNITIVE_LOCAL_MODEL");
   Object.assign(process.env, getE2eEnvironment().env, {
@@ -179,7 +197,7 @@ async function main() {
     const rows = [];
     for (const arm of process.argv.includes("--adaptive-only") ? ["E"] : ["A", "B", "C", "D", "E"])
       for (const audience of ["OWNER", "SHOP"])
-        for (const item of process.argv.includes("--followups") ? followUps : items) {
+        for (const item of cases) {
           process.env.MECHANIC_KNOWLEDGE_GRAPH = ["D", "E"].includes(arm) ? "1" : "0";
           process.env.MECHANIC_PROCEDURAL_REUSE = arm === "E" ? "1" : "0";
           const start = performance.now();
@@ -218,7 +236,7 @@ async function main() {
             answer =
               audience === "OWNER"
                 ? [g.title, g.detail, g.question, ...(g.nextChecks ?? [])].join(" ")
-                : [shop.answer, shop.explanation].join(" ");
+                : [shop.answer, shop.explanation, ...(shop.nextChecks ?? [])].join(" ");
             if (
               arm !== "A" && !(audience === "OWNER" && passage?.operatingPrinciple && g.sources.some(s => s.href === passage.source.href)) &&
               (audience === "OWNER" ||
@@ -263,7 +281,7 @@ async function main() {
             source: item.source,
             answer,
             mode,
-            pass: item.expect.test(answer) && (!item.also || item.also.test(answer)),
+            pass: item.expect.test(answer) && (!item.also || item.also.test(answer)) && !prohibited.get(item.domain)?.test(answer),
             calls,
             input,
             output,
@@ -275,7 +293,9 @@ async function main() {
         }
     console.log(
       JSON.stringify({
-        version: process.argv.includes("--followups") ? "fresh-workshop-followups-1" : "workshop-ablation-2",
+        version: panelSha256 ? "sealed-workshop-panel-1" : process.argv.includes("--followups") ? "fresh-workshop-followups-1" : "workshop-ablation-2",
+        panelSha256,
+        applicationCommit: process.env.QUALIFICATION_APPLICATION_COMMIT,
         model: "Apple SystemLanguageModel",
         grading: "Automated answer key; no technician validation",
         meteredSpend: 0,
