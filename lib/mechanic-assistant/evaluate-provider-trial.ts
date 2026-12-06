@@ -1,6 +1,6 @@
 import { resolveCircuitRequest } from "@/modules/mechanic-intelligence/domain/circuit-request-result";
 import { resolveQuantityRequest } from "@/modules/mechanic-intelligence/domain/engineering-quantity-request";
-import { measurementSample } from "@/modules/mechanic-intelligence/domain/measurement-sample";
+import { engineeringObservationTrace } from "./engineering-observation-trace";
 import { physicalActionSafety, publishSafeGuidance } from "@/modules/mechanic-intelligence/domain/physical-action-safety";
 import { generalExplanationKind, validateGeneralExplanation } from "@/modules/mechanic-intelligence/domain/general-engineering-explanation";
 import { engineeringObservationState } from "@/modules/mechanic-intelligence/domain/engineering-perception";
@@ -73,10 +73,7 @@ async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof pr
       let retrievalOperations = input.retrievalOperations ?? 0;
       const retrieved = (input.passages ?? []).flatMap(p=>(p.assertionIds ?? []).map(id=>({id,revision:p.sourceRevision})));
       const state = engineeringObservationState(input.observations);
-      const observations = state.readings.map(q => ({
-        id:q.id, turn:q.turn, start:q.start, end:q.end, value:q.value, unit:q.unit, origin:"REPORTED",
-        sample:measurementSample(input.observations,q),supersededBy:state.superseded.get(q.id) ?? null, unresolved:state.unresolved.has(q.id),
-      }));
+      const observations = engineeringObservationTrace(input.observations, state);
       const context = {retrieved,retrievalOperations,observations,turnCount:input.observations.length};
       if (state.unresolved.size) return {guidance:{...guidance, title:"Confirm the corrected measurement",
         detail:"The correction does not identify a single earlier reading to replace.",

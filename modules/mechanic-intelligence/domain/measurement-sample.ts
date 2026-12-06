@@ -43,6 +43,7 @@ export function measurementSample(turns: readonly string[], reading: NumericObse
     operatingChange: latestOperatingChange(turns, reading),
     // A bare numbered label identifies a test site without establishing its component type.
     numberedSite: explicit(/#\s*\d+\b/g)?.replace(/\s+/g, ""),
+    temperatureState: explicit(/\b(?:cold|cool|warm|hot|heated)\b/g),
     // Conditions label this observation only. Compare speed settings with settings
     // and numerical operating speeds with speeds, never with shaft operands.
     speedSetting: explicit(/\b(?:at|on|in) (?:the )?(?:low|medium|high)[ -]speed\b/g)
@@ -56,6 +57,7 @@ export function measurementSample(turns: readonly string[], reading: NumericObse
 
 export function separateSamples(a: ReturnType<typeof measurementSample>, b: ReturnType<typeof measurementSample>) {
   if (a.operatingChange !== b.operatingChange) return true;
+  if (a.temperatureState && b.temperatureState && a.temperatureState !== b.temperatureState) return true;
   if (a.speedSetting && b.speedSetting && a.speedSetting !== b.speedSetting) return true;
   if (a.operatingRpm && b.operatingRpm && Number(a.operatingRpm) !== Number(b.operatingRpm)) return true;
   if (a.turn === b.turn && a.clauseStart === b.clauseStart) return false;

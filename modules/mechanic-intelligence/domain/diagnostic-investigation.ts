@@ -1,3 +1,4 @@
+import { referencesEngineeringHistory } from "./engineering-perception";
 import { continuedWorkshopComparison } from "./workshop-comparison-pair";
 import { roadNoiseComparison } from "./road-noise-comparison";
 import { reportsBrakeLoss } from "./brake-safety";
@@ -57,7 +58,7 @@ export function advanceDiagnosticInvestigation(message: string, identity: Diagno
   const newCodeQuestion = (newObdQuestion || newHeavyDutyQuestion)
     && !/\b(?:also|alongside|along with|as well|too)\b/i.test(message);
   const relatedObservation = previous && !previous.guidance.showParts
-    && (continuedWorkshopComparison(previous.observations.at(-1), message) || reportsBrakeLoss(message, previous.observations.join(". ")) || observationFollowUp.test(message.trim()) || (previous.guidance.topic === "MEASUREMENT" && (revisesCircuitReading(message) || isCylinderOrderReport(message))) || Boolean(measurementRevision(message))
+    && (referencesEngineeringHistory(message, previous.state.reports.map(report => report.text)) || continuedWorkshopComparison(previous.observations.at(-1), message) || reportsBrakeLoss(message, previous.observations.join(". ")) || observationFollowUp.test(message.trim()) || (previous.guidance.topic === "MEASUREMENT" && (revisesCircuitReading(message) || isCylinderOrderReport(message))) || Boolean(measurementRevision(message))
       || (previous.guidance.topic === "MEASUREMENT" && roadNoiseComparison([...previous.observations, message]))
       || Boolean(previousEvidenceForFollowUp(previous.observations.at(-1), message)));
   const continuing = previous && !newCodeQuestion && (previous.guidance.question || previous.guidance.topic === "DIAGNOSTIC_CODE"
@@ -66,7 +67,8 @@ export function advanceDiagnosticInvestigation(message: string, identity: Diagno
   const clarified = continuing?.guidance.question ? clarifyOwnerObservation(continuing.guidance.ownerPrompt, message) : undefined;
   const latest = recordInvestigationReport(message, (before.at(-1)?.ordinal ?? 0) + 1, reportedCheck ? previous?.guidance.pendingCheck : undefined, clarified, inquiry.references.length ? submitted : undefined);
   const reports = appendInvestigationReport(before, latest);
-  const scoped = scopeInvestigationReports(reports, continuing?.guidance.pendingCheck);
+  const scoped = continuing && referencesEngineeringHistory(message, before.map(report => report.text))
+    ? reports : scopeInvestigationReports(reports, continuing?.guidance.pendingCheck);
   const observations = scoped.map(({ text }) => text);
   const followUp = observations.slice(1).join(". ") || undefined;
   const contextualFollowUp = scoped.slice(1).map(report => report.clarified ?? report.text).join(". ") || undefined;

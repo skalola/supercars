@@ -110,7 +110,7 @@ export function engineeringObservationState(turns: readonly string[]) {
         !superseded.has(q.id) && compatible(q, next) && bound(q) === bound(next));
       const named = (q: NumericObservation): readonly string[] => {
         const phrase = turns[q.turn].slice(0,q.start).split(/[;!?:]|\.(?!\d)/).at(-1) ?? "";
-        return phrase.toLowerCase().match(/\b(?:left|right|front|rear|inlet|outlet|intake|exhaust|bank [12]|cylinder \d+|input|output|loaded|unloaded)\b/g) ?? [];
+        return phrase.toLowerCase().match(/\b(?:left|right|front|rear|inlet|outlet|intake|exhaust|bank [12]|cylinder \d+|input|output|loaded|unloaded|hot|cold|cool|idle|startup|fan|blower|pump|lamp|motor|solenoid|heater)\b/g) ?? [];
       };
       const qualifiers = named(next);
       const preceding = candidates.filter(q =>
@@ -138,6 +138,15 @@ export function engineeringObservationState(turns: readonly string[]) {
 
 export function engineeringObservations(turns: readonly string[]) {
   return engineeringObservationState(turns).active;
+}
+
+// A completed calculation no longer has a pending question. An explicit reference
+// can still address its measurements within the selected vehicle investigation.
+export function referencesEngineeringHistory(current: string, earlier: readonly string[]) {
+  if (!earlier.length) return false;
+  const refers = /\b(?:earlier|previous|original|initial|first|second|same|corrected)\b(?:[ -]+[\w-]+){0,3}[ -]+(?:run|pass|sample|frame|capture|test|reading|measurement|result|figure|value|load|motor|lamp|pump|sensor|component|circuit)\b/i;
+  const correction = /\b(?:correction|misread|mistyped|i meant|correct my|recalculate)\b/i;
+  return (refers.test(current) || correction.test(current)) && engineeringObservations(earlier).length > 0;
 }
 
 export function hasEngineeringQuantities(turns: readonly string[]) {

@@ -842,3 +842,64 @@ test("owner and shop stop unsafe physical access before provider reasoning", asy
     await db.$disconnect();
   }
 });
+
+test("owner and shop retain original and corrected measurement sources after a published answer", async ({page, request}) => {
+  test.skip(!process.env.COGNITIVE_LOCAL_MODEL || process.env.E2E_REUSE_SERVER !== "1",
+    "Requires the local inference assessment server");
+  const {PASSWORD, USERS} = await import("./fixtures");
+  const db = fixtureDatabase(), organizationId = process.env.MECHANIC_CONSUMER_REASONING_ORGANIZATION_ID!;
+  const original = "On the cool test run I logged 4.5 A in the blower motor and 12.0 V across it. What electrical power did it draw on that run?";
+  const cases = [
+    {followUp:"On a separate hot run it drew 6.0 A. I still need the figure specifically for the original cool test. What watts should I enter?", expected:54},
+    {followUp:"Correction: the current on the original cool test was 3 A, not 4.5 A. What electrical power did the blower draw on that run?", expected:36},
+  ];
+  type Observation = {id:string; observationId:string; value:number; unit:string; temporalStatus:string; supersededByObservationId:string|null};
+  type Trace = {observations:Observation[]; calculations:{op:string; value:number; args:string[]}[]};
+  async function readTrace(where: {id:string}|{organizationId:string; actorUserId:null}) {
+    const run = await db.enterpriseRecoveryAgentRun.findFirstOrThrow({where,orderBy:{createdAt:"desc"},select:{result:true}});
+    return (run.result as unknown as {reasoningTrace:Trace}).reasoningTrace;
+  }
+  try {
+    const headers = await setupPartner(db, organizationId, "mechanic:read", "mechanic.engineering.review", cases.length);
+    await page.goto("/login?returnTo=%2Fmechanic");
+    await page.getByRole("textbox",{name:"Username or email"}).fill(USERS.owner.username);
+    await page.getByLabel("Password",{exact:true}).fill(PASSWORD);
+    await page.getByRole("button",{name:"Sign in",exact:true}).click();
+    await page.waitForURL("**/mechanic");
+    for (const [index,item] of cases.entries()) {
+      if (index) await page.getByRole("button",{name:"New chat"}).click();
+      const sourceIds:string[] = [];
+      let owner:Trace|undefined;
+      for (const [turn,message] of [original,item.followUp].entries()) {
+        await page.getByRole("textbox",{name:turn ? "Message the Mechanic Assistant" : "What’s happening with your car?"}).fill(message);
+        const completed = page.waitForResponse(r => r.url().endsWith("/api/mechanic/reason"));
+        await page.getByRole("button",{name:"Send message"}).click();
+        const response = await completed;
+        expect(response.request().postDataJSON().observations).toEqual(turn ? [original,item.followUp] : [original]);
+        const body=await response.json();
+        expect(body.decision).toBe("REASONED");
+        await expect(page.getByRole("region",{name:"Mechanic guidance"}).last()).toContainText(new RegExp("\\b"+(turn ? item.expected : 54)+"\\s*W\\b"));
+        owner=await readTrace({id:body.runId});
+        if (!turn) sourceIds.push(...owner.observations.map(q=>q.observationId));
+      }
+      const reply=await request.post(evaluate,{headers:{...headers,"Idempotency-Key":randomUUID()},data:{
+        product:"MECHANIC",vehicle,input:{ mode:"ENGINEERING_INQUIRY",inquiry:original,followUp:item.followUp },
+      }});
+      expect(reply.status()).toBe(200);
+      const shop=await reply.json();
+      expect(shop.data.result.answer+" "+shop.data.result.explanation).toMatch(new RegExp("\\b"+item.expected+"\\s*W\\b"));
+      const traces=[owner!,await readTrace({organizationId,actorUserId:null})];
+      for (const trace of traces) {
+        expect(trace.observations.slice(0,2).map(q=>q.observationId)).toEqual(sourceIds);
+        const power=trace.calculations.find(c=>c.value===item.expected && c.op==="power");
+        expect(power).toBeDefined();
+        const operands=power!.args.map(id=>trace.observations.find(q=>q.id===id));
+        expect(operands.map(q=>q?.value).sort((a,b)=>a!-b!)).toEqual([index ? 3 : 4.5,12]);
+        if (index) expect(trace.observations[0].supersededByObservationId).toEqual(operands.find(q=>q?.value===3)?.observationId);
+      }
+    }
+  } finally {
+    await db.enterpriseOrganization.deleteMany({where:{id:organizationId}});
+    await db.$disconnect();
+  }
+});

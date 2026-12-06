@@ -3,10 +3,11 @@ import { auth } from "@/auth";
 import { RecoveryAgentRunError, runConsumerMechanicReasoning } from "@/lib/enterprise/recovery-agent-runs";
 import { hasSameCredentialOrigin } from "@/lib/security/credential-origin";
 import { CONSUMER_GUIDANCE_LIMIT } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
+import { INVESTIGATION_REPORT_LIMIT } from "@/modules/mechanic-intelligence/domain/investigation-state";
 import { readFactoryConfigurationProof } from "@/lib/mechanic-assistant/factory-configuration";
 
 const payload = z.strictObject({
-  observations: z.array(z.string().trim().min(1).max(CONSUMER_GUIDANCE_LIMIT)).min(1).max(3),
+  observations: z.array(z.string().trim().min(1).max(CONSUMER_GUIDANCE_LIMIT)).min(1).max(INVESTIGATION_REPORT_LIMIT),
   factoryConfigurationProof: z.string().max(700).optional(),
 });
 const key = z.string().uuid();

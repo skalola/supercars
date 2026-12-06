@@ -108,7 +108,7 @@ export function MechanicConversation({ initialVehicle, lockedMake, reasoningEnab
     function requestReasoning() {
       void fetch("/api/mechanic/reason", {
         method: "POST", headers: { "Content-Type": "application/json", "Idempotency-Key": crypto.randomUUID() },
-        body: JSON.stringify({ observations: inquiryWindow(observations),
+        body: JSON.stringify({ observations: engineering ? observations : inquiryWindow(observations),
           ...(vehicle?.mode === "VIN" && vehicle.identity.factoryConfigurationProof
             ? { factoryConfigurationProof: vehicle.identity.factoryConfigurationProof } : {}) }),
       }).then(async (response) => {

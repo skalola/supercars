@@ -1,3 +1,4 @@
+import { referencesEngineeringHistory } from "./engineering-perception";
 import { readInquiryMessage } from "./inquiry-context";
 import { matchElectricPropulsion } from "./electric-propulsion-guidance";
 import { matchExhaustFamily } from "./exhaust-emissions-guidance";
@@ -95,6 +96,7 @@ export function selectConversationInvestigation<T extends DiagnosticInvestigatio
     if (matching) return matching;
   }
   if (newQuestion.test(message)) return undefined;
+  if (referencesEngineeringHistory(message, active.state.reports.map(report => report.text))) return active;
   const check = active.guidance.pendingCheck;
   if (check && reportsVehicleCheck(check, message)) return active;
   const currentSubject = subjectOf(active.observations[0]);
