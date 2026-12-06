@@ -14,6 +14,7 @@ import { advanceDiagnosticInvestigation, getInvestigationCatalogCodes, replayDia
 import { buildInvestigationState } from "@/modules/mechanic-intelligence/domain/investigation-state";
 import { makeInvestigationCheckpoint, readInvestigationCheckpoint, removeInvestigationCheckpoint, writeInvestigationCheckpoint, type InvestigationCheckpoint } from "@/lib/mechanic-assistant/investigation-checkpoint";
 import { lookupMechanicManual } from "@/app/actions/mechanic-manual";
+import { continuedWorkshopComparison } from "@/modules/mechanic-intelligence/domain/workshop-comparison-pair";
 import { canGroundConsumer, groundConsumer, manualInquiryKind } from "@/modules/mechanic-intelligence/domain/manual-grounding";
 import { readInquiryMessage } from "@/modules/mechanic-intelligence/domain/inquiry-context";
 import { GarageVehiclePicker } from "./GarageVehiclePicker";
@@ -93,10 +94,11 @@ export function MechanicConversation({ initialVehicle, lockedMake, reasoningEnab
     const id = ++nextTurnId.current;
     const text = observations.join(". ");
     const codes = getInvestigationCatalogCodes(text, guidance.urgency);
-    const manualKind = !codes.length && canGroundConsumer(guidance) && !readInquiryMessage(message).choices && manualInquiryKind(message);
+    const manualInquiry = continuedWorkshopComparison(observations.at(-2), message) ?? message;
+    const manualKind = !codes.length && canGroundConsumer(guidance) && !readInquiryMessage(message).choices && manualInquiryKind(manualInquiry);
     const engineering = cognitiveEligible(observations,guidance,"OWNER");
     const measuredInquiry = engineering && hasEngineeringQuantities(observations);
-    const useReasoning = Boolean(mayReason && (measuredInquiry || manualKind !== "THEORY") && reasoningEnabled && viewer && !codes.length && guidance.urgency !== "IMMEDIATE"
+    const useReasoning = Boolean(mayReason && guidance.testComparisonStatus !== "INCOMPARABLE" && (measuredInquiry || manualKind !== "THEORY") && reasoningEnabled && viewer && !codes.length && guidance.urgency !== "IMMEDIATE"
       && (engineering || (!(guidance.question && guidance.ownerPrompt) && !guidance.showParts && !guidance.topic && !guidance.nextTest && !guidance.nextChecks?.length && !guidance.observationsUnavailable)));
     const eligibleScope = observations.length > 1 && prior?.checkpointScope !== checkpointScope ? null : checkpointScope;
     const investigationId = observations.length > 1 ? prior?.investigationId ?? id : id;
@@ -121,15 +123,17 @@ export function MechanicConversation({ initialVehicle, lockedMake, reasoningEnab
         }));
       });
     }
-    if (manualKind && (manualKind === "WORKSHOP_COMPARISON" || !useReasoning || (!measuredInquiry && (manualKind === "OPERATING_PRINCIPLE" || manualKind === "IDENTIFICATION" || manualKind === "INPUT_OUTPUT")))) {
-      void lookupMechanicManual(message, observations.slice(-2), vehicle?.mode === "MODEL" ? vehicle.model.id : undefined).catch(() => null).then(passage => {
+    const needsPassage = manualKind === "WORKSHOP_COMPARISON" || (!guidance.testComparisonStatus &&
+      (!useReasoning || (!measuredInquiry && (manualKind === "OPERATING_PRINCIPLE" || manualKind === "IDENTIFICATION" || manualKind === "INPUT_OUTPUT"))));
+    if (manualKind && needsPassage) {
+      void lookupMechanicManual(manualInquiry, observations.slice(-2), vehicle?.mode === "MODEL" ? vehicle.model.id : undefined).catch(() => null).then(passage => {
         if (!passage) {
           if (useReasoning) requestReasoning();
           return;
         }
         setTurns(current => current.map(savedTurn => {
           if (savedTurn.id !== id) return savedTurn;
-          const enriched = groundConsumer(message, savedTurn.guidance, passage);
+          const enriched = groundConsumer(manualInquiry, savedTurn.guidance, passage);
           return { ...savedTurn, reasoning: undefined, guidance: enriched, state: buildInvestigationState(savedTurn.state.reports, identity, enriched) };
         }));
       });

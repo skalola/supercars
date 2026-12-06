@@ -1,3 +1,4 @@
+import { continuedWorkshopComparison, workshopComparisonPair } from "./workshop-comparison-pair";
 import { measurementSample, separateSamples } from "./measurement-sample";
 import { asksForDiagnosticInterpretation, requestedElectricalUnit } from "./engineering-question";
 import { asksAboutSeries } from "./ordered-readings";
@@ -83,7 +84,7 @@ export function planChoices(turns: readonly string[]) {
   const asksForFaultEvidence = /\b(?:evidence|proof|prove|confirms?|rule out|condemn)\b/i.test(ask)
     && !/\b(?:calculate|compute|difference between|ratio between)\b/i.test(ask);
   const seriesRequest = readings.some(q => q.seriesPosition && q.turn === turns.length - 1) && asksAboutSeries(ask);
-  if (readings.length <= 12 && !seriesRequest) {
+  if (readings.length <= 12 && !seriesRequest && !workshopComparisonPair(latest) && !continuedWorkshopComparison(turns.at(-2), latest)) {
     if (to)
       for (const q of readings)
         if (!q.spreadLimit && q.unit !== to && calculateEngineering("convert", [q], to).ok) add("convert", [q.id, to]);

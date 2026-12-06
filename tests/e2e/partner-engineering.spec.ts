@@ -1,3 +1,5 @@
+import transfer from "../../examples/mechanic-training/adaptive-implementation/release-6/transfer/questions.json";
+import field from "../../examples/mechanic-training/adaptive-implementation/release-6/field/questions.json";
 import { workshopConversation } from "./workshop-conversation-cases";
 import { randomBytes, randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
@@ -690,6 +692,56 @@ test("mobile owner and metered shop triage reported brake loss before diagnostic
           }
         }
       });
+    }
+  } finally {
+    await db.enterpriseOrganization.deleteMany({ where: { id } });
+    await db.$disconnect();
+  }
+});
+
+test("owner and shop compare cylinder, bank and shift identities before using readings", async ({ page, request }) => {
+  const { USERS, PASSWORD } = await import("./fixtures");
+  const shift = "Output was 710 rpm on the first downshift and input was 1840 rpm on the second downshift. Can we calculate the measured gear ratio?";
+  const cases = [
+    { inquiry: field[0].question, check: /same cylinder/i, incompatible: true },
+    { inquiry: field[1].question, check: /same (?:shift|scan frame)/i, incompatible: true },
+    { inquiry: field[7].question, check: /same bank|one bank/i, incompatible: true },
+    { inquiry: shift, check: /same (?:shift|scan frame)/i, incompatible: true },
+    { inquiry: transfer[2].question, check: /3\s*:\s*1/, incompatible: false },
+    { inquiry: field[5].question, check: /11\.2\s*V/i, incompatible: false },
+  ];
+  const db = fixtureDatabase();
+  const id = process.env.MECHANIC_CONSUMER_REASONING_ORGANIZATION_ID || randomUUID();
+  const reasoning: string[] = [];
+  page.on("request", req => {
+    if (new URL(req.url()).pathname === "/api/mechanic/reason") reasoning.push(req.url());
+  });
+  try {
+    const headers = await setupPartner(db, id, "mechanic:read", "mechanic.engineering.review", cases.length);
+    await page.goto("/login?returnTo=%2Fmechanic");
+    await page.getByRole("textbox", { name: "Username or email" }).fill(USERS.owner.username);
+    await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
+    await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    await page.waitForURL("**/mechanic");
+    for (const item of cases) {
+      // These two release-form controls use the explicitly configured test model.
+      if (!item.incompatible && !process.env.MECHANIC_PROVIDER_ORGANIZATIONS?.split(",").includes(id)) continue;
+      const reset = page.getByRole("button", { name: "New chat" });
+      if (await reset.isVisible()) await reset.click();
+      const before = reasoning.length;
+      await page.getByRole("textbox", { name: "What’s happening with your car?" }).fill(item.inquiry);
+      await page.getByRole("button", { name: "Send message" }).click();
+      const answer = page.getByRole("region", { name: "Mechanic guidance" });
+      await expect(answer).toContainText(item.check);
+      if (item.incompatible) expect(reasoning.length).toBe(before);
+      const response = await request.post(evaluate, { headers, data: { product: "MECHANIC", vehicle,
+        input: { mode: "ENGINEERING_INQUIRY", inquiry: item.inquiry } } });
+      expect(response.status()).toBe(200);
+      const { data, usage } = await response.json();
+      expect(usage.units).toBe(1);
+      expect(data.result.disposition).toBe("ANSWERED");
+      expect([data.result.answer, data.result.explanation].join(" ")).toMatch(item.check);
+      if (item.incompatible) expect(data.providerRequests).toBe(0);
     }
   } finally {
     await db.enterpriseOrganization.deleteMany({ where: { id } });

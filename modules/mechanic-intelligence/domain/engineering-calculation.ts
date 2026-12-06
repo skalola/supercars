@@ -1,3 +1,4 @@
+import { continuedWorkshopComparison } from "./workshop-comparison-pair";
 import { unmatchedOperatingPoint, unmatchedShaftRatio } from "./measurement-sample";
 import { requestedElectricalUnit } from "./engineering-question";
 import { calculateEngineering } from "./engineering-tools";
@@ -274,6 +275,8 @@ export function continueEngineeringInvestigation(observations: readonly string[]
 }
 
 export function continueEngineeringCalculation(message: string, previous: string): ConsumerGuidance | undefined {
+  const paired = continuedWorkshopComparison(previous, message);
+  if (paired) return engineeringCalculation(paired);
   const interpretation = interpretDiagnosticTest(message, previous);
   if (interpretation) return interpretation;
   const balance = workshopQuantityBalance(previous, [message]);
@@ -304,6 +307,7 @@ export function continueEngineeringCalculation(message: string, previous: string
 }
 
 export function engineeringCalculation(raw: string, previous?: string): ConsumerGuidance | undefined {
+  raw = continuedWorkshopComparison(previous, raw) ?? raw;
   const balance = workshopQuantityBalance(raw);
   if (balance) return balance;
   const shift = (previous ? interpretTransmissionInquiry(previous, [raw]) : undefined) ?? interpretTransmissionInquiry(raw);

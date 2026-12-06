@@ -19,6 +19,19 @@ The previous release candidate's domain logic missed all eight urgent reports on
 
 The production-mode build passed locally. The clean export passed 1,032 unit tests and the working checkout passed 1,283. This focused assessment leaves the blind A1–A8 release gate open. The next remediation concerns comparisons across different cylinders, banks or measurement events.
 
+## Measurement comparisons after Sprint 6
+
+Both the signed-in owner and the metered shop can now explain why a dry and an oil-assisted test on different cylinders cannot isolate ring sealing, why shaft speeds from separate shifts cannot establish slip, and why fuel corrections from different banks at different speeds cannot isolate an intake leak. Each answer identifies the measurement to repeat. The same comparison identifies the authorized graph relationship and excludes arithmetic on incompatible samples. An explicit numeric change over time and simultaneous measurements remain valid for their respective questions.
+
+| Local check | Result |
+| --- | --- |
+| The three exposed Sprint 6 questions plus three paraphrases | Both domain entry points requested a matched measurement on all six. The planner offered zero calculations on the incompatible pairs. Separate-turn regressions also exercised the owner, scalar shop follow-up and shop follow-up array. |
+| Published knowledge lookup for the three release questions and three additional phrasings | Both audiences retrieved the expected source in one display query per inquiry (12/12). The provider-context lookup separately selected the same relationship. Conflict, publication, channel restrictions and withdrawal checks passed in a disposable schema. |
+| Signed-in owner and authenticated shop API | Both rejected all four incompatible comparisons tested through the application, with zero reasoning requests on the owner turns and zero shop provider calls. Both retained the valid 3:1 shaft ratio and 11.2 V loaded-motor result. Each accepted shop review consumed one unit. |
+| Regression and build | The production-mode build passed locally. The isolated candidate passed 1,041 unit tests. The working checkout passed 1,292. The brake-triage and shop-metering browser regressions passed. |
+
+These counts cover the identified measurement failures. The two exposed release forms remain regression material. Vercel promotion still requires fresh blind A1–A8 qualification. Next, make the evidence-backed loaded test for an unplugged window motor available through the shop response as well as the owner response. [Measurement tests](../tests/measurement-identity.test.ts) · [Application tests](../tests/e2e/partner-engineering.spec.ts)
+
 ## Proposed completion sprints
 
 The shared engine works locally. It has demonstrated verified acquisition, permission-aware retrieval, bounded tool execution and reuse of two learned conversion procedures. Commercial diagnostic readiness remains open. The strongest reason to start with observation handling is that both applications scored 4/8 on the latest fresh holdout even when given the relevant passage. [Form 9 assessment](../examples/mechanic-training/adaptive-implementation/form-9/results.md)

@@ -65,14 +65,16 @@ export function asksForManualExplanation(kind: ReturnType<typeof manualInquiryKi
 
 export function canGroundConsumer(guidance: ConsumerGuidance) {
   return guidance.urgency !== "IMMEDIATE" && !guidance.showParts && !guidance.examChoice
-    && !guidance.topic && !guidance.nextTest && !guidance.observationsUnavailable;
+    && (!guidance.topic || guidance.testComparisonStatus === "INCOMPARABLE") && !guidance.nextTest && !guidance.observationsUnavailable;
 }
 
 export function groundConsumer(inquiry: string, guidance: ConsumerGuidance, passage?: ManualPassage | null): ConsumerGuidance {
   if (!passage || !canGroundConsumer(guidance)) return guidance;
   const kind = manualInquiryKind(inquiry);
   if (kind === "WORKSHOP_COMPARISON" && passage.comparisonSubject === workshopComparisonSubject(inquiry))
-    return { title: "Compare measurements under matched conditions", detail: passage.text, urgency: "UNDETERMINED", sources: [passage.source] };
+    return { ...guidance, title: guidance.testComparisonStatus ? guidance.title : "Compare measurements under matched conditions",
+      detail: passage.text, sources: [passage.source], testComparisonStatus: "INCOMPARABLE" };
+  if (guidance.testComparisonStatus === "INCOMPARABLE") return guidance;
   const inference = kind === "INPUT_OUTPUT" && manualInputOutputAnswer(inquiry, passage.text);
   if (inference && !guidance.nextChecks?.length) return { ...inference, urgency: "UNDETERMINED", sources: [passage.source] };
   const explanatory = asksForManualExplanation(kind);

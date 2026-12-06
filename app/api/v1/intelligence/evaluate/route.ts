@@ -103,7 +103,7 @@ export async function POST(request: Request) {
     const conversation = input.mode === "ENGINEERING_INQUIRY" ? prepareEngineeringConversation(input, identity) : undefined;
     const turns = conversation?.turns ?? [];
     const passage = input.mode === "ENGINEERING_INQUIRY" && !conversation?.urgent
-      ? await lookupAgentKnowledge(turns.at(-1)!, {
+      ? await lookupAgentKnowledge(conversation?.pairedInquiry ?? turns.at(-1)!, {
         channel: "B2B_API", tenant: access.principal.tenantId, modelId: resolution.candidate.modelId,
         observations: turns.slice(0, -1),
       }) : null;
@@ -112,7 +112,7 @@ export async function POST(request: Request) {
       : reviewActuatorInput(parsed.data.input);
     let data: unknown = deterministic;
     if (input.mode === "ENGINEERING_INQUIRY" && !conversation?.urgent && "disposition" in deterministic.result && !input.reference &&
-      (deterministic.result.disposition === "ABSTAIN" || hasOutstandingCalculation([turns.at(-1)!],deterministic.result.answer ?? ""))) {
+      (deterministic.result.disposition === "ABSTAIN" || hasOutstandingCalculation([conversation?.pairedInquiry ?? turns.at(-1)!],deterministic.result.answer ?? ""))) {
       try {
         const run=await runShopEngineeringInquiry(access.principal,turns,resolution.candidate.modelId,key ?? crypto.randomUUID());
         if (run?.replayed && ["RUNNING", "CANCEL_REQUESTED"].includes(run.status)) {

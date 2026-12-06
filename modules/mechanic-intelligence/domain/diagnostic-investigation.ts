@@ -1,3 +1,4 @@
+import { continuedWorkshopComparison } from "./workshop-comparison-pair";
 import { roadNoiseComparison } from "./road-noise-comparison";
 import { reportsBrakeLoss } from "./brake-safety";
 import { readInquiryMessage } from "./inquiry-context";
@@ -56,7 +57,7 @@ export function advanceDiagnosticInvestigation(message: string, identity: Diagno
   const newCodeQuestion = (newObdQuestion || newHeavyDutyQuestion)
     && !/\b(?:also|alongside|along with|as well|too)\b/i.test(message);
   const relatedObservation = previous && !previous.guidance.showParts
-    && (reportsBrakeLoss(message, previous.observations.join(". ")) || observationFollowUp.test(message.trim()) || (previous.guidance.topic === "MEASUREMENT" && (revisesCircuitReading(message) || isCylinderOrderReport(message))) || Boolean(measurementRevision(message))
+    && (continuedWorkshopComparison(previous.observations.at(-1), message) || reportsBrakeLoss(message, previous.observations.join(". ")) || observationFollowUp.test(message.trim()) || (previous.guidance.topic === "MEASUREMENT" && (revisesCircuitReading(message) || isCylinderOrderReport(message))) || Boolean(measurementRevision(message))
       || (previous.guidance.topic === "MEASUREMENT" && roadNoiseComparison([...previous.observations, message]))
       || Boolean(previousEvidenceForFollowUp(previous.observations.at(-1), message)));
   const continuing = previous && !newCodeQuestion && (previous.guidance.question || previous.guidance.topic === "DIAGNOSTIC_CODE"

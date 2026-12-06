@@ -1,3 +1,4 @@
+import { workshopComparisonPair } from "./workshop-comparison-pair";
 import { orderedReadings } from "./ordered-readings";
 import { canonicalUnit, measurementUnits, type Reading } from "./engineering-units";
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -70,7 +71,7 @@ export function hasOutstandingCalculation(turns: readonly string[], existingAnsw
   return /\b(?:calculate|convert|compute)\b/i.test(latest)
     && !/\b(?:factory|specification|torque spec|safe to|should I drive)\b/i.test(latest)
     && engineeringObservations([latest]).length > 0
-    && !engineeringObservations([existingAnswer]).length;
+    && !engineeringObservations([existingAnswer]).length && !workshopComparisonPair(latest);
 }
 export function cognitiveEligible(
   turns: readonly string[],

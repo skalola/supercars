@@ -1,3 +1,4 @@
+import { timeSample, differentEvents, workshopComparisonPair } from "./workshop-comparison-pair";
 import { engineeringObservations, type NumericObservation } from "./engineering-perception";
 import { workshopReport } from "./workshop-report";
 import { requestedElectricalUnit, asksForDiagnosticInterpretation } from "./engineering-question";
@@ -23,10 +24,7 @@ export function measurementSample(turns: readonly string[], reading: NumericObse
     clauseStart: start,
     // A bare numbered label identifies a test site without establishing its component type.
     numberedSite: explicit(/#\s*\d+\b/g)?.replace(/\s+/g, ""),
-    day: explicit(/\b(?:today|yesterday|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/g),
-    run: explicit(/\b(?:first|second|third) (?:run|pass|scan frame|snapshot)\b/g),
-    separate: !/\b(?:not|never|if|whether|wasn't|didn't)\b/.test(clause)
-      && /\b(?:separate|different|another) (?:loads?|runs?|days?|passes|snapshots?|scan frames?)\b/.test(clause),
+    ...timeSample(clause),
     bank: explicit(/\bbank [12]\b/g),
     shaft: explicit(/\b(?:input|turbine|output)\b/g),
   };
@@ -34,10 +32,8 @@ export function measurementSample(turns: readonly string[], reading: NumericObse
 
 export function separateSamples(a: ReturnType<typeof measurementSample>, b: ReturnType<typeof measurementSample>) {
   if (a.turn === b.turn && a.clauseStart === b.clauseStart) return false;
-  const relativeDay = (day: string) => day === "today" || day === "yesterday";
-  return a.separate || b.separate
-    || Boolean(a.day && b.day && relativeDay(a.day) === relativeDay(b.day) && a.day !== b.day)
-    || Boolean(a.run && b.run && a.run.split(" ")[0] !== b.run.split(" ")[0]);
+  const aFirst = a.turn !== b.turn ? a.turn < b.turn : a.clauseStart < b.clauseStart;
+  return aFirst ? differentEvents(a, b) : differentEvents(b, a);
 }
 
 export function unmatchedShaftRatio(report: string, question: string) {
@@ -50,10 +46,14 @@ export function unmatchedShaftRatio(report: string, question: string) {
   if (speeds.length !== 2) return;
   const [a, b] = speeds.map(q => measurementSample(turns, q));
   if (!a.shaft || !b.shaft || (a.shaft === "output") === (b.shaft === "output") || !separateSamples(a, b)) return;
+  return shaftRecheck(asksSlip);
+}
+
+function shaftRecheck(asksSlip: boolean) {
   const evidence = transmissionServiceEvidence.shaftRatio;
   return {
     title: asksSlip ? "These readings cannot establish transmission slip" : "The two readings cannot establish a measured gear ratio",
-    detail: "The input and output speeds were recorded under different conditions. Capture both shaft speeds simultaneously in the same scan frame with the gear and load stable, then divide input speed by output speed.",
+    detail: "The input and output speeds were recorded under different conditions. Capture both shaft speeds simultaneously in the same scan frame with the gear and load stable, then compare the measured input-to-output ratio with the expected ratio for that gear.",
     testComparisonStatus: "INCOMPARABLE" as const, urgency: "UNDETERMINED" as const,
     sources: [{ label: "GM transmission speed signal reference", href: evidence.source.url }],
   };
@@ -68,6 +68,19 @@ function differentTrimBanks(first: string, second: string) {
 }
 
 export function unmatchedOperatingPoint(report: string, question: string) {
+  const pair = workshopComparisonPair(report + ". " + question);
+  // The pairing is an observation about the supplied measurements. Only the
+  // published, channel-authorized passage can attach its citation to this answer.
+  if (pair?.subject === "principle:shaft-speed-comparison")
+    return { ...shaftRecheck(/slip/i.test(question)), topic: "MEASUREMENT" as const, sources: [] };
+  if (pair?.subject === "principle:fuel-correction-comparison")
+    return { ...differentTrimBanks(pair.initial, pair.retest), topic: "MEASUREMENT" as const, sources: [] };
+  if (pair?.subject === "principle:dry-wet-comparison") {
+    return { title: "The compression readings came from different cylinders", topic: "MEASUREMENT" as const,
+      detail: `The dry check was on cylinder ${pair.initial} and the wet check was on cylinder ${pair.retest}. Compare dry and wet readings on the same cylinder at comparable cranking speed before attributing a change to ring sealing.`,
+      urgency: "UNDETERMINED" as const, testComparisonStatus: "INCOMPARABLE" as const,
+      sources: [] };
+  }
   const ratio = unmatchedShaftRatio(report, question);
   if (ratio) return ratio;
   const power = requestedElectricalUnit(question) === "W"

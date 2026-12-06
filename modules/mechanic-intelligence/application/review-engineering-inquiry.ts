@@ -1,3 +1,4 @@
+import { continuedWorkshopComparison } from "../domain/workshop-comparison-pair";
 import { workshopComparisonSubject } from "../domain/workshop-relationship-index";
 import { replayMechanicConversation } from "../domain/diagnostic-investigation";
 import { withoutTopicMarker } from "../domain/conversation-routing";
@@ -42,7 +43,8 @@ export function prepareEngineeringConversation(input: Inquiry, vehicle?: Configu
     : active.map((message, index) => index === 1 && typeof updates === "string"
         ? getConsumerGuidance(active[0], message)
         : getConsumerGuidance(message)).find(guidance => guidance.urgency === "IMMEDIATE");
-  return { turns, replay, active, urgent };
+  const pairedInquiry = continuedWorkshopComparison(turns.at(-2), turns.at(-1)!);
+  return { turns, replay, active, urgent, pairedInquiry };
 }
 
 function evaluateInquiry({ inquiry, followUp }: { inquiry: string; followUp?: string }, vehicle?: ConfigurationVehicle) {
@@ -85,7 +87,7 @@ export function reviewEngineeringInquiry(input: Inquiry, vehicle?: Configuration
   const examChoice = !update && initial.choices && answer && !answer.question && answer.urgency !== "IMMEDIATE"
     ? chooseExamAnswer(initial.stem, initial.choices, answer.title, answer.equivalentAnswers, answer.serviceDecision) : undefined;
   const missing = answer?.question ? `${answer.detail} ${answer.question}` : "The supplied observations do not establish a supported engineering relationship.";
-  const inquiry = update?.stem ?? initial.stem;
+  const inquiry = conversation.pairedInquiry ?? update?.stem ?? initial.stem;
   const kind = manualInquiryKind(inquiry);
   const subject = kind === "WORKSHOP_COMPARISON" ? workshopComparisonSubject(inquiry) : undefined;
   if (!initial.choices && (subject || (!answer && (!references.length || asksForManualExplanation(kind))))) {
