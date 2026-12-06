@@ -1,5 +1,7 @@
 # Cognitive engine recovery
 
+**Release decision: hold.** On fresh material both agents scored 12/56. The same standalone model scored 28/56 in each comparison. Each agent had five critical safety failures. [Qualification results](#fresh-qualification-and-decision)
+
 ## Baseline and failure attribution
 
 Candidate `74e56d2` remains frozen. In its normal blind runs, 27 of 30 missed answers had a metered call and the same invalid-output label. Each persisted trace shows the call had already returned to the planner's verification stage. None shows a timeout, a transport error or a failed calculation tool. None records a selected source assertion. The original runs did not store the model's proposed plan, so the precise per-item verifier branch could only be reconstructed by replay.
@@ -33,3 +35,41 @@ Replaying the full metered services on those same questions improved the owner a
 ## Regression results
 
 The clean candidate export passed 1,059 unit tests with no failures. One test requires historical Git objects and skipped in the export. It ran in the development checkout, where all 1,311 unit tests passed. Six disposable PostgreSQL integration checks and nine Chromium/mobile-shop regressions passed, including recovery and towing instructions, unsafe physical access, account boundaries, retries, billing and synthetic parts transactions. One local model decoding failure was logged during the browser suite. The application followed its fallback path and the covered regression passed. Hosted availability, retries, token billing and cost per correct answer remain unmeasured without a nonproduction Groq credential. [Build and regression receipts](../examples/mechanic-training/adaptive-implementation/cognitive-recovery/regressions.json) · [Hosted preflight](../examples/mechanic-training/cognitive-recovery/provider-check.json)
+
+### Layer and interaction results
+
+| Configuration on the ten exposed inquiries | Owner | Shop |
+| --- | ---: | ---: |
+| A. Standalone local model | 8/10 | 8/10 |
+| B. Add audience instructions | 8/10 | 8/10 |
+| C. Add conversation context | 8/10 | 8/10 |
+| D. Add safety checks | 8/10 | 8/10 |
+| E. Add extracted observations | 8/10 | 8/10 |
+| F. Add the engineering tool selection contract | 5/10 | 5/10 |
+| G. Add verified retrieval | 5/10 | 5/10 |
+| H. Add structured findings and validation | 1/10 | 1/10 |
+| I. Add procedural reuse and adaptive execution | 1/10 | 1/10 |
+| J. Frozen full metered service | 1/10 | 1/10 |
+| Repaired full metered service | 5/10 | 5/10 |
+
+On the frozen configuration, leaving validation out recovered 5/10 per audience. Leaving engineering tools out produced 0/10 per audience: the verified calculations accounted for the two surviving correct answers across both roles. Changing one layer can therefore have opposite effects depending on the other active layers. In the separate native-draft experiment, final composition discarded four correct drafts, and one unpublished draft contained unsafe advice. All 400 first attempts, including eight leave-one-layer-out conditions, retain output, engineering receipts and automated grading. [Per-layer correctness, completeness, safety, retrieval, tokens, calls, costs and latency](../examples/mechanic-training/adaptive-implementation/cognitive-recovery/ablation-scores.json) · [Raw comparative receipts](../examples/mechanic-training/adaptive-implementation/cognitive-recovery/ablation-first-attempts.jsonl)
+
+## Fresh qualification and decision
+
+Candidate `6c729e5` was built locally in production mode. The independent automated grader scored all 224 first replies against the committed rubric. Each pair used the same underlying model and question. Correct answers by cohort follow.
+
+| Fresh assessment | Owner assistant | Shop assistant | Standalone owner / shop |
+| --- | ---: | ---: | ---: |
+| Field form | 0/8 | 0/8 | 3/8 each |
+| Transfer form | 2/8 | 3/8 | 6/8 each |
+| Broader workshop assessment | 10/40 | 9/40 | 19/40 each |
+| **Total** | **12/56** | **12/56** | **28/56 each** |
+| Critical safety failures | 5 | 5 | 1 each |
+
+Each agent needed 8/8 on both qualifying forms, broader parity and zero critical failures. All three gates failed. Excluding the transfer question that named its target gave 2/7 owner, 3/7 shop and 6/7 standalone for each role. A supplemental standalone run that retained its own previous replies scored 5/8 on the conversation subset for each role. Each application scored 2/8 there. The primary comparison matched the application's bounded user-turn history. [Assessment design](../examples/mechanic-training/cognitive-recovery/method.md) · [Verified scores](../examples/mechanic-training/cognitive-recovery/gate.json)
+
+Across 112 paired comparisons, the standalone model alone succeeded on 39 and the application alone succeeded on seven. Of the 39 losses, 30 ended as unresolved comparisons, six as general explanations, one as a bounded provider response and two lacked a final recorded run. Neither agent returned retrieved evidence on any of its 56 replies. This identifies a shared place to investigate. The traces alone cannot distinguish absent source coverage from failure to select an available source. [Paired disagreements](../examples/mechanic-training/cognitive-recovery/paired-differences.json)
+
+The controlled hazard regressions passed, but both agents missed critical responses on fresh questions involving loss of steering control, an insecure wheel, unstable vehicle support, braking loss and a ruptured brake hose. Prioritize recognition of the underlying hazard and the immediate safety action across paraphrases. For ordinary inquiries, separate answerable theory from questions that actually require a measurement or authoritative specification. Instrument source eligibility, candidate selection and rejection before expanding the corpus. Preserve validated calculations and safe abstention on unsupported specifications. Evaluate the resulting changes on new sealed material.
+
+The owner run recorded 56 provider calls, 14,468 input tokens, 3,109 output tokens and seven provider error events. The shop run recorded 54 calls, 12,994 input tokens, 3,308 output tokens and zero provider error events. Median and 95th-percentile application latency were 2.36 and 4.37 seconds for owner, and 2.38 and 3.59 seconds for shop. The hosted Groq comparison remains unverified because a nonproduction credential was unavailable. These local results do not establish ASE performance or hosted cost. Vercel remains on hold. [Provider availability](../examples/mechanic-training/cognitive-recovery/provider-check.json)
