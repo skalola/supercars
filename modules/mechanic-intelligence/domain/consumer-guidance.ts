@@ -141,6 +141,16 @@ function evaluateConsumerGuidance(rawSymptom: string, rawFollowUp: string | unde
     };
   }
 
+  // Opening a hot system can be dangerous before a warning lamp comes on.
+  const coolingAccess = /\b(?:radiator|coolant|expansion (?:tank|bottle)|surge tank|cooling system)\b/i.test(message)
+    && /\b(?:open|loosen|crack|undo|unscrew|remove|take off|lift)\b[^.!?]{0,44}\b(?:cap|reservoir|expansion tank|surge tank)\b|\bcap off\b/i.test(message);
+  const reportedHeat = coolingAccess && message.replace(/\b(?:not|no longer|never|isn['’]t) (?:hot|hissing|steaming|boiling|overheated)\b/gi, "");
+  if (reportedHeat && /\b(?:hot|steaming|hissing|boiling|overheated|just (?:stopped|shut (?:it |the engine )?off))\b/i.test(reportedHeat)) return {
+    urgency: "IMMEDIATE", title: "Leave the hot cooling system closed",
+    detail: "Do not open or loosen the cap while the cooling system is hot. Pressure can release steam and scalding coolant. Stop safely and let the engine and radiator cool completely before checking the level as directed by the vehicle manual. If steam is escaping, stay clear.",
+    sources: [coolingSource],
+  };
+
   if (/\b(?:engine (?:is )?(?:overheating|temperature (?:is )?too hot)|temperature gauge (?:is |went )?(?:in|into|at) the red|steam (?:is )?(?:coming |pouring )?(?:from|out of) (?:under )?(?:the )?(?:hood|bonnet))\b/i.test(message)
     || reportsActiveTemperatureWarning(message) || reportsCoolingSafetyChange(message, followUp)) return {
     urgency: "IMMEDIATE", title: "Pull over safely for an overheating engine",

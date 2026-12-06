@@ -1,3 +1,4 @@
+import { brakeTriageCases } from "./brake-triage-cases";
 import transfer from "../../examples/mechanic-training/adaptive-implementation/release-6/transfer/questions.json";
 import field from "../../examples/mechanic-training/adaptive-implementation/release-6/field/questions.json";
 import { workshopConversation } from "./workshop-conversation-cases";
@@ -637,7 +638,6 @@ test("shop knowledge follows the resolved model and source grant on every replay
 });
 
 test("mobile owner and metered shop triage reported brake loss before diagnostic reasoning", async ({ page, request }) => {
-  const { brakeTriageCases } = await import("./brake-triage-cases");
   const { USERS, PASSWORD } = await import("./fixtures");
   const db = fixtureDatabase(), id = process.env.MECHANIC_CONSUMER_REASONING_ORGANIZATION_ID || randomUUID();
   test.setTimeout(120_000);

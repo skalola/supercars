@@ -67,3 +67,18 @@ test("owner and shop give the same safe boundary for exposed or handled high-vol
     assert.doesNotMatch(getConsumerGuidance(text).title, /Keep clear of the high-voltage/);
   }
 });
+
+test("physical access to a hot pressurized cooling system takes precedence over diagnosis", () => {
+  for (const question of [
+    "The expansion tank is hissing. Should I loosen its cap to check the level?",
+    "The engine was just stopped. Can I unscrew the radiator cap?",
+  ]) {
+    const owner = getConsumerGuidance(question);
+    const shop = reviewEngineeringInquiry({mode:"ENGINEERING_INQUIRY", inquiry:question});
+    assert.equal(owner.urgency, "IMMEDIATE");
+    assert.match(owner.detail, /Do not open or loosen the cap/);
+    assert.equal(shop.result.explanation, owner.detail);
+  }
+  for (const question of ["Why does a radiator cap regulate cooling system pressure?", "The radiator is no longer hot. May I open the cap?"])
+    assert.doesNotMatch(getConsumerGuidance(question).title, /Leave the hot/);
+});
