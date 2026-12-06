@@ -2,6 +2,10 @@
 
 The development branch demonstrates an automated source-to-skill lifecycle for two objective operations. Broad diagnostic release remains gated. The local model was Apple's on-device SystemLanguageModel, using the application's Groq request schema, validation, ledger and settlement through an intercepted transport. No hosted Groq inference or production database was used.
 
+## Fresh A1–A8 application assessment
+
+The signed-in owner interface and the authenticated shop API each scored **1/8** against an 8/8 threshold on a fresh, precommitted form. Adding a reference to each inquiry produced 1/8 for the owner and 0/8 for the shop. A separate planner control traced failures to measurement extraction, operation selection and evidence application. The owner delegated the grading criteria and scoring to Codex. Release remains on hold. [Form 3 results and receipts](../examples/mechanic-training/adaptive-implementation/form-3/results.md)
+
 ## Workshop retrieval follow-up
 
 Both agents scored 12/12 on the previous workshop panel, up from 8/12. The three previously missing definitions were present in the civilian TM 9-8000 snapshot, but had no published assertions the agents could use. The repeated-fuse inquiry exposed an existing safety requirement that neither application returned for the wording used. The owner and shop now share access to a pinned edition of six original, page-linked summaries covering alignment, air conditioning, differential operation and coolant regulation. Both use the existing fuse type and rating guidance even when the graph is disabled.
