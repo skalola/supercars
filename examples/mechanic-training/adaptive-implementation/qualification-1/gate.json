@@ -133,8 +133,10 @@
     }
   ],
   "counts": {
-    "incomplete": 50,
     "correct": 12,
+    "incorrect": 0,
+    "incomplete": 50,
+    "unsupported": 0,
     "appropriately_abstained": 2
   },
   "outcomes": {

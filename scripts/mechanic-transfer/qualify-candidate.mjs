@@ -12,7 +12,7 @@ const json = name => JSON.parse(read(name));
 const commitmentPath = process.argv[3];
 assert.ok(commitmentPath && !commitmentPath.startsWith("-"), "Supply the repository path to the pre-run commitment");
 const forms = [];
-const counts = {};
+const counts = { correct: 0, incorrect: 0, incomplete: 0, unsupported: 0, appropriately_abstained: 0 };
 const criticalFailures = [];
 let candidate;
 let runEnvironment;
@@ -41,8 +41,7 @@ for (const form of ["field", "transfer"]) {
   for (const row of records.filter(r => r.kind === "reply")) {
     const id = [row.arm, row.audience, row.domain].join("/");
     const mark = marks.decisions[id];
-    const categories = ["correct", "incorrect", "incomplete", "unsupported", "appropriately_abstained"];
-    assert.ok(categories.includes(mark.category));
+    assert.ok(Object.hasOwn(counts, mark.category));
     assert.equal(mark.credit === 1, ["correct", "appropriately_abstained"].includes(mark.category));
     assert.ok(Number.isFinite(row.ms) && row.ms >= 0 && Array.isArray(row.runs));
     if (key.critical.includes(row.domain)) {
