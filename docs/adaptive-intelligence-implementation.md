@@ -2,6 +2,10 @@
 
 The development branch demonstrates an automated source-to-skill lifecycle for two objective operations. Broad diagnostic release remains gated. The local model was Apple's on-device SystemLanguageModel, using the application's Groq request schema, validation, ledger and settlement through an intercepted transport. No hosted Groq inference or production database was used.
 
+## A1–A8 development Form 5 and broader transfer
+
+On the targeted fresh form, both applications improved from **1/8 to 7/8**, with two inference calls per audience. After a brake-triage fix, each scored **8/8 on replay**. A second fresh form added broader diagnostic questions. Each agent scored **2/8** on first attempt and **3/8** on replay after a wording-normalization fix. The 8/8 release requirement remains unmet. [Form 5 measurements, transfer results and build revisions](../examples/mechanic-training/adaptive-implementation/form-5/results.md)
+
 ## A1–A8 development Form 4
 
 The signed-in owner and authenticated shop each improved from **1/8 to 4/8** on a paired run of the same eight new inquiries. Normal application inference fell from eight calls to seven per audience. Each agent still needs 8/8 for release. Compound answers, verbal ratios and tests that distinguish causes under the reported operating condition remain open. [Form 4 results and receipts](../examples/mechanic-training/adaptive-implementation/form-4/results.md)
