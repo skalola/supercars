@@ -1,3 +1,4 @@
+import { assessDiagnosticTest } from "@/modules/mechanic-intelligence/domain/diagnostic-test-interpretation";
 import "server-only";
 import {presentEngineeringInquiry} from "@/modules/mechanic-intelligence/domain/cognitive-guidance";
 import { planCognitiveInquiry, interpretMechanicObservations, RecoveryAgentProviderError, selectMechanicCheck, type ProviderReservation } from "@/lib/enterprise/recovery-agent-provider";
@@ -35,6 +36,13 @@ export function prepareMechanicReasoningTrial(observations: readonly string[], e
   return prepareVehicleReasoning(observations, context, approvals);
 }
 
+// Store only stage names and a public principle identifier on the existing run.
+function comparisonFallback(observations: readonly string[]) {
+  const stage = assessDiagnosticTest(observations.at(-1) ?? "");
+  return { mode: "UNRESOLVED_COMPARISON" as const, comparisonStatus: stage.status,
+    ...("principle" in stage ? { principle: stage.principle } : {}) };
+}
+
 /** The caller owns reservation settlement. */
 export async function evaluateMechanicReasoningTrial(trial: ReturnType<typeof prepareMechanicReasoningTrial>, execution: ProviderReservation,
   controlledComparison = false, retrieval?: { configuration?: FactoryDiagnosticConfiguration }) {
@@ -57,7 +65,7 @@ export async function evaluateMechanicReasoningTrial(trial: ReturnType<typeof pr
       const {plan,usage}=await planCognitiveInquiry(input,execution);
       const {applyCognitiveSelection}=await import("@/modules/mechanic-intelligence/domain/cognitive-investigation");
       const result=applyCognitiveSelection(input.observations,plan,input.passages ?? [],input.cognitive);
-      if(!result)return {guidance,decision:"FALLBACK" as const,usage,issue:"PROVIDER_OUTPUT_INVALID",retryAt:undefined};
+      if(!result)return {guidance,trace:{ ...comparisonFallback(input.observations), retrieved, retrievalOperations },decision:"FALLBACK" as const,usage,issue:"PROVIDER_OUTPUT_INVALID",retryAt:undefined};
       const presented = presentEngineeringInquiry(result,guidance.urgency,input.observations);
       const hasDeterministicCheck = guidance.nextTest || guidance.equivalentAnswers?.length;
       if (hasDeterministicCheck && !result.calculations.length) return { guidance, decision: "DETERMINISTIC" as const, usage, issue: undefined, retryAt: undefined };
@@ -70,7 +78,7 @@ export async function evaluateMechanicReasoningTrial(trial: ReturnType<typeof pr
     const resolved = applyVehicleReasoning(guidance, proposal, retrieval ? input.observations : undefined, retrieval?.configuration, input.symptomFirst);
     return resolved
       ? { guidance: resolved, decision: resolved === guidance ? "DETERMINISTIC" as const : "REASONED" as const, usage, issue: undefined, retryAt: undefined }
-      : { guidance, decision: "FALLBACK" as const, usage, issue: "PROVIDER_OUTPUT_INVALID", retryAt: undefined };
+      : { guidance, trace:comparisonFallback(input.observations), decision: "FALLBACK" as const, usage, issue: "PROVIDER_OUTPUT_INVALID", retryAt: undefined };
   } catch (error) {
     if (!(error instanceof RecoveryAgentProviderError)) throw error;
     return { guidance, decision: "FALLBACK" as const, usage: error.usage, issue: error.code, retryAt: error.retryAt };

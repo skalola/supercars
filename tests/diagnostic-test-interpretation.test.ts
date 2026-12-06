@@ -1,0 +1,61 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { assessDiagnosticTest, interpretDiagnosticTest } from "../modules/mechanic-intelligence/domain/diagnostic-test-interpretation";
+import { getConsumerGuidance } from "../modules/mechanic-intelligence/domain/consumer-guidance";
+import { reviewEngineeringInquiry } from "../modules/mechanic-intelligence/application/review-engineering-inquiry";
+
+const fan = "While parked we directed a fan through the condenser.";
+const outcome = "The outlet air got cooler.";
+const ask = "Does that prove the charge is low?";
+const inquiry = [fan, outcome, ask].join(" ");
+
+test("owner and shop use the same observed intervention, inference boundary and next check", () => {
+  const review = assessDiagnosticTest(inquiry);
+  assert.equal(review.status, "SUPPORTED");
+  assert.equal(review.change, 0);
+  assert.equal(review.response, 1);
+  const owner = getConsumerGuidance(inquiry);
+  const shop = reviewEngineeringInquiry({ mode: "ENGINEERING_INQUIRY", inquiry });
+  assert.match(owner.detail, /fan command with actual fan operation/);
+  assert.match(owner.detail, /cannot establish refrigerant charge/);
+  assert.equal(shop.result.answer, owner.title);
+  assert.equal(shop.result.explanation, owner.detail);
+  assert.ok(owner.sources.length);
+  assert.equal(shop.providerRequests, 0);
+  assert.equal(interpretDiagnosticTest("What does that mean?", fan + " " + outcome)?.title, owner.title);
+});
+
+test("pending actions, missing controls, contradictory and earlier results cannot support attribution", () => {
+  const status = (...clauses: string[]) => assessDiagnosticTest([...clauses, ask].join(" ")).status;
+  assert.equal(status("We plan to direct a fan through the condenser.", outcome), "NO_MATCHING_SYSTEM");
+  assert.equal(status(fan), "MISSING_RESPONSE");
+  assert.equal(status(outcome, fan), "MISSING_RESPONSE");
+  assert.equal(status(fan.replace("While parked ", ""), outcome), "MISSING_CONTROL");
+  assert.equal(status(fan, "The outlet air did not get cooler."), "MISSING_RESPONSE");
+  assert.equal(status(fan, outcome, "We also added refrigerant."), "CONFLICTING_EVIDENCE");
+  assert.equal(status(fan, outcome, "Then the outlet temperature rose."), "CONFLICTING_EVIDENCE");
+  assert.equal(status(fan, "The oxygen sensor switched rich.", outcome), "AMBIGUOUS_SYSTEM");
+  assert.equal(interpretDiagnosticTest(fan + " " + outcome + " What sensor resistance does the engine manual specify?"), undefined);
+});
+
+test("the same comparison requires a known input and a reported response on the sensor", () => {
+  const msg = "The lambda sensor indicated lean. Following a known enrichment test, the signal went rich. What does this tell us about the sensor?";
+  assert.match(getConsumerGuidance(msg).detail, /weakens the hypothesis/);
+  assert.equal(assessDiagnosticTest(msg.replace("the signal went rich", "the commanded mixture went rich")).status, "MISSING_RESPONSE");
+});
+
+test("an observed nonresponse and a still-unreported result have distinct outcomes", () => {
+  const first = fan + " " + ask;
+  assert.equal(getConsumerGuidance(first).testComparisonStatus, "MISSING_RESPONSE");
+  const repeated = reviewEngineeringInquiry({ mode: "ENGINEERING_INQUIRY", inquiry: first, followUp: "The vent temperature stayed unchanged." });
+  assert.equal(repeated.result.disposition, "ANSWERED");
+  assert.match(repeated.result.explanation, /no observed improvement/);
+  assert.equal(assessDiagnosticTest(fan + " " + outcome + " The vent temperature stayed unchanged. " + ask).status, "CONFLICTING_EVIDENCE");
+  assert.equal(getConsumerGuidance(first, outcome).title, getConsumerGuidance(inquiry).title);
+});
+
+test("a negative test history and a different sensor cannot supply a causal link", () => {
+  const ask = "What does this show about the sensor?";
+  assert.notEqual(assessDiagnosticTest("The oxygen sensor was lean. There was no verified enrichment. The signal went rich. " + ask).status, "SUPPORTED");
+  assert.equal(assessDiagnosticTest("The oxygen sensor was lean on bank 1. We performed a known enrichment test on bank 1. The signal went rich on bank 2. " + ask).status, "CONFLICTING_EVIDENCE");
+});

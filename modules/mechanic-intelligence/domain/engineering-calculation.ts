@@ -1,3 +1,4 @@
+import { interpretDiagnosticTest } from "./diagnostic-test-interpretation";
 import { localizationEvidence } from "./localization-evidence";
 import { linkedShaftSpeed, shaftTurnRelationship } from "./shaft-turn-relationship";
 import { describeOrderedReadings } from "./ordered-readings";
@@ -263,6 +264,8 @@ export function continueEngineeringInvestigation(observations: readonly string[]
 }
 
 export function continueEngineeringCalculation(message: string, previous: string): ConsumerGuidance | undefined {
+  const interpretation = interpretDiagnosticTest(message, previous);
+  if (interpretation) return interpretation;
   const balance = workshopQuantityBalance(previous, [message]);
   if (balance) return balance;
   const shift = interpretTransmissionInquiry(previous, [message]);
@@ -294,7 +297,7 @@ export function engineeringCalculation(raw: string, previous?: string): Consumer
   const fluid = (previous && !raw.includes("?") ? transmissionFluidInquiry(previous, [raw]) : undefined) ?? transmissionFluidInquiry(raw);
   if (fluid) return fluid;
   const input = splitCalculation(raw);
-  if (!input) return previous ? continueEngineeringCalculation(raw, previous) : undefined;
+  if (!input) return interpretDiagnosticTest(raw, previous) ?? (previous ? continueEngineeringCalculation(raw, previous) : undefined);
   const { report, question } = input;
   const normalized = report.toLowerCase(), ask = question.toLowerCase();
   const comparison = workshopComparison(report, question);
@@ -302,6 +305,6 @@ export function engineeringCalculation(raw: string, previous?: string): Consumer
   const result = interpretMeasurementSeries(normalized, ask) ?? resistiveCircuit(report, question) ?? rotatingSystem(normalized, ask) ?? linkedShaftSpeed(normalized, ask)
     ?? hydraulicPiston(report, question) ?? proportionalDamper(normalized, ask) ?? openCircuit(normalized, ask)
     ?? stopStartReserveInquiry(report, ask) ?? clutchApplyInquiry(report, ask) ?? shiftControlInquiry(normalized, ask) ?? transmissionMonitor(normalized, ask) ?? drivelineOperatingAngle(normalized, ask) ?? transmissionSpeedRatio(normalized, ask) ?? condenserAir(normalized, ask) ?? compressionInquiry(normalized, ask) ?? terminalVoltageInquiry(report, question) ?? transmissionServiceInquiry(`${normalized}. ${ask}`)
-    ?? wheelGeometry(normalized, ask) ?? misfireExchange(normalized, ask) ?? crankingControllerSupply(normalized, ask) ?? specifiedTestCondition(normalized, ask) ?? mechanicalAdjustment(normalized, ask) ?? signedInstrumentReading(normalized, ask) ?? describeOrderedReadings(report, question) ?? localizationEvidence(report, question);
+    ?? wheelGeometry(normalized, ask) ?? misfireExchange(normalized, ask) ?? crankingControllerSupply(normalized, ask) ?? specifiedTestCondition(normalized, ask) ?? mechanicalAdjustment(normalized, ask) ?? signedInstrumentReading(normalized, ask) ?? describeOrderedReadings(report, question) ?? localizationEvidence(report, question) ?? interpretDiagnosticTest(raw);
   if (result) return { topic: "MEASUREMENT", urgency: "UNDETERMINED", sources: [], ...result };
 }

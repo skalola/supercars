@@ -19,7 +19,7 @@ export function shutdownPressureLoss(text: string) {
 }
 
 export function localizationEvidence(report: string, question: string) {
-  if (!/\b(?:which|identify|distinguish|separate|isolate|locali[sz]e|condemn|prove|tell|check next|test next)\b/i.test(question) ||
+  if (!/\b(?:which|identif(?:y|ies)|distinguish(?:es)?|separates?|isolates?|locali[sz]es?|condemn|prove|tell|check next|test next)\b/i.test(question) ||
       /\b(?:calculate|how much|how many|torque|safe to drive|how (?:do|can) I (?:remove|replace))\b/i.test(question)) return;
   if (/\b(?:already isolated|when isolated|after isolating|with .* isolated|confirmed|correction)\b/i.test(report)) return;
   if (report.split(/[;!?]|\.(?:\s|$)/).some(clause => fuelPressure.test(clause) && shutdownPressureLoss(clause)) &&

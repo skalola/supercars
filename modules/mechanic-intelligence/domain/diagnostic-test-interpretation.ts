@@ -1,0 +1,70 @@
+import { diagnosticTestPrinciples } from "./diagnostic-test-principles";
+import { workshopReport } from "./workshop-report";
+import type { ConsumerGuidance } from "./consumer-guidance";
+
+const seeksInterpretation = /\b(?:mean|indicate|imply|prove|establish|tell|identify|cause|suggest|conclude|rule out|suspect|support|confirm|diagnos\w*|enough|distinguish\w*|check|sensor|recommend|single out)\b/i;
+const unrelatedRequest = /\b(?:how (?:many|much)|compute|calculate|convert|specification|how (?:to|do i) replace|part number|torque spec|drive it|safe to drive)\b/i;
+const uncertain = /\b(?:if|would|might|maybe|could|plan(?:ned)? to|expected to|never|no(?! other change)|not|without|skipped|didn't|doesn't|failed to|unverified|unconfirmed)\b/;
+const confounded = /\b(?:also (?:changed|added|replaced|swapped|repaired|adjusted)|at the same time (?:we|i)|(?:added|changed|adjusted|topped up|recharged) (?:the )?refrigerant|multiple changes|different cylinder|unrelated test|another vehicle|correction|before (?:we |i )?(?:add(?:ing|ed)?|us(?:ing|ed)|chang(?:ing|ed)|switch(?:ing|ed)|the retest))\b/;
+
+export function assessDiagnosticTest(message: string) {
+  const statements = workshopReport(message);
+  const question = statements.filter(s => s.role === "question").map(s => s.text).join(" ");
+  if (!seeksInterpretation.test(question) || unrelatedRequest.test(question)) return { status: "OUT_OF_SCOPE" } as const;
+  const facts = statements.filter(s => s.role === "observation");
+  const matches = diagnosticTestPrinciples.filter(p => facts.some(s => p.subject.test(s.text)));
+  if (matches.length !== 1) return { status: matches.length ? "AMBIGUOUS_SYSTEM" : "NO_MATCHING_SYSTEM" } as const;
+  const [p] = matches;
+  if (!p.focus.test(question) && !/^(?:what (?:does (?:that|this|it) (?:mean|show|prove)|can (?:i|we) conclude|should (?:i|we) check next)|how do (?:i|we) interpret (?:it|this))\?$/i.test(question)) return { status: "OUT_OF_SCOPE" } as const;
+  const incomplete = (status: "MISSING_INTERVENTION" | "MISSING_CONTROL" | "MISSING_RESPONSE" | "CONFLICTING_EVIDENCE") => {
+    const question = status === "MISSING_CONTROL" ? p.controlQuestion : status === "MISSING_RESPONSE" ? p.responseQuestion : undefined;
+    return { principle: p.id, status, guidance: status === "MISSING_CONTROL" || status === "MISSING_RESPONSE" ? {
+      question, title: "Clarify the comparison", detail: "Interpreting this test requires matching the change and the observed response under comparable conditions.",
+      testComparisonStatus: status, urgency: "UNDETERMINED", topic: "MEASUREMENT", sources: p.sources,
+    } satisfies ConsumerGuidance : undefined };
+  };
+  const observed = facts.filter(s => !uncertain.test(s.text));
+  const interventions = observed.filter(s => p.intervention.test(s.text));
+  if (!interventions.length) return incomplete("MISSING_INTERVENTION");
+  if (facts.some(s => confounded.test(s.text)) ||
+      statements.some(s => s.role === "unconfirmed" && (p.intervention.test(s.text) || p.response.test(s.text))) ||
+      facts.some(s => uncertain.test(s.text) && p.response.test(s.text))) return incomplete("CONFLICTING_EVIDENCE");
+  for (const label of ["cylinder", "bank", "sensor"]) {
+    const locations = new Set(facts.flatMap(s => Array.from(s.text.matchAll(new RegExp("\\b" + label + " #?(\\d+)\\b", "g")), m => m[1])));
+    if (locations.size > 1) return incomplete("CONFLICTING_EVIDENCE");
+  }
+  if (!p.controls.every(control => observed.some(s => control.test(s.text)))) return incomplete("MISSING_CONTROL");
+  // Retain actual statement positions: a prior outcome cannot become the result of a later intervention.
+  const change = statements.indexOf(interventions[0]);
+  const response = statements.findIndex((s, i) => observed.includes(s) && i >= change && i <= change + 2 && p.response.test(s.text));
+  const held = statements.findIndex((s, i) => {
+    if (!p.nonresponse || !observed.includes(s) || i < change || i > change + 2) return false;
+    const result = p.nonresponse.pattern.exec(s.text);
+    return !!result && (i > change || result.index > s.text.search(p.intervention));
+  });
+  if ((response >= 0 && held >= 0) || facts.some(s => p.contrary.test(s.text) && !p.nonresponse?.pattern.test(s.text))) return incomplete("CONFLICTING_EVIDENCE");
+  if (response < 0 && held < 0) return incomplete("MISSING_RESPONSE");
+  const changed = response >= 0;
+  const title = changed ? p.finding : "The measured response stayed unchanged";
+  const detail = changed ? [p.inference, p.limitation, p.nextCheck].join(" ")
+    : p.nonresponse?.detail;
+  if (!detail) return incomplete("MISSING_RESPONSE");
+  return { status: "SUPPORTED", principle: p.id, change, response: changed ? response : held, guidance: {
+    title, detail, equivalentAnswers: [title], topic: "MEASUREMENT", urgency: "UNDETERMINED", sources: p.sources,
+  } satisfies ConsumerGuidance } as const;
+}
+
+// A short, explicitly referential follow-up can reuse the immediately preceding
+// observation. An independent new question starts its own evidence window.
+export function interpretDiagnosticTest(message: string, previous?: string) {
+  const linked = previous && /^(?:what (?:does (?:that|this|it) (?:mean|show|prove)|should (?:i|we) check next)|how do (?:i|we) interpret (?:it|this))\?$/i.test(message.trim());
+  if (previous && !message.includes("?")) {
+    const prior = assessDiagnosticTest(previous);
+    if (prior.status === "MISSING_RESPONSE" || prior.status === "MISSING_CONTROL") {
+      const updated = assessDiagnosticTest(previous + " " + message);
+      if (updated.status === "SUPPORTED" && updated.principle === prior.principle) return updated.guidance;
+    }
+  }
+  const review = assessDiagnosticTest(linked ? previous.trimEnd() + (/[.!?]$/.test(previous.trimEnd()) ? " " : ". ") + message : message);
+  return "guidance" in review ? review.guidance : undefined;
+}
