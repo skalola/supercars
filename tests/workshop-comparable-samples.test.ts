@@ -60,3 +60,13 @@ test("brake-fluid loss and a collapsing pedal in the first report trigger immedi
     "I topped up brake fluid and the clutch pedal goes to the floor."])
     assert.notEqual(getConsumerGuidance(text).urgency, "IMMEDIATE");
 });
+
+test("derived power and slip interpretations explain why incompatible samples cannot answer the question", () => {
+  const amps = "On Tuesday the heater drew 2 amps. On Wednesday I measured 10 volts across it. What electrical power did it use?";
+  const electrical = review(amps);
+  assert.equal(electrical.disposition, "ANSWERED");
+  assert.match(electrical.explanation, /voltage across the load and current through it together/);
+  const slip = "Input speed was 1500 rpm on Monday. Output was 500 rpm on Tuesday. Is that evidence of clutch slip?";
+  assert.deepEqual(planChoices([slip]).choices, []);
+  assert.match(review(slip).explanation, /simultaneously/);
+});

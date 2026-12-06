@@ -27,7 +27,7 @@ export function planChoices(turns: readonly string[]) {
     const operands = ids.flatMap(id => samples.has(id) ? [samples.get(id)!] : []);
     // A requested change over time can legitimately compare separate runs. An instantaneous
     // result cannot. A diagnostic speed comparison also cannot mix fuel-trim banks.
-    const instantaneous = ["power", "resistance", "voltage", "current", "loaded_path"].includes(op) || wantsRatio;
+    const instantaneous = ["power", "resistance", "voltage", "current", "loaded_path"].includes(op) || wantsRatio || qualitative;
     if (operands.some((a, i) => operands.slice(i + 1).some(b =>
       (instantaneous && separateSamples(a, b)) || (qualitative && trimInquiry && a.bank && b.bank && a.bank !== b.bank)))) return;
     if (requestedUnit) {

@@ -1,4 +1,4 @@
-import { unmatchedShaftRatio } from "./measurement-sample";
+import { unmatchedOperatingPoint, unmatchedShaftRatio } from "./measurement-sample";
 import { requestedElectricalUnit } from "./engineering-question";
 import { calculateEngineering } from "./engineering-tools";
 import { coolingFanCommand } from "./cooling-fan-command";
@@ -289,7 +289,7 @@ export function continueEngineeringCalculation(message: string, previous: string
   const prior = splitCalculation(previous);
   if (!prior) return;
   const report = prior.report.toLowerCase(), question = prior.question.toLowerCase();
-  if (!message.includes("?") && unmatchedShaftRatio(report, question)) {
+  if (!message.includes("?") && /\bratio\b/.test(question) && unmatchedShaftRatio(report, question)) {
     // A fresh paired capture can answer the prior ratio question. Never fill
     // one half of the new sample with a reading from the discarded runs.
     const replacement = transmissionSpeedRatio(message.toLowerCase().trim().replace(/[.!]$/, ""), "what is the measured ratio?");
@@ -316,7 +316,7 @@ export function engineeringCalculation(raw: string, previous?: string): Consumer
   if (!input) return interpretDiagnosticTest(raw, previous) ?? (previous ? continueEngineeringCalculation(raw, previous) : undefined);
   const { report, question } = input;
   const normalized = report.toLowerCase(), ask = question.toLowerCase();
-  const comparison = unmatchedShaftRatio(report, question) ?? workshopComparison(report, question);
+  const comparison = workshopComparison(report, question) ?? unmatchedOperatingPoint(report, question);
   if (comparison) return comparison;
   const result = interpretMeasurementSeries(normalized, ask) ?? resistiveCircuit(report, question) ?? rotatingSystem(normalized, ask) ?? linkedShaftSpeed(normalized, ask)
     ?? hydraulicPiston(report, question) ?? proportionalDamper(normalized, ask) ?? openCircuit(normalized, ask)

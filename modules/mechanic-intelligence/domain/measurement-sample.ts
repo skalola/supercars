@@ -1,4 +1,8 @@
 import { engineeringObservations, type NumericObservation } from "./engineering-perception";
+import { workshopReport } from "./workshop-report";
+import { requestedElectricalUnit, asksForDiagnosticInterpretation } from "./engineering-question";
+import { calculateEngineering } from "./engineering-tools";
+import { mechanic100Sources } from "./mechanic-100-sources";
 import { transmissionServiceEvidence } from "./mechanical-measurement-evidence";
 
 // Keep labels on their own observation. A number in a later question is never a measured speed.
@@ -36,7 +40,9 @@ export function separateSamples(a: ReturnType<typeof measurementSample>, b: Retu
 
 export function unmatchedShaftRatio(report: string, question: string) {
   const asksShaftRatio = /\b(?:(?:gear|speed|shaft|transmission|input[- ]to[- ]output) ratio|(?:the|this|that|measured) ratio)\b/i.test(question);
-  if (!asksShaftRatio || !/\b(?:input|turbine)\b/i.test(report) || !/\boutput\b/i.test(report)) return;
+  const asksSlip = /\b(?:slip|slips|slipping|slippage)\b/i.test(question) && asksForDiagnosticInterpretation(question);
+  if ((!asksShaftRatio && !asksSlip) || !/\b(?:input|turbine)\b/i.test(report) || !/\boutput\b/i.test(report)) return;
+  if (workshopReport(report).some(s => s.role !== "observation" || /\b(?:not|never|didn't|expected|simulated)\b/.test(s.text))) return;
   const turns = [report];
   const speeds = engineeringObservations(turns).filter(q => q.unit === "rpm");
   if (speeds.length !== 2) return;
@@ -44,9 +50,35 @@ export function unmatchedShaftRatio(report: string, question: string) {
   if (!a.shaft || !b.shaft || (a.shaft === "output") === (b.shaft === "output") || !separateSamples(a, b)) return;
   const evidence = transmissionServiceEvidence.shaftRatio;
   return {
-    title: "The two readings cannot establish a measured gear ratio",
+    title: asksSlip ? "These readings cannot establish transmission slip" : "The two readings cannot establish a measured gear ratio",
     detail: "The input and output speeds were recorded under different conditions. Capture both shaft speeds simultaneously in the same scan frame with the gear and load stable, then divide input speed by output speed.",
     testComparisonStatus: "INCOMPARABLE" as const, urgency: "UNDETERMINED" as const,
     sources: [{ label: "GM transmission speed signal reference", href: evidence.source.url }],
   };
+}
+
+export function unmatchedOperatingPoint(report: string, question: string) {
+  const ratio = unmatchedShaftRatio(report, question);
+  if (ratio) return ratio;
+  const power = requestedElectricalUnit(question) === "W";
+  const trim = asksForDiagnosticInterpretation(question) && /\b(?:fuel (?:trim|correction)|(?:total|combined) trim)\b/i.test(report);
+  if (!power && !trim) return;
+  if (workshopReport(report).some(s => s.role !== "observation" || /\b(?:not|never|didn't|expected|simulated)\b/.test(s.text))) return;
+  const turns = [report];
+  const readings = engineeringObservations(turns).filter(q => power
+    ? calculateEngineering("convert", [q], "V").ok || calculateEngineering("convert", [q], "A").ok
+    : q.unit === "%");
+  if (readings.length !== 2) return;
+  const [a, b] = readings.map(q => measurementSample(turns, q));
+  const status = { testComparisonStatus: "INCOMPARABLE" as const, urgency: "UNDETERMINED" as const };
+  if (power && separateSamples(a, b) && (calculateEngineering("power", readings).ok || calculateEngineering("power", [...readings].reverse()).ok)) {
+    return { ...status, title: "Power requires voltage and current at the same operating point",
+      detail: "The load voltage and current came from different test conditions. Capture the voltage across the load and current through it together at the operating point of interest. Multiplying those paired readings gives DC power in watts.", sources: [] };
+  }
+  if (trim && a.bank && b.bank && a.bank !== b.bank && /\bidle\b/i.test(report) && /\brpm\b/i.test(report)) {
+    const source = mechanic100Sources.fordIdleTrim;
+    return { ...status, title: "Compare fuel correction on one bank",
+      detail: `The readings came from ${a.bank} and ${b.bank}. Changing banks and engine speed together prevents attributing the difference to an intake leak. Record the same trim metric on one bank at idle and at steady raised RPM under comparable warm closed-loop conditions.`,
+      sources: [{ label: source.title, href: source.href }] };
+  }
 }

@@ -7,6 +7,6 @@ export function requestedElectricalUnit(question: string) {
 }
 
 export function asksForDiagnosticInterpretation(question: string) {
-  return /\b(?:interpret|diagnos(?:is|tic direction)|(?:pattern|that|this|it|these readings) (?:suggest|indicate|mean|prove)|what (?:do|does) .+ (?:suggest|indicate|mean)|what should (?:i|we|the shop) check|which cause|what could cause)\b/i.test(question)
+  return /\b(?:interpret|evidence (?:of|for)|establish|prove|conclude|diagnos(?:is|tic direction)|(?:pattern|that|this|it|these readings) (?:suggest|indicate|mean|prove)|what (?:do|does) .+ (?:suggest|indicate|mean)|what should (?:i|we|the shop) check|which cause|what could cause)\b/i.test(question)
     && !/\b(?:calculate|quantify|how (?:much|many)|by how much|what (?:is|was) the difference)\b/i.test(question);
 }
