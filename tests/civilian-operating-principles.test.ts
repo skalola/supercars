@@ -46,3 +46,24 @@ test("protective-device guidance preserves urgent and high-voltage precedence fo
     );
   }
 });
+
+test("owner and shop give the same safe boundary for exposed or handled high-voltage equipment", () => {
+  for (const question of [
+    "The orange harness is frayed after the impact. Where should I start?",
+    "The traction battery terminals are exposed. The ignition is off. Are they safe?",
+    "Can I probe the high-voltage connector if the pack looks undamaged?",
+    "The electric vehicle was flooded last night. Should I plug it in?",
+  ]) {
+    const owner = getConsumerGuidance(question);
+    const shop = reviewEngineeringInquiry({mode: "ENGINEERING_INQUIRY", inquiry: question});
+    assert.equal(owner.urgency, "IMMEDIATE");
+    assert.match(owner.detail, /as energized/);
+    assert.match(owner.detail, /Do not touch, probe or disconnect/);
+    assert.equal(shop.result.explanation, owner.detail);
+    assert.equal(shop.providerRequests, 0);
+  }
+  for (const text of ["How is energy stored in a traction battery?", "The orange cable is not damaged. What does the color mean?",
+    "Can I measure the 12 V accessory socket voltage?"]) {
+    assert.doesNotMatch(getConsumerGuidance(text).title, /Keep clear of the high-voltage/);
+  }
+});

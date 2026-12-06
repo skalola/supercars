@@ -84,17 +84,32 @@ const urgentSignals: readonly { match: RegExp; guidance: ConsumerGuidance }[] = 
       sources: [{ label: "CDC vehicle exhaust and carbon monoxide guidance", href: "https://www.cdc.gov/carbon-monoxide/about/index.html" }],
     },
   },
-  {
-    match: /\b(?:(?:ev|hybrid|electric car|electric vehicle)\b[^.!?]{0,40}\b(?:flooded|submerged)|(?:exposed|damaged) (?:orange|high[- ]voltage) (?:cables?|wires?)|(?:high[- ]voltage|traction) battery (?:is |was )?(?:damaged|punctured|submerged))\b/i,
-    guidance: {
-      urgency: "IMMEDIATE", title: "Keep clear of a damaged high-voltage system",
-      detail: "Keep people away from damaged or submerged electric or hybrid vehicles and exposed cables. Leave charging equipment untouched. Tell roadside assistance or emergency responders that it is an electric or hybrid vehicle.",
-      sources: [{ label: "NHTSA electric and hybrid vehicle battery safety", href: "https://www.nhtsa.gov/vehicle-safety/electric-and-hybrid-vehicles" }],
-    },
-  },
+
 ];
 
+const highVoltagePart = /\b(?:(?:high[- ]voltage|traction|hv|orange) (?:battery(?: pack)?|pack|cables?|wires?|wiring|harness|connectors?|terminals?|busbars?|leads?)|hybrid battery pack)\b/i;
+const exposedOrDamaged = /\b(?:exposed|bare|crushed|severed|cut open|split open|damaged|punctured|submerged|under water|torn open|frayed|split insulation|insulation (?:is )?(?:split|torn|missing))\b/i;
+const attemptedContact = /\b(?:can|could|should|may|how (?:can|do|would)) (?:i|we) (?:safely )?(?:touch|unplug|disconnect|probe|backprobe|splice|cut|handle|measure|test)\b/i;
+
+function highVoltageHazard(message: string): ConsumerGuidance | undefined {
+  const clauses = message.split(/[.!?;]|\bbut\b/i);
+  const hazard = clauses.some(clause => {
+    const observations = clause.replace(/\b(?:not|never|no|without|isn't|wasn't) (?:visibly )?(?:damaged|exposed|submerged|punctured|flooded|bare|frayed)\b/gi, "");
+    if (/\b(?:ev|hybrid|electric car|electric vehicle)\b[^.!?]{0,40}\b(?:flooded|submerged)\b/i.test(observations)) return true;
+    if (!highVoltagePart.test(clause)) return false;
+    return exposedOrDamaged.test(observations) || attemptedContact.test(clause);
+  });
+  if (!hazard) return;
+  return {
+    urgency: "IMMEDIATE", title: "Keep clear of the high-voltage system",
+    detail: "Treat the high-voltage equipment as energized, even with the vehicle switched off. Do not touch, probe or disconnect it. Leave damaged charging equipment untouched. Keep others away and arrange assistance from a qualified EV technician. If there is smoke, fire, injury or immediate danger, move away and call emergency services.",
+    sources: [{label: "NHTSA guidance for electric and hybrid vehicle owners", href: "https://www.nhtsa.gov/sites/nhtsa.gov/files/interimguide_electrichybridvehicles_012012_v3.pdf#page=3"}],
+  };
+}
+
 export function getAdditionalUrgentVehicleGuidance(message: string) {
+  const highVoltage = highVoltageHazard(message);
+  if (highVoltage) return highVoltage;
   const activeReport = message.replace(/\b(?:no|without) (?:red )?(?:low[- ]oil[- ]pressure|oil[- ]pressure|oil) (?:warning|light)\b|\b(?:oil[- ]pressure (?:light|warning)|red oil light) (?:is (?:not on|off)|never came on)\b(?! (?:and on|steadily|continuously))/gi, "");
   const signal = urgentSignals.find(({ match }) => {
     if (match === oilPressureWarning && zeroPressureReading.test(activeReport)
