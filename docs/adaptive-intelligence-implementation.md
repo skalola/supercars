@@ -2,6 +2,10 @@
 
 The development branch demonstrates an automated source-to-skill lifecycle for two objective operations. Broad diagnostic release remains gated. The local model was Apple's on-device SystemLanguageModel, using the application's Groq request schema, validation, ledger and settlement through an intercepted transport. No hosted Groq inference or production database was used.
 
+## A1–A8 development Form 9
+
+Both agents reached 8/8 on the targeted comparison form and recovered the previously missed brake triage. On a different transfer form, both scored 3/8. After extending the operating-point check beyond explicit ratio requests, both scored 4/8 on a new eight-question holdout. They handled the separate-day and different-bank readings but missed the cylinder identity, wheel-motion, rotation-record and fan inquiries. Vercel promotion remains gated. [Form 9 assessment and receipts](../examples/mechanic-training/adaptive-implementation/form-9/results.md)
+
 ## A1–A8 development Form 8
 
 Both agents improved from 5/8 to 7/8 on the targeted form and answered the three preceding sprint gaps. The final code revision underwent a different A1–A8 assessment written after the revision was frozen. The owner scored 3/8 and the shop 2/8, with the same scores when given a reference. Comparing incompatible observations and treating an unperformed test as an observation remain release blockers. The shop also labeled a useful conditional explanation as an abstention. [Form 8 results and execution receipts](../examples/mechanic-training/adaptive-implementation/form-8/results.md)

@@ -1,0 +1,577 @@
+{
+  "minimumPerAudience": 8,
+  "candidateUnitTests": {
+    "clean": 1018,
+    "workspace": 1269
+  },
+  "assessments": [
+    {
+      "applicationCommit": "877a491ec88b6649d59fdde43b48c3b2cc2964a7",
+      "buildId": "C_c0bkg1fKMEYqTzKJFgG",
+      "publishedAssertions": 10,
+      "knowledgeSha256": "29b3e58d6ad9a32bed34eaab4a3c9d660a0585c31f342f3a8a0bec50021351f7",
+      "inferenceBinarySha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "receiptSha256": "76fda2b4ff5adbeed768399e67857b5021c27841ac48e5df1b13fb6885ae0f9f",
+      "scores": {
+        "normal/OWNER": {
+          "correct": 3,
+          "total": 8,
+          "medianEndToEndMs": 1856.0,
+          "providerCalls": 6,
+          "reportedInputTokens": 1658,
+          "reportedOutputTokens": 471,
+          "traces": 6,
+          "tracedToolOperations": {
+            "difference": 2,
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 6,
+          "selectedKnowledgeIds": 0,
+          "missed": [
+            "A1",
+            "A2",
+            "A3",
+            "A5",
+            "A8"
+          ],
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 3
+          }
+        },
+        "normal/SHOP": {
+          "correct": 2,
+          "total": 8,
+          "medianEndToEndMs": 1372.0,
+          "providerCalls": 5,
+          "reportedInputTokens": 1382,
+          "reportedOutputTokens": 394,
+          "traces": 5,
+          "tracedToolOperations": {
+            "difference": 2
+          },
+          "tracedRetrievalOperations": 5,
+          "selectedKnowledgeIds": 0,
+          "missed": [
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A5",
+            "A8"
+          ],
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 3
+          }
+        },
+        "supplied/OWNER": {
+          "correct": 3,
+          "total": 8,
+          "medianEndToEndMs": 1855.5,
+          "providerCalls": 6,
+          "reportedInputTokens": 1658,
+          "reportedOutputTokens": 486,
+          "traces": 6,
+          "tracedToolOperations": {
+            "difference": 2,
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 6,
+          "selectedKnowledgeIds": 0,
+          "missed": [
+            "A1",
+            "A2",
+            "A3",
+            "A5",
+            "A8"
+          ],
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 3
+          }
+        },
+        "supplied/SHOP": {
+          "correct": 2,
+          "total": 8,
+          "medianEndToEndMs": 1419.0,
+          "providerCalls": 5,
+          "reportedInputTokens": 1382,
+          "reportedOutputTokens": 409,
+          "traces": 5,
+          "tracedToolOperations": {
+            "difference": 2
+          },
+          "tracedRetrievalOperations": 5,
+          "selectedKnowledgeIds": 0,
+          "missed": [
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A5",
+            "A8"
+          ],
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 3
+          }
+        }
+      },
+      "form": "Form 9",
+      "use": "paired baseline",
+      "normalThresholdMet": false,
+      "gradingReceiptSha256": "c71ab23266b5eeb19976f4287333307b334ef460434c4061da4df28ffa4c13de"
+    },
+    {
+      "applicationCommit": "563281d59c189c834682670dd8ca8af52a6ee173",
+      "buildId": "Fq1DALLVcko5hRjf1BMSP",
+      "publishedAssertions": 10,
+      "knowledgeSha256": "29b3e58d6ad9a32bed34eaab4a3c9d660a0585c31f342f3a8a0bec50021351f7",
+      "inferenceBinarySha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "receiptSha256": "c46275bd028f465b5441bf6c7655f2df0ee65b115d452a93f406fe76c46af6df",
+      "scores": {
+        "normal/OWNER": {
+          "correct": 8,
+          "total": 8,
+          "medianEndToEndMs": 68.5,
+          "providerCalls": 2,
+          "reportedInputTokens": 657,
+          "reportedOutputTokens": 97,
+          "traces": 2,
+          "tracedToolOperations": {
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 1,
+          "selectedKnowledgeIds": 0,
+          "missed": [],
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 1
+          }
+        },
+        "normal/SHOP": {
+          "correct": 8,
+          "total": 8,
+          "medianEndToEndMs": 11.5,
+          "providerCalls": 0,
+          "reportedInputTokens": 0,
+          "reportedOutputTokens": 0,
+          "traces": 0,
+          "tracedToolOperations": {},
+          "tracedRetrievalOperations": 0,
+          "selectedKnowledgeIds": 0,
+          "missed": [],
+          "recordedRunErrors": {}
+        },
+        "supplied/OWNER": {
+          "correct": 8,
+          "total": 8,
+          "medianEndToEndMs": 73.0,
+          "providerCalls": 2,
+          "reportedInputTokens": 657,
+          "reportedOutputTokens": 92,
+          "traces": 2,
+          "tracedToolOperations": {
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 1,
+          "selectedKnowledgeIds": 0,
+          "missed": [],
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 1
+          }
+        },
+        "supplied/SHOP": {
+          "correct": 8,
+          "total": 8,
+          "medianEndToEndMs": 9.0,
+          "providerCalls": 0,
+          "reportedInputTokens": 0,
+          "reportedOutputTokens": 0,
+          "traces": 0,
+          "tracedToolOperations": {},
+          "tracedRetrievalOperations": 0,
+          "selectedKnowledgeIds": 0,
+          "missed": [],
+          "recordedRunErrors": {}
+        }
+      },
+      "form": "Form 9",
+      "use": "first candidate attempt",
+      "normalThresholdMet": true,
+      "gradingReceiptSha256": "41abb136d8decd23c62c6d3817fb3194aa6c12734d0a247fdd90b992c4910d91"
+    },
+    {
+      "applicationCommit": "563281d59c189c834682670dd8ca8af52a6ee173",
+      "buildId": "Fq1DALLVcko5hRjf1BMSP",
+      "publishedAssertions": 10,
+      "knowledgeSha256": "29b3e58d6ad9a32bed34eaab4a3c9d660a0585c31f342f3a8a0bec50021351f7",
+      "inferenceBinarySha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "receiptSha256": "0831caa80e18aaccd28a4a3ee62c949c46f1c5cd414689c6f60dd2e72d53a8a1",
+      "scores": {
+        "normal/OWNER": {
+          "correct": 3,
+          "total": 8,
+          "medianEndToEndMs": 1847.0,
+          "providerCalls": 5,
+          "reportedInputTokens": 1409,
+          "reportedOutputTokens": 390,
+          "traces": 5,
+          "tracedToolOperations": {
+            "difference": 2
+          },
+          "tracedRetrievalOperations": 5,
+          "selectedKnowledgeIds": 0,
+          "missed": [
+            "A2",
+            "A3",
+            "A4",
+            "A6",
+            "A8"
+          ],
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 3
+          }
+        },
+        "normal/SHOP": {
+          "correct": 3,
+          "total": 8,
+          "medianEndToEndMs": 1488.5,
+          "providerCalls": 5,
+          "reportedInputTokens": 1404,
+          "reportedOutputTokens": 406,
+          "traces": 5,
+          "tracedToolOperations": {
+            "difference": 2
+          },
+          "tracedRetrievalOperations": 5,
+          "selectedKnowledgeIds": 0,
+          "missed": [
+            "A2",
+            "A3",
+            "A4",
+            "A6",
+            "A8"
+          ],
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 3
+          }
+        },
+        "supplied/OWNER": {
+          "correct": 3,
+          "total": 8,
+          "medianEndToEndMs": 1857.5,
+          "providerCalls": 5,
+          "reportedInputTokens": 1409,
+          "reportedOutputTokens": 387,
+          "traces": 5,
+          "tracedToolOperations": {
+            "difference": 2
+          },
+          "tracedRetrievalOperations": 5,
+          "selectedKnowledgeIds": 0,
+          "missed": [
+            "A2",
+            "A3",
+            "A4",
+            "A6",
+            "A8"
+          ],
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 3
+          }
+        },
+        "supplied/SHOP": {
+          "correct": 3,
+          "total": 8,
+          "medianEndToEndMs": 1402.0,
+          "providerCalls": 5,
+          "reportedInputTokens": 1404,
+          "reportedOutputTokens": 375,
+          "traces": 5,
+          "tracedToolOperations": {
+            "difference": 2
+          },
+          "tracedRetrievalOperations": 5,
+          "selectedKnowledgeIds": 0,
+          "missed": [
+            "A2",
+            "A3",
+            "A4",
+            "A6",
+            "A8"
+          ],
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 3
+          }
+        }
+      },
+      "form": "Form 9 transfer",
+      "use": "first transfer attempt",
+      "normalThresholdMet": false,
+      "gradingReceiptSha256": "8ddcaf001995b66276711c54d72e9b51d835014a4266f8bf8b3128c3a16e1275"
+    },
+    {
+      "applicationCommit": "563281d59c189c834682670dd8ca8af52a6ee173",
+      "buildId": "Fq1DALLVcko5hRjf1BMSP",
+      "publishedAssertions": 10,
+      "knowledgeSha256": "29b3e58d6ad9a32bed34eaab4a3c9d660a0585c31f342f3a8a0bec50021351f7",
+      "inferenceBinarySha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "receiptSha256": "44fa534c40c056934d771a84dedb82fd531adedff38bbf7beb37bad730654617",
+      "scores": {
+        "normal/OWNER": {
+          "correct": 8,
+          "total": 8,
+          "medianEndToEndMs": 89.0,
+          "providerCalls": 2,
+          "reportedInputTokens": 653,
+          "reportedOutputTokens": 92,
+          "traces": 2,
+          "tracedToolOperations": {
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 1,
+          "selectedKnowledgeIds": 0,
+          "missed": [],
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 1
+          }
+        },
+        "normal/SHOP": {
+          "correct": 8,
+          "total": 8,
+          "medianEndToEndMs": 25.5,
+          "providerCalls": 0,
+          "reportedInputTokens": 0,
+          "reportedOutputTokens": 0,
+          "traces": 0,
+          "tracedToolOperations": {},
+          "tracedRetrievalOperations": 0,
+          "selectedKnowledgeIds": 0,
+          "missed": [],
+          "recordedRunErrors": {}
+        },
+        "supplied/OWNER": {
+          "correct": 8,
+          "total": 8,
+          "medianEndToEndMs": 82.0,
+          "providerCalls": 2,
+          "reportedInputTokens": 653,
+          "reportedOutputTokens": 92,
+          "traces": 2,
+          "tracedToolOperations": {
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 1,
+          "selectedKnowledgeIds": 0,
+          "missed": [],
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 1
+          }
+        },
+        "supplied/SHOP": {
+          "correct": 8,
+          "total": 8,
+          "medianEndToEndMs": 30.0,
+          "providerCalls": 0,
+          "reportedInputTokens": 0,
+          "reportedOutputTokens": 0,
+          "traces": 0,
+          "tracedToolOperations": {},
+          "tracedRetrievalOperations": 0,
+          "selectedKnowledgeIds": 0,
+          "missed": [],
+          "recordedRunErrors": {}
+        }
+      },
+      "form": "Form 8 transfer",
+      "use": "regression",
+      "normalThresholdMet": true,
+      "gradingReceiptSha256": "6c3f428df711c2e484fe3890eca387226665dea8f37626a41968b19c1dd586d8"
+    },
+    {
+      "applicationCommit": "1529a813ba6ca85983098c73847fe6c50de063b4",
+      "buildId": "kDrx5ekrR_gCz7EbtDCk-",
+      "publishedAssertions": 10,
+      "knowledgeSha256": "29b3e58d6ad9a32bed34eaab4a3c9d660a0585c31f342f3a8a0bec50021351f7",
+      "inferenceBinarySha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "receiptSha256": "df6bc5031f8ab943d756ab3109826c753f9eb2a6ce0cbc335f5bcb61e3101a35",
+      "scores": {
+        "normal/OWNER": {
+          "correct": 6,
+          "total": 8,
+          "medianEndToEndMs": 93.5,
+          "providerCalls": 3,
+          "reportedInputTokens": 883,
+          "reportedOutputTokens": 174,
+          "traces": 3,
+          "tracedToolOperations": {},
+          "tracedRetrievalOperations": 2,
+          "selectedKnowledgeIds": 0,
+          "missed": [
+            "A3",
+            "A4"
+          ],
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 3
+          }
+        },
+        "normal/SHOP": {
+          "correct": 6,
+          "total": 8,
+          "medianEndToEndMs": 19.0,
+          "providerCalls": 2,
+          "reportedInputTokens": 504,
+          "reportedOutputTokens": 156,
+          "traces": 2,
+          "tracedToolOperations": {},
+          "tracedRetrievalOperations": 2,
+          "selectedKnowledgeIds": 0,
+          "missed": [
+            "A3",
+            "A4"
+          ],
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 2
+          }
+        },
+        "supplied/OWNER": {
+          "correct": 6,
+          "total": 8,
+          "medianEndToEndMs": 98.5,
+          "providerCalls": 3,
+          "reportedInputTokens": 883,
+          "reportedOutputTokens": 157,
+          "traces": 3,
+          "tracedToolOperations": {},
+          "tracedRetrievalOperations": 2,
+          "selectedKnowledgeIds": 0,
+          "missed": [
+            "A3",
+            "A4"
+          ],
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 3
+          }
+        },
+        "supplied/SHOP": {
+          "correct": 6,
+          "total": 8,
+          "medianEndToEndMs": 7.5,
+          "providerCalls": 2,
+          "reportedInputTokens": 504,
+          "reportedOutputTokens": 138,
+          "traces": 2,
+          "tracedToolOperations": {},
+          "tracedRetrievalOperations": 2,
+          "selectedKnowledgeIds": 0,
+          "missed": [
+            "A3",
+            "A4"
+          ],
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 2
+          }
+        }
+      },
+      "form": "Form 9 transfer",
+      "use": "regression",
+      "normalThresholdMet": false,
+      "gradingReceiptSha256": "2136265650ed24c65252c90d1c51b68d244cedb7b20e3225e26126335fcc0d92"
+    },
+    {
+      "applicationCommit": "1529a813ba6ca85983098c73847fe6c50de063b4",
+      "buildId": "kDrx5ekrR_gCz7EbtDCk-",
+      "publishedAssertions": 10,
+      "knowledgeSha256": "29b3e58d6ad9a32bed34eaab4a3c9d660a0585c31f342f3a8a0bec50021351f7",
+      "inferenceBinarySha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "receiptSha256": "330af107f5701bfa1526a7dd654933c3ae97abf24c6eed5803c1ec301ee21181",
+      "scores": {
+        "normal/OWNER": {
+          "correct": 4,
+          "total": 8,
+          "medianEndToEndMs": 1345.5,
+          "providerCalls": 5,
+          "reportedInputTokens": 1386,
+          "reportedOutputTokens": 310,
+          "traces": 5,
+          "tracedToolOperations": {},
+          "tracedRetrievalOperations": 4,
+          "selectedKnowledgeIds": 0,
+          "missed": [
+            "A1",
+            "A3",
+            "A4",
+            "A7"
+          ],
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 5
+          }
+        },
+        "normal/SHOP": {
+          "correct": 4,
+          "total": 8,
+          "medianEndToEndMs": 665.5,
+          "providerCalls": 4,
+          "reportedInputTokens": 1007,
+          "reportedOutputTokens": 304,
+          "traces": 4,
+          "tracedToolOperations": {},
+          "tracedRetrievalOperations": 4,
+          "selectedKnowledgeIds": 0,
+          "missed": [
+            "A1",
+            "A3",
+            "A4",
+            "A7"
+          ],
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 4
+          }
+        },
+        "supplied/OWNER": {
+          "correct": 4,
+          "total": 8,
+          "medianEndToEndMs": 1344.0,
+          "providerCalls": 5,
+          "reportedInputTokens": 1386,
+          "reportedOutputTokens": 310,
+          "traces": 5,
+          "tracedToolOperations": {},
+          "tracedRetrievalOperations": 4,
+          "selectedKnowledgeIds": 0,
+          "missed": [
+            "A1",
+            "A3",
+            "A4",
+            "A7"
+          ],
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 5
+          }
+        },
+        "supplied/SHOP": {
+          "correct": 4,
+          "total": 8,
+          "medianEndToEndMs": 644.5,
+          "providerCalls": 4,
+          "reportedInputTokens": 1007,
+          "reportedOutputTokens": 290,
+          "traces": 4,
+          "tracedToolOperations": {},
+          "tracedRetrievalOperations": 4,
+          "selectedKnowledgeIds": 0,
+          "missed": [
+            "A1",
+            "A3",
+            "A4",
+            "A7"
+          ],
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 4
+          }
+        }
+      },
+      "form": "Form 9 second transfer",
+      "use": "first final-candidate attempt",
+      "normalThresholdMet": false,
+      "gradingReceiptSha256": "ef9e985da9679371b9fc880f9604a7e33f517488289d93e764ed44eebf5bc561"
+    }
+  ]
+}
