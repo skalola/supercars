@@ -65,7 +65,7 @@ export function assessDiagnosticTest(message: string) {
   const changed = response >= 0;
   const title = changed ? p.finding : "The measured response stayed unchanged";
   const detail = changed ? [p.inference, p.limitation, p.nextCheck].join(" ")
-    : p.nonresponse?.detail;
+    : p.nonresponse && [p.nonresponse.detail, p.nonresponse.check ?? p.nextCheck].join(" ");
   if (!detail) return incomplete("MISSING_RESPONSE");
   return { status: "SUPPORTED", principle: p.id, change, response: changed ? response : held, guidance: {
     title, detail, equivalentAnswers: [title], topic: "MEASUREMENT", urgency: "UNDETERMINED", sources: p.sources,

@@ -58,6 +58,16 @@ export const diagnosticBranches = {
     },
   ],
 } as const;
+export function hasDeliveryContext(turns: readonly string[]) {
+  const text = turns.join(". ");
+  const latest = turns.at(-1) ?? "";
+  // Pressure is measured in many unrelated systems. A pump test requires an
+  // identified delivery system, including after a change of topic.
+  const delivery = /\b(?:(?:fuel|rail|hydraulic) (?:line |rail )?(?:pressure|pump|flow|delivery)|pump (?:supply|voltage|current|flow|delivery|pressure))\b/i;
+  const otherSystem = /\b(?:tires?|tyres?|wheels?|compression test|condenser|boost pressure)\b/i;
+  return delivery.test(text) && (!otherSystem.test(latest) || delivery.test(latest)) && !shutdownPressureLoss(text);
+}
+
 export function branchOptions(turns: readonly string[]) {
   const text = turns.join(" ");
   return Object.entries(diagnosticBranches)
@@ -66,7 +76,7 @@ export function branchOptions(turns: readonly string[]) {
         case "loaded_supply":
           return /feed|return|ground|voltage (?:drop|loss)/i.test(text);
         case "delivery":
-          return /pressure|hydraulic|pump/i.test(text) && !shutdownPressureLoss(turns.join(". "));
+          return hasDeliveryContext(turns);
         case "command_feedback":
           return /command|feedback|actuat/i.test(text);
         case "shared_dependency":

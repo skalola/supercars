@@ -11,7 +11,7 @@ export type DiagnosticTestPrinciple = {
   controls: RegExp[];
   response: RegExp;
   contrary: RegExp;
-  nonresponse?: { pattern: RegExp; detail: string };
+  nonresponse?: { pattern: RegExp; detail: string; check?: string };
   finding: string;
   inference: string;
   limitation: string;
@@ -35,7 +35,7 @@ export const diagnosticTestPrinciples: readonly DiagnosticTestPrinciple[] = [
     contrary: /\b(?:compression|reading|pressure)\b[^.;]{0,24}\b(?:unchanged|dropped|fell|lower)\b/,
     nonresponse: {
       pattern: /\b(?:compression|pressure|reading) (?:remained|stayed|was) (?:unchanged|the same)\b/,
-      detail: "Compression stayed the same on the wet retest. This leaves valve or head sealing among the possibilities. Ring leakage can also be present. Have the shop localize the escape path at compression top dead center before selecting a repair.",
+      detail: "Compression stayed the same on the wet retest. This leaves valve or head sealing among the possibilities. Ring leakage can also be present.",
     },
     finding: "Compression increased on the wet retest",
     inference: "Temporary oil sealing makes ring or cylinder-wall leakage more plausible if the cranking conditions were comparable.",
@@ -71,7 +71,8 @@ export const diagnosticTestPrinciples: readonly DiagnosticTestPrinciple[] = [
     contrary: /\b(?:vents?|outlets?|temperature)\b[^.;]{0,22}\b(?:warmer|hotter|stayed warm|unchanged|rose)\b/,
     nonresponse: {
       pattern: /\b(?:vent temperature|outlet temperature|outlet air|vent air|vents) (?:remained|stayed|was|were) (?:unchanged|the same|warm)\b/,
-      detail: "Added airflow produced no observed improvement in vent cooling. Check whether the test actually increased airflow through the condenser and compare the fitted system’s pressures and outlet temperature at the specified load.",
+      detail: "Added airflow produced no observed improvement in vent cooling.",
+      check: "Check whether the test actually increased airflow through the condenser and compare the fitted system’s pressures and outlet temperature at the specified load.",
     },
     finding: "Cabin cooling improved with added condenser airflow",
     inference: "The response supports checking heat rejection at the condenser under the original operating conditions.",
@@ -91,7 +92,8 @@ export const diagnosticTestPrinciples: readonly DiagnosticTestPrinciple[] = [
     contrary: /\b(?:stayed|remained|stuck|fixed) lean (?:during|through|despite|after)\b|\b(?:no response|failed to respond)\b/,
     nonresponse: {
       pattern: /\b(?:sensor|signal|reading) (?:remained|stayed|was fixed) lean\b/,
-      detail: "The signal stayed lean during the reported enrichment. Verify that the rich mixture reached the monitored bank, then check the sensor signal and circuit using the procedure for that sensor type. A signal fault remains possible.",
+      detail: "The signal stayed lean during the reported enrichment.",
+      check: "Verify that the rich mixture reached the monitored bank, then check the sensor signal and circuit using the procedure for that sensor type. A signal fault remains possible.",
     },
     finding: "The sensor signal responded to enrichment",
     inference: "A response to a known mixture change weakens the hypothesis of a signal fixed lean.",

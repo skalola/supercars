@@ -74,3 +74,15 @@ test("a proposed comparison cannot establish a completed test outcome", () => {
   const review = reviewEngineeringInquiry({ mode: "ENGINEERING_INQUIRY", inquiry: prior + " " + question });
   assert.match(review.result.explanation, /before and after the single change/);
 });
+
+test("matched tire pressure cannot authorize a pump test, even after a fuel-system inquiry", async () => {
+  const { prepareCognitiveSelection, applyCognitiveSelection } = await import("../modules/mechanic-intelligence/domain/cognitive-investigation");
+  const wheel = "The wheel shake persists with tire pressures equal. What should we check?";
+  const fuel = "The fuel pressure drops while the pump is running. What should we check?";
+  for (const turns of [[wheel], [fuel, wheel]]) {
+    const options = prepareCognitiveSelection(turns, [], "SHOP").schema.properties.method.enum;
+    assert.ok(!options.includes("delivery"));
+    assert.equal(applyCognitiveSelection(turns, {method:"delivery", calculation:"none", contradiction:"none", passage:"none", facts:[]}, []), null);
+  }
+  assert.ok(prepareCognitiveSelection([fuel], [], "OWNER").schema.properties.method.enum.includes("delivery"));
+});

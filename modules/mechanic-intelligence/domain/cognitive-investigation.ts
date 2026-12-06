@@ -1,5 +1,4 @@
-import { shutdownPressureLoss } from "./localization-evidence";
-import { branchOptions, reportedResponseMismatch } from "./diagnostic-branches";
+import { branchOptions, hasDeliveryContext, reportedResponseMismatch } from "./diagnostic-branches";
 import { z } from "zod";
 import { calculateEngineering } from "./engineering-tools";
 import { planChoices, type Span } from "./engineering-plan-options";
@@ -49,7 +48,7 @@ export function prepareCognitiveSelection(
     ...(alternatives.length ? { prediction: choice(["none", ...alternatives.map((b) => b.id)]) } : {}),
     ...(linked.length ? { link: choice(["none", ...linked.map((pair) => pair.id)]) } : {}),
     calculation: choice(["none", ...choices]),
-    method: choice(["none", ...Object.keys(cognitiveSkills)]),
+    method: choice(["none", ...Object.keys(cognitiveSkills).filter(method => method !== "delivery" || hasDeliveryContext(turns))]),
     passage: choice(["none", ...passages.map((_, i) => "e" + i)]),
     contradiction: choice(["none", ...conflictCandidates(spans).map((s) => s.id)]),
     facts: {
@@ -159,7 +158,6 @@ export function applyCognitiveSelection(
   if (method === "shared_dependency" && !branchOptions(turns).some((b) => b.method === method)) method = "none";
   if (method === "loaded_supply" && !readings.some((q) => calculateEngineering("convert", [q], "V").ok))
     method = "none";
-  if (method === "delivery" && !/pump|fuel|hydraulic|pressure/i.test(text)) method = "none";
   if (method === "command_feedback" && !/command|request|feedback/i.test(text)) method = "none";
   if (method === "identify_layout" && !/layout|option|diagram|configuration|which|variant/i.test(text))
     method = "none";
@@ -180,7 +178,7 @@ export function applyCognitiveSelection(
     /fuel/i.test(text)
   )
     method = "delivery";
-  if (method === "delivery" && shutdownPressureLoss(turns.join(". "))) method = "none";
+  if (method === "delivery" && !hasDeliveryContext(turns)) method = "none";
   // A request for an arithmetic result alone does not warrant unsolicited diagnostic checks.
   if (
     steps.length &&
