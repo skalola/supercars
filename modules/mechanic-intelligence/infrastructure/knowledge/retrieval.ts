@@ -1,3 +1,4 @@
+import { matchedLoadedPath, voltageBalance } from "../../domain/loaded-path-experience";
 import { readInquiryMessage } from "../../domain/inquiry-context";
 import { workshopComparisonSubject, workshopTheorySubject } from "../../domain/workshop-relationship-index";
 import { operatingPrincipleSubject } from "../../domain/operating-principle-index";
@@ -89,7 +90,7 @@ function access(context: KnowledgeContext) {
     ...(context.variantId ? ["variant:" + context.variantId] : []),
   ];
   const grants = [context.channel, ...(context.provider ? ["PROVIDER_CONTEXT"] : [])];
-  return Prisma.sql`a.status='PUBLISHED' AND a.author NOT LIKE 'policy:objective-conversion-%' AND a.affirmed AND s.active
+  return Prisma.sql`a.status='PUBLISHED' AND a.author NOT LIKE 'policy:objective-conversion-%' AND a.author <> 'policy:loaded-path-v1' AND a.affirmed AND s.active
     AND a.scope IN (${Prisma.join(scopes)}) AND (s."organizationId" IS NULL OR s."organizationId"=${context.tenant ?? null})
     AND a.uses @> ARRAY[${Prisma.join(grants)}]::text[] AND s."approvedUses" @> ARRAY[${Prisma.join(grants)}]::text[]
     AND NOT EXISTS (SELECT 1 FROM "MechanicAssertion" n JOIN "MechanicKnowledgeSource" ns ON ns.id=n."sourceId"
@@ -112,7 +113,8 @@ export async function searchPublished(inquiry: string, context: KnowledgeContext
       AND (upper(a.subject) IN (${ids}) OR upper(a.object) IN (${ids})) ORDER BY a.id LIMIT 6`;
   }
   const kind = manualInquiryKind(inquiry);
-  const comparison = kind === "WORKSHOP_COMPARISON" ? workshopComparisonSubject(inquiry) : undefined;
+  const comparison = kind === "WORKSHOP_COMPARISON" ? workshopComparisonSubject(inquiry)
+    : diagnostic && matchedLoadedPath([inquiry]) ? voltageBalance : undefined;
   if (comparison) {
     if (context.telemetry) context.telemetry.queries++;
     return prisma.$queryRaw<PublishedEdge[]>`SELECT ${projection} FROM "MechanicAssertion" a JOIN "MechanicKnowledgeSource" s ON s.id=a."sourceId"

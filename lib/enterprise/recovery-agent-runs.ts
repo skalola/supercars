@@ -1,3 +1,4 @@
+import { publicPathExercises } from "@/modules/mechanic-intelligence/domain/loaded-path-experience";
 import { cognitiveRevision } from "@/modules/mechanic-intelligence/domain/cognitive-contract";
 import { directUnitConversion } from "@/modules/mechanic-intelligence/domain/engineering-perception";
 import { prepareSharedInquiry } from "@/lib/mechanic-assistant/prepare-shared-inquiry";
@@ -103,11 +104,13 @@ export async function runConsumerMechanicReasoning(input: MechanicRunAdmission, 
 }
 
 // Called by the local, authenticated pilot only after shared safety and capability admission.
-export async function runAdaptiveProviderPilot(admission: MechanicRunAdmission, audience: "CONSUMER" | "SERVICE_SHOP", messages: readonly string[], publicUnitExercise = false) {
-  if (publicUnitExercise && !directUnitConversion(messages)) throw Error("Only public scalar conversions can train this skill");
+export async function runAdaptiveProviderPilot(admission: MechanicRunAdmission, audience: "CONSUMER" | "SERVICE_SHOP", messages: readonly string[], publicExercise: boolean | "LOADED_PATH" = false) {
+  const exercise = publicPathExercises.findIndex(text => messages.length === 1 && text === messages[0]);
+  if (publicExercise === "LOADED_PATH" && exercise < 0) throw Error("Choose a registered public bench exercise");
+  if (publicExercise === true && !directUnitConversion(messages)) throw Error("Only public scalar conversions can train this skill");
   const trial = await prepareSharedInquiry(messages, audience, admission.organizationId);
   if (!trial.input) return { result: { guidance: trial.guidance }, providerRequests: 0, promptTokens: 0, completionTokens: 0 };
-  const source = { version: "adaptive-lab-v1:" + MECHANIC_REASONING_REVISION, ...(publicUnitExercise ? {purpose:"OBJECTIVE_PUBLIC_UNIT_LAB"} : {}), records: [] };
+  const source = { version: "adaptive-lab-v1:" + MECHANIC_REASONING_REVISION, ...(publicExercise === "LOADED_PATH" ? {purpose:"PUBLIC_LOADED_PATH_EXERCISE", exercise} : publicExercise ? {purpose:"OBJECTIVE_PUBLIC_UNIT_LAB"} : {}), records: [] };
   const model = configuredGroqModel();
   return runMeteredMechanic({ ...admission, model, source, adminEvaluation: true,
     idempotencyKey: "adaptive-pilot:" + fingerprint([admission.actorUserId, admission.idempotencyKey]),
@@ -139,7 +142,7 @@ async function runMeteredMechanic(execution: RecoveryRunInput & { source: Source
     reserve: async (tokens: number) => { await reserveProviderCall(run.value.id, tokens); reserved = tokens; },
   };
   const evaluation = prepared.mode === "REASONING"
-    ? await evaluateMechanicReasoningTrial(prepared.trial, reservation, Boolean(comparison), prepared.retrieval)
+    ? await evaluateMechanicReasoningTrial(prepared.trial, reservation, Boolean(comparison), prepared.retrieval, execution.organizationId)
     : await evaluateMechanicProviderTrial(prepared.trial, reservation);
   const {guidance,decision,usage,issue,retryAt}=evaluation;
   const result = { guidance, decision, ...("trace" in evaluation && evaluation.trace ? {reasoningTrace:{...evaluation.trace,executionClass:execution.adminEvaluation?"EVALUATION":execution.credential?.environment==="test"?"SANDBOX":execution.credential?"PARTNER_INQUIRY":"OWNER_INQUIRY"}} : {}), ...(issue ? { issue } : {}), ...(comparison ? { comparison } : {}) } as unknown as Prisma.InputJsonObject;

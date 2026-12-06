@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
-import { execFileSync } from "node:child_process";
+import { installLocalCognitiveProvider } from "./local-cognitive-provider";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { getE2eEnvironment } from "../e2e/environment";
@@ -114,8 +114,6 @@ test("machine acquisition and supplier revision lifecycle preserve exact support
 });
 
 test("public lab experiences publish pressure and volume skills and both actual services reuse them", async (t) => {
-  const binary = process.env.COGNITIVE_LOCAL_MODEL;
-  assert.ok(binary, "Supply the compiled on-device inference driver for this benchmark");
   Object.assign(process.env, getE2eEnvironment().env, {
     MECHANIC_KNOWLEDGE_GRAPH: "1",
     MECHANIC_PROCEDURAL_REUSE: "0",
@@ -146,30 +144,7 @@ test("public lab experiences publish pressure and volume skills and both actual 
     manufacturerSlugs: ["*"],
     scopes: ["mechanic:read" as const],
   };
-  t.mock.method(globalThis, "fetch", async (url: RequestInfo | URL, options?: RequestInit) => {
-    assert.equal(String(url), "https://api.groq.com/openai/v1/chat/completions");
-    const request = JSON.parse(String(options?.body));
-    const reply = JSON.parse(
-      execFileSync(binary, [], {
-        input:
-          JSON.stringify({
-            schema: request.response_format.json_schema.schema,
-            system: request.messages[0].content,
-            user: request.messages[1].content,
-          }) + "\n",
-        encoding: "utf8",
-        timeout: 90000,
-      }),
-    );
-    return Response.json({
-      choices: [{ message: { content: reply.raw } }],
-      usage: {
-        prompt_tokens: reply.inputTextTokens,
-        completion_tokens: reply.outputTextTokens,
-        total_tokens: reply.inputTextTokens + reply.outputTextTokens,
-      },
-    });
-  });
+  installLocalCognitiveProvider(t);
   const admit = () => ({ organizationId: org, actorUserId: user, idempotencyKey: randomUUID() });
   try {
     await prisma.enterpriseOrganization.create({

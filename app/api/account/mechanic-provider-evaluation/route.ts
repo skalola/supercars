@@ -1,3 +1,4 @@
+import { publicPathExercises } from "@/modules/mechanic-intelligence/domain/loaded-path-experience";
 import { directUnitConversion } from "@/modules/mechanic-intelligence/domain/engineering-perception";
 import { z } from "zod";
 import { auth } from "@/auth";
@@ -15,6 +16,8 @@ const observation = z.string().trim().min(1).max(CONSUMER_GUIDANCE_LIMIT);
 const requestFields = { organizationId: z.string().trim().min(1).max(128), message: observation };
 const requestSchema = z.union([
   z.strictObject(requestFields),
+  z.strictObject({ organizationId:requestFields.organizationId, mode:z.literal("PUBLIC_LOADED_PATH_EXERCISE"),
+    exercise:z.number().int().min(0).max(publicPathExercises.length - 1), audience:z.enum(["CONSUMER","SERVICE_SHOP"]) }),
   z.strictObject({ ...requestFields, mode:z.literal("PUBLIC_UNIT_EXERCISE"), audience:z.enum(["CONSUMER","SERVICE_SHOP"]) }),
   z.strictObject({ mode: z.literal("ADAPTIVE"), organizationId: requestFields.organizationId,
     executeProvider: z.boolean().default(false),
@@ -49,6 +52,12 @@ export async function POST(request: Request) {
     return Response.json(reviewActuatorInput(parsed.data), { headers });
   }
   try {
+    if ("mode" in parsed.data && parsed.data.mode === "PUBLIC_LOADED_PATH_EXERCISE") {
+      const {organizationId, exercise, audience} = parsed.data;
+      const result = await runAdaptiveProviderPilot({organizationId, actorUserId:userId, idempotencyKey:key.data},
+        audience, [publicPathExercises[exercise]], "LOADED_PATH");
+      return Response.json(result,{headers});
+    }
     if ("mode" in parsed.data && parsed.data.mode === "PUBLIC_UNIT_EXERCISE") {
       const {message, organizationId, audience} = parsed.data;
       if (!directUnitConversion([message])) return reject("STANDALONE_PUBLIC_UNIT_EXERCISE_REQUIRED",422);

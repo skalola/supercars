@@ -123,6 +123,7 @@ type Calculation = {
   value: number;
   unit: string;
   formula: string;
+  voltageLoss?: { supply: number; ground: number };
   assumption: string;
   text: string;
 };
@@ -207,6 +208,7 @@ export function executeCognitivePlan(
         value,
         unit: "V",
         formula: "Vload = Vfeed − Vreturn",
+        voltageLoss: { supply: feed, ground },
         assumption: cognitiveSkills.loaded_supply.condition,
         text: `Voltage across the load is ${value} V. Supply-side loss is ${feed} V and return-side loss is ${ground} V. ${feed === ground ? "The losses are equal." : (feed > ground ? "Supply" : "Return") + " wiring accounts for the larger loss."}`,
       });

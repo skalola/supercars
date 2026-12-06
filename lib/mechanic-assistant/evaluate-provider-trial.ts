@@ -45,7 +45,7 @@ function comparisonFallback(observations: readonly string[]) {
 
 /** The caller owns reservation settlement. */
 export async function evaluateMechanicReasoningTrial(trial: ReturnType<typeof prepareMechanicReasoningTrial>, execution: ProviderReservation,
-  controlledComparison = false, retrieval?: { configuration?: FactoryDiagnosticConfiguration }) {
+  controlledComparison = false, retrieval?: { configuration?: FactoryDiagnosticConfiguration }, tenant?: string) {
   const { guidance, input } = trial;
   if (!input) return { guidance, decision: "DETERMINISTIC" as const, usage: undefined, issue: undefined, retryAt: undefined };
   try {
@@ -54,7 +54,7 @@ export async function evaluateMechanicReasoningTrial(trial: ReturnType<typeof pr
       const retrieved = (input.passages ?? []).flatMap(p=>(p.assertionIds ?? []).map(id=>({id,revision:p.sourceRevision})));
       if (!controlledComparison && process.env.MECHANIC_PROCEDURAL_REUSE === "1") {
         const { reuseObjectiveSkill } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/procedural-consolidation");
-        const reuse = await reuseObjectiveSkill(input.observations, input.passages ?? [], input.cognitive, () => {retrievalOperations++;});
+        const reuse = await reuseObjectiveSkill(input.observations, input.passages ?? [], input.cognitive, () => {retrievalOperations++;}, tenant);
         if (reuse) {
           const presented = presentEngineeringInquiry(reuse.plan, guidance.urgency, input.observations);
           return { ...presented, trace:{ ...presented.trace, mode:"VALIDATED_PROCEDURE", skillId:reuse.skillId,

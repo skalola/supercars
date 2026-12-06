@@ -469,3 +469,67 @@ test("shop replays a workshop correction, topic switch and urgent update within 
     await db.$disconnect();
   }
 });
+
+test("published loaded-path procedure answers a mobile owner and a metered shop from the same evidence", async ({page, baseURL}) => {
+  test.skip(!process.env.COGNITIVE_LOCAL_MODEL || process.env.E2E_REUSE_SERVER !== "1" ||
+    process.env.MECHANIC_PROCEDURAL_REUSE !== "1", "Requires the local inference assessment server");
+  const {getE2eEnvironment} = await import("./environment");
+  process.env.DATABASE_URL = getE2eEnvironment().databaseUrl;
+  const {PASSWORD, USERS} = await import("./fixtures");
+  const {createRequire} = await import("node:module");
+  const load = createRequire(__filename);
+  const {workshopRelationships} = load("../../modules/mechanic-intelligence/infrastructure/knowledge/workshop-relationships") as typeof import("../../modules/mechanic-intelligence/infrastructure/knowledge/workshop-relationships");
+  const {consolidatePathRuns, withdrawPathSkill} = load("../../modules/mechanic-intelligence/infrastructure/knowledge/loaded-path-skill") as typeof import("../../modules/mechanic-intelligence/infrastructure/knowledge/loaded-path-skill");
+  const panel = load("../../examples/mechanic-training/adaptive-implementation/loaded-path-transfer.json") as typeof import("../../examples/mechanic-training/adaptive-implementation/loaded-path-transfer.json");
+  const db = fixtureDatabase(), organizationId = process.env.MECHANIC_CONSUMER_REASONING_ORGANIZATION_ID!;
+  const login = async (user: string) => {
+    await page.goto("/login?returnTo=%2Fmechanic");
+    await page.getByRole("textbox", {name:"Username or email"}).fill(user);
+    await page.getByLabel("Password",{exact:true}).fill(PASSWORD);
+    await page.getByRole("button",{name:"Sign in",exact:true}).click();
+    await page.waitForURL("**/mechanic");
+  };
+  let skillId: string | undefined;
+  let createdOrg = false;
+  try {
+    const headers = await setupPartner(db, organizationId, "mechanic:read", "mechanic.engineering.review", 1);
+    createdOrg = true;
+    await db.enterpriseOrganizationMembership.create({data:{organizationId,userId:USERS.revokedAdmin.id,role:"DEVELOPER"}});
+    await workshopRelationships(true);
+    const edge = await db.mechanicAssertion.findFirstOrThrow({where:{subject:"principle:series-voltage-balance",source:{code:"scd-workshop-relationships"}}});
+    await login(USERS.revokedAdmin.username);
+    const ids: string[] = [];
+    for (const exercise of [0,1]) {
+      const result = await page.request.post("/api/account/mechanic-provider-evaluation",{
+        headers:{origin:new URL(baseURL!).origin,"Idempotency-Key":randomUUID()},
+        data:{mode:"PUBLIC_LOADED_PATH_EXERCISE",audience:"CONSUMER",organizationId,exercise}});
+      expect(result.status()).toBe(200);
+      const body = await result.json();
+      expect(body.providerRequests).toBe(1);
+      ids.push(body.runId);
+    }
+    await consolidatePathRuns(organizationId,ids,edge.id,"PROPOSE");
+    skillId = (await consolidatePathRuns(organizationId,ids,edge.id,"PUBLISH")).id;
+    await page.context().clearCookies();
+    await page.setViewportSize({width:375,height:740});
+    await login(USERS.owner.username);
+    await page.getByRole("textbox",{name:"What’s happening with your car?"}).fill(panel[0].question);
+    const finished = page.waitForResponse(r => r.url().endsWith("/api/mechanic/reason"));
+    await page.getByRole("button",{name:"Send message"}).click();
+    const owner = await (await finished).json();
+    expect(owner.decision).toBe("REASONED");
+    await expect(page.getByRole("log")).toContainText("Supply wiring accounts for the larger loss.");
+    const run = await db.enterpriseRecoveryAgentRun.findUniqueOrThrow({where:{id:owner.runId}});
+    expect(run).toMatchObject({providerRequests:0,result:{reasoningTrace:{skillId,mode:"VALIDATED_PROCEDURE"}}});
+    const shop = await page.request.post(evaluate,{headers,data:{product:"MECHANIC",vehicle,
+      input:{mode:"ENGINEERING_INQUIRY",inquiry:panel[1].question}}});
+    expect(shop.status()).toBe(200);
+    expect(await shop.json()).toMatchObject({usage:{units:1},data:{providerRequests:0,
+      result:{disposition:"ANSWERED",answer:expect.stringContaining("Return wiring accounts for the larger loss.")},
+      trace:{skillId,mode:"VALIDATED_PROCEDURE"}}});
+  } finally {
+    if (skillId) await withdrawPathSkill(skillId);
+    if (createdOrg) await db.enterpriseOrganization.deleteMany({where:{id:organizationId}});
+    await db.$disconnect();
+  }
+});

@@ -1,3 +1,5 @@
+import { matchedLoadedPath, voltageBalance } from "../../domain/loaded-path-experience";
+import { applyStoredPathProgram, pathSkill, pathPolicy } from "./loaded-path-skill";
 import { directUnitConversion } from "../../domain/engineering-perception";
 import { Prisma } from "@prisma/client";
 import { z } from "zod";
@@ -161,31 +163,43 @@ export async function reuseObjectiveSkill(
   passages: readonly KnowledgePassage[],
   audience: "OWNER" | "SHOP",
   onLookup?: () => void,
+  tenant?: string,
 ) {
   const units = directUnitConversion(turns);
   const candidates = passages.flatMap((p) => p.assertionIds ?? []);
-  if (!units || !candidates.length) return null;
+  if (!candidates.length) return null;
+  const path = !units && passages.some(p => p.relation?.subject === voltageBalance) ? matchedLoadedPath(turns) : undefined;
+  if (!units && !path) return null;
+  const subject = units ? skillSubject(units.from, units.to) : pathSkill;
+  const evidence = units ? Prisma.sql`e.author='policy:engineering-units-v1' AND src.code<>'synthetic-bench-metrology'`
+    : Prisma.sql`e.author='policy:workshop-relationships-v1' AND e.subject=${voltageBalance} AND e.predicate='DEPENDS_ON'
+      AND e.object='principle:common-series-path' AND src.code='scd-workshop-relationships' AND src.revision='1'
+      AND s."reviewNote"::jsonb ->> 'evidenceId' = e.id AND s."reviewNote"::jsonb ->> 'edition' = src.revision`;
   const channel = audience === "OWNER" ? "CONSUMER_DISPLAY" : "B2B_API";
   onLookup?.();
-  const [binding] = await prisma.$queryRaw<{ id: string; revision: number; evidence: string; edition: string }[]>`
-    SELECT s.id,s.revision,e.id AS evidence,src.revision AS edition FROM "MechanicAssertion" s JOIN "MechanicAssertion" e ON e."sourceId"=s."sourceId" AND e.subject=s.object
+  const [binding] = await prisma.$queryRaw<{ id: string; revision: number; evidence: string; edition: string; program:unknown }[]>`
+    SELECT s.id,s.revision,e.id AS evidence,src.revision AS edition,
+      ${units ? Prisma.sql`NULL::jsonb` : Prisma.sql`s."reviewNote"::jsonb -> 'program'`} AS program FROM "MechanicAssertion" s JOIN "MechanicAssertion" e ON e."sourceId"=s."sourceId" AND e.subject=s.object
     JOIN "MechanicKnowledgeSource" src ON src.id=e."sourceId"
-    WHERE e.id IN (${Prisma.join(candidates)}) AND s.subject=${skillSubject(units.from, units.to)} AND s.author=${policy} AND s.status='PUBLISHED' AND s.reviewer IS NULL AND s."reviewedAt" IS NOT NULL AND s.affirmed AND s.scope='general'
-    AND e.status='PUBLISHED' AND e.affirmed AND e.author='policy:engineering-units-v1'
-    AND src.active AND src."organizationId" IS NULL AND src.code<>'synthetic-bench-metrology'
+    WHERE e.id IN (${Prisma.join(candidates)}) AND s.subject=${subject} AND s.author=${units ? policy : pathPolicy} AND s.status='PUBLISHED' AND s.reviewer IS NULL AND s."reviewedAt" IS NOT NULL AND s.affirmed AND s.scope='general'
+    AND s.predicate='EXPLAINED_BY' AND e.status='PUBLISHED' AND e.affirmed AND ${evidence}
+    AND src.active AND src."organizationId" IS NULL
+    AND 'PROVIDER_CONTEXT'=ANY(s.uses) AND 'PROVIDER_CONTEXT'=ANY(e.uses) AND 'PROVIDER_CONTEXT'=ANY(src."approvedUses")
     AND ${channel}=ANY(s.uses) AND ${channel}=ANY(e.uses) AND ${channel}=ANY(src."approvedUses")
     AND NOT EXISTS (SELECT 1 FROM "MechanicAssertion" n JOIN "MechanicKnowledgeSource" ns ON n."sourceId"=ns.id
-      WHERE ns.active AND ns."organizationId" IS NULL AND n.status='PUBLISHED' AND NOT n.affirmed AND n.subject IN (e.subject,s.subject)
+      WHERE ns.active AND (ns."organizationId" IS NULL OR ns."organizationId"=${audience === "SHOP" ? tenant ?? null : null}) AND n.status='PUBLISHED' AND NOT n.affirmed AND n.subject IN (e.subject,s.subject)
         AND ((n.predicate=e.predicate AND n.object=e.object) OR (n.predicate=s.predicate AND n.object=s.object))) LIMIT 1`;
   if (!binding) return null;
   const idx = passages.findIndex(
     (p) => p.assertionIds?.includes(binding.evidence) && p.sourceRevision === binding.edition,
   );
   if (idx < 0) return null;
+  const calculation = units ? "convert q0 " + units.to : path && applyStoredPathProgram(binding.program,path);
+  if (!calculation) return null;
   const plan = applyCognitiveSelection(
     turns,
     {
-      calculation: "convert q0 " + units.to,
+      calculation,
       method: "none",
       passage: "e" + idx,
       facts: [],
