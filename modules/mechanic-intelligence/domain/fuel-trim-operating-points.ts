@@ -34,7 +34,7 @@ function parsePoint(field: string, bank?: string): Sample | undefined {
   return { value, rpm: speed, bank, unitKnown, steady: /\bsteady\b/.test(text), resolution: 10 ** -(raw.split(".")[1]?.length ?? 0) };
 }
 
-export function fuelTrimOperatingPoints(statements: string[], replyStarts: ReadonlySet<number>): (Pick<ConsumerGuidance, "title" | "detail" | "sources" | "question"> & { confirmation?: string }) | undefined {
+export function fuelTrimOperatingPoints(statements: string[], replyStarts: ReadonlySet<number>, diagnostic = false): (Pick<ConsumerGuidance, "title" | "detail" | "sources" | "question"> & { confirmation?: string }) | undefined {
   const starts = [...replyStarts];
   const initial = starts.length ? statements.slice(0, starts[0]) : statements;
   const incomplete = incompleteFuelTrimRecord(initial, starts.length ? statements.slice(starts[0]) : []);
@@ -44,7 +44,7 @@ export function fuelTrimOperatingPoints(statements: string[], replyStarts: Reado
     const start = starts.find((offset, i) => statements.slice(offset, starts[i + 1])
       .some(line => /%/.test(line) && [...line.matchAll(metricName)].length));
     if (start !== undefined) {
-      return fuelTrimOperatingPoints(statements.slice(start), new Set(starts.filter(offset => offset > start).map(offset => offset - start)));
+      return fuelTrimOperatingPoints(statements.slice(start), new Set(starts.filter(offset => offset > start).map(offset => offset - start)), diagnostic);
     }
   }
   if (statements.some(hasIndividualFuelTrim)) {
@@ -55,7 +55,7 @@ export function fuelTrimOperatingPoints(statements: string[], replyStarts: Reado
       && statements.slice(start, starts[i + 1]).some(line => [...line.matchAll(metricName)].length));
     if (replacement !== undefined) {
       const subsequent = starts.filter(n => n > replacement).map(n => n - replacement);
-      return fuelTrimOperatingPoints(statements.slice(replacement), new Set(subsequent));
+      return fuelTrimOperatingPoints(statements.slice(replacement), new Set(subsequent), diagnostic);
     }
     const comparison = fuelTrimChannelComparison(statements);
     if (comparison) return { ...comparison, sources };
@@ -65,12 +65,17 @@ export function fuelTrimOperatingPoints(statements: string[], replyStarts: Reado
     || initial.some(line => /\b(?:cut off|cropped|missing|unreadable|illegible|unlabeled)\b/.test(line)))) {
     return { ...incomplete, sources };
   }
-  let warmClosedLoop = false;
+  let warmClosedLoop = false, operatingTemperature = false;
   let sameBank = false, comparable = false, total = false;
   const samples: Sample[] = [];
   for (const [index, statement] of statements.entries()) {
     let line = statement.replace(/^(?:scan(?:ner)? log|scan tool data|scan data|fuel trim log):\s*/, "")
       .replace(/\bb([12])\b/g, "bank $1");
+    if (/^at operating temperature(?:,? |$)/.test(line)) {
+      operatingTemperature = true;
+      line = line.replace(/^at operating temperature,? */, "");
+      if (!line) continue;
+    }
     const knownSetup = /^(?:a )?warm (?:gasoline|gas|petrol) engine, (?:in )?closed[- ]loop:\s*/.exec(line);
     if (knownSetup) {
       warmClosedLoop = true;
@@ -132,6 +137,11 @@ export function fuelTrimOperatingPoints(statements: string[], replyStarts: Reado
   const raised = pairs[0]?.raised ?? raisedPoints[0];
   if (!pairs.length && idle && raised) {
     const different = idle.bank && raised.bank && idle.bank !== raised.bank;
+    if (diagnostic && operatingTemperature && samples.length === 2 && !idle.bank && !raised.bank
+      && raised.unitKnown && raised.steady && raised.value >= 0 && idle.value - raised.value > Math.max(idle.resolution, raised.resolution)) {
+      return { title: "Check the conditions behind the higher idle correction",
+        detail: `The reported correction is ${idle.value}% at idle and ${raised.value}% at ${raised.rpm} RPM. First verify that both are the same bank and trim metric on a warm MAF-equipped engine in closed loop. If that pattern repeats under those conditions, check for unmetered intake air downstream of the MAF using the vehicle’s intake leak test. A leak can have a larger proportional effect at idle. These readings alone do not locate a leak.`, sources };
+    }
     return { title: "Compare fuel correction on one bank",
       detail: different ? `The idle reading (${idle.value}%) was from bank ${idle.bank}. The ${raised.rpm}${raised.unitKnown ? " RPM" : " (unit unspecified)"} reading (${raised.value}%) was from bank ${raised.bank}. Changing banks prevents attributing the difference to engine speed.`
         : "The readings do not identify a common bank. Confirm which bank supplied each reading before comparing fuel correction.",

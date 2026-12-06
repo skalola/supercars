@@ -1,3 +1,4 @@
+import { asksForDiagnosticInterpretation, requestedElectricalUnit } from "./engineering-question";
 import { asksAboutSeries } from "./ordered-readings";
 import { calculateEngineering, applicableEngineeringTools } from "./engineering-tools";
 import { engineeringObservations, type NumericObservation } from "./engineering-perception";
@@ -20,6 +21,7 @@ export function planChoices(turns: readonly string[]) {
     spans = evidenceSpans(turns);
   const choices: string[] = [];
   const add = (op: string, ids: string[]) => {
+    if (conflictingUnit) return;
     if (requestedUnit) {
       if (op === "loaded_path" && requestedUnit !== "V") return;
       if (["range", "compare", "max_limit"].includes(op)) {
@@ -62,7 +64,10 @@ export function planChoices(turns: readonly string[]) {
   );
   const to = requested ? canonicalUnit(requested) : undefined;
   const wantsRatio = /\b(?:input.to.output|shaft|gear|speed) ratio\b/i.test(ask) || /\bratio of input.*output\b/i.test(ask);
-  const requestedUnit = to ?? (wantsRatio ? "1" : undefined);
+  const implied = wantsRatio ? "1" : requestedElectricalUnit(ask);
+  const conflictingUnit = to && implied && !calculateEngineering("convert", [{ value: 1, unit: implied }], to).ok;
+  const requestedUnit = to ?? implied;
+  const qualitative = asksForDiagnosticInterpretation(ask);
   const seriesRequest = readings.some(q => q.seriesPosition && q.turn === turns.length - 1) && asksAboutSeries(ask);
   if (readings.length <= 12 && !seriesRequest) {
     if (to)
@@ -145,5 +150,5 @@ export function planChoices(turns: readonly string[]) {
           .some((id) => obsolete.includes(id)),
     );
   }
-  return { choices: valid.slice(0, 42), readings, spans, ref, underLoad, spanOf, label, requestedUnit };
+  return { choices: valid.slice(0, 42), readings, spans, ref, underLoad, spanOf, label, requestedUnit, qualitative };
 }

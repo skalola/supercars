@@ -1,0 +1,8 @@
+{
+  "questionsSha256": "61a46ea9caf21e49cdd9aa75d77976d07ed2917bda9301bcb1423cd9005bc583",
+  "keySha256": "a740d69bfe8e8affd357573612b3c73f1d1ac48d5057339a8590f173b732708d",
+  "minimum": {
+    "OWNER": 8,
+    "SHOP": 8
+  }
+}

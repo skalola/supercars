@@ -96,7 +96,7 @@ export function applyCognitiveSelection(
     })
     .safeParse(raw);
   if (!s.success) return null;
-  const { choices, readings, spans, ref, underLoad, spanOf, requestedUnit } = planChoices(turns);
+  const { choices, readings, spans, ref, underLoad, spanOf, requestedUnit, qualitative } = planChoices(turns);
   const p = s.data;
   const facts: CognitiveFact[] = [];
   const fact = (kind: CognitiveFact["kind"], s: Span | undefined) => {
@@ -199,6 +199,9 @@ export function applyCognitiveSelection(
     passages,
   );
   if (!calculated) return null;
+  // Arithmetic may support an interpretation. A bare number cannot answer a diagnostic request.
+  if (qualitative && calculated.calculations.length && !calculated.conflict && !calculated.check && !calculated.selected.length
+    && !steps.some(step => ["loaded_path", "compare", "max_limit", "range"].includes(step.op))) return null;
   const roleCheck =
     audience === "OWNER" && calculated.check
       ? "Ask a technician to verify the following under the reported conditions. " + calculated.check

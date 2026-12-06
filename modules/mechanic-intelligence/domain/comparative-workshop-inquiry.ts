@@ -1,3 +1,4 @@
+import { asksForDiagnosticInterpretation } from "./engineering-question";
 import { dropoutSamplingInquiry, isDropoutSamplingInquiry } from "./dropout-sampling-inquiry";
 import { isPulsedLoadInquiry, pulsedLoadInquiry } from "./pulsed-load-inquiry";
 import { isSharedCircuitInquiry, sharedCircuitDrop } from "./shared-circuit-drop";
@@ -22,8 +23,9 @@ export function comparativeWorkshopInquiry(report: string, question: string, upd
   const sharedCircuit = isSharedCircuitInquiry(report, question);
   const pulsed = isPulsedLoadInquiry(report, question);
   const sampling = isDropoutSamplingInquiry(report, question);
+  const diagnostic = asksForDiagnosticInterpretation(question);
   if (!sampling && !pulsed && !sharedCircuit && !circuitPair && (!/^(?:what|which|where|why|how|does|did|is|can|could|should|enough)\b/.test(question)
-    || !/\b(?:infer|indicate|suggest|mean|show|conclude|implicate|isolate\w*|cause|prioriti[sz]e|first|check|investigate|tell|follow|explain|narrow|blame|call|prove|compare|trust|pulling|support\w*)\b/.test(question)
+    || !diagnostic && !/\b(?:infer|indicate|suggest|mean|show|conclude|implicate|isolate\w*|cause|prioriti[sz]e|first|check|investigate|tell|follow|explain|narrow|blame|call|prove|compare|trust|pulling|support\w*)\b/.test(question)
     || /\b(?:torque|part number|how much refrigerant|how much does it cost)\b/.test(question))) return;
   const frontPair = /\bfront (?:wheels|tires|tyres|wheel assemblies|(?:wheel|tire|tyre) (?:swap|exchange))\b/.test(report);
   const abbreviatedPull = /\b(?:lf|fl|rf|fr)\b/.test(report) && (/\b(?:pull\w*|drift\w*|tug\w*|wander\w*)\b/.test(report) || /\b(?:before|after)[: ]+(?:l|r|left|right)\b/.test(report));
@@ -33,7 +35,7 @@ export function comparativeWorkshopInquiry(report: string, question: string, upd
     : sharedCircuit ? (statements: string[], starts: ReadonlySet<number>) => sharedCircuitDrop(statements, starts, question)
     : circuitPair ? pairedCircuitDrop
     : /\bcondenser\b/.test(report) ? condenserAirflowComparison
-    : (/\b(?:total|combined) (?:fuel )?(?:trim|correction)\b/.test(report) || hasIndividualFuelTrim(report) || isFuelTrimDocument(report)) ? fuelTrimOperatingPoints : undefined;
+    : (/\b(?:total|combined) (?:fuel )?(?:trim|correction)\b/.test(report) || hasIndividualFuelTrim(report) || isFuelTrimDocument(report)) ? (statements: string[], starts: ReadonlySet<number>) => fuelTrimOperatingPoints(statements, starts, diagnostic) : undefined;
   if (!interpret) return;
   const observations: string[] = [];
   const replyStarts = new Set<number>();

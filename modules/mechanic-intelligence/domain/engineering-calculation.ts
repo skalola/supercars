@@ -1,3 +1,6 @@
+import { requestedElectricalUnit } from "./engineering-question";
+import { calculateEngineering } from "./engineering-tools";
+import { coolingFanCommand } from "./cooling-fan-command";
 import { stationaryRotation } from "./stationary-rotation";
 import { interpretDiagnosticTest } from "./diagnostic-test-interpretation";
 import { localizationEvidence } from "./localization-evidence";
@@ -78,6 +81,11 @@ function resistiveCircuit(report: string, question: string): Result | undefined 
   // "strap" or "cable" can refer back to the one path in the observation.
   const asked = question.replace(/^how many (?:amps|amperes) (?:should i (?:see|measure)|does it draw)\?$/i, "what current is expected?")
     .replace(/^what(?:['’]s| is) (?:its|the) /i, "what ");
+  if (requestedElectricalUnit(question) === "W" && /^(?:what (?:power is it (?:using|drawing)|(?:is (?:its|the) )?(?:electrical )?(?:power|wattage))|how much power does it (?:use|draw))\?$/i.test(question)
+    && circuit.values.voltage !== undefined && circuit.values.current !== undefined) {
+    const watts = calculateEngineering("power", [{ value: circuit.values.voltage, unit: "V" }, { value: circuit.values.current, unit: "A" }]);
+    if (watts.ok) return quantity(watts.value, watts.unit, `At this load, ${circuit.values.voltage} V × ${circuit.values.current} A gives ${watts.value} W.`);
+  }
   const target = /^(?:what|how much) (voltage drop|current|resistance)(?: (?:is expected|is predicted|flows|follows|does it draw|is that|is lost))?(?: (?:when fully on|from ohm['’]s law|through (?:it|the load)|across (?:it|the load)))?\?$/i.exec(asked);
   if (target) return solveCircuit(circuit.values, target[1].toLowerCase());
   const named = /^what(?:['’]s| is) (?:the )?(?:resistance of (?:the )?(.+?)|(.+?)(?:['’]s)? resistance)\?$/i.exec(question);
@@ -99,7 +107,7 @@ function readCircuit(report: string): CircuitObservation | undefined {
     if (voltage?.role !== "voltage" || current?.role !== "current") return;
     return { path: measured[2].toLowerCase(), values: { voltage: voltage.value, current: current.value } };
   }
-  const loadReading = load.exec(report.replace(/^under load,? /i, ""));
+  const loadReading = load.exec(report.replace(/^under load,? /i, "").replace(/(\b(?:v|volts?|mv)) measured (?:directly )?across it$/i, "$1"));
   const operands = loadReading?.[3].split(/ (and(?: (?:carries|has|drops|draws))?|while carrying|across|with|at) /i);
   if (!loadReading || operands?.length !== 3) return;
   const first = electricalReading(operands[0]), second = electricalReading(operands[2]);
@@ -235,7 +243,7 @@ function workshopComparison(report: string, question: string, updates: readonly 
   if (validity) return validity;
   const brake = brakePressureRelief(facts, ask, replies);
   if (brake) return brake;
-  const reviewed = comparativeWorkshopInquiry(facts, ask, replies) ?? cylinderLeakReportInquiry(facts, ask, replies) ?? (!replies.length ? stationaryRotation(facts, ask) ?? unloadedPathReport(facts, ask) : undefined);
+  const reviewed = comparativeWorkshopInquiry(facts, ask, replies) ?? cylinderLeakReportInquiry(facts, ask, replies) ?? (!replies.length ? stationaryRotation(facts, ask) ?? coolingFanCommand(facts, ask) ?? unloadedPathReport(facts, ask) : undefined);
   if (reviewed) return { ...reviewed, topic: "MEASUREMENT" };
   const feedback = !replies.length && workshopDrivetrainFeedback(facts, ask);
   if (feedback) return { ...feedback, topic: "MEASUREMENT", urgency: "UNDETERMINED" };
