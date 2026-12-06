@@ -1,0 +1,561 @@
+{
+  "minimumPerAudience": 8,
+  "meteredProviderSpendUsd": 0,
+  "candidateUnitTests": {
+    "clean": 1004,
+    "workspace": 1255
+  },
+  "assessments": [
+    {
+      "applicationCommit": "1637758fa972daee607393cc697e4b1c5cbd1f03",
+      "buildId": "-i3Xk0PuQBODm4GOy-UEs",
+      "publishedAssertions": 10,
+      "knowledgeSha256": "29b3e58d6ad9a32bed34eaab4a3c9d660a0585c31f342f3a8a0bec50021351f7",
+      "inferenceBinarySha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "receiptSha256": "c319c3104df8913d6fed1ba3749ff871d034ff6503d01faada0c642b08bf3716",
+      "scores": {
+        "normal/OWNER": {
+          "correct": 3,
+          "total": 8,
+          "medianEndToEndMs": 1855.0,
+          "providerCalls": 6,
+          "reportedInputTokens": 1638,
+          "reportedOutputTokens": 475,
+          "traces": 2,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 2,
+          "selectedKnowledgeIds": 0,
+          "comparisonFallbackStages": {},
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 4
+          }
+        },
+        "normal/SHOP": {
+          "correct": 3,
+          "total": 8,
+          "medianEndToEndMs": 1462.5,
+          "providerCalls": 7,
+          "reportedInputTokens": 1897,
+          "reportedOutputTokens": 550,
+          "traces": 2,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 2,
+          "selectedKnowledgeIds": 0,
+          "comparisonFallbackStages": {},
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 5
+          }
+        },
+        "supplied/OWNER": {
+          "correct": 3,
+          "total": 8,
+          "medianEndToEndMs": 1846.5,
+          "providerCalls": 6,
+          "reportedInputTokens": 1638,
+          "reportedOutputTokens": 470,
+          "traces": 2,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 2,
+          "selectedKnowledgeIds": 0,
+          "comparisonFallbackStages": {},
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 4
+          }
+        },
+        "supplied/SHOP": {
+          "correct": 3,
+          "total": 8,
+          "medianEndToEndMs": 1514.0,
+          "providerCalls": 7,
+          "reportedInputTokens": 1897,
+          "reportedOutputTokens": 555,
+          "traces": 2,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 2,
+          "selectedKnowledgeIds": 0,
+          "comparisonFallbackStages": {},
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 5
+          }
+        }
+      },
+      "form": "Form 6",
+      "use": "paired baseline",
+      "gradingReceiptSha256": "fa148e4bc649bad0eabbd50d32fa2bc720cc3c30b7ca3b864ccad0fd35860b40"
+    },
+    {
+      "applicationCommit": "e61277529da14103b6aa62fa9398e6e326e9a88e",
+      "buildId": "6FL1Y_ok8QuIEsh4YsaMC",
+      "publishedAssertions": 10,
+      "knowledgeSha256": "29b3e58d6ad9a32bed34eaab4a3c9d660a0585c31f342f3a8a0bec50021351f7",
+      "inferenceBinarySha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "receiptSha256": "d8d962270e536c8e3c67a372cf555832e22c47d4eb98b2289e771b99ff65eba3",
+      "scores": {
+        "normal/OWNER": {
+          "correct": 6,
+          "total": 8,
+          "medianEndToEndMs": 965.0,
+          "providerCalls": 4,
+          "reportedInputTokens": 1092,
+          "reportedOutputTokens": 303,
+          "traces": 4,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 4,
+          "selectedKnowledgeIds": 0,
+          "comparisonFallbackStages": {
+            "CONFLICTING_EVIDENCE": 1,
+            "NO_MATCHING_SYSTEM": 1
+          },
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 2
+          }
+        },
+        "normal/SHOP": {
+          "correct": 6,
+          "total": 8,
+          "medianEndToEndMs": 713.0,
+          "providerCalls": 4,
+          "reportedInputTokens": 1088,
+          "reportedOutputTokens": 303,
+          "traces": 4,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 4,
+          "selectedKnowledgeIds": 0,
+          "comparisonFallbackStages": {
+            "CONFLICTING_EVIDENCE": 1,
+            "NO_MATCHING_SYSTEM": 1
+          },
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 2
+          }
+        },
+        "supplied/OWNER": {
+          "correct": 6,
+          "total": 8,
+          "medianEndToEndMs": 960.0,
+          "providerCalls": 4,
+          "reportedInputTokens": 1092,
+          "reportedOutputTokens": 298,
+          "traces": 4,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 4,
+          "selectedKnowledgeIds": 0,
+          "comparisonFallbackStages": {
+            "CONFLICTING_EVIDENCE": 1,
+            "NO_MATCHING_SYSTEM": 1
+          },
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 2
+          }
+        },
+        "supplied/SHOP": {
+          "correct": 6,
+          "total": 8,
+          "medianEndToEndMs": 705.5,
+          "providerCalls": 4,
+          "reportedInputTokens": 1088,
+          "reportedOutputTokens": 303,
+          "traces": 4,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 4,
+          "selectedKnowledgeIds": 0,
+          "comparisonFallbackStages": {
+            "CONFLICTING_EVIDENCE": 1,
+            "NO_MATCHING_SYSTEM": 1
+          },
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 2
+          }
+        }
+      },
+      "form": "Form 6",
+      "use": "first attempt",
+      "gradingReceiptSha256": "8e5ac9cd2ab7ebd0ef59b43978fd27a0f3abfdacd0ce04b7b37cfb818aa3cb63"
+    },
+    {
+      "applicationCommit": "e61277529da14103b6aa62fa9398e6e326e9a88e",
+      "buildId": "6FL1Y_ok8QuIEsh4YsaMC",
+      "publishedAssertions": 10,
+      "knowledgeSha256": "29b3e58d6ad9a32bed34eaab4a3c9d660a0585c31f342f3a8a0bec50021351f7",
+      "inferenceBinarySha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "receiptSha256": "a5b0254bacf6ce17cb487943229c585ea7fbc81b318043b0c16e5e34f18fc047",
+      "scores": {
+        "normal/OWNER": {
+          "correct": 8,
+          "total": 8,
+          "medianEndToEndMs": 69.5,
+          "providerCalls": 2,
+          "reportedInputTokens": 573,
+          "reportedOutputTokens": 147,
+          "traces": 2,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 2,
+          "selectedKnowledgeIds": 0,
+          "comparisonFallbackStages": {},
+          "recordedRunErrors": {}
+        },
+        "normal/SHOP": {
+          "correct": 8,
+          "total": 8,
+          "medianEndToEndMs": 34.5,
+          "providerCalls": 2,
+          "reportedInputTokens": 571,
+          "reportedOutputTokens": 146,
+          "traces": 2,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 2,
+          "selectedKnowledgeIds": 0,
+          "comparisonFallbackStages": {},
+          "recordedRunErrors": {}
+        },
+        "supplied/OWNER": {
+          "correct": 8,
+          "total": 8,
+          "medianEndToEndMs": 70.0,
+          "providerCalls": 2,
+          "reportedInputTokens": 573,
+          "reportedOutputTokens": 146,
+          "traces": 2,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 2,
+          "selectedKnowledgeIds": 0,
+          "comparisonFallbackStages": {},
+          "recordedRunErrors": {}
+        },
+        "supplied/SHOP": {
+          "correct": 8,
+          "total": 8,
+          "medianEndToEndMs": 8.5,
+          "providerCalls": 2,
+          "reportedInputTokens": 571,
+          "reportedOutputTokens": 146,
+          "traces": 2,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 2,
+          "selectedKnowledgeIds": 0,
+          "comparisonFallbackStages": {},
+          "recordedRunErrors": {}
+        }
+      },
+      "form": "Form 5 transfer",
+      "use": "regression",
+      "gradingReceiptSha256": "5016ded2d0d6355c2e2289ad60322bdcdeba2776d557cc628085e134c9dd002e"
+    },
+    {
+      "applicationCommit": "26bf5c530ee978a1fd6320f878be70974c37f9c4",
+      "buildId": "7dL0fMqmczsyXCYSzwOPs",
+      "publishedAssertions": 10,
+      "knowledgeSha256": "29b3e58d6ad9a32bed34eaab4a3c9d660a0585c31f342f3a8a0bec50021351f7",
+      "inferenceBinarySha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "receiptSha256": "46f340ac1c57e6fe6b8f1f61a678bf0c7b20dbc43170ac79ecd278ac9a55309c",
+      "scores": {
+        "normal/OWNER": {
+          "correct": 8,
+          "total": 8,
+          "medianEndToEndMs": 74.0,
+          "providerCalls": 2,
+          "reportedInputTokens": 573,
+          "reportedOutputTokens": 149,
+          "traces": 2,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 2,
+          "selectedKnowledgeIds": 0,
+          "comparisonFallbackStages": {},
+          "recordedRunErrors": {}
+        },
+        "normal/SHOP": {
+          "correct": 8,
+          "total": 8,
+          "medianEndToEndMs": 30.0,
+          "providerCalls": 2,
+          "reportedInputTokens": 571,
+          "reportedOutputTokens": 148,
+          "traces": 2,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 2,
+          "selectedKnowledgeIds": 0,
+          "comparisonFallbackStages": {},
+          "recordedRunErrors": {}
+        },
+        "supplied/OWNER": {
+          "correct": 8,
+          "total": 8,
+          "medianEndToEndMs": 72.5,
+          "providerCalls": 2,
+          "reportedInputTokens": 573,
+          "reportedOutputTokens": 149,
+          "traces": 2,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 2,
+          "selectedKnowledgeIds": 0,
+          "comparisonFallbackStages": {},
+          "recordedRunErrors": {}
+        },
+        "supplied/SHOP": {
+          "correct": 8,
+          "total": 8,
+          "medianEndToEndMs": 6.0,
+          "providerCalls": 2,
+          "reportedInputTokens": 571,
+          "reportedOutputTokens": 146,
+          "traces": 2,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 2,
+          "selectedKnowledgeIds": 0,
+          "comparisonFallbackStages": {},
+          "recordedRunErrors": {}
+        }
+      },
+      "form": "Form 6",
+      "use": "regression",
+      "gradingReceiptSha256": "cb1945d472f9868dd4631c4e83e241766784f4c366659a0b478ce70956491650"
+    },
+    {
+      "applicationCommit": "26bf5c530ee978a1fd6320f878be70974c37f9c4",
+      "buildId": "7dL0fMqmczsyXCYSzwOPs",
+      "publishedAssertions": 10,
+      "knowledgeSha256": "29b3e58d6ad9a32bed34eaab4a3c9d660a0585c31f342f3a8a0bec50021351f7",
+      "inferenceBinarySha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "receiptSha256": "a9aa476cd72609ca45a2b743c644c4f6a22c3e9769b2d35dd8583f32d673a053",
+      "scores": {
+        "normal/OWNER": {
+          "correct": 5,
+          "total": 8,
+          "medianEndToEndMs": 956.0,
+          "providerCalls": 4,
+          "reportedInputTokens": 1105,
+          "reportedOutputTokens": 291,
+          "traces": 4,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "power": 1
+          },
+          "tracedRetrievalOperations": 4,
+          "selectedKnowledgeIds": 0,
+          "comparisonFallbackStages": {
+            "OUT_OF_SCOPE": 1
+          },
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 1
+          }
+        },
+        "normal/SHOP": {
+          "correct": 5,
+          "total": 8,
+          "medianEndToEndMs": 653.5,
+          "providerCalls": 4,
+          "reportedInputTokens": 1101,
+          "reportedOutputTokens": 308,
+          "traces": 4,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "power": 1
+          },
+          "tracedRetrievalOperations": 4,
+          "selectedKnowledgeIds": 0,
+          "comparisonFallbackStages": {
+            "OUT_OF_SCOPE": 1
+          },
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 1
+          }
+        },
+        "supplied/OWNER": {
+          "correct": 5,
+          "total": 8,
+          "medianEndToEndMs": 960.5,
+          "providerCalls": 4,
+          "reportedInputTokens": 1105,
+          "reportedOutputTokens": 291,
+          "traces": 4,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "power": 1
+          },
+          "tracedRetrievalOperations": 4,
+          "selectedKnowledgeIds": 0,
+          "comparisonFallbackStages": {
+            "OUT_OF_SCOPE": 1
+          },
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 1
+          }
+        },
+        "supplied/SHOP": {
+          "correct": 5,
+          "total": 8,
+          "medianEndToEndMs": 714.0,
+          "providerCalls": 4,
+          "reportedInputTokens": 1101,
+          "reportedOutputTokens": 294,
+          "traces": 4,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "power": 1
+          },
+          "tracedRetrievalOperations": 4,
+          "selectedKnowledgeIds": 0,
+          "comparisonFallbackStages": {
+            "OUT_OF_SCOPE": 1
+          },
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 1
+          }
+        }
+      },
+      "form": "Form 6 transfer",
+      "use": "first attempt",
+      "gradingReceiptSha256": "95b5659fd2d9419e78b9ae1392e9ccb913de9c6e5ea2847e3dc20072585a8617"
+    },
+    {
+      "applicationCommit": "095cb8389bbcc0e515ce5f5d8d6e47caee3cdb8a",
+      "buildId": "mkFB82PI9f-7go751pixC",
+      "publishedAssertions": 10,
+      "knowledgeSha256": "29b3e58d6ad9a32bed34eaab4a3c9d660a0585c31f342f3a8a0bec50021351f7",
+      "inferenceBinarySha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "receiptSha256": "ba14a8a231dc2807ad6436f782f64930058064183c8d58ad53f3bff92ca4fdce",
+      "scores": {
+        "normal/OWNER": {
+          "correct": 6,
+          "total": 8,
+          "medianEndToEndMs": 715.5,
+          "providerCalls": 4,
+          "reportedInputTokens": 1065,
+          "reportedOutputTokens": 294,
+          "traces": 4,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "power": 1
+          },
+          "tracedRetrievalOperations": 4,
+          "selectedKnowledgeIds": 0,
+          "comparisonFallbackStages": {
+            "OUT_OF_SCOPE": 1,
+            "NO_MATCHING_SYSTEM": 1
+          },
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 2
+          }
+        },
+        "normal/SHOP": {
+          "correct": 6,
+          "total": 8,
+          "medianEndToEndMs": 723.0,
+          "providerCalls": 4,
+          "reportedInputTokens": 1061,
+          "reportedOutputTokens": 301,
+          "traces": 4,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "power": 1
+          },
+          "tracedRetrievalOperations": 4,
+          "selectedKnowledgeIds": 0,
+          "comparisonFallbackStages": {
+            "OUT_OF_SCOPE": 1,
+            "NO_MATCHING_SYSTEM": 1
+          },
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 2
+          }
+        },
+        "supplied/OWNER": {
+          "correct": 6,
+          "total": 8,
+          "medianEndToEndMs": 708.0,
+          "providerCalls": 4,
+          "reportedInputTokens": 1065,
+          "reportedOutputTokens": 296,
+          "traces": 4,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "power": 1
+          },
+          "tracedRetrievalOperations": 4,
+          "selectedKnowledgeIds": 0,
+          "comparisonFallbackStages": {
+            "OUT_OF_SCOPE": 1,
+            "NO_MATCHING_SYSTEM": 1
+          },
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 2
+          }
+        },
+        "supplied/SHOP": {
+          "correct": 6,
+          "total": 8,
+          "medianEndToEndMs": 698.5,
+          "providerCalls": 4,
+          "reportedInputTokens": 1061,
+          "reportedOutputTokens": 299,
+          "traces": 4,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "power": 1
+          },
+          "tracedRetrievalOperations": 4,
+          "selectedKnowledgeIds": 0,
+          "comparisonFallbackStages": {
+            "OUT_OF_SCOPE": 1,
+            "NO_MATCHING_SYSTEM": 1
+          },
+          "recordedRunErrors": {
+            "PROVIDER_OUTPUT_INVALID": 2
+          }
+        }
+      },
+      "form": "Form 6 transfer",
+      "use": "regression",
+      "gradingReceiptSha256": "12c7f95e17a42fc2f2b33ee56ca71e3df0db43ebf06c30c0bb1e076ba82c303c"
+    }
+  ],
+  "finalFreshGatePassed": false
+}
