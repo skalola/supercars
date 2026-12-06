@@ -1,0 +1,24 @@
+{
+  "provider": "Groq",
+  "processKeyPresent": false,
+  "metadata": {
+    "development": {
+      "metadataReadSucceeded": true,
+      "groqKeyListed": false
+    },
+    "preview": {
+      "metadataReadSucceeded": true,
+      "groqKeyListed": false
+    }
+  },
+  "fileKeyPresent": {
+    ".env": false,
+    ".env.local": false,
+    ".env.development.local": false
+  },
+  "productionAccessed": false,
+  "hostedCalls": 0,
+  "status": "BLOCKED",
+  "reason": "No authorized nonproduction Groq credential in current process, local development files, or linked development and preview metadata.",
+  "hostedMeasurements": null
+}
