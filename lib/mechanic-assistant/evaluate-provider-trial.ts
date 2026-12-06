@@ -1,3 +1,5 @@
+import { resolveCircuitRequest } from "@/modules/mechanic-intelligence/domain/circuit-request-result";
+import { resolveQuantityRequest } from "@/modules/mechanic-intelligence/domain/engineering-quantity-request";
 import { measurementSample } from "@/modules/mechanic-intelligence/domain/measurement-sample";
 import { physicalActionSafety, publishSafeGuidance } from "@/modules/mechanic-intelligence/domain/physical-action-safety";
 import { generalExplanationKind, validateGeneralExplanation } from "@/modules/mechanic-intelligence/domain/general-engineering-explanation";
@@ -10,7 +12,7 @@ import {presentEngineeringInquiry, preserveDiagnosticCheck} from "@/modules/mech
 import { planCognitiveInquiry, interpretMechanicObservations, RecoveryAgentProviderError, selectMechanicCheck, type ProviderReservation } from "@/lib/enterprise/recovery-agent-provider";
 import { capabilityAllowed } from "@/modules/intelligence-orchestration/domain/agent-capability-policy";
 import { MECHANIC_GENERAL_PROFILES } from "@/modules/mechanic-intelligence/domain/assistant-profiles";
-import { CONSUMER_GUIDANCE_LIMIT, getConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
+import { CONSUMER_GUIDANCE_LIMIT, getConsumerGuidance, type ConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
 import { applyVehicleReasoning, prepareVehicleReasoning } from "@/modules/intelligence-orchestration/application/reason-about-vehicle";
 import { parseEngineeringApprovals } from "@/modules/mechanic-intelligence/application/engineering-approval";
 import type { FactoryDiagnosticConfiguration } from "@/modules/mechanic-intelligence/domain/factory-diagnostic-configuration";
@@ -90,6 +92,17 @@ async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof pr
             skillRevision:reuse.skillRevision,...context,retrievalOperations,status:"VALIDATED",reason:"LIVE_SKILL_APPLIED" },
             decision:"REASONED" as const, usage:undefined, issue:undefined, retryAt:undefined };
         }
+      }
+      const resolvedRequest = !controlledComparison && !guidance.nextTest && !guidance.equivalentAnswers?.length
+        ? resolveQuantityRequest(input.observations, input.cognitive) ?? resolveCircuitRequest(input.observations, input.cognitive)
+        : undefined;
+      if (resolvedRequest) {
+        const {title,detail,request,calculations,status} = resolvedRequest;
+        const answer: ConsumerGuidance = {urgency:guidance.urgency,title,detail,sources:[]};
+        return {guidance:answer, trace:{
+          ...context, mode:"VERIFIED_INTERPRETATION", status, request, calculations, knowledge:[],
+          reason:status === "VALIDATED" ? "REQUESTED_RESULT_VERIFIED" : "REQUESTED_RESULT_WITHHELD",
+        }, decision:"REASONED" as const, usage:undefined, issue:undefined, retryAt:undefined};
       }
       const verified = verifiedInterpretation(input.observations, input.passages ?? [], input.cognitive);
       if (verified) {

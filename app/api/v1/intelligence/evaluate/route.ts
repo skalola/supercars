@@ -124,7 +124,17 @@ export async function POST(request: Request) {
         const result=run?.result;
         if(result && typeof result==="object" && !Array.isArray(result) && result.decision==="REASONED" && result.guidance && typeof result.guidance==="object" && !Array.isArray(result.guidance)){
           const g=result.guidance;
-          data={mode:input.mode,providerRequests,result:{disposition:"ANSWERED",answer:g.title,explanation:deterministic.result.disposition === "ANSWERED" ? [g.detail, deterministic.result.answer, deterministic.result.explanation].filter(Boolean).join(" ") : g.detail,nextChecks:g.nextChecks,sources:g.sources},trace:result.reasoningTrace};
+          const trace = result.reasoningTrace;
+          const withheld = trace && typeof trace === "object" && !Array.isArray(trace) &&
+            trace.reason === "REQUESTED_RESULT_WITHHELD" && Array.isArray(trace.calculations) && !trace.calculations.length;
+          if (withheld && deterministic.result.disposition === "ABSTAIN") {
+            data={mode:input.mode,providerRequests,result:{disposition:"ABSTAIN",answer:null,
+              explanation:[g.title,g.detail].filter(Boolean).join(". "),sources:g.sources},trace};
+          } else {
+            data={mode:input.mode,providerRequests,result:{disposition:"ANSWERED",answer:g.title,
+              explanation:deterministic.result.disposition === "ANSWERED" ? [g.detail, deterministic.result.answer, deterministic.result.explanation].filter(Boolean).join(" ") : g.detail,
+              nextChecks:g.nextChecks,sources:g.sources},trace};
+          }
         } else if(run) data={...deterministic,providerRequests};
       } catch(error) {
         if (!(error instanceof RecoveryAgentRunError)) throw error;

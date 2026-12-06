@@ -32,9 +32,12 @@ export async function POST(request: Request) {
     const run = await runConsumerMechanicReasoning({ organizationId, actorUserId, idempotencyKey: idempotencyKey.data }, parsed.data.observations, configuration);
     const result = run?.result;
     if (result && typeof result === "object" && !Array.isArray(result)) {
+      const trace = result.reasoningTrace;
+      const withheld = trace && typeof trace === "object" && !Array.isArray(trace) &&
+        ["MISSING_EVIDENCE", "INVALID_ENGINEERING", "REJECTED_GOVERNED_CLAIM"].includes(String(trace.status));
       return result.decision === "REASONED"
         ? reply({ decision: "REASONED", guidance: result.guidance, runId: run?.runId })
-        : reply({ decision: result.decision === "FALLBACK" ? "FALLBACK" : "DETERMINISTIC" });
+        : reply({ decision: result.decision === "FALLBACK" && !withheld ? "FALLBACK" : "DETERMINISTIC" });
     }
     return reply({ decision: "DETERMINISTIC" });
   } catch (error) {
