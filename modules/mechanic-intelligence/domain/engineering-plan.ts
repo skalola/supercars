@@ -183,7 +183,7 @@ export function executeCognitivePlan(
       if (
         !spec ||
         !facts.some((f) => f.kind === "specification" && f.turn === spec.turn && f.quote.includes(spec.quote)
-          && (operation !== "min_limit" || /\bminimum\b/i.test(f.quote))
+          && (operation !== "min_limit" || /\b(?:minimum|min\.? limit|lower limit)\b/i.test(f.quote))
           && (operation !== "max_limit" || /\b(?:maximum|max|upper limit)\b/i.test(f.quote)))
       )
         return null;
@@ -225,6 +225,11 @@ export function executeCognitivePlan(
         r.value === 0
           ? "The measurement equals the supplied reference."
           : `The measurement is ${Math.abs(r.value)} ${r.unit} ${r.value > 0 ? "above" : "below"} the supplied ${step.op === "max_limit" ? "maximum" : step.op === "min_limit" ? "minimum" : "reference"}.`;
+    if (step.op === "max_limit" || step.op === "min_limit") {
+      const maximum = step.op === "max_limit";
+      const within = maximum ? r.value <= 0 : r.value >= 0;
+      text += ` It ${within ? "meets" : "does not meet"} the supplied ${maximum ? "maximum" : "minimum"}.`;
+    }
     calculations.push({ ...step, ...r, text });
     values.set("r" + i, r);
   }

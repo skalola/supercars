@@ -67,3 +67,15 @@ export function presentEngineeringInquiry(
   };
   return { guidance, trace };
 }
+
+// A validated explanation may supplement an existing diagnostic check. The original check
+// retains its safety and scope; linked repair suggestions never replace it.
+export function preserveDiagnosticCheck(guidance: ConsumerGuidance, presented: ConsumerGuidance,
+  selected: Plan["selected"], hasCalculation: boolean): ConsumerGuidance {
+  if (!guidance.nextTest && !guidance.equivalentAnswers?.length) return presented;
+  const background = selected.filter(p => p.relation && ["PRODUCES","DEPENDS_ON"].includes(p.relation.predicate));
+  const sources = [...(guidance.sources ?? []), ...background.map(p=>p.source)];
+  return {...guidance, detail: [...new Set([hasCalculation ? presented.title : undefined, guidance.detail,
+    ...background.map(p=>p.text)].filter(Boolean))].join(" "),
+    sources:[...new Map(sources.map(s=>[s.href,s])).values()]};
+}

@@ -1,3 +1,6 @@
+import { operatingPrincipleSubject } from "./operating-principle-index";
+import { workshopTheorySubject } from "./workshop-relationship-index";
+import { asksForManualExplanation, manualInquiryKind } from "./manual-grounding";
 import { workshopComparisonPair } from "./workshop-comparison-pair";
 import { orderedReadings } from "./ordered-readings";
 import { canonicalUnit, measurementUnits, type Reading } from "./engineering-units";
@@ -105,6 +108,8 @@ export function cognitiveEligible(
   }
   if (
     audience === "SHOP" ||
+    (turns.length === 1 && asksForManualExplanation(manualInquiryKind(turns[0])) &&
+      !!(operatingPrincipleSubject(turns[0]) || workshopTheorySubject(turns[0]))) ||
     hasEngineeringQuantities(turns) ||
     (/\bconvert\b/i.test(turns.at(-1) ?? "") && engineeringObservations(turns).length > 0)
   )

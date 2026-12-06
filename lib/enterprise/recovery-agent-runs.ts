@@ -147,6 +147,13 @@ export async function runShopEngineeringInquiry(principal: import("@/modules/ent
 async function runMeteredMechanic(execution: RecoveryRunInput & { source: Source; inputHash: string; model: string },
   prepared: PreparedMechanicRun, comparison?: { arm: MechanicEvidenceArm; model: string; inquirySha256: string; evidenceIds: string[]; inputSha256: string }) {
   const run = await reserveRun({ ...execution, provider: "GROQ" });
+  if (run.replayed && prepared.mode === "REASONING" && isRecord(run.value.result) && isRecord(run.value.result.reasoningTrace)) {
+    const trace = run.value.result.reasoningTrace;
+    if (trace.mode === "VERIFIED_INTERPRETATION" && Array.isArray(trace.knowledge)) {
+      const available = new Set(prepared.trial.input?.passages?.flatMap(p=>p.assertionIds ?? []));
+      if (trace.knowledge.some(id=>typeof id !== "string" || !available.has(id))) throw new RecoveryAgentRunError("REVIEW_EVIDENCE_WITHDRAWN",409);
+    }
+  }
   if (run.replayed) return { runId:run.value.id,result: run.value.result, status: run.value.status, replayed: true, providerRequests: run.value.providerRequests, promptTokens: run.value.promptTokens, completionTokens: run.value.completionTokens, totalTokens: run.value.totalTokens, durationMs: run.value.durationMs };
   const started = performance.now();
   let reserved = 0;
@@ -158,8 +165,9 @@ async function runMeteredMechanic(execution: RecoveryRunInput & { source: Source
     : await evaluateMechanicProviderTrial(prepared.trial, reservation);
   const {guidance,decision,usage,issue,retryAt}=evaluation;
   const result = { guidance, decision, ...("trace" in evaluation && evaluation.trace ? {reasoningTrace:{...evaluation.trace,executionClass:execution.adminEvaluation?"EVALUATION":execution.credential?.environment==="test"?"SANDBOX":execution.credential?"PARTNER_INQUIRY":"OWNER_INQUIRY"}} : {}), ...(issue ? { issue } : {}), ...(comparison ? { comparison } : {}) } as unknown as Prisma.InputJsonObject;
-  const localProcedure = "trace" in evaluation && evaluation.trace?.mode === "VALIDATED_PROCEDURE";
-  const accounting = localProcedure ? {provider:"NONE", model:"VALIDATED_PROCEDURE", providerRequests:0, promptTokens:0,
+  const localMode = "trace" in evaluation ? evaluation.trace?.mode : undefined;
+  const localProcedure = localMode === "VALIDATED_PROCEDURE" || localMode === "VERIFIED_INTERPRETATION";
+  const accounting = localProcedure ? {provider:"NONE", model:localMode!, providerRequests:0, promptTokens:0,
     completionTokens:0, totalTokens:0, reservedTokens:0, estimatedCostMicros:0, durationMs:Math.round(performance.now()-started)} : settleUsage(usage, reserved);
   const completed = await finishRun(run.value, execution, { status: "COMPLETED", result, lastErrorCode: issue, retryAt,
     ...accounting, completedAt: new Date() }, localProcedure || Boolean(usage && !usage.unknownUsage));

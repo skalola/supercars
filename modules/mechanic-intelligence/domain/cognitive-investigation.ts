@@ -26,7 +26,7 @@ function linkedGraphPairs(passages: readonly KnowledgePassage[]) {
 function conflictCandidates(spans: readonly Span[]) {
   return spans.filter(
     (s) =>
-      /uncertain|unsure|may have|might have|contradict|conflict|wrong point|wrong reference|cannot both|can.t both|same (?:point|sensor|meter|terminal|test)|which (?:reading|report) is (?:right|correct)/i.test(
+      /uncertain|unsure|may have|might have|contradict|conflict|wrong point|wrong reference|cannot both|can.t both|which (?:reading|report) is (?:right|correct)/i.test(
         s.text,
       ) ||
       (s.turn > 0 && /inconsistent|different reading|disagree|not reproducible/i.test(s.text)),
@@ -138,7 +138,7 @@ export function applyCognitiveSelection(
         (c) => c.startsWith("loaded_path ") && args.every((id) => c.split(" ").slice(1).includes(id)),
       );
       const compared = choices.filter(
-        (c) => /^(compare|max_limit) /.test(c) && args.every((id) => c.split(" ").slice(1).includes(id)),
+        (c) => /^(compare|max_limit|min_limit) /.test(c) && args.every((id) => c.split(" ").slice(1).includes(id)),
       );
       const complete = loaded.length === 1 ? loaded : compared;
       if (complete.length === 1) [op, ...args] = complete[0].split(" ");
@@ -148,7 +148,7 @@ export function applyCognitiveSelection(
       fact("reference", ref);
       fact("condition", underLoad);
     }
-    if (op === "compare" || op === "max_limit")
+    if (op === "compare" || op === "max_limit" || op === "min_limit")
       fact("specification", spanOf(readings.find((q) => q.id === args[1])!));
     const unit = op === "convert" ? args.pop() : requestedUnit;
     steps.push({ op, args, unit });

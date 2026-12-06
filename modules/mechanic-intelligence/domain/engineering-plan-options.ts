@@ -35,7 +35,7 @@ export function planChoices(turns: readonly string[]) {
       || (qualitative && trimInquiry && a.bank && b.bank && a.bank !== b.bank)))) return;
     if (requestedUnit) {
       if (op === "loaded_path" && requestedUnit !== "V") return;
-      if (["range", "compare", "max_limit"].includes(op)) {
+      if (["range", "compare", "max_limit", "min_limit"].includes(op)) {
         const first = readings.find(q => q.id === ids[0])!;
         const compatible = op === "range"
           ? calculateEngineering("convert", [first], requestedUnit)
@@ -124,7 +124,8 @@ export function planChoices(turns: readonly string[]) {
         if (a.spreadLimit || b.spreadLimit || a.id === b.id || !calculateEngineering("difference", [a, b]).ok) continue;
         const spec = spanOf(b);
         if (spec && specific(b) && !specific(a))
-          add(/maximum|max\.? limit|upper limit/i.test(label(b)) ? "max_limit" : "compare", [a.id, b.id]);
+          add(/maximum|max\.? limit|upper limit/i.test(label(b)) ? "max_limit"
+            : /minimum|min\.? limit|lower limit/i.test(label(b)) ? "min_limit" : "compare", [a.id, b.id]);
       }
     for (const tool of applicableEngineeringTools(readings)) {
       if (tool.id === "convert") continue;

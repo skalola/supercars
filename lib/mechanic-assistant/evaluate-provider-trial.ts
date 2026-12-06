@@ -1,6 +1,7 @@
 import { assessDiagnosticTest } from "@/modules/mechanic-intelligence/domain/diagnostic-test-interpretation";
 import "server-only";
-import {presentEngineeringInquiry} from "@/modules/mechanic-intelligence/domain/cognitive-guidance";
+import {verifiedInterpretation} from "@/modules/mechanic-intelligence/domain/verified-interpretation";
+import {presentEngineeringInquiry, preserveDiagnosticCheck} from "@/modules/mechanic-intelligence/domain/cognitive-guidance";
 import { planCognitiveInquiry, interpretMechanicObservations, RecoveryAgentProviderError, selectMechanicCheck, type ProviderReservation } from "@/lib/enterprise/recovery-agent-provider";
 import { capabilityAllowed } from "@/modules/intelligence-orchestration/domain/agent-capability-policy";
 import { MECHANIC_GENERAL_PROFILES } from "@/modules/mechanic-intelligence/domain/assistant-profiles";
@@ -62,15 +63,22 @@ export async function evaluateMechanicReasoningTrial(trial: ReturnType<typeof pr
             decision:"REASONED" as const, usage:undefined, issue:undefined, retryAt:undefined };
         }
       }
+      const verified = verifiedInterpretation(input.observations, input.passages ?? [], input.cognitive);
+      if (verified) {
+        const presented = presentEngineeringInquiry(verified, guidance.urgency, input.observations);
+        presented.guidance = preserveDiagnosticCheck(guidance, presented.guidance, verified.selected, verified.calculations.length > 0);
+        return {...presented,trace:{...presented.trace,mode:"VERIFIED_INTERPRETATION",retrieved,retrievalOperations},
+          decision:"REASONED" as const,usage:undefined,issue:undefined,retryAt:undefined};
+      }
       const {plan,usage}=await planCognitiveInquiry(input,execution);
       const {applyCognitiveSelection}=await import("@/modules/mechanic-intelligence/domain/cognitive-investigation");
       const result=applyCognitiveSelection(input.observations,plan,input.passages ?? [],input.cognitive);
       if(!result)return {guidance,trace:{ ...comparisonFallback(input.observations), retrieved, retrievalOperations },decision:"FALLBACK" as const,usage,issue:"PROVIDER_OUTPUT_INVALID",retryAt:undefined};
       const presented = presentEngineeringInquiry(result,guidance.urgency,input.observations);
       const hasDeterministicCheck = guidance.nextTest || guidance.equivalentAnswers?.length;
-      if (hasDeterministicCheck && !result.calculations.length) return { guidance, decision: "DETERMINISTIC" as const, usage, issue: undefined, retryAt: undefined };
-      if (hasDeterministicCheck) presented.guidance = { ...guidance, detail: [presented.guidance.title, guidance.detail].filter(Boolean).join(" "),
-        sources: [...(guidance.sources ?? []), ...(presented.guidance.sources ?? [])] };
+      if (hasDeterministicCheck && !result.calculations.length && !result.selected.length) return {
+        guidance, trace:{ ...comparisonFallback(input.observations), retrieved, retrievalOperations }, decision:"DETERMINISTIC" as const, usage, issue:undefined, retryAt:undefined };
+      presented.guidance = preserveDiagnosticCheck(guidance, presented.guidance, result.selected, result.calculations.length > 0);
       return {...presented,trace:{...presented.trace, mode:result.linked || (result.method !== "none" && result.selected.length) ? "ASSOCIATIVE" : "BOUNDED_PROVIDER",
         retrieved, retrievalOperations},decision:"REASONED" as const,usage,issue:undefined,retryAt:undefined};
     }
