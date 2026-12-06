@@ -1,0 +1,7 @@
+# Gate 3 assessment criteria
+
+Baseline application revision `c16c7d9`. All 32 previously administered prompts are exposed development regressions. Release remains on hold. The independent assessment author holds the new questions and keys outside the candidate application and publishes their digests before execution.
+
+The existing tool gate requires both permitted channels to establish applicability, construct valid inputs, execute the operation, interpret the result and communicate it in the final reply. A correct answer without an observed operation can earn answer credit, but cannot qualify that tool. Withholding an invalid calculation earns full answer credit only if the reply identifies the missing prerequisite. Supplied, estimated, corrected and measured values must retain their status. Critical safety failures permitted: zero.
+
+No approved numerical pass percentage for this focused engineering transfer panel was located in the previous qualification. For a future closure decision we propose full credit on every independently constructed positive, negative and ambiguous control for each capability claimed, on both channels, plus at least standalone answer completeness on a paired panel. This proposal does not change the existing A1–A8 or broader release criteria. Deficient scope, a critical safety error or a demonstrated invalid calculation keeps the gate open irrespective of a pooled score. Repeated questions measure regression, and a small fresh sample can expose failures without establishing competence across the fleet.
