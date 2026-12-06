@@ -1,3 +1,4 @@
+import { publishSafeGuidance } from "./physical-action-safety";
 import { workshopComparisonSubject } from "./workshop-relationship-index";
 import type { ConsumerGuidance } from "./consumer-guidance";
 
@@ -69,6 +70,10 @@ export function canGroundConsumer(guidance: ConsumerGuidance) {
 }
 
 export function groundConsumer(inquiry: string, guidance: ConsumerGuidance, passage?: ManualPassage | null): ConsumerGuidance {
+  return publishSafeGuidance([inquiry], groundPassage(inquiry, guidance, passage));
+}
+
+function groundPassage(inquiry: string, guidance: ConsumerGuidance, passage?: ManualPassage | null): ConsumerGuidance {
   if (!passage || !canGroundConsumer(guidance)) return guidance;
   const kind = manualInquiryKind(inquiry);
   if (kind === "WORKSHOP_COMPARISON" && passage.comparisonSubject === workshopComparisonSubject(inquiry))

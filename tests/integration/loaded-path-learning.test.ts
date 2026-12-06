@@ -76,7 +76,10 @@ test("two public fan experiences transfer a verified measurement comparison to o
     assert.equal((await consolidatePathRuns(org, ids, edge.id, "PUBLISH")).id, skill.id);
     for (const reuse of [false, true]) {
       process.env.MECHANIC_PROCEDURAL_REUSE = reuse ? "1" : "0";
-      for (const item of panel.filter((p) => p.load !== undefined)) {
+      for (const item of [...panel.filter((p) => p.load !== undefined), {
+        question:"The washer pump is under load. Referenced to the negative battery terminal, the battery reads 14 V, feed reads 13.75 V and return reads 1.5 V. Which side has the larger voltage loss?",
+        load:12.25, supply:0.25, return:1.5, side:"Return",
+      }]) {
         const turns = [item.question];
         for (const audience of ["OWNER", "SHOP"] as const) {
           const start = performance.now();
@@ -117,7 +120,10 @@ test("two public fan experiences transfer a verified measurement comparison to o
         }
       }
     }
-    for (const item of panel.filter((p) => p.eligible === false)) {
+    for (const item of [...panel.filter((p) => p.eligible === false),
+      {question:"The washer pump is commanded on. Referenced to the negative battery terminal, the battery reads 14 V, feed reads 13.75 V and return reads 1.5 V. Which side has the larger voltage loss?"},
+      {question:"The washer pump is under load. Referenced to the negative battery terminal, the battery reads 14 V, feed reads 13.75 V and return reads 16 V. Which side has the larger voltage loss?"},
+    ]) {
       for (const who of ["SHOP", "OWNER"] as const) {
         let queries = 0;
         assert.equal(await reuseObjectiveSkill([item.question], known, who, () => queries++), null);

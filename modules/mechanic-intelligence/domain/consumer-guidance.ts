@@ -1,4 +1,4 @@
-import { physicalActionSafety } from "./physical-action-safety";
+import { physicalActionSafety, publishSafeGuidance } from "./physical-action-safety";
 import { roadNoiseComparison } from "./road-noise-comparison";
 import { readInquiryMessage } from "./inquiry-context";
 import { referencedMeasurement } from "./referenced-measurement";
@@ -117,7 +117,8 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   const referenced = update && latest?.references.length ? referencedMeasurement(latest.references, latest.stem)
     : referencedMeasurement(initial.references, initial.stem, update?.stem);
   const { serviceDecision, ...guidance } = evaluateConsumerGuidance(initial.stem, update?.stem, vehicle, codeCatalog, turns.map(turn => turn.stem), referenced);
-  if (update || !initial.choices || turns.length !== 1 || guidance.question || guidance.urgency === "IMMEDIATE") return guidance;
+  const safe = publishSafeGuidance(turns.map(turn => turn.stem), guidance);
+  if (safe !== guidance || update || !initial.choices || turns.length !== 1 || guidance.question || guidance.urgency === "IMMEDIATE") return safe;
   const choice = chooseExamAnswer(initial.stem, initial.choices, guidance.title, guidance.equivalentAnswers, serviceDecision);
   return choice ? { ...guidance, examChoice: choice, title: choice + ") " + initial.choices[choiceLabels.indexOf(choice)] } : guidance;
 }

@@ -21,9 +21,14 @@ test("control response and support prerequisites apply before diagnosis in both 
 });
 
 test("the answer cannot grant its own support prerequisite", () => {
+  assert.match(physicalActionSafety(["My EV has a warning."], "Unplug the traction battery connector and retest.")?.detail ?? "", /as energized/);
+  assert.equal(physicalActionSafety(["My EV has a warning."], "Do not unplug the traction battery connector."), undefined);
   assert.ok(physicalActionSafety(["My van vibrates."], "Crawl underneath the van; assume it is supported on rated stands."));
   assert.ok(physicalActionSafety(["The truck is supported on stands but one failed."], "Work under the vehicle."));
-  assert.equal(physicalActionSafety(["The truck is supported on rated stands on a level floor."], "Inspect underneath the truck."), undefined);
+  assert.equal(physicalActionSafety(["The truck is supported on rated stands at the specified support points on a level floor."], "Inspect underneath the truck."), undefined);
+  assert.equal(physicalActionSafety(["My car vibrates. Can the shop check under load?"]), undefined);
+  for (const report of ["The car is not supported on stands.", "When the van is supported on stands."])
+    assert.ok(physicalActionSafety([report], "Get under the vehicle to inspect it."));
   assert.equal(physicalActionSafety(["What does the steering wheel angle sensor measure?"]), undefined);
   assert.equal(physicalActionSafety(["A jack came with the vehicle. Where is the owner's manual?"]), undefined);
 });

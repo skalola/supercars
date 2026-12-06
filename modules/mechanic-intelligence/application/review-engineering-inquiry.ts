@@ -1,3 +1,4 @@
+import { physicalActionSafety } from "../domain/physical-action-safety";
 import { continuedWorkshopComparison } from "../domain/workshop-comparison-pair";
 import { workshopComparisonSubject } from "../domain/workshop-relationship-index";
 import { replayMechanicConversation } from "../domain/diagnostic-investigation";
@@ -69,6 +70,17 @@ function evaluateInquiry({ inquiry, followUp }: { inquiry: string; followUp?: st
 }
 
 export function reviewEngineeringInquiry(input: Inquiry, vehicle?: ConfigurationVehicle, retrieve = findArmyManualPassage,
+  conversation = prepareEngineeringConversation(input, vehicle)) {
+  const reviewed = composeEngineeringInquiry(input, vehicle, retrieve, conversation);
+  if (conversation.urgent) return reviewed;
+  const result = reviewed.result;
+  const proposal = [result.answer, result.explanation, ...("nextChecks" in result ? result.nextChecks ?? [] : [])].join(". ");
+  const hazard = physicalActionSafety(conversation.active, proposal);
+  return hazard ? {mode:input.mode, providerRequests:0, result:{disposition:"ANSWERED" as const,
+    answer:hazard.title, explanation:hazard.detail, sources:hazard.sources}} : reviewed;
+}
+
+function composeEngineeringInquiry(input: Inquiry, vehicle?: ConfigurationVehicle, retrieve = findArmyManualPassage,
   conversation = prepareEngineeringConversation(input, vehicle)) {
   const { turns, replay, urgent } = conversation;
   if (urgent) return {mode:input.mode, providerRequests:0, result:{disposition:"ANSWERED" as const,

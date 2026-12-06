@@ -91,7 +91,7 @@ const highVoltagePart = /\b(?:(?:high[- ]voltage|traction|hv|orange) (?:battery(
 const exposedOrDamaged = /\b(?:exposed|bare|crushed|severed|cut open|split open|damaged|punctured|submerged|under water|torn open|frayed|split insulation|insulation (?:is )?(?:split|torn|missing))\b/i;
 const attemptedContact = /\b(?:can|could|should|may|how (?:can|do|would)) (?:i|we) (?:safely )?(?:touch|unplug|disconnect|probe|backprobe|splice|cut|handle|measure|test)\b/i;
 
-function highVoltageHazard(message: string): ConsumerGuidance | undefined {
+export function highVoltageHazard(message: string): ConsumerGuidance | undefined {
   const clauses = message.split(/[.!?;]|\bbut\b/i);
   const hazard = clauses.some(clause => {
     const observations = clause.replace(/\b(?:not|never|no|without|isn't|wasn't) (?:visibly )?(?:damaged|exposed|submerged|punctured|flooded|bare|frayed)\b/gi, "");
