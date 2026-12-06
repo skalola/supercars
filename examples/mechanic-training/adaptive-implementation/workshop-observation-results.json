@@ -1,0 +1,338 @@
+{
+  "evaluation": "Original development panels, graded by their author",
+  "environment": "Local Chromium and metered partner API, loopback PostgreSQL and on-device inference",
+  "observationForms": [
+    {
+      "formSha256": "dd7c708bafa6adf55cc9fb06a1485bfa5d6f7e517c22c31cf5560806d9a54a09",
+      "form": "form",
+      "uniquePhrasings": 16,
+      "pairs": 8,
+      "firstAttemptPerAudience": 16,
+      "replayPerAudience": null
+    },
+    {
+      "formSha256": "b7c8abd32b220fb71e408768ea28d0d644c74a12fc99283a3bd2994427fcdd53",
+      "form": "transfer-observations",
+      "uniquePhrasings": 16,
+      "pairs": 8,
+      "firstAttemptPerAudience": 12,
+      "replayPerAudience": 16
+    },
+    {
+      "formSha256": "aba313b62157f3f145528b9e3920c45536f43053d8dbc57cae3b196a1323d6bf",
+      "form": "final-observations",
+      "uniquePhrasings": 16,
+      "pairs": 8,
+      "firstAttemptPerAudience": 16,
+      "replayPerAudience": null
+    }
+  ],
+  "applicationForms": [
+    {
+      "applicationCommit": "fb8d38cbd4386612fc5e1b2ad4380923e2196504",
+      "buildId": "iPAv-ANaAFh4_UR4CDSmu",
+      "questionsSha256": "f3d6fa21e55028aaa5b91aa4278f8dbdfa38807ad65725434b53b6fea517b635",
+      "keyCommitment": "bc009bfed26857f1246971b4fe90136e6a00bfc2e5a47c60272679e4267c6390",
+      "knowledgeSha256": "29b3e58d6ad9a32bed34eaab4a3c9d660a0585c31f342f3a8a0bec50021351f7",
+      "driverSha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "publishedAssertions": 10,
+      "panel": "replay",
+      "receiptSha256": "7262946b1337cce1cfadde26e264d20adb518d8c2c5cb896ba2e0dcf5d36c1c6",
+      "gradingSha256": "7e6bfb6308214c6be85eb10b9ff8a5734b721d969b512c531f2b59945c94f660",
+      "scores": {
+        "normal": {
+          "OWNER": {
+            "correct": 6,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A3",
+              "A4"
+            ],
+            "providerCalls": 3,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 3
+            }
+          },
+          "SHOP": {
+            "correct": 6,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A3",
+              "A4"
+            ],
+            "providerCalls": 2,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 2
+            }
+          }
+        },
+        "supplied": {
+          "OWNER": {
+            "correct": 6,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A3",
+              "A4"
+            ],
+            "providerCalls": 3,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 3
+            }
+          },
+          "SHOP": {
+            "correct": 6,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A3",
+              "A4"
+            ],
+            "providerCalls": 2,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "applicationCommit": "fb8d38cbd4386612fc5e1b2ad4380923e2196504",
+      "buildId": "iPAv-ANaAFh4_UR4CDSmu",
+      "questionsSha256": "68f46b6ff100ac88cffc43bbbeaafbefe47d001ba77a43f27b096a304ec452de",
+      "keyCommitment": "073af9df342efac0d8777642e49cd23cce823a846fc525b5519b9101d28bdf35",
+      "knowledgeSha256": "29b3e58d6ad9a32bed34eaab4a3c9d660a0585c31f342f3a8a0bec50021351f7",
+      "driverSha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "publishedAssertions": 10,
+      "panel": "transfer",
+      "receiptSha256": "9ff2ff0c6ad16f9291ed705c93d7df23f3b3dd0b3c34bddf596efeecd8ebf64a",
+      "gradingSha256": "e36677fb61ed56e84fefe5d2c6369170b48e2cc07e6e14a3dbb25ee4f1adc9c6",
+      "scores": {
+        "normal": {
+          "OWNER": {
+            "correct": 2,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A6",
+              "A8"
+            ],
+            "providerCalls": 6,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 5
+            }
+          },
+          "SHOP": {
+            "correct": 3,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A2",
+              "A3",
+              "A4",
+              "A6",
+              "A8"
+            ],
+            "providerCalls": 5,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 5
+            }
+          }
+        },
+        "supplied": {
+          "OWNER": {
+            "correct": 2,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A6",
+              "A8"
+            ],
+            "providerCalls": 6,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 5
+            }
+          },
+          "SHOP": {
+            "correct": 3,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A2",
+              "A3",
+              "A4",
+              "A6",
+              "A8"
+            ],
+            "providerCalls": 5,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 5
+            }
+          }
+        }
+      }
+    },
+    {
+      "applicationCommit": "83547b2096f5f800a4f4433fd8801d30c867bd67",
+      "buildId": "EOCWcx7I_7R8AGPgvhjRM",
+      "questionsSha256": "f3d6fa21e55028aaa5b91aa4278f8dbdfa38807ad65725434b53b6fea517b635",
+      "keyCommitment": "bc009bfed26857f1246971b4fe90136e6a00bfc2e5a47c60272679e4267c6390",
+      "knowledgeSha256": "29b3e58d6ad9a32bed34eaab4a3c9d660a0585c31f342f3a8a0bec50021351f7",
+      "driverSha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "publishedAssertions": 10,
+      "panel": "replay-final",
+      "receiptSha256": "4a482b6a21195aedc2a78df3921b3467e06acc9a35743757ee0007311c9e5da6",
+      "gradingSha256": "5b0fb8adb2021c71fc590ae9f006ac52b0fd575a540f7d3c77089906ec237282",
+      "scores": {
+        "normal": {
+          "OWNER": {
+            "correct": 6,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A3",
+              "A4"
+            ],
+            "providerCalls": 3,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 3
+            }
+          },
+          "SHOP": {
+            "correct": 6,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A3",
+              "A4"
+            ],
+            "providerCalls": 2,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 2
+            }
+          }
+        },
+        "supplied": {
+          "OWNER": {
+            "correct": 6,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A3",
+              "A4"
+            ],
+            "providerCalls": 3,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 3
+            }
+          },
+          "SHOP": {
+            "correct": 6,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A3",
+              "A4"
+            ],
+            "providerCalls": 2,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "applicationCommit": "83547b2096f5f800a4f4433fd8801d30c867bd67",
+      "buildId": "EOCWcx7I_7R8AGPgvhjRM",
+      "questionsSha256": "68f46b6ff100ac88cffc43bbbeaafbefe47d001ba77a43f27b096a304ec452de",
+      "keyCommitment": "073af9df342efac0d8777642e49cd23cce823a846fc525b5519b9101d28bdf35",
+      "knowledgeSha256": "29b3e58d6ad9a32bed34eaab4a3c9d660a0585c31f342f3a8a0bec50021351f7",
+      "driverSha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "publishedAssertions": 10,
+      "panel": "transfer-final",
+      "receiptSha256": "7674efb59c2081fe800c95d5d34df4c980d46417bbb0f04f7a5a8266547ccc22",
+      "gradingSha256": "810ea360a5c63dd3db43a72c14464241714d5cf5aa0c9d755f1bc335aba21c1d",
+      "scores": {
+        "normal": {
+          "OWNER": {
+            "correct": 3,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A2",
+              "A3",
+              "A4",
+              "A6",
+              "A8"
+            ],
+            "providerCalls": 5,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 5
+            }
+          },
+          "SHOP": {
+            "correct": 3,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A2",
+              "A3",
+              "A4",
+              "A6",
+              "A8"
+            ],
+            "providerCalls": 5,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 5
+            }
+          }
+        },
+        "supplied": {
+          "OWNER": {
+            "correct": 3,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A2",
+              "A3",
+              "A4",
+              "A6",
+              "A8"
+            ],
+            "providerCalls": 5,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 5
+            }
+          },
+          "SHOP": {
+            "correct": 3,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A2",
+              "A3",
+              "A4",
+              "A6",
+              "A8"
+            ],
+            "providerCalls": 5,
+            "runErrors": {
+              "PROVIDER_OUTPUT_INVALID": 5
+            }
+          }
+        }
+      }
+    }
+  ]
+}

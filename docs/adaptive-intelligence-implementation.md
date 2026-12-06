@@ -17,6 +17,29 @@ The shared engine works locally. It has demonstrated verified acquisition, permi
 
 Seal fresh evaluation material before each implementation batch and reserve separate material for release. Run owner and shop regressions after each batch. The six sprints are a proposed work breakdown. Re-estimate after Sprint 2 from the measured failures. Automated assessment supports the release decision. ASE exam performance, field-verified repair outcomes and competitive parity require separate evidence.
 
+## Sprint 1 implementation — understand the observation
+
+The shared engine records the subject, its reported position, the test, its conditions and the response when it recognizes a workshop observation. Each record and question points back to its turn and exact source characters. A wet compression test that was never performed, a performed test with a missing reading and a wheel visibly staying still produce different records. A rotation listed on an invoice records the service entry without inferring which tires moved.
+
+The first implementation covers identified cylinder compression tests, actuator commands, physical motion, noise under reported road conditions and rotation entries. Both audiences use the same parser. The reasoning prompt adds at most six records and cites existing text spans. The change adds no database reads or provider calls. The deterministic fan and compression checks reuse existing technical references.
+
+On the first transfer check, both reasoning prompts represented 12 of 16 phrasings correctly. Negative past-tense motion and an infinitive command target accounted for all four misses. After normalizing these forms, both passed 16/16 on replay and 16/16 on a separate post-fix phrasing panel. The final pairs are now regression tests. These are observation extraction scores.
+
+Signed-in Chromium and the authenticated partner API exercised two eight-inquiry forms using local inference and isolated PostgreSQL. Each inquiry ran with normal retrieval and again with a reference passage. The scores were the same with the passage in every arm.
+
+| Diagnostic answers | Owner | Shop |
+| --- | ---: | ---: |
+| Previous Form 9 holdout at the start of the sprint | 4/8 | 4/8 |
+| Previous holdout replay with the observation changes | 6/8 | 6/8 |
+| New development form, first attempt | 2/8 | 3/8 |
+| Same development form after correcting owner routing | 3/8 | 3/8 |
+
+The new form exposed an owner routing error. The model subtracted pressures from different cylinders even though the shared deterministic check had rejected that comparison. Marking the finding as incomparable now preserves it through both applications with zero inference calls. Both audiences also passed the fan-command and urgent-brake cases. The five remaining transfer failures involved shaft speeds recorded in different runs, a noise confined to road motion, undocumented tire positions, separate-day electrical readings and fuel trims from different banks. In these cases the local model returned plans the validator rejected, and fallback guidance did not meet the grading criteria.
+
+The final application revision `83547b2` passed the production-mode build, TypeScript, 1,024 clean-export unit tests, and four adjacent Chromium regressions covering brake triage, wheel noise, a mobile cylinder follow-up and metered shop inquiries. The working checkout passed 1,275 unit tests.
+
+Sprint 2 should connect the observed conditions to the prerequisites of each comparison and ask for the specific missing observation. Include corrections and topic changes in that work. The forms are developer-authored and graded, and both are now regression material. The 8/8 fresh-form release gate remains open. [Scored application receipts](../examples/mechanic-training/adaptive-implementation/workshop-observation-results.json) · [Reproducible observation checks](../tests/workshop-observations.test.ts)
+
 ## A1–A8 development Form 9
 
 Both agents reached 8/8 on the targeted comparison form and recovered the previously missed brake triage. On a different transfer form, both scored 3/8. After extending the operating-point check beyond explicit ratio requests, both scored 4/8 on a new eight-question holdout. They handled the separate-day and different-bank readings but missed the cylinder identity, wheel-motion, rotation-record and fan inquiries. Vercel promotion remains gated. [Form 9 assessment and receipts](../examples/mechanic-training/adaptive-implementation/form-9/results.md)
