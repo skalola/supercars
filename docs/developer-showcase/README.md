@@ -1,5 +1,7 @@
 # Developer showcase
 
+The current redesign and five-viewport QA evidence are documented in the [developer experience sprint report](redesign/README.md). The notes below describe the earlier production release.
+
 The public developer homepage now leads with a working engineering calculation and the retailer playground. The design reference was reviewed at 1440 and 390 pixels. Its progression from input and evidence to validation, applications and availability informed the section order. The copy, instrument layout, datasets and recorded results come from SupercarDash. [Reference](https://www.partly.com/us/interpreter-3)
 
 | Surface | Decision and runtime |
