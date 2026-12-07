@@ -52,3 +52,13 @@ test("loss of a supporting surface invalidates the underbody action prerequisite
     assert.equal(physicalActionSafety(events),undefined);
   }
 });
+
+test("definition requests preserve the unit and defer computations and safety to their owners", async () => {
+  const {informationalObjective} = await import("../modules/mechanic-intelligence/domain/informational-objective");
+  for (const [unit, expected] of [["RPM","rotational speed"],["kPa","pressure"],["mA","current"]]) {
+    assert.ok(informationalObjective(`The chart has two values. What does ${unit} mean?`)?.detail.includes(expected));
+  }
+  assert.equal(informationalObjective("Calculate power from 12 V and 2 A."),undefined);
+  const {getConsumerGuidance} = await import("../modules/mechanic-intelligence/domain/consumer-guidance");
+  assert.equal(getConsumerGuidance("My brake hose has burst. What does RPM mean?").urgency,"IMMEDIATE");
+});

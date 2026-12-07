@@ -1,3 +1,4 @@
+import { informationalObjective } from "./informational-objective";
 import { physicalActionSafety, publishSafeGuidance } from "./physical-action-safety";
 import { roadNoiseComparison } from "./road-noise-comparison";
 import { readInquiryMessage } from "./inquiry-context";
@@ -69,6 +70,7 @@ const coolingSource = { label: "Honda owner’s manual example for overheating",
 
 export type ConsumerGuidance = {
   urgency: "IMMEDIATE" | "UNDETERMINED";
+  informationalObjective?: true;
   title: string;
   examChoice?: ExamChoice;
   equivalentAnswers?: readonly string[];
@@ -194,6 +196,8 @@ function evaluateConsumerGuidance(rawSymptom: string, rawFollowUp: string | unde
   if (propulsion?.urgency === "IMMEDIATE") return propulsion;
   const heavyDuty = getJ1939Guidance(rawSymptom, rawFollowUp);
   if (heavyDuty?.urgency === "IMMEDIATE") return heavyDuty;
+  const information = informationalObjective(observations.at(-1) ?? rawSymptom);
+  if (information) return {...information, informationalObjective:true, urgency:"UNDETERMINED", sources:[]};
   const legacy = getLegacyScanGuidance(rawSymptom, rawFollowUp);
   if (legacy) return legacy;
   if (heavyDuty) return heavyDuty;

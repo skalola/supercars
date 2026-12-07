@@ -77,6 +77,7 @@ export async function evaluateMechanicReasoningTrial(trial: ReturnType<typeof pr
 async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof prepareMechanicReasoningTrial>, execution: ProviderReservation,
   controlledComparison = false, retrieval?: { configuration?: FactoryDiagnosticConfiguration }, tenant?: string) {
   const { guidance, input } = trial;
+  if (guidance.informationalObjective) return {guidance, decision:"REASONED" as const, usage:undefined, issue:undefined, retryAt:undefined, trace:{mode:"VERIFIED_INTERPRETATION" as const,status:"VALIDATED" as const,reason:"INFORMATIONAL_OBJECTIVE",calculations:[]}};
   if (!input) return { guidance, decision: "DETERMINISTIC" as const, usage: undefined, issue: undefined, retryAt: undefined };
   try {
     if (input.cognitive) {
