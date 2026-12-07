@@ -45,7 +45,7 @@ async function SandboxSignup({ searchParams, loginOrigin }: { searchParams: Sear
   return (
     <div id="enterprise-signup" className="home-panel home-signup">
       <h3>Set up your sandbox</h3>
-      <p>Get an isolated workspace to run sample inquiries and access test credentials.</p>
+      <p>Get an isolated workspace for sample inquiries and parts inquiry test keys.</p>
       <div className="home-actions">
         {session?.user?.id ? (
           <form action={startEnterpriseWorkspace}>
@@ -155,10 +155,10 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
           <div className="home-container home-section home-integration">
             <div className="home-section-heading">
               <p className="home-overline">Integration</p><h2>Call fitment from your application</h2>
-              <p>Send a VIN and catalog part ID. Use the fitment result, evidence, and unresolved attributes in your own approval flow.</p>
+              <p>Send a VIN and catalog part ID. Use the decision, evidence, and unresolved attributes in your approval flow. Request a key with the <code>fitment:evaluate</code> scope to run this endpoint.</p>
               <div className="home-actions">
                 <a className="home-button home-secondary" href="/developers/docs" data-cta="integration_docs">Read the API docs <span aria-hidden="true">↗</span></a>
-                <a href={signupHref} data-cta="integration_signup">Create a sandbox account</a>
+                <a href="#pilot" data-pilot="api" data-cta="integration_api_access">Request fitment API access</a>
               </div>
               <dl className="home-service-stats">
                 <div><dt>API latency</dt><dd className="home-placeholder">{"{{METRIC: p95 fitment latency}}"}</dd></div>
