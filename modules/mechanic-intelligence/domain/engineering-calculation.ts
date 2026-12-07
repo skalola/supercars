@@ -1,3 +1,4 @@
+import { commandResponseInquiry } from "./command-response-inquiry";
 import { timedVolumeCalculation } from "./timed-volume";
 import { continuedWorkshopComparison } from "./workshop-comparison-pair";
 import { unmatchedOperatingPoint, unmatchedShaftRatio } from "./measurement-sample";
@@ -317,6 +318,8 @@ export function engineeringCalculation(raw: string, previous?: string): Consumer
   if (supply) return supply;
   const fluid = (previous && !raw.includes("?") ? transmissionFluidInquiry(previous, [raw]) : undefined) ?? transmissionFluidInquiry(raw);
   if (fluid) return fluid;
+  const feedback = commandResponseInquiry(raw);
+  if (feedback) return { topic: "MEASUREMENT", urgency: "UNDETERMINED", sources: [], ...feedback };
   const input = splitCalculation(raw);
   if (!input) return interpretDiagnosticTest(raw, previous) ?? (previous ? continueEngineeringCalculation(raw, previous) : undefined);
   const { report, question } = input;

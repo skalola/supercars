@@ -56,7 +56,9 @@ function rotorSpread(report: string, question: string): SeriesReply {
   const cleaned = report.replace(radialPosition, "").replace(locations, "")
     .replace(rotorSubject, "$1 ").replace(/^[\s,.]+/, "").replace(/\s+/g, " ").trim();
   const match = rotorList.exec(cleaned.replace(rotorSuffix, ""));
-  const values = match && readSeries(match[1]);
+  const plain = /^(?:i have (?:brake )?rotor thickness readings of|a (?:brake )?rotor measures) (.+)$/.exec(cleaned);
+  const list = match ?? plain;
+  const values = list && readSeries(list[1]);
   if (!values || !["mm", "in"].includes(values.unit) || values.samples.some(s => s.label || s.value <= 0)) return clarifyRotor;
   const count = points && (pointCount[points[1]] ?? Number(points[1]));
   if (count !== null && Number.isFinite(count) && count !== values.samples.length) return clarifyRotor;
@@ -103,7 +105,8 @@ function wheelOutlier(report: string): SeriesReply {
 }
 
 export function interpretMeasurementSeries(report: string, question: string): SeriesReply | undefined {
-  if (asksSpread.test(question) && /\b(?:rotor|disc|disk)\b/.test(report)) return rotorSpread(report, question);
+  const spreadQuestion = question.replace(/,? and (?:does (?:it|this|that)(?: alone)? (?:warrant replacement|prove the rotor must be replaced)|is replacement justified)\?$/, "?");
+  if ((asksSpread.test(spreadQuestion) || /^(?:what thickness variation did i measure|how much thickness variation is present)\?$/.test(spreadQuestion)) && /\b(?:rotor|disc|disk)\b/.test(report)) return rotorSpread(report, question);
   if (asksSignal.test(question) && /\b(?:wheel[ -]speeds?|abs live data)\b/.test(report)) return wheelOutlier(report);
 }
 

@@ -22,6 +22,15 @@ const asks = /^(?:which statement fits (?:that|this) experiment|what (?:should i
 
 type Exchange = { original: number; other: number; parts: string; result?: number };
 function readExchange(report: string): Exchange | undefined {
+  const persisted = new RegExp(String.raw`^(?:after swapping (?:the )?(${part}) between cylinders? ${number} and ${otherCylinder}|(?:a|the) (${part}) moved from ${cylinder} to ${cylinder})[., ]+(?:under the same load )?(?:the )?misfire (?:remains|stayed|was still) on ${cylinder}(?: under the same (?:conditions|load))?$`).exec(report);
+  if (persisted) {
+    const result = cylinderNumber(persisted[7]);
+    const from = cylinderNumber(persisted[2] ?? persisted[5]);
+    const to = cylinderNumber(persisted[3] ?? persisted[6]);
+    if (result === from || (!persisted[4] && result === to)) {
+      return { original: result, other: result === from ? to : from, parts: persisted[1] ?? persisted[4], result };
+    }
+  }
   const short = stayedAfterExchange.exec(report);
   if (short) return { original: cylinderNumber(short[1]), other: cylinderNumber(short[3]), parts: short[2], result: cylinderNumber(short[1]) };
   const clauses = report.split(/\.\s+|;\s*/);
@@ -65,7 +74,7 @@ function interpretSwap({ original, other, result, parts }: Exchange): Reply | un
 }
 
 export function misfireExchange(report: string, question: string) {
-  if (!asks.test(question)) return;
+  if (!asks.test(question) && !/^(?:what does this tell us about the swapped (?:coil|plug)|does that isolate the moved (?:coil|plug) as the cause)\?$/.test(question)) return;
   const swap = readExchange(report);
   if (swap) return interpretSwap(swap);
 }
