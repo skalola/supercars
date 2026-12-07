@@ -51,16 +51,16 @@ Both surfaces missed the same seven prerequisite items. The [case ledger](../exa
 
 ## Coverage and remaining sprints
 
-The [offline matrix](../examples/mechanic-training/ase-model-based/coverage.json.gz) maps 569 independently worded task entries to scoped assertion or diagnostic family IDs and their evidence, prerequisites, hypotheses, checks and safety fields where recorded. Regenerate it with `node --import tsx scripts/mechanic-transfer/ase-model-coverage.ts`. Missing qualification and tool mappings remain unknown. Of 569 tasks, 105 have explicit partial candidate evidence and 464 need source mapping in this registry. An unmapped task can still have relevant material elsewhere. These numbers measure source traceability, not exam performance.
+The [offline matrix](../examples/mechanic-training/ase-model-based/coverage.json.gz) maps 569 independently worded task entries to scoped assertion or diagnostic family IDs and their evidence, prerequisites, hypotheses, checks and safety fields where recorded. Regenerate it with `node --import tsx scripts/mechanic-transfer/ase-model-coverage.ts`. Missing qualification and tool mappings remain unknown. Of 569 tasks, 112 have explicit partial candidate evidence and 457 need source mapping in this registry. An unmapped task can still have relevant material elsewhere. These numbers measure source traceability, not exam performance.
 
 | Domain | Partial candidates / tasks | Scored inquiries per form |
 | --- | ---: | ---: |
 | A1 | 37/78 | 45 |
 | A2 | 27/63 | 45 |
 | A3 | 7/86 | 40 |
-| A4 | 7/81 | 40 |
+| A4 | 10/81 | 40 |
 | A5 | 6/68 | 45 |
-| A6 | 7/52 | 50 |
+| A6 | 11/52 | 50 |
 | A7 | 7/74 | 50 |
 | A8 | 7/67 | 50 |
 
@@ -98,3 +98,5 @@ The three compressed archives in `examples/mechanic-training/ase-model-based/sup
 ### Sprint 2 source traceability
 
 The offline coverage export now includes the registered references for all 41 mapped diagnostic families. Across those families it preserves 99 distinct source URLs plus each reference's revision, applicability and permitted use. All 569 task rows were compared before and after regeneration and retained their prior status. The source-mapping backlog remains 464 tasks.
+
+Sprint 2 subsequently linked seven previously unmapped tasks to existing evidence: cold tire pressure, balance versus runout, post-service TPMS, intermittent electrical faults, command versus observed lighting output, fuse opening, and schematic return paths. The evidence for the last item covers tracing the shared return during a dropout. Each link remains a partial candidate pending qualification.

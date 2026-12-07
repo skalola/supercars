@@ -12,6 +12,13 @@ export const aseGuide = {
 // A candidate supports a part of this specific task. Other numbering in the
 // same category does not inherit that evidence. Model-specific scope travels with it.
 const taskEvidence: Record<string, string> = {
+  "A4.D.3": "repeated-tire-pressure-loss",
+  "A4.D.9": "rim-runout-indicator-direction",
+  "A4.D.10": "tire-pressure-warning-with-normal-pressure",
+  "A6.A.1": "intermittent-power-loss",
+  "A6.A.7": "lighting-circuit-failure",
+  "A6.A.10": "fuse-repeatedly-opens",
+  "A6.A.11": "intermittent-power-loss",
   "A2.A.25": "transmission-module-replacement-configuration",
   "A2.A.24": "transmission-output-control-independent-feedback",
   "A2.A.23": "matched-shift-feel-command-and-response",
@@ -86,6 +93,7 @@ const taskEvidence: Record<string, string> = {
 
 // Retain the existing diagnostic-family candidate alongside its measurement evidence.
 const supportingAssertions: Record<string, readonly string[]> = {
+  "A4.D.9": ["speed-related-vibration"],
   "A2.A.24": ["transmission-line-pressure-command-and-gauge"],
   "A2.A.23": ["transmission-line-pressure-command-and-gauge", "clutch-apply-pressure-at-shift-point"],
   "A2.A.22": ["shift-flare", "misfire-under-load"],
