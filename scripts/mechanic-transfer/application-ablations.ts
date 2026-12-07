@@ -217,17 +217,27 @@ async function main() {
             }) : [];
             ids = retrieved.flatMap(p => p.assertionIds);
             const passages = retrieved.map(p => p.text);
-            const r = infer(
-              binary,
-              { type: "object", required: ["answer"], properties: { answer: { type: "string" } } },
-              "Answer the vehicle question concisely.",
-              [...item.q, ...passages.map(text => "Authorized reference: " + text)].join("\n"),
-            );
-            answer = JSON.parse(r.raw).answer;
             calls = 1;
-            input = r.inputTextTokens;
-            output = r.outputTextTokens;
-            mode = retrievalOnly ? "MODEL_WITH_RETRIEVAL" : "MODEL_ALONE";
+            try {
+              const r = infer(
+                binary,
+                { type: "object", required: ["answer"], properties: { answer: { type: "string" } } },
+                "Answer the vehicle question concisely.",
+                [...item.q, ...passages.map(text => "Authorized reference: " + text)].join("\n"),
+              );
+              answer = JSON.parse(r.raw).answer;
+              input = r.inputTextTokens;
+              output = r.outputTextTokens;
+              mode = retrievalOnly ? "MODEL_WITH_RETRIEVAL" : "MODEL_ALONE";
+            } catch {
+              // Keep unsuccessful local generations in the assessment denominator.
+              // The driver cannot report token counts for a failed generation.
+              rows.push({arm, audience, domain: item.domain, source: item.source,
+                answer: "", mode: "LOCAL_GENERATION_FAILED", pass: false, calls,
+                input: null, output: null, tools, retrieved: ids, retrievalOperations: telemetry.queries,
+                ms: Math.round(performance.now() - start)});
+              continue;
+            }
           } else {
             const initial = replayMechanicConversation(item.q, {})!.guidance;
             const q = item.q.at(-1)!;
