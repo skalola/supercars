@@ -4,6 +4,7 @@ import examples from "@/examples/parts-pilot/fitment-preview.json";
 import { openSampleWorkspace } from "@/app/developers/demo-workspace";
 import { Choices } from "./Choices";
 import { DocumentPlayground } from "./DocumentPlayground";
+import "./embedded-playground.css";
 
 type Workspace = NonNullable<Awaited<ReturnType<typeof openSampleWorkspace>>>;
 type Answer = {

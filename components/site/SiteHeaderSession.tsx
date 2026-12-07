@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useSelectedLayoutSegment } from "next/navigation";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { signedOutSessionNavigation } from "@/lib/auth/session-context";
 import { useNavigationSession } from "@/components/site/use-navigation-session";
@@ -12,6 +12,11 @@ import {
 } from "@/components/site/navigation-session-cache";
 
 export function SiteHeaderSession() {
+  const segment = useSelectedLayoutSegment();
+  return segment === "developers" ? null : <SessionHeader />;
+}
+
+function SessionHeader() {
   const navigation = useNavigationSession();
   const pathname = usePathname();
   const previousPath = useRef(pathname);

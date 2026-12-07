@@ -3,8 +3,6 @@ import type { ReactNode } from "react";
 import { DeveloperNav } from "@/components/developers/DeveloperNav";
 import { developerOrigin } from "./homepage-config";
 import "./portal.css";
-import "./showcase.css";
-import "./editorial.css";
 import "./homepage.css";
 
 const title = "VIN, parts fitment and automotive intelligence API | SupercarDash Developers";

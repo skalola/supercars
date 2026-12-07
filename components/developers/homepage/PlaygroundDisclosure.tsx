@@ -21,7 +21,7 @@ export function PlaygroundDisclosure({ sample }: { sample?: string }) {
   }, []);
 
   return (
-    <details className="home-disclosure showcase" open={opened} onToggle={(event) => setOpened(event.currentTarget.open)}>
+    <details className="home-disclosure" open={opened} onToggle={(event) => setOpened(event.currentTarget.open)}>
       <summary data-cta="embedded_playground_toggle">Open the playground</summary>
       {opened && <Playground sample={sample} />}
     </details>

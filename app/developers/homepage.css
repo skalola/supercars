@@ -124,10 +124,6 @@
 .home-pilot-grid, .home-pricing { display: grid; gap: .8rem; margin-bottom: 1rem; }
 .home-playground { padding-top: 1.3rem; margin-top: 1.7rem; border-top: 1px solid var(--home-line); }
 .home-playground > p { margin: .4rem 0 .75rem; }
-.home-playground .showcase { max-width: none; padding: 0; margin: 0; }
-.home-playground .showcase .embedded-play { margin: .25rem .6rem .65rem; }
-.home-playground .showcase .embedded-play :is(p,dl) { padding: 0; }
-.home-playground .showcase .embedded-play p { margin-block: .5rem; }
 .home-pricing .home-panel { display: flex; flex-direction: column; align-items: start; gap: .65rem; }
 .home-pricing .home-panel[data-featured=true] { border-color: #a95e6a; }
 .home-pricing .home-panel > p { margin: 0; }

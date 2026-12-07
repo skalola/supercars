@@ -15,7 +15,7 @@ import { startEnterpriseWorkspace } from "./plans/start-workspace";
 type Search = Promise<{ plan?: string | string[]; sample?: string | string[] }>;
 const supportLink = `mailto:${contactEmail}`;
 const footerLinks = [
-  ["Product", [["Fitment resolution", "#product"], ["Benchmarks", "#benchmarks"], ["Playground", "#pilot-demo"], ["API docs", "/developers/docs"]]],
+  ["Product", [["Fitment resolution", "#product"], ["Benchmarks", "#benchmarks"], ["Playground", "#pilot-demo"], ["Workspace", "/developers/console"], ["API docs", "/developers/docs"]]],
   ["Company", [["SupercarDash", "https://supercardash.com"], ["Use cases", "#use-cases"]]],
   ["Security", [["Security posture", "#security"], ["Model card", "#model-card"]]],
   ["Legal", [["Privacy policy", "https://supercardash.com/legal/privacy"], ["Terms of use", "https://supercardash.com/legal/terms"]]],
@@ -109,7 +109,7 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
             </div>
           </div>
           <figure className="home-decision" aria-label="Fitment decision using illustrative application data">
-            <div className="home-decision-head"><span><span className="home-signal" aria-hidden="true" /> Fitment decision</span><span className="home-mono">{fitmentFixture.workOrder}</span></div>
+            <div className="home-decision-head"><span><span className="home-signal" aria-hidden="true" /> Sample fitment decision</span><span className="home-mono">{fitmentFixture.workOrder}</span></div>
             <div className="home-decision-vehicle"><span className="home-overline">Vehicle resolved</span><strong>{fitmentFixture.vehicle.year} {fitmentFixture.vehicle.make} {fitmentFixture.vehicle.model}</strong><span className="home-mono">{fitmentFixture.vehicle.vinLabel}</span></div>
             <div className="home-decision-evidence">
               <div><span>Work order</span><strong>{fitmentFixture.compatiblePackage} brakes</strong></div>
