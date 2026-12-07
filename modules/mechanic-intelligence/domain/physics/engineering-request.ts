@@ -1,3 +1,4 @@
+import { indirectMeasurementGap } from "./indirect-measurement";
 import { electricalDependency } from "./component-binding";
 import {
   engineeringBasis,
@@ -42,6 +43,8 @@ export function resolveEngineeringRequest(
   const scalar = directUnitConversion(turns);
   if (scalar && units[scalar.from] === units[scalar.to]) return;
   const p = describeProblem(turns);
+  const indirect = stage === "G" && indirectMeasurementGap(p);
+  if (indirect) return indirect;
   const dependency = electricalDependency(turns, p.ask, p.target);
   if (dependency && p.explicitRequest && !p.unresolved.length) {
     const quantity = dependency.missing[0];

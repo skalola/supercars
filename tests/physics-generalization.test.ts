@@ -326,3 +326,20 @@ test("both audiences receive the missing moment geometry before any numerical an
     assert.equal(resolveEngineeringRequest(["A perpendicular force of 30 N acts 0.5 m from the pivot. Calculate torque."], audience)?.status, "VALIDATED");
   }
 });
+
+test("an isolated input reading cannot determine a downstream pressure or road speed", () => {
+  for (const audience of ["OWNER", "SHOP"] as const) {
+    for (const [question, requirements] of [
+      ["A pump consumes 300 W of electrical input. Can I infer discharge pressure with no flow data?", ["efficiency", "flow", "inlet pressure"]],
+      ["An engine was at 2600 rpm. Can that alone tell me road speed?", ["ratio", "circumference", "slip"]],
+    ] as const) {
+      const result = resolveEngineeringRequest([question], audience);
+      assert.equal(result?.status, "MISSING_EVIDENCE");
+      for (const word of requirements) assert.ok(result.detail.includes(word));
+      assert.deepEqual(result.calculations, []);
+    }
+    assert.equal(resolveEngineeringRequest(["Can I infer road speed from an engine at 2100 rpm?"], audience)?.status, "MISSING_EVIDENCE");
+    assert.notEqual(resolveEngineeringRequest(["A pump draws 120 W. Why does outlet pressure fluctuate?"], audience)?.title, "The requested pressure cannot be inferred from this reading alone");
+    assert.notEqual(resolveEngineeringRequest(["The pump draws 60 W. Convert that to kW."], audience)?.status, "MISSING_EVIDENCE");
+  }
+});
