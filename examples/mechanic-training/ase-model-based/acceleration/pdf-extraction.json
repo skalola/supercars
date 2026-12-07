@@ -1,0 +1,181 @@
+{
+  "sourceSha256": "8c9fd487d59c3cbaba6ccf5f2a741799ebc73e0d68200d1179478a010280cf4b",
+  "rejectedNegativeControls": 4,
+  "versions": {
+    "pdfplumber": "0.11.9",
+    "pypdfium2": "5.13.0",
+    "docling-parse": "7.28.0"
+  },
+  "checks": [
+    {
+      "page": 276,
+      "box": [
+        314,
+        301,
+        588,
+        331
+      ],
+      "feature": "heading",
+      "expected": "11-11. Ohm\u2019s Law.",
+      "matches": {
+        "pdfium page text": true,
+        "pdfplumber region": true,
+        "docling-parse ordered region": false
+      },
+      "disposition": "QUARANTINE"
+    },
+    {
+      "page": 276,
+      "box": [
+        314,
+        37,
+        588,
+        165
+      ],
+      "feature": "negation",
+      "expected": "do not lose their electrons quite as easily",
+      "matches": {
+        "pdfium page text": true,
+        "pdfplumber region": true,
+        "docling-parse ordered region": true
+      },
+      "disposition": "EXTRACTION_MATCH_ONLY"
+    },
+    {
+      "page": 276,
+      "box": [
+        314,
+        407,
+        589,
+        494
+      ],
+      "feature": "equation",
+      "expected": "E = I x R",
+      "matches": {
+        "pdfium page text": true,
+        "pdfplumber region": true,
+        "docling-parse ordered region": true
+      },
+      "disposition": "EXTRACTION_MATCH_ONLY"
+    },
+    {
+      "page": 276,
+      "box": [
+        314,
+        441,
+        588,
+        525
+      ],
+      "feature": "symbols",
+      "expected": "where E is volts, I is current in amperes, and R is resistance in ohms.",
+      "matches": {
+        "pdfium page text": true,
+        "pdfplumber region": true,
+        "docling-parse ordered region": true
+      },
+      "disposition": "EXTRACTION_MATCH_ONLY"
+    },
+    {
+      "page": 276,
+      "box": [
+        314,
+        516,
+        588,
+        553
+      ],
+      "feature": "inverse equation",
+      "expected": "To find amperage: I = E/R",
+      "matches": {
+        "pdfium page text": false,
+        "pdfplumber region": false,
+        "docling-parse ordered region": false
+      },
+      "disposition": "QUARANTINE"
+    },
+    {
+      "page": 291,
+      "box": [
+        95,
+        432,
+        514,
+        453
+      ],
+      "feature": "table title",
+      "expected": "Table 12-1. Lead-Acid Vs Nickel-Cadmium Batteries.",
+      "matches": {
+        "pdfium page text": true,
+        "pdfplumber region": true,
+        "docling-parse ordered region": true
+      },
+      "disposition": "EXTRACTION_MATCH_ONLY"
+    },
+    {
+      "page": 291,
+      "box": [
+        95,
+        455,
+        514,
+        478
+      ],
+      "feature": "column labels as printed",
+      "expected": "Lead-Acid Nickel Cadium",
+      "matches": {
+        "pdfium page text": true,
+        "pdfplumber region": true,
+        "docling-parse ordered region": true
+      },
+      "disposition": "EXTRACTION_MATCH_ONLY"
+    },
+    {
+      "page": 291,
+      "box": [
+        95,
+        501,
+        514,
+        524
+      ],
+      "feature": "cells by battery type",
+      "expected": "Number of cells 6 10",
+      "matches": {
+        "pdfium page text": false,
+        "pdfplumber region": true,
+        "docling-parse ordered region": true
+      },
+      "disposition": "EXTRACTION_MATCH_ONLY"
+    },
+    {
+      "page": 291,
+      "box": [
+        95,
+        545,
+        514,
+        570
+      ],
+      "feature": "capacity with rate",
+      "expected": "A-hr capacity (5-A rate) 100 70",
+      "matches": {
+        "pdfium page text": false,
+        "pdfplumber region": true,
+        "docling-parse ordered region": true
+      },
+      "disposition": "EXTRACTION_MATCH_ONLY"
+    },
+    {
+      "page": 291,
+      "box": [
+        95,
+        572,
+        514,
+        605
+      ],
+      "feature": "signed temperature and current condition",
+      "expected": "Cranking ability at -40\u00b0F minimum time, at 300-A rate 1.25 5.5",
+      "matches": {
+        "pdfium page text": false,
+        "pdfplumber region": true,
+        "docling-parse ordered region": true
+      },
+      "disposition": "EXTRACTION_MATCH_ONLY"
+    }
+  ]
+}
