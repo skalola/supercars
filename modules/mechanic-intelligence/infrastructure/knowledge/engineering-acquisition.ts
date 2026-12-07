@@ -1,3 +1,4 @@
+import { inspectMetricHeader } from "./verify-metric-header";
 import { publishVerifiedAssertion } from "./publish-verified-assertion";
 import { createHash } from "node:crypto";
 import { open } from "node:fs/promises";
@@ -157,26 +158,21 @@ export function verifyEngineeringBytes(key: EngineeringSourceKey, bytes: Buffer)
       },
     };
   }
-  const line = lines.findIndex((s) => s.startsWith("BOOST_UNITS_DEFINE_BASE_UNIT_WITH_CONVERSIONS("));
   const publicHeader = key.startsWith("boost-");
-  const support = publicHeader ? lines[line] : content.trim();
-  const macro =
-    /^BOOST_UNITS_DEFINE_BASE_UNIT_WITH_CONVERSIONS\(metric, (\w+), "(\w+)", "(\w+)", ([\d.e+-]+), si::(\w+), \d+\);$/.exec(
-      support,
-    );
-  const record = publicHeader ? null : meterRecord.parse(JSON.parse(support));
-  if (publicHeader && (!macro || macro[1] !== macro[2])) throw Error("Unsupported source record");
-  const dimension = macro?.[5] ?? record!.dimension;
+  const header = publicHeader ? inspectMetricHeader(bytes, source.sha) : null;
+  const support = header?.support ?? content.trim();
+  const record = header ? null : meterRecord.parse(JSON.parse(support));
+  const dimension = header?.dimension ?? record!.dimension;
   if (dimension !== "pressure" && dimension !== "volume") throw Error("Unsupported SI dimension");
-  const from = macro?.[3] ?? record!.from,
+  const from = header?.symbol ?? record!.from,
     to = dimension === "pressure" ? "Pa" : "m³";
-  const factor = macro ? Number(macro[4]) : record!.factor;
+  const factor = header?.factor ?? record!.factor;
   const check = calculateEngineering("convert", [{ value: 1, unit: from }], to);
   if (!check.ok || factor !== check.value) throw Error("Dimensional or extraction mismatch");
-  const locator = publicHeader ? source.url + "#L" + (line + 1) : "/bench-pressure";
+  const locator = publicHeader ? source.url + "#L" + header!.line : "/bench-pressure";
   const row = normalized({
     subject: publicHeader
-      ? `principle:${macro![1]}-${dimension}-conversion`
+      ? `principle:${header!.name}-${dimension}-conversion`
       : "principle:bench-pressure-units",
     predicate: "PRODUCES",
     object: dimension === "pressure" ? "quantity:pressure-pascals" : "quantity:volume-cubic-metres",
