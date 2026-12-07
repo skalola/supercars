@@ -1,66 +1,58 @@
 "use client";
 
 import { useState } from "react";
-import { Choices } from "./Choices";
 
 const layers = [
   {
-    label: "Knowledge intelligence",
+    name: "Knowledge",
     question: "What engineering information is trustworthy?",
-    input: ["Engineering references", "Source material and vehicle configuration."],
-    operation: ["Knowledge graph", "Connects systems, symptoms, causes, and applicable checks."],
-    output: ["Source-linked checks", "The planner can trace each check to its evidence."],
+    input: "Engineering references",
+    output: "Source-linked checks",
+    detail: "The knowledge graph links vehicle systems, symptoms, causes, and applicable checks.",
   },
   {
-    label: "Computational intelligence",
+    name: "Computational",
     question: "What can be physically calculated?",
-    input: ["Measured readings", "Values, units, and test conditions."],
-    operation: ["Engineering toolkit", "Validates inputs before calculating voltage drop, converting units, or comparing pressures."],
-    output: ["Reproducible result", "A calculation the planner can interpret alongside the evidence."],
+    input: "Measurements and units",
+    output: "Reproducible calculations",
+    detail: "The toolkit validates inputs before calculating voltage drop, converting units, or comparing pressures.",
   },
   {
-    label: "Evidence intelligence",
+    name: "Evidence",
     question: "What does the available information actually establish?",
-    input: ["Case evidence", "Vehicle records, observations, and tool results."],
-    operation: ["Evaluate the evidence", "Check what supports or weakens each possibility and flag conflicts."],
-    output: ["Finding or next check", "State what’s supported or ask for the missing detail."],
+    input: "Vehicle records and tool results",
+    output: "Finding or next check",
+    detail: "The planner weighs supporting and conflicting evidence before reaching a conclusion.",
   },
   {
-    label: "Adaptive intelligence",
+    name: "Adaptive",
     question: "How can verified experience improve future performance?",
-    input: ["New findings", "Observations in this case and eligible verified outcomes."],
-    operation: ["Update the investigation", "Reassess the case. In the pilot, reuse reviewed, published pathways where they apply."],
-    output: ["A better-informed next step", "New evidence guides this decision and can inform future cases."],
+    input: "New findings and verified outcomes",
+    output: "Updated investigation",
+    detail: "New findings change the next check. Pilot workflows can reuse reviewed, published pathways where they apply.",
   },
 ];
 
 export function IntelligenceLayers() {
   const [index, setIndex] = useState(0);
   const layer = layers[index];
-
   return (
-    <figure className="pilot-knowledge-graph">
-      <Choices
-        name="Intelligence layers"
-        labels={layers.map(({ label }) => label)}
-        value={index}
-        change={setIndex}
-      />
-      <div className="pilot-layer-content" aria-live="polite">
-        <h3>{layer.question}</h3>
-        <ol className="pilot-layer-flow" aria-label="Input, operation, and result">
-          {([["Input", layer.input], ["Check", layer.operation], ["Result", layer.output]] as const).map(([label, node]) => (
-            <li key={label}>
-              <small>{label}</small>
-              <strong>{node[0]}</strong>
-              <p>{node[1]}</p>
-            </li>
-          ))}
-        </ol>
+    <figure className="pilot-diagram pilot-reasoning">
+      <div className="pilot-diagram-entry">Reasoning planner</div>
+      <div className="pilot-diagram-branches" role="group" aria-label="Explore an intelligence layer">
+        {layers.map(({ name }, step) => (
+          <button key={name} type="button" aria-label={`${name} intelligence`} aria-pressed={step === index} onClick={() => setIndex(step)}>
+            {name}
+          </button>
+        ))}
       </div>
-      <figcaption>
-        Tool results feed the next decision.
-      </figcaption>
+      <div className="pilot-diagram-route" aria-live="polite">
+        <span>{layer.input}</span>
+        <span aria-hidden="true">→</span>
+        <strong>{layer.output}</strong>
+        <h3>{layer.question}</h3>
+        <p>{layer.detail}</p>
+      </div>
     </figure>
   );
 }

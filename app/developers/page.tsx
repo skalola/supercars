@@ -4,7 +4,7 @@ import { ChapterNav } from "@/components/developers/showcase/ChapterNav";
 import { IntelligenceLayers } from "@/components/developers/showcase/IntelligenceLayers";
 import { EmbeddedPlayground } from "@/components/developers/showcase/EmbeddedPlayground";
 import { AdaptiveStudy, ApplicationsStudy } from "@/components/developers/showcase/VehicleStudies";
-import { componentStudy } from "@/components/developers/showcase/vehicle-lab";
+import { brakeWalkthroughFields, componentStudy } from "@/components/developers/showcase/vehicle-lab";
 
 export default function DeveloperLandingPage() {
   const [before] = componentStudy("Brake pads", false);
@@ -40,30 +40,36 @@ export default function DeveloperLandingPage() {
         <ChapterNav />
         <div className="chapters">
           <section id="adaptive" className="show-section editorial-chapter">
-            <h2>The VIN identifies the car. The work order changes what fits.</h2>
-            <AdaptiveStudy before={before.result.status} after={after.result.status} references={after.result.evidence} />
+            <h2>Fitment resolution</h2>
+            <p>Compare the work order and catalog to see what confirms the right part.</p>
+            <AdaptiveStudy
+              before={before.result.status}
+              after={after.result.status}
+              partReference={after.reference}
+              fields={brakeWalkthroughFields}
+              references={after.result.evidence}
+            />
           </section>
 
           <section id="brain" className="show-section editorial-chapter">
-            <h2>From vehicle records to an answer your team can verify</h2>
-            <p>The planner connects source-backed knowledge, engineering calculations, and vehicle evidence. New findings can change its next check.</p>
+            <h2>Adaptive reasoning</h2>
             <IntelligenceLayers />
-            <p className="source-note">
-              Advanced engineering tool selection is under pilot evaluation.
-            </p>
           </section>
 
           <section id="applications" className="show-section editorial-chapter">
-            <h2>One vehicle record, three business decisions</h2>
-            <p>Pick your workflow. Start with a bounded pilot, then use the API to bring supported decisions into the systems your team already uses.</p>
+            <h2>Applications</h2>
+            <p>Explore how one VIN record supports different teams and workflows.</p>
             <ApplicationsStudy />
+            <div className="show-actions">
+              <Link href="/developers/docs">Explore the integration API →</Link>
+            </div>
           </section>
         </div>
       </div>
 
       <section id="playground" className="show-section executive-pilot-cta">
         <div className="executive-pilot-invitation">
-          <h2>Put one of your workflows to the test</h2>
+          <h2>Enterprise pilot</h2>
           <p>Start with the sample inquiry, then open a pilot workspace to see how the agent fits your team’s process.</p>
           <div className="show-actions">
             <Link className="show-primary" href="/developers/plans">Compare plans and sign up →</Link>

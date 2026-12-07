@@ -17,7 +17,7 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Turn vehicle history into better service and parts decisions");
     await page.getByRole("link", { name: "Walk through a case" }).click();
     const brain = page.locator("#brain");
-    await expect(brain.getByRole("heading", { name: "From vehicle records to an answer your team can verify" })).toBeVisible();
+    await expect(brain.getByRole("heading", { name: "Adaptive reasoning" })).toBeVisible();
     await expect(brain).toContainText("What engineering information is trustworthy?");
     await brain.getByRole("button", { name: "Computational intelligence" }).click();
     await expect(brain).toContainText("What can be physically calculated?");
@@ -27,21 +27,27 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     await brain.getByRole("button", { name: "Adaptive intelligence" }).click();
     await expect(brain).toContainText("How can verified experience improve future performance?");
     const study = page.locator("#adaptive");
+    const workOrder = study.getByRole("region", { name: "Sample work order" });
+    const catalog = study.getByRole("region", { name: "Sample catalog application" });
+    await expect(workOrder).toBeVisible();
+    await expect(catalog).toBeVisible();
     await expect(study).toContainText("Worn front pads");
-    await study.getByRole("button", { name: "Confirm the part" }).click();
-    await expect(study).toContainText("Brake package needs confirmation");
-    await study.getByRole("button", { name: "Open the work order" }).click();
-    await expect(study).toContainText("Brake package A installed");
-    await study.getByRole("button", { name: "Use work order to check fitment" }).click();
-    await expect(study).toContainText("Matching pad found");
-    await expect(study).toContainText("DEMO-458-PAD-A");
+    await expect(study).toContainText("Fitment unresolved");
+    await study.getByRole("button", { name: "Vehicle", exact: true }).click();
+    await expect(workOrder.locator('[data-highlight="true"]')).toContainText("2014 Ferrari 458 Italia");
+    await expect(catalog.locator('[data-highlight="true"]')).toContainText("2014 Ferrari 458 Italia");
+    await study.getByRole("button", { name: "Brake package", exact: true }).click();
+    await study.getByRole("button", { name: "Use the work order" }).click();
+    await expect(study).toContainText("Fitment confirmed");
+    await expect(workOrder.locator('[data-highlight="true"]')).toContainText("demonstration brake package A");
+    await expect(catalog.locator('[data-highlight="true"]')).toContainText("demonstration brake package A");
+    await study.getByText("Catalog evidence", { exact: true }).click();
+    await expect(study.locator("details[open]")).toContainText("synthetic-demo-458-pad-a");
     await study.getByRole("button", { name: "Add to sample cart" }).click();
     await expect(study.getByRole("status")).toContainText("1 front brake pad set");
     await study.getByRole("button", { name: "VIN only", exact: true }).click();
     await expect(study).toContainText("Fitment unresolved");
     await expect(study.getByRole("button", { name: "Add to sample cart" })).toHaveCount(0);
-    await study.getByRole("button", { name: "VIN + work order", exact: true }).click();
-    await expect(study).toContainText("Fitment confirmed");
 
     const applications = page.locator("#applications");
     for (const audience of ["Automakers", "Parts manufacturers", "Parts retailers"]) {

@@ -209,117 +209,88 @@ export function VerificationStudy({ cases }: { cases: ReturnType<typeof verifica
 export function AdaptiveStudy({
   before,
   after,
+  partReference,
+  fields,
   references,
 }: {
   before: string;
   after: string;
+  partReference: string;
+  fields: readonly { label: string; source: string; rule: string }[];
   references: string[];
 }) {
-  const [step, setStep] = useState(0);
+  const [field, setField] = useState(2);
   const [hasWorkOrder, setHasWorkOrder] = useState(false);
   const [inCart, setInCart] = useState(false);
   const supported = (hasWorkOrder ? after : before) === "SUPPORTED";
 
+  function compareSources(value: number) {
+    setHasWorkOrder(value === 1);
+    if (value === 0) setInCart(false);
+  }
+
   return (
-    <figure className="pilot-vehicle-check">
-      <header>
-        <p>“The front brakes squeal when I slow down.”</p>
-        <Choices
-          name="Agent checks"
-          value={step}
-          change={setStep}
-          labels={["Check the vehicle", "Read the work order", "Confirm the part"]}
-        />
-      </header>
-      <div className="pilot-vehicle-scene">
-        <div className="pilot-vehicle-photo">
-          <Image
-            src="/images/models/ferrari/458-italia/hero.jpg"
-            alt="Ferrari 458 Italia used in the sample inquiry"
-            fill
-            sizes="(max-width: 760px) 100vw, 48vw"
-          />
-          <span>{step === 0 ? "VIN lookup" : step === 1 ? "Service history" : "Catalog fitment"}</span>
+    <figure className="pilot-fitment">
+      <div className="pilot-fitment-vehicle">
+        <div className="pilot-fitment-thumb">
+          <Image src="/images/models/ferrari/458-italia/hero.jpg" alt="" fill sizes="115px" />
         </div>
-        <div className="pilot-vehicle-evidence">
-          <div aria-live="polite">
-            {step === 0 && (
-              <>
-                <small>Vehicle identified</small>
-                <h3>2014 Ferrari 458 Italia</h3>
-                <p>Inspection finding · Worn front pads</p>
-                <p className="pilot-vehicle-status">
-                  {hasWorkOrder ? "Work order linked to this VIN" : "Brake package needs confirmation"}
-                </p>
-              </>
-            )}
-            {step === 1 && (
-              <>
-                <div className="pilot-vehicle-document">
-                  <small>Work order · F-01</small>
-                  <h3>Brake package A installed</h3>
-                  <dl>
-                    <div><dt>Vehicle record</dt><dd>Same VIN</dd></div>
-                    <div><dt>Installed hardware</dt><dd>Package A</dd></div>
-                  </dl>
-                </div>
-                {hasWorkOrder && <p className="pilot-vehicle-status">Work order added to the check</p>}
-              </>
-            )}
-            {step === 2 && (
-              <>
-                <small>Catalog result</small>
-                <h3>{supported ? "Matching pad found" : "Brake package needs confirmation"}</h3>
-                <p>{supported ? "DEMO-458-PAD-A · Front brake pad set" : "Check the work order before quoting a part."}</p>
-                {supported && <p className="pilot-vehicle-status">✓ Brake package A matches the catalog</p>}
-              </>
-            )}
-          </div>
-          {step === 0 && <button className="run-button" type="button" onClick={() => setStep(1)}>Open the work order</button>}
-          {step === 1 && (
-            <button className="run-button" type="button" onClick={() => { setHasWorkOrder(true); setStep(2); }}>
-              Use work order to check fitment
-            </button>
-          )}
-          {step === 2 && (
-            <>
-              {supported ? (
-                <button className="run-button" type="button" onClick={() => setInCart(!inCart)}>
-                  {inCart ? "Remove from sample cart" : "Add to sample cart"}
-                </button>
-              ) : (
-                <button className="run-button" type="button" onClick={() => setStep(1)}>Open the work order</button>
-              )}
-              {inCart && <p role="status">1 front brake pad set in the sample cart.</p>}
-            </>
-          )}
+        <div>
+          <small>VIN lookup</small>
+          <h3>2014 Ferrari 458 Italia</h3>
+          <p>Inspection finding · Worn front pads</p>
         </div>
       </div>
-      <div className="pilot-evidence-trace">
-        <Choices
-          name="Compare fitment evidence"
-          value={hasWorkOrder ? 1 : 0}
-          change={(value) => {
-            setHasWorkOrder(value === 1);
-            setStep(2);
-            if (value === 0) setInCart(false);
-          }}
-          labels={["VIN only", "VIN + work order"]}
-        />
-        <p aria-live="polite">
+      <div className="pilot-fitment-controls">
+        <Choices name="Evidence in use" value={hasWorkOrder ? 1 : 0} change={compareSources} labels={["VIN only", "VIN + work order"]} />
+        <Choices name="Highlight matching fields" value={field} change={setField} labels={fields.map(({ label }) => label)} />
+      </div>
+
+      <div className="pilot-fitment-sources">
+        <section className="pilot-fitment-source" aria-label="Sample work order">
+          <header><span>Sample work order</span><strong>F-01</strong></header>
+          <dl>
+            {fields.map(({ label, source }, index) => (
+              <div key={label} data-highlight={field === index} data-pending={index === 2 && !hasWorkOrder}>
+                <dt>{index === 2 ? "Installed package" : label}</dt>
+                <dd>{source}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+        <section className="pilot-fitment-source" aria-label="Sample catalog application">
+          <header><span>Catalog application</span><strong>{partReference}</strong></header>
+          <dl>
+            {fields.map(({ label, rule }, index) => (
+              <div key={label} data-highlight={field === index} data-pending={index === 2 && !hasWorkOrder}>
+                <dt>{index === 2 ? "Required package" : label}</dt>
+                <dd>{rule}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </div>
+
+      <div className="pilot-fitment-result">
+        <div aria-live="polite">
           <strong>{supported ? "Fitment confirmed" : "Fitment unresolved"}</strong>
-          {hasWorkOrder
-            ? " · F-01 identifies the installed package for the catalog check."
-            : " · Factory identity leaves the installed brake package open."}
-        </p>
-        {supported && references.length > 0 && (
-          <details>
-            <summary>Inspect the catalog evidence</summary>
-            <ul>{references.map((reference) => <li key={reference}>{reference}</li>)}</ul>
-          </details>
+          <p>{supported ? "F-01 confirms the installed package matches the catalog rule." : "The VIN leaves the installed brake package open. Add F-01 to compare it."}</p>
+        </div>
+        {supported ? (
+          <button className="run-button" type="button" onClick={() => setInCart(!inCart)}>
+            {inCart ? "Remove from sample cart" : "Add to sample cart"}
+          </button>
+        ) : (
+          <button className="run-button" type="button" onClick={() => compareSources(1)}>Use the work order</button>
         )}
+        {inCart && <p role="status">1 front brake pad set in the sample cart.</p>}
       </div>
-      <figcaption>Sample inspection, work order, and catalog. Retail checkout is planned.</figcaption>
+      {supported && references.length > 0 && (
+        <details className="pilot-fitment-reference">
+          <summary>Catalog evidence</summary>
+          <ul>{references.map((reference) => <li key={reference}>{reference}</li>)}</ul>
+        </details>
+      )}
     </figure>
   );
 }
@@ -327,24 +298,24 @@ export function AdaptiveStudy({
 const businessWorkflows = [
   {
     audience: "Automakers",
-    title: "Stay useful to owners after the sale",
-    input: "Factory configuration and authorized service history",
-    output: "VIN-specific maintenance and service follow-up",
-    measure: "Start with one vehicle line. Track how often the record supports a useful next service action.",
+    title: "Vehicle lifecycle",
+    input: "Factory build + service history",
+    output: "VIN-specific service follow-up",
+    measure: "Pilot measure · Useful next service actions per vehicle line",
   },
   {
     audience: "Parts manufacturers",
-    title: "Find where the catalog leaves fitment open",
-    input: "Application rules and evidence of installed equipment",
-    output: "Supported matches, exclusions, and coverage gaps",
-    measure: "Start with a part family. Review unsupported cases to find where application rules need more detail.",
+    title: "Catalog coverage",
+    input: "Installed equipment + application rules",
+    output: "Fitment matches and catalog gaps",
+    measure: "Pilot measure · Unresolved applications by part family",
   },
   {
     audience: "Parts retailers",
-    title: "Give the parts counter a quote it can explain",
-    input: "A buyer’s inquiry, VIN context, and authorized catalog",
-    output: "An evidence-backed part recommendation and draft quote",
-    measure: "Start with a counter workflow. Track time to quote and how often staff need another fitment check.",
+    title: "Quote preparation",
+    input: "Buyer inquiry + authorized catalog",
+    output: "Supported part and draft quote",
+    measure: "Pilot measure · Time to quote and repeat fitment checks",
   },
 ];
 
@@ -352,16 +323,22 @@ export function ApplicationsStudy() {
   const [index, setIndex] = useState(0);
   const workflow = businessWorkflows[index];
   return (
-    <div className="pilot-business-study">
-      <Choices name="Choose your business" value={index} change={setIndex} labels={businessWorkflows.map(({ audience }) => audience)} />
-      <div aria-live="polite">
-        <h3>{workflow.title}</h3>
-        <dl>
-          <div><dt>What your team brings</dt><dd>{workflow.input}</dd></div>
-          <div><dt>What your team gets</dt><dd>{workflow.output}</dd></div>
-        </dl>
+    <figure className="pilot-diagram pilot-applications">
+      <div className="pilot-diagram-entry">Lifetime VIN record</div>
+      <div className="pilot-diagram-branches" role="group" aria-label="Explore an application">
+        {businessWorkflows.map(({ audience, title }, step) => (
+          <button key={audience} type="button" aria-label={audience} aria-pressed={index === step} onClick={() => setIndex(step)}>
+            <span>{audience}</span>
+            <strong>{title}</strong>
+          </button>
+        ))}
+      </div>
+      <div className="pilot-diagram-route" aria-live="polite">
+        <span>{workflow.input}</span>
+        <span aria-hidden="true">→</span>
+        <strong>{workflow.output}</strong>
         <p>{workflow.measure}</p>
       </div>
-    </div>
+    </figure>
   );
 }
