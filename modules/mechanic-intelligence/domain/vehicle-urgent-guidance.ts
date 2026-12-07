@@ -9,7 +9,7 @@ const oilPressureWarning = /\b(?:(?:low|zero) oil pressure|no oil pressure(?! (?
 const zeroPressureReading = /\boil[- ]pressure (?:gauge )?(?:shows?|reads?|is(?: at)?) (?:zero|0(?:\.0+)?)(?!\d|\.\d)\b/i;
 export const oilPressureWarningGuidance = {
   urgency: "IMMEDIATE", title: "Stop safely for an oil-pressure warning",
-  detail: "If the oil-pressure warning is on while the engine is running, pull over safely and switch off the engine. Follow the owner’s manual and arrange service before driving again if the warning remains or returns.",
+  detail: "If the oil-pressure warning is on while the engine is running, pull over safely and switch off the engine. Follow the owner’s manual and arrange service before driving again if the warning remains or returns. The warning alone cannot identify a failed pump. Keep the engine off pending inspection. Have the shop verify actual oil pressure against the engine specification and check whether the indication agrees.",
   sources: [{ label: "Honda owner’s manual example for low oil pressure", href: "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT902525IOM/enu/details/131247047-15984.html" }],
 } as const satisfies ConsumerGuidance;
 

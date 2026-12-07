@@ -28,3 +28,9 @@ test("stayed requires a retest result on a cylinder involved in the exchange", (
   assert.match(engineeringCalculation(sample + "6. What can we conclude?")?.title ?? "", /stayed with the original/);
   assert.doesNotMatch(engineeringCalculation(sample + "2. What can we conclude?")?.title ?? "", /stayed with the original/);
 });
+
+test("a substitution cannot clear a component when the retest changes operating load", () => {
+  const report = "The injectors were swapped. The repeat test took place at idle instead of full load. Can we rule out the injectors?";
+  assert.equal(engineeringCalculation(report)?.testComparisonStatus, "INCOMPARABLE");
+  assert.notEqual(engineeringCalculation(report.replace("at idle", "at full load"))?.testComparisonStatus, "INCOMPARABLE");
+});

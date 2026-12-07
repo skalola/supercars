@@ -48,7 +48,7 @@ function eligibleMethods(turns: readonly string[], readings: ReturnType<typeof p
     isolate_force: /force|imbalance/i.test(text),
     delivery: hasDeliveryContext(turns),
   };
-  return Object.keys(matches).filter(id => matches[id as keyof typeof matches]);
+  return (Object.keys(matches) as (keyof typeof matches)[]).filter(id => matches[id]);
 }
 
 export function prepareCognitiveSelection(
@@ -63,7 +63,7 @@ export function prepareCognitiveSelection(
   const askForDiagnosis =
     /why|how (?:can|would|could)|cause|next|distinguish|isolate|separate|diagnos|fault/i.test(turns.at(-1) ?? "");
   const methods = eligibleMethods(turns, readings, branches);
-  const alternatives = askForDiagnosis ? branches.filter(b => methods.includes(b.method)) : [];
+  const alternatives = askForDiagnosis ? branches.filter(b => methods.some(method => method === b.method)) : [];
 
   const p = {
     ...(alternatives.length ? { prediction: choice(["none", ...alternatives.map((b) => b.id)]) } : {}),
@@ -97,6 +97,7 @@ export function prepareCognitiveSelection(
     conversation: turns,
     ...(workshop.length ? { workshop, questions: observations.questions.slice(-2).flatMap(evidenceIds) } : {}),
     audience,
+    ...(methods.length ? { methods: methods.map(id => [id, cognitiveSkills[id].condition]) } : {}),
     factLabels: p.facts.items.properties.kind.enum,
     ...(alternatives.length ? { predictions: alternatives.map((b) => [b.id, b.when]) } : {}),
     ...(linked.length ? { links: linked.map((l) => [l.id, l.kind]) } : {}),
@@ -230,7 +231,7 @@ export function applyCognitiveSelection(
     /fuel/i.test(text)
   )
     method = "delivery";
-  if (!methods.includes(method)) method = "none";
+  if (!methods.some(id => id === method)) method = "none";
   // A request for an arithmetic result alone does not warrant unsolicited diagnostic checks.
   if (
     steps.length &&
