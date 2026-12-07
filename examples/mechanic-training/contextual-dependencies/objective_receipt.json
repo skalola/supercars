@@ -1,0 +1,378 @@
+[
+  {
+    "freshCandidate": true,
+    "audience": "OWNER",
+    "reuse": false,
+    "runId": "d1e0c5c5-847e-41d0-a129-e0e5c54bbeb8",
+    "mode": "BOUNDED_PROVIDER",
+    "passage": "0b09c6b2-6d86-4fa8-9818-40d3b69100c7",
+    "retrieved": [
+      {
+        "id": "0b09c6b2-6d86-4fa8-9818-40d3b69100c7",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 1,
+    "tool": "convert",
+    "value": 162500,
+    "unit": "Pa",
+    "calls": 1,
+    "inputTokens": 302,
+    "outputTokens": 70,
+    "wallMs": 1319,
+    "meteredProviderSpend": 0
+  },
+  {
+    "freshCandidate": true,
+    "audience": "SHOP",
+    "reuse": false,
+    "runId": "589a4b3f-bd98-4852-940a-142ea82d00dd",
+    "mode": "BOUNDED_PROVIDER",
+    "passage": "0b09c6b2-6d86-4fa8-9818-40d3b69100c7",
+    "retrieved": [
+      {
+        "id": "0b09c6b2-6d86-4fa8-9818-40d3b69100c7",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 1,
+    "tool": "convert",
+    "value": 812500,
+    "unit": "Pa",
+    "calls": 1,
+    "inputTokens": 301,
+    "outputTokens": 71,
+    "wallMs": 1302,
+    "meteredProviderSpend": 0
+  },
+  {
+    "freshCandidate": true,
+    "audience": "OWNER",
+    "reuse": true,
+    "runId": "08417b59-98c6-4ac1-9435-1c51b76e254f",
+    "mode": "VALIDATED_PROCEDURE",
+    "skill": "305033ca-a148-4a01-88b9-105dd4458e0f",
+    "passage": "0b09c6b2-6d86-4fa8-9818-40d3b69100c7",
+    "retrieved": [
+      {
+        "id": "0b09c6b2-6d86-4fa8-9818-40d3b69100c7",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 2,
+    "tool": "convert",
+    "value": 162500,
+    "unit": "Pa",
+    "calls": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "wallMs": 6,
+    "meteredProviderSpend": 0
+  },
+  {
+    "freshCandidate": true,
+    "audience": "SHOP",
+    "reuse": true,
+    "runId": "2a4efba9-0ea6-4718-9f80-f39e79fdc295",
+    "mode": "VALIDATED_PROCEDURE",
+    "skill": "305033ca-a148-4a01-88b9-105dd4458e0f",
+    "passage": "0b09c6b2-6d86-4fa8-9818-40d3b69100c7",
+    "retrieved": [
+      {
+        "id": "0b09c6b2-6d86-4fa8-9818-40d3b69100c7",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 2,
+    "tool": "convert",
+    "value": 812500,
+    "unit": "Pa",
+    "calls": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "wallMs": 6,
+    "meteredProviderSpend": 0
+  },
+  {
+    "freshCandidate": true,
+    "audience": "OWNER",
+    "reuse": false,
+    "runId": "ad4670a2-a381-4ebe-8e59-404e6989cf16",
+    "mode": "BOUNDED_PROVIDER",
+    "passage": "82ce9822-58f3-46a2-86a1-3e09a2fb035b",
+    "retrieved": [
+      {
+        "id": "82ce9822-58f3-46a2-86a1-3e09a2fb035b",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 1,
+    "tool": "convert",
+    "value": 0.001625,
+    "unit": "m\u00b3",
+    "calls": 1,
+    "inputTokens": 295,
+    "outputTokens": 71,
+    "wallMs": 1314,
+    "meteredProviderSpend": 0
+  },
+  {
+    "freshCandidate": true,
+    "audience": "SHOP",
+    "reuse": false,
+    "runId": "a710246d-97d7-486a-b9f5-9e4a571d8603",
+    "mode": "BOUNDED_PROVIDER",
+    "passage": "82ce9822-58f3-46a2-86a1-3e09a2fb035b",
+    "retrieved": [
+      {
+        "id": "82ce9822-58f3-46a2-86a1-3e09a2fb035b",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 1,
+    "tool": "convert",
+    "value": 0.008125,
+    "unit": "m\u00b3",
+    "calls": 1,
+    "inputTokens": 294,
+    "outputTokens": 71,
+    "wallMs": 1319,
+    "meteredProviderSpend": 0
+  },
+  {
+    "freshCandidate": true,
+    "audience": "OWNER",
+    "reuse": true,
+    "runId": "6086483f-62c4-4610-9b12-f72cce1bb136",
+    "mode": "VALIDATED_PROCEDURE",
+    "skill": "6c8c38a0-554c-4c9a-b1e6-2bb6d5665cad",
+    "passage": "82ce9822-58f3-46a2-86a1-3e09a2fb035b",
+    "retrieved": [
+      {
+        "id": "82ce9822-58f3-46a2-86a1-3e09a2fb035b",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 2,
+    "tool": "convert",
+    "value": 0.001625,
+    "unit": "m\u00b3",
+    "calls": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "wallMs": 5,
+    "meteredProviderSpend": 0
+  },
+  {
+    "freshCandidate": true,
+    "audience": "SHOP",
+    "reuse": true,
+    "runId": "c1bf16ed-f113-4669-95c8-0d9ac4e5fef2",
+    "mode": "VALIDATED_PROCEDURE",
+    "skill": "6c8c38a0-554c-4c9a-b1e6-2bb6d5665cad",
+    "passage": "82ce9822-58f3-46a2-86a1-3e09a2fb035b",
+    "retrieved": [
+      {
+        "id": "82ce9822-58f3-46a2-86a1-3e09a2fb035b",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 2,
+    "tool": "convert",
+    "value": 0.008125,
+    "unit": "m\u00b3",
+    "calls": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "wallMs": 5,
+    "meteredProviderSpend": 0
+  },
+  {
+    "freshCandidate": true,
+    "audience": "OWNER",
+    "reuse": false,
+    "runId": "816adb80-9b67-45b8-88ea-c424a1ef06cb",
+    "mode": "BOUNDED_PROVIDER",
+    "passage": "e8ef32c5-b6bd-4615-81ea-6cf07d4577e5",
+    "retrieved": [
+      {
+        "id": "e8ef32c5-b6bd-4615-81ea-6cf07d4577e5",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 1,
+    "tool": "convert",
+    "value": 1.4859,
+    "unit": "m",
+    "calls": 1,
+    "inputTokens": 292,
+    "outputTokens": 70,
+    "wallMs": 1303,
+    "meteredProviderSpend": 0
+  },
+  {
+    "freshCandidate": true,
+    "audience": "SHOP",
+    "reuse": false,
+    "runId": "72ed777f-f42c-489c-b787-ed6e3af7cff5",
+    "mode": "BOUNDED_PROVIDER",
+    "passage": "e8ef32c5-b6bd-4615-81ea-6cf07d4577e5",
+    "retrieved": [
+      {
+        "id": "e8ef32c5-b6bd-4615-81ea-6cf07d4577e5",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 1,
+    "tool": "convert",
+    "value": 7.4295,
+    "unit": "m",
+    "calls": 1,
+    "inputTokens": 291,
+    "outputTokens": 70,
+    "wallMs": 1300,
+    "meteredProviderSpend": 0
+  },
+  {
+    "freshCandidate": true,
+    "audience": "OWNER",
+    "reuse": true,
+    "runId": "7003f749-3edc-4da1-abcc-2f8f2795b7d9",
+    "mode": "VALIDATED_PROCEDURE",
+    "skill": "806c518f-0b35-44d7-aec8-5d5ea0bcf86a",
+    "passage": "e8ef32c5-b6bd-4615-81ea-6cf07d4577e5",
+    "retrieved": [
+      {
+        "id": "e8ef32c5-b6bd-4615-81ea-6cf07d4577e5",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 2,
+    "tool": "convert",
+    "value": 1.4859,
+    "unit": "m",
+    "calls": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "wallMs": 5,
+    "meteredProviderSpend": 0
+  },
+  {
+    "freshCandidate": true,
+    "audience": "SHOP",
+    "reuse": true,
+    "runId": "bc81f5f5-2672-4bc6-8fb6-04194eea6749",
+    "mode": "VALIDATED_PROCEDURE",
+    "skill": "806c518f-0b35-44d7-aec8-5d5ea0bcf86a",
+    "passage": "e8ef32c5-b6bd-4615-81ea-6cf07d4577e5",
+    "retrieved": [
+      {
+        "id": "e8ef32c5-b6bd-4615-81ea-6cf07d4577e5",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 2,
+    "tool": "convert",
+    "value": 7.4295,
+    "unit": "m",
+    "calls": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "wallMs": 5,
+    "meteredProviderSpend": 0
+  },
+  {
+    "freshCandidate": true,
+    "audience": "OWNER",
+    "reuse": false,
+    "runId": "4c47200c-d8a7-4603-995c-7f1e963bba70",
+    "mode": "BOUNDED_PROVIDER",
+    "passage": "1d4a19fd-e3c1-48ec-973e-2dc685fb282e",
+    "retrieved": [
+      {
+        "id": "1d4a19fd-e3c1-48ec-973e-2dc685fb282e",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 1,
+    "tool": "convert",
+    "value": 274.775,
+    "unit": "K",
+    "calls": 1,
+    "inputTokens": 305,
+    "outputTokens": 70,
+    "wallMs": 1210,
+    "meteredProviderSpend": 0
+  },
+  {
+    "freshCandidate": true,
+    "audience": "SHOP",
+    "reuse": false,
+    "runId": "27e65dfd-c39d-42aa-bd0a-9d6c875e3308",
+    "mode": "BOUNDED_PROVIDER",
+    "passage": "1d4a19fd-e3c1-48ec-973e-2dc685fb282e",
+    "retrieved": [
+      {
+        "id": "1d4a19fd-e3c1-48ec-973e-2dc685fb282e",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 1,
+    "tool": "convert",
+    "value": 281.275,
+    "unit": "K",
+    "calls": 1,
+    "inputTokens": 304,
+    "outputTokens": 70,
+    "wallMs": 1317,
+    "meteredProviderSpend": 0
+  },
+  {
+    "freshCandidate": true,
+    "audience": "OWNER",
+    "reuse": true,
+    "runId": "bcd87f5c-a73d-454e-87e3-8f2130fa79d3",
+    "mode": "VALIDATED_PROCEDURE",
+    "skill": "87bd585a-f8ec-498b-a020-0ea20ab14027",
+    "passage": "1d4a19fd-e3c1-48ec-973e-2dc685fb282e",
+    "retrieved": [
+      {
+        "id": "1d4a19fd-e3c1-48ec-973e-2dc685fb282e",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 2,
+    "tool": "convert",
+    "value": 274.775,
+    "unit": "K",
+    "calls": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "wallMs": 5,
+    "meteredProviderSpend": 0
+  },
+  {
+    "freshCandidate": true,
+    "audience": "SHOP",
+    "reuse": true,
+    "runId": "5b6760f8-d77c-4db7-b7a9-1c52ebec8b13",
+    "mode": "VALIDATED_PROCEDURE",
+    "skill": "87bd585a-f8ec-498b-a020-0ea20ab14027",
+    "passage": "1d4a19fd-e3c1-48ec-973e-2dc685fb282e",
+    "retrieved": [
+      {
+        "id": "1d4a19fd-e3c1-48ec-973e-2dc685fb282e",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 2,
+    "tool": "convert",
+    "value": 281.275,
+    "unit": "K",
+    "calls": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "wallMs": 4,
+    "meteredProviderSpend": 0
+  }
+]
