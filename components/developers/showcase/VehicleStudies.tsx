@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import { useState } from "react";
 import type { identityStudies } from "./identity-study";
 import type { componentStudy, verificationStudies, LabComponent } from "./vehicle-lab";
@@ -207,84 +206,48 @@ export function VerificationStudy({ cases }: { cases: ReturnType<typeof verifica
   );
 }
 export function AdaptiveStudy({ before, after }: { before: string; after: string }) {
-  const [i, set] = useState(0);
+  const [index, setIndex] = useState(0);
   const states = [
-    ["Previous state", "Factory identity only", before, "Brake equipment has no supporting record."],
-    [
-      "Incoming evidence",
-      "Installation record",
-      "PENDING",
-      "Work order F-01 declares demonstration brake package A.",
-    ],
-    [
-      "Verification outcome",
-      "Application compared",
-      after,
-      "The fitment evaluator compares the recorded configuration with the application condition.",
-    ],
-    [
-      "Updated state",
-      "Pad applicability",
-      after,
-      "The assessment changes for DEMO-458-PAD-A. Unrelated component relationships stay as recorded.",
-    ],
+    {
+      label: "VIN only",
+      heading: before === "SUPPORTED" ? "Fitment confirmed" : "Brake package needs confirmation",
+      detail: "The VIN identifies the 458 Italia. The sample record leaves its current brake package open.",
+    },
+    {
+      label: "VIN + work order",
+      heading: after === "SUPPORTED" ? "Matching pad found" : "Fitment still needs confirmation",
+      detail: "The work order confirms brake package A. The agent checks it against the sample catalog entry for DEMO-458-PAD-A.",
+    },
   ];
+  const state = states[index];
+
   return (
     <>
-      <Choices name="Evidence update" value={i} change={set} labels={states.map((x) => x[0])} />
-      <div className="adaptive-flow" key={i}>
-        <div>
-          <small>{states[i][1]}</small>
-          <h3>{states[i][2]}</h3>
-        </div>
-        <p>{states[i][3]}</p>
+      <Choices name="Vehicle evidence" value={index} change={setIndex} labels={states.map(({ label }) => label)} />
+      <div className="adaptive-flow" aria-live="polite">
+        <h3>{state.heading}</h3>
+        <p>{state.detail}</p>
       </div>
-      <p className="source-note">
-        Fixture replay · Re-evaluates a catalog relationship. Persistent vehicle updates, retrieval tuning and
-        language-model training are separate processes.
-      </p>
+      <p className="source-note">Illustrative vehicle history and sample catalog</p>
     </>
   );
 }
-const uses = [
-  {
-    audience: "Automakers",
-    title: "Stay useful throughout the vehicle’s life",
-    description:
-      "A documented brake change makes the lifetime VIN record more credible. Use that history to inform outreach and service guidance after the sale. Forecasting maintenance and repair needs is a planned application.",
-  },
-  {
-    audience: "Parts manufacturers",
-    title: "Make catalog fitment more precise",
-    description:
-      "Check whether a pad application covers the brake package installed on the vehicle. Use the fitment evidence to identify missing application conditions and clarify where a part belongs in your catalog.",
-  },
-  {
-    audience: "Parts retailers",
-    title: "Carry the fitment decision into a quote",
-    description:
-      "Give the parts counter the recommended item and its fitment evidence. A draft quote can carry that recommendation forward. Populating carts in retailer systems and sending buyers from SupercarDash to retail partners are planned workflows.",
-  },
-];
 
 export function ApplicationsStudy() {
-  const [index, setIndex] = useState(0);
-  const application = uses[index];
   return (
-    <>
-      <Choices name="Application audience" value={index} change={setIndex} labels={uses.map(({ audience }) => audience)} />
-      <div className="application-spread">
-        <Image
-          src="/images/models/ferrari/458-italia/hero.jpg"
-          width={900}
-          height={900}
-          alt="Ferrari 458 Italia model illustration"
-        />
-        <div key={application.audience}>
-          <h3>{application.title}</h3>
-          <p>{application.description}</p>
-        </div>
+    <dl className="pilot-benefits">
+      <div>
+        <dt>Automakers</dt>
+        <dd>Use lifetime VIN records to stay useful to owners after the sale and guide service follow-up.</dd>
       </div>
-    </>
+      <div>
+        <dt>Parts manufacturers</dt>
+        <dd>Check where a part fits based on what’s installed and find gaps in catalog coverage.</dd>
+      </div>
+      <div>
+        <dt>Parts retailers</dt>
+        <dd>Give the parts counter a fitment recommendation and the evidence it needs to prepare a quote.</dd>
+      </div>
+    </dl>
   );
 }

@@ -3,16 +3,8 @@ import { useEffect, useRef, useState } from "react";
 
 export const chapters = [
   ["overview", "Overview"],
-  ["capabilities", "The inquiry"],
-  ["lifetime", "Lifetime VIN"],
-  ["adaptive", "How the brain works"],
-  ["fitment", "Fitment decision"],
-  ["applications", "Business workflows"],
-  ["vehicle", "Vehicle resolution"],
-  ["verification", "Knowledge verification"],
-  ["benchmarks", "Benchmarks"],
-  ["integration", "API access"],
-  ["specification", "System card"],
+  ["adaptive", "How it works"],
+  ["applications", "Business benefits"],
   ["playground", "Try the agent"],
 ] as const;
 

@@ -537,3 +537,33 @@
     scroll-margin-top: calc(var(--header-offset) + 50px);
   }
 }
+
+.executive-pilot .editorial-hero {
+  padding-bottom: clamp(2rem, 5vw, 5rem);
+  border-bottom: 1px solid var(--dev-line);
+}
+.executive-pilot .show-section > p:not(.source-note) {
+  margin-bottom: 1rem;
+}
+.executive-pilot .pilot-benefits {
+  margin: 2rem 0 0;
+}
+.pilot-benefits > div {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) 2fr;
+  gap: 0.5rem 1.5rem;
+  border-top: 1px solid var(--dev-line);
+  padding: 1.15rem 0;
+}
+.pilot-benefits dt {
+  font-weight: 650;
+}
+.pilot-benefits dd {
+  margin: 0;
+  color: var(--dev-muted);
+}
+@media (max-width: 600px) {
+  .pilot-benefits > div {
+    grid-template-columns: 1fr;
+  }
+}
