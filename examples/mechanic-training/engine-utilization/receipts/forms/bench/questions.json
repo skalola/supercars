@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "A load bank has two resistors in series, 33 ohms and 2 ohms. Find the equivalent resistance.",
+    "reference": "Synthetic local utilization transfer"
+  },
+  {
+    "domain": "A2",
+    "question": "The parallel legs are both 66 ohms. What resistance does this pair present?",
+    "reference": "Synthetic local utilization transfer"
+  },
+  {
+    "domain": "A3",
+    "question": "A resistive DC test lamp has 33 V across it and draws 2 A. How much electrical power is dissipated?",
+    "reference": "Synthetic local utilization transfer"
+  },
+  {
+    "domain": "A4",
+    "question": "The resistive test heater has 33 V across its 11 ohm element. How much power does the heater use?",
+    "reference": "Synthetic local utilization transfer"
+  },
+  {
+    "domain": "A5",
+    "question": "A test fixture delivers between 2 and 5 A through a load at a fixed 9 V. Give its range of electrical power.",
+    "reference": "Synthetic local utilization transfer"
+  },
+  {
+    "domain": "A6",
+    "question": "The controller uses a 6 A fuse. Can I use that rating as the current in my measured 9 V power calculation?",
+    "reference": "Synthetic local utilization transfer"
+  },
+  {
+    "domain": "A7",
+    "question": "A winding reads 61 ohms on an isolated bench. At a different temperature its resistance changes. Can I get its hot current from the cold reading alone?",
+    "reference": "Synthetic local utilization transfer"
+  },
+  {
+    "domain": "A8",
+    "question": "A schematic lists three resistor values but the harness revision omits the wiring diagram. What is the equivalent resistance?",
+    "reference": "Synthetic local utilization transfer"
+  }
+]

@@ -28,6 +28,35 @@
       ]
     ],
     "targetAlone": null,
+    "structuredDescription": "Equivalent resistance: 27 ohm",
+    "validatedPlan": {
+      "operation": "dc_nodal",
+      "branches": [
+        {
+          "id": "R0",
+          "from": "0",
+          "to": "1",
+          "ohms": 3,
+          "source": "oracle-0"
+        },
+        {
+          "id": "R1",
+          "from": "1",
+          "to": "2",
+          "ohms": 16,
+          "source": "oracle-1"
+        },
+        {
+          "id": "R2",
+          "from": "2",
+          "to": "3",
+          "ohms": 8,
+          "source": "oracle-2"
+        }
+      ],
+      "positive": "0",
+      "reference": "3"
+    },
     "validatedGraphResult": 27.000000000000018
   },
   {
@@ -55,6 +84,28 @@
       ]
     ],
     "targetAlone": null,
+    "structuredDescription": "Equivalent resistance: 13.5 ohm",
+    "validatedPlan": {
+      "operation": "dc_nodal",
+      "branches": [
+        {
+          "id": "R0",
+          "from": "0",
+          "to": "1",
+          "ohms": 18,
+          "source": "oracle-0"
+        },
+        {
+          "id": "R1",
+          "from": "0",
+          "to": "1",
+          "ohms": 54,
+          "source": "oracle-1"
+        }
+      ],
+      "positive": "0",
+      "reference": "1"
+    },
     "validatedGraphResult": 13.5
   },
   {
@@ -82,6 +133,35 @@
       ]
     ],
     "targetAlone": "The circuit result is underdetermined",
+    "structuredDescription": "Equivalent resistance: 10 ohm",
+    "validatedPlan": {
+      "operation": "dc_nodal",
+      "branches": [
+        {
+          "id": "R0",
+          "from": "0",
+          "to": "1",
+          "ohms": 5,
+          "source": "oracle-0"
+        },
+        {
+          "id": "R1",
+          "from": "1",
+          "to": "2",
+          "ohms": 10,
+          "source": "oracle-1"
+        },
+        {
+          "id": "R2",
+          "from": "1",
+          "to": "2",
+          "ohms": 10,
+          "source": "oracle-2"
+        }
+      ],
+      "positive": "0",
+      "reference": "2"
+    },
     "validatedGraphResult": 10
   },
   {
@@ -109,6 +189,28 @@
       ]
     ],
     "targetAlone": "The circuit result is underdetermined",
+    "structuredDescription": "Equivalent resistance: 10 ohm",
+    "validatedPlan": {
+      "operation": "dc_nodal",
+      "branches": [
+        {
+          "id": "R0",
+          "from": "0",
+          "to": "1",
+          "ohms": 15,
+          "source": "oracle-0"
+        },
+        {
+          "id": "R1",
+          "from": "0",
+          "to": "1",
+          "ohms": 30,
+          "source": "oracle-1"
+        }
+      ],
+      "positive": "0",
+      "reference": "1"
+    },
     "validatedGraphResult": 10
   },
   {
@@ -140,6 +242,35 @@
       ]
     ],
     "targetAlone": null,
+    "structuredDescription": "Equivalent resistance: 12 ohm",
+    "validatedPlan": {
+      "operation": "dc_nodal",
+      "branches": [
+        {
+          "id": "R0",
+          "from": "0",
+          "to": "1",
+          "ohms": 2,
+          "source": "oracle-0"
+        },
+        {
+          "id": "R1",
+          "from": "1",
+          "to": "2",
+          "ohms": 3,
+          "source": "oracle-1"
+        },
+        {
+          "id": "R2",
+          "from": "2",
+          "to": "3",
+          "ohms": 7,
+          "source": "oracle-2"
+        }
+      ],
+      "positive": "0",
+      "reference": "3"
+    },
     "validatedGraphResult": 12.000000000000004
   }
 ]
