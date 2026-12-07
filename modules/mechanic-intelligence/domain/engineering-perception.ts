@@ -226,7 +226,7 @@ export function cognitiveEligible(
     guidance.topic === "OBD_RECORD"
   )
     return false;
-  if (guidance.equivalentAnswers?.length || guidance.nextTest) {
+  if (guidance.equivalentAnswers?.length || guidance.nextTest || (guidance.topic === "MEASUREMENT" && !guidance.question)) {
     return hasOutstandingCalculation(turns,guidance.title);
   }
   if (

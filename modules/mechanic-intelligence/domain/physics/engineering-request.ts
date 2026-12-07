@@ -250,7 +250,8 @@ export function resolveEngineeringRequest(
   const hasApplicable = physicalRelationships.some(
     (r) => p.target! in r.variables && r.premise.test(text),
   );
-  if (!hasApplicable && stage === "G") {
+  function operatingConditionGap() {
+    if (stage !== "G") return;
     const conditions = [...new Set(p.ask.toLowerCase().match(/\b(?:cold|hot|warm|cool|heated)\b/g) ?? [])];
     const condition = conditions.length === 1 ? conditions[0] : undefined;
     const relation = authorizedRelationships().find(r => r.id === "ohmic-branch" && p.target! in r.variables);
@@ -266,7 +267,7 @@ export function resolveEngineeringRequest(
       }
     }
   }
-  if (!hasApplicable) return;
+  if (!hasApplicable) return operatingConditionGap();
   // An explicit reference to the original run already has a scoped interpreter.
   if (
     turns.length > 1 &&
@@ -321,6 +322,8 @@ export function resolveEngineeringRequest(
     );
   const solution = planned.selected;
   if (!solution) {
+    const conditionGap = operatingConditionGap();
+    if (conditionGap) return conditionGap;
     if (p.groups.some((g) => g.dimension === p.target) && !rated.length) return;
     const existing = resolveCircuitRequest(turns, audience);
     if (existing?.status === "MISSING_EVIDENCE" && !planned.requirements.some(route => route.chain.length > 1)) return existing;

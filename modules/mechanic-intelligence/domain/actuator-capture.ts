@@ -39,6 +39,7 @@ export const actuatorCapture = z.strictObject({
 export function assessActuatorCapture(input: z.infer<typeof actuatorCapture>) {
   const selected = input.samples.filter(s => s.actuatorId === input.actuatorId && s.at === input.at);
   const facts = new Set<z.infer<typeof actuatorFacts>>();
+  const targets = selected.filter(s => s.role === "TARGET");
   const sensors = selected.filter(s => s.role === "SENSOR");
   const physical = selected.filter(s => s.role === "PHYSICAL");
   const seen = new Map<string, string>();
@@ -52,6 +53,16 @@ export function assessActuatorCapture(input: z.infer<typeof actuatorCapture>) {
   if (sensors.length || physical.length) facts.add("SINGLE_INSTANT");
   let followUp: string | undefined;
   const question = input.question;
+  // Position at one instant establishes agreement or disagreement only. It
+  // cannot establish travel, settling time, or the cause of a discrepancy.
+  const positions = [...targets, ...physical].map(s => s.position);
+  const oneScale = positions.every(Boolean) && new Set(positions.map(p => p?.scaleId)).size === 1;
+  const oneState = (samples: typeof selected) => new Set(samples.map(s => s.position?.state)).size === 1;
+  const commandComparison = question === "POSITION" && targets.length && physical.length &&
+    oneScale && oneState(targets) && oneState(physical)
+    ? { scaleId: targets[0].position!.scaleId, requested: targets[0].position!.state,
+        observed: physical[0].position!.state, agrees: targets[0].position!.state === physical[0].position!.state }
+    : undefined;
   if (question === "POSITION" && sensors.length && physical.length) {
     const positions = [...sensors, ...physical].map(s => s.position);
     if (positions.some(p => !p) || new Set(positions.map(p => p?.scaleId)).size !== 1) {
@@ -78,6 +89,7 @@ export function assessActuatorCapture(input: z.infer<typeof actuatorCapture>) {
   if (question === "FACTORY_LIMIT") followUp = undefined;
   const plan = planActuatorCheck(followUp ? "UNCLEAR" : question, facts);
   return { captureId: input.captureId, vehicleRef: input.vehicleRef, actuatorId: input.actuatorId, at: input.at,
+    ...(commandComparison && { commandComparison }),
     selectedSamples: selected.length, excludedSamples: input.samples.length - selected.length,
     origins: [...new Set(selected.flatMap(s => s.originId === null ? [] : [s.originId]))].sort(),
     facts: [...facts].sort(), ...plan, followUp: followUp ?? (plan.decision === "IDENTIFY_SOURCES"
