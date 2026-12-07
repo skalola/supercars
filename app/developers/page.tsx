@@ -1,12 +1,13 @@
-import Link from "next/link";
 import Image from "next/image";
 import { ChapterNav } from "@/components/developers/showcase/ChapterNav";
 import { IntelligenceLayers } from "@/components/developers/showcase/IntelligenceLayers";
 import { EmbeddedPlayground } from "@/components/developers/showcase/EmbeddedPlayground";
 import { AdaptiveStudy, ApplicationsStudy } from "@/components/developers/showcase/VehicleStudies";
 import { brakeWalkthroughFields, componentStudy } from "@/components/developers/showcase/vehicle-lab";
+import { EnterprisePlans } from "./EnterprisePlans";
 
-export default function DeveloperLandingPage() {
+export default async function DeveloperLandingPage({ searchParams }: { searchParams: Promise<{ plan?: string | string[] }> }) {
+  const { plan } = await searchParams;
   const [before] = componentStudy("Brake pads", false);
   const [after] = componentStudy("Brake pads", true);
 
@@ -15,12 +16,12 @@ export default function DeveloperLandingPage() {
       <section id="overview" className="editorial-hero">
         <div className="editorial-lead">
           <p className="show-tag">SupercarDash Intelligence</p>
-          <h1>Turn vehicle history into better service and parts decisions<span>.</span></h1>
+          <h1>Vehicle intelligence for service, fitment, and quoting<span>.</span></h1>
           <p>
-            Give automakers, parts manufacturers, and retailers a shared way to verify what fits and act on the evidence.
+            SupercarDash uses VIN history and catalog evidence to help automakers, parts manufacturers, and retailers make decisions they can verify.
           </p>
           <div className="show-actions">
-            <a className="show-primary" href="#adaptive">Walk through a case ↓</a>
+            <a className="show-primary" href="#adaptive">See a fitment decision ↓</a>
           </div>
         </div>
         <figure className="vehicle-hero">
@@ -47,22 +48,19 @@ export default function DeveloperLandingPage() {
               after={after.result.status}
               partReference={after.reference}
               fields={brakeWalkthroughFields}
-              references={after.result.evidence}
             />
           </section>
 
           <section id="brain" className="show-section editorial-chapter">
             <h2>Adaptive reasoning</h2>
+            <p>Follow the tools the agent uses to check sources, calculate results, and revisit a decision.</p>
             <IntelligenceLayers />
           </section>
 
           <section id="applications" className="show-section editorial-chapter">
             <h2>Applications</h2>
-            <p>Explore how one VIN record supports different teams and workflows.</p>
+            <p>Choose your team to see what it can do with a lifetime VIN record.</p>
             <ApplicationsStudy />
-            <div className="show-actions">
-              <Link href="/developers/docs">Explore the integration API →</Link>
-            </div>
           </section>
         </div>
       </div>
@@ -72,13 +70,14 @@ export default function DeveloperLandingPage() {
           <h2>Enterprise pilot</h2>
           <p>Start with the sample inquiry, then open a pilot workspace to see how the agent fits your team’s process.</p>
           <div className="show-actions">
-            <Link className="show-primary" href="/developers/plans">Compare plans and sign up →</Link>
+            <a className="show-primary" href="#enterprise-plans">Compare plans and sign up ↓</a>
             <a href="#pilot-demo">Try the sample inquiry ↓</a>
           </div>
         </div>
         <div id="pilot-demo" className="executive-pilot-demo">
           <EmbeddedPlayground />
         </div>
+        <EnterprisePlans plan={plan} />
       </section>
     </main>
   );

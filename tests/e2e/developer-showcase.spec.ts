@@ -14,18 +14,17 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     }
     await expect(page.locator(".site-header")).toBeHidden();
 
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Turn vehicle history into better service and parts decisions");
-    await page.getByRole("link", { name: "Walk through a case" }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Vehicle intelligence for service, fitment, and quoting");
+    await page.getByRole("link", { name: "See a fitment decision" }).click();
     const brain = page.locator("#brain");
     await expect(brain.getByRole("heading", { name: "Adaptive reasoning" })).toBeVisible();
-    await expect(brain).toContainText("What engineering information is trustworthy?");
+    await expect(brain).toContainText("Battery voltage check");
     await brain.getByRole("button", { name: "Computational intelligence" }).click();
-    await expect(brain).toContainText("What can be physically calculated?");
-    await expect(brain).toContainText("calculating voltage drop");
+    await expect(brain).toContainText("100 kPa below target");
     await brain.getByRole("button", { name: "Evidence intelligence" }).click();
-    await expect(brain).toContainText("What does the available information actually establish?");
+    await expect(brain).toContainText("Installed package A");
     await brain.getByRole("button", { name: "Adaptive intelligence" }).click();
-    await expect(brain).toContainText("How can verified experience improve future performance?");
+    await expect(brain).toContainText("Catalog check rerun");
     const study = page.locator("#adaptive");
     const workOrder = study.getByRole("region", { name: "Sample work order" });
     const catalog = study.getByRole("region", { name: "Sample catalog application" });
@@ -41,8 +40,6 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     await expect(study).toContainText("Fitment confirmed");
     await expect(workOrder.locator('[data-highlight="true"]')).toContainText("demonstration brake package A");
     await expect(catalog.locator('[data-highlight="true"]')).toContainText("demonstration brake package A");
-    await study.getByText("Catalog evidence", { exact: true }).click();
-    await expect(study.locator("details[open]")).toContainText("synthetic-demo-458-pad-a");
     await study.getByRole("button", { name: "Add to sample cart" }).click();
     await expect(study.getByRole("status")).toContainText("1 front brake pad set");
     await study.getByRole("button", { name: "VIN only", exact: true }).click();
@@ -192,9 +189,11 @@ test("an enterprise pilot signup returns to the selected plan and opens a worksp
   try {
     await page.goto("/developers");
     await page.getByRole("link", { name: "Compare plans and sign up" }).click();
-    await expect(page.getByRole("heading", { name: "Choose an agent for your team" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Enterprise plans" })).toBeVisible();
+    await expect(page).toHaveURL(/\/developers#enterprise-plans$/);
     await page.getByRole("link", { name: "Select Better" }).click();
-    await expect(page.getByRole("heading", { name: "Try Better in a pilot workspace" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Better pilot signup" })).toBeVisible();
+    await expect(page).toHaveURL(/\/developers\?plan=better#enterprise-signup$/);
     await page.getByRole("link", { name: "Create an account" }).click();
     await page.getByRole("textbox", { name: "Username", exact: true }).fill("pilot" + id.slice(0, 10));
     await page.getByRole("textbox", { name: "Email", exact: true }).fill(email);
@@ -202,7 +201,7 @@ test("an enterprise pilot signup returns to the selected plan and opens a worksp
     await page.getByLabel("Confirm password", { exact: true }).fill(PASSWORD);
     await page.getByRole("button", { name: "Create account", exact: true }).click();
 
-    await expect(page.getByRole("heading", { name: "Try Better in a pilot workspace" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Better pilot signup" })).toBeVisible();
     await page.getByRole("button", { name: "Open my pilot workspace" }).click();
     await expect(page).toHaveURL(/\/developers\/assistant\?organizationId=/);
     const composer = page.getByRole("textbox", { name: "Ask about a part" });

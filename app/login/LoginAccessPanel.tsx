@@ -30,7 +30,7 @@ export default function LoginAccessPanel({
     initialState,
   );
   const isRegistering = mode === "register";
-  const enterprisePilot = returnTo.split(/[?#]/, 1)[0] === "/developers/plans";
+  const enterprisePilot = returnTo.startsWith("/developers?plan=") || returnTo.split(/[?#]/, 1)[0] === "/developers/plans";
 
   return (
     <>

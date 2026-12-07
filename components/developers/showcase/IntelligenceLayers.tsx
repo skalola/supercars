@@ -3,39 +3,14 @@
 import { useState } from "react";
 
 const layers = [
-  {
-    name: "Knowledge",
-    question: "What engineering information is trustworthy?",
-    input: "Engineering references",
-    output: "Source-linked checks",
-    detail: "The knowledge graph links vehicle systems, symptoms, causes, and applicable checks.",
-  },
-  {
-    name: "Computational",
-    question: "What can be physically calculated?",
-    input: "Measurements and units",
-    output: "Reproducible calculations",
-    detail: "The toolkit validates inputs before calculating voltage drop, converting units, or comparing pressures.",
-  },
-  {
-    name: "Evidence",
-    question: "What does the available information actually establish?",
-    input: "Vehicle records and tool results",
-    output: "Finding or next check",
-    detail: "The planner weighs supporting and conflicting evidence before reaching a conclusion.",
-  },
-  {
-    name: "Adaptive",
-    question: "How can verified experience improve future performance?",
-    input: "New findings and verified outcomes",
-    output: "Updated investigation",
-    detail: "New findings change the next check. Pilot workflows can reuse reviewed, published pathways where they apply.",
-  },
-];
+  { name: "Knowledge", outcome: "Find the check that applies to the vehicle." },
+  { name: "Computational", outcome: "Turn measurements into a reproducible result." },
+  { name: "Evidence", outcome: "See exactly which records support the finding." },
+  { name: "Adaptive", outcome: "Reassess the decision when new evidence arrives." },
+] as const;
 
 export function IntelligenceLayers() {
   const [index, setIndex] = useState(0);
-  const layer = layers[index];
   return (
     <figure className="pilot-diagram pilot-reasoning">
       <div className="pilot-diagram-entry">Reasoning planner</div>
@@ -46,12 +21,40 @@ export function IntelligenceLayers() {
           </button>
         ))}
       </div>
-      <div className="pilot-diagram-route" aria-live="polite">
-        <span>{layer.input}</span>
-        <span aria-hidden="true">→</span>
-        <strong>{layer.output}</strong>
-        <h3>{layer.question}</h3>
-        <p>{layer.detail}</p>
+
+      <div className="pilot-visual-stage" aria-live="polite">
+        {index === 0 && (
+          <div className="pilot-knowledge-map" role="group" aria-label="Example knowledge graph">
+            <strong>Slow cranking</strong>
+            <ul>
+              <li><span>Low battery output</span><strong>Battery voltage check</strong></li>
+              <li><span>Starter circuit resistance</span><strong>Voltage-drop check</strong></li>
+            </ul>
+          </div>
+        )}
+        {index === 1 && (
+          <div className="pilot-pressure-graphic" role="group" aria-label="Example pressure calculation">
+            <div className="pilot-pressure-reading"><span>Measured fuel pressure</span><strong>210 kPa</strong></div>
+            <div className="pilot-pressure-track" aria-hidden="true"><span /></div>
+            <div className="pilot-pressure-reading"><span>Target</span><strong>310 kPa</strong></div>
+            <strong className="pilot-visual-result">100 kPa below target</strong>
+          </div>
+        )}
+        {index === 2 && (
+          <dl className="pilot-evidence-graphic">
+            <div><dt>Work order F-01</dt><dd>Installed package A</dd></div>
+            <div><dt>Catalog rule</dt><dd>Requires package A</dd></div>
+            <div><dt>Decision</dt><dd>✓ Fit supported</dd></div>
+          </dl>
+        )}
+        {index === 3 && (
+          <ol className="pilot-visual-flow" aria-label="How new evidence changes the fitment decision">
+            <li><small>VIN only</small><strong>Fitment open</strong></li>
+            <li><small>Work order added</small><strong>Package A verified</strong></li>
+            <li><small>Catalog check rerun</small><strong>Fit supported</strong></li>
+          </ol>
+        )}
+        <p className="pilot-visual-caption">{layers[index].outcome}</p>
       </div>
     </figure>
   );

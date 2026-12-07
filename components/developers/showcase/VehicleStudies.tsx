@@ -211,13 +211,11 @@ export function AdaptiveStudy({
   after,
   partReference,
   fields,
-  references,
 }: {
   before: string;
   after: string;
   partReference: string;
   fields: readonly { label: string; source: string; rule: string }[];
-  references: string[];
 }) {
   const [field, setField] = useState(2);
   const [hasWorkOrder, setHasWorkOrder] = useState(false);
@@ -285,12 +283,6 @@ export function AdaptiveStudy({
         )}
         {inCart && <p role="status">1 front brake pad set in the sample cart.</p>}
       </div>
-      {supported && references.length > 0 && (
-        <details className="pilot-fitment-reference">
-          <summary>Catalog evidence</summary>
-          <ul>{references.map((reference) => <li key={reference}>{reference}</li>)}</ul>
-        </details>
-      )}
     </figure>
   );
 }
@@ -299,22 +291,19 @@ const businessWorkflows = [
   {
     audience: "Automakers",
     title: "Vehicle lifecycle",
-    input: "Factory build + service history",
-    output: "VIN-specific service follow-up",
-    measure: "Pilot measure · Useful next service actions per vehicle line",
+    outcome: "Use service history to make the next owner follow-up relevant.",
+    measure: "Pilot measure · Useful service actions per vehicle line",
   },
   {
     audience: "Parts manufacturers",
     title: "Catalog coverage",
-    input: "Installed equipment + application rules",
-    output: "Fitment matches and catalog gaps",
+    outcome: "See which applications your catalog supports and where it needs evidence.",
     measure: "Pilot measure · Unresolved applications by part family",
   },
   {
     audience: "Parts retailers",
     title: "Quote preparation",
-    input: "Buyer inquiry + authorized catalog",
-    output: "Supported part and draft quote",
+    outcome: "Give the counter team a part it can quote with fitment evidence.",
     measure: "Pilot measure · Time to quote and repeat fitment checks",
   },
 ];
@@ -333,11 +322,36 @@ export function ApplicationsStudy() {
           </button>
         ))}
       </div>
-      <div className="pilot-diagram-route" aria-live="polite">
-        <span>{workflow.input}</span>
-        <span aria-hidden="true">→</span>
-        <strong>{workflow.output}</strong>
-        <p>{workflow.measure}</p>
+
+      <div className="pilot-visual-stage" aria-live="polite">
+        {index === 0 && (
+          <ol className="pilot-visual-flow" aria-label="Lifetime VIN record">
+            <li><small>Factory</small><strong>VIN record created</strong></li>
+            <li><small>Service</small><strong>Installation recorded</strong></li>
+            <li><small>Next visit</small><strong>Service follow-up</strong></li>
+          </ol>
+        )}
+        {index === 1 && (
+          <div className="pilot-application-sheet">
+            <strong>Application coverage</strong>
+            <dl className="pilot-evidence-graphic">
+              <div><dt>Vehicle</dt><dd>Ferrari 458 Italia</dd></div>
+              <div><dt>Package A</dt><dd>✓ Supported</dd></div>
+              <div><dt>Unlisted package</dt><dd>Evidence needed</dd></div>
+            </dl>
+          </div>
+        )}
+        {index === 2 && (
+          <div className="pilot-application-sheet">
+            <strong>Draft quote</strong>
+            <dl className="pilot-evidence-graphic">
+              <div><dt>Vehicle</dt><dd>Ferrari 458 Italia</dd></div>
+              <div><dt>Front brake pad set</dt><dd>DEMO-458-PAD-A</dd></div>
+              <div><dt>Fitment</dt><dd>✓ Work order F-01</dd></div>
+            </dl>
+          </div>
+        )}
+        <p className="pilot-visual-caption">{workflow.outcome}<span>{workflow.measure}</span></p>
       </div>
     </figure>
   );

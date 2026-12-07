@@ -255,7 +255,37 @@
 .agent-plan dl { margin: 0 0 1.2rem; }
 .agent-plan dd { margin: 0.2rem 0 0.7rem; }
 .agent-plan .developer-primary { margin-top: auto; }
-.agent-plans #get-started { margin-top: 2rem; scroll-margin-top: 7rem; }
+.agent-plans {
+  max-width: 65rem;
+  margin: clamp(3rem, 6vw, 5rem) auto 0;
+  scroll-margin-top: 7rem;
+}
+.agent-plans-heading,
+.agent-plans-signup {
+  text-align: center;
+}
+.agent-plans-heading h3,
+.agent-plans-signup h3 {
+  font-size: clamp(1.4rem, 3vw, 2.35rem);
+  margin: 0 0 0.6rem;
+}
+.agent-plan h4 {
+  font-size: 1.15rem;
+  margin: 0;
+}
+.agent-plan > p:not(.agent-plan-price),
+.agent-plans-heading p,
+.agent-plans-note {
+  color: var(--dev-muted);
+}
+.agent-plans-note { text-align: center; }
+.agent-plans-signup {
+  border-top: 1px solid var(--dev-line);
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  scroll-margin-top: 7rem;
+}
+.agent-plans-signup .developer-actions { justify-content: center; }
 
 .assistant-note-input {
   display: flex;
