@@ -8,6 +8,7 @@ type AuthAction = (state: AuthActionState, formData: FormData) => Promise<AuthAc
 
 type LoginAccessPanelProps = {
   returnTo: string;
+  startInRegistration?: boolean;
   signInAction: AuthAction;
   registrationAction: AuthAction;
   googleAction: () => Promise<void>;
@@ -17,26 +18,30 @@ const initialState: AuthActionState = {};
 
 export default function LoginAccessPanel({
   returnTo,
+  startInRegistration = false,
   signInAction,
   registrationAction,
   googleAction,
 }: LoginAccessPanelProps) {
-  const [mode, setMode] = useState<"signin" | "register">("signin");
+  const [mode, setMode] = useState<"signin" | "register">(startInRegistration ? "register" : "signin");
   const [signInState, submitSignIn, signInPending] = useActionState((state: AuthActionState, formData: FormData) => runSessionMutation(() => signInAction(state, formData)), initialState);
   const [registrationState, submitRegistration, registrationPending] = useActionState(
     (state: AuthActionState, formData: FormData) => runSessionMutation(() => registrationAction(state, formData)),
     initialState,
   );
   const isRegistering = mode === "register";
+  const enterprisePilot = returnTo.split(/[?#]/, 1)[0] === "/developers/plans";
 
   return (
     <>
       <div className="auth-heading">
         <h1>{isRegistering ? "Create account" : "Sign in"}</h1>
         <p>
-          {isRegistering
-            ? "Create your SUPERCAR DASH profile and start building your digital garage."
-            : "Use your SUPERCAR DASH account to manage your garage and transactions."}
+          {enterprisePilot
+            ? "Use your SupercarDash account to open your enterprise pilot workspace."
+            : isRegistering
+              ? "Create your SUPERCAR DASH profile and start building your digital garage."
+              : "Use your SUPERCAR DASH account to manage your garage and transactions."}
         </p>
       </div>
 

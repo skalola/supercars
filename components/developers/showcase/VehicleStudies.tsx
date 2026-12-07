@@ -227,9 +227,9 @@ export function AdaptiveStudy({ before, after }: { before: string; after: string
       <div className="pilot-case-step">
         {step === 0 && (
           <ol className="pilot-brain-steps">
-            <li><h3>Check the symptom</h3><p>The diagnostic workflow calls for a front brake inspection.</p></li>
-            <li><h3>Review the findings</h3><p>The sample inspection records worn front pads.</p></li>
-            <li className="pilot-brain-outcome"><h3>Identify the repair</h3><p>The inspection supports replacing the front pads. Fitment still needs to be checked.</p></li>
+            <li><small>Next check</small><h3>Inspect front brakes</h3></li>
+            <li><small>Inspection finding</small><h3>Worn front pads</h3></li>
+            <li className="pilot-brain-outcome"><small>Supported repair</small><h3>Replace front pads</h3><p>Confirm fitment before quoting.</p></li>
           </ol>
         )}
         {step === 1 && (
@@ -244,14 +244,16 @@ export function AdaptiveStudy({ before, after }: { before: string; after: string
               labels={["VIN only", "VIN + work order"]}
             />
             <ol className="pilot-brain-steps" aria-live="polite">
-              <li><h3>Identify the car</h3><p>The VIN lookup establishes the model and year.</p></li>
+              <li><small>VIN lookup</small><h3>2014 Ferrari 458 Italia</h3></li>
               <li>
-                <h3>Check installed equipment</h3>
-                <p>{hasWorkOrder ? "The work order confirms brake package A." : "The current brake package is unconfirmed."}</p>
+                <small>Installed equipment</small>
+                <h3>{hasWorkOrder ? "Brake package A" : "Unconfirmed"}</h3>
+                {hasWorkOrder && <p>Confirmed by work order.</p>}
               </li>
               <li className="pilot-brain-outcome">
+                <small>Catalog result</small>
                 <h3>{supported ? "Matching pad found" : "Brake package needs confirmation"}</h3>
-                <p>{supported ? "The catalog supports DEMO-458-PAD-A for package A." : "Ask which brake package is installed before recommending a part."}</p>
+                <p>{supported ? "DEMO-458-PAD-A" : "Which brake package is installed?"}</p>
               </li>
             </ol>
           </>
@@ -259,8 +261,9 @@ export function AdaptiveStudy({ before, after }: { before: string; after: string
         {step === 2 && (
           <ol className="pilot-brain-steps">
             <li>
-              <h3>Recommended part</h3>
-              <p>{supported ? "Front brake pad set · DEMO-458-PAD-A" : "Confirm which brake package is installed to get a recommendation."}</p>
+              <small>Recommended part</small>
+              <h3>{supported ? "Front brake pad set" : "Confirm fitment first"}</h3>
+              {supported && <p>DEMO-458-PAD-A</p>}
             </li>
             <li>
               <h3>Draft cart</h3>
@@ -270,8 +273,9 @@ export function AdaptiveStudy({ before, after }: { before: string; after: string
               <p role="status">{inCart ? "1 front brake pad set in the sample cart." : "Sample cart is empty."}</p>
             </li>
             <li className="pilot-brain-outcome">
+              <small>VIN history</small>
               <h3>Carry the evidence forward</h3>
-              <p>The draft can reference the inspection and work order. A confirmed installation can update the VIN history for the next visit.</p>
+              <p>Link the work order and record the installation once confirmed.</p>
             </li>
           </ol>
         )}
@@ -283,19 +287,10 @@ export function AdaptiveStudy({ before, after }: { before: string; after: string
 
 export function ApplicationsStudy() {
   return (
-    <dl className="pilot-benefits">
-      <div>
-        <dt>Automakers</dt>
-        <dd>Use lifetime VIN records to stay useful to owners after the sale and guide service follow-up.</dd>
-      </div>
-      <div>
-        <dt>Parts manufacturers</dt>
-        <dd>Check where a part fits based on what’s installed and find gaps in catalog coverage.</dd>
-      </div>
-      <div>
-        <dt>Parts retailers</dt>
-        <dd>Give the parts counter a fitment recommendation and the evidence it needs to prepare a quote.</dd>
-      </div>
-    </dl>
+    <div className="pilot-workflows">
+      <article><small>Automakers</small><h3>Track service over a vehicle’s life</h3><p>VIN history → Service follow-up</p></article>
+      <article><small>Parts manufacturers</small><h3>Close catalog coverage gaps</h3><p>Installed equipment → Fitment rules</p></article>
+      <article><small>Parts retailers</small><h3>Quote with fitment evidence</h3><p>Supported match → Draft quote</p></article>
+    </div>
   );
 }

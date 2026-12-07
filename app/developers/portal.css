@@ -161,6 +161,30 @@
 @media (max-width: 760px) { .developer-assistant.has-evidence { grid-template-columns: minmax(0, 1fr); } }
 
 .developer-landing-actions { gap: .875rem; }
+.developer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+.developer-main-site {
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+.developer-main-site img {
+  display: block;
+  border-radius: 0.35rem;
+}
+.developer-brand .developer-wordmark {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: clamp(0.75rem, 2vw, 1rem);
+}
+.developer-brand .developer-wordmark span {
+  border-left: 1px solid var(--dev-line);
+  padding-left: 0.7rem;
+}
 .developer-nav-links a {
   border-radius: var(--radius-sm);
   padding: .45rem .65rem;
@@ -212,3 +236,36 @@
 .developer-workflow-plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .75rem; }
 .developer-workflow-plan-grid ul { margin: .65rem 0 0; padding-left: 1rem; list-style: disc; }
 .developer-sandbox-key input { min-width: 0; width: 100%; }
+
+
+.agent-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.agent-plan {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.agent-plan[data-selected="true"] { border-color: var(--dev-accent); }
+.agent-plan-price { font-size: 2rem; font-weight: 750; margin: 0.5rem 0; }
+.agent-plan-price span, .agent-plan dt { color: var(--dev-muted); font-size: 0.85rem; font-weight: 500; }
+.agent-plan dl { margin: 0 0 1.2rem; }
+.agent-plan dd { margin: 0.2rem 0 0.7rem; }
+.agent-plan .developer-primary { margin-top: auto; }
+.agent-plans #get-started { margin-top: 2rem; scroll-margin-top: 7rem; }
+
+.assistant-note-input {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.8rem;
+  margin-top: 0.65rem;
+  color: var(--dev-muted);
+  font-size: 0.8rem;
+}
+.assistant-note-input input { max-width: 100%; }
+.assistant-note-status { color: var(--dev-muted); font-size: 0.8rem; margin: 0.3rem 0 0; }
+.assistant-note-status:empty { display: none; }

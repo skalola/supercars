@@ -19,9 +19,16 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     await expect(page.locator("#why")).toContainText("New evidence attached to the same VIN");
     const brain = page.locator("#brain");
     await expect(brain.getByRole("heading", { name: "How the adaptive automotive brain works" })).toBeVisible();
-    await expect(brain).toContainText("calculate voltage drop");
+    await expect(brain).toContainText("What engineering information is trustworthy?");
+    await brain.getByRole("button", { name: "Computational intelligence" }).click();
+    await expect(brain).toContainText("What can be physically calculated?");
+    await expect(brain).toContainText("calculating voltage drop");
+    await brain.getByRole("button", { name: "Evidence intelligence" }).click();
+    await expect(brain).toContainText("What does the available information actually establish?");
+    await brain.getByRole("button", { name: "Adaptive intelligence" }).click();
+    await expect(brain).toContainText("How can verified experience improve future performance?");
     const study = page.locator("#adaptive");
-    await expect(study).toContainText("worn front pads");
+    await expect(study).toContainText("Worn front pads");
     await study.getByRole("button", { name: "Verify fitment" }).click();
     await expect(study).toContainText("Brake package needs confirmation");
     await study.getByRole("button", { name: "VIN + work order" }).click();
@@ -160,6 +167,50 @@ test("an authenticated retailer resolves a clarification in the same workspace a
   } finally {
     await db.enterpriseOrganization.deleteMany({ where: { memberships: { some: { userId: id } } } });
     await db.user.delete({ where: { id } });
+    await db.$disconnect();
+  }
+});
+
+test("an enterprise pilot signup returns to the selected plan and opens a workspace", async ({ page }) => {
+  const db = fixtureDatabase();
+  const id = randomUUID();
+  const email = `pilot-${id}@supercardash.example`;
+  const note = "2020 Honda Civic with factory airbox. I need an engine air filter.";
+
+  try {
+    await page.goto("/developers");
+    await page.getByRole("link", { name: "Compare plans and sign up" }).click();
+    await expect(page.getByRole("heading", { name: "Choose an agent for your team" })).toBeVisible();
+    await page.getByRole("link", { name: "Select Better" }).click();
+    await expect(page.getByRole("heading", { name: "Try Better in a pilot workspace" })).toBeVisible();
+    await page.getByRole("link", { name: "Create an account" }).click();
+    await page.getByRole("textbox", { name: "Username", exact: true }).fill("pilot" + id.slice(0, 10));
+    await page.getByRole("textbox", { name: "Email", exact: true }).fill(email);
+    await page.getByLabel("Password (10+ characters)", { exact: true }).fill(PASSWORD);
+    await page.getByLabel("Confirm password", { exact: true }).fill(PASSWORD);
+    await page.getByRole("button", { name: "Create account", exact: true }).click();
+
+    await expect(page.getByRole("heading", { name: "Try Better in a pilot workspace" })).toBeVisible();
+    await page.getByRole("button", { name: "Open my pilot workspace" }).click();
+    await expect(page).toHaveURL(/\/developers\/assistant\?organizationId=/);
+    const composer = page.getByRole("textbox", { name: "Ask about a part" });
+    await expect(composer).toBeVisible();
+    await page.getByLabel("Add a .txt note or drop it into the inquiry").setInputFiles({
+      name: "work-order.txt",
+      mimeType: "text/plain",
+      buffer: Buffer.from(note),
+    });
+    await expect(composer).toHaveValue(note);
+    await expect(page.getByText("Note added to the draft. Review it before sending.")).toBeVisible();
+
+    const user = await db.user.findUniqueOrThrow({ where: { email }, select: { id: true } });
+    expect(await db.enterpriseOrganization.count({ where: { memberships: { some: { userId: user.id } } } })).toBe(1);
+  } finally {
+    const user = await db.user.findUnique({ where: { email }, select: { id: true } });
+    if (user) {
+      await db.enterpriseOrganization.deleteMany({ where: { memberships: { some: { userId: user.id } } } });
+      await db.user.delete({ where: { id: user.id } });
+    }
     await db.$disconnect();
   }
 });

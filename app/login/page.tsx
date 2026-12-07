@@ -7,7 +7,7 @@ import { privateMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = { ...privateMetadata, title: "Sign In" };
 
-export default async function LoginPage({ searchParams }: { searchParams?: Promise<{ returnTo?: string }> }) {
+export default async function LoginPage({ searchParams }: { searchParams?: Promise<{ returnTo?: string; mode?: string }> }) {
   const params = await searchParams;
   const returnTo = sanitizeReturnTo(params?.returnTo || "");
   const session = await auth();
@@ -28,6 +28,7 @@ export default async function LoginPage({ searchParams }: { searchParams?: Promi
         )}
         <LoginAccessPanel
           returnTo={returnTo}
+          startInRegistration={params?.mode === "register"}
           signInAction={accountSignInAction}
           registrationAction={accountRegistrationAction}
           googleAction={async () => {
