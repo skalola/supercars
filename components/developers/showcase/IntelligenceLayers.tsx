@@ -1,61 +1,61 @@
 "use client";
 
 import { useState } from "react";
+import { Choices } from "./Choices";
 
-const layers = [
-  { name: "Knowledge", outcome: "Find the check that applies to the vehicle." },
-  { name: "Computational", outcome: "Turn measurements into a reproducible result." },
-  { name: "Evidence", outcome: "See exactly which records support the finding." },
-  { name: "Adaptive", outcome: "Reassess the decision when new evidence arrives." },
-] as const;
+const routes = [
+  {
+    label: "Known rule",
+    tool: "VIN + catalog check",
+    verification: "Application rule and evidence agree",
+    output: "Return a supported result",
+    path: "tools",
+  },
+  {
+    label: "Missing context",
+    tool: "Retrieve vehicle evidence",
+    verification: "A required field is missing",
+    output: "Ask for the missing detail",
+    path: "reasoning",
+  },
+  {
+    label: "Conflicting evidence",
+    tool: "Compare source records",
+    verification: "Sources disagree",
+    output: "Hold the recommendation",
+    path: "reasoning",
+  },
+];
 
 export function IntelligenceLayers() {
   const [index, setIndex] = useState(0);
-  return (
-    <figure className="pilot-diagram pilot-reasoning">
-      <div className="pilot-diagram-entry">Reasoning planner</div>
-      <div className="pilot-diagram-branches" role="group" aria-label="Explore an intelligence layer">
-        {layers.map(({ name }, step) => (
-          <button key={name} type="button" aria-label={`${name} intelligence`} aria-pressed={step === index} onClick={() => setIndex(step)}>
-            {name}
-          </button>
-        ))}
-      </div>
+  const route = routes[index];
 
-      <div className="pilot-visual-stage" aria-live="polite">
-        {index === 0 && (
-          <div className="pilot-knowledge-map" role="group" aria-label="Example knowledge graph">
-            <strong>Slow cranking</strong>
-            <ul>
-              <li><span>Low battery output</span><strong>Battery voltage check</strong></li>
-              <li><span>Starter circuit resistance</span><strong>Voltage-drop check</strong></li>
-            </ul>
+  return (
+    <figure className="pilot-diagram reasoning-circuit">
+      <Choices name="Route an investigation" labels={routes.map(({ label }) => label)} value={index} change={setIndex} />
+      <div className="reasoning-circuit-diagram" data-path={route.path} aria-live="polite">
+        <div className="reasoning-node"><small>Vehicle context</small><strong>VIN · service history · catalog</strong></div>
+        <div className="reasoning-connector" aria-hidden="true" />
+        <div className="reasoning-node reasoning-hub"><strong>Reasoning planner</strong><small>Choose the next useful check</small></div>
+        <div className="reasoning-lanes">
+          <div className="reasoning-node" data-active={route.path === "tools"}>
+            <strong>Automotive tools</strong>
+            <small>Run a bounded calculation or rule</small>
           </div>
-        )}
-        {index === 1 && (
-          <div className="pilot-pressure-graphic" role="group" aria-label="Example pressure calculation">
-            <div className="pilot-pressure-reading"><span>Measured fuel pressure</span><strong>210 kPa</strong></div>
-            <div className="pilot-pressure-track" aria-hidden="true"><span /></div>
-            <div className="pilot-pressure-reading"><span>Target</span><strong>310 kPa</strong></div>
-            <strong className="pilot-visual-result">100 kPa below target</strong>
+          <div className="reasoning-node" data-active={route.path === "reasoning"}>
+            <strong>Knowledge graph + model</strong>
+            <small>Retrieve context and weigh the evidence</small>
           </div>
-        )}
-        {index === 2 && (
-          <dl className="pilot-evidence-graphic">
-            <div><dt>Work order F-01</dt><dd>Installed package A</dd></div>
-            <div><dt>Catalog rule</dt><dd>Requires package A</dd></div>
-            <div><dt>Decision</dt><dd>✓ Fit supported</dd></div>
-          </dl>
-        )}
-        {index === 3 && (
-          <ol className="pilot-visual-flow" aria-label="How new evidence changes the fitment decision">
-            <li><small>VIN only</small><strong>Fitment open</strong></li>
-            <li><small>Work order added</small><strong>Package A verified</strong></li>
-            <li><small>Catalog check rerun</small><strong>Fit supported</strong></li>
-          </ol>
-        )}
-        <p className="pilot-visual-caption">{layers[index].outcome}</p>
+        </div>
+        <div className="reasoning-connector" aria-hidden="true" />
+        <div className="reasoning-node reasoning-result">
+          <small>Evidence validation · {route.tool}</small>
+          <strong>{route.output}</strong>
+          <span>{route.verification}</span>
+        </div>
       </div>
+      <figcaption>↺ New evidence feeds back into the same investigation.</figcaption>
     </figure>
   );
 }

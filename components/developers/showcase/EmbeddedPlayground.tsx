@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import examples from "@/examples/parts-pilot/fitment-preview.json";
 import { openSampleWorkspace } from "@/app/developers/demo-workspace";
 import { Choices } from "./Choices";
-import { RequestCode } from "./RequestCode";
+import { DocumentPlayground } from "./DocumentPlayground";
 
 type Workspace = NonNullable<Awaited<ReturnType<typeof openSampleWorkspace>>>;
 type Answer = {
@@ -16,7 +16,7 @@ type Answer = {
   evidenceReferences?: string[];
   solution?: { requirements?: { candidates?: { fitment?: { evidence?: string[] } }[] }[] };
 };
-export function EmbeddedPlayground() {
+export function EmbeddedPlayground({ sample }: { sample?: string }) {
   const [mode, changeMode] = useState(0),
     [scenario, select] = useState(1),
     [message, setMessage] = useState(examples[1].message),
@@ -43,7 +43,7 @@ export function EmbeddedPlayground() {
   async function run() {
     if (controller.current) return;
     clear();
-    if (!mode) {
+    if (mode === 1) {
       setReply(examples[scenario].response as Answer);
       return;
     }
@@ -116,10 +116,10 @@ export function EmbeddedPlayground() {
             setMessage(examples[scenario].message);
             clear();
           }}
-          labels={["Guided example", "Live inquiry"]}
+          labels={["Document sample", "Guided example", "Live inquiry"]}
         />
       </fieldset>
-      <div className="play-columns">
+      {mode === 0 ? <DocumentPlayground sample={sample} /> : <div className="play-columns">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -151,14 +151,14 @@ export function EmbeddedPlayground() {
                 required
                 maxLength={1000}
                 value={message}
-                readOnly={!mode}
+                readOnly={mode !== 2}
                 onChange={(e) => {
                   setMessage(e.target.value);
                   clear();
                 }}
               />
             </label>
-            {mode === 1 && (
+            {mode === 2 && (
               <label>
                 Vehicle VIN (optional)
                 <input
@@ -180,7 +180,7 @@ export function EmbeddedPlayground() {
                 ? "Running…"
                 : error
                   ? "Retry inquiry"
-                  : mode
+                  : mode === 2
                     ? "Run live inquiry"
                     : "Show recorded result"}
             </button>
@@ -191,13 +191,13 @@ export function EmbeddedPlayground() {
             )}
           </div>
           <p className="source-note">
-            {mode
+            {mode === 2
               ? "Uses your signed-in sample workspace and its existing limits. Each new request may consume allowance."
               : "Recorded responses use synthetic application records."}
           </p>
         </form>
         <div className="play-output" aria-live="polite">
-          <small>{mode ? "Live account API" : "Recorded result"}</small>
+          <small>{mode === 2 ? "Live account API" : "Recorded result"}</small>
           {busy ? (
             <p role="status">Waiting for the sample workspace and inquiry response…</p>
           ) : error ? (
@@ -224,11 +224,7 @@ export function EmbeddedPlayground() {
             <p>Choose a scenario and run it to inspect the result.</p>
           )}
         </div>
-      </div>
-      <details>
-        <summary>Commercial API equivalent</summary>
-        <RequestCode message={message} vin={vin} />
-      </details>
+      </div>}
     </div>
   );
 }

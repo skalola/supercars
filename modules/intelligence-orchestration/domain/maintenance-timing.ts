@@ -1,6 +1,6 @@
 import type { CommercialMaintenanceRule, IntelligenceEvaluationRequest } from "./contracts";
 
-export function evaluateMaintenanceTiming(rule: CommercialMaintenanceRule, input: {
+export function evaluateMaintenanceTiming(rule: Pick<CommercialMaintenanceRule, "serviceName" | "intervalMiles" | "intervalMonths">, input: {
   mileage?: number | null;
   serviceRecords: NonNullable<IntelligenceEvaluationRequest["serviceRecords"]>;
   now: Date;
