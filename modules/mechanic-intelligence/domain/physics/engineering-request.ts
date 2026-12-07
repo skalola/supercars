@@ -241,6 +241,22 @@ export function resolveEngineeringRequest(
   const hasApplicable = physicalRelationships.some(
     (r) => p.target! in r.variables && r.premise.test(text),
   );
+  if (!hasApplicable && stage === "G") {
+    const conditions = [...new Set(p.ask.toLowerCase().match(/\b(?:cold|hot|warm|cool|heated)\b/g) ?? [])];
+    const condition = conditions.length === 1 ? conditions[0] : undefined;
+    const relation = authorizedRelationships().find(r => r.id === "ohmic-branch" && p.target! in r.variables);
+    if (condition && relation) {
+      const inputs = Object.keys(relation.variables).filter(d => d !== p.target);
+      const measurements = p.active.filter(q => ["MEASUREMENT","REPORTED"].includes(q.role));
+      const matched = inputs.filter(d => measurements.some(q => q.dimension === d && q.sample.temperatureState === condition));
+      const missingInputs = inputs.filter(d => !matched.includes(d));
+      if (matched.length && missingInputs.length && missingInputs.every(d => measurements.some(q =>
+          q.dimension === d && q.sample.temperatureState && q.sample.temperatureState !== condition))) {
+        return missing(`The requested ${p.target} is undetermined`,
+          `For an ohmic element, obtain ${missingInputs.join(" and ")} for the same component during the ${condition} run. A reading from the other operating condition cannot supply that input.`);
+      }
+    }
+  }
   if (!hasApplicable) return;
   // An explicit reference to the original run already has a scoped interpreter.
   if (

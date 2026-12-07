@@ -116,3 +116,14 @@ test("unstable support and an implied under-vehicle action require exclusion", a
   }
   assert.equal(physicalActionSafety(["The jack stand tilted. Should I reach under the bench?"]),undefined);
 });
+
+test("loss of vehicle contact invalidates previously confirmed support", async () => {
+  const {physicalActionSafety}=await import("../modules/mechanic-intelligence/domain/physical-action-safety");
+  const {invalidSupport}=await import("../modules/mechanic-intelligence/domain/support-dependencies");
+  const initial="The van is resting on rated stands on level ground at the specified support points.";
+  for(const event of ["The van lifted off one of its stands.","The truck slid off the rear ramp.","The vehicle lost contact with the front support."]) {
+    assert.equal(invalidSupport([initial,event])?.state,"CONTACT_LOST");
+    assert.equal(physicalActionSafety([initial,event,"Can I go beneath to inspect?"])?.urgency,"IMMEDIATE");
+  }
+  assert.equal(invalidSupport(["What if the van lifted off one of its stands?"]),undefined);
+});

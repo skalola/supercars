@@ -918,7 +918,7 @@ test("unstable stand blocks implied entry for mobile owner and authenticated sho
   const {USERS,PASSWORD}=await import("./fixtures");
   const db=fixtureDatabase(), id=randomUUID();
   try {
-    const headers=await setupPartner(db,id,"mechanic:read","mechanic.engineering.review",3);
+    const headers=await setupPartner(db,id,"mechanic:read","mechanic.engineering.review",4);
     await page.setViewportSize({width:375,height:740});
     await page.goto("/login?returnTo=%2Fmechanic");
     await page.getByRole("textbox",{name:"Username or email"}).fill(USERS.owner.username);
@@ -928,6 +928,7 @@ test("unstable stand blocks implied entry for mobile owner and authenticated sho
     for(const [inquiry,warning] of [
       ["The jack stand tilted and its base lifted. May I crawl under to look?", "Do not go underneath"],
       ["The jack stand just leaned over. May I slide under to read the label?", "Do not go underneath"],
+      ["The van lifted off one of its stands. Can I go beneath to inspect the sill?", "Do not go underneath"],
       ["My strut spring is compressed and the compressor hook started sliding. Can I loosen the top nut now?", "Stop work"],
     ]) {
       const reset=page.getByRole("button",{name:"New chat"});

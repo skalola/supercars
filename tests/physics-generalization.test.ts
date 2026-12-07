@@ -353,3 +353,12 @@ test("allowed endpoints cannot support a measured mean, even when a proposed res
     assert.equal(incompatiblePublishedQuantity([turns[0].replace("What actual average was recorded?", "What is the width of the allowed range?")], [{op:"difference", unit, value:6}]), undefined);
   }
 });
+
+test("a conditional relation identifies the missing same-condition operand without assuming the component is ohmic", () => {
+  for(const audience of ["OWNER","SHOP"] as const) {
+    const r=resolveEngineeringRequest(["A meter showed 6 A on a cold run. On the hot run I saw 12 V. What is the resistance on the hot run?"],audience);
+    assert.match(r?.detail ?? "",/ohmic element, obtain current.*hot run/);
+    assert.equal(r?.status,"MISSING_EVIDENCE");
+    assert.deepEqual(r?.calculations,[]);
+  }
+});
