@@ -13,13 +13,13 @@ export default function DeveloperLandingPage() {
       <section id="overview" className="editorial-hero">
         <div className="editorial-lead">
           <p className="show-tag">SupercarDash Intelligence</p>
-          <h1>Automotive AI for the life of the vehicle<span>.</span></h1>
+          <h1>From a vehicle problem to the right part<span>.</span></h1>
           <p>
-            SupercarDash is an agent for automakers, parts manufacturers and retailers. It
-            uses the vehicle’s history to guide service, fitment and quoting decisions.
+            SupercarDash helps automotive teams investigate a symptom, verify which part fits,
+            and carry the recommendation into a quote while keeping the vehicle’s history in view.
           </p>
           <div className="show-actions">
-            <a className="show-primary" href="#why">See how it works ↓</a>
+            <a className="show-primary" href="#adaptive">Walk through a case ↓</a>
           </div>
         </div>
         <figure className="vehicle-hero">
@@ -38,10 +38,10 @@ export default function DeveloperLandingPage() {
         <ChapterNav />
         <div className="chapters">
           <section id="why" className="show-section editorial-chapter">
-            <h2>Why the vehicle’s history matters</h2>
+            <h2>Keep service history useful after every repair</h2>
             <p>
-              A parts counter needs to quote brake pads for a 458 Italia. The VIN identifies the
-              car. A later work order can establish which brake package is installed today.
+              A VIN gives teams a shared starting point. Attach inspections and installation records
+              to that VIN so the next service or sales team can see what’s fitted today.
             </p>
             <ol className="pilot-timeline" aria-label="Sample vehicle history">
               <li>
@@ -58,18 +58,18 @@ export default function DeveloperLandingPage() {
           </section>
 
           <section id="adaptive" className="show-section editorial-chapter">
-            <h2>How the adaptive brain works</h2>
+            <h2>Find the issue, verify fitment, and build the quote</h2>
             <p>
-              The brain combines vehicle records with automotive tools. It identifies the
-              vehicle, checks the catalog against the equipment it can verify, and asks for a
-              missing detail when that detail determines the answer. Add the work order to see
-              how it updates the decision.
+              Our adaptive brain uses a reasoning system to choose the next automotive tool and
+              evaluate what the tool returns. It uses diagnostic checks to narrow the issue, VIN
+              and service records to identify the installed equipment, and catalog rules to verify
+              the match. When evidence is missing, it asks for the detail that can change the answer.
             </p>
             <AdaptiveStudy before={before.result.status} after={after.result.status} />
           </section>
 
           <section id="applications" className="show-section editorial-chapter">
-            <h2>What your team can do with it</h2>
+            <h2>Turn vehicle context into service and sales decisions</h2>
             <ApplicationsStudy />
           </section>
 
@@ -81,6 +81,16 @@ export default function DeveloperLandingPage() {
               run it live in a sample workspace.
             </p>
             <EmbeddedPlayground />
+            <details className="pilot-tiers">
+              <summary>Planned agent tiers</summary>
+              <dl className="pilot-benefits">
+                <div><dt>Free</dt><dd>Start with a guided agent experience.</dd></div>
+                <div><dt>Good</dt><dd>Handle everyday vehicle and parts questions.</dd></div>
+                <div><dt>Better</dt><dd>Work through more complex cases with deeper reasoning.</dd></div>
+                <div><dt>Best</dt><dd>Use the most capable agent in integrated workflows.</dd></div>
+              </dl>
+              <p>Paid tiers and token-metered API usage are planned.</p>
+            </details>
           </section>
         </div>
       </div>

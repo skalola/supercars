@@ -8,14 +8,19 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/developers");
 
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Automotive AI for the life of the vehicle");
-    await page.getByRole("link", { name: "See how it works" }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("From a vehicle problem to the right part");
+    await page.getByRole("link", { name: "Walk through a case" }).click();
     await expect(page.locator("#why")).toContainText("New evidence attached to the same VIN");
     const study = page.locator("#adaptive");
+    await expect(study).toContainText("worn front pads");
+    await study.getByRole("button", { name: "Verify fitment" }).click();
     await expect(study).toContainText("Brake package needs confirmation");
     await study.getByRole("button", { name: "VIN + work order" }).click();
     await expect(study).toContainText("Matching pad found");
     await expect(study).toContainText("DEMO-458-PAD-A");
+    await study.getByRole("button", { name: "Build the quote" }).click();
+    await study.getByRole("button", { name: "Add to sample cart" }).click();
+    await expect(study.getByRole("status")).toContainText("1 front brake pad set");
 
     const applications = page.locator("#applications");
     for (const audience of ["Automakers", "Parts manufacturers", "Parts retailers"]) {

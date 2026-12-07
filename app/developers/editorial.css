@@ -635,3 +635,13 @@
     border-left: 0;
   }
 }
+
+.pilot-case-step {
+  margin-top: 1rem;
+}
+.pilot-case-step .run-button {
+  margin-top: 0.65rem;
+}
+.pilot-tiers {
+  margin-top: 1.5rem;
+}

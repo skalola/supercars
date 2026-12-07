@@ -2,11 +2,11 @@
 import { useEffect, useRef, useState } from "react";
 
 export const chapters = [
-  ["overview", "What it is"],
-  ["why", "Why it matters"],
-  ["adaptive", "How the brain works"],
-  ["applications", "Business benefits"],
-  ["playground", "Try the agent"],
+  ["overview", "From symptoms to parts"],
+  ["why", "Keep service history"],
+  ["adaptive", "Diagnose, match & quote"],
+  ["applications", "Apply it to your business"],
+  ["playground", "Try the pilot"],
 ] as const;
 
 export function ChapterNav() {

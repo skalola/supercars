@@ -206,41 +206,77 @@ export function VerificationStudy({ cases }: { cases: ReturnType<typeof verifica
   );
 }
 export function AdaptiveStudy({ before, after }: { before: string; after: string }) {
-  const [index, setIndex] = useState(0);
-  const hasWorkOrder = index === 1;
+  const [step, setStep] = useState(0);
+  const [evidence, setEvidence] = useState(0);
+  const [inCart, setInCart] = useState(false);
+  const hasWorkOrder = evidence === 1;
   const supported = (hasWorkOrder ? after : before) === "SUPPORTED";
 
   return (
     <figure className="pilot-brain">
       <div className="pilot-brain-brief">
-        <strong>Parts inquiry</strong>
-        <p>Which front brake pads fit this 458 Italia?</p>
+        <strong>Sample case · 2014 Ferrari 458 Italia</strong>
+        <p>“The front brakes squeal when I slow down.”</p>
       </div>
       <Choices
-        name="Vehicle evidence"
-        value={index}
-        change={setIndex}
-        labels={["VIN only", "VIN + work order"]}
+        name="Case steps"
+        value={step}
+        change={setStep}
+        labels={["Investigate the symptom", "Verify fitment", "Build the quote"]}
       />
-      <ol className="pilot-brain-steps" aria-live="polite">
-        <li>
-          <h3>Identify the car</h3>
-          <p>VIN resolves to a 2014 Ferrari 458 Italia.</p>
-        </li>
-        <li>
-          <h3>Check the evidence</h3>
-          <p>
-            {hasWorkOrder
-              ? "The work order confirms brake package A. The sample catalog lists a pad for that package."
-              : "The sample catalog requires the brake package. The VIN record leaves it open."}
-          </p>
-        </li>
-        <li className="pilot-brain-outcome">
-          <h3>{supported ? "Matching pad found" : "Brake package needs confirmation"}</h3>
-          <p>{supported ? "Recommend DEMO-458-PAD-A for package A." : "Ask which brake package is installed."}</p>
-        </li>
-      </ol>
-      <figcaption>Illustrative vehicle records and sample catalog</figcaption>
+      <div className="pilot-case-step">
+        {step === 0 && (
+          <ol className="pilot-brain-steps">
+            <li><h3>Check the symptom</h3><p>The diagnostic workflow calls for a front brake inspection.</p></li>
+            <li><h3>Review the findings</h3><p>The sample inspection records worn front pads.</p></li>
+            <li className="pilot-brain-outcome"><h3>Identify the repair</h3><p>The inspection supports replacing the front pads. Fitment still needs to be checked.</p></li>
+          </ol>
+        )}
+        {step === 1 && (
+          <>
+            <Choices
+              name="Vehicle evidence"
+              value={evidence}
+              change={(value) => {
+                setEvidence(value);
+                setInCart(false);
+              }}
+              labels={["VIN only", "VIN + work order"]}
+            />
+            <ol className="pilot-brain-steps" aria-live="polite">
+              <li><h3>Identify the car</h3><p>The VIN lookup establishes the model and year.</p></li>
+              <li>
+                <h3>Check installed equipment</h3>
+                <p>{hasWorkOrder ? "The work order confirms brake package A." : "The current brake package is unconfirmed."}</p>
+              </li>
+              <li className="pilot-brain-outcome">
+                <h3>{supported ? "Matching pad found" : "Brake package needs confirmation"}</h3>
+                <p>{supported ? "The catalog supports DEMO-458-PAD-A for package A." : "Ask which brake package is installed before recommending a part."}</p>
+              </li>
+            </ol>
+          </>
+        )}
+        {step === 2 && (
+          <ol className="pilot-brain-steps">
+            <li>
+              <h3>Recommended part</h3>
+              <p>{supported ? "Front brake pad set · DEMO-458-PAD-A" : "Confirm which brake package is installed to get a recommendation."}</p>
+            </li>
+            <li>
+              <h3>Draft cart</h3>
+              <button className="run-button" type="button" disabled={!supported} onClick={() => setInCart(!inCart)}>
+                {inCart ? "Remove from sample cart" : "Add to sample cart"}
+              </button>
+              <p role="status">{inCart ? "1 front brake pad set in the sample cart." : "Sample cart is empty."}</p>
+            </li>
+            <li className="pilot-brain-outcome">
+              <h3>Carry the evidence forward</h3>
+              <p>The draft can reference the inspection and work order. A confirmed installation can update the VIN history for the next visit.</p>
+            </li>
+          </ol>
+        )}
+      </div>
+      <figcaption>Illustrative diagnosis and vehicle records. Retail checkout is planned.</figcaption>
     </figure>
   );
 }
