@@ -71,7 +71,9 @@ async function main() {
     throw Error("Supply a sealed form directory, built candidate directory and new receipt path");
   const { databaseUrl, baseUrl, hostname, port, env } = getE2eEnvironment();
   assert.equal(new URL(databaseUrl).hostname, "127.0.0.1");
-  assert.ok(process.env.COGNITIVE_LOCAL_MODEL);
+  const hostedKey = process.env.SCD_GROQ_QUALIFICATION_KEY;
+  const localModel = process.env.COGNITIVE_LOCAL_MODEL;
+  assert.ok(hostedKey ? option === "--normal-only" : localModel, "Hosted qualification requires the normal-only development mode");
   const seal = JSON.parse(readFileSync(resolve(formDir, "seal.json"), "utf8"));
   const bytes = readFileSync(resolve(formDir, "questions.json"));
   assert.equal(hash(bytes), seal.questionsSha256);
@@ -157,7 +159,8 @@ async function main() {
         env: {
           ...process.env,
           ...env,
-          GROQ_API_KEY: "offline-intercept-only",
+          GROQ_API_KEY: hostedKey || "offline-intercept-only",
+          GROQ_MODEL: "openai/gpt-oss-20b",
           SCD_EVALUATION_LISTENER_NONCE: listenerNonce,
           MECHANIC_KNOWLEDGE_GRAPH: "1",
           MECHANIC_PROCEDURAL_REUSE: "1",
@@ -166,7 +169,7 @@ async function main() {
           RECOVERY_AI_PROSPECT_USER_DAILY_RUNS: "100",
           RECOVERY_AI_PROSPECT_ORG_DAILY_RUNS: "100",
           RECOVERY_AI_MAX_DAILY_RUNS: "100",
-          RECOVERY_AI_MAX_TOKENS_PER_MINUTE: "100000",
+          RECOVERY_AI_MAX_TOKENS_PER_MINUTE: hostedKey ? "7000" : "100000",
         },
       },
     );
@@ -213,8 +216,8 @@ async function main() {
       calibrationCorrect,
       questionsSha256: hash(bytes),
       keyCommitment: seal.keySha256,
-      model: "Apple SystemLanguageModel (loopback test transport)",
-      driverSha256: hash(readFileSync(process.env.COGNITIVE_LOCAL_MODEL)),
+      model: hostedKey ? "Groq openai/gpt-oss-20b" : "Apple SystemLanguageModel (loopback test transport)",
+      driverSha256: hostedKey ? null : hash(readFileSync(localModel!)),
       knowledgeSha256: hash(JSON.stringify(grants)),
       publishedAssertions: grants.length,
     });

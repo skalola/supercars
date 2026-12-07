@@ -1,11 +1,14 @@
 // Preload only in the disposable application-evaluation server. Fail closed on outbound HTTP fetches.
 const { execFileSync } = require("node:child_process");
+const hostedKey = process.env.SCD_GROQ_QUALIFICATION_KEY;
+let hostedCalls = 0;
 const db = new URL(process.env.DATABASE_URL);
 if (
   db.hostname !== "127.0.0.1" ||
   !db.pathname.endsWith("_e2e") ||
-  process.env.GROQ_API_KEY !== "offline-intercept-only" ||
-  !process.env.COGNITIVE_LOCAL_MODEL
+  process.env.GROQ_API_KEY !== (hostedKey || "offline-intercept-only") ||
+  (!hostedKey && !process.env.COGNITIVE_LOCAL_MODEL) ||
+  (hostedKey && (!process.env.SCD_EVALUATION_LISTENER_NONCE || process.env.E2E_DATABASE_URL !== process.env.DATABASE_URL))
 ) {
   throw Error("The local inference transport requires a disposable loopback database and dummy provider key");
 }
@@ -30,9 +33,14 @@ globalThis.fetch = async (input, init) => {
   if (
     url.href !== "https://api.groq.com/openai/v1/chat/completions" ||
     req.method !== "POST" ||
-    req.headers.get("authorization") !== "Bearer offline-intercept-only"
+    req.headers.get("authorization") !== "Bearer " + (hostedKey || "offline-intercept-only")
   )
     throw Error("Offline evaluation transport");
+  if (hostedKey) {
+    const body = await req.clone().json();
+    if (body.model !== "openai/gpt-oss-20b" || ++hostedCalls > 16) throw Error("Hosted development budget exceeded");
+    return localFetch(req, { redirect: "error" });
+  }
   const body = await req.json();
   const result = JSON.parse(
     execFileSync(process.env.COGNITIVE_LOCAL_MODEL, [], {
