@@ -121,6 +121,13 @@ export function planPhysicalGoal(p: PhysicsProblem, stage: Stage) {
     ].includes(g.role) &&
     (stage !== "D" || scalar(g.interval));
   const leaves = p.groups.filter(usable);
+  // Keep requirements grouped by equation. A flat union of recursive
+  // failures wrongly asks for every operand of mutually alternative paths.
+  const requirements = candidates.filter(r => target in r.variables).map(r => {
+    const inputs = Object.keys(r.variables).filter(d => d !== target);
+    const missing = inputs.filter(d => !leaves.some(g => g.dimension === d));
+    return { relationship: r.id, inputs, missing };
+  }).sort((a,b) => a.missing.length - b.missing.length);
   const reasons = new Set<string>();
   let visits = 0,
     steps = 0,
@@ -266,6 +273,7 @@ export function planPhysicalGoal(p: PhysicsProblem, stage: Stage) {
     ambiguous,
     exhausted,
     reasons: [...reasons],
+    requirements,
     visits,
     steps,
     unit: engineeringBasis[target],

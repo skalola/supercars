@@ -86,7 +86,7 @@ export function resolveEngineeringRequest(
     !p.asksCalculation ||
     !p.explicitRequest ||
     p.active.length > 20 ||
-    !p.observations.length ||
+    (!p.observations.length && !(p.target === "resistance" && /\b(?:equivalent|net|combined|total) resistance\b/i.test(p.ask))) ||
     p.unresolved.length
   )
     return;
@@ -266,23 +266,27 @@ export function resolveEngineeringRequest(
       existingVerified.calculations.at(-1)?.unit === engineeringBasis[p.target]
     )
       return;
-    const required =
-      p.target === "power"
-        ? "voltage across and current through the same load under one operating condition"
-        : p.target === "current" &&
-            !p.groups.some((g) =>
-              ["voltage", "resistance", "power"].includes(g.dimension),
-            )
-          ? "a measured current or a verified transfer relation connecting these quantities"
-          : p.target === "force" && /piston|hydraulic/i.test(text)
-            ? "effective piston area and differential pressure across the piston"
-            : planned.reasons.length
-              ? planned.reasons.join(", ")
-              : "the applicable relationship and its independent operands";
-    return missing(
+    const path = planned.requirements[0];
+    const missingInputs = path?.missing ?? [];
+    const measurements: Record<string,string> = {
+      voltage: "voltage across the load", current: "current through the load",
+      resistance: "the operating resistance of the same component",
+      area: "effective piston area", pressure: "differential pressure across the piston",
+    };
+    const required = missingInputs.map(d => measurements[d] ?? d).join(" and ");
+    const failure = missing(
       `The requested ${p.target} is undetermined`,
-      `Reported ${p.active.map((q) => q.quote).join(", ")}. ${rated.length ? "A rating or unobserved figure cannot substitute for an operating measurement. " : ""}Establish ${required} before calculating ${p.target}.`,
+      [p.active.length ? `Reported ${p.active.map(q => q.quote).join(", ")}.` : "",
+       rated.length ? "A rating or unobserved figure cannot substitute for an operating measurement." : "",
+       required ? `Obtain ${required} at the same operating point to calculate ${p.target}.`
+         : path ? "Confirm the component identity, compatible operating conditions and validity of the supplied operands."
+         : "Identify an applicable verified relationship and its independent measurements."].filter(Boolean).join(" "),
     );
+    return {...failure, request:{...failure.request, unresolvedDependency:{
+      kind: required ? "MISSING_MEASUREMENT" : path ? "UNRESOLVED_BINDING" : "MISSING_RELATIONSHIP",
+      alternatives: planned.requirements,
+    }}};
+
   }
   const unit = p.targetUnit ?? planned.unit;
   const value = displayInterval(solution.result, planned.unit, unit);

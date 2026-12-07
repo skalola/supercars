@@ -1,0 +1,145 @@
+[
+  {
+    "id": "A1",
+    "expected": 27,
+    "nativeTarget": "resistance",
+    "observations": [
+      [
+        "resistance",
+        3
+      ],
+      [
+        "resistance",
+        16
+      ],
+      [
+        "resistance",
+        8
+      ]
+    ],
+    "original": [
+      [
+        "OWNER",
+        false
+      ],
+      [
+        "SHOP",
+        false
+      ]
+    ],
+    "targetAlone": null,
+    "validatedGraphResult": 27.000000000000018
+  },
+  {
+    "id": "A2",
+    "expected": 13.5,
+    "nativeTarget": "resistance",
+    "observations": [
+      [
+        "resistance",
+        18
+      ],
+      [
+        "resistance",
+        54
+      ]
+    ],
+    "original": [
+      [
+        "OWNER",
+        false
+      ],
+      [
+        "SHOP",
+        false
+      ]
+    ],
+    "targetAlone": null,
+    "validatedGraphResult": 13.5
+  },
+  {
+    "id": "A3",
+    "expected": 10,
+    "nativeTarget": "resistance",
+    "observations": [
+      [
+        "resistance",
+        5
+      ],
+      [
+        "resistance",
+        10
+      ]
+    ],
+    "original": [
+      [
+        "OWNER",
+        false
+      ],
+      [
+        "SHOP",
+        false
+      ]
+    ],
+    "targetAlone": "The circuit result is underdetermined",
+    "validatedGraphResult": 10
+  },
+  {
+    "id": "A5",
+    "expected": 10,
+    "nativeTarget": "resistance",
+    "observations": [
+      [
+        "resistance",
+        15
+      ],
+      [
+        "resistance",
+        30
+      ]
+    ],
+    "original": [
+      [
+        "OWNER",
+        false
+      ],
+      [
+        "SHOP",
+        false
+      ]
+    ],
+    "targetAlone": "The circuit result is underdetermined",
+    "validatedGraphResult": 10
+  },
+  {
+    "id": "A7",
+    "expected": 12,
+    "nativeTarget": "resistance",
+    "observations": [
+      [
+        "resistance",
+        2
+      ],
+      [
+        "resistance",
+        3
+      ],
+      [
+        "resistance",
+        7
+      ]
+    ],
+    "original": [
+      [
+        "OWNER",
+        false
+      ],
+      [
+        "SHOP",
+        false
+      ]
+    ],
+    "targetAlone": null,
+    "validatedGraphResult": 12.000000000000004
+  }
+]

@@ -285,3 +285,20 @@ test("publication checks the requested physical quantity after inference and lea
   assert.equal(incompatiblePublishedQuantity(t,[{unit:"ohm",value:3}])?.target,"power");
   assert.equal(incompatiblePublishedQuantity(t,[{unit:"W",value:3}]),undefined);
 });
+
+test("network admission uses the requested port quantity and preserves unknown connections", () => {
+  const series = resolveEngineeringRequest(["In one unbranched loop a sensor resistor is 8 ohms and a lead is 3 ohms. What is the effective resistance?"], "OWNER");
+  assert.match(series?.title ?? "", /11 ohm/);
+  const missing = resolveEngineeringRequest(["A resistor assembly has terminals but its diagram is missing. What is the total resistance?"], "SHOP");
+  assert.equal(missing?.status, "MISSING_EVIDENCE");
+  assert.match(missing?.detail ?? "", /connection/);
+  const ambiguous = resolveEngineeringRequest(["Two resistors measure 3 ohms and 9 ohms. A jumper might change the connections. What is the combined resistance?"], "OWNER");
+  assert.equal(ambiguous?.status, "MISSING_EVIDENCE");
+});
+
+test("reported missing measurements stay grouped by eligible physical pathway", () => {
+  const reply = resolveEngineeringRequest(["The DC blower has 11 V across it. Calculate its actual power."], "SHOP");
+  assert.equal(reply?.status, "MISSING_EVIDENCE");
+  assert.match(reply?.detail ?? "", /current/);
+  assert.doesNotMatch(reply?.detail ?? "", /obtain voltage/i);
+});

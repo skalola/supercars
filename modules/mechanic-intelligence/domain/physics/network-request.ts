@@ -18,17 +18,12 @@ const endpoints = (s: string) => pair.exec(s) ?? shorthand.exec(s);
 export function networkRequest(p: PhysicsProblem) {
   const resistors = p.active.filter((q) => q.dimension === "resistance");
   const text = p.turns.join(" ");
-  if (
-    !resistors.length ||
-    !/\b(?:network|resistors?|branches|equivalent resistance|resistive|resistance across)\b/i.test(
-      text,
-    ) ||
-    !/\b(?:equivalent|network|total|terminals?|nodes?|branches|branch|posts|supply|input resistance|end.to.end|across|between)\b/i.test(
-      p.ask,
-    ) ||
-    !["resistance", "power", "current", "voltage"].includes(p.target ?? "")
-  )
-    return;
+  const aggregate = p.target === "resistance" &&
+    /\b(?:equivalent|combined|effective|net|total|input|end.to.end|outside terminals)\b/i.test(p.ask);
+  const topologyEvidence = /\b(?:network|resistors?|branch(?:es)?|resistive|resistance across|circuits?|elements?|loop|terminals?|wiring|heaters?|filaments?|jumper)\b/i.test(text);
+  if (!topologyEvidence || !["resistance", "power", "current", "voltage"].includes(p.target ?? "")) return;
+  if (!aggregate && (!resistors.length || !/\b(?:network|resistors?|branches|equivalent resistance|resistive|resistance across)\b/i.test(text) ||
+    !/\b(?:equivalent|network|total|terminals?|nodes?|branches|branch|posts|supply|input resistance|end.to.end|across|between)\b/i.test(p.ask))) return;
   const missing = (reason: string) => ({
     title: "The circuit result is underdetermined",
     detail: reason,
@@ -37,10 +32,14 @@ export function networkRequest(p: PhysicsProblem) {
     request: {
       target: p.target,
       classification: "UNDERDETERMINED",
+      unresolvedDependency: {kind: "NETWORK_PREREQUISITE", detail: reason},
       observationIds: resistors.map((q) => q.id),
     },
   });
+  if (!resistors.length)
+    return missing("Identify the two measurement terminals, each branch connection and its resistance.");
   if (
+    /\b(?:unknown|unconfirmed|unknown whether|not know|unclear)\b[^.!?]{0,50}\b(?:jumper|bridge|connections?|wiring|topology)\b|\b(?:jumper|switch|connection|branch)\b[^.!?]{0,48}\b(?:may|might|unknown|uncertain)\b/i.test(text) ||
     /\b(?:wiring|connection|topology|endpoints?) (?:is |are )?(?:missing|unknown|uncertain)|\b(?:might|may|could) be (?:in series|in parallel|connected)\b/i.test(
       text,
     )
@@ -48,6 +47,8 @@ export function networkRequest(p: PhysicsProblem) {
     return missing(
       "Confirm the physical connections and the measurement terminals before reducing this network.",
     );
+  if (resistors.some(q => ["UNKNOWN", "RATING", "OPERATING_LIMIT", "DESIGN_LIMIT"].includes(q.role)))
+    return missing("Confirm the branch resistances that apply at this operating condition; a limit or unobserved reading is insufficient.");
   if (
     p.groups.some(
       (g) => g.dimension === "resistance" && g.interval.low !== g.interval.high,
@@ -101,6 +102,12 @@ export function networkRequest(p: PhysicsProblem) {
   );
   const sourceNodes =
     source.length === 1 ? endpoints(source[0].sentence) : undefined;
+  // A partial named edge can also be the shared pair for all explicitly
+  // quantified branches. Require the universal connection statement itself.
+  const layoutEvidence = resistorConnections(text);
+  if (aggregate && graph.length < resistors.length && layoutEvidence?.basis === "COMMON_FEED_AND_RETURN"
+      && graph.every(edge => edge.from === graph[0].from && edge.to === graph[0].to))
+    graph.length = 0;
   const explicitGraph = graph.length > 0;
   if (graph.length === 0) {
     const commonTerminals =
@@ -110,7 +117,7 @@ export function networkRequest(p: PhysicsProblem) {
       /\b(?:branches|one branch)\b/i.test(text) &&
       !/\b(?:unknown|might|series|additional|unconfirmed)\b/i.test(text);
     const layout =
-      resistorConnections(text)?.layout ??
+      layoutEvidence?.layout ??
       (commonTerminals ? "parallel" : undefined);
     const multiple = text.match(
       /\b(two|three|four|[2-8])\s+(?:identical|equal)\s+resistors?\b/i,

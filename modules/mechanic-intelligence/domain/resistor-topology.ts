@@ -21,7 +21,7 @@ export function resistorConnections(report: string) {
   for (const raw of report.split(/(?<=[?!])\s*|[;!]\s*|\.(?!\d)\s*/)) {
     const sentence = raw.trim();
     if (!sentence || sentence.endsWith("?")) continue;
-    const relevant = /supply|source|return|feed|current|resistor|resistance|path|junction|branch|series|parallel|connection|terminal|nodes?|ends?|wired/i.test(sentence);
+    const relevant = /supply|source|return|feed|current|resistor|resistance|path|junction|branch|series|parallel|connection|terminal|nodes?|ends?|wired|loop|route|clips?/i.test(sentence);
     if (!relevant) continue;
     if (uncertain.test(sentence)) return;
     observations.push(sentence);
@@ -33,11 +33,15 @@ export function resistorConnections(report: string) {
   // branches when the report independently locates both ends on common rails.
   const commonFeed = /\b(?:source positive|positive (?:rail|terminal)|supply feed) (?:splits?|branches?|feeds?)(?: directly)? (?:to |into )?(?:both|two)\b/i.test(statement);
   const commonReturn = /\bboth (?:outlet wires|returns?|branches|elements) (?:return|connect|run) (?:straight|directly) to (?:the )?(?:negative|same return terminal)\b/i.test(statement);
-  const sharedRails = commonFeed && commonReturn;
+  // Quantified statements bind every described element to both rails. A
+  // shared source or common return in isolation is insufficient.
+  const commonPair = /\b(?:each|both)\s+(?:\w+\s+){0,3}(?:connect|run|span)s?\s+(?:straight |directly )?(?:from (?:the )?(?:battery |supply )?(?:feed|positive|supply) to (?:the )?(?:return|ground|negative)|between (?:the )?(?:clips?|nodes?|terminals?|posts?) [A-Z]\d* and [A-Z]\d*)\b/i;
+  const sharedRails = (commonFeed && commonReturn) || commonPair.test(statement);
   if (sharedRails) layouts.add("parallel");
   const topology = namedConnections(statement);
   if (topology) layouts.add(topology.layout);
-  if (singlePath.test(statement) && closedJunction.test(statement)) layouts.add("series");
+  const oneLoop = !/\b(?:split|tap|branch(?:es)?|jumper|parallel)\b/i.test(statement) && /\b(?:a single|one|only one) (?:uninterrupted (?:path|route)|unbranched (?:path|route)|(?:series |unbranched )?loop)\b/i.test(statement);
+  if ((singlePath.test(statement) && closedJunction.test(statement)) || oneLoop) layouts.add("series");
   if (/\b(?:also|another|third|additional) (?:wire|branch|load)\b/i.test(statement.replace(/no (?:third|additional) (?:wire|branch|load)\b/gi, ""))) return;
   if (layouts.size !== 1) return;
   return {layout:[...layouts][0], edges:topology?.edges,
