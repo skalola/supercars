@@ -814,3 +814,84 @@
 }
 .pilot-evidence-graphic dd { font-weight: 650; overflow-wrap: anywhere; }
 .pilot-evidence-graphic > div:last-child dd { color: var(--dev-text); }
+
+.executive-pilot .pilot-proof-hero {
+  gap: clamp(1.35rem, 4.5vw, 4.5rem);
+  padding-top: clamp(1.75rem, 5vw, 4.5rem);
+}
+.pilot-proof-hero .editorial-lead h1 {
+  font-size: clamp(2.55rem, 5vw, 5rem);
+}
+.hero-fitment-proof {
+  margin: 0;
+  min-width: 0;
+  border: 1px solid var(--dev-line);
+  border-top: 2px solid var(--signal);
+  background: var(--dev-panel);
+}
+.hero-fitment-vehicle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: clamp(0.75rem, 2vw, 1.35rem);
+}
+.hero-fitment-proof small { margin-bottom: 0.2rem; }
+.hero-fitment-proof > dl { margin: 0; }
+.editorial .hero-fitment-proof dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 0.5rem;
+  padding: 0.55rem clamp(0.75rem, 2vw, 1.35rem);
+  border-top: 1px solid var(--dev-line);
+  border-bottom: 0;
+}
+.hero-fitment-proof dt { color: var(--dev-muted); }
+.hero-fitment-proof figcaption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.65rem;
+  padding: 0.75rem clamp(0.75rem, 2vw, 1.35rem);
+  border-top: 1px solid var(--signal);
+  background: var(--dev-bg);
+}
+.hero-fitment-proof figcaption strong { color: var(--dev-text); }
+.hero-fitment-proof figcaption span { color: var(--dev-muted); }
+
+.pilot-offer {
+  max-width: 65rem;
+  margin: 0 auto clamp(2rem, 5vw, 3.5rem);
+  padding: clamp(0.85rem, 3vw, 1.9rem);
+  border: 1px solid var(--dev-line);
+  background: var(--dev-panel);
+  text-align: center;
+}
+.pilot-offer .choice-row,
+.pilot-offer .show-actions { justify-content: center; }
+.pilot-offer h3 {
+  margin: 1.1rem 0;
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.pilot-offer dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem 1rem;
+  text-align: left;
+}
+.editorial .pilot-offer dl > div {
+  display: block;
+  padding: 0.7rem 0 0;
+  border-top: 1px solid var(--dev-line);
+  border-bottom: 0;
+}
+.pilot-offer dt { margin-bottom: 0.35rem; color: var(--signal); }
+.pilot-offer dd { margin: 0; }
+@media (max-width: 650px) {
+  .executive-pilot .pilot-proof-hero { padding-top: 1.35rem; }
+  .pilot-proof-hero .editorial-lead h1 { margin-block: 0.7rem 0.85rem; }
+  .pilot-proof-hero .show-actions { margin-top: 1rem; }
+  .hero-fitment-proof :is(dt, dd) { font-size: 0.875rem; }
+  .pilot-offer dl { grid-template-columns: 1fr; }
+}

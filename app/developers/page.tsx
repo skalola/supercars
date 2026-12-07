@@ -2,7 +2,7 @@ import Image from "next/image";
 import { ChapterNav } from "@/components/developers/showcase/ChapterNav";
 import { IntelligenceLayers } from "@/components/developers/showcase/IntelligenceLayers";
 import { EmbeddedPlayground } from "@/components/developers/showcase/EmbeddedPlayground";
-import { AdaptiveStudy, ApplicationsStudy } from "@/components/developers/showcase/VehicleStudies";
+import { AdaptiveStudy, ApplicationsStudy, PilotOffer } from "@/components/developers/showcase/VehicleStudies";
 import { brakeWalkthroughFields, componentStudy } from "@/components/developers/showcase/vehicle-lab";
 import { EnterprisePlans } from "./EnterprisePlans";
 
@@ -10,30 +10,36 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
   const { plan } = await searchParams;
   const [before] = componentStudy("Brake pads", false);
   const [after] = componentStudy("Brake pads", true);
+  const [vehicle, , brakePackage] = brakeWalkthroughFields;
 
   return (
     <main className="showcase editorial executive-pilot">
-      <section id="overview" className="editorial-hero">
+      <section id="overview" className="editorial-hero pilot-proof-hero">
         <div className="editorial-lead">
           <p className="show-tag">SupercarDash Intelligence</p>
-          <h1>Vehicle intelligence for service, fitment, and quoting<span>.</span></h1>
+          <h1>Vehicle decisions you can verify<span>.</span></h1>
           <p>
-            SupercarDash uses VIN history and catalog evidence to help automakers, parts manufacturers, and retailers make decisions they can verify.
+            Use VIN history and catalog evidence for service, fitment, and quoting. Built for automakers, parts manufacturers, and retailers.
           </p>
           <div className="show-actions">
             <a className="show-primary" href="#adaptive">See a fitment decision ↓</a>
           </div>
         </div>
-        <figure className="vehicle-hero">
-          <Image
-            src="/images/models/ferrari/458-italia/hero.jpg"
-            width={900}
-            height={900}
-            loading="eager"
-            sizes="(max-width:760px) 100vw, 46vw"
-            alt="Ferrari 458 Italia on track"
-          />
-          <figcaption>2014 Ferrari 458 Italia <span>Walkthrough vehicle</span></figcaption>
+        <figure className="hero-fitment-proof" aria-label="Sample fitment decision">
+          <div className="hero-fitment-vehicle">
+            <div className="pilot-fitment-thumb">
+              <Image src="/images/models/ferrari/458-italia/hero.jpg" alt="" fill sizes="115px" />
+            </div>
+            <div><small>Sample fitment decision</small><strong>{vehicle.source}</strong></div>
+          </div>
+          <dl>
+            <div><dt>VIN only</dt><dd>{before.result.status === "SUPPORTED" ? "Fitment confirmed" : "Brake package unverified"}</dd></div>
+            <div><dt>Work order F-01</dt><dd>{brakePackage.source}</dd></div>
+          </dl>
+          <figcaption>
+            <strong>{after.result.status === "SUPPORTED" ? "✓ Fitment confirmed" : "Fitment unresolved"}</strong>
+            <span>{after.reference}</span>
+          </figcaption>
         </figure>
       </section>
 
@@ -68,12 +74,9 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
       <section id="playground" className="show-section executive-pilot-cta">
         <div className="executive-pilot-invitation">
           <h2>Enterprise pilot</h2>
-          <p>Start with the sample inquiry, then open a pilot workspace to see how the agent fits your team’s process.</p>
-          <div className="show-actions">
-            <a className="show-primary" href="#enterprise-plans">Compare plans and sign up ↓</a>
-            <a href="#pilot-demo">Try the sample inquiry ↓</a>
-          </div>
+          <p>Choose one workflow your team wants to validate.</p>
         </div>
+        <PilotOffer />
         <div id="pilot-demo" className="executive-pilot-demo">
           <EmbeddedPlayground />
         </div>

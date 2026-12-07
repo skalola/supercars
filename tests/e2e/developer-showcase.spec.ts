@@ -14,7 +14,11 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     }
     await expect(page.locator(".site-header")).toBeHidden();
 
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Vehicle intelligence for service, fitment, and quoting");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Vehicle decisions you can verify");
+    const hero = page.getByRole("figure", { name: "Sample fitment decision" });
+    await expect(hero.getByText("Fitment confirmed", { exact: false })).toBeInViewport();
+    await expect(hero).toContainText("Brake package unverified");
+    await expect(hero).toContainText("DEMO-458-PAD-A");
     await page.getByRole("link", { name: "See a fitment decision" }).click();
     const brain = page.locator("#brain");
     await expect(brain.getByRole("heading", { name: "Adaptive reasoning" })).toBeVisible();
@@ -54,6 +58,17 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
 
     const demo = page.locator("main > section").last();
     await expect(demo).toHaveAttribute("id", "playground");
+    for (const [audience, title, metric] of [
+      ["Automakers", "Test service follow-up for one vehicle line", "Share of VINs with a useful service action."],
+      ["Parts manufacturers", "Check fitment coverage for one part family", "Share of applications left unresolved."],
+      ["Parts retailers", "Test quotes for one parts counter", "Median time to an evidence-backed quote."],
+    ]) {
+      await demo.getByRole("button", { name: audience, exact: true }).click();
+      await expect(demo.getByRole("heading", { name: title })).toBeVisible();
+      await expect(demo).toContainText(metric);
+    }
+    await demo.getByRole("link", { name: "Try the sample inquiry" }).click();
+    await expect(page).toHaveURL(/#pilot-demo$/);
     await demo.getByRole("button", { name: "Show recorded result" }).click();
     await expect(demo.locator(".play-output")).toContainText("Confirm the documented");
     await demo.getByRole("button", { name: "Live inquiry", exact: true }).click();

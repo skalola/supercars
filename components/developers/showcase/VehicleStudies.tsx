@@ -293,18 +293,36 @@ const businessWorkflows = [
     title: "Vehicle lifecycle",
     outcome: "Use service history to make the next owner follow-up relevant.",
     measure: "Pilot measure · Useful service actions per vehicle line",
+    pilot: {
+      title: "Test service follow-up for one vehicle line",
+      inputs: "A sample set of VINs and authorized service records.",
+      result: "VIN-specific next service actions for your team to review.",
+      metric: "Share of VINs with a useful service action.",
+    },
   },
   {
     audience: "Parts manufacturers",
     title: "Catalog coverage",
     outcome: "See which applications your catalog supports and where it needs evidence.",
     measure: "Pilot measure · Unresolved applications by part family",
+    pilot: {
+      title: "Check fitment coverage for one part family",
+      inputs: "One catalog extract and a set of known vehicle configurations.",
+      result: "Supported matches and the applications that need more evidence.",
+      metric: "Share of applications left unresolved.",
+    },
   },
   {
     audience: "Parts retailers",
     title: "Quote preparation",
     outcome: "Give the counter team a part it can quote with fitment evidence.",
     measure: "Pilot measure · Time to quote and repeat fitment checks",
+    pilot: {
+      title: "Test quotes for one parts counter",
+      inputs: "Sample buyer inquiries, VIN context, and an authorized catalog.",
+      result: "Draft quotes with the recommended part and supporting evidence.",
+      metric: "Median time to an evidence-backed quote.",
+    },
   },
 ];
 
@@ -354,5 +372,28 @@ export function ApplicationsStudy() {
         <p className="pilot-visual-caption">{workflow.outcome}<span>{workflow.measure}</span></p>
       </div>
     </figure>
+  );
+}
+
+export function PilotOffer() {
+  const [index, setIndex] = useState(0);
+  const { pilot } = businessWorkflows[index];
+
+  return (
+    <div className="pilot-offer">
+      <Choices name="Choose your pilot audience" labels={businessWorkflows.map(({ audience }) => audience)} value={index} change={setIndex} />
+      <div aria-live="polite">
+        <h3>{pilot.title}</h3>
+        <dl>
+          <div><dt>What to bring</dt><dd>{pilot.inputs}</dd></div>
+          <div><dt>What to review</dt><dd>{pilot.result}</dd></div>
+          <div><dt>What to measure</dt><dd>{pilot.metric}</dd></div>
+        </dl>
+      </div>
+      <div className="show-actions">
+        <a className="show-primary" href="#pilot-demo">Try the sample inquiry ↓</a>
+        <a href="#enterprise-plans">Compare plans and sign up ↓</a>
+      </div>
+    </div>
   );
 }
