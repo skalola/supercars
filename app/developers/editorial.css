@@ -567,3 +567,71 @@
     grid-template-columns: 1fr;
   }
 }
+
+.pilot-timeline,
+.pilot-brain-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+.pilot-timeline > li,
+.pilot-brain-steps > li {
+  padding: 1.25rem;
+  border-top: 1px solid var(--dev-line);
+}
+.pilot-timeline > li + li,
+.pilot-brain-steps > li + li {
+  border-left: 1px solid var(--dev-line);
+}
+.pilot-timeline strong,
+.pilot-brain-brief strong {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--signal);
+}
+.pilot-timeline span {
+  font-weight: 650;
+}
+.pilot-timeline p,
+.pilot-brain-steps p,
+.pilot-brain figcaption {
+  margin: 0.45rem 0 0;
+  color: var(--dev-muted);
+}
+.pilot-brain {
+  margin: 1.5rem 0 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--dev-panel);
+  border: 1px solid var(--dev-line);
+}
+.pilot-brain-brief p {
+  font-size: 1.2rem;
+  margin: 0 0 1rem;
+}
+.pilot-brain-steps {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 1rem;
+}
+.pilot-brain-steps h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.pilot-brain-outcome h3 {
+  color: var(--signal);
+}
+.pilot-brain figcaption {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--dev-line);
+}
+@media (max-width: 700px) {
+  .pilot-timeline,
+  .pilot-brain-steps {
+    grid-template-columns: 1fr;
+  }
+  .pilot-timeline > li + li,
+  .pilot-brain-steps > li + li {
+    border-left: 0;
+  }
+}

@@ -13,13 +13,13 @@ export default function DeveloperLandingPage() {
       <section id="overview" className="editorial-hero">
         <div className="editorial-lead">
           <p className="show-tag">SupercarDash Intelligence</p>
-          <h1>Better decisions for the vehicle as it is today<span>.</span></h1>
+          <h1>Automotive AI for the life of the vehicle<span>.</span></h1>
           <p>
-            SupercarDash gives automakers, parts manufacturers and retailers an agent that uses
-            the vehicle’s history to guide service, fitment and quoting decisions.
+            SupercarDash is an agent for automakers, parts manufacturers and retailers. It
+            uses the vehicle’s history to guide service, fitment and quoting decisions.
           </p>
           <div className="show-actions">
-            <a className="show-primary" href="#adaptive">See how it works ↓</a>
+            <a className="show-primary" href="#why">See how it works ↓</a>
           </div>
         </div>
         <figure className="vehicle-hero">
@@ -37,22 +37,39 @@ export default function DeveloperLandingPage() {
       <div className="editorial-body">
         <ChapterNav />
         <div className="chapters">
-          <section id="adaptive" className="show-section editorial-chapter">
-            <h2>The same VIN can need a different part.</h2>
+          <section id="why" className="show-section editorial-chapter">
+            <h2>Why the vehicle’s history matters</h2>
             <p>
-              A retailer needs to quote front brake pads for a Ferrari 458 Italia. The VIN
-              identifies the car. A later work order shows that its brake package changed.
+              A parts counter needs to quote brake pads for a 458 Italia. The VIN identifies the
+              car. A later work order can establish which brake package is installed today.
             </p>
+            <ol className="pilot-timeline" aria-label="Sample vehicle history">
+              <li>
+                <strong>Factory record</strong>
+                <span>2014 Ferrari 458 Italia</span>
+                <p>Vehicle identified. Current brakes unconfirmed.</p>
+              </li>
+              <li>
+                <strong>Later work order</strong>
+                <span>Brake package A installed</span>
+                <p>New evidence attached to the same VIN.</p>
+              </li>
+            </ol>
+          </section>
+
+          <section id="adaptive" className="show-section editorial-chapter">
+            <h2>How the adaptive brain works</h2>
             <p>
-              SupercarDash’s adaptive intelligence connects that work order to the VIN and checks
-              the installed brakes against the catalog. When evidence is missing, the agent can
-              ask what’s installed. When new evidence arrives, it checks fitment again.
+              The brain combines vehicle records with automotive tools. It identifies the
+              vehicle, checks the catalog against the equipment it can verify, and asks for a
+              missing detail when that detail determines the answer. Add the work order to see
+              how it updates the decision.
             </p>
             <AdaptiveStudy before={before.result.status} after={after.result.status} />
           </section>
 
           <section id="applications" className="show-section editorial-chapter">
-            <h2>Where it fits in your business</h2>
+            <h2>What your team can do with it</h2>
             <ApplicationsStudy />
           </section>
 

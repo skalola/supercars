@@ -207,29 +207,41 @@ export function VerificationStudy({ cases }: { cases: ReturnType<typeof verifica
 }
 export function AdaptiveStudy({ before, after }: { before: string; after: string }) {
   const [index, setIndex] = useState(0);
-  const states = [
-    {
-      label: "VIN only",
-      heading: before === "SUPPORTED" ? "Fitment confirmed" : "Brake package needs confirmation",
-      detail: "The VIN identifies the 458 Italia. The sample record leaves its current brake package open.",
-    },
-    {
-      label: "VIN + work order",
-      heading: after === "SUPPORTED" ? "Matching pad found" : "Fitment still needs confirmation",
-      detail: "The work order confirms brake package A. The agent checks it against the sample catalog entry for DEMO-458-PAD-A.",
-    },
-  ];
-  const state = states[index];
+  const hasWorkOrder = index === 1;
+  const supported = (hasWorkOrder ? after : before) === "SUPPORTED";
 
   return (
-    <>
-      <Choices name="Vehicle evidence" value={index} change={setIndex} labels={states.map(({ label }) => label)} />
-      <div className="adaptive-flow" aria-live="polite">
-        <h3>{state.heading}</h3>
-        <p>{state.detail}</p>
+    <figure className="pilot-brain">
+      <div className="pilot-brain-brief">
+        <strong>Parts inquiry</strong>
+        <p>Which front brake pads fit this 458 Italia?</p>
       </div>
-      <p className="source-note">Illustrative vehicle history and sample catalog</p>
-    </>
+      <Choices
+        name="Vehicle evidence"
+        value={index}
+        change={setIndex}
+        labels={["VIN only", "VIN + work order"]}
+      />
+      <ol className="pilot-brain-steps" aria-live="polite">
+        <li>
+          <h3>Identify the car</h3>
+          <p>VIN resolves to a 2014 Ferrari 458 Italia.</p>
+        </li>
+        <li>
+          <h3>Check the evidence</h3>
+          <p>
+            {hasWorkOrder
+              ? "The work order confirms brake package A. The sample catalog lists a pad for that package."
+              : "The sample catalog requires the brake package. The VIN record leaves it open."}
+          </p>
+        </li>
+        <li className="pilot-brain-outcome">
+          <h3>{supported ? "Matching pad found" : "Brake package needs confirmation"}</h3>
+          <p>{supported ? "Recommend DEMO-458-PAD-A for package A." : "Ask which brake package is installed."}</p>
+        </li>
+      </ol>
+      <figcaption>Illustrative vehicle records and sample catalog</figcaption>
+    </figure>
   );
 }
 

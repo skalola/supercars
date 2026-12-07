@@ -2,8 +2,9 @@
 import { useEffect, useRef, useState } from "react";
 
 export const chapters = [
-  ["overview", "Overview"],
-  ["adaptive", "How it works"],
+  ["overview", "What it is"],
+  ["why", "Why it matters"],
+  ["adaptive", "How the brain works"],
   ["applications", "Business benefits"],
   ["playground", "Try the agent"],
 ] as const;
