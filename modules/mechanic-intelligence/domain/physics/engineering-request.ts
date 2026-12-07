@@ -240,6 +240,13 @@ export function resolveEngineeringRequest(
     return missing(`The requested ${premise.target} is undetermined`,
       (hasOperand ? "" : premise.operandRequest + " ") + premise.requirement);
   }
+  // Electrical measurements alone do not identify the waveform or meter basis.
+  if (stage === "G" && p.target === "power" && /\b(?:heating|heater|ohmic|resistive) element\b/i.test(text) &&
+      !/\b(?:DC|direct current|battery|AC|alternating current|RMS|PWM|duty cycle)\b/i.test(text) &&
+      ["voltage", "current"].every(d => p.groups.some(g => g.dimension === d))) {
+    return missing("Confirm the electrical supply and measurement basis",
+      "Is this steady DC, or are these RMS readings across and through the same purely resistive element? Average power depends on what the voltage and current readings represent.");
+  }
   const hasApplicable = physicalRelationships.some(
     (r) => p.target! in r.variables && r.premise.test(text),
   );

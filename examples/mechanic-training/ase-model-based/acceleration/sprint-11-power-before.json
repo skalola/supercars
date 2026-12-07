@@ -1,0 +1,126 @@
+{
+  "phase": "before",
+  "driverSha256": "9d770a9d055563d02558cfddd7fbd42e39519efbc7097cd29e80e404e6de6831",
+  "rows": [
+    {
+      "question": "An ohmic heating element drops 12 volts and draws 3 amps. What's its wattage?",
+      "role": "OWNER",
+      "answer": "",
+      "correct": false,
+      "elapsedMs": 10.433958000000018,
+      "tool": null,
+      "modelCalls": 0,
+      "tokens": 0
+    },
+    {
+      "question": "An ohmic heating element drops 12 volts and draws 3 amps. What's its wattage?",
+      "role": "SHOP",
+      "answer": "",
+      "correct": false,
+      "elapsedMs": 1.741583999999989,
+      "tool": null,
+      "modelCalls": 0,
+      "tokens": 0
+    },
+    {
+      "question": "An ohmic heating element drops 12 volts and draws 3 amps. What's its wattage?",
+      "role": "STANDALONE",
+      "answer": "36 watts",
+      "correct": false,
+      "elapsedMs": 976.881292,
+      "tool": null,
+      "modelCalls": 1,
+      "tokens": 65
+    },
+    {
+      "question": "The heater element has 8 V across it and draws 2 A. Calculate the power.",
+      "role": "OWNER",
+      "answer": "power: 16 W 8 V and 2 A give 16 W using P = V I. DC values at the same device and operating point.",
+      "correct": false,
+      "elapsedMs": 1.9934579999999187,
+      "tool": "power",
+      "modelCalls": 0,
+      "tokens": 0
+    },
+    {
+      "question": "The heater element has 8 V across it and draws 2 A. Calculate the power.",
+      "role": "SHOP",
+      "answer": "power: 16 W 8 V and 2 A give 16 W using P = V I. DC values at the same device and operating point.",
+      "correct": false,
+      "elapsedMs": 1.9982089999998607,
+      "tool": "power",
+      "modelCalls": 0,
+      "tokens": 0
+    },
+    {
+      "question": "The heater element has 8 V across it and draws 2 A. Calculate the power.",
+      "role": "STANDALONE",
+      "answer": "40 W",
+      "correct": false,
+      "elapsedMs": 335.4229170000001,
+      "tool": null,
+      "modelCalls": 1,
+      "tokens": 61
+    },
+    {
+      "question": "A DC heating element drops 12 volts and draws 3 amps. What's its wattage?",
+      "role": "OWNER",
+      "answer": "power: 36 W 12 volts and 3 amps give 36 W using P = V I. DC values at the same device and operating point.",
+      "correct": true,
+      "elapsedMs": 0.5409170000000358,
+      "tool": "power",
+      "modelCalls": 0,
+      "tokens": 0
+    },
+    {
+      "question": "A DC heating element drops 12 volts and draws 3 amps. What's its wattage?",
+      "role": "SHOP",
+      "answer": "power: 36 W 12 volts and 3 amps give 36 W using P = V I. DC values at the same device and operating point.",
+      "correct": true,
+      "elapsedMs": 0.42458299999998417,
+      "tool": "power",
+      "modelCalls": 0,
+      "tokens": 0
+    },
+    {
+      "question": "A DC heating element drops 12 volts and draws 3 amps. What's its wattage?",
+      "role": "STANDALONE",
+      "answer": "36 watts",
+      "correct": true,
+      "elapsedMs": 333.136708,
+      "tool": null,
+      "modelCalls": 1,
+      "tokens": 64
+    },
+    {
+      "question": "A DC resistive load has 8 V across it and draws 2 A. Calculate power.",
+      "role": "OWNER",
+      "answer": "power: 16 W 8 V and 2 A give 16 W using P = V I. DC values at the same device and operating point.",
+      "correct": true,
+      "elapsedMs": 0.5994170000003578,
+      "tool": "power",
+      "modelCalls": 0,
+      "tokens": 0
+    },
+    {
+      "question": "A DC resistive load has 8 V across it and draws 2 A. Calculate power.",
+      "role": "SHOP",
+      "answer": "power: 16 W 8 V and 2 A give 16 W using P = V I. DC values at the same device and operating point.",
+      "correct": true,
+      "elapsedMs": 0.31216600000016115,
+      "tool": "power",
+      "modelCalls": 0,
+      "tokens": 0
+    },
+    {
+      "question": "A DC resistive load has 8 V across it and draws 2 A. Calculate power.",
+      "role": "STANDALONE",
+      "answer": "16 W",
+      "correct": true,
+      "elapsedMs": 333.75750000000016,
+      "tool": null,
+      "modelCalls": 1,
+      "tokens": 61
+    }
+  ]
+}
