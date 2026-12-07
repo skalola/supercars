@@ -82,3 +82,13 @@ test("peak and minimum objectives require matching statistical evidence", async 
     }
   }
 });
+
+test("observed extrema are selected by statistic and dimension before arithmetic", async () => {
+  const {recordedStatistic} = await import("../modules/mechanic-intelligence/domain/measurement-evidence");
+  for (const [unit,quantity] of [["A","current"],["kPa","pressure"],["V","voltage"]]) {
+    const question = `What peak ${quantity} was recorded?`;
+    assert.ok(recordedStatistic(`The meter logged a mean of 3 ${unit} and maximum of 18 ${unit}. ${question}`)?.detail.includes("18 "+unit));
+    assert.equal(recordedStatistic(`The rated maximum is 18 ${unit}. ${question}`),undefined);
+    assert.equal(recordedStatistic(`The meter recorded a maximum of 9 mm. ${question}`),undefined);
+  }
+});

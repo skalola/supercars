@@ -1,4 +1,4 @@
-import { extremumDependency } from "./measurement-evidence";
+import { extremumDependency, recordedStatistic } from "./measurement-evidence";
 import { canonicalUnit, units } from "./engineering-units";
 
 const names: Record<string,string> = {
@@ -12,6 +12,8 @@ const names: Record<string,string> = {
 // does not turn a definition into a request for a calculation.
 export function informationalObjective(text: string) {
   const question = text.trim().replace(/[?.!]+$/, "").split(/[?!;]|\.(?!\d)/).at(-1) ?? "";
+  const recorded = recordedStatistic(text);
+  if (recorded) return recorded;
   const dependency = extremumDependency(text);
   if (dependency) return {title:`The ${dependency.statistic} ${dependency.quantity} is undetermined`,
     detail:`A ${dependency.observed} does not establish the ${dependency.statistic} ${dependency.quantity}. Obtain ${dependency.required}.` +

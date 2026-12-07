@@ -1,3 +1,5 @@
+import { canonicalUnit, units } from "./engineering-units";
+
 // Match the statistic being requested to the evidence the observation supplies.
 // An extremum, a time average and a protective rating describe different things
 // even when all three numbers have the same physical dimension.
@@ -8,10 +10,11 @@ export function extremumDependency(report: string) {
       !/\b(?:can|does|is|what|determine|establish|assert|calculate|infer)\b/i.test(question)) return;
   if (/\b(?:permitted|permissible|allowable|specification|rated|rating|design limit)\b/i.test(question)) return;
   const context = clauses.slice(0,-1).join(". ");
+  const typical = /\btypical\b/i.test(context);
   const average = /\b(?:mean|average|averaged)\b/i.test(context);
   const rating = /\b(?:fuse|breaker|nameplate)\b/i.test(context) &&
     /\b(?:rated|rating|marking|marked|stamped)\b/i.test(context);
-  if (!average && !rating) return;
+  if (!average && !typical && !rating) return;
   if (/\b(?:peak|maximum|minimum|highest|lowest|waveform|time.series|time.resolved)\b/i.test(context)) return;
   const dimensions = [
     ["current", /\b(?:current|amperes?|amps?)\b|\d\s*[mk]?A\b/i],
@@ -24,6 +27,31 @@ export function extremumDependency(report: string) {
   const quantity = applicable[0][0];
   const minimum = /\b(?:lowest|minimum)\b/i.test(question);
   const statistic = minimum ? "minimum" : "peak";
-  return {quantity,statistic,observed:average ? "time average" : "protective rating",
+  return {quantity,statistic,observed:average ? "time average" : typical ? "typical value" : "protective rating",
     required:`a measured ${statistic} or a time-resolved ${quantity} record with adequate sampling over the relevant interval`};
+}
+
+const statisticLabels = {
+  maximum: ["maximum","peak","highest"],
+  minimum: ["minimum","lowest"],
+  average: ["mean","average"],
+};
+
+export function recordedStatistic(report: string) {
+  const clauses = report.trim().split(/[?!;]|\.(?!\d)/).map(s => s.trim()).filter(Boolean);
+  const question = clauses.pop() ?? "";
+  const goal = /^(?:what|which) (?:was |is )?(?:the )?(peak|maximum|highest|minimum|lowest|mean|average) (current|pressure|temperature|voltage)(?: (?:was |is )?(?:recorded|measured|logged))?$/i.exec(question);
+  if (!goal) return;
+  const labels = Object.values(statisticLabels).find(words => words.includes(goal[1].toLowerCase()))!;
+  const readings: string[] = [];
+  for (const clause of clauses) {
+    if (!/\b(?:recorded|measured|logged)\b/i.test(clause) ||
+      /\b(?:allowed|allowable|limit|rating|rated|specified|specification|permitted|expected|not|never|if|should|would|correction|incorrect)\b/i.test(clause)) continue;
+    for (const match of clause.matchAll(/\b(peak|maximum|highest|minimum|lowest|mean|average)\s+(?:(?:current|pressure|temperature|voltage)\s+)?(?:(?:of|was|at|is)\s+)?([-+]?\d+(?:\.\d+)?)\s*([a-zA-Z°µΩ]+)(?![\w/²³])/gi)) {
+      const unit = canonicalUnit(match[3]);
+      if (unit && units[unit] === goal[2].toLowerCase() && labels.includes(match[1].toLowerCase())) readings.push(match[2]+" "+unit);
+    }
+  }
+  if (readings.length === 1) return {title:"Recorded "+goal[1].toLowerCase()+" "+goal[2].toLowerCase(),detail:"The recorded "+goal[1].toLowerCase()+" "+goal[2].toLowerCase()+" was "+readings[0]+"."};
+  if (readings.length > 1) return {title:"Select the applicable measurement",detail:"Several recorded values match that statistic. Identify the component and measurement interval you want."};
 }
