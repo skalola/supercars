@@ -1,0 +1,12 @@
+[
+  {
+    "id": "faa-cylinder-bore-measurement-geometry",
+    "task": "A1.C.7",
+    "source": "FAA Aviation Maintenance Technician Handbook – Powerplant, FAA-H-8083-32B, chapter 10, PDF page 8",
+    "url": "https://www.faa.gov/sites/faa.gov/files/12_amtp_ch10_0.pdf#page=8",
+    "correspondence": "The cylinder-barrel inspection passage distinguishes changes in diameter with depth from changes in diameter within a plane. It also identifies intentional choke as a complication.",
+    "scope": "General measurement geometry only. Aircraft dimensions, wear criteria, tooling requirements and service decisions cannot be transferred to a passenger vehicle.",
+    "disposition": "INTERNAL_SOURCE_LEAD_ONLY",
+    "remaining": "Obtain the applicable automotive engine procedure, measurement locations, temperatures, nominal geometry and service limits before making a vehicle-specific decision."
+  }
+]
