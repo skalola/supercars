@@ -576,7 +576,10 @@
   gap: 0.65rem 1rem;
   padding: 0.9rem clamp(0.65rem, 2.5vw, 1.4rem);
 }
-.pilot-fitment-vehicle { border-bottom: 1px solid var(--dev-line); }
+.pilot-fitment-vehicle {
+  flex-wrap: nowrap;
+  border-bottom: 1px solid var(--dev-line);
+}
 .pilot-fitment-vehicle :is(h3, p),
 .pilot-fitment-result p { margin: 0; }
 .pilot-fitment-vehicle p,
@@ -625,7 +628,8 @@
   grid-template-rows: subgrid;
   margin: 0;
 }
-.pilot-fitment-source dl > div {
+.editorial .pilot-fitment-source dl > div {
+  display: block;
   padding: 0.65rem 0.8rem;
   border-block-end: 1px solid #cccac3;
   border-inline-start: 3px solid transparent;
@@ -641,7 +645,14 @@
 }
 .pilot-fitment-result { justify-content: space-between; }
 .pilot-fitment-result > div { flex: 1 1 15rem; }
-.pilot-fitment-result button { max-width: 100%; }
+.pilot-fitment-result button {
+  max-width: 100%;
+  padding: 0.55rem 0.8rem;
+  border: 0;
+  border-radius: 0.25rem;
+  font-weight: 700;
+  cursor: pointer;
+}
 .pilot-fitment-reference { margin: 0 1rem 1rem; }
 
 .pilot-diagram {
