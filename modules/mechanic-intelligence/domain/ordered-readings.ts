@@ -56,9 +56,12 @@ export function describeOrderedReadings(report: string, question: string) {
   const [series] = groups;
   // A measurement noun in the request must agree with the reported dimension.
   // Keep unsupported statistics, units, diagnoses and follow-up actions with the planner.
-  const words = question.toLowerCase().match(/[\p{L}%]+/gu) ?? [];
+  const [firstQuestion, ...remaining] = question.toLowerCase().split(/,?\s+and\s+(?=(?:what|does|can|is|should)\b)/);
+  const serviceQuestion = remaining.length === 1 && /\b(?:service|replacement|repair|reuse)\b/.test(remaining[0]);
+  const statisticQuestion = serviceQuestion ? firstQuestion : question.toLowerCase();
+  const words = statisticQuestion.match(/[\p{L}%]+/gu) ?? [];
   if (words.some((word) => !requestVocabulary.has(word) && word !== units[series.unit]) || /[\d/]/.test(question)) return;
-  const wants = requestedStatistics(question);
+  const wants = requestedStatistics(statisticQuestion);
   if (!Object.values(wants).some(Boolean) || (wants.limit && !wants.spread)) return;
   const limitPattern = new RegExp(
     String.raw`\b(?:maximum (?:allowed |permitted )?spread|(?:allowed|permitted) spread|spread limit)\s*(?:is\s+|of\s+|[:=]\s*)?(${decimal})\s*(${unitPattern})(?![\w²³])`, "gu",
@@ -87,6 +90,12 @@ export function describeOrderedReadings(report: string, question: string) {
     detail += spread > limit
       ? ` The spread exceeds the supplied maximum of ${limit} ${delta} by ${round(spread - limit)} ${delta}.`
       : ` The spread meets the supplied maximum of ${limit} ${delta}.`;
+  }
+  if (serviceQuestion) {
+    detail += " These statistics describe the reported sample. A service decision also requires the applicable inspection procedure, service limits and component condition.";
+    if (/\b(?:rotor|disc|disk)\b/i.test(report) && units[series.unit] === "length") {
+      detail += " Confirm circumferential thickness measurements at a common radius, the permitted thickness variation and the minimum remaining thickness for this disc.";
+    }
   }
   return { title, detail, equivalentAnswers: [title] };
 }

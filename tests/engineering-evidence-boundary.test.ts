@@ -22,3 +22,15 @@ test("interpretation of a performed intervention never falls back to freeform th
   assert.equal(generalExplanationKind(["The controller commanded the pump on. What does the request alone prove?"]), null);
   assert.equal(generalExplanationKind(["Explain how a hydraulic pump produces flow."]), "THEORY");
 });
+
+import { describeOrderedReadings } from "../modules/mechanic-intelligence/domain/ordered-readings";
+
+test("sample statistics do not establish service eligibility across different dimensions", () => {
+  for (const [component, unit] of [["pressure plate","mm"],["pump outlet","kPa"],["output terminal","mV"]]) {
+    const report = "The " + component + " measured 4, 9 and 7 " + unit + ".";
+    const result = describeOrderedReadings(report, "What is the spread, and can it remain in service?");
+    assert.match(result?.title ?? "", new RegExp("5 " + unit));
+    assert.match(result?.detail ?? "", /applicable inspection procedure, service limits/);
+    assert.equal(describeOrderedReadings(report, "What is the spread, and what was the engine speed?"), undefined);
+  }
+});

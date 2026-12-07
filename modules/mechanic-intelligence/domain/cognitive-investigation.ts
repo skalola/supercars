@@ -97,6 +97,7 @@ export function prepareCognitiveSelection(
     conversation: turns,
     ...(workshop.length ? { workshop, questions: observations.questions.slice(-2).flatMap(evidenceIds) } : {}),
     audience,
+    factLabels: p.facts.items.properties.kind.enum,
     ...(alternatives.length ? { predictions: alternatives.map((b) => [b.id, b.when]) } : {}),
     ...(linked.length ? { links: linked.map((l) => [l.id, l.kind]) } : {}),
     spans: spans.map((s) => [s.id, s.text]),
