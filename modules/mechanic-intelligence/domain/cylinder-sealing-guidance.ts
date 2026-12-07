@@ -196,6 +196,11 @@ export function isCylinderOrderReport(message: string) {
 }
 
 export function compressionInquiry(report: string, question: string, followUp?: string) {
+  const comparesCylinderWaveforms = /\bcylinders?\b/.test(report) && /\bcranking (?:current |speed )?(?:waveforms?|traces?|peaks?)\b/.test(report);
+  if (comparesCylinderWaveforms && !/\b(?:transducer|pressure trace|calibrated pressure)\b/.test(report) && /\b(?:no |without (?:a |an )?)(?:absolute )?pressure gauge reading\b|\bno (?:absolute |measured )?pressure reading\b/.test(report) &&
+      /\b(?:psi|kpa|bar|absolute pressure)\b/.test(question)) {
+    return guidance(evidence.relative, "Absolute cylinder pressure is unmeasured", evidence.relative.relationship);
+  }
   if (!compressionQuestion.test(question)) return;
   const relative = relativeReport.exec(report);
   if (relative) {

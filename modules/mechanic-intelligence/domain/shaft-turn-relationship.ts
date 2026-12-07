@@ -17,7 +17,32 @@ export function shaftTurnRelationship(report: string) {
   if (numerator !== denominator && rate > 0 && Number.isFinite(rate)) return { numerator, denominator, rate };
 }
 
+// Counts over one common interval have the same ratio as angular speeds.
+const speedRole = "(driving|driven|input|output)";
+const counted = new RegExp(String.raw`^(?:the )?${speedRole} shaft (?:completes|makes|turns|rotates) (${count})(?: (turns|revolutions))?$`, "i");
+const ratioRequest = new RegExp(String.raw`^(?:what is|calculate|find) (?:the )?${speedRole}(?: shaft)?[- ]to[- ]${speedRole}(?: shaft)? (?:speed )?ratio[?.]?$`, "i");
+function measuredTurnRatio(report: string, question: string) {
+  const requestedRoles = ratioRequest.exec(question);
+  const sameInterval = / (?:in|over|during) the same (?:interval|period|time window)$/.exec(report);
+  if (!requestedRoles || !sameInterval || requestedRoles[1] === requestedRoles[2]) return;
+  const pair = report.slice(0, sameInterval.index).split(/ while | and /);
+  if (pair.length !== 2) return;
+  if (!pair.some(item => / (?:turns|revolutions)$/.test(item))) return;
+  const counts = new Map<string,number>();
+  for (const item of pair) {
+    const reading = counted.exec(item);
+    if (!reading) return;
+    counts.set(reading[1], numberWords[reading[2]] ?? Number(reading[2].replaceAll(",", "")));
+  }
+  const a = counts.get(requestedRoles[1]), b = counts.get(requestedRoles[2]);
+  if (a === undefined || b === undefined || b <= 0 || a < 0 || !Number.isFinite(a/b)) return;
+  const title = Number((a/b).toPrecision(9)) + ":1";
+  return {title, detail:`The ${requestedRoles[1]} shaft completed ${a} turns and the ${requestedRoles[2]} shaft completed ${b} in the same interval. Their mean speed ratio is ${title}.`, equivalentAnswers:[title]};
+}
+
 export function linkedShaftSpeed(report: string, question: string) {
+  const fromCounts = measuredTurnRatio(report, question);
+  if (fromCounts) return fromCounts;
   const target = requested.exec(question);
   if (!target) return;
   const clauses = report.split(/\.\s+|;\s*/);

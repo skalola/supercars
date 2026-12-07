@@ -19,7 +19,7 @@ const definitions: Definition[] = [
     tool: "voltage",
     variables: { voltage: 1, current: -1, resistance: -1 },
     premise:
-      /\b(?:ohmic|resistor|resistive|resistance of the (?:load|element))\b/i,
+      /\b(?:ohmic|resistor|resistive|resistance of the (?:load|element)|(?:path|branch|circuit) (?:carries|conducts) [\d.]+\s*(?:a|amps?|amperes?) and its loaded (?:connection|contact|connector|joint) (?:has|measures|reads) (?:an? )?[\d.]+\s*(?:milli)?ohms?)\b/i,
     positive: ["resistance"],
     chapter: "20-2-ohms-law-resistance-and-simple-circuits",
   },
