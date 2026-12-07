@@ -15,7 +15,7 @@ const stopCircumstance = /^(?:\s*$|\s+(?:at|before|even|despite|in time|when|wit
 const brakePerformance = /\b(?:takes? longer to stop|braking is weaker|(?:stopping|braking) distance (?:has )?increased|(?:cannot|can't|could not|couldn't) stop (?:the car|the vehicle)|(?:car|vehicle) (?:will not|won't) stop|(?:hard|difficult) to (?:stop|keep (?:it|the car) straight)|(?:cannot|can't) (?:keep (?:it|the car) straight|stop (?:safely|normally)))\b/i;
 // A vehicle moving against a fully applied service brake is a failed hold.
 const movingVehicle = /\b(?:car|truck|van|vehicle|suv) (?:still |keeps |continues to |is still |is )?(?:rolls?|rolling|creeps?|creeping|moves?|moving)\b/i;
-const appliedPedal = /\b(?:brake pedal (?:held |pressed |pushed )?(?:against|to|on) (?:the )?(?:floor|carpet)|brakes? (?:firmly |fully |hard )?(?:applied|pressed) (?:fully|firmly|hard)|brakes? (?:fully|firmly) applied)\b/i;
+const appliedPedal = /\b(?:brake pedal (?:held |pressed |pushed )?(?:against|to|on) (?:the )?(?:floor|carpet)|brakes? (?:(?:are|were|is|was) )?(?:firmly |fully |hard )?(?:applied|pressed) (?:fully|firmly|hard)|brakes? (?:(?:are|were|is|was) )?(?:fully|firmly) applied)\b/i;
 const unreported = /\b(?:is|does|did|would|could)\s+(?:this|that|it)\s+(?:prove|mean|imply|indicate|confirm|establish|suggest|(?:proof|evidence) (?:of|that))\b|\b(?:if|unless|suppose|supposing|hypothetical\w*|whether|imagine|used to|would happen|might|could theoretically)\b|\b(?:what|why|how) (?:would|could)\b/i;
 
 function affirmed(clause: string, match: RegExpExecArray | null) {
@@ -26,6 +26,20 @@ function affirmed(clause: string, match: RegExpExecArray | null) {
     && !/^\s+(?:(?:is|was|has been) )?(?:ruled out|resolved|absent)\b/i.test(after);
 }
 
+// Link a reported brake command to the same vehicle's contrary response.
+function reportsFailedHold(sentence: string) {
+  const clauses = sentence.split(/,?\s+\b(?:but|yet|however)\b[:,]?\s*/i);
+  return clauses.some((motion, index) => {
+    if (!index) return false;
+    const command = clauses[index - 1];
+    const movement = movingVehicle.exec(motion);
+    if (!movement || !affirmed(command, appliedPedal.exec(command))) return false;
+    if (unreported.test(command) || unreported.test(motion.slice(0, movement.index))) return false;
+    if (/\b(?:released?|before|after|without|not|never|parking|another|other)\b/i.test(command + " " + motion)) return false;
+    return /^\s*(?:(?:my|our|the)\s+)?$/i.test(motion.slice(0, movement.index));
+  });
+}
+
 function brakePedalContext(text: string, previous: boolean) {
   const last = [...text.matchAll(pedalSystem)].at(-1);
   return last ? brakeContext.test(last[0]) : previous;
@@ -33,6 +47,7 @@ function brakePedalContext(text: string, previous: boolean) {
 
 export function reportsBrakeLoss(report: string, priorBrakeContext = "") {
   report = report.toLowerCase().replaceAll("’", "'");
+  if (report.split(/[.!?;\n]/).some(reportsFailedHold)) return true;
   let braking = brakePedalContext(priorBrakeContext, false);
   // A contrast can introduce a real observation after a hypothetical or denial.
   for (const statement of report.split(/[.!?;\n]|\b(?:but|however)\b/i)) {
