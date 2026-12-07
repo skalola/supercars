@@ -1,3 +1,4 @@
+import { assessInstrumentComparison } from "./instrument-comparison";
 import { extremumDependency, recordedStatistic } from "./measurement-evidence";
 import { canonicalUnit, units } from "./engineering-units";
 
@@ -12,6 +13,8 @@ const names: Record<string,string> = {
 // does not turn a definition into a request for a calculation.
 export function informationalObjective(text: string) {
   const question = text.trim().replace(/[?.!]+$/, "").split(/[?!;]|\.(?!\d)/).at(-1) ?? "";
+  const comparison = assessInstrumentComparison(text.slice(0, text.lastIndexOf(question)), question);
+  if (comparison) return comparison;
   const recorded = recordedStatistic(text);
   if (recorded) return recorded;
   const dependency = extremumDependency(text);
