@@ -1,0 +1,7 @@
+{
+  "status": "placeholder",
+  "points": [
+    { "label": "SupercarDash workflow", "accuracyPercent": null, "secondsPerCase": null },
+    { "label": "Existing review workflow", "accuracyPercent": null, "secondsPerCase": null }
+  ]
+}

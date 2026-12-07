@@ -73,11 +73,11 @@ export function DocumentPlayground({ sample }: { sample?: string }) {
           {document && <p role="status">{document.name}</p>}
         </div>
         <div className="trace-controls">
-          <button type="button" onClick={() => {
+          <button type="button" data-cta="document_load_sample" onClick={() => {
             reset();
             setDocument({ name: `${workflow.id}-sample.csv`, text: workflow.sample, extension: "csv" });
           }}>Load sample document</button>
-          <button className="run-button" type="submit" disabled={!document}>Analyze document</button>
+          <button className="run-button" type="submit" data-cta="document_analyze" disabled={!document}>Analyze document</button>
         </div>
         <details>
           <summary>Document fields</summary>
@@ -95,7 +95,7 @@ export function DocumentPlayground({ sample }: { sample?: string }) {
               <li key={row}>
                 <strong>{item} · {status}</strong>
                 <p>{detail}</p>
-                {cartPart && <button type="button" className="run-button" onClick={() =>
+                {cartPart && <button type="button" className="run-button" data-cta="document_draft_cart" onClick={() =>
                   setCart(current => current.includes(cartPart) ? current.filter(part => part !== cartPart) : [...current, cartPart])
                 }>{cart.includes(cartPart) ? "Remove from draft cart" : "Add to draft cart"}</button>}
               </li>

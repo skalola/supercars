@@ -175,7 +175,7 @@ export function EmbeddedPlayground({ sample }: { sample?: string }) {
             )}
           </fieldset>
           <div className="trace-controls">
-            <button className="run-button" type="submit" disabled={busy || !message.trim()}>
+            <button className="run-button" data-cta={mode === 2 ? "playground_live_inquiry" : "playground_recorded_result"} type="submit" disabled={busy || !message.trim()}>
               {busy
                 ? "Running…"
                 : error
@@ -185,7 +185,7 @@ export function EmbeddedPlayground({ sample }: { sample?: string }) {
                     : "Show recorded result"}
             </button>
             {busy && (
-              <button type="button" onClick={cancel}>
+              <button type="button" data-cta="playground_cancel" onClick={cancel}>
                 Cancel
               </button>
             )}
@@ -203,7 +203,7 @@ export function EmbeddedPlayground({ sample }: { sample?: string }) {
           ) : error ? (
             <>
               <p role="alert">{error}</p>
-              <a href="/developers/assistant">Open the retailer workspace →</a>
+              <a href="/developers/assistant" data-cta="playground_workspace">Open the retailer workspace →</a>
             </>
           ) : reply ? (
             <>
