@@ -4,6 +4,7 @@ import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { closeSync, fsyncSync, openSync, readFileSync, writeSync } from "node:fs";
 import { resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
+import { rollingTokenRetry } from "../../modules/demand-recovery/domain/recovery-ai-quota";
 import { chromium, type Browser, type Page } from "@playwright/test";
 import { hashEnterpriseApiSecret } from "../../lib/enterprise/api-credentials";
 import { fixtureDatabase, PASSWORD, seedE2eFixtures, USERS } from "../../tests/e2e/fixtures";
@@ -230,6 +231,9 @@ async function main() {
           providerRequests: true,
           promptTokens: true,
           completionTokens: true,
+          reservedTokens: true,
+          completedAt: true,
+          retryAt: true,
           result: true,
           lastErrorCode: true,
         },
@@ -240,7 +244,14 @@ async function main() {
           assert.ok(await ownsEvaluationListener(baseUrl, listenerNonce), "Evaluation listener changed before the next first attempt");
           const prompt =
             arm === "normal" ? item.question : "Reference: " + item.reference + "\n" + item.question;
-          const prior = new Set((await readRuns()).map((r) => r.id));
+          const previous = await readRuns();
+          if (hostedKey) {
+            const now = new Date();
+            const reset = rollingTokenRetry(previous.map(r => ({at:r.completedAt ?? now, tokens:r.reservedTokens})), 4900, 7000, now);
+            const resume = Math.max(reset?.getTime() ?? 0, ...previous.map(r => r.retryAt?.getTime() ?? 0));
+            if (resume > now.getTime()) await delay(resume - now.getTime());
+          }
+          const prior = new Set(previous.map(r => r.id));
           record({ kind: "attempt", arm, audience, domain: item.domain });
           const start = performance.now();
           let reply;
