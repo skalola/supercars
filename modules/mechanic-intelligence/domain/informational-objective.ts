@@ -18,9 +18,27 @@ export function informationalObjective(text: string) {
       unit === "rpm" ? "RPM means revolutions per minute. It measures rotational speed." :
       `${unit} means ${names[unit]}. It is a unit of ${units[unit]}.`};
   }
-  if (/\b(?:photo|picture|drawing|diagram)\b/i.test(text) &&
-      /\b(?:does|can|is)\b.*\b(?:prove|proof|establish|show|confirm)\b/i.test(question) &&
+  const asksForInference = /\b(?:does|can|is|would)\b.*\b(?:prove|proof|establish|show|confirm|mean)\b/i.test(question);
+  if (!asksForInference) return;
+  if (/\b(?:photographs?|photos?|pictures?|drawings?|diagrams?)\b/i.test(text) &&
       /\b(?:supported by|resting on|secured on)\b/i.test(question) &&
       /\b(?:jack|ramp|stand|lift)s?\b/i.test(text))
     return {title:"Vehicle support is unverified",detail:"A picture of the equipment alone cannot establish that it is carrying this vehicle. Verify the actual support and its placement before anyone goes underneath."};
+  // Indicators describe a system condition. Attribution to an individual part
+  // requires an independent observation of that part performing its function.
+  const evidence = /\b(?:warning|indicator|light|alert)\b/i.test(text);
+  const claim = /\b(?:failed|defective|faulty|broken|stuck|bad)\b/i.test(question);
+  if (!evidence || !claim) return;
+  const cooling = /\b(?:coolant|temperature|overheat(?:ing)?)\b/i.test(text);
+  if (!cooling) return;
+  const tests = [
+    [/\bthermostat\b/i, "thermostat", "its opening behavior against the vehicle's temperature specification"],
+    [/\b(?:coolant|water) pump\b/i, "coolant pump", "pump operation and coolant circulation under the specified test conditions"],
+    [/\b(?:radiator|cooling) fan\b/i, "cooling fan", "the requested fan state against actual fan operation"],
+  ] as const;
+  const matches = tests.filter(([pattern]) => pattern.test(question));
+  if (matches.length !== 1) return;
+  const [, component, check] = matches[0];
+  return {title:"The warning alone does not identify the failed part",
+    detail:`A temperature warning alone cannot establish that the ${component} failed. Verify actual coolant temperature, then compare ${check} before attributing the warning to that component.`};
 }

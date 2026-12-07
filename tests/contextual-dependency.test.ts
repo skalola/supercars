@@ -62,3 +62,12 @@ test("definition requests preserve the unit and defer computations and safety to
   const {getConsumerGuidance} = await import("../modules/mechanic-intelligence/domain/consumer-guidance");
   assert.equal(getConsumerGuidance("My brake hose has burst. What does RPM mean?").urgency,"IMMEDIATE");
 });
+
+test("indicator evidence requires component-specific verification", async () => {
+  const {informationalObjective} = await import("../modules/mechanic-intelligence/domain/informational-objective");
+  for (const [entity,check] of [["thermostat","opening"],["water pump","circulation"],["cooling fan","requested fan state"]]) {
+    assert.ok(informationalObjective(`Would a coolant warning prove the ${entity} is defective?`)?.detail.includes(check));
+  }
+  assert.equal(informationalObjective("How do I replace the water pump?"),undefined);
+  assert.equal(informationalObjective("Does a warning prove the water pump or thermostat failed?"),undefined);
+});
