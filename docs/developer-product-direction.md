@@ -20,10 +20,12 @@ Charge the workspace a monthly model fee plus actual input and output tokens, in
 
 | Tier | Monthly model fee | Token rate per 1M | Modeled tokens per month | Modeled monthly bill | Modeled annual revenue |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Good | $500 | $63.33 | 25M | $2,083.25 | $24,999 |
-| Better | $1,000 | $31.67 | 100M | $4,167.00 | $50,004 |
-| Best | $2,000 | $21.11 | 300M | $8,333.00 | $99,996 |
+| Good | $20 | $82.53 | 25M | $2,083.25 | $24,999 |
+| Better | $25 | $41.42 | 100M | $4,167.00 | $50,004 |
+| Best | $125 | $27.36 | 300M | $8,333.00 | $99,996 |
+
+The monthly model fees use the published ChatGPT Plus, Business Standard and Business Premium monthly prices as anchors. SupercarDash model fees apply per workspace. [ChatGPT Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus) · [ChatGPT Business pricing](https://openai.com/business/pricing/)
 
 The rate is (annual target ÷ 12 − monthly model fee) ÷ modeled monthly millions of tokens, rounded to cents. At 5,000 tokens per inquiry, the three modeled volumes correspond to roughly 5,000, 20,000 and 60,000 inquiries per month. Actual bills vary with usage. Use spend alerts and a buyer-approved workspace cap when metering launches. The modeled volumes are sizing assumptions and should be recalibrated from pilot traffic.
 
-The monthly fee covers baseline workspace and service costs. The usage rate funds the automotive workflow, including catalog access, integrations, support, and inference. Validate unit costs against retrieval-heavy and multi-pass requests before activating billing. Compare any discounted quote against the same scope, data rights, throughput, and support. [Groq production model pricing](https://console.groq.com/docs/models)
+The monthly fee sets the entry price. The combined fees must cover workspace operations, catalog access, integrations, support, and inference. Validate unit costs against retrieval-heavy and multi-pass requests before activating billing. Compare any discounted quote against the same scope, data rights, throughput, and support. [Groq production model pricing](https://console.groq.com/docs/models)

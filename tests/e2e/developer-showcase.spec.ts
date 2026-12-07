@@ -191,8 +191,8 @@ test("an enterprise pilot signup returns to the selected plan and opens a worksp
     await page.getByRole("link", { name: "Compare plans and sign up" }).click();
     const plans = page.getByRole("region", { name: "Enterprise plans" });
     await expect(plans).toBeVisible();
-    await expect(plans.getByText("$500 USD / month")).toBeVisible();
-    await expect(plans.getByText("$63.33 per 1M tokens")).toBeVisible();
+    await expect(plans.getByText("$20 USD / month")).toBeVisible();
+    await expect(plans.getByText("$82.53 per 1M tokens")).toBeVisible();
     await expect(plans.getByText("USD / year")).toHaveCount(0);
     await expect(page).toHaveURL(/\/developers#enterprise-plans$/);
     await page.getByRole("link", { name: "Select Better" }).click();
