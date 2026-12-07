@@ -39,42 +39,26 @@ export default function DeveloperLandingPage() {
       <div className="editorial-body">
         <ChapterNav />
         <div className="chapters">
-          <section id="why" className="show-section editorial-chapter">
-            <h2>Keep service history useful after every repair</h2>
-            <ol className="pilot-timeline pilot-records" aria-label="Sample records for the same VIN">
-              <li>
-                <small>Factory record</small>
-                <strong>2014 Ferrari 458 Italia</strong>
-                <span>Current brakes unconfirmed</span>
-              </li>
-              <li>
-                <small>Later work order</small>
-                <strong>Brake package A installed</strong>
-                <span>New evidence attached to the same VIN</span>
-              </li>
-            </ol>
+          <section id="adaptive" className="show-section editorial-chapter">
+            <h2>Same VIN. Different brakes. Which pads fit?</h2>
+            <AdaptiveStudy before={before.result.status} after={after.result.status} />
           </section>
 
           <section id="brain" className="show-section editorial-chapter">
-            <h2>How the adaptive automotive brain works</h2>
+            <h2>What the agent checks before it answers</h2>
             <IntelligenceLayers />
             <p className="source-note">
               Advanced engineering tool selection is under pilot evaluation.
             </p>
           </section>
 
-          <section id="adaptive" className="show-section editorial-chapter">
-            <h2>Find the issue, verify fitment, and build the quote</h2>
-            <AdaptiveStudy before={before.result.status} after={after.result.status} />
-          </section>
-
           <section id="applications" className="show-section editorial-chapter">
-            <h2>Turn vehicle context into service and sales decisions</h2>
+            <h2>What a confirmed match unlocks</h2>
             <ApplicationsStudy />
           </section>
 
           <section id="playground" className="show-section editorial-chapter">
-            <h2>Try the agent</h2>
+            <h2>Run the inquiry yourself</h2>
             <p>
               Try the recorded inquiry without an account. Sign in to edit it and run it live.
             </p>

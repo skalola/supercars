@@ -16,9 +16,8 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
 
     await expect(page.getByRole("heading", { level: 1 })).toContainText("From a vehicle problem to the right part");
     await page.getByRole("link", { name: "Walk through a case" }).click();
-    await expect(page.locator("#why")).toContainText("New evidence attached to the same VIN");
     const brain = page.locator("#brain");
-    await expect(brain.getByRole("heading", { name: "How the adaptive automotive brain works" })).toBeVisible();
+    await expect(brain.getByRole("heading", { name: "What the agent checks before it answers" })).toBeVisible();
     await expect(brain).toContainText("What engineering information is trustworthy?");
     await brain.getByRole("button", { name: "Computational intelligence" }).click();
     await expect(brain).toContainText("What can be physically calculated?");
@@ -29,12 +28,13 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     await expect(brain).toContainText("How can verified experience improve future performance?");
     const study = page.locator("#adaptive");
     await expect(study).toContainText("Worn front pads");
-    await study.getByRole("button", { name: "Verify fitment" }).click();
+    await study.getByRole("button", { name: "Confirm the part" }).click();
     await expect(study).toContainText("Brake package needs confirmation");
-    await study.getByRole("button", { name: "VIN + work order" }).click();
+    await study.getByRole("button", { name: "Open the work order" }).click();
+    await expect(study).toContainText("Brake package A installed");
+    await study.getByRole("button", { name: "Use work order to check fitment" }).click();
     await expect(study).toContainText("Matching pad found");
     await expect(study).toContainText("DEMO-458-PAD-A");
-    await study.getByRole("button", { name: "Build the quote" }).click();
     await study.getByRole("button", { name: "Add to sample cart" }).click();
     await expect(study.getByRole("status")).toContainText("1 front brake pad set");
 

@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useState } from "react";
 import type { identityStudies } from "./identity-study";
 import type { componentStudy, verificationStudies, LabComponent } from "./vehicle-lab";
@@ -207,80 +208,86 @@ export function VerificationStudy({ cases }: { cases: ReturnType<typeof verifica
 }
 export function AdaptiveStudy({ before, after }: { before: string; after: string }) {
   const [step, setStep] = useState(0);
-  const [evidence, setEvidence] = useState(0);
+  const [hasWorkOrder, setHasWorkOrder] = useState(false);
   const [inCart, setInCart] = useState(false);
-  const hasWorkOrder = evidence === 1;
   const supported = (hasWorkOrder ? after : before) === "SUPPORTED";
 
   return (
-    <figure className="pilot-brain">
-      <div className="pilot-brain-brief">
-        <strong>Sample case · 2014 Ferrari 458 Italia</strong>
+    <figure className="pilot-vehicle-check">
+      <header>
         <p>“The front brakes squeal when I slow down.”</p>
-      </div>
-      <Choices
-        name="Case steps"
-        value={step}
-        change={setStep}
-        labels={["Investigate the symptom", "Verify fitment", "Build the quote"]}
-      />
-      <div className="pilot-case-step">
-        {step === 0 && (
-          <ol className="pilot-brain-steps">
-            <li><small>Next check</small><h3>Inspect front brakes</h3></li>
-            <li><small>Inspection finding</small><h3>Worn front pads</h3></li>
-            <li className="pilot-brain-outcome"><small>Supported repair</small><h3>Replace front pads</h3><p>Confirm fitment before quoting.</p></li>
-          </ol>
-        )}
-        {step === 1 && (
-          <>
-            <Choices
-              name="Vehicle evidence"
-              value={evidence}
-              change={(value) => {
-                setEvidence(value);
-                setInCart(false);
-              }}
-              labels={["VIN only", "VIN + work order"]}
-            />
-            <ol className="pilot-brain-steps" aria-live="polite">
-              <li><small>VIN lookup</small><h3>2014 Ferrari 458 Italia</h3></li>
-              <li>
-                <small>Installed equipment</small>
-                <h3>{hasWorkOrder ? "Brake package A" : "Unconfirmed"}</h3>
-                {hasWorkOrder && <p>Confirmed by work order.</p>}
-              </li>
-              <li className="pilot-brain-outcome">
+        <Choices
+          name="Agent checks"
+          value={step}
+          change={setStep}
+          labels={["Check the vehicle", "Read the work order", "Confirm the part"]}
+        />
+      </header>
+      <div className="pilot-vehicle-scene">
+        <div className="pilot-vehicle-photo">
+          <Image
+            src="/images/models/ferrari/458-italia/hero.jpg"
+            alt="Ferrari 458 Italia used in the sample inquiry"
+            fill
+            sizes="(max-width: 760px) 100vw, 48vw"
+          />
+          <span>{step === 0 ? "VIN lookup" : step === 1 ? "Service history" : "Catalog fitment"}</span>
+        </div>
+        <div className="pilot-vehicle-evidence">
+          <div aria-live="polite">
+            {step === 0 && (
+              <>
+                <small>Vehicle identified</small>
+                <h3>2014 Ferrari 458 Italia</h3>
+                <p>Inspection finding · Worn front pads</p>
+                <p className="pilot-vehicle-status">
+                  {hasWorkOrder ? "Work order linked to this VIN" : "Brake package needs confirmation"}
+                </p>
+              </>
+            )}
+            {step === 1 && (
+              <>
+                <div className="pilot-vehicle-document">
+                  <small>Work order · F-01</small>
+                  <h3>Brake package A installed</h3>
+                  <dl>
+                    <div><dt>Vehicle record</dt><dd>Same VIN</dd></div>
+                    <div><dt>Installed hardware</dt><dd>Package A</dd></div>
+                  </dl>
+                </div>
+                {hasWorkOrder && <p className="pilot-vehicle-status">Work order added to the check</p>}
+              </>
+            )}
+            {step === 2 && (
+              <>
                 <small>Catalog result</small>
                 <h3>{supported ? "Matching pad found" : "Brake package needs confirmation"}</h3>
-                <p>{supported ? "DEMO-458-PAD-A" : "Which brake package is installed?"}</p>
-              </li>
-            </ol>
-          </>
-        )}
-        {step === 2 && (
-          <ol className="pilot-brain-steps">
-            <li>
-              <small>Recommended part</small>
-              <h3>{supported ? "Front brake pad set" : "Confirm fitment first"}</h3>
-              {supported && <p>DEMO-458-PAD-A</p>}
-            </li>
-            <li>
-              <h3>Draft cart</h3>
-              <button className="run-button" type="button" disabled={!supported} onClick={() => setInCart(!inCart)}>
-                {inCart ? "Remove from sample cart" : "Add to sample cart"}
-              </button>
-              <p role="status">{inCart ? "1 front brake pad set in the sample cart." : "Sample cart is empty."}</p>
-            </li>
-            <li className="pilot-brain-outcome">
-              <small>VIN history</small>
-              <h3>Carry the evidence forward</h3>
-              <p>Link the work order and record the installation once confirmed.</p>
-            </li>
-          </ol>
-        )}
+                <p>{supported ? "DEMO-458-PAD-A · Front brake pad set" : "Check the work order before quoting a part."}</p>
+                {supported && <p className="pilot-vehicle-status">✓ Brake package A matches the catalog</p>}
+              </>
+            )}
+          </div>
+          {step === 0 && <button className="run-button" type="button" onClick={() => setStep(1)}>Open the work order</button>}
+          {step === 1 && (
+            <button className="run-button" type="button" onClick={() => { setHasWorkOrder(true); setStep(2); }}>
+              Use work order to check fitment
+            </button>
+          )}
+          {step === 2 && (
+            <>
+              {supported ? (
+                <button className="run-button" type="button" onClick={() => setInCart(!inCart)}>
+                  {inCart ? "Remove from sample cart" : "Add to sample cart"}
+                </button>
+              ) : (
+                <button className="run-button" type="button" onClick={() => setStep(1)}>Open the work order</button>
+              )}
+              {inCart && <p role="status">1 front brake pad set in the sample cart.</p>}
+            </>
+          )}
+        </div>
       </div>
-      <figcaption>Illustrative diagnosis and vehicle records. Retail checkout is planned.</figcaption>
+      <figcaption>Sample inspection, work order, and catalog. Retail checkout is planned.</figcaption>
     </figure>
   );
 }
