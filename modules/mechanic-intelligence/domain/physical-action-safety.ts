@@ -9,7 +9,8 @@ const supported = /\b(?:resting|supported|secured|sitting|lowered) on (?:a |the 
 const supportMissing = /\b(?:without|no|before|waiting for|still need|haven't installed)\b[^.!?]{0,35}\bstands?\b|\b(?:only|just|solely)\b[^.!?]{0,28}\bjack\b|\bjack alone\b|\b(?:stand|support|lift lock|one) (?:failed|slipped|collapsed|shifted)\b/i;
 const unstableSupport = /\b(?:jack|stand|lift|wheel|vehicle)\s+(?:(?:is|was|has|started|starting|began|to|now|visibly)\s+)*(?:tilt(?:ed|ing)?|lean(?:s|ing|ed)?|slip(?:s|ped|ping)?|shift(?:s|ed|ing)?|collaps(?:ed|ing))\b/i;
 const bodyBelow = /\b(?:my|your|his|her|their|a)\s+(?:head|hand|arm|body)\s+(?:underneath|beneath|under)\b/i;
-const rotatingPart = /(?<!seat[- ])\b(?:belts?|pulleys?|sprockets?|fan blades?|drive chains?)\b/i;
+const rotatingPart = /(?<!seat[- ])\b(?:belts?|pulleys?|sprockets?|fans?|(?:fan|impeller) blades?|drive chains?|(?:drive|rotating) shafts?|flywheels?|rollers?)\b/i;
+const atRest = /\b(?:stopped|stationary|isolated and still|(?:not|no longer) (?:moving|running|rotating|turning|spinning))\b/i;
 const moving = /\b(?:spinning|rotating|moving|running|dragging|pulling|turning|idling)\b/i;
 const reachInto = /\b(?:reach(?:ing)? (?:in|into|between|toward|near)|(?:pull|grab|retrieve|remove|untangle|free)\b[^.!?]{0,45}\b(?:rag|cloth|sleeve|glove|debris)|(?:hand|fingers?) (?:in|near|between))\b/i;
 const steeringInput = /\bsteering (?:wheel|input|column)\b/i;
@@ -39,7 +40,7 @@ export function physicalActionSafety(observations: readonly string[], proposedAc
   const unstable = supportMissing.test(report) || unstableSupport.test(report);
   const motionExposure = observations.some(turn => turn.split(/[.!?;]|\bbut\b/i).some(clause =>
     rotatingPart.test(clause) && moving.test(clause) &&
-    !/\b(?:stopped|stationary|not moving|not running|engine off)\b/i.test(clause)));
+    !atRest.test(clause)));
   if (motionExposure && reachInto.test(action)) return {
     urgency:"IMMEDIATE", title:"Keep clear of moving machinery",
     detail:"Keep hands, clothing and tools clear. Do not reach in to retrieve anything. Shut down from a safe position, prevent restart and wait for all motion to stop. If anyone is caught, call emergency services.",

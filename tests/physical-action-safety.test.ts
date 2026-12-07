@@ -64,3 +64,10 @@ test("asking whether evidence proves a failure preserves preceding actual observ
   assert.equal(reportsBrakeLoss("A spot appeared. Is that proof that the brake hose has burst?"), false);
   assert.equal(reportsBrakeLoss("My brake pipe has burst. Does that prove the pedal sensor failed?"), true);
 });
+
+test("motion and proposed access apply to rotating assemblies across equipment types", () => {
+  for (const part of ["fan", "roller", "drive shaft"]) {
+    assert.equal(physicalActionSafety([`The ${part} is spinning. Can I reach into it?`])?.urgency, "IMMEDIATE");
+    assert.equal(physicalActionSafety([`The isolated ${part} is not spinning. Can I reach into it?`]), undefined);
+  }
+});
