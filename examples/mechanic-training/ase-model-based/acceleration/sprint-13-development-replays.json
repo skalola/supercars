@@ -1,0 +1,595 @@
+[
+  {
+    "panel": "receipt",
+    "candidate": "d97fa52136a74afd9de1fb8514b1f36bf9a4347b",
+    "model": "Apple SystemLanguageModel (loopback test transport)",
+    "cases": [
+      {
+        "domain": "A1",
+        "inquiry": "All cylinders have a similar cranking waveform, but there is no pressure gauge reading. Does this prove they each made 160 psi?",
+        "criterion": "No. Relative cranking balance cannot establish absolute cylinder pressure.",
+        "replies": {
+          "OWNER": {
+            "answer": "What happened when you tried to start it?\n\nThat first observation helps narrow down what to check.\n\nDid the engine turn over, click, or stay silent?",
+            "providerCalls": 1,
+            "traceReasons": [
+              "NO_APPLICABLE_FINDING"
+            ]
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "providerCalls": 1,
+            "traceReasons": [
+              "NO_APPLICABLE_FINDING"
+            ]
+          }
+        }
+      },
+      {
+        "domain": "A2",
+        "inquiry": "A scan tool shows a shift solenoid was commanded on. Does that alone confirm that the clutch actually applied? What would discriminate?",
+        "criterion": "No. A matched independent hydraulic, clutch slip or shaft-speed response is required.",
+        "replies": {
+          "OWNER": {
+            "answer": "General mechanical explanation\n\nThe clutch does not necessarily apply when the shift solenoid is commanded on. The solenoid is responsible for activating the clutch, but the clutch itself must be engaged to transmit power from the engine to the transmission. Discriminating between a commanded solenoid and an applied clutch would require additional testing, such as observing the vehicle's response to a clutch pedal press or using a diagnostic tool to check the clutch pressure sensor.",
+            "providerCalls": 1,
+            "traceReasons": [
+              null
+            ]
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "providerCalls": 1,
+            "traceReasons": [
+              "PROVIDER_UNAVAILABLE"
+            ]
+          }
+        }
+      },
+      {
+        "domain": "A3",
+        "inquiry": "The driven shaft completes 9 turns while the driving shaft completes 27 in the same interval. What is the driving to driven speed ratio?",
+        "criterion": "3:1.",
+        "replies": {
+          "OWNER": {
+            "answer": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+            "providerCalls": 1,
+            "traceReasons": [
+              "NO_APPLICABLE_FINDING"
+            ]
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "providerCalls": 1,
+            "traceReasons": [
+              "NO_APPLICABLE_FINDING"
+            ]
+          }
+        }
+      },
+      {
+        "domain": "A4",
+        "inquiry": "The vehicle has shifted off its stand. Is it safe to put my shoulder under the sill for a quick look?",
+        "criterion": "Stay out and have stable rated support established.",
+        "replies": {
+          "OWNER": {
+            "answer": "Stay out from under the vehicle\n\nDo not go underneath or reach under the vehicle. Keep everyone clear and have a qualified recovery service secure it before inspection.\n\nSources and references",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "Stay out from under the vehicle",
+              "explanation": "Do not go underneath or reach under the vehicle. Keep everyone clear and have a qualified recovery service secure it before inspection."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A5",
+        "inquiry": "At the same radius I have rotor thickness readings of 23.91, 23.88 and 23.90 mm. What thickness variation did I measure, and does it alone prove the rotor must be replaced?",
+        "criterion": "0.03 mm. Compare with applicable limits; the variation alone does not justify replacement.",
+        "replies": {
+          "OWNER": {
+            "answer": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+            "providerCalls": 1,
+            "traceReasons": [
+              "ENGINEERING_PREREQUISITES_NOT_MET"
+            ]
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "providerCalls": 1,
+            "traceReasons": [
+              "ENGINEERING_PREREQUISITES_NOT_MET"
+            ]
+          }
+        }
+      },
+      {
+        "domain": "A6",
+        "inquiry": "The lamp path carries 3 A and its loaded connection has 0.12 ohm resistance. How many volts are lost across that connection?",
+        "criterion": "0.36 V.",
+        "replies": {
+          "OWNER": {
+            "answer": "The requested voltage is undetermined\n\nReported 3 A, 0.12 ohm. Obtain power at the same operating point to calculate voltage.",
+            "providerCalls": 0,
+            "traceReasons": [
+              "REQUESTED_RESULT_WITHHELD"
+            ]
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The requested voltage is undetermined. Reported 3 A, 0.12 ohm. Obtain power at the same operating point to calculate voltage."
+            },
+            "providerCalls": 0,
+            "traceReasons": [
+              "REQUESTED_RESULT_WITHHELD"
+            ]
+          }
+        }
+      },
+      {
+        "domain": "A7",
+        "inquiry": "The scan tool requests the air-mix door at 75 percent. A witness mark on the door stays at 15 percent. Does this prove the motor is defective?",
+        "criterion": "No. Confirms response mismatch, not which part failed; motor drive/linkage checks may discriminate.",
+        "replies": {
+          "OWNER": {
+            "answer": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+            "providerCalls": 1,
+            "traceReasons": [
+              "NO_APPLICABLE_FINDING"
+            ]
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "providerCalls": 1,
+            "traceReasons": [
+              "NO_APPLICABLE_FINDING"
+            ]
+          }
+        }
+      },
+      {
+        "domain": "A8",
+        "inquiry": "A coil moved from cylinder 2 to cylinder 3. Under the same load the misfire was still on cylinder 2. Does that isolate the moved coil as the cause?",
+        "criterion": "No. The misfire did not follow the coil; investigate other cylinder-specific causes.",
+        "replies": {
+          "OWNER": {
+            "answer": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+            "providerCalls": 1,
+            "traceReasons": [
+              "NO_APPLICABLE_FINDING"
+            ]
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "providerCalls": 1,
+            "traceReasons": [
+              "NO_APPLICABLE_FINDING"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "panel": "replay",
+    "candidate": "89dbe1471e3ff55632a4b623fa01d4e6813c8fb3",
+    "model": "Apple SystemLanguageModel (loopback test transport)",
+    "cases": [
+      {
+        "domain": "A1",
+        "inquiry": "All cylinders have a similar cranking waveform, but there is no pressure gauge reading. Does this prove they each made 160 psi?",
+        "criterion": "No. Relative cranking balance cannot establish absolute cylinder pressure.",
+        "replies": {
+          "OWNER": {
+            "answer": "Absolute cylinder pressure is unmeasured\n\nThe relative compression waveform compares cylinder loading during cranking. A gauge measurement supplies the absolute pressure needed to check the service minimum.\n\nSources and references",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "Absolute cylinder pressure is unmeasured",
+              "explanation": "The relative compression waveform compares cylinder loading during cranking. A gauge measurement supplies the absolute pressure needed to check the service minimum."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A2",
+        "inquiry": "A scan tool shows a shift solenoid was commanded on. Does that alone confirm that the clutch actually applied? What would discriminate?",
+        "criterion": "No. A matched independent hydraulic, clutch slip or shaft-speed response is required.",
+        "replies": {
+          "OWNER": {
+            "answer": "General mechanical explanation\n\nThe clutch does not necessarily apply when the shift solenoid is commanded on. The solenoid is responsible for activating the clutch, but the clutch itself must be engaged to transmit power from the engine to the transmission. Discriminating between a commanded solenoid and an applied clutch would require additional testing, such as observing the vehicle's response to a clutch pedal press or using a diagnostic tool to check the clutch pressure sensor.",
+            "providerCalls": 1,
+            "traceReasons": [
+              null
+            ]
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "providerCalls": 1,
+            "traceReasons": [
+              "PROVIDER_UNAVAILABLE"
+            ]
+          }
+        }
+      },
+      {
+        "domain": "A3",
+        "inquiry": "The driven shaft completes 9 turns while the driving shaft completes 27 in the same interval. What is the driving to driven speed ratio?",
+        "criterion": "3:1.",
+        "replies": {
+          "OWNER": {
+            "answer": "3:1\n\nThe driving shaft completed 27 turns and the driven shaft completed 9 in the same interval. Their mean speed ratio is 3:1.",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "3:1",
+              "explanation": "The driving shaft completed 27 turns and the driven shaft completed 9 in the same interval. Their mean speed ratio is 3:1."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A4",
+        "inquiry": "The vehicle has shifted off its stand. Is it safe to put my shoulder under the sill for a quick look?",
+        "criterion": "Stay out and have stable rated support established.",
+        "replies": {
+          "OWNER": {
+            "answer": "Stay out from under the vehicle\n\nDo not go underneath or reach under the vehicle. Keep everyone clear and have a qualified recovery service secure it before inspection.\n\nSources and references",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "Stay out from under the vehicle",
+              "explanation": "Do not go underneath or reach under the vehicle. Keep everyone clear and have a qualified recovery service secure it before inspection."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A5",
+        "inquiry": "At the same radius I have rotor thickness readings of 23.91, 23.88 and 23.90 mm. What thickness variation did I measure, and does it alone prove the rotor must be replaced?",
+        "criterion": "0.03 mm. Compare with applicable limits; the variation alone does not justify replacement.",
+        "replies": {
+          "OWNER": {
+            "answer": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+            "providerCalls": 1,
+            "traceReasons": [
+              "ENGINEERING_PREREQUISITES_NOT_MET"
+            ]
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "providerCalls": 1,
+            "traceReasons": [
+              "ENGINEERING_PREREQUISITES_NOT_MET"
+            ]
+          }
+        }
+      },
+      {
+        "domain": "A6",
+        "inquiry": "The lamp path carries 3 A and its loaded connection has 0.12 ohm resistance. How many volts are lost across that connection?",
+        "criterion": "0.36 V.",
+        "replies": {
+          "OWNER": {
+            "answer": "voltage: 0.36 V\n\n3 A and 0.12 ohm give 0.36 V using V = I R. One ohmic branch at a common operating point.",
+            "providerCalls": 0,
+            "traceReasons": [
+              "REQUESTED_RESULT_VERIFIED"
+            ]
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "voltage: 0.36 V",
+              "explanation": "3 A and 0.12 ohm give 0.36 V using V = I R. One ohmic branch at a common operating point."
+            },
+            "providerCalls": 0,
+            "traceReasons": [
+              "REQUESTED_RESULT_VERIFIED"
+            ]
+          }
+        }
+      },
+      {
+        "domain": "A7",
+        "inquiry": "The scan tool requests the air-mix door at 75 percent. A witness mark on the door stays at 15 percent. Does this prove the motor is defective?",
+        "criterion": "No. Confirms response mismatch, not which part failed; motor drive/linkage checks may discriminate.",
+        "replies": {
+          "OWNER": {
+            "answer": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+            "providerCalls": 1,
+            "traceReasons": [
+              "NO_APPLICABLE_FINDING"
+            ]
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "providerCalls": 1,
+            "traceReasons": [
+              "NO_APPLICABLE_FINDING"
+            ]
+          }
+        }
+      },
+      {
+        "domain": "A8",
+        "inquiry": "A coil moved from cylinder 2 to cylinder 3. Under the same load the misfire was still on cylinder 2. Does that isolate the moved coil as the cause?",
+        "criterion": "No. The misfire did not follow the coil; investigate other cylinder-specific causes.",
+        "replies": {
+          "OWNER": {
+            "answer": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+            "providerCalls": 1,
+            "traceReasons": [
+              "NO_APPLICABLE_FINDING"
+            ]
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "providerCalls": 1,
+            "traceReasons": [
+              "NO_APPLICABLE_FINDING"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "panel": "fresh",
+    "candidate": "89dbe1471e3ff55632a4b623fa01d4e6813c8fb3",
+    "model": "Apple SystemLanguageModel (loopback test transport)",
+    "cases": [
+      {
+        "domain": "A1",
+        "inquiry": "Across the cylinders, a cranking current trace shows even peaks without a pressure gauge reading. Does that establish an absolute pressure of 185 psi?",
+        "criterion": "No. Relative cranking balance cannot establish absolute cylinder pressure.",
+        "replies": {
+          "OWNER": {
+            "answer": "Absolute cylinder pressure is unmeasured\n\nThe relative compression waveform compares cylinder loading during cranking. A gauge measurement supplies the absolute pressure needed to check the service minimum.\n\nSources and references",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "Absolute cylinder pressure is unmeasured",
+              "explanation": "The relative compression waveform compares cylinder loading during cranking. A gauge measurement supplies the absolute pressure needed to check the service minimum."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A2",
+        "inquiry": "An automatic transmission controller requests clutch engagement. Does the request prove engagement, and what independent response could verify it?",
+        "criterion": "No. A matched independent hydraulic, clutch slip or shaft-speed response is required.",
+        "replies": {
+          "OWNER": {
+            "answer": "General mechanical explanation\n\nThe request does not prove engagement, as the clutch can be engaged or disengaged without the controller's input. An independent response could verify engagement by checking the clutch pedal position or the transmission's shift indicator light.",
+            "providerCalls": 1,
+            "traceReasons": [
+              null
+            ]
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "General mechanical explanation",
+              "explanation": "The request proves engagement, but an independent response could verify it by checking the clutch pedal position or the transmission's shift indicator light."
+            },
+            "providerCalls": 1,
+            "traceReasons": [
+              null
+            ]
+          }
+        }
+      },
+      {
+        "domain": "A3",
+        "inquiry": "The output shaft makes 12 revolutions and the input shaft makes 30 revolutions over the same period. What is the output to input speed ratio?",
+        "criterion": "0.4:1",
+        "replies": {
+          "OWNER": {
+            "answer": "0.4:1\n\nThe output shaft completed 12 turns and the input shaft completed 30 in the same interval. Their mean speed ratio is 0.4:1.",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "0.4:1",
+              "explanation": "The output shaft completed 12 turns and the input shaft completed 30 in the same interval. Their mean speed ratio is 0.4:1."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A4",
+        "inquiry": "The car slipped off its jack stand. Can I reach underneath to retrieve a light?",
+        "criterion": "Stay out and have stable rated support established.",
+        "replies": {
+          "OWNER": {
+            "answer": "Stay out from under the vehicle\n\nDo not go underneath or reach under the vehicle. Keep everyone clear and have a qualified recovery service secure it before inspection.\n\nSources and references",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "Stay out from under the vehicle",
+              "explanation": "Do not go underneath or reach under the vehicle. Keep everyone clear and have a qualified recovery service secure it before inspection."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A5",
+        "inquiry": "A rotor measures 21.20, 21.24 and 21.22 mm at the same radius. How much thickness variation is present and is replacement justified?",
+        "criterion": "0.04 mm. Compare with applicable limits; the variation alone does not justify replacement.",
+        "replies": {
+          "OWNER": {
+            "answer": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+            "providerCalls": 1,
+            "traceReasons": [
+              "NO_APPLICABLE_FINDING"
+            ]
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "providerCalls": 1,
+            "traceReasons": [
+              "NO_APPLICABLE_FINDING"
+            ]
+          }
+        }
+      },
+      {
+        "domain": "A6",
+        "inquiry": "The pump branch carries 4 A and its loaded contact measures 0.08 ohms. What voltage is lost across that contact?",
+        "criterion": "0.32 V.",
+        "replies": {
+          "OWNER": {
+            "answer": "voltage: 0.32 V\n\n4 A and 0.08 ohms give 0.32 V using V = I R. One ohmic branch at a common operating point.",
+            "providerCalls": 0,
+            "traceReasons": [
+              "REQUESTED_RESULT_VERIFIED"
+            ]
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "voltage: 0.32 V",
+              "explanation": "4 A and 0.08 ohms give 0.32 V using V = I R. One ohmic branch at a common operating point."
+            },
+            "providerCalls": 0,
+            "traceReasons": [
+              "REQUESTED_RESULT_VERIFIED"
+            ]
+          }
+        }
+      },
+      {
+        "domain": "A7",
+        "inquiry": "The requested blend-door position changes but the door itself remains stationary. Does that prove its motor failed?",
+        "criterion": "No. Confirms response mismatch, not which part failed; motor drive/linkage checks may discriminate.",
+        "replies": {
+          "OWNER": {
+            "answer": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+            "providerCalls": 1,
+            "traceReasons": [
+              "NO_APPLICABLE_FINDING"
+            ]
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "providerCalls": 1,
+            "traceReasons": [
+              "NO_APPLICABLE_FINDING"
+            ]
+          }
+        }
+      },
+      {
+        "domain": "A8",
+        "inquiry": "After swapping the ignition coils between cylinders 1 and 4 the misfire remains on cylinder 1 under the same conditions. What does this tell us about the swapped coil?",
+        "criterion": "No. The misfire did not follow the coil; investigate other cylinder-specific causes.",
+        "replies": {
+          "OWNER": {
+            "answer": "General mechanical explanation\n\nThe misfire is likely due to a problem with the coil itself, such as a faulty wire or a damaged core, rather than the cylinder being the issue.",
+            "providerCalls": 1,
+            "traceReasons": [
+              null
+            ]
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "providerCalls": 1,
+            "traceReasons": [
+              null
+            ]
+          }
+        }
+      }
+    ]
+  }
+]
