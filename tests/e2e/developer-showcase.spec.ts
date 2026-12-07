@@ -13,7 +13,7 @@ for (const [width, height] of [
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/developers");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("every vehicle");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("knows how a vehicle has changed");
     await page.locator(".vehicle-hero img").evaluate(async (el) => {
       await (el as HTMLImageElement).decode();
     });
@@ -58,8 +58,11 @@ for (const [width, height] of [
     await adaptive.getByRole("button", { name: "Updated state" }).click();
     await expect(adaptive.locator(".adaptive-flow")).toContainText("SUPPORTED");
     const apps = page.locator("#applications");
-    await apps.getByRole("button", { name: "Insurance companies" }).click();
-    await expect(apps).toContainText("Illustrative record review");
+    await apps.getByRole("button", { name: "Parts manufacturers" }).click();
+    await expect(apps).toContainText("Make catalog fitment more precise");
+    await apps.getByRole("button", { name: "Parts retailers" }).click();
+    await expect(apps).toContainText("Carry the fitment decision into a quote");
+    await expect(page.locator(".chapters > section").last()).toHaveAttribute("id", "playground");
     await apps.screenshot({ path: info.outputPath("application.png") });
     if (width <= 900) {
       const summary = nav.locator("summary");

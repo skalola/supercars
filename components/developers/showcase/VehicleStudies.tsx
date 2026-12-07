@@ -247,55 +247,32 @@ export function AdaptiveStudy({ before, after }: { before: string; after: string
   );
 }
 const uses = [
-  [
-    "Vehicle owners",
-    "Understand the next check",
-    "A driver reports slow cranking. Add an observation and follow the shared shop investigation.",
-    "Consumer mechanic",
-    "/mechanic",
-  ],
-  [
-    "Dealerships",
-    "Inspect an acquisition record",
-    "Compare factory identity with the latest documented equipment before relying on a vehicle description.",
-    "Illustrative acquisition workflow",
-    "#lifetime",
-  ],
-  [
-    "Service shops",
-    "Interpret workshop measurements",
-    "Move from an electrical reading to a reproducible calculation or a conditional diagnostic check.",
-    "Service shop evaluation",
-    "/developers/workflows?workflow=service-shop",
-  ],
-  [
-    "Parts suppliers",
-    "Resolve a counter inquiry",
-    "Match the installed equipment to a catalog application and inspect the unresolved conditions.",
-    "Retailer playground",
-    "/developers/assistant",
-  ],
-  [
-    "Insurance companies",
-    "Review a modification claim",
-    "Inspect the synthetic work order and its revision history. Claims adjudication requires an authorized integration.",
-    "Illustrative record review",
-    "#lifetime",
-  ],
-  [
-    "Transportation providers",
-    "Identify missing handling information",
-    "Model identity alone cannot establish clearance or loading requirements for a modified car. Request a measured record.",
-    "Illustrative handling inquiry",
-    "#vehicle",
-  ],
+  {
+    audience: "Automakers",
+    title: "Stay useful throughout the vehicle’s life",
+    description:
+      "A documented brake change makes the lifetime VIN record more credible. Use that history to inform outreach and service guidance after the sale. Forecasting maintenance and repair needs is a planned application.",
+  },
+  {
+    audience: "Parts manufacturers",
+    title: "Make catalog fitment more precise",
+    description:
+      "Check whether a pad application covers the brake package installed on the vehicle. Use the fitment evidence to identify missing application conditions and clarify where a part belongs in your catalog.",
+  },
+  {
+    audience: "Parts retailers",
+    title: "Carry the fitment decision into a quote",
+    description:
+      "Give the parts counter the recommended item and its fitment evidence. A draft quote can carry that recommendation forward. Populating carts in retailer systems and sending buyers from SupercarDash to retail partners are planned workflows.",
+  },
 ];
+
 export function ApplicationsStudy() {
-  const [i, set] = useState(3);
-  const r = uses[i];
+  const [index, setIndex] = useState(0);
+  const application = uses[index];
   return (
     <>
-      <Choices name="Application audience" value={i} change={set} labels={uses.map((x) => x[0])} />
+      <Choices name="Application audience" value={index} change={setIndex} labels={uses.map(({ audience }) => audience)} />
       <div className="application-spread">
         <Image
           src="/images/models/ferrari/458-italia/hero.jpg"
@@ -303,11 +280,9 @@ export function ApplicationsStudy() {
           height={900}
           alt="Ferrari 458 Italia model illustration"
         />
-        <div key={i}>
-          <small>{r[0]}</small>
-          <h3>{r[1]}</h3>
-          <p>{r[2]}</p>
-          <a href={r[4]}>{r[3]} →</a>
+        <div key={application.audience}>
+          <h3>{application.title}</h3>
+          <p>{application.description}</p>
         </div>
       </div>
     </>

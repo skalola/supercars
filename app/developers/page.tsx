@@ -19,7 +19,6 @@ import {
 import { EmbeddedPlayground } from "@/components/developers/showcase/EmbeddedPlayground";
 import { RequestCode } from "@/components/developers/showcase/RequestCode";
 import { FitmentInquiryPreview } from "@/components/developers/FitmentInquiryPreview";
-import { DemandRecoveryDemo } from "@/components/developers/DemandRecoveryDemo";
 import Link from "next/link";
 import { EngineeringBench } from "@/components/developers/showcase/EngineeringBench";
 import { benchExamples } from "@/components/developers/showcase/bench-examples";
@@ -84,19 +83,19 @@ export default async function DeveloperLandingPage() {
     <main className="showcase editorial">
       <section id="overview" className="editorial-hero">
         <div className="editorial-lead">
-          <p className="show-tag">SupercarDash Intelligence</p>
+          <p className="show-tag">SupercarDash Intelligence for automotive businesses</p>
           <h1>
-            Automotive intelligence that evolves with every vehicle<span>.</span>
+            An automotive agent that knows how a vehicle has changed<span>.</span>
           </h1>
           <p>
-            Connect factory identity, service evidence and installed equipment to the parts that fit a vehicle
-            today.
+            SupercarDash helps automakers, parts manufacturers and retailers use the vehicle’s history
+            to make service and fitment decisions in their own systems.
           </p>
           <div className="show-actions">
             <a className="show-primary" href="#capabilities">
-              Explore the intelligence ↓
+              Follow the decision ↓
             </a>
-            <a href="#playground">Try the developer playground ↗</a>
+            <a href="#playground">Jump to the demo ↓</a>
           </div>
         </div>
         <figure className="vehicle-hero">
@@ -134,9 +133,9 @@ export default async function DeveloperLandingPage() {
         <div className="chapters">
           <Chapter
             id="capabilities"
-            label="Automotive intelligence"
-            title="Follow a parts inquiry."
-            intro="Trace a real response from the synthetic retailer catalog. Each step reveals a recorded field behind the answer."
+            label="The business problem"
+            title="Which brake pads should the parts counter quote?"
+            intro="A retailer has the VIN for a 458 Italia and an inquiry for front brake pads. The factory build is only the starting point if the brakes have changed. Follow a recorded inquiry from the sample catalog to see what the agent needs before it can recommend a part."
           >
             <InquiryReplay />
             <details>
@@ -144,6 +143,46 @@ export default async function DeveloperLandingPage() {
               <DiagnosticCases cases={cases} />
               <EngineeringBench initial={initial} />
             </details>
+          </Chapter>
+          <Chapter
+            id="lifetime"
+            label="Lifetime VIN intelligence"
+            title="Same VIN. Different equipment."
+            intro="A lifetime VIN record ties later evidence to the same vehicle. Select an installation, inspection or removal to compare the factory build with the latest documented equipment in this sample timeline."
+          >
+            <LifetimeStudy />
+          </Chapter>
+          <Chapter
+            id="adaptive"
+            label="Inside the adaptive intelligence"
+            title="The brain reassesses when the evidence changes."
+            intro="The brain brings together vehicle identity, permitted service evidence and catalog rules. It checks what those inputs support and can ask a targeted question when a missing fact could change the result. Compare the same brake inquiry before and after an installation record confirms the brake package."
+          >
+            <AdaptiveStudy before={brakes.unknown[0].result.status} after={brakes.known[0].result.status} />
+            <h3>One vehicle record across business systems</h3>
+            <p>
+              Repair agents often start with the job in front of them. SupercarDash can carry
+              documented changes forward with the VIN. The same brake installation can inform a
+              manufacturer’s service follow-up, a parts maker’s catalog check and a retailer’s quote.
+              Each team can call the agent from its own system.
+            </p>
+          </Chapter>
+          <Chapter
+            id="fitment"
+            label="Parts and fitment resolution"
+            title="Check the installed configuration."
+            intro="Confirm a brake package to see which catalog entries it supports and inspect the evidence behind the result. Try leaving the equipment unknown to see what the agent still needs."
+          >
+            <FitmentStudy parts={parts} />
+            <FitmentInquiryPreview />
+          </Chapter>
+          <Chapter
+            id="applications"
+            label="Applications"
+            title="One vehicle, different decisions."
+            intro="Follow the same vehicle into three business workflows."
+          >
+            <ApplicationsStudy />
           </Chapter>
           <Chapter
             id="vehicle"
@@ -154,27 +193,6 @@ export default async function DeveloperLandingPage() {
             <VehicleStudy studies={await identityStudies()} />
           </Chapter>
           <Chapter
-            id="lifetime"
-            label="Lifetime VIN intelligence"
-            title="Same VIN. Different equipment."
-            intro="Follow one illustrative vehicle through installation, inspection and removal. Select an event to compare its factory identity with its documented condition."
-          >
-            <LifetimeStudy />
-            <details>
-              <summary>Run the service history example</summary>
-              <DemandRecoveryDemo />
-            </details>
-          </Chapter>
-          <Chapter
-            id="fitment"
-            label="Parts and fitment resolution"
-            title="Check the installed configuration."
-            intro="Select a component from the synthetic catalog. Answer the equipment question to see how it changes the application decision."
-          >
-            <FitmentStudy parts={parts} />
-            <FitmentInquiryPreview />
-          </Chapter>
-          <Chapter
             id="verification"
             label="Automated knowledge verification"
             title="Put the evidence under test."
@@ -182,58 +200,20 @@ export default async function DeveloperLandingPage() {
           >
             <VerificationStudy cases={verificationStudies()} />
           </Chapter>
-          <Chapter
-            id="adaptive"
-            label="Adaptive intelligence"
-            title="See what new evidence changes."
-            intro="One installation record changes the inputs to the shared fitment evaluator. Step through the effect on a front brake pad."
-          >
-            <AdaptiveStudy before={brakes.unknown[0].result.status} after={brakes.known[0].result.status} />
-          </Chapter>
           <BenchmarkResults />
-          <Chapter
-            id="applications"
-            label="Applications"
-            title="One vehicle, different decisions."
-            intro="Explore how the same evidence supports different decisions across the vehicle lifecycle."
-          >
-            <ApplicationsStudy />
-          </Chapter>
-          <Chapter
-            id="playground"
-            label="Developer playground"
-            title="Run your own inquiry."
-            intro="Explore a recorded example or edit a request and run it in your authenticated sample workspace."
-          >
-            <EmbeddedPlayground />
-            <div className="show-actions">
-              <Link href="/developers/assistant">Open the full retailer assistant →</Link>
-              <Link href="/developers/playground">Credentialed VIN sandbox →</Link>
-            </div>
-          </Chapter>
           <section className="show-section" id="integration">
             <p className="show-tag">Integration</p>
             <h2>Bring the agent into your platform</h2>
             <div className="show-columns">
               <div>
                 <p>
-                  Keep the customer in your interface. Send their inquiry from your server with an
-                  organization-scoped key and an authorized catalog revision.
+                  Call the agent from your application so your team can use its fitment result or
+                  clarification in the workflow they already use. Start with the free sample below.
                 </p>
-                <ol className="show-steps">
-                  <li>
-                    <Link href="/developers/assistant">Run a sample inquiry</Link>
-                  </li>
-                  <li>
-                    <Link href="/developers/data">Evaluate your catalog</Link>
-                  </li>
-                  <li>
-                    <Link href="/developers/results">Review pilot results</Link>
-                  </li>
-                  <li>
-                    <Link href="/developers/console">Manage credentials and access</Link>
-                  </li>
-                </ol>
+                <p>
+                  The planned access model adds more capable paid agent tiers and token-metered
+                  API usage for teams integrating at scale.
+                </p>
               </div>
               <div className="show-contract">
                 <p className="show-tag">Retailer HTTP API</p>
@@ -242,7 +222,6 @@ export default async function DeveloperLandingPage() {
                   Follow-up turns carry the conversation ID and previous run ID. Reuse the turn’s idempotency
                   key when retrying.
                 </p>
-                <a href="#fitment-inquiry">Test a fitment inquiry</a>
                 <Link href="/developers/api#parts-enquiries">Server integration guide →</Link>
               </div>
             </div>
@@ -317,11 +296,19 @@ export default async function DeveloperLandingPage() {
                 },
               ]}
             />
-            <div className="show-actions">
-              <Link href="/developers/assistant">Open playground →</Link>
-              <Link href="/developers/console">Enterprise access →</Link>
-            </div>
           </section>
+          <Chapter
+            id="playground"
+            label="Developer playground"
+            title="Try the agent on a parts inquiry."
+            intro="Start free with the recorded brake inquiry. To change the request and run it live, sign in to your sample workspace."
+          >
+            <EmbeddedPlayground />
+            <div className="show-actions">
+              <Link href="/developers/assistant">Open the full retailer assistant →</Link>
+              <Link href="/developers/playground">Credentialed VIN sandbox →</Link>
+            </div>
+          </Chapter>
         </div>
       </div>
     </main>

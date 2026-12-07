@@ -3,17 +3,17 @@ import { useEffect, useRef, useState } from "react";
 
 export const chapters = [
   ["overview", "Overview"],
-  ["capabilities", "Automotive intelligence"],
+  ["capabilities", "The inquiry"],
+  ["lifetime", "Lifetime VIN"],
+  ["adaptive", "How the brain works"],
+  ["fitment", "Fitment decision"],
+  ["applications", "Business workflows"],
   ["vehicle", "Vehicle resolution"],
-  ["lifetime", "Lifetime VIN intelligence"],
-  ["fitment", "Parts and fitment"],
   ["verification", "Knowledge verification"],
-  ["adaptive", "Adaptive intelligence"],
   ["benchmarks", "Benchmarks"],
-  ["applications", "Applications"],
-  ["playground", "Developer playground"],
   ["integration", "API access"],
   ["specification", "System card"],
+  ["playground", "Try the agent"],
 ] as const;
 
 export function ChapterNav() {
@@ -47,7 +47,7 @@ export function ChapterNav() {
       const current = sections.filter((el) => el.getBoundingClientRect().top <= threshold).at(-1);
       setActive(
         innerHeight + scrollY >= document.documentElement.scrollHeight - 3
-          ? "specification"
+          ? chapters[chapters.length - 1][0]
           : (current?.id ?? "overview"),
       );
     };
