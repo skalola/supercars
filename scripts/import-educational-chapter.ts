@@ -4,6 +4,33 @@ import { storeEducationalChapter } from "@/modules/mechanic-intelligence/infrast
 
 async function main() {
   const [file, flag, ...extra] = process.argv.slice(2);
+  if (file === "--registered-metric") {
+    const [path, action] = extra;
+    if (!flag || !path || extra.length !== 2 || !["--apply", "--rollback"].includes(action))
+      throw Error("Use --registered-metric REGISTERED_SOURCE_ID HEADER_FILE --apply or --rollback");
+    const handle = await open(path, "r");
+    const buffer = Buffer.alloc(4097);
+    let length = 0;
+    try {
+      if (!(await handle.stat()).isFile()) throw Error("Expected a regular metric header file");
+      while (length < buffer.length) {
+        const { bytesRead } = await handle.read(buffer, length, buffer.length - length);
+        if (!bytesRead) break;
+        length += bytesRead;
+      }
+    } finally {
+      await handle.close();
+    }
+    const { publishRegisteredMetricHeader } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/registered-metric-source");
+    const { prisma } = await import("@/lib/prisma");
+    try {
+      const row = await publishRegisteredMetricHeader(flag, buffer.subarray(0, length), action === "--apply" ? "IMPORT" : "ROLLBACK");
+      console.log(JSON.stringify({ id:row.id, status:row.status, receipt:JSON.parse(row.reviewNote!) }));
+    } finally {
+      await prisma.$disconnect();
+    }
+    return;
+  }
   if (file === "--source" && (flag === "civilian-principles" || flag === "workshop-relationships")) {
     if (extra.length && (extra.length !== 1 || extra[0] !== "--apply")) throw Error("Use --apply or preview only");
     const importEdition = flag === "workshop-relationships"

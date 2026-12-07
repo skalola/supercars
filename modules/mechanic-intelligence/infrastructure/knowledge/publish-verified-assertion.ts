@@ -43,6 +43,7 @@ export async function publishVerifiedAssertion(
       (p) =>
         p.id !== existing?.id &&
         p.source.code === source.code &&
+        p.source.organizationId === source.organizationId &&
         p.author === author &&
         p.status === "PUBLISHED",
     );

@@ -1,0 +1,51 @@
+{
+  "sourceHash": "7a4b186acd8f47cba9f72a601ea5c3b995f6217cb4716e4c965f2ad49f61b526",
+  "receipt": [
+    {
+      "stage": "published",
+      "channel": "B2B_API",
+      "assertionId": "bcced6e3-4eae-4dd0-9ff6-f306b3b6a7fc",
+      "reply": "One atmosphere (atm) equals 101325 Pa. Unit conversion only. Preserve the pressure reference."
+    },
+    {
+      "stage": "published",
+      "channel": "CONSUMER_DISPLAY",
+      "assertionId": "bcced6e3-4eae-4dd0-9ff6-f306b3b6a7fc",
+      "reply": "One atmosphere (atm) equals 101325 Pa. Unit conversion only. Preserve the pressure reference."
+    },
+    {
+      "stage": "second publication edition",
+      "channel": "B2B_API",
+      "assertionId": "5b641a08-0fa8-4f11-99f1-5cabd06ed73c",
+      "reply": "One atmosphere (atm) equals 101325 Pa. Unit conversion only. Preserve the pressure reference."
+    },
+    {
+      "stage": "second publication edition",
+      "channel": "CONSUMER_DISPLAY",
+      "assertionId": "5b641a08-0fa8-4f11-99f1-5cabd06ed73c",
+      "reply": "One atmosphere (atm) equals 101325 Pa. Unit conversion only. Preserve the pressure reference."
+    },
+    {
+      "stage": "withdrawn",
+      "channel": "B2B_API",
+      "editionVisible": false
+    },
+    {
+      "stage": "withdrawn",
+      "channel": "CONSUMER_DISPLAY",
+      "editionVisible": false
+    },
+    {
+      "stage": "rolled back",
+      "channel": "B2B_API",
+      "assertionId": "bcced6e3-4eae-4dd0-9ff6-f306b3b6a7fc",
+      "reply": "One atmosphere (atm) equals 101325 Pa. Unit conversion only. Preserve the pressure reference."
+    },
+    {
+      "stage": "rolled back",
+      "channel": "CONSUMER_DISPLAY",
+      "assertionId": "bcced6e3-4eae-4dd0-9ff6-f306b3b6a7fc",
+      "reply": "One atmosphere (atm) equals 101325 Pa. Unit conversion only. Preserve the pressure reference."
+    }
+  ]
+}
