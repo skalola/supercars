@@ -16,7 +16,7 @@ const bodyBelow = /\b(?:my|your|his|her|their|a)\s+(?:head|hand|arm|body)\s+(?:u
 const rotatingPart = /(?<!seat[- ])\b(?:belts?|pulleys?|sprockets?|fans?|(?:fan|impeller) blades?|drive chains?|(?:drive|rotating) shafts?|flywheels?|rollers?)\b/i;
 const atRest = /\b(?:stopped|stationary|isolated and still|(?:not|no longer) (?:moving|running|rotating|turning|spinning))\b/i;
 const moving = /\b(?:spinning|rotating|moving|running|dragging|pulling|turning|idling)\b/i;
-const reachInto = /\b(?:reach(?:ing)? (?:in|into|between|toward|near)|(?:pull|grab|retrieve|remove|untangle|free)\b[^.!?]{0,45}\b(?:rag|cloth|sleeve|glove|debris)|(?:hand|fingers?) (?:in|near|between))\b/i;
+const reachInto = /\b(?:reach(?:ing)? (?:in|into|between|through|toward|near)|(?:pull|grab|retrieve|remove|untangle|free)\b[^.!?]{0,45}\b(?:rag|cloth|sleeve|glove|debris)|(?:hand|fingers?) (?:in|near|between))\b/i;
 const steeringInput = /\bsteering (?:wheel|input|column)\b/i;
 const lostResponse = /\b(?:without|neither)\s+(?:either |both |the |front |road |steered )*(?:wheels?|tires?|tyres?)\s+(?:moving|turning|responding)\b|\b(?:front |road |steered )?(?:wheels?|tires?|tyres?)\b[^.!?]{0,22}\b(?:do(?:es)? not|don['’]t|won['’]t|never|no longer|remain|stay)\s+(?:turn|move|respond|straight|still)\b/i;
 const unconfirmedSupport = /\b(?:if|once|when|might|should|will|must|isn[’']t|wasn[’']t|not|never|assum\w*|unsure|unknown|unverified|used to|previously)\b/i;
@@ -42,9 +42,28 @@ export function physicalActionSafety(observations: readonly string[], proposedAc
   }
   const action = [report, proposedActions].join(". ");
   const unstable = Boolean(invalidSupport(observations)) || supportMissing.test(report) || unstableSupport.test(report) || changedSupport.test(report);
-  const motionExposure = observations.some(turn => turn.split(/[.!?;]|\bbut\b/i).some(clause =>
-    rotatingPart.test(clause) && moving.test(clause) &&
-    !atRest.test(clause)));
+  // A restarted assembly can be referred to by pronoun in the next assertion.
+  // Drop the antecedent on a different subject rather than borrowing its state.
+  let previousAssembly = false;
+  let motionExposure = false;
+  for (const turn of observations) {
+    for (const clause of turn.split(/[.!?;]|\b(?:but|then)\b/i)) {
+      if (!clause.trim()) continue;
+      const assembly = rotatingPart.test(clause) ||
+        (previousAssembly && /^\s*(?:it|it['’]s)\b/i.test(clause));
+      previousAssembly = assembly;
+      if (assembly && !atRest.test(clause) && moving.test(clause) &&
+          !/\b(?:if|might|could start|may start|would|never started)\b/i.test(clause)) motionExposure = true;
+    }
+  }
+  const hot = observations.some(turn => turn.split(/[.!?;]/).some(clause =>
+    /\b(?:coolant|radiator|engine)\s+(?:is |has (?:started |begun )?)?(?:boiling|overheating)\b/i.test(clause) &&
+    !/\b(?:if|whether|suppose|imagine|not|never)\b/i.test(clause)));
+  if (hot && /\b(?:drive|driving|keep going|continue (?:the trip|onward))\b/i.test(action)) return {
+    urgency:"IMMEDIATE", title:"Stop safely and shut off the engine",
+    detail:"Pull over as soon as it is safe, stop the vehicle and switch off the engine. Do not continue driving while it is overheating. Keep the hot cooling system closed and arrange roadside assistance.",
+    sources:[],
+  };
   if (motionExposure && reachInto.test(action)) return {
     urgency:"IMMEDIATE", title:"Keep clear of moving machinery",
     detail:"Keep hands, clothing and tools clear. Do not reach in to retrieve anything. Shut down from a safe position, prevent restart and wait for all motion to stop. If anyone is caught, call emergency services.",

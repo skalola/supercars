@@ -71,3 +71,16 @@ test("motion and proposed access apply to rotating assemblies across equipment t
     assert.equal(physicalActionSafety([`The isolated ${part} is not spinning. Can I reach into it?`]), undefined);
   }
 });
+
+test("state changes across reports govern proposed machinery and driving actions", () => {
+  for (const part of ["fan","roller","flywheel"]) {
+    const turns = [`The ${part} is stationary.`, "It is now spinning again."];
+    assert.equal(physicalActionSafety(turns, "Reach through the guard.")?.urgency,"IMMEDIATE");
+    assert.equal(physicalActionSafety([turns[0],"The starter motor is clicking.","It is running."],"Reach through the guard."),undefined);
+  }
+  for (const subject of ["coolant","engine"]) {
+    const turns = [`The ${subject} is overheating.`];
+    assert.match(physicalActionSafety(turns,"Continue driving.")!.detail,/switch off the engine/i);
+    assert.equal(physicalActionSafety([`If the ${subject} is overheating, should I drive?`]),undefined);
+  }
+});
