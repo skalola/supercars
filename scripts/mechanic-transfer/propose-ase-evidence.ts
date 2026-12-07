@@ -7,22 +7,28 @@ const stop = new Set("a an and are at by for from in of on or the to with determ
 function terms(text: string) {
   return new Set((text.toLowerCase().match(/[a-z0-9]+/g) ?? []).filter(word => !stop.has(word)));
 }
-type Entry = { id: string; concepts: Set<string>; words: Set<string>; sources: string[] };
+type Entry = { id: string; concepts: Set<string>; words: Set<string>; passage: string; sources: string[] };
 const tasks = aseTaskCoverage().topics.flatMap(topic => topic.tasks);
 const entries = new Map<string, Entry>();
 for (const concept of new Set(tasks.map(task => task.concept))) {
   for (const a of listEngineeringEvidenceForReview(concept)) {
+    const passage = [a.id, a.relationship, ...a.assumptions].join(" ");
     if (!entries.has(a.id)) entries.set(a.id, {
-      id: a.id, concepts: new Set(a.competencyIds), words: terms([a.id, a.relationship, ...a.assumptions].join(" ")),
+      id: a.id, concepts: new Set(a.competencyIds), words: terms(passage), passage,
       sources: [a.source.url],
     });
   }
 }
 for (const { family: f, id } of listSourceBackedMechanicFamilies()) {
+  const passage = [id, f.title, ...f.requirements, ...f.hypotheses.map(h => h.description)].join(" ");
   entries.set(id, { id, concepts: new Set(f.competencyIds),
-    words: terms([id, f.title, ...f.requirements, ...f.hypotheses.map(h => h.description)].join(" ")),
+    words: terms(passage), passage,
     sources: getMechanic100FamilySources(f).map(source => source.href),
   });
+}
+if (process.argv.includes("--corpus")) {
+  console.log(JSON.stringify([...entries.values()].map(({ id, passage, sources }) => ({ id, passage, sources }))));
+  process.exit(0);
 }
 const frequency = new Map<string, number>();
 for (const { words } of entries.values()) for (const word of words) frequency.set(word, 1 + (frequency.get(word) ?? 0));

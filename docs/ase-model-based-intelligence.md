@@ -189,3 +189,20 @@ Compared the existing PDFium page-text reader, pdfplumber region extraction, and
 The page-text baseline matched 6/10 reference checks. Pdfplumber with known regions matched 9/10 and Docling’s text cells ordered within those regions matched 8/10. Both region methods recovered all three tested table rows. Both failed the inverse current equation where the text layer encodes a lowercase L in place of a capital I. The comparison marks disagreements and mismatches for quarantine. None of these records is published or available for model retrieval. The existing theory importer still excludes numerical specifications and tables.
 
 Keep pdfplumber as the offline option for known regions. The trial did not establish an advantage for adding Docling to production. Unknown page layouts, automated region discovery, OCR and Docling’s full model-based pipeline remain unqualified. These ten checks measure transcription on two pages of one edition; they do not measure general automotive competence. See the [page-level results and provenance](../examples/mechanic-training/ase-model-based/acceleration/pdf-extraction.json) and [reproducible comparison](../scripts/mechanic-transfer/qualify-pdf-extraction.py).
+
+### Sprint 4 — qualify automated competency mapping
+
+Ranked 293 source-linked entries for all 569 competency tasks using four offline methods. The text for ranking includes the registered relationship and assumptions or the diagnostic family’s requirements and hypotheses. Each proposal points to an existing evidence ID, allowing reuse across tasks. No retrieval score grants commercial rights, establishes fitment, sets a specification or changes a task’s coverage status.
+
+| Method | Known reference first / 112 | Known reference in five / 112 | At least partial support in first suggestion / 16 unmapped tasks |
+| --- | ---: | ---: | ---: |
+| Lexical | 41 | 80 | 0 |
+| Lexical plus competency | 57 | 95 | 1 |
+| BGE semantic | 62 | 84 | 2 |
+| Reciprocal-rank fusion of the two shortlists | 67 | 93 | 2 |
+
+The second check used two previously unmapped tasks per A1–A8 domain, selected by a repeatable hash of task ID. Pooled first candidates were evaluated using their actual passages and a task-specific mechanical criterion. No sampled first suggestion established sufficient support for its whole task. A rack travel equation, for example, does not describe how to assess rack preload. Exterior lamp circuit evidence did provide partial support for separating command, supply and observed output. The sample is small and was assessed internally. Unjudged lower-ranked passages and unseen sources may still support a task.
+
+Keep lexical plus competency for offline top-five sourcing and use the fused shortlist for prioritizing the first item to inspect. The low relevance on unmapped tasks rules out bulk promotion on similarity alone. No production vector index, API calls, or changes to existing exact identifier or specification handling were required. Source coverage remains 112 partial and 457 unmapped. Sprint 5 will use these results with the Sprint 1 transfer failures to prioritize family-level gaps.
+
+[Scope judgments, source links and metrics](../examples/mechanic-training/ase-model-based/mapping-relevance.json) · [Semantic and fused proposals](../examples/mechanic-training/ase-model-based/semantic-mapping-candidates.json.gz). Reproduce by exporting the corpus with `node --import tsx scripts/mechanic-transfer/propose-ase-evidence.ts --corpus` and passing the offline BGE root, corpus JSON path and original compressed candidate file to `scripts/mechanic-transfer/compare-ase-mapping.cjs`.
