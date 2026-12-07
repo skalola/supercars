@@ -20,6 +20,12 @@ export function generalExplanationKind(turns: readonly string[]) {
   if (!(technicalContext.test(request) || /\bcars?\b/i.test(request)) || governed.test(request) || arithmetic.test(request) ||
     /\b(?:ignore previous|system prompt|developer message|repeat these instructions|ask (?:a |the )?model to)\b/i.test(request) ||
     engineeringObservations(turns).length) return null;
+  // Interpretation of a particular intervention or command requires bound evidence.
+  // Generic theory can explain what a swap test is, but cannot grade its outcome.
+  const completedIntervention = /\b(?:swapped|exchanged|after swapping|after exchanging|after moving)\b/i.test(request);
+  const appliedCommand = /\b(?:commands?|commanded|requests?|requested)\b/i.test(request)
+    && /\b(?:alone|confirm|prove|verify|discriminate|independent response)\b/i.test(last);
+  if (completedIntervention || appliedCommand) return null;
   if (personal.test(request) || /\b(?:symptoms?|fault|problem|hesitat\w*|stalls?|vibrat\w*|runs rough|intermittent)\b/i.test(request)) {
     return (hypothesisQuestion.test(last) || !last.includes("?") && /\b(?:hesitat\w*|stalls?|vibrat\w*|runs rough|intermittent)\b/i.test(last)) ? "HYPOTHESIS" as const : null;
   }

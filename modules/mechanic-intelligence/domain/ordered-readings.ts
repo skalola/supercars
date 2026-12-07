@@ -4,7 +4,7 @@ const decimal = String.raw`[+−-]?(?:\d+(?:\.\d+)?|\.\d+)`;
 const separator = String.raw`(?:,\s+(?:and\s+)?|\s+and\s+)`;
 const unitPattern = measurementUnits.map((u) => u.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
 const group = new RegExp(
-  String.raw`\b(?:readings|measurements|drops|temperatures|pressures|voltages|samples)\s*(?:(?:are|were|of)\s+|[:=]\s*)?((?:${decimal}${separator}){1,15}${decimal})\s*(${unitPattern})(?![\w²³])`,
+  String.raw`\b(?:readings|measurements|drops|temperatures|pressures|voltages|samples|measures|measured)\s*(?:(?:are|were|of)\s+|[:=]\s*)?((?:${decimal}${separator}){1,15}${decimal})\s*(${unitPattern})(?![\w²³])`,
   "gu",
 );
 
@@ -13,6 +13,9 @@ export function orderedReadings(text: string) {
   for (const match of text.matchAll(group)) {
     // A trailing unit scopes only a complete, contiguous list in this clause.
     if (/^(?:,\s*(?:and\s+)?|\s+and\s+)[+−-]?\d/.test(text.slice(match.index + match[0].length))) continue;
+    // Specifications, hypothetical inputs and rejected readings are not observations.
+    const prefix = text.slice(0, match.index).split(/[;!?]|\.(?!\d)/).at(-1) ?? "";
+    if (/\b(?:if|hypothetical|example|specified|permitted|allowable|target|specification|discarded)\b/i.test(prefix)) continue;
     const start = match.index + match[0].indexOf(match[1]);
     const unit = canonicalUnit(match[2])!;
     const values = Array.from(match[1].matchAll(new RegExp(decimal, "gu")), (part) => ({

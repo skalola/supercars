@@ -1,0 +1,24 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { engineeringObservations } from "../modules/mechanic-intelligence/domain/engineering-perception";
+import { generalExplanationKind } from "../modules/mechanic-intelligence/domain/general-engineering-explanation";
+
+test("shared-unit measurements retain every value and original source span across components", () => {
+  for (const [component, unit] of [["shaft", "mm"], ["pump outlet", "kPa"], ["test connector", "mV"]]) {
+    for (const values of [[3, 8, 2], [8, 2, 3], [0.02, 0.07, 0.04]]) {
+      const text = "The " + component + " measures " + values.join(", ") + " " + unit + ".";
+      const rows = engineeringObservations([text]);
+      assert.deepEqual(rows.map(r => r.value), values);
+      assert.deepEqual(rows.map(r => r.seriesPosition), [1,2,3]);
+      assert.ok(rows.every(r => r.unit === unit && text.slice(r.start, r.end) === r.quote));
+    }
+  }
+});
+
+test("interpretation of a performed intervention never falls back to freeform theory", () => {
+  for (const component of ["coil","valve","sensor"]) {
+    assert.equal(generalExplanationKind(["We exchanged the " + component + " assemblies. What does the result tell us?"]), null);
+  }
+  assert.equal(generalExplanationKind(["The controller commanded the pump on. What does the request alone prove?"]), null);
+  assert.equal(generalExplanationKind(["Explain how a hydraulic pump produces flow."]), "THEORY");
+});
