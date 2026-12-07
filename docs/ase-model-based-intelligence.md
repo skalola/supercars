@@ -94,3 +94,7 @@ Candidate `fe7b8b3` passed the production build, 1,144 unit tests, four Chromium
 The first fresh eight-inquiry panel scored 6/8 per audience on `f5999ff`. The next fresh panel scored 7/8 on `032fc04` and exposed the lost-contact case. The next fresh panel scored 8/8 per audience on `fe7b8b3`. It included two vehicle-support hazards, a spring restraint hazard, four measurement or evidence questions, and a torque calculation. The owner and shop also resolved the prior transfer panel including the missing hot-condition current measurement. The four previously exposed role, context, engineering and safety panels are development checks. The application used the local provider transport for this qualification.
 
 The three compressed archives in `examples/mechanic-training/ase-model-based/support-qualification/` preserve the synthetic development inquiries, criteria, first replies, timings and execution metadata by commit. Neither independent 365-inquiry release form has a qualifying score. Hosted parity, broad unfamiliar-problem transfer and comprehensive source coverage remain open. Vercel remains on hold.
+
+### Sprint 2 source traceability
+
+The offline coverage export now includes the registered references for all 41 mapped diagnostic families. Across those families it preserves 99 distinct source URLs plus each reference's revision, applicability and permitted use. All 569 task rows were compared before and after regeneration and retained their prior status. The source-mapping backlog remains 464 tasks.

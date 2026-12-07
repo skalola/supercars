@@ -1,7 +1,7 @@
 // Offline projection of the existing scoped source map. Empty evidence stays empty.
 import { aseTaskCoverage } from "../../modules/benchmarking/domain/ase-foundation";
 import { getEngineeringAssertion } from "../../modules/mechanic-intelligence/domain/engineering-assertions";
-import { getMechanic100Family } from "../../modules/mechanic-intelligence/domain/mechanic-100";
+import { getMechanic100Family, getMechanic100FamilySources } from "../../modules/mechanic-intelligence/domain/mechanic-100";
 
 const coverage = aseTaskCoverage();
 const tasks = coverage.topics.flatMap(topic => topic.tasks.map(task => ({
@@ -16,6 +16,7 @@ const evidence = Object.fromEntries([...new Set(tasks.flatMap(t => t.evidence))]
   if (!entry || entry.status !== "SOURCE_BACKED") throw Error("Missing diagnostic family " + id);
   const f = entry.family;
   return [id, {kind: "diagnostic family", review: entry.technicalReview, architectures: f.architectures,
+    sources: getMechanic100FamilySources(f),
     requiredEvidence: f.requirements, hypotheses: f.hypotheses.map(h => h.id),
     checks: f.checks.map(c => ({id:c.id, actor:c.actor, prerequisite:c.prerequisite, safety:c.safety,
       distinguishes:c.distinguishes, engineeringAssertions:c.engineeringAssertionIds})), escalation:f.escalation}];
