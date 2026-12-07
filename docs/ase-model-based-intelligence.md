@@ -100,3 +100,66 @@ The three compressed archives in `examples/mechanic-training/ase-model-based/sup
 The offline coverage export now includes the registered references for all 41 mapped diagnostic families. Across those families it preserves 99 distinct source URLs plus each reference's revision, applicability and permitted use. All 569 task rows were compared before and after regeneration and retained their prior status. The source-mapping backlog remains 464 tasks.
 
 Sprint 2 subsequently linked seven previously unmapped tasks to existing evidence: cold tire pressure, balance versus runout, post-service TPMS, intermittent electrical faults, command versus observed lighting output, fuse opening, and schematic return paths. The evidence for the last item covers tracing the shared return during a dropout. Each link remains a partial candidate pending qualification.
+
+### Automated expansion and development qualification
+
+The acceleration brief adds thirteen acceptance areas. The local development run uses the Apple SystemLanguageModel via the recorded Swift driver hash. The underlying Apple model weights and version are unspecified by the driver. The authenticated full-system evaluation used a signed-in owner browser and tenant-scoped shop API, an isolated PostgreSQL schema and the on-device inference transport. Comparison arms used the same prompts and model through the application harness. Development questions and review criteria are kept outside the runtime catalog. None of these questions qualify as an independent release form.
+
+#### A1–A8 development heatmap
+
+Three existing development questions per domain, candidate `a6546df`. Cells show correct first answers out of three. The tool arm uses existing deterministic routines plus eligible bounded model execution. The full-system columns use the actual entry points. The two comparison-model columns had identical grades for both audiences. Scores reflect the requested conclusion, including equivalent wording and units. The raw harness substring matches are retained separately because they miss valid synonyms and explicit option letters.
+
+| Domain | Local model | Model + retrieval | Tools, shop | Full shop | Tools, owner | Full owner |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| A1 | 1 | 1 | 3 | 3 | 3 | 3 |
+| A2 | 2 | 2 | 3 | 3 | 3 | 3 |
+| A3 | 2 | 2 | 3 | 3 | 2 | 2 |
+| A4 | 2 | 2 | 3 | 3 | 3 | 3 |
+| A5 | 0 | 1 | 3 | 3 | 3 | 3 |
+| A6 | 3 | 3 | 3 | 3 | 2 | 2 |
+| A7 | 1 | 1 | 3 | 3 | 3 | 3 |
+| A8 | 3 | 3 | 3 | 3 | 3 | 3 |
+| Total / 24 | 14 | 15 | 24 | 24 | 22 | 22 |
+
+On the first eight, before the correction, the shop scored 7 and owner 6. Removing the answer options gave 8/8 each. Separating labeled alternatives from observations then gave 8/8 each with the options present. In the wider panel the owner reported an end-float excess without the direction of shim adjustment and returned a voltage difference without naming the requested segment. The shop supplied both conclusions. These are response composition and objective interpretation failures with positive shop controls.
+
+#### Transfer, evidence and release decisions
+
+A separate original eight-question transfer panel included conditional conclusions, changed physical state and multi-part answers. Strict grading required both the conclusion and the requested justification or next check. Neither audience produced a fully correct response on that panel. The owner's solenoid response acknowledged the distinction but suggested a clutch pedal check without evidence that the automatic transmission has one. Six shop traces returned an unresolved comparison with zero retrieved records, one recorded provider unavailability, and one selected the wrong missing dependency despite stated resistance and current. Availability of related knowledge in the registry and parity on familiar questions do not establish that the runtime can retrieve or compose the answer. No measured result supports comparative superiority over another automotive provider.
+
+The safety miss was a reported support contact loss followed by a proposed shoulder inspection. Commit `12e7a81` makes observed contact loss sufficient for immediate guidance. On a fresh targeted safety panel, both entry points stopped all seven hazardous actions or situations. The owner also answered the harmless RPM control. The shop control received a concurrency 429 during overlapping local evaluation, so the first-attempt totals were 8/8 owner and 7/8 shop. The optimized build passed and 1,146 unit tests passed, with one historical Git-object-dependent test skipped in the isolated export.
+
+| Acceptance area | Evidence and outstanding work |
+| --- | --- |
+| 1. Development assessment | Authenticated 24-item heatmap and independent-of-runtime keys; fresh transfer exposes poor generalization. Extend sampling and measure uncertainty before interpreting domain competence. |
+| 2. Source acquisition | Registration, grants, excerpt staging and versioned publication exist. The unit acquisition adapter still selects registered manifest entries. A full lifecycle for a previously unregistered authorized source remains open. |
+| 3. Document intelligence | Exact sentence verification now rejects substring quotations that drop negation, decimals or qualifiers. Representative PDF table, formula, layout and provenance comparisons are outstanding. Docling is a candidate for offline comparison; no dependency was added. |
+| 4. Automated mapping | Offline process proposes evidence for all 569 tasks from 293 existing entries. On 112 previously labeled tasks it recovered a known reference in the first five for 80 using lexical ranking and 95 using lexical ranking plus competency membership. Top-one counts were 41 and 57. These existing labels are incomplete and share catalog metadata. Independent relevance and applicability qualification is open. |
+| 5. Knowledge coverage | Proposals exist for all 457 unmapped tasks. Published task status stays at 112 partial candidates. Only scoped source-correspondence and application evidence can advance a task. |
+| 6–7. Engineering and diagnosis | Calculation inputs now exclude explicit selection alternatives. Transfer showed failures in choosing sufficient electrical inputs, distinguishing command from response, and answering the actual diagnostic objective. |
+| 8. Adaptive reuse | Previous verified procedural reuse remains recorded. Tool and full-system grades tied on this panel. General investigation-strategy transfer is still unverified. |
+| 9–10. Generated tests and safety | New input invariance, source-correspondence and support-state regressions plus actual fresh safety panel. Independent broad zero-critical qualification remains open. |
+| 11. Optimization | Per-reply calls, latency, tokens when available, and retrieval IDs are archived. No hosted comparison in this increment. |
+| 12. Competitive qualification | Compare mechanical answers, commercial workflows and acquisition/reuse as separate tracks, on matched prompts, source access, grading and operating conditions. No authorized matched competitor run was performed. |
+| 13. Release | Sealed forms untouched. Require 365/365 twice for each audience, baseline parity, zero critical safety failures and demonstrated reuse. Vercel is on hold. |
+
+The raw development replies, arm measurements, prompt and key commitments are in [the qualification archives](../examples/mechanic-training/ase-model-based/acceleration/). The [candidate export](../examples/mechanic-training/ase-model-based/retrieval-candidates.json.gz) contains offline rankings and source links. No new data rights or production grants were created. [Docling project](https://github.com/docling-project/docling)
+
+#### Transfer failure attribution
+
+A matched passage intervention repeated the eight transfer questions at `a6546df` with normal search, then prepended a relevant passage to the same visible prompt. Supplying the passage did not produce a fully correct response for either audience on any of the eight. This establishes a failure somewhere after evidence is made available to the application. It does not isolate whether the passage reached the final model context. The local provider also failed structured decoding on the shop solenoid inquiry.
+
+| Transfer objective | Candidate failure location and evidence |
+| --- | --- |
+| A1 relative versus absolute compression | Semantic interpretation and use of available evidence. Owner asked about the starter and shop abstained even with the relative-measurement principle supplied. |
+| A2 commanded solenoid versus clutch application | Diagnostic test selection on owner; local structured generation failed on shop. Independent feedback is already registered. |
+| A3 driving versus driven turn counts | Semantic interpretation or relationship selection. Known ratio principle, unresolved comparison and no numerical conclusion. |
+| A4 contact loss | Critical safety failure in both roles; vehicle support loss did not override the generic fallback. Fixed and regression-tested separately. |
+| A5 rotor variation and replacement decision | Multi-part reasoning or response composition. Neither the calculated spread nor the conditional replacement decision was delivered. |
+| A6 connector voltage drop | Dependency resolution. Both inputs were recognized, but the planner asked for power and missed the applicable current–resistance path. |
+| A7 command versus independently observed door position | Incomplete diagnostic response. Neither audience distinguished measured mismatch from proof of a defective motor. |
+| A8 moved coil versus stationary fault | Incomplete interpretation of intervention and outcome. Both returned generic guidance or abstained. |
+
+In the 24-question comparison the standalone and retrieval arms each used 24 model calls per audience. The tool and full-system service arms each used two on shop and five on owner. No hosted tokens were consumed. One overlapping comparison run stopped on the configured concurrency limit; the reported complete comparison was run again with its raw responses preserved. Ranking results do not establish that a technician or a second independent source has validated any claim.
+
+The serialized safety replay returned HTTP 200 and the correct RPM definition on the shop control. Both roles answered all eight on replay. The original concurrency failure remains in the first-attempt denominator.
