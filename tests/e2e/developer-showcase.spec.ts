@@ -8,6 +8,12 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/developers");
 
+    const navigation = page.getByRole("navigation", { name: "Developer platform" });
+    for (const label of ["Playground", "Workspace", "API docs"]) {
+      await expect(navigation.getByRole("link", { name: label, exact: true })).toBeVisible();
+    }
+    await expect(page.locator(".site-header")).toBeHidden();
+
     await expect(page.getByRole("heading", { level: 1 })).toContainText("From a vehicle problem to the right part");
     await page.getByRole("link", { name: "Walk through a case" }).click();
     await expect(page.locator("#why")).toContainText("New evidence attached to the same VIN");

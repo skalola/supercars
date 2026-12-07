@@ -14,7 +14,7 @@ export function DeveloperNav() {
   return (
     <nav className="developer-nav" aria-label="Developer platform">
       <Link className="developer-wordmark" href="/developers" aria-current={!segment ? "page" : undefined}>
-        <span>Developer Platform</span>
+        <span>SupercarDash Developers</span>
       </Link>
       <div className="developer-nav-links">
         {links.map(([label, slug, sections]) => (

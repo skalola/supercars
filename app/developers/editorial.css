@@ -526,9 +526,6 @@
   border-color: #9c9c97;
 }
 @media (max-width: 900px) {
-  .developer-shell:has(.editorial) > .developer-nav {
-    position: static;
-  }
   .editorial .chapter-nav {
     top: var(--header-offset);
     max-height: none;
