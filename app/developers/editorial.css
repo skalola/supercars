@@ -645,3 +645,73 @@
 .pilot-tiers {
   margin-top: 1.5rem;
 }
+.pilot-knowledge-graph {
+  margin: 1.75rem 0 1rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--dev-panel);
+  border: 1px solid var(--dev-line);
+}
+.editorial .pilot-knowledge-graph figcaption {
+  font: inherit;
+  margin-bottom: 1.25rem;
+}
+.pilot-knowledge-graph figcaption h3 {
+  margin: 0;
+}
+.pilot-knowledge-graph figcaption p,
+.pilot-graph-result {
+  color: var(--dev-muted);
+  margin: 0.5rem 0 0;
+}
+.pilot-graph-node {
+  border: 1px solid var(--dev-line);
+  padding: 0.8rem 1rem;
+}
+.pilot-knowledge-graph > .pilot-graph-node {
+  width: fit-content;
+  margin-inline: auto;
+  border-color: var(--signal);
+}
+.pilot-graph-branches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  list-style: none;
+  padding: 1.5rem 0 0;
+  margin: 0 0 1rem;
+  background: linear-gradient(var(--dev-line), var(--dev-line)) center top / 1px 0.75rem no-repeat;
+}
+.pilot-graph-branches > li {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+}
+.pilot-graph-branches > li::before {
+  content: "";
+  position: absolute;
+  inset: -0.75rem -0.5rem auto 50%;
+  height: 0.75rem;
+  border-top: 1px solid var(--dev-line);
+  border-left: 1px solid var(--dev-line);
+}
+.pilot-graph-branches > li:last-child::before {
+  inset-inline: -0.5rem 50%;
+  border-left: 0;
+  border-right: 1px solid var(--dev-line);
+}
+.pilot-graph-edge {
+  padding: 0.35rem 1rem;
+  color: var(--signal);
+}
+.pilot-graph-result {
+  border-top: 1px solid var(--dev-line);
+  padding-top: 0.9rem;
+}
+@media (max-width: 480px) {
+  .pilot-graph-branches {
+    grid-template-columns: 1fr;
+  }
+  .pilot-graph-branches > li::before {
+    display: none;
+  }
+}

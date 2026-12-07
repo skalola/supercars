@@ -78,6 +78,37 @@ export default function DeveloperLandingPage() {
                 <p>Reassess when a new reading or record arrives. Return a supported result or ask for the missing detail that could change it.</p>
               </li>
             </ol>
+            <figure className="pilot-knowledge-graph">
+              <figcaption>
+                <h3>How the knowledge graph guides a diagnosis</h3>
+                <p>Related symptoms can point to different causes. The graph connects each possibility to a check that can help distinguish it.</p>
+              </figcaption>
+              <div className="pilot-graph-node">
+                <small>Reported symptom</small>
+                <strong>Engine cranks slowly</strong>
+              </div>
+              <ul className="pilot-graph-branches" aria-label="Possible causes and their linked checks">
+                <li>
+                  <div className="pilot-graph-node">
+                    <small>Possible cause</small>
+                    <strong>Low battery output</strong>
+                  </div>
+                  <span className="pilot-graph-edge">↓ Check</span>
+                  <div className="pilot-graph-node">Measure battery voltage during cranking</div>
+                </li>
+                <li>
+                  <div className="pilot-graph-node">
+                    <small>Possible cause</small>
+                    <strong>Resistance in the starter circuit</strong>
+                  </div>
+                  <span className="pilot-graph-edge">↓ Check</span>
+                  <div className="pilot-graph-node">Measure voltage drop across the starter circuit</div>
+                </li>
+              </ul>
+              <p className="pilot-graph-result">
+                The reasoning planner uses the reported readings and test conditions to reassess which cause the evidence supports.
+              </p>
+            </figure>
             <p className="source-note">
               Advanced engineering tool selection is under pilot evaluation. Tool availability varies by workflow.
             </p>
