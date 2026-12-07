@@ -20,11 +20,11 @@ Charge the workspace a monthly model fee plus actual input and output tokens, in
 
 | Tier | Monthly model fee | Token rate per 1M | Modeled tokens per month | Modeled monthly bill | Modeled annual revenue |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Good | $20 | $82.53 | 25M | $2,083.25 | $24,999 |
-| Better | $25 | $41.42 | 100M | $4,167.00 | $50,004 |
-| Best | $125 | $27.36 | 300M | $8,333.00 | $99,996 |
+| Good | $149 | $77.37 | 25M | $2,083.25 | $24,999 |
+| Better | $279 | $38.88 | 100M | $4,167.00 | $50,004 |
+| Best | $449 | $26.28 | 300M | $8,333.00 | $99,996 |
 
-The monthly model fees use the published ChatGPT Plus, Business Standard and Business Premium monthly prices as anchors. SupercarDash model fees apply per workspace. [ChatGPT Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus) · [ChatGPT Business pricing](https://openai.com/business/pricing/)
+The monthly model fees use automotive workflow products as reference points. Tekmetric starts at $199/month, Shopmonkey lists $239, $399 and $499 monthly plans, and PartsLogic Connect starts at $500/month. Our base fees sit below those comparison points to leave room for usage charges. Compare total costs for the same workflow rather than treating a fixed platform fee as directly comparable to a metered bill. [Tekmetric pricing](https://tours.tekmetric.com/answers/tekmetric-pricing-no-contracts-or-hidden-fees) · [Shopmonkey pricing](https://www.shopmonkey.io/pricing/) · [PartsLogic pricing](https://partslogic.com/pricing/)
 
 The rate is (annual target ÷ 12 − monthly model fee) ÷ modeled monthly millions of tokens, rounded to cents. At 5,000 tokens per inquiry, the three modeled volumes correspond to roughly 5,000, 20,000 and 60,000 inquiries per month. Actual bills vary with usage. Use spend alerts and a buyer-approved workspace cap when metering launches. The modeled volumes are sizing assumptions and should be recalibrated from pilot traffic.
 

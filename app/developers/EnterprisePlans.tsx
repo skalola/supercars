@@ -29,13 +29,18 @@ export async function EnterprisePlans({ plan }: { plan?: string | string[] }) {
           <article className="developer-card agent-plan" key={tier.id} data-selected={selected?.id === tier.id}>
             <h4>{tier.name}</h4>
             <p className="agent-plan-price">${tier.monthlyFeeUsd.toLocaleString("en-US")} <span>USD / month</span></p>
-            <p>{tier.description}</p>
-            <dl>
-              <dt>Token usage</dt>
-              <dd>${(tier.tokenRateCentsPerMillion / 100).toFixed(2)} per 1M tokens</dd>
-              <dt>Proposed model</dt>
+            <p className="agent-plan-rate">
+              <span aria-hidden="true">+ </span><strong>${(tier.tokenRateCentsPerMillion / 100).toFixed(2)} per 1M tokens</strong>
+            </p>
+            <dl className="agent-plan-model">
+              <dt>Model</dt>
               <dd>{tier.model}</dd>
             </dl>
+            <ul className="agent-plan-features" aria-label={`${tier.name} plan features`}>
+              {tier.features.map((feature) => (
+                <li key={feature}><span aria-hidden="true">✓</span>{feature}</li>
+              ))}
+            </ul>
             <Link
               className="developer-primary"
               href={enterprisePilotPath(tier, developerHost ? "/" : "/developers")}

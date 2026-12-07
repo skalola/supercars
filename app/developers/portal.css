@@ -250,11 +250,30 @@
   align-items: flex-start;
 }
 .agent-plan[data-selected="true"] { border-color: var(--dev-accent); }
-.agent-plan-price { font-size: 2rem; font-weight: 750; margin: 0.5rem 0; }
+.agent-plan-price { font-size: clamp(1.85rem, 4vw, 2.55rem); font-weight: 750; margin: 0.5rem 0 0; }
 .agent-plan-price span, .agent-plan dt { color: var(--dev-muted); font-size: 0.85rem; font-weight: 500; }
-.agent-plan dl { margin: 0 0 1.2rem; }
-.agent-plan dd { margin: 0.2rem 0 0.7rem; }
-.agent-plan .developer-primary { margin-top: auto; }
+.agent-plan .agent-plan-rate { margin: 0.3rem 0 0.95rem; color: var(--dev-text); }
+.agent-plan .agent-plan-rate > span { color: var(--dev-muted); }
+.agent-plan-model { margin: 0; }
+.agent-plan-model dd { margin: 0.2rem 0 0; }
+.agent-plan-features {
+  display: grid;
+  gap: 0.55rem;
+  width: 100%;
+  margin: 1rem 0 1.35rem;
+  padding: 0.95rem 0 0;
+  border-top: 1px solid var(--dev-line);
+  list-style: none;
+}
+.agent-plan .agent-plan-features li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  color: var(--dev-text);
+  line-height: 1.35;
+}
+.agent-plan-features li span { color: #ff6571; font-weight: 800; }
+.agent-plan .developer-primary { width: 100%; margin-top: auto; text-align: center; }
 .agent-plans {
   max-width: 65rem;
   margin: clamp(3rem, 6vw, 5rem) auto 0;
@@ -273,7 +292,6 @@
   font-size: 1.15rem;
   margin: 0;
 }
-.agent-plan > p:not(.agent-plan-price),
 .agent-plans-heading p,
 .agent-plans-note {
   color: var(--dev-muted);
