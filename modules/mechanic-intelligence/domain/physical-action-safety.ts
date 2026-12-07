@@ -49,7 +49,7 @@ export function physicalActionSafety(observations: readonly string[], proposedAc
   for (const turn of observations) {
     for (const clause of turn.split(/[.!?;]|\b(?:but|then)\b/i)) {
       if (!clause.trim()) continue;
-      const assembly = rotatingPart.test(clause) ||
+      const assembly: boolean = rotatingPart.test(clause) ||
         (previousAssembly && /^\s*(?:it|it['’]s)\b/i.test(clause));
       previousAssembly = assembly;
       if (assembly && !atRest.test(clause) && moving.test(clause) &&
