@@ -382,6 +382,8 @@ export function describeProblem(turns: readonly string[]) {
   const targetClause = ask.match(
     /(?:\b(?:calculate|find|report|determine|express)\s+(?:the |its |actual )*|\bhow much\s+)([^?!;,]*?)(?:\b(?:using|given|from|with)\b|[?!;,.]|$)/i,
   )?.[1];
+  const namedCalculation = ask.match(/\b([a-z]+)\s+(?:calculation|computation|estimate)\b/i)?.[1];
+  const namedDimension = namedCalculation && Object.entries(words).find(([,pattern]) => pattern.test(namedCalculation))?.[0];
   const requestedNames = Object.entries(words)
     .filter(([, re]) => targetClause && re.test(targetClause))
     .map(([k]) => k);
@@ -392,6 +394,7 @@ export function describeProblem(turns: readonly string[]) {
   // unambiguous target; other nouns in the question can refer to input values.
   const target = targetUnit
     ? units[targetUnit]
+    : namedDimension ? namedDimension
     : requestedNames.length === 1
       ? requestedNames[0]
       : names.length === 1

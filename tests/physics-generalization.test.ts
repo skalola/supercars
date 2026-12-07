@@ -302,3 +302,10 @@ test("reported missing measurements stay grouped by eligible physical pathway", 
   assert.match(reply?.detail ?? "", /current/);
   assert.doesNotMatch(reply?.detail ?? "", /obtain voltage/i);
 });
+
+test("late nominated arithmetic cannot use a protective rating as a measured operand", async () => {
+  const {incompatiblePublishedQuantity}=await import("../modules/mechanic-intelligence/domain/physics/engineering-request");
+  const question=["The rig is protected by an 8 A fuse and has 16 V at its load. Does that give operating power?"];
+  const invalid=incompatiblePublishedQuantity(question,[{op:"resistance",args:["q1","q0"],unit:"ohm"}]);
+  assert.match(invalid?.detail ?? "", /actual current/);
+});

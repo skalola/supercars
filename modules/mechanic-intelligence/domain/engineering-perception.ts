@@ -177,6 +177,12 @@ export function referencesEngineeringHistory(current: string, earlier: readonly 
 export function hasEngineeringQuantities(turns: readonly string[]) {
   return engineeringObservations(turns).length >= 2;
 }
+// A request for a network quantity can be meaningful even before the user
+// has its diagram or a single value. Keep the existing eligibility gates.
+export function hasNetworkObjective(turns: readonly string[]) {
+  return /\b(?:equivalent|combined|effective|net|total) resistance\b/i.test(turns.at(-1) ?? "")
+    && /\b(?:resistors?|circuit|network|wiring|harness|terminals?|branches|loop)\b/i.test(turns.join(" "));
+}
 export function hasOutstandingCalculation(turns: readonly string[], existingAnswer = "") {
   const latest = turns.at(-1) ?? "";
   const quantitativeAsk = /\b(?:calculate|convert|compute|how (?:many|much)|(?:express|report|give) (?:both |the )?(?:interval|range|bounds)|(?:what|which) (?:is |was )?(?:the |its )?(?:actual |electrical |net |equivalent )?(?:resistance|power|force|voltage|current)|(?:range|interval) in)\b/i;
@@ -221,7 +227,7 @@ export function cognitiveEligible(
     (turns.length === 1 && asksForManualExplanation(manualInquiryKind(turns[0])) &&
       !!(operatingPrincipleSubject(turns[0]) || workshopTheorySubject(turns[0]))) ||
     /\b(?:symbolically|rearrange the equation)\b/i.test(turns.at(-1) ?? "") ||
-    hasEngineeringQuantities(turns) ||
+    hasEngineeringQuantities(turns) || hasNetworkObjective(turns) ||
     (/\bconvert\b/i.test(turns.at(-1) ?? "") && engineeringObservations(turns).length > 0)
   )
     return true;

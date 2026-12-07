@@ -389,6 +389,17 @@ export function incompatiblePublishedQuantity(
   )
     return;
   const p = describeProblem(turns);
+  // Provider nominations and learned calculations must meet the same
+  // operand eligibility rules as the physical planner.
+  if ("args" in terminal && Array.isArray(terminal.args) && "op" in terminal &&
+      ["power","current","resistance","voltage"].includes(String(terminal.op))) {
+    const ids = terminal.args;
+    const invalid = p.observations.find(q => ids.includes(q.id) && ["RATING","UNKNOWN"].includes(q.role));
+    const explicitlyRated = /\b(?:calculate|find|report|determine)\s+(?:the )?(?:maximum|nominal|rated|nameplate)\b/i.test(p.ask);
+    if (invalid && !explicitlyRated)
+      return {target:p.target ?? "operating result", returned:units[terminal.unit],
+        detail:`The supplied ${invalid.quote} does not establish operating ${invalid.dimension}. Obtain actual ${invalid.dimension} for the same component and operating point before calculating the result.`};
+  }
   if (
     !p.explicitRequest ||
     !p.target ||

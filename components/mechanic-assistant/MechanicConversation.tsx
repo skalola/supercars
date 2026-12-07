@@ -1,7 +1,7 @@
 "use client";
 
 import { inquiryWindow } from "@/modules/mechanic-intelligence/domain/inquiry-window";
-import { cognitiveEligible, hasEngineeringQuantities } from "@/modules/mechanic-intelligence/domain/engineering-perception";
+import { cognitiveEligible, hasEngineeringQuantities, hasNetworkObjective } from "@/modules/mechanic-intelligence/domain/engineering-perception";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useNavigationSession } from "@/components/site/use-navigation-session";
 import { refreshNavigationSession } from "@/components/site/navigation-session-cache";
@@ -97,8 +97,8 @@ export function MechanicConversation({ initialVehicle, lockedMake, reasoningEnab
     const manualInquiry = continuedWorkshopComparison(observations.at(-2), message) ?? message;
     const manualKind = !guidance.electricalPathFinding && !codes.length && canGroundConsumer(guidance) && !readInquiryMessage(message).choices && manualInquiryKind(manualInquiry);
     const engineering = cognitiveEligible(observations,guidance,"OWNER");
-    const measuredInquiry = engineering && hasEngineeringQuantities(observations);
-    const useReasoning = Boolean(mayReason && !guidance.electricalPathFinding && guidance.testComparisonStatus !== "INCOMPARABLE" && (measuredInquiry || manualKind !== "THEORY") && reasoningEnabled && viewer && !codes.length && guidance.urgency !== "IMMEDIATE"
+    const engineeringObjective = engineering && (hasEngineeringQuantities(observations) || hasNetworkObjective(observations));
+    const useReasoning = Boolean(mayReason && !guidance.electricalPathFinding && guidance.testComparisonStatus !== "INCOMPARABLE" && (engineeringObjective || manualKind !== "THEORY") && reasoningEnabled && viewer && !codes.length && guidance.urgency !== "IMMEDIATE"
       && (engineering || (!(guidance.question && guidance.ownerPrompt) && !guidance.showParts && !guidance.topic && !guidance.nextTest && !guidance.nextChecks?.length && !guidance.observationsUnavailable)));
     const eligibleScope = observations.length > 1 && prior?.checkpointScope !== checkpointScope ? null : checkpointScope;
     const investigationId = observations.length > 1 ? prior?.investigationId ?? id : id;
@@ -124,7 +124,7 @@ export function MechanicConversation({ initialVehicle, lockedMake, reasoningEnab
       });
     }
     const needsPassage = manualKind === "WORKSHOP_COMPARISON" || (!guidance.testComparisonStatus &&
-      (!useReasoning || (!measuredInquiry && (manualKind === "OPERATING_PRINCIPLE" || manualKind === "IDENTIFICATION" || manualKind === "INPUT_OUTPUT"))));
+      (!useReasoning || (!engineeringObjective && (manualKind === "OPERATING_PRINCIPLE" || manualKind === "IDENTIFICATION" || manualKind === "INPUT_OUTPUT"))));
     if (manualKind && needsPassage) {
       void lookupMechanicManual(manualInquiry, observations.slice(-2), vehicle?.mode === "MODEL" ? vehicle.model.id : undefined).catch(() => null).then(passage => {
         if (!passage) {
