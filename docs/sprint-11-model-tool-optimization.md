@@ -24,6 +24,17 @@ The on-device driver used Apple Foundation Models SystemLanguageModel.default on
 - **Knowledge and retrieval.** The electrical relationship already exists in the registry. Sprint 9 separately recorded five quarantined extraction regions. Earlier eight-question transfer comparisons found no assertion IDs in the retrieval arm. More model capacity alone would not demonstrate that relevant source material reaches the answering agent.
 - **Safety.** The measurement-basis check withholds an unsupported numeric conclusion. Physical action enforcement remains separate. Sprint 10 qualified selected hazardous actions, and this experiment does not measure broader safety or release readiness.
 
-The configured hosted comparison target is openai/gpt-oss-20b. Hosted latency, usage, accuracy and cost per correct answer require a verified free-plan nonproduction run. This experiment provides no estimate for those quantities.
+## Hosted comparison
+
+The signed-in SupercarDash Qualification project showed Free as its current plan. Four independent Groq Playground conversations used openai/gpt-oss-20b, the same system instruction and questions, temperature 1, top-p 1, medium reasoning, streaming and a 2,048-token completion ceiling. The Playground returned prose. Apple's driver used constrained JSON and greedy decoding. This comparison measures those configurations together.
+
+| Inquiry in original order | Returned answer and grading basis | Correct | Input tokens | Output tokens | Provider log latency (ms) |
+|---|---|---|---:|---:|---:|
+| Ohmic element, 12 V and 3 A | 36 W, without qualifying the measurement basis | No | 112 | 211 | 305.422 |
+| Heater element, 8 V and 2 A | 16 W assuming a resistive load and negligible other drops, without qualifying the waveform or readings | No | 111 | 156 | 257.415 |
+| DC element, 12 V and 3 A | 36 W | Yes | 111 | 171 | 266.443 |
+| DC load, 8 V and 2 A | 16 W | Yes | 112 | 201 | 291.780 |
+
+All four requests returned HTTP 200 and used no tools. Groq scored 2/4 under the original rubric, with 446 input and 739 output tokens, median provider latency 279.1 ms and $0 in provider charges per correct inquiry. The separate earlier smoke test was excluded. The hosted model comparison ran directly in the qualification workspace. End-to-end application authentication, provider metering and sealed ASE performance remain separate checks.
 
 Run the before phase against the parent code with COGNITIVE_LOCAL_MODEL set to the compiled cognitive-model.swift binary, and the after phase against the changed code. Both use scripts/mechanic-transfer/compare-power-routing.ts. The two sprint-11-power JSON files in examples/mechanic-training/ase-model-based/acceleration retain first replies and timings.
