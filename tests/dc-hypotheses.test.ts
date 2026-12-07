@@ -23,3 +23,17 @@ test("the existing planner presents conditional model predictions to owner and s
     assert.match(r!.detail,/6 V/);assert.match(r!.detail,/9.6 V/);
   }
 });
+
+test("measured ranges distinguish competing and unchanged models for both audiences", () => {
+  const model = "R1 is a 3 ohm resistor between P and X. R2 is a 6 ohm resistor between X and G. The DC supply is 12 V between P and G.";
+  for (const audience of ["OWNER","SHOP"] as const) {
+    for (const [range, expected] of [
+      ["5.9 and 6.1", /consistent with R1 at 2 times baseline\./],
+      ["5 and 10", /consistent with R1 at 2 times baseline and R2 at 2 times baseline\. Unchanged operation also fits/],
+      ["7 and 7.1", /Neither proposed change predicts/],
+    ] as const) {
+      const result = resolveEngineeringRequest([`${model} At the same supply, measured voltage between X and G is between ${range} V. Which node voltage would distinguish doubled R1 from doubled R2?`],audience);
+      assert.match(result?.detail ?? "",expected);
+    }
+  }
+});

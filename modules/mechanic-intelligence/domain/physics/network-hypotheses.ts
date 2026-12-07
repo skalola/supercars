@@ -6,6 +6,9 @@ export type BranchAlternative = { branch: string; factor: number };
 // Separation is in volts. It does not estimate failure likelihood.
 export function compareBranchAlternatives(network: DCNetwork, alternatives: readonly BranchAlternative[]) {
   if (network.volts === undefined || alternatives.length !== 2) return;
+  const baseline = solveDCNetwork(network);
+  if (!baseline.ok || !baseline.driven) return;
+  const expected = baseline.driven.nodes;
   const predictions: Record<string, number>[] = [];
   for (const alternative of alternatives) {
     if (!Number.isFinite(alternative.factor) || alternative.factor <= 0 ||
@@ -20,7 +23,7 @@ export function compareBranchAlternatives(network: DCNetwork, alternatives: read
   const candidates = Object.keys(predictions[0]).filter(n => n !== network.positive && n !== network.reference)
     .map(node => {
       const volts = predictions.map(p => p[node]);
-      return {node, volts, separation:Math.abs(volts[0] - volts[1])};
+      return {node, expectedVolts:expected[node], volts, separation:Math.abs(volts[0] - volts[1])};
     })
     .filter(c => c.separation > tolerance)
     .sort((a,b) => b.separation - a.separation || a.node.localeCompare(b.node));

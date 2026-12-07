@@ -1,4 +1,5 @@
 import { compareBranchAlternatives, namedBranchAlternatives } from "./network-hypotheses";
+import { contains } from "./interval";
 import { convertPhysicalUnit } from "../engineering-tools";
 import { resistorConnections } from "../resistor-topology";
 import { solveDCNetwork, type Resistor } from "./dc-network";
@@ -98,8 +99,15 @@ export function networkRequest(p: PhysicsProblem) {
   const terminals = endpoints(p.ask);
   let positive = terminals?.[1],
     reference = terminals?.[2];
+  const comparingModels = p.target === "voltage" && /\b(?:distinguish|differentiate|discriminate)\b/i.test(p.ask);
+  // Only bind a measured range with explicit polarity and matching supply.
+  const observedRanges = comparingModels ? p.groups.filter(group =>
+    group.dimension === "voltage" && group.interval.low < group.interval.high &&
+    group.points.every(point => point.role === "REPORTED" &&
+      /^At the same supply, measured voltage between [A-Z0-9_]+ and [A-Z0-9_]+ is between [-+.\d]+ and [-+.\d]+ V\.?$/i.test(point.sentence.trim()))) : [];
+  const observedIds = new Set(observedRanges.flatMap(group => group.points.map(point => point.id)));
   const source = p.active.filter(
-    (q) => q.dimension === "voltage" && !["UNKNOWN", "RATING"].includes(q.role),
+    (q) => q.dimension === "voltage" && !observedIds.has(q.id) && !["UNKNOWN", "RATING"].includes(q.role),
   );
   const sourceNodes =
     source.length === 1 ? endpoints(source[0].sentence) : undefined;
@@ -184,7 +192,7 @@ export function networkRequest(p: PhysicsProblem) {
     return missing(
       "Specify the applied DC voltage and polarity at the network boundary. A one-volt test excitation determines only equivalent resistance.",
     );
-  if (p.target === "voltage" && /\b(?:distinguish|differentiate|discriminate)\b/i.test(p.ask)) {
+  if (comparingModels) {
     const alternatives = namedBranchAlternatives(p.ask);
     if (!explicitGraph || !alternatives) return missing("Identify the reference, branch labels and the resistance change in each proposed model.");
     const comparison = compareBranchAlternatives({branches:graph, positive, reference, volts:source[0].normalized.value}, alternatives);
@@ -192,10 +200,22 @@ export function networkRequest(p: PhysicsProblem) {
     const best = comparison.candidates[0];
     if (!best) return missing("The proposed changes give indistinguishable node voltages. An independent branch observation is needed.");
     const prediction = alternatives.map((a,i) => `${a.branch} at ${a.factor} times its baseline predicts ${Number(best.volts[i].toPrecision(6))} V`).join(". ");
+    const observed = observedRanges[0];
+    let assessment = "";
+    if (observed) {
+      const pins = endpoints(observed.points[0].sentence);
+      if (observedRanges.length !== 1 || pins?.[1] !== best.node || pins[2] !== reference)
+        return missing("Provide one measured range at the proposed node relative to the same reference and supply.");
+      const consistent = alternatives.filter((_, i) => contains(observed.interval, best.volts[i]));
+      const names = consistent.map(a => a.branch + " at " + a.factor + " times baseline");
+      assessment = names.length ? ` The reported range is consistent with ${names.join(" and ")}.` :
+        " Neither proposed change predicts a voltage within the reported range. Recheck the model assumptions and measurement conditions.";
+      assessment += contains(observed.interval, best.expectedVolts) ? " Unchanged operation also fits." : " The unchanged network falls outside that range.";
+    }
     return {title:`Compare node ${best.node} relative to ${reference}`,
-      detail:`${prediction}. Compare an existing measurement at the same supply and reference, accounting for measurement uncertainty. These are conditional model predictions; neither branch has been identified as faulty.`,
-      status:"VALIDATED" as const, request:{target:"voltage",classification:"CONDITIONAL_MODEL_COMPARISON",comparison},
-      calculations:[{op:"dc_hypothesis_comparison",args:[...resistors.map(q=>q.id),source[0].id],unit:"V",text:prediction}]};
+      detail:`The unchanged network predicts ${Number(best.expectedVolts.toPrecision(6))} V at this node. ${prediction}.${assessment} Compare an existing measurement at the same supply and reference, accounting for measurement uncertainty. These are conditional model predictions; neither branch has been identified as faulty.`,
+      status:"VALIDATED" as const, request:{target:"voltage",classification:"CONDITIONAL_MODEL_COMPARISON",comparison,observedRange:observed?.interval},
+      calculations:[{op:"dc_hypothesis_comparison",args:[...resistors.map(q=>q.id),source[0].id,...observedIds],unit:"V",text:prediction}]};
   }
   const solved = solveDCNetwork({
     branches: graph,
