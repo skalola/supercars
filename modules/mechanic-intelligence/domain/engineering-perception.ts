@@ -33,7 +33,11 @@ export function isRatedObservation(turns: readonly string[], reading: NumericObs
 }
 function extractReadings(turns: readonly string[]) {
   const readings: NumericObservation[] = [];
-  turns.forEach((text, turn) => {
+  turns.forEach((turnText, turn) => {
+    // A labeled selection list offers hypothetical answers. Preserve source
+    // offsets for the measured quantities in the preceding question.
+    const options = /(?:^|\s)A\)\s[^;!?]+?\sB\)\s[^;!?]+?\sC\)\s[^;!?]+?\sD\)\s[^;!?]+?\sSelect one option\.?(?:\s*)$/i.exec(turnText);
+    const text = options ? turnText.slice(0, options.index) : turnText;
     const series = orderedReadings(text);
     // Bracket notation puts the shared unit after the closing delimiter.
     // Retain each endpoint as an observation, including its exact source span.

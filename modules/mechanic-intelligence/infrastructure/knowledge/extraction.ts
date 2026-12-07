@@ -1,6 +1,7 @@
 // Local structured extraction is optional. Source text never chooses an endpoint or a grant.
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { hasCompleteSourceSentence } from "../../domain/source-sentence";
 import { assertionContract, assertGrants, relations } from "./contracts";
 import { stageAssertions } from "./workflow";
 
@@ -95,7 +96,7 @@ export async function importExtraction(sourceId: string, key: string, raw: unkno
   return stageAssertions(
     sourceId,
     claims.map(({ subject, predicate, object, quote }) => {
-      if (!row.statement.includes(quote)) throw Error("A proposed quotation is missing from the excerpt");
+      if (!hasCompleteSourceSentence(row.statement, quote)) throw Error("Expected a quotation copied as a complete sentence from the excerpt");
       return assertionContract.parse({
         subject,
         predicate,
