@@ -1,3 +1,4 @@
+import { statisticOf } from "./evidence-compatibility";
 import { componentBindings } from "./component-binding";
 import { convertEndpoint } from "./interval-units";
 import {
@@ -16,6 +17,7 @@ export type EvidenceRole =
   | "RATING"
   | "DESIGN_LIMIT"
   | "OPERATING_LIMIT"
+  | "NOMINAL"
   | "ESTIMATE"
   | "ASSUMPTION"
   | "DERIVED"
@@ -51,7 +53,7 @@ const unitPattern = new RegExp(
 const requestVerb =
   /\b(?:what|how|which|can|could|does|is|are|give|calculate|compute|find|determine|convert|report|express|estimate|record|work out|enter|put)\b/i;
 const rangeWords =
-  /\b(?:range|interval|bounds?|ends|endpoints|tolerance|limits?|at least|at most|minimum|maximum|uncertainty|possible values|pass|within|outside|acceptable)\b|±/i;
+  /\b(?:range|interval|bounds?|ends|endpoints|tolerance|limits?|at least|at most|minimum|maximum|uncertainty|possible values|certif\w*|compliance|pass|within|outside|acceptable)\b|±/i;
 function clauses(text: string) {
   return [...text.matchAll(/(?:[^.!?;\n]|\.(?=\d))+[.!?;]?/g)].map((m) => ({
     start: m.index!,
@@ -80,14 +82,16 @@ function roleOf(
     /\b(?:specification|specifies|spec)\b/i.test(local)
   )
     return "SPECIFICATION";
+  if (/\b(?:typical(?:ly)?|nominal(?:ly)?)\b/i.test(local)) return "NOMINAL";
   if (/\b(?:design limit|absolute maximum)\b/i.test(local))
     return "DESIGN_LIMIT";
   if (
-    /\b(?:permitted|allowable|allowed|acceptable|required|minimum|maximum|must (?:stay|be)|acceptance|may (?:produce|range))\b/i.test(
+    /\b(?:permissible|permitted|allowable|allowed|acceptable|required|must (?:stay|be)|acceptance|may (?:produce|range))\b/i.test(
       local,
     )
   )
     return "OPERATING_LIMIT";
+  if (/\b(?:minimum|maximum)\b/i.test(local) && !/\b(?:measured|recorded|meter|logged|observed)\b/i.test(local)) return "OPERATING_LIMIT";
   if (/\b(?:assume|assumed|suppose|hypothetical)\b/i.test(local))
     return "ASSUMPTION";
   if (/\b(?:about|approx\w*|roughly|estimate\w*|around)\b/i.test(local))
@@ -138,6 +142,8 @@ function inspect(turns: readonly string[], q: NumericObservation) {
         unit: "ΔK",
       },
       role: roleOf(turns, q, fragment),
+      statistic: statisticOf(fragment),
+      window: fragment.match(/\b(?:over|during|for) (?:the |a )?(?:last )?\d+(?:\.\d+)? (?:seconds?|minutes?|hours?)\b/i)?.[0].toLowerCase(),
       component: component ?? null,
       sample,
       source: {
@@ -154,6 +160,8 @@ function inspect(turns: readonly string[], q: NumericObservation) {
     dimension,
     normalized: { value, unit },
     role: roleOf(turns, q, fragment),
+      statistic: statisticOf(fragment),
+      window: fragment.match(/\b(?:over|during|for) (?:the |a )?(?:last )?\d+(?:\.\d+)? (?:seconds?|minutes?|hours?)\b/i)?.[0].toLowerCase(),
     component: component ?? null,
     sample,
     source: {
@@ -176,7 +184,7 @@ export type QuantityGroup = {
   shape: "SCALAR" | "INTERVAL" | "TOLERANCE" | "BOUND";
 };
 const symmetric =
-  /^(?:(?:with (?:a |an )?(?:possible |measurement )?(?:error|uncertainty) of)|±|\+\s*\/\s*-|(?:with (?:a |an )?(?:possible |measurement )?(?:error|uncertainty) of )?plus or minus)$/i;
+  /^(?:carries an error of\s*±|(?:with (?:a |an )?(?:possible |measurement )?(?:error|uncertainty) of)|±|\+\s*\/\s*-|(?:with (?:a |an )?(?:possible |measurement )?(?:error|uncertainty) of )?plus or minus)$/i;
 function grouped(turns: readonly string[], observations: PhysicsObservation[]) {
   const groups: QuantityGroup[] = [];
   for (let i = 0; i < observations.length; i++) {
