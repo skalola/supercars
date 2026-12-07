@@ -14,10 +14,10 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     }
     await expect(page.locator(".site-header")).toBeHidden();
 
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("From a vehicle problem to the right part");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Turn vehicle history into better service and parts decisions");
     await page.getByRole("link", { name: "Walk through a case" }).click();
     const brain = page.locator("#brain");
-    await expect(brain.getByRole("heading", { name: "What the agent checks before it answers" })).toBeVisible();
+    await expect(brain.getByRole("heading", { name: "From vehicle records to an answer your team can verify" })).toBeVisible();
     await expect(brain).toContainText("What engineering information is trustworthy?");
     await brain.getByRole("button", { name: "Computational intelligence" }).click();
     await expect(brain).toContainText("What can be physically calculated?");
@@ -37,13 +37,19 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     await expect(study).toContainText("DEMO-458-PAD-A");
     await study.getByRole("button", { name: "Add to sample cart" }).click();
     await expect(study.getByRole("status")).toContainText("1 front brake pad set");
+    await study.getByRole("button", { name: "VIN only", exact: true }).click();
+    await expect(study).toContainText("Fitment unresolved");
+    await expect(study.getByRole("button", { name: "Add to sample cart" })).toHaveCount(0);
+    await study.getByRole("button", { name: "VIN + work order", exact: true }).click();
+    await expect(study).toContainText("Fitment confirmed");
 
     const applications = page.locator("#applications");
     for (const audience of ["Automakers", "Parts manufacturers", "Parts retailers"]) {
-      await expect(applications.getByText(audience, { exact: true })).toBeVisible();
+      await applications.getByRole("button", { name: audience, exact: true }).click();
+      await expect(applications.getByRole("button", { name: audience, exact: true })).toHaveAttribute("aria-pressed", "true");
     }
 
-    const demo = page.locator(".chapters > section").last();
+    const demo = page.locator("main > section").last();
     await expect(demo).toHaveAttribute("id", "playground");
     await demo.getByRole("button", { name: "Show recorded result" }).click();
     await expect(demo.locator(".play-output")).toContainText("Confirm the documented");

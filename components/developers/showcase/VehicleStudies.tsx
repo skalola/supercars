@@ -206,7 +206,15 @@ export function VerificationStudy({ cases }: { cases: ReturnType<typeof verifica
     </>
   );
 }
-export function AdaptiveStudy({ before, after }: { before: string; after: string }) {
+export function AdaptiveStudy({
+  before,
+  after,
+  references,
+}: {
+  before: string;
+  after: string;
+  references: string[];
+}) {
   const [step, setStep] = useState(0);
   const [hasWorkOrder, setHasWorkOrder] = useState(false);
   const [inCart, setInCart] = useState(false);
@@ -287,17 +295,73 @@ export function AdaptiveStudy({ before, after }: { before: string; after: string
           )}
         </div>
       </div>
+      <div className="pilot-evidence-trace">
+        <Choices
+          name="Compare fitment evidence"
+          value={hasWorkOrder ? 1 : 0}
+          change={(value) => {
+            setHasWorkOrder(value === 1);
+            setStep(2);
+            if (value === 0) setInCart(false);
+          }}
+          labels={["VIN only", "VIN + work order"]}
+        />
+        <p aria-live="polite">
+          <strong>{supported ? "Fitment confirmed" : "Fitment unresolved"}</strong>
+          {hasWorkOrder
+            ? " · F-01 identifies the installed package for the catalog check."
+            : " · Factory identity leaves the installed brake package open."}
+        </p>
+        {supported && references.length > 0 && (
+          <details>
+            <summary>Inspect the catalog evidence</summary>
+            <ul>{references.map((reference) => <li key={reference}>{reference}</li>)}</ul>
+          </details>
+        )}
+      </div>
       <figcaption>Sample inspection, work order, and catalog. Retail checkout is planned.</figcaption>
     </figure>
   );
 }
 
+const businessWorkflows = [
+  {
+    audience: "Automakers",
+    title: "Stay useful to owners after the sale",
+    input: "Factory configuration and authorized service history",
+    output: "VIN-specific maintenance and service follow-up",
+    measure: "Start with one vehicle line. Track how often the record supports a useful next service action.",
+  },
+  {
+    audience: "Parts manufacturers",
+    title: "Find where the catalog leaves fitment open",
+    input: "Application rules and evidence of installed equipment",
+    output: "Supported matches, exclusions, and coverage gaps",
+    measure: "Start with a part family. Review unsupported cases to find where application rules need more detail.",
+  },
+  {
+    audience: "Parts retailers",
+    title: "Give the parts counter a quote it can explain",
+    input: "A buyer’s inquiry, VIN context, and authorized catalog",
+    output: "An evidence-backed part recommendation and draft quote",
+    measure: "Start with a counter workflow. Track time to quote and how often staff need another fitment check.",
+  },
+];
+
 export function ApplicationsStudy() {
+  const [index, setIndex] = useState(0);
+  const workflow = businessWorkflows[index];
   return (
-    <div className="pilot-workflows">
-      <article><small>Automakers</small><h3>Track service over a vehicle’s life</h3><p>VIN history → Service follow-up</p></article>
-      <article><small>Parts manufacturers</small><h3>Close catalog coverage gaps</h3><p>Installed equipment → Fitment rules</p></article>
-      <article><small>Parts retailers</small><h3>Quote with fitment evidence</h3><p>Supported match → Draft quote</p></article>
+    <div className="pilot-business-study">
+      <Choices name="Choose your business" value={index} change={setIndex} labels={businessWorkflows.map(({ audience }) => audience)} />
+      <div aria-live="polite">
+        <h3>{workflow.title}</h3>
+        <dl>
+          <div><dt>What your team brings</dt><dd>{workflow.input}</dd></div>
+          <div><dt>What your team gets</dt><dd>{workflow.output}</dd></div>
+        </dl>
+        <p>{workflow.measure}</p>
+      </div>
     </div>
   );
 }

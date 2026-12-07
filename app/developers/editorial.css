@@ -837,3 +837,50 @@
 }
 .pilot-vehicle-document dt { color: var(--dev-muted); }
 .pilot-vehicle-document dd { margin: 0; }
+
+.pilot-evidence-trace,
+.pilot-business-study {
+  padding: clamp(1rem, 3vw, 1.75rem);
+  background: var(--dev-panel);
+}
+.pilot-evidence-trace p,
+.pilot-business-study p {
+  margin: 0.85rem 0 0;
+  color: var(--dev-muted);
+}
+.pilot-evidence-trace strong { color: var(--dev-text); }
+.pilot-business-study h3 { margin: 1.25rem 0 0.9rem; }
+.pilot-business-study dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+.pilot-business-study dl > div {
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--dev-line);
+}
+.pilot-business-study dt { color: var(--signal); }
+.pilot-business-study dd { margin: 0.35rem 0 0; }
+.editorial .executive-pilot-cta {
+  padding: clamp(3.5rem, 8vw, 8rem) clamp(0.85rem, 4vw, 3rem);
+  background: radial-gradient(ellipse at top, var(--dev-panel-soft), transparent 70%);
+}
+.executive-pilot-invitation {
+  text-align: center;
+  margin: 0 auto clamp(2rem, 5vw, 4rem);
+  max-width: 46rem;
+}
+.executive-pilot-invitation h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.2rem, 5vw, 4.8rem);
+  line-height: 1;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.executive-pilot-invitation p { color: var(--dev-muted); text-wrap: balance; }
+.executive-pilot-invitation .show-actions { justify-content: center; }
+.executive-pilot-demo { max-width: 65rem; margin-inline: auto; scroll-margin-top: 7rem; }
+@media (max-width: 600px) {
+  .pilot-business-study dl { grid-template-columns: 1fr; }
+}

@@ -2,11 +2,11 @@
 import { useEffect, useRef, useState } from "react";
 
 export const chapters = [
-  ["overview", "From symptoms to parts"],
-  ["adaptive", "From VIN to confirmed fit"],
-  ["brain", "What the agent checks"],
-  ["applications", "What a match unlocks"],
-  ["playground", "Run the inquiry"],
+  ["overview", "Vehicle intelligence"],
+  ["adaptive", "When the VIN isn’t enough"],
+  ["brain", "How the agent verifies a match"],
+  ["applications", "Three business decisions"],
+  ["playground", "Try the enterprise pilot"],
 ] as const;
 
 export function ChapterNav() {
