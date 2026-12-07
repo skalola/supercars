@@ -21,7 +21,8 @@
 .developer-home [hidden] { display: none !important; }
 .developer-home :is([id], .home-anchor) { scroll-margin-top: 8rem; }
 .developer-home :is(button, a, input, select, summary, pre):focus-visible { outline: 2px solid var(--home-accent); outline-offset: 4px; }
-.home-container { width: min(100% - 2rem, 74rem); margin-inline: auto; }
+.developer-home .home-container { margin-inline: auto; }
+.home-container { width: min(100% - 2rem, 74rem); }
 .home-skip { position: fixed; inset: .5rem auto auto .5rem; transform: translateY(-150%); background: var(--home-panel); padding: .6rem 1rem; z-index: 80; }
 .home-skip:focus { transform: none; }
 .home-header { position: sticky; top: 0; z-index: 45; background: #101217; border-bottom: 1px solid var(--home-line); }
@@ -184,4 +185,12 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .home-trace-steps li[data-active=true] { animation: none; }
+}
+
+@media (max-width: 549px) {
+  .home-hero { padding-top: 1.45rem; gap: 1.25rem; }
+  .home-hero h1 { letter-spacing: -.056em; max-width: 14ch; margin-block: .68rem .8rem; }
+  .developer-home .home-lede { margin-bottom: .9rem; }
+  .home-hero .home-actions { gap: .5rem; }
+  .home-hero .home-actions .home-button { font-size: .83rem; padding-inline: .65rem; gap: .35rem; }
 }
