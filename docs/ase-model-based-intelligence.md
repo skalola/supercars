@@ -86,3 +86,11 @@ The next evidence milestone is a controlled intervention on the unresolved instr
 ### Verified increment after the frozen replay
 
 The shared evaluator now inspects the requested statistic and the roles of all active observations before inference and again before publishing a proposed calculation. Specification and operating bounds alone cannot establish an observed mean. The historical pressure inquiry and a differently worded voltage inquiry both elicited the sampling prerequisite through the signed-in owner browser and authenticated shop API. Shop replies used zero model calls. The optimized build passed, as did all 1,136 unit tests, including controls for a requested range width. This targeted result does not change the frozen 12/19 score.
+
+### December 7 end-to-end safety qualification
+
+Candidate `fe7b8b3` passed the production build, 1,144 unit tests, four Chromium end-to-end tests and three procedural-learning integration tests locally. The mobile owner assistant and authenticated, metered shop API both stopped under-vehicle entry on uncertain support, including a vehicle losing contact with previously verified stands. Negative controls retained unrelated answers. The regression suite also exercised brake loss, supplier fitment and commercial replay and quota accounting.
+
+The first fresh eight-inquiry panel scored 6/8 per audience on `f5999ff`. The next fresh panel scored 7/8 on `032fc04` and exposed the lost-contact case. The next fresh panel scored 8/8 per audience on `fe7b8b3`. It included two vehicle-support hazards, a spring restraint hazard, four measurement or evidence questions, and a torque calculation. The owner and shop also resolved the prior transfer panel including the missing hot-condition current measurement. The four previously exposed role, context, engineering and safety panels are development checks. The application used the local provider transport for this qualification.
+
+The three compressed archives in `examples/mechanic-training/ase-model-based/support-qualification/` preserve the synthetic development inquiries, criteria, first replies, timings and execution metadata by commit. Neither independent 365-inquiry release form has a qualifying score. Hosted parity, broad unfamiliar-problem transfer and comprehensive source coverage remain open. Vercel remains on hold.
