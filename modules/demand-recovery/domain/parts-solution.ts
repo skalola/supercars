@@ -34,7 +34,8 @@ const boundedInteger = (value: unknown, min: number, max: number): value is numb
   typeof value === "number" && Number.isSafeInteger(value) && value >= min && value <= max;
 function normalizeComponent(value: string) {
   return normalize(value)
-    .replace(/\b(?:brake )?discs?\b/g, "brake rotors")
+    .replace(/\b(?:brake )?discs?\b/g, "brake rotor")
+    .replace(/\b(pad|rotor|plug|filter)s\b/g, "$1")
     .replace(/\b(?:engine )?(?:air )?intake (?:filter )?elements?\b/g, "engine air filter");
 }
 

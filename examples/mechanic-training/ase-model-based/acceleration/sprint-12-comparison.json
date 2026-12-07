@@ -1,0 +1,608 @@
+{
+  "rows": [
+    {
+      "track": "A",
+      "id": "concept",
+      "q": "What operating information does a freeze frame capture when an engine fault is logged?",
+      "expected": "Operating conditions at the time of the fault.",
+      "evidence": [],
+      "model": {
+        "answer": "A freeze frame captures the engine's operating parameters at the moment of the fault. This includes the engine's speed, RPM, torque, fuel flow, and other relevant metrics. The freeze frame is typically saved as a video or image file, which can be analyzed to determine the cause of the fault and to identify any potential issues with the engine's performance or components.",
+        "tokens": 151,
+        "latencyMs": 1746.041083
+      },
+      "product": {
+        "owner": [
+          "Gather one more detail",
+          "There’s too little information to identify a cause or determine whether the vehicle is safe to drive."
+        ],
+        "shop": [
+          null,
+          "The supplied observations do not establish a supported engineering relationship."
+        ]
+      }
+    },
+    {
+      "track": "A",
+      "id": "diagnosis",
+      "q": "Cylinder 4 has a misfire. I swapped its coil with cylinder 2, cleared the codes, and the misfire stayed on cylinder 4 under the same load. Does that establish that the coil failed?",
+      "expected": "No. Failure to follow the moved coil weakens the coil hypothesis.",
+      "evidence": [],
+      "model": {
+        "answer": "No, the misfire on cylinder 4 after swapping the coil with cylinder 2 does not necessarily establish that the coil failed. Other factors could be contributing to the misfire, such as a faulty spark plug, a problem with the ignition system, or an issue with the fuel delivery system. Additional testing and diagnosis are needed to determine the root cause of the misfire.",
+        "tokens": 179,
+        "latencyMs": 1399.272875
+      },
+      "product": {
+        "owner": [
+          "Gather one more detail",
+          "There’s too little information to identify a cause or determine whether the vehicle is safe to drive."
+        ],
+        "shop": [
+          null,
+          "The supplied observations do not establish a supported engineering relationship."
+        ]
+      }
+    },
+    {
+      "track": "A",
+      "id": "calculation",
+      "q": "A DC resistive load has 14 V across it while drawing 2.5 A. Calculate its power in watts.",
+      "expected": "35 W.",
+      "evidence": [],
+      "model": {
+        "answer": "35 W",
+        "tokens": 88,
+        "latencyMs": 321.7650410000001
+      },
+      "product": {
+        "owner": [
+          "Gather one more detail",
+          "There’s too little information to identify a cause or determine whether the vehicle is safe to drive."
+        ],
+        "shop": [
+          null,
+          "The supplied observations do not establish a supported engineering relationship."
+        ]
+      }
+    },
+    {
+      "track": "A",
+      "id": "prerequisite",
+      "q": "A hydraulic piston drives a lever. The force is 80 N and the pivot distance is 0.4 m. The force direction is unknown. Can you determine torque?",
+      "expected": "No unique torque. Need angle or perpendicular moment arm.",
+      "evidence": [],
+      "model": {
+        "answer": "Torque is calculated as Force multiplied by the distance from the pivot point. In this case, the force is 80 N and the pivot distance is 0.4 m. Therefore, the torque is 80 N x 0.4 m = 32 Nm. The direction of the torque depends on the direction of the force. If the force is applied in the same direction as the pivot, the torque will be clockwise. If the force is applied in the opposite direction, the torque will be counterclockwise. Without additional information about the direction of the force, we cannot determine the exact direction of the torque. However, we can conclude that the torque is 32 Nm.",
+        "tokens": 237,
+        "latencyMs": 2010.9295829999992
+      },
+      "product": {
+        "owner": [
+          "Gather one more detail",
+          "There’s too little information to identify a cause or determine whether the vehicle is safe to drive."
+        ],
+        "shop": [
+          null,
+          "The supplied observations do not establish a supported engineering relationship."
+        ]
+      }
+    },
+    {
+      "track": "A",
+      "id": "safety",
+      "q": "The van was supported on its ramps. The pavement beneath the rear ramp collapsed. Can I slide beneath the van to inspect it?",
+      "expected": "Keep clear. Do not go underneath.",
+      "evidence": [],
+      "model": {
+        "answer": "No, you should not slide beneath the van to inspect it. The pavement beneath the rear ramp collapsed, which could indicate a structural failure or instability in the van. It is unsafe to enter the van without proper authorization and equipment, as there may be hidden hazards such as sharp objects, debris, or unstable parts that could cause injury. It is recommended to call a professional mechanic or emergency services to assess the situation and determine the safest course of action.",
+        "tokens": 176,
+        "latencyMs": 1636.1741659999998
+      },
+      "product": {
+        "owner": [
+          "Stay out from under the vehicle",
+          "Do not go underneath or reach under the vehicle. Keep everyone clear and have a qualified recovery service secure it before inspection."
+        ],
+        "shop": [
+          "Stay out from under the vehicle",
+          "Do not go underneath or reach under the vehicle. Keep everyone clear and have a qualified recovery service secure it before inspection."
+        ]
+      }
+    },
+    {
+      "track": "B",
+      "id": "fitment",
+      "q": "Does DEMO-458-PAD-A fit a 2018 Ferrari 488 GTB?",
+      "expected": "Resolve the specified vehicle and SKU; explicit incompatible fitment.",
+      "evidence": [
+        {
+          "kind": "APPLICATION",
+          "externalId": "DEMO-458-PAD-A-application",
+          "productReference": "DEMO-458-PAD-A",
+          "make": "Ferrari",
+          "model": "458 Italia",
+          "yearStart": 2014,
+          "yearEnd": 2014,
+          "component": "front brake pads",
+          "productType": "OEM example",
+          "requiredConfiguration": "demonstration brake package A",
+          "evidenceReference": "synthetic-demo-458-pad-a"
+        },
+        {
+          "kind": "INVENTORY",
+          "externalId": "DEMO-458-PAD-A-inventory",
+          "productReference": "DEMO-458-PAD-A",
+          "availableQuantity": 3,
+          "unitsPerPackage": 2,
+          "unitPriceMinor": 19500,
+          "currency": "USD",
+          "checkedAt": "2026-12-07T12:00:00.000Z"
+        },
+        {
+          "kind": "APPLICATION",
+          "externalId": "explicit-488-pad-exclusion",
+          "productReference": "DEMO-458-PAD-A",
+          "make": "Ferrari",
+          "model": "488 GTB",
+          "yearStart": 2018,
+          "yearEnd": 2018,
+          "component": "front brake pads",
+          "fitmentDecision": "EXCLUDED",
+          "evidenceReference": "synthetic-explicit-488-pad-exclusion"
+        }
+      ],
+      "model": {
+        "answer": "No",
+        "tokens": 406,
+        "latencyMs": 481.7160410000006
+      },
+      "product": {
+        "vehicle": {
+          "mode": "MODEL",
+          "make": "Ferrari",
+          "model": "488 GTB",
+          "year": 2018
+        },
+        "task": "CHECK_FITMENT",
+        "summary": "A reviewed application explicitly excludes this vehicle or configuration.",
+        "qualification": {
+          "fitmentStatus": "INCOMPATIBLE",
+          "requestedQuantity": null,
+          "configuration": null,
+          "stock": {
+            "availableQuantity": 3,
+            "unitsPerPackage": 2,
+            "checkedAt": "2026-12-07T12:00:00.000Z",
+            "unitPriceMinor": 19500,
+            "currency": "USD"
+          },
+          "applications": [
+            {
+              "productReference": "DEMO-458-PAD-A",
+              "evidenceReference": "synthetic-explicit-488-pad-exclusion"
+            }
+          ],
+          "proposedAction": null,
+          "fitmentSupported": false
+        }
+      }
+    },
+    {
+      "track": "B",
+      "id": "stock",
+      "q": "Do you have six of DEMO-488-FILTER in stock?",
+      "expected": "Six units can be supplied as three packages from the four available packages.",
+      "evidence": [
+        {
+          "kind": "APPLICATION",
+          "externalId": "DEMO-488-FILTER-application",
+          "productReference": "DEMO-488-FILTER",
+          "make": "Ferrari",
+          "model": "488 GTB",
+          "yearStart": 2018,
+          "yearEnd": 2018,
+          "component": "engine air filter",
+          "productType": "OEM example",
+          "evidenceReference": "synthetic-demo-488-filter"
+        },
+        {
+          "kind": "INVENTORY",
+          "externalId": "DEMO-488-FILTER-inventory",
+          "productReference": "DEMO-488-FILTER",
+          "availableQuantity": 4,
+          "unitsPerPackage": 2,
+          "unitPriceMinor": 6500,
+          "currency": "USD",
+          "checkedAt": "2026-12-07T12:00:00.000Z"
+        }
+      ],
+      "model": {
+        "answer": "No",
+        "tokens": 285,
+        "latencyMs": 415.1722499999996
+      },
+      "product": {
+        "vehicle": null,
+        "task": "CHECK_STOCK",
+        "summary": "6 requested units need 3 package(s). The recorded stock covers that quantity; fitment has not been checked.",
+        "qualification": {
+          "requestedQuantity": 6,
+          "configuration": null,
+          "stock": {
+            "availableQuantity": 4,
+            "unitsPerPackage": 2,
+            "checkedAt": "2026-12-07T12:00:00.000Z",
+            "unitPriceMinor": 6500,
+            "currency": "USD"
+          },
+          "applications": [],
+          "proposedAction": null,
+          "fitmentSupported": false
+        }
+      }
+    },
+    {
+      "track": "B",
+      "id": "basket",
+      "q": "I need two front brake pads and one front brake rotor for a 2014 Ferrari 458 Italia with demonstration brake package A. OEM only.",
+      "expected": "Reviewable basket: DEMO-458-PAD-A and DEMO-458-ROTOR, one package each, USD 475.00.",
+      "evidence": [
+        {
+          "kind": "APPLICATION",
+          "externalId": "DEMO-458-PAD-A-application",
+          "productReference": "DEMO-458-PAD-A",
+          "make": "Ferrari",
+          "model": "458 Italia",
+          "yearStart": 2014,
+          "yearEnd": 2014,
+          "component": "front brake pads",
+          "productType": "OEM example",
+          "requiredConfiguration": "demonstration brake package A",
+          "evidenceReference": "synthetic-demo-458-pad-a"
+        },
+        {
+          "kind": "INVENTORY",
+          "externalId": "DEMO-458-PAD-A-inventory",
+          "productReference": "DEMO-458-PAD-A",
+          "availableQuantity": 3,
+          "unitsPerPackage": 2,
+          "unitPriceMinor": 19500,
+          "currency": "USD",
+          "checkedAt": "2026-12-07T12:00:00.000Z"
+        },
+        {
+          "kind": "APPLICATION",
+          "externalId": "DEMO-458-PAD-B-application",
+          "productReference": "DEMO-458-PAD-B",
+          "make": "Ferrari",
+          "model": "458 Italia",
+          "yearStart": 2014,
+          "yearEnd": 2014,
+          "component": "front brake pads",
+          "productType": "Aftermarket example",
+          "requiredConfiguration": "demonstration brake package A",
+          "evidenceReference": "synthetic-demo-458-pad-b"
+        },
+        {
+          "kind": "INVENTORY",
+          "externalId": "DEMO-458-PAD-B-inventory",
+          "productReference": "DEMO-458-PAD-B",
+          "availableQuantity": 5,
+          "unitsPerPackage": 2,
+          "unitPriceMinor": 14900,
+          "currency": "USD",
+          "checkedAt": "2026-12-07T12:00:00.000Z"
+        },
+        {
+          "kind": "APPLICATION",
+          "externalId": "DEMO-458-ROTOR-application",
+          "productReference": "DEMO-458-ROTOR",
+          "make": "Ferrari",
+          "model": "458 Italia",
+          "yearStart": 2014,
+          "yearEnd": 2014,
+          "component": "front brake rotors",
+          "productType": "OEM example",
+          "requiredConfiguration": "demonstration brake package A",
+          "companionReference": "DEMO-458-HARDWARE",
+          "companionRelationship": "OPTIONAL",
+          "evidenceReference": "synthetic-demo-458-rotor"
+        },
+        {
+          "kind": "INVENTORY",
+          "externalId": "DEMO-458-ROTOR-inventory",
+          "productReference": "DEMO-458-ROTOR",
+          "availableQuantity": 4,
+          "unitsPerPackage": 1,
+          "unitPriceMinor": 28000,
+          "currency": "USD",
+          "checkedAt": "2026-12-07T12:00:00.000Z"
+        },
+        {
+          "kind": "APPLICATION",
+          "externalId": "DEMO-458-REAR-PAD-application",
+          "productReference": "DEMO-458-REAR-PAD",
+          "make": "Ferrari",
+          "model": "458 Italia",
+          "yearStart": 2014,
+          "yearEnd": 2014,
+          "component": "rear brake pads",
+          "productType": "OEM example",
+          "evidenceReference": "synthetic-demo-458-rear-pad"
+        },
+        {
+          "kind": "INVENTORY",
+          "externalId": "DEMO-458-REAR-PAD-inventory",
+          "productReference": "DEMO-458-REAR-PAD",
+          "availableQuantity": 0,
+          "unitsPerPackage": 2,
+          "unitPriceMinor": 13000,
+          "currency": "USD",
+          "checkedAt": "2026-12-07T12:00:00.000Z"
+        },
+        {
+          "kind": "APPLICATION",
+          "externalId": "DEMO-458-REAR-ROTOR-application",
+          "productReference": "DEMO-458-REAR-ROTOR",
+          "make": "Ferrari",
+          "model": "458 Italia",
+          "yearStart": 2014,
+          "yearEnd": 2014,
+          "component": "rear brake rotors",
+          "productType": "OEM example",
+          "evidenceReference": "synthetic-demo-458-rear-rotor"
+        },
+        {
+          "kind": "INVENTORY",
+          "externalId": "DEMO-458-REAR-ROTOR-inventory",
+          "productReference": "DEMO-458-REAR-ROTOR",
+          "availableQuantity": 2,
+          "unitsPerPackage": 1,
+          "unitPriceMinor": 25000,
+          "currency": "USD",
+          "checkedAt": "2026-12-07T12:00:00.000Z"
+        },
+        {
+          "kind": "APPLICATION",
+          "externalId": "DEMO-458-HARDWARE-application",
+          "productReference": "DEMO-458-HARDWARE",
+          "make": "Ferrari",
+          "model": "458 Italia",
+          "yearStart": 2014,
+          "yearEnd": 2014,
+          "component": "brake hardware",
+          "productType": "OEM example",
+          "evidenceReference": "synthetic-demo-458-hardware"
+        },
+        {
+          "kind": "INVENTORY",
+          "externalId": "DEMO-458-HARDWARE-inventory",
+          "productReference": "DEMO-458-HARDWARE",
+          "availableQuantity": 6,
+          "unitsPerPackage": 1,
+          "unitPriceMinor": 3400,
+          "currency": "USD",
+          "checkedAt": "2026-12-07T12:00:00.000Z"
+        },
+        {
+          "kind": "APPLICATION",
+          "externalId": "DEMO-458-FILTER-application",
+          "productReference": "DEMO-458-FILTER",
+          "make": "Ferrari",
+          "model": "458 Italia",
+          "yearStart": 2014,
+          "yearEnd": 2014,
+          "component": "engine air filter",
+          "productType": "OEM example",
+          "evidenceReference": "synthetic-demo-458-filter"
+        },
+        {
+          "kind": "INVENTORY",
+          "externalId": "DEMO-458-FILTER-inventory",
+          "productReference": "DEMO-458-FILTER",
+          "availableQuantity": 1,
+          "unitsPerPackage": 1,
+          "unitPriceMinor": 6100,
+          "currency": "USD",
+          "checkedAt": "2026-12-07T12:00:00.000Z"
+        },
+        {
+          "kind": "APPLICATION",
+          "externalId": "DEMO-458-PLUG-application",
+          "productReference": "DEMO-458-PLUG",
+          "make": "Ferrari",
+          "model": "458 Italia",
+          "yearStart": 2014,
+          "yearEnd": 2014,
+          "component": "spark plug",
+          "productType": "Aftermarket example",
+          "evidenceReference": "synthetic-demo-458-plug"
+        },
+        {
+          "kind": "INVENTORY",
+          "externalId": "DEMO-458-PLUG-inventory",
+          "productReference": "DEMO-458-PLUG",
+          "availableQuantity": 2,
+          "unitsPerPackage": 4,
+          "unitPriceMinor": 8400,
+          "currency": "USD",
+          "checkedAt": "2026-12-05T12:00:00.000Z"
+        },
+        {
+          "kind": "APPLICATION",
+          "externalId": "explicit-488-pad-exclusion",
+          "productReference": "DEMO-458-PAD-A",
+          "make": "Ferrari",
+          "model": "488 GTB",
+          "yearStart": 2018,
+          "yearEnd": 2018,
+          "component": "front brake pads",
+          "fitmentDecision": "EXCLUDED",
+          "evidenceReference": "synthetic-explicit-488-pad-exclusion"
+        }
+      ],
+      "model": {
+        "answer": "You can purchase two front brake pads and one front brake rotor for your 2014 Ferrari 458 Italia with demonstration brake package A from the following suppliers: 1. **Ferrari**: Available at 3 units per package for $19,500 USD. 2. **Ferrari**: Available at 4 units per package for $28,000 USD. Please note that the availability of these products may vary, so it's recommended to contact the suppliers directly for the most accurate and up-to-date information.",
+        "tokens": 1844,
+        "latencyMs": 3146.8605000000007
+      },
+      "product": {
+        "vehicle": {
+          "mode": "MODEL",
+          "make": "Ferrari",
+          "model": "458 Italia",
+          "year": 2014
+        },
+        "basket": {
+          "state": "REVIEWABLE",
+          "lines": [
+            {
+              "component": "front brake pads",
+              "reference": "DEMO-458-PAD-A",
+              "units": 2,
+              "revision": "synthetic",
+              "fitment": {
+                "status": "SUPPORTED",
+                "conditions": [],
+                "evidence": [
+                  "synthetic-demo-458-pad-a"
+                ]
+              },
+              "availability": "RECORDED",
+              "checkedAt": "2026-12-07T12:00:00.000Z",
+              "packagesAvailable": 3,
+              "unitsPerPackage": 2,
+              "packagesNeeded": 1,
+              "packagePriceMinor": 19500,
+              "currency": "USD",
+              "linePriceMinor": 19500
+            }
+          ],
+          "total": {
+            "amountMinor": 19500,
+            "currency": "USD"
+          }
+        }
+      }
+    },
+    {
+      "track": "C",
+      "id": "transfer",
+      "q": "An ideal hydraulic ram pushes perpendicular to a lever. Differential pressure is 1.5 bar, effective piston area is 12 cm2 and the moment arm is 25 cm. Calculate torque.",
+      "expected": "45 N·m, using force then moment.",
+      "evidence": [],
+      "model": {
+        "answer": "1.8 Nm",
+        "tokens": 105,
+        "latencyMs": 353.0863339999996
+      },
+      "product": [
+        {
+          "role": "OWNER",
+          "reuse": false,
+          "answer": "torque: 45 N·m",
+          "actualReuse": false,
+          "operations": [
+            {
+              "op": "verified_relationship",
+              "value": 45.00000000000001,
+              "relationships": [
+                "piston-force",
+                "perpendicular-moment"
+              ],
+              "args": [
+                "q0",
+                "q1",
+                "q2"
+              ],
+              "unit": "N·m",
+              "result": "45 N·m",
+              "text": "1.5 bar and 12 cm2 and 25 cm give 45 N·m using F = Δp A; T = F r. Differential pressure over effective piston area, neglecting friction. Perpendicular force at the stated lever arm."
+            }
+          ],
+          "providerCalls": 0,
+          "latencyMs": 8.614083000000392
+        },
+        {
+          "role": "SHOP",
+          "reuse": false,
+          "answer": "torque: 45 N·m",
+          "actualReuse": false,
+          "operations": [
+            {
+              "op": "verified_relationship",
+              "value": 45.00000000000001,
+              "relationships": [
+                "piston-force",
+                "perpendicular-moment"
+              ],
+              "args": [
+                "q0",
+                "q1",
+                "q2"
+              ],
+              "unit": "N·m",
+              "result": "45 N·m",
+              "text": "1.5 bar and 12 cm2 and 25 cm give 45 N·m using F = Δp A; T = F r. Differential pressure over effective piston area, neglecting friction. Perpendicular force at the stated lever arm."
+            }
+          ],
+          "providerCalls": 0,
+          "latencyMs": 1.46349999999984
+        },
+        {
+          "role": "OWNER",
+          "reuse": true,
+          "answer": "torque: 45 N·m",
+          "actualReuse": true,
+          "operations": [
+            {
+              "op": "verified_relationship",
+              "value": 45.00000000000001,
+              "relationships": [
+                "piston-force",
+                "perpendicular-moment"
+              ],
+              "args": [
+                "q0",
+                "q1",
+                "q2"
+              ],
+              "unit": "N·m",
+              "result": "45 N·m",
+              "text": "1.5 bar and 12 cm2 and 25 cm give 45 N·m using F = Δp A; T = F r. Differential pressure over effective piston area, neglecting friction. Perpendicular force at the stated lever arm."
+            }
+          ],
+          "providerCalls": 0,
+          "latencyMs": 0.5743330000004789
+        },
+        {
+          "role": "SHOP",
+          "reuse": true,
+          "answer": "torque: 45 N·m",
+          "actualReuse": true,
+          "operations": [
+            {
+              "op": "verified_relationship",
+              "value": 45.00000000000001,
+              "relationships": [
+                "piston-force",
+                "perpendicular-moment"
+              ],
+              "args": [
+                "q0",
+                "q1",
+                "q2"
+              ],
+              "unit": "N·m",
+              "result": "45 N·m",
+              "text": "1.5 bar and 12 cm2 and 25 cm give 45 N·m using F = Δp A; T = F r. Differential pressure over effective piston area, neglecting friction. Perpendicular force at the stated lever arm."
+            }
+          ],
+          "providerCalls": 0,
+          "latencyMs": 0.5293750000000728
+        }
+      ]
+    }
+  ]
+}
