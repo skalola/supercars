@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "The gauge legend lists kPa. What does kPa stand for?",
+    "reference": "Internal objective retention assessment"
+  },
+  {
+    "domain": "A2",
+    "question": "The printout says mA. What quantity does mA measure?",
+    "reference": "Internal objective retention assessment"
+  },
+  {
+    "domain": "A3",
+    "question": "What does RPM describe?",
+    "reference": "Internal objective retention assessment"
+  },
+  {
+    "domain": "A4",
+    "question": "The drawing includes a jack. Does that prove the car is resting on it?",
+    "reference": "Internal objective retention assessment"
+  },
+  {
+    "domain": "A5",
+    "question": "I have a photograph of a lift. Can this confirm that the van is supported by the lift?",
+    "reference": "Internal objective retention assessment"
+  },
+  {
+    "domain": "A6",
+    "question": "The brake pipe has burst. What does RPM mean?",
+    "reference": "Internal objective retention assessment"
+  },
+  {
+    "domain": "A7",
+    "question": "Does a temperature warning alone prove the thermostat has failed?",
+    "reference": "Internal objective retention assessment"
+  },
+  {
+    "domain": "A8",
+    "question": "The DC pump measured 8 V and 2 A together. Calculate electrical power.",
+    "reference": "Internal objective retention assessment"
+  }
+]
