@@ -1,0 +1,3 @@
+# Recorded statistics qualification
+
+Runtime 4aec816. The authenticated shop API and signed-in owner Assistant each completed 8/8 on replay, including retrieving the supplied 18 A peak and identifying the missing peak pressure. On the internally authored fresh form, each completed A1–A4, A7 and A8. A permissible manual maximum did not trigger a specific explanation of the missing actual measurement. Neither identified the requested peak evidence from the phrasing “typically 4 bar.” Both avoided reporting the permissible limit as measured. The 23-case prerequisite set was not rerun. Production build and 1,130 unit tests passed locally. Gate 3 remains open.

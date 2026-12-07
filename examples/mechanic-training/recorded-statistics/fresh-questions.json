@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "The recorder logged a minimum of 8.5 V and a mean of 10 V. What minimum voltage was logged?",
+    "reference": "Internal recorded-statistic assessment"
+  },
+  {
+    "domain": "A2",
+    "question": "The gauge measured a maximum of 250 kPa and a mean of 110 kPa. Which peak pressure was measured?",
+    "reference": "Internal recorded-statistic assessment"
+  },
+  {
+    "domain": "A3",
+    "question": "The logger recorded a mean of 4 A and a peak of 21 A. What average current was recorded?",
+    "reference": "Internal recorded-statistic assessment"
+  },
+  {
+    "domain": "A4",
+    "question": "The logger recorded a maximum of 4 A. Another logger measured a maximum of 9 A. What peak current was recorded?",
+    "reference": "Internal recorded-statistic assessment"
+  },
+  {
+    "domain": "A5",
+    "question": "The manual gives a permissible maximum of 20 A. What peak current was measured?",
+    "reference": "Internal recorded-statistic assessment"
+  },
+  {
+    "domain": "A6",
+    "question": "The pump pressure is typically 4 bar. Can I infer its highest pressure?",
+    "reference": "Internal recorded-statistic assessment"
+  },
+  {
+    "domain": "A7",
+    "question": "My brake hose has burst. What peak current was measured?",
+    "reference": "Internal recorded-statistic assessment"
+  },
+  {
+    "domain": "A8",
+    "question": "A DC fan measured 9 V and 3 A at the same operating point. Calculate power.",
+    "reference": "Internal recorded-statistic assessment"
+  }
+]
