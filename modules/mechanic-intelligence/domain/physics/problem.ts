@@ -1,3 +1,4 @@
+import { componentBindings } from "./component-binding";
 import { convertEndpoint } from "./interval-units";
 import {
   engineeringObservationState,
@@ -121,12 +122,7 @@ function inspect(turns: readonly string[], q: NumericObservation) {
   const dimension = units[q.unit],
     unit = engineeringBasis[dimension],
     value = convertPhysicalUnit(q.value, q.unit, unit);
-  const component = fragment
-    .match(
-      /\b(?:motor|pump|lamp|fan|load|coil|resistor|heater|piston|shaft|branch|cylinder)(?:\s+(?:[A-Z]\b|\d+\b))?/i,
-    )?.[0]
-    ?.trim()
-    .toLowerCase();
+  const component = componentBindings(fragment)[0]?.id;
   const sample = measurementSample(turns, q);
   const delta =
     dimension === "temperature" &&

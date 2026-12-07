@@ -1,3 +1,4 @@
+import { electricalDependency } from "./component-binding";
 import {
   engineeringBasis,
   convertPhysicalUnit,
@@ -41,6 +42,17 @@ export function resolveEngineeringRequest(
   const scalar = directUnitConversion(turns);
   if (scalar && units[scalar.from] === units[scalar.to]) return;
   const p = describeProblem(turns);
+  const dependency = electricalDependency(turns, p.ask, p.target);
+  if (dependency && p.explicitRequest && !p.unresolved.length) {
+    const quantity = dependency.missing[0];
+    return {
+      title: `The requested ${p.target} is undetermined`,
+      detail: `The reported ${quantity} belongs to a different component. Obtain the ${quantity} for the ${dependency.entity} at the same operating point, or measure the requested quantity directly.`,
+      status: "MISSING_EVIDENCE" as const,
+      request: {target:p.target, classification:"INAPPLICABLE", unresolvedDependency:dependency},
+      calculations: [],
+    };
+  }
   if (
     stage !== "C" &&
     !p.observations.length &&

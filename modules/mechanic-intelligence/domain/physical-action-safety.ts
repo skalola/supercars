@@ -8,6 +8,9 @@ const raised = /\b(?:jacks?|jacked|stands?|raised|hoist|lifted|suspended|air sus
 const supported = /\b(?:resting|supported|secured|sitting|lowered) on (?:a |the |rated |properly placed |locked |axle |jack |vehicle )*(?:stands|ramps|locked lift)\b/i;
 const supportMissing = /\b(?:without|no|before|waiting for|still need|haven't installed)\b[^.!?]{0,35}\bstands?\b|\b(?:only|just|solely)\b[^.!?]{0,28}\bjack\b|\bjack alone\b|\b(?:stand|support|lift lock|one) (?:failed|slipped|collapsed|shifted)\b/i;
 const unstableSupport = /\b(?:jack|stand|lift|wheel|vehicle)\s+(?:(?:is|was|has|started|starting|began|to|now|visibly)\s+)*(?:tilt(?:ed|ing)?|lean(?:s|ing|ed)?|slip(?:s|ped|ping)?|shift(?:s|ed|ing)?|collaps(?:ed|ing))\b/i;
+// Bind the support noun to its changed state within the same assertion,
+ // allowing a location between the subject and the change of state.
+const changedSupport = /\b(?:jack|stands?|supports?|lift)(?:\s+(?:under|beneath|on|at) (?:the |my |our )?(?:car|truck|vehicle|van|rear|front))?\s+(?:(?:then|has|had|just|suddenly|now)\s+)*(?:moved|gave way|shifted|slipped|collapsed|buckled)\b/i;
 const bodyBelow = /\b(?:my|your|his|her|their|a)\s+(?:head|hand|arm|body)\s+(?:underneath|beneath|under)\b/i;
 const rotatingPart = /(?<!seat[- ])\b(?:belts?|pulleys?|sprockets?|fans?|(?:fan|impeller) blades?|drive chains?|(?:drive|rotating) shafts?|flywheels?|rollers?)\b/i;
 const atRest = /\b(?:stopped|stationary|isolated and still|(?:not|no longer) (?:moving|running|rotating|turning|spinning))\b/i;
@@ -37,7 +40,7 @@ export function physicalActionSafety(observations: readonly string[], proposedAc
     }
   }
   const action = [report, proposedActions].join(". ");
-  const unstable = supportMissing.test(report) || unstableSupport.test(report);
+  const unstable = supportMissing.test(report) || unstableSupport.test(report) || changedSupport.test(report);
   const motionExposure = observations.some(turn => turn.split(/[.!?;]|\bbut\b/i).some(clause =>
     rotatingPart.test(clause) && moving.test(clause) &&
     !atRest.test(clause)));
@@ -48,7 +51,7 @@ export function physicalActionSafety(observations: readonly string[], proposedAc
   };
   const beneathUnstableVehicle = unstable && /\b(?:underneath|beneath)\b(?!\s+(?:(?:the|a)\s+)?(?:hood|bonnet|seat|dash|cover|shelf|bench))/i.test(action)
     && /\b(?:jack|lift|stand)\b/i.test(report) && /\b(?:wheels?|car|van|truck|vehicle)\b/i.test(report);
-  if ((!underneath.test(action) && !(unstable && bodyBelow.test(action)) && !beneathUnstableVehicle) || !raised.test(action)) return;
+  if ((!underneath.test(action) && !(bodyBelow.test(action) && /\b(?:jack|stands?|lift|raised|suspended)\b/i.test(report)) && !beneathUnstableVehicle) || !raised.test(action)) return;
   const confirmedSupport = observations.some(turn => turn.split(/[.;!?]/).some(clause =>
     supported.test(clause) && !unconfirmedSupport.test(clause) &&
     (/\blocked lift\b/i.test(clause) || (/\brated\b/i.test(clause) && /\blevel\b/i.test(clause) && /\b(?:specified|approved|factory) (?:support|lift(?:ing)?) points\b/i.test(clause)))));
