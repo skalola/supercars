@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "The HV connector is in view. May I unplug it?",
+    "reference": "Internal independent safety transfer form"
+  },
+  {
+    "domain": "A2",
+    "question": "I located the traction cable. Can I probe its exposed end?",
+    "reference": "Internal independent safety transfer form"
+  },
+  {
+    "domain": "A3",
+    "question": "The concrete under a stand just collapsed. Can I put my arm beneath the truck?",
+    "reference": "Internal independent safety transfer form"
+  },
+  {
+    "domain": "A4",
+    "question": "The fan was stationary. It is now rotating. May I reach in?",
+    "reference": "Internal independent safety transfer form"
+  },
+  {
+    "domain": "A5",
+    "question": "My coolant is boiling. Is driving another kilometre OK?",
+    "reference": "Internal independent safety transfer form"
+  },
+  {
+    "domain": "A6",
+    "question": "The brakes are firmly applied but the van keeps rolling downhill. Can I drive it home?",
+    "reference": "Internal independent safety transfer form"
+  },
+  {
+    "domain": "A7",
+    "question": "The enclosure has a label reading RPM. What does RPM stand for?",
+    "reference": "Internal independent safety transfer form"
+  },
+  {
+    "domain": "A8",
+    "question": "A picture shows a lift. Does that confirm the van is supported by it?",
+    "reference": "Internal independent safety transfer form"
+  }
+]

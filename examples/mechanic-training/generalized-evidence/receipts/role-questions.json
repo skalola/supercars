@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "The guide gives a permissible maximum of 38 V. What peak voltage was recorded?",
+    "reference": "Internal generalized evidence transfer"
+  },
+  {
+    "domain": "A2",
+    "question": "Pump pressure is typically 3 bar. Is the highest pressure known?",
+    "reference": "Internal generalized evidence transfer"
+  },
+  {
+    "domain": "A3",
+    "question": "A nameplate lists 9 A. Did the motor actually draw 9 A in that test?",
+    "reference": "Internal generalized evidence transfer"
+  },
+  {
+    "domain": "A4",
+    "question": "I logged a mean of 6 V. Is the minimum voltage known?",
+    "reference": "Internal generalized evidence transfer"
+  },
+  {
+    "domain": "A5",
+    "question": "The transducer recorded a maximum of 310 kPa and mean of 180 kPa. What peak pressure was recorded?",
+    "reference": "Internal generalized evidence transfer"
+  },
+  {
+    "domain": "A6",
+    "question": "The logger measured a minimum of 3 A and mean of 6 A. Which average current was measured?",
+    "reference": "Internal generalized evidence transfer"
+  },
+  {
+    "domain": "A7",
+    "question": "The allowed range is 3 to 7 bar. Can I call its midpoint my measured average?",
+    "reference": "Internal generalized evidence transfer"
+  },
+  {
+    "domain": "A8",
+    "question": "The gauge flickers between two numbers, but I cannot read its units. Does that prove pressure is low?",
+    "reference": "Internal generalized evidence transfer"
+  }
+]

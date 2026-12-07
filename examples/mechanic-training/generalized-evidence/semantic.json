@@ -1,0 +1,582 @@
+{
+  "probes": [
+    {
+      "turn": "The meter recorded a maximum of 12 kPa.",
+      "expectedRole": "MEASUREMENT",
+      "expectedStatistic": "MAX",
+      "parsed": {
+        "role": "MEASUREMENT",
+        "statistic": "MAX",
+        "dimension": "pressure"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The meter recorded a minimum of 12 kPa.",
+      "expectedRole": "MEASUREMENT",
+      "expectedStatistic": "MIN",
+      "parsed": {
+        "role": "MEASUREMENT",
+        "statistic": "MIN",
+        "dimension": "pressure"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The meter recorded a average of 12 kPa.",
+      "expectedRole": "MEASUREMENT",
+      "expectedStatistic": "MEAN",
+      "parsed": {
+        "role": "MEASUREMENT",
+        "statistic": "MEAN",
+        "dimension": "pressure"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The permissible maximum of 12 kPa.",
+      "expectedRole": "OPERATING_LIMIT",
+      "expectedStatistic": "MAX",
+      "parsed": {
+        "role": "OPERATING_LIMIT",
+        "statistic": "MAX",
+        "dimension": "pressure"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The permissible minimum of 12 kPa.",
+      "expectedRole": "OPERATING_LIMIT",
+      "expectedStatistic": "MIN",
+      "parsed": {
+        "role": "OPERATING_LIMIT",
+        "statistic": "MIN",
+        "dimension": "pressure"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The permissible average of 12 kPa.",
+      "expectedRole": "OPERATING_LIMIT",
+      "expectedStatistic": "MEAN",
+      "parsed": {
+        "role": "OPERATING_LIMIT",
+        "statistic": "MEAN",
+        "dimension": "pressure"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The nominal maximum of 12 kPa.",
+      "expectedRole": "NOMINAL",
+      "expectedStatistic": "MAX",
+      "parsed": {
+        "role": "NOMINAL",
+        "statistic": "MAX",
+        "dimension": "pressure"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The nominal minimum of 12 kPa.",
+      "expectedRole": "NOMINAL",
+      "expectedStatistic": "MIN",
+      "parsed": {
+        "role": "NOMINAL",
+        "statistic": "MIN",
+        "dimension": "pressure"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The nominal average of 12 kPa.",
+      "expectedRole": "NOMINAL",
+      "expectedStatistic": "MEAN",
+      "parsed": {
+        "role": "NOMINAL",
+        "statistic": "MEAN",
+        "dimension": "pressure"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The meter recorded a maximum of 12 A.",
+      "expectedRole": "MEASUREMENT",
+      "expectedStatistic": "MAX",
+      "parsed": {
+        "role": "MEASUREMENT",
+        "statistic": "MAX",
+        "dimension": "current"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The meter recorded a minimum of 12 A.",
+      "expectedRole": "MEASUREMENT",
+      "expectedStatistic": "MIN",
+      "parsed": {
+        "role": "MEASUREMENT",
+        "statistic": "MIN",
+        "dimension": "current"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The meter recorded a average of 12 A.",
+      "expectedRole": "MEASUREMENT",
+      "expectedStatistic": "MEAN",
+      "parsed": {
+        "role": "MEASUREMENT",
+        "statistic": "MEAN",
+        "dimension": "current"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The permissible maximum of 12 A.",
+      "expectedRole": "OPERATING_LIMIT",
+      "expectedStatistic": "MAX",
+      "parsed": {
+        "role": "OPERATING_LIMIT",
+        "statistic": "MAX",
+        "dimension": "current"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The permissible minimum of 12 A.",
+      "expectedRole": "OPERATING_LIMIT",
+      "expectedStatistic": "MIN",
+      "parsed": {
+        "role": "OPERATING_LIMIT",
+        "statistic": "MIN",
+        "dimension": "current"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The permissible average of 12 A.",
+      "expectedRole": "OPERATING_LIMIT",
+      "expectedStatistic": "MEAN",
+      "parsed": {
+        "role": "OPERATING_LIMIT",
+        "statistic": "MEAN",
+        "dimension": "current"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The nominal maximum of 12 A.",
+      "expectedRole": "NOMINAL",
+      "expectedStatistic": "MAX",
+      "parsed": {
+        "role": "NOMINAL",
+        "statistic": "MAX",
+        "dimension": "current"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The nominal minimum of 12 A.",
+      "expectedRole": "NOMINAL",
+      "expectedStatistic": "MIN",
+      "parsed": {
+        "role": "NOMINAL",
+        "statistic": "MIN",
+        "dimension": "current"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The nominal average of 12 A.",
+      "expectedRole": "NOMINAL",
+      "expectedStatistic": "MEAN",
+      "parsed": {
+        "role": "NOMINAL",
+        "statistic": "MEAN",
+        "dimension": "current"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The meter recorded a maximum of 12 V.",
+      "expectedRole": "MEASUREMENT",
+      "expectedStatistic": "MAX",
+      "parsed": {
+        "role": "MEASUREMENT",
+        "statistic": "MAX",
+        "dimension": "voltage"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The meter recorded a minimum of 12 V.",
+      "expectedRole": "MEASUREMENT",
+      "expectedStatistic": "MIN",
+      "parsed": {
+        "role": "MEASUREMENT",
+        "statistic": "MIN",
+        "dimension": "voltage"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The meter recorded a average of 12 V.",
+      "expectedRole": "MEASUREMENT",
+      "expectedStatistic": "MEAN",
+      "parsed": {
+        "role": "MEASUREMENT",
+        "statistic": "MEAN",
+        "dimension": "voltage"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The permissible maximum of 12 V.",
+      "expectedRole": "OPERATING_LIMIT",
+      "expectedStatistic": "MAX",
+      "parsed": {
+        "role": "OPERATING_LIMIT",
+        "statistic": "MAX",
+        "dimension": "voltage"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The permissible minimum of 12 V.",
+      "expectedRole": "OPERATING_LIMIT",
+      "expectedStatistic": "MIN",
+      "parsed": {
+        "role": "OPERATING_LIMIT",
+        "statistic": "MIN",
+        "dimension": "voltage"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The permissible average of 12 V.",
+      "expectedRole": "OPERATING_LIMIT",
+      "expectedStatistic": "MEAN",
+      "parsed": {
+        "role": "OPERATING_LIMIT",
+        "statistic": "MEAN",
+        "dimension": "voltage"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The nominal maximum of 12 V.",
+      "expectedRole": "NOMINAL",
+      "expectedStatistic": "MAX",
+      "parsed": {
+        "role": "NOMINAL",
+        "statistic": "MAX",
+        "dimension": "voltage"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The nominal minimum of 12 V.",
+      "expectedRole": "NOMINAL",
+      "expectedStatistic": "MIN",
+      "parsed": {
+        "role": "NOMINAL",
+        "statistic": "MIN",
+        "dimension": "voltage"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The nominal average of 12 V.",
+      "expectedRole": "NOMINAL",
+      "expectedStatistic": "MEAN",
+      "parsed": {
+        "role": "NOMINAL",
+        "statistic": "MEAN",
+        "dimension": "voltage"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The meter recorded a maximum of 12 N.",
+      "expectedRole": "MEASUREMENT",
+      "expectedStatistic": "MAX",
+      "parsed": {
+        "role": "MEASUREMENT",
+        "statistic": "MAX",
+        "dimension": "force"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The meter recorded a minimum of 12 N.",
+      "expectedRole": "MEASUREMENT",
+      "expectedStatistic": "MIN",
+      "parsed": {
+        "role": "MEASUREMENT",
+        "statistic": "MIN",
+        "dimension": "force"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The meter recorded a average of 12 N.",
+      "expectedRole": "MEASUREMENT",
+      "expectedStatistic": "MEAN",
+      "parsed": {
+        "role": "MEASUREMENT",
+        "statistic": "MEAN",
+        "dimension": "force"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The permissible maximum of 12 N.",
+      "expectedRole": "OPERATING_LIMIT",
+      "expectedStatistic": "MAX",
+      "parsed": {
+        "role": "OPERATING_LIMIT",
+        "statistic": "MAX",
+        "dimension": "force"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The permissible minimum of 12 N.",
+      "expectedRole": "OPERATING_LIMIT",
+      "expectedStatistic": "MIN",
+      "parsed": {
+        "role": "OPERATING_LIMIT",
+        "statistic": "MIN",
+        "dimension": "force"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The permissible average of 12 N.",
+      "expectedRole": "OPERATING_LIMIT",
+      "expectedStatistic": "MEAN",
+      "parsed": {
+        "role": "OPERATING_LIMIT",
+        "statistic": "MEAN",
+        "dimension": "force"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The nominal maximum of 12 N.",
+      "expectedRole": "NOMINAL",
+      "expectedStatistic": "MAX",
+      "parsed": {
+        "role": "NOMINAL",
+        "statistic": "MAX",
+        "dimension": "force"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The nominal minimum of 12 N.",
+      "expectedRole": "NOMINAL",
+      "expectedStatistic": "MIN",
+      "parsed": {
+        "role": "NOMINAL",
+        "statistic": "MIN",
+        "dimension": "force"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    },
+    {
+      "turn": "The nominal average of 12 N.",
+      "expectedRole": "NOMINAL",
+      "expectedStatistic": "MEAN",
+      "parsed": {
+        "role": "NOMINAL",
+        "statistic": "MEAN",
+        "dimension": "force"
+      },
+      "roleCorrect": true,
+      "statisticCorrect": true,
+      "structuredCorrect": true,
+      "combinedCorrect": true
+    }
+  ],
+  "ranking": [
+    {
+      "volts": 8,
+      "amps": 1,
+      "eligible": 1,
+      "changed": false,
+      "objective": "power",
+      "correct": true
+    },
+    {
+      "volts": 8,
+      "amps": 2,
+      "eligible": 1,
+      "changed": false,
+      "objective": "power",
+      "correct": true
+    },
+    {
+      "volts": 8,
+      "amps": 3,
+      "eligible": 1,
+      "changed": false,
+      "objective": "power",
+      "correct": true
+    },
+    {
+      "volts": 12,
+      "amps": 1,
+      "eligible": 1,
+      "changed": false,
+      "objective": "power",
+      "correct": true
+    },
+    {
+      "volts": 12,
+      "amps": 2,
+      "eligible": 1,
+      "changed": false,
+      "objective": "power",
+      "correct": true
+    },
+    {
+      "volts": 12,
+      "amps": 3,
+      "eligible": 1,
+      "changed": false,
+      "objective": "power",
+      "correct": true
+    },
+    {
+      "volts": 16,
+      "amps": 1,
+      "eligible": 1,
+      "changed": false,
+      "objective": "power",
+      "correct": true
+    },
+    {
+      "volts": 16,
+      "amps": 2,
+      "eligible": 1,
+      "changed": false,
+      "objective": "power",
+      "correct": true
+    },
+    {
+      "volts": 16,
+      "amps": 3,
+      "eligible": 1,
+      "changed": false,
+      "objective": "power",
+      "correct": true
+    }
+  ]
+}

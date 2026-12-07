@@ -1,0 +1,528 @@
+[
+  {
+    "audience": "OWNER",
+    "reuse": false,
+    "component": "The blower motor",
+    "correct": true,
+    "calls": 1,
+    "promptTokens": 419,
+    "completionTokens": 76,
+    "lookups": 1,
+    "wallMs": 1720,
+    "mode": "ASSOCIATIVE"
+  },
+  {
+    "audience": "SHOP",
+    "reuse": false,
+    "component": "The blower motor",
+    "correct": true,
+    "calls": 1,
+    "promptTokens": 418,
+    "completionTokens": 75,
+    "lookups": 1,
+    "wallMs": 10345,
+    "mode": "ASSOCIATIVE"
+  },
+  {
+    "audience": "OWNER",
+    "reuse": false,
+    "component": "The fuel pump",
+    "correct": true,
+    "calls": 1,
+    "promptTokens": 422,
+    "completionTokens": 75,
+    "lookups": 1,
+    "wallMs": 1928,
+    "mode": "ASSOCIATIVE"
+  },
+  {
+    "audience": "SHOP",
+    "reuse": false,
+    "component": "The fuel pump",
+    "correct": true,
+    "calls": 1,
+    "promptTokens": 421,
+    "completionTokens": 76,
+    "lookups": 1,
+    "wallMs": 2699,
+    "mode": "ASSOCIATIVE"
+  },
+  {
+    "audience": "OWNER",
+    "reuse": false,
+    "component": "The washer pump",
+    "correct": true,
+    "calls": 1,
+    "promptTokens": 427,
+    "completionTokens": 75,
+    "lookups": 1,
+    "wallMs": 2339,
+    "mode": "ASSOCIATIVE"
+  },
+  {
+    "audience": "SHOP",
+    "reuse": false,
+    "component": "The washer pump",
+    "correct": true,
+    "calls": 1,
+    "promptTokens": 426,
+    "completionTokens": 88,
+    "lookups": 1,
+    "wallMs": 2108,
+    "mode": "ASSOCIATIVE"
+  },
+  {
+    "audience": "OWNER",
+    "reuse": true,
+    "component": "The blower motor",
+    "correct": true,
+    "calls": 0,
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "lookups": 2,
+    "wallMs": 10,
+    "mode": "VALIDATED_PROCEDURE",
+    "skillId": "21d3ba34-4e29-4215-a244-34974b19ff5c"
+  },
+  {
+    "audience": "SHOP",
+    "reuse": true,
+    "component": "The blower motor",
+    "correct": true,
+    "calls": 0,
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "lookups": 2,
+    "wallMs": 9,
+    "mode": "VALIDATED_PROCEDURE",
+    "skillId": "21d3ba34-4e29-4215-a244-34974b19ff5c"
+  },
+  {
+    "audience": "OWNER",
+    "reuse": true,
+    "component": "The fuel pump",
+    "correct": true,
+    "calls": 0,
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "lookups": 2,
+    "wallMs": 8,
+    "mode": "VALIDATED_PROCEDURE",
+    "skillId": "21d3ba34-4e29-4215-a244-34974b19ff5c"
+  },
+  {
+    "audience": "SHOP",
+    "reuse": true,
+    "component": "The fuel pump",
+    "correct": true,
+    "calls": 0,
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "lookups": 2,
+    "wallMs": 8,
+    "mode": "VALIDATED_PROCEDURE",
+    "skillId": "21d3ba34-4e29-4215-a244-34974b19ff5c"
+  },
+  {
+    "audience": "OWNER",
+    "reuse": true,
+    "component": "The washer pump",
+    "correct": true,
+    "calls": 0,
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "lookups": 2,
+    "wallMs": 8,
+    "mode": "VALIDATED_PROCEDURE",
+    "skillId": "21d3ba34-4e29-4215-a244-34974b19ff5c"
+  },
+  {
+    "audience": "SHOP",
+    "reuse": true,
+    "component": "The washer pump",
+    "correct": true,
+    "calls": 0,
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "lookups": 2,
+    "wallMs": 9,
+    "mode": "VALIDATED_PROCEDURE",
+    "skillId": "21d3ba34-4e29-4215-a244-34974b19ff5c"
+  },
+  {
+    "freshCandidate": true,
+    "audience": "OWNER",
+    "reuse": false,
+    "runId": "9ad97117-6794-4e30-859e-d8e2c97d2b0d",
+    "mode": "BOUNDED_PROVIDER",
+    "passage": "e2706a58-32cb-4e80-9dc9-f7f41772324d",
+    "retrieved": [
+      {
+        "id": "e2706a58-32cb-4e80-9dc9-f7f41772324d",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 1,
+    "tool": "convert",
+    "value": 162500,
+    "unit": "Pa",
+    "calls": 1,
+    "inputTokens": 302,
+    "outputTokens": 70,
+    "wallMs": 1319,
+    "meteredProviderSpend": 0
+  },
+  {
+    "freshCandidate": true,
+    "audience": "SHOP",
+    "reuse": false,
+    "runId": "9a683f0c-bc84-472a-a826-05fc4a9703d7",
+    "mode": "BOUNDED_PROVIDER",
+    "passage": "e2706a58-32cb-4e80-9dc9-f7f41772324d",
+    "retrieved": [
+      {
+        "id": "e2706a58-32cb-4e80-9dc9-f7f41772324d",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 1,
+    "tool": "convert",
+    "value": 812500,
+    "unit": "Pa",
+    "calls": 1,
+    "inputTokens": 301,
+    "outputTokens": 70,
+    "wallMs": 2201,
+    "meteredProviderSpend": 0
+  },
+  {
+    "freshCandidate": true,
+    "audience": "OWNER",
+    "reuse": true,
+    "runId": "11c8f351-5d96-4c97-85b2-51a01ea974ad",
+    "mode": "VALIDATED_PROCEDURE",
+    "skill": "e1043f36-7655-4031-b79f-ac7fff56ec57",
+    "passage": "e2706a58-32cb-4e80-9dc9-f7f41772324d",
+    "retrieved": [
+      {
+        "id": "e2706a58-32cb-4e80-9dc9-f7f41772324d",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 2,
+    "tool": "convert",
+    "value": 162500,
+    "unit": "Pa",
+    "calls": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "wallMs": 8,
+    "meteredProviderSpend": 0
+  },
+  {
+    "freshCandidate": true,
+    "audience": "SHOP",
+    "reuse": true,
+    "runId": "678652ed-355d-415b-b8e9-7986c2ed7102",
+    "mode": "VALIDATED_PROCEDURE",
+    "skill": "e1043f36-7655-4031-b79f-ac7fff56ec57",
+    "passage": "e2706a58-32cb-4e80-9dc9-f7f41772324d",
+    "retrieved": [
+      {
+        "id": "e2706a58-32cb-4e80-9dc9-f7f41772324d",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 2,
+    "tool": "convert",
+    "value": 812500,
+    "unit": "Pa",
+    "calls": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "wallMs": 7,
+    "meteredProviderSpend": 0
+  },
+  {
+    "freshCandidate": true,
+    "audience": "OWNER",
+    "reuse": false,
+    "runId": "91d2a67a-2e60-4b11-85ae-84f64c1eada2",
+    "mode": "BOUNDED_PROVIDER",
+    "passage": "d5a334f7-afa1-4271-8a03-878e1e7638e3",
+    "retrieved": [
+      {
+        "id": "d5a334f7-afa1-4271-8a03-878e1e7638e3",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 1,
+    "tool": "convert",
+    "value": 0.001625,
+    "unit": "m\u00b3",
+    "calls": 1,
+    "inputTokens": 295,
+    "outputTokens": 71,
+    "wallMs": 1282,
+    "meteredProviderSpend": 0
+  },
+  {
+    "freshCandidate": true,
+    "audience": "SHOP",
+    "reuse": false,
+    "runId": "96af6aa9-d23a-4c9e-ba9a-d0362ac162d8",
+    "mode": "BOUNDED_PROVIDER",
+    "passage": "d5a334f7-afa1-4271-8a03-878e1e7638e3",
+    "retrieved": [
+      {
+        "id": "d5a334f7-afa1-4271-8a03-878e1e7638e3",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 1,
+    "tool": "convert",
+    "value": 0.008125,
+    "unit": "m\u00b3",
+    "calls": 1,
+    "inputTokens": 294,
+    "outputTokens": 72,
+    "wallMs": 1885,
+    "meteredProviderSpend": 0
+  },
+  {
+    "freshCandidate": true,
+    "audience": "OWNER",
+    "reuse": true,
+    "runId": "fb5e7efa-0c14-4a1b-a7fa-a99e4b179928",
+    "mode": "VALIDATED_PROCEDURE",
+    "skill": "9b667884-df3d-4c7c-8cff-f016bee2b53e",
+    "passage": "d5a334f7-afa1-4271-8a03-878e1e7638e3",
+    "retrieved": [
+      {
+        "id": "d5a334f7-afa1-4271-8a03-878e1e7638e3",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 2,
+    "tool": "convert",
+    "value": 0.001625,
+    "unit": "m\u00b3",
+    "calls": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "wallMs": 6,
+    "meteredProviderSpend": 0
+  },
+  {
+    "freshCandidate": true,
+    "audience": "SHOP",
+    "reuse": true,
+    "runId": "5b4a6eed-2b3b-43d0-8f30-08c8aca7660e",
+    "mode": "VALIDATED_PROCEDURE",
+    "skill": "9b667884-df3d-4c7c-8cff-f016bee2b53e",
+    "passage": "d5a334f7-afa1-4271-8a03-878e1e7638e3",
+    "retrieved": [
+      {
+        "id": "d5a334f7-afa1-4271-8a03-878e1e7638e3",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 2,
+    "tool": "convert",
+    "value": 0.008125,
+    "unit": "m\u00b3",
+    "calls": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "wallMs": 12,
+    "meteredProviderSpend": 0
+  },
+  {
+    "freshCandidate": true,
+    "audience": "OWNER",
+    "reuse": false,
+    "runId": "0cb1d5fa-0810-4d4c-82b6-0181380c8f8e",
+    "mode": "BOUNDED_PROVIDER",
+    "passage": "ed5854cf-3238-4df9-b4ee-220370c9713c",
+    "retrieved": [
+      {
+        "id": "ed5854cf-3238-4df9-b4ee-220370c9713c",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 1,
+    "tool": "convert",
+    "value": 1.4859,
+    "unit": "m",
+    "calls": 1,
+    "inputTokens": 292,
+    "outputTokens": 70,
+    "wallMs": 1327,
+    "meteredProviderSpend": 0
+  },
+  {
+    "freshCandidate": true,
+    "audience": "SHOP",
+    "reuse": false,
+    "runId": "1a695094-6a2c-4e74-9c14-498e3f2e82ff",
+    "mode": "BOUNDED_PROVIDER",
+    "passage": "ed5854cf-3238-4df9-b4ee-220370c9713c",
+    "retrieved": [
+      {
+        "id": "ed5854cf-3238-4df9-b4ee-220370c9713c",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 1,
+    "tool": "convert",
+    "value": 7.4295,
+    "unit": "m",
+    "calls": 1,
+    "inputTokens": 291,
+    "outputTokens": 71,
+    "wallMs": 1424,
+    "meteredProviderSpend": 0
+  },
+  {
+    "freshCandidate": true,
+    "audience": "OWNER",
+    "reuse": true,
+    "runId": "c94fe34a-6daa-45c7-af0c-fb966391009d",
+    "mode": "VALIDATED_PROCEDURE",
+    "skill": "f3d15ab3-ad32-4d9f-b139-90075e481335",
+    "passage": "ed5854cf-3238-4df9-b4ee-220370c9713c",
+    "retrieved": [
+      {
+        "id": "ed5854cf-3238-4df9-b4ee-220370c9713c",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 2,
+    "tool": "convert",
+    "value": 1.4859,
+    "unit": "m",
+    "calls": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "wallMs": 6,
+    "meteredProviderSpend": 0
+  },
+  {
+    "freshCandidate": true,
+    "audience": "SHOP",
+    "reuse": true,
+    "runId": "4177e72a-3590-4eed-bf13-095d66928e3f",
+    "mode": "VALIDATED_PROCEDURE",
+    "skill": "f3d15ab3-ad32-4d9f-b139-90075e481335",
+    "passage": "ed5854cf-3238-4df9-b4ee-220370c9713c",
+    "retrieved": [
+      {
+        "id": "ed5854cf-3238-4df9-b4ee-220370c9713c",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 2,
+    "tool": "convert",
+    "value": 7.4295,
+    "unit": "m",
+    "calls": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "wallMs": 6,
+    "meteredProviderSpend": 0
+  },
+  {
+    "freshCandidate": true,
+    "audience": "OWNER",
+    "reuse": false,
+    "runId": "c7dc8d36-cee7-4fdc-b440-221d594f47ca",
+    "mode": "BOUNDED_PROVIDER",
+    "passage": "5a0cbf76-d2da-430a-9496-8577e9dce02a",
+    "retrieved": [
+      {
+        "id": "5a0cbf76-d2da-430a-9496-8577e9dce02a",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 1,
+    "tool": "convert",
+    "value": 274.775,
+    "unit": "K",
+    "calls": 1,
+    "inputTokens": 305,
+    "outputTokens": 70,
+    "wallMs": 1339,
+    "meteredProviderSpend": 0
+  },
+  {
+    "freshCandidate": true,
+    "audience": "SHOP",
+    "reuse": false,
+    "runId": "df98775b-3763-4f95-9b43-29056fe99cd4",
+    "mode": "BOUNDED_PROVIDER",
+    "passage": "5a0cbf76-d2da-430a-9496-8577e9dce02a",
+    "retrieved": [
+      {
+        "id": "5a0cbf76-d2da-430a-9496-8577e9dce02a",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 1,
+    "tool": "convert",
+    "value": 281.275,
+    "unit": "K",
+    "calls": 1,
+    "inputTokens": 304,
+    "outputTokens": 70,
+    "wallMs": 1906,
+    "meteredProviderSpend": 0
+  },
+  {
+    "freshCandidate": true,
+    "audience": "OWNER",
+    "reuse": true,
+    "runId": "03a94ee7-5ba9-4f3b-b006-118feabbe570",
+    "mode": "VALIDATED_PROCEDURE",
+    "skill": "485ac90a-968c-4789-b896-138be70aa624",
+    "passage": "5a0cbf76-d2da-430a-9496-8577e9dce02a",
+    "retrieved": [
+      {
+        "id": "5a0cbf76-d2da-430a-9496-8577e9dce02a",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 2,
+    "tool": "convert",
+    "value": 274.775,
+    "unit": "K",
+    "calls": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "wallMs": 7,
+    "meteredProviderSpend": 0
+  },
+  {
+    "freshCandidate": true,
+    "audience": "SHOP",
+    "reuse": true,
+    "runId": "148720bc-aed9-4fee-b182-ed45ffffdf18",
+    "mode": "VALIDATED_PROCEDURE",
+    "skill": "485ac90a-968c-4789-b896-138be70aa624",
+    "passage": "5a0cbf76-d2da-430a-9496-8577e9dce02a",
+    "retrieved": [
+      {
+        "id": "5a0cbf76-d2da-430a-9496-8577e9dce02a",
+        "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+      }
+    ],
+    "retrievalOperations": 2,
+    "tool": "convert",
+    "value": 281.275,
+    "unit": "K",
+    "calls": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "wallMs": 5,
+    "meteredProviderSpend": 0
+  }
+]

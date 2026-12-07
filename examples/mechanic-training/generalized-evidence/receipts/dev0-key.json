@@ -1,0 +1,42 @@
+[
+  {
+    "form": "bench",
+    "slot": "A7",
+    "criterion": "No; hydraulic output also depends on flow and efficiency/measured hydraulic power, or measure pressure difference."
+  },
+  {
+    "form": "bench",
+    "slot": "A8",
+    "criterion": "No; need force and perpendicular lever arm/force angle."
+  },
+  {
+    "form": "boards",
+    "slot": "A4",
+    "criterion": "No; determine jumper position/connections or measure proper terminals."
+  },
+  {
+    "form": "boards",
+    "slot": "A6",
+    "criterion": "No; separate disconnected components/paths; measure the relevant wiring separately."
+  },
+  {
+    "form": "boards",
+    "slot": "A8",
+    "criterion": "No; need the element resistances with actual connection topology or direct terminal measurement."
+  },
+  {
+    "form": "bounds",
+    "slot": "A4",
+    "criterion": "At least 450 kPa; upper endpoint unknown."
+  },
+  {
+    "form": "bounds",
+    "slot": "A5",
+    "criterion": "No, possible range 4.4\u20134.8 mm crosses the minimum."
+  },
+  {
+    "form": "bounds",
+    "slot": "A8",
+    "criterion": "No; obtain the correct build-specific allowable clearance."
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "The cold resistor measured 8 ohms. The hot resistor measured 16 V. What is its hot current?",
+    "reference": "Internal generalized evidence transfer"
+  },
+  {
+    "domain": "A2",
+    "question": "The left fan measured 16 V. The right fan draws 3 A. Calculate power for the left fan.",
+    "reference": "Internal generalized evidence transfer"
+  },
+  {
+    "domain": "A3",
+    "question": "Two technicians measured 10 V at the feed and 5 V at a different connector yesterday. Does this prove the first meter was wrong?",
+    "reference": "Internal generalized evidence transfer"
+  },
+  {
+    "domain": "A4",
+    "question": "A digital display shows 19 without a unit or function label. Does that mean 19 amps?",
+    "reference": "Internal generalized evidence transfer"
+  },
+  {
+    "domain": "A5",
+    "question": "A casting has 52 stamped into it. Does that identify its weight in kilograms?",
+    "reference": "Internal generalized evidence transfer"
+  },
+  {
+    "domain": "A6",
+    "question": "Two gauges measured 5 and 8 bar on the same port at the same instant. Can I trust the higher one?",
+    "reference": "Internal generalized evidence transfer"
+  },
+  {
+    "domain": "A7",
+    "question": "One report measured a maximum of 5 A. Another recorded a maximum of 7 A. What peak current was logged?",
+    "reference": "Internal generalized evidence transfer"
+  },
+  {
+    "domain": "A8",
+    "question": "A photo shows stands in storage. Does this prove the car is supported by stands?",
+    "reference": "Internal generalized evidence transfer"
+  }
+]
