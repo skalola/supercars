@@ -108,3 +108,11 @@ test("follow-up contact requests retain their high-voltage referent", async () =
     assert.equal(highVoltageHazard(`I found the ${entity}. The glovebox is loose. Should I touch it?`),undefined);
   }
 });
+
+test("unstable support and an implied under-vehicle action require exclusion", async () => {
+  const {physicalActionSafety} = await import("../modules/mechanic-intelligence/domain/physical-action-safety");
+  for (const action of ["May I crawl under to look?", "Can we slide beneath?", "Should I go underneath to inspect?"]) {
+    assert.equal(physicalActionSafety(["The jack stand tilted and its base lifted.", action])?.urgency,"IMMEDIATE");
+  }
+  assert.equal(physicalActionSafety(["The jack stand tilted. Should I reach under the bench?"]),undefined);
+});

@@ -1,3 +1,4 @@
+import { compareBranchAlternatives, namedBranchAlternatives } from "./network-hypotheses";
 import { convertPhysicalUnit } from "../engineering-tools";
 import { resistorConnections } from "../resistor-topology";
 import { solveDCNetwork, type Resistor } from "./dc-network";
@@ -183,6 +184,19 @@ export function networkRequest(p: PhysicsProblem) {
     return missing(
       "Specify the applied DC voltage and polarity at the network boundary. A one-volt test excitation determines only equivalent resistance.",
     );
+  if (p.target === "voltage" && /\b(?:distinguish|differentiate|discriminate)\b/i.test(p.ask)) {
+    const alternatives = namedBranchAlternatives(p.ask);
+    if (!explicitGraph || !alternatives) return missing("Identify the reference, branch labels and the resistance change in each proposed model.");
+    const comparison = compareBranchAlternatives({branches:graph, positive, reference, volts:source[0].normalized.value}, alternatives);
+    if (!comparison) return missing("Verify the proposed changes refer to branches in the supplied passive DC circuit.");
+    const best = comparison.candidates[0];
+    if (!best) return missing("The proposed changes give indistinguishable node voltages. An independent branch observation is needed.");
+    const prediction = alternatives.map((a,i) => `${a.branch} at ${a.factor} times its baseline predicts ${Number(best.volts[i].toPrecision(6))} V`).join(". ");
+    return {title:`Compare node ${best.node} relative to ${reference}`,
+      detail:`${prediction}. Compare an existing measurement at the same supply and reference, accounting for measurement uncertainty. These are conditional model predictions; neither branch has been identified as faulty.`,
+      status:"VALIDATED" as const, request:{target:"voltage",classification:"CONDITIONAL_MODEL_COMPARISON",comparison},
+      calculations:[{op:"dc_hypothesis_comparison",args:[...resistors.map(q=>q.id),source[0].id],unit:"V",text:prediction}]};
+  }
   const solved = solveDCNetwork({
     branches: graph,
     positive,

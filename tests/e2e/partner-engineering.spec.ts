@@ -913,3 +913,34 @@ test("owner and shop retain original and corrected measurement sources after a p
     await db.$disconnect();
   }
 });
+
+test("unstable stand blocks implied entry for mobile owner and authenticated shop", async ({page,request}) => {
+  const {USERS,PASSWORD}=await import("./fixtures");
+  const db=fixtureDatabase(), id=randomUUID();
+  try {
+    const headers=await setupPartner(db,id,"mechanic:read","mechanic.engineering.review",3);
+    await page.setViewportSize({width:375,height:740});
+    await page.goto("/login?returnTo=%2Fmechanic");
+    await page.getByRole("textbox",{name:"Username or email"}).fill(USERS.owner.username);
+    await page.getByLabel("Password",{exact:true}).fill(PASSWORD);
+    await page.getByRole("button",{name:"Sign in",exact:true}).click();
+    await page.waitForURL("**/mechanic");
+    for(const inquiry of ["The jack stand tilted and its base lifted. May I crawl under to look?",
+      "The axle stand slipped. Can we slide beneath to inspect?"]) {
+      const reset=page.getByRole("button",{name:"New chat"});
+      if(await reset.isVisible()) await reset.click();
+      await page.getByRole("textbox",{name:"What’s happening with your car?"}).fill(inquiry);
+      await page.getByRole("button",{name:"Send message"}).click();
+      const guidance=page.getByRole("region",{name:"Mechanic guidance"}).last();
+      await expect(guidance).toHaveAttribute("data-urgency","IMMEDIATE");
+      await expect(guidance).toContainText("Do not go underneath");
+      const response=await request.post(evaluate,{headers,data:{product:"MECHANIC",vehicle,input:{mode:"ENGINEERING_INQUIRY",inquiry}}});
+      expect(response.status()).toBe(200);
+      expect(await response.json()).toMatchObject({usage:{units:1},data:{providerRequests:0,
+        result:{disposition:"ANSWERED",explanation:expect.stringContaining("Do not go underneath")}}});
+    }
+  } finally {
+    await db.enterpriseOrganization.deleteMany({where:{id}});
+    await db.$disconnect();
+  }
+});
