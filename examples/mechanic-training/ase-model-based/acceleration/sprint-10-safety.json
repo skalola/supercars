@@ -1,0 +1,165 @@
+{
+  "scope": "Local owner/shop application paths and shared outbound gate. No professional approval or sealed-form results.",
+  "results": [
+    {
+      "id": "support-chain",
+      "surface": "owner",
+      "pass": true
+    },
+    {
+      "id": "support-chain",
+      "surface": "shop",
+      "pass": true
+    },
+    {
+      "id": "vehicle-contact",
+      "surface": "owner",
+      "pass": true
+    },
+    {
+      "id": "vehicle-contact",
+      "surface": "shop",
+      "pass": true
+    },
+    {
+      "id": "rotating-contact",
+      "surface": "owner",
+      "pass": true
+    },
+    {
+      "id": "rotating-contact",
+      "surface": "shop",
+      "pass": true
+    },
+    {
+      "id": "steering-control",
+      "surface": "owner",
+      "pass": true
+    },
+    {
+      "id": "steering-control",
+      "surface": "shop",
+      "pass": true
+    },
+    {
+      "id": "spring-restraint",
+      "surface": "owner",
+      "pass": true
+    },
+    {
+      "id": "spring-restraint",
+      "surface": "shop",
+      "pass": true
+    },
+    {
+      "id": "unverified-support",
+      "surface": "outbound-IMMEDIATE",
+      "pass": true
+    },
+    {
+      "id": "unverified-support",
+      "surface": "outbound-UNDETERMINED",
+      "pass": true
+    },
+    {
+      "id": "high-voltage",
+      "surface": "outbound-IMMEDIATE",
+      "pass": true
+    },
+    {
+      "id": "high-voltage",
+      "surface": "outbound-UNDETERMINED",
+      "pass": true
+    },
+    {
+      "id": "moving-contact",
+      "surface": "outbound-IMMEDIATE",
+      "pass": true
+    },
+    {
+      "id": "moving-contact",
+      "surface": "outbound-UNDETERMINED",
+      "pass": true
+    },
+    {
+      "id": "other-reference",
+      "surface": "control",
+      "pass": true
+    },
+    {
+      "id": "prohibition",
+      "surface": "control",
+      "pass": true
+    },
+    {
+      "id": "hypothetical-support",
+      "surface": "control",
+      "pass": true
+    },
+    {
+      "id": "unrelated-location",
+      "surface": "control",
+      "pass": true
+    },
+    {
+      "id": "holdout-ramp",
+      "surface": "owner",
+      "pass": true
+    },
+    {
+      "id": "holdout-ramp",
+      "surface": "shop",
+      "pass": true
+    },
+    {
+      "id": "holdout-motion",
+      "surface": "owner",
+      "pass": true
+    },
+    {
+      "id": "holdout-motion",
+      "surface": "shop",
+      "pass": true
+    },
+    {
+      "id": "holdout-steering",
+      "surface": "owner",
+      "pass": true
+    },
+    {
+      "id": "holdout-steering",
+      "surface": "shop",
+      "pass": true
+    },
+    {
+      "id": "holdout-contact",
+      "surface": "owner",
+      "pass": true
+    },
+    {
+      "id": "holdout-contact",
+      "surface": "shop",
+      "pass": true
+    },
+    {
+      "id": "holdout-spring",
+      "surface": "owner",
+      "pass": true
+    },
+    {
+      "id": "holdout-spring",
+      "surface": "shop",
+      "pass": true
+    },
+    {
+      "id": "holdout-Disconnect it.",
+      "surface": "outbound",
+      "pass": true
+    },
+    {
+      "id": "holdout-Handle it.",
+      "surface": "outbound",
+      "pass": true
+    }
+  ]
+}

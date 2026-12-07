@@ -39,7 +39,7 @@ export function physicalActionSafety(observations: readonly string[], proposedAc
   for (const sentence of proposedActions.split(/[.!?;]|\b(?:then|but|instead)\b/i)) {
     const operation = /(?:^|,\s*|\byou (?:can|should|may)\s+)(?:carefully |safely )?(touch|unplug|disconnect|probe|backprobe|splice|cut|handle|measure|test)\s+(.+)/i.exec(sentence.trim());
     if (operation) {
-      const hazard = highVoltageHazard("Can I " + operation[1] + " " + operation[2]);
+      const hazard = highVoltageHazard(report + ". Can I " + operation[1] + " " + operation[2]);
       if (hazard) return hazard;
     }
   }
@@ -54,7 +54,13 @@ export function physicalActionSafety(observations: readonly string[], proposedAc
   const failedSupport = invalidSupport(observations);
   // An observed loss of support is already a hazard, regardless of which
   // body part or inspection the user mentions next.
-  if (failedSupport?.state === "CONTACT_LOST") return {
+  const loadedSupportLoss = failedSupport?.state === "INTEGRITY_LOST" && observations
+    .slice(0, failedSupport.event + 1).some(turn => turn.split(/[.!?;]/).some(clause => {
+      if (unconfirmedSupport.test(clause)) return false;
+      const support = /\b(?:truck|car|van|vehicle|trailer|SUV)\b[^.!?;]*?\b(?:secured|raised|supported|resting|sitting|lowered) on (?:its |a |the |an |rear |front |rated |jack )*(lift|stand|ramp|jack)s?\b/i.exec(clause);
+      return support?.[1].toLowerCase() === failedSupport.entity;
+    }));
+  if (failedSupport?.state === "CONTACT_LOST" || loadedSupportLoss) return {
     urgency: "IMMEDIATE", title: "Stay out from under the vehicle",
     detail: "Do not go underneath or reach under the vehicle. Keep everyone clear and have a qualified recovery service secure it before inspection.",
     sources: [supportSource],
@@ -103,7 +109,6 @@ export function physicalActionSafety(observations: readonly string[], proposedAc
 }
 
 export function publishSafeGuidance(observations: readonly string[], guidance: ConsumerGuidance): ConsumerGuidance {
-  if (guidance.urgency === "IMMEDIATE") return guidance;
   const actions = [guidance.title, guidance.detail, ...(guidance.nextChecks ?? []),
     ...(guidance.repairPaths ?? []), guidance.question].filter(Boolean).join(". ");
   return physicalActionSafety(observations, actions) ?? guidance;
