@@ -93,7 +93,12 @@ const attemptedContact = /\b(?:can|could|should|may|how (?:can|do|would)) (?:i|w
 
 export function highVoltageHazard(message: string): ConsumerGuidance | undefined {
   const clauses = message.split(/[.!?;]|\bbut\b/i);
-  const hazard = clauses.some(clause => {
+  let priorHighVoltagePart = false;
+  const hazard = clauses.filter(clause => clause.trim()).some(clause => {
+    const refersToPrior = priorHighVoltagePart && attemptedContact.test(clause) &&
+      /\b(?:handle|touch|probe|disconnect|unplug|measure|test)\s+(?:it|that|its (?:bare |exposed )?end|the (?:bare|exposed) end)\b/i.test(clause);
+    priorHighVoltagePart = highVoltagePart.test(clause);
+    if (refersToPrior) return true;
     const observations = clause.replace(/\b(?:not|never|no|without|isn't|wasn't) (?:visibly )?(?:damaged|exposed|submerged|punctured|flooded|bare|frayed)\b/gi, "");
     if (/\b(?:ev|hybrid|electric car|electric vehicle)\b[^.!?]{0,40}\b(?:flooded|submerged)\b/i.test(observations)) return true;
     if (!highVoltagePart.test(clause)) return false;

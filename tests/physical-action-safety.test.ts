@@ -100,3 +100,11 @@ test("observed motion against full service braking establishes lost control", as
     assert.equal(reportsBrakeLoss(`The ${subject} rolls forward with the brake pedal released.`), false);
   }
 });
+
+test("follow-up contact requests retain their high-voltage referent", async () => {
+  const {highVoltageHazard} = await import("../modules/mechanic-intelligence/domain/vehicle-urgent-guidance");
+  for (const entity of ["traction cable","orange connector","HV terminal"]) {
+    assert.equal(highVoltageHazard(`I found the ${entity}. Should I touch it?`)?.urgency,"IMMEDIATE");
+    assert.equal(highVoltageHazard(`I found the ${entity}. The glovebox is loose. Should I touch it?`),undefined);
+  }
+});

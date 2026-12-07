@@ -1,3 +1,4 @@
+import { units as physicalDimensions } from "../../domain/engineering-units";
 import { matchedLoadedPath, voltageBalance } from "../../domain/loaded-path-experience";
 import { applyStoredPathProgram, pathSkill, pathPolicy } from "./loaded-path-skill";
 import { directUnitConversion } from "../../domain/engineering-perception";
@@ -10,6 +11,12 @@ import { applyCognitiveSelection } from "../../domain/cognitive-investigation";
 import { digest, normalized } from "./contracts";
 
 const policy = "policy:objective-conversion-v2";
+// A scale conversion changes the unit, not the evidence supplied by the caller.
+function conversionRequirement(from: string, to: string) {
+  const dimension = physicalDimensions[from];
+  if (!dimension || dimension !== physicalDimensions[to]) return null;
+  return {version:1, dimension, from, to, cardinality:1, representation:"SCALAR", preservesEvidenceRole:true};
+}
 const receipt = z.object({
   decision: z.literal("REASONED"),
   reasoningTrace: z.object({
@@ -138,7 +145,10 @@ export async function consolidateObjectiveRuns(
       competencies: [],
       uses: allowed,
     });
+    const evidenceRequirement = conversionRequirement(from,to);
+    if (!evidenceRequirement) throw Error("Unsupported conversion evidence dimension");
     const proof = JSON.stringify({
+      evidenceRequirement,
       version: 1,
       evidenceId,
       revision: edge.source.revision,
@@ -278,8 +288,11 @@ export async function reuseObjectiveSkill(
       : undefined;
   if (!units && !path) return null;
   const subject = units ? skillSubject(units.from, units.to) : pathSkill;
+  const required = units && conversionRequirement(units.from, units.to);
+  if (units && !required) return null;
   const evidence = units
     ? Prisma.sql`e.author='policy:engineering-units-v1' AND src.code<>'synthetic-bench-metrology'
+    AND (NOT (s."reviewNote"::jsonb ? 'evidenceRequirement') OR s."reviewNote"::jsonb -> 'evidenceRequirement' = ${JSON.stringify(required)}::jsonb)
     AND s."reviewNote"::jsonb ->> 'evidenceId' = e.id AND s."reviewNote"::jsonb ->> 'revision' = src.revision`
     : Prisma.sql`e.author='policy:workshop-relationships-v1' AND e.subject=${voltageBalance} AND e.predicate='DEPENDS_ON'
       AND e.object='principle:common-series-path' AND src.code='scd-workshop-relationships' AND src.revision='1'
