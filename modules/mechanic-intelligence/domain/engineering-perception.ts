@@ -27,7 +27,7 @@ export function isRatedObservation(turns: readonly string[], reading: NumericObs
   const text = turns[reading.turn];
   const before = text.slice(0, reading.start).split(/[.!?;\n]/).at(-1) ?? "";
   const after = text.slice(reading.end).split(/[.!?;\n]/)[0];
-  return /\b(?:rated(?: for| at)?|rating(?: of| is)?|nameplate(?: says| reads)?|label(?: says| reads)?|fuse marked)\s*$/i.test(before)
+  return /\b(?:rated(?: for| at)?|rating(?: of| is)?|nameplate(?: says| reads| lists| shows)?|label(?: says| reads)?|fuse marked)\s*$/i.test(before)
     || /^\s*(?:fuse|breaker|rating|nameplate)\b/i.test(after)
     || /^\s*(?:(?:figure|number|value|rating)\s+)?(?:is |was )?(?:printed|stamped|marked|listed) on\b/i.test(after);
 }
@@ -106,6 +106,9 @@ export function engineeringObservationState(turns: readonly string[]) {
   for (const [turn, text] of turns.entries()) {
     const marker = /\b(?:correction|actually|i meant|should (?:have )?read|copied (?:the wrong|(?:the |an? )?adjacent) (?:meter )?(?:line|number|value|channel)|disregard|ignore (?:my|the) (?:earlier|first|previous)|misread|mistyped|corrected reading)\b/i.exec(text);
     if (!marker) continue;
+    // Asking whether a component actually drew a value is not a revision.
+    const lead = text.slice(0, marker.index).split(/[!?;]|\.(?!\d)/).at(-1)?.trim();
+    if (marker[0].toLowerCase() === "actually" && /^(?:did|does|is|was|were|can|could|how|what)\b/i.test(lead ?? "")) continue;
     const mentions = readings.filter(q => q.turn === turn && q.start >= marker.index);
     const negated = mentions.filter(q => /(?:\bnot|\binstead of|\brather than)\s*$/i.test(text.slice(marker.index,q.start)));
     const updates = mentions.filter(q => !negated.includes(q));

@@ -10,3 +10,9 @@ test("measurement identity and comparison conditions determine the next check", 
     assert.equal(informationalObjective(`The ${instrument} measured 8 V at the same point. How much power is dissipated?`), undefined);
   }
 });
+
+test("a number in an inquiry cannot promote an identifier or rating to a measurement", () => {
+  assert.match(informationalObjective("The nameplate lists 7 A. Did the motor actually draw 7 A?")!.detail,/actual current through the same component/);
+  assert.match(informationalObjective("The bracket has 105 engraved on it. Does that identify its mass in kg?")!.detail,/documented mass, or weigh/);
+  assert.equal(informationalObjective("The nameplate lists 7 A. A meter measured 4 A. Did the motor actually draw 4 A?"),undefined);
+});

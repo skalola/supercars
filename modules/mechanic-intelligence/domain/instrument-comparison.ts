@@ -11,7 +11,7 @@ export function assessInstrumentComparison(report: string, question: string) {
   }
   if (!/\b(?:wrong|trust|accurate|accuracy|correct|reliable|faulty|calibrat\w*)\b/i.test(question)) return;
   if (!/\b(?:measured|readings?|recorded|registered|showed)\b/i.test(report)) return;
-  const different = /\b(?:different|another|separate) (?:connector|location|port|time|point|reference|condition)\b/i.test(report);
+  const different = /\b(?:different|another|separate) (?:connectors?|locations?|ports?|times?|points?|references?|conditions?)\b/i.test(report);
   const sameLocation = /\bsame (?:port|point|connector|location)\b/i.test(report);
   const simultaneous = /\bsame (?:instant|time)|\bsimultaneously\b/i.test(report);
   if (!different && !(sameLocation && simultaneous)) return;

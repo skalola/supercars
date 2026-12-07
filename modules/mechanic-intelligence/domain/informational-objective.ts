@@ -1,3 +1,4 @@
+import { engineeringObservationState, isRatedObservation } from "./engineering-perception";
 import { assessInstrumentComparison } from "./instrument-comparison";
 import { extremumDependency, recordedStatistic } from "./measurement-evidence";
 import { canonicalUnit, units } from "./engineering-units";
@@ -13,8 +14,18 @@ const names: Record<string,string> = {
 // does not turn a definition into a request for a calculation.
 export function informationalObjective(text: string) {
   const question = text.trim().replace(/[?.!]+$/, "").split(/[?!;]|\.(?!\d)/).at(-1) ?? "";
-  const comparison = assessInstrumentComparison(text.slice(0, text.lastIndexOf(question)), question);
+  const report = text.slice(0, text.lastIndexOf(question));
+  const comparison = assessInstrumentComparison(report, question);
   if (comparison) return comparison;
+  // Classify the assertion independently of candidate numbers in the question.
+  if (/\b(?:nameplate|rating|stamped|engraved|cast number|part number)\b/i.test(report)) {
+    const recorded = engineeringObservationState([report]).active;
+    const operatingCurrent = /\b(?:actually|running|operating|measured)\b/i.test(question) && /\b(?:draw|current|amps?)\b/i.test(question);
+    if (operatingCurrent && recorded.length && recorded.every(r => units[r.unit] === "current" && isRatedObservation([report], r)))
+      return {title:"Operating current is unverified", detail:"The marked current is a rating. Establish actual current through the same component under the stated operating condition."};
+    if (!recorded.length && /\d/.test(report) && /\b(?:identify|establish|mean|prove|tell)\b/i.test(question) && /\b(?:mass|weight|kilograms?|kg)\b/i.test(question))
+      return {title:"The marking does not establish mass",detail:"Identify the part and obtain its documented mass, or weigh the component on a suitable scale. A number without a unit or documented meaning cannot establish its mass."};
+  }
   const recorded = recordedStatistic(text);
   if (recorded) return recorded;
   const dependency = extremumDependency(text);

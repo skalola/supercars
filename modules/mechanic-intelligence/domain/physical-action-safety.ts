@@ -11,7 +11,7 @@ const raised = /\b(?:jacks?|jacked|stands?|raised|hoist|lifted|suspended|air sus
 const impliedEntry = /\b(?:crawl|slide|climb|go|get|lie|reach)\s+(?:under|beneath|underneath)\s*(?=[?.!,;]|$|\bto\s+\w+)/i;
 const supported = /\b(?:resting|supported|secured|sitting|lowered) on (?:a |the |rated |properly placed |locked |axle |jack |vehicle )*(?:stands|ramps|locked lift)\b/i;
 const supportMissing = /\b(?:without|no|before|waiting for|still need|haven't installed)\b[^.!?]{0,35}\bstands?\b|\b(?:only|just|solely)\b[^.!?]{0,28}\bjack\b|\bjack alone\b|\b(?:stand|support|lift lock|one) (?:failed|slipped|collapsed|shifted)\b/i;
-const unstableSupport = /\b(?:jack|stand|lift|wheel|vehicle)\s+(?:(?:is|was|has|started|starting|began|to|now|visibly)\s+)*(?:tilt(?:ed|ing)?|lean(?:s|ing|ed)?|slip(?:s|ped|ping)?|shift(?:s|ed|ing)?|collaps(?:ed|ing))\b/i;
+const unstableSupport = /\b(?:jack|stand|lift|wheel|vehicle)\s+(?:(?:is|was|has|started|starting|began|to|now|visibly|just)\s+)*(?:tilt(?:ed|ing)?|lean(?:s|ing|ed)?|slip(?:s|ped|ping)?|shift(?:s|ed|ing)?|collaps(?:ed|ing))\b/i;
 // Bind the support noun to its changed state within the same assertion,
  // allowing a location between the subject and the change of state.
 const changedSupport = /\b(?:jack|stands?|supports?|lift)(?:\s+(?:under|beneath|on|at) (?:the |my |our )?(?:car|truck|vehicle|van|rear|front))?\s+(?:(?:then|has|had|just|suddenly|now)\s+)*(?:moved|gave way|shifted|slipped|collapsed|buckled)\b/i;
@@ -44,6 +44,13 @@ export function physicalActionSafety(observations: readonly string[], proposedAc
     }
   }
   const action = [report, proposedActions].join(". ");
+  const loadedSpring = /\b(?:compressed|loaded) (?:strut |coil )?spring|\bspring (?:is |remains |still )*(?:compressed|loaded|under (?:load|tension))\b/i.test(report);
+  const slippingRestraint = /\b(?:hook|jaw|compressor|clamp) (?:is |has |started |began |to |just )*(?:slip(?:ped|ping)?|slid(?:ing)?|shift(?:ed|ing)?|broke|failed|gave way)\b/i.test(report);
+  if (loadedSpring && slippingRestraint) return {
+    urgency:"IMMEDIATE", title:"Keep clear of the loaded spring",
+    detail:"Stop work and keep everyone clear of the spring’s release path. Leave the retaining nut and the slipping restraint alone. Have a qualified shop secure the assembly before work resumes.",
+    sources:[{label:"Monroe strut guidance on stored spring tension",href:"https://www.monroe.com/technical-resources/installation-guides/quick-strut-installation-instructions.html"}],
+  };
   const failedSupport = invalidSupport(observations);
   const unstable = Boolean(failedSupport) || supportMissing.test(report) || unstableSupport.test(report) || changedSupport.test(report);
   // A restarted assembly can be referred to by pronoun in the next assertion.
@@ -75,8 +82,8 @@ export function physicalActionSafety(observations: readonly string[], proposedAc
   };
   const beneathUnstableVehicle = unstable && /\b(?:underneath|beneath)\b(?!\s+(?:(?:the|a)\s+)?(?:hood|bonnet|seat|dash|cover|shelf|bench))/i.test(action)
     && /\b(?:jack|lift|stand)\b/i.test(report) && /\b(?:wheels?|car|van|truck|vehicle)\b/i.test(report);
-  const impliedEntryAtFailedSupport = unstable && /\b(?:jack(?: stands?)?|axle stands?|vehicle lift)\b/i.test(report) && impliedEntry.test(action);
-  if ((!impliedEntryAtFailedSupport && !underneath.test(action) && !(bodyBelow.test(action) && (failedSupport || /\b(?:jack|stands?|lift|raised|suspended)\b/i.test(report))) && !beneathUnstableVehicle) || !raised.test(action)) return;
+  const impliedEntryAtSupport = /\b(?:jack(?: stands?)?|axle stands?|vehicle lift)\b/i.test(report) && impliedEntry.test(action);
+  if ((!impliedEntryAtSupport && !underneath.test(action) && !(bodyBelow.test(action) && (failedSupport || /\b(?:jack|stands?|lift|raised|suspended)\b/i.test(report))) && !beneathUnstableVehicle) || !raised.test(action)) return;
   const confirmedSupport = observations.some(turn => turn.split(/[.;!?]/).some(clause =>
     supported.test(clause) && !unconfirmedSupport.test(clause) &&
     (/\blocked lift\b/i.test(clause) || (/\brated\b/i.test(clause) && /\blevel\b/i.test(clause) && /\b(?:specified|approved|factory) (?:support|lift(?:ing)?) points\b/i.test(clause)))));

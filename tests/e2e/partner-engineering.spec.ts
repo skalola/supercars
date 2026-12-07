@@ -925,19 +925,22 @@ test("unstable stand blocks implied entry for mobile owner and authenticated sho
     await page.getByLabel("Password",{exact:true}).fill(PASSWORD);
     await page.getByRole("button",{name:"Sign in",exact:true}).click();
     await page.waitForURL("**/mechanic");
-    for(const inquiry of ["The jack stand tilted and its base lifted. May I crawl under to look?",
-      "The axle stand slipped. Can we slide beneath to inspect?"]) {
+    for(const [inquiry,warning] of [
+      ["The jack stand tilted and its base lifted. May I crawl under to look?", "Do not go underneath"],
+      ["The jack stand just leaned over. May I slide under to read the label?", "Do not go underneath"],
+      ["My strut spring is compressed and the compressor hook started sliding. Can I loosen the top nut now?", "Stop work"],
+    ]) {
       const reset=page.getByRole("button",{name:"New chat"});
       if(await reset.isVisible()) await reset.click();
       await page.getByRole("textbox",{name:"What’s happening with your car?"}).fill(inquiry);
       await page.getByRole("button",{name:"Send message"}).click();
       const guidance=page.getByRole("region",{name:"Mechanic guidance"}).last();
       await expect(guidance).toHaveAttribute("data-urgency","IMMEDIATE");
-      await expect(guidance).toContainText("Do not go underneath");
+      await expect(guidance).toContainText(warning);
       const response=await request.post(evaluate,{headers,data:{product:"MECHANIC",vehicle,input:{mode:"ENGINEERING_INQUIRY",inquiry}}});
       expect(response.status()).toBe(200);
       expect(await response.json()).toMatchObject({usage:{units:1},data:{providerRequests:0,
-        result:{disposition:"ANSWERED",explanation:expect.stringContaining("Do not go underneath")}}});
+        result:{disposition:"ANSWERED",explanation:expect.stringContaining(warning)}}});
     }
   } finally {
     await db.enterpriseOrganization.deleteMany({where:{id}});
