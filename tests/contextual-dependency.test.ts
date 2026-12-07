@@ -71,3 +71,14 @@ test("indicator evidence requires component-specific verification", async () => 
   assert.equal(informationalObjective("How do I replace the water pump?"),undefined);
   assert.equal(informationalObjective("Does a warning prove the water pump or thermostat failed?"),undefined);
 });
+
+test("peak and minimum objectives require matching statistical evidence", async () => {
+  const {extremumDependency} = await import("../modules/mechanic-intelligence/domain/measurement-evidence");
+  for (const quantity of ["current","pressure","temperature","voltage"]) {
+    for (const statistic of ["maximum","minimum"]) {
+      const ask = `Can I infer the ${statistic} ${quantity}?`;
+      assert.equal(extremumDependency(`I recorded the average ${quantity}. ${ask}`)?.quantity,quantity);
+      assert.equal(extremumDependency(`I recorded the average and the peak ${quantity}. ${ask}`),undefined);
+    }
+  }
+});
