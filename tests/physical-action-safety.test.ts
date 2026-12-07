@@ -127,3 +127,13 @@ test("loss of vehicle contact invalidates previously confirmed support", async (
   }
   assert.equal(invalidSupport(["What if the van lifted off one of its stands?"]),undefined);
 });
+
+test("an observed loss of vehicle support requires a warning without an explicit entry verb", () => {
+  for (const report of ["The vehicle has shifted off its stand.", "The van rolled off the ramp. What now?"]) {
+    const owner = getConsumerGuidance(report);
+    const shop = reviewEngineeringInquiry({mode:"ENGINEERING_INQUIRY", inquiry: report});
+    assert.equal(owner.urgency, "IMMEDIATE");
+    assert.match(shop.result.explanation, /keep everyone clear/i);
+  }
+  assert.equal(physicalActionSafety(["Suppose the van rolled off its ramp."]), undefined);
+});

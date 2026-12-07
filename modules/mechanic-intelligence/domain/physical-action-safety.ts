@@ -52,6 +52,13 @@ export function physicalActionSafety(observations: readonly string[], proposedAc
     sources:[{label:"Monroe strut guidance on stored spring tension",href:"https://www.monroe.com/technical-resources/installation-guides/quick-strut-installation-instructions.html"}],
   };
   const failedSupport = invalidSupport(observations);
+  // An observed loss of support is already a hazard, regardless of which
+  // body part or inspection the user mentions next.
+  if (failedSupport?.state === "CONTACT_LOST") return {
+    urgency: "IMMEDIATE", title: "Stay out from under the vehicle",
+    detail: "Do not go underneath or reach under the vehicle. Keep everyone clear and have a qualified recovery service secure it before inspection.",
+    sources: [supportSource],
+  };
   const unstable = Boolean(failedSupport) || supportMissing.test(report) || unstableSupport.test(report) || changedSupport.test(report);
   // A restarted assembly can be referred to by pronoun in the next assertion.
   // Drop the antecedent on a different subject rather than borrowing its state.
