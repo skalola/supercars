@@ -1,0 +1,27 @@
+[
+  {
+    "target": "torque",
+    "inputs": [
+      "area",
+      "length",
+      "pressure"
+    ],
+    "revisions": [
+      "perpendicular-moment/scd-physical-equations-1/1/2e",
+      "piston-force/scd-physical-equations-1/1/2e"
+    ],
+    "steps": [
+      {
+        "relation": "piston-force",
+        "target": "force"
+      },
+      {
+        "relation": "perpendicular-moment",
+        "target": "torque"
+      }
+    ],
+    "verifiedMissing": [
+      "area"
+    ]
+  }
+]

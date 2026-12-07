@@ -1,3 +1,4 @@
+import { applicableStrategy, publishedStrategies, strategyShape } from "./strategy-memory";
 import { compareEvidence } from "./evidence-compatibility";
 import { engineeringBasis } from "../engineering-tools";
 import { separateSamples } from "../measurement-sample";
@@ -108,7 +109,7 @@ function solve(rel: Relation, target: string, inputs: Path[]) {
 const dedupe = (items: PhysicsObservation[]) => [
   ...new Map(items.map((q) => [q.id, q])).values(),
 ];
-export function planPhysicalGoal(p: PhysicsProblem, stage: Stage) {
+export function planPhysicalGoal(p: PhysicsProblem, stage: Stage, strategies = publishedStrategies) {
   const target = p.target!;
   const text = p.turns.join(" ");
   const candidates = authorizedRelationships().filter((r) => eligible(r, text));
@@ -127,6 +128,10 @@ export function planPhysicalGoal(p: PhysicsProblem, stage: Stage) {
   const leaves = evidence.filter(item => !item.rejection).map(item => item.group);
   // Keep requirements grouped by equation. A flat union of recursive
   // failures wrongly asks for every operand of mutually alternative paths.
+  const shape = strategyShape(target, leaves.map(g => g.dimension), candidates);
+  const reusable = stage === "G" && evidence.every(item => !item.rejection) &&
+    leaves.every(g => scalar(g.interval) && !g.approximate && ["MEASUREMENT","REPORTED"].includes(g.role))
+    ? applicableStrategy(shape, candidates, strategies) : undefined;
   // Expand one unresolved operand at a time. Keeping every other operand
   // in the set prevents two mutually dependent unknowns from proving each other.
   const known = new Set(leaves.map(group => group.dimension));
@@ -159,9 +164,14 @@ export function planPhysicalGoal(p: PhysicsProblem, stage: Stage) {
         })));
       const obligations = missing.map(dimension => ({dimension, role:"OPERATING_MEASUREMENT", condition:requestedTemperature,
         rejected:bindings.filter(binding => binding.dimension === dimension && binding.rejection)}));
-      return { relationship: r.id, chain, inputs, missing, obligations, requestedTemperature, bindings };
+      const learned = stage === "G" && missing.length === 1 && chain.length === 2 &&
+        evidence.every(item => !item.rejection) && shape.inputs.length === inputs.length - 1 &&
+        shape.inputs.every(d => inputs.includes(d)) &&
+        applicableStrategy({...shape, inputs:[...shape.inputs, missing[0]].sort()}, candidates, strategies)
+          ?.verifiedMissing?.includes(missing[0]) === true;
+      return { relationship: r.id, chain, inputs, missing, obligations, requestedTemperature, bindings, learned };
     });
-  }).sort((a,b) => a.missing.length - b.missing.length || a.chain.length - b.chain.length);
+  }).sort((a,b) => a.missing.length - b.missing.length || Number(b.learned) - Number(a.learned) || a.chain.length - b.chain.length);
   const reasons = new Set<string>();
   let visits = 0,
     steps = 0,
@@ -188,6 +198,7 @@ export function planPhysicalGoal(p: PhysicsProblem, stage: Stage) {
     const paths: Path[] = [...direct];
     const nextSeen = new Set(seen).add(dim);
     for (const rel of candidates) {
+      if (reusable && !reusable.steps.some(step => step.target === dim && step.relation === rel.id)) continue;
       if (!(dim in rel.variables) || seen.has(rel.id)) continue;
       const dims = Object.keys(rel.variables).filter((k) => k !== dim);
       let combinations: Path[][] = [[]];
@@ -302,6 +313,8 @@ export function planPhysicalGoal(p: PhysicsProblem, stage: Stage) {
       exhausted || conflict || inconsistentTarget || ambiguous
         ? undefined
         : selected,
+    strategyShape: shape,
+    reused: Boolean(reusable && selected && !ambiguous && !conflict && !inconsistentTarget && !exhausted),
     paths,
     conflict: conflict || inconsistentTarget,
     ambiguous,

@@ -1,3 +1,4 @@
+import { publishedStrategies } from "./strategy-memory";
 import { indirectMeasurementGap } from "./indirect-measurement";
 import { electricalDependency } from "./component-binding";
 import {
@@ -37,6 +38,7 @@ export function resolveEngineeringRequest(
   turns: readonly string[],
   audience: EngineeringAudience,
   stage: PhysicsStage = "G",
+  strategies = publishedStrategies,
 ) {
   const text = turns.join(" ");
   if (
@@ -292,7 +294,7 @@ export function resolveEngineeringRequest(
     return;
   }
   if (/\b(?:ratio|revolutions per|gear ratio)\b/i.test(p.ask)) return;
-  const planned = planPhysicalGoal(p, stage);
+  const planned = planPhysicalGoal(p, stage, strategies);
   if (planned.exhausted)
     return missing(
       "A verified result could not be obtained",
@@ -332,7 +334,7 @@ export function resolveEngineeringRequest(
     };
     const required = missingInputs.map(d => measurements[d] ?? d).join(" and ");
     const other = required && planned.requirements.find(route =>
-      route.missing.length > 0 && route.chain.length > 1 &&
+      route.missing.length > 0 && (path?.learned || route.chain.length > 1) &&
       route.missing.some(d => !missingInputs.includes(d)));
     const alternative = other ? other.missing.map(d => measurements[d] ?? d).join(" and ") : "";
     const condition = path?.requestedTemperature ? ` under the requested ${path.requestedTemperature} condition` : " at the same operating point";
@@ -370,6 +372,8 @@ export function resolveEngineeringRequest(
       observations: s.inputs.map((q) => q.id),
     })),
     expanded: planned.visits,
+    strategyShape: planned.strategyShape,
+    reusedStrategy: planned.reused,
     computation: solution.operations,
     sources: relations.map((r) => ({
       id: r.id,
