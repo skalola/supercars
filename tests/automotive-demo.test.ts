@@ -92,5 +92,5 @@ test("a singular rotor remains a priced line alongside plural pads", () => {
   const message="I need two front brake pads and one front brake rotor for a 2014 Ferrari 458 Italia with demonstration brake package A. OEM only.";
   const result=buildPartsSolution(contextFor(message),records,revision,now);
   assert.deepEqual(result.basket?.lines.map(line=>[line.reference,line.packagesNeeded]),[["DEMO-458-PAD-A",1],["DEMO-458-ROTOR",1]]);
-  assert.equal(result.basket?.total.amountMinor,47500);
+  assert.equal(result.basket?.total?.amountMinor,47500);
 });

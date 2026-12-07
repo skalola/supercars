@@ -16,7 +16,7 @@ async function main() {
   const hash = "7a4b186acd8f47cba9f72a601ea5c3b995f6217cb4716e4c965f2ad49f61b526";
   const tenant = randomUUID();
   const question = "What is the standard atmosphere pressure unit?";
-  const receipt = [];
+  const receipt: {stage: string; channel: "B2B_API" | "CONSUMER_DISPLAY"; editionVisible?: false; assertionId?: string; reply?: string}[] = [];
   const sources: string[] = [];
   try {
     await prisma.enterpriseOrganization.create({data:{id:tenant,slug:tenant,name:"Local lifecycle assessment",partnerType:"SERVICE_SHOP"}});
