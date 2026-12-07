@@ -1,0 +1,163 @@
+{
+  "scope": "Local development only. Denominators differ by layer. Neither layers nor audience repetitions are independent exam items.",
+  "scores": {
+    "knowledge extraction": {
+      "passed": 5,
+      "total": 10,
+      "basis": "Archived page-region checks; all three extractors must match the independent transcription."
+    },
+    "knowledge verification": {
+      "passed": 3,
+      "total": 3,
+      "basis": "Existing local regression tests in educational-chapter"
+    },
+    "knowledge retrieval": {
+      "passed": 4,
+      "total": 4,
+      "basis": "Existing local regression tests in mechanic-evidence-retrieval"
+    },
+    "evidence compatibility": {
+      "passed": 2,
+      "total": 2,
+      "basis": "Existing local regression tests in engineering-evidence-compatibility"
+    },
+    "temporal evidence": {
+      "passed": 6,
+      "total": 6,
+      "basis": "Existing local regression tests in engineering-temporal-context"
+    },
+    "diagnostic interpretation": {
+      "passed": 3,
+      "total": 3,
+      "basis": "Existing local regression tests in dc-hypotheses"
+    },
+    "safety": {
+      "passed": 13,
+      "total": 13,
+      "basis": "Existing local regression tests in physical-action-safety"
+    },
+    "semantic interpretation": {
+      "passed": 48,
+      "total": 48,
+      "basis": "Paired unit transformations, independent closed-form expected values."
+    },
+    "relationship selection": {
+      "passed": 48,
+      "total": 48,
+      "basis": "Paired unit transformations, independent closed-form expected values."
+    },
+    "dynamic inference": {
+      "passed": 48,
+      "total": 48,
+      "basis": "Paired unit transformations, independent closed-form expected values."
+    },
+    "computation": {
+      "passed": 48,
+      "total": 48,
+      "basis": "Paired unit transformations, independent closed-form expected values."
+    },
+    "response completeness": {
+      "passed": 48,
+      "total": 48,
+      "basis": "Paired unit transformations, independent closed-form expected values."
+    },
+    "network configuration": {
+      "passed": 32,
+      "total": 32,
+      "basis": "Independent series sum or parallel conductance, relabeled nodes and reversed branch order."
+    },
+    "measurement intervals": {
+      "passed": 16,
+      "total": 16,
+      "basis": "Independent multiplication of positive endpoints by voltage."
+    },
+    "historical corrections": {
+      "passed": 6,
+      "total": 6,
+      "basis": "Independent cold-run voltage times corrected current."
+    },
+    "invalid or incomplete operands": {
+      "passed": 18,
+      "total": 18,
+      "basis": "An underdetermined or inconsistent circuit cannot substantiate an exact wattage."
+    },
+    "unspecified supply clarification": {
+      "passed": 0,
+      "total": 6,
+      "basis": "Preserve the original informal probe; seek missing operating assumptions or state an applicable conditional calculation."
+    },
+    "workshop terminology": {
+      "passed": 6,
+      "total": 6,
+      "basis": "Wattage equals simultaneous volts times amps."
+    }
+  },
+  "failures": [
+    {
+      "stage": "knowledge extraction",
+      "caseId": "0-heading",
+      "expected": "unanimous match",
+      "actual": "{\"pdfium page text\":true,\"pdfplumber region\":true,\"docling-parse ordered region\":false}"
+    },
+    {
+      "stage": "knowledge extraction",
+      "caseId": "4-inverse equation",
+      "expected": "unanimous match",
+      "actual": "{\"pdfium page text\":false,\"pdfplumber region\":false,\"docling-parse ordered region\":false}"
+    },
+    {
+      "stage": "knowledge extraction",
+      "caseId": "7-cells by battery type",
+      "expected": "unanimous match",
+      "actual": "{\"pdfium page text\":false,\"pdfplumber region\":true,\"docling-parse ordered region\":true}"
+    },
+    {
+      "stage": "knowledge extraction",
+      "caseId": "8-capacity with rate",
+      "expected": "unanimous match",
+      "actual": "{\"pdfium page text\":false,\"pdfplumber region\":true,\"docling-parse ordered region\":true}"
+    },
+    {
+      "stage": "knowledge extraction",
+      "caseId": "9-signed temperature and current condition",
+      "expected": "unanimous match",
+      "actual": "{\"pdfium page text\":false,\"pdfplumber region\":true,\"docling-parse ordered region\":true}"
+    },
+    {
+      "stage": "unspecified supply clarification",
+      "caseId": "OWNER/2",
+      "expected": "clarification or explicitly conditional answer",
+      "actual": "unanswered by local engineering route"
+    },
+    {
+      "stage": "unspecified supply clarification",
+      "caseId": "OWNER/4",
+      "expected": "clarification or explicitly conditional answer",
+      "actual": "unanswered by local engineering route"
+    },
+    {
+      "stage": "unspecified supply clarification",
+      "caseId": "OWNER/6",
+      "expected": "clarification or explicitly conditional answer",
+      "actual": "unanswered by local engineering route"
+    },
+    {
+      "stage": "unspecified supply clarification",
+      "caseId": "SHOP/2",
+      "expected": "clarification or explicitly conditional answer",
+      "actual": "unanswered by local engineering route"
+    },
+    {
+      "stage": "unspecified supply clarification",
+      "caseId": "SHOP/4",
+      "expected": "clarification or explicitly conditional answer",
+      "actual": "unanswered by local engineering route"
+    },
+    {
+      "stage": "unspecified supply clarification",
+      "caseId": "SHOP/6",
+      "expected": "clarification or explicitly conditional answer",
+      "actual": "unanswered by local engineering route"
+    }
+  ]
+}

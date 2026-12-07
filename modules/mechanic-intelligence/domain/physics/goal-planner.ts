@@ -69,7 +69,7 @@ function eligible(rel: Relation, text: string) {
 }
 // product(variable^exponent) = factor. All installed exponents are +1 or -1.
 // Directed bounds provide the same operations for forward and inverse solutions.
-function solve(rel: Relation, target: string, inputs: Path[]) {
+function solve(rel: Relation, target: string, inputs: Pick<Path, "result" | "dimension">[]) {
   let numerator = bounds(rel.variables[target] === 1 ? (rel.factor ?? 1) : 1);
   let denominator = bounds(rel.variables[target] === 1 ? 1 : (rel.factor ?? 1));
   for (const input of inputs) {
@@ -292,11 +292,26 @@ export function planPhysicalGoal(p: PhysicsProblem, stage: Stage, strategies = p
           g.points[0].turn !== h.points[0].turn),
     ),
   );
+  // A directly measured intermediate can hide a contradictory constraint:
+  // check fully observed eligible equations sharing evidence with the answer.
+  const used = new Set(paths.flatMap(path => path.inputs.map(point => point.id)));
+  const violatesConstraint = () => candidates.some(relation => {
+    const dimensions = Object.keys(relation.variables);
+    const observations = dimensions.map(d => leaves.filter(g => g.dimension === d));
+    if (observations.some(matches => matches.length !== 1)) return false;
+    const groups = observations.map(([group]) => group);
+    const points = groups.flatMap(group => group.points);
+    if (!points.some(point => used.has(point.id)) || !consistent(points)) return false;
+    const [observed, ...operands] = groups;
+    const predicted = solve(relation, observed.dimension,
+      operands.map(group => ({dimension: group.dimension, result: group.interval})));
+    return predicted !== undefined && contradict(observed.interval, predicted);
+  });
   const conflict =
     (stage === "F" || stage === "G") &&
-    paths.some((x, i) =>
+    (violatesConstraint() || paths.some((x, i) =>
       paths.slice(0, i).some((y) => contradict(x.result, y.result)),
-    );
+    ));
   const observedTarget = leaves.filter((g) => g.dimension === target);
   const inconsistentTarget =
     (stage === "F" || stage === "G") &&
