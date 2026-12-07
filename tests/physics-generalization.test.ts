@@ -309,3 +309,20 @@ test("late nominated arithmetic cannot use a protective rating as a measured ope
   const invalid=incompatiblePublishedQuantity(question,[{op:"resistance",args:["q1","q0"],unit:"ohm"}]);
   assert.match(invalid?.detail ?? "", /actual current/);
 });
+
+test("both audiences receive the missing moment geometry before any numerical answer", () => {
+  for (const audience of ["OWNER", "SHOP"] as const) {
+    for (const [question, missingForce] of [
+      ["The pivot is 0.45 m away. Can I determine torque?", true],
+      ["A lever is 0.8 m long and a force of 25 N acts at its end. What torque results?", false],
+      ["The 32 N force on a 0.6 m lever is not perpendicular. Calculate torque.", false],
+    ] as const) {
+      const result = resolveEngineeringRequest([question], audience);
+      assert.equal(result?.status, "MISSING_EVIDENCE");
+      assert.match(result.detail, /perpendicular moment arm/);
+      assert.equal(result.detail.includes("Obtain the applied force"), missingForce);
+      assert.deepEqual(result.calculations, []);
+    }
+    assert.equal(resolveEngineeringRequest(["A perpendicular force of 30 N acts 0.5 m from the pivot. Calculate torque."], audience)?.status, "VALIDATED");
+  }
+});

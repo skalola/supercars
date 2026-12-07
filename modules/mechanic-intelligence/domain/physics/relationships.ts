@@ -10,6 +10,7 @@ type Definition = {
   premise: RegExp;
   excludes?: RegExp;
   positive?: readonly string[];
+  missingPremise?: { target: string; context: RegExp; operand: string; operandRequest: string; requirement: string };
   chapter: string;
 };
 const definitions: Definition[] = [
@@ -46,6 +47,14 @@ const definitions: Definition[] = [
     variables: { torque: 1, force: -1, length: -1 },
     positive: ["length"],
     premise: /\b(?:perpendicular|right angle|moment arm)\b/i,
+    excludes: /\b(?:not|never) (?:at a |at |a )?(?:perpendicular|right angle)|\b(?:unknown|unspecified) (?:force )?direction|\b(?:direction|angle) (?:is )?(?:unknown|unspecified)\b/i,
+    missingPremise: {
+      target: "torque",
+      operand: "force",
+      operandRequest: "Obtain the applied force magnitude.",
+      context: /\b(?:pivot|fulcrum|lever|moment arm)\b/i,
+      requirement: "Establish the perpendicular moment arm from the pivot to the force’s line of action, or the pivot distance and the angle between the arm and the force.",
+    },
     chapter: "9-2-the-second-condition-for-equilibrium",
   },
   {

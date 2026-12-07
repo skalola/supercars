@@ -209,6 +209,18 @@ export function resolveEngineeringRequest(
     (p.intervalRequest && p.groups.some((g) => g.dimension === p.target))
   )
     return;
+  // An identified relationship can explain its prerequisites even when its
+  // physical premise is too weak to authorize a calculation.
+  const incomplete = authorizedRelationships().find(r =>
+    r.missingPremise && r.missingPremise.target === p.target && r.missingPremise.context.test(text) &&
+    (!r.premise.test(text) || r.excludes?.test(text)));
+  if (stage === "G" && incomplete?.missingPremise) {
+    const premise = incomplete.missingPremise;
+    const hasOperand = p.active.some(q => q.dimension === premise.operand &&
+      (q.role === "MEASUREMENT" || q.role === "REPORTED"));
+    return missing(`The requested ${premise.target} is undetermined`,
+      (hasOperand ? "" : premise.operandRequest + " ") + premise.requirement);
+  }
   const hasApplicable = physicalRelationships.some(
     (r) => p.target! in r.variables && r.premise.test(text),
   );
