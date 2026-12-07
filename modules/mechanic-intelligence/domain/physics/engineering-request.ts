@@ -22,6 +22,16 @@ import {
 import { planPhysicalGoal } from "./goal-planner";
 import type { EngineeringAudience } from "../engineering-tools";
 
+function measuredMeanGap(p: ReturnType<typeof describeProblem>) {
+  if (!p.explicitRequest || p.unresolved.length ||
+      !/\b(?:(?:measured|recorded|observed|actual|time[- ]weighted) (?:mean|average)|(?:mean|average) (?:was |is )?(?:measured|recorded|observed))\b/i.test(p.ask)) return;
+  const dimension = p.active[0]?.dimension;
+  if (!dimension || !p.active.every(q => q.dimension === dimension &&
+      ["SPECIFICATION", "DESIGN_LIMIT", "OPERATING_LIMIT"].includes(q.role))) return;
+  return {target: "measured average", returned: dimension,
+    detail: "The limits describe allowed values. Their midpoint or difference cannot establish a measured average. Use observed samples from the requested interval and account for the duration each represents when calculating a time average."};
+}
+
 export type PhysicsStage = "C" | "D" | "E" | "F" | "G";
 export function resolveEngineeringRequest(
   turns: readonly string[],
@@ -43,6 +53,10 @@ export function resolveEngineeringRequest(
   const scalar = directUnitConversion(turns);
   if (scalar && units[scalar.from] === units[scalar.to]) return;
   const p = describeProblem(turns);
+  const statisticGap = stage === "G" && measuredMeanGap(p);
+  if (statisticGap) return {title: "The measured average is undetermined", detail: statisticGap.detail,
+    status: "MISSING_EVIDENCE" as const, calculations: [],
+    request: {target: statisticGap.target, classification: "BOUND_ONLY", inputs: p.active.map(q => q.id)}};
   const indirect = stage === "G" && indirectMeasurementGap(p);
   if (indirect) return indirect;
   const dependency = electricalDependency(turns, p.ask, p.target);
@@ -417,6 +431,8 @@ export function incompatiblePublishedQuantity(
   )
     return;
   const p = describeProblem(turns);
+  const statisticGap = measuredMeanGap(p);
+  if (statisticGap) return statisticGap;
   // Provider nominations and learned calculations must meet the same
   // operand eligibility rules as the physical planner.
   if ("args" in terminal && Array.isArray(terminal.args) && "op" in terminal &&

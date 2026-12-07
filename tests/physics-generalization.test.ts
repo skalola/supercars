@@ -343,3 +343,13 @@ test("an isolated input reading cannot determine a downstream pressure or road s
     assert.notEqual(resolveEngineeringRequest(["The pump draws 60 W. Convert that to kW."], audience)?.status, "MISSING_EVIDENCE");
   }
 });
+
+test("allowed endpoints cannot support a measured mean, even when a proposed result has compatible units", async () => {
+  const { incompatiblePublishedQuantity } = await import("../modules/mechanic-intelligence/domain/physics/engineering-request");
+  for (const unit of ["bar", "V", "A"]) {
+    const turns = [`The allowed range is 2 to 8 ${unit}. What actual average was recorded?`];
+    assert.equal(resolveEngineeringRequest(turns, "SHOP")?.status, "MISSING_EVIDENCE");
+    assert.match(incompatiblePublishedQuantity(turns, [{op:"difference", unit, value:6}])!.detail, /observed samples/);
+    assert.equal(incompatiblePublishedQuantity([turns[0].replace("What actual average was recorded?", "What is the width of the allowed range?")], [{op:"difference", unit, value:6}]), undefined);
+  }
+});
