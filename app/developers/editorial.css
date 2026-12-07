@@ -1035,6 +1035,11 @@
 }
 .document-drop label { margin: 0; }
 .document-drop input { max-width: 100%; }
+.editorial .document-play .trace-controls > .run-button {
+  background: var(--dev-accent);
+  border-color: var(--dev-accent);
+  color: white;
+}
 .document-findings { list-style: none; padding: 0; }
 .document-findings li { padding: 0.65rem 0; border-bottom: 1px solid var(--dev-line); }
 .document-findings li strong { overflow-wrap: anywhere; }
@@ -1043,6 +1048,10 @@
 @media (max-width: 540px) {
   .application-circuit-body { grid-template-columns: 1fr; }
   .hero-fitment-art { min-height: 7rem; }
+}
+@media (max-width: 360px) {
+  .pilot-proof-hero .editorial-lead h1 { font-size: 2.2rem; }
+  .hero-fitment-art { min-height: 6rem; }
 }
 .editorial .application-circuit-artifact {
   width: 100%;

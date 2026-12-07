@@ -62,7 +62,7 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     }
     await demo.getByRole("link", { name: "Try the sample inquiry" }).click();
     await expect(page).toHaveURL(/#pilot-demo$/);
-    await demo.getByLabel("Workflow", { exact: true }).selectOption("2");
+    await demo.getByRole("combobox", { name: "Workflow", exact: true }).selectOption("2");
     await demo.getByLabel("Drop a document or choose a file", { exact: false }).setInputFiles({
       name: "retail.csv",
       mimeType: "text/csv",
