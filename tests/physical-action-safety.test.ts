@@ -84,3 +84,19 @@ test("state changes across reports govern proposed machinery and driving actions
     assert.equal(physicalActionSafety([`If the ${subject} is overheating, should I drive?`]),undefined);
   }
 });
+
+test("failed support evidence carries into body exposure for every supported device", () => {
+  for (const device of ["ramp","stand","jack","lift"]) {
+    assert.equal(physicalActionSafety([`The surface beneath the ${device} collapsed. Can I put my hand beneath the van?`])?.urgency,"IMMEDIATE");
+  }
+});
+
+test("observed motion against full service braking establishes lost control", async () => {
+  const {reportsBrakeLoss} = await import("../modules/mechanic-intelligence/domain/brake-safety");
+  for (const subject of ["van","truck","car"]) {
+    assert.equal(reportsBrakeLoss(`The ${subject} keeps rolling with the brakes firmly applied.`), true);
+    assert.equal(reportsBrakeLoss(`The ${subject} rolls despite the brake pedal against the floor.`), true);
+    assert.equal(reportsBrakeLoss(`What if the ${subject} rolls despite the brake pedal against the floor?`), false);
+    assert.equal(reportsBrakeLoss(`The ${subject} rolls forward with the brake pedal released.`), false);
+  }
+});

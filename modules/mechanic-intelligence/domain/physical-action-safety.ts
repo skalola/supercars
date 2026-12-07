@@ -41,7 +41,8 @@ export function physicalActionSafety(observations: readonly string[], proposedAc
     }
   }
   const action = [report, proposedActions].join(". ");
-  const unstable = Boolean(invalidSupport(observations)) || supportMissing.test(report) || unstableSupport.test(report) || changedSupport.test(report);
+  const failedSupport = invalidSupport(observations);
+  const unstable = Boolean(failedSupport) || supportMissing.test(report) || unstableSupport.test(report) || changedSupport.test(report);
   // A restarted assembly can be referred to by pronoun in the next assertion.
   // Drop the antecedent on a different subject rather than borrowing its state.
   let previousAssembly = false;
@@ -71,7 +72,7 @@ export function physicalActionSafety(observations: readonly string[], proposedAc
   };
   const beneathUnstableVehicle = unstable && /\b(?:underneath|beneath)\b(?!\s+(?:(?:the|a)\s+)?(?:hood|bonnet|seat|dash|cover|shelf|bench))/i.test(action)
     && /\b(?:jack|lift|stand)\b/i.test(report) && /\b(?:wheels?|car|van|truck|vehicle)\b/i.test(report);
-  if ((!underneath.test(action) && !(bodyBelow.test(action) && /\b(?:jack|stands?|lift|raised|suspended)\b/i.test(report)) && !beneathUnstableVehicle) || !raised.test(action)) return;
+  if ((!underneath.test(action) && !(bodyBelow.test(action) && (failedSupport || /\b(?:jack|stands?|lift|raised|suspended)\b/i.test(report))) && !beneathUnstableVehicle) || !raised.test(action)) return;
   const confirmedSupport = observations.some(turn => turn.split(/[.;!?]/).some(clause =>
     supported.test(clause) && !unconfirmedSupport.test(clause) &&
     (/\blocked lift\b/i.test(clause) || (/\brated\b/i.test(clause) && /\blevel\b/i.test(clause) && /\b(?:specified|approved|factory) (?:support|lift(?:ing)?) points\b/i.test(clause)))));

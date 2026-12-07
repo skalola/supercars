@@ -13,6 +13,9 @@ const weakStop = /\b(?:barely|hardly) (?:managed to |able to )?(?:stop(?:ped)?|s
 const vehicleObject = /^\s+(?:the|my|our) (?:car|vehicle|truck|van|suv)\b/i;
 const stopCircumstance = /^(?:\s*$|\s+(?:at|before|even|despite|in time|when|with|until|this morning|today|yesterday)\b)/i;
 const brakePerformance = /\b(?:takes? longer to stop|braking is weaker|(?:stopping|braking) distance (?:has )?increased|(?:cannot|can't|could not|couldn't) stop (?:the car|the vehicle)|(?:car|vehicle) (?:will not|won't) stop|(?:hard|difficult) to (?:stop|keep (?:it|the car) straight)|(?:cannot|can't) (?:keep (?:it|the car) straight|stop (?:safely|normally)))\b/i;
+// A vehicle moving against a fully applied service brake is a failed hold.
+const movingVehicle = /\b(?:car|truck|van|vehicle|suv) (?:still |keeps |continues to |is still |is )?(?:rolls?|rolling|creeps?|creeping|moves?|moving)\b/i;
+const appliedPedal = /\b(?:brake pedal (?:held |pressed |pushed )?(?:against|to|on) (?:the )?(?:floor|carpet)|brakes? (?:firmly |fully |hard )?(?:applied|pressed) (?:fully|firmly|hard)|brakes? (?:fully|firmly) applied)\b/i;
 const unreported = /\b(?:is|does|did|would|could)\s+(?:this|that|it)\s+(?:prove|mean|imply|indicate|confirm|establish|suggest|(?:proof|evidence) (?:of|that))\b|\b(?:if|unless|suppose|supposing|hypothetical\w*|whether|imagine|used to|would happen|might|could theoretically)\b|\b(?:what|why|how) (?:would|could)\b/i;
 
 function affirmed(clause: string, match: RegExpExecArray | null) {
@@ -35,6 +38,9 @@ export function reportsBrakeLoss(report: string, priorBrakeContext = "") {
   for (const statement of report.split(/[.!?;\n]|\b(?:but|however)\b/i)) {
     const conditional = statement.search(unreported);
     const observed = conditional < 0 ? statement : statement.slice(0, conditional);
+    if (affirmed(observed, movingVehicle.exec(observed)) && affirmed(observed, appliedPedal.exec(observed)) &&
+        /\b(?:despite|even with|although|while|with)\b/i.test(observed) &&
+        !/\b(?:without|before|released|not|never)\b/i.test(observed)) return true;
     for (const clause of observed.split(/,|\band\b/i)) {
       if (affirmed(clause, lossOfBrakes.exec(clause))) return true;
       if (affirmed(clause, breachedHydraulicLine.exec(clause))) return true;
