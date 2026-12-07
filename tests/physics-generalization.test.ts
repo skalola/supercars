@@ -362,3 +362,16 @@ test("a conditional relation identifies the missing same-condition operand witho
     assert.deepEqual(r?.calculations,[]);
   }
 });
+
+test("hydraulic lever provides a missing leaf alternative and composes source-bound operations for both audiences", () => {
+  const setup = "An ideal hydraulic piston pushes perpendicular to a lever with a 0.25 m moment arm. Differential pressure is 200 kPa.";
+  for (const role of ["OWNER", "SHOP"] as const) {
+    const incomplete = resolveEngineeringRequest([setup + " Effective piston area is unknown. Calculate torque."], role);
+    assert.equal(incomplete?.status, "MISSING_EVIDENCE");
+    assert.match(JSON.stringify(incomplete?.request), /"missing":\["area"\]/);
+    const answer = resolveEngineeringRequest([setup + " Effective piston area is 0.002 m2. Calculate torque."], role);
+    assert.equal(answer?.status, "VALIDATED");
+    assert.match(answer.title, /100 N·m/);
+    assert.match(JSON.stringify(answer.calculations), /"piston-force","perpendicular-moment"/);
+  }
+});

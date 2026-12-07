@@ -127,19 +127,41 @@ export function planPhysicalGoal(p: PhysicsProblem, stage: Stage) {
   const leaves = evidence.filter(item => !item.rejection).map(item => item.group);
   // Keep requirements grouped by equation. A flat union of recursive
   // failures wrongly asks for every operand of mutually alternative paths.
-  const requirements = candidates.filter(r => target in r.variables).map(r => {
-    const inputs = Object.keys(r.variables).filter(d => d !== target);
-    const missing = inputs.filter(d => !leaves.some(g => g.dimension === d));
-    const bindings = evidence.filter(item => inputs.includes(item.group.dimension)).flatMap(({group,rejection}) =>
-      group.points.map(point => ({
-        dimension: group.dimension, observation: point.id, component: point.component,
-        event: point.source.turn, source: point.source, condition: point.sample.temperatureState,
-        role: point.role, statistic:point.statistic, window:point.window, rejection,
-      })));
-    const obligations = missing.map(dimension => ({dimension, role:"OPERATING_MEASUREMENT", condition:requestedTemperature,
-      rejected:bindings.filter(binding => binding.dimension === dimension && binding.rejection)}));
-    return { relationship: r.id, inputs, missing, obligations, requestedTemperature, bindings };
-  }).sort((a,b) => a.missing.length - b.missing.length);
+  // Expand one unresolved operand at a time. Keeping every other operand
+  // in the set prevents two mutually dependent unknowns from proving each other.
+  const known = new Set(leaves.map(group => group.dimension));
+  const requirements = candidates.filter(r => target in r.variables).flatMap(r => {
+    const initial = Object.keys(r.variables).filter(d => d !== target);
+    const routes = [{ inputs: initial, chain: [r.id], expanded: [target] }];
+    const signatures = new Set([initial.slice().sort().join("|")]);
+    for (const route of routes) {
+      if (route.chain.length >= 3) continue;
+      for (const operand of route.inputs.filter(d => !known.has(d))) {
+        for (const next of candidates) {
+          if (!(operand in next.variables) || route.chain.includes(next.id)) continue;
+          const dependencies = Object.keys(next.variables).filter(d => d !== operand);
+          if (dependencies.some(d => route.expanded.includes(d))) continue;
+          const inputs = [...new Set([...route.inputs.filter(d => d !== operand), ...dependencies])];
+          const signature = inputs.slice().sort().join("|");
+          if (signatures.has(signature) || routes.length >= 24) continue;
+          signatures.add(signature);
+          routes.push({inputs, chain: [...route.chain, next.id], expanded: [...route.expanded, operand]});
+        }
+      }
+    }
+    return routes.map(({inputs, chain}) => {
+      const missing = inputs.filter(d => !known.has(d));
+      const bindings = evidence.filter(item => inputs.includes(item.group.dimension)).flatMap(({group,rejection}) =>
+        group.points.map(point => ({
+          dimension: group.dimension, observation: point.id, component: point.component,
+          event: point.source.turn, source: point.source, condition: point.sample.temperatureState,
+          role: point.role, statistic:point.statistic, window:point.window, rejection,
+        })));
+      const obligations = missing.map(dimension => ({dimension, role:"OPERATING_MEASUREMENT", condition:requestedTemperature,
+        rejected:bindings.filter(binding => binding.dimension === dimension && binding.rejection)}));
+      return { relationship: r.id, chain, inputs, missing, obligations, requestedTemperature, bindings };
+    });
+  }).sort((a,b) => a.missing.length - b.missing.length || a.chain.length - b.chain.length);
   const reasons = new Set<string>();
   let visits = 0,
     steps = 0,

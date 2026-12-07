@@ -314,7 +314,7 @@ export function resolveEngineeringRequest(
   if (!solution) {
     if (p.groups.some((g) => g.dimension === p.target) && !rated.length) return;
     const existing = resolveCircuitRequest(turns, audience);
-    if (existing?.status === "MISSING_EVIDENCE") return existing;
+    if (existing?.status === "MISSING_EVIDENCE" && !planned.requirements.some(route => route.chain.length > 1)) return existing;
     // Preserve independently validated legacy results (including relative units)
     // only if their terminal operation actually yields the requested dimension.
     const existingVerified = verifiedInterpretation(turns, [], audience);
@@ -331,12 +331,16 @@ export function resolveEngineeringRequest(
       area: "effective piston area", pressure: "differential pressure across the piston",
     };
     const required = missingInputs.map(d => measurements[d] ?? d).join(" and ");
+    const other = required && planned.requirements.find(route =>
+      route.missing.length > 0 && route.chain.length > 1 &&
+      route.missing.some(d => !missingInputs.includes(d)));
+    const alternative = other ? other.missing.map(d => measurements[d] ?? d).join(" and ") : "";
     const condition = path?.requestedTemperature ? ` under the requested ${path.requestedTemperature} condition` : " at the same operating point";
     const failure = missing(
       `The requested ${p.target} is undetermined`,
       [p.active.length ? `Reported ${p.active.map(q => q.quote).join(", ")}.` : "",
        rated.length ? "A rating or unobserved figure cannot substitute for an operating measurement." : "",
-       required ? `Obtain ${required}${condition} to calculate ${p.target}.`
+       required ? `Obtain ${required}${condition} to calculate ${p.target}.${alternative ? ` Alternatively, obtain ${alternative}${condition}.` : ""}`
          : path ? "Confirm the component identity, compatible operating conditions and validity of the supplied operands."
          : "Identify an applicable verified relationship and its independent measurements."].filter(Boolean).join(" "),
     );
