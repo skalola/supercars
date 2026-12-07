@@ -6,7 +6,11 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-const blueprint = { A1:45, A2:45, A3:40, A4:40, A5:45, A6:50, A7:50, A8:50 };
+// Evaluation-only metadata from the pinned public 2026 specification.
+const sections = JSON.parse(readFileSync(new URL("../../modules/benchmarking/domain/ase-task-map.json", import.meta.url), "utf8"));
+const taskSections = new Map(sections.flatMap(section =>
+  section.groups.flatMap(group => group.skills).map((_, i) => [section.id + "." + (i + 1), section.id])));
+
 const arms = ["A","B","C","D","E","F"];
 const audiences = ["SHOP","OWNER"];
 const digest = bytes => createHash("sha256").update(bytes).digest("hex");
@@ -28,11 +32,16 @@ export function scoreFullForm(seal, formBytes, keyBytes, captureBytes, marks) {
   assert.equal(new Set(items.map(i=>i.id)).size,365);
   assert.equal(new Set(items.map(i=>i.prompt.trim().toLowerCase())).size,365);
   assert.equal(Object.keys(keys).length,365);
-  for (const [domain, n] of Object.entries(blueprint)) assert.equal(items.filter(i=>i.domain===domain).length,n);
+  const counts = new Map();
   for (const item of items) {
     assert.ok(item.id && item.prompt.trim() && categories.includes(item.category));
-    assert.ok(keys[item.id]?.criterion?.trim() && keys[item.id]?.source?.trim());
+    const key = keys[item.id];
+    assert.ok(key?.criterion?.trim() && key?.source?.trim());
+    const section = taskSections.get(key.primaryTaskId);
+    assert.ok(section && section.split(".")[0] === item.domain, "Missing or mismatched primary ASE task");
+    counts.set(section, (counts.get(section) ?? 0) + 1);
   }
+  for (const section of sections) assert.equal(counts.get(section.id), section.scored, "Blueprint allocation: " + section.id);
   for (const cat of categories) assert.ok(items.some(i=>i.category===cat));
   const byId = new Map(items.map(i=>[i.id,i]));
   const total = items.length * arms.length * audiences.length;
