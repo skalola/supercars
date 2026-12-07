@@ -22,17 +22,17 @@ export async function EnterprisePlans({ plan }: { plan?: string | string[] }) {
     <section id="enterprise-plans" className="agent-plans" aria-labelledby="enterprise-plans-title">
       <div className="agent-plans-heading">
         <h3 id="enterprise-plans-title">Enterprise plans</h3>
-        <p>Proposed annual contracts with a shared monthly token allowance per workspace.</p>
+        <p>Proposed monthly model fees plus metered token usage per workspace.</p>
       </div>
       <div className="agent-plan-grid">
         {agentPilotPlans.map((tier) => (
           <article className="developer-card agent-plan" key={tier.id} data-selected={selected?.id === tier.id}>
             <h4>{tier.name}</h4>
-            <p className="agent-plan-price">${tier.annualPriceUsd.toLocaleString("en-US")} <span>USD / year</span></p>
+            <p className="agent-plan-price">${tier.monthlyFeeUsd.toLocaleString("en-US")} <span>USD / month</span></p>
             <p>{tier.description}</p>
             <dl>
-              <dt>Monthly allowance</dt>
-              <dd>{tier.monthlyTokens / 1_000_000}M input + output tokens</dd>
+              <dt>Token usage</dt>
+              <dd>${(tier.tokenRateCentsPerMillion / 100).toFixed(2)} per 1M tokens</dd>
               <dt>Proposed model</dt>
               <dd>{tier.model}</dd>
             </dl>
@@ -46,7 +46,7 @@ export async function EnterprisePlans({ plan }: { plan?: string | string[] }) {
           </article>
         ))}
       </div>
-      <p className="agent-plans-note">Tokens count across model passes. Allowances reset monthly. Pilot signup is free and uses the sample agent’s limits.</p>
+      <p className="agent-plans-note">The monthly fee is per workspace. Usage counts input and output tokens across all model passes. Pilot signup is free.</p>
       {selected && (
         <div className="agent-plans-signup" id="enterprise-signup">
           <h3>{selected.name} pilot signup</h3>

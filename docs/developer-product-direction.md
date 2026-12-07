@@ -6,24 +6,24 @@ The adaptive intelligence combines vehicle identity, authorized evidence from th
 
 Automakers can build on lifetime VIN records to support owner relationships after the sale and, over time, help anticipate maintenance and repair. Parts manufacturers can improve catalog fitment. Retailers can use vehicle-specific recommendations for quotes and, in future, carts in their own systems and sales from the consumer agent.
 
-The commercial path starts with a free pilot and scales through Good, Better and Best annual enterprise contracts. The website illustrates symptom investigation, evidence-backed fitment and the planned retail cart handoff with a sample cart. Sequence the work with the public developer website first, then the API integration workflow, token system and enterprise account management. Label sample experiences and future capabilities according to what is available.
+The commercial path starts with a free pilot and scales through Good, Better and Best monthly model fees with metered enterprise usage. The website illustrates symptom investigation, evidence-backed fitment and the planned retail cart handoff with a sample cart. Sequence the work with the public developer website first, then the API integration workflow, token system and enterprise account management. Label sample experiences and future capabilities according to what is available.
 
 ## Enterprise signup and pricing sprints
 
 1. **Pilot funnel.** Compare Good, Better and Best at the end of the developer landing page. Carry the choice into shared registration or sign-in. Use the existing idempotent pilot provisioner to open an isolated sample workspace. Users can drop a short plain-text note into the inquiry, review the extracted text and send it through the existing catalog-backed assistant. The pilot has its existing usage limits and collects no payment.
-2. **Paid checkout and enforcement.** Record provider-reported input and output across all passes, reserve quota before dispatch, and reconcile on completion. Reset on subscription periods and stop at the cap. Start with no automatic overage. Before enabling paid checkout, validate model quality, landed unit cost, data rights and buyer demand. Provision entitlements from verified subscription events and reuse existing organization and recovery-run accounting. Test upgrades, failed payments, cancellation, retry and concurrent reservations.
+2. **Paid checkout and enforcement.** Record provider-reported input and output across all passes, reserve quota before dispatch, and reconcile on completion. Apply an agreed workspace spend cap and pause at the cap. Start with no automatic cap increases. Before enabling paid checkout, validate model quality, landed unit cost, data rights and buyer demand. Provision entitlements from verified subscription events and reuse existing organization and recovery-run accounting. Test upgrades, failed payments, cancellation, retry and concurrent reservations.
 3. **Document analysis.** Extend the note-first composer to private PDF and image intake with extraction, page references, tenant-scoped access and deletion. Distinguish observations extracted from a document from established fitment or repair findings. Meter analysis with the same workspace allowance and use reviewable retention settings.
 
-### Proposed annual pricing
+### Proposed monthly model fees and token rates
 
-The targets are USD per enterprise workspace per year, with token limits pooled across users and eligible API calls within each workspace.
+Charge the workspace a monthly model fee plus actual input and output tokens, including all verification passes. Quote the token rate in USD per million and prorate usage to the token. The annual targets below are internal planning benchmarks at steady monthly usage, and the public comparison shows the monthly fee and token rate.
 
-| Tier | Annual contract | Monthly tokens | Illustrative inquiries per month at 5,000 tokens each | Annual inference ceiling at listed output rates |
-| --- | ---: | ---: | ---: | ---: |
-| Good | $25,000 | 25M | 5,000 | $90 at GPT-OSS 20B rates |
-| Better | $50,000 | 100M | 20,000 | $720 at GPT-OSS 120B rates |
-| Best | $100,000 | 300M | 60,000 | $2,160 using the higher GPT-OSS 120B rate for the full allowance |
+| Tier | Monthly model fee | Token rate per 1M | Modeled tokens per month | Modeled monthly bill | Modeled annual revenue |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Good | $500 | $63.33 | 25M | $2,083.25 | $24,999 |
+| Better | $1,000 | $31.67 | 100M | $4,167.00 | $50,004 |
+| Best | $2,000 | $21.11 | 300M | $8,333.00 | $99,996 |
 
-The inquiry counts are sizing assumptions. Measure actual token use by workflow, especially retrieval-heavy and multi-pass requests. Charge every model pass against the shared allowance. Keep alert thresholds at 70%, 90%, and 100% for launch planning, then use opt-in capacity upgrades with no automatic overage. Validate peak throughput separately from monthly volume. The inference ceilings assume all tokens are output, full use every month, and Groq's listed rates. They exclude enterprise provider commitments, retrieval, catalog licensing, document processing, onboarding, integrations, support, and reliability costs. [Groq production model pricing](https://console.groq.com/docs/models)
+The rate is (annual target ÷ 12 − monthly model fee) ÷ modeled monthly millions of tokens, rounded to cents. At 5,000 tokens per inquiry, the three modeled volumes correspond to roughly 5,000, 20,000 and 60,000 inquiries per month. Actual bills vary with usage. Use spend alerts and a buyer-approved workspace cap when metering launches. The modeled volumes are sizing assumptions and should be recalibrated from pilot traffic.
 
-Use the $25,000 tier to compete for a single defined workflow with scoped onboarding. Allowances increase fourfold at $50,000 and twelvefold at $100,000, while the annual price increases twofold and fourfold. At full utilization the annual contract price per million included tokens falls from about $83 to $42 to $28. That is an effective capacity price for the whole product. Before discounting against a buyer's competing quote, compare the same workflow, data rights, onboarding, throughput and support. Partly lists an API request path and Tekion offers a demo. Their public pages reviewed here do not establish comparable prices. [Partly availability](https://www.partly.com/us/interpreter-3) · [Tekion Enterprise Cloud](https://tekion.com/products/aec)
+The monthly fee covers baseline workspace and service costs. The usage rate funds the automotive workflow, including catalog access, integrations, support, and inference. Validate unit costs against retrieval-heavy and multi-pass requests before activating billing. Compare any discounted quote against the same scope, data rights, throughput, and support. [Groq production model pricing](https://console.groq.com/docs/models)
