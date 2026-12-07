@@ -286,11 +286,12 @@ export function resolveEngineeringRequest(
       area: "effective piston area", pressure: "differential pressure across the piston",
     };
     const required = missingInputs.map(d => measurements[d] ?? d).join(" and ");
+    const condition = path?.requestedTemperature ? ` under the requested ${path.requestedTemperature} condition` : " at the same operating point";
     const failure = missing(
       `The requested ${p.target} is undetermined`,
       [p.active.length ? `Reported ${p.active.map(q => q.quote).join(", ")}.` : "",
        rated.length ? "A rating or unobserved figure cannot substitute for an operating measurement." : "",
-       required ? `Obtain ${required} at the same operating point to calculate ${p.target}.`
+       required ? `Obtain ${required}${condition} to calculate ${p.target}.`
          : path ? "Confirm the component identity, compatible operating conditions and validity of the supplied operands."
          : "Identify an applicable verified relationship and its independent measurements."].filter(Boolean).join(" "),
     );

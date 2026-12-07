@@ -120,13 +120,27 @@ export function planPhysicalGoal(p: PhysicsProblem, stage: Stage) {
       "UNKNOWN",
     ].includes(g.role) &&
     (stage !== "D" || scalar(g.interval));
-  const leaves = p.groups.filter(usable);
+  const temperatures = [...new Set(p.ask.toLowerCase().match(/\b(?:cold|cool|warm|hot|heated)\b/g) ?? [])];
+  const requestedTemperature = temperatures.length === 1 ? temperatures[0] : undefined;
+  const evidence = p.groups.map(group => {
+    const mismatched = requestedTemperature && group.points.some(point =>
+      point.sample.temperatureState && point.sample.temperatureState !== requestedTemperature);
+    const rejection = !usable(group) ? "INELIGIBLE_OPERAND" : mismatched ? "DIFFERENT_OPERATING_CONDITION" : undefined;
+    return { group, rejection };
+  });
+  const leaves = evidence.filter(item => !item.rejection).map(item => item.group);
   // Keep requirements grouped by equation. A flat union of recursive
   // failures wrongly asks for every operand of mutually alternative paths.
   const requirements = candidates.filter(r => target in r.variables).map(r => {
     const inputs = Object.keys(r.variables).filter(d => d !== target);
     const missing = inputs.filter(d => !leaves.some(g => g.dimension === d));
-    return { relationship: r.id, inputs, missing };
+    const bindings = evidence.filter(item => inputs.includes(item.group.dimension)).flatMap(({group,rejection}) =>
+      group.points.map(point => ({
+        dimension: group.dimension, observation: point.id, component: point.component,
+        event: point.source.turn, source: point.source, condition: point.sample.temperatureState,
+        role: point.role, rejection,
+      })));
+    return { relationship: r.id, inputs, missing, requestedTemperature, bindings };
   }).sort((a,b) => a.missing.length - b.missing.length);
   const reasons = new Set<string>();
   let visits = 0,

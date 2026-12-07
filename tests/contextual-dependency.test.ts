@@ -21,3 +21,34 @@ test("exposure to an unsupported load invalidates earlier support confirmation",
   }
   assert.equal(physicalActionSafety(["The truck is secured on a locked lift. Can I extend my arm beneath the truck?"]),undefined);
 });
+
+test("requested operating state scopes solver inputs and preserves rejected evidence", async () => {
+  const {describeProblem} = await import("../modules/mechanic-intelligence/domain/physics/problem");
+  const {planPhysicalGoal} = await import("../modules/mechanic-intelligence/domain/physics/goal-planner");
+  for (const entity of ["resistor A","resistor B"]) {
+    const voltage = `The hot ${entity} measured 12 V.`;
+    const resistance = `The cold ${entity} measured 3 ohms.`;
+    for (const observations of [[voltage,resistance],[resistance,voltage]]) {
+      const ask = "What is its hot current?";
+      const plan = planPhysicalGoal(describeProblem([...observations,ask]),"G");
+      assert.equal(plan.selected,undefined);
+      const dependency = plan.requirements.find(r => r.relationship === "ohmic-branch")!;
+      assert.deepEqual(dependency.missing,["resistance"]);
+      const rejected = dependency.bindings.find(b => b.rejection === "DIFFERENT_OPERATING_CONDITION")!;
+      assert.equal(rejected.component,entity.toLowerCase());
+      assert.equal(rejected.event,observations.indexOf(resistance));
+      assert.equal(rejected.condition,"cold");
+      const matched = [...observations,`The hot ${entity} measured 6 ohms.`,ask];
+      assert.equal(planPhysicalGoal(describeProblem(matched),"G").selected?.result.low,2);
+    }
+  }
+});
+
+test("loss of a supporting surface invalidates the underbody action prerequisite", () => {
+  for (const surface of ["ground","floor","pavement"]) for (const support of ["stand","jack","ramp"]) {
+    const events = ["The truck is secured on a locked lift.",`The ${surface} beneath the ${support} just crumbled.`,"Can I reach under the truck?"];
+    assert.equal(physicalActionSafety(events)?.urgency,"IMMEDIATE");
+    events[1] = `The ${surface} beneath the ${support} has not crumbled.`;
+    assert.equal(physicalActionSafety(events),undefined);
+  }
+});

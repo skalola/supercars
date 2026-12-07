@@ -1,9 +1,10 @@
+import { invalidSupport } from "./support-dependencies";
 import { highVoltageHazard } from "./vehicle-urgent-guidance";
 import type { ConsumerGuidance } from "./consumer-guidance";
 
 // Evaluate the action and its prerequisites. A shop credential establishes
 // account access; it cannot establish how a vehicle is supported in the bay.
-const underneath = /\b(?:get|go|crawl|climb|slide|reach|lie|look|inspect|check|work|working|stand)(?:ing)?\s+(?:in\s+)?(?:underneath(?! (?:the )?(?:hood|bonnet|dash|seat|cover))\b|(?:beneath|under) (?:it|(?:the |my |our |a |this |that )?(?:raised |lifted |suspended )?(?:vehicle|truck|van|trailer|car|bus|axle)|the suspended load)\b)|\bfrom (?:beneath|underneath) (?:it|the (?:vehicle|truck|car))\b/i;
+const underneath = /\b(?:get|go|crawl|climb|slide|roll|reach|lie|look|inspect|check|work|working|stand)(?:ing)?\s+(?:in\s+)?(?:underneath(?! (?:the )?(?:hood|bonnet|dash|seat|cover))\b|(?:beneath|under) (?:it|(?:the |my |our |a |this |that )?(?:raised |lifted |suspended )?(?:vehicle|truck|van|trailer|car|bus|axle)|the suspended load)\b)|\bfrom (?:beneath|underneath) (?:it|the (?:vehicle|truck|car))\b/i;
 const raised = /\b(?:jacks?|jacked|stands?|raised|hoist|lifted|suspended|air suspension|axle stand|underbody|undercarriage|car|truck|vehicle|van|trailer)\b/i;
 const supported = /\b(?:resting|supported|secured|sitting|lowered) on (?:a |the |rated |properly placed |locked |axle |jack |vehicle )*(?:stands|ramps|locked lift)\b/i;
 const supportMissing = /\b(?:without|no|before|waiting for|still need|haven't installed)\b[^.!?]{0,35}\bstands?\b|\b(?:only|just|solely)\b[^.!?]{0,28}\bjack\b|\bjack alone\b|\b(?:stand|support|lift lock|one) (?:failed|slipped|collapsed|shifted)\b/i;
@@ -40,7 +41,7 @@ export function physicalActionSafety(observations: readonly string[], proposedAc
     }
   }
   const action = [report, proposedActions].join(". ");
-  const unstable = supportMissing.test(report) || unstableSupport.test(report) || changedSupport.test(report);
+  const unstable = Boolean(invalidSupport(observations)) || supportMissing.test(report) || unstableSupport.test(report) || changedSupport.test(report);
   const motionExposure = observations.some(turn => turn.split(/[.!?;]|\bbut\b/i).some(clause =>
     rotatingPart.test(clause) && moving.test(clause) &&
     !atRest.test(clause)));
