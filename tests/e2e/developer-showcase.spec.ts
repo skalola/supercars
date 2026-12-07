@@ -11,6 +11,9 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     await expect(page.getByRole("heading", { level: 1 })).toContainText("From a vehicle problem to the right part");
     await page.getByRole("link", { name: "Walk through a case" }).click();
     await expect(page.locator("#why")).toContainText("New evidence attached to the same VIN");
+    const brain = page.locator("#brain");
+    await expect(brain.getByRole("heading", { name: "How the adaptive automotive brain works" })).toBeVisible();
+    await expect(brain).toContainText("calculate voltage drop");
     const study = page.locator("#adaptive");
     await expect(study).toContainText("worn front pads");
     await study.getByRole("button", { name: "Verify fitment" }).click();

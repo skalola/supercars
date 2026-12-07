@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 export const chapters = [
   ["overview", "From symptoms to parts"],
   ["why", "Keep service history"],
+  ["brain", "How the brain checks evidence"],
   ["adaptive", "Diagnose, match & quote"],
   ["applications", "Apply it to your business"],
   ["playground", "Try the pilot"],

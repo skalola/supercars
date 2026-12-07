@@ -57,13 +57,37 @@ export default function DeveloperLandingPage() {
             </ol>
           </section>
 
+          <section id="brain" className="show-section editorial-chapter">
+            <h2>How the adaptive automotive brain works</h2>
+            <p>
+              The brain combines a reasoning planner with tools built for automotive work. The
+              planner uses the evidence available to decide what to check next. Each tool runs
+              its own calculation or rule check against the supplied inputs.
+            </p>
+            <ol className="pilot-brain-steps">
+              <li>
+                <h3>Build the vehicle context</h3>
+                <p>Combine the VIN and documented equipment with symptoms, fault codes and measured readings.</p>
+              </li>
+              <li>
+                <h3>Choose and run a check</h3>
+                <p>Use a diagnostic procedure, calculate voltage drop, compare a pressure reading with a target, or check a catalog fitment rule.</p>
+              </li>
+              <li className="pilot-brain-outcome">
+                <h3>Update the decision</h3>
+                <p>Reassess when a new reading or record arrives. Return a supported result or ask for the missing detail that could change it.</p>
+              </li>
+            </ol>
+            <p className="source-note">
+              Advanced engineering tool selection is under pilot evaluation. Tool availability varies by workflow.
+            </p>
+          </section>
+
           <section id="adaptive" className="show-section editorial-chapter">
             <h2>Find the issue, verify fitment, and build the quote</h2>
             <p>
-              Our adaptive brain uses a reasoning system to choose the next automotive tool and
-              evaluate what the tool returns. It uses diagnostic checks to narrow the issue, VIN
-              and service records to identify the installed equipment, and catalog rules to verify
-              the match. When evidence is missing, it asks for the detail that can change the answer.
+              Follow a brake inquiry to see how an inspection narrows the issue, a work order
+              changes the fitment decision, and a supported part moves into a draft cart.
             </p>
             <AdaptiveStudy before={before.result.status} after={after.result.status} />
           </section>
