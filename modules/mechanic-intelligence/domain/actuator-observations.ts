@@ -80,8 +80,3 @@ export function previousDayCommand(prior: string, followUp: string) {
   return /^(?:the )?(?:following|next) (?:morning|day)\b/i.test(followUp)
     && responseRecord.test(followUp) && !/\b(?:not|never|might|if|would|didn['’]t|separate issue|other vehicle|continuous|replay|display|screen)\b/i.test(followUp);
 }
-
-export function filmingDisplay(report: string) {
-  const duplicate = /\b(?:camera|phone) (?:was )?(?:pointed|aimed) at (?:the )?(?:scanner|scan tool|dashboard) (?:display|screen)\b|\b(?:filmed|recorded|videoed) (?:only )?the (?:scanner|scan tool|dashboard) (?:screen|display)\b/i;
-  return duplicate.test(report) && !/\b(?:never|not|might|if|would|didn['’]t|instead|then|afterward|also (?:saw|watched|observed|filmed)|directly observed)\b/i.test(report);
-}

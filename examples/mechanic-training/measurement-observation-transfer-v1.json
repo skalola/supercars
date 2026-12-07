@@ -1,0 +1,45 @@
+[
+  {
+    "id": "W1",
+    "expect": "Attribute the endpoint to the technician, identify the screenshot's source and establish whether the scan channel measures position on that sweep.",
+    "turns": [
+      "Our technician saw the wastegate rod hit its open stop. I took a screenshot of my scanner. Can the screenshot confirm the rod position?"
+    ]
+  },
+  {
+    "id": "W2",
+    "expect": "Keep the directly observed opening and explain the derivative nature of the saved data.",
+    "turns": [
+      "I saved a screen grab of the scan data. With my own eyes I saw the shutter open. Is the screen grab independent evidence of travel?"
+    ]
+  },
+  {
+    "id": "W3",
+    "expect": "Preserve cadence and duration separately and request timestamps and speed against target.",
+    "turns": [
+      "The revs fell. We captured twice per second for ten seconds. How long did it take to return to idle?"
+    ]
+  },
+  {
+    "id": "W4",
+    "expect": "Recognize the single point and request the subsequent target and measured speed before judging delay.",
+    "turns": [
+      "Revs dipped when the load came on. My trace ended after its first reading. Is idle recovery too slow?"
+    ]
+  },
+  {
+    "id": "W5",
+    "expect": "Separate recording duration and rate from actual recovery and request time-stamped speeds and target.",
+    "turns": [
+      "I recorded a ten-second log at 5 Hz after the RPM dipped. Does ten seconds mean that is how long recovery took?"
+    ]
+  },
+  {
+    "id": "W6",
+    "expect": "Retain the helper's observation on the follow-up, distinguish the scanner recording and avoid inferring calibrated travel.",
+    "turns": [
+      "We recorded the values shown on the scanner.",
+      "My helper also saw the linkage move by eye. Does the recording independently confirm movement?"
+    ]
+  }
+]

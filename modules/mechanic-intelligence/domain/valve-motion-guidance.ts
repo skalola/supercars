@@ -5,6 +5,8 @@ import { valveMotionEvidence as evidence } from "./valve-motion-evidence";
 const centerline = /\bintake (?:cam(?:shaft)? |lobe )?cent(?:er|re)line\b/;
 const geometry = /\b(?:cam(?:shaft)? lobe|lobe height|base[- ]circle (?:diameter|radius))\b/;
 const travel = /\b(?:(?:valve|rocker) (?:lift|travel|motion)|lift at the (?:valve|retainer)|(?:intake|exhaust) valve (?:barely (?:moves|opens)|has (?:low|reduced|less) lift))\b/;
+// "Valve travel" is also used for electronic and pneumatic actuators.
+const valvetrainContext = /\b(?:valvetrain|valve train|cam(?:shaft)?|lobes?|rockers?|lifters?|retainers?|followers?|pushrods?|(?:intake|exhaust|cylinder head) valves?|valve lift|lift at the valve)\b/;
 const livePhase = /\b(?:vvt|cvvt|phaser|cam(?:shaft)? (?:timing|angle|position|phase))\b/;
 const scan = /\b(?:scanner|scan[- ](?:data|tool)|pid|desired|commanded|requested|feedback)\b/;
 const uncertain = /\b(?:no|not|never|without|unsure|unknown|maybe|possibly|either|instead|hypothetical|estimated|unconfirmed|earlier test|previous test|didn['’]t|wasn['’]t|different|another)\b/;
@@ -92,7 +94,8 @@ export function valveMotionGuidance(stem: string, earlier?: string): ConsumerGui
     "Does the same cam follow its target as load changes, and have its mechanical timing and position reference been verified?");
   if (asksPhase) return compareCenterline(record);
   if (asksGeometry && /\b(?:height|diameter|radius|heel|base[- ]circle)\b/.test(record)) return lobeLift(record);
-  if (travel.test(stem) || (travel.test(prior) && /\bretainers?\b/.test(record))) return valveTravel(record);
+  if ((travel.test(stem) && valvetrainContext.test(record))
+    || (travel.test(prior) && /\bretainers?\b/.test(record))) return valveTravel(record);
   if (/\b(?:cam|valve) timing\b/.test(stem) && /\b(?:compression|cranking|intake closing)\b/.test(stem))
     return reply("phase", "Check when the intake valve closes", evidence.phase.intakeClosing,
       "Does the event occur at the specified crank angle, and does the valve reach its specified lift?");

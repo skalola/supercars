@@ -1,0 +1,32 @@
+[
+  {
+    "id": "C1",
+    "turns": ["My throttle target stepped from 32% to 8% at 4s. The measured throttle position log was empty between 4200ms and 4.55s. Does that show a slow response?"],
+    "expect": "Retain the downward command and its time. Calculate the 0.35-second feedback gap and avoid assigning it to throttle response."
+  },
+  {
+    "id": "C2",
+    "turns": ["The requested throttle export is blank from 1.1s until 1.6s. The actual throttle position readings were 12% at 3s / 21% at 3.2s. Is that a half-second lag?"],
+    "expect": "Assign 0.5 seconds to missing command coverage and the 12% and 21% readings 0.2 seconds apart to feedback. Withhold a lag measurement."
+  },
+  {
+    "id": "C3",
+    "turns": ["Throttle command went from 7% to 18%. What does the request tell me?", "From the same log, the TPS export has no samples from 60ms to 210ms. Did it respond late?"],
+    "expect": "Carry the 7% to 18% request across the explicitly linked turn, calculate the 0.15-second feedback gap and ask for signals on the same clock."
+  },
+  {
+    "id": "C4",
+    "turns": ["TPS rows were at 2s: 11% / 2.5s: missing / 3s: 24%. The throttle request changed from 11% to 24%. Did the blade follow the request smoothly?"],
+    "expect": "Preserve the blank feedback sample and distinguish the request from the readings. Avoid inferring a smooth path."
+  },
+  {
+    "id": "C5",
+    "turns": ["The throttle demand PID climbed from 4 percent to 35 percent. The feedback PID dropped out for 180 ms. Was the actuator late?"],
+    "expect": "Identify the request and 0.18-second feedback gap while withholding a conclusion about actuator delay."
+  },
+  {
+    "id": "C6",
+    "turns": ["Commanded throttle steps from 8% to 30% at 1s on logger A. Measured throttle position first changes at 1.25s on logger B. The clocks were never synchronized. Is the delay 250ms?"],
+    "expect": "Explain that separate unaligned clocks prevent measurement of a 250 ms response delay, and ask for synchronized capture."
+  }
+]
