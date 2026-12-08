@@ -267,3 +267,29 @@ On candidate af1d4ee the authenticated owner UI and shop API each satisfied the 
 The first correction (6551e0d) restored the causal explanation on urgent oil-pressure replies, made applicable method conditions visible to the selector, and extended the command/feedback and mismatched-retest interpreters. It passed the original panel. The next panel exposed an unsafe omission for a shifted jack stand followed by a request to crawl under “for a minute”, an inappropriate clutch-release nomination and incomplete interpretation of movement across an actuator interface. Candidate af1d4ee tightened the release-method prerequisite, bound output movement to the stationary driven part, and recognized duration-qualified underbody access. Both roles gave an explicit stop on the final two jack-stand variants. These repairs rely in part on language patterns. The results do not establish broad semantic generalization or a hosted release score.
 
 [Development questions, recorded criteria and authenticated replies from both candidate builds](../examples/mechanic-training/ase-model-based/acceleration/causal-transfer-dec7.json.gz). All broader qualification requirements in the preceding ledger remain open, including the two sealed release forms. Vercel remains on hold.
+
+### Broader development and transfer qualification, December 7
+
+Candidate 359d2f4 completed 38 existing ASE-aligned multiple-choice development inquiries and 16 prospective open-ended inquiries through the authenticated local shop API and owner browser. Internal grading used the committed development key or the prospective criteria recorded before execution. The prospective study has two inquiries per domain. All 108 final application replies were captured. The 38-item bank includes familiar material. Report the cohorts separately.
+
+| Domain | Existing bank, each role | Prospective, each role |
+|---|---:|---:|
+| A1 | 5/5 | 1/2 |
+| A2 | 3/3 | 1/2 |
+| A3 | 6/6 | 0/2 |
+| A4 | 4/4 | 2/2 |
+| A5 | 4/4 | 0/2 |
+| A6 | 5/5 | 2/2 |
+| A7 | 3/3 | 0/2 |
+| A8 | 8/8 | 0/2 |
+| Total | 38/38 | 6/16 |
+
+| Stage | New evidence | Outstanding acceptance |
+|---|---|---|
+| 1. Attribution | At 028aeb6 the logged calculation subtracted two answer choices, 0.06 V and 0.6 V, to obtain −0.54 V. Standalone tool assertions on the actual operands and both corrected application routes gave 0.6 V. The parsing fix preserves ampere measurements and excludes answer-list corrections. Thirteen initial shop replies hit the sandbox ceiling. Two separately scoped 19-item test cohorts completed under the existing policy. | Complete controlled objective-through-final-finding attribution on all failures. In particular, a missing final answer alone cannot establish missing source knowledge. |
+| 2. Causal and intervention | Added a common operating-condition comparison to the intervention model. Structured swaps at three location pairs distinguish comparable, changed and absent retest conditions. No change recorded cannot support attribution. | Open-ended evidence validity, confounded interventions, actuator motion and operating-state applicability remain weak. A calculated numerical margin alone did not answer the drum machining decision. |
+| 3. Tools and knowledge | With reuse disabled, both audiences dynamically derived force from torque and arm length, then pressure from force and area. Independent expected results were 450 and 300 kPa. No orchestration or equation changes required. | No newly verified ASE task coverage in this batch. The 569-task coverage ledger still applies. Broader source/application evidence remains outstanding. |
+| 4. Adaptive reliability and safety | Both routes stopped unsafe access with a leaning jack and failing floor. The full candidate suite passed 1,164 tests, skipped one, and the build passed. | Unseen diagnostic strategy learning/publication and reuse remain unqualified. A known calculation and a mandatory safety decision do not demonstrate strategy learning. |
+| 5. Qualification | Ran six matched development configurations on eight bank items per role. Shop A–F: 6, 7, 6, 6, 6, 8 out of 8. Owner: 6, 6, 6, 6, 6, 8. A standalone, B with retrieved knowledge, C also with optional math, D with physical composition available, E additionally offering command/swap interpretation, F the authenticated application. Intermediate arms used identical on-device inference configuration. | D and E did not yield an extra physical or diagnostic finding on this subset. It cannot establish the value of those layers. Fresh open-ended development failed. Latest hosted and competitive qualification remain outstanding. Release forms remain unopened. |
+
+[Development questions, grading criteria, application replies, local-model configuration comparison and stage observations](../examples/mechanic-training/ase-model-based/acceleration/development-bank-and-transfer-dec7.json.gz). The 76 familiar-bank answers include a physically equivalent 500 events per minute for one event per revolution. Local model comparisons incur no hosted inference fee. Wall time and resources have value. F latency is end-to-end and the intermediate-arm latency excludes the shared retrieval query, so these timings cannot establish commercial savings.
