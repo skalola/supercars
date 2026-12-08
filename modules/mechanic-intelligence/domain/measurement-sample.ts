@@ -69,7 +69,7 @@ export function separateSamples(a: ReturnType<typeof measurementSample>, b: Retu
 export function shaftPairingConfirmed(turns: readonly string[], first: NumericObservation, second: NumericObservation) {
   // Scope pairing evidence to the sentences containing these two readings.
   // A proposed recheck or a different pair in the conversation cannot supply it.
-  const pairing = /\b(?:simultaneous(?:ly)?|(?:same|one|single) (?:(?:captured |scan )?frame|sample|snapshot|instant|operating point|steady hold)|(?:captured|logged|recorded|measured) (?:them |both )?together|at the same time)\b/;
+  const pairing = /\b(?:simultaneous(?:ly)?|(?:same|one|single) (?:(?:captured |scan )?frame|(?:steady )?sample|snapshot|instant|operating point|steady hold)|(?:captured|logged|recorded|measured) (?:them |both )?together|at the same time)\b/;
   // A scan list qualifies only the readings inside it. Do not borrow a shaft
   // from a different list or from a previously reported operating point.
   if (first.turn !== second.turn) return false;

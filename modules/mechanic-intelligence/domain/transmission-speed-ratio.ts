@@ -46,13 +46,24 @@ function parseReport(report: string): Facts | undefined {
   const statements = report.split(/\.\s+|;\s*/);
   let listedFrame = false;
   for (const statement of statements) {
-    const list = scanList.exec(statement);
+    // A trailing time qualifier binds both speeds only when the whole
+    // statement consists of the two labeled readings.
+    const trailing = /^(.+) (?:in|from|on) (?:the )?(same (?:steady )?(?:scan frame|snapshot|sample)|different (?:scan frames|snapshots|samples))$/.exec(statement);
+    const pairedReadings = trailing?.[1].split(/,\s*(?:and )?| and /).map(shaftReading);
+    const qualifiedPair = pairedReadings?.length === 2 && pairedReadings.every(Boolean);
+    if (qualifiedPair && trailing) {
+      if (trailing[2].startsWith("different")) facts.apart = true;
+      else facts.paired = true;
+      if (facts.input !== undefined || facts.output !== undefined || listedFrame) facts.apart = true;
+    }
+    const body = qualifiedPair && trailing ? trailing[1] : statement;
+    const list = scanList.exec(body);
     if (list) {
       if (listedFrame || facts.input !== undefined || facts.output !== undefined) facts.apart = true;
       listedFrame = true;
       facts.paired = true;
     }
-    for (const clause of (list?.[1] ?? statement).split(/,\s+(?:and )?|:\s+(?=[a-z])| and /)) {
+    for (const clause of (list?.[1] ?? body).split(/,\s+(?:and )?|:\s+(?=[a-z])| and /)) {
       const reading = shaftReading(clause);
       if (reading) {
         if (listedFrame && !list) facts.apart = true;

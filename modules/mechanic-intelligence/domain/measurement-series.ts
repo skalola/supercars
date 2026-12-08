@@ -47,13 +47,18 @@ const disc = "(?:brake )?(?:rotor|disc|disk)";
 const rotorSubject = new RegExp(String.raw`(on (?:one|the same) ${disc})\s*,\s*(?=i )`);
 const rotorSuffix = new RegExp(String.raw` (?:on|around) (?:one|the same) ${disc}$`);
 const rotorList = new RegExp(String.raw`^(?:(?:(?:the|my|one) )?${disc} thickness(?: (?:readings|measurements))?\s*(?:are|were|reads?|measures?|:|=)|(?:(?:on (?:one|the same) ${disc} )?i (?:measured|got|recorded)(?: (?:the )?(?:thickness of (?:one|the) ${disc}|(?:one|the) ${disc}(?: thickness)?))?\s*:?))\s*(.+)$`);
-const asksSpread = /^(?:what(?: is|['’]s) (?:the |my |its )?(?:measured )?(?:(?:rotor|disc|disk) )?(?:thickness variation|variation|spread|dtv)|how much (?:thickness )?variation (?:is there|did i measure))\?$/;
+const asksSpread = /^(?:what(?: is|['’]s) (?:the |my |its )?(?:(?:measured|observed) )?(?:(?:rotor|disc|disk) )?(?:thickness variation|variation|spread|dtv)|how much (?:thickness )?variation (?:is there|did i measure))\?$/;
 const clarifyRotor = { title: "Check the rotor measurements", detail: "Thickness variation compares the highest and lowest thickness around one rotor at a common radius.",
   question: "What were the thickness readings and units at separate points on the same radius of one rotor?" };
 
 function rotorSpread(report: string, question: string): SeriesReply {
   const points = locations.exec(report);
-  const cleaned = report.replace(radialPosition, "").replace(locations, "")
+  // Preserve the scope (one disc, common radius) while separating the
+  // sampling description from the list. The list parser consumes every value.
+  const angularPositions = /\bat (?:equal angular intervals|(?:evenly|equally) spaced (?:points|locations|intervals))\b/;
+  const scopedSeries = new RegExp("^on (?:one|the same) "+disc+",?\\s+(?=thickness (?:readings|measurements))");
+  const cleaned = report.replace(scopedSeries, "rotor ").replace(angularPositions, "")
+    .replace(radialPosition, "").replace(locations, "")
     .replace(rotorSubject, "$1 ").replace(/^[\s,.]+/, "").replace(/\s+/g, " ").trim();
   const match = rotorList.exec(cleaned.replace(rotorSuffix, ""));
   const plain = /^(?:i have (?:brake )?rotor thickness readings of|a (?:brake )?rotor measures) (.+)$/.exec(cleaned);
