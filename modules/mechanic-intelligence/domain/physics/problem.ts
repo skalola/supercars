@@ -324,18 +324,21 @@ function grouped(turns: readonly string[], observations: PhysicsObservation[]) {
   return groups;
 }
 export function describeProblem(turns: readonly string[]) {
-  const latest = turns.at(-1) ?? "",
-    segments = clauses(latest);
-  const requests = segments.filter(
-    (s) =>
-      s.text.endsWith("?") ||
-      /^(?:give|calculate|compute|find|convert|report|express|determine|record|put|enter)\b/i.test(
-        s.text,
-      ),
-  );
-  const ask =
-    requests.map((s) => s.text).join(" ") || segments.at(-1)?.text || "";
   const state = engineeringObservationState(turns);
+  const latest = turns.at(-1) ?? "";
+  const segments = clauses(latest);
+  const explicitRequests = (text: string) => clauses(text).filter(s =>
+    s.text.endsWith("?") || /^(?:give|calculate|compute|find|convert|report|express|determine|record|put|enter)\b/i.test(s.text));
+  let requestTurn = turns.length - 1;
+  let requests = explicitRequests(latest);
+  // A single corrected reading can amend the immediately preceding calculation
+  // without requiring the user to restate its target or output units.
+  if (!requests.length && segments.length === 1 && /^\s*(?:correction|corrected reading)\b/i.test(latest) &&
+      state.active.some(q => q.turn === requestTurn && state.revisedFrom.has(q.id)) && requestTurn > 0) {
+    requestTurn--;
+    requests = explicitRequests(turns[requestTurn]);
+  }
+  const ask = requests.map(s => s.text).join(" ") || segments.at(-1)?.text || "";
   const observations = state.readings.map((q) => inspect(turns, q));
   // Resolve an explicit anaphoric reference only in a single-component context.
   // A new branch label or two plausible predecessors requires clarification.
@@ -357,11 +360,11 @@ export function describeProblem(turns: readonly string[]) {
   const desired = new Set<string>();
   for (const s of requests)
     for (const m of s.text.matchAll(unitPattern)) {
-      const offset = latest.indexOf(s.text, s.start) + m.index!;
+      const offset = turns[requestTurn].indexOf(s.text, s.start) + m.index!;
       if (
         observations.some(
           (q) =>
-            q.turn === turns.length - 1 && q.start <= offset && offset < q.end,
+            q.turn === requestTurn && q.start <= offset && offset < q.end,
         )
       )
         continue;

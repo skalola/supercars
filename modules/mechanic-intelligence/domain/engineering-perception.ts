@@ -110,6 +110,18 @@ export function engineeringObservationState(input: readonly string[]) {
   const superseded = new Map<string, string>();
   const revisedFrom = new Map<string, string>();
   const unresolved = new Set<string>();
+  // Endpoint roles require a reported transition. A range, specification or
+  // arbitrary pair of same-unit readings has no initial/final ordering.
+  const endpoints = new Map<string, "initial" | "final">();
+  for (let i = 1; i < readings.length; i++) {
+    const first = readings[i - 1], last = readings[i];
+    if (first.turn !== last.turn || units[first.unit] !== units[last.unit]) continue;
+    const text = turns[first.turn];
+    if (!/\b(?:fell|rose|increased|decreased|dropped|climbed|changed|went) from\s*$/i.test(text.slice(0, first.start)) ||
+        !/^\s*to\s*$/i.test(text.slice(first.end, last.start))) continue;
+    endpoints.set(first.id, "initial");
+    endpoints.set(last.id, "final");
+  }
   const compatible = (a: NumericObservation, b: NumericObservation) =>
     units[a.unit] === units[b.unit];
   const bound = (q: NumericObservation) => /\b(?:range|interval|tolerance|specifi(?:ed|cation)|minimum|maximum|target|limit|between)\b/i
@@ -139,7 +151,10 @@ export function engineeringObservationState(input: readonly string[]) {
         return phrase.toLowerCase().match(/\b(?:left|right|front|rear|inlet|outlet|intake|exhaust|bank [12]|cylinder \d+|input|output|loaded|unloaded|hot|cold|cool|idle|startup|fan|blower|pump|lamp|motor|solenoid|heater)\b/g) ?? [];
       };
       const qualifiers = named(next);
+      const endpoint = clause.match(/\b(initial|starting|final|ending) (?:reading|measurement|value|temperature|pressure|voltage|speed)\b/i)?.[1];
+      const requestedRole = endpoint && (/^(?:initial|starting)$/i.test(endpoint) ? "initial" : "final");
       const preceding = candidates.filter(q =>
+        (!requestedRole || endpoints.get(q.id) === requestedRole) &&
         (!negated.length || negated.some(old => old.unit === q.unit && old.value === q.value)) &&
         (!qualifiers.length || qualifiers.every(label => named(q).includes(label))));
       if (candidates.length && !preceding.length) {
@@ -149,6 +164,8 @@ export function engineeringObservationState(input: readonly string[]) {
       if (preceding.length === 1) {
         superseded.set(preceding[0].id, next.id);
         revisedFrom.set(next.id, preceding[0].id);
+        const role = endpoints.get(preceding[0].id);
+        if (role) endpoints.set(next.id, role);
         unresolved.delete(preceding[0].id);
         for (const rejected of negated) {
           superseded.set(rejected.id,next.id);
