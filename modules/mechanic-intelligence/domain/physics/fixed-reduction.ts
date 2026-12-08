@@ -7,8 +7,10 @@ export function fixedReductionSpeed(p: PhysicsProblem) {
   const ratio = p.active.find(q => q.unit === "1" && q.quote.includes(":"));
   const speed = p.active.find(q => q.unit === "rpm");
   const target = p.ask.match(/\b(input|output)(?: shaft)? (?:speed|rpm)\b/i)?.[1].toLowerCase();
-  if (!ratio || !speed || !target || speed.value < 0 ||
-      speed.sample.shaft !== (target === "input" ? "output" : "input")) return;
+  if (!ratio || !speed || !target || speed.value < 0) return;
+  const receivesInput = /\breduction receives\s*$/i.test(p.turns[speed.turn].slice(0, speed.start));
+  const measuredShaft = speed.sample.shaft ?? (receivesInput ? "input" : undefined);
+  if (measuredShaft !== (target === "input" ? "output" : "input")) return;
   if (/\b(?:is|was) slipping\b/i.test(speed.sentence) && /\bclutch\b/i.test(speed.sentence) &&
       !/\b(?:not|never|if|might|unrelated|another|no longer)\b/i.test(speed.sentence)) {
     return {title:"The fixed ratio alone cannot establish actual shaft speed",
@@ -22,7 +24,7 @@ export function fixedReductionSpeed(p: PhysicsProblem) {
   const args = [speed.id, ratio.id];
   return {title: target + " shaft speed: " + Number(value.toPrecision(10)) + " rpm",
     detail: "For the stated fixed reduction of " + ratio.quote + ", " + equation +
-      ". The supplied " + speed.sample.shaft + " speed is " + speed.quote + ". This is the ideal speed magnitude.",
+      ". The supplied " + measuredShaft + " speed is " + speed.quote + ". This is the ideal speed magnitude.",
     status:"VALIDATED" as const, request:{target:target+" shaft speed",classification:"CONDITIONALLY_SOLVABLE",inputs:args},
     calculations:[{op:"fixed_reduction_speed",args,equation,value,unit:"rpm"}]};
 }

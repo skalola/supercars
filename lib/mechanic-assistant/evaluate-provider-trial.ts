@@ -124,6 +124,7 @@ async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof pr
         const answer: ConsumerGuidance = {urgency:guidance.urgency,title,detail,sources:[]};
         return {guidance:answer, trace:{
           ...context, mode:"VERIFIED_INTERPRETATION", status, request, calculations, knowledge:[],
+          ...("objectives" in resolvedRequest ? {objectives:resolvedRequest.objectives} : {}),
           reason:status === "VALIDATED" ? "REQUESTED_RESULT_VERIFIED" : "REQUESTED_RESULT_WITHHELD",
         }, decision:"REASONED" as const, usage:undefined, issue:undefined, retryAt:undefined};
       }

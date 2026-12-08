@@ -35,12 +35,15 @@ function measuredMeanGap(p: ReturnType<typeof describeProblem>) {
 }
 
 export type PhysicsStage = "C" | "D" | "E" | "F" | "G";
+type EngineeringFinding = NonNullable<ReturnType<typeof solveEngineeringRequest>> & {
+  objectives?: {question: string; status: "CALCULATED" | "NOT_ESTABLISHED_BY_CALCULATION"; requiredEvidence?: string}[];
+};
 export function resolveEngineeringRequest(
   turns: readonly string[],
   audience: EngineeringAudience,
   stage: PhysicsStage = "G",
   strategies = publishedStrategies,
-) {
+): EngineeringFinding | undefined {
   const text = turns.join(" ");
   if (
     !text ||
@@ -51,6 +54,36 @@ export function resolveEngineeringRequest(
     )
   )
     return;
+  if (stage === "G") {
+    const last = turns.at(-1) ?? "";
+    // A conclusion proposed in a question is not another measurement.
+    const clauses = /^([\s\S]*?\b(?:what|calculate|compute|find)\b[^?]*)[,?]\s*(?:and\s+)?does (?:that|this)(?: calculation| result)? (?:alone )?(?:prove|establish|confirm) ([^?]+)\?$/i.exec(last);
+    if (clauses) {
+      const primary = [...turns.slice(0, -1), clauses[1] + "?"];
+      const result = solveEngineeringRequest(primary, audience, stage, strategies);
+      const claim = clauses[2];
+      const terminal = result?.calculations.at(-1);
+      const unit = terminal && "unit" in terminal ? terminal.unit : undefined;
+      const thermal = unit === "W" && /\b(?:surface|temperature)\b/i.test(claim) &&
+        /\b(?:temperature|degrees)\b|°[CF]/i.test(claim);
+      const rotation = unit === "rpm" && /\bactual (?:input|output) shaft\b/i.test(claim);
+      if (result?.status === "VALIDATED" && (thermal || rotation)) {
+        const dependency = thermal ? "Measure the surface temperature under the same operating conditions."
+          : "Measure the actual shaft speed at the same operating point.";
+        const limitation = thermal ? "Electrical input power alone cannot establish the surface temperature."
+          : "An ideal ratio predicts speed; it cannot verify the shaft actually attained it.";
+        return {...result, detail:result.detail + " " + limitation + " " + dependency,
+          objectives:[{question:clauses[1].split(/[.!]\s+/).at(-1) ?? clauses[1],status:"CALCULATED"},
+            {question:claim,status:"NOT_ESTABLISHED_BY_CALCULATION",requiredEvidence:dependency}]};
+      }
+    }
+  }
+  return solveEngineeringRequest(turns, audience, stage, strategies);
+}
+
+function solveEngineeringRequest(turns: readonly string[], audience: EngineeringAudience, stage: PhysicsStage,
+  strategies: typeof publishedStrategies) {
+  const text = turns.join(" ");
   // The existing single-observation route checks source permission and can reuse
   // a published conversion. Its before/after receipts share one numeric contract.
   const scalar = directUnitConversion(turns);
