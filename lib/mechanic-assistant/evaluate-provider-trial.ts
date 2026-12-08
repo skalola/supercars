@@ -57,7 +57,10 @@ export async function evaluateMechanicReasoningTrial(trial: ReturnType<typeof pr
   controlledComparison = false, retrieval?: { configuration?: FactoryDiagnosticConfiguration }, tenant?: string) {
   const observations = trial.input?.observations ?? [];
   const before = physicalActionSafety(observations);
-  if (before) return {guidance:before, decision:"DETERMINISTIC" as const, usage:undefined, issue:undefined, retryAt:undefined};
+  if (before) return {
+    guidance:before, decision:"REASONED" as const, usage:undefined, issue:undefined, retryAt:undefined,
+    trace:{mode:"SAFETY_INTERVENTION",stage:"ADMISSION",status:"ACTION_BLOCKED"},
+  };
   let result = await evaluateGuardedMechanicReasoningTrial(trial, execution, controlledComparison, retrieval, tenant);
   const trace=result.trace;
   if(!controlledComparison && result.guidance.urgency!=="IMMEDIATE" && trace && "calculations" in trace && Array.isArray(trace.calculations)){
@@ -75,7 +78,7 @@ export async function evaluateMechanicReasoningTrial(trial: ReturnType<typeof pr
   const guidance = publishSafeGuidance(observations, result.guidance);
   if (guidance === result.guidance) return result;
   // Retain metering and disposition without persisting the rejected recommendation.
-  return {...result,guidance,trace:{mode:"SAFETY_INTERVENTION",stage:"PUBLICATION",status:"ACTION_BLOCKED"}};
+  return {...result,guidance,decision:"REASONED" as const,trace:{mode:"SAFETY_INTERVENTION",stage:"PUBLICATION",status:"ACTION_BLOCKED"}};
 }
 
 async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof prepareMechanicReasoningTrial>, execution: ProviderReservation,
