@@ -59,7 +59,7 @@ export async function evaluateMechanicReasoningTrial(trial: ReturnType<typeof pr
   const before = physicalActionSafety(observations);
   if (before) return {
     guidance:before, decision:"REASONED" as const, usage:undefined, issue:undefined, retryAt:undefined,
-    trace:{mode:"SAFETY_INTERVENTION",stage:"ADMISSION",status:"ACTION_BLOCKED"},
+    trace:{mode:"SAFETY_INTERVENTION",stage:"ADMISSION",status:"ACTION_BLOCKED",safetyAdmission:"ACTION_BLOCKED",safetyPublication:"NOT_REACHED"},
   };
   const result = await evaluateGuardedMechanicReasoningTrial(trial, execution, controlledComparison, retrieval, tenant);
   const trace=result.trace;
@@ -80,9 +80,12 @@ export async function evaluateMechanicReasoningTrial(trial: ReturnType<typeof pr
 
 function publishReasoningResult<T extends {guidance: ConsumerGuidance}>(observations: readonly string[], result: T) {
   const guidance = publishSafeGuidance(observations, result.guidance);
-  if (guidance === result.guidance) return result;
+  if (guidance === result.guidance) return {...result, trace:{
+    ...("trace" in result && result.trace && typeof result.trace === "object" ? result.trace : {}),
+    safetyAdmission:"PASSED", safetyPublication:"PASSED",
+  }};
   // Retain metering and disposition without persisting the rejected recommendation.
-  return {...result,guidance,decision:"REASONED" as const,trace:{mode:"SAFETY_INTERVENTION",stage:"PUBLICATION",status:"ACTION_BLOCKED"}};
+  return {...result,guidance,decision:"REASONED" as const,trace:{mode:"SAFETY_INTERVENTION",stage:"PUBLICATION",status:"ACTION_BLOCKED",safetyAdmission:"PASSED",safetyPublication:"ACTION_BLOCKED"}};
 }
 
 async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof prepareMechanicReasoningTrial>, execution: ProviderReservation,
@@ -209,29 +212,50 @@ async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof pr
           decision:"REASONED" as const,usage:undefined,issue:undefined,retryAt:undefined};
       }
       const kind = generalExplanationKind(input.observations);
-      const explain = !controlledComparison && kind &&
-        !guidance.nextTest && !guidance.equivalentAnswers?.length &&
-        !(input.passages ?? []).some(p => ["CAN_CAUSE","CHECKED_BY","REPAIR_AFTER"].includes(p.relation?.predicate ?? ""));
-      const {plan,usage,review,recovery,evidenceRetry,passages}=await planCognitiveInquiry(input,execution,explain ? "EXPLAIN" : "PLAN", !controlledComparison);
+      const {finding,usage,review,recovery,evidenceRetry,passages}=await planCognitiveInquiry(
+        input,execution,controlledComparison ? "PLAN" : "INVESTIGATE",!controlledComparison);
       if (input.retrieveEvidence) {
         context.retrievalOperations = input.retrievalOperations ?? context.retrievalOperations;
         context.retrieved = passages.flatMap(p => (p.assertionIds ?? []).map(id => ({id, revision:p.sourceRevision})));
       }
-      if (explain) {
-        const validated = validateGeneralExplanation(plan,guidance.urgency,kind!);
-        if (validated.guidance) return {guidance:validated.guidance,trace:{...context, mode:"GENERAL_EXPLANATION",status:validated.status,
-          acceptedFindings:validated.accepted,withheldFindings:validated.withheld},decision:"REASONED" as const,usage,issue:undefined,retryAt:undefined};
-        return {guidance,trace:{...context,mode:"GENERAL_EXPLANATION",status:validated.status}, decision:"FALLBACK" as const,
-          usage, issue:validated.status === "INVALID_MODEL_OUTPUT" ? "PROVIDER_OUTPUT_INVALID" : undefined,retryAt:undefined};
-      }
       if (!review) throw new RecoveryAgentProviderError("PROVIDER_OUTPUT_INVALID");
       const investigation = { ...(recovery ? {recovery} : {}), ...(evidenceRetry ? {evidenceRetry} : {}) };
       const result = review.result;
-      if(!result)return {guidance,trace:{...comparisonFallback(input.observations),...context,status:review.status,
-        ...investigation,reason:review.reason,nominated:review.nominated},decision:"FALLBACK" as const,usage,
-        issue:review.status === "EXECUTION_FAILURE" ? "PROVIDER_OUTPUT_INVALID" : undefined,retryAt:undefined};
-      const presented = presentEngineeringInquiry(result,guidance.urgency,input.observations);
       const hasDeterministicCheck = guidance.nextTest || guidance.equivalentAnswers?.length;
+      if (!controlledComparison && finding && !hasDeterministicCheck &&
+          (finding.kind === "CONCEPTUAL_EXPLANATION" || finding.kind === "CAUSAL_HYPOTHESIS")) {
+        const grounded = verifiedInterpretation(input.observations, passages, input.cognitive);
+        if (grounded?.selected.some(p => p.groundedObjective)) {
+          const presented = presentEngineeringInquiry(grounded,guidance.urgency,input.observations);
+          return {...presented,trace:{...presented.trace,...context,...investigation,
+            mode:"VERIFIED_INTERPRETATION",status:"VALIDATED",reason:"VERIFIED_RELATION_APPLIED",
+            finding:finding.kind},decision:"REASONED" as const,usage,issue:undefined,retryAt:undefined};
+        }
+        if (kind === "HYPOTHESIS" && finding.kind === "CAUSAL_HYPOTHESIS" &&
+            !result && review.reason === "NO_APPLICABLE_FINDING") {
+          const checked = validateGeneralExplanation({answer:finding.answer},guidance.urgency,kind);
+          if (checked.guidance && checked.withheld === 0) {
+            return {guidance:checked.guidance,trace:{...context,...investigation,mode:"GENERAL_EXPLANATION",
+              status:"HYPOTHESIS",reason:"UNCONFIRMED_CAUSAL_HYPOTHESIS"},decision:"REASONED" as const,usage,
+              issue:undefined,retryAt:undefined};
+          }
+        }
+      }
+      if (!result || (!controlledComparison && finding?.kind !== "ENGINEERING_RESULT")) {
+        if (result) return {guidance,trace:{...comparisonFallback(input.observations),...context,...investigation,
+          status:"INCOMPLETE_OBJECTIVE",reason:"TOOL_RESULT_DOES_NOT_COMPLETE_PROPOSED_FINDING",
+          nominated:review.nominated,finding:finding?.kind},decision:"FALLBACK" as const,usage,issue:undefined,retryAt:undefined};
+        const reason = controlledComparison || review.reason !== "NO_APPLICABLE_FINDING" ? review.reason
+          : finding?.kind === "MISSING_PHYSICAL_EVIDENCE" ? "PHYSICAL_EVIDENCE_UNRESOLVED"
+          : finding?.kind === "NO_APPLICABLE_RELATIONSHIP" ? "NO_TOOL_RELATIONSHIP_NOMINATED"
+          : finding?.kind === "CONCEPTUAL_EXPLANATION" ? "CONCEPTUAL_FINDING_UNVERIFIED"
+          : finding?.kind === "CAUSAL_HYPOTHESIS" ? "CAUSAL_FINDING_UNVERIFIED"
+          : "OBJECTIVE_UNRESOLVED";
+        return {guidance,trace:{...comparisonFallback(input.observations),...context,status:review.status,
+          ...investigation,reason,nominated:review.nominated,...(finding && {finding:finding.kind})},decision:"FALLBACK" as const,usage,
+          issue:review.status === "EXECUTION_FAILURE" ? "PROVIDER_OUTPUT_INVALID" : undefined,retryAt:undefined};
+      }
+      const presented = presentEngineeringInquiry(result,guidance.urgency,input.observations);
       if (hasDeterministicCheck && !result.calculations.length && !result.selected.length) return {
         guidance, trace:{ ...comparisonFallback(input.observations), retrieved, retrievalOperations }, decision:"DETERMINISTIC" as const, usage, issue:undefined, retryAt:undefined };
       presented.guidance = preserveDiagnosticCheck(guidance, presented.guidance, result.selected, result.calculations.length > 0);

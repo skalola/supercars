@@ -215,7 +215,7 @@ async function runMeteredMechanic(execution: RecoveryRunInput & { source: Source
   const {guidance,decision,usage,issue,retryAt}=evaluation;
   const result = { guidance, decision, ...("trace" in evaluation && evaluation.trace ? {reasoningTrace:{...evaluation.trace,executionClass:execution.adminEvaluation?"EVALUATION":execution.credential?.environment==="test"?"SANDBOX":execution.credential?"PARTNER_INQUIRY":"OWNER_INQUIRY"}} : {}), ...(issue ? { issue } : {}), ...(comparison ? { comparison } : {}) } as unknown as Prisma.InputJsonObject;
   const localMode = "trace" in evaluation ? evaluation.trace?.mode : undefined;
-  const localProcedure = localMode === "VALIDATED_PROCEDURE" || localMode === "VERIFIED_INTERPRETATION";
+  const localProcedure = !usage && (localMode === "VALIDATED_PROCEDURE" || localMode === "VERIFIED_INTERPRETATION");
   const accounting = localProcedure ? {provider:"NONE", model:localMode!, providerRequests:0, promptTokens:0,
     completionTokens:0, totalTokens:0, reservedTokens:0, estimatedCostMicros:0, durationMs:Math.round(performance.now()-started)} : settleUsage(usage, reserved);
   const completed = await finishRun(run.value, execution, { status: "COMPLETED", result, lastErrorCode: issue, retryAt,
