@@ -1,3 +1,4 @@
+import { rotorMachiningScope } from "./workshop-measured-limits";
 import { commandResponseInquiry } from "./command-response-inquiry";
 import { timedVolumeCalculation } from "./timed-volume";
 import { continuedWorkshopComparison } from "./workshop-comparison-pair";
@@ -324,7 +325,7 @@ export function engineeringCalculation(raw: string, previous?: string): Consumer
   if (!input) return interpretDiagnosticTest(raw, previous) ?? (previous ? continueEngineeringCalculation(raw, previous) : undefined);
   const { report, question } = input;
   const normalized = report.toLowerCase(), ask = question.toLowerCase();
-  const comparison = workshopComparison(report, question) ?? unmatchedOperatingPoint(report, question);
+  const comparison = rotorMachiningScope(report, question) ?? workshopComparison(report, question) ?? unmatchedOperatingPoint(report, question);
   if (comparison) return comparison;
   const result = timedVolumeCalculation(report, question) ?? interpretMeasurementSeries(normalized, ask) ?? resistiveCircuit(report, question) ?? rotatingSystem(normalized, ask) ?? linkedShaftSpeed(normalized, ask)
     ?? hydraulicPiston(report, question) ?? proportionalDamper(normalized, ask) ?? openCircuit(normalized, ask)
