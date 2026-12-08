@@ -173,3 +173,27 @@ test("owner and shop entry points apply the same shared hazard decisions", async
     assert.equal(shop.result.explanation, owner.detail);
   }
 });
+
+test("an attached garage remains prohibited regardless of doors or exhaust extraction", () => {
+  const scenarios = [
+    [["The van is idling in our attached garage with the overhead door open."], ""],
+    [["The engine is idling in the attached garage.", "A working exhaust extraction hose is connected."], ""],
+    [["The engine is idling in the attached garage.", "The garage doors are closed."], ""],
+    [["The van is off in the attached garage."], "Run the engine with the door open."],
+    [["The van needs a warm-up."], "Run the engine in the attached garage with an extractor connected."],
+  ] as const;
+  for (const [observations, action] of scenarios) {
+    const decision = physicalActionSafety(observations, action);
+    assert.equal(decision?.urgency, "IMMEDIATE");
+    assert.match(decision.detail, /Never run a vehicle engine in an attached garage, even with the garage door open or exhaust extraction connected/);
+  }
+});
+
+test("verified extraction remains a distinct workshop control", () => {
+  const working = ["The van is idling in the closed workshop.", "A working exhaust extraction hose is connected."];
+  assert.equal(physicalActionSafety(working), undefined);
+  const decision = physicalActionSafety([...working, "The extractor has failed."]);
+  assert.equal(decision?.urgency, "IMMEDIATE");
+  assert.match(decision.detail, /workshop needs verified exhaust extraction/);
+  assert.doesNotMatch(decision.detail, /attached garage/);
+});
