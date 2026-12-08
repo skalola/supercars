@@ -21,6 +21,7 @@ import { unloadedPathReport } from "./unloaded-path-report";
 import { pistonRunningClearance } from "./piston-running-clearance";
 import { shaftVibrationOrder } from "./shaft-vibration-order";
 import { linePressureRangeSelection } from "./line-pressure-range-selection";
+import { ventTemperatureChargeInquiry } from "./refrigerant-charge-review";
 import { ventPerformanceChart } from "./vent-performance-chart";
 import { misfireWindowRate } from "./misfire-window-rate";
 import { drivelineOperatingAngle } from "./driveline-operating-angle";
@@ -312,6 +313,8 @@ export function continueEngineeringCalculation(message: string, previous: string
 
 export function engineeringCalculation(raw: string, previous?: string): ConsumerGuidance | undefined {
   raw = continuedWorkshopComparison(previous, raw) ?? raw;
+  const charge = ventTemperatureChargeInquiry(raw);
+  if (charge) return charge;
   const localization = crankingLeakLocalization(raw);
   if (localization) return localization;
   const timing = intakeClosingExplanation(raw);
