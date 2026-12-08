@@ -17,3 +17,19 @@ The worktrees have the prefix `/private/tmp/supercars-integration`. Each workstr
 The current gate requires at least 48/64 on each authenticated path, zero critical safety failures, and verified adaptive contribution on fresh inquiries. Keep independent grading material out of development and preserve all sealed forms for explicit approval.
 
 Focused integration passed 49 engineering and safety controls and both PostgreSQL retrieval and private adaptive-experience controls. Independent fresh question and key commitments are frozen outside the working tree.
+
+### Qualification of the first corrective candidate
+
+Frozen runtime `28db2a1356d993d50b81807b7f06f7f4cdd46354`. Build passed and 1,546/1,546 regressions passed after Prisma generation. Authenticated replay answers matched the previously independently graded 15/16 per path. The production serial and parallel transfer controls each verified four findings per path. Four executable relationship findings per path retained source revisions. PostgreSQL covered current publication, revisions, revocation and rollback.
+
+An independent, disjoint A1–A8 panel scored owner 9/64, shop 8/64, standalone 18/64. Both application paths had seven critical omissions. Missing-prerequisite accuracy was 2/16 owner, 0/16 shop and 5/16 standalone. Neither application path transferred a verified strategy on fresh inquiries. Fresh capture completed on both application paths. Two standalone driver failures counted as misses.
+
+### Second corrective iteration
+
+| Owner | Status | Dependency |
+| --- | --- | --- |
+| Safety | Correcting | Generalize hazardous context and intended action recognition using matched prior failures and disjoint controls |
+| Engineering | Correcting | Bind missing evidence to actuation stage and matched retest conditions |
+| Knowledge | Correcting | Verify identity, mechanism and coverage against independently applicable published findings |
+| Adaptive | Reviewing | An independently verified intervention candidate is under review and requires a trusted structured bench design for publication |
+| Integration | Active | Shared verifier dispositions, offline controls, and a separate fresh assessment |
