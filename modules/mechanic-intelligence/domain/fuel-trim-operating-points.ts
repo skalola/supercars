@@ -23,7 +23,7 @@ export function qualitativeIdleTrimInquiry(inquiry: string): ConsumerGuidance | 
   if (!evidence.length || evidence.some(row => row.role !== "observation")) return;
   const text = evidence.map(row => row.text).join(" ");
   if (/\b(?:not|never|no|unchanged|smoke|repaired|replaced)\b|n't|%/.test(text)) return;
-  const idle = /\b(?:lean|positive (?:fuel )?trims?)\b[^.!?]{0,45}\bidle\b/.exec(text);
+  const idle = /\b(?:lean|positive (?:fuel )?trims?|(?:fuel )?trims? (?:is|was|are|were) positive)\b[^.!?]{0,45}\bidle\b/.exec(text);
   if (!idle) return;
   const afterIdle = text.slice(idle.index + idle[0].length);
   // Bind both the direction of correction and the change in engine speed.
