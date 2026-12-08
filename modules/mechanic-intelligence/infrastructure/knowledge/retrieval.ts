@@ -40,6 +40,7 @@ export type PublishedEdge = {
   name: string;
   url: string;
   license: string;
+  sourceCode?: string;
   revision: string;
   operatingPrinciple?: boolean;
   workshopRelationship?: boolean;
@@ -107,7 +108,7 @@ function access(context: KnowledgeContext) {
 }
 const civilianEdition = Prisma.sql`(a.author='policy:civilian-principles-v1' AND s.code='scd-civilian-principles' AND s.revision='1' AND s."organizationId" IS NULL)`;
 const workshopEdition = Prisma.sql`(a.author='policy:workshop-relationships-v1' AND s.code='scd-workshop-relationships' AND s.revision='1' AND s."organizationId" IS NULL)`;
-const projection = Prisma.sql`a.id,a.subject,a.predicate,a.object,a.scope,a.statement,a.conditions,a."publishedAt",a.locator,s.name,s.url,s.license,s.revision,
+const projection = Prisma.sql`a.id,a.subject,a.predicate,a.object,a.scope,a.statement,a.conditions,a."publishedAt",a.locator,s.name,s.url,s.license,s.code AS "sourceCode",s.revision,
   ${civilianEdition} AS "operatingPrinciple", ${workshopEdition} AS "workshopRelationship"`;
 const civilianSearchIndex = JSON.stringify(civilianFacets.map(record => ({
   subject: "principle:" + record.subject,
@@ -269,6 +270,20 @@ export async function lookupAgentKnowledge(inquiry: string, context: KnowledgeCo
   };
 }
 
+export function publishedEdgePassage(edge: PublishedEdge) {
+  return {
+    ...(edge.groundedObjective ? { groundedObjective: edge.groundedObjective } : {}),
+    sourceRevision: edge.revision,
+    text: [edge.statement, ...edge.conditions].join(" "),
+    relation: { subject: edge.subject, predicate: edge.predicate, object: edge.object },
+    assertionIds: [edge.id],
+    source: {
+      label: [edge.name, edge.revision, edge.license, edge.locator].join(" · "),
+      href: edge.locator.startsWith("https://") ? edge.locator : edge.url,
+    },
+  };
+}
+
 /** Only published, currently authorized assertions are eligible for provider context. */
 export async function cognitivePassages(turns: readonly string[], context: KnowledgeContext) {
   const inquiry = turns.at(-1) ?? "";
@@ -277,15 +292,13 @@ export async function cognitivePassages(turns: readonly string[], context: Knowl
   const edges = await searchPublished(inquiry, searchContext, true);
   const identifiers = inquiryIdentifiers(inquiry);
   const seen=new Set<string>();
-  const passage=(e:PublishedEdge)=>({...(e.groundedObjective ? { groundedObjective: e.groundedObjective } : {}),sourceRevision:e.revision,text:[e.statement,...e.conditions].join(" "),relation:{subject:e.subject,predicate:e.predicate,object:e.object},assertionIds:[e.id],
-    source:{label:[e.name,e.revision,e.license,e.locator].join(" · "),href:e.locator.startsWith("https://")?e.locator:e.url}});
   const select = (rows: PublishedEdge[]) => rows.flatMap(e => {
     if((!e.operatingPrinciple && !e.workshopRelationship && (e.lexicalMatches ?? 0)<2 && !exactEndpoint(e,identifiers)) || seen.has(e.statement))return [];
     if(context.channel==="CONSUMER_DISPLAY" && (e.predicate==="CHECKED_BY" || e.predicate==="REQUIRES"))return [];
     const text=[e.statement,...e.conditions].join(" ");
     if (text.length > 440) return [];
     seen.add(e.statement);
-    return [passage(e)];
+    return [publishedEdgePassage(e)];
   }).slice(0,2);
   let candidates = select(edges);
   // One additional authorized read for a known gap. Preserve exact binding on
@@ -302,5 +315,5 @@ export async function cognitivePassages(turns: readonly string[], context: Knowl
   // A published cause can lead to one authorized distinguishing test or conditional repair.
   const related=await adjacentPublished([cause.relation.subject],["CHECKED_BY","REPAIR_AFTER"],{...context,provider:true},"either");
   const next=related.find(e=>(e.predicate==="CHECKED_BY"?e.subject:e.object)===cause.relation.subject && [e.statement,...e.conditions].join(" ").length<=320 && !seen.has(e.statement));
-  return next?[cause,passage(next)]:candidates;
+  return next?[cause,publishedEdgePassage(next)]:candidates;
 }
