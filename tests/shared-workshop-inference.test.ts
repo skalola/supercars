@@ -34,3 +34,11 @@ test("a substitution cannot clear a component when the retest changes operating 
   assert.equal(engineeringCalculation(report)?.testComparisonStatus, "INCOMPARABLE");
   assert.notEqual(engineeringCalculation(report.replace("at idle", "at full load"))?.testComparisonStatus, "INCOMPARABLE");
 });
+
+test("a measurement at one operating point cannot establish delivery at another", () => {
+  for (const [observed, requested] of [["idle","acceleration"],["cruise","cranking"]]) {
+    const inquiry = `Fuel pressure matched the specification at ${observed}. Is delivery during ${requested} established?`;
+    assert.equal(engineeringCalculation(inquiry)?.testComparisonStatus, "INCOMPARABLE");
+    assert.notEqual(engineeringCalculation(inquiry.replace(requested, observed))?.testComparisonStatus, "INCOMPARABLE");
+  }
+});

@@ -1,4 +1,4 @@
-import { compareInterventionConditions } from "./intervention-result";
+import { compareInterventionConditions, interventionResult } from "./intervention-result";
 import { timeSample, differentEvents, workshopComparisonPair } from "./workshop-comparison-pair";
 import { engineeringObservations, type NumericObservation } from "./engineering-perception";
 import { locatedWorkshopReport, workshopReport } from "./workshop-report";
@@ -128,6 +128,31 @@ function differentTrimBanks(first: string, second: string) {
 
 export function unmatchedOperatingPoint(report: string, question: string) {
   const substituted = /\b(?:exchanged|swapped|interchanged)\b/i.test(report);
+  const jointChange = /\bboth (?:its |the )?([a-z]+) and (?:its |the )?([a-z]+) were (?:exchanged|swapped|interchanged) together\b/i.exec(report);
+  if (jointChange && jointChange[1] !== jointChange[2] && !/\b(?:separately|individually|then|later|without|never|not)\b/i.test(report)
+    && /\b(?:which|isolate|distinguish)\b/i.test(question) && /\b(?:moved|followed|shifted) to (?:the )?other\b/i.test(report)) {
+    const changed = jointChange.slice(1, 3);
+    const attribution = interventionResult(["original", "other"], changed, {location:"other", changed:true});
+    if (attribution === "multiple-changes") return { topic:"MEASUREMENT" as const, urgency:"UNDETERMINED" as const,
+      title:"The exchange does not isolate an individual component",
+      detail:`The symptom moved after both the ${changed[0]} and ${changed[1]} were exchanged. Change one variable at a time under comparable conditions and track the symptom location before attributing it to either component.`, sources:[] };
+  }
+
+  // Bind the observed operating state to the measurement assertion, independently
+  // of the state mentioned by a later symptom or by the question.
+  const statePattern = /\b(?:idle|acceleration|loaded upshift|full load|cranking|cruise)\b/gi;
+  const measuredClauses = report.split(/[.!?;]/).filter(clause =>
+    /\b(?:pressure|flow|voltage|current|gauge)\b/i.test(clause) &&
+    /\b(?:agrees?|met|meets|matched|recorded|measured|reads?)\b/i.test(clause) &&
+    !/\b(?:if|would|could|never|not|unmeasured|hypothetical)\b/i.test(clause));
+  const observedStates = [...new Set(measuredClauses.flatMap(clause => clause.toLowerCase().match(statePattern) ?? []))];
+  const requestedStates = [...new Set(question.toLowerCase().match(statePattern) ?? [])];
+  if (observedStates.length === 1 && requestedStates.length === 1 && /\b(?:infer|established|establish|confirm|adequate|prove)\b/i.test(question) &&
+    compareInterventionConditions({baseline:{operatingPoint:requestedStates[0]}, retest:{operatingPoint:observedStates[0]}}) === "incomparable") {
+    return { topic:"MEASUREMENT" as const, urgency:"UNDETERMINED" as const, testComparisonStatus:"INCOMPARABLE" as const,
+      title:"The measurement describes a different operating condition",
+      detail:`The reported check was at ${observedStates[0]}. Obtain the corresponding measurement during ${requestedStates[0]} using the applicable service procedure and compare it with the target for that operating condition.`, sources:[] };
+  }
   const retestConditions = /\b(?:retest|repeat test) (?:was |occurred |took place )?(?:at |under |during )?(idle|load|light load|full load|cold start|hot run) instead of (?:the )?(load|idle|light load|full load|cold start|hot run)\b/i.exec(report.toLowerCase());
   if (substituted && retestConditions && compareInterventionConditions({ baseline: { operatingPoint: retestConditions[2] }, retest: { operatingPoint: retestConditions[1] } }) === "incomparable" && /\b(?:clear|rule out|prove|isolate|conclude|exonerate)\b/i.test(question)) {
     return { topic: "MEASUREMENT" as const, title: "The retest did not reproduce the original operating conditions",

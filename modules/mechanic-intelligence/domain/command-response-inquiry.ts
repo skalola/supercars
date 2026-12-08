@@ -3,7 +3,7 @@ export function commandResponseInquiry(inquiry: string) {
   const [report, ...questions] = inquiry.toLowerCase().trim().split(/\.\s+(?=(?:does|is|has|can|what|did|how)\b)/);
   const question = questions.join(" ");
   if (!question) return;
-  const interfaceMotion = /\b(?:shaft|arm|output) (?:rotates|moves|turns) but (?:the )?(?:flap|door|linkage)(?: it drives)? (?:never moves|stays still|remains stationary)\b/.test(report);
+  const interfaceMotion = /\b(?:shaft|arm|lever|output) (?:rotates|moves|turns|completes (?:its )?travel) but (?:the )?(?:driven )?(?:flap|door|linkage)(?: it drives)? (?:never moves|stays (?:still|fixed)|remains (?:stationary|fixed))\b/.test(report);
   if (interfaceMotion && /\b(?:motor|actuator)\b/.test(question)) {
     return { title: "The motion stops between the actuator and its driven part",
       detail: "Output movement with a stationary driven part does not prove motor failure. Inspect the attachment and linkage for lost motion or binding before selecting a replacement." };

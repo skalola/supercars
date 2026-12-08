@@ -80,7 +80,7 @@ export function branchOptions(turns: readonly string[]) {
         case "command_feedback":
           return /command|feedback|actuat/i.test(text);
         case "shared_dependency":
-          return /shared|common supply|both .*?(?:stop|fail|cut|quit|dim)|together/i.test(text);
+          return /\b(?:shared (?:feed|ground|return|supply|circuit)|common (?:feed|ground|return|supply))\b|\b(?:both|two)\b[^.!?]{0,80}\b(?:stop|fail|cut|quit|dim|drop out)(?:s|ped|ted|med|ed|ting|ming|ing)?\b/i.test(text);
         default:
           return false;
       }

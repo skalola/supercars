@@ -72,6 +72,8 @@ const aliases: Record<string, string> = {
   "millilitres per second": "mL/s", "milliliters per second": "mL/s",
   newton: "N", newtons: "N", pascal: "Pa", pascals: "Pa",
   kilopascal: "kPa", kilopascals: "kPa", megapascal: "MPa", megapascals: "MPa",
+  "square millimetre": "mm²", "square millimeter": "mm²",
+  "square centimetre": "cm²", "square centimeter": "cm²",
   "square millimetres": "mm²", "square millimeters": "mm²",
   "square centimetres": "cm²", "square centimeters": "cm²",
   "lb-ft": "lbf·ft",

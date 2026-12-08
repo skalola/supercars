@@ -37,9 +37,9 @@ const words: Record<string, RegExp> = {
   flow: /\b(?:flow rate|volumetric flow)\b/i,
   volume: /\bvolume\b/i,
   energy: /\b(?:energy|heat transferred|joules?)\b/i,
-  temperature: /\btemperature\b/i,
+  temperature: /\btemperature\b(?! (?:rise|increase|fall|drop|decrease|change|difference)\b)/i,
   interval:
-    /\b(?:temperature rise|temperature difference|temperature change)\b/i,
+    /\b(?:temperature (?:rise|increase|fall|drop|decrease|difference|change))\b/i,
   time: /\b(?:duration|elapsed time)\b/i,
 };
 const unitPattern = new RegExp(
@@ -370,7 +370,7 @@ export function describeProblem(turns: readonly string[]) {
   let targetUnit = desired.size === 1 ? [...desired][0] : undefined;
   if (
     !targetUnit &&
-    /\b(?:temperature (?:rise|change|difference)|degree change)\b/i.test(ask)
+    /\b(?:temperature (?:rise|increase|fall|drop|decrease|change|difference)|degree change)\b/i.test(ask)
   ) {
     const scale = ask.match(/\b(Celsius|Fahrenheit|Kelvin)\b/);
     if (scale)

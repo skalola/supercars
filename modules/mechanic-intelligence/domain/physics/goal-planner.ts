@@ -49,8 +49,8 @@ function eligible(rel: Relation, text: string) {
   if (!rel.premise.test(text) || rel.excludes?.test(text)) return false;
   if (
     rel.id === "piston-force" &&
-    (!/\b(?:effective|piston|working) area\b/i.test(text) ||
-      !/\b(?:differential|gauge|pressure (?:difference|drop)|across (?:the|its|both))\b/i.test(
+    (!/\b(?:(?:effective|piston|working) area|(?:cm²|mm²|cm2|mm2|square (?:centi|milli)met(?:er|re)s?) piston(?! (?:rod|bore|seal|ring)\b))\b/i.test(text) ||
+      !/\b(?:differential|gauge|pressure (?:difference|drop)|above the opposite side|across (?:the|its|both))\b/i.test(
         text,
       ))
   )
