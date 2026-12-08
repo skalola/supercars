@@ -268,10 +268,17 @@ export async function readExperienceReviewPage(
       ? [{event:row.repairEvent,evidence:row.evidenceRef,observations:row.observations,checks:row.checks,
           hypothesis:row.hypothesisId,disposition:row.disposition}] : []);
   const heldOut=(row:VerifiedExperience)=>parseInt(digest(row.event).slice(0,8),16)%3===0;
-  const branches=!after && rows.length===page.length && verified.length===page.length
-    ? acquireExperienceBranches(verified.filter(row=>!heldOut(row)),verified.filter(heldOut)) : [];
+  const induction = verified.filter(row => !heldOut(row));
+  const validation = verified.filter(heldOut);
+  const branches = !after && rows.length === page.length && verified.length === page.length
+    ? acquireExperienceBranches(induction, validation) : [];
   return {
-    candidateStrategy:branches.length ? {branches,scope:"AUTHORIZED_VARIANT",release:"UNPUBLISHED"} : undefined,
+    candidateStrategy: branches.length ? {
+      branches,
+      scope: "AUTHORIZED_VARIANT",
+      release: "UNPUBLISHED",
+      qualification: { inductionEvents: induction.length, independentValidationEvents: validation.length },
+    } : undefined,
     proposals,
     rows: page.length,
     scope: "PAGE_ONLY",
