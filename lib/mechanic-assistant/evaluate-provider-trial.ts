@@ -58,7 +58,7 @@ export async function evaluateMechanicReasoningTrial(trial: ReturnType<typeof pr
   const observations = trial.input?.observations ?? [];
   const before = physicalActionSafety(observations);
   if (before) return {guidance:before, decision:"DETERMINISTIC" as const, usage:undefined, issue:undefined, retryAt:undefined};
-  const result = await evaluateGuardedMechanicReasoningTrial(trial, execution, controlledComparison, retrieval, tenant);
+  let result = await evaluateGuardedMechanicReasoningTrial(trial, execution, controlledComparison, retrieval, tenant);
   const trace=result.trace;
   if(!controlledComparison && result.guidance.urgency!=="IMMEDIATE" && trace && "calculations" in trace && Array.isArray(trace.calculations)){
     // Coordinated scalar results have already passed this check separately against
@@ -68,8 +68,8 @@ export async function evaluateMechanicReasoningTrial(trial: ReturnType<typeof pr
     const mismatch = !perGoal && incompatiblePublishedQuantity(observations,trace.calculations);
     if(mismatch) {
       const guidance: ConsumerGuidance = {urgency:result.guidance.urgency,title:"The requested "+mismatch.target+" is undetermined",detail:mismatch.detail,sources:[]};
-      return {...result,decision:"REASONED" as const,guidance,
-      trace:{...trace,reason:"REQUESTED_RESULT_WITHHELD",status:"MISSING_EVIDENCE",intermediates:trace.calculations,calculations:[],target:mismatch.target}};
+      result = {...result,decision:"REASONED" as const,guidance,
+        trace:{...trace,reason:"REQUESTED_RESULT_WITHHELD",status:"MISSING_EVIDENCE",intermediates:trace.calculations,calculations:[],target:mismatch.target}};
     }
   }
   const guidance = publishSafeGuidance(observations, result.guidance);
