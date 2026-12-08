@@ -27,11 +27,48 @@ function observationClauses(report:string) {
   });
 }
 
+// Bind a measured loss to its path before ordering the readings. Subtraction
+// alone cannot identify the path, and a tie has no unique larger operand.
+function comparePathLosses(text: string) {
+  const query = /\bwhich (?:side|path) (?:accounts for more loss|(?:has|shows) (?:more loss|the (?:greater|larger|higher) (?:loss|drop))),? and by how much\?$/i.exec(text.trimEnd());
+  if (!query) return;
+  const report = text.slice(0, query.index);
+  if (!/\bloaded circuit\b/i.test(report) ||
+      /\b(?:unloaded|before|after|later|earlier|nominal|expected|not|might|if|another|different|separate|previously|either|estimated)\b/i.test(report)) return;
+  const state = engineeringObservationState([report]);
+  if (state.unresolved.size || state.active.length !== 2) return;
+  const clauses = observationClauses(report);
+  const readings = state.active.map(observation => {
+    const clause = clauses.find(c => c.start <= observation.start && observation.end <= c.end);
+    if (!clause || units[observation.unit] !== "voltage" || observation.value < 0 || isRatedObservation([report], observation)) return;
+    const prefix = report.slice(clause.start, observation.start);
+    const match = /\b(feed|return|supply|ground)(?: (?:path|side))? (?:loses|drops)\s*$/i.exec(prefix);
+    if (match) return {site:match[1].toLowerCase(), observation};
+  });
+  const [a,b] = readings;
+  if (!a || !b || a.site === b.site || separateSamples(measurementSample([report],a.observation),measurementSample([report],b.observation))) return;
+  const unit = a.observation.unit;
+  const converted = convertPhysicalUnit(b.observation.value,b.observation.unit,unit);
+  const [high,low] = a.observation.value >= converted ? [a,b] : [b,a];
+  const delta = calculateEngineering("difference",[high.observation,low.observation],unit);
+  if (!delta.ok) return;
+  const operands: [string,string] = [high.observation.id,low.observation.id];
+  const calculation = {...delta,op:"difference",args:operands};
+  const verification = verifyPairedFindings([{operation:"difference",operands,unit}],
+    new Map([[a.observation.id,a.observation.value],[b.observation.id,converted]]),[calculation]);
+  if (!verification.complete) return;
+  const title = delta.value === 0 ? "Both paths have equal loss (difference 0 "+unit+")." :
+    "The "+high.site+" path loses "+delta.value+" "+unit+" more than the "+low.site+" path.";
+  return {title,detail:a.site+": "+a.observation.quote+"; "+b.site+": "+b.observation.quote+".",
+    status:"VALIDATED" as const,calculations:[calculation],request:{kind:"PATH_LOSS_COMPARISON",verification,
+      sites:[a,b].map(r=>({site:r.site,observation:r.observation.id}))}};
+}
+
 export function resolveSiteComparison(turns:readonly string[]) {
   if (turns.length !== 1 || turns[0].length > 1800) return;
   const original = turns[0];
   const request = /\b(?:give|calculate|determine|find|report|compute|what (?:is|are))\s+(?:the )?(inlet|outlet|input|output|upstream|downstream)[ -]to[ -](inlet|outlet|input|output|upstream|downstream)\s+(?:(pressure|speed|flow|current|force|power)\s+)?ratio\b/i.exec(original);
-  if (!request) return;
+  if (!request) return comparePathLosses(original);
   const numerator=request[1].toLowerCase(),denominator=request[2].toLowerCase();
   if(opposingSites[numerator]!==denominator)return;
   const dimensionName=request[3]?.toLowerCase();
