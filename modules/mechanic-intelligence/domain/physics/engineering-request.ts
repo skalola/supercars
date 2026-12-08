@@ -37,6 +37,7 @@ function measuredMeanGap(p: ReturnType<typeof describeProblem>) {
 export type PhysicsStage = "C" | "D" | "E" | "F" | "G";
 type PerObjectiveStatus<T> = T extends { status: infer S } ? Omit<T, "status"> & { status: S | "MISSING_EVIDENCE" } : never;
 type EngineeringFinding = PerObjectiveStatus<NonNullable<ReturnType<typeof solveEngineeringRequest>>> & {
+  outcomeHypothesis?:string;
   objectives?: {question: string; status: "CALCULATED" | "NOT_ESTABLISHED_BY_CALCULATION"; requiredEvidence?: string}[];
 };
 export function resolveEngineeringRequest(
@@ -101,7 +102,7 @@ export function resolveEngineeringRequest(
         // The second objective needs its own proof. A valid input calculation
         // cannot certify an arbitrary proposed downstream observation.
         const requiredEvidence = "Independent evidence for the proposed conclusion: “" + claim.trim() + "”.";
-        return { ...result, status:"MISSING_EVIDENCE", detail:result.detail +
+        return { ...result, outcomeHypothesis:claim, status:"MISSING_EVIDENCE", detail:result.detail +
           " The calculation does not verify the separate claim that " + claim.trim() + ".",
           objectives:[{question:clauses[1],status:"CALCULATED"},
             {question:claim,status:"NOT_ESTABLISHED_BY_CALCULATION",requiredEvidence}] };

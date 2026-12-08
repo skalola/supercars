@@ -1,7 +1,6 @@
 import { simultaneousReadingConflict } from "@/modules/mechanic-intelligence/domain/simultaneous-reading-conflict";
-import { resolveEngineeringRequest, incompatiblePublishedQuantity, type PhysicsStage } from "@/modules/mechanic-intelligence/domain/physics/engineering-request";
-import { resolveCircuitRequest } from "@/modules/mechanic-intelligence/domain/circuit-request-result";
-import { resolveQuantityRequest } from "@/modules/mechanic-intelligence/domain/engineering-quantity-request";
+import { incompatiblePublishedQuantity, type PhysicsStage } from "@/modules/mechanic-intelligence/domain/physics/engineering-request";
+import { investigateEngineeringObjectives } from "@/modules/mechanic-intelligence/domain/investigate-engineering-objectives";
 import { engineeringObservationTrace } from "./engineering-observation-trace";
 import { physicalActionSafety, publishSafeGuidance } from "@/modules/mechanic-intelligence/domain/physical-action-safety";
 import { generalExplanationKind, validateGeneralExplanation } from "@/modules/mechanic-intelligence/domain/general-engineering-explanation";
@@ -121,20 +120,20 @@ async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof pr
         const { executableRegistry } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/executable-relationships");
         registry = await executableRegistry(input.cognitive === "OWNER" ? "CONSUMER_DISPLAY" : "B2B_API", tenant, () => { context.retrievalOperations = ++retrievalOperations; });
       }
-      const physics = !controlledComparison ? resolveEngineeringRequest(input.observations, input.cognitive, stage, undefined, registry) : undefined;
-      const resolvedRequest = physics ?? (!controlledComparison && !guidance.nextTest && !guidance.equivalentAnswers?.length
-        ? resolveQuantityRequest(input.observations, input.cognitive) ?? resolveCircuitRequest(input.observations, input.cognitive)
-        : undefined);
+      const resolvedRequest = !controlledComparison ? investigateEngineeringObjectives({
+        turns:input.observations, audience:input.cognitive, stage, relationships:registry,
+        allowMeasurementTools:!guidance.nextTest && !guidance.equivalentAnswers?.length,
+      }) : undefined;
       if (resolvedRequest) {
         const {title,detail,request,calculations,status} = resolvedRequest;
         const answer: ConsumerGuidance = {urgency:guidance.urgency,title,detail,sources:[]};
-        const pending = physics?.objectives?.find(objective => objective.status === "NOT_ESTABLISHED_BY_CALCULATION");
+        const pending = "outcomeHypothesis" in resolvedRequest ? resolvedRequest.outcomeHypothesis : undefined;
         const evidence = status === "MISSING_EVIDENCE" && pending && input.retrieveOutcome
-          ? await input.retrieveOutcome(pending.question) : undefined;
+          ? await input.retrieveOutcome(pending) : undefined;
         if (evidence?.relation) {
           const component = evidence.relation.subject.slice("principle:".length).replaceAll("-", " ");
           const response = evidence.relation.object.slice("function:".length).replaceAll("-", " ");
-          answer.detail += " If this is the " + component + ", " + evidence.text;
+          answer.detail += " For the " + component + ", the published operating principle is as follows. " + evidence.text;
           answer.nextChecks = ["Have the shop verify that the component is actuated under the reported conditions and independently check its output (" + response + ") against the applicable service specification."];
           answer.sources = [evidence.source];
         }
@@ -142,9 +141,9 @@ async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof pr
         return {guidance:combined, trace:{
           ...(combined !== answer && {diagnosticCheckRetained:true}),
           ...context, mode:"VERIFIED_INTERPRETATION", status, request, calculations, knowledge:evidence?.assertionIds ?? [],
-          ...(pending && {outcomeRecovery:{claim:pending.question,sourceRevision:evidence?.sourceRevision ?? null,
+          ...(pending && {outcomeRecovery:{claim:pending,sourceRevision:evidence?.sourceRevision ?? null,
             status:evidence ? "VERIFIED_CHECK" : "UNRESOLVED"}}),
-          ...("objectives" in resolvedRequest ? {objectives:resolvedRequest.objectives} : {}),
+          ...(resolvedRequest.objectives ? {objectives:resolvedRequest.objectives} : {}),
           reason:status === "VALIDATED" ? "REQUESTED_RESULT_VERIFIED" : "REQUESTED_RESULT_WITHHELD",
         }, decision:"REASONED" as const, usage:undefined, issue:undefined, retryAt:undefined};
       }

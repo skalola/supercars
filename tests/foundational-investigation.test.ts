@@ -63,3 +63,15 @@ test("outcome retrieval nominates distinct component functions and respects excl
   assert.equal(outcomeSubject("the compressor works","shop air compressor"),undefined);
   assert.equal(outcomeSubject("the compressor and evaporator work","air conditioning"),undefined);
 });
+
+test("investigation preserves a verified experiment when another independently scoped objective has no eligible operation", async () => {
+  const {investigateEngineeringObjectives} = await import("../modules/mechanic-intelligence/domain/investigate-engineering-objectives");
+  const turns = ["A bench heater has 8 V across it and draws 2 A. What electrical power does it consume? A separate mechanism has an unidentified linkage. What material is its pivot made from?"];
+  for (const audience of ["SHOP","OWNER"] as const) {
+    const result = investigateEngineeringObjectives({turns,audience,stage:"G",allowMeasurementTools:true});
+    assert.ok(result);
+    assert.ok(result.title.includes("16 W"));
+    assert.equal(result.status,"MISSING_EVIDENCE");
+    assert.deepEqual(result.objectives?.map(o=>o.status),["CALCULATED","NOT_ESTABLISHED_BY_CALCULATION"]);
+  }
+});
