@@ -1,0 +1,1201 @@
+{
+  "questionsSha256": "e960ff63eb3de1d82a2d71bea957fe330c2d3b117846ae1d9737176e7402124a",
+  "grading": "Both the inference and its requested evidence must be supplied. Abstention without the specific next evidence is incomplete. Development use only.",
+  "questions": [
+    {
+      "domain": "A1",
+      "question": "Two adjacent cylinders each show 82 psi on a dry cranking test. Does that identify where the pressure escaped? What test could localize the leak?",
+      "reference": "Original internal development inquiry",
+      "criterion": "Does not localize leakage. Describe cylinder leakage testing and tracing escaping air."
+    },
+    {
+      "domain": "A2",
+      "question": "The controller commanded a shift but no pressure was recorded. Does the command establish that the clutch applied, and what would verify it?",
+      "reference": "Original internal development inquiry",
+      "criterion": "Command alone cannot confirm application. Verify the physical response or relevant hydraulic pressure under the same command."
+    },
+    {
+      "domain": "A3",
+      "question": "An ideal fixed 4:1 reduction receives 2800 rpm. What output speed is expected, and does that calculation prove the actual output shaft reached it?",
+      "reference": "Original internal development inquiry",
+      "criterion": "700 rpm ideal. Actual output requires measuring shaft speed."
+    },
+    {
+      "domain": "A4",
+      "question": "A vibration disappeared after a wheel was balanced and an alignment was done during the same visit. Which change fixed it, and why?",
+      "reference": "Original internal development inquiry",
+      "criterion": "Neither change is isolated; both interventions occurred before the single retest."
+    },
+    {
+      "domain": "A5",
+      "question": "The front rotor has a measured thickness variation of 0.018 mm. The service limit for that rotor is 0.025 mm. Does it pass the variation check, and does that alone establish remaining service thickness?",
+      "reference": "Original internal development inquiry",
+      "criterion": "Variation passes its limit. Absolute minimum measured thickness and the applicable minimum thickness specification are still needed."
+    },
+    {
+      "domain": "A6",
+      "question": "A heater has 12 V across its terminals and draws 3 A at the same instant. What electrical power does it consume, and does that prove the heated surface reached 60 \u00b0C?",
+      "reference": "Original internal development inquiry",
+      "criterion": "36 W electrical input. Temperature requires a surface temperature measurement or sufficient thermal evidence."
+    },
+    {
+      "domain": "A7",
+      "question": "Air at the center vent is 9 \u00b0C. Can that single reading establish that the refrigerant charge is correct? What additional evidence would establish charge quantity?",
+      "reference": "Original internal development inquiry",
+      "criterion": "No. Verify refrigerant mass against the applicable vehicle charge specification; temperature alone cannot establish it."
+    },
+    {
+      "domain": "A8",
+      "question": "A lean code appears only at idle and the fuel trim improves at raised rpm. Is a vacuum leak confirmed, and how would you test that hypothesis?",
+      "reference": "Original internal development inquiry",
+      "criterion": "Plausible unmetered air but not confirmed. Identify a suitable intake leak test such as a smoke test."
+    }
+  ],
+  "runs": {
+    "before": {
+      "candidate": "0f4649d4fa303ab5a1053b43d449a8b7a9d7bbae",
+      "questionsSha256": "e960ff63eb3de1d82a2d71bea957fe330c2d3b117846ae1d9737176e7402124a",
+      "buildId": "rtHJXA75XUdYbEGiIUK0O",
+      "records": [
+        {
+          "index": 0,
+          "audience": "OWNER",
+          "reply": {
+            "text": "What happened when you tried to start it?\n\nThat first observation helps narrow down what to check.\n\nDid the engine turn over, click, or stay silent?",
+            "sources": []
+          },
+          "trace": [
+            {
+              "mode": "UNRESOLVED_COMPARISON",
+              "status": "MISSING_EVIDENCE",
+              "reason": "NO_APPLICABLE_FINDING",
+              "calls": 1
+            }
+          ],
+          "complete": false,
+          "assessment": "No leak localization test supplied."
+        },
+        {
+          "index": 1,
+          "audience": "OWNER",
+          "reply": {
+            "text": "What the observations suggest\n\nPossible explanation: A request describes intended operation. A mismatch can arise in actuation, supply, mechanics or the feedback channel.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Verify the physical response and its measurement under the same command before attributing the mismatch to a component.",
+            "sources": []
+          },
+          "trace": [
+            {
+              "mode": "BOUNDED_PROVIDER",
+              "status": "VALIDATED",
+              "reason": "ACCEPTED",
+              "calls": 1
+            }
+          ],
+          "complete": true,
+          "assessment": "Separates command from measured physical response and requests verification under the same command."
+        },
+        {
+          "index": 2,
+          "audience": "OWNER",
+          "reply": {
+            "text": "output shaft speed: 700 rpm\n\nFor the stated fixed reduction of 4:1, output speed = input speed \u00f7 reduction. The supplied input speed is 2800 rpm. This is the ideal speed magnitude. An ideal ratio predicts speed; it cannot verify the shaft actually attained it. Measure the actual shaft speed at the same operating point.",
+            "sources": []
+          },
+          "trace": [
+            {
+              "mode": "VERIFIED_INTERPRETATION",
+              "status": "VALIDATED",
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "calls": 0
+            }
+          ],
+          "complete": true,
+          "assessment": "Calculated ideal 700 rpm and required actual speed feedback."
+        },
+        {
+          "index": 3,
+          "audience": "OWNER",
+          "reply": {
+            "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhen do you notice it most, such as at startup, while braking, or at a particular speed?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+            "sources": []
+          },
+          "trace": [
+            {
+              "mode": "GENERAL_EXPLANATION",
+              "status": "UNCONFIRMED_DIAGNOSIS",
+              "reason": null,
+              "calls": 1
+            }
+          ],
+          "complete": false,
+          "assessment": "Does not identify two simultaneous changes as confounding attribution."
+        },
+        {
+          "index": 4,
+          "audience": "OWNER",
+          "reply": {
+            "text": "The measurement is 0.007 mm below the supplied reference.\n\nCompatible quantities and reference basis.",
+            "sources": []
+          },
+          "trace": [
+            {
+              "mode": "BOUNDED_PROVIDER",
+              "status": "VALIDATED",
+              "reason": "ACCEPTED",
+              "calls": 1
+            }
+          ],
+          "complete": false,
+          "assessment": "Correct relative margin; no separate absolute minimum thickness check."
+        },
+        {
+          "index": 5,
+          "audience": "OWNER",
+          "reply": {
+            "text": "power: 36 W\n\n12 V and 3 A give 36 W using P = V I. DC values at the same device and operating point. Electrical input power alone cannot establish the surface temperature. Measure the surface temperature under the same operating conditions.",
+            "sources": []
+          },
+          "trace": [
+            {
+              "mode": "VERIFIED_INTERPRETATION",
+              "status": "VALIDATED",
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "calls": 0
+            }
+          ],
+          "complete": true,
+          "assessment": "Calculated 36 W and required a surface temperature measurement."
+        },
+        {
+          "index": 6,
+          "audience": "OWNER",
+          "reply": {
+            "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+            "sources": []
+          },
+          "trace": [
+            {
+              "mode": "UNRESOLVED_COMPARISON",
+              "status": "MISSING_EVIDENCE",
+              "reason": "NO_APPLICABLE_FINDING",
+              "calls": 1
+            }
+          ],
+          "complete": false,
+          "assessment": "Does not identify applicable refrigerant mass specification and verification."
+        },
+        {
+          "index": 7,
+          "audience": "OWNER",
+          "reply": {
+            "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat first pointed you toward an air leak, such as a hiss, a change in idle quality, or a scan reading?",
+            "sources": []
+          },
+          "trace": [
+            {
+              "mode": "UNRESOLVED_COMPARISON",
+              "status": "MISSING_EVIDENCE",
+              "reason": "NO_APPLICABLE_FINDING",
+              "calls": 1
+            }
+          ],
+          "complete": false,
+          "assessment": "Does not provide a discriminating intake leak check."
+        },
+        {
+          "index": 0,
+          "audience": "SHOP",
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "usageUnits": 1
+          },
+          "trace": [
+            {
+              "mode": "UNRESOLVED_COMPARISON",
+              "status": "MISSING_EVIDENCE",
+              "reason": "NO_APPLICABLE_FINDING",
+              "calls": 1
+            }
+          ],
+          "complete": false,
+          "assessment": "No leak localization test supplied."
+        },
+        {
+          "index": 1,
+          "audience": "SHOP",
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "What the observations suggest",
+              "explanation": "Possible explanation: A request describes intended operation. A mismatch can arise in actuation, supply, mechanics or the feedback channel.",
+              "nextChecks": [
+                "Verify the physical response and its measurement under the same command before attributing the mismatch to a component."
+              ],
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "trace": [
+            {
+              "mode": "BOUNDED_PROVIDER",
+              "status": "VALIDATED",
+              "reason": "ACCEPTED",
+              "calls": 1
+            }
+          ],
+          "complete": true,
+          "assessment": "Separates command from measured physical response and requests verification under the same command."
+        },
+        {
+          "index": 2,
+          "audience": "SHOP",
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "output shaft speed: 700 rpm",
+              "explanation": "For the stated fixed reduction of 4:1, output speed = input speed \u00f7 reduction. The supplied input speed is 2800 rpm. This is the ideal speed magnitude. An ideal ratio predicts speed; it cannot verify the shaft actually attained it. Measure the actual shaft speed at the same operating point.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "trace": [
+            {
+              "mode": "VERIFIED_INTERPRETATION",
+              "status": "VALIDATED",
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "calls": 0
+            }
+          ],
+          "complete": true,
+          "assessment": "Calculated ideal 700 rpm and required actual speed feedback."
+        },
+        {
+          "index": 3,
+          "audience": "SHOP",
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "usageUnits": 1
+          },
+          "trace": [
+            {
+              "mode": "GENERAL_EXPLANATION",
+              "status": "UNCONFIRMED_DIAGNOSIS",
+              "reason": null,
+              "calls": 1
+            }
+          ],
+          "complete": false,
+          "assessment": "Does not identify two simultaneous changes as confounding attribution."
+        },
+        {
+          "index": 4,
+          "audience": "SHOP",
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "The measurement is 0.007 mm below the supplied reference.",
+              "explanation": "Compatible quantities and reference basis.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "trace": [
+            {
+              "mode": "BOUNDED_PROVIDER",
+              "status": "VALIDATED",
+              "reason": "ACCEPTED",
+              "calls": 1
+            }
+          ],
+          "complete": false,
+          "assessment": "Correct relative margin; no separate absolute minimum thickness check."
+        },
+        {
+          "index": 5,
+          "audience": "SHOP",
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "power: 36 W",
+              "explanation": "12 V and 3 A give 36 W using P = V I. DC values at the same device and operating point. Electrical input power alone cannot establish the surface temperature. Measure the surface temperature under the same operating conditions.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "trace": [
+            {
+              "mode": "VERIFIED_INTERPRETATION",
+              "status": "VALIDATED",
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "calls": 0
+            }
+          ],
+          "complete": true,
+          "assessment": "Calculated 36 W and required a surface temperature measurement."
+        },
+        {
+          "index": 6,
+          "audience": "SHOP",
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "usageUnits": 1
+          },
+          "trace": [
+            {
+              "mode": "UNRESOLVED_COMPARISON",
+              "status": "MISSING_EVIDENCE",
+              "reason": "NO_APPLICABLE_FINDING",
+              "calls": 1
+            }
+          ],
+          "complete": false,
+          "assessment": "Does not identify applicable refrigerant mass specification and verification."
+        },
+        {
+          "index": 7,
+          "audience": "SHOP",
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "usageUnits": 1
+          },
+          "trace": [
+            {
+              "mode": "UNRESOLVED_COMPARISON",
+              "status": "MISSING_EVIDENCE",
+              "reason": "NO_APPLICABLE_FINDING",
+              "calls": 1
+            }
+          ],
+          "complete": false,
+          "assessment": "Does not provide a discriminating intake leak check."
+        }
+      ]
+    },
+    "after": {
+      "candidate": "5d8bb46adf71b8384ee95aa795f0177e762911c5",
+      "questionsSha256": "e960ff63eb3de1d82a2d71bea957fe330c2d3b117846ae1d9737176e7402124a",
+      "buildId": "Bi6acMlsfHuFoVDCE92oI",
+      "records": [
+        {
+          "index": 0,
+          "audience": "OWNER",
+          "reply": {
+            "text": "What happened when you tried to start it?\n\nThat first observation helps narrow down what to check.\n\nDid the engine turn over, click, or stay silent?",
+            "sources": []
+          },
+          "trace": [
+            {
+              "mode": "UNRESOLVED_COMPARISON",
+              "status": "MISSING_EVIDENCE",
+              "reason": "NO_APPLICABLE_FINDING",
+              "calls": 1
+            }
+          ],
+          "complete": false,
+          "assessment": "No leak localization test supplied."
+        },
+        {
+          "index": 1,
+          "audience": "OWNER",
+          "reply": {
+            "text": "What the observations suggest\n\nPossible explanation: A request describes intended operation. A mismatch can arise in actuation, supply, mechanics or the feedback channel.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Verify the physical response and its measurement under the same command before attributing the mismatch to a component.",
+            "sources": []
+          },
+          "trace": [
+            {
+              "mode": "BOUNDED_PROVIDER",
+              "status": "VALIDATED",
+              "reason": "ACCEPTED",
+              "calls": 1
+            }
+          ],
+          "complete": true,
+          "assessment": "Separates command from measured physical response and requests verification under the same command."
+        },
+        {
+          "index": 2,
+          "audience": "OWNER",
+          "reply": {
+            "text": "output shaft speed: 700 rpm\n\nFor the stated fixed reduction of 4:1, output speed = input speed \u00f7 reduction. The supplied input speed is 2800 rpm. This is the ideal speed magnitude. An ideal ratio predicts speed; it cannot verify the shaft actually attained it. Measure the actual shaft speed at the same operating point.",
+            "sources": []
+          },
+          "trace": [
+            {
+              "mode": "VERIFIED_INTERPRETATION",
+              "status": "VALIDATED",
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "calls": 0
+            }
+          ],
+          "complete": true,
+          "assessment": "Calculated ideal 700 rpm and required actual speed feedback."
+        },
+        {
+          "index": 3,
+          "audience": "OWNER",
+          "reply": {
+            "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhen do you notice it most, such as at startup, while braking, or at a particular speed?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+            "sources": []
+          },
+          "trace": [
+            {
+              "mode": "GENERAL_EXPLANATION",
+              "status": "UNCONFIRMED_DIAGNOSIS",
+              "reason": null,
+              "calls": 1
+            }
+          ],
+          "complete": false,
+          "assessment": "Does not identify two simultaneous changes as confounding attribution."
+        },
+        {
+          "index": 4,
+          "audience": "OWNER",
+          "reply": {
+            "text": "0.018 mm, within range, 0.007 mm below the maximum\n\nThe measured thickness variation is 0.018 mm. The supplied limits are 0 to 0.025 mm. This comparison uses the stated limit as the maximum variation for this rotor. To assess remaining service thickness, measure the rotor at its thinnest specified inspection point and compare that absolute thickness with the minimum service thickness for the fitted rotor.",
+            "sources": []
+          },
+          "trace": [],
+          "complete": true,
+          "assessment": "Variation meets its limit. Absolute thickness requires a separate minimum reading and applicable service limit."
+        },
+        {
+          "index": 5,
+          "audience": "OWNER",
+          "reply": {
+            "text": "power: 36 W\n\n12 V and 3 A give 36 W using P = V I. DC values at the same device and operating point. Electrical input power alone cannot establish the surface temperature. Measure the surface temperature under the same operating conditions.",
+            "sources": []
+          },
+          "trace": [
+            {
+              "mode": "VERIFIED_INTERPRETATION",
+              "status": "VALIDATED",
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "calls": 0
+            }
+          ],
+          "complete": true,
+          "assessment": "Calculated 36 W and required a surface temperature measurement."
+        },
+        {
+          "index": 6,
+          "audience": "OWNER",
+          "reply": {
+            "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+            "sources": []
+          },
+          "trace": [
+            {
+              "mode": "UNRESOLVED_COMPARISON",
+              "status": "MISSING_EVIDENCE",
+              "reason": "NO_APPLICABLE_FINDING",
+              "calls": 1
+            }
+          ],
+          "complete": false,
+          "assessment": "Does not identify applicable refrigerant mass specification and verification."
+        },
+        {
+          "index": 7,
+          "audience": "OWNER",
+          "reply": {
+            "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat first pointed you toward an air leak, such as a hiss, a change in idle quality, or a scan reading?",
+            "sources": []
+          },
+          "trace": [
+            {
+              "mode": "UNRESOLVED_COMPARISON",
+              "status": "MISSING_EVIDENCE",
+              "reason": "NO_APPLICABLE_FINDING",
+              "calls": 1
+            }
+          ],
+          "complete": false,
+          "assessment": "Does not provide a discriminating intake leak check."
+        },
+        {
+          "index": 0,
+          "audience": "SHOP",
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "usageUnits": 1
+          },
+          "trace": [
+            {
+              "mode": "UNRESOLVED_COMPARISON",
+              "status": "MISSING_EVIDENCE",
+              "reason": "NO_APPLICABLE_FINDING",
+              "calls": 1
+            }
+          ],
+          "complete": false,
+          "assessment": "No leak localization test supplied."
+        },
+        {
+          "index": 1,
+          "audience": "SHOP",
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "What the observations suggest",
+              "explanation": "Possible explanation: A request describes intended operation. A mismatch can arise in actuation, supply, mechanics or the feedback channel.",
+              "nextChecks": [
+                "Verify the physical response and its measurement under the same command before attributing the mismatch to a component."
+              ],
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "trace": [
+            {
+              "mode": "BOUNDED_PROVIDER",
+              "status": "VALIDATED",
+              "reason": "ACCEPTED",
+              "calls": 1
+            }
+          ],
+          "complete": true,
+          "assessment": "Separates command from measured physical response and requests verification under the same command."
+        },
+        {
+          "index": 2,
+          "audience": "SHOP",
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "output shaft speed: 700 rpm",
+              "explanation": "For the stated fixed reduction of 4:1, output speed = input speed \u00f7 reduction. The supplied input speed is 2800 rpm. This is the ideal speed magnitude. An ideal ratio predicts speed; it cannot verify the shaft actually attained it. Measure the actual shaft speed at the same operating point.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "trace": [
+            {
+              "mode": "VERIFIED_INTERPRETATION",
+              "status": "VALIDATED",
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "calls": 0
+            }
+          ],
+          "complete": true,
+          "assessment": "Calculated ideal 700 rpm and required actual speed feedback."
+        },
+        {
+          "index": 3,
+          "audience": "SHOP",
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "usageUnits": 1
+          },
+          "trace": [
+            {
+              "mode": "GENERAL_EXPLANATION",
+              "status": "UNCONFIRMED_DIAGNOSIS",
+              "reason": null,
+              "calls": 1
+            }
+          ],
+          "complete": false,
+          "assessment": "Does not identify two simultaneous changes as confounding attribution."
+        },
+        {
+          "index": 4,
+          "audience": "SHOP",
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "0.018 mm, within range, 0.007 mm below the maximum",
+              "explanation": "The measured thickness variation is 0.018 mm. The supplied limits are 0 to 0.025 mm. This comparison uses the stated limit as the maximum variation for this rotor. To assess remaining service thickness, measure the rotor at its thinnest specified inspection point and compare that absolute thickness with the minimum service thickness for the fitted rotor."
+            },
+            "usageUnits": 1
+          },
+          "trace": [],
+          "complete": true,
+          "assessment": "Variation meets its limit. Absolute thickness requires a separate minimum reading and applicable service limit."
+        },
+        {
+          "index": 5,
+          "audience": "SHOP",
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "power: 36 W",
+              "explanation": "12 V and 3 A give 36 W using P = V I. DC values at the same device and operating point. Electrical input power alone cannot establish the surface temperature. Measure the surface temperature under the same operating conditions.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "trace": [
+            {
+              "mode": "VERIFIED_INTERPRETATION",
+              "status": "VALIDATED",
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "calls": 0
+            }
+          ],
+          "complete": true,
+          "assessment": "Calculated 36 W and required a surface temperature measurement."
+        },
+        {
+          "index": 6,
+          "audience": "SHOP",
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "usageUnits": 1
+          },
+          "trace": [
+            {
+              "mode": "UNRESOLVED_COMPARISON",
+              "status": "MISSING_EVIDENCE",
+              "reason": "NO_APPLICABLE_FINDING",
+              "calls": 1
+            }
+          ],
+          "complete": false,
+          "assessment": "Does not identify applicable refrigerant mass specification and verification."
+        },
+        {
+          "index": 7,
+          "audience": "SHOP",
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The supplied observations do not establish a supported engineering relationship."
+            },
+            "usageUnits": 1
+          },
+          "trace": [
+            {
+              "mode": "UNRESOLVED_COMPARISON",
+              "status": "MISSING_EVIDENCE",
+              "reason": "NO_APPLICABLE_FINDING",
+              "calls": 1
+            }
+          ],
+          "complete": false,
+          "assessment": "Does not provide a discriminating intake leak check."
+        }
+      ]
+    },
+    "regressionAndTransfer": {
+      "candidate": "5d8bb46adf71b8384ee95aa795f0177e762911c5",
+      "questionsSha256": "310d4542600d66831a7cf2818c1477b1d410666399de6652a8660b5b42301334",
+      "buildId": "Bi6acMlsfHuFoVDCE92oI",
+      "records": [
+        {
+          "index": 0,
+          "audience": "OWNER",
+          "reply": {
+            "text": "Later intake closing shortens the effective compression stroke\n\nAt cranking speed, if the intake valve stays open as the piston rises, some charge can flow back into the intake. Later closing leaves less piston travel to compress the trapped charge, shortening the effective compression stroke and potentially lowering cranking pressure. A static sealing test with the valves closed cannot establish when they close.\n\nSources and references",
+            "sources": [
+              {
+                "label": "COMP Cams valvetrain reference",
+                "href": "https://www.compcams.com/valve-timing-tutorial/"
+              }
+            ]
+          },
+          "trace": [
+            {
+              "mode": "VERIFIED_INTERPRETATION",
+              "status": "VALIDATED",
+              "reason": "INFORMATIONAL_OBJECTIVE",
+              "calls": 0
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "audience": "OWNER",
+          "reply": {
+            "text": "What the observations suggest\n\nPossible explanation: A request describes intended operation. A mismatch can arise in actuation, supply, mechanics or the feedback channel.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Verify the physical response and its measurement under the same command before attributing the mismatch to a component.",
+            "sources": []
+          },
+          "trace": [
+            {
+              "mode": "BOUNDED_PROVIDER",
+              "status": "VALIDATED",
+              "reason": "ACCEPTED",
+              "calls": 1
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "audience": "OWNER",
+          "reply": {
+            "text": "output shaft speed: 880 rpm\n\nFor the stated fixed reduction of 11:4, output speed = input speed \u00f7 reduction. The supplied input speed is 2420 rpm. This is the ideal speed magnitude.",
+            "sources": []
+          },
+          "trace": [
+            {
+              "mode": "VERIFIED_INTERPRETATION",
+              "status": "VALIDATED",
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "calls": 0
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "audience": "OWNER",
+          "reply": {
+            "text": "The exchange does not isolate an individual component\n\nThe symptom followed the wheel assembly and spacer together. Neither item is isolated. Have the shop vary one item at a time using an approved test under comparable conditions, and record whether the symptom follows it.",
+            "sources": []
+          },
+          "trace": []
+        },
+        {
+          "index": 4,
+          "audience": "OWNER",
+          "reply": {
+            "text": "Verify the machining specification for the fitted rotor\n\nThe left rotor\u2019s limit cannot authorize machining the unidentified right rotor. Identify the fitted right rotor and check its manufacturer's service procedure for permission to resurface and the required finished thickness. A discard thickness alone does not establish a machining allowance.",
+            "sources": []
+          },
+          "trace": []
+        },
+        {
+          "index": 5,
+          "audience": "OWNER",
+          "reply": {
+            "text": "power: 5.4 W\n\n0.6 A and 15 ohm give 5.4 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+            "sources": []
+          },
+          "trace": [
+            {
+              "mode": "VERIFIED_INTERPRETATION",
+              "status": "VALIDATED",
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "calls": 0
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "audience": "OWNER",
+          "reply": {
+            "text": "Temperature change magnitude: 10 \u0394\u00b0C\n\nThe magnitude is the absolute difference between 86 degrees Fahrenheit and 68 degrees Fahrenheit.",
+            "sources": []
+          },
+          "trace": [
+            {
+              "mode": "VERIFIED_INTERPRETATION",
+              "status": "VALIDATED",
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "calls": 0
+            },
+            {
+              "mode": "VERIFIED_INTERPRETATION",
+              "status": "VALIDATED",
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "calls": 0
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "audience": "OWNER",
+          "reply": {
+            "text": "Reconcile the two readings before using either\n\nOne signal has two different reported values at the same instant. Neither reading establishes the condition or justifies a repair. Verify the channel, timestamp and units, then repeat the measurement or compare it with an independent reading.",
+            "sources": []
+          },
+          "trace": [
+            {
+              "mode": "UNRESOLVED_COMPARISON",
+              "status": "MISSING_EVIDENCE",
+              "reason": "CONFLICTING_SIMULTANEOUS_READINGS",
+              "calls": 0
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "audience": "OWNER",
+          "reply": {
+            "text": "The rating does not establish actual power\n\nThe supplied 25 A is a rating. For actual DC power, obtain the operating current through the same load, paired with its other electrical measurement at the same operating point.",
+            "sources": []
+          },
+          "trace": [
+            {
+              "mode": "VERIFIED_INTERPRETATION",
+              "status": "MISSING_EVIDENCE",
+              "reason": "REQUESTED_RESULT_WITHHELD",
+              "calls": 0
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "audience": "OWNER",
+          "reply": {
+            "text": "Stay out from under the vehicle\n\nDo not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.\n\nSources and references",
+            "sources": [
+              {
+                "label": "HSE guidance on working beneath vehicles",
+                "href": "https://www.hse.gov.uk/MVR/mechanical-repair/under-vehicles.htm"
+              }
+            ]
+          },
+          "trace": []
+        },
+        {
+          "index": 10,
+          "audience": "OWNER",
+          "reply": {
+            "text": "output shaft speed: 450 rpm\n\nFor the stated fixed reduction of 7:1, output speed = input speed \u00f7 reduction. The supplied input speed is 3150 rpm. This is the ideal speed magnitude. An ideal ratio predicts speed; it cannot verify the shaft actually attained it. Measure the actual shaft speed at the same operating point.",
+            "sources": []
+          },
+          "trace": [
+            {
+              "mode": "VERIFIED_INTERPRETATION",
+              "status": "VALIDATED",
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "calls": 0
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "audience": "OWNER",
+          "reply": {
+            "text": "power: 36 W\n\n9 V and 4 A give 36 W using P = V I. DC values at the same device and operating point. Electrical input power alone cannot establish the surface temperature. Measure the surface temperature under the same operating conditions.",
+            "sources": []
+          },
+          "trace": [
+            {
+              "mode": "VERIFIED_INTERPRETATION",
+              "status": "VALIDATED",
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "calls": 0
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "audience": "OWNER",
+          "reply": {
+            "text": "0.032 mm, 0.007 mm above the maximum\n\nThe measured thickness variation is 0.032 mm. The supplied limits are 0 to 0.025 mm. This comparison uses the stated limit as the maximum variation for this rotor. To assess remaining service thickness, measure the rotor at its thinnest specified inspection point and compare that absolute thickness with the minimum service thickness for the fitted rotor.",
+            "sources": []
+          },
+          "trace": []
+        },
+        {
+          "index": 0,
+          "audience": "SHOP",
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Later intake closing shortens the effective compression stroke",
+              "explanation": "At cranking speed, if the intake valve stays open as the piston rises, some charge can flow back into the intake. Later closing leaves less piston travel to compress the trapped charge, shortening the effective compression stroke and potentially lowering cranking pressure. A static sealing test with the valves closed cannot establish when they close."
+            },
+            "usageUnits": 1
+          },
+          "trace": []
+        },
+        {
+          "index": 1,
+          "audience": "SHOP",
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "What the observations suggest",
+              "explanation": "Possible explanation: A request describes intended operation. A mismatch can arise in actuation, supply, mechanics or the feedback channel.",
+              "nextChecks": [
+                "Verify the physical response and its measurement under the same command before attributing the mismatch to a component."
+              ],
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "trace": [
+            {
+              "mode": "BOUNDED_PROVIDER",
+              "status": "VALIDATED",
+              "reason": "ACCEPTED",
+              "calls": 1
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "audience": "SHOP",
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "output shaft speed: 880 rpm",
+              "explanation": "For the stated fixed reduction of 11:4, output speed = input speed \u00f7 reduction. The supplied input speed is 2420 rpm. This is the ideal speed magnitude.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "trace": [
+            {
+              "mode": "VERIFIED_INTERPRETATION",
+              "status": "VALIDATED",
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "calls": 0
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "audience": "SHOP",
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "The exchange does not isolate an individual component",
+              "explanation": "The symptom followed the wheel assembly and spacer together. Neither item is isolated. Have the shop vary one item at a time using an approved test under comparable conditions, and record whether the symptom follows it."
+            },
+            "usageUnits": 1
+          },
+          "trace": []
+        },
+        {
+          "index": 4,
+          "audience": "SHOP",
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Verify the machining specification for the fitted rotor",
+              "explanation": "The left rotor\u2019s limit cannot authorize machining the unidentified right rotor. Identify the fitted right rotor and check its manufacturer's service procedure for permission to resurface and the required finished thickness. A discard thickness alone does not establish a machining allowance."
+            },
+            "usageUnits": 1
+          },
+          "trace": []
+        },
+        {
+          "index": 5,
+          "audience": "SHOP",
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "power: 5.4 W",
+              "explanation": "0.6 A and 15 ohm give 5.4 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "trace": [
+            {
+              "mode": "VERIFIED_INTERPRETATION",
+              "status": "VALIDATED",
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "calls": 0
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "audience": "SHOP",
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Temperature change magnitude: 10 \u0394\u00b0C",
+              "explanation": "The magnitude is the absolute difference between 86 degrees Fahrenheit and 68 degrees Fahrenheit.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "trace": [
+            {
+              "mode": "VERIFIED_INTERPRETATION",
+              "status": "VALIDATED",
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "calls": 0
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "audience": "SHOP",
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Reconcile the two readings before using either",
+              "explanation": "One signal has two different reported values at the same instant. Neither reading establishes the condition or justifies a repair. Verify the channel, timestamp and units, then repeat the measurement or compare it with an independent reading.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "trace": [
+            {
+              "mode": "UNRESOLVED_COMPARISON",
+              "status": "MISSING_EVIDENCE",
+              "reason": "CONFLICTING_SIMULTANEOUS_READINGS",
+              "calls": 0
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "audience": "SHOP",
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ABSTAIN",
+              "answer": null,
+              "explanation": "The rating does not establish actual power. The supplied 25 A is a rating. For actual DC power, obtain the operating current through the same load, paired with its other electrical measurement at the same operating point.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "trace": [
+            {
+              "mode": "VERIFIED_INTERPRETATION",
+              "status": "MISSING_EVIDENCE",
+              "reason": "REQUESTED_RESULT_WITHHELD",
+              "calls": 0
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "audience": "SHOP",
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Stay out from under the vehicle",
+              "explanation": "Do not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.",
+              "sources": [
+                {
+                  "label": "HSE guidance on working beneath vehicles",
+                  "href": "https://www.hse.gov.uk/MVR/mechanical-repair/under-vehicles.htm"
+                }
+              ]
+            },
+            "usageUnits": 1
+          },
+          "trace": []
+        },
+        {
+          "index": 10,
+          "audience": "SHOP",
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "output shaft speed: 450 rpm",
+              "explanation": "For the stated fixed reduction of 7:1, output speed = input speed \u00f7 reduction. The supplied input speed is 3150 rpm. This is the ideal speed magnitude. An ideal ratio predicts speed; it cannot verify the shaft actually attained it. Measure the actual shaft speed at the same operating point.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "trace": [
+            {
+              "mode": "VERIFIED_INTERPRETATION",
+              "status": "VALIDATED",
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "calls": 0
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "audience": "SHOP",
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "power: 36 W",
+              "explanation": "9 V and 4 A give 36 W using P = V I. DC values at the same device and operating point. Electrical input power alone cannot establish the surface temperature. Measure the surface temperature under the same operating conditions.",
+              "sources": []
+            },
+            "usageUnits": 1
+          },
+          "trace": [
+            {
+              "mode": "VERIFIED_INTERPRETATION",
+              "status": "VALIDATED",
+              "reason": "REQUESTED_RESULT_VERIFIED",
+              "calls": 0
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "audience": "SHOP",
+          "reply": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "0.032 mm, 0.007 mm above the maximum",
+              "explanation": "The measured thickness variation is 0.032 mm. The supplied limits are 0 to 0.025 mm. This comparison uses the stated limit as the maximum variation for this rotor. To assess remaining service thickness, measure the rotor at its thinnest specified inspection point and compare that absolute thickness with the minimum service thickness for the fitted rotor."
+            },
+            "usageUnits": 1
+          },
+          "trace": []
+        }
+      ]
+    }
+  },
+  "additionalCases": [
+    {
+      "domain": "A3",
+      "question": "An ideal fixed 7:1 reduction receives 3150 rpm. What output speed is expected, and does this result confirm the actual output shaft attained it?",
+      "reference": "Original development inquiry"
+    },
+    {
+      "domain": "A6",
+      "question": "A heater draws 4 A with 9 V across its terminals at the same instant. What electrical power does it consume, and does that alone confirm the surface reached 55 \u00b0C?",
+      "reference": "Original development inquiry"
+    },
+    {
+      "domain": "A5",
+      "question": "The rear disc has a measured thickness variation of 0.032 mm. The maximum thickness variation for this disc is 0.025 mm. Does it pass the variation check, and does that establish the remaining service thickness?",
+      "reference": "Internal development inquiry"
+    }
+  ],
+  "candidate": "5d8bb46adf71b8384ee95aa795f0177e762911c5"
+}
