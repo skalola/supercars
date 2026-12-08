@@ -41,8 +41,10 @@ async function main() {
         const trace = "trace" in result ? result.trace : undefined;
         const calculations = trace && "calculations" in trace ? trace.calculations : [];
         const applied = Array.isArray(calculations) && calculations.some(calculation =>
-          calculation.relationships?.includes(definition.record.id) &&
-          calculation.unit === control.unit && Math.abs(calculation.value - control.expected) < 1e-8);
+          "relationships" in calculation && calculation.relationships?.includes(definition.record.id) &&
+          "unit" in calculation && calculation.unit === control.unit &&
+          "value" in calculation && typeof calculation.value === "number" &&
+          Math.abs(calculation.value - control.expected) < 1e-8);
 
         receipts.push({ stage, audience, source: definition.code, retrieved, applied, title: result.guidance.title, trace });
         assert.equal(retrieved, active, control.question);
