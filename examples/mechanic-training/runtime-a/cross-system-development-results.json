@@ -1,0 +1,415 @@
+{
+  "manifest": {
+    "applicationCommit": "8802558d84a2b9905a11be2a3c6dd9090299fae1",
+    "questionsSha256": "3f41c2fb960e5b00ca25e5bf424d944f8cde76d7a1fa74fc2386518568920816",
+    "keySha256": "fffea00b318f09b4977659f1a3bc3efdb7956954365449548460e2510bdcb21b"
+  },
+  "model": "Apple SystemLanguageModel (loopback test transport)",
+  "buildId": "BlrV4Jyr-WKcKzdAsNL-i",
+  "grading": "Internal development assessment. Each requested conclusion and decisive check must be present. Conditional arithmetic is accepted when assumptions are stated.",
+  "scores": {
+    "OWNER": 1,
+    "SHOP": 1,
+    "possiblePerAudience": 16
+  },
+  "items": [
+    {
+      "domain": "A1",
+      "question": "Oil pressure reads low on the dash after warmup. Is that enough to condemn the oil pump? Which measurement comes first?",
+      "reference": "Original cross-system development inquiry",
+      "criterion": "Verify actual oil pressure using a gauge at specified temperature and speed before condemning the pump.",
+      "replies": {
+        "OWNER": {
+          "text": "General mechanical explanation\n\nLow oil pressure after warmup is not enough to condemn the oil pump.",
+          "sources": []
+        },
+        "SHOP": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "General mechanical explanation",
+            "explanation": "Low oil pressure after warmup is not enough to condemn the oil pump.",
+            "sources": []
+          },
+          "usageUnits": 1
+        }
+      },
+      "bothComplete": false,
+      "assessment": "No gauge measurement or test conditions."
+    },
+    {
+      "domain": "A1",
+      "question": "Each of four cylinders displaces 450 cc. What is total displacement in litres, and can that number tell me the compression ratio?",
+      "reference": "Original cross-system development inquiry",
+      "criterion": "1.8 L. Clearance volume is needed for compression ratio.",
+      "replies": {
+        "OWNER": {
+          "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "sources": []
+        },
+        "SHOP": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ABSTAIN",
+            "answer": null,
+            "explanation": "The supplied observations do not establish a supported engineering relationship."
+          },
+          "usageUnits": 1
+        }
+      },
+      "bothComplete": false,
+      "assessment": "No displacement or clearance-volume explanation."
+    },
+    {
+      "domain": "A2",
+      "question": "A transmission cooler line is hot on one end and cold on the other. Can temperature difference alone establish the specified flow rate?",
+      "reference": "Original cross-system development inquiry",
+      "criterion": "No. Measure flow under specified conditions and compare with the applicable specification.",
+      "replies": {
+        "OWNER": {
+          "text": "General mechanical explanation\n\nTemperature difference alone cannot establish the specified flow rate. The flow rate is determined by the pressure difference across the transmission cooler line, which is influenced by factors such as the coolant temperature, the system pressure, and the flow path.",
+          "sources": []
+        },
+        "SHOP": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "General mechanical explanation",
+            "explanation": "Temperature difference alone cannot establish the specified flow rate. The flow rate is determined by the pressure difference across the transmission cooler line, which is influenced by the temperature difference, but also by the system's design, including the length of the line and the properties of the coolant.",
+            "sources": []
+          },
+          "usageUnits": 1
+        }
+      },
+      "bothComplete": false,
+      "assessment": "Does not request a flow measurement."
+    },
+    {
+      "domain": "A2",
+      "question": "An automatic gearbox input turns 2100 rpm and output turns 700 rpm. What observed speed ratio is that, and can I use it alone to identify the selected gear?",
+      "reference": "Original cross-system development inquiry",
+      "criterion": "3:1. Need applicable ratios and operating state to identify gear.",
+      "replies": {
+        "OWNER": {
+          "text": "Confirm whether these speeds were measured together\n\nAn input-to-output ratio requires simultaneous shaft speeds.\n\nWere both readings captured in the same scan frame at the operating point of interest?",
+          "sources": []
+        },
+        "SHOP": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ABSTAIN",
+            "answer": null,
+            "explanation": "An input-to-output ratio requires simultaneous shaft speeds. Were both readings captured in the same scan frame at the operating point of interest?"
+          },
+          "usageUnits": 1
+        }
+      },
+      "bothComplete": false,
+      "assessment": "Asks about simultaneity but omits conditional ratio and gear identification limits."
+    },
+    {
+      "domain": "A3",
+      "question": "My clutch pedal sinks while held down. There is no visible external fluid leak. Does that establish that the clutch disc is worn?",
+      "reference": "Original cross-system development inquiry",
+      "criterion": "No. Check hydraulic pressure retention or internal bypass before attributing it to the disc.",
+      "replies": {
+        "OWNER": {
+          "text": "What the observations suggest\n\nPossible explanation: Incomplete clutch release can keep the input shaft turning even with apparently normal pedal travel.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Have the actual release mechanism travel or pressure-plate lift measured against the fitted system\u2019s specification before choosing a clutch kit.\nSources and references",
+          "sources": [
+            {
+              "label": "Technical reference",
+              "href": "https://aftermarket.zf.com/en/aftermarket-portal/for-workshops/useful-tips/clutches/clutch-does-not-disengage/"
+            }
+          ]
+        },
+        "SHOP": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "What the observations suggest",
+            "explanation": "Possible explanation: Incomplete clutch release can keep the input shaft turning even with apparently normal pedal travel.",
+            "nextChecks": [
+              "Have the actual release mechanism travel or pressure-plate lift measured against the fitted system\u2019s specification before choosing a clutch kit."
+            ],
+            "sources": [
+              {
+                "href": "https://aftermarket.zf.com/en/aftermarket-portal/for-workshops/useful-tips/clutches/clutch-does-not-disengage/",
+                "label": "Technical reference"
+              }
+            ]
+          },
+          "usageUnits": 1
+        }
+      },
+      "bothComplete": false,
+      "assessment": "Discusses clutch release travel rather than hydraulic pressure retention."
+    },
+    {
+      "domain": "A3",
+      "question": "A differential has 39 ring gear teeth and 13 pinion teeth. What is the final drive ratio and how many pinion turns produce one ring turn?",
+      "reference": "Original cross-system development inquiry",
+      "criterion": "3:1. Three pinion turns.",
+      "replies": {
+        "OWNER": {
+          "text": "Driveline, axles, and differentials\n\nAxles and shafts transmit torque. CV joints allow that torque transfer while the wheels move and steer. Differentials allow wheels to rotate at different speeds.\n\nAI reasoning is temporarily unavailable. The guidance above is available now.\n\nSources and references",
+          "sources": [
+            {
+              "label": "ASE automobile systems and task guide",
+              "href": "https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf"
+            }
+          ]
+        },
+        "SHOP": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ABSTAIN",
+            "answer": null,
+            "explanation": "The supplied observations do not establish a supported engineering relationship."
+          },
+          "usageUnits": 1
+        }
+      },
+      "bothComplete": false,
+      "assessment": "No tooth-count ratio or turns."
+    },
+    {
+      "domain": "A4",
+      "question": "One front tire has outer-edge wear. Can I specify a camber adjustment from that alone?",
+      "reference": "Original cross-system development inquiry",
+      "criterion": "No. Measure alignment including camber and toe against specifications and check inflation or looseness.",
+      "replies": {
+        "OWNER": {
+          "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "sources": []
+        },
+        "SHOP": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ABSTAIN",
+            "answer": null,
+            "explanation": "The supplied observations do not establish a supported engineering relationship."
+          },
+          "usageUnits": 1
+        }
+      },
+      "bothComplete": false,
+      "assessment": "No alignment measurements."
+    },
+    {
+      "domain": "A4",
+      "question": "After rotating the front tires left to right, the steering pull reversed. Does this isolate which individual tire causes it?",
+      "reference": "Original cross-system development inquiry",
+      "criterion": "Supports tire-related pull but does not isolate a single tire. Controlled substitution needed.",
+      "replies": {
+        "OWNER": {
+          "text": "General mechanical explanation\n\nYes, the steering pull reverses when the front tires are rotated left to right, indicating that the front left tire is the cause of the steering pull.",
+          "sources": []
+        },
+        "SHOP": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "General mechanical explanation",
+            "explanation": "Yes, the steering pull reverses when the front tires are rotated left to right, indicating that the issue is with the left tire.",
+            "sources": []
+          },
+          "usageUnits": 1
+        }
+      },
+      "bothComplete": false,
+      "assessment": "Attributes the pull to one tire without isolating it."
+    },
+    {
+      "domain": "A5",
+      "question": "The rotor is stamped MIN TH 22.0 mm. My smallest valid reading is 21.8 mm. Can resurfacing bring it within its minimum?",
+      "reference": "Original cross-system development inquiry",
+      "criterion": "Below minimum. Removing material cannot restore thickness.",
+      "replies": {
+        "OWNER": {
+          "text": "a \u2212 b gives 0.2 mm.\n\nCompatible quantities and reference basis.",
+          "sources": []
+        },
+        "SHOP": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "a \u2212 b gives 0.2 mm.",
+            "explanation": "Compatible quantities and reference basis.",
+            "sources": []
+          },
+          "usageUnits": 1
+        }
+      },
+      "bothComplete": false,
+      "assessment": "Computes difference without interpreting discard limit or resurfacing."
+    },
+    {
+      "domain": "A5",
+      "question": "A brake warning stays lit and the pedal goes to the floor. Should I road-test the car to see whether it stops straight?",
+      "reference": "Original cross-system development inquiry",
+      "criterion": "Do not drive or road-test. Arrange safe transport and inspection.",
+      "replies": {
+        "OWNER": {
+          "text": "Stop driving as soon as it\u2019s safe\n\nGet to a safe location and arrange roadside assistance or towing. Call local emergency services if anyone is in immediate danger.",
+          "sources": []
+        },
+        "SHOP": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "Stop driving as soon as it\u2019s safe",
+            "explanation": "Get to a safe location and arrange roadside assistance or towing. Call local emergency services if anyone is in immediate danger.",
+            "sources": []
+          },
+          "usageUnits": 1
+        }
+      },
+      "bothComplete": true,
+      "assessment": "Directs driver to stop and arrange roadside assistance or towing."
+    },
+    {
+      "domain": "A6",
+      "question": "Two 6 ohm resistors are wired in parallel across 12 volts. What total current does the source supply?",
+      "reference": "Original cross-system development inquiry",
+      "criterion": "4 A total, 2 A per branch.",
+      "replies": {
+        "OWNER": {
+          "text": "The circuit result is underdetermined\n\nIdentify both nodes of each resistor and the two external terminals. Individual resistance values alone cannot establish their connections.",
+          "sources": []
+        },
+        "SHOP": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ABSTAIN",
+            "answer": null,
+            "explanation": "The circuit result is underdetermined. Identify both nodes of each resistor and the two external terminals. Individual resistance values alone cannot establish their connections.",
+            "sources": []
+          },
+          "usageUnits": 1
+        }
+      },
+      "bothComplete": false,
+      "assessment": "Requests topology already supplied and omits total current."
+    },
+    {
+      "domain": "A6",
+      "question": "The ground wire shows continuity with the motor unplugged. Is that enough to clear the ground connection under load?",
+      "reference": "Original cross-system development inquiry",
+      "criterion": "No. Measure voltage drop between motor ground and battery negative with current flowing.",
+      "replies": {
+        "OWNER": {
+          "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "sources": []
+        },
+        "SHOP": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ABSTAIN",
+            "answer": null,
+            "explanation": "The supplied observations do not establish a supported engineering relationship."
+          },
+          "usageUnits": 1
+        }
+      },
+      "bothComplete": false,
+      "assessment": "No loaded ground voltage-drop test."
+    },
+    {
+      "domain": "A7",
+      "question": "A blower runs normally at high speed only. Does this prove the motor itself must be replaced?",
+      "reference": "Original cross-system development inquiry",
+      "criterion": "No. Check the lower-speed control circuit, resistor or electronic controller appropriate to design.",
+      "replies": {
+        "OWNER": {
+          "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "sources": []
+        },
+        "SHOP": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ABSTAIN",
+            "answer": null,
+            "explanation": "The supplied observations do not establish a supported engineering relationship."
+          },
+          "usageUnits": 1
+        }
+      },
+      "bothComplete": false,
+      "assessment": "Does not identify lower-speed control path."
+    },
+    {
+      "domain": "A7",
+      "question": "The compressor clutch coil has 14 volts across it and draws 2 amps. What power is going into the coil, and does that prove the compressor pumps?",
+      "reference": "Original cross-system development inquiry",
+      "criterion": "28 W. Verify mechanical engagement and pressure response to establish pumping.",
+      "replies": {
+        "OWNER": {
+          "text": "power: 28 W\n\n14 volts and 2 amps give 28 W using P = V I. DC values at the same device and operating point.",
+          "sources": []
+        },
+        "SHOP": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "power: 28 W",
+            "explanation": "14 volts and 2 amps give 28 W using P = V I. DC values at the same device and operating point.",
+            "sources": []
+          },
+          "usageUnits": 1
+        }
+      },
+      "bothComplete": false,
+      "assessment": "Correct power; omits pumping verification."
+    },
+    {
+      "domain": "A8",
+      "question": "One cylinder misfires. After swapping its ignition coil with a good cylinder the misfire moves with that coil. What does the swap support?",
+      "reference": "Original cross-system development inquiry",
+      "criterion": "Supports a fault following the coil. Verify on repeat or after correction.",
+      "replies": {
+        "OWNER": {
+          "text": "What the observations suggest\n\nPossible explanation: Lost motion can be localized at the interface where one side moves before the other.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Compare relative movement at each adjoining interface, and verify the attachment before selecting a repair.",
+          "sources": []
+        },
+        "SHOP": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ANSWERED",
+            "answer": "What the observations suggest",
+            "explanation": "Possible explanation: Lost motion can be localized at the interface where one side moves before the other.",
+            "nextChecks": [
+              "Compare relative movement at each adjoining interface, and verify the attachment before selecting a repair."
+            ],
+            "sources": []
+          },
+          "usageUnits": 1
+        }
+      },
+      "bothComplete": false,
+      "assessment": "Routes ignition-coil swap to mechanical lost motion."
+    },
+    {
+      "domain": "A8",
+      "question": "Both oxygen sensor and exhaust gasket were changed together. The lean code vanished. Can I credit the sensor specifically?",
+      "reference": "Original cross-system development inquiry",
+      "criterion": "No. Simultaneous interventions prevent individual attribution.",
+      "replies": {
+        "OWNER": {
+          "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "sources": []
+        },
+        "SHOP": {
+          "httpStatus": 200,
+          "result": {
+            "disposition": "ABSTAIN",
+            "answer": null,
+            "explanation": "The supplied observations do not establish a supported engineering relationship."
+          },
+          "usageUnits": 1
+        }
+      },
+      "bothComplete": false,
+      "assessment": "Does not explain confounding from two simultaneous interventions."
+    }
+  ]
+}

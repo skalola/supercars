@@ -1,0 +1,42 @@
+{
+  "transfer": {
+    "replies": 16,
+    "changedReplies": [
+      [
+        "OWNER",
+        7
+      ],
+      [
+        "SHOP",
+        7
+      ]
+    ],
+    "repliesAtChangedIndices": [
+      {
+        "text": "Test the intake for unmetered air\n\nAn idle lean condition that improves at higher RPM is consistent with an intake leak. A leak can account for a larger share of intake airflow at idle. The trim pattern alone cannot confirm or locate it. Use the manufacturer\u2019s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions.\n\nSources and references",
+        "sources": [
+          {
+            "label": "Ford comparison of fuel correction at idle and higher engine speed",
+            "href": "https://www.fordservicecontent.com/pubs/content/~WT/~MUS~LEN/3602/tsb04-17-04.pdf#page=2"
+          }
+        ]
+      },
+      {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "Test the intake for unmetered air",
+          "explanation": "An idle lean condition that improves at higher RPM is consistent with an intake leak. A leak can account for a larger share of intake airflow at idle. The trim pattern alone cannot confirm or locate it. Use the manufacturer\u2019s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions."
+        },
+        "usageUnits": 1
+      }
+    ]
+  },
+  "regression": {
+    "replies": 32,
+    "changedReplies": [],
+    "repliesAtChangedIndices": []
+  },
+  "developmentOnly": true,
+  "candidate": "8802558d84a2b9905a11be2a3c6dd9090299fae1"
+}
