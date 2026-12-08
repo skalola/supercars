@@ -1,7 +1,8 @@
 {
   "git": {
     "deploymentEnabled": {
-      "codex/mechanic-intelligence-development": false
+      "codex/mechanic-intelligence-development": false,
+      "codex/mechanic-knowledge": false
     }
   },
   "crons": [
