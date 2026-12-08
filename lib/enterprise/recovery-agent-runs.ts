@@ -158,7 +158,7 @@ async function runMeteredMechanic(execution: RecoveryRunInput & { source: Source
   const started = performance.now();
   let reserved = 0;
   const reservation = {
-    reserve: async (tokens: number) => { await reserveProviderCall(run.value.id, tokens); reserved = tokens; },
+    reserve: async (tokens: number, prior?: { calls: number; consumed: number }) => { reserved = await reserveProviderCall(run.value.id, tokens, prior); },
   };
   const evaluation = prepared.mode === "REASONING"
     ? await evaluateMechanicReasoningTrial(prepared.trial, reservation, Boolean(comparison), prepared.retrieval, execution.organizationId)
@@ -211,7 +211,7 @@ export async function runRecoveryAgent(input: RecoveryRunInput) {
         const evidence = await retrievePartsToolEvidence(source, request, { ...toolRequest, ...grounded, toolPlan: plan }, !input.turn);
         return { ...evidence, grounded };
       }, recoveryAiLimits().runTokens, {
-        reserve: async (tokens) => { await reserveProviderCall(run.value.id, tokens); reserved = tokens; },
+        reserve: async (tokens, prior) => { reserved = await reserveProviderCall(run.value.id, tokens, prior); },
       });
     providerUsage = providerResult;
     // For conversations, provider-extracted configuration is a hint. Application conditions

@@ -17,7 +17,7 @@ export class RecoveryAgentProviderError extends Error {
   constructor(public readonly code: string, message = code, public readonly retryAt: Date | null = null, public readonly usage?: ProviderUsage) { super(message); }
 }
 
-export type ProviderReservation = { reserve: (tokens: number) => Promise<void> };
+export type ProviderReservation = { reserve: (tokens: number, prior?: { calls: number; consumed: number }) => Promise<void> };
 type GroqCall = (stage: "tool" | "mechanic-check" | "mechanic-reasoning", body: Record<string, unknown> & { max_completion_tokens: number }, requireFullCompletion?: boolean) => Promise<unknown>;
 
 async function withGroqRun<T>(runTokenLimit: number, execution: ProviderReservation,
@@ -44,7 +44,7 @@ async function withGroqRun<T>(runTokenLimit: number, execution: ProviderReservat
     const retryAt = groqRetryAt(usage.rateLimit, 1, promptBudget + maxCompletion, new Date());
     if (retryAt) throw new RecoveryAgentProviderError("PROVIDER_RATE_LIMITED", undefined, retryAt);
     const requestBody = JSON.stringify({ ...body, max_completion_tokens: maxCompletion });
-    await execution.reserve(promptBudget + maxCompletion);
+    await execution.reserve(promptBudget + maxCompletion, { calls: usage.providerRequests, consumed: usage.totalTokens });
     usage.providerRequests++;
     usage.unknownUsage = true;
     const response = await fetch(GROQ_URL, { method: "POST", headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" }, signal: controller.signal, body: requestBody });
@@ -160,17 +160,35 @@ export async function planCognitiveInquiry(input: MechanicReasoningInput, execut
          review.reason === "ENGINEERING_PREREQUISITES_NOT_MET")) {
       const options = selection.schema.properties;
       const nominated = review.nominated;
+      // Dropping a rejected calculation or passage can salvage an eligible method
+      // already in the plan, even when the model has no other method to choose.
+      const rejectedOption = review.reason === "TOOL_NOT_APPLICABLE" || review.reason === "EVIDENCE_NOT_ELIGIBLE";
       const hasAlternative = (["calculation", "method", "passage"] as const).some(key =>
-        options[key].enum.some(value => value !== "none" && value !== nominated?.[key]));
+        options[key].enum.some(value => value !== "none" && (rejectedOption || value !== nominated?.[key])));
       if (hasAlternative) {
         const rejected = {reason:review.reason, nominated:review.nominated};
         body.messages.push({role:"user",content:JSON.stringify({verification:rejected,
           instruction:"Revise the selection using only eligible options supported by the original observations. Select none where prerequisites are missing."})});
         // Leave the original verifier disposition intact if the optional retry cannot fit.
         if (budget - usage.totalTokens >= Buffer.byteLength(JSON.stringify(body), "utf8") + 128 + 128) {
+          const original = plan;
           plan = await propose();
           review = verify();
-          recovery = {...rejected, outcome:review.status};
+          // An empty revision cannot erase an independently verifiable finding.
+          // Remove the rejected operand and re-run the normal verifier, preserving
+          // its evidence, audience and contradiction checks.
+          let retainedMethod = false;
+          if (review.status === "MISSING_EVIDENCE" && rejected.reason === "TOOL_NOT_APPLICABLE" &&
+              isRecord(original) && original.method !== "none" && original.contradiction === "none") {
+            const candidate = { ...original, calculation:"none" };
+            const retained = reviewCognitiveSelection(input.observations, candidate, passages, audience);
+            if (retained.status === "VALIDATED" && retained.result?.method === original.method) {
+              plan = candidate;
+              review = retained;
+              retainedMethod = true;
+            }
+          }
+          recovery = {...rejected, outcome:review.status, retainedMethod};
         }
       }
     }

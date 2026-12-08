@@ -54,3 +54,22 @@ test("missing evidence stops immediately and a second rejected selection stops a
   assert.equal(rejected.review?.result, null);
   assert.equal(rejected.recovery?.outcome, "INVALID_ENGINEERING");
 });
+
+test("retains a supported method when the rejected calculation was its only companion", async t => {
+  const prior = process.env.GROQ_API_KEY;
+  process.env.GROQ_API_KEY = "local-test";
+  t.after(() => {
+    if (prior === undefined) delete process.env.GROQ_API_KEY;
+    else process.env.GROQ_API_KEY = prior;
+  });
+  let calls = 0;
+  t.mock.method(globalThis, "fetch", async () => Response.json({
+    choices:[{message:{content:JSON.stringify({calculation:++calls === 1 ? "invalid" : "none",
+      method:"command_feedback", passage:"none", contradiction:"none", facts:[]})}}],
+    usage:{prompt_tokens:100, completion_tokens:20, total_tokens:120},
+  }));
+  const result = await planCognitiveInquiry({observations:["The actuator command is on. No physical response was measured. Is operation proven?"],
+    systems:[], cognitive:"OWNER"}, {reserve:async () => {}});
+  assert.equal(result.review?.status, "VALIDATED");
+  assert.equal(calls, 2);
+});
