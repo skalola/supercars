@@ -129,23 +129,52 @@ export async function selectMechanicCheck(checks: readonly string[], execution: 
   });
 }
 
-export async function planCognitiveInquiry(input: MechanicReasoningInput, execution: ProviderReservation, mode: "PLAN" | "EXPLAIN" = "PLAN") {
-  if (!input.cognitive || typeof execution?.reserve !== "function") throw new RecoveryAgentProviderError("MECHANIC_SELECTION_INVALID");
-  const {prepareCognitiveSelection}=await import("@/modules/mechanic-intelligence/domain/cognitive-investigation");
-  const prompt = mode === "EXPLAIN"
-    ? (await import("@/modules/mechanic-intelligence/domain/general-engineering-explanation")).generalExplanationPrompt(input.observations, input.cognitive)
-    : prepareCognitiveSelection(input.observations, input.passages ?? [], input.cognitive);
+export async function planCognitiveInquiry(input: MechanicReasoningInput, execution: ProviderReservation, mode: "PLAN" | "EXPLAIN" = "PLAN", allowRecovery = true) {
+  const audience = input.cognitive;
+  if (!audience || typeof execution?.reserve !== "function") throw new RecoveryAgentProviderError("MECHANIC_SELECTION_INVALID");
+  const {prepareCognitiveSelection, reviewCognitiveSelection} = await import("@/modules/mechanic-intelligence/domain/cognitive-investigation");
+  const passages = input.passages ?? [];
+  const selection = mode === "PLAN" ? prepareCognitiveSelection(input.observations, passages, audience) : undefined;
+  const prompt = selection ?? (await import("@/modules/mechanic-intelligence/domain/general-engineering-explanation")).generalExplanationPrompt(input.observations, audience);
   const budget = boundedNumber(process.env.MECHANIC_COGNITIVE_MAX_TOKENS, 4900, 2000, 6500);
   return withGroqRun(budget, execution, async ({call, model, usage, startedAt}) => {
-    const response = await call("mechanic-reasoning", { model, stream:false, temperature:0, include_reasoning:false, reasoning_effort:"low",
+    const body = {
+      model, stream:false, temperature:0, include_reasoning:false, reasoning_effort:"low",
       messages:[{role:"system",content:prompt.system},{role:"user",content:prompt.user}],
-      response_format:{type:"json_schema",json_schema:{name:mode === "EXPLAIN" ? "engineering_explanation" : "engineering_plan",strict:true,schema:prompt.schema}},max_completion_tokens:850 });
-    const content=readContent(response);
-    if (!content) throw new RecoveryAgentProviderError("PROVIDER_CONTENT_MISSING");
-    if (usage.totalTokens > budget) throw new RecoveryAgentProviderError("RUN_TOKEN_LIMIT_EXCEEDED");
-    let plan:unknown;
-    try { plan=JSON.parse(content); } catch { throw new RecoveryAgentProviderError("PROVIDER_JSON_INVALID"); }
-    return { plan, usage:{...usage,durationMs:Date.now()-startedAt} };
+      response_format:{type:"json_schema",json_schema:{name:selection ? "engineering_plan" : "engineering_explanation",strict:true,schema:prompt.schema}},
+      max_completion_tokens:850,
+    };
+    async function propose(): Promise<unknown> {
+      const response = await call("mechanic-reasoning", body);
+      const content = readContent(response);
+      if (!content) throw new RecoveryAgentProviderError("PROVIDER_CONTENT_MISSING");
+      if (usage.totalTokens > budget) throw new RecoveryAgentProviderError("RUN_TOKEN_LIMIT_EXCEEDED");
+      try { return JSON.parse(content); } catch { throw new RecoveryAgentProviderError("PROVIDER_JSON_INVALID"); }
+    }
+    let plan = await propose();
+    const verify = () => reviewCognitiveSelection(input.observations, plan, passages, audience);
+    let review = selection ? verify() : undefined;
+    let recovery;
+    if (selection && allowRecovery && review?.status === "INVALID_ENGINEERING" &&
+        (review.reason === "TOOL_NOT_APPLICABLE" || review.reason === "EVIDENCE_NOT_ELIGIBLE" ||
+         review.reason === "ENGINEERING_PREREQUISITES_NOT_MET")) {
+      const options = selection.schema.properties;
+      const nominated = review.nominated;
+      const hasAlternative = (["calculation", "method", "passage"] as const).some(key =>
+        options[key].enum.some(value => value !== "none" && value !== nominated?.[key]));
+      if (hasAlternative) {
+        const rejected = {reason:review.reason, nominated:review.nominated};
+        body.messages.push({role:"user",content:JSON.stringify({verification:rejected,
+          instruction:"Revise the selection using only eligible options supported by the original observations. Select none where prerequisites are missing."})});
+        // Leave the original verifier disposition intact if the optional retry cannot fit.
+        if (budget - usage.totalTokens >= Buffer.byteLength(JSON.stringify(body), "utf8") + 128 + 128) {
+          plan = await propose();
+          review = verify();
+          recovery = {...rejected, outcome:review.status};
+        }
+      }
+    }
+    return { plan, review, recovery, usage:{...usage,durationMs:Date.now()-startedAt} };
   });
 }
 
