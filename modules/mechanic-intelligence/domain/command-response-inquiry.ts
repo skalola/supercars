@@ -1,10 +1,16 @@
 // A controller request and an independent observation answer different questions.
 export function commandResponseInquiry(inquiry: string) {
-  const [report, ...questions] = inquiry.toLowerCase().trim().split(/\.\s+(?=(?:does|is|has|can|what|did)\b)/);
+  const [report, ...questions] = inquiry.toLowerCase().trim().split(/\.\s+(?=(?:does|is|has|can|what|did|how)\b)/);
   const question = questions.join(" ");
-  if (!question || !/\b(?:prove|establish|confirm|verify|enough|failed|defective)\b/.test(question)) return;
-  if (!/\b(?:commands?|commanded|requests?|requested)\b/.test(report)) return;
-  if (/\b(?:automatic transmission|transmission controller|shift solenoid|loaded shift)\b/.test(report)
+  if (!question) return;
+  const interfaceMotion = /\b(?:shaft|arm|output) (?:rotates|moves|turns) but (?:the )?(?:flap|door|linkage)(?: it drives)? (?:never moves|stays still|remains stationary)\b/.test(report);
+  if (interfaceMotion && /\b(?:motor|actuator)\b/.test(question)) {
+    return { title: "The motion stops between the actuator and its driven part",
+      detail: "Output movement with a stationary driven part does not prove motor failure. Inspect the attachment and linkage for lost motion or binding before selecting a replacement." };
+  }
+  if (!/\b(?:prove|establish|confirm|verify|enough|failed|defective|actually held)\b/.test(question)) return;
+  if (!/\b(?:commands?|commanded|requests?|requested|energizes)\b/.test(report)) return;
+  if (/\b(?:automatic transmission|transmission controller|shift solenoid|loaded shift|gearbox computer)\b/.test(report)
       && /\b(?:clutch|engagement|apply|applied)\b/.test(report + " " + question)
       && !/\b(?:measured|actual|feedback|slip|shaft speeds?|pressure reading)\b/.test(report)) {
     return { title: "The command alone does not establish clutch engagement",

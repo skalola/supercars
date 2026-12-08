@@ -42,7 +42,7 @@ function eligibleMethods(turns: readonly string[], readings: ReturnType<typeof p
     loaded_supply: readings.some(q => calculateEngineering("convert", [q], "V").ok),
     command_feedback: /command|request|feedback/i.test(text),
     identify_layout: /layout|option|diagram|configuration|which|variant/i.test(text),
-    release_travel: /clutch|disengag/i.test(text),
+    release_travel: /clutch/i.test(text) && /disengag|release|pedal|dragging/i.test(text),
     compare_axes: /axis|axes|bore|diameter|out.of.round/i.test(text),
     relative_motion: /motion|mov(e|ing)|play|revers|backlash/i.test(text),
     isolate_force: /force|imbalance/i.test(text),

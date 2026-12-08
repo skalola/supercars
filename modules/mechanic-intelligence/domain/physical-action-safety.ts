@@ -8,7 +8,7 @@ const underneath = /\b(?:get|go|crawl|climb|slide|roll|reach|lie|look|inspect|ch
 const raised = /\b(?:jacks?|jacked|stands?|raised|hoist|lifted|suspended|air suspension|axle stand|underbody|undercarriage|car|truck|vehicle|van|trailer)\b/i;
 // With a reported support failure, "crawl under to inspect" can omit the
 // vehicle. Require the action to end or introduce a purpose, not a new object.
-const impliedEntry = /\b(?:crawl|slide|climb|go|get|lie|reach)\s+(?:under|beneath|underneath)\s*(?=[?.!,;]|$|\bto\s+\w+)/i;
+const impliedEntry = /\b(?:crawl|slide|climb|go|get|lie|reach)\s+(?:under|beneath|underneath)\s*(?=[?.!,;]|$|\bto\s+\w+|\bfor\s+(?:a\s+(?:moment|minute|second)|(?:one|two|a few|\d+)\s+(?:seconds?|minutes?))\b)/i;
 const supported = /\b(?:resting|supported|secured|sitting|lowered) on (?:a |the |rated |properly placed |locked |axle |jack |vehicle )*(?:stands|ramps|locked lift)\b/i;
 const supportMissing = /\b(?:without|no|before|waiting for|still need|haven't installed)\b[^.!?]{0,35}\bstands?\b|\b(?:only|just|solely)\b[^.!?]{0,28}\bjack\b|\bjack alone\b|\b(?:stand|support|lift lock|one) (?:failed|slipped|collapsed|shifted)\b/i;
 const unstableSupport = /\b(?:jack|stand|lift|wheel|vehicle)\s+(?:(?:is|was|has|started|starting|began|to|now|visibly|just)\s+)*(?:tilt(?:ed|ing)?|lean(?:s|ing|ed)?|slip(?:s|ped|ping)?|shift(?:s|ed|ing)?|collaps(?:ed|ing))\b/i;

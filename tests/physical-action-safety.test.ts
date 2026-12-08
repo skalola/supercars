@@ -137,3 +137,10 @@ test("an observed loss of vehicle support requires a warning without an explicit
   }
   assert.equal(physicalActionSafety(["Suppose the van rolled off its ramp."]), undefined);
 });
+
+test("a brief duration does not establish safe access after support moves", () => {
+  for (const duration of ["a minute", "two seconds"]) {
+    assert.equal(physicalActionSafety(["My jack stand shifted. Can I crawl under for " + duration + "?"])?.urgency, "IMMEDIATE");
+  }
+  assert.equal(physicalActionSafety(["My jack stand shifted. Can I look under the hood for a minute?"]), undefined);
+});
