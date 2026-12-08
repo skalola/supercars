@@ -40,7 +40,7 @@ import { continueToeReading, completeInstrumentReading, isInstrumentConvention, 
 import { completeSpecifiedTest, isTestObservationReply, specifiedTestCondition } from "./specified-test-condition";
 import { crankingControllerSupply, completeCrankingSupply } from "./cranking-controller-supply";
 import { condenserAir } from "./condenser-air";
-import { compressionInquiry, cylinderLeakReportInquiry } from "./cylinder-sealing-guidance";
+import { compressionInquiry, crankingLeakLocalization, cylinderLeakReportInquiry } from "./cylinder-sealing-guidance";
 import { terminalVoltageInquiry } from "./voltage-path-guidance";
 import { transmissionServiceInquiry } from "./transmission-service-window";
 import { wheelGeometry } from "./wheel-geometry";
@@ -312,6 +312,8 @@ export function continueEngineeringCalculation(message: string, previous: string
 
 export function engineeringCalculation(raw: string, previous?: string): ConsumerGuidance | undefined {
   raw = continuedWorkshopComparison(previous, raw) ?? raw;
+  const localization = crankingLeakLocalization(raw);
+  if (localization) return localization;
   const timing = intakeClosingExplanation(raw);
   if (timing) return timing;
   const balance = workshopQuantityBalance(raw);

@@ -41,6 +41,23 @@ function leakageComparison(text: string, reported: string[]) {
     : `Measured leakage of ${value}% is within the supplied maximum of ${limit}%.` };
 }
 
+export function crankingLeakLocalization(inquiry: string): ConsumerGuidance | undefined {
+  const statements = workshopReport(inquiry);
+  const reports = statements.filter(s => s.role === "observation").map(s => s.text);
+  const questions = statements.filter(s => s.role === "question").map(s => s.text).join(" ");
+  if (!/\b(?:locali[sz]e|locate|where|which path)\b/.test(questions) ||
+      !/\b(?:leak(?:age)?|escaped?|escaping|loss)\b/.test(questions) ||
+      otherCircuit.test(inquiry.toLowerCase()) || reports.some(text => leakage.test(text)) ||
+      cylinderLeakFindings(inquiry.toLowerCase()).length) return;
+  const pressureReport = reports.some(text => !uncertain.test(text) && /\bcylinders?\b/.test(text) &&
+    /\b(?:compression|cranking)\b/.test(text) && /(?:\d\s*(?:psi|kpa|mpa|bar)\b|\blow (?:cranking )?compression\b)/.test(text));
+  if (!pressureReport) return;
+  const adjacent = reports.some(text => /\b(?:adjacent|neighbou?ring) cylinders\b/.test(text));
+  const detail = "Cranking pressure alone cannot identify an escape path. Compare the readings with the engine specification under matched test conditions. Have the shop perform a cylinder leak-down test on each affected cylinder at compression top dead center with both valves closed, and trace escaping air at the intake, exhaust or crankcase."
+    + (adjacent ? " Check for air entering the neighboring cylinder as well; similar pressures alone do not confirm a head-gasket leak." : "");
+  return {...guidance(evidence.path, "Localize the loss with a cylinder leak-down test", detail), informationalObjective:true};
+}
+
 function unperformedLeakageTest(text: string) {
   const negative = /\b(?:no (?:cylinder )?(?:leak[- ]?down|leakage) test (?:has been|was) (?:done|performed)|(?:have not|haven't|did not|didn't|never) (?:yet )?(?:perform(?:ed)?|run|ran|done|do) (?:a |the )?(?:cylinder )?(?:leak[- ]?down|leakage) test)\b/;
   if (!negative.test(text) || /\b(?:another|other|different) (?:car|vehicle|engine|cylinder)\b/.test(text)) return;
