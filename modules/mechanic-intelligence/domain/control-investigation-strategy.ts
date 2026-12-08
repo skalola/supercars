@@ -213,20 +213,51 @@ export function parallelInvestigationInput(turns: readonly string[]) {
     !/\bno (?:reverse flow|backfeed)\b/i.test(turn) ||
     !/\b(?:common|combined) (?:outlet|output|bus)\b/i.test(turn) ||
     /\b(?:not (?:two parallel|steady)|intermittent|series|third branch|different (?:tests?|times)|hypothetical|before|after|earlier)\b/i.test(turn)) return;
-  const objective = turn.trim().split(/[.!]\s+/).at(-1) ?? "";
-  if (!/^(?:which (?:branches|branch|path|paths) (?:is |are )?(?:contributing|delivering|supplying)(?: (?:flow|current))?|(?:which|what) (?:branch )?(?:measurement|reading) (?:would distinguish the branches|should (?:I|we) check next))\?$/i.test(objective)) return;
-  const electrical = /\b(?:current|amps?|amperes?)\b/i.test(turn);
-  const fluid = /\b(?:flow|liters? per minute|l\/min)\b/i.test(turn);
-  if (electrical === fluid) return;
-  const quantity = electrical ? "current" : "flow";
-  const facts = new RegExp("\\b(branch [AB]|(?:common|combined|total) (?:outlet|output|bus)?)\\s*" + quantity +
-    "\\s+(?:(?:is|was|measures)\\s+)?(zero|positive|nonzero)\\b", "gi");
-  const signals: ParallelSignals = {};
-  for (const [, site, state] of turn.matchAll(facts)) {
-    const key = /^branch a$/i.test(site) ? "branchA" : /^branch b$/i.test(site) ? "branchB" : "total";
-    if (signals[key] !== undefined) return;
-    signals[key] = state.toLowerCase() !== "zero";
+  const objective = turn.trim().split(/[.!]\s+/).at(-1)?.replace(/^(?:can you (?:tell me|tell|explain)|how (?:can|do) (?:I|we) tell)\s+/i, "") ?? "";
+  const contribution = /^(?:which|what) (?:of the two )?(?:branches|branch|paths?|pumps?|feeds?|suppl(?:y|ies)) (?:is |are )?(?:contributing|delivering|supplying|feeding|providing)(?: (?:the )?(?:flow|current|(?:common )?(?:outlet|bus|load)))?\?$/i;
+  const measurement = /^(?:which|what) (?:branch )?(?:measurement|reading|test) (?:would (?:help )?(?:distinguish|separate) (?:the )?(?:two )?(?:branches|pumps|feeds)|should (?:I|we) (?:check|take|measure) next)\?$/i;
+  if (!contribution.test(objective) && !measurement.test(objective)) return;
+
+  const site = "(branch [AB]|(?:pump|feed|supply) [AB]|(?:first|second) (?:branch|pump|feed|supply)|(?:common|combined|total) (?:outlet|output|bus))";
+  const fact = new RegExp("\\b" + site + "(?:\\s+(current|flow))?\\s+(?:is|was|measures|reads|delivers|supplies|shows)\\s+" +
+    "(zero|positive|nonzero|[+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+)(?:\\s*[A-Za-z]+(?:\\s*[/⁄]\\s*[A-Za-z]+| per minute)?)?)", "gi");
+  const readings: Partial<Record<ParallelStage, { kind: "current" | "flow"; magnitude?: number; present: boolean }>> = {};
+  const factors = { a: ["current", 1], ma: ["current", 0.001], amp: ["current", 1], amps: ["current", 1],
+    "l/min": ["flow", 1], "lpm": ["flow", 1], "liters per minute": ["flow", 1],
+    "litres per minute": ["flow", 1] } as const;
+  for (const [, location, quantity, value] of turn.matchAll(fact)) {
+    const key = /^(?:first\b|.+ a$)/i.test(location) ? "branchA" :
+      /^(?:second\b|.+ b$)/i.test(location) ? "branchB" : "total";
+    if (readings[key]) return;
+    const word = value.toLowerCase();
+    if (["zero", "positive", "nonzero"].includes(word)) {
+      if (!quantity) return;
+      readings[key] = {
+        kind: quantity.toLowerCase() === "current" ? "current" : "flow",
+        present: word !== "zero", ...(word === "zero" ? { magnitude: 0 } : {}),
+      };
+      continue;
+    }
+    const numeric = /^([+-]?(?:\d+(?:\.\d+)?|\.\d+))\s*(.+)$/.exec(word);
+    if (!numeric) return;
+    const unit = numeric[2].replace(/\s*[/⁄]\s*/g, "/").trim();
+    const factor = factors[unit as keyof typeof factors];
+    const magnitude = factor && Number(numeric[1]) * factor[1];
+    if (!factor || magnitude === undefined || !Number.isFinite(magnitude) || magnitude < 0 ||
+      (quantity && quantity.toLowerCase() !== factor[0])) return;
+    readings[key] = { kind: factor[0], magnitude, present: magnitude > 0 };
   }
+  const reported = Object.values(readings);
+  if (new Set(reported.map(reading => reading.kind)).size !== 1) return;
+  // Keep exact arithmetic comparisons to exact readings. A mismatch rejects
+  // applicability and leaves the normal acquisition/verification path in charge.
+  const { branchA, branchB, total } = readings;
+  if (branchA?.magnitude !== undefined && branchB?.magnitude !== undefined && total?.magnitude !== undefined &&
+      Math.abs(branchA.magnitude + branchB.magnitude - total.magnitude) > 1e-9 *
+        Math.max(total.magnitude, branchA.magnitude, branchB.magnitude)) return;
+
+  const signals: ParallelSignals = {};
+  for (const stage of parallelStages) if (readings[stage]) signals[stage] = readings[stage].present;
   return Object.keys(signals).length ? signals : undefined;
 }
 

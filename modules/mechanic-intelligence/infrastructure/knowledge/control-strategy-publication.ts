@@ -1,5 +1,9 @@
 import {prisma} from "@/lib/prisma";
 import {acquireControlExperience,verifyControlExecution,stages,type ControlProgram,type Signals} from "../../domain/control-investigation-strategy";
+import {
+  acquireParallelExperience, parallelHypotheses, parallelStages, verifyParallelExecution,
+  type ParallelProgram, type ParallelSignals,
+} from "../../domain/control-investigation-strategy";
 import {assertGrants,digest,normalized} from "./contracts";
 import {publishVerifiedAssertion} from "./publish-verified-assertion";
 import {registerSource} from "./workflow";
@@ -73,4 +77,93 @@ export async function investigateWithPublishedControl(
   if (!execution) return reject();
   onDecision?.(execution.completion === "MODEL_RESULT" ? "VERIFIED_REUSE" : "EVIDENCE_INSUFFICIENCY");
   return {id:row.id,revision:row.revision,source:locator,result:execution.result,execution};
+}
+
+const parallelPolicy = "policy:public-parallel-experiment-v1";
+const parallelSubject = "check:parallel-branch-contribution";
+const parallelObject = "principle:nonnegative-parallel-contribution";
+const parallelLocator = "https://github.com/skalola/supercars/blob/7edcbcba31100d121c400d9844281fa2dfbbb373/tests/control-investigation-strategy.test.ts";
+const parallelCode = /^public-parallel-bench(?:-[a-z0-9-]{1,48})?$/;
+const parallelLicense = "SupercarDash authored computational experiments";
+
+export async function registerParallelExperiment(code: string, revision: number) {
+  if (!parallelCode.test(code) || !Number.isInteger(revision) || revision < 1 || revision > 10000)
+    throw Error("Invalid parallel bench revision");
+  return registerSource({
+    code, revision: String(revision), name: "SupercarDash parallel contribution bench", url: parallelLocator,
+    license: parallelLicense, rightsReference: "Original synthetic calibration and independent conservation verification",
+    organizationId: null, approvedUses: grants,
+  });
+}
+
+export async function publishParallelExperiment(sourceId: string, action: "IMPORT" | "ROLLBACK" = "IMPORT") {
+  const { program, episodes, verifiedCases } = acquireParallelExperience();
+  return prisma.$transaction(async tx => {
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('mechanic-knowledge-publication'))`;
+    const source = await tx.mechanicKnowledgeSource.findUniqueOrThrow({ where: { id: sourceId } });
+    assertGrants(source, ...grants);
+    if (source.organizationId !== null || source.url !== parallelLocator || !parallelCode.test(source.code) ||
+        source.license !== parallelLicense || !/^[1-9][0-9]{0,4}$/.test(source.revision))
+      throw Error("Ineligible parallel bench source");
+    const row = normalized({
+      subject: parallelSubject, predicate: "EXPLAINED_BY", object: parallelObject, scope: "general",
+      locator: parallelLocator, statement: "Distinguish the contributions of two parallel non-reversing branches under a common steady operating condition.",
+      conditions: ["Two parallel inputs and no reverse flow", "Matched steady-state branch and combined measurements"],
+      competencies: [], uses: grants.slice(-2),
+    });
+    return publishVerifiedAssertion(tx, source, row, {
+      policy: parallelPolicy, program, programDigest: digest(program),
+      verification: "INDEPENDENT_CONSERVATION_MODEL", acquisition: { episodes, verifiedCases },
+      repairAuthorization: false,
+    }, parallelPolicy, Number(source.revision), action);
+  });
+}
+
+function validParallelProgram(raw: unknown, remaining: readonly string[] = parallelStages): raw is ParallelProgram {
+  if (!raw || typeof raw !== "object") return false;
+  if ("stop" in raw) return Object.keys(raw).length === 1 && parallelHypotheses.some(label => label === raw.stop);
+  if (!("measure" in raw && typeof raw.measure === "string" && remaining.includes(raw.measure) &&
+    "present" in raw && "absent" in raw)) return false;
+  const next = remaining.filter(stage => stage !== raw.measure);
+  return Object.keys(raw).length === 3 && validParallelProgram(raw.present, next) && validParallelProgram(raw.absent, next);
+}
+
+export async function investigateWithPublishedParallel(
+  signals: ParallelSignals,
+  audience: "OWNER" | "SHOP",
+  tenant?: string,
+  onDecision?: (decision: ControlReuseDecision) => void,
+) {
+  const use = audience === "OWNER" ? "CONSUMER_DISPLAY" : "B2B_API";
+  const rows = await prisma.mechanicAssertion.findMany({
+    where: {
+      subject: parallelSubject, predicate: "EXPLAINED_BY", status: "PUBLISHED", scope: "general",
+      source: { active: true, OR: [{ organizationId: null }, ...(audience === "SHOP" && tenant ? [{ organizationId: tenant }] : [])] },
+    },
+    include: { source: true },
+    take: 2,
+  }).catch((error: unknown) => {
+    onDecision?.("RETRIEVAL_FAILURE");
+    throw error;
+  });
+  if (!rows.length) {
+    onDecision?.("NO_PUBLISHED_STRATEGY");
+    return;
+  }
+  const reject = () => { onDecision?.("VERIFICATION_REJECTION"); };
+  if (rows.length !== 1) return reject();
+  const [row] = rows;
+  const source = row.source;
+  if (!row.affirmed || row.object !== parallelObject || row.author !== parallelPolicy ||
+      source.organizationId !== null || source.url !== parallelLocator || !parallelCode.test(source.code) ||
+      source.license !== parallelLicense || source.revision !== String(row.revision) || !row.uses.includes(use) ||
+      ![use, "SHARED_LEARNING"].every(grant => source.approvedUses.includes(grant))) return reject();
+  let receipt;
+  try { receipt = JSON.parse(row.reviewNote ?? "null"); } catch { return reject(); }
+  if (receipt?.policy !== parallelPolicy || receipt.conflict !== false || receipt.repairAuthorization !== false ||
+      !validParallelProgram(receipt.program) || receipt.programDigest !== digest(receipt.program)) return reject();
+  const result = verifyParallelExecution(receipt.program, signals);
+  if (!result) return reject();
+  onDecision?.(result.status === "HYPOTHESIS" ? "VERIFIED_REUSE" : "EVIDENCE_INSUFFICIENCY");
+  return { id: row.id, revision: row.revision, source: parallelLocator, result };
 }

@@ -140,3 +140,19 @@ test("parallel applicability requires a declared steady topology and a contribut
     electrical.replace("Branch B current is positive.", "Branch B current is positive. Branch B current is zero."),
   ]) assert.equal(parallelInvestigationInput([disallowed]), undefined);
 });
+
+test("parallel numeric reports bind compatible units and preserve a single contribution objective", () => {
+  const electrical = "Two parallel feeds supply a common bus at a steady operating point with no backfeed. First feed reads 400 mA. Second feed measures 0.6 A. Common bus reads 1 A. Can you tell me which feeds are supplying the load?";
+  const fluid = "Two parallel pumps supply a common outlet at steady state with no reverse flow. Pump A delivers 0 L/min. Combined outlet measures 9.5 litres per minute. Which pump is feeding the outlet?";
+  assert.deepEqual(parallelInvestigationInput([electrical]), {branchA:true,branchB:true,total:true});
+  assert.deepEqual(parallelInvestigationInput([fluid]), {branchA:false,total:true});
+  const {program} = acquireParallelExperience();
+  assert.equal(verifyParallelExecution(program, parallelInvestigationInput([fluid])!)?.status, "HYPOTHESIS");
+  for (const disallowed of [
+    electrical.replace("400 mA", "400 mV"),
+    electrical.replace("1 A", "10 A"),
+    electrical.replace("0.6 A", "-0.6 A"),
+    fluid.replace("9.5 litres per minute", "9.5 A"),
+    fluid.replace("Which pump is feeding the outlet?", "Which pump is feeding the outlet and do I need to replace it?"),
+  ]) assert.equal(parallelInvestigationInput([disallowed]), undefined);
+});
