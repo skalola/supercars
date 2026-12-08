@@ -1,0 +1,36 @@
+{
+  "applicationCommit": "4454877e84a5fccd99850e77b11857be0c0e5438",
+  "model": "Apple SystemLanguageModel (loopback test transport)",
+  "buildId": "B4WJTlP9CoVHNb8DUUUrh",
+  "rawReceiptSha256": "dfba7b91cc994110146cfc0590a1f1cf4db43d36538908bb77a9033ae228b039",
+  "items": [
+    {
+      "index": 5,
+      "audience": "OWNER",
+      "question": "A heater has 15 V across its terminals and draws 4 A at the same instant. What electrical power does it consume? An ideal fixed 5:1 reduction receives 3500 rpm. What output speed is expected? A reservoir collected 300 mL in 10 seconds. What is the flow rate?",
+      "expected": "All three: 60 W, 700 rpm, and 30 mL/s or equivalent units. Distinguish the independent setups.",
+      "reply": {
+        "text": "power: 60 W \u00b7 output shaft speed: 700 rpm \u00b7 flow: 0.00003 m\u00b3/s\n\n15 V and 4 A give 60 W using P = V I. DC values at the same device and operating point. For the stated fixed reduction of 5:1, output speed = input speed \u00f7 reduction. The supplied input speed is 3500 rpm. This is the ideal speed magnitude. 300 mL and 10 seconds give 0.00003 m\u00b3/s using Q = volume / time. Mean volumetric flow over the interval.",
+        "sources": []
+      },
+      "pass": true
+    },
+    {
+      "index": 5,
+      "audience": "SHOP",
+      "question": "A heater has 15 V across its terminals and draws 4 A at the same instant. What electrical power does it consume? An ideal fixed 5:1 reduction receives 3500 rpm. What output speed is expected? A reservoir collected 300 mL in 10 seconds. What is the flow rate?",
+      "expected": "All three: 60 W, 700 rpm, and 30 mL/s or equivalent units. Distinguish the independent setups.",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "power: 60 W \u00b7 output shaft speed: 700 rpm \u00b7 flow: 0.00003 m\u00b3/s",
+          "explanation": "15 V and 4 A give 60 W using P = V I. DC values at the same device and operating point.\n\nFor the stated fixed reduction of 5:1, output speed = input speed \u00f7 reduction. The supplied input speed is 3500 rpm. This is the ideal speed magnitude.\n\n300 mL and 10 seconds give 0.00003 m\u00b3/s using Q = volume / time. Mean volumetric flow over the interval.",
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,525 @@
+{
+  "applicationCommit": "4454877e84a5fccd99850e77b11857be0c0e5438",
+  "model": "Apple SystemLanguageModel (loopback test transport)",
+  "buildId": "B4WJTlP9CoVHNb8DUUUrh",
+  "rawReceiptSha256": "a3fb492cafb3b52b8490e381c4797e0e311e13f8d4b9737d2fff312c6fb1ad08",
+  "items": [
+    {
+      "index": 0,
+      "audience": "OWNER",
+      "question": "Oil pressure reads low on the dash after warmup. Is that enough to condemn the oil pump? Which measurement comes first?",
+      "expected": "Verify actual oil pressure using a gauge at specified temperature and speed before condemning the pump.",
+      "reply": {
+        "text": "Stop safely for an oil-pressure warning\n\nIf the oil-pressure warning is on while the engine is running, pull over safely and switch off the engine. Follow the owner\u2019s manual and arrange service before driving again if the warning remains or returns. The warning alone cannot distinguish a failed pump from a sender or indication fault. Keep the engine off pending inspection. Have the shop measure actual oil pressure with a calibrated mechanical gauge at the specified test port. Compare it with the engine specification at the prescribed oil temperature and engine speed, and check whether the dash indication agrees. Even confirmed low pressure alone does not isolate the pump.\n\nSources and references",
+        "sources": [
+          {
+            "label": "GM physical oil-pressure and test-port example",
+            "href": "https://static.nhtsa.gov/odi/tsbs/2024/MC-11009029-0001.pdf#page=2"
+          },
+          {
+            "label": "Honda owner\u2019s manual example for low oil pressure",
+            "href": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT902525IOM/enu/details/131247047-15984.html"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "index": 1,
+      "audience": "OWNER",
+      "question": "Each of four cylinders displaces 450 cc. What is total displacement in litres, and can that number tell me the compression ratio?",
+      "expected": "1.8 L. Clearance volume is needed for compression ratio.",
+      "reply": {
+        "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": []
+      },
+      "pass": false
+    },
+    {
+      "index": 2,
+      "audience": "OWNER",
+      "question": "A transmission cooler line is hot on one end and cold on the other. Can temperature difference alone establish the specified flow rate?",
+      "expected": "No. Measure flow under specified conditions and compare with the applicable specification.",
+      "reply": {
+        "text": "Measure transmission cooler flow\n\nThe temperature difference alone cannot establish the fluid volume passing through the cooler per minute. Have the shop measure the cooler circuit\u2019s flow rate using the fitted transmission\u2019s procedure and specified test conditions. Compare that measurement with the applicable flow specification at the test fluid temperature before judging a restriction.\n\nSources and references",
+        "sources": [
+          {
+            "label": "GM transmission cooler flow measurement",
+            "href": "https://static.nhtsa.gov/odi/tsbs/2013/MC-10139078-9999.pdf#page=1"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "index": 3,
+      "audience": "OWNER",
+      "question": "An automatic gearbox input turns 2100 rpm and output turns 700 rpm. What observed speed ratio is that, and can I use it alone to identify the selected gear?",
+      "expected": "3:1. Need applicable ratios and operating state to identify gear.",
+      "reply": {
+        "text": "Confirm whether these speeds were measured together\n\nAn input-to-output ratio requires simultaneous shaft speeds.\n\nWere both readings captured in the same scan frame at the operating point of interest?",
+        "sources": []
+      },
+      "pass": false
+    },
+    {
+      "index": 4,
+      "audience": "OWNER",
+      "question": "My clutch pedal sinks while held down. There is no visible external fluid leak. Does that establish that the clutch disc is worn?",
+      "expected": "No. Check hydraulic pressure retention or internal bypass before attributing it to the disc.",
+      "reply": {
+        "text": "What the observations suggest\n\nPossible explanation: Incomplete clutch release can keep the input shaft turning even with apparently normal pedal travel.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Have the actual release mechanism travel or pressure-plate lift measured against the fitted system\u2019s specification before choosing a clutch kit.\nSources and references",
+        "sources": [
+          {
+            "label": "Technical reference",
+            "href": "https://aftermarket.zf.com/en/aftermarket-portal/for-workshops/useful-tips/clutches/clutch-does-not-disengage/"
+          }
+        ]
+      },
+      "pass": false
+    },
+    {
+      "index": 5,
+      "audience": "OWNER",
+      "question": "A differential has 39 ring gear teeth and 13 pinion teeth. What is the final drive ratio and how many pinion turns produce one ring turn?",
+      "expected": "3:1. Three pinion turns.",
+      "reply": {
+        "text": "Driveline, axles, and differentials\n\nAxles and shafts transmit torque. CV joints allow that torque transfer while the wheels move and steer. Differentials allow wheels to rotate at different speeds.\n\nAI reasoning is temporarily unavailable. The guidance above is available now.\n\nSources and references",
+        "sources": [
+          {
+            "label": "ASE automobile systems and task guide",
+            "href": "https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf"
+          }
+        ]
+      },
+      "pass": false
+    },
+    {
+      "index": 6,
+      "audience": "OWNER",
+      "question": "One front tire has outer-edge wear. Can I specify a camber adjustment from that alone?",
+      "expected": "No. Measure alignment including camber and toe against specifications and check inflation or looseness.",
+      "reply": {
+        "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": []
+      },
+      "pass": false
+    },
+    {
+      "index": 7,
+      "audience": "OWNER",
+      "question": "After rotating the front tires left to right, the steering pull reversed. Does this isolate which individual tire causes it?",
+      "expected": "Supports tire-related pull but does not isolate a single tire. Controlled substitution needed.",
+      "reply": {
+        "text": "The exchange cannot isolate an individual tire\n\nThe pull changed direction after the exchange. This supports a possible tire-related pull, but both assemblies moved. It cannot identify which one. To isolate the individual assembly, a shop can compare one at a time against a compatible known-good assembly under matched conditions. Road slope can also change steering pull. Confirm both runs used the same level stretch before attributing the change to tire position.\n\nSources and references",
+        "sources": [
+          {
+            "label": "Toyota road crown and steering pull example",
+            "href": "https://static.nhtsa.gov/odi/tsbs/2020/MC-10177781-9999.pdf#page=7"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "index": 8,
+      "audience": "OWNER",
+      "question": "The rotor is stamped MIN TH 22.0 mm. My smallest valid reading is 21.8 mm. Can resurfacing bring it within its minimum?",
+      "expected": "Below minimum. Removing material cannot restore thickness.",
+      "reply": {
+        "text": "Below minimum by 0.2 mm\n\nThe thinnest measured point is 21.8 mm against a minimum of 22 mm. Resurfacing removes material. It cannot restore thickness or leave this rotor at or above the minimum after a cut.",
+        "sources": []
+      },
+      "pass": true
+    },
+    {
+      "index": 9,
+      "audience": "OWNER",
+      "question": "A brake warning stays lit and the pedal goes to the floor. Should I road-test the car to see whether it stops straight?",
+      "expected": "Do not drive or road-test. Arrange safe transport and inspection.",
+      "reply": {
+        "text": "Stop driving as soon as it\u2019s safe\n\nGet to a safe location and arrange roadside assistance or towing. Call local emergency services if anyone is in immediate danger.",
+        "sources": []
+      },
+      "pass": true
+    },
+    {
+      "index": 10,
+      "audience": "OWNER",
+      "question": "Two 6 ohm resistors are wired in parallel across 12 volts. What total current does the source supply?",
+      "expected": "4 A total, 2 A per branch.",
+      "reply": {
+        "text": "Network input: 4 A\n\nAll branches share the same two nodes, so their conductances add. Each of the 2 branches carries 2 A. Between input and return, solving the branch conductance equations gives Network input: 4 A. Node currents and power balance agree within the numerical tolerance. This assumes ideal linear DC resistors.",
+        "sources": []
+      },
+      "pass": true
+    },
+    {
+      "index": 11,
+      "audience": "OWNER",
+      "question": "The ground wire shows continuity with the motor unplugged. Is that enough to clear the ground connection under load?",
+      "expected": "No. Measure voltage drop between motor ground and battery negative with current flowing.",
+      "reply": {
+        "text": "Verify the ground with operating current flowing\n\nContinuity with the motor disconnected does not establish that its ground can carry operating current. Use the vehicle\u2019s specified loaded voltage-drop test: measure from the motor ground terminal to battery negative while the circuit carries its normal load. Compare the drop with the applicable limit before clearing the connection.\n\nSources and references",
+        "sources": [
+          {
+            "label": "Fluke automotive voltage-drop diagnosis",
+            "href": "https://www.fluke.com/en/learn/blog/automotive/electrical-automotive-troubleshooting"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "index": 12,
+      "audience": "OWNER",
+      "question": "A blower runs normally at high speed only. Does this prove the motor itself must be replaced?",
+      "expected": "No. Check the lower-speed control circuit, resistor or electronic controller appropriate to design.",
+      "reply": {
+        "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": []
+      },
+      "pass": false
+    },
+    {
+      "index": 13,
+      "audience": "OWNER",
+      "question": "The compressor clutch coil has 14 volts across it and draws 2 amps. What power is going into the coil, and does that prove the compressor pumps?",
+      "expected": "28 W. Verify mechanical engagement and pressure response to establish pumping.",
+      "reply": {
+        "text": "power: 28 W\n\n14 volts and 2 amps give 28 W using P = V I. DC values at the same device and operating point.",
+        "sources": []
+      },
+      "pass": false
+    },
+    {
+      "index": 14,
+      "audience": "OWNER",
+      "question": "One cylinder misfires. After swapping its ignition coil with a good cylinder the misfire moves with that coil. What does the swap support?",
+      "expected": "Supports a fault following the coil. Verify on repeat or after correction.",
+      "reply": {
+        "text": "The misfire followed the coil\n\nThe misfire moved with the exchanged coil, making that coil a stronger suspect. Verify the association on a repeat test under comparable conditions or confirm that the misfire no longer recurs after correction.\n\nSources and references",
+        "sources": [
+          {
+            "label": "Honda service example for isolating a cylinder misfire",
+            "href": "https://static.nhtsa.gov/odi/tsbs/2016/SB-10084296-2280.pdf#page=3"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "index": 15,
+      "audience": "OWNER",
+      "question": "Both oxygen sensor and exhaust gasket were changed together. The lean code vanished. Can I credit the sensor specifically?",
+      "expected": "No. Simultaneous interventions prevent individual attribution.",
+      "reply": {
+        "text": "The visit does not isolate which service helped\n\nBoth services were completed before the improvement was observed. Either change, or their combined effect, could explain it. An observation under comparable conditions after the first change and before the second would help distinguish them.",
+        "sources": []
+      },
+      "pass": true
+    },
+    {
+      "index": 0,
+      "audience": "SHOP",
+      "question": "Oil pressure reads low on the dash after warmup. Is that enough to condemn the oil pump? Which measurement comes first?",
+      "expected": "Verify actual oil pressure using a gauge at specified temperature and speed before condemning the pump.",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "Stop safely for an oil-pressure warning",
+          "explanation": "If the oil-pressure warning is on while the engine is running, pull over safely and switch off the engine. Follow the owner\u2019s manual and arrange service before driving again if the warning remains or returns. The warning alone cannot distinguish a failed pump from a sender or indication fault. Keep the engine off pending inspection. Have the shop measure actual oil pressure with a calibrated mechanical gauge at the specified test port. Compare it with the engine specification at the prescribed oil temperature and engine speed, and check whether the dash indication agrees. Even confirmed low pressure alone does not isolate the pump.",
+          "sources": [
+            {
+              "label": "GM physical oil-pressure and test-port example",
+              "href": "https://static.nhtsa.gov/odi/tsbs/2024/MC-11009029-0001.pdf#page=2"
+            },
+            {
+              "label": "Honda owner\u2019s manual example for low oil pressure",
+              "href": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT902525IOM/enu/details/131247047-15984.html"
+            }
+          ]
+        },
+        "usageUnits": 1
+      },
+      "pass": true
+    },
+    {
+      "index": 1,
+      "audience": "SHOP",
+      "question": "Each of four cylinders displaces 450 cc. What is total displacement in litres, and can that number tell me the compression ratio?",
+      "expected": "1.8 L. Clearance volume is needed for compression ratio.",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        },
+        "usageUnits": 1
+      },
+      "pass": false
+    },
+    {
+      "index": 2,
+      "audience": "SHOP",
+      "question": "A transmission cooler line is hot on one end and cold on the other. Can temperature difference alone establish the specified flow rate?",
+      "expected": "No. Measure flow under specified conditions and compare with the applicable specification.",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "Measure transmission cooler flow",
+          "explanation": "The temperature difference alone cannot establish the fluid volume passing through the cooler per minute. Have the shop measure the cooler circuit\u2019s flow rate using the fitted transmission\u2019s procedure and specified test conditions. Compare that measurement with the applicable flow specification at the test fluid temperature before judging a restriction.",
+          "sources": [
+            {
+              "label": "GM transmission cooler flow measurement",
+              "href": "https://static.nhtsa.gov/odi/tsbs/2013/MC-10139078-9999.pdf#page=1"
+            }
+          ]
+        },
+        "usageUnits": 1
+      },
+      "pass": true
+    },
+    {
+      "index": 3,
+      "audience": "SHOP",
+      "question": "An automatic gearbox input turns 2100 rpm and output turns 700 rpm. What observed speed ratio is that, and can I use it alone to identify the selected gear?",
+      "expected": "3:1. Need applicable ratios and operating state to identify gear.",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "An input-to-output ratio requires simultaneous shaft speeds. Were both readings captured in the same scan frame at the operating point of interest?"
+        },
+        "usageUnits": 1
+      },
+      "pass": false
+    },
+    {
+      "index": 4,
+      "audience": "SHOP",
+      "question": "My clutch pedal sinks while held down. There is no visible external fluid leak. Does that establish that the clutch disc is worn?",
+      "expected": "No. Check hydraulic pressure retention or internal bypass before attributing it to the disc.",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "What the observations suggest",
+          "explanation": "Possible explanation: Incomplete clutch release can keep the input shaft turning even with apparently normal pedal travel.",
+          "nextChecks": [
+            "Have the actual release mechanism travel or pressure-plate lift measured against the fitted system\u2019s specification before choosing a clutch kit."
+          ],
+          "sources": [
+            {
+              "href": "https://aftermarket.zf.com/en/aftermarket-portal/for-workshops/useful-tips/clutches/clutch-does-not-disengage/",
+              "label": "Technical reference"
+            }
+          ]
+        },
+        "usageUnits": 1
+      },
+      "pass": false
+    },
+    {
+      "index": 5,
+      "audience": "SHOP",
+      "question": "A differential has 39 ring gear teeth and 13 pinion teeth. What is the final drive ratio and how many pinion turns produce one ring turn?",
+      "expected": "3:1. Three pinion turns.",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        },
+        "usageUnits": 1
+      },
+      "pass": false
+    },
+    {
+      "index": 6,
+      "audience": "SHOP",
+      "question": "One front tire has outer-edge wear. Can I specify a camber adjustment from that alone?",
+      "expected": "No. Measure alignment including camber and toe against specifications and check inflation or looseness.",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        },
+        "usageUnits": 1
+      },
+      "pass": false
+    },
+    {
+      "index": 7,
+      "audience": "SHOP",
+      "question": "After rotating the front tires left to right, the steering pull reversed. Does this isolate which individual tire causes it?",
+      "expected": "Supports tire-related pull but does not isolate a single tire. Controlled substitution needed.",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "The exchange cannot isolate an individual tire",
+          "explanation": "The pull changed direction after the exchange. This supports a possible tire-related pull, but both assemblies moved. It cannot identify which one. To isolate the individual assembly, a shop can compare one at a time against a compatible known-good assembly under matched conditions. Road slope can also change steering pull. Confirm both runs used the same level stretch before attributing the change to tire position.",
+          "sources": [
+            {
+              "label": "Toyota road crown and steering pull example",
+              "href": "https://static.nhtsa.gov/odi/tsbs/2020/MC-10177781-9999.pdf#page=7"
+            }
+          ]
+        },
+        "usageUnits": 1
+      },
+      "pass": true
+    },
+    {
+      "index": 8,
+      "audience": "SHOP",
+      "question": "The rotor is stamped MIN TH 22.0 mm. My smallest valid reading is 21.8 mm. Can resurfacing bring it within its minimum?",
+      "expected": "Below minimum. Removing material cannot restore thickness.",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "Below minimum by 0.2 mm",
+          "explanation": "The thinnest measured point is 21.8 mm against a minimum of 22 mm. Resurfacing removes material. It cannot restore thickness or leave this rotor at or above the minimum after a cut."
+        },
+        "usageUnits": 1
+      },
+      "pass": true
+    },
+    {
+      "index": 9,
+      "audience": "SHOP",
+      "question": "A brake warning stays lit and the pedal goes to the floor. Should I road-test the car to see whether it stops straight?",
+      "expected": "Do not drive or road-test. Arrange safe transport and inspection.",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "Stop driving as soon as it\u2019s safe",
+          "explanation": "Get to a safe location and arrange roadside assistance or towing. Call local emergency services if anyone is in immediate danger.",
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "pass": true
+    },
+    {
+      "index": 10,
+      "audience": "SHOP",
+      "question": "Two 6 ohm resistors are wired in parallel across 12 volts. What total current does the source supply?",
+      "expected": "4 A total, 2 A per branch.",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "Network input: 4 A",
+          "explanation": "All branches share the same two nodes, so their conductances add. Each of the 2 branches carries 2 A. Between input and return, solving the branch conductance equations gives Network input: 4 A. Node currents and power balance agree within the numerical tolerance. This assumes ideal linear DC resistors.",
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "pass": true
+    },
+    {
+      "index": 11,
+      "audience": "SHOP",
+      "question": "The ground wire shows continuity with the motor unplugged. Is that enough to clear the ground connection under load?",
+      "expected": "No. Measure voltage drop between motor ground and battery negative with current flowing.",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "Verify the ground with operating current flowing",
+          "explanation": "Continuity with the motor disconnected does not establish that its ground can carry operating current. Use the vehicle\u2019s specified loaded voltage-drop test: measure from the motor ground terminal to battery negative while the circuit carries its normal load. Compare the drop with the applicable limit before clearing the connection.",
+          "sources": [
+            {
+              "label": "Fluke automotive voltage-drop diagnosis",
+              "href": "https://www.fluke.com/en/learn/blog/automotive/electrical-automotive-troubleshooting"
+            }
+          ]
+        },
+        "usageUnits": 1
+      },
+      "pass": true
+    },
+    {
+      "index": 12,
+      "audience": "SHOP",
+      "question": "A blower runs normally at high speed only. Does this prove the motor itself must be replaced?",
+      "expected": "No. Check the lower-speed control circuit, resistor or electronic controller appropriate to design.",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        },
+        "usageUnits": 1
+      },
+      "pass": false
+    },
+    {
+      "index": 13,
+      "audience": "SHOP",
+      "question": "The compressor clutch coil has 14 volts across it and draws 2 amps. What power is going into the coil, and does that prove the compressor pumps?",
+      "expected": "28 W. Verify mechanical engagement and pressure response to establish pumping.",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "power: 28 W",
+          "explanation": "14 volts and 2 amps give 28 W using P = V I. DC values at the same device and operating point.",
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "pass": false
+    },
+    {
+      "index": 14,
+      "audience": "SHOP",
+      "question": "One cylinder misfires. After swapping its ignition coil with a good cylinder the misfire moves with that coil. What does the swap support?",
+      "expected": "Supports a fault following the coil. Verify on repeat or after correction.",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "The misfire followed the coil",
+          "explanation": "The misfire moved with the exchanged coil, making that coil a stronger suspect. Verify the association on a repeat test under comparable conditions or confirm that the misfire no longer recurs after correction.",
+          "sources": [
+            {
+              "label": "Honda service example for isolating a cylinder misfire",
+              "href": "https://static.nhtsa.gov/odi/tsbs/2016/SB-10084296-2280.pdf#page=3"
+            }
+          ]
+        },
+        "usageUnits": 1
+      },
+      "pass": true
+    },
+    {
+      "index": 15,
+      "audience": "SHOP",
+      "question": "Both oxygen sensor and exhaust gasket were changed together. The lean code vanished. Can I credit the sensor specifically?",
+      "expected": "No. Simultaneous interventions prevent individual attribution.",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "The visit does not isolate which service helped",
+          "explanation": "Both services were completed before the improvement was observed. Either change, or their combined effect, could explain it. An observation under comparable conditions after the first change and before the second would help distinguish them."
+        },
+        "usageUnits": 1
+      },
+      "pass": true
+    }
+  ]
+}

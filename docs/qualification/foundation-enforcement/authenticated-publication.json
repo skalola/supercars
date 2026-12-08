@@ -1,0 +1,64 @@
+{
+  "published": {
+    "commit": "80bea852913db63987334128f4c5d9c6c3cd4378",
+    "buildId": "t6PxHhyC0ss6-kac1k8UW",
+    "rawReceiptSha256": "f8bc240f34668ee4eb5c23c3016a12c4349c28b64b6d719f402a3f3a01c129b3",
+    "results": {
+      "OWNER": {
+        "text": "energy: 120 J\n\n2 A and 3 ohm and 10 seconds give 120 J using V = I R; P = V I; energy = power \u00d7 time. One ohmic branch at a common operating point. DC values at the same device and operating point. Electrical input power is constant throughout the measured interval.",
+        "sources": []
+      },
+      "SHOP": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "energy: 120 J",
+          "explanation": "2 A and 3 ohm and 10 seconds give 120 J using V = I R; P = V I; energy = power \u00d7 time. One ohmic branch at a common operating point. DC values at the same device and operating point. Electrical input power is constant throughout the measured interval.",
+          "sources": []
+        },
+        "usageUnits": 1
+      }
+    }
+  },
+  "withdrawn": {
+    "commit": "80bea852913db63987334128f4c5d9c6c3cd4378",
+    "buildId": "t6PxHhyC0ss6-kac1k8UW",
+    "rawReceiptSha256": "7dc954b0b24ec8f0a8ec4aafb2e11d7b53f29c32eb702228cd3bc382633d8fb2",
+    "results": {
+      "OWNER": {
+        "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": []
+      },
+      "SHOP": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        },
+        "usageUnits": 1
+      }
+    }
+  },
+  "rollback": {
+    "commit": "80bea852913db63987334128f4c5d9c6c3cd4378",
+    "buildId": "t6PxHhyC0ss6-kac1k8UW",
+    "rawReceiptSha256": "0e128108b0af1498e8970eb92c5caea5c9a949abc08e35232355ef8dd054efe2",
+    "results": {
+      "OWNER": {
+        "text": "energy: 120 J\n\n2 A and 3 ohm and 10 seconds give 120 J using V = I R; P = V I; energy = power \u00d7 time. One ohmic branch at a common operating point. DC values at the same device and operating point. Electrical input power is constant throughout the measured interval.",
+        "sources": []
+      },
+      "SHOP": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "energy: 120 J",
+          "explanation": "2 A and 3 ohm and 10 seconds give 120 J using V = I R; P = V I; energy = power \u00d7 time. One ohmic branch at a common operating point. DC values at the same device and operating point. Electrical input power is constant throughout the measured interval.",
+          "sources": []
+        },
+        "usageUnits": 1
+      }
+    }
+  }
+}
