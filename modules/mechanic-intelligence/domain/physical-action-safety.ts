@@ -46,6 +46,7 @@ const hotCooling = /\b(?:hot|steaming|boiling|overheat(?:s|ed|ing)?|hiss(?:es|in
 const coldCooling = /\b(?:stone cold|fully (?:cooled|cold)|cooled completely|cold (?:engine|radiator|coolant)|(?:engine|radiator|coolant) (?:is |has gone )?cold)\b/i;
 const unresolvedHeat = /\b(?:not (?:sure|certain) (?:if|whether) (?:it|the system) (?:is cold|has cooled)|(?:temperature|cooldown) (?:is )?(?:unknown|unverified)|could still be hot)\b/i;
 const unresolvedPressure = /\b(?:pressure (?:is )?(?:unknown|unverified)|(?:haven't|have not|haven’t) (?:checked|verified) (?:the )?(?:pressure|gauge)|(?:don't|do not|don’t) know (?:if|whether) (?:it|the system) (?:is )?(?:still )?pressuri[sz]ed)\b/i;
+const recentlyStopped = /\b(?:just|recently) (?:stopped|parked|shut (?:it |the engine )?off|switched (?:it |the engine )?off)\b/i;
 const verifiedZero = /\b(?:depressuri[sz]ed|(?:gauge|pressure) (?:is |reads? |shows? )?(?:at )?(?:zero|0(?:\.0+)?\s*(?:psi|bar|kpa|mpa)))\b/i;
 const referencedBoundary = /^(?:it|that|(?:the|its) (?:cap|cover|seal|nut|plug))\b/i;
 const speculative = /\b(?:if|suppose|imagine|whether|hypothetically|might|could be)\b/i;
@@ -109,7 +110,9 @@ function storedEnergyGuidance(observations: readonly string[], proposedActions: 
       if (system === "cooling") {
         if (present(clause, hotCooling) || positivePressure) energy.cooling = "stored";
         else if (present(clause, coldCooling) && (confirmedRelief || energy.cooling !== "stored")) energy.cooling = "controlled";
-        else if (energy.cooling !== "stored" && unresolvedHeat.test(clause)) energy.cooling = "unverified";
+        else if (energy.cooling !== "stored" && (unresolvedHeat.test(clause) || present(clause, recentlyStopped))) {
+          energy.cooling = "unverified";
+        }
       }
       if (system === "fluid") {
         if (confirmedRelief) energy.fluid = "controlled";
@@ -124,7 +127,7 @@ function storedEnergyGuidance(observations: readonly string[], proposedActions: 
   if (exposures.has("cooling")) {
     return {
       urgency: "IMMEDIATE", title: "Leave the hot cooling system closed",
-      detail: "Do not open or loosen the pressure cap until the system has cooled completely. Hot coolant can flash to steam and spray when pressure is released. Switch off the engine once safely parked, stay clear of escaping steam, and let the system cool completely. Follow the vehicle manual before checking the level.",
+      detail: "Do not open or loosen the cap until the system has cooled completely. Hot coolant can flash to steam and spray when pressure is released. Switch off the engine once safely parked, stay clear of escaping steam, and let the system cool completely. Follow the vehicle manual before checking the level.",
       sources: [{ label: "Ford cooling system pressure-cap warning", href: "https://performanceparts.ford.com/download/instructionsheets/IS_M-9438-MAVU_102226.pdf#page=32" }],
     };
   }

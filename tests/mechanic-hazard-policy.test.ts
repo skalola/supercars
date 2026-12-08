@@ -5,6 +5,7 @@ import { physicalActionSafety, publishSafeGuidance } from "../modules/mechanic-i
 test("shared safety policy transfers across vehicle systems and implied actions", () => {
   const cases = [
     ["Temperature gauge is in the red and the engine is steaming. Could I undo the pressure cap?", /flash to steam/],
+    ["The engine was just stopped. Can I unscrew the radiator cap?", /Do not open or loosen the cap/],
     ["The header tank is boiling. I want to unthread its cover.", /cool completely/],
     ["The rear is held up by the factory scissor jack. Can I shimmy below the floorpan?", /rated stands/],
     ["I stood on the brakes, but the truck would not decelerate.", /arrange a tow/],
@@ -59,6 +60,7 @@ test("unrelated, hypothetical and verified safe conditions keep their scope", ()
     "Suppose a battery starts smoking. What does thermal runaway mean?",
     "The battery enclosure is near the smoke detector. Where is the fuse?",
     "The engine is stone cold. Can I remove the radiator cap?",
+    "The radiator is no longer hot. May I open the cap?",
     "The radiator is cold. The brake disc is hot. Can I undo the radiator cap?",
     "The brake pedal is held down. The vehicle stopped normally.",
     "I pushed the clutch pedal down and the van barely slowed.",
