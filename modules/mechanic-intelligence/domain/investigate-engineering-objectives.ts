@@ -1,3 +1,6 @@
+import { coordinatedQuantityGoals, type QuantityObjective } from "./coordinated-quantity-goals";
+import { incompatiblePublishedQuantity } from "./physics/verify-published-quantity";
+import { units } from "./engineering-units";
 import { resolveSiteComparison } from "./site-comparison-objective";
 import { recallEngineeringObservation } from "./recall-engineering-observation";
 import { resolveCircuitRequest } from "./circuit-request-result";
@@ -31,10 +34,55 @@ function execute(context: Context) {
   }
 }
 
+function investigateQuantity(context: Context, goal: QuantityObjective) {
+  const scoped = {...context, turns:goal.turns};
+  const attempts: {operation:Operation; outcome:string}[] = [];
+  let requirement: string | undefined;
+  for (const operation of ["physics", "measurement", "circuit"] as const) {
+    const finding = operations[operation](scoped);
+    if (!finding) {
+      attempts.push({operation, outcome:"INAPPLICABLE"});
+      continue;
+    }
+    const last = finding.calculations.at(-1);
+    const matched = last && "unit" in last && typeof last.unit === "string" &&
+      units[last.unit] === goal.quantity && "value" in last && typeof last.value === "number" && Number.isFinite(last.value);
+    if (finding.status === "VALIDATED" && matched && !incompatiblePublishedQuantity(goal.turns, finding.calculations)) {
+      attempts.push({operation, outcome:"VERIFIED"});
+      return {goal, finding, attempts, requirement:undefined};
+    }
+    attempts.push({operation, outcome:finding.status === "VALIDATED" ? "OBJECTIVE_MISMATCH" : finding.status});
+    if (finding.status === "MISSING_EVIDENCE") {
+      requirement ??= finding.detail;
+      // Preserve applicability and contradictory-evidence decisions from the physics planner.
+      // A less constrained calculator cannot override them.
+      if (operation === "physics") break;
+    }
+  }
+  return {goal, attempts, requirement:requirement ??
+    "Obtain a measurement of " + goal.quantity + " for the same component and operating condition, or supply the inputs to an applicable relationship."};
+}
+
 // Distinct experiments must each supply their own observations. Never carry
 // one component's operands into another component's solver.
 export function investigateEngineeringObjectives(context: Context) {
   const text = context.turns.at(-1)?.trim() ?? "";
+  const goals = context.stage === "G" && context.allowMeasurementTools && coordinatedQuantityGoals(context.turns);
+  if (goals) {
+    const results = goals.map(goal => investigateQuantity(context, goal));
+    const objectives: Objective[] = results.map(({goal, finding, requirement}) => finding
+      ? {question:goal.question, status:"CALCULATED"}
+      : {question:goal.question, status:"NOT_ESTABLISHED_BY_CALCULATION", requiredEvidence:requirement});
+    return {
+      title:results.map(({goal,finding}) => finding?.title ?? goal.quantity + " is undetermined").join(" · "),
+      detail:results.map(row => row.finding?.detail ?? row.requirement).join("\n\n"),
+      status:results.every(row => row.finding) ? "VALIDATED" as const : "MISSING_EVIDENCE" as const,
+      objectives, calculations:results.flatMap(row => Array.from<Finding["calculations"][number]>(row.finding?.calculations ?? [])),
+      request:{kind:"COORDINATED_QUANTITIES", version:1, goals:results.map(row => ({
+        quantity:row.goal.quantity, attempts:row.attempts, evidence:row.finding?.request
+      }))},
+    };
+  }
   const parts = text.split(/(?<=\?)\s+/);
   if (context.stage === "G" && context.turns.length === 1 && text.length <= 3500 &&
       parts.length > 1 && parts.length <= 4 && parts.every(part => part.endsWith("?") && /[.!]\s+/.test(part))) {

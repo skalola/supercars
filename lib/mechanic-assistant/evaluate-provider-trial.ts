@@ -61,7 +61,11 @@ export async function evaluateMechanicReasoningTrial(trial: ReturnType<typeof pr
   const result = await evaluateGuardedMechanicReasoningTrial(trial, execution, controlledComparison, retrieval, tenant);
   const trace=result.trace;
   if(!controlledComparison && result.guidance.urgency!=="IMMEDIATE" && trace && "calculations" in trace && Array.isArray(trace.calculations)){
-    const mismatch=incompatiblePublishedQuantity(observations,trace.calculations);
+    // Coordinated scalar results have already passed this check separately against
+    // each objective. Applying a single target to their concatenation drops valid findings.
+    const perGoal = "request" in trace && trace.request && typeof trace.request === "object" &&
+      "kind" in trace.request && trace.request.kind === "COORDINATED_QUANTITIES";
+    const mismatch = !perGoal && incompatiblePublishedQuantity(observations,trace.calculations);
     if(mismatch) {
       const guidance: ConsumerGuidance = {urgency:result.guidance.urgency,title:"The requested "+mismatch.target+" is undetermined",detail:mismatch.detail,sources:[]};
       return {...result,decision:"REASONED" as const,guidance,
