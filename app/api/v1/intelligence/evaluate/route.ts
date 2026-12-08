@@ -128,9 +128,9 @@ export async function POST(request: Request) {
           const safetyIntervention = trace && typeof trace === "object" && !Array.isArray(trace) && trace.mode === "SAFETY_INTERVENTION";
           const withheld = trace && typeof trace === "object" && !Array.isArray(trace) &&
             trace.reason === "REQUESTED_RESULT_WITHHELD" && Array.isArray(trace.calculations) && !trace.calculations.length;
-          if (withheld && deterministic.result.disposition === "ABSTAIN") {
+          if (withheld) {
             data={mode:input.mode,providerRequests,result:{disposition:"ABSTAIN",answer:null,
-              explanation:[g.title,g.detail].filter(Boolean).join(". "),sources:g.sources},trace};
+              explanation:[g.title,g.detail].filter(Boolean).join(". "),nextChecks:g.nextChecks,sources:g.sources},trace};
           } else {
             data={mode:input.mode,providerRequests,result:{disposition:"ANSWERED",answer:g.title,
               explanation:!safetyIntervention && deterministic.result.disposition === "ANSWERED" ? [g.detail, deterministic.result.answer, deterministic.result.explanation].filter(Boolean).join(" ") : g.detail,
