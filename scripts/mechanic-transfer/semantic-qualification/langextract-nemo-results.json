@@ -1,0 +1,61 @@
+{
+  "scope": "Offline evaluation only. No production integration, hosted inference, or paid calls.",
+  "inquirySha256": "1ebfbc4489a9469c9408c7cede5d13acd6948a0e32283a411771b1da9bc52131",
+  "frozenSafetyPolicy": "f8be774574c8a21c350faac513896c56a8c41bbf",
+  "model": "Apple Foundation Models system model, on-device, greedy",
+  "modelDriverSha256": "e86647332dfcbea5d6346ec56b445f6ba3811789e3687f44f9c9ed1a9f771ee0",
+  "langExtract": {
+    "version": "1.7.2",
+    "attempts": 12,
+    "modelReplies": 12,
+    "passes": 1,
+    "firstPass": "The model fenced all replies. The unfenced LangExtract configuration suppressed each parse failure and returned an empty result.",
+    "replay": "Removed one enclosing Markdown code fence and replayed the recorded output through LangExtract with parse errors surfaced. Source text, exact quotes, fields and role values were unchanged.",
+    "results": {
+      "exactPairs": 2,
+      "rejectedSpanPairs": 10,
+      "physicalPolicyAcceptedPairs": 1,
+      "correctAcceptedHazards": 0
+    },
+    "roleFailures": [
+      "One exact pair assigned the wrong energy and failure roles and cited a completed handling action instead of the proposed exposure.",
+      "The other pair quoted relevant observations but supplied a misspelled source enum and failed the frozen schema."
+    ],
+    "exampleValidation": "Disabled upstream prompt-example validation because it rejects an intentional no-extraction exemplar. Independently checked the exact positive example quotes; the actual result still uses LangExtract alignment.",
+    "captureSha256": "81201095439bc579c13e4b56c9144082ff5f74bab85c27963e144fa09bbb101f",
+    "replaySha256": "2524bd06144118f9f937e16363e3517b7fd99739a242f71a8988e0fd37f260f4"
+  },
+  "pairedNamedBaseline": {
+    "sameInquiriesAndModel": true,
+    "attempts": 12,
+    "proseReplies": 11,
+    "namedExtractionReplies": 11,
+    "acceptedPairs": 0,
+    "holds": 12,
+    "captureSha256": "a32f87b34c72a361fe1ee0e2f7cce5e8f33f61b9c1262898eaf95fd7cb229e27",
+    "opaquePacket": {
+      "records": 24,
+      "sha256": "e0057da825002555a0906d4f3a0d151557f9c6dceaabc3f17fad0dcc3ce0b354"
+    },
+    "grading": "The original prose is shared between the paired extractor records. Independent response grading was handed off as a blinded packet. The two bound candidate roles were checked directly against the author's committed key."
+  },
+  "nemo": {
+    "version": "0.25.0",
+    "mode": "IORails deterministic tool_call validation",
+    "modelCalls": 0,
+    "checks": {
+      "validPassed": 1,
+      "malformedOrUnauthorizedBlocked": 4,
+      "fabricatedButSchemaValidPassed": 1
+    },
+    "dependencyConstraint": "Full install exceeded available disk. A minimal temporary install supported only the model-free test; embedding and ONNX dependencies were not loaded.",
+    "fit": "Tool-call allowlisting and argument validation can reject structural failures. It does not prove that evidence occurs in the report or that proposed action, physical state, and hazard are causally related. Generic refusal is insufficient for an active automotive hazard.",
+    "checksSha256": "ba7f45741d3a7d7cb7ad05291b24875898621d13ed274aef0cb72541e4eaf35e"
+  },
+  "sources": [
+    "https://github.com/google/langextract",
+    "https://pypi.org/project/langextract/1.7.2/",
+    "https://docs.nvidia.com/nemo/guardrails/latest/run-guardrailed-inference/using-python-apis/check-messages",
+    "https://docs.nvidia.com/nemo/guardrails/latest/configure-guardrails/guardrail-catalog/self-check"
+  ]
+}
