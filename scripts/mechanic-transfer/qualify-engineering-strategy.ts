@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { writeFileSync } from "node:fs";
 import { resolveEngineeringRequest } from "../../modules/mechanic-intelligence/domain/physics/engineering-request";
-import type { EngineeringStrategy } from "../../modules/mechanic-intelligence/domain/physics/strategy-memory";
+import { publishedStrategies, type EngineeringStrategy } from "../../modules/mechanic-intelligence/domain/physics/strategy-memory";
 
 const fixture = (pressure: number, area: number | null, arm: number) =>
   `An ideal hydraulic piston pushes perpendicular to a lever with a ${arm} m moment arm. Differential pressure is ${pressure} kPa. Effective piston area is ${area === null ? "unknown" : area + " m2"}. Calculate torque.`;
@@ -64,7 +64,7 @@ for (const invalid of [{...candidate,revisions:[]}, {...candidate,steps:candidat
 }
 if (process.argv.includes("--publish")) {
   writeFileSync("examples/mechanic-training/ase-model-based/acceleration/sprint-8-strategy-experience.json", JSON.stringify({scope:"PUBLIC_SYNTHETIC_LAB", experience},null,2)+"\n");
-  writeFileSync("modules/mechanic-intelligence/domain/physics/published-strategies.json",JSON.stringify([candidate],null,2)+"\n");
+  writeFileSync("modules/mechanic-intelligence/domain/physics/published-strategies.json",JSON.stringify([...publishedStrategies.filter(s => !(s.target === candidate.target && JSON.stringify(s.inputs) === JSON.stringify(candidate.inputs) && JSON.stringify(s.revisions) === JSON.stringify(candidate.revisions))), candidate],null,2)+"\n");
 }
 
 // Reverse the direction of both registered relationships with procedural reuse disabled.

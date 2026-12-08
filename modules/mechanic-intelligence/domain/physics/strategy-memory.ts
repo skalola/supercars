@@ -16,8 +16,11 @@ export function strategyShape(target: string, inputs: string[], relations: Relat
 // derivation. Extra constraints and alternative paths need the full planner.
 export function applicableStrategy(shape: ReturnType<typeof strategyShape>, relations: Relation[], strategies: readonly EngineeringStrategy[]) {
   if (relations.length !== 2) return;
-  const shared = Object.keys(relations[0].variables).filter(d => d in relations[1].variables);
-  if (shared.length !== 1 || shared[0] === shape.target || shape.inputs.includes(shared[0])) return;
+  // Both equations may consume the same measured input (e.g. current in
+  // V=IR and P=VI). Only a shared *unknown* introduces a dependency edge.
+  const shared = Object.keys(relations[0].variables).filter(d =>
+    d in relations[1].variables && !shape.inputs.includes(d));
+  if (shared.length !== 1 || shared[0] === shape.target) return;
   const output = relations.find(r => shape.target in r.variables);
   if (!output) return;
   const first = relations.find(r => r !== output)!;

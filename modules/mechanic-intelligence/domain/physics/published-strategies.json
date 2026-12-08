@@ -23,5 +23,26 @@
     "verifiedMissing": [
       "area"
     ]
+  },
+  {
+    "target": "power",
+    "inputs": [
+      "current",
+      "resistance"
+    ],
+    "revisions": [
+      "dc-power/scd-physical-equations-1/1/2e",
+      "ohmic-branch/scd-physical-equations-1/1/2e"
+    ],
+    "steps": [
+      {
+        "relation": "ohmic-branch",
+        "target": "voltage"
+      },
+      {
+        "relation": "dc-power",
+        "target": "power"
+      }
+    ]
   }
 ]
