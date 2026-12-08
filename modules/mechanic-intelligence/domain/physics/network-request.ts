@@ -1,5 +1,5 @@
 import { compareBranchAlternatives, namedBranchAlternatives } from "./network-hypotheses";
-import { contains } from "./interval";
+import { contains, type Bounds } from "./interval";
 import { convertPhysicalUnit } from "../engineering-tools";
 import { resistorConnections } from "../resistor-topology";
 import { solveDCNetwork, type Resistor } from "./dc-network";
@@ -202,7 +202,7 @@ export function networkRequest(p: PhysicsProblem) {
 
     const observed = observedRanges[0];
     let assessment = "";
-    const evaluated = [];
+    const evaluated: {node:string; interval:Bounds; observationIds:string[]; fits:boolean[]; unchangedFits:boolean}[] = [];
     for (const group of observedRanges) {
       const pins = endpoints(group.points[0].sentence);
       const prediction = comparison.nodePredictions.find(node => node.node === pins?.[1]);
