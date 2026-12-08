@@ -145,6 +145,24 @@ export function unmatchedOperatingPoint(report: string, question: string) {
     }
   }
 
+  // Two services preceding a single observed improvement provide one joint
+  // outcome. An intermediate retest would be different evidence.
+  if (/\bwhich (?:change|service|repair|adjustment|one)\b/i.test(question) &&
+      !/\b(?:before|between|separately|individually|first|retested|never|not|didn't|only)\b/i.test(report)) {
+    const statements = workshopReport(report);
+    if (statements.length === 1 && statements[0].role === "observation") {
+      const changed = /\b(?:vibration|noise|symptom|rattle|misfire|knock) (?:disappeared|stopped|improved|went away) after (.+?) and (.+?) (?:during|at|on|in) (?:the same|one) (?:visit|appointment|session)$/.exec(statements[0].text);
+      const completedService = /^(?:the |a |an )?[a-z-]+(?: [a-z-]+){0,3} (?:was|were) (?:balanced|adjusted|aligned|replaced|cleaned|repaired|performed|done)$/;
+      if (changed && changed[1] !== changed[2] && changed.slice(1).every(action => completedService.test(action)) &&
+          interventionResult(["vehicle"], changed.slice(1), {location:"vehicle", changed:true}) === "multiple-changes") {
+        return {topic:"MEASUREMENT" as const, urgency:"UNDETERMINED" as const, testComparisonStatus:"INCOMPARABLE" as const,
+          title:"The visit does not isolate which service helped",
+          detail:"Both services were completed before the improvement was observed. Either change, or their combined effect, could explain it. An observation under comparable conditions after the first change and before the second would help distinguish them.",
+          sources:[]};
+      }
+    }
+  }
+
   // Bind the observed operating state to the measurement assertion, independently
   // of the state mentioned by a later symptom or by the question.
   const statePattern = /\b(?:idle|acceleration|loaded upshift|full load|cranking|cruise)\b/gi;
