@@ -6,6 +6,7 @@ import { directUnitConversion } from "../../domain/engineering-perception";
 import { units } from "../../domain/engineering-units";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import civilianFacets from "@/data/mechanic-manuals/civilian-principles-v1.json";
 
 import { findArmyManualPassage } from "../army-manual-retrieval";
 import { asksForManualExplanation, manualInquiryKind } from "../../domain/manual-grounding";
@@ -40,6 +41,7 @@ export type PublishedEdge = {
   revision: string;
   operatingPrinciple?: boolean;
   workshopRelationship?: boolean;
+  lexicalMatches?: number;
 };
 
 const generalUse = ["EXPLAINED_BY", "DEPENDS_ON", "PRODUCES", "PERFORMS", "PART_OF"];
@@ -92,17 +94,52 @@ function access(context: KnowledgeContext) {
     ...(context.variantId ? ["variant:" + context.variantId] : []),
   ];
   const grants = [context.channel, ...(context.provider ? ["PROVIDER_CONTEXT"] : [])];
+  const tenant = context.channel === "B2B_API" ? context.tenant ?? null : null;
   return Prisma.sql`a.status='PUBLISHED' AND a.author NOT LIKE 'policy:objective-conversion-%' AND a.author <> 'policy:loaded-path-v1' AND a.affirmed AND s.active
-    AND a.scope IN (${Prisma.join(scopes)}) AND (s."organizationId" IS NULL OR s."organizationId"=${context.tenant ?? null})
+    AND a.scope IN (${Prisma.join(scopes)}) AND (s."organizationId" IS NULL OR s."organizationId"=${tenant})
     AND a.uses @> ARRAY[${Prisma.join(grants)}]::text[] AND s."approvedUses" @> ARRAY[${Prisma.join(grants)}]::text[]
     AND NOT EXISTS (SELECT 1 FROM "MechanicAssertion" n JOIN "MechanicKnowledgeSource" ns ON ns.id=n."sourceId"
       WHERE n.status='PUBLISHED' AND NOT n.affirmed AND ns.active AND n.subject=a.subject AND n.predicate=a.predicate AND n.object=a.object
-      AND n.scope IN (${Prisma.join(scopes)}) AND (ns."organizationId" IS NULL OR ns."organizationId"=${context.tenant ?? null}))`;
+      AND n.scope IN (${Prisma.join(scopes)}) AND (ns."organizationId" IS NULL OR ns."organizationId"=${tenant}))`;
 }
 const civilianEdition = Prisma.sql`(a.author='policy:civilian-principles-v1' AND s.code='scd-civilian-principles' AND s.revision='1' AND s."organizationId" IS NULL)`;
 const workshopEdition = Prisma.sql`(a.author='policy:workshop-relationships-v1' AND s.code='scd-workshop-relationships' AND s.revision='1' AND s."organizationId" IS NULL)`;
 const projection = Prisma.sql`a.id,a.subject,a.predicate,a.object,a.scope,a.statement,a.conditions,a."publishedAt",a.locator,s.name,s.url,s.license,s.revision,
   ${civilianEdition} AS "operatingPrinciple", ${workshopEdition} AS "workshopRelationship"`;
+const civilianSearchIndex = JSON.stringify(civilianFacets.map(record => ({
+  subject: "principle:" + record.subject,
+  named: record.search.named,
+  features: record.search.features,
+  excluded: record.search.excluded,
+})));
+
+// Morphology may vary within a published facet. Keep all authored feature groups
+// and the named component, preserve explicit exclusions, and require a unique hit.
+function civilianSubject(inquiry: string, kind: ReturnType<typeof manualInquiryKind>) {
+  const exact = operatingPrincipleSubject(inquiry);
+  if (exact || !asksForManualExplanation(kind) ||
+      /\b(?:not|never|except|neither|unlike|versus|vs|instead of|rather than)\b/i.test(inquiry)) {
+    return Prisma.sql`${exact ?? ""}`;
+  }
+  const terms = inquiry.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const words = Prisma.sql`to_tsvector('english', ${terms})`;
+  return Prisma.sql`(
+    SELECT min(f.subject) FROM jsonb_to_recordset(${civilianSearchIndex}::jsonb)
+      AS f(subject text, named jsonb, features jsonb, excluded jsonb)
+    WHERE NOT EXISTS (
+      SELECT FROM jsonb_array_elements(f.named || f.features) facet
+      WHERE NOT EXISTS (
+        SELECT FROM jsonb_array_elements_text(facet) term
+        WHERE ${words} @@ phraseto_tsquery('english', term)
+      )
+    ) AND NOT EXISTS (
+      SELECT FROM jsonb_array_elements_text(f.excluded) term
+      WHERE strpos(${" " + terms + " "}, ' ' || term || ' ') > 0
+    )
+    HAVING count(*) = 1
+  )`;
+}
+
 export async function searchPublished(inquiry: string, context: KnowledgeContext, diagnostic = false) {
   if (process.env.MECHANIC_KNOWLEDGE_GRAPH !== "1") return [];
   const terms = searchExpression(inquiry, context);
@@ -125,19 +162,24 @@ export async function searchPublished(inquiry: string, context: KnowledgeContext
   if (!terms.length) return [];
   if (context.telemetry) context.telemetry.queries++;
   const expression = terms.join(" | ");
-  const concept = operatingPrincipleSubject(inquiry) ?? "";
-  const matchesConcept = Prisma.sql`(${civilianEdition} AND a.subject=${concept})`;
+  const matchesConcept = Prisma.sql`(${civilianEdition} AND a.subject=facets.subject)`;
   const theory = asksForManualExplanation(kind) ? workshopTheorySubject(inquiry) : undefined;
   const workshopMatch = Prisma.sql`(${workshopEdition} AND a.subject=${theory ?? ""})`;
   return prisma.$queryRaw<
     PublishedEdge[]
-  >`SELECT ${projection} FROM "MechanicAssertion" a JOIN "MechanicKnowledgeSource" s ON s.id=a."sourceId"
+  >`SELECT ${projection}, cardinality(ARRAY(
+      SELECT unnest(tsvector_to_array(doc.words))
+      INTERSECT SELECT unnest(tsvector_to_array(to_tsvector('english', ${searchExpression(inquiry, {}).join(" ")})))
+    )) AS "lexicalMatches"
+    FROM "MechanicAssertion" a JOIN "MechanicKnowledgeSource" s ON s.id=a."sourceId"
+    CROSS JOIN (SELECT ${civilianSubject(inquiry, kind)} AS subject) facets
+    CROSS JOIN LATERAL (SELECT to_tsvector('english',a.subject || ' ' || a.object || ' ' || a.statement) AS words) doc
     CROSS JOIN to_tsquery('english',${expression}) q WHERE ${access(context)}
     AND a.predicate IN (${Prisma.join(diagnostic ? [...generalUse, "CAN_CAUSE", "CHECKED_BY", "REQUIRES"] : generalUse)})
     AND (a.author <> 'policy:workshop-relationships-v1' OR ${workshopMatch})
     AND (a.author <> 'policy:civilian-principles-v1' OR ${matchesConcept})
-    AND (${matchesConcept} OR ${workshopMatch} OR to_tsvector('english',a.subject || ' ' || a.object || ' ' || a.statement) @@ q)
-    ORDER BY ${matchesConcept} DESC, ${workshopMatch} DESC, ts_rank_cd(to_tsvector('english',a.subject || ' ' || a.object || ' ' || a.statement),q) DESC, a.id LIMIT 6`;
+    AND (${matchesConcept} OR ${workshopMatch} OR doc.words @@ q)
+    ORDER BY ${matchesConcept} DESC NULLS LAST, ${workshopMatch} DESC, "lexicalMatches" DESC, ts_rank_cd(doc.words,q) DESC, a.id LIMIT 6`;
 }
 
 export async function adjacentPublished(
@@ -175,12 +217,10 @@ export async function lookupAgentKnowledge(inquiry: string, context: KnowledgeCo
   const identification = kind === "IDENTIFICATION";
   if ((!kind && !context.provider) || (identification && !operatingPrincipleSubject(inquiry))) return null;
   const edges = await searchPublished(inquiry, context);
-  const terms = new Set(searchExpression(inquiry, {}));
   const edge = edges.find((e) => {
-    const words = new Set((e.subject + " " + e.object + " " + e.statement).toLowerCase().match(/[a-z0-9]+/g));
     if ([e.statement, ...e.conditions].join(" ").length > 950) return false;
     if (identification) return e.operatingPrinciple === true;
-    return e.workshopRelationship || e.operatingPrinciple || exactEndpoint(e, inquiryIdentifiers(inquiry)) || [...terms].filter((t) => words.has(t)).length >= 2;
+    return e.workshopRelationship || e.operatingPrinciple || exactEndpoint(e, inquiryIdentifiers(inquiry)) || (e.lexicalMatches ?? 0) >= 2;
   });
   if (!edge) return null;
   const href = edge.locator.startsWith("https://") ? edge.locator : edge.url;
@@ -218,23 +258,22 @@ export async function cognitivePassages(turns: readonly string[], context: Knowl
   const seen=new Set<string>();
   const passage=(e:PublishedEdge)=>({sourceRevision:e.revision,text:[e.statement,...e.conditions].join(" "),relation:{subject:e.subject,predicate:e.predicate,object:e.object},assertionIds:[e.id],
     source:{label:[e.name,e.revision,e.license,e.locator].join(" · "),href:e.locator.startsWith("https://")?e.locator:e.url}});
-  const select = (rows: PublishedEdge[], terms: string[]) => rows.flatMap(e => {
-    const words=new Set((e.subject+" "+e.object+" "+e.statement).toLowerCase().match(/[a-z0-9]+/g));
-    if((!e.operatingPrinciple && !e.workshopRelationship && terms.filter(t=>words.has(t)).length<2 && !exactEndpoint(e,identifiers)) || seen.has(e.statement))return [];
+  const select = (rows: PublishedEdge[]) => rows.flatMap(e => {
+    if((!e.operatingPrinciple && !e.workshopRelationship && (e.lexicalMatches ?? 0)<2 && !exactEndpoint(e,identifiers)) || seen.has(e.statement))return [];
     if(context.channel==="CONSUMER_DISPLAY" && (e.predicate==="CHECKED_BY" || e.predicate==="REQUIRES"))return [];
     const text=[e.statement,...e.conditions].join(" ");
     if (text.length > 440) return [];
     seen.add(e.statement);
     return [passage(e)];
   }).slice(0,2);
-  let candidates = select(edges, searchExpression(inquiry, searchContext));
+  let candidates = select(edges);
   // One additional authorized read for a known gap. Preserve exact binding on
   // VIN-free identifier queries and never turn a contradicted claim into evidence.
   if (!candidates.length && !identifiers.length && context.unresolvedObjective?.length) {
     const objective = context.unresolvedObjective.slice(0, 4).map(label => label.slice(0, 80)).join(" ");
     const terms = searchExpression(objective, {});
     if (terms.length >= 2 && !inquiryIdentifiers(objective).length) {
-      candidates = select(await searchPublished(terms.join(" "), searchContext, true), terms);
+      candidates = select(await searchPublished(terms.join(" "), searchContext, true));
     }
   }
   const cause=candidates.find(c=>c.relation.predicate==="CAN_CAUSE" && c.relation.subject.startsWith("failure:"));
