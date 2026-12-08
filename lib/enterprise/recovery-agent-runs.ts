@@ -1,3 +1,4 @@
+import { authorizedRelationships } from "@/modules/mechanic-intelligence/domain/physics/relationships";
 import { controlInvestigationInput } from "@/modules/mechanic-intelligence/domain/control-investigation-strategy";
 import { publicPathExercises } from "@/modules/mechanic-intelligence/domain/loaded-path-experience";
 import { cognitiveRevision } from "@/modules/mechanic-intelligence/domain/cognitive-contract";
@@ -148,6 +149,36 @@ async function procedureStillAvailable(trial: ReturnType<typeof prepareMechanicR
   return Boolean(current && current.skillId === trace.skillId && current.skillRevision === trace.skillRevision);
 }
 
+function recordedRelationshipSources(request: unknown, remainingDepth = 4): Record<string, unknown>[] {
+  if (!isRecord(request) || remainingDepth === 0) return [];
+  const sources = Array.isArray(request.sources) ? request.sources.filter(row => isRecord(row) && isRecord(row.source)) : [];
+  const goals = Array.isArray(request.goals) ? request.goals : [];
+  const experiments = Array.isArray(request.experiments) ? request.experiments : [];
+  return [
+    ...sources as Record<string, unknown>[],
+    ...goals.flatMap(goal => isRecord(goal) ? recordedRelationshipSources(goal.evidence, remainingDepth - 1) : []),
+    ...experiments.flatMap(run => isRecord(run) ? recordedRelationshipSources(run.request, remainingDepth - 1) : []),
+  ];
+}
+
+async function executableEvidenceStillAvailable(trace: Record<string, unknown>, audience: "OWNER" | "SHOP" | undefined, tenant: string) {
+  const recorded = recordedRelationshipSources(trace.request);
+  if (!recorded.length) return true;
+  function includesEvidence(rows: ReturnType<typeof authorizedRelationships>, receipt: Record<string, unknown>) {
+    const source = receipt.source;
+    return isRecord(source) && rows.some(row =>
+      row.id === receipt.id && row.version === receipt.version && row.source.id === source.id &&
+      row.source.revision === source.revision && row.source.href === source.href);
+  }
+  const builtins = authorizedRelationships();
+  const external = recorded.filter(receipt => !includesEvidence(builtins, receipt));
+  if (!external.length) return true;
+  if (!audience || process.env.MECHANIC_EXECUTABLE_KNOWLEDGE !== "1") return false;
+  const { executableRegistry } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/executable-relationships");
+  const current = await executableRegistry(audience === "OWNER" ? "CONSUMER_DISPLAY" : "B2B_API", tenant);
+  return external.every(receipt => includesEvidence(current, receipt));
+}
+
 async function runMeteredMechanic(execution: RecoveryRunInput & { source: Source; inputHash: string; model: string },
   prepared: PreparedMechanicRun, comparison?: { arm: MechanicEvidenceArm; model: string; inquirySha256: string; evidenceIds: string[]; inputSha256: string }) {
   const run = await reserveRun({ ...execution, provider: "GROQ" });
@@ -156,9 +187,13 @@ async function runMeteredMechanic(execution: RecoveryRunInput & { source: Source
     if (trace.mode === "VALIDATED_PROCEDURE" && !await procedureStillAvailable(prepared.trial, trace, execution.organizationId)) {
       throw new RecoveryAgentRunError("REVIEW_PROCEDURE_WITHDRAWN", 409);
     }
-    if (trace.mode === "VERIFIED_INTERPRETATION" && Array.isArray(trace.knowledge)) {
-      const available = new Set(prepared.trial.input?.passages?.flatMap(p=>p.assertionIds ?? []));
-      if (trace.knowledge.some(id=>typeof id !== "string" || !available.has(id))) throw new RecoveryAgentRunError("REVIEW_EVIDENCE_WITHDRAWN",409);
+    if (trace.mode === "VERIFIED_INTERPRETATION") {
+      const input = prepared.trial.input;
+      const available = new Set(input?.passages?.flatMap(p => p.assertionIds ?? []));
+      if ((Array.isArray(trace.knowledge) && trace.knowledge.some(id => typeof id !== "string" || !available.has(id))) ||
+          !await executableEvidenceStillAvailable(trace, input?.cognitive, execution.organizationId)) {
+        throw new RecoveryAgentRunError("REVIEW_EVIDENCE_WITHDRAWN", 409);
+      }
     }
   }
   if (run.replayed) return { runId:run.value.id,result: run.value.result, status: run.value.status, replayed: true, providerRequests: run.value.providerRequests, promptTokens: run.value.promptTokens, completionTokens: run.value.completionTokens, totalTokens: run.value.totalTokens, durationMs: run.value.durationMs };
