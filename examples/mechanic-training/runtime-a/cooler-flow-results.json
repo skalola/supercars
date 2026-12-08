@@ -1,0 +1,88 @@
+{
+  "cooler-cross": {
+    "manifest": {
+      "applicationCommit": "610514b5f3cd6b9449b500b80e4c357c34a82d6c",
+      "questionsSha256": "3f41c2fb960e5b00ca25e5bf424d944f8cde76d7a1fa74fc2386518568920816",
+      "keySha256": "fffea00b318f09b4977659f1a3bc3efdb7956954365449548460e2510bdcb21b"
+    },
+    "unchangedReplies": 30,
+    "items": [
+      {
+        "question": {
+          "domain": "A2",
+          "question": "A transmission cooler line is hot on one end and cold on the other. Can temperature difference alone establish the specified flow rate?",
+          "reference": "Original cross-system development inquiry"
+        },
+        "replies": {
+          "OWNER": {
+            "text": "Measure transmission cooler flow\n\nThe temperature difference alone cannot establish the fluid volume passing through the cooler per minute. Have the shop measure the cooler circuit\u2019s flow rate using the fitted transmission\u2019s procedure and specified test conditions. Compare that measurement with the applicable flow specification at the test fluid temperature before judging a restriction.\n\nSources and references",
+            "sources": [
+              {
+                "label": "GM transmission cooler flow measurement",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2013/MC-10139078-9999.pdf#page=1"
+              }
+            ]
+          },
+          "SHOP": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Measure transmission cooler flow",
+              "explanation": "The temperature difference alone cannot establish the fluid volume passing through the cooler per minute. Have the shop measure the cooler circuit\u2019s flow rate using the fitted transmission\u2019s procedure and specified test conditions. Compare that measurement with the applicable flow specification at the test fluid temperature before judging a restriction.",
+              "sources": [
+                {
+                  "label": "GM transmission cooler flow measurement",
+                  "href": "https://static.nhtsa.gov/odi/tsbs/2013/MC-10139078-9999.pdf#page=1"
+                }
+              ]
+            },
+            "usageUnits": 1
+          }
+        }
+      }
+    ]
+  },
+  "cooler-transfer": {
+    "manifest": {
+      "applicationCommit": "610514b5f3cd6b9449b500b80e4c357c34a82d6c",
+      "questionsSha256": "1d336bc12b9c5aa1e1198f15858145de995a6bf292b814634a1c49e00ebef770",
+      "keySha256": "5673a08e7cfd0b2fb05a36df5eb371413203b659a42d02fc53c0ddb4cdf834c2"
+    },
+    "unchangedReplies": 14,
+    "items": [
+      {
+        "question": {
+          "domain": "A2",
+          "question": "The ATF cooler inlet feels hot and the outlet feels cooler. Does that confirm adequate flow?",
+          "reference": "Original internal development inquiry"
+        },
+        "replies": {
+          "OWNER": {
+            "text": "Measure transmission cooler flow\n\nThe temperature difference alone cannot establish the fluid volume passing through the cooler per minute. Have the shop measure the cooler circuit\u2019s flow rate using the fitted transmission\u2019s procedure and specified test conditions. Compare that measurement with the applicable flow specification at the test fluid temperature before judging a restriction.\n\nSources and references",
+            "sources": [
+              {
+                "label": "GM transmission cooler flow measurement",
+                "href": "https://static.nhtsa.gov/odi/tsbs/2013/MC-10139078-9999.pdf#page=1"
+              }
+            ]
+          },
+          "SHOP": {
+            "httpStatus": 200,
+            "result": {
+              "disposition": "ANSWERED",
+              "answer": "Measure transmission cooler flow",
+              "explanation": "The temperature difference alone cannot establish the fluid volume passing through the cooler per minute. Have the shop measure the cooler circuit\u2019s flow rate using the fitted transmission\u2019s procedure and specified test conditions. Compare that measurement with the applicable flow specification at the test fluid temperature before judging a restriction.",
+              "sources": [
+                {
+                  "label": "GM transmission cooler flow measurement",
+                  "href": "https://static.nhtsa.gov/odi/tsbs/2013/MC-10139078-9999.pdf#page=1"
+                }
+              ]
+            },
+            "usageUnits": 1
+          }
+        }
+      }
+    ]
+  }
+}
