@@ -178,6 +178,41 @@ test("PostgreSQL enforces private event retention, evidence authority, scoped ac
     await assert.rejects(intake({ ...row, repairEvent: randomUUID() }, revised.id), /withdrawn/);
     await workflow.revokeGraphSource(source.id);
     assert.notEqual((await replayAdaptiveCase(investigation)).assessment.mode, "REUSE_PATHWAY");
+
+    // Separate synthetic training and independently reviewed validation jobs on
+    // the existing HVAC family. Withdrawal removes the only validation for
+    // one branch and invalidates the strategy on the next authorized read.
+    const heldOutConsent = randomUUID();
+    const activeConsent = randomUUID();
+    try {
+      for (const [index, finding] of skill.family.hypotheses.entries()) {
+        const diagnosticCheck = skill.family.checks.find(candidate =>
+          candidate.distinguishes.length === 1 && candidate.distinguishes.includes(finding.id))!;
+        for (const heldOut of [false, false, true]) {
+          let repairEvent = randomUUID();
+          while ((parseInt(digest(repairEvent).slice(0, 8), 16) % 3 === 0) !== heldOut) repairEvent = randomUUID();
+          const event = await intake({
+            ...row, repairEvent, hypothesisId: finding.id,
+            observations: [finding.supports[0].id],
+            checks: [diagnosticCheck.id],
+            consentRef: heldOut && index === 0 ? heldOutConsent : activeConsent,
+          }, revised.id);
+          await episode.reviewEpisode(event, randomUUID(), "fixture-reviewer");
+        }
+      }
+      const candidate = await episode.readExperienceReviewPage(skill.familyId, variantId, org);
+      assert.equal(candidate.candidateStrategy?.branches.length, 2);
+      assert.deepEqual(candidate.candidateStrategy?.qualification, {
+        inductionEvents: 4, independentValidationEvents: 2,
+      });
+      assert.equal((await episode.readExperienceReviewPage(skill.familyId, variantId, null)).candidateStrategy, undefined);
+      assert.equal((await episode.withdrawEpisodeConsent(revised.id, heldOutConsent)).count, 1);
+      assert.equal((await episode.readExperienceReviewPage(skill.familyId, variantId, org)).candidateStrategy, undefined);
+    } finally {
+      await prisma.mechanicWithdrawnConsent.deleteMany({
+        where: { digest: digest(["tenant:" + org, heldOutConsent]) },
+      });
+    }
   } finally {
     await prisma.mechanicWithdrawnConsent.deleteMany({ where: { digest: digest(["tenant:" + org, consentRef]) } });
     await prisma.mechanicDiagnosticEpisode.deleteMany({ where: { contractScope: "tenant:" + org } });
