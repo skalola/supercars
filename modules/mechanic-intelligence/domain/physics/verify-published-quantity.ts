@@ -14,6 +14,28 @@ export function measuredMeanGap(p: ReturnType<typeof describeProblem>) {
     detail: "The limits describe allowed values. Their midpoint or difference cannot establish a measured average. Use observed samples from the requested interval and account for the duration each represents when calculating a time average."};
 }
 
+export function linearWorkEvidenceGap(p: ReturnType<typeof describeProblem>) {
+  if (!p.explicitRequest || !/\b(?:work|mechanical energy|energy transferred)\b/i.test(p.ask) ||
+      /\b(?:rotational|angular|torque|which (?:units?|equation)|how (?:is|does))\b/i.test(p.ask)) return;
+  if (!p.active.some(observation => observation.dimension === "length")) return;
+  const initial = p.active.filter(observation => observation.dimension === "force" &&
+    /\b(?:at (?:the )?(?:start|beginning|end)|initially|initial force|starting force|peak force|at one (?:point|position))\b/i.test(observation.sentence));
+  if (!initial.length) return;
+  const report = p.turns.join(" ");
+  const unmeasured = /\b(?:unknown|unmeasured|not (?:measured|recorded|known)|missing|no (?:measurement|reading))\b/i;
+  const coverage = /\b(?:rest of|remainder|thereafter|afterward|after that|between|across|throughout|entire|whole|full|force (?:trace|profile))\b/i;
+  const incomplete = report.split(/[;!?]|\.(?!\d)/).some(clause => unmeasured.test(clause) && coverage.test(clause));
+  const otherForceEvidence = p.active.some(observation => observation.dimension === "force" && !initial.includes(observation));
+  const covered = /\b(?:constant|uniform|mean|average)\b[^.!?;]*\b(?:throughout|across|over|entire|whole|full|stroke|travel|path)\b/i.test(report);
+  if (!incomplete && (covered || otherForceEvidence)) return;
+  return {
+    title: "Total linear work is undetermined",
+    detail: "Obtain the component of force along the displacement over the full travel, a justified constant force, or the average along the path. A point force reading only describes its measurement location.",
+    status: "MISSING_EVIDENCE" as const, calculations: [],
+    request: {kind: "LINEAR_WORK_FORCE_COVERAGE", target: "energy", pointForceObservations: initial.map(observation => observation.id)},
+  };
+}
+
 // Check a legacy or learned pathway at the final publication boundary as well.
 // Intermediate values remain available in the trace without becoming the headline.
 export function incompatiblePublishedQuantity(
@@ -48,6 +70,11 @@ export function incompatiblePublishedQuantity(
     return;
   }
   const p = describeProblem(turns);
+  const workGap = linearWorkEvidenceGap(p);
+  if (workGap) return {target: "linear work", returned: units[terminal.unit], detail: workGap.detail};
+  if (p.explicitRequest && p.target === "energy" && /\bwork\b/i.test(p.ask) &&
+      (units[terminal.unit] === "torque" || ("op" in terminal && terminal.op === "torque")))
+    return {target: "work", returned: "torque", detail: "Establish work from force along the displacement or torque over angular displacement, as applicable. A torque value alone does not establish transferred energy."};
   if ("args" in terminal && Array.isArray(terminal.args)) {
     const incompatible = incompatibleOperatingOperands(p, terminal.args);
     if (incompatible) return {...incompatible, returned: units[terminal.unit]};

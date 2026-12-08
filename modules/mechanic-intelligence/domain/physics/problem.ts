@@ -36,7 +36,7 @@ const words: Record<string, RegExp> = {
   rotation: /\b(?:rotational speed|rpm)\b/i,
   flow: /\b(?:flow rate|volumetric flow)\b/i,
   volume: /\bvolume\b/i,
-  energy: /\b(?:energy|(?:mechanical|rotational) work|work (?:done|transferred)|work in (?:j|joules?)|heat transferred|joules?)\b/i,
+  energy: /\b(?:energy|(?:mechanical|rotational|linear|total|net) work|work (?:done|transferred)|work in (?:j|joules?)|heat transferred|joules?)\b/i,
   temperature: /\btemperature\b(?! (?:rise|increase|fall|drop|decrease|change|difference)\b)/i,
   interval:
     /\b(?:temperature (?:rise|increase|fall|drop|decrease|difference|change))\b/i,
