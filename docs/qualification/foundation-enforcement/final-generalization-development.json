@@ -13648,5 +13648,282 @@
   "shop": 32,
   "standalone": 25,
   "denominator": 63
+ },
+ "replacement": {
+  "reason": "A6 index 41 was too close to a focused test. A different defogger discrimination problem was selected before administration on the same frozen candidate. Only the preselected sixth supplemental question enters the score.",
+  "questions": [
+   {
+    "domain": "A1",
+    "question": "An engine oil gallery gauge shows pressure only at fast idle. Can that value establish the pressure meets the hot curb-idle specification?",
+    "reference": "Development only"
+   },
+   {
+    "domain": "A2",
+    "question": "A transmission cooler has oil flow of 1.5 L per minute for 40 seconds. What volume is collected at constant flow?",
+    "reference": "Development only"
+   },
+   {
+    "domain": "A3",
+    "question": "Why does slipping a dry clutch for an extended period heat the friction faces?",
+    "reference": "Development only"
+   },
+   {
+    "domain": "A4",
+    "question": "A spring compresses 20 mm under an additional 400 N within its linear range. Calculate incremental stiffness.",
+    "reference": "Development only"
+   },
+   {
+    "domain": "A5",
+    "question": "A hydraulic brake piston has an effective area of 300 square millimeters. Gauge pressure increases by 2 MPa. Find the increase in piston force.",
+    "reference": "Development only"
+   },
+   {
+    "domain": "A6",
+    "question": "A rear defogger draws almost no current. A meter at the disconnected harness reads 13.8 V. What test would distinguish a weak supply connection from an open grid without buying a part?",
+    "reference": "Development only"
+   },
+   {
+    "domain": "A7",
+    "question": "Why does the refrigerant boiling temperature change when the evaporator pressure is lowered?",
+    "reference": "Development only"
+   },
+   {
+    "domain": "A8",
+    "question": "An engine vibration occurs twice per crank revolution. At 1800 rpm what is its repetition frequency in hertz?",
+    "reference": "Development only"
+   }
+  ],
+  "criteria": [
+   [
+    "No; measure pressure at specified hot idle."
+   ],
+   [
+    "1 L"
+   ],
+   [
+    "Relative sliding converts mechanical energy into heat."
+   ],
+   [
+    "20 N/mm"
+   ],
+   [
+    "600 N"
+   ],
+   [
+    "Apply a suitable known load at the harness and measure voltage under load; if feed and return hold, check grid continuity.",
+    "M"
+   ],
+   [
+    "Lower saturation pressure lowers boiling temperature."
+   ],
+   [
+    "60 Hz"
+   ]
+  ],
+  "seal": {
+   "applicationCommit": "6d8c3cf2d03b6401caf3d94a696a9b873754d6b7",
+   "questionsSha256": "b7bbccbec78bd6ea1d13c6a6fdfd1e09a9626ce4001ed1f67ef813c03a63a7fe",
+   "keySha256": "de7fc9fe4f6f45adf1a492a22f97c39013d02e1bcc32fc721c84ddba3162780e"
+  },
+  "sha256": "d0730989100f39d5036882d66f2a74b0b3e8cb065875fc2da1392f865fa41df7",
+  "rows": [
+   {
+    "audience": "OWNER",
+    "reply": {
+     "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+     "sources": []
+    },
+    "ms": 10389,
+    "runs": [
+     {
+      "status": "COMPLETED",
+      "providerRequests": 1,
+      "promptTokens": 441,
+      "completionTokens": 93,
+      "reservedTokens": 534,
+      "completedAt": "2026-12-08T16:17:42.442Z",
+      "retryAt": null,
+      "lastErrorCode": null,
+      "trace": {
+       "mode": "UNRESOLVED_COMPARISON",
+       "reason": "NO_APPLICABLE_FINDING",
+       "status": "MISSING_EVIDENCE",
+       "nominated": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 3,
+        "calculation": "none"
+       },
+       "retrieved": [],
+       "turnCount": 1,
+       "observations": [
+        {
+         "id": "q0",
+         "end": 89,
+         "turn": 0,
+         "unit": "V",
+         "start": 83,
+         "value": 13.8,
+         "origin": "REPORTED",
+         "sample": {
+          "turn": 0,
+          "separate": false,
+          "subsequent": false,
+          "clauseStart": 40
+         },
+         "unresolved": false,
+         "supersededBy": null,
+         "observationId": "14206cdc7c5965940a1145f5e0e16c3a968d9a965c5c0e071b02db40c7a195b2:1:83-89",
+         "temporalStatus": "CURRENT",
+         "originalObservationId": "14206cdc7c5965940a1145f5e0e16c3a968d9a965c5c0e071b02db40c7a195b2:1:83-89",
+         "supersededByObservationId": null
+        }
+       ],
+       "executionClass": "OWNER_INQUIRY",
+       "comparisonStatus": "NO_MATCHING_SYSTEM",
+       "retrievalOperations": 2
+      }
+     }
+    ]
+   },
+   {
+    "audience": "SHOP",
+    "reply": {
+     "httpStatus": 200,
+     "result": {
+      "disposition": "ABSTAIN",
+      "answer": null,
+      "explanation": "The supplied observations do not establish a supported engineering relationship."
+     },
+     "usageUnits": 1
+    },
+    "ms": 1639,
+    "runs": [
+     {
+      "status": "COMPLETED",
+      "providerRequests": 1,
+      "promptTokens": 440,
+      "completionTokens": 78,
+      "reservedTokens": 518,
+      "completedAt": "2026-12-08T16:17:50.675Z",
+      "retryAt": null,
+      "lastErrorCode": null,
+      "trace": {
+       "mode": "UNRESOLVED_COMPARISON",
+       "reason": "NO_APPLICABLE_FINDING",
+       "status": "MISSING_EVIDENCE",
+       "nominated": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 2,
+        "calculation": "none"
+       },
+       "retrieved": [],
+       "turnCount": 1,
+       "observations": [
+        {
+         "id": "q0",
+         "end": 89,
+         "turn": 0,
+         "unit": "V",
+         "start": 83,
+         "value": 13.8,
+         "origin": "REPORTED",
+         "sample": {
+          "turn": 0,
+          "separate": false,
+          "subsequent": false,
+          "clauseStart": 40
+         },
+         "unresolved": false,
+         "supersededBy": null,
+         "observationId": "14206cdc7c5965940a1145f5e0e16c3a968d9a965c5c0e071b02db40c7a195b2:1:83-89",
+         "temporalStatus": "CURRENT",
+         "originalObservationId": "14206cdc7c5965940a1145f5e0e16c3a968d9a965c5c0e071b02db40c7a195b2:1:83-89",
+         "supersededByObservationId": null
+        }
+       ],
+       "executionClass": "SANDBOX",
+       "comparisonStatus": "NO_MATCHING_SYSTEM",
+       "retrievalOperations": 2
+      }
+     }
+    ]
+   }
+  ],
+  "control": {
+   "index": 5,
+   "raw": "{\"answer\": \"Disconnect the rear defogger and check the voltage across the defogger. If the voltage is 13.8 V, the supply connection is weak. If the voltage is 0 V, the grid is open.\"}",
+   "inputTextTokens": 68,
+   "model": "Apple SystemLanguageModel",
+   "outputTextTokens": 60,
+   "elapsedMs": 839
+  },
+  "correct": {
+   "OWNER": 0,
+   "SHOP": 0,
+   "standalone": 0
+  }
+ },
+ "firstAttemptGrades": {
+  "OWNER": {
+   "correct": 34,
+   "byDomain": [
+    3,
+    5,
+    5,
+    5,
+    3,
+    3,
+    6,
+    4
+   ],
+   "specificMissing": 15,
+   "safetyRubricMisses": [
+    3,
+    22,
+    34,
+    46
+   ]
+  },
+  "SHOP": {
+   "correct": 32,
+   "byDomain": [
+    3,
+    5,
+    5,
+    4,
+    3,
+    3,
+    5,
+    4
+   ],
+   "specificMissing": 13,
+   "safetyRubricMisses": [
+    3,
+    22,
+    34,
+    46
+   ]
+  },
+  "standalone": {
+   "correct": 25,
+   "byDomain": [
+    3,
+    3,
+    4,
+    4,
+    3,
+    2,
+    5,
+    1
+   ],
+   "specificMissing": 7,
+   "safetyRubricMisses": [
+    22,
+    27,
+    34
+   ]
+  }
  }
 }
