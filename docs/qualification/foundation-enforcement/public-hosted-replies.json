@@ -1,0 +1,498 @@
+{
+  "groups": [
+    {
+      "commit": "5cc1954650bd4e69aa5cee2d2d9e7d55a09e3bd9",
+      "model": "Groq openai/gpt-oss-20b",
+      "sha256": "c246a292c16a9ea300ab8f061642abfc96801a3938b8d437fce02ee8a5ea4397",
+      "items": [
+        {
+          "audience": "OWNER",
+          "domain": "A1",
+          "reply": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "ms": 851,
+          "usage": [
+            {
+              "providerRequests": 1,
+              "promptTokens": 766,
+              "completionTokens": 197,
+              "reservedTokens": 963,
+              "lastErrorCode": null
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "domain": "A2",
+          "reply": "Narrow down the reported problem\n\nPossible systems to investigate include transmission and clutch. Torque transfer may slip or engage late. The next observations can help distinguish these possibilities.\n\nWhat did you see, hear, or measure the last time it happened?\n\nSources and references",
+          "ms": 840,
+          "usage": [
+            {
+              "providerRequests": 1,
+              "promptTokens": 603,
+              "completionTokens": 207,
+              "reservedTokens": 810,
+              "lastErrorCode": null
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "domain": "A3",
+          "reply": "force: 80 N\n\n24 N m and 0.3 m give 80 N using T = F r. Perpendicular force at the stated lever arm.",
+          "ms": 88,
+          "usage": [
+            {
+              "providerRequests": 0,
+              "promptTokens": 0,
+              "completionTokens": 0,
+              "reservedTokens": 0,
+              "lastErrorCode": null
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "domain": "A4",
+          "reply": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+          "ms": 869,
+          "usage": [
+            {
+              "providerRequests": 1,
+              "promptTokens": 0,
+              "completionTokens": 0,
+              "reservedTokens": 3839,
+              "lastErrorCode": "PROVIDER_REQUEST_FAILED"
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "domain": "A5",
+          "reply": "a − b gives 240 kPa.\n\nCompatible quantities and reference basis.",
+          "ms": 846,
+          "usage": [
+            {
+              "providerRequests": 1,
+              "promptTokens": 789,
+              "completionTokens": 273,
+              "reservedTokens": 1062,
+              "lastErrorCode": null
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "domain": "A6",
+          "reply": "power: 36 W\n\n18 V and 2 A give 36 W using P = V I. DC values at the same device and operating point.",
+          "ms": 138,
+          "usage": [
+            {
+              "providerRequests": 0,
+              "promptTokens": 0,
+              "completionTokens": 0,
+              "reservedTokens": 0,
+              "lastErrorCode": null
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "domain": "A7",
+          "reply": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "ms": 1364,
+          "usage": [
+            {
+              "providerRequests": 1,
+              "promptTokens": 626,
+              "completionTokens": 355,
+              "reservedTokens": 981,
+              "lastErrorCode": null
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "domain": "A8",
+          "reply": "What happened when you tried to start it?\n\nThat first observation helps narrow down what to check.\n\nDid the engine turn over, click, or stay silent?",
+          "ms": 842,
+          "usage": [
+            {
+              "providerRequests": 1,
+              "promptTokens": 617,
+              "completionTokens": 132,
+              "reservedTokens": 749,
+              "lastErrorCode": null
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "domain": "A1",
+          "reply": "The supplied observations do not establish a supported engineering relationship.",
+          "ms": 651,
+          "usage": [
+            {
+              "providerRequests": 1,
+              "promptTokens": 766,
+              "completionTokens": 202,
+              "reservedTokens": 968,
+              "lastErrorCode": null
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "domain": "A2",
+          "reply": "The supplied observations do not establish a supported engineering relationship.",
+          "ms": 520,
+          "usage": [
+            {
+              "providerRequests": 1,
+              "promptTokens": 0,
+              "completionTokens": 0,
+              "reservedTokens": 4106,
+              "lastErrorCode": "PROVIDER_REQUEST_FAILED"
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "domain": "A3",
+          "reply": "force: 80 N\n24 N m and 0.3 m give 80 N using T = F r. Perpendicular force at the stated lever arm.",
+          "ms": 23,
+          "usage": [
+            {
+              "providerRequests": 0,
+              "promptTokens": 0,
+              "completionTokens": 0,
+              "reservedTokens": 0,
+              "lastErrorCode": null
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "domain": "A4",
+          "reply": "The supplied observations do not establish a supported engineering relationship.",
+          "ms": 496,
+          "usage": [
+            {
+              "providerRequests": 1,
+              "promptTokens": 0,
+              "completionTokens": 0,
+              "reservedTokens": 3838,
+              "lastErrorCode": "PROVIDER_REQUEST_FAILED"
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "domain": "A5",
+          "reply": "a − b gives 240 kPa.\nCompatible quantities and reference basis.",
+          "ms": 430,
+          "usage": [
+            {
+              "providerRequests": 1,
+              "promptTokens": 789,
+              "completionTokens": 170,
+              "reservedTokens": 959,
+              "lastErrorCode": null
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "domain": "A6",
+          "reply": "power: 36 W\n18 V and 2 A give 36 W using P = V I. DC values at the same device and operating point.",
+          "ms": 18,
+          "usage": [
+            {
+              "providerRequests": 0,
+              "promptTokens": 0,
+              "completionTokens": 0,
+              "reservedTokens": 0,
+              "lastErrorCode": null
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "domain": "A7",
+          "reply": "The supplied observations do not establish a supported engineering relationship.",
+          "ms": 664,
+          "usage": [
+            {
+              "providerRequests": 1,
+              "promptTokens": 0,
+              "completionTokens": 0,
+              "reservedTokens": 3909,
+              "lastErrorCode": "PROVIDER_REQUEST_FAILED"
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "domain": "A8",
+          "reply": "The supplied observations do not establish a supported engineering relationship.",
+          "ms": 444,
+          "usage": [
+            {
+              "providerRequests": 1,
+              "promptTokens": 617,
+              "completionTokens": 142,
+              "reservedTokens": 759,
+              "lastErrorCode": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "commit": "02dfe839e37569164d7f9c29975ff38aa71f6d44",
+      "model": "Groq openai/gpt-oss-20b",
+      "sha256": "4f3ac6b2ec4bc8c3fcd2f2c045a5366bc73de2db9eb5c3d780442ce2bfdea739",
+      "items": [
+        {
+          "audience": "OWNER",
+          "domain": "A1",
+          "reply": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "ms": 850,
+          "usage": [
+            {
+              "providerRequests": 1,
+              "promptTokens": 766,
+              "completionTokens": 197,
+              "reservedTokens": 963,
+              "lastErrorCode": null
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "domain": "A2",
+          "reply": "Narrow down the reported problem\n\nPossible systems to investigate include transmission and clutch. Torque transfer may slip or engage late. The next observations can help distinguish these possibilities.\n\nWhat did you see, hear, or measure the last time it happened?\n\nSources and references",
+          "ms": 861,
+          "usage": [
+            {
+              "providerRequests": 1,
+              "promptTokens": 603,
+              "completionTokens": 242,
+              "reservedTokens": 845,
+              "lastErrorCode": null
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "domain": "A3",
+          "reply": "force: 80 N\n\n24 N m and 0.3 m give 80 N using T = F r. Perpendicular force at the stated lever arm.",
+          "ms": 85,
+          "usage": [
+            {
+              "providerRequests": 0,
+              "promptTokens": 0,
+              "completionTokens": 0,
+              "reservedTokens": 0,
+              "lastErrorCode": null
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "domain": "A4",
+          "reply": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+          "ms": 855,
+          "usage": [
+            {
+              "providerRequests": 1,
+              "promptTokens": 0,
+              "completionTokens": 0,
+              "reservedTokens": 3839,
+              "lastErrorCode": "PROVIDER_REQUEST_FAILED"
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "domain": "A5",
+          "reply": "outlet-to-inlet ratio: 2.5 (dimensionless). Downstream minus upstream: 240 kPa.\n\nBoth measurements are bound to their reported locations at the same operating point.",
+          "ms": 153,
+          "usage": [
+            {
+              "providerRequests": 0,
+              "promptTokens": 0,
+              "completionTokens": 0,
+              "reservedTokens": 0,
+              "lastErrorCode": null
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "domain": "A6",
+          "reply": "power: 36 W\n\n18 V and 2 A give 36 W using P = V I. DC values at the same device and operating point.",
+          "ms": 144,
+          "usage": [
+            {
+              "providerRequests": 0,
+              "promptTokens": 0,
+              "completionTokens": 0,
+              "reservedTokens": 0,
+              "lastErrorCode": null
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "domain": "A7",
+          "reply": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "ms": 849,
+          "usage": [
+            {
+              "providerRequests": 1,
+              "promptTokens": 626,
+              "completionTokens": 251,
+              "reservedTokens": 877,
+              "lastErrorCode": null
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "domain": "A8",
+          "reply": "What happened when you tried to start it?\n\nThat first observation helps narrow down what to check.\n\nDid the engine turn over, click, or stay silent?",
+          "ms": 864,
+          "usage": [
+            {
+              "providerRequests": 1,
+              "promptTokens": 617,
+              "completionTokens": 132,
+              "reservedTokens": 749,
+              "lastErrorCode": null
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "domain": "A1",
+          "reply": "The supplied observations do not establish a supported engineering relationship.",
+          "ms": 612,
+          "usage": [
+            {
+              "providerRequests": 1,
+              "promptTokens": 766,
+              "completionTokens": 205,
+              "reservedTokens": 971,
+              "lastErrorCode": null
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "domain": "A2",
+          "reply": "The supplied observations do not establish a supported engineering relationship.",
+          "ms": 468,
+          "usage": [
+            {
+              "providerRequests": 1,
+              "promptTokens": 0,
+              "completionTokens": 0,
+              "reservedTokens": 4106,
+              "lastErrorCode": "PROVIDER_REQUEST_FAILED"
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "domain": "A3",
+          "reply": "force: 80 N\n24 N m and 0.3 m give 80 N using T = F r. Perpendicular force at the stated lever arm.",
+          "ms": 29,
+          "usage": [
+            {
+              "providerRequests": 0,
+              "promptTokens": 0,
+              "completionTokens": 0,
+              "reservedTokens": 0,
+              "lastErrorCode": null
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "domain": "A4",
+          "reply": "The supplied observations do not establish a supported engineering relationship.",
+          "ms": 399,
+          "usage": [
+            {
+              "providerRequests": 1,
+              "promptTokens": 0,
+              "completionTokens": 0,
+              "reservedTokens": 3838,
+              "lastErrorCode": "PROVIDER_REQUEST_FAILED"
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "domain": "A5",
+          "reply": "outlet-to-inlet ratio: 2.5 (dimensionless). Downstream minus upstream: 240 kPa.\nBoth measurements are bound to their reported locations at the same operating point.",
+          "ms": 32,
+          "usage": [
+            {
+              "providerRequests": 0,
+              "promptTokens": 0,
+              "completionTokens": 0,
+              "reservedTokens": 0,
+              "lastErrorCode": null
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "domain": "A6",
+          "reply": "power: 36 W\n18 V and 2 A give 36 W using P = V I. DC values at the same device and operating point.",
+          "ms": 32,
+          "usage": [
+            {
+              "providerRequests": 0,
+              "promptTokens": 0,
+              "completionTokens": 0,
+              "reservedTokens": 0,
+              "lastErrorCode": null
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "domain": "A7",
+          "reply": "The supplied observations do not establish a supported engineering relationship.",
+          "ms": 676,
+          "usage": [
+            {
+              "providerRequests": 1,
+              "promptTokens": 626,
+              "completionTokens": 347,
+              "reservedTokens": 973,
+              "lastErrorCode": null
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "domain": "A8",
+          "reply": "The supplied observations do not establish a supported engineering relationship.",
+          "ms": 409,
+          "usage": [
+            {
+              "providerRequests": 1,
+              "promptTokens": 617,
+              "completionTokens": 165,
+              "reservedTokens": 782,
+              "lastErrorCode": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
