@@ -19,7 +19,7 @@ type WorkshopFinding = Pick<ConsumerGuidance, "title" | "detail" | "sources" | "
 
 // Only reported observations can supply the operands. A follow-up can complete
 // a pending comparison, but cannot overwrite a finished test with a second job.
-export function comparativeWorkshopInquiry(report: string, question: string, updates: readonly string[]) {
+export function comparativeWorkshopInquiry(report: string, question: string, updates: readonly string[]): ConsumerGuidance | undefined {
   const circuitPair = isPairedCircuitInquiry(report, question);
   const sharedCircuit = isSharedCircuitInquiry(report, question);
   const pulsed = isPulsedLoadInquiry(report, question);

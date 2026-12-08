@@ -56,6 +56,25 @@ export function resolveEngineeringRequest(
     return;
   if (stage === "G") {
     const last = turns.at(-1) ?? "";
+    // Independent questions can introduce independent experiments. Solve each
+    // against its own observations so values cannot leak between components.
+    const experiments = last.trim().split(/(?<=\?)\s+/);
+    if (turns.length === 1 && experiments.length > 1 && experiments.length <= 4
+        && experiments.every(part => part.endsWith("?") && /[.!]\s+/.test(part))) {
+      const findings = experiments.map(part => solveEngineeringRequest([part], audience, stage, strategies));
+      const resolved = findings.flatMap(result => result ? [result] : []);
+      if (resolved.length === experiments.length) {
+        const incomplete = resolved.find(result => result.status !== "VALIDATED");
+        const first = incomplete ?? resolved[0];
+        return { ...first, title: resolved.map(result => result.title).join(" · "),
+          detail: resolved.map(result => result.detail).join("\n\n"),
+          calculations: resolved.flatMap(result => [...result.calculations] as EngineeringFinding["calculations"][number][]),
+          objectives: resolved.map((result, index) => ({
+            question: experiments[index], status: result.status === "VALIDATED" ? "CALCULATED" : "NOT_ESTABLISHED_BY_CALCULATION",
+            ...(result.status === "VALIDATED" ? {} : { requiredEvidence: result.detail }),
+          })) } as EngineeringFinding;
+      }
+    }
     // A conclusion proposed in a question is not another measurement.
     const clauses = /^([\s\S]*?\b(?:what|calculate|compute|find)\b[^?]*)[,?]\s*(?:and\s+)?does (?:that|this)(?: calculation| result)? (?:alone )?(?:prove|establish|confirm) ([^?]+)\?$/i.exec(last);
     if (clauses) {

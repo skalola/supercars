@@ -29,7 +29,17 @@ export async function prepareSharedInquiry(
     modelId,
     provider: true,
   };
-  if (trial.input.cognitive) trial.input.passages = await cognitivePassages(trial.input.observations, context);
+  if (trial.input.cognitive) {
+    const input = trial.input;
+    input.passages = await cognitivePassages(input.observations, context);
+    if (process.env.MECHANIC_KNOWLEDGE_GRAPH === "1") {
+      input.retrieveEvidence = async span => {
+        const passages = await cognitivePassages([span], context);
+        input.retrievalOperations = telemetry.queries;
+        return passages;
+      };
+    }
+  }
   else {
     const passage = await lookupAgentKnowledge(trial.input.observations.at(-1) ?? "", {
       ...context,

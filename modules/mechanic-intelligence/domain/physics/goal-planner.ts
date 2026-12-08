@@ -164,7 +164,7 @@ export function planPhysicalGoal(p: PhysicsProblem, stage: Stage, strategies = p
         })));
       const obligations = missing.map(dimension => ({dimension, role:"OPERATING_MEASUREMENT", condition:requestedTemperature,
         rejected:bindings.filter(binding => binding.dimension === dimension && binding.rejection)}));
-      const learned = stage === "G" && missing.length === 1 && chain.length === 2 &&
+      const learned = stage === "G" && missing.length === 1 && chain.length > 1 &&
         evidence.every(item => !item.rejection) && shape.inputs.length === inputs.length - 1 &&
         shape.inputs.every(d => inputs.includes(d)) &&
         applicableStrategy({...shape, inputs:[...shape.inputs, missing[0]].sort()}, candidates, strategies)

@@ -133,8 +133,8 @@ export async function planCognitiveInquiry(input: MechanicReasoningInput, execut
   const audience = input.cognitive;
   if (!audience || typeof execution?.reserve !== "function") throw new RecoveryAgentProviderError("MECHANIC_SELECTION_INVALID");
   const {prepareCognitiveSelection, reviewCognitiveSelection} = await import("@/modules/mechanic-intelligence/domain/cognitive-investigation");
-  const passages = input.passages ?? [];
-  const selection = mode === "PLAN" ? prepareCognitiveSelection(input.observations, passages, audience) : undefined;
+  let passages = input.passages ?? [];
+  const selection = mode === "PLAN" ? prepareCognitiveSelection(input.observations, passages, audience, allowRecovery && !!input.retrieveEvidence) : undefined;
   const prompt = selection ?? (await import("@/modules/mechanic-intelligence/domain/general-engineering-explanation")).generalExplanationPrompt(input.observations, audience);
   const budget = boundedNumber(process.env.MECHANIC_COGNITIVE_MAX_TOKENS, 4900, 2000, 6500);
   return withGroqRun(budget, execution, async ({call, model, usage, startedAt}) => {
@@ -155,7 +155,35 @@ export async function planCognitiveInquiry(input: MechanicReasoningInput, execut
     const verify = () => reviewCognitiveSelection(input.observations, plan, passages, audience);
     let review = selection ? verify() : undefined;
     let recovery;
-    if (selection && allowRecovery && review?.status === "INVALID_ENGINEERING" &&
+    let evidenceRetry = false;
+    if (selection && allowRecovery && input.retrieveEvidence && isRecord(plan) &&
+        typeof plan.evidenceRequest === "string" && plan.contradiction === "none") {
+      const requested = plan.evidenceRequest;
+      const span = selection.spans.find(candidate => candidate.id === requested);
+      if (span && budget - usage.totalTokens >= Buffer.byteLength(JSON.stringify(body), "utf8") + 256) {
+        const extra = await input.retrieveEvidence(span.text);
+        const existingIds = new Set(passages.flatMap(passage => passage.assertionIds ?? []));
+        const additions = extra.filter(passage => passage.assertionIds?.some(id => !existingIds.has(id))).slice(0, 2);
+        if (additions.length) {
+          const expanded = [...passages, ...additions];
+          const next = prepareCognitiveSelection(input.observations, expanded, audience);
+          const nextBody = {...body, messages:[{role:"system",content:next.system},{role:"user",content:next.user}],
+            response_format:{...body.response_format, json_schema:{...body.response_format.json_schema,schema:next.schema}}};
+          if (budget - usage.totalTokens >= Buffer.byteLength(JSON.stringify(nextBody), "utf8") + 256) {
+            Object.assign(body, nextBody);
+            const revisedPlan = await propose();
+            const revised = reviewCognitiveSelection(input.observations, revisedPlan, expanded, audience);
+            evidenceRetry = true;
+            if (revised.status === "VALIDATED") {
+              plan = revisedPlan;
+              passages = expanded;
+              review = revised;
+            }
+          }
+        }
+      }
+    }
+    if (selection && allowRecovery && !evidenceRetry && review?.status === "INVALID_ENGINEERING" &&
         (review.reason === "TOOL_NOT_APPLICABLE" || review.reason === "EVIDENCE_NOT_ELIGIBLE" ||
          review.reason === "ENGINEERING_PREREQUISITES_NOT_MET")) {
       const options = selection.schema.properties;
@@ -192,7 +220,7 @@ export async function planCognitiveInquiry(input: MechanicReasoningInput, execut
         }
       }
     }
-    return { plan, review, recovery, usage:{...usage,durationMs:Date.now()-startedAt} };
+    return { plan, review, recovery, evidenceRetry, passages, usage:{...usage,durationMs:Date.now()-startedAt} };
   });
 }
 

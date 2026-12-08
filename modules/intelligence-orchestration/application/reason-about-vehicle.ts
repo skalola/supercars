@@ -46,7 +46,7 @@ function redactObservation(text: string) {
     .replace(/https?:\/\/\S+/gi, "[link]");
 }
 
-export type MechanicReasoningInput = { retrievalOperations?: number; cognitive?: "OWNER" | "SHOP"; passages?: readonly KnowledgePassage[]; manualBackground?: { text: string; citation: string }; symptomFirst?: true; observations: readonly string[]; systems: typeof choices; engineeringEvidence?: readonly EngineeringReasoningEvidence[] };
+export type MechanicReasoningInput = { retrieveEvidence?: (sourceSpan: string) => Promise<readonly KnowledgePassage[]>; retrievalOperations?: number; cognitive?: "OWNER" | "SHOP"; passages?: readonly KnowledgePassage[]; manualBackground?: { text: string; citation: string }; symptomFirst?: true; observations: readonly string[]; systems: typeof choices; engineeringEvidence?: readonly EngineeringReasoningEvidence[] };
 
 function needsReasoning(guidance: ConsumerGuidance) {
   return guidance.urgency !== "IMMEDIATE" && !guidance.electricalPathFinding && !guidance.showParts && !guidance.topic && !guidance.nextTest && !guidance.nextChecks?.length

@@ -139,7 +139,11 @@ async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof pr
       const explain = !controlledComparison && kind &&
         !guidance.nextTest && !guidance.equivalentAnswers?.length &&
         !(input.passages ?? []).some(p => ["CAN_CAUSE","CHECKED_BY","REPAIR_AFTER"].includes(p.relation?.predicate ?? ""));
-      const {plan,usage,review,recovery}=await planCognitiveInquiry(input,execution,explain ? "EXPLAIN" : "PLAN", !controlledComparison);
+      const {plan,usage,review,recovery,evidenceRetry,passages}=await planCognitiveInquiry(input,execution,explain ? "EXPLAIN" : "PLAN", !controlledComparison);
+      if (input.retrieveEvidence) {
+        context.retrievalOperations = input.retrievalOperations ?? context.retrievalOperations;
+        context.retrieved = passages.flatMap(p => (p.assertionIds ?? []).map(id => ({id, revision:p.sourceRevision})));
+      }
       if (explain) {
         const validated = validateGeneralExplanation(plan,guidance.urgency,kind!);
         if (validated.guidance) return {guidance:validated.guidance,trace:{...context, mode:"GENERAL_EXPLANATION",status:validated.status,
@@ -148,7 +152,7 @@ async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof pr
           usage, issue:validated.status === "INVALID_MODEL_OUTPUT" ? "PROVIDER_OUTPUT_INVALID" : undefined,retryAt:undefined};
       }
       if (!review) throw new RecoveryAgentProviderError("PROVIDER_OUTPUT_INVALID");
-      const investigation = recovery ? {recovery} : {};
+      const investigation = { ...(recovery ? {recovery} : {}), ...(evidenceRetry ? {evidenceRetry} : {}) };
       const result = review.result;
       if(!result)return {guidance,trace:{...comparisonFallback(input.observations),...context,status:review.status,
         ...investigation,reason:review.reason,nominated:review.nominated},decision:"FALLBACK" as const,usage,

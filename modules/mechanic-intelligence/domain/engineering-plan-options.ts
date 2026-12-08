@@ -8,7 +8,7 @@ import { measurementSample, separateSamples, shaftPairingConfirmed } from "./mea
 import { asksForDiagnosticInterpretation, reportingFieldUnit, requestedElectricalUnit } from "./engineering-question";
 import { asksAboutSeries } from "./ordered-readings";
 import { calculateEngineering, applicableEngineeringTools, ENGINEERING_DISCOVERY_LIMITS, type EngineeringAudience } from "./engineering-tools";
-import { engineeringObservations, isRatedObservation, type NumericObservation } from "./engineering-perception";
+import { engineeringObservationState, isRatedObservation, type NumericObservation } from "./engineering-perception";
 import { canonicalUnit, measurementUnits } from "./engineering-units";
 export type Span = { id: string; turn: number; text: string; start: number };
 function evidenceSpans(turns: readonly string[]): Span[] {
@@ -25,7 +25,7 @@ function evidenceSpans(turns: readonly string[]): Span[] {
 }
 export function planChoices(input: readonly string[], audience: EngineeringAudience = "OWNER") {
   const turns = input.map(measurementQuestionStem);
-  const readings = engineeringObservations(turns),
+  const readings = engineeringObservationState(turns).active,
     spans = evidenceSpans(turns);
   const samples = new Map(readings.map(q => [q.id, measurementSample(turns, q)]));
   const choices: string[] = [];
