@@ -22,7 +22,7 @@ const questions = z
       reference: z.string().min(1),
     }),
   )
-  .length(8);
+  .min(1).max(64);
 // Evaluate a clean export of the committed application. The build ID separately identifies its bundle.
 function verifyCandidate(directory: string, commit: string) {
   assert.match(commit, /^[0-9a-f]{40}$/);
@@ -67,7 +67,8 @@ async function askOwner(page: Page, prompt: string, continuing = false) {
 
 async function main() {
   const [formDir, candidateDir, receipt, option] = process.argv.slice(2);
-  assert.ok(option === undefined || option === "--normal-only", "Unknown capture option");
+  const development = option === "--development";
+  assert.ok(option === undefined || option === "--normal-only" || development, "Unknown capture option");
   if (!formDir || !candidateDir || !receipt)
     throw Error("Supply a sealed form directory, built candidate directory and new receipt path");
   const { databaseUrl, baseUrl, hostname, port, env } = getE2eEnvironment();
@@ -79,7 +80,9 @@ async function main() {
   const bytes = readFileSync(resolve(formDir, "questions.json"));
   assert.equal(hash(bytes), seal.questionsSha256);
   const form = questions.parse(JSON.parse(bytes.toString()));
+  if (!development) assert.equal(form.length, 8);
   assert.equal(new Set(form.map((q) => q.domain)).size, 8);
+  assert.equal(new Set(form.map(q => q.question)).size, form.length);
   for (const item of form) assert.ok(("Reference: " + item.reference + "\n" + item.question).length <= 500);
   verifyCandidate(candidateDir, seal.applicationCommit);
   const buildId = readFileSync(resolve(candidateDir, ".next/BUILD_ID"), "utf8").trim();
@@ -115,7 +118,7 @@ async function main() {
       data: { organizationId: org, environment: "test", operation, startsAt: new Date(0) },
     });
     await db.enterpriseQuotaPolicy.create({
-      data: { organizationId: org, environment: "test", operation, windowSeconds: 3600, requestLimit: 32 },
+      data: { organizationId: org, environment: "test", operation, windowSeconds: 3600, requestLimit: development ? Math.max(32, form.length + 1) : 32 },
     });
     await db.enterpriseApiCredential.create({
       data: {
@@ -201,7 +204,7 @@ async function main() {
       "A bench blower has 7500 mV across it while drawing 2 A. What electrical power does it absorb?",
     );
     const calibrationCorrect = /15\s*(?:W\b|watts)/i.test(preflight.text);
-    if (option !== "--normal-only") assert.ok(calibrationCorrect, "Existing form calibration failed");
+    if (!option) assert.ok(calibrationCorrect, "Existing form calibration failed");
     else assert.ok(preflight.text.trim(), "The authenticated owner surface returned no response");
     const calibration = await db.enterpriseRecoveryAgentRun.findFirst({
       where: { organizationId: org, providerRequests: { gt: 0 } },
@@ -238,9 +241,10 @@ async function main() {
           lastErrorCode: true,
         },
       });
-    for (const arm of option === "--normal-only" ? ["normal"] : ["normal", "supplied"])
+    for (const arm of option ? ["normal"] : ["normal", "supplied"])
       for (const audience of ["OWNER", "SHOP"])
-        for (const item of form) {
+        for (const [index, item] of form.entries()) {
+          const identity = development ? { developmentIndex: index } : {};
           assert.ok(await ownsEvaluationListener(baseUrl, listenerNonce), "Evaluation listener changed before the next first attempt");
           const prompt =
             arm === "normal" ? item.question : "Reference: " + item.reference + "\n" + item.question;
@@ -252,7 +256,7 @@ async function main() {
             if (resume > now.getTime()) await delay(resume - now.getTime());
           }
           const prior = new Set(previous.map(r => r.id));
-          record({ kind: "attempt", arm, audience, domain: item.domain });
+          record({ kind: "attempt", arm, audience, ...identity, domain: item.domain });
           const start = performance.now();
           let reply;
           let initialOwnerReply: Awaited<ReturnType<typeof askOwner>> | undefined;
@@ -292,7 +296,7 @@ async function main() {
               trace:
                 result && typeof result === "object" && !Array.isArray(result) ? result.reasoningTrace : null,
             }));
-          record({ kind: "reply", arm, audience, domain: item.domain, reply, ...(initialOwnerReply && { initialOwnerReply }), ms, runs });
+          record({ kind: "reply", arm, audience, ...identity, domain: item.domain, reply, ...(initialOwnerReply && { initialOwnerReply }), ms, runs });
         }
     record({ kind: "end", completedAt: new Date().toISOString() });
   } finally {
