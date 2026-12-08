@@ -25,8 +25,9 @@ function evidenceSpans(turns: readonly string[]): Span[] {
 }
 export function planChoices(input: readonly string[], audience: EngineeringAudience = "OWNER") {
   const turns = input.map(measurementQuestionStem);
-  const readings = engineeringObservationState(turns).active,
-    spans = evidenceSpans(turns);
+  const observationState = engineeringObservationState(turns);
+  const readings = observationState.active;
+  const spans = evidenceSpans(turns);
   const samples = new Map(readings.map(q => [q.id, measurementSample(turns, q)]));
   const choices: string[] = [];
   const add = (op: string, ids: string[]) => {
@@ -177,5 +178,5 @@ export function planChoices(input: readonly string[], audience: EngineeringAudie
       if (!choices.includes(choice)) choices.unshift(choice);
     }
   }
-  return { comparison, choices: choices.slice(0, ENGINEERING_DISCOVERY_LIMITS.maxChoices), readings, spans, ref, underLoad, spanOf, label, requestedUnit, qualitative };
+  return { observationState, comparison, choices: choices.slice(0, ENGINEERING_DISCOVERY_LIMITS.maxChoices), readings, spans, ref, underLoad, spanOf, label, requestedUnit, qualitative };
 }

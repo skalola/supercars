@@ -47,3 +47,11 @@ test("a valid electrical calculation does not verify a separate mechanical claim
     assert.ok(result.detail.includes("impeller moves air"));
   }
 });
+
+test("corrected readings remain traceable without being offered as active operands", () => {
+  const turns = ["The fan measured 3 A.","Correction: the fan actually measured 4 A.","What current was measured?"];
+  const input = JSON.parse(prepareCognitiveSelection(turns, [], "SHOP").user);
+  assert.ok(input.inactiveReadings.some((row: {quote:string; status:string}) => row.quote === "3 A" && row.status === "SUPERSEDED"));
+  assert.ok(input.readings.every((row: string[]) => row[2] !== "3 A"));
+  assert.ok(input.conversation.includes(turns[0]));
+});

@@ -57,7 +57,7 @@ export function prepareCognitiveSelection(
   audience: "OWNER" | "SHOP",
   enableEvidenceRequest = false,
 ) {
-  const { choices, readings, spans, label } = planChoices(turns, audience);
+  const { choices, readings, spans, label, observationState } = planChoices(turns, audience);
   const choice = (options: string[]) => ({ type: "string", enum: options });
   const linked = audience === "SHOP" ? linkedGraphPairs(passages) : [];
   const branches = branchOptions(turns);
@@ -100,14 +100,22 @@ export function prepareCognitiveSelection(
   const objectives = observations.questions.flatMap(evidenceIds);
   const objectiveText = spans.filter(span => objectives.includes(span.id)).map(span => span.text).join(" ") || turns.at(-1) || "";
   const terms = new Set(objectiveText.toLowerCase().match(/[a-z0-9-]+/g) ?? []);
-  const workshop = observations.facts.map(({ source, ...fact }, index) => {
+  const unavailable = observationState.readings.filter(q => observationState.superseded.has(q.id) || observationState.unresolved.has(q.id));
+  const overlaps = (a: {turn:number;start:number;end:number}, b: {turn:number;start:number;end:number}) =>
+    a.turn === b.turn && a.start < b.end && b.start < a.end;
+  const workshop = observations.facts.filter(({source}) => !unavailable.some(q => overlaps(q,source))).map(({ source, ...fact }, index) => {
     const overlap = Object.values(fact).flatMap(value => String(value).toLowerCase().split(/[^a-z0-9]+/)).filter(value => terms.has(value)).length;
     return { index, overlap, entry: { ...fact, spans: evidenceIds(source) } };
   }).sort((a,b) => b.overlap - a.overlap || b.index - a.index)
     .slice(0, 16).sort((a,b) => a.index - b.index).map(row => row.entry);
   const user = JSON.stringify({
     conversation: turns,
-    ...(workshop.length ? { workshop, questions: [...new Set(objectives)] } : {}),
+    ...(workshop.length ? { workshop } : {}),
+    ...(objectives.length ? { questions: [...new Set(objectives)] } : {}),
+    ...(unavailable.length ? { inactiveReadings: unavailable.map(q => ({
+      quote:q.quote, spans:evidenceIds(q), status:observationState.superseded.has(q.id) ? "SUPERSEDED" : "UNRESOLVED",
+      replacement:observationState.superseded.get(q.id),
+    })) } : {}),
     audience,
     ...(methods.length ? { methods: methods.map(id => [id, cognitiveSkills[id].condition]) } : {}),
     factLabels: p.facts.items.properties.kind.enum,
