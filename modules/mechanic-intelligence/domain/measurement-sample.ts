@@ -128,9 +128,9 @@ function differentTrimBanks(first: string, second: string) {
 
 export function unmatchedOperatingPoint(report: string, question: string) {
   const substituted = /\b(?:exchanged|swapped|interchanged)\b/i.test(report);
-  const jointChange = /\bboth (?:its |the )?([a-z]+) and (?:its |the )?([a-z]+) were (?:exchanged|swapped|interchanged) together\b/i.exec(report);
+  const jointChange = /\b(?:both )?(?:its |the )?([a-z]+) and (?:its |the )?([a-z]+) were (?:exchanged|swapped|interchanged) together\b/i.exec(report);
   if (jointChange && jointChange[1] !== jointChange[2] && !/\b(?:separately|individually|then|later|without|never|not)\b/i.test(report)
-    && /\b(?:which|isolate|distinguish)\b/i.test(question) && /\b(?:moved|followed|shifted) to (?:the )?other\b/i.test(report)) {
+    && /\b(?:which|isolate|distinguish)\b/i.test(question) && /\b(?:moved|followed|shifted) to (?:(?:the )?other|(?:cylinder )?#?\d+)\b/i.test(report)) {
     const changed = jointChange.slice(1, 3);
     const attribution = interventionResult(["original", "other"], changed, {location:"other", changed:true});
     if (attribution === "multiple-changes") return { topic:"MEASUREMENT" as const, urgency:"UNDETERMINED" as const,

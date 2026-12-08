@@ -204,9 +204,12 @@ function grouped(turns: readonly string[], observations: PhysicsObservation[]) {
         connector === "," &&
         /[[(]\s*$/.test(turns[a.turn].slice(0, a.start)) &&
         /^\s*[)\]]/.test(turns[a.turn].slice(b.end));
+      // A change from one reading to another is ordered in time. Its first
+      // value can exceed its second without creating an empty numeric range.
+      const transition = /\b(?:rose|fell|dropped|climbed|changed|increased|decreased|warmed|cooled)\s+from\s*$/i.test(turns[a.turn].slice(0, a.start));
       const between =
         bracket ||
-        /^(?:to|through|[-–—])$/i.test(connector) ||
+        (!transition && /^(?:to|through|[-–—])$/i.test(connector)) ||
         (/^and$/i.test(connector) &&
           /\bbetween\s*$/i.test(turns[a.turn].slice(0, a.start)));
       if (between || symmetric.test(connector)) {
@@ -379,8 +382,8 @@ export function describeProblem(turns: readonly string[]) {
   } else if (
     targetUnit &&
     units[targetUnit] === "temperature" &&
-    active.some((q) => q.dimension === "interval") &&
-    !active.some((q) => q.dimension === "temperature")
+    (words.interval.test(ask) || (active.some((q) => q.dimension === "interval") &&
+    !active.some((q) => q.dimension === "temperature")))
   )
     targetUnit = "Δ" + targetUnit;
   const targetClause = ask.match(
