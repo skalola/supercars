@@ -56,7 +56,7 @@ export function candidateComparison(raw: string): ConsumerGuidance | undefined {
     if (!check) return;
     const condition = facts.some(line => oilWarning.test(line) && /\bhot idle\b/.test(line)) ? " at hot idle" : " under the warning conditions";
     return { ...oilPressureWarningGuidance,
-      detail: oilPressureWarningGuidance.detail + ` A dipstick measures oil level. Match the measurement to the conditions${condition === " at hot idle" ? " at hot idle" : " when the warning occurred"}. ${check.action}`,
+      detail: oilPressureWarningGuidance.detail + ` A dipstick measures oil level. Have the shop compare the reading from a calibrated mechanical gauge${condition} with the dash indication when the applicable service procedure permits testing. ${check.action}`,
       sources: check.sources };
   }
   const check = separatingCheck(noiseFamily, noiseCandidates, text);

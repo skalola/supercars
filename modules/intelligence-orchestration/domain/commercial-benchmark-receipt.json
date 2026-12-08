@@ -1,29 +1,29 @@
 {
   "version": "commercial-domain-v2",
-  "generatedAt": "2026-12-06T03:18:01.814Z",
+  "generatedAt": "2026-12-08T13:21:55.299Z",
   "products": {
     "SERVICE": {
-      "sourceDigest": "0006d471157457ad6c1612677f7cf41a69dc409c82b000d5ea2d80db06df5e10",
+      "sourceDigest": "ff2152ddd8351d4bf346d72560cd76860acdd1ebb290800529eb8fc6eb46ed1b",
       "cases": [
         {
           "name": "schedule remains available without asserting that a vehicle is overdue",
           "passed": true,
-          "elapsedMs": 0.345125
+          "elapsedMs": 0.347333
         },
         {
           "name": "confirmed history supports elapsed-time and mileage calculations",
           "passed": true,
-          "elapsedMs": 0.629375
+          "elapsedMs": 0.6515
         },
         {
           "name": "never combines the mileage from one service event with the date of another",
           "passed": true,
-          "elapsedMs": 0.0835
+          "elapsedMs": 0.077667
         },
         {
           "name": "conflicting odometer readings require history confirmation and invalid intervals cannot establish due status",
           "passed": true,
-          "elapsedMs": 0.111333
+          "elapsedMs": 0.109292
         }
       ]
     },
@@ -33,27 +33,27 @@
         {
           "name": "fitment becomes verified only with a complete trusted matching assertion",
           "passed": true,
-          "elapsedMs": 0.412834
+          "elapsedMs": 0.563833
         },
         {
           "name": "missing vehicle attributes produce conditional compatibility",
           "passed": true,
-          "elapsedMs": 0.227833
+          "elapsedMs": 0.246375
         },
         {
           "name": "positive-record mismatch is unknown, not falsely incompatible",
           "passed": true,
-          "elapsedMs": 0.05125
+          "elapsedMs": 0.0565
         },
         {
           "name": "only an explicit exclusion produces incompatible",
           "passed": true,
-          "elapsedMs": 0.081625
+          "elapsedMs": 0.087875
         },
         {
           "name": "applies a catalog exclusion only to its qualified configuration",
           "passed": true,
-          "elapsedMs": 0.1765
+          "elapsedMs": 0.184333
         }
       ]
     }

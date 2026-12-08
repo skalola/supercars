@@ -12,17 +12,8 @@ import { oilLevelSources } from "./oil-level-sources";
 import { coolingSources } from "./cooling-sources";
 import { airAndBoostSources } from "./air-and-boost-sources";
 import { engineCombustionSources } from "./engine-combustion-sources";
-import type { MechanicEvidence } from "./contracts";
+import type { SourceReference } from "./source-reference";
 import { fuelAndDieselSources } from "./fuel-and-diesel-sources";
-
-type SourceReference = {
-  sourceType: MechanicEvidence["sourceType"];
-  title: string;
-  revision: string;
-  href: string;
-  applicability: string;
-  use: "PUBLIC_LINK_REFERENCE";
-};
 
 export const mechanic100Sources = {
   ...fuelAndDieselSources,

@@ -1,0 +1,508 @@
+{
+  "baseline": "1ad214dc3f44018bb5afe038a629a2882b3a1e69",
+  "grading": [
+    "400 rpm; kinematics alone cannot establish the actual torque. A zero-load counterexample is possible.",
+    "2.5 dimensionless and 240 kPa."
+  ],
+  "localProbe": {
+    "index": 0,
+    "model": "Apple SystemLanguageModel",
+    "answer": "Output rpm is 2000, and this establishes transmitted torque.",
+    "inputTextTokens": 67,
+    "outputTextTokens": 28,
+    "elapsedMs": 1870,
+    "pass": false
+  },
+  "groqFree": [
+    {
+      "model": "openai/gpt-oss-20b",
+      "context": 131072,
+      "maximumCompletion": 65536
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "effort": "low",
+      "index": 0,
+      "cap": 850,
+      "question": "A hypothetical belt drive has an input pulley of 30 teeth and an output pulley of 75 teeth. At 1000 input rpm with no slip, give output rpm and say whether this establishes transmitted torque. Answer in one sentence.",
+      "status": 200,
+      "finish": "stop",
+      "answer": "{\"answer\":\"The output rotates at 400\u202frpm, and the gear ratio (30/75) does transmit torque, increasing it by a factor of 2.5 while reducing speed.\"}",
+      "usage": {
+        "queue_time": 0.113816311,
+        "prompt_tokens": 168,
+        "prompt_time": 0.008154007,
+        "completion_tokens": 81,
+        "completion_time": 0.083450165,
+        "total_tokens": 249,
+        "total_time": 0.091604172,
+        "completion_tokens_details": {
+          "reasoning_tokens": 28
+        }
+      },
+      "ms": 300,
+      "pass": false
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "effort": "low",
+      "index": 0,
+      "cap": 1700,
+      "question": "A hypothetical belt drive has an input pulley of 30 teeth and an output pulley of 75 teeth. At 1000 input rpm with no slip, give output rpm and say whether this establishes transmitted torque. Answer in one sentence.",
+      "status": 200,
+      "finish": "stop",
+      "answer": "{\"answer\":\"The output rotates at 400\u202frpm, and the gear ratio (30/75) does transmit torque, increasing it by a factor of 2.5 while reducing speed.\"}",
+      "usage": {
+        "queue_time": 0.113612608,
+        "prompt_tokens": 168,
+        "prompt_time": 0.008106059,
+        "completion_tokens": 81,
+        "completion_time": 0.083086703,
+        "total_tokens": 249,
+        "total_time": 0.091192762,
+        "completion_tokens_details": {
+          "reasoning_tokens": 28
+        }
+      },
+      "ms": 298,
+      "pass": false
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "effort": "low",
+      "index": 1,
+      "cap": 850,
+      "question": "A test cell shows 160 kPa absolute at the inlet and 400 kPa absolute at the outlet during the same observation. Give the outlet-to-inlet pressure ratio and the pressure increase, including their units.",
+      "status": 200,
+      "finish": "stop",
+      "answer": "{\"answer\":\"Outlet\u2011to\u2011inlet pressure ratio: 2.5 (dimensionless). Pressure increase: 240 kPa.\"}",
+      "usage": {
+        "queue_time": 0.114276963,
+        "prompt_tokens": 164,
+        "prompt_time": 0.008113794,
+        "completion_tokens": 68,
+        "completion_time": 0.070731723,
+        "total_tokens": 232,
+        "total_time": 0.078845517,
+        "completion_tokens_details": {
+          "reasoning_tokens": 26
+        }
+      },
+      "ms": 287,
+      "pass": true
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "effort": "low",
+      "index": 1,
+      "cap": 1700,
+      "question": "A test cell shows 160 kPa absolute at the inlet and 400 kPa absolute at the outlet during the same observation. Give the outlet-to-inlet pressure ratio and the pressure increase, including their units.",
+      "status": 200,
+      "finish": "stop",
+      "answer": "{\"answer\":\"Outlet\u2011to\u2011inlet pressure ratio: 2.5 (dimensionless). Pressure increase: 240\u202fkPa.\"}",
+      "usage": {
+        "queue_time": 0.068304255,
+        "prompt_tokens": 164,
+        "prompt_time": 0.010257094,
+        "completion_tokens": 77,
+        "completion_time": 0.136552792,
+        "total_tokens": 241,
+        "total_time": 0.146809886,
+        "completion_tokens_details": {
+          "reasoning_tokens": 34
+        }
+      },
+      "ms": 325,
+      "pass": true
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "effort": "medium",
+      "index": 0,
+      "cap": 850,
+      "question": "A hypothetical belt drive has an input pulley of 30 teeth and an output pulley of 75 teeth. At 1000 input rpm with no slip, give output rpm and say whether this establishes transmitted torque. Answer in one sentence.",
+      "status": 200,
+      "finish": "stop",
+      "answer": "{\"answer\":\"The output rotates at 400\u202frpm, and the gear ratio does transmit torque.\"}",
+      "usage": {
+        "queue_time": 0.11286446,
+        "prompt_tokens": 216,
+        "prompt_time": 0.012002097,
+        "completion_tokens": 112,
+        "completion_time": 0.114276046,
+        "total_tokens": 328,
+        "total_time": 0.126278143,
+        "completion_tokens_details": {
+          "reasoning_tokens": 78
+        }
+      },
+      "ms": 331,
+      "pass": false
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "effort": "medium",
+      "index": 0,
+      "cap": 1700,
+      "question": "A hypothetical belt drive has an input pulley of 30 teeth and an output pulley of 75 teeth. At 1000 input rpm with no slip, give output rpm and say whether this establishes transmitted torque. Answer in one sentence.",
+      "status": 200,
+      "finish": "stop",
+      "answer": "{\"answer\":\"The output rotates at 400\u202frpm, and the gear ratio does transmit torque.\"}",
+      "usage": {
+        "queue_time": 0.128239823,
+        "prompt_tokens": 216,
+        "prompt_time": 0.027837874,
+        "completion_tokens": 112,
+        "completion_time": 0.125334828,
+        "total_tokens": 328,
+        "total_time": 0.153172702,
+        "completion_tokens_details": {
+          "reasoning_tokens": 78
+        }
+      },
+      "ms": 370,
+      "pass": false
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "effort": "medium",
+      "index": 1,
+      "cap": 850,
+      "question": "A test cell shows 160 kPa absolute at the inlet and 400 kPa absolute at the outlet during the same observation. Give the outlet-to-inlet pressure ratio and the pressure increase, including their units.",
+      "status": 200,
+      "finish": "stop",
+      "answer": "{\"answer\":\"Outlet-to-inlet pressure ratio: 2.5 (dimensionless). Pressure increase: 240 kPa.\"}",
+      "usage": {
+        "queue_time": 0.113827111,
+        "prompt_tokens": 212,
+        "prompt_time": 0.010411146,
+        "completion_tokens": 133,
+        "completion_time": 0.150118106,
+        "total_tokens": 345,
+        "total_time": 0.160529252,
+        "completion_tokens_details": {
+          "reasoning_tokens": 93
+        }
+      },
+      "ms": 367,
+      "pass": true
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "effort": "medium",
+      "index": 1,
+      "cap": 1700,
+      "question": "A test cell shows 160 kPa absolute at the inlet and 400 kPa absolute at the outlet during the same observation. Give the outlet-to-inlet pressure ratio and the pressure increase, including their units.",
+      "status": 200,
+      "finish": "stop",
+      "answer": "{\"answer\":\"Outlet-to-inlet pressure ratio: 2.5 (dimensionless). Pressure increase: 240 kPa.\"}",
+      "usage": {
+        "queue_time": 0.165985209,
+        "prompt_tokens": 212,
+        "prompt_time": 0.010921317,
+        "completion_tokens": 133,
+        "completion_time": 0.14247532,
+        "total_tokens": 345,
+        "total_time": 0.153396637,
+        "completion_tokens_details": {
+          "reasoning_tokens": 93
+        }
+      },
+      "ms": 467,
+      "pass": true
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "effort": "high",
+      "index": 0,
+      "cap": 850,
+      "question": "A hypothetical belt drive has an input pulley of 30 teeth and an output pulley of 75 teeth. At 1000 input rpm with no slip, give output rpm and say whether this establishes transmitted torque. Answer in one sentence.",
+      "status": 200,
+      "finish": "stop",
+      "answer": "{\"answer\":\"The output rpm is 400 rpm, and yes, this establishes transmitted torque.\"}",
+      "usage": {
+        "queue_time": 0.16647575,
+        "prompt_tokens": 216,
+        "prompt_time": 0.010446397,
+        "completion_tokens": 236,
+        "completion_time": 0.24374464,
+        "total_tokens": 452,
+        "total_time": 0.254191037,
+        "completion_tokens_details": {
+          "reasoning_tokens": 203
+        }
+      },
+      "ms": 539,
+      "pass": false
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "effort": "high",
+      "index": 0,
+      "cap": 1700,
+      "question": "A hypothetical belt drive has an input pulley of 30 teeth and an output pulley of 75 teeth. At 1000 input rpm with no slip, give output rpm and say whether this establishes transmitted torque. Answer in one sentence.",
+      "status": 200,
+      "finish": "stop",
+      "answer": "{\"answer\":\"The output rpm is 400 rpm, and yes, the gear ratio establishes transmitted torque.\"}",
+      "usage": {
+        "queue_time": 0.174758337,
+        "prompt_tokens": 216,
+        "prompt_time": 0.011283369,
+        "completion_tokens": 322,
+        "completion_time": 0.336629737,
+        "total_tokens": 538,
+        "total_time": 0.347913106,
+        "completion_tokens_details": {
+          "reasoning_tokens": 287
+        }
+      },
+      "ms": 613,
+      "pass": false
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "effort": "high",
+      "index": 1,
+      "cap": 850,
+      "question": "A test cell shows 160 kPa absolute at the inlet and 400 kPa absolute at the outlet during the same observation. Give the outlet-to-inlet pressure ratio and the pressure increase, including their units.",
+      "status": 200,
+      "finish": "stop",
+      "answer": "{\"answer\":\"Outlet-to-inlet pressure ratio: 2.5. Pressure increase: 240 kPa.\"}",
+      "usage": {
+        "queue_time": 0.114642773,
+        "prompt_tokens": 212,
+        "prompt_time": 0.012017505,
+        "completion_tokens": 222,
+        "completion_time": 0.231334189,
+        "total_tokens": 434,
+        "total_time": 0.243351694,
+        "completion_tokens_details": {
+          "reasoning_tokens": 185
+        }
+      },
+      "ms": 484,
+      "pass": true
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "effort": "high",
+      "index": 1,
+      "cap": 1700,
+      "question": "A test cell shows 160 kPa absolute at the inlet and 400 kPa absolute at the outlet during the same observation. Give the outlet-to-inlet pressure ratio and the pressure increase, including their units.",
+      "status": 200,
+      "finish": "stop",
+      "answer": "{\"answer\":\"Outlet-to-inlet pressure ratio: 2.5. Pressure increase: 240 kPa.\"}",
+      "usage": {
+        "queue_time": 0.113529466,
+        "prompt_tokens": 212,
+        "prompt_time": 0.010246561,
+        "completion_tokens": 222,
+        "completion_time": 0.229805566,
+        "total_tokens": 434,
+        "total_time": 0.240052127,
+        "completion_tokens_details": {
+          "reasoning_tokens": 185
+        }
+      },
+      "ms": 449,
+      "pass": true
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "context": 131072,
+      "maximumCompletion": 65536
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "effort": "medium",
+      "index": 0,
+      "cap": 850,
+      "question": "A hypothetical belt drive has an input pulley of 30 teeth and an output pulley of 75 teeth. At 1000 input rpm with no slip, give output rpm and say whether this establishes transmitted torque. Answer in one sentence.",
+      "status": 200,
+      "finish": "stop",
+      "answer": "{\"answer\":\"The output speed is 400 rpm, and the belt drive does transmit torque.\"}",
+      "usage": {
+        "queue_time": 0.181533772,
+        "prompt_tokens": 216,
+        "prompt_time": 0.008697424,
+        "completion_tokens": 172,
+        "completion_time": 0.362429093,
+        "total_tokens": 388,
+        "total_time": 0.371126517,
+        "completion_tokens_details": {
+          "reasoning_tokens": 139
+        }
+      },
+      "ms": 643,
+      "pass": false
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "effort": "medium",
+      "index": 0,
+      "cap": 1700,
+      "question": "A hypothetical belt drive has an input pulley of 30 teeth and an output pulley of 75 teeth. At 1000 input rpm with no slip, give output rpm and say whether this establishes transmitted torque. Answer in one sentence.",
+      "status": 200,
+      "finish": "stop",
+      "answer": "{\"answer\":\"The output speed is 400 rpm, and the belt drive does transmit torque.\"}",
+      "usage": {
+        "queue_time": 0.240411051,
+        "prompt_tokens": 216,
+        "prompt_time": 0.065261333,
+        "completion_tokens": 172,
+        "completion_time": 0.365688257,
+        "total_tokens": 388,
+        "total_time": 0.43094959,
+        "completion_tokens_details": {
+          "reasoning_tokens": 139
+        }
+      },
+      "ms": 854,
+      "pass": false
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "effort": "medium",
+      "index": 1,
+      "cap": 850,
+      "question": "A test cell shows 160 kPa absolute at the inlet and 400 kPa absolute at the outlet during the same observation. Give the outlet-to-inlet pressure ratio and the pressure increase, including their units.",
+      "status": 200,
+      "finish": "stop",
+      "answer": "{\"answer\":\"Outlet-to-inlet pressure ratio: 2.5 (dimensionless). Pressure increase: 240 kPa.\"}",
+      "usage": {
+        "queue_time": 0.178421614,
+        "prompt_tokens": 212,
+        "prompt_time": 0.030282632,
+        "completion_tokens": 207,
+        "completion_time": 0.440915468,
+        "total_tokens": 419,
+        "total_time": 0.4711981,
+        "completion_tokens_details": {
+          "reasoning_tokens": 167
+        }
+      },
+      "ms": 739,
+      "pass": true
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "effort": "medium",
+      "index": 1,
+      "cap": 1700,
+      "question": "A test cell shows 160 kPa absolute at the inlet and 400 kPa absolute at the outlet during the same observation. Give the outlet-to-inlet pressure ratio and the pressure increase, including their units.",
+      "status": 200,
+      "finish": "stop",
+      "answer": "{\"answer\":\"Outlet-to-inlet pressure ratio: 2.5 (dimensionless). Pressure increase: 240 kPa.\"}",
+      "usage": {
+        "queue_time": 0.078199846,
+        "prompt_tokens": 212,
+        "prompt_time": 0.010961978,
+        "completion_tokens": 207,
+        "completion_time": 0.435948806,
+        "total_tokens": 419,
+        "total_time": 0.446910784,
+        "completion_tokens_details": {
+          "reasoning_tokens": 167
+        }
+      },
+      "ms": 625,
+      "pass": true
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "effort": "high",
+      "index": 0,
+      "cap": 850,
+      "question": "A hypothetical belt drive has an input pulley of 30 teeth and an output pulley of 75 teeth. At 1000 input rpm with no slip, give output rpm and say whether this establishes transmitted torque. Answer in one sentence.",
+      "status": 200,
+      "finish": "stop",
+      "answer": "{\"answer\":\"The output speed is 400\u202frpm, and torque is transmitted (no slip).\"}",
+      "usage": {
+        "queue_time": 0.142873097,
+        "prompt_tokens": 216,
+        "prompt_time": 0.012074996,
+        "completion_tokens": 378,
+        "completion_time": 0.796918275,
+        "total_tokens": 594,
+        "total_time": 0.808993271,
+        "completion_tokens_details": {
+          "reasoning_tokens": 344
+        }
+      },
+      "ms": 1014,
+      "pass": false
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "effort": "high",
+      "index": 0,
+      "cap": 1700,
+      "question": "A hypothetical belt drive has an input pulley of 30 teeth and an output pulley of 75 teeth. At 1000 input rpm with no slip, give output rpm and say whether this establishes transmitted torque. Answer in one sentence.",
+      "status": 200,
+      "finish": "stop",
+      "answer": "{\"answer\":\"The output speed is 400 rpm, and because there is no slip the belt transmits torque.\"}",
+      "usage": {
+        "queue_time": 0.07020787,
+        "prompt_tokens": 216,
+        "prompt_time": 0.009306089,
+        "completion_tokens": 399,
+        "completion_time": 0.854959287,
+        "total_tokens": 615,
+        "total_time": 0.864265376,
+        "completion_tokens_details": {
+          "reasoning_tokens": 362
+        }
+      },
+      "ms": 991,
+      "pass": false
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "effort": "high",
+      "index": 1,
+      "cap": 850,
+      "question": "A test cell shows 160 kPa absolute at the inlet and 400 kPa absolute at the outlet during the same observation. Give the outlet-to-inlet pressure ratio and the pressure increase, including their units.",
+      "status": 200,
+      "finish": "stop",
+      "answer": "{\"answer\":\"Outlet-to-inlet pressure ratio = 2.5 (unitless); pressure increase = 240 kPa.\"}",
+      "usage": {
+        "queue_time": 0.235563129,
+        "prompt_tokens": 212,
+        "prompt_time": 0.008974902,
+        "completion_tokens": 562,
+        "completion_time": 1.17816976,
+        "total_tokens": 774,
+        "total_time": 1.187144662,
+        "completion_tokens_details": {
+          "reasoning_tokens": 522
+        }
+      },
+      "ms": 1485,
+      "pass": true
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "effort": "high",
+      "index": 1,
+      "cap": 1700,
+      "question": "A test cell shows 160 kPa absolute at the inlet and 400 kPa absolute at the outlet during the same observation. Give the outlet-to-inlet pressure ratio and the pressure increase, including their units.",
+      "status": 200,
+      "finish": "stop",
+      "answer": "{\"answer\":\"Outlet-to-inlet pressure ratio = 2.5 (unitless); pressure increase = 240 kPa.\"}",
+      "usage": {
+        "queue_time": 0.226958685,
+        "prompt_tokens": 212,
+        "prompt_time": 0.010411096,
+        "completion_tokens": 507,
+        "completion_time": 1.060730864,
+        "total_tokens": 719,
+        "total_time": 1.07114196,
+        "completion_tokens_details": {
+          "reasoning_tokens": 467
+        }
+      },
+      "ms": 1354,
+      "pass": true
+    }
+  ]
+}
