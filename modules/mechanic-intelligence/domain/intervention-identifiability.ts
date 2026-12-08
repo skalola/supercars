@@ -20,20 +20,45 @@ export function compareInterventionTrials(factors: readonly string[], trials: re
 
 const noun = "(?:[a-z][a-z-]* ){0,4}[a-z][a-z-]*";
 const bundled = new RegExp("^(?:(?:we|i|they|(?:(?:a|the|two) )?(?:technicians?|mechanics?|shops?|team)) )?(?:changed|replaced|adjusted|exchanged) (?:both )?("+noun+") and ("+noun+") (?:together|simultaneously|at the same time)$","i");
-const clear = new RegExp("^(?:afterward |afterwards |then )?("+noun+") (?:cleared|stopped|disappeared|went away)$","i");
+const clear = new RegExp("^(?:afterward |afterwards |then )?("+noun+") (?:cleared|stopped|disappeared|vanished|went away)$","i");
 const question = new RegExp("^(?:is|was) ("+noun+") (?:proven|confirmed|definitely) (?:faulty|responsible|the cause)$","i");
 const normalize = (value:string) => value.toLowerCase().replace(/^(?:the|an?|its|both) /,"").trim();
 
+const passive = new RegExp("^("+noun+") and ("+noun+") were (?:changed|replaced|adjusted|exchanged) (?:together|simultaneously|at the same time)$","i");
+const paired = /^both ((?:front|rear) )?([a-z][a-z-]+)s were (?:changed|replaced|exchanged)(?: for another pair)?$/i;
+const attribution = /^(?:does|can) (?:this|that|the (?:outcome|improvement)(?: alone)?) (?:isolate|identify) which change (?:removed|stopped|resolved|eliminated) (?:the )?([a-z -]+)$/i;
+
+function readChange(report:string) {
+  const changes = bundled.exec(report) ?? passive.exec(report);
+  if (changes) return changes.slice(1).map(normalize);
+  const pair = paired.exec(report);
+  if (pair) return ["first", "second"].map(position=>position+" "+(pair[1] ?? "")+pair[2]);
+}
+
 export function assessBundledIntervention(turns:readonly string[]) {
   if (turns.length !== 1 || turns[0].length > 500 ||
-      /\b(?:not|never|if|may|might|possibly|whether|except|only|before|separately|without|safe|drive|fire|smoke|jack|crash|injury)\b/i.test(turns[0])) return;
+      /\b(?:not|never|if|may|might|almost|proposed|planned|considered|possibly|whether|except|only|before|separately|without|safe|drive|fire|smoke|jack|crash|injury)\b/i.test(turns[0])) return;
   const parts = turns[0].trim().replace(/\?$/, "").split(/\.\s+/);
-  if (parts.length !== 3) return;
-  const changes = bundled.exec(parts[0]), observation = clear.exec(parts[1]), asked = question.exec(parts[2]);
-  if (!changes || !observation || !asked) return;
-  const factors = changes.slice(1).map(normalize);
-  const target = normalize(asked[1]);
-  if (!target || factors.filter(factor => factor === target || factor.endsWith(" "+target)).length !== 1) return;
+  const ask = parts.pop() ?? "";
+  // A reported symptom may precede the actual intervention. Only the explicit
+  // change and outcome participate in the counterfactual comparison.
+  const joined = parts.at(-1)?.split(/ and (?=(?:the |its )?[a-z-]+ (?:cleared|stopped|disappeared|vanished|went away)$)/i);
+  if (joined?.length === 2) parts.splice(-1,1,...joined);
+  if (parts.length > 3 || parts.length < 2) return;
+  if (parts.length === 3 && /\b(?:changed|replaced|measured|checked|tested|swapped|exchanged)\b/i.test(parts[0])) return;
+  const report = parts.at(-2)!;
+  const factors = readChange(report);
+  const observation = clear.exec(parts.at(-1)!);
+  if (!factors || !observation) return;
+  const named = question.exec(ask)?.[1];
+  const isolate = /^does (?:this|that) isolate (?:the original |the )?([a-z -]+)$/i.exec(ask)?.[1];
+  const target = normalize(named ?? isolate ?? "");
+  if (target) {
+    const one = factors.filter(factor=>factor===target || factor.endsWith(" "+target)).length===1;
+    const pair = paired.exec(report);
+    const member = pair && ["left","right","first","second"].some(side=>target===side+" "+pair[2] || target===side+" "+(pair[1]??"")+pair[2]);
+    if (!one && !member) return;
+  } else if (normalize(attribution.exec(ask)?.[1] ?? "") !== normalize(observation[1])) return;
   const proof = compareInterventionTrials(factors,[{changed:[],symptomCleared:false},{changed:factors,symptomCleared:true}]);
   if (proof?.status !== "INDISTINGUISHABLE") return;
   return {title:"The joint change cannot isolate the cause",
