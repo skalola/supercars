@@ -64,8 +64,9 @@ export function prepareVehicleReasoning(observations: readonly string[], context
   const awaitingOwner = context.profile.audience === "CONSUMER" && guidance.question && guidance.ownerPrompt;
   const eligible = !awaitingOwner && capabilityAllowed(context, "ASSESS_SYMPTOM") && !urgentAtAnyTurn && needsReasoning(guidance) && suppliedObservation;
   const audience = context.profile.audience === "CONSUMER" ? "OWNER" : "SHOP";
+  const explanation = generalExplanationKind(investigation.observations);
   const useTools = cognitive && !urgentAtAnyTurn && capabilityAllowed(context, "ASSESS_SYMPTOM") &&
-    cognitiveEligible(investigation.observations, guidance, audience, !awaitingOwner && needsReasoning(guidance) && !!generalExplanationKind(investigation.observations));
+    cognitiveEligible(investigation.observations, guidance, audience, explanation === "THEORY" || (!awaitingOwner && needsReasoning(guidance) && explanation === "HYPOTHESIS"));
   if (!eligible && !useTools) return { guidance, input: null };
   const relevant = useTools ? investigation.observations : inquiryWindow(investigation.observations);
   const bounded = relevant.map((text) => redactObservation(text).slice(0, useTools ? 1000 : 360));
