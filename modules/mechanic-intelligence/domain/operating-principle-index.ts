@@ -35,3 +35,17 @@ export function operatingPrincipleSubject(inquiry: string) {
   );
   if (hits.length === 1) return "principle:" + hits[0].subject;
 }
+
+// Resolve a proposed physical outcome separately from its upstream calculation.
+// A partial name is only a candidate: the response must state its applicability.
+export function outcomeSubject(claim: string, report: string) {
+  const words = (line: string) => " " + line.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() + " ";
+  const proposed = words(claim);
+  const context = words(report);
+  const hits = edition.filter(record => {
+    if (record.search.excluded.some(term => context.includes(" " + term + " "))) return false;
+    const name = record.subject.split("-").at(-1)!;
+    return proposed.includes(" " + name + " ");
+  });
+  return hits.length === 1 ? {subject:"principle:" + hits[0].subject, object:"function:" + hits[0].function} : undefined;
+}

@@ -128,10 +128,22 @@ async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof pr
       if (resolvedRequest) {
         const {title,detail,request,calculations,status} = resolvedRequest;
         const answer: ConsumerGuidance = {urgency:guidance.urgency,title,detail,sources:[]};
+        const pending = physics?.objectives?.find(objective => objective.status === "NOT_ESTABLISHED_BY_CALCULATION");
+        const evidence = status === "MISSING_EVIDENCE" && pending && input.retrieveOutcome
+          ? await input.retrieveOutcome(pending.question) : undefined;
+        if (evidence?.relation) {
+          const component = evidence.relation.subject.slice("principle:".length).replaceAll("-", " ");
+          const response = evidence.relation.object.slice("function:".length).replaceAll("-", " ");
+          answer.detail += " If this is the " + component + ", " + evidence.text;
+          answer.nextChecks = ["Have the shop verify that the component is actuated under the reported conditions and independently check its output (" + response + ") against the applicable service specification."];
+          answer.sources = [evidence.source];
+        }
         const combined = combineEngineeringCheck(answer, guidance);
         return {guidance:combined, trace:{
           ...(combined !== answer && {diagnosticCheckRetained:true}),
-          ...context, mode:"VERIFIED_INTERPRETATION", status, request, calculations, knowledge:[],
+          ...context, mode:"VERIFIED_INTERPRETATION", status, request, calculations, knowledge:evidence?.assertionIds ?? [],
+          ...(pending && {outcomeRecovery:{claim:pending.question,sourceRevision:evidence?.sourceRevision ?? null,
+            status:evidence ? "VERIFIED_CHECK" : "UNRESOLVED"}}),
           ...("objectives" in resolvedRequest ? {objectives:resolvedRequest.objectives} : {}),
           reason:status === "VALIDATED" ? "REQUESTED_RESULT_VERIFIED" : "REQUESTED_RESULT_WITHHELD",
         }, decision:"REASONED" as const, usage:undefined, issue:undefined, retryAt:undefined};

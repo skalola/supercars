@@ -55,3 +55,11 @@ test("corrected readings remain traceable without being offered as active operan
   assert.ok(input.readings.every((row: string[]) => row[2] !== "3 A"));
   assert.ok(input.conversation.includes(turns[0]));
 });
+
+test("outcome retrieval nominates distinct component functions and respects excluded applications", async () => {
+  const {outcomeSubject} = await import("../modules/mechanic-intelligence/domain/operating-principle-index");
+  assert.equal(outcomeSubject("the compressor pumps","compressor clutch input")?.object,"function:refrigerant-vapor-pressure-rise");
+  assert.equal(outcomeSubject("the thermostat regulates flow","coolant thermostat")?.object,"function:coolant-flow-regulation");
+  assert.equal(outcomeSubject("the compressor works","shop air compressor"),undefined);
+  assert.equal(outcomeSubject("the compressor and evaporator work","air conditioning"),undefined);
+});

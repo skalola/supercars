@@ -2,9 +2,12 @@ import "server-only";
 import { prepareVehicleReasoning } from "@/modules/intelligence-orchestration/application/reason-about-vehicle";
 import { MECHANIC_GENERAL_PROFILES } from "@/modules/mechanic-intelligence/domain/assistant-profiles";
 import {
+  adjacentPublished,
   cognitivePassages,
   lookupAgentKnowledge,
 } from "@/modules/mechanic-intelligence/infrastructure/knowledge/retrieval";
+
+import { outcomeSubject } from "@/modules/mechanic-intelligence/domain/operating-principle-index";
 
 export async function prepareSharedInquiry(
   turns: readonly string[],
@@ -33,6 +36,18 @@ export async function prepareSharedInquiry(
     const input = trial.input;
     input.passages = await cognitivePassages(input.observations, context);
     if (process.env.MECHANIC_KNOWLEDGE_GRAPH === "1") {
+      input.retrieveOutcome = async claim => {
+        const target = outcomeSubject(claim, input.observations.join(" "));
+        if (!target) return;
+        const edges = await adjacentPublished([target.subject], ["PRODUCES"], context);
+        input.retrievalOperations = telemetry.queries;
+        const applicable = edges.filter(edge => edge.operatingPrinciple && edge.object === target.object);
+        if (applicable.length !== 1) return;
+        const edge = applicable[0];
+        return {text:[edge.statement,...edge.conditions].join(" "), sourceRevision:edge.revision,
+          relation:{subject:edge.subject,predicate:edge.predicate,object:edge.object}, assertionIds:[edge.id],
+          source:{label:[edge.name, edge.revision, edge.locator].join(" · "), href:edge.locator.startsWith("https://") ? edge.locator : edge.url}};
+      };
       input.retrieveEvidence = async span => {
         const passages = await cognitivePassages([span], context);
         input.retrievalOperations = telemetry.queries;
