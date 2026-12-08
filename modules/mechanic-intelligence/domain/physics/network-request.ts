@@ -138,10 +138,18 @@ export function networkRequest(p: PhysicsProblem) {
     const multiple = text.match(
       /\b(two|three|four|[2-8])\s+(?:identical|equal)\s+resistors?\b/i,
     );
-    const count = multiple
+    // In “three 8 ohm resistors”, the count modifies the components
+    // and the measured quantity supplies the resistance of each one.
+    const first = resistors[0];
+    const turn = p.turns[first.turn];
+    const countedValue = /^\s+resistors\b/i.test(turn.slice(first.end))
+      ? /\b(two|three|four|[2-8])\s+$/i.exec(turn.slice(0, first.start))
+      : null;
+    const multiplicity = countedValue ?? multiple;
+    const count = multiplicity
       ? (({ two: 2, three: 3, four: 4 } as Record<string, number>)[
-          multiple[1].toLowerCase()
-        ] ?? Number(multiple[1]))
+          multiplicity[1].toLowerCase()
+        ] ?? Number(multiplicity[1]))
       : 0;
     const parts =
       resistors.length === 1 && count
@@ -303,7 +311,12 @@ export function networkRequest(p: PhysicsProblem) {
     : chain
       ? "The single unbranched path carries the same current through each resistor, so their resistances add."
       : "Currents through the connected branches balance at each internal node.";
-  const detail = `${evidence} Between ${positive} and ${reference}, solving the branch conductance equations gives ${title}. Node currents and power balance agree within the numerical tolerance. This assumes ideal linear DC resistors.`;
+  const branchAmps = solved.driven?.branches.map(b => b.amps);
+  const equalBranchCurrent = parallel && p.target === "current" && branchAmps?.length
+    && branchAmps.every(amps => amps === branchAmps[0])
+    ? ` Each of the ${graph.length} branches carries ${Number(branchAmps[0].toPrecision(9))} A.`
+    : "";
+  const detail = `${evidence}${equalBranchCurrent} Between ${positive} and ${reference}, solving the branch conductance equations gives ${title}. Node currents and power balance agree within the numerical tolerance. This assumes ideal linear DC resistors.`;
   return {
     title,
     detail,

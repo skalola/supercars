@@ -375,3 +375,15 @@ test("hydraulic lever provides a missing leaf alternative and composes source-bo
     assert.match(JSON.stringify(answer.calculations), /"piston-force","perpendicular-moment"/);
   }
 });
+
+test("counted resistors bind their shared value to each component", () => {
+  for (const [description, layout, expected] of [
+    ["Two 6 ohm resistors", "parallel", 4],
+    ["Three 8 ohm resistors", "parallel", 4.5],
+    ["Three 8 ohm resistors", "series", 0.5],
+  ] as const) {
+    const answer = resolveEngineeringRequest([`${description} are wired in ${layout} across 12 volts. What total current does the source supply?`], "SHOP");
+    assert.ok(answer);
+    assert.equal(answer.title, "Network input: " + expected + " A");
+  }
+});
