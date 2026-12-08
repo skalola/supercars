@@ -128,14 +128,21 @@ function differentTrimBanks(first: string, second: string) {
 
 export function unmatchedOperatingPoint(report: string, question: string) {
   const substituted = /\b(?:exchanged|swapped|interchanged)\b/i.test(report);
-  const jointChange = /\b(?:both )?(?:its |the )?([a-z]+) and (?:its |the )?([a-z]+) were (?:exchanged|swapped|interchanged) together\b/i.exec(report);
-  if (jointChange && jointChange[1] !== jointChange[2] && !/\b(?:separately|individually|then|later|without|never|not)\b/i.test(report)
-    && /\b(?:which|isolate|distinguish)\b/i.test(question) && /\b(?:moved|followed|shifted) to (?:(?:the )?other|(?:cylinder )?#?\d+)\b/i.test(report)) {
-    const changed = jointChange.slice(1, 3);
-    const attribution = interventionResult(["original", "other"], changed, {location:"other", changed:true});
-    if (attribution === "multiple-changes") return { topic:"MEASUREMENT" as const, urgency:"UNDETERMINED" as const,
-      title:"The exchange does not isolate an individual component",
-      detail:`The symptom moved after both the ${changed[0]} and ${changed[1]} were exchanged. Change one variable at a time under comparable conditions and track the symptom location before attributing it to either component.`, sources:[] };
+  const jointChange = /(?:^|[.;]\s*|\bboth\s+)(?:both )?(?:its |the )?([a-z][a-z-]*(?: [a-z][a-z-]*){0,2}?) and (?:its |the )?([a-z][a-z-]*(?: [a-z][a-z-]*){0,2}?) were (?:moved|exchanged|swapped|interchanged) together\b/i.exec(report);
+  if (jointChange && jointChange[1].toLowerCase() !== jointChange[2].toLowerCase() &&
+      /\b(?:which|isolate|distinguish)\b/i.test(question) &&
+      !/\b(?:separately|individually|then|later|without|never|not|didn't|didn’t|no longer)\b/i.test(report) &&
+      workshopReport(report).every(statement => statement.role === "observation")) {
+    const afterMove = report.slice(jointChange.index + jointChange[0].length);
+    const outcome = /\b(?:symptom|noise|vibration|misfire|fault|problem|rattle|knock)\s+(?:followed (?:them|both|the pair)|(?:moved|followed|shifted) to (?:(?:the )?(?:other|opposite)|(?:cylinder )?#?\d+))\b/i;
+    if (outcome.test(afterMove)) {
+      const changed = jointChange.slice(1, 3);
+      const attribution = interventionResult(["original", "other"], changed, {location:"other", changed:true});
+      if (attribution === "multiple-changes") return { topic:"MEASUREMENT" as const, urgency:"UNDETERMINED" as const,
+        testComparisonStatus:"INCOMPARABLE" as const,
+        title:"The exchange does not isolate an individual component",
+        detail:`The symptom followed the ${changed[0]} and ${changed[1]} together. Neither item is isolated. Have the shop vary one item at a time using an approved test under comparable conditions, and record whether the symptom follows it.`, sources:[] };
+    }
   }
 
   // Bind the observed operating state to the measurement assertion, independently
