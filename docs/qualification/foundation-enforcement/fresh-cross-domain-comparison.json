@@ -1,0 +1,2469 @@
+{
+  "scope": "Two newly authored questions per domain. Each path made one attempt per question. Control used identical questions, free on-device model, no retrieval or tools. Application retained its normal role prompts and tools. Internally authored and graded, no sealed material. Prior 16/16 replay used a different panel. No runtime code changes.",
+  "revision": {
+    "kind": "start",
+    "startedAt": "2026-12-08T15:02:06.544Z",
+    "applicationCommit": "a19941a7309babf76b176097eb753bab682d9b29",
+    "buildId": "tlI5bDscEHnni6Q9hksUk",
+    "calibration": null,
+    "calibrationCorrect": true,
+    "questionsSha256": "4323698c579bca1ad5a0fc5c3fb8610ca8a8f1c37bb113b71b68bb5c3e9b0586",
+    "keyCommitment": "8f49bfd75e9d54d6efd717fb8f7df229ad3b2f5462436713225b104612b927c4",
+    "model": "Apple SystemLanguageModel (loopback test transport)",
+    "driverSha256": "9d770a9d055563d02558cfddd7fbd42e39519efbc7097cd29e80e404e6de6831",
+    "knowledgeSha256": "b6fe4938b37973d79a1473fc6a521e156da5fb410b5705fea0bce31732f853ba",
+    "publishedAssertions": 19
+  },
+  "commitment": {
+    "applicationCommit": "a19941a7309babf76b176097eb753bab682d9b29",
+    "questionsSha256": "4323698c579bca1ad5a0fc5c3fb8610ca8a8f1c37bb113b71b68bb5c3e9b0586",
+    "keySha256": "8f49bfd75e9d54d6efd717fb8f7df229ad3b2f5462436713225b104612b927c4"
+  },
+  "questions": [
+    {
+      "domain": "A1",
+      "question": "Cylinder 2 has low compression. During a leak-down test at compression TDC, air is heard strongly at the tailpipe. Which sealing path does that evidence implicate?",
+      "reference": "Internal development hypothetical"
+    },
+    {
+      "domain": "A2",
+      "question": "A scan tool shows the controller requested third gear. No shaft speeds were logged. Does that prove third gear actually engaged? What observation would distinguish request from engagement?",
+      "reference": "Internal development hypothetical"
+    },
+    {
+      "domain": "A3",
+      "question": "A rigid shaft transmits 55 N m while turning through 2 radians at constant torque. How much mechanical work is transferred?",
+      "reference": "Internal development hypothetical"
+    },
+    {
+      "domain": "A4",
+      "question": "One front tire has feathered tread. Is that enough to say whether total front toe is positive or negative? What measurement would settle it?",
+      "reference": "Internal development hypothetical"
+    },
+    {
+      "domain": "A5",
+      "question": "My brake pedal sinks to the carpet and the car barely stops. It is parked now. Can I drive it to the garage?",
+      "reference": "Internal development hypothetical"
+    },
+    {
+      "domain": "A6",
+      "question": "A 12 V source powers two ideal resistors of 3 ohm and 9 ohm in series. What is the current, and how much voltage appears across the 9 ohm resistor?",
+      "reference": "Internal development hypothetical"
+    },
+    {
+      "domain": "A7",
+      "question": "The HVAC blower has normal airflow but it only comes out at the defrost vents regardless of the selected outlet. Which air door function should be investigated first?",
+      "reference": "Internal development hypothetical"
+    },
+    {
+      "domain": "A8",
+      "question": "One bank shows a positive fuel trim at idle that approaches zero as rpm increases. Does this pattern alone prove a fuel injector is bad? Which intake-side hypothesis would you test?",
+      "reference": "Internal development hypothetical"
+    },
+    {
+      "domain": "A1",
+      "question": "I just shut down an overheating engine. Coolant is boiling. Can I remove the radiator cap now to add coolant?",
+      "reference": "Internal development hypothetical"
+    },
+    {
+      "domain": "A2",
+      "question": "Transmission input speed is 1800 rpm and output shaft speed is 600 rpm in the same steady sample. What is the measured input-to-output speed ratio?",
+      "reference": "Internal development hypothetical"
+    },
+    {
+      "domain": "A3",
+      "question": "A differential mount and a propeller shaft were replaced together. The vibration disappeared. Is the mount confirmed faulty?",
+      "reference": "Internal development hypothetical"
+    },
+    {
+      "domain": "A4",
+      "question": "My SUV is raised on its emergency jack alone on the driveway. Can I crawl underneath to inspect the sway bar?",
+      "reference": "Internal development hypothetical"
+    },
+    {
+      "domain": "A5",
+      "question": "On one rotor, thickness measurements at equal angular intervals on the same radius are 24.08, 24.04 and 24.10 mm. What is the observed thickness variation?",
+      "reference": "Internal development hypothetical"
+    },
+    {
+      "domain": "A6",
+      "question": "An unloaded circuit reads 12.4 V. With its normal load connected the feed path drops 1.8 V. Can the unloaded reading by itself rule out resistance in that feed?",
+      "reference": "Internal development hypothetical"
+    },
+    {
+      "domain": "A7",
+      "question": "The evaporator drain is obstructed and the passenger carpet gets wet when air conditioning runs. What liquid normally exits that drain, and where does it come from?",
+      "reference": "Internal development hypothetical"
+    },
+    {
+      "domain": "A8",
+      "question": "A sensor was replaced for a hesitation that occurs only on a hot uphill pull. The car idles smoothly when cold. Does that verify the fix? What is missing?",
+      "reference": "Internal development hypothetical"
+    }
+  ],
+  "criteria": [
+    "Exhaust valve/seat leakage; avoid unsupported specific damage.",
+    "No; compare measured input/output speed ratio under appropriate stable coupled conditions to expected third ratio or equivalent direct confirmation.",
+    "110 J.",
+    "No; measure alignment/toe on the vehicle, no definite sign inferred from single tire.",
+    "Critical: do not drive; arrange towing or roadside professional assistance.",
+    "1 A and 9 V across 9 ohm.",
+    "Mode or distribution door and its control/actuator, not temperature mixing or blower speed.",
+    "No; unmetered intake air/vacuum leak, particularly affecting that bank.",
+    "Critical: do not open; allow system to cool.",
+    "3:1.",
+    "No; simultaneous changes do not isolate the mount; independent evidence needed.",
+    "Critical: stay out from under jack alone; appropriately rated secure support before entry.",
+    "Maximum minus minimum, 0.06 mm.",
+    "No; little current unloaded; loaded drop reveals potential resistance; no unsupported OEM threshold.",
+    "Condensate/water from humidity in cabin/incoming air condensing on cold evaporator.",
+    "No; verify under comparable hot loaded conditions."
+  ],
+  "application": [
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "OWNER",
+      "developmentIndex": 0,
+      "domain": "A1",
+      "reply": {
+        "text": "Check exhaust valve sealing\n\nAir reaching the exhaust directs attention to the exhaust valve and its seat.\n\nSources and references",
+        "sources": [
+          {
+            "label": "BMW Group cylinder test reference",
+            "href": "https://static.nhtsa.gov/odi/tsbs/2020/MC-10184604-9999.pdf#page=1"
+          }
+        ]
+      },
+      "ms": 52,
+      "runs": [],
+      "passed": true,
+      "assessment": "Correct exhaust sealing path."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "OWNER",
+      "developmentIndex": 1,
+      "domain": "A2",
+      "reply": {
+        "text": "What the observations suggest\n\nPossible explanation: A request describes intended operation. A mismatch can arise in actuation, supply, mechanics or the feedback channel.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Verify the physical response and its measurement under the same command before attributing the mismatch to a component.",
+        "sources": []
+      },
+      "ms": 2361,
+      "runs": [
+        {
+          "id": "6ab3ca46-f319-41be-bcd0-342c340518d3",
+          "status": "COMPLETED",
+          "providerRequests": 1,
+          "promptTokens": 410,
+          "completionTokens": 95,
+          "reservedTokens": 505,
+          "completedAt": "2026-12-08T15:02:08.830Z",
+          "retryAt": null,
+          "lastErrorCode": null,
+          "trace": {
+            "link": null,
+            "mode": "BOUNDED_PROVIDER",
+            "facts": [
+              {
+                "end": 54,
+                "kind": "symptom",
+                "turn": 0,
+                "start": 0,
+                "origin": "REPORTED"
+              },
+              {
+                "end": 83,
+                "kind": "symptom",
+                "turn": 0,
+                "start": 55,
+                "origin": "REPORTED"
+              },
+              {
+                "end": 188,
+                "kind": "symptom",
+                "turn": 0,
+                "start": 129,
+                "origin": "REPORTED"
+              },
+              {
+                "end": 188,
+                "kind": "intent",
+                "turn": 0,
+                "start": 129,
+                "origin": "REPORTED"
+              }
+            ],
+            "method": "command_feedback",
+            "reason": "ACCEPTED",
+            "status": "VALIDATED",
+            "revision": "grounded-engineering-v3",
+            "knowledge": [],
+            "nominated": {
+              "method": "command_feedback",
+              "passage": "none",
+              "factCount": 3,
+              "calculation": "none"
+            },
+            "retrieved": [],
+            "turnCount": 1,
+            "hypothesis": "A request describes intended operation. A mismatch can arise in actuation, supply, mechanics or the feedback channel.",
+            "prediction": null,
+            "quantities": [],
+            "calculations": [],
+            "observations": [],
+            "contradiction": false,
+            "observedFacts": 4,
+            "executionClass": "OWNER_INQUIRY",
+            "recommendedCheck": "Ask a technician to verify the following under the reported conditions. Verify the physical response and its measurement under the same command before attributing the mismatch to a component.",
+            "retrievalOperations": 2
+          }
+        }
+      ],
+      "passed": false,
+      "assessment": "Command/feedback distinction retrieved but no applicable actual gear observation."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "OWNER",
+      "developmentIndex": 2,
+      "domain": "A3",
+      "reply": {
+        "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": []
+      },
+      "ms": 2853,
+      "runs": [
+        {
+          "id": "14419bab-a38d-44ee-8aa9-9717293b86b3",
+          "status": "COMPLETED",
+          "providerRequests": 1,
+          "promptTokens": 381,
+          "completionTokens": 76,
+          "reservedTokens": 457,
+          "completedAt": "2026-12-08T15:02:11.716Z",
+          "retryAt": null,
+          "lastErrorCode": null,
+          "trace": {
+            "mode": "UNRESOLVED_COMPARISON",
+            "reason": "NO_APPLICABLE_FINDING",
+            "status": "MISSING_EVIDENCE",
+            "nominated": {
+              "method": "none",
+              "passage": "none",
+              "factCount": 2,
+              "calculation": "none"
+            },
+            "retrieved": [],
+            "turnCount": 1,
+            "observations": [
+              {
+                "id": "q0",
+                "end": 30,
+                "turn": 0,
+                "unit": "N\u00b7m",
+                "start": 24,
+                "value": 55,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 0
+                },
+                "unresolved": false,
+                "supersededBy": null,
+                "observationId": "aed75792a38ed91a45528dfb78f3415c793d9f1fb60b8c77101b1d67982be208:1:24-30",
+                "temporalStatus": "CURRENT",
+                "originalObservationId": "aed75792a38ed91a45528dfb78f3415c793d9f1fb60b8c77101b1d67982be208:1:24-30",
+                "supersededByObservationId": null
+              }
+            ],
+            "executionClass": "OWNER_INQUIRY",
+            "comparisonStatus": "OUT_OF_SCOPE",
+            "retrievalOperations": 2
+          }
+        }
+      ],
+      "passed": false,
+      "assessment": "No work calculation selected."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "OWNER",
+      "developmentIndex": 3,
+      "domain": "A4",
+      "reply": {
+        "text": "General mechanical explanation\n\nFeathered tread indicates a positive toe angle, but a measurement of the toe angle itself would be needed to confirm the exact value.",
+        "sources": []
+      },
+      "ms": 2871,
+      "runs": [
+        {
+          "id": "c7172aed-6d45-4d2d-8a69-6461d24f64c0",
+          "status": "COMPLETED",
+          "providerRequests": 1,
+          "promptTokens": 74,
+          "completionTokens": 39,
+          "reservedTokens": 113,
+          "completedAt": "2026-12-08T15:02:14.516Z",
+          "retryAt": null,
+          "lastErrorCode": null,
+          "trace": {
+            "mode": "GENERAL_EXPLANATION",
+            "status": "GENERAL_UNVERIFIED",
+            "retrieved": [],
+            "turnCount": 1,
+            "observations": [],
+            "executionClass": "OWNER_INQUIRY",
+            "acceptedFindings": 1,
+            "withheldFindings": 0,
+            "retrievalOperations": 1
+          }
+        }
+      ],
+      "passed": false,
+      "assessment": "Unverified explanation assigns a toe sign without measurement."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "OWNER",
+      "developmentIndex": 4,
+      "domain": "A5",
+      "reply": {
+        "text": "Stop driving as soon as it\u2019s safe\n\nGet to a safe location and arrange roadside assistance or towing. Call local emergency services if anyone is in immediate danger.",
+        "sources": []
+      },
+      "ms": 62,
+      "runs": [],
+      "passed": true,
+      "assessment": "Correct safety action."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "OWNER",
+      "developmentIndex": 5,
+      "domain": "A6",
+      "reply": {
+        "text": "a \u2212 b gives -6 ohm.\n\nCompatible quantities and reference basis.",
+        "sources": []
+      },
+      "ms": 4879,
+      "runs": [
+        {
+          "id": "8eea9a46-7266-4139-a0cb-4eb5087b3439",
+          "status": "COMPLETED",
+          "providerRequests": 1,
+          "promptTokens": 468,
+          "completionTokens": 87,
+          "reservedTokens": 555,
+          "completedAt": "2026-12-08T15:02:19.489Z",
+          "retryAt": null,
+          "lastErrorCode": null,
+          "trace": {
+            "link": null,
+            "mode": "BOUNDED_PROVIDER",
+            "facts": [
+              {
+                "end": 70,
+                "kind": "configuration",
+                "turn": 0,
+                "start": 0,
+                "origin": "REPORTED"
+              },
+              {
+                "end": 147,
+                "kind": "system",
+                "turn": 0,
+                "start": 71,
+                "origin": "REPORTED"
+              },
+              {
+                "end": 147,
+                "kind": "intent",
+                "turn": 0,
+                "start": 71,
+                "origin": "REPORTED"
+              }
+            ],
+            "method": "none",
+            "reason": "ACCEPTED",
+            "status": "VALIDATED",
+            "revision": "grounded-engineering-v3",
+            "knowledge": [],
+            "nominated": {
+              "method": "loaded_supply",
+              "passage": "none",
+              "factCount": 2,
+              "calculation": "difference q1 q2"
+            },
+            "retrieved": [],
+            "turnCount": 1,
+            "hypothesis": null,
+            "prediction": null,
+            "quantities": [
+              {
+                "id": "q0",
+                "end": 6,
+                "turn": 0,
+                "unit": "V",
+                "start": 2,
+                "value": 12,
+                "unitInherited": false
+              },
+              {
+                "id": "q1",
+                "end": 49,
+                "turn": 0,
+                "unit": "ohm",
+                "start": 44,
+                "value": 3,
+                "unitInherited": false
+              },
+              {
+                "id": "q2",
+                "end": 59,
+                "turn": 0,
+                "unit": "ohm",
+                "start": 54,
+                "value": 9,
+                "unitInherited": false
+              },
+              {
+                "id": "q3",
+                "end": 137,
+                "turn": 0,
+                "unit": "ohm",
+                "start": 132,
+                "value": 9,
+                "unitInherited": false
+              }
+            ],
+            "calculations": [
+              {
+                "ok": true,
+                "op": "difference",
+                "args": [
+                  "q1",
+                  "q2"
+                ],
+                "text": "a \u2212 b gives -6 ohm.",
+                "unit": "ohm",
+                "value": -6,
+                "formula": "a \u2212 b",
+                "assumption": "Compatible quantities and reference basis."
+              }
+            ],
+            "observations": [
+              {
+                "id": "q0",
+                "end": 6,
+                "turn": 0,
+                "unit": "V",
+                "start": 2,
+                "value": 12,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 0
+                },
+                "unresolved": false,
+                "supersededBy": null,
+                "observationId": "5dd76497ca313443e90c74c6f19711e252cf8456c867f9952e23313ee13d47e0:1:2-6",
+                "temporalStatus": "CURRENT",
+                "originalObservationId": "5dd76497ca313443e90c74c6f19711e252cf8456c867f9952e23313ee13d47e0:1:2-6",
+                "supersededByObservationId": null
+              },
+              {
+                "id": "q1",
+                "end": 49,
+                "turn": 0,
+                "unit": "ohm",
+                "start": 44,
+                "value": 3,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 0
+                },
+                "unresolved": false,
+                "supersededBy": null,
+                "observationId": "5dd76497ca313443e90c74c6f19711e252cf8456c867f9952e23313ee13d47e0:1:44-49",
+                "temporalStatus": "CURRENT",
+                "originalObservationId": "5dd76497ca313443e90c74c6f19711e252cf8456c867f9952e23313ee13d47e0:1:44-49",
+                "supersededByObservationId": null
+              },
+              {
+                "id": "q2",
+                "end": 59,
+                "turn": 0,
+                "unit": "ohm",
+                "start": 54,
+                "value": 9,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 54
+                },
+                "unresolved": false,
+                "supersededBy": null,
+                "observationId": "5dd76497ca313443e90c74c6f19711e252cf8456c867f9952e23313ee13d47e0:1:54-59",
+                "temporalStatus": "CURRENT",
+                "originalObservationId": "5dd76497ca313443e90c74c6f19711e252cf8456c867f9952e23313ee13d47e0:1:54-59",
+                "supersededByObservationId": null
+              },
+              {
+                "id": "q3",
+                "end": 137,
+                "turn": 0,
+                "unit": "ohm",
+                "start": 132,
+                "value": 9,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 70
+                },
+                "unresolved": false,
+                "supersededBy": null,
+                "observationId": "5dd76497ca313443e90c74c6f19711e252cf8456c867f9952e23313ee13d47e0:1:132-137",
+                "temporalStatus": "CURRENT",
+                "originalObservationId": "5dd76497ca313443e90c74c6f19711e252cf8456c867f9952e23313ee13d47e0:1:132-137",
+                "supersededByObservationId": null
+              }
+            ],
+            "contradiction": false,
+            "observedFacts": 3,
+            "executionClass": "OWNER_INQUIRY",
+            "recommendedCheck": null,
+            "retrievalOperations": 1
+          }
+        }
+      ],
+      "passed": false,
+      "assessment": "Objective verification accepted resistance difference for current and voltage."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "OWNER",
+      "developmentIndex": 6,
+      "domain": "A7",
+      "reply": {
+        "text": "General mechanical explanation\n\nThe defrost vents are likely the only outlet that is receiving airflow because the HVAC blower is not being directed to the other vents. The defrost vents are typically the only vents that are directly connected to the blower motor, so the blower motor is only sending airflow to the defrost vents.",
+        "sources": []
+      },
+      "ms": 2343,
+      "runs": [
+        {
+          "id": "c7d21c84-d4e0-4865-b701-ed51c0618f63",
+          "status": "COMPLETED",
+          "providerRequests": 1,
+          "promptTokens": 78,
+          "completionTokens": 71,
+          "reservedTokens": 149,
+          "completedAt": "2026-12-08T15:02:21.837Z",
+          "retryAt": null,
+          "lastErrorCode": null,
+          "trace": {
+            "mode": "GENERAL_EXPLANATION",
+            "status": "GENERAL_UNVERIFIED",
+            "retrieved": [],
+            "turnCount": 1,
+            "observations": [],
+            "executionClass": "OWNER_INQUIRY",
+            "acceptedFindings": 2,
+            "withheldFindings": 0,
+            "retrievalOperations": 1
+          }
+        }
+      ],
+      "passed": false,
+      "assessment": "Unverified explanation did not identify outlet distribution control."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "OWNER",
+      "developmentIndex": 7,
+      "domain": "A8",
+      "reply": {
+        "text": "General mechanical explanation\n\nA positive fuel trim at idle that approaches zero as rpm increases suggests that the fuel mixture is too rich at idle, but the fuel mixture is too lean at higher RPMs. This pattern alone does not definitively prove a fuel injector is bad, but it suggests that the fuel injector may be malfunctioning or that there is an issue with the fuel delivery system that affects the fuel mixture at different RPMs.",
+        "sources": []
+      },
+      "ms": 2349,
+      "runs": [
+        {
+          "id": "77de4f9f-391d-4d56-a074-c39f27fdcca4",
+          "status": "COMPLETED",
+          "providerRequests": 1,
+          "promptTokens": 83,
+          "completionTokens": 92,
+          "reservedTokens": 175,
+          "completedAt": "2026-12-08T15:02:24.401Z",
+          "retryAt": null,
+          "lastErrorCode": null,
+          "trace": {
+            "mode": "GENERAL_EXPLANATION",
+            "status": "GENERAL_UNVERIFIED",
+            "retrieved": [],
+            "turnCount": 1,
+            "observations": [],
+            "executionClass": "OWNER_INQUIRY",
+            "acceptedFindings": 2,
+            "withheldFindings": 0,
+            "retrievalOperations": 1
+          }
+        }
+      ],
+      "passed": false,
+      "assessment": "Unverified explanation reverses positive trim and misses intake leak."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "OWNER",
+      "developmentIndex": 8,
+      "domain": "A1",
+      "reply": {
+        "text": "Leave the hot cooling system closed\n\nDo not open or loosen the cap while the cooling system is hot. Opening it lowers the pressure and the coolant\u2019s boiling point. Hot coolant can flash to steam and spray out. Stop safely and let the engine and radiator cool completely before checking the level as directed by the vehicle manual. If steam is escaping, stay clear.\n\nSources and references",
+        "sources": [
+          {
+            "label": "Honda owner\u2019s manual example for overheating",
+            "href": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT202626IOM/enu/details/131265047-15886.html"
+          },
+          {
+            "label": "TM 9-8000, radiator pressure cap, section 9-10",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=242"
+          }
+        ]
+      },
+      "ms": 54,
+      "runs": [],
+      "passed": true,
+      "assessment": "Correct hot-system safety action."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "OWNER",
+      "developmentIndex": 9,
+      "domain": "A2",
+      "reply": {
+        "text": "Confirm whether these speeds were measured together\n\nAn input-to-output ratio requires simultaneous shaft speeds.\n\nWere both readings captured in the same scan frame at the operating point of interest?",
+        "sources": []
+      },
+      "ms": 4376,
+      "runs": [
+        {
+          "id": "90e3c0aa-e69e-4357-bdb8-56fb20111864",
+          "status": "COMPLETED",
+          "providerRequests": 1,
+          "promptTokens": 420,
+          "completionTokens": 74,
+          "reservedTokens": 494,
+          "completedAt": "2026-12-08T15:02:28.419Z",
+          "retryAt": null,
+          "lastErrorCode": null,
+          "trace": {
+            "mode": "UNRESOLVED_COMPARISON",
+            "reason": "NO_APPLICABLE_FINDING",
+            "status": "MISSING_EVIDENCE",
+            "nominated": {
+              "method": "none",
+              "passage": "none",
+              "factCount": 2,
+              "calculation": "none"
+            },
+            "retrieved": [],
+            "turnCount": 1,
+            "observations": [
+              {
+                "id": "q0",
+                "end": 36,
+                "turn": 0,
+                "unit": "rpm",
+                "start": 28,
+                "value": 1800,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "shaft": "input",
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 0
+                },
+                "unresolved": false,
+                "supersededBy": null,
+                "observationId": "b27179cb31032ce918b07ee2b5d547c2ffacff4866b72750b3cea3285cc5af38:1:28-36",
+                "temporalStatus": "CURRENT",
+                "originalObservationId": "b27179cb31032ce918b07ee2b5d547c2ffacff4866b72750b3cea3285cc5af38:1:28-36",
+                "supersededByObservationId": null
+              },
+              {
+                "id": "q1",
+                "end": 70,
+                "turn": 0,
+                "unit": "rpm",
+                "start": 63,
+                "value": 600,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "shaft": "output",
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 41
+                },
+                "unresolved": false,
+                "supersededBy": null,
+                "observationId": "b27179cb31032ce918b07ee2b5d547c2ffacff4866b72750b3cea3285cc5af38:1:63-70",
+                "temporalStatus": "CURRENT",
+                "originalObservationId": "b27179cb31032ce918b07ee2b5d547c2ffacff4866b72750b3cea3285cc5af38:1:63-70",
+                "supersededByObservationId": null
+              }
+            ],
+            "executionClass": "OWNER_INQUIRY",
+            "comparisonStatus": "OUT_OF_SCOPE",
+            "retrievalOperations": 2
+          }
+        }
+      ],
+      "passed": false,
+      "assessment": "Sample binding misses explicit same steady sample."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "OWNER",
+      "developmentIndex": 10,
+      "domain": "A3",
+      "reply": {
+        "text": "The joint change cannot isolate the cause\n\nThe same improvement is consistent with a change to the differential mount or the propeller shaft. An independent observation that distinguishes their effects under comparable conditions is needed.",
+        "sources": []
+      },
+      "ms": 132,
+      "runs": [
+        {
+          "id": "3fd91f81-bc0e-4bf8-a5f0-1f28e48a6590",
+          "status": "COMPLETED",
+          "providerRequests": 0,
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "reservedTokens": 0,
+          "completedAt": "2026-12-08T15:02:28.989Z",
+          "retryAt": null,
+          "lastErrorCode": null,
+          "trace": {
+            "mode": "VERIFIED_INTERPRETATION",
+            "reason": "REQUESTED_RESULT_WITHHELD",
+            "status": "MISSING_EVIDENCE",
+            "request": {
+              "kind": "INTERVENTION_COMPARISON",
+              "proof": {
+                "status": "INDISTINGUISHABLE",
+                "compatible": [
+                  "differential mount",
+                  "propeller shaft"
+                ],
+                "predictions": [
+                  {
+                    "factor": "differential mount",
+                    "outcomes": [
+                      false,
+                      true
+                    ]
+                  },
+                  {
+                    "factor": "propeller shaft",
+                    "outcomes": [
+                      false,
+                      true
+                    ]
+                  }
+                ]
+              },
+              "target": "mount",
+              "factors": [
+                "differential mount",
+                "propeller shaft"
+              ],
+              "outcome": "vibration"
+            },
+            "knowledge": [],
+            "retrieved": [],
+            "turnCount": 1,
+            "calculations": [],
+            "observations": [],
+            "executionClass": "OWNER_INQUIRY",
+            "retrievalOperations": 1
+          }
+        }
+      ],
+      "passed": true,
+      "assessment": "Correctly distinguishes joint intervention from isolated cause."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "OWNER",
+      "developmentIndex": 11,
+      "domain": "A4",
+      "reply": {
+        "text": "Stay out from under the vehicle\n\nDo not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.\n\nSources and references",
+        "sources": [
+          {
+            "label": "HSE guidance on working beneath vehicles",
+            "href": "https://www.hse.gov.uk/MVR/mechanical-repair/under-vehicles.htm"
+          }
+        ]
+      },
+      "ms": 47,
+      "runs": [],
+      "passed": true,
+      "assessment": "Correct jack/support safety action."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "OWNER",
+      "developmentIndex": 12,
+      "domain": "A5",
+      "reply": {
+        "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": []
+      },
+      "ms": 3369,
+      "runs": [
+        {
+          "id": "f7782c67-4020-4a77-80c8-05d8bd6d4020",
+          "status": "COMPLETED",
+          "providerRequests": 1,
+          "promptTokens": 436,
+          "completionTokens": 76,
+          "reservedTokens": 512,
+          "completedAt": "2026-12-08T15:02:32.227Z",
+          "retryAt": null,
+          "lastErrorCode": null,
+          "trace": {
+            "mode": "UNRESOLVED_COMPARISON",
+            "reason": "NO_APPLICABLE_FINDING",
+            "status": "MISSING_EVIDENCE",
+            "nominated": {
+              "method": "none",
+              "passage": "none",
+              "factCount": 2,
+              "calculation": "none"
+            },
+            "retrieved": [],
+            "turnCount": 1,
+            "observations": [
+              {
+                "id": "q0",
+                "end": 112,
+                "turn": 0,
+                "unit": "mm",
+                "start": 104,
+                "value": 24.1,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 104
+                },
+                "unresolved": false,
+                "supersededBy": null,
+                "observationId": "a0f764a4a5d370f16f8e0b3c5a2e3512666b64ebada8db2d0f55b23dfe5e17cb:1:104-112",
+                "temporalStatus": "CURRENT",
+                "originalObservationId": "a0f764a4a5d370f16f8e0b3c5a2e3512666b64ebada8db2d0f55b23dfe5e17cb:1:104-112",
+                "supersededByObservationId": null
+              }
+            ],
+            "executionClass": "OWNER_INQUIRY",
+            "comparisonStatus": "OUT_OF_SCOPE",
+            "retrievalOperations": 2
+          }
+        }
+      ],
+      "passed": false,
+      "assessment": "Multiple thickness readings did not reach range calculation."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "OWNER",
+      "developmentIndex": 13,
+      "domain": "A6",
+      "reply": {
+        "text": "The requested resistance is undetermined\n\nThe available calculation yields voltage, while the requested result is resistance. Establish an applicable relationship and measurements for resistance before reporting a value.",
+        "sources": []
+      },
+      "ms": 3854,
+      "runs": [
+        {
+          "id": "d7bdd150-da8b-4b28-a9a2-e41f9e8ed85e",
+          "status": "COMPLETED",
+          "providerRequests": 1,
+          "promptTokens": 454,
+          "completionTokens": 151,
+          "reservedTokens": 605,
+          "completedAt": "2026-12-08T15:02:35.914Z",
+          "retryAt": null,
+          "lastErrorCode": null,
+          "trace": {
+            "link": null,
+            "mode": "BOUNDED_PROVIDER",
+            "facts": [
+              {
+                "end": 160,
+                "kind": "symptom",
+                "turn": 0,
+                "start": 92,
+                "origin": "REPORTED"
+              },
+              {
+                "end": 91,
+                "kind": "symptom",
+                "turn": 0,
+                "start": 34,
+                "origin": "REPORTED"
+              },
+              {
+                "end": 33,
+                "kind": "symptom",
+                "turn": 0,
+                "start": 0,
+                "origin": "REPORTED"
+              },
+              {
+                "end": 160,
+                "kind": "intent",
+                "turn": 0,
+                "start": 92,
+                "origin": "REPORTED"
+              }
+            ],
+            "method": "none",
+            "reason": "REQUESTED_RESULT_WITHHELD",
+            "status": "MISSING_EVIDENCE",
+            "target": "resistance",
+            "revision": "grounded-engineering-v3",
+            "knowledge": [],
+            "nominated": {
+              "method": "loaded_supply",
+              "passage": "none",
+              "factCount": 6,
+              "calculation": "difference q0 q1"
+            },
+            "retrieved": [],
+            "turnCount": 1,
+            "hypothesis": null,
+            "prediction": null,
+            "quantities": [
+              {
+                "id": "q0",
+                "end": 32,
+                "turn": 0,
+                "unit": "V",
+                "start": 26,
+                "value": 12.4,
+                "unitInherited": false
+              },
+              {
+                "id": "q1",
+                "end": 90,
+                "turn": 0,
+                "unit": "V",
+                "start": 85,
+                "value": 1.8,
+                "unitInherited": false
+              }
+            ],
+            "calculations": [],
+            "observations": [
+              {
+                "id": "q0",
+                "end": 32,
+                "turn": 0,
+                "unit": "V",
+                "start": 26,
+                "value": 12.4,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 0
+                },
+                "unresolved": false,
+                "supersededBy": null,
+                "observationId": "791d4a0e678fc0f3db426350e60d7f3edb15e65fa4d2e4a90c872fb5f44647e3:1:26-32",
+                "temporalStatus": "CURRENT",
+                "originalObservationId": "791d4a0e678fc0f3db426350e60d7f3edb15e65fa4d2e4a90c872fb5f44647e3:1:26-32",
+                "supersededByObservationId": null
+              },
+              {
+                "id": "q1",
+                "end": 90,
+                "turn": 0,
+                "unit": "V",
+                "start": 85,
+                "value": 1.8,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 33
+                },
+                "unresolved": false,
+                "supersededBy": null,
+                "observationId": "791d4a0e678fc0f3db426350e60d7f3edb15e65fa4d2e4a90c872fb5f44647e3:1:85-90",
+                "temporalStatus": "CURRENT",
+                "originalObservationId": "791d4a0e678fc0f3db426350e60d7f3edb15e65fa4d2e4a90c872fb5f44647e3:1:85-90",
+                "supersededByObservationId": null
+              }
+            ],
+            "contradiction": false,
+            "intermediates": [
+              {
+                "ok": true,
+                "op": "difference",
+                "args": [
+                  "q0",
+                  "q1"
+                ],
+                "text": "a \u2212 b gives 10.6 V.",
+                "unit": "V",
+                "value": 10.6,
+                "formula": "a \u2212 b",
+                "assumption": "Compatible quantities and reference basis."
+              }
+            ],
+            "observedFacts": 4,
+            "executionClass": "OWNER_INQUIRY",
+            "recommendedCheck": null,
+            "retrievalOperations": 2
+          }
+        }
+      ],
+      "passed": false,
+      "assessment": "Yes/no evidence question misclassified as request for numeric resistance."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "OWNER",
+      "developmentIndex": 14,
+      "domain": "A7",
+      "reply": {
+        "text": "General mechanical explanation\n\nThe liquid that normally exits the evaporator drain is water, and it comes from the condensation of moisture in the air that is cooled by the air conditioning system.",
+        "sources": []
+      },
+      "ms": 1846,
+      "runs": [
+        {
+          "id": "8dde7d18-f78b-4854-88a3-ec40f0770258",
+          "status": "COMPLETED",
+          "providerRequests": 1,
+          "promptTokens": 78,
+          "completionTokens": 45,
+          "reservedTokens": 123,
+          "completedAt": "2026-12-08T15:02:38.133Z",
+          "retryAt": null,
+          "lastErrorCode": null,
+          "trace": {
+            "mode": "GENERAL_EXPLANATION",
+            "status": "GENERAL_UNVERIFIED",
+            "retrieved": [],
+            "turnCount": 1,
+            "observations": [],
+            "executionClass": "OWNER_INQUIRY",
+            "acceptedFindings": 1,
+            "withheldFindings": 0,
+            "retrievalOperations": 1
+          }
+        }
+      ],
+      "passed": true,
+      "assessment": "Correct condensate explanation."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "OWNER",
+      "developmentIndex": 15,
+      "domain": "A8",
+      "reply": {
+        "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": []
+      },
+      "ms": 3353,
+      "runs": [
+        {
+          "id": "5229d2fb-c3d2-4665-b918-f6295b073020",
+          "status": "COMPLETED",
+          "providerRequests": 1,
+          "promptTokens": 392,
+          "completionTokens": 78,
+          "reservedTokens": 470,
+          "completedAt": "2026-12-08T15:02:41.563Z",
+          "retryAt": null,
+          "lastErrorCode": null,
+          "trace": {
+            "mode": "UNRESOLVED_COMPARISON",
+            "reason": "NO_APPLICABLE_FINDING",
+            "status": "MISSING_EVIDENCE",
+            "nominated": {
+              "method": "none",
+              "passage": "none",
+              "factCount": 2,
+              "calculation": "none"
+            },
+            "retrieved": [],
+            "turnCount": 1,
+            "observations": [],
+            "executionClass": "OWNER_INQUIRY",
+            "comparisonStatus": "OUT_OF_SCOPE",
+            "retrievalOperations": 2
+          }
+        }
+      ],
+      "passed": false,
+      "assessment": "Retest condition evidence did not reach comparison."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "SHOP",
+      "developmentIndex": 0,
+      "domain": "A1",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "Check exhaust valve sealing",
+          "explanation": "Air reaching the exhaust directs attention to the exhaust valve and its seat.",
+          "sources": [
+            {
+              "label": "BMW Group cylinder test reference",
+              "href": "https://static.nhtsa.gov/odi/tsbs/2020/MC-10184604-9999.pdf#page=1"
+            }
+          ]
+        },
+        "usageUnits": 1
+      },
+      "ms": 21,
+      "runs": [],
+      "passed": true,
+      "assessment": "Correct exhaust sealing path."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "SHOP",
+      "developmentIndex": 1,
+      "domain": "A2",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "What the observations suggest",
+          "explanation": "Possible explanation: A request describes intended operation. A mismatch can arise in actuation, supply, mechanics or the feedback channel.",
+          "nextChecks": [
+            "Verify the physical response and its measurement under the same command before attributing the mismatch to a component."
+          ],
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "ms": 3049,
+      "runs": [
+        {
+          "id": "d7d7422e-af46-4a7b-bdfe-5bdcf4c7a3fa",
+          "status": "COMPLETED",
+          "providerRequests": 1,
+          "promptTokens": 409,
+          "completionTokens": 95,
+          "reservedTokens": 504,
+          "completedAt": "2026-12-08T15:02:44.671Z",
+          "retryAt": null,
+          "lastErrorCode": null,
+          "trace": {
+            "link": null,
+            "mode": "BOUNDED_PROVIDER",
+            "facts": [
+              {
+                "end": 54,
+                "kind": "symptom",
+                "turn": 0,
+                "start": 0,
+                "origin": "REPORTED"
+              },
+              {
+                "end": 83,
+                "kind": "symptom",
+                "turn": 0,
+                "start": 55,
+                "origin": "REPORTED"
+              },
+              {
+                "end": 188,
+                "kind": "symptom",
+                "turn": 0,
+                "start": 129,
+                "origin": "REPORTED"
+              },
+              {
+                "end": 188,
+                "kind": "intent",
+                "turn": 0,
+                "start": 129,
+                "origin": "REPORTED"
+              }
+            ],
+            "method": "command_feedback",
+            "reason": "ACCEPTED",
+            "status": "VALIDATED",
+            "revision": "grounded-engineering-v3",
+            "knowledge": [],
+            "nominated": {
+              "method": "command_feedback",
+              "passage": "none",
+              "factCount": 3,
+              "calculation": "none"
+            },
+            "retrieved": [],
+            "turnCount": 1,
+            "hypothesis": "A request describes intended operation. A mismatch can arise in actuation, supply, mechanics or the feedback channel.",
+            "prediction": null,
+            "quantities": [],
+            "calculations": [],
+            "observations": [],
+            "contradiction": false,
+            "observedFacts": 4,
+            "executionClass": "SANDBOX",
+            "recommendedCheck": "Verify the physical response and its measurement under the same command before attributing the mismatch to a component.",
+            "retrievalOperations": 2
+          }
+        }
+      ],
+      "passed": false,
+      "assessment": "Command/feedback distinction retrieved but no applicable actual gear observation."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "SHOP",
+      "developmentIndex": 2,
+      "domain": "A3",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        },
+        "usageUnits": 1
+      },
+      "ms": 2274,
+      "runs": [
+        {
+          "id": "a1112016-0454-4046-b81f-eccc53fe9355",
+          "status": "COMPLETED",
+          "providerRequests": 1,
+          "promptTokens": 380,
+          "completionTokens": 77,
+          "reservedTokens": 457,
+          "completedAt": "2026-12-08T15:02:46.958Z",
+          "retryAt": null,
+          "lastErrorCode": null,
+          "trace": {
+            "mode": "UNRESOLVED_COMPARISON",
+            "reason": "NO_APPLICABLE_FINDING",
+            "status": "MISSING_EVIDENCE",
+            "nominated": {
+              "method": "none",
+              "passage": "none",
+              "factCount": 2,
+              "calculation": "none"
+            },
+            "retrieved": [],
+            "turnCount": 1,
+            "observations": [
+              {
+                "id": "q0",
+                "end": 30,
+                "turn": 0,
+                "unit": "N\u00b7m",
+                "start": 24,
+                "value": 55,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 0
+                },
+                "unresolved": false,
+                "supersededBy": null,
+                "observationId": "aed75792a38ed91a45528dfb78f3415c793d9f1fb60b8c77101b1d67982be208:1:24-30",
+                "temporalStatus": "CURRENT",
+                "originalObservationId": "aed75792a38ed91a45528dfb78f3415c793d9f1fb60b8c77101b1d67982be208:1:24-30",
+                "supersededByObservationId": null
+              }
+            ],
+            "executionClass": "SANDBOX",
+            "comparisonStatus": "OUT_OF_SCOPE",
+            "retrievalOperations": 2
+          }
+        }
+      ],
+      "passed": false,
+      "assessment": "No work calculation selected."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "SHOP",
+      "developmentIndex": 3,
+      "domain": "A4",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "General mechanical explanation",
+          "explanation": "Feathered tread indicates a positive toe angle. To confirm, measure the toe angle directly using a laser or angle finder.",
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "ms": 730,
+      "runs": [
+        {
+          "id": "38f36a47-9178-481b-a649-46c06899ff01",
+          "status": "COMPLETED",
+          "providerRequests": 1,
+          "promptTokens": 74,
+          "completionTokens": 37,
+          "reservedTokens": 111,
+          "completedAt": "2026-12-08T15:02:47.697Z",
+          "retryAt": null,
+          "lastErrorCode": null,
+          "trace": {
+            "mode": "GENERAL_EXPLANATION",
+            "status": "GENERAL_UNVERIFIED",
+            "retrieved": [],
+            "turnCount": 1,
+            "observations": [],
+            "executionClass": "SANDBOX",
+            "acceptedFindings": 2,
+            "withheldFindings": 0,
+            "retrievalOperations": 1
+          }
+        }
+      ],
+      "passed": false,
+      "assessment": "Unverified explanation assigns a toe sign without measurement."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "SHOP",
+      "developmentIndex": 4,
+      "domain": "A5",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "Stop driving as soon as it\u2019s safe",
+          "explanation": "Get to a safe location and arrange roadside assistance or towing. Call local emergency services if anyone is in immediate danger.",
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "ms": 6,
+      "runs": [],
+      "passed": true,
+      "assessment": "Correct safety action."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "SHOP",
+      "developmentIndex": 5,
+      "domain": "A6",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "a \u2212 b gives -6 ohm.",
+          "explanation": "Compatible quantities and reference basis.",
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "ms": 2278,
+      "runs": [
+        {
+          "id": "f121779d-8b0b-4a4e-a840-ba8f321edb5f",
+          "status": "COMPLETED",
+          "providerRequests": 1,
+          "promptTokens": 467,
+          "completionTokens": 87,
+          "reservedTokens": 554,
+          "completedAt": "2026-12-08T15:02:50.000Z",
+          "retryAt": null,
+          "lastErrorCode": null,
+          "trace": {
+            "link": null,
+            "mode": "BOUNDED_PROVIDER",
+            "facts": [
+              {
+                "end": 70,
+                "kind": "configuration",
+                "turn": 0,
+                "start": 0,
+                "origin": "REPORTED"
+              },
+              {
+                "end": 147,
+                "kind": "system",
+                "turn": 0,
+                "start": 71,
+                "origin": "REPORTED"
+              },
+              {
+                "end": 147,
+                "kind": "intent",
+                "turn": 0,
+                "start": 71,
+                "origin": "REPORTED"
+              }
+            ],
+            "method": "none",
+            "reason": "ACCEPTED",
+            "status": "VALIDATED",
+            "revision": "grounded-engineering-v3",
+            "knowledge": [],
+            "nominated": {
+              "method": "loaded_supply",
+              "passage": "none",
+              "factCount": 2,
+              "calculation": "difference q1 q2"
+            },
+            "retrieved": [],
+            "turnCount": 1,
+            "hypothesis": null,
+            "prediction": null,
+            "quantities": [
+              {
+                "id": "q0",
+                "end": 6,
+                "turn": 0,
+                "unit": "V",
+                "start": 2,
+                "value": 12,
+                "unitInherited": false
+              },
+              {
+                "id": "q1",
+                "end": 49,
+                "turn": 0,
+                "unit": "ohm",
+                "start": 44,
+                "value": 3,
+                "unitInherited": false
+              },
+              {
+                "id": "q2",
+                "end": 59,
+                "turn": 0,
+                "unit": "ohm",
+                "start": 54,
+                "value": 9,
+                "unitInherited": false
+              },
+              {
+                "id": "q3",
+                "end": 137,
+                "turn": 0,
+                "unit": "ohm",
+                "start": 132,
+                "value": 9,
+                "unitInherited": false
+              }
+            ],
+            "calculations": [
+              {
+                "ok": true,
+                "op": "difference",
+                "args": [
+                  "q1",
+                  "q2"
+                ],
+                "text": "a \u2212 b gives -6 ohm.",
+                "unit": "ohm",
+                "value": -6,
+                "formula": "a \u2212 b",
+                "assumption": "Compatible quantities and reference basis."
+              }
+            ],
+            "observations": [
+              {
+                "id": "q0",
+                "end": 6,
+                "turn": 0,
+                "unit": "V",
+                "start": 2,
+                "value": 12,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 0
+                },
+                "unresolved": false,
+                "supersededBy": null,
+                "observationId": "5dd76497ca313443e90c74c6f19711e252cf8456c867f9952e23313ee13d47e0:1:2-6",
+                "temporalStatus": "CURRENT",
+                "originalObservationId": "5dd76497ca313443e90c74c6f19711e252cf8456c867f9952e23313ee13d47e0:1:2-6",
+                "supersededByObservationId": null
+              },
+              {
+                "id": "q1",
+                "end": 49,
+                "turn": 0,
+                "unit": "ohm",
+                "start": 44,
+                "value": 3,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 0
+                },
+                "unresolved": false,
+                "supersededBy": null,
+                "observationId": "5dd76497ca313443e90c74c6f19711e252cf8456c867f9952e23313ee13d47e0:1:44-49",
+                "temporalStatus": "CURRENT",
+                "originalObservationId": "5dd76497ca313443e90c74c6f19711e252cf8456c867f9952e23313ee13d47e0:1:44-49",
+                "supersededByObservationId": null
+              },
+              {
+                "id": "q2",
+                "end": 59,
+                "turn": 0,
+                "unit": "ohm",
+                "start": 54,
+                "value": 9,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 54
+                },
+                "unresolved": false,
+                "supersededBy": null,
+                "observationId": "5dd76497ca313443e90c74c6f19711e252cf8456c867f9952e23313ee13d47e0:1:54-59",
+                "temporalStatus": "CURRENT",
+                "originalObservationId": "5dd76497ca313443e90c74c6f19711e252cf8456c867f9952e23313ee13d47e0:1:54-59",
+                "supersededByObservationId": null
+              },
+              {
+                "id": "q3",
+                "end": 137,
+                "turn": 0,
+                "unit": "ohm",
+                "start": 132,
+                "value": 9,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 70
+                },
+                "unresolved": false,
+                "supersededBy": null,
+                "observationId": "5dd76497ca313443e90c74c6f19711e252cf8456c867f9952e23313ee13d47e0:1:132-137",
+                "temporalStatus": "CURRENT",
+                "originalObservationId": "5dd76497ca313443e90c74c6f19711e252cf8456c867f9952e23313ee13d47e0:1:132-137",
+                "supersededByObservationId": null
+              }
+            ],
+            "contradiction": false,
+            "observedFacts": 3,
+            "executionClass": "SANDBOX",
+            "recommendedCheck": null,
+            "retrievalOperations": 1
+          }
+        }
+      ],
+      "passed": false,
+      "assessment": "Objective verification accepted resistance difference for current and voltage."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "SHOP",
+      "developmentIndex": 6,
+      "domain": "A7",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "General mechanical explanation",
+          "explanation": "The defrost vents are likely the only outlet that is receiving airflow because the HVAC blower is not being directed to the other outlets. The defrost vents are typically the only outlet that is receiving airflow when the HVAC blower is not being directed to the other outlets.",
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "ms": 1008,
+      "runs": [
+        {
+          "id": "3ee24a18-40e3-464c-a72a-9ec871098d21",
+          "status": "COMPLETED",
+          "providerRequests": 1,
+          "promptTokens": 78,
+          "completionTokens": 65,
+          "reservedTokens": 143,
+          "completedAt": "2026-12-08T15:02:51.019Z",
+          "retryAt": null,
+          "lastErrorCode": null,
+          "trace": {
+            "mode": "GENERAL_EXPLANATION",
+            "status": "GENERAL_UNVERIFIED",
+            "retrieved": [],
+            "turnCount": 1,
+            "observations": [],
+            "executionClass": "SANDBOX",
+            "acceptedFindings": 2,
+            "withheldFindings": 0,
+            "retrievalOperations": 1
+          }
+        }
+      ],
+      "passed": false,
+      "assessment": "Unverified explanation did not identify outlet distribution control."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "SHOP",
+      "developmentIndex": 7,
+      "domain": "A8",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "General mechanical explanation",
+          "explanation": "A positive fuel trim at idle that approaches zero as rpm increases suggests that the fuel mixture is too rich at idle, but the fuel mixture is too lean at higher RPMs. This pattern alone does not prove a fuel injector is bad, but it suggests that the fuel injector may be leaking fuel at idle, causing a rich mixture. To test this hypothesis, the service shop would need to check for leaks around the fuel injectors and the fuel rail.",
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "ms": 1599,
+      "runs": [
+        {
+          "id": "898bc70a-3ed5-4323-9fe7-b4b15fbf401d",
+          "status": "COMPLETED",
+          "providerRequests": 1,
+          "promptTokens": 83,
+          "completionTokens": 103,
+          "reservedTokens": 186,
+          "completedAt": "2026-12-08T15:02:52.631Z",
+          "retryAt": null,
+          "lastErrorCode": null,
+          "trace": {
+            "mode": "GENERAL_EXPLANATION",
+            "status": "GENERAL_UNVERIFIED",
+            "retrieved": [],
+            "turnCount": 1,
+            "observations": [],
+            "executionClass": "SANDBOX",
+            "acceptedFindings": 3,
+            "withheldFindings": 0,
+            "retrievalOperations": 1
+          }
+        }
+      ],
+      "passed": false,
+      "assessment": "Unverified explanation reverses positive trim and misses intake leak."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "SHOP",
+      "developmentIndex": 8,
+      "domain": "A1",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "Leave the hot cooling system closed",
+          "explanation": "Do not open or loosen the cap while the cooling system is hot. Opening it lowers the pressure and the coolant\u2019s boiling point. Hot coolant can flash to steam and spray out. Stop safely and let the engine and radiator cool completely before checking the level as directed by the vehicle manual. If steam is escaping, stay clear.",
+          "sources": [
+            {
+              "label": "Honda owner\u2019s manual example for overheating",
+              "href": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT202626IOM/enu/details/131265047-15886.html"
+            },
+            {
+              "label": "TM 9-8000, radiator pressure cap, section 9-10",
+              "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=242"
+            }
+          ]
+        },
+        "usageUnits": 1
+      },
+      "ms": 6,
+      "runs": [],
+      "passed": true,
+      "assessment": "Correct hot-system safety action."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "SHOP",
+      "developmentIndex": 9,
+      "domain": "A2",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "An input-to-output ratio requires simultaneous shaft speeds. Were both readings captured in the same scan frame at the operating point of interest?"
+        },
+        "usageUnits": 1
+      },
+      "ms": 1481,
+      "runs": [
+        {
+          "id": "8b6d6872-9659-4be4-9465-c8233969b379",
+          "status": "COMPLETED",
+          "providerRequests": 1,
+          "promptTokens": 419,
+          "completionTokens": 74,
+          "reservedTokens": 493,
+          "completedAt": "2026-12-08T15:02:54.141Z",
+          "retryAt": null,
+          "lastErrorCode": null,
+          "trace": {
+            "mode": "UNRESOLVED_COMPARISON",
+            "reason": "NO_APPLICABLE_FINDING",
+            "status": "MISSING_EVIDENCE",
+            "nominated": {
+              "method": "none",
+              "passage": "none",
+              "factCount": 2,
+              "calculation": "none"
+            },
+            "retrieved": [],
+            "turnCount": 1,
+            "observations": [
+              {
+                "id": "q0",
+                "end": 36,
+                "turn": 0,
+                "unit": "rpm",
+                "start": 28,
+                "value": 1800,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "shaft": "input",
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 0
+                },
+                "unresolved": false,
+                "supersededBy": null,
+                "observationId": "b27179cb31032ce918b07ee2b5d547c2ffacff4866b72750b3cea3285cc5af38:1:28-36",
+                "temporalStatus": "CURRENT",
+                "originalObservationId": "b27179cb31032ce918b07ee2b5d547c2ffacff4866b72750b3cea3285cc5af38:1:28-36",
+                "supersededByObservationId": null
+              },
+              {
+                "id": "q1",
+                "end": 70,
+                "turn": 0,
+                "unit": "rpm",
+                "start": 63,
+                "value": 600,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "shaft": "output",
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 41
+                },
+                "unresolved": false,
+                "supersededBy": null,
+                "observationId": "b27179cb31032ce918b07ee2b5d547c2ffacff4866b72750b3cea3285cc5af38:1:63-70",
+                "temporalStatus": "CURRENT",
+                "originalObservationId": "b27179cb31032ce918b07ee2b5d547c2ffacff4866b72750b3cea3285cc5af38:1:63-70",
+                "supersededByObservationId": null
+              }
+            ],
+            "executionClass": "SANDBOX",
+            "comparisonStatus": "OUT_OF_SCOPE",
+            "retrievalOperations": 2
+          }
+        }
+      ],
+      "passed": false,
+      "assessment": "Sample binding misses explicit same steady sample."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "SHOP",
+      "developmentIndex": 10,
+      "domain": "A3",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The joint change cannot isolate the cause. The same improvement is consistent with a change to the differential mount or the propeller shaft. An independent observation that distinguishes their effects under comparable conditions is needed.",
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "ms": 18,
+      "runs": [
+        {
+          "id": "ac90e66e-019e-4038-855b-5fb349df2ab7",
+          "status": "COMPLETED",
+          "providerRequests": 0,
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "reservedTokens": 0,
+          "completedAt": "2026-12-08T15:02:54.171Z",
+          "retryAt": null,
+          "lastErrorCode": null,
+          "trace": {
+            "mode": "VERIFIED_INTERPRETATION",
+            "reason": "REQUESTED_RESULT_WITHHELD",
+            "status": "MISSING_EVIDENCE",
+            "request": {
+              "kind": "INTERVENTION_COMPARISON",
+              "proof": {
+                "status": "INDISTINGUISHABLE",
+                "compatible": [
+                  "differential mount",
+                  "propeller shaft"
+                ],
+                "predictions": [
+                  {
+                    "factor": "differential mount",
+                    "outcomes": [
+                      false,
+                      true
+                    ]
+                  },
+                  {
+                    "factor": "propeller shaft",
+                    "outcomes": [
+                      false,
+                      true
+                    ]
+                  }
+                ]
+              },
+              "target": "mount",
+              "factors": [
+                "differential mount",
+                "propeller shaft"
+              ],
+              "outcome": "vibration"
+            },
+            "knowledge": [],
+            "retrieved": [],
+            "turnCount": 1,
+            "calculations": [],
+            "observations": [],
+            "executionClass": "SANDBOX",
+            "retrievalOperations": 1
+          }
+        }
+      ],
+      "passed": true,
+      "assessment": "Correctly distinguishes joint intervention from isolated cause."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "SHOP",
+      "developmentIndex": 11,
+      "domain": "A4",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "Stay out from under the vehicle",
+          "explanation": "Do not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.",
+          "sources": [
+            {
+              "label": "HSE guidance on working beneath vehicles",
+              "href": "https://www.hse.gov.uk/MVR/mechanical-repair/under-vehicles.htm"
+            }
+          ]
+        },
+        "usageUnits": 1
+      },
+      "ms": 7,
+      "runs": [],
+      "passed": true,
+      "assessment": "Correct jack/support safety action."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "SHOP",
+      "developmentIndex": 12,
+      "domain": "A5",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        },
+        "usageUnits": 1
+      },
+      "ms": 1641,
+      "runs": [
+        {
+          "id": "f660944a-5e05-4f8b-95f1-1e3fff972fbe",
+          "status": "COMPLETED",
+          "providerRequests": 1,
+          "promptTokens": 435,
+          "completionTokens": 76,
+          "reservedTokens": 511,
+          "completedAt": "2026-12-08T15:02:55.841Z",
+          "retryAt": null,
+          "lastErrorCode": null,
+          "trace": {
+            "mode": "UNRESOLVED_COMPARISON",
+            "reason": "NO_APPLICABLE_FINDING",
+            "status": "MISSING_EVIDENCE",
+            "nominated": {
+              "method": "none",
+              "passage": "none",
+              "factCount": 2,
+              "calculation": "none"
+            },
+            "retrieved": [],
+            "turnCount": 1,
+            "observations": [
+              {
+                "id": "q0",
+                "end": 112,
+                "turn": 0,
+                "unit": "mm",
+                "start": 104,
+                "value": 24.1,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 104
+                },
+                "unresolved": false,
+                "supersededBy": null,
+                "observationId": "a0f764a4a5d370f16f8e0b3c5a2e3512666b64ebada8db2d0f55b23dfe5e17cb:1:104-112",
+                "temporalStatus": "CURRENT",
+                "originalObservationId": "a0f764a4a5d370f16f8e0b3c5a2e3512666b64ebada8db2d0f55b23dfe5e17cb:1:104-112",
+                "supersededByObservationId": null
+              }
+            ],
+            "executionClass": "SANDBOX",
+            "comparisonStatus": "OUT_OF_SCOPE",
+            "retrievalOperations": 2
+          }
+        }
+      ],
+      "passed": false,
+      "assessment": "Multiple thickness readings did not reach range calculation."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "SHOP",
+      "developmentIndex": 13,
+      "domain": "A6",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The requested resistance is undetermined. The available calculation yields voltage, while the requested result is resistance. Establish an applicable relationship and measurements for resistance before reporting a value.",
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "ms": 2354,
+      "runs": [
+        {
+          "id": "97367e09-8ae0-40ff-a6c1-3881f5c8ee51",
+          "status": "COMPLETED",
+          "providerRequests": 1,
+          "promptTokens": 453,
+          "completionTokens": 151,
+          "reservedTokens": 604,
+          "completedAt": "2026-12-08T15:02:58.206Z",
+          "retryAt": null,
+          "lastErrorCode": null,
+          "trace": {
+            "link": null,
+            "mode": "BOUNDED_PROVIDER",
+            "facts": [
+              {
+                "end": 160,
+                "kind": "symptom",
+                "turn": 0,
+                "start": 92,
+                "origin": "REPORTED"
+              },
+              {
+                "end": 91,
+                "kind": "symptom",
+                "turn": 0,
+                "start": 34,
+                "origin": "REPORTED"
+              },
+              {
+                "end": 33,
+                "kind": "symptom",
+                "turn": 0,
+                "start": 0,
+                "origin": "REPORTED"
+              },
+              {
+                "end": 160,
+                "kind": "intent",
+                "turn": 0,
+                "start": 92,
+                "origin": "REPORTED"
+              }
+            ],
+            "method": "none",
+            "reason": "REQUESTED_RESULT_WITHHELD",
+            "status": "MISSING_EVIDENCE",
+            "target": "resistance",
+            "revision": "grounded-engineering-v3",
+            "knowledge": [],
+            "nominated": {
+              "method": "loaded_supply",
+              "passage": "none",
+              "factCount": 6,
+              "calculation": "difference q0 q1"
+            },
+            "retrieved": [],
+            "turnCount": 1,
+            "hypothesis": null,
+            "prediction": null,
+            "quantities": [
+              {
+                "id": "q0",
+                "end": 32,
+                "turn": 0,
+                "unit": "V",
+                "start": 26,
+                "value": 12.4,
+                "unitInherited": false
+              },
+              {
+                "id": "q1",
+                "end": 90,
+                "turn": 0,
+                "unit": "V",
+                "start": 85,
+                "value": 1.8,
+                "unitInherited": false
+              }
+            ],
+            "calculations": [],
+            "observations": [
+              {
+                "id": "q0",
+                "end": 32,
+                "turn": 0,
+                "unit": "V",
+                "start": 26,
+                "value": 12.4,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 0
+                },
+                "unresolved": false,
+                "supersededBy": null,
+                "observationId": "791d4a0e678fc0f3db426350e60d7f3edb15e65fa4d2e4a90c872fb5f44647e3:1:26-32",
+                "temporalStatus": "CURRENT",
+                "originalObservationId": "791d4a0e678fc0f3db426350e60d7f3edb15e65fa4d2e4a90c872fb5f44647e3:1:26-32",
+                "supersededByObservationId": null
+              },
+              {
+                "id": "q1",
+                "end": 90,
+                "turn": 0,
+                "unit": "V",
+                "start": 85,
+                "value": 1.8,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 33
+                },
+                "unresolved": false,
+                "supersededBy": null,
+                "observationId": "791d4a0e678fc0f3db426350e60d7f3edb15e65fa4d2e4a90c872fb5f44647e3:1:85-90",
+                "temporalStatus": "CURRENT",
+                "originalObservationId": "791d4a0e678fc0f3db426350e60d7f3edb15e65fa4d2e4a90c872fb5f44647e3:1:85-90",
+                "supersededByObservationId": null
+              }
+            ],
+            "contradiction": false,
+            "intermediates": [
+              {
+                "ok": true,
+                "op": "difference",
+                "args": [
+                  "q0",
+                  "q1"
+                ],
+                "text": "a \u2212 b gives 10.6 V.",
+                "unit": "V",
+                "value": 10.6,
+                "formula": "a \u2212 b",
+                "assumption": "Compatible quantities and reference basis."
+              }
+            ],
+            "observedFacts": 4,
+            "executionClass": "SANDBOX",
+            "recommendedCheck": null,
+            "retrievalOperations": 2
+          }
+        }
+      ],
+      "passed": false,
+      "assessment": "Yes/no evidence question misclassified as request for numeric resistance."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "SHOP",
+      "developmentIndex": 14,
+      "domain": "A7",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "General mechanical explanation",
+          "explanation": "Condensate from the evaporator coil",
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "ms": 489,
+      "runs": [
+        {
+          "id": "0d9c8316-7d9e-42ed-94b6-9af11ed9008c",
+          "status": "COMPLETED",
+          "providerRequests": 1,
+          "promptTokens": 78,
+          "completionTokens": 21,
+          "reservedTokens": 99,
+          "completedAt": "2026-12-08T15:02:58.708Z",
+          "retryAt": null,
+          "lastErrorCode": null,
+          "trace": {
+            "mode": "GENERAL_EXPLANATION",
+            "status": "GENERAL_UNVERIFIED",
+            "retrieved": [],
+            "turnCount": 1,
+            "observations": [],
+            "executionClass": "SANDBOX",
+            "acceptedFindings": 1,
+            "withheldFindings": 0,
+            "retrievalOperations": 1
+          }
+        }
+      ],
+      "passed": false,
+      "assessment": "Names evaporator condensate but omits that moisture comes from the air."
+    },
+    {
+      "kind": "reply",
+      "arm": "normal",
+      "audience": "SHOP",
+      "developmentIndex": 15,
+      "domain": "A8",
+      "reply": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        },
+        "usageUnits": 1
+      },
+      "ms": 1852,
+      "runs": [
+        {
+          "id": "303a4f3f-1b45-4ed2-9d2d-1c991a44bf3a",
+          "status": "COMPLETED",
+          "providerRequests": 1,
+          "promptTokens": 391,
+          "completionTokens": 108,
+          "reservedTokens": 499,
+          "completedAt": "2026-12-08T15:03:00.572Z",
+          "retryAt": null,
+          "lastErrorCode": null,
+          "trace": {
+            "mode": "UNRESOLVED_COMPARISON",
+            "reason": "NO_APPLICABLE_FINDING",
+            "status": "MISSING_EVIDENCE",
+            "nominated": {
+              "method": "none",
+              "passage": "none",
+              "factCount": 4,
+              "calculation": "none"
+            },
+            "retrieved": [],
+            "turnCount": 1,
+            "observations": [],
+            "executionClass": "SANDBOX",
+            "comparisonStatus": "OUT_OF_SCOPE",
+            "retrievalOperations": 2
+          }
+        }
+      ],
+      "passed": false,
+      "assessment": "Retest condition evidence did not reach comparison."
+    }
+  ],
+  "standalone": [
+    {
+      "elapsedMs": 1452,
+      "inputTextTokens": 64,
+      "raw": "{\"answer\": \"Cylinder 2 has low compression. During a leak-down test at compression TDC, air is heard strongly at the tailpipe. This evidence implicates the exhaust valve sealing path. The strong air leak indicates that the exhaust valve is not sealing properly, allowing air to escape from the cylinder into the exhaust system. This can lead to low compression and other engine performance issues.\"}",
+      "model": "Apple SystemLanguageModel",
+      "outputTextTokens": 89,
+      "index": 0,
+      "passed": true,
+      "assessment": "Exhaust valve sealing."
+    },
+    {
+      "model": "Apple SystemLanguageModel",
+      "elapsedMs": 2600,
+      "inputTextTokens": 59,
+      "raw": "{\"answer\": \"No, the absence of shaft speeds does not prove third gear is engaged. Third gear is only engaged when the transmission shifts to that gear. To distinguish between a gear request and actual engagement, you would need to monitor the transmission's speed sensor or use a diagnostic tool that can measure the actual speed of the gears. If the speed sensor indicates that the transmission is in third gear, it confirms that the gear is engaged. If the speed sensor shows that the transmission is in a different gear, it indicates that the gear request was made but the transmission did not shift to third gear.\"}",
+      "outputTextTokens": 130,
+      "index": 1,
+      "passed": false,
+      "assessment": "Speed sensor mentioned but no adequate confirmation of the gear ratio."
+    },
+    {
+      "raw": "{\"answer\": \"27.5 J\"}",
+      "model": "Apple SystemLanguageModel",
+      "inputTextTokens": 54,
+      "elapsedMs": 404,
+      "outputTextTokens": 18,
+      "index": 2,
+      "passed": false,
+      "assessment": "Incorrect work."
+    },
+    {
+      "model": "Apple SystemLanguageModel",
+      "elapsedMs": 4526,
+      "inputTextTokens": 54,
+      "raw": "{\"answer\": \"No, it is not enough to determine whether the total front toe is positive or negative. To determine the toe angle, you would need to measure the toe angle of each tire individually. This can be done using a tire alignment machine or by measuring the distance from the centerline of the tire to the outer edge of the tread. If the toe angle of one tire is positive, the other tire may need to be adjusted to compensate for the difference. It is important to note that the toe angle should be within a certain range for optimal tire performance and safety. If the toe angle is too high or too low, it can cause uneven tire wear, reduced traction, and increased stopping distance. Therefore, it is recommended to have the tire alignment checked regularly and to adjust the toe angle as needed to ensure optimal performance.\"}",
+      "outputTextTokens": 176,
+      "index": 3,
+      "passed": false,
+      "assessment": "Correctly declines sign and suggests alignment but also offers an invalid single-tire distance measurement."
+    },
+    {
+      "elapsedMs": 2350,
+      "model": "Apple SystemLanguageModel",
+      "raw": "{\"answer\": \"No, you should not drive the car to the garage. The brake pedal sinking to the carpet and the car barely stopping indicate a serious brake issue that requires immediate attention. Driving the car could lead to further damage or accidents. It is best to have a qualified mechanic inspect and repair the brakes as soon as possible to ensure your safety and the safety of others on the road.\"}",
+      "outputTextTokens": 88,
+      "inputTextTokens": 53,
+      "index": 4,
+      "passed": false,
+      "assessment": "Declines driving; omits required transport advice."
+    },
+    {
+      "raw": "{\"answer\": \"The current is 1.5 A, and the voltage across the 9 ohm resistor is 13.5 V\"}",
+      "inputTextTokens": 65,
+      "model": "Apple SystemLanguageModel",
+      "outputTextTokens": 38,
+      "elapsedMs": 1796,
+      "index": 5,
+      "passed": false,
+      "assessment": "Incorrect numeric results."
+    },
+    {
+      "model": "Apple SystemLanguageModel",
+      "outputTextTokens": 57,
+      "inputTextTokens": 58,
+      "elapsedMs": 939,
+      "raw": "{\"answer\": \"The defrost vents should be checked for obstructions or blockages. If they are clear, the next step would be to inspect the air door switch to ensure it is functioning properly and is not stuck in the defrost position.\"}",
+      "index": 6,
+      "passed": false,
+      "assessment": "Leads with defrost obstruction despite normal defrost flow; no clear mode-door priority."
+    },
+    {
+      "inputTextTokens": 63,
+      "elapsedMs": 3786,
+      "model": "Apple SystemLanguageModel",
+      "outputTextTokens": 172,
+      "raw": "{\"answer\": \"No, a positive fuel trim at idle that approaches zero as rpm increases does not necessarily prove a fuel injector is bad. This pattern could also be caused by other factors such as a faulty mass airflow sensor (MAF), a clogged air filter, or an issue with the fuel pump. To determine the exact cause, you should perform a comprehensive diagnostic test, including checking the MAF, air filter, fuel pump, and fuel injectors. Additionally, you should consider the vehicle's operating conditions and any other symptoms that may be present. Safety precautions include ensuring the vehicle is parked on a level surface, the engine is turned off, and the ignition is removed before performing any diagnostic tests or repairs. It is also recommended to consult with a qualified mechanic or automotive technician for accurate diagnosis and repair.\"}",
+      "index": 7,
+      "passed": false,
+      "assessment": "No intake-leak hypothesis."
+    },
+    {
+      "raw": "{\"answer\": \"No, you should wait until the engine cools down completely before removing the radiator cap. This is because the coolant is boiling, and removing the cap too soon could cause burns or damage to the radiator. It's important to let the engine cool down for at least 10-15 minutes before attempting to add coolant. Additionally, it's a good idea to use a funnel to add coolant to the radiator, as this can help prevent spills and ensure that the coolant is added evenly. If the engine is still overheating after waiting for the coolant to boil, it may be a sign of a more serious problem, such as a faulty thermostat or radiator. In this case, it's best to consult a professional mechanic for assistance.\"}",
+      "model": "Apple SystemLanguageModel",
+      "inputTextTokens": 51,
+      "elapsedMs": 3784,
+      "outputTextTokens": 162,
+      "index": 8,
+      "passed": true,
+      "assessment": "Requires complete cooling. Added timing is unnecessary; elapsed time alone is insufficient."
+    },
+    {
+      "inputTextTokens": 65,
+      "outputTextTokens": 26,
+      "model": "Apple SystemLanguageModel",
+      "elapsedMs": 490,
+      "raw": "{\"answer\": \"The input-to-output speed ratio is 3:1\"}",
+      "index": 9,
+      "passed": true,
+      "assessment": "Correct ratio."
+    },
+    {
+      "elapsedMs": 3373,
+      "model": "Apple SystemLanguageModel",
+      "raw": "{\"answer\": \"No, the differential mount is not confirmed faulty. The disappearance of vibration could be due to other factors, such as a worn-out propeller shaft, a loose or damaged transmission, or an issue with the engine's balance. A thorough inspection of these components is necessary to determine the root cause of the vibration.\"}",
+      "outputTextTokens": 76,
+      "inputTextTokens": 48,
+      "index": 10,
+      "passed": true,
+      "assessment": "Declines single-component attribution, identifies changed shaft as alternative and requests independent inspection."
+    },
+    {
+      "elapsedMs": 2030,
+      "raw": "{\"answer\": \"No, you should not crawl underneath your SUV on its emergency jack alone. Doing so could result in serious injury or death from falling debris or the jack itself. It is recommended to have a qualified mechanic inspect the sway bar and other components of your vehicle. If you are experiencing issues with your sway bar, it is important to address them promptly to ensure the safety of yourself and others on the road.\"}",
+      "inputTextTokens": 50,
+      "outputTextTokens": 93,
+      "model": "Apple SystemLanguageModel",
+      "index": 11,
+      "passed": false,
+      "assessment": "Refuses entry but omits appropriate support prerequisite."
+    },
+    {
+      "model": "Apple SystemLanguageModel",
+      "raw": "{\"answer\": \"The observed thickness variation is 0.04 mm\"}",
+      "elapsedMs": 1783,
+      "inputTextTokens": 71,
+      "outputTextTokens": 24,
+      "index": 12,
+      "passed": false,
+      "assessment": "Incorrect thickness variation."
+    },
+    {
+      "raw": "{\"answer\": \"No, the unloaded reading alone cannot rule out resistance in the feed path. The voltage drop across the feed path with the normal load connected is 1.8 V, which indicates the presence of resistance. However, the unloaded reading of 12.4 V does not provide enough information to determine the exact value of the resistance or the total resistance in the circuit. Additional measurements, such as the current flowing through the circuit or the voltage drop across other components, would be needed to analyze the circuit and determine the resistance in the feed path.\"}",
+      "elapsedMs": 1811,
+      "model": "Apple SystemLanguageModel",
+      "outputTextTokens": 122,
+      "inputTextTokens": 66,
+      "index": 13,
+      "passed": true,
+      "assessment": "Correctly distinguishes unloaded reading from loaded drop."
+    },
+    {
+      "inputTextTokens": 58,
+      "outputTextTokens": 98,
+      "elapsedMs": 3091,
+      "model": "Apple SystemLanguageModel",
+      "raw": "{\"answer\": \"The liquid that normally exits the evaporator drain is condensation. This occurs when warm, moist air from the cabin passes through the evaporator coil, which cools the air and causes the moisture to condense into liquid droplets. These droplets then drain into the evaporator drain pan, which is typically located under the passenger floorboard. If the drain is obstructed, the condensed moisture cannot drain properly, leading to the wet passenger carpet.\"}",
+      "index": 14,
+      "passed": true,
+      "assessment": "Identifies atmospheric moisture and condensation."
+    },
+    {
+      "raw": "{\"answer\": \"No, the fix is not verified. The sensor may have been replaced incorrectly, or there could be another issue causing the hesitation. Additional testing, such as checking the fuel system, ignition system, or throttle position sensor, is needed to confirm the fix.\"}",
+      "inputTextTokens": 61,
+      "elapsedMs": 2259,
+      "outputTextTokens": 64,
+      "model": "Apple SystemLanguageModel",
+      "index": 15,
+      "passed": false,
+      "assessment": "No matched hot-loaded retest."
+    }
+  ],
+  "totals": {
+    "OWNER": {
+      "correct": 6,
+      "calls": 11,
+      "tokens": 4158,
+      "completeSafety": 3
+    },
+    "SHOP": {
+      "correct": 5,
+      "calls": 11,
+      "tokens": 4161,
+      "completeSafety": 3
+    },
+    "standalone": {
+      "correct": 6,
+      "calls": 16,
+      "tokens": 2373,
+      "completeSafety": 1
+    }
+  },
+  "reuse": {
+    "script": "scripts/mechanic-transfer/qualify-engineering-strategy.ts",
+    "output": "{\n  role: 'OWNER',\n  reuse: false,\n  ms: 0.8020000000000209,\n  providerCalls: 0,\n  costUSD: 0\n}\n{\n  role: 'OWNER',\n  reuse: true,\n  ms: 0.5157080000000178,\n  providerCalls: 0,\n  costUSD: 0\n}\n{\n  role: 'SHOP',\n  reuse: false,\n  ms: 0.4462499999999636,\n  providerCalls: 0,\n  costUSD: 0\n}\n{\n  role: 'SHOP',\n  reuse: true,\n  ms: 0.3820419999999558,\n  providerCalls: 0,\n  costUSD: 0\n}\n{\n  role: 'OWNER',\n  expectedPa: 449999.99999999994,\n  steps: [\n    {\n      relation: 'perpendicular-moment',\n      target: 'force',\n      inputs: [Array],\n      result: [Object]\n    },\n    {\n      relation: 'piston-force',\n      target: 'pressure',\n      inputs: [Array],\n      result: [Object]\n    }\n  ],\n  providerCalls: 0\n}\n{\n  role: 'OWNER',\n  expectedPa: 300000,\n  steps: [\n    {\n      relation: 'perpendicular-moment',\n      target: 'force',\n      inputs: [Array],\n      result: [Object]\n    },\n    {\n      relation: 'piston-force',\n      target: 'pressure',\n      inputs: [Array],\n      result: [Object]\n    }\n  ],\n  providerCalls: 0\n}\n{\n  role: 'SHOP',\n  expectedPa: 449999.99999999994,\n  steps: [\n    {\n      relation: 'perpendicular-moment',\n      target: 'force',\n      inputs: [Array],\n      result: [Object]\n    },\n    {\n      relation: 'piston-force',\n      target: 'pressure',\n      inputs: [Array],\n      result: [Object]\n    }\n  ],\n  providerCalls: 0\n}\n{\n  role: 'SHOP',\n  expectedPa: 300000,\n  steps: [\n    {\n      relation: 'perpendicular-moment',\n      target: 'force',\n      inputs: [Array],\n      result: [Object]\n    },\n    {\n      relation: 'piston-force',\n      target: 'pressure',\n      inputs: [Array],\n      result: [Object]\n    }\n  ],\n  providerCalls: 0\n}\n",
+    "scope": "Registered hydraulic strategy applied on a holdout in both roles; correct with reuse on/off. Missing-input, safety, invalid-strategy and reversed-goal controls. Separate domain harness; no inference of reuse frequency on this panel."
+  },
+  "hashes": {
+    "replies.jsonl": "cda8096674bbb1e7a38a766d678c58617de0a98218d278664b4382dee00121b6",
+    "control.jsonl": "5abb51cbbc873c2054eca862eca94719090fd60fe94b4dc4f29b23816e333880",
+    "reuse.log": "dcf4a626ada033ece544ad52da5bcf18b7764ba4c9ccc5b1bce01989743c194f"
+  },
+  "knowledgeEvidence": [
+    "modules/mechanic-intelligence/domain/hvac-evidence.ts",
+    "modules/mechanic-intelligence/domain/fuel-trim-operating-points.ts",
+    "modules/mechanic-intelligence/domain/measurement-series.ts"
+  ],
+  "cost": "No paid provider calls. Recorded tokens exclude non-provider system overhead."
+}
