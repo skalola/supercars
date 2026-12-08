@@ -1,3 +1,4 @@
+import { measurementQuestionStem } from "./measurement-report";
 import { requestedComparison } from "./requested-comparison";
 import { resistorTopology } from "./resistor-topology";
 import { compositeToolCatalog, reportedCommonReference, reportedLoad } from "./engineering-composite-tools";
@@ -22,7 +23,8 @@ function evidenceSpans(turns: readonly string[]): Span[] {
   }
   return spans;
 }
-export function planChoices(turns: readonly string[], audience: EngineeringAudience = "OWNER") {
+export function planChoices(input: readonly string[], audience: EngineeringAudience = "OWNER") {
+  const turns = input.map(measurementQuestionStem);
   const readings = engineeringObservations(turns),
     spans = evidenceSpans(turns);
   const samples = new Map(readings.map(q => [q.id, measurementSample(turns, q)]));

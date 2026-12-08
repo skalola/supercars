@@ -4,6 +4,7 @@ import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { closeSync, fsyncSync, openSync, readFileSync, writeSync } from "node:fs";
 import { resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
+import { SANDBOX_MAX_REQUESTS_PER_WINDOW } from "../../modules/enterprise/domain/sandbox-policy";
 import { rollingTokenRetry } from "../../modules/demand-recovery/domain/recovery-ai-quota";
 import { chromium, type Browser, type Page } from "@playwright/test";
 import { hashEnterpriseApiSecret } from "../../lib/enterprise/api-credentials";
@@ -80,7 +81,8 @@ async function main() {
   const bytes = readFileSync(resolve(formDir, "questions.json"));
   assert.equal(hash(bytes), seal.questionsSha256);
   const form = questions.parse(JSON.parse(bytes.toString()));
-  if (!development) assert.equal(form.length, 8);
+  if (development) assert.ok(form.length <= SANDBOX_MAX_REQUESTS_PER_WINDOW, "Partition development items within the sandbox quota");
+  else assert.equal(form.length, 8);
   assert.equal(new Set(form.map((q) => q.domain)).size, 8);
   assert.equal(new Set(form.map(q => q.question)).size, form.length);
   for (const item of form) assert.ok(("Reference: " + item.reference + "\n" + item.question).length <= 500);
@@ -118,7 +120,7 @@ async function main() {
       data: { organizationId: org, environment: "test", operation, startsAt: new Date(0) },
     });
     await db.enterpriseQuotaPolicy.create({
-      data: { organizationId: org, environment: "test", operation, windowSeconds: 3600, requestLimit: development ? Math.max(32, form.length + 1) : 32 },
+      data: { organizationId: org, environment: "test", operation, windowSeconds: 3600, requestLimit: 32 },
     });
     await db.enterpriseApiCredential.create({
       data: {

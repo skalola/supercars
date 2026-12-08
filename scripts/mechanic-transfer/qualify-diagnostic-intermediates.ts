@@ -33,4 +33,22 @@ for (const [panel, values, location, other] of [
   assert.equal(outcome, "unchanged");
   results.push({panel, domain:"A8", operation:"interventionResult", finding:outcome});
 }
+
+
+// A location change only discriminates hypotheses under comparable conditions.
+// The expected findings here are assigned before invoking the production operation.
+for (const [first, second] of [["left", "right"], ["inlet", "outlet"], ["3", "7"]]) {
+  const baseline = { load: "loaded", temperature: "warm" };
+  for (const [retest, expected] of [
+    [{ temperature: "warm", load: "loaded" }, "single-change"],
+    [{ temperature: "warm", load: "idle" }, "incomparable"],
+    [{ load: "loaded" }, "missing"],
+  ] as const) {
+    const outcome = interventionResult([first, second], ["exchange"], {location:second, changed:true}, {baseline, retest});
+    assert.equal(outcome, expected);
+    results.push({ panel: first + "/" + second, domain: "intervention", operation: "interventionResult", finding: outcome });
+  }
+  assert.equal(interventionResult([first], [], {location:first,changed:true}), "missing");
+}
+
 console.log(JSON.stringify(results, null, 2));

@@ -1,3 +1,4 @@
+import { measurementQuestionStem } from "./measurement-report";
 import { operatingPrincipleSubject } from "./operating-principle-index";
 import { workshopTheorySubject } from "./workshop-relationship-index";
 import { asksForManualExplanation, manualInquiryKind } from "./manual-grounding";
@@ -33,11 +34,7 @@ export function isRatedObservation(turns: readonly string[], reading: NumericObs
 }
 function extractReadings(turns: readonly string[]) {
   const readings: NumericObservation[] = [];
-  turns.forEach((turnText, turn) => {
-    // A labeled selection list offers hypothetical answers. Preserve source
-    // offsets for the measured quantities in the preceding question.
-    const options = /(?:^|\s)A\)\s[^;!?]+?\sB\)\s[^;!?]+?\sC\)\s[^;!?]+?\sD\)\s[^;!?]+?\sSelect one option\.?(?:\s*)$/i.exec(turnText);
-    const text = options ? turnText.slice(0, options.index) : turnText;
+  turns.forEach((text, turn) => {
     const series = orderedReadings(text);
     // Bracket notation puts the shared unit after the closing delimiter.
     // Retain each endpoint as an observation, including its exact source span.
@@ -98,7 +95,8 @@ function extractReadings(turns: readonly string[]) {
 }
 // Keep the original reading and its source coordinates. Only live operands
 // may be passed to a tool. Ambiguous corrections invalidate competing operands.
-export function engineeringObservationState(turns: readonly string[]) {
+export function engineeringObservationState(input: readonly string[]) {
+  const turns = input.map(measurementQuestionStem);
   const readings = extractReadings(turns);
   const superseded = new Map<string, string>();
   const revisedFrom = new Map<string, string>();

@@ -34,3 +34,10 @@ test("sample statistics do not establish service eligibility across different di
     assert.equal(describeOrderedReadings(report, "What is the spread, and what was the engine speed?"), undefined);
   }
 });
+
+test("numeric answer alternatives cannot become operands or revise a previous observation", () => {
+  for (const punctuation of [".", ")"]) {
+    const turns = ["The left lamp measured 3 V.", "A resistor draws 2 A and has 4 ohms. What voltage follows? A" + punctuation + " 8 V B" + punctuation + " correction: 12 V"];
+    assert.deepEqual(engineeringObservations(turns).map(r => r.value), [3,2,4]);
+  }
+});

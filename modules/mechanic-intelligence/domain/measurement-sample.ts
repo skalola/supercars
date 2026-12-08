@@ -1,3 +1,4 @@
+import { compareInterventionConditions } from "./intervention-result";
 import { timeSample, differentEvents, workshopComparisonPair } from "./workshop-comparison-pair";
 import { engineeringObservations, type NumericObservation } from "./engineering-perception";
 import { locatedWorkshopReport, workshopReport } from "./workshop-report";
@@ -128,7 +129,7 @@ function differentTrimBanks(first: string, second: string) {
 export function unmatchedOperatingPoint(report: string, question: string) {
   const substituted = /\b(?:exchanged|swapped|interchanged)\b/i.test(report);
   const retestConditions = /\b(?:retest|repeat test) (?:was |occurred |took place )?(?:at |under |during )?(idle|load|light load|full load|cold start|hot run) instead of (?:the )?(load|idle|light load|full load|cold start|hot run)\b/i.exec(report.toLowerCase());
-  if (substituted && retestConditions && retestConditions[1] !== retestConditions[2] && /\b(?:clear|rule out|prove|isolate|conclude|exonerate)\b/i.test(question)) {
+  if (substituted && retestConditions && compareInterventionConditions({ baseline: { operatingPoint: retestConditions[2] }, retest: { operatingPoint: retestConditions[1] } }) === "incomparable" && /\b(?:clear|rule out|prove|isolate|conclude|exonerate)\b/i.test(question)) {
     return { topic: "MEASUREMENT" as const, title: "The retest did not reproduce the original operating conditions",
       detail: "This exchange cannot establish whether the component caused the symptom. Have the shop reproduce the original operating load safely and record whether the symptom stays at its original location or follows the exchanged component.",
       urgency: "UNDETERMINED" as const, testComparisonStatus: "INCOMPARABLE" as const, sources: [] };
