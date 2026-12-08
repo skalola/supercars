@@ -38,12 +38,13 @@ async function main() {
         const retrieved = registry.some(relation => relation.id === definition.record.id);
         const trial = await prepareSharedInquiry([control.question], audience);
         const result = await evaluateMechanicReasoningTrial(trial, { reserve });
-        const calculations = result.trace && "calculations" in result.trace ? result.trace.calculations : [];
+        const trace = "trace" in result ? result.trace : undefined;
+        const calculations = trace && "calculations" in trace ? trace.calculations : [];
         const applied = Array.isArray(calculations) && calculations.some(calculation =>
           calculation.relationships?.includes(definition.record.id) &&
           calculation.unit === control.unit && Math.abs(calculation.value - control.expected) < 1e-8);
 
-        receipts.push({ stage, audience, source: definition.code, retrieved, applied, title: result.guidance.title, trace: result.trace });
+        receipts.push({ stage, audience, source: definition.code, retrieved, applied, title: result.guidance.title, trace });
         assert.equal(retrieved, active, control.question);
         assert.equal(applied, active, control.question);
       }
@@ -68,7 +69,7 @@ async function main() {
     receipts.push({ stage: "iterative", queries: telemetry.queries, retrieved: iterative.map(result => result.relation) });
     const rejectedPremise = cases[0].question.replace("uniform normal speed", "peak normal speed");
     const negative = await evaluateMechanicReasoningTrial(await prepareSharedInquiry([rejectedPremise], "CONSUMER"), { reserve });
-    assert.ok(negative.trace && "status" in negative.trace);
+    assert.ok("trace" in negative && negative.trace && "status" in negative.trace);
     assert.notEqual(negative.trace.status, "VALIDATED");
     receipts.push({ stage: "inapplicable", title: negative.guidance.title, trace: negative.trace });
     for (const [i, source] of physicalSources.entries()) {
