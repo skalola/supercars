@@ -92,3 +92,14 @@ test("observed extrema are selected by statistic and dimension before arithmetic
     assert.equal(recordedStatistic(`The meter recorded a maximum of 9 mm. ${question}`),undefined);
   }
 });
+
+test("the magnitude of a temperature difference is invariant to operand order", async () => {
+  const {resolveEngineeringRequest} = await import("../modules/mechanic-intelligence/domain/physics/engineering-request");
+  for (const values of [[12,30],[30,12]]) {
+    for (const scale of ["Celsius","Fahrenheit"]) {
+      const question = `Inlet air is ${values[0]} degrees ${scale} and outlet air is ${values[1]} degrees ${scale}. What is the magnitude of the temperature change?`;
+      const answer = resolveEngineeringRequest([question], "SHOP");
+      assert.match(answer?.title ?? "", /18 Δ/);
+    }
+  }
+});

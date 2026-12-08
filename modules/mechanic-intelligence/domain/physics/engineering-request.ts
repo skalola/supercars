@@ -2,6 +2,7 @@ import { publishedStrategies } from "./strategy-memory";
 import { indirectMeasurementGap } from "./indirect-measurement";
 import { electricalDependency } from "./component-binding";
 import {
+  calculateEngineering,
   engineeringBasis,
   convertPhysicalUnit,
   toolCatalog,
@@ -55,6 +56,21 @@ export function resolveEngineeringRequest(
   const scalar = directUnitConversion(turns);
   if (scalar && units[scalar.from] === units[scalar.to]) return;
   const p = describeProblem(turns);
+  if (p.explicitRequest && p.target === "interval" && /\bmagnitude\b/i.test(p.ask) && !p.unresolved.length &&
+    p.groups.length === 2 && p.groups.every(group => group.dimension === "temperature" && group.shape === "SCALAR" &&
+      !group.approximate && ["MEASUREMENT","REPORTED"].includes(group.role))) {
+    const points = p.groups.map(group => group.points[0]);
+    const unit = p.targetUnit ?? (points[0].unit === points[1].unit ? "Δ" + points[0].unit : "ΔK");
+    const delta = calculateEngineering("difference", points, unit);
+    if (delta.ok) {
+      const magnitude = Math.abs(delta.value);
+      const args = points.map(point => point.id);
+      return {title:`Temperature change magnitude: ${magnitude} ${unit}`,
+        detail:`The magnitude is the absolute difference between ${points[0].quote} and ${points[1].quote}.`,
+        status:"VALIDATED" as const, request:{target:"interval",classification:"UNIQUELY_SOLVABLE", observations:args},
+        calculations:[{op:"absolute_difference",args,value:magnitude,unit,formula:"|T₁ − T₂|"}]};
+    }
+  }
   const statisticGap = stage === "G" && measuredMeanGap(p);
   if (statisticGap) return {title: "The measured average is undetermined", detail: statisticGap.detail,
     status: "MISSING_EVIDENCE" as const, calculations: [],
