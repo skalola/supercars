@@ -25,3 +25,12 @@ test("feedback rejects the right number for the wrong sites, surplus conclusions
  for(const candidates of [[ratio],[ratio,{...difference,args:["b","a"]}],[ratio,{...difference,value:2}],[ratio,ratio,difference]])
    assert.equal(verifyPairedFindings(goals,values,candidates).complete,false);
 });
+
+test("difference verification allows only the precision published by the measurement tool", async () => {
+  const {verifyPairedFindings} = await import("../modules/mechanic-intelligence/domain/verify-paired-findings");
+  const measurements = new Map([["in", 2], ["out", 3.23456789123]]);
+  const goal = {operation: "difference", operands: ["out", "in"], unit: "kPa"} as const;
+  const finding = {op: "difference", args: ["out", "in"], unit: "kPa", value: 1.23456789, ok: true} as const;
+  assert.equal(verifyPairedFindings([goal], measurements, [{...finding, args: [...finding.args]}]).complete, true);
+  assert.equal(verifyPairedFindings([goal], measurements, [{...finding, args: [...finding.args], value: 1.23456788}]).complete, false);
+});

@@ -23,8 +23,12 @@ export function verifyPairedFindings(
       (goal.operation==="site_ratio" && right===0))return {goal,outcome:"INVALID_EVIDENCE" as const};
     const value=matching[0].value;
     const reconstructed=goal.operation==="site_ratio"?value*right:value+right;
-    const tolerance=16*Number.EPSILON*Math.max(Math.abs(left),goal.operation==="difference"?Math.abs(right):0,Math.abs(reconstructed),Number.MIN_VALUE);
-    const verified=Number.isFinite(value) && Number.isFinite(reconstructed) && Math.abs(reconstructed-left)<=tolerance;
+    // The difference tool publishes nine significant figures. Bound its maximum
+    // decimal rounding error separately from reconstruction in binary floating point.
+    const rounding = goal.operation === "difference" && left !== right
+      ? 0.5 * 10 ** (Math.floor(Math.log10(Math.abs(left - right))) - 8) : 0;
+    const tolerance=rounding + 16*Number.EPSILON*Math.max(Math.abs(left),goal.operation==="difference"?Math.abs(right):0,Math.abs(reconstructed),Number.MIN_VALUE);
+    const verified=Number.isFinite(tolerance) && Number.isFinite(value) && Number.isFinite(reconstructed) && Math.abs(reconstructed-left)<=tolerance;
     return {goal,outcome:verified?"VERIFIED" as const:"NUMERIC_MISMATCH" as const};
   });
   const complete=checks.length>0 && candidates.length===checks.length &&
