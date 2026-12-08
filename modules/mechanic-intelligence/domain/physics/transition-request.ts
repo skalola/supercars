@@ -90,11 +90,16 @@ export function resolveTransitionRequest(turns: readonly string[]) {
     "Confirm compatible units and a physically possible resulting " + identity + ".",
   );
   const status = result.decision === "OVERLAPS" ? "MISSING_EVIDENCE" as const : "VALIDATED" as const;
-  const decision = result.decision === "WITHIN" ? "meets" : result.decision === "OUTSIDE" ? "fails" : "cannot be certified against";
+  const threshold = "the supplied " + result.receipt.applicableLimit.direction + " of " +
+    result.receipt.applicableLimit.value + " " + result.unit;
+  const conclusion = {
+    WITHIN: "The projected state meets " + threshold + ". Verify the resulting state by measurement after the change.",
+    OUTSIDE: "The projected state fails " + threshold + ". The proposed change does not meet the service criterion.",
+    OVERLAPS: "The projection overlaps " + threshold + ". Confirm the starting measurement and total change to resolve the threshold comparison.",
+  }[result.decision];
   return {
     title: "Projected " + identity + " is " + Number(result.value.toPrecision(12)) + " " + result.unit,
-    detail: "The projected state " + decision + " the supplied " + result.receipt.applicableLimit.direction +
-      " of " + result.receipt.applicableLimit.value + " " + result.unit + ". Verify the resulting state by measurement after the change.",
+    detail: conclusion,
     status,
     request: { kind: "PHYSICAL_TRANSITION", ...result.receipt, decision: result.decision,
       observations: selected.map(({role, observation}) => ({
