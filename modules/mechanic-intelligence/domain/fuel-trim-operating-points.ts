@@ -34,7 +34,7 @@ export function qualitativeIdleTrimInquiry(inquiry: string): ConsumerGuidance | 
   return {
     urgency: "UNDETERMINED", informationalObjective: true,
     title: "Test the intake for unmetered air",
-    detail: "Positive fuel trim means fuel is being added. An idle lean condition that improves at higher RPM is consistent with unmetered intake air. A leak can account for a larger share of intake airflow at idle. The pattern alone neither confirms a leak nor identifies a failed injector. Use the manufacturer’s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions.",
+    detail: "Positive fuel trim means fuel is being added. An idle lean condition that improves at higher RPM is consistent with unmetered intake air. A leak can account for a larger share of intake airflow at idle. The pattern alone cannot confirm a leak or identify a failed injector. Use the manufacturer’s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions.",
     sources
   };
 }
