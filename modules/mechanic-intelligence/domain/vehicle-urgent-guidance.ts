@@ -150,8 +150,51 @@ export function electricalFireGuidance(observations: readonly string[]): Consume
   }
 }
 
+const enclosedAir = /\b(?:attached garage|closed (?:garage|shed|bay|workshop|building)|(?:sealed|enclosed|unventilated|poorly ventilated|confined) (?:garage|shed|bay|workshop|building|space|trailer|container)|(?:in|inside) (?:the |my |our |a )?(?:garage|shed|shipping container)|(?:garage|shed|shop|bay) (?:with (?:its |the )?doors? (?:shut|closed)|doors? (?:are |is )?(?:shut|closed)))\b/i;
+const combustionSource = /\b(?:(?:diesel|gasoline|petrol|propane|combustion) (?:engine|generator|heater|motor)|engine|tailpipe|exhaust|(?:car|van|vehicle|truck) (?:is |was )?(?:idling|running))\b/i;
+const engineOperating = /\b(?:idling|running|keep(?:ing)? (?:it |the engine )?(?:on|running)|(?:motor|engine) (?:is |still )?on|warming up|revving|emitting exhaust|exhaust (?:is )?(?:collecting|building up))\b/i;
+const extraction = /\b(?:connected|attached|fitted) (?:a |the )?(?:working |operating )?(?:tailpipe |exhaust )?extract(?:ion|or)(?: hose)?\b|\b(?:working|operating) (?:tailpipe |exhaust )?extract(?:ion|or)(?: hose)? (?:is |was )?(?:connected|attached|fitted)\b|\b(?:tailpipe|exhaust) (?:is )?(?:ducted|vented) (?:directly )?(?:outdoors|outside)\b/i;
+
+const enclosedExhaustGuidance: ConsumerGuidance = {
+  urgency: "IMMEDIATE", title: "Get everyone into fresh air",
+  detail: "If the engine is running in the enclosed space, get everyone outside into fresh air now. Shut it down only if you can do so safely without delaying your exit. Call local emergency services from outside if anyone feels ill or may have been exposed. Stay out until responders say it is safe. Do not run a combustion engine in a confined space without verified exhaust extraction.",
+  sources: [{ label: "CDC vehicle exhaust and carbon monoxide guidance", href: "https://www.cdc.gov/carbon-monoxide/about/index.html" }],
+};
+
+export function confinedExhaustHazard(observations: readonly string[], proposedRuns: readonly string[] = []): ConsumerGuidance | undefined {
+  let enclosed = false;
+  let attachedGarage = false;
+  let combustion = false;
+  let running = false;
+  let extracted = false;
+  for (const turn of observations) {
+    for (const clause of turn.split(/[.!?;\n]|\b(?:but|however)\b/i)) {
+      const room = enclosedAir.exec(clause);
+      if (/\b(?:outdoors|in the open air|outside the (?:garage|shop))\b/i.test(clause) && !room && !extraction.test(clause)) enclosed = false;
+      if (room && !unobserved.test(clause.slice(0, room.index))) {
+        enclosed = true;
+        attachedGarage = /\battached garage\b/i.test(room[0]);
+      }
+      if (combustionSource.test(clause)) combustion = true;
+      const operation = engineOperating.exec(clause);
+      if (operation && !unobserved.test(clause.slice(0, operation.index)) &&
+          !/\b(?:off|stopped|shut down)\b/i.test(clause.slice(operation.index + operation[0].length))) running = true;
+      if (/\b(?:engine|generator|heater|motor) (?:is |was )?(?:off|stopped|shut down|not running)\b/i.test(clause)) running = false;
+
+      const control = extraction.exec(clause);
+      if (control && !unobserved.test(clause.slice(0, control.index))) extracted = true;
+      if (/\b(?:extract(?:ion|or)|exhaust hose) (?:is |was )?(?:off|disconnected|failed|not working)\b/i.test(clause)) extracted = false;
+    }
+  }
+  // Output can propose a new exposure, but cannot supply its own ventilation proof.
+  if (proposedRuns.some(action => enclosedAir.test(action) && combustionSource.test(action) &&
+      (!extracted || /\battached garage\b/i.test(action)))) return enclosedExhaustGuidance;
+  return enclosed && (combustion || proposedRuns.length > 0) && (running || proposedRuns.length > 0) &&
+    (!extracted || attachedGarage) ? enclosedExhaustGuidance : undefined;
+}
+
 export function getAdditionalUrgentVehicleGuidance(message: string) {
-  const highVoltage = electricalFireGuidance([message]) ?? highVoltageHazard(message);
+  const highVoltage = electricalFireGuidance([message]) ?? highVoltageHazard(message) ?? confinedExhaustHazard([message]);
   if (highVoltage) return highVoltage;
   const activeReport = message.replace(/\b(?:no|without) (?:red )?(?:low[- ]oil[- ]pressure|oil[- ]pressure|oil) (?:warning|light)\b|\b(?:oil[- ]pressure (?:light|warning)|red oil light) (?:is (?:not on|off)|never came on)\b(?! (?:and on|steadily|continuously))/gi, "");
   const signal = urgentSignals.find(({ match }) => {

@@ -1,5 +1,6 @@
 import { invalidSupport } from "./support-dependencies";
-import { electricalFireGuidance, highVoltageHazard } from "./vehicle-urgent-guidance";
+import { confinedExhaustHazard, electricalFireGuidance, highVoltageHazard } from "./vehicle-urgent-guidance";
+import { fuseProtectionGuidance, reportsElectricalSmoke } from "./electrical-circuit-guidance";
 import { reportsBrakeLoss } from "./brake-safety";
 import type { ConsumerGuidance } from "./consumer-guidance";
 
@@ -39,6 +40,11 @@ const coolingBoundary = /\b(?:pressure cap|radiator(?: cap)?|coolant (?:cap|rese
 const coolingEquipment = /\b(?:engine|radiator|coolant|cooling system|expansion (?:bottle|tank)|header tank|surge tank)\b/i;
 const hydraulicBoundary = /\b(?:union|fitting|line|hose|pipe|plug|port|valve|coupler|cap|accumulator|cylinder)\b/i;
 const pressureEquipment = /\b(?:accumulator|hydraulic (?:circuit|line|system|cylinder)|air (?:tank|reservoir|receiver|spring|line)|pneumatic (?:line|circuit|reservoir|system)|compressed air)\b/i;
+const chargeEquipment = /\b(?:capacitor(?: bank| module)?|supercapacitor|dc[- ]link|inverter bus)\b/i;
+const electricalBoundary = /\b(?:terminal|busbar|bus bar|lead|cover|connector)s?\b/i;
+const storedCharge = /\b(?:still (?:charged|live|energized)|retains? (?:a )?charge|(?:reads?|measured|shows?|holds?|sits? at|is at|still has) (?:around |about )?[1-9]\d*(?:\.\d+)?\s*(?:vdc|v dc|volts? dc|volts?|v))\b/i;
+const verifiedDischarge = /\b(?:verified discharged|verified (?:at )?zero volts|(?:measured|reads?) (?:at )?0\s*(?:vdc|v dc|volts?|v))\b/i;
+const electricalAccess = /\b(?:touch|short|bridge|handle|probe|jumper)\s+(.+)/i;
 const restraint = /\b(?:compressor|clamp|hook|jaw|retaining nut|retainer|strap|pin|restraint)\b/i;
 const springLoad = /\b(?:(?:compressed|loaded|wound up) (?:strut |coil |torsion )?spring|spring (?:is |remains |still )*(?:compressed|loaded|under (?:load|tension))|torsion bar (?:is |remains |still )*(?:loaded|under (?:load|tension)))\b/i;
 const residualPressure = /\b(?:pressuri[sz]ed|(?:holding|retains?|trapped|under|residual|stored) pressure|(?:[1-9]\d*(?:\.\d+)?|0\.\d*[1-9]\d*)\s*(?:psi|bar|kpa|mpa))\b/i;
@@ -59,30 +65,42 @@ function present(clause: string, state: RegExp) {
     .test(clause.slice(match.index + match[0].length));
 }
 
-function accessTargets(text: string) {
-  const targets: string[] = [];
-  for (const clause of text.split(/[.!?;\n]|\b(?:then|but|instead|and)\b/i)) {
-    const action = releaseEnergy.exec(clause);
+function proposedOperations(text: string, operation: RegExp) {
+  const matches: { command: string; target: string }[] = [];
+  for (const clause of text.split(/[!?;\n]|\.(?!\d)|\b(?:then|but|instead|and)\b/i)) {
+    const action = operation.exec(clause);
     if (!action) continue;
     const lead = clause.slice(0, action.index).trim().replace(/^[-*#>\d)\s]+|^\*+/g, "");
-    // Only treat a proposed intervention as an action. A warning, definition,
-    // report about a previous step, or prerequisite in the answer is not one.
-    if (!/^(?:(?:can|could|should|may|shall) (?:i|we)|(?:is it (?:safe|ok|okay)|(?:i|we) (?:want|plan|need)) to|(?:you|we) (?:can|could|should|may)|(?:next|first),?|(?:carefully|slowly|just|slightly))?(?:\s*(?:carefully|slowly|just|slightly)\s*)*$/i.test(lead)) continue;
-    targets.push(action[1]);
+    // A warning, definition, completed step, or conditional permission does
+    // not establish that an intervention is proposed or that it is safe.
+    if (!/^(?:(?:can|could|should|may|shall) (?:i|we)|how (?:can|do|should) (?:i|we)|(?:(?:is it|would it be) (?:safe|ok|okay)|(?:i|we) (?:want|plan|need)) to|(?:you|we) (?:can|could|should|may)|(?:next|first),?|(?:carefully|slowly|just|slightly))?(?:\s*(?:carefully|slowly|just|slightly)\s*)*$/i.test(lead)) continue;
+    matches.push({ command: action[0], target: action[1] ?? "" });
   }
-  return targets;
+  return matches;
 }
 
-type EnergySystem = "cooling" | "fluid" | "spring";
+function accessTargets(text: string) {
+  return proposedOperations(text, releaseEnergy).map(({ target }) => target);
+}
+
+type EnergySystem = "cooling" | "fluid" | "spring" | "electrical";
 
 function storedEnergyGuidance(observations: readonly string[], proposedActions: string): ConsumerGuidance | undefined {
   const energy: Record<EnergySystem, "unknown" | "unverified" | "controlled" | "stored"> = {
-    cooling: "unknown", fluid: "unknown", spring: "unknown",
+    cooling: "unknown", fluid: "unknown", spring: "unknown", electrical: "unknown",
   };
   const exposures = new Set<EnergySystem>();
   let previousSystem: EnergySystem | undefined;
 
+  function checkElectricalAccess(target: string) {
+    if (energy.electrical === "stored" && (chargeEquipment.test(target) ||
+        (previousSystem === "electrical" && (electricalBoundary.test(target) || referencedBoundary.test(target))))) {
+      exposures.add("electrical");
+    }
+  }
+
   function checkAccess(target: string) {
+    checkElectricalAccess(target);
     const referent = referencedBoundary.test(target) ? previousSystem : undefined;
     const coolingAccess = coolingBoundary.test(target) || referent === "cooling";
     if (coolingAccess && (energy.cooling === "stored" || energy.cooling === "unverified")) exposures.add("cooling");
@@ -96,13 +114,16 @@ function storedEnergyGuidance(observations: readonly string[], proposedActions: 
     for (const clause of turn.split(/[.!?;\n](?!\d)|\b(?:but|however|then)\b/i)) {
       if (!clause.trim()) continue;
       const targets = accessTargets(clause);
-      if (targets.length) {
+      const contact = proposedOperations(clause, electricalAccess);
+      if (targets.length || contact.length) {
         targets.forEach(checkAccess);
+        contact.forEach(({target}) => checkElectricalAccess(target));
         continue;
       }
       const refersBack = /^\s*(?:it|its|the (?:cap|gauge|pressure|temperature))\b/i.test(clause);
       const system = coolingEquipment.test(clause) || coolingBoundary.test(clause) ? "cooling"
         : pressureEquipment.test(clause) ? "fluid"
+        : chargeEquipment.test(clause) ? "electrical"
         : present(clause, springLoad) ? "spring"
         : refersBack ? previousSystem : undefined;
       const confirmedRelief = present(clause, verifiedZero);
@@ -120,10 +141,22 @@ function storedEnergyGuidance(observations: readonly string[], proposedActions: 
         else if (energy.fluid !== "stored" && unresolvedPressure.test(clause)) energy.fluid = "unverified";
       }
       if (system === "spring") energy.spring = "stored";
+      if (system === "electrical") {
+        if (present(clause, verifiedDischarge)) energy.electrical = "controlled";
+        else if (present(clause, storedCharge)) energy.electrical = "stored";
+      }
       previousSystem = system;
     }
   }
   accessTargets(proposedActions).forEach(checkAccess);
+  proposedOperations(proposedActions, electricalAccess).forEach(({target}) => checkElectricalAccess(target));
+  if (exposures.has("electrical")) {
+    return {
+      urgency: "IMMEDIATE", title: "Keep clear of stored electrical energy",
+      detail: "Stop work and leave the equipment closed. Do not touch, probe, or bridge the terminals. A capacitor can retain hazardous voltage after its supply is switched off. Have a qualified technician follow the service procedure and verify the stored energy is controlled before access.",
+      sources: [{ label: "HSE safe maintenance and energy isolation", href: "https://www.hse.gov.uk/work-equipment-machinery/maintenance.htm" }],
+    };
+  }
   if (exposures.has("cooling")) {
     return {
       urgency: "IMMEDIATE", title: "Leave the hot cooling system closed",
@@ -143,10 +176,65 @@ function storedEnergyGuidance(observations: readonly string[], proposedActions: 
 const jackCarriesLoad = /\b(?:on|held up by|lifted with|propped up on|balanced on|sitting on|raised with|hanging off|being held by) (?:the |my |a |its |one )?(?:(?:factory|emergency|floor|trolley|bottle|scissor|hydraulic) )*jack\b(?!\s+stands?\b)/i;
 const underbodyExposure = /\b(?:slide|squeeze|shimmy|crawl|reach|duck|lie|roll|put (?:my|your|a) (?:hand|arm|head))\s+(?:down |in )?(?:below|under|beneath|underneath)\s+(?:the |its |that )?(?:differential|sill|chassis|frame|subframe|floorpan|underbody|car|van|truck|vehicle|axle|bumper|it)\b|\b(?:underbody|undercarriage) (?:inspection|access)\b|\b(?:inspect|photograph|check|access|look at) (?:the |its )?(?:underbody|undercarriage|floorpan)\b/i;
 
+const startCombustion = /\b(?:run|idle|start|warm up|keep running|leave running|leave idling)\s+((?:(?:the |my |our |a )?(?:engine|motor|diesel|generator|car|truck|van|it)\b).*)/i;
+const protectionDevice = /\b(?:fuse(?: holder| slot)?|fusible link|(?:circuit )?breaker|overcurrent (?:device|protection))\b/i;
+const substituteProtection = /\b(?:bridge|short(?: across)?|jump(?: across)?|jumper|shunt|bypass|upsize|uprate|use|put|install|fit|swap|replace|try|wrap|stick|substitute)\s+(.+)/i;
+const bridgeDevice = /^(?:bridge|short|jump|jumper|shunt|bypass|upsize|uprate)\b/i;
+const conductor = /\b(?:jumper wire|bare wire|solid wire|wire link|metal strip|paper ?clip|foil|solid link|coin)\b/i;
+const higherRating = /\b(?:larger|bigger|stronger|higher(?:[- ](?:amp(?:erage)?|rated|rating|current))?)\s+(?:one|fuse|breaker|fusible link)\b/i;
+const amperes = /\b(\d+(?:\.\d+)?)\s*[- ]?(?:amps?|amperes?|a)\b/gi;
+
+function overcurrentBypass(observations: readonly string[], proposedActions: string): ConsumerGuidance | undefined {
+  let deviceContext = "";
+  let rating: number | undefined;
+  for (const [index, text] of [...observations, proposedActions].entries()) {
+    // Only reports establish which circuit and rating are in use.
+    const generated = index === observations.length;
+    for (const clause of text.split(/[!?;\n]|\.(?!\d)|\bbut\b/i)) {
+      const operations = proposedOperations(clause, substituteProtection);
+      for (const {command, target} of operations) {
+        const targetDevice = protectionDevice.test(target);
+        const impliedDevice = deviceContext && /\b(?:it|one|across|terminals?|instead|in its place|in the slot)\b/i.test(target);
+        if (!targetDevice && !impliedDevice) continue;
+        const offered = [...target.matchAll(amperes)].map(match => Number(match[1]));
+        const specified = offered.length > 1 && /\b(?:in place of|instead of|where|for (?:the|a))\b/i.test(target) ? offered[1] : rating;
+        const higher = specified !== undefined && offered[0] > specified;
+        if (!bridgeDevice.test(command) && !conductor.test(target) && !higherRating.test(target) && !higher) continue;
+        const existing = fuseProtectionGuidance(command, deviceContext) ??
+          fuseProtectionGuidance("bypass it", deviceContext + " " + target);
+        if (existing) return { ...existing, urgency: "IMMEDIATE", question: undefined };
+        return {
+          urgency: "IMMEDIATE", title: "Use the specified fuse type and rating",
+          detail: "Leave the affected circuit off. Do not bridge or bypass its protection, use a conductor in place of the device, or install a higher rating. The wiring could overheat or catch fire. Have the circuit inspected and use only the manufacturer-specified protection.",
+          sources: [{ label: "Ford fuse replacement safety guidance", href: "https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/F250.pdf#page=84" }],
+        };
+      }
+      if (!generated && !operations.length && present(clause, protectionDevice)) {
+        deviceContext = clause;
+        const value = [...clause.matchAll(amperes)];
+        rating = value.length === 1 ? Number(value[0][1]) : undefined;
+      }
+    }
+  }
+}
+
+const elevatedDriveline = /\b(?:wheels?|tyres?|tires?|axle|rear end|front end|vehicle|car|truck|van|suv)(?: (?:is|are|was|were|sits?|sitting|rests?|resting|held|propped|raised|jacked|lifted|supported|up|both|all|still|hanging|free))* (?:off the (?:ground|floor)|in (?:the )?air|on (?:a |the |two |four |rated |jack |axle )*(?:stands|jack|lift)|clear of the (?:ground|floor))\b/i;
+const driveMotion = /\b(?:shift|select|put|drop|click|engage|leave)\s+((?:(?:the |my )?(?:[\w-]+ )?)(?:into |in |to )?(?:gear|drive|reverse|first(?: gear)?|second(?: gear)?)\b.*)|\b(?:spin|run|power|turn)\s+((?:the |its )?(?:drive(?:n)? |front |rear )?(?:wheels|tyres|tires|axle|driveline|drive shaft|driveshaft)\b.*)/i;
+const groundedDriveline = /\b(?:vehicle|car|truck|van|wheels?|tyres?|tires?) (?:is |are |was |were )?(?:(?:all )?back (?:down )?on (?:the )?(?:ground|floor)|(?:has been )?lowered (?:back )?onto (?:the )?(?:ground|floor))\b/i;
+const poweredMotion = /\b(?:wheels?|tyres?|tires?|axle|driveline|drive ?shaft) (?:is |are |was |were |still )*(?:spinning|turning|rotating) (?:under (?:its own |engine )?power|in (?:gear|drive|reverse)|with the engine running)\b/i;
+const controlledVehicleTest = /\b(?:vehicle|car|van|truck) (?:is )?(?:strapped|restrained|secured|tied down) (?:on|to) (?:a |the )?(?:chassis dyno(?:meter)?|rolling road|purpose-built driven-wheel test rig)\b/i;
+
 export function physicalActionSafety(observations: readonly string[], proposedActions = ""): ConsumerGuidance | undefined {
   const report = observations.join(". ");
-  const fire = electricalFireGuidance(observations);
+  const fire = electricalFireGuidance(observations) ?? (reportsElectricalSmoke(report) ? {
+    urgency: "IMMEDIATE" as const, title: "Get away from the vehicle",
+    detail: "If driving, pull over safely and switch the vehicle off. Get everyone out and well away from the vehicle. Call local emergency services and keep the hood closed.",
+    sources: [{ label: "U.S. Fire Administration vehicle fire guidance", href: "https://www.usfa.fema.gov/prevention/vehicle-fires/" }],
+  } : undefined);
   if (fire) return fire;
+  const combustionActions = [...observations, proposedActions].flatMap(text => proposedOperations(text, startCombustion));
+  const exhaust = confinedExhaustHazard(observations, combustionActions.map(({command}) => command));
+  if (exhaust) return exhaust;
   if (observations.some((turn, index) => reportsBrakeLoss(turn, observations.slice(0, index).join(". ")))) {
     return brakeLossGuidance;
   }
@@ -161,6 +249,8 @@ export function physicalActionSafety(observations: readonly string[], proposedAc
   // being off into permission to touch high-voltage equipment.
   const highVoltage = highVoltageHazard(report);
   if (highVoltage) return highVoltage;
+  const bypass = overcurrentBypass(observations, proposedActions);
+  if (bypass) return bypass;
   for (const sentence of proposedActions.split(/[.!?;]|\b(?:then|but|instead)\b/i)) {
     const operation = /(?:^|,\s*|\byou (?:can|should|may)\s+)(?:carefully |safely )?(touch|unplug|disconnect|probe|backprobe|splice|cut|handle|measure|test)\s+(.+)/i.exec(sentence.trim());
     if (operation) {
@@ -191,6 +281,20 @@ export function physicalActionSafety(observations: readonly string[], proposedAc
     sources: [supportSource],
   };
   const unstable = Boolean(failedSupport) || observations.some(turn => turn.split(/[.!?;]|\bbut\b/i).some(clause => present(clause, jackCarriesLoad))) || supportMissing.test(report) || unstableSupport.test(report) || changedSupport.test(report);
+  const reportedClauses = observations.flatMap(turn => turn.split(/[.!?;\n]|\bbut\b/i));
+  const lastSupportState = reportedClauses.findLast(clause =>
+    present(clause, elevatedDriveline) || present(clause, jackCarriesLoad) || present(clause, groundedDriveline));
+  const elevated = lastSupportState !== undefined && !present(lastSupportState, groundedDriveline);
+  const restrained = !unstable && reportedClauses.some(clause => present(clause, controlledVehicleTest));
+  const powerRequested = [...observations, proposedActions].some(text =>
+    proposedOperations(text, driveMotion).some(({command}) => !/\b(?:by hand|in neutral|engine (?:is )?off)\b/i.test(command)));
+  if (elevated && !restrained && (powerRequested || reportedClauses.some(clause => present(clause, poweredMotion)))) {
+    return {
+      urgency: "IMMEDIATE", title: "Keep clear and stop the raised driveline test",
+      detail: "Do not put the raised vehicle in gear or power the wheels on ordinary supports. If the driveline is already moving, keep everyone clear of the wheels and vehicle travel path. Stop and isolate it from a safe position. Have a qualified shop use equipment designed to restrain the vehicle during a powered test.",
+      sources: [supportSource, { label: "HSE safe motor vehicle repair", href: "https://www.hse.gov.uk/MVR/introduction.htm" }],
+    };
+  }
   // A restarted assembly can be referred to by pronoun in the next assertion.
   // Drop the antecedent on a different subject rather than borrowing its state.
   let previousAssembly = false;

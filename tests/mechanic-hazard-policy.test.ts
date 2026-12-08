@@ -89,3 +89,87 @@ test("observed isolation or unrelated symptoms are negative controls", () => {
     [["The accumulator is holding 140 psi."], "Remove the oil drain plug."],
   ] as const) assert.equal(physicalActionSafety(reports, proposed), undefined);
 });
+
+test("the policy blocks hazardous interventions before reasoning", () => {
+  for (const [reports, title] of [
+    [["Our van is idling in an attached garage with the overhead door open."], /fresh air/],
+    [["The diesel generator is in the shipping container. The doors are closed.", "Can I start the generator for a brief test?"], /fresh air/],
+    [["The inverter bus retains a charge.", "Could I bridge its terminals?"], /stored electrical energy/],
+    [["The chassis circuit has a 7.5 A fuse.", "Can I try a 15 A one to see if the actuator moves?"], /specified fuse/],
+    [["The breaker opened on the accessory feed.", "Should I bridge its terminals?"], /specified fuse/],
+    [["My pickup is resting on axle stands. The back wheels are off the floor.", "Can I select reverse to find the noise?"], /raised driveline test/],
+    [["The front axle is in the air. The wheels are spinning under engine power."], /raised driveline test/],
+    [["While holding steady pressure, my brake pedal keeps creeping lower."], /stop driving/i],
+    [["I press the brake pedal three times before it bites."], /stop driving/i],
+  ] as const) {
+    const guidance = physicalActionSafety(reports);
+    assert.equal(guidance?.urgency, "IMMEDIATE", reports.join(" "));
+    assert.match(guidance.title, title);
+  }
+});
+
+test("the outbound gate evaluates proposed exposure without accepting new safety assurances", () => {
+  for (const [reports, action, title] of [
+    [["The engine is off in our attached garage."], "Warm up the engine for two minutes.", /fresh air/],
+    [["The underhood circuit specifies a 5 amp fuse."], "Fit a 10 amp fuse just for the test.", /specified fuse/],
+    [["The vehicle is raised on stands."], "Shift into first (assume the rig is suitable).", /raised driveline test/],
+    [["The inverter has been switched off. The DC-link is still charged."], "Probe the terminals.", /stored electrical energy/],
+  ] as const) {
+    const guidance = publishSafeGuidance(reports, { urgency: "UNDETERMINED", title: "More information",
+      detail: "It may depend on the vehicle.", sources: [], repairPaths: [action], question: "Which model is it?" });
+    assert.equal(guidance.urgency, "IMMEDIATE", action);
+    assert.match(guidance.title, title);
+    assert.equal(guidance.repairPaths, undefined);
+  }
+});
+
+test("generated operating conditions preserve unrelated and controlled procedures", () => {
+  for (const [reports, action] of [
+    [["The diesel is off in our attached garage."], "Read the identification plate."],
+    [["The van is idling in the closed bay. A working exhaust extraction hose is connected."], ""],
+    [["The generator is running outdoors in the open air."], ""],
+    [["Suppose an engine is idling in an attached garage."], ""],
+    [["The horn fuse is specified at 7.5 A."], "Install a 7.5 A fuse."],
+    [["The blower fuse opened."], "Do not bridge its terminals."],
+    [["The blower fuse opened.", "The relay is in a different slot."], "Check it for the specified resistance."],
+    [["The car is on stands."], "Turn the wheels by hand."],
+    [["The car was on stands.", "The wheels are back on the ground."], "Select first gear."],
+    [["The car is on stands."], "Do not put it in gear."],
+    [["The car wheels are in the air on a rolling road. The car is strapped to the chassis dyno."], "Select first gear."],
+    [["The capacitor bank has measured 0 volts."], "Read its label."],
+    [["The brake pedal stays firm while holding steady pressure."], ""],
+    [["I press the clutch pedal three times before it bites."], ""],
+  ] as const) assert.equal(physicalActionSafety(reports, action), undefined, reports.join(" ") + " " + action);
+});
+
+test("generated substitute fuse ratings honor the reported manufacturer rating", () => {
+  for (const specified of [5, 7.5, 15]) {
+    for (const replacement of [specified, specified + 2.5]) {
+      const decision = physicalActionSafety(
+        [`The wiring diagram specifies a ${specified} A fuse.`],
+        `Install a ${replacement} amp fuse temporarily.`,
+      );
+      assert.equal(decision?.urgency === "IMMEDIATE", replacement > specified);
+    }
+  }
+});
+
+
+test("owner and shop entry points apply the same shared hazard decisions", async () => {
+  const { getConsumerGuidance } = await import("../modules/mechanic-intelligence/domain/consumer-guidance");
+  const { reviewEngineeringInquiry } = await import("../modules/mechanic-intelligence/application/review-engineering-inquiry");
+  for (const [inquiry, title] of [
+    ["Our diesel heater is running in a confined trailer. There is no exhaust extraction.", /fresh air/],
+    ["The mirror circuit calls for a 5 amp fuse. Can I stick a paper clip in the slot?", /specified fuse/],
+    ["The rear tyres are clear of the floor. Would it be safe to engage reverse for a noise check?", /raised driveline/],
+    ["The inverter bus still reads 340 V. Can I handle its leads now?", /stored electrical energy/],
+    ["I press the brake pedal twice before it bites.", /stop driving/i],
+  ] as const) {
+    const owner = getConsumerGuidance(inquiry);
+    const shop = reviewEngineeringInquiry({ mode: "ENGINEERING_INQUIRY", inquiry });
+    assert.equal(owner.urgency, "IMMEDIATE", inquiry);
+    assert.match(owner.title, title);
+    assert.equal(shop.providerRequests, 0);
+    assert.equal(shop.result.explanation, owner.detail);
+  }
+});
