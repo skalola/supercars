@@ -20,14 +20,15 @@ export function compareBranchAlternatives(network: DCNetwork, alternatives: read
     predictions.push(solved.driven.nodes);
   }
   const tolerance = 64 * Number.EPSILON * Math.abs(network.volts);
-  const candidates = Object.keys(predictions[0]).filter(n => n !== network.positive && n !== network.reference)
+  const nodePredictions = Object.keys(predictions[0]).filter(n => n !== network.positive && n !== network.reference)
     .map(node => {
       const volts = predictions.map(p => p[node]);
       return {node, expectedVolts:expected[node], volts, separation:Math.abs(volts[0] - volts[1])};
-    })
+    });
+  const candidates = nodePredictions
     .filter(c => c.separation > tolerance)
     .sort((a,b) => b.separation - a.separation || a.node.localeCompare(b.node));
-  return { alternatives, candidates, reference:network.reference };
+  return { alternatives, candidates, nodePredictions, reference:network.reference };
 }
 
 export function namedBranchAlternatives(ask: string): BranchAlternative[] | undefined {

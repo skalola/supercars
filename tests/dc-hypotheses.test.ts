@@ -37,3 +37,31 @@ test("measured ranges distinguish competing and unchanged models for both audien
     }
   }
 });
+
+test("correlates measurements at different internal nodes against the same alternative", () => {
+  const circuit = "R1 is a 2 ohm resistor between P and X. R2 is a 2 ohm resistor between X and Y. R3 is a 2 ohm resistor between Y and G. The DC supply is 12 V between P and G.";
+  // With doubled R1, I=1.5 A, X=6 V, Y=3 V. With doubled R3, X=9 V, Y=6 V.
+  const x = "At the same supply, measured voltage between X and G is between 5.9 and 6.1 V.";
+  const y = "At the same supply, measured voltage between Y and G is between 2.9 and 3.1 V.";
+  const ask = "Which node voltage would distinguish doubled R1 from doubled R3?";
+  for (const role of ["OWNER","SHOP"] as const) {
+    for (const observations of [[x,y],[y,x]]) {
+      const result = resolveEngineeringRequest([[circuit,...observations,ask].join(" ")],role);
+      assert.match(result?.detail ?? "", /consistent with R1 at 2 times baseline\./);
+    }
+    const conflicting = resolveEngineeringRequest([[circuit,x,y.replace("2.9 and 3.1","5.9 and 6.1"),ask].join(" ")],role);
+    assert.match(conflicting?.detail ?? "", /Neither proposed change/);
+  }
+});
+
+test("an ambiguous first measurement selects an unused node that separates surviving models", () => {
+  const source = "R1 is a 2 ohm resistor between P and X. R2 is a 2 ohm resistor between X and Y. R3 is a 2 ohm resistor between Y and G. The DC supply is 12 V between P and G.";
+  const first = "At the same supply, measured voltage between X and G is between 5.9 and 8.1 V.";
+  const ask = "Which node voltage would distinguish doubled R1 from doubled R3?";
+  for (const role of ["OWNER","SHOP"] as const) {
+    const result = resolveEngineeringRequest([[source,first,ask].join(" ")],role);
+    assert.match(result?.title ?? "", /node Y relative to G/);
+    assert.ok(result && "remainingModels" in result.request);
+    assert.deepEqual(result.request.remainingModels, ["R1","unchanged"]);
+  }
+});

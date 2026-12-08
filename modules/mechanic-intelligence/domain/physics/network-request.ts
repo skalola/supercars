@@ -199,22 +199,46 @@ export function networkRequest(p: PhysicsProblem) {
     if (!comparison) return missing("Verify the proposed changes refer to branches in the supplied passive DC circuit.");
     const best = comparison.candidates[0];
     if (!best) return missing("The proposed changes give indistinguishable node voltages. An independent branch observation is needed.");
-    const prediction = alternatives.map((a,i) => `${a.branch} at ${a.factor} times its baseline predicts ${Number(best.volts[i].toPrecision(6))} V`).join(". ");
+
     const observed = observedRanges[0];
     let assessment = "";
-    if (observed) {
-      const pins = endpoints(observed.points[0].sentence);
-      if (observedRanges.length !== 1 || pins?.[1] !== best.node || pins[2] !== reference)
-        return missing("Provide one measured range at the proposed node relative to the same reference and supply.");
-      const consistent = alternatives.filter((_, i) => contains(observed.interval, best.volts[i]));
-      const names = consistent.map(a => a.branch + " at " + a.factor + " times baseline");
-      assessment = names.length ? ` The reported range is consistent with ${names.join(" and ")}.` :
-        " Neither proposed change predicts a voltage within the reported range. Recheck the model assumptions and measurement conditions.";
-      assessment += contains(observed.interval, best.expectedVolts) ? " Unchanged operation also fits." : " The unchanged network falls outside that range.";
+    const evaluated = [];
+    for (const group of observedRanges) {
+      const pins = endpoints(group.points[0].sentence);
+      const prediction = comparison.nodePredictions.find(node => node.node === pins?.[1]);
+      if (!pins || pins[2] !== reference || !prediction)
+        return missing("Identify the observed internal node and use the same reference and supply as the proposed models.");
+      evaluated.push({node:prediction.node, interval:group.interval, observationIds:group.points.map(q => q.id),
+        fits:prediction.volts.map(voltage => contains(group.interval, voltage)),
+        unchangedFits:contains(group.interval, prediction.expectedVolts)});
     }
-    return {title:`Compare node ${best.node} relative to ${reference}`,
-      detail:`The unchanged network predicts ${Number(best.expectedVolts.toPrecision(6))} V at this node. ${prediction}.${assessment} Compare an existing measurement at the same supply and reference, accounting for measurement uncertainty. These are conditional model predictions; neither branch has been identified as faulty.`,
-      status:"VALIDATED" as const, request:{target:"voltage",classification:"CONDITIONAL_MODEL_COMPARISON",comparison,observedRange:observed?.interval},
+    if (evaluated.length) {
+      const consistent = alternatives.filter((_, i) => evaluated.every(row => row.fits[i]));
+      const names = consistent.map(a => a.branch + " at " + a.factor + " times baseline");
+      const ranges = evaluated.length === 1 ? "range" : "ranges";
+      assessment = names.length ? ` The reported ${ranges} ${evaluated.length === 1 ? "is" : "are"} consistent with ${names.join(" and ")}.` :
+        " Neither proposed change predicts a voltage within every reported range. Recheck the model assumptions and measurement conditions.";
+      assessment += evaluated.every(row => row.unchangedFits) ? " Unchanged operation also fits." : " The unchanged network falls outside at least one reported range.";
+    }
+    // After a measurement, rank unobserved nodes only by alternatives that still
+    // agree with every reading, including the unchanged network. Prioritize the
+    // largest minimum voltage difference, so the closest pair stays distinguishable.
+    const remaining = [0, 1, 2].filter(i => evaluated.every(row => i === 2 ? row.unchangedFits : row.fits[i]));
+    const remainingPairs = remaining.flatMap((left, index) => remaining.slice(index + 1).map(right => [left,right]));
+    let nextNode;
+    if (evaluated.length && remainingPairs.length) {
+      const possible = comparison.nodePredictions.filter(candidate => !evaluated.some(row => row.node === candidate.node))
+        .map(candidate => {
+          const values = [...candidate.volts,candidate.expectedVolts];
+          return {candidate, separation:Math.min(...remainingPairs.map(([a,b]) => Math.abs(values[a] - values[b])))};
+        }).sort((a,b) => b.separation - a.separation || a.candidate.node.localeCompare(b.candidate.node));
+      if (possible[0]?.separation > 64 * Number.EPSILON * Math.abs(source[0].normalized.value)) nextNode = possible[0].candidate;
+    }
+    const selected = nextNode ?? best;
+    const prediction = alternatives.map((a,i) => `${a.branch} at ${a.factor} times its baseline predicts ${Number(selected.volts[i].toPrecision(6))} V`).join(". ");
+    return {title:`Compare node ${selected.node} relative to ${reference}`,
+      detail:`The unchanged network predicts ${Number(selected.expectedVolts.toPrecision(6))} V at this node. ${prediction}.${assessment} Compare an existing measurement at the same supply and reference, accounting for measurement uncertainty. These are conditional model predictions; neither branch has been identified as faulty.`,
+      status:"VALIDATED" as const, request:{target:"voltage",classification:"CONDITIONAL_MODEL_COMPARISON",comparison,evaluated,remainingModels:remaining.map(i => i === 2 ? "unchanged" : alternatives[i].branch),nextNode:nextNode?.node,observedRange:evaluated.length === 1 ? observed?.interval : undefined},
       calculations:[{op:"dc_hypothesis_comparison",args:[...resistors.map(q=>q.id),source[0].id,...observedIds],unit:"V",text:prediction}]};
   }
   const solved = solveDCNetwork({
