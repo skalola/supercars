@@ -1,3 +1,4 @@
+import type { GroundedPublishedObjective } from "../../domain/cognitive-contract";
 import { matchedLoadedPath, voltageBalance } from "../../domain/loaded-path-experience";
 import { readInquiryMessage } from "../../domain/inquiry-context";
 import { workshopComparisonSubject, workshopTheorySubject } from "../../domain/workshop-relationship-index";
@@ -7,7 +8,7 @@ import { units } from "../../domain/engineering-units";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import civilianFacets from "@/data/mechanic-manuals/civilian-principles-v1.json";
-import { approvedObjectiveAssertion, publishedObjectiveCandidates, type GroundedPublishedObjective } from "./published-objective-coverage";
+import { approvedObjectiveAssertion, publishedObjectiveCandidates } from "./published-objective-coverage";
 
 import { findArmyManualPassage } from "../army-manual-retrieval";
 import { asksForManualExplanation, manualInquiryKind } from "../../domain/manual-grounding";

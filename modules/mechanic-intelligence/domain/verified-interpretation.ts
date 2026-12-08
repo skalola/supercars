@@ -14,22 +14,27 @@ export function verifiedInterpretation(
   if (turns.length !== 1) return null;
   const text = turns[0];
   const common = { method: "none", facts: [], contradiction: "none" };
-  if (asksForManualExplanation(manualInquiryKind(text))) {
+  const kind = manualInquiryKind(text);
+  const explanation = asksForManualExplanation(kind);
+  if (explanation || kind === "IDENTIFICATION") {
     const subjects = [operatingPrincipleSubject(text), workshopTheorySubject(text)].filter(Boolean);
     // Only an authorized, edition-bearing assertion from this inquiry is eligible.
     // A diagnostic cause, a repair instruction or an arbitrary semantic hit cannot answer a theory inquiry.
-    const eligible = passages.flatMap((p, i) =>
-      p.assertionIds?.length &&
+    const eligible = passages.flatMap((p, i) => {
+      const coverage = p.groundedObjective;
+      const proven = coverage && coverage.sourceRevision === p.sourceRevision &&
+        p.assertionIds?.includes(coverage.assertionId) && coverage.coveredResults.length > 0;
+      return p.assertionIds?.length &&
       p.sourceRevision &&
       p.relation &&
-      subjects.includes(p.relation.subject) &&
+      (proven || (explanation && subjects.includes(p.relation.subject))) &&
       // An identity alone cannot complete a second, causal objective.
       (!/\b(?:where (?:does|did|would).+come from|how (?:does|did).+(?:form|originate))\b/i.test(text) ||
         /\b(?:from|by|because|causes?|produces?|forms?|condens\w*)\b/i.test(p.text)) &&
       ["PRODUCES", "DEPENDS_ON"].includes(p.relation.predicate)
         ? [i]
-        : [],
-    );
+        : [];
+    });
     if (eligible.length === 1)
       return applyCognitiveSelection(
         turns,

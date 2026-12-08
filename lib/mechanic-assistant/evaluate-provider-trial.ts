@@ -203,7 +203,9 @@ async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof pr
       if (verified) {
         const presented = presentEngineeringInquiry(verified, guidance.urgency, input.observations);
         presented.guidance = preserveDiagnosticCheck(guidance, presented.guidance, verified.selected, verified.calculations.length > 0);
-        return {...presented,trace:{...presented.trace,mode:"VERIFIED_INTERPRETATION",...context,retrievalOperations,status:"VALIDATED",reason:"VERIFIED_RELATION_APPLIED"},
+        const groundedObjectives = verified.selected.flatMap(p => p.groundedObjective ? [p.groundedObjective] : []);
+        return {...presented,trace:{...presented.trace,mode:"VERIFIED_INTERPRETATION",...context,retrievalOperations,status:"VALIDATED",
+          reason:"VERIFIED_RELATION_APPLIED",...(groundedObjectives.length && {groundedObjectives})},
           decision:"REASONED" as const,usage:undefined,issue:undefined,retryAt:undefined};
       }
       const kind = generalExplanationKind(input.observations);

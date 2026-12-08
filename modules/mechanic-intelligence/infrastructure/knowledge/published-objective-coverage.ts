@@ -109,12 +109,6 @@ export function publishedObjectiveCandidates(text: string, nominated?: string) {
   });
 }
 
-export type GroundedPublishedObjective = {
-  assertionId: string;
-  sourceRevision: string;
-  coveredResults: string[];
-};
-
 export function approvedObjectiveAssertion(row: {
   subject: string;
   object: string;
