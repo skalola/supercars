@@ -6,6 +6,8 @@ import { compileRelationship, relationshipRecord, type RelationshipRecord } from
 import { authorizedRelationships, type PhysicalRelationship } from "../../domain/physics/relationships";
 import { assertGrants, normalized } from "./contracts";
 import { publishVerifiedAssertion } from "./publish-verified-assertion";
+import { physicalSourcePolicy, physicalSources, verifyPhysicalSource } from "./verified-physical-sources";
+import { registerSource } from "./workflow";
 
 const token = z.string().min(1).max(240);
 const storedStrategy = z.strictObject({target:token, inputs:z.array(token).max(8),revisions:z.array(token).max(12),
@@ -60,14 +62,65 @@ export async function publishElectricalEnergy(sourceId:string, bytes:Buffer, act
   });
 }
 
+export async function publishPhysicalSource(
+  code: string,
+  bytes: Buffer,
+  order: number,
+  action: "IMPORT" | "ROLLBACK" = "IMPORT",
+) {
+  const definition = physicalSources.find(source => source.code === code);
+  if (!definition || !Number.isSafeInteger(order) || order < 1 || order > 999_999)
+    throw Error("Unknown physical source or invalid publication revision");
+  const snapshot = sourceDigest(bytes);
+  if (snapshot !== definition.snapshot) throw Error("Source snapshot is outside the verified acquisition manifest");
+  const record = verifyPhysicalSource(definition, bytes);
+  const registered = await registerSource({
+    code,
+    name: definition.name,
+    url: definition.url,
+    license: definition.license,
+    rightsReference: definition.rightsReference,
+    organizationId: null,
+    revision: `physical-${order}-${snapshot}`,
+    approvedUses: [...definition.grants],
+  });
+  return prisma.$transaction(async tx => {
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('mechanic-knowledge-publication'))`;
+    const source = await tx.mechanicKnowledgeSource.findUniqueOrThrow({ where: { id: registered.id } });
+    assertGrants(source, ...definition.grants);
+    const assertion = normalized({
+      subject: "principle:" + record.id,
+      predicate: "PRODUCES",
+      object: "quantity:" + definition.output,
+      scope: "general",
+      statement: definition.statement,
+      conditions: [record.assumption],
+      locator: definition.url,
+      competencies: [],
+      uses: definition.grants.filter(use => use !== "STORE" && use !== "INTERNAL_KNOWLEDGE_REVIEW"),
+    });
+    return publishVerifiedAssertion(tx, source, assertion,
+      {
+        policy: physicalSourcePolicy,
+        sourceDigest: snapshot,
+        verification: "PINNED_SOURCE_AND_SI_WITNESS",
+        repairAuthorization: false,
+        record,
+      }, physicalSourcePolicy, order, action);
+  });
+}
+
 export async function executableRegistry(channel:"CONSUMER_DISPLAY"|"B2B_API", tenant?:string, countQuery?:()=>void):Promise<PhysicalRelationship[]> {
   const builtins = authorizedRelationships();
   const uses = ["COMPUTE",channel];
   countQuery?.();
   const rows = await prisma.mechanicAssertion.findMany({
-    where:{status:"PUBLISHED",scope:"general",affirmed:true,author:policy,predicate:"PRODUCES",uses:{hasEvery:uses},
-      source:{active:true,organizationId:null,url:electricitySource,rightsReference:electricityRights,approvedUses:{hasEvery:uses}}},
-    select:{subject:true,reviewNote:true,revision:true,source:{select:{code:true,revision:true,url:true}}},
+    where:{status:"PUBLISHED",scope:"general",affirmed:true,author:{in:[policy,physicalSourcePolicy]},predicate:"PRODUCES",uses:{hasEvery:uses},
+      source:{active:true,organizationId:null,approvedUses:{hasEvery:uses},OR:[
+        {url:electricitySource,rightsReference:electricityRights,license:"US-GOV-PUBLIC-DOMAIN"},
+        ...physicalSources.map(source=>({code:source.code,url:source.url,rightsReference:source.rightsReference,license:source.license})),
+      ]}},
+    select:{subject:true,author:true,reviewNote:true,revision:true,source:{select:{code:true,revision:true,url:true}}},
     take:17,
   });
   if (!rows.length || rows.length > 16) return builtins;
@@ -82,7 +135,16 @@ export async function executableRegistry(channel:"CONSUMER_DISPLAY"|"B2B_API", t
     if (excluded.has(row.subject)) continue;
     let receipt;
     try { receipt = JSON.parse(row.reviewNote ?? "null"); } catch { continue; }
-    if (receipt?.policy !== policy || receipt.conflict !== false || row.source.revision !== `energy-${row.revision}-${receipt.sourceDigest}`) continue;
+    if (receipt?.policy !== row.author || receipt.conflict !== false) continue;
+    if (row.author === policy) {
+      if (row.source.url !== electricitySource || row.source.revision !== `energy-${row.revision}-${receipt.sourceDigest}`) continue;
+    } else {
+      const definition = physicalSources.find(source=>source.code === row.source.code && source.url === row.source.url);
+      if (!definition || receipt.sourceDigest !== definition.snapshot ||
+          receipt.verification !== "PINNED_SOURCE_AND_SI_WITNESS" || receipt.repairAuthorization !== false ||
+          row.source.revision !== `physical-${row.revision}-${definition.snapshot}` ||
+          JSON.stringify(receipt.record) !== JSON.stringify(definition.record)) continue;
+    }
     const parsed = relationshipRecord.safeParse(receipt.record);
     if (!parsed.success || row.subject !== "principle:"+parsed.data.id) continue;
     const relationship = compileRelationship(parsed.data,{version:row.revision,edition:row.source.code,
