@@ -9,7 +9,7 @@ import { engineeringObservationState } from "@/modules/mechanic-intelligence/dom
 import { assessDiagnosticTest } from "@/modules/mechanic-intelligence/domain/diagnostic-test-interpretation";
 import "server-only";
 import {verifiedInterpretation} from "@/modules/mechanic-intelligence/domain/verified-interpretation";
-import {presentEngineeringInquiry, preserveDiagnosticCheck} from "@/modules/mechanic-intelligence/domain/cognitive-guidance";
+import {combineEngineeringCheck, presentEngineeringInquiry, preserveDiagnosticCheck} from "@/modules/mechanic-intelligence/domain/cognitive-guidance";
 import { planCognitiveInquiry, interpretMechanicObservations, RecoveryAgentProviderError, selectMechanicCheck, type ProviderReservation } from "@/lib/enterprise/recovery-agent-provider";
 import { capabilityAllowed } from "@/modules/intelligence-orchestration/domain/agent-capability-policy";
 import { MECHANIC_GENERAL_PROFILES } from "@/modules/mechanic-intelligence/domain/assistant-profiles";
@@ -128,7 +128,9 @@ async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof pr
       if (resolvedRequest) {
         const {title,detail,request,calculations,status} = resolvedRequest;
         const answer: ConsumerGuidance = {urgency:guidance.urgency,title,detail,sources:[]};
-        return {guidance:answer, trace:{
+        const combined = combineEngineeringCheck(answer, guidance);
+        return {guidance:combined, trace:{
+          ...(combined !== answer && {diagnosticCheckRetained:true}),
           ...context, mode:"VERIFIED_INTERPRETATION", status, request, calculations, knowledge:[],
           ...("objectives" in resolvedRequest ? {objectives:resolvedRequest.objectives} : {}),
           reason:status === "VALIDATED" ? "REQUESTED_RESULT_VERIFIED" : "REQUESTED_RESULT_WITHHELD",

@@ -25,3 +25,25 @@ test("an early cylinder pressure observation survives intervening workshop facts
   assert.ok(data.workshop.some((fact: {spans:string[]}) => fact.spans.includes("s0")));
   assert.ok(data.workshop.length > 6);
 });
+
+test("a quantity finding preserves an independently established service decision and its evidence", async () => {
+  const { combineEngineeringCheck } = await import("../modules/mechanic-intelligence/domain/cognitive-guidance");
+  const quantity = { urgency:"UNDETERMINED" as const, title:"Measured difference", detail:"Measured under load.", sources:[] };
+  const diagnostic = { ...quantity, title:"Check the response", detail:"Compare command and feedback.", equivalentAnswers:["Measure feedback"], sources:[{label:"Workshop reference",href:"https://example.test/check"}] };
+  const answer = combineEngineeringCheck(quantity, diagnostic);
+  assert.equal(answer.title, quantity.title);
+  assert.ok(answer.detail.includes(quantity.detail) && answer.detail.includes(diagnostic.detail));
+  assert.deepEqual(answer.equivalentAnswers, diagnostic.equivalentAnswers);
+  assert.deepEqual(answer.sources, diagnostic.sources);
+  assert.equal(combineEngineeringCheck(quantity,{...quantity,title:"Generic follow-up"}),quantity);
+});
+
+test("a valid electrical calculation does not verify a separate mechanical claim", () => {
+  for (const role of ["SHOP","OWNER"] as const) {
+    const result = resolveEngineeringRequest(["A DC fan has 12 volts across it and draws 3 amps. What power is going into the fan, and does that prove the impeller moves air?"],role);
+    assert.equal(result?.status,"MISSING_EVIDENCE");
+    assert.ok(result.title.includes("36 W"));
+    assert.equal(result.objectives?.[1].status,"NOT_ESTABLISHED_BY_CALCULATION");
+    assert.ok(result.detail.includes("impeller moves air"));
+  }
+});

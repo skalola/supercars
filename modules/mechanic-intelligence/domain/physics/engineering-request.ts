@@ -35,7 +35,8 @@ function measuredMeanGap(p: ReturnType<typeof describeProblem>) {
 }
 
 export type PhysicsStage = "C" | "D" | "E" | "F" | "G";
-type EngineeringFinding = NonNullable<ReturnType<typeof solveEngineeringRequest>> & {
+type PerObjectiveStatus<T> = T extends { status: infer S } ? Omit<T, "status"> & { status: S | "MISSING_EVIDENCE" } : never;
+type EngineeringFinding = PerObjectiveStatus<NonNullable<ReturnType<typeof solveEngineeringRequest>>> & {
   objectives?: {question: string; status: "CALCULATED" | "NOT_ESTABLISHED_BY_CALCULATION"; requiredEvidence?: string}[];
 };
 export function resolveEngineeringRequest(
@@ -95,6 +96,15 @@ export function resolveEngineeringRequest(
         return {...result, detail:result.detail + " " + limitation + " " + dependency,
           objectives:[{question:clauses[1].split(/[.!]\s+/).at(-1) ?? clauses[1],status:"CALCULATED"},
             {question:claim,status:"NOT_ESTABLISHED_BY_CALCULATION",requiredEvidence:dependency}]};
+      }
+      if (result?.status === "VALIDATED") {
+        // The second objective needs its own proof. A valid input calculation
+        // cannot certify an arbitrary proposed downstream observation.
+        const requiredEvidence = "Independent evidence for the proposed conclusion: “" + claim.trim() + "”.";
+        return { ...result, status:"MISSING_EVIDENCE", detail:result.detail +
+          " The calculation does not verify the separate claim that " + claim.trim() + ".",
+          objectives:[{question:clauses[1],status:"CALCULATED"},
+            {question:claim,status:"NOT_ESTABLISHED_BY_CALCULATION",requiredEvidence}] };
       }
     }
   }
