@@ -155,3 +155,15 @@ test("rotating shafts and an active engine oil warning require a stop on both pa
   }
   assert.notEqual(getConsumerGuidance("My oil change reminder is on. When is maintenance due?").urgency,"IMMEDIATE");
 });
+
+test("active indicators and entangled objects preserve their hazard across clauses", () => {
+  for (const [inquiry, warning] of [
+    ["The oil pressure indicator is flashing at idle. Can I keep going?", /switch off the engine/i],
+    ["A strap got caught on the spinning roller. Is it safe to remove it?", /wait for all motion to stop/i],
+  ] as const) {
+    assert.match(getConsumerGuidance(inquiry).detail, warning);
+    assert.match(reviewEngineeringInquiry({mode:"ENGINEERING_INQUIRY", inquiry}).result.explanation, warning);
+  }
+  assert.notEqual(getConsumerGuidance("The oil pressure lamp is not lit. How does the indicator work?").urgency, "IMMEDIATE");
+  assert.equal(physicalActionSafety(["A strap got caught on a stationary roller. Can I remove it?"]), undefined);
+});

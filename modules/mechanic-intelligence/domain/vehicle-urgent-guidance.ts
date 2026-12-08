@@ -117,6 +117,9 @@ export function getAdditionalUrgentVehicleGuidance(message: string) {
   if (highVoltage) return highVoltage;
   const activeReport = message.replace(/\b(?:no|without) (?:red )?(?:low[- ]oil[- ]pressure|oil[- ]pressure|oil) (?:warning|light)\b|\b(?:oil[- ]pressure (?:light|warning)|red oil light) (?:is (?:not on|off)|never came on)\b(?! (?:and on|steadily|continuously))/gi, "");
   const signal = urgentSignals.find(({ match }) => {
+    if (match === oilPressureWarning && activeReport.split(/[.!?;]/).some(clause =>
+      /\boil[- ]pressure (?:indicator|lamp) (?:is |has |was )?(?:on|lit|illuminated|flashing|flickering)\b/i.test(clause) &&
+      !/\b(?:if|suppose|hypothetically|whether)\b/i.test(clause))) return true;
     if (match === oilPressureWarning && zeroPressureReading.test(activeReport)
       && /\b(?:engine (?:is )?running|while (?:driving|idling)|during priming|while priming)\b/i.test(activeReport)
       && !/\b(?:if|hypothetically|engine (?:is )?(?:off|not running))\b/i.test(activeReport)) return true;
