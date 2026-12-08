@@ -1,0 +1,74 @@
+{
+  "revision": "consumer-investigation-routing-v142",
+  "sha256": "a88898314897ff92c407ea9492e9f6f40426dceff1a2b48a77cf252945a055ee",
+  "results": [
+    {
+      "id": "pump",
+      "inquiry": "The pump is running. Same instant, meter log: pump minus to B- post 850 mV, batt posts 13.1 V, B+ post to pump plus 250 mV. How many volts reached the pump?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "no-timing",
+      "inquiry": "The fan is running on high. Meter log: batt posts 12 V, B+ post to fan + 0.4 V, fan minus to B- post 0.1 V. What's left for the fan?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "excess",
+      "inquiry": "A/C ticket: factory fill 500 g. We pulled out 0.54 kg. The technician confirmed all the refrigerant was recovered. How many grams off was the charge?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhen do you notice it most, such as at startup, while braking, or at a particular speed?",
+        "questions": [
+          "When do you notice it most, such as at startup, while braking, or at a particular speed?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "partial",
+      "inquiry": "AC ticket: factory fill 0.8 kg. We pulled out 620 g of refrigerant. Recovery was partial. How many grams low was the system?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhen do you notice it most, such as at startup, while braking, or at a particular speed?",
+        "questions": [
+          "When do you notice it most, such as at startup, while braking, or at a particular speed?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

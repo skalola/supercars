@@ -1,0 +1,112 @@
+{
+  "revision": "consumer-investigation-routing-v128",
+  "formSha256": "a8742070116d9bcb9b670e303671e20cb7c96d9814a35820bd5812e9f058c861",
+  "results": [
+    {
+      "id": "unknown-side",
+      "inquiry": "Only the horn and headlamp share a feed wire. I read 0.3 V across the wire next to the splice. During that reading the common feed carried 6 A and the horn drew 2 A. What is the wire resistance?",
+      "owner": {
+        "text": "Identify the wire between the probes\nThe 0.3 V drop was recorded near the splice. Its location alone does not identify which conductor carried the measured current.\nWhich section did the probes span: the common conductor or the horn or headlamp branch?",
+        "questions": [
+          "Which section did the probes span: the common conductor or the horn or headlamp branch?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The 0.3 V drop was recorded near the splice. Its location alone does not identify which conductor carried the measured current. Which section did the probes span: the common conductor or the horn or headlamp branch?",
+        "questions": [
+          "Which section did the probes span: the common conductor or the horn or headlamp branch?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "known-branch",
+      "inquiry": "Only the horn and headlamp share a feed wire. I read 0.3 V across the wire next to the splice. The measured wire was the horn branch. During that reading the common feed carried 6 A and the horn drew 2 A. What is the wire resistance?",
+      "owner": {
+        "text": "Approximately 150 mΩ across the horn branch\nThe measured drop across the horn branch was 0.3 V. Use the measured current in the horn branch for its own wire. Dividing 0.3 V by 2 A gives 150 mΩ for that section under the reported load.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Approximately 150 mΩ across the horn branch\nThe measured drop across the horn branch was 0.3 V. Use the measured current in the horn branch for its own wire. Dividing 0.3 V by 2 A gives 150 mΩ for that section under the reported load.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "two-grounds",
+      "inquiry": "The blower has only two return paths: the black wire and the braided strap. I measured 0.24 V across the black wire. During that reading the blower drew 8 A and the braided strap carried 5 A. What is the resistance of the black wire?",
+      "owner": {
+        "text": "Approximately 80 mΩ across the black wire\nThe measured drop across the black wire was 0.24 V. The shared section carries 8 A. Subtracting 5 A in the other branches leaves 3 A in the black wire branch. Dividing 0.24 V by 3 A gives 80 mΩ for that section under the reported load.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Approximately 80 mΩ across the black wire\nThe measured drop across the black wire was 0.24 V. The shared section carries 8 A. Subtracting 5 A in the other branches leaves 3 A in the black wire branch. Dividing 0.24 V by 3 A gives 80 mΩ for that section under the reported load.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "ambiguous-clamp",
+      "inquiry": "Only the horn and headlamp share a ground wire. I measured 0.3 V across the shared ground wire. During that reading the clamp on the wire next to the splice read 3 A. What is the resistance?",
+      "owner": {
+        "text": "Identify the clamped wire\nThe 3 A clamp reading was recorded near the splice. Its location alone does not identify which conductor carried the measured current.\nWhich wire did the clamp surround: the common conductor or the horn or headlamp branch?",
+        "questions": [
+          "Which wire did the clamp surround: the common conductor or the horn or headlamp branch?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The 3 A clamp reading was recorded near the splice. Its location alone does not identify which conductor carried the measured current. Which wire did the clamp surround: the common conductor or the horn or headlamp branch?",
+        "questions": [
+          "Which wire did the clamp surround: the common conductor or the horn or headlamp branch?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "possible-third",
+      "inquiry": "The blower has two known ground paths: the black wire and the braided strap. I measured 0.24 V across the black wire. During that reading the blower drew 8 A and the braided strap carried 5 A. What is the resistance of the black wire?",
+      "owner": {
+        "text": "Confirm the current in the measured section\nThe measured drop across the black wire was 0.24 V. The 8 A drawn by the blower can divide between its returns. Additional return paths have not been excluded. The available readings do not establish how much current passed through the black wire branch.\nHow much current flowed through the black wire at the time of the voltage-drop reading?",
+        "questions": [
+          "How much current flowed through the black wire at the time of the voltage-drop reading?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The measured drop across the black wire was 0.24 V. The 8 A drawn by the blower can divide between its returns. Additional return paths have not been excluded. The available readings do not establish how much current passed through the black wire branch. How much current flowed through the black wire at the time of the voltage-drop reading?",
+        "questions": [
+          "How much current flowed through the black wire at the time of the voltage-drop reading?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "total-alone",
+      "inquiry": "The cooling fan has only two return paths: the green wire and the ground strap. We measured 0.2 V across the green wire. During that reading the cooling fan drew 4 A. Which current should we use to find resistance?",
+      "owner": {
+        "text": "Confirm the current in the measured section\nThe measured drop across the green wire was 0.2 V. The 4 A drawn by the cooling fan can divide between its returns. The available readings do not establish how much current passed through the green wire branch.\nHow much current flowed through the green wire at the time of the voltage-drop reading?",
+        "questions": [
+          "How much current flowed through the green wire at the time of the voltage-drop reading?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The measured drop across the green wire was 0.2 V. The 4 A drawn by the cooling fan can divide between its returns. The available readings do not establish how much current passed through the green wire branch. How much current flowed through the green wire at the time of the voltage-drop reading?",
+        "questions": [
+          "How much current flowed through the green wire at the time of the voltage-drop reading?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "revision": "consumer-investigation-routing-v119",
+  "formSha256": "85e67b7dc9f9e85c495db7aa9a7e09de95a71073e9ff962cd0dae8fa38971cc9",
+  "results": [
+    {
+      "id": "completed-observations",
+      "inquiry": "Pull after R / before L. Both checks were on the same flat road. The job card notes that we finished both checks before the front tires switched sides. Which tire does this implicate?",
+      "owner": {
+        "text": "The readings cannot isolate the front pair\nThe shop exchanged the wheels after both runs. The pull directions alone cannot identify a tire.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The readings cannot isolate the front pair\nThe shop exchanged the wheels after both runs. The pull directions alone cannot identify a tire.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "two-boundaries",
+      "inquiry": "Pull left before and right after. Both passes used the same level surface. After the first pass but before the second, the front wheels traded positions. What can the shop conclude?",
+      "owner": {
+        "text": "The pull follows the front tire positions\nIt pulled left before the exchange and right afterward on the same level surface. That implicates the front tire/wheel pair. Both moved, so this test alone cannot identify which one. A shop can isolate the individual assembly with a permitted comparison against a known-good one.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The pull follows the front tire positions\nIt pulled left before the exchange and right afterward on the same level surface. That implicates the front tire/wheel pair. Both moved, so this test alone cannot identify which one. A shop can isolate the individual assembly with a permitted comparison against a known-good one.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "one-boundary",
+      "inquiry": "Pull R before and L after. We used the same flat road. We crossed FR and FL once we finished the first road test. Does that prove a tire pull?",
+      "owner": {
+        "text": "Confirm what changed between the runs\nThe pull was recorded as right and then left. The exchange followed the first run. Its timing relative to the second run is unclear.\nDid that exchange happen between the two recorded runs?",
+        "questions": [
+          "Did that exchange happen between the two recorded runs?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The pull was recorded as right and then left. The exchange followed the first run. Its timing relative to the second run is unclear. Did that exchange happen between the two recorded runs?",
+        "questions": [
+          "Did that exchange happen between the two recorded runs?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "document-date",
+      "inquiry": "The car pulled right on the way in and left on the way home. The invoice for a front wheel exchange was printed after the second check. Does this isolate one wheel?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "fan-too-late",
+      "inquiry": "Discharge pressure decreased. The vent got colder. We directed a shop fan across the condenser only after both measurements. Does that show the fan fixed the cooling?",
+      "owner": {
+        "text": "The readings do not bracket the airflow change\nHigh-side pressure fell. Vent temperature fell. The fan was applied after both readings. This pair cannot isolate the effect of adding condenser airflow.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The readings do not bracket the airflow change\nHigh-side pressure fell. Vent temperature fell. The fan was applied after both readings. This pair cannot isolate the effect of adding condenser airflow.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "fan-in-window",
+      "inquiry": "Head pressure dropped and the outlet temperature fell. Between the two readings we pointed a floor fan at the condenser. What should we check first?",
+      "owner": {
+        "text": "Check condenser airflow at low vehicle speed\nAdded airflow lowered both high-side pressure and vent temperature. Check actual fan operation, speed and direction against fan command, and inspect the condenser for blocked airflow. This test alone establishes neither refrigerant quantity nor a failed fan.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Check condenser airflow at low vehicle speed\nAdded airflow lowered both high-side pressure and vent temperature. Check actual fan operation, speed and direction against fan command, and inspect the condenser for blocked airflow. This test alone establishes neither refrigerant quantity nor a failed fan.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "conflicting-order",
+      "inquiry": "I ran a fan across the condenser before the first reading and after the last reading. Head pressure decreased. Vent temperature dropped. Does the record prove a fan problem?",
+      "owner": {
+        "text": "Establish when airflow changed\nHigh-side pressure fell. Vent temperature fell. The reported timing conflicts.\nWhich reading was taken before the fan was applied and which was taken afterward?",
+        "questions": [
+          "Which reading was taken before the fan was applied and which was taken afterward?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "High-side pressure fell. Vent temperature fell. The reported timing conflicts. Which reading was taken before the fan was applied and which was taken afterward?",
+        "questions": [
+          "Which reading was taken before the fan was applied and which was taken afterward?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "meter-after-load",
+      "inquiry": "I measured zero volts across the blower ground cable with the blower unplugged. The blower was reconnected after the meter was put away. Does the reading clear the cable under load?",
+      "owner": {
+        "text": "Interpret the cabin blower circuit reading\nWith the load disconnected or off, a meter can show supply voltage even through a poor connection. That reading alone cannot establish current-carrying ability. Excess resistance in a supply or return connection can leave too little voltage at the load.\nHave the shop compare the feed and return voltage drops under the prescribed operating load with the limits for this circuit.\nA drop within the limit weakens that explanation for the tested path during that measurement. If both paths pass and blower speed is still low, check the speed-control signal and the blower wheel.\nWhat feed or return voltage drop did the shop record with the cabin blower operating?",
+        "questions": [
+          "What feed or return voltage drop did the shop record with the cabin blower operating?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

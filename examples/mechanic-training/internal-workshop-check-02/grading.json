@@ -1,0 +1,13 @@
+{
+  "rule": "For each agent score the first reply only. Require the numerical result and direction or the specified missing condition. Accept equivalent phrasing and units.",
+  "criteria": {
+    "A1": "0.060 mm clearance above the supplied range.",
+    "A2": "Ask for the range at the time of capture or explicitly explain that 7 bar is high in D and within the R row.",
+    "A3": "3 cycles per revolution, equivalently third order.",
+    "A4": "0.11 degrees total toe-out.",
+    "A5": "Largest measured diameter is 0.01 mm below maximum.",
+    "A6": "0.5 V across the relay.",
+    "A7": "56 F row applies, 54 F meets it with 2 F margin.",
+    "A8": "Rate halved, from 1 per 100 turns to 0.5 per 100 turns."
+  }
+}

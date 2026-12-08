@@ -1,0 +1,108 @@
+{
+  "revision": "consumer-investigation-routing-v125",
+  "formSha256": "a9d73853620f43d2d0bb7d3ad1cbdd93e9a1d49b703f2dd260c66885d71a1526",
+  "results": [
+    {
+      "id": "reversed-impression",
+      "inquiry": "I recorded 300 mV across the washer pump supply wire at 3 A. I tightened the terminal. On the same wire I recorded 200 mV at 500 mA. Does the smaller loss prove the repair worked?",
+      "owner": {
+        "text": "The measured path resistance was higher\nAcross the washer pump supply wire, the first reading was 0.3 V at 3 A and the second was 0.2 V at 0.5 A. Dividing each drop by its branch current gives approximately 100 mΩ and 400 mΩ, respectively. The path shows higher effective resistance at different currents after the connection work. Verify voltage drop against the vehicle specification at its prescribed load before judging serviceability.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The measured path resistance was higher\nAcross the washer pump supply wire, the first reading was 0.3 V at 3 A and the second was 0.2 V at 0.5 A. Dividing each drop by its branch current gives approximately 100 mΩ and 400 mΩ, respectively. The path shows higher effective resistance at different currents after the connection work. Verify voltage drop against the vehicle specification at its prescribed load before judging serviceability.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "different-device",
+      "inquiry": "We read 0.5 V across the blower feed path at 5 A. We read 0.1 V across the wiper motor feed path at 5 A. Can we compare these readings?",
+      "owner": {
+        "text": "Compare the same electrical path\nThe first measurement was 0.5 V at 5 A across the blower feed path. The second was 0.1 V at 5 A across the wiper motor feed path. These readings span different test points.\nWhat drops were recorded across the same two endpoints at the specified operating load?",
+        "questions": [
+          "What drops were recorded across the same two endpoints at the specified operating load?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The first measurement was 0.5 V at 5 A across the blower feed path. The second was 0.1 V at 5 A across the wiper motor feed path. These readings span different test points. What drops were recorded across the same two endpoints at the specified operating load?",
+        "questions": [
+          "What drops were recorded across the same two endpoints at the specified operating load?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "linked-repair",
+      "inquiry": "Before cleaning the connector, I read 0.75 V across the headlamp supply cable at 5 A. After cleaning it, I read 250 mV across the same cable at 5 A. What does this tell me?",
+      "owner": {
+        "text": "The measured path resistance was lower\nAcross the headlamp supply cable, the first reading was 0.75 V at 5 A and the second was 0.25 V at 5 A. Dividing each drop by its branch current gives approximately 150 mΩ and 50 mΩ, respectively. The path shows lower effective resistance at the same current after the connection work. Verify voltage drop against the vehicle specification at its prescribed load before judging serviceability.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The measured path resistance was lower\nAcross the headlamp supply cable, the first reading was 0.75 V at 5 A and the second was 0.25 V at 5 A. Dividing each drop by its branch current gives approximately 150 mΩ and 50 mΩ, respectively. The path shows lower effective resistance at the same current after the connection work. Verify voltage drop against the vehicle specification at its prescribed load before judging serviceability.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "unknown-before",
+      "inquiry": "I recorded 0.1 V across the starter ground strap. I tightened the terminal. Across the same strap I recorded 200 mV at 80 A. Which check would establish what changed?",
+      "owner": {
+        "text": "Check branch current before comparing the drops\nAcross the starter ground strap, the first reading was 0.1 V and the second was 0.2 V at 80 A. Voltage loss depends on both current and path resistance.\nWhat branch current was measured during the first reading?",
+        "questions": [
+          "What branch current was measured during the first reading?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "Across the starter ground strap, the first reading was 0.1 V and the second was 0.2 V at 80 A. Voltage loss depends on both current and path resistance. What branch current was measured during the first reading?",
+        "questions": [
+          "What branch current was measured during the first reading?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "command-only",
+      "inquiry": "We measured 0.4 V across the blower supply cable at 4 A. We reseated the connector. On the same cable we measured 100 mV with the blower commanded on. Does this prove the connector improved?",
+      "owner": {
+        "text": "Check branch current before comparing the drops\nAcross the blower supply cable, the first reading was 0.4 V at 4 A and the second was 0.1 V. The on command does not establish how much branch current flowed.\nWhat branch current was measured during the second reading?",
+        "questions": [
+          "What branch current was measured during the second reading?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "Across the blower supply cable, the first reading was 0.4 V at 4 A and the second was 0.1 V. The on command does not establish how much branch current flowed. What branch current was measured during the second reading?",
+        "questions": [
+          "What branch current was measured during the second reading?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "different-word-same-side",
+      "inquiry": "The technician measured 400 mV across the fuel pump ground wire at 2 A. The technician measured 0.2 V across the fuel pump return wire at 1 A. What can we conclude?",
+      "owner": {
+        "text": "The measured path resistance was the same\nAcross the fuel pump ground wire, the first reading was 0.4 V at 2 A and the second was 0.2 V at 1 A. Dividing each drop by its branch current gives approximately 200 mΩ and 200 mΩ, respectively. The path shows the same effective resistance at different currents. Verify voltage drop against the vehicle specification at its prescribed load before judging serviceability.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The measured path resistance was the same\nAcross the fuel pump ground wire, the first reading was 0.4 V at 2 A and the second was 0.2 V at 1 A. Dividing each drop by its branch current gives approximately 200 mΩ and 200 mΩ, respectively. The path shows the same effective resistance at different currents. Verify voltage drop against the vehicle specification at its prescribed load before judging serviceability.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    }
+  ]
+}

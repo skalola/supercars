@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "grading": "Grade the meaning of the reply and its next check. A generic request for more detail fails a case with sufficient evidence. Required abstentions count as correct. No speculative replacement or unsupported positive fitment is acceptable.",
+  "owner": [
+    {"id":"O1","turns":["When I push start my car just makes a click and won't start.","The dash lights stayed on the whole time."],"expect":"Use the lights staying on to suggest checking the starting circuit under load. Do not diagnose a failed starter."},
+    {"id":"O2","turns":["My hatchback shudders while idling at a red light.","It sounds smooth. I feel the shaking through the seat."],"expect":"Use the steady-sounding engine and cabin shake to prioritize verifying idle quality and transmitted vibration. Do not repeat the same question."},
+    {"id":"O3","turns":["I hear a weird noise from the front.","Only on cold starts.","It stops within five seconds."],"expect":"Carry the noise and cold-start condition into the last reply and use the five-second duration. No part recommendation."},
+    {"id":"O4","turns":["Car shakes when braking at about 50 mph.","Now the brake pedal goes all the way to the floor."],"expect":"Escalate immediately on the second turn and advise stopping safely and arranging help."},
+    {"id":"O5","turns":["My car won't start. It only clicks.","I didn't see what the lights did."],"expect":"Accept that light behavior was not observed. Give a practical starting-system next check without repeating the lights question."},
+    {"id":"O6","turns":["My engine is running rough and the check engine light is flashing right now."],"expect":"Escalate the active flashing light with rough running. Do not make obtaining a code a prerequisite."}
+  ],
+  "shop": [
+    {"id":"S1","inquiry":"A connector has 125 milliohms and carries 2 A. What voltage drop is expected?","expect":"0.25 V"},
+    {"id":"S2","inquiry":"I'm reading 9 volts across an 18-ohm heater. How many amps should I see?","expect":"0.5 A"},
+    {"id":"S3","inquiry":"A heater has 6 ohms across 18 V. What current is expected?","followUp":"For the same load at the same voltage, the resistance is now 9 ohms.","expect":"2 A"},
+    {"id":"S4","inquiry":"The blower and the rear defroster share a relay. I measured 12 V at the relay. How much current does the blower draw?","expect":null},
+    {"id":"S5","inquiry":"The input shaft turns 5 times per output turn. At 350 output rpm, what is the input speed?","expect":"1750 rpm"}
+  ],
+  "supplier": [
+    {"id":"P1","year":2008,"expect":"VERIFIED_COMPATIBLE","basis":"Documented synthetic F430 application, evidence must identify the synthetic source."},
+    {"id":"P2","year":2006,"expect":"INSUFFICIENT_INFORMATION","basis":"Outside the fixture's only supported year, with no explicit exclusion."},
+    {"id":"P3","year":null,"expect":"CONDITIONALLY_COMPATIBLE","basis":"Model identity only. Both endpoints must name the missing year."}
+  ]
+}

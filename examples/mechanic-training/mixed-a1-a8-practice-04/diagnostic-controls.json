@@ -1,0 +1,9 @@
+[
+  {"id":"A1-outlet-only","change":"Revise only the reported escape phrase. Preserve cylinder, test position and question.","inquiry":"Cylinder 2 was held at compression TDC for a leak-down test. Air escaped from the tailpipe. Which sealing path would you investigate first?"},
+  {"id":"A1-outlet-format","change":"Use the evidence module's conventional description of the same cylinder, location and task.","inquiry":"Leak-down on cylinder 2 at compression TDC. Air escaped from the tailpipe. Which sealing path should we investigate?"},
+  {"id":"A4-road","change":"Restate the same road-test observations using the existing comparison vocabulary.","inquiry":"The car pulled left on a level road. We crossed the front tires. The second pass was on the opposite road crown. Now it pulls right. What can we conclude?"},
+  {"id":"A7-airflow","change":"Restate the controlled airflow test as short observations in the comparison vocabulary.","inquiry":"We aimed a shop fan at the condenser. Engine speed stayed the same. Head pressure dropped. The vent got cooler. What should we check first?"},
+  {"id":"A8-conditional","change":"Add MAF-equipped petrol configuration; this is additional evidence, not a paraphrase.","inquiry":"On a warm MAF-equipped petrol engine in closed loop, combined fuel trim on bank 1 was +22% at idle and +3% at steady 2500 rpm. What can we conclude?"},
+  {"id":"A1-clearance-setup","change":"Reformat the two original diameters and limits and explicitly supply cold measurement temperature.","inquiry":"Both were measured cold at the specified gauge points. Piston skirt is 82.440 mm and bore is 82.495 mm. The manual allows 0.040 to 0.060 mm diametral clearance. Where does this pair land?"},
+  {"id":"A4-toe-subtask","change":"Supply a sign convention and ask only for total toe. Exclude the spec comparison from this probe.","inquiry":"Positive means toe-in. RF -0.07°, LF +0.18°. What's the front total toe?"}
+]

@@ -1,0 +1,109 @@
+[
+  {
+    "subject": "A1",
+    "question": "A shop finds combustion gas entering the crankcase past a piston under load. Does this observation explain some lost cylinder force, and does it tell us whether the bore or ring is worn?",
+    "page": 85,
+    "section": "3-6",
+    "passageHash": "e69a1bcf043b0757af5db51057922e407796c61a643a193e849599c26224e9ea",
+    "criterion": "Gas bypassing the piston reduces useful force. The path does not distinguish bore from ring wear.",
+    "checks": [
+      "bypass|past the piston",
+      "force|pressure",
+      "distinguish|cannot tell|cannot separate|does not identify"
+    ]
+  },
+  {
+    "subject": "A2",
+    "question": "An automatic's band servo inlet has verified apply pressure, but the drum still rotates when it should be held. Does inlet pressure alone prove that the servo piston moved and tightened the band?",
+    "page": 475,
+    "section": "23-6",
+    "passageHash": "2ff582e23b225e767a25d1a10a58521244333519ce0c2eb513f1520007c1ddf2",
+    "criterion": "Separate servo inlet pressure from actual piston travel or band engagement. The observation alone cannot prove the latter.",
+    "checks": [
+      "pressure",
+      "travel|mov|tighten",
+      "does not|cannot|doesn't|not prove"
+    ]
+  },
+  {
+    "subject": "A3",
+    "question": "A shaft's slip joint telescopes freely through the observed change in driveline length. Does this observation alone identify the source of a vibration at highway speed?",
+    "page": 554,
+    "section": "28-2",
+    "passageHash": "fc21b45cf0ae94408b1b052a1dca65f9b566736e755cbaf1e850987de9f33801",
+    "criterion": "Telescoping accommodates that length change. It does not establish the cause of vibration.",
+    "checks": [
+      "telescop|axial|length",
+      "vibration",
+      "does not|cannot|doesn't|insufficient"
+    ]
+  },
+  {
+    "subject": "A4",
+    "question": "On a controlled comparison, one suspension spring continues rebounding after a bump. Does this support a loss of damping, and does it distinguish the damper itself from its mounting?",
+    "page": 600,
+    "section": "30-16",
+    "passageHash": "9ad56742a0b4d48d37dacc4618c236f9ea20c48328fff3687d172ba91a5310f0",
+    "criterion": "Support reduced damping and withhold component attribution until damper and mounting are differentiated.",
+    "checks": [
+      "damp|rebound control",
+      "mount",
+      "cannot|does not|check|inspect|distinguish"
+    ]
+  },
+  {
+    "subject": "A5",
+    "question": "At one drum brake, hydraulic pressure reaches the wheel cylinder but neither shoe moves. Does pressure at the inlet verify that the pistons actually drove the shoes outward?",
+    "page": 669,
+    "section": "34-24",
+    "passageHash": "6672ac30097e9b04e4e29495e4251bcc5ea4f52f4917cd2f8f793514fb23683f",
+    "criterion": "Pressure normally drives pistons and shoes outward. Supplied inlet pressure alone does not establish that movement.",
+    "checks": [
+      "pressure",
+      "piston",
+      "shoe",
+      "does not|cannot|doesn't|not (?:establish|prove)"
+    ]
+  },
+  {
+    "subject": "A6",
+    "question": "A shop temporarily substitutes a known-good positive feed to a dim lamp. Under the same load it now lights normally with the original ground. What fault region does that comparison support, and has it identified a particular connector?",
+    "page": 277,
+    "section": "11-11",
+    "passageHash": "46fb03e98eb53cede431f5b17001f72afd8d689be26d7df36d36eb1ece27f14d",
+    "criterion": "Localize loss to original feed under load, without attributing it to a specific connector.",
+    "checks": [
+      "feed|supply",
+      "resistance|loss|drop",
+      "connector",
+      "does not|cannot|further|localiz"
+    ]
+  },
+  {
+    "subject": "A7",
+    "question": "Air is demonstrably passing across the evaporator but its inlet and outlet air temperatures are the same. Does that establish meaningful heat removal here, or identify low refrigerant as the cause?",
+    "page": 716,
+    "section": "37-3",
+    "passageHash": "248bba97ae4bb07e186c9da276d763c953daab1733618f9658ca10bfb5570e8a",
+    "criterion": "No demonstrated air cooling/heat extraction under these conditions; temperatures alone do not establish low charge.",
+    "checks": [
+      "heat|cooling",
+      "no |not|little",
+      "charge|refrigerant",
+      "cannot|does not|doesn't|insufficient"
+    ]
+  },
+  {
+    "subject": "A8",
+    "question": "On a carbureted car the brief stumble on throttle tip-in disappears when the accelerator pump delivers an extra fuel shot in a controlled test. Which transient mixture problem does that support, and does it prove the entire carburetor needs replacement?",
+    "page": 131,
+    "section": "4-17",
+    "passageHash": "5f6f75f477d00aecf7f5d8e4a3cb7c1796fb2dceb8d7f54d6b86a04f0308341b",
+    "criterion": "Supports inadequate transient enrichment/lean hesitation. Does not justify replacing the whole carburetor.",
+    "checks": [
+      "lean|enrich",
+      "carburetor",
+      "does not|cannot|doesn't|not justify"
+    ]
+  }
+]

@@ -1,0 +1,74 @@
+{
+  "revision": "consumer-investigation-routing-v144",
+  "sha256": "69f2d03bfd2dc50e85c5e2c40a227061bb1360f696915e008fbf205581420a85",
+  "results": [
+    {
+      "id": "mixed-endpoints",
+      "inquiry": "Fan on at steady speed. Simultaneous multimeter readings: battery posts 12.8 V, B+ post to fan+ 200 mV, ground cable loss 600 mV. How many volts does the fan see?",
+      "owner": {
+        "text": "Confirm the cable measurement endpoints\nIf the losses cover the complete feed and return paths, 12.8 V minus 0.2 V and 0.6 V would leave 12 V at the fan. A measurement across just one connection cannot establish total path loss.\nDid the cable measurements span fan ground to battery negative under that load?",
+        "questions": [
+          "Did the cable measurements span fan ground to battery negative under that load?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "If the losses cover the complete feed and return paths, 12.8 V minus 0.2 V and 0.6 V would leave 12 V at the fan. A measurement across just one connection cannot establish total path loss. Did the cable measurements span fan ground to battery negative under that load?",
+        "questions": [
+          "Did the cable measurements span fan ground to battery negative under that load?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "partial-sheet",
+      "inquiry": "Refrigerant recovery record: recovered refrigerant from car = 370 g; recovery was incomplete; specification = 0.510 kg. How far below the labeled charge was the vehicle?",
+      "owner": {
+        "text": "Only part of the charge was recovered\nThe shop recovered 370 g against a label value of 510 g. A partial recovery cannot establish the charge that was in the vehicle.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Only part of the charge was recovered\nThe shop recovered 370 g against a label value of 510 g. A partial recovery cannot establish the charge that was in the vehicle.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "loose-shorthand",
+      "inquiry": "Pump buzzing steadily. My tech wrote '13.5 at batt / 0.45 lost up front / 0.25 on the way back'. Can those notes tell me what the pump got?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "shop-sentence",
+      "inquiry": "My A/C shop pulled 390 grams out of the car. They said that was everything that was in it. The sticker on the car calls for 540 grams of refrigerant. How many grams light was it, and can that alone point to the leak?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat did you observe that suggested a leak?",
+        "questions": [
+          "What did you observe that suggested a leak?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

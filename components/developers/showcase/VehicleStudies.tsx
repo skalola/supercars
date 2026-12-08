@@ -206,110 +206,199 @@ export function VerificationStudy({ cases }: { cases: ReturnType<typeof verifica
     </>
   );
 }
-export function AdaptiveStudy({ before, after }: { before: string; after: string }) {
-  const [i, set] = useState(0);
-  const states = [
-    ["Previous state", "Factory identity only", before, "Brake equipment has no supporting record."],
-    [
-      "Incoming evidence",
-      "Installation record",
-      "PENDING",
-      "Work order F-01 declares demonstration brake package A.",
-    ],
-    [
-      "Verification outcome",
-      "Application compared",
-      after,
-      "The fitment evaluator compares the recorded configuration with the application condition.",
-    ],
-    [
-      "Updated state",
-      "Pad applicability",
-      after,
-      "The assessment changes for DEMO-458-PAD-A. Unrelated component relationships stay as recorded.",
-    ],
-  ];
+export function AdaptiveStudy({
+  before,
+  after,
+  alternative,
+  partReference,
+  fields,
+}: {
+  before: string;
+  after: string;
+  alternative: { configuration: string; status: string };
+  partReference: string;
+  fields: readonly { label: string; source: string; rule: string }[];
+}) {
+  const [selectedSource, selectSource] = useState(0);
+  const [inCart, setInCart] = useState(false);
+  const supported = [before, after, alternative.status][selectedSource] === "SUPPORTED";
+
+  function compareSources(value: number) {
+    selectSource(value);
+    setInCart(false);
+  }
+
   return (
-    <>
-      <Choices name="Evidence update" value={i} change={set} labels={states.map((x) => x[0])} />
-      <div className="adaptive-flow" key={i}>
-        <div>
-          <small>{states[i][1]}</small>
-          <h3>{states[i][2]}</h3>
+    <figure className="pilot-fitment">
+      <div className="pilot-fitment-vehicle">
+        <div className="pilot-fitment-thumb">
+          <Image src="/images/models/ferrari/458-italia/hero.jpg" alt="" fill sizes="115px" />
         </div>
-        <p>{states[i][3]}</p>
+        <div>
+          <small>VIN lookup</small>
+          <h3>2014 Ferrari 458 Italia</h3>
+          <p>Inspection finding · Worn front pads</p>
+        </div>
       </div>
-      <p className="source-note">
-        Fixture replay · Re-evaluates a catalog relationship. Persistent vehicle updates, retrieval tuning and
-        language-model training are separate processes.
-      </p>
-    </>
+      <div className="pilot-fitment-controls">
+        <Choices name="Evidence in use" value={selectedSource} change={compareSources} labels={["VIN only", "F-01 · Package A", "F-02 · Package B"]} />
+      </div>
+
+      <div className="pilot-fitment-sources" data-fitment={supported ? "match" : selectedSource === 2 ? "different" : "unknown"}>
+        <section className="pilot-fitment-source" aria-label="Sample work order">
+          <header><span>{selectedSource === 0 ? "Factory record" : "Sample work order"}</span><strong>{["VIN lookup", "F-01", "F-02"][selectedSource]}</strong></header>
+          <dl>
+            {fields.map(({ label, source }, index) => (
+              <div key={label} data-highlight={index === 2} data-pending={index === 2 && !supported}>
+                <dt>{index === 2 ? "Installed package" : label}</dt>
+                <dd>{index === 2 ? (selectedSource === 0 ? "Unverified" : selectedSource === 2 ? alternative.configuration : source) : source}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+        <section className="pilot-fitment-source" aria-label="Sample catalog application">
+          <header><span>Catalog application</span><strong>{partReference}</strong></header>
+          <dl>
+            {fields.map(({ label, rule }, index) => (
+              <div key={label} data-highlight={index === 2} data-pending={index === 2 && !supported}>
+                <dt>{index === 2 ? "Required package" : label}</dt>
+                <dd>{rule}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </div>
+
+      <div className="pilot-fitment-result">
+        <div aria-live="polite">
+          <strong>{supported ? "Fitment confirmed" : selectedSource === 2 ? "No verified match for this part" : "Fitment unresolved"}</strong>
+          <p>{supported
+            ? "Package A matches the catalog rule. The part can go into a draft cart."
+            : selectedSource === 2
+              ? "F-02 records package B. This catalog application requires package A. Check for a different part."
+              : "The VIN identifies the vehicle. The agent still needs the installed brake package."}</p>
+        </div>
+        {supported ? (
+          <button className="run-button" type="button" onClick={() => setInCart(!inCart)}>
+            {inCart ? "Remove from sample cart" : "Add to sample cart"}
+          </button>
+        ) : selectedSource === 0 ? (
+          <button className="run-button" type="button" onClick={() => compareSources(1)}>Check work order F-01</button>
+        ) : null}
+        {inCart && <p role="status">1 front brake pad set in the sample cart.</p>}
+      </div>
+    </figure>
   );
 }
-const uses = [
-  [
-    "Vehicle owners",
-    "Understand the next check",
-    "A driver reports slow cranking. Add an observation and follow the shared shop investigation.",
-    "Consumer mechanic",
-    "/mechanic",
-  ],
-  [
-    "Dealerships",
-    "Inspect an acquisition record",
-    "Compare factory identity with the latest documented equipment before relying on a vehicle description.",
-    "Illustrative acquisition workflow",
-    "#lifetime",
-  ],
-  [
-    "Service shops",
-    "Interpret workshop measurements",
-    "Move from an electrical reading to a reproducible calculation or a conditional diagnostic check.",
-    "Service shop evaluation",
-    "/developers/workflows?workflow=service-shop",
-  ],
-  [
-    "Parts suppliers",
-    "Resolve a counter inquiry",
-    "Match the installed equipment to a catalog application and inspect the unresolved conditions.",
-    "Retailer playground",
-    "/developers/assistant",
-  ],
-  [
-    "Insurance companies",
-    "Review a modification claim",
-    "Inspect the synthetic work order and its revision history. Claims adjudication requires an authorized integration.",
-    "Illustrative record review",
-    "#lifetime",
-  ],
-  [
-    "Transportation providers",
-    "Identify missing handling information",
-    "Model identity alone cannot establish clearance or loading requirements for a modified car. Request a measured record.",
-    "Illustrative handling inquiry",
-    "#vehicle",
-  ],
+
+const businessWorkflows = [
+  {
+    id: "maintenance",
+    audience: "Automakers",
+    title: "Certified used vehicles",
+    stages: [
+      { label: "CPO inventory", detail: "VIN roster and current odometer readings", artifact: [["Inventory unit", "CPO-02"], ["Odometer", "41,300 mi"]] },
+      { label: "Maintenance timing", detail: "Compare recorded service against an authorized interval", artifact: [["Last service", "36,000 mi"], ["Service interval", "6,000 mi"]] },
+      { label: "Service priorities", detail: "Flag vehicles approaching a scheduled service", artifact: [["Status", "Service due soon"], ["Distance remaining", "700 mi"]] },
+    ],
+    pilot: {
+      title: "Prioritize maintenance for one certified used vehicle list",
+      inputs: "A sample VIN roster, odometer readings, and authorized service records.",
+      result: "Vehicles due for service or missing history.",
+      metric: "Share of vehicles with an actionable service priority.",
+    },
+  },
+  {
+    id: "catalog",
+    audience: "Parts manufacturers",
+    title: "Catalog validation",
+    stages: [
+      { label: "Application file", detail: "SKU, vehicle configuration, and fitment rules", artifact: [["Part", "DEMO-458-PAD-A"], ["Vehicle", "2014 Ferrari 458 Italia"]] },
+      { label: "Coverage check", detail: "Compare proposed applications against catalog evidence", artifact: [["Application rule", "Brake package A"], ["Submitted package", "Missing"]] },
+      { label: "Review queue", detail: "Flag missing, excluded, or conflicting applications before publishing", artifact: [["Application", "Needs configuration"], ["Next action", "Verify installed package"]] },
+    ],
+    pilot: {
+      title: "Check fitment coverage for one part family",
+      inputs: "One catalog extract and a set of known vehicle configurations.",
+      result: "Supported matches and the applications that need more evidence.",
+      metric: "Share of applications left unresolved.",
+    },
+  },
+  {
+    id: "retailer",
+    audience: "Parts retailers",
+    title: "Parts counter",
+    stages: [
+      { label: "Parts inquiry", detail: "Vehicle context, installed equipment, and requested part", artifact: [["Vehicle", "2014 Ferrari 458 Italia"], ["Requested part", "Front brake pads"]] },
+      { label: "Verify fitment", detail: "Check the installed package against an application rule", artifact: [["Work order", "F-01 · Package A"], ["Catalog check", "Fitment confirmed"]] },
+      { label: "Draft cart", detail: "Add the supported part with its evidence for review", artifact: [["Draft cart", "DEMO-458-PAD-A"], ["Evidence", "Work order F-01"]] },
+    ],
+    pilot: {
+      title: "Test a parts counter cart workflow",
+      inputs: "Sample buyer inquiries, VIN context, and an authorized catalog.",
+      result: "Draft carts with the recommended part and supporting evidence.",
+      metric: "Median time to an evidence-backed cart.",
+    },
+  },
 ];
+
 export function ApplicationsStudy() {
-  const [i, set] = useState(3);
-  const r = uses[i];
+  const [index, setIndex] = useState(0);
+  const [stage, setStage] = useState(0);
+  const workflow = businessWorkflows[index];
   return (
-    <>
-      <Choices name="Application audience" value={i} change={set} labels={uses.map((x) => x[0])} />
-      <div className="application-spread">
-        <Image
-          src="/images/models/ferrari/458-italia/hero.jpg"
-          width={900}
-          height={900}
-          alt="Ferrari 458 Italia model illustration"
-        />
-        <div key={i}>
-          <small>{r[0]}</small>
-          <h3>{r[1]}</h3>
-          <p>{r[2]}</p>
-          <a href={r[4]}>{r[3]} →</a>
+    <figure className="pilot-diagram application-circuit">
+      <Choices
+        name="Explore an application"
+        labels={businessWorkflows.map(({ audience }) => audience)}
+        value={index}
+        change={(value) => { setIndex(value); setStage(0); }}
+      />
+      <div className="application-circuit-body">
+        <div className="application-circuit-path" role="group" aria-label="Workflow steps">
+          {workflow.stages.map(({ label }, step) => (
+            <button key={label} type="button" aria-pressed={stage === step} onClick={() => setStage(step)}>
+              {label}
+            </button>
+          ))}
+        </div>
+        <div className="application-circuit-output" aria-live="polite">
+          <small>{workflow.title}</small>
+          <strong>{workflow.stages[stage].detail}</strong>
+          <dl className="application-circuit-artifact">
+            {workflow.stages[stage].artifact.map(([label, value]) => (
+              <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+            ))}
+          </dl>
+          {stage < workflow.stages.length - 1 && (
+            <button className="run-button" type="button" onClick={() => setStage(stage + 1)}>Follow the workflow →</button>
+          )}
         </div>
       </div>
-    </>
+      <figcaption><a href={`?sample=${workflow.id}#pilot-demo`}>Try this document sample →</a></figcaption>
+    </figure>
+  );
+}
+
+export function PilotOffer() {
+  const [index, setIndex] = useState(0);
+  const { pilot } = businessWorkflows[index];
+
+  return (
+    <div className="pilot-offer">
+      <Choices name="Choose your pilot audience" labels={businessWorkflows.map(({ audience }) => audience)} value={index} change={setIndex} />
+      <div aria-live="polite">
+        <h3>{pilot.title}</h3>
+        <dl>
+          <div><dt>What to bring</dt><dd>{pilot.inputs}</dd></div>
+          <div><dt>What to review</dt><dd>{pilot.result}</dd></div>
+          <div><dt>What to measure</dt><dd>{pilot.metric}</dd></div>
+        </dl>
+      </div>
+      <div className="show-actions">
+        <a className="show-primary" href="#pilot-demo">Try the sample inquiry ↓</a>
+        <a href="#enterprise-plans">Compare plans and sign up ↓</a>
+      </div>
+    </div>
   );
 }

@@ -2,6 +2,9 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { replayMechanicConversation } from "@/modules/mechanic-intelligence/domain/diagnostic-investigation";
 
+import { reviewEngineeringInquiry } from "@/modules/mechanic-intelligence/application/review-engineering-inquiry";
+import { aseTaskCoverage } from "@/modules/benchmarking/domain/ase-foundation";
+
 function replay(...messages: string[]) {
   return replayMechanicConversation(messages, {})!.guidance;
 }
@@ -117,4 +120,108 @@ test("binds intervening gear and speed qualifiers to each named measurement", ()
   const single = replay("Transmission line pressure: command in drive at idle unavailable; gauge at idle in drive was 74 psi.");
   assert.equal(single.pressureReadings?.command, undefined);
   assert.equal(single.pressureReadings?.gauge?.value, 74);
+});
+
+function evaluatePressure(inquiry: string, followUp?: string) {
+  const owner = followUp ? replay(inquiry, followUp) : replay(inquiry);
+  const shop = reviewEngineeringInquiry({ mode: "ENGINEERING_INQUIRY", inquiry, followUp });
+  assert.equal(shop.providerRequests, 0);
+  assert.equal(shop.result.answer, owner.question ? null : owner.title);
+  return { owner, ...shop.result };
+}
+const during = "During the 2-3 flare, ";
+const applyRange = "The C3 apply range for that point is 6 to 8 bar.";
+const applyQuestion = " Did C3 apply pressure meet spec?";
+const port = "the C3 clutch port gauge read ";
+
+test("keeps main-line pressure, requested pressure and physical clutch feedback distinct", () => {
+  for (const observation of ["main-line pressure was normal", "the C3 pressure command was 7 bar", "the K2 clutch port gauge read 7 bar"]) {
+    const review = evaluatePressure(during + observation + ". " + applyRange + applyQuestion);
+    assert.equal(review.answer, null);
+    assert.match(review.owner.question ?? "", /C3 port/);
+  }
+  const initial = during + "main-line pressure was normal. " + applyRange + applyQuestion;
+  assert.match(evaluatePressure(initial, "At that same shift point the C3 clutch port gauge read 510 kPa.").answer ?? "", /below/);
+  assert.equal(evaluatePressure(initial, "After the shift the C3 clutch port gauge read 7 bar.").answer, null);
+  assert.equal(evaluatePressure(initial, "At that same shift point the C2 clutch port gauge read 7 bar.").answer, null);
+});
+
+test("compares a measured clutch pressure only with the matched clutch and test-point specification", () => {
+  for (const [value, outcome] of [["0 kPa", /below/], ["490 kPa", /below/], ["0.6 MPa", /meets/], ["800 kPa", /meets/], ["0.9 MPa", /above/]] as const) {
+    assert.match(evaluatePressure(during + port + value + ". " + applyRange + applyQuestion).answer ?? "", outcome);
+  }
+  const data = during + port + "7 bar. ";
+  for (const limit of ["The C3 apply range is 6 to 8 bar.", applyRange.replace("C3", "C2"),
+    applyRange.replace("6 to 8", "8 to 6"), applyRange + " " + applyRange]) {
+    assert.equal(evaluatePressure(data + limit + applyQuestion).answer, null);
+  }
+  assert.equal(evaluatePressure(data.replace("7 bar", "7mPa") + applyRange + applyQuestion).answer, null);
+  assert.equal(evaluatePressure(data + applyRange + " Did C3 apply pressure meet spec after the shift?").answer, null);
+  assert.match(evaluatePressure(data + applyRange + " Does C3 apply pressure prove the clutch is holding torque?").answer ?? "", /alone cannot verify torque/);
+  const withoutRange = evaluatePressure(data.trim() + applyQuestion, "For that same shift point the C3 apply range is 6 to 8 bar.");
+  assert.match(withoutRange.answer ?? "", /meets/);
+  assert.match(withoutRange.explanation, /sampled instant/);
+  const plain = "My transmission slips shifting into third. The shop said line pressure is normal. Does that mean the clutch is getting enough pressure?";
+  assert.match(evaluatePressure(plain, data + applyRange).answer ?? "", /meets/);
+});
+
+test("requires simultaneous line and clutch samples for a supplied relative minimum", () => {
+  const spec = " The C3 apply minimum for that point is 90% of line pressure.";
+  const pair = "same instant: the C3 clutch port gauge read 9 bar, main-line gauge read 1 MPa";
+  assert.match(evaluatePressure(during + pair + "." + spec + applyQuestion).answer ?? "", /meets/);
+  assert.match(evaluatePressure(during + pair.replace("9 bar", "790 kPa") + "." + spec + applyQuestion).explanation, /79%/);
+  assert.equal(evaluatePressure(during + pair.replace("same instant: ", "").replace(", main-line", ". Main-line") + "." + spec + applyQuestion).answer, null);
+  assert.equal(evaluatePressure(during + pair.replace("1 MPa", "0 MPa") + "." + spec + applyQuestion).answer, null);
+  const initial = during + port + "3 bar." + spec + applyQuestion;
+  assert.match(evaluatePressure(initial, "At that same shift point, " + pair + ".").explanation, /90%/);
+  assert.equal(evaluatePressure(initial, "At that same shift point, main-line gauge read 1 MPa.").answer, null);
+  const task = aseTaskCoverage().topics.flatMap(topic => topic.tasks).find(item => item.id === "A2.A.11");
+  assert.equal(task?.evidence?.id, "clutch-apply-pressure-at-shift-point");
+});
+
+const storage = "Stop-start transmission accumulator. ";
+const pointSpec = "The accumulator minimum at 20 seconds engine-off is 5 bar.";
+const fullSpec = "The accumulator minimum throughout the 20-second engine stop is 5 bar.";
+const reserveQuestion = " Did the reserve meet spec?";
+const measured = "At 20 seconds engine-off the accumulator gauge read ";
+
+test("compares only measured storage pressure from the specified engine-off instant", () => {
+  for (const [value, title] of [["0 kPa", /below/], ["490 kPa", /below/], ["0.5 MPa", /meets/], ["700 kPa", /meets/]] as const) {
+    assert.match(evaluatePressure(storage + measured + value + ". " + pointSpec + reserveQuestion).answer ?? "", title);
+  }
+  for (const sample of [
+    "After restart the accumulator gauge read 8 bar", "Before auto-stop the accumulator gauge read 8 bar",
+    measured.replace("20 seconds", "5 seconds") + "8 bar", measured.replace("accumulator", "main-line") + "8 bar",
+    measured.replace("gauge read", "pressure target was") + "8 bar", measured + "7 mPa",
+    measured + "8 bar. " + measured + "3 bar",
+  ]) assert.equal(evaluatePressure(storage + sample + ". " + pointSpec + reserveQuestion).answer, null);
+  const inquiry = storage + "After restart the accumulator gauge read 8 bar. " + pointSpec + reserveQuestion;
+  const update = "During that same stop, the accumulator gauge read 4 bar at twenty seconds with the engine still off.";
+  assert.match(evaluatePressure(inquiry, update).answer ?? "", /below/);
+  assert.equal(evaluatePressure(inquiry, update.replace("that same stop", "another stop")).answer, null);
+  assert.match(evaluatePressure(storage + measured + "520 kPa." + reserveQuestion, "For that same stop, " + pointSpec).answer ?? "", /meets/);
+});
+
+test("an interval minimum needs the full trace to pass and one low in-window point to fail", () => {
+  const review = (obs: string) => evaluatePressure(storage + obs + ". " + fullSpec + reserveQuestion);
+  assert.equal(review(measured + "510 kPa").answer, null);
+  assert.equal(review(measured.replace("20 seconds", "25 seconds") + "100 kPa").answer, null);
+  assert.match(review(measured.replace("20 seconds", "4 seconds") + "0 kPa").answer ?? "", /below/);
+  const trace = "The lowest accumulator pressure over the full 20-second engine stop was 5 bar";
+  assert.match(review(trace).answer ?? "", /meets/);
+  assert.equal(review(trace + ". " + measured + "4 bar").answer, null);
+  assert.equal(review(trace.replace("20-second", "10-second")).answer, null);
+  assert.match(evaluatePressure(storage + measured + "520 kPa. " + pointSpec + " Does that prove the next engagement is good?").answer ?? "", /cannot verify the next engagement/);
+  const task = aseTaskCoverage().topics.flatMap(topic => topic.tasks).find(item => item.id === "A2.A.15");
+  assert.equal(task?.evidence?.id, "transmission-engine-off-hydraulic-reserve");
+});
+
+test("follows a plain-language engagement delay through hardware identification to the pressure record", () => {
+  const delay = "My automatic hesitates going into gear after an auto-stop. What should I check?";
+  assert.match(evaluatePressure(delay).owner.question ?? "", /transmission is fitted/);
+  assert.match(evaluatePressure(delay, "It uses an accumulator.").owner.title, /pressure during the stop/);
+  assert.match(evaluatePressure(delay, "It uses an auxiliary electric pump instead of an accumulator.").answer ?? "", /pump delivery/);
+  const update = "During that same stop, " + measured + "380 kPa. " + pointSpec;
+  assert.match(replay(delay, "It uses an accumulator.", update).title, /below the supplied minimum/);
+  assert.match(evaluatePressure(delay, "It uses an accumulator. " + measured + "380 kPa. " + pointSpec).answer ?? "", /below/);
 });

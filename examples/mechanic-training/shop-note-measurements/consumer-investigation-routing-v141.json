@@ -1,0 +1,91 @@
+{
+  "revision": "consumer-investigation-routing-v141",
+  "sha256": "54146bd3333d8b2105a70663759ad7519def18f5f803aced7a453ea19a12c199",
+  "results": [
+    {
+      "id": "pump-paths",
+      "inquiry": "All measurements were recorded together with the pump running steadily. I measured 13.1 V across the battery terminals. From the pump ground back to the negative battery post we measured 900 mV. From the positive battery post to the pump feed we measured 200 mV. How much voltage reached the pump and which side lost more?",
+      "owner": {
+        "text": "Confirm how the battery voltage was measured\nVoltage at the battery posts, at a socket, and on a scan tool can mean different things. A reading also depends on whether the engine was off, cranking, or running.\nWhat voltage did you measure directly at the battery posts, and was the engine off, cranking, or running?",
+        "questions": [
+          "What voltage did you measure directly at the battery posts, and was the engine off, cranking, or running?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "blower-load",
+      "inquiry": "Across the battery posts I got 12.3 V. From the positive post to the blower feed I lost 0.2 V. From the blower ground back to the negative post I lost 0.4 V. How much voltage did the blower get?",
+      "owner": {
+        "text": "Interpret the cabin blower circuit reading\nThe meaning depends on where the meter leads were placed and whether current was flowing. A voltage at one terminal alone cannot locate a loss. Excess resistance in a supply or return connection can leave too little voltage at the load.\nAsk the shop to compare feed and return losses at the affected fan setting with the service limits for this vehicle and the fitted circuit. Loss above the vehicle’s specified limit under the specified load points toward resistance on the measured path.\nA drop within the limit weakens that explanation for the tested path during that measurement. If both paths pass and blower speed is still low, check the speed-control signal and the blower wheel.\nWas the cabin blower connected and drawing current, and where were the meter leads?",
+        "questions": [
+          "Was the cabin blower connected and drawing current, and where were the meter leads?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "charge-excess",
+      "inquiry": "The service machine weighed 620 grams of refrigerant from the vehicle. Recovery was complete. The underhood A/C sticker lists 0.58 kg. What does the charge comparison establish?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "mass-missing",
+      "inquiry": "The A/C sticker specifies 600 g. The machine weighed 0.47 kg of refrigerant from the car. How far below the label was the charge?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "short-side",
+      "inquiry": "Under the same steady load the battery posts read 13 V. From the positive post to the fan feed we measured 300 mV. What voltage reaches the fan?",
+      "owner": {
+        "text": "Confirm how the battery voltage was measured\nVoltage at the battery posts, at a socket, and on a scan tool can mean different things. A reading also depends on whether the engine was off, cranking, or running.\nWhat voltage did you measure directly at the battery posts, and was the engine off, cranking, or running?",
+        "questions": [
+          "What voltage did you measure directly at the battery posts, and was the engine off, cranking, or running?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

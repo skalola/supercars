@@ -1,0 +1,112 @@
+{
+  "revision": "consumer-investigation-routing-v125",
+  "formSha256": "4292eafac03e82d557161bd354de0c931c12dfeda4eb4c5df1f3239a67453107",
+  "results": [
+    {
+      "id": "half-current",
+      "inquiry": "We measured 0.8 V across the blower ground cable at 8 A. We cleaned the ground connection. On the same cable we measured 0.4 V at 4 A. Does the lower drop prove the cleaning worked?",
+      "owner": {
+        "text": "The measured path resistance was the same\nAcross the blower ground cable, the first reading was 0.8 V at 8 A and the second was 0.4 V at 4 A. Dividing each drop by its branch current gives approximately 100 mΩ and 100 mΩ, respectively. The path shows the same effective resistance at different currents after the connection work. Verify voltage drop against the vehicle specification at its prescribed load before judging serviceability.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The measured path resistance was the same\nAcross the blower ground cable, the first reading was 0.8 V at 8 A and the second was 0.4 V at 4 A. Dividing each drop by its branch current gives approximately 100 mΩ and 100 mΩ, respectively. The path shows the same effective resistance at different currents after the connection work. Verify voltage drop against the vehicle specification at its prescribed load before judging serviceability.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "same-current",
+      "inquiry": "We measured 600 mV across the fuel pump feed path at 5 A. We reseated the connector. On the same path we measured 150 mV at 5 A. What does this show?",
+      "owner": {
+        "text": "The measured path resistance was lower\nAcross the fuel pump feed path, the first reading was 0.6 V at 5 A and the second was 0.15 V at 5 A. Dividing each drop by its branch current gives approximately 120 mΩ and 30 mΩ, respectively. The path shows lower effective resistance at the same current after the connection work. Verify voltage drop against the vehicle specification at its prescribed load before judging serviceability.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The measured path resistance was lower\nAcross the fuel pump feed path, the first reading was 0.6 V at 5 A and the second was 0.15 V at 5 A. Dividing each drop by its branch current gives approximately 120 mΩ and 30 mΩ, respectively. The path shows lower effective resistance at the same current after the connection work. Verify voltage drop against the vehicle specification at its prescribed load before judging serviceability.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "disconnected",
+      "inquiry": "We measured 0.5 V across the headlamp ground wire at 4 A. We tightened the ground connection. On the same wire we measured 0 V with the headlamp unplugged. Does this prove the repair?",
+      "owner": {
+        "text": "An unloaded reading cannot verify the connection\nAcross the headlamp ground wire, the first reading was 0.5 V at 4 A and the second was 0 V unloaded. Without branch current, the drop cannot establish how much resistance the path presents under load.\nWhat voltage drop does the same path show at the specified operating current?",
+        "questions": [
+          "What voltage drop does the same path show at the specified operating current?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "Across the headlamp ground wire, the first reading was 0.5 V at 4 A and the second was 0 V unloaded. Without branch current, the drop cannot establish how much resistance the path presents under load. What voltage drop does the same path show at the specified operating current?",
+        "questions": [
+          "What voltage drop does the same path show at the specified operating current?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "missing-current",
+      "inquiry": "We measured 0.7 V across the blower feed cable at 7 A. We cleaned the connector. On the same cable we measured 0.2 V. Does that prove the connection improved?",
+      "owner": {
+        "text": "Check branch current before comparing the drops\nAcross the blower feed cable, the first reading was 0.7 V at 7 A and the second was 0.2 V. Voltage loss depends on both current and path resistance.\nWhat branch current was measured during the second reading?",
+        "questions": [
+          "What branch current was measured during the second reading?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "Across the blower feed cable, the first reading was 0.7 V at 7 A and the second was 0.2 V. Voltage loss depends on both current and path resistance. What branch current was measured during the second reading?",
+        "questions": [
+          "What branch current was measured during the second reading?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "different-path",
+      "inquiry": "We measured 0.4 V across the cooling fan ground wire at 6 A. We reseated the connector. We measured 0.1 V across the cooling fan feed wire at 6 A. Can we compare those readings?",
+      "owner": {
+        "text": "Compare the same electrical path\nThe first measurement was 0.4 V at 6 A across the cooling fan ground wire. The second was 0.1 V at 6 A across the cooling fan feed wire. These readings span different test points.\nWhat drops were recorded across the same two endpoints at the specified operating load?",
+        "questions": [
+          "What drops were recorded across the same two endpoints at the specified operating load?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The first measurement was 0.4 V at 6 A across the cooling fan ground wire. The second was 0.1 V at 6 A across the cooling fan feed wire. These readings span different test points. What drops were recorded across the same two endpoints at the specified operating load?",
+        "questions": [
+          "What drops were recorded across the same two endpoints at the specified operating load?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "zero-before",
+      "inquiry": "We measured 0 V across the blower return path with the blower off. We cleaned the terminal. On the same path we measured 0.2 V at 5 A. What can we conclude?",
+      "owner": {
+        "text": "An unloaded reading cannot verify the connection\nAcross the blower return path, the first reading was 0 V unloaded and the second was 0.2 V at 5 A. Without branch current, the drop cannot establish how much resistance the path presents under load.\nWhat voltage drop does the same path show at the specified operating current?",
+        "questions": [
+          "What voltage drop does the same path show at the specified operating current?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "Across the blower return path, the first reading was 0 V unloaded and the second was 0.2 V at 5 A. Without branch current, the drop cannot establish how much resistance the path presents under load. What voltage drop does the same path show at the specified operating current?",
+        "questions": [
+          "What voltage drop does the same path show at the specified operating current?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

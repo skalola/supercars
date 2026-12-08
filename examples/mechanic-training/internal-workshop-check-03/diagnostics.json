@@ -1,0 +1,63 @@
+{
+  "revision": "consumer-investigation-routing-v109",
+  "familyCount": 101,
+  "systemCount": 17,
+  "rows": [
+    {
+      "subject": "A1",
+      "ownerReasoningInputPrepared": false,
+      "ownerPrompt": null,
+      "topic": null,
+      "familyWithAllSystems": null
+    },
+    {
+      "subject": "A2",
+      "ownerReasoningInputPrepared": true,
+      "ownerPrompt": null,
+      "topic": null,
+      "familyWithAllSystems": null
+    },
+    {
+      "subject": "A3",
+      "ownerReasoningInputPrepared": false,
+      "ownerPrompt": null,
+      "topic": null,
+      "familyWithAllSystems": null
+    },
+    {
+      "subject": "A4",
+      "ownerReasoningInputPrepared": true,
+      "ownerPrompt": null,
+      "topic": null,
+      "familyWithAllSystems": null
+    },
+    {
+      "subject": "A5",
+      "ownerReasoningInputPrepared": true,
+      "ownerPrompt": null,
+      "topic": null,
+      "familyWithAllSystems": null
+    },
+    {
+      "subject": "A6",
+      "ownerReasoningInputPrepared": false,
+      "ownerPrompt": null,
+      "topic": null,
+      "familyWithAllSystems": null
+    },
+    {
+      "subject": "A7",
+      "ownerReasoningInputPrepared": true,
+      "ownerPrompt": null,
+      "topic": null,
+      "familyWithAllSystems": null
+    },
+    {
+      "subject": "A8",
+      "ownerReasoningInputPrepared": true,
+      "ownerPrompt": null,
+      "topic": null,
+      "familyWithAllSystems": null
+    }
+  ]
+}

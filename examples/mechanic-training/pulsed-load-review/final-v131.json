@@ -1,0 +1,104 @@
+{
+  "revision": "consumer-investigation-routing-v131",
+  "formSha256": "b0ede451d1aeffb96f6f5b9e406fbadd199f7c9309c610143f6fe6a0927efdca",
+  "results": [
+    {
+      "id": "meter-mean",
+      "inquiry": "The fuel pump cuts out briefly. My meter averaged 11.9 V across the pump during the stumble. Does that rule out a brief loss of voltage?",
+      "owner": {
+        "text": "Capture voltage through the dropout\nThe meter averaged 11.9 V across the fuel pump. A short dip can be hidden in that average.\nWhat does a time-resolved voltage trace across the fuel pump show during the symptom, with enough resolution to capture the brief interruption?",
+        "questions": [
+          "What does a time-resolved voltage trace across the fuel pump show during the symptom, with enough resolution to capture the brief interruption?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The meter averaged 11.9 V across the fuel pump. A short dip can be hidden in that average. What does a time-resolved voltage trace across the fuel pump show during the symptom, with enough resolution to capture the brief interruption?",
+        "questions": [
+          "What does a time-resolved voltage trace across the fuel pump show during the symptom, with enough resolution to capture the brief interruption?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "two-level",
+      "inquiry": "Across the blower motor the scope shows a rectangular PWM waveform: 12 V for 3 ms and 0 V for 1 ms each cycle. What is its average voltage?",
+      "owner": {
+        "text": "9 V cycle mean across the blower motor\nThe waveform spends 75% of each cycle at 12 V and the rest at 0 V. Weighting each voltage by its time fraction gives 9 V.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "9 V cycle mean across the blower motor\nThe waveform spends 75% of each cycle at 12 V and the rest at 0 V. Weighting each voltage by its time fraction gives 9 V.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "nonzero-low",
+      "inquiry": "Across the cooling fan the scope shows a rectangular PWM waveform: 2 V for 6 ms and 10 V for 2 ms each cycle. What is its average voltage?",
+      "owner": {
+        "text": "4 V cycle mean across the cooling fan\nThe waveform spends 25% of each cycle at 10 V and the rest at 2 V. Weighting each voltage by its time fraction gives 4 V.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "4 V cycle mean across the cooling fan\nThe waveform spends 25% of each cycle at 10 V and the rest at 2 V. Weighting each voltage by its time fraction gives 4 V.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "rms",
+      "inquiry": "Across the blower motor the scope shows a rectangular PWM waveform: 12 V for 1 ms and 0 V for 3 ms each cycle. What is its RMS voltage?",
+      "owner": {
+        "text": "6 V total RMS across the blower motor\nThe waveform spends 25% of each cycle at 12 V and the rest at 0 V. Weighting the squared voltages by time and taking the square root gives 6 V RMS. Its arithmetic mean is 3 V.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "6 V total RMS across the blower motor\nThe waveform spends 25% of each cycle at 12 V and the rest at 0 V. Weighting the squared voltages by time and taking the square root gives 6 V RMS. Its arithmetic mean is 3 V.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "event-trace",
+      "inquiry": "The fuel pump cuts out briefly. My meter averaged 11.9 V across the pump during the stumble. During that same stumble the scope across the pump captured 0.3 V for 4 ms. What can we conclude?",
+      "owner": {
+        "text": "Use the time-resolved voltage at the symptom\nThe meter averaged 11.9 V across the fuel pump. A short dip can be hidden in that average. During the same symptom the scope recorded 0.3 V for 4 ms at those terminals. That establishes the voltage during that interval. Compare the command, feed and return on the same time base to distinguish intended switching from a supply or control fault.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Use the time-resolved voltage at the symptom\nThe meter averaged 11.9 V across the fuel pump. A short dip can be hidden in that average. During the same symptom the scope recorded 0.3 V for 4 ms at those terminals. That establishes the voltage during that interval. Compare the command, feed and return on the same time base to distinguish intended switching from a supply or control fault.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "command-versus-delivery",
+      "inquiry": "The scan tool requested 40% PWM for the cooling fan. Can we tell the actual average voltage across the fan?",
+      "owner": {
+        "text": "Capture the delivered waveform\nThe 40% scan value is a request. It does not establish the voltage delivered across the cooling fan.\nAcross the cooling fan, what high and low voltages did the scope capture, and how long did each last per cycle?",
+        "questions": [
+          "Across the cooling fan, what high and low voltages did the scope capture, and how long did each last per cycle?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The 40% scan value is a request. It does not establish the voltage delivered across the cooling fan. Across the cooling fan, what high and low voltages did the scope capture, and how long did each last per cycle?",
+        "questions": [
+          "Across the cooling fan, what high and low voltages did the scope capture, and how long did each last per cycle?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

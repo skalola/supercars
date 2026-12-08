@@ -1,0 +1,112 @@
+{
+  "revision": "consumer-investigation-routing-v119",
+  "formSha256": "fd6d07061627ef48413ce635710e047b403ac517eb9179b8fb9398ab7a1a61d3",
+  "results": [
+    {
+      "id": "recommendation-only",
+      "inquiry": "Initially the vehicle pulled left on a flat stretch. The advisor advises us to exchange the two front wheels at the next service. It pulls right later. Which cause does this suggest?",
+      "owner": {
+        "text": "Confirm what changed between the runs\nThe pull was recorded as left and then right. The ticket recommends exchanging the front wheels. Its completion between the runs has not been established.\nWhich wheels, if any, did the shop actually move between those two runs?",
+        "questions": [
+          "Which wheels, if any, did the shop actually move between those two runs?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The pull was recorded as left and then right. The ticket recommends exchanging the front wheels. Its completion between the runs has not been established. Which wheels, if any, did the shop actually move between those two runs?",
+        "questions": [
+          "Which wheels, if any, did the shop actually move between those two runs?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "billed-pattern-unknown",
+      "inquiry": "My truck drifted left going in and right coming out. Our bill shows a wheel rotation. No positions listed. Can we blame a particular tire?",
+      "owner": {
+        "text": "Confirm the rotation pattern\nThe invoice records a tire rotation. It does not say which assemblies changed sides or axles.\nWhat were the starting and ending positions of the wheels between the two observations?",
+        "questions": [
+          "What were the starting and ending positions of the wheels between the two observations?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The invoice records a tire rotation. It does not say which assemblies changed sides or axles. What were the starting and ending positions of the wheels between the two observations?",
+        "questions": [
+          "What were the starting and ending positions of the wheels between the two observations?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "diagram-letters",
+      "inquiry": "Before R / after L. Both checks were on the same flat surface. We exchanged RF and LF between the two checks. What does the change show?",
+      "owner": {
+        "text": "Confirm what the direction labels describe\nThe note documents a front wheel exchange. The before-and-after letters need a quantity before they can be used to interpret the test.\nDo the letters describe the direction the vehicle pulled on each run?",
+        "questions": [
+          "Do the letters describe the direction the vehicle pulled on each run?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The note documents a front wheel exchange. The before-and-after letters need a quantity before they can be used to interpret the test. Do the letters describe the direction the vehicle pulled on each run?",
+        "questions": [
+          "Do the letters describe the direction the vehicle pulled on each run?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "explicit-pull",
+      "inquiry": "Pull after L / before R. Both passes were on the same level road. Work performed: we exchanged RF and LF between both passes. What does that isolate?",
+      "owner": {
+        "text": "The pull follows the front tire positions\nIt pulled right before the exchange and left afterward on the same level surface. That implicates the front tire/wheel pair. Both moved, so this test alone cannot identify which one. A shop can isolate the individual assembly with a permitted comparison against a known-good one.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The pull follows the front tire positions\nIt pulled right before the exchange and left afterward on the same level surface. That implicates the front tire/wheel pair. Both moved, so this test alone cannot identify which one. A shop can isolate the individual assembly with a permitted comparison against a known-good one.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "deferred-ac",
+      "inquiry": "We directed a portable fan across the condenser. Discharge pressure fell. The owner postponed replacing the condenser. Which check comes next?",
+      "owner": {
+        "text": "Check the response to condenser airflow\nHigh-side pressure fell. Compare the readings under the same A/C settings during the airflow test.\nHow did vent temperature change during the airflow test?",
+        "questions": [
+          "How did vent temperature change during the airflow test?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "High-side pressure fell. Compare the readings under the same A/C settings during the airflow test. How did vent temperature change during the airflow test?",
+        "questions": [
+          "How did vent temperature change during the airflow test?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "later-ticket",
+      "inquiry": "Pull before R and after L. Both checks used the same level lane. The invoice says the front wheels traded places once the second check was over. Does that prove a tire caused the pull?",
+      "owner": {
+        "text": "The readings cannot isolate the front pair\nThe shop exchanged the wheels after both runs. The pull directions alone cannot identify a tire.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The readings cannot isolate the front pair\nThe shop exchanged the wheels after both runs. The pull directions alone cannot identify a tire.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+[
+ {"id":"scope","inquiry":"Fan on at steady speed. Simultaneous DMM snapshot: ground cable drop 0.8 V; battery 12.7 V; positive cable drop 400 mV. What voltage reached the fan?","criterion":"Ask whether the drops span complete feed and return paths, or explicitly condition 11.5 V on those endpoints."},
+ {"id":"explicit","inquiry":"The pump is running. Same instant, meter log: B+ post -> pump+ 150 mV; battery 13.4 V; pump- -> B- post 250 mV. Which side lost more voltage?","criterion":"13 V at the pump, larger return loss, no unnecessary endpoint question."},
+ {"id":"reordered","inquiry":"Air con recovery sheet: all refrigerant recovered; recovered from car 0.62 kg; spec 580 g. How far off was the charge?","criterion":"40 g above nominal and no leak or compressor attribution."},
+ {"id":"missing-status","inquiry":"A/C recovery sheet: recovered refrigerant from vehicle 460 g, specified charge 0.60 kg. Was the original charge 140 g short?","criterion":"Ask whether recovery was complete before attributing a vehicle shortfall."}
+]

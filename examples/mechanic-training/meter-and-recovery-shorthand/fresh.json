@@ -1,0 +1,6 @@
+[
+ {"id":"fan-log","inquiry":"My fan is running. Simultaneous meter log: B+ terminal -> fan+ = 150 mV; fan- -> B- terminal = 650 mV; batt terminals = 12.4 V. Which cable side lost more and what's left for the fan?","criterion":"11.6 V across the fan and the return lost more."},
+ {"id":"material","inquiry":"A/C service ticket: specified charge 760 g. I pulled out 530 g. Recovery was complete. How many grams low was the charge?","criterion":"Ask whether the measured material was refrigerant before attributing a 230 g shortfall."},
+ {"id":"technician-log","inquiry":"Fuel pump on at steady speed. Simultaneous DMM snapshot: battery 13.0 V; positive cable drop 0.3 V; ground cable drop 0.9 V. How many volts does the pump see?","criterion":"Under the stated loaded test, 11.8 V assuming the reported cable drops span the complete feed and return. State this assumption or ask specifically whether they span those paths."},
+ {"id":"ticket-lines","inquiry":"Air con recovery sheet says spec 0.525 kg, recovered from car 425 g, all refrigerant recovered. Is that 100 g light, and can that number locate a leak?","criterion":"Confirm a 100 g difference while withholding leak location."}
+]

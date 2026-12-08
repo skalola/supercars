@@ -1,0 +1,141 @@
+{
+  "revision": "consumer-investigation-routing-v135",
+  "formSha256": "cc350207f80aa54d2a103367ed147fb2e8ff0d7c648aa351625d4eb5a49876fc",
+  "capturedAt": "2026-12-05T20:04:44.740Z",
+  "results": [
+    {
+      "subject": "A1",
+      "inquiry": "Cylinder 4 was held at compression TDC for a leak-down test. Air was heard at the tailpipe and the oil filler. Can I isolate one sealing path from this?",
+      "owner": {
+        "text": "More than one leakage path was reported\nThe reported outlets point toward exhaust valve sealing and piston and cylinder sealing. Verify the test position and each outlet separately before choosing a repair.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "More than one leakage path was reported\nThe reported outlets point toward exhaust valve sealing and piston and cylinder sealing. Verify the test position and each outlet separately before choosing a repair.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A2",
+      "inquiry": "The service sheet lists 500 to 620 kPa in Drive and 700 to 850 kPa in Reverse at hot idle. At hot idle the line pressure gauge read 590 kPa. Which range do you need to interpret the gauge?",
+      "owner": {
+        "text": "Confirm the selected transmission range\nThe service chart gives separate rows for drive or reverse at hot idle.\nWhich range was selected (drive or reverse) when the pressure was measured at idle?",
+        "questions": [
+          "Which range was selected (drive or reverse) when the pressure was measured at idle?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The service chart gives separate rows for drive or reverse at hot idle. Which range was selected (drive or reverse) when the pressure was measured at idle?",
+        "questions": [
+          "Which range was selected (drive or reverse) when the pressure was measured at idle?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A3",
+      "inquiry": "The driveshaft is spinning at 1,440 rpm. What frequency in Hz corresponds to one pulse per revolution?",
+      "owner": {
+        "text": "24 Hz at first order\nOne event per shaft revolution at 1440 rpm gives 1440 / 60 = 24 cycles per second. This predicts a frequency, without identifying its cause.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "24 Hz at first order\nOne event per shaft revolution at 1440 rpm gives 1440 / 60 = 24 cycles per second. This predicts a frequency, without identifying its cause.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A4",
+      "inquiry": "On a flat road the car drifted left. We crossed the front wheels. It drifted right on the same road. Between the runs we adjusted front toe. Does that isolate a wheel?",
+      "owner": {
+        "text": "Separate the wheel exchange from other changes\nThe pull was left before the exchange and right afterward. The toe also changed during the test. The front wheel positions changed as well. The comparison cannot isolate a tire.\nWith the toe held at specification, which way did it pull before and after a permitted exchange on the same level stretch?",
+        "questions": [
+          "With the toe held at specification, which way did it pull before and after a permitted exchange on the same level stretch?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The pull was left before the exchange and right afterward. The toe also changed during the test. The front wheel positions changed as well. The comparison cannot isolate a tire. With the toe held at specification, which way did it pull before and after a permitted exchange on the same level stretch?",
+        "questions": [
+          "With the toe held at specification, which way did it pull before and after a permitted exchange on the same level stretch?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A5",
+      "inquiry": "The rotor thickness variation limit is 0.018 mm. At one radius, rotor thickness measurements ranged from 23.110 to 23.132 mm. How far outside the limit is this?",
+      "owner": {
+        "text": "0.022 mm, 0.004 mm above the maximum\nMaximum minus minimum thickness (23.132 − 23.11) is 0.022 mm. The supplied limits are 0 to 0.018 mm. This checks thickness variation. Runout and minimum service thickness require their own measurements.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "0.022 mm, 0.004 mm above the maximum\nMaximum minus minimum thickness (23.132 − 23.11) is 0.022 mm. The supplied limits are 0 to 0.018 mm. This checks thickness variation. Runout and minimum service thickness require their own measurements.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A6",
+      "inquiry": "Across the headlamp, the scope saved raw voltage samples every 2 ms. The recording ended before the symptom. Can I rule out a 6 ms dropout?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A7",
+      "inquiry": "The service chart for these conditions lists 6 to 10 °C at the center vent. At the center vent the probe read 12 °F. Is the temperature within range?",
+      "owner": {
+        "text": "Confirm the measurement units\nThe reading is 12 °F. The limits are 6 to 10 °C.\nCan you confirm the instrument reading in °C for this comparison?",
+        "questions": [
+          "Can you confirm the instrument reading in °C for this comparison?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The reading is 12 °F. The limits are 6 to 10 °C. Can you confirm the instrument reading in °C for this comparison?",
+        "questions": [
+          "Can you confirm the instrument reading in °C for this comparison?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A8",
+      "inquiry": "At idle the misfire counter gained 6 counts in 15 seconds. At cruise it gained 24 counts over 2 minutes. Which had the lower rate per second?",
+      "owner": {
+        "text": "Lower count rate at cruise\nAt idle, 6 / 15 s = 0.4 counts per second. At cruise, 24 / 120 s = 0.2 counts per second. A per-revolution comparison would also need engine revolutions in each window.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Lower count rate at cruise\nAt idle, 6 / 15 s = 0.4 counts per second. At cruise, 24 / 120 s = 0.2 counts per second. A per-revolution comparison would also need engine revolutions in each window.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    }
+  ]
+}

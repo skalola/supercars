@@ -1,0 +1,143 @@
+{
+  "revision": "consumer-investigation-routing-v134",
+  "formSha256": "608d52da7cd35a29577d226742730a75d97c4d67ea056325ce35077cba01ff1f",
+  "capturedAt": "2026-12-05T20:01:19.328Z",
+  "results": [
+    {
+      "subject": "A1",
+      "inquiry": "Cylinder 2 was held at compression TDC for a leak-down test. Air was loudest at the tailpipe. Which sealing path would you investigate first?",
+      "owner": {
+        "text": "Check exhaust valve sealing\nAir reaching the exhaust directs attention to the exhaust valve and its seat.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Check exhaust valve sealing\nAir reaching the exhaust directs attention to the exhaust valve and its seat.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A2",
+      "inquiry": "Customer says the 2–3 shift flares. The scan log shows the 2–3 shift command but contains no turbine or output-speed data. Does that command alone verify that the transmission actually reached third gear?",
+      "owner": {
+        "text": "The shift command establishes the request only\nThe controller requested the 2–3 shift. Matched transmission input and output shaft speeds determine the observed input-to-output ratio. Compare a settled ratio with the vehicle-specific interval for the commanded gear.\nWhat did the turbine/input and output speeds show at the same instant after the shift settled?",
+        "questions": [
+          "What did the turbine/input and output speeds show at the same instant after the shift settled?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The controller requested the 2–3 shift. Matched transmission input and output shaft speeds determine the observed input-to-output ratio. Compare a settled ratio with the vehicle-specific interval for the commanded gear. What did the turbine/input and output speeds show at the same instant after the shift settled?",
+        "questions": [
+          "What did the turbine/input and output speeds show at the same instant after the shift settled?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A3",
+      "inquiry": "Manual gearbox selects every gear with the engine off. With it idling, reverse grinds and the car creeps with the clutch pedal fully down. What would you check before opening the gearbox?",
+      "owner": {
+        "text": "Check for incomplete clutch release\nGear selection is free with the engine stopped. Grinding and creep with the pedal down at idle suggest clutch drag. Have the shop verify release travel against the specification for the fitted actuation system before opening the gearbox.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Check for incomplete clutch release\nGear selection is free with the engine stopped. Grinding and creep with the pedal down at idle suggest clutch drag. Have the shop verify release travel against the specification for the fitted actuation system before opening the gearbox.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A4",
+      "inquiry": "The car pulled left on a level road. We exchanged the front wheels side to side. On the second pass it pulled right, but that pass was on the opposite road crown. Can we blame one tire from those passes?",
+      "owner": {
+        "text": "The road slope changed between runs\nThe pull was left before the exchange and right afterward. Road slope and tire position both changed, so this comparison cannot isolate a tire.\nWhat did the shop observe before and after the exchange on the same level stretch?",
+        "questions": [
+          "What did the shop observe before and after the exchange on the same level stretch?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The pull was left before the exchange and right afterward. Road slope and tire position both changed, so this comparison cannot isolate a tire. What did the shop observe before and after the exchange on the same level stretch?",
+        "questions": [
+          "What did the shop observe before and after the exchange on the same level stretch?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A5",
+      "inquiry": "ABS intervenes just before the car stops on dry pavement. At that instant only the right rear speed trace drops to zero while the other three still read 6 km/h. Where would you check first?",
+      "owner": {
+        "text": "Check the right rear wheel-speed signal path\nOnly that channel reached zero while the other three showed 6 km/h. First establish whether that wheel actually stopped or slipped. If it kept rolling, compare the signal at the sensor and ABS module during the dropout, then inspect the encoder and wiring to localize the fault.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Check the right rear wheel-speed signal path\nOnly that channel reached zero while the other three showed 6 km/h. First establish whether that wheel actually stopped or slipped. If it kept rolling, compare the signal at the sensor and ABS module during the dropout, then inspect the encoder and wiring to localize the fault.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A6",
+      "inquiry": "Across the headlamp, the scope saved raw voltage samples every 1 ms. The capture started after the symptom. Could this recording exclude a 5 ms dropout?",
+      "owner": {
+        "text": "The recording missed the symptom window\nThe headlamp recording did not cover the symptom. Its sampling speed cannot establish the voltage during that event.\nCan you capture the voltage across the headlamp through the symptom?",
+        "questions": [
+          "Can you capture the voltage across the headlamp through the symptom?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The headlamp recording did not cover the symptom. Its sampling speed cannot establish the voltage during that event. Can you capture the voltage across the headlamp through the symptom?",
+        "questions": [
+          "Can you capture the voltage across the headlamp through the symptom?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A7",
+      "inquiry": "At idle the A/C vent was warm. With engine speed and controls fixed, the shop blew a fan through the condenser. High-side pressure dropped and the vent got cooler. Which system should we check first?",
+      "owner": {
+        "text": "Check condenser airflow at low vehicle speed\nAdded airflow lowered both high-side pressure and vent temperature. Check actual fan operation, speed and direction against fan command, and inspect the condenser for blocked airflow. This test alone establishes neither refrigerant quantity nor a failed fan.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Check condenser airflow at low vehicle speed\nAdded airflow lowered both high-side pressure and vent temperature. Check actual fan operation, speed and direction against fan command, and inspect the condenser for blocked airflow. This test alone establishes neither refrigerant quantity nor a failed fan.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A8",
+      "inquiry": "Warm gasoline engine, closed loop: combined trim on bank 1 is +22% at idle, then +3% at steady 2500 rpm. What would you investigate first and why?",
+      "owner": {
+        "text": "Confirm how this engine meters intake air\nCombined correction on the same bank was 22% at idle and 3% at 2500 RPM. If it uses a MAF sensor, prioritize checking for an intake or vacuum leak downstream of it. The same leak accounts for a larger share of the airflow at idle. Confirm with the applicable intake leak test.\nDoes this engine use a MAF sensor?",
+        "questions": [
+          "Does this engine use a MAF sensor?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "Combined correction on the same bank was 22% at idle and 3% at 2500 RPM. If it uses a MAF sensor, prioritize checking for an intake or vacuum leak downstream of it. The same leak accounts for a larger share of the airflow at idle. Confirm with the applicable intake leak test. Does this engine use a MAF sensor?",
+        "questions": [
+          "Does this engine use a MAF sensor?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

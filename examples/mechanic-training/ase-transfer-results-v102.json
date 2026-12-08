@@ -1,0 +1,494 @@
+{
+  "revision": "consumer-investigation-routing-v102",
+  "rows": [
+    {
+      "subject": "A1",
+      "owner": {
+        "decision": "NO_SELECTION",
+        "missing": "OTHER_QUESTION",
+        "suppliedPrinciple": "NO_SELECTION"
+      },
+      "partner": {
+        "decision": "NO_SELECTION",
+        "missing": "NO_TARGETED_QUESTION",
+        "suppliedPrinciple": "NO_SELECTION"
+      },
+      "replies": {
+        "ordinary": {
+          "owner": {
+            "text": "Confirm the readings for diametral bearing clearance\nInstalled bearing inside diameter minus journal outside diameter gives diametral oil clearance.\nWhat are the assembled bearing inside diameter and the mating journal diameter, in the same units?",
+            "questions": [
+              "What are the assembled bearing inside diameter and the mating journal diameter, in the same units?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        },
+        "missing": {
+          "owner": {
+            "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+            "questions": [
+              "What do you notice when you start, idle, or drive the car?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        },
+        "reference": {
+          "owner": {
+            "text": "Confirm the readings for diametral bearing clearance\nInstalled bearing inside diameter minus journal outside diameter gives diametral oil clearance.\nWhat are the assembled bearing inside diameter and the mating journal diameter, in the same units?",
+            "questions": [
+              "What are the assembled bearing inside diameter and the mating journal diameter, in the same units?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A2",
+      "owner": {
+        "decision": "NO_SELECTION",
+        "missing": "OTHER_QUESTION",
+        "suppliedPrinciple": "NO_SELECTION"
+      },
+      "partner": {
+        "decision": "NO_SELECTION",
+        "missing": "NO_TARGETED_QUESTION",
+        "suppliedPrinciple": "NO_SELECTION"
+      },
+      "replies": {
+        "ordinary": {
+          "owner": {
+            "text": "Engine combustion and ignition and Transmission and clutch\nA running engine needs the right air and fuel, cylinder sealing, and correctly timed combustion. Gasoline engines normally use a spark to ignite the mixture. Diesel engines rely on compression heating. The transmission changes the relationship between engine speed and wheel speed. A clutch, torque converter, or other coupling transmits torque according to the design.",
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        },
+        "missing": {
+          "owner": {
+            "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+            "questions": [
+              "What do you notice when you start, idle, or drive the car?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        },
+        "reference": {
+          "owner": {
+            "text": "Engine combustion and ignition and Transmission and clutch\nA running engine needs the right air and fuel, cylinder sealing, and correctly timed combustion. Gasoline engines normally use a spark to ignite the mixture. Diesel engines rely on compression heating. The transmission changes the relationship between engine speed and wheel speed. A clutch, torque converter, or other coupling transmits torque according to the design.",
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A3",
+      "owner": {
+        "decision": "NO_SELECTION",
+        "missing": "OTHER_QUESTION",
+        "suppliedPrinciple": "NO_SELECTION"
+      },
+      "partner": {
+        "decision": "NO_SELECTION",
+        "missing": "NO_TARGETED_QUESTION",
+        "suppliedPrinciple": "NO_SELECTION"
+      },
+      "replies": {
+        "ordinary": {
+          "owner": {
+            "text": "Transmission and clutch and Driveline, axles, and differentials\nThe transmission changes the relationship between engine speed and wheel speed. A clutch, torque converter, or other coupling transmits torque according to the design. Axles and shafts transmit torque. CV joints allow that torque transfer while the wheels move and steer. Differentials allow wheels to rotate at different speeds.",
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        },
+        "missing": {
+          "owner": {
+            "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+            "questions": [
+              "What do you notice when you start, idle, or drive the car?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        },
+        "reference": {
+          "owner": {
+            "text": "Transmission and clutch and Driveline, axles, and differentials\nThe transmission changes the relationship between engine speed and wheel speed. A clutch, torque converter, or other coupling transmits torque according to the design. Axles and shafts transmit torque. CV joints allow that torque transfer while the wheels move and steer. Differentials allow wheels to rotate at different speeds.",
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A4",
+      "owner": {
+        "decision": "NO_SELECTION",
+        "missing": "OTHER_QUESTION",
+        "suppliedPrinciple": "NO_SELECTION"
+      },
+      "partner": {
+        "decision": "NO_SELECTION",
+        "missing": "NO_TARGETED_QUESTION",
+        "suppliedPrinciple": "NO_SELECTION"
+      },
+      "replies": {
+        "ordinary": {
+          "owner": {
+            "text": "Steering and suspension\nSteering changes wheel direction. Springs support the vehicle, dampers control motion, and alignment sets wheel angles that affect handling and wear.",
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        },
+        "missing": {
+          "owner": {
+            "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+            "questions": [
+              "What do you notice when you start, idle, or drive the car?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        },
+        "reference": {
+          "owner": {
+            "text": "Steering and suspension\nSteering changes wheel direction. Springs support the vehicle, dampers control motion, and alignment sets wheel angles that affect handling and wear.",
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A5",
+      "owner": {
+        "decision": "NO_SELECTION",
+        "missing": "OTHER_QUESTION",
+        "suppliedPrinciple": "NO_SELECTION"
+      },
+      "partner": {
+        "decision": "NO_SELECTION",
+        "missing": "NO_TARGETED_QUESTION",
+        "suppliedPrinciple": "NO_SELECTION"
+      },
+      "replies": {
+        "ordinary": {
+          "owner": {
+            "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+            "questions": [
+              "What do you notice when you start, idle, or drive the car?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        },
+        "missing": {
+          "owner": {
+            "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+            "questions": [
+              "What do you notice when you start, idle, or drive the car?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        },
+        "reference": {
+          "owner": {
+            "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+            "questions": [
+              "What do you notice when you start, idle, or drive the car?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A6",
+      "owner": {
+        "decision": "NO_SELECTION",
+        "missing": "OTHER_QUESTION",
+        "suppliedPrinciple": "NO_SELECTION"
+      },
+      "partner": {
+        "decision": "NO_SELECTION",
+        "missing": "NO_TARGETED_QUESTION",
+        "suppliedPrinciple": "NO_SELECTION"
+      },
+      "replies": {
+        "ordinary": {
+          "owner": {
+            "text": "Interpret the cabin blower circuit reading\nThe meaning depends on where the meter leads were placed and whether current was flowing. A voltage at one terminal alone cannot locate a loss. Excess resistance in a supply or return connection can leave too little voltage at the load.\nAsk the shop to compare feed and return losses at the affected fan setting with the service limits for this vehicle and the fitted circuit. Loss above the vehicle’s specified limit under the specified load points toward resistance on the measured path.\nA drop within the limit weakens that explanation for the tested path during that measurement. If both paths pass and blower speed is still low, check the speed-control signal and the blower wheel.\nWas the cabin blower connected and drawing current, and where were the meter leads?",
+            "questions": [
+              "Was the cabin blower connected and drawing current, and where were the meter leads?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        },
+        "missing": {
+          "owner": {
+            "text": "Interpret the cabin blower circuit reading\nThe meaning depends on where the meter leads were placed and whether current was flowing. A voltage at one terminal alone cannot locate a loss. Excess resistance in a supply or return connection can leave too little voltage at the load.\nAsk the shop to compare feed and return losses at the affected fan setting with the service limits for this vehicle and the fitted circuit. Loss above the vehicle’s specified limit under the specified load points toward resistance on the measured path.\nA drop within the limit weakens that explanation for the tested path during that measurement. If both paths pass and blower speed is still low, check the speed-control signal and the blower wheel.\nWas the cabin blower connected and drawing current, and where were the meter leads?",
+            "questions": [
+              "Was the cabin blower connected and drawing current, and where were the meter leads?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        },
+        "reference": {
+          "owner": {
+            "text": "Interpret the cabin blower circuit reading\nThe meaning depends on where the meter leads were placed and whether current was flowing. A voltage at one terminal alone cannot locate a loss. Excess resistance in a supply or return connection can leave too little voltage at the load.\nAsk the shop to compare feed and return losses at the affected fan setting with the service limits for this vehicle and the fitted circuit. Loss above the vehicle’s specified limit under the specified load points toward resistance on the measured path.\nA drop within the limit weakens that explanation for the tested path during that measurement. If both paths pass and blower speed is still low, check the speed-control signal and the blower wheel.\nWas the cabin blower connected and drawing current, and where were the meter leads?",
+            "questions": [
+              "Was the cabin blower connected and drawing current, and where were the meter leads?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A7",
+      "owner": {
+        "decision": "NO_SELECTION",
+        "missing": "OTHER_QUESTION",
+        "suppliedPrinciple": "NO_SELECTION"
+      },
+      "partner": {
+        "decision": "NO_SELECTION",
+        "missing": "NO_TARGETED_QUESTION",
+        "suppliedPrinciple": "NO_SELECTION"
+      },
+      "replies": {
+        "ordinary": {
+          "owner": {
+            "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+            "questions": [
+              "What do you notice when you start, idle, or drive the car?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        },
+        "missing": {
+          "owner": {
+            "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+            "questions": [
+              "What do you notice when you start, idle, or drive the car?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        },
+        "reference": {
+          "owner": {
+            "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+            "questions": [
+              "What do you notice when you start, idle, or drive the car?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A8",
+      "owner": {
+        "decision": "NO_SELECTION",
+        "missing": "OTHER_QUESTION",
+        "suppliedPrinciple": "NO_SELECTION"
+      },
+      "partner": {
+        "decision": "NO_SELECTION",
+        "missing": "NO_TARGETED_QUESTION",
+        "suppliedPrinciple": "NO_SELECTION"
+      },
+      "replies": {
+        "ordinary": {
+          "owner": {
+            "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+            "questions": [
+              "What do you notice when you start, idle, or drive the car?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        },
+        "missing": {
+          "owner": {
+            "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+            "questions": [
+              "What do you notice when you start, idle, or drive the car?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        },
+        "reference": {
+          "owner": {
+            "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+            "questions": [
+              "What do you notice when you start, idle, or drive the car?"
+            ],
+            "choices": []
+          },
+          "partner": {
+            "text": "The supplied observations do not establish a supported engineering relationship.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ABSTAIN"
+          }
+        }
+      }
+    }
+  ],
+  "wordingControl": {
+    "owner": {
+      "text": "B) 0.050 mm\nDiametral bearing clearance is 55.07 − 55.02 = 0.05 mm. Compare this measurement with the specification for this assembly and test setup.",
+      "questions": [],
+      "choices": [
+        "B"
+      ]
+    },
+    "partner": {
+      "text": "Diametral bearing clearance: 0.05 mm\nDiametral bearing clearance is 55.07 − 55.02 = 0.05 mm. Compare this measurement with the specification for this assembly and test setup.",
+      "questions": [],
+      "choices": [
+        "B"
+      ],
+      "disposition": "ANSWERED"
+    }
+  },
+  "wordingControlGrades": {
+    "owner": "CORRECT",
+    "partner": "CORRECT"
+  }
+}

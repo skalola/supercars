@@ -1,0 +1,32 @@
+[
+  {
+    "id":"reverse-pull", "area":"A4",
+    "inquiry":"The vehicle drifted right on a flat road. The front tyres were exchanged left to right. Now it drifts left on the same road. What does that tell us?",
+    "criterion":"Implicate the exchanged pair, explicitly withhold individual tire identification."
+  },
+  {
+    "id":"different-camber", "area":"A4",
+    "inquiry":"It used to wander left. We crossed the front tyres and it went right, but the second run was on the opposite camber. Can I blame the left tyre yet?",
+    "criterion":"Identify the change in road slope as a confounder and request a comparison under matched conditions."
+  },
+  {
+    "id":"fan-assisted", "area":"A7",
+    "inquiry":"While stationary, I pointed a floor fan at the condenser. The center vent air got colder and head pressure fell. Where should the shop look first?",
+    "criterion":"Prioritize condenser airflow and check installed fan performance or blockage without declaring a failed part."
+  },
+  {
+    "id":"only-pressure", "area":"A7",
+    "inquiry":"I ran a portable fan across the condenser. Discharge pressure decreased. What did that show?",
+    "criterion":"Acknowledge the pressure observation and ask specifically for the missing outlet or vent temperature response."
+  },
+  {
+    "id":"different-speed-first", "area":"A8",
+    "inquiry":"On a warm MAF-metered gasoline engine in closed loop, combined fuel trim on bank 2 reads +3.5% at steady 2400 rpm and +21.5% at idle. Which cause does the pattern suggest?",
+    "criterion":"Prioritize unmetered intake air and explain why the same leak has more influence at idle. No confirmed failed part."
+  },
+  {
+    "id":"bank-confounder", "area":"A8",
+    "inquiry":"The scanner shows +22% total trim at idle on bank one. At 2300 rpm I wrote down +4% from bank two instead. Does that prove a vacuum leak?",
+    "criterion":"Explicitly recognize that the banks differ and request a same-bank comparison before assigning cause."
+  }
+]

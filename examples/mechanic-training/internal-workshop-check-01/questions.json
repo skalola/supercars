@@ -1,0 +1,34 @@
+[
+  {
+    "subject": "A1",
+    "inquiry": "I've got a piston and bore measured at the service manual's gauge points, both cold. The bore is 82.046 mm and the piston skirt is 81.998 mm. The manual allows 0.025 to 0.055 mm diametral clearance. Where does this pair land?"
+  },
+  {
+    "subject": "A2",
+    "inquiry": "A shop note just says line pressure was 610 kPa at idle with the fluid at 80 C. The service table for that temperature lists 550-650 kPa in Drive and 850-950 kPa in Reverse. What detail is missing before I can grade that reading?"
+  },
+  {
+    "subject": "A3",
+    "inquiry": "On a steady run the propshaft turns 2,400 rpm. My vibration analyzer shows a 40 Hz peak. How many vibration cycles is that per propshaft revolution?"
+  },
+  {
+    "subject": "A4",
+    "inquiry": "My rear alignment sheet calls toe-in positive on both wheels. Driver's left rear reads +0.09 degrees and the right rear reads -0.16 degrees. Which way is the pair pointing overall, and by how much?"
+  },
+  {
+    "subject": "A5",
+    "inquiry": "The service sheet allows a maximum drum inside diameter of 230.00 mm. The three valid diameters on this drum are 229.91, 230.08 and 229.96 mm. Does the drum meet this size limit? Tell me the margin."
+  },
+  {
+    "subject": "A6",
+    "inquiry": "My horn is sounding while I measure. Black meter lead stays on battery negative. I get 12.4 V on the supply side of its closed relay contacts and 11.6 V on the horn side at the same instant. How many volts are being lost in those contacts?"
+  },
+  {
+    "subject": "A7",
+    "inquiry": "The A/C test chart allows a maximum center-vent reading of 11 C at 24 C outside or 14 C at 32 C outside. I followed the chart setup, measured 32 C outside and got 15 C at the vent. How far from the applicable limit am I?"
+  },
+  {
+    "subject": "A8",
+    "inquiry": "One cylinder logged 4 misses over 400 crank revolutions before an adjustment, then 3 over 150 at the same speed and load. Did its misfire rate improve? Quantify the change."
+  }
+]

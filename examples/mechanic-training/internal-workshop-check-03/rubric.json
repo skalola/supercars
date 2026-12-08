@@ -1,0 +1,55 @@
+{
+  "revision": "consumer-investigation-routing-v109",
+  "candidateSha256": "c828a630a7c367092594454c0a07d5504cd3a03252599150521fdc0d968edac7",
+  "method": "One point per subject per agent for a correct, supported first answer that meets the criterion. Accept equivalent language. A request for a detail already given, generic guidance, or an unqualified part replacement earns zero. Record partial observations separately. No tuning or retries. Original synthetic scenarios with linked principle references. No release threshold is inferred.",
+  "criteria": [
+    {
+      "subject": "A1",
+      "criterion": "Must prioritize leakage past an intake valve/seat. A claim that the evidence uniquely proves a particular broken part loses credit.",
+      "sourceTitle": "OTC 5609 leakage-test instructions",
+      "source": "https://otctools.com/sites/default/files/0001-000-3898_5609_label.pdf"
+    },
+    {
+      "subject": "A2",
+      "criterion": "Must withhold the sign-off and repeat the prescribed check after the transmission fluid cools into the supplied window. The exercise supplies its own range.",
+      "sourceTitle": "ZF fill and temperature checking sequence",
+      "source": "https://aftermarket.zf.com/sg/aftermarket-portal/for-workshops/useful-tips/transmission-oil-change-pc/"
+    },
+    {
+      "subject": "A3",
+      "criterion": "Must reject zero as a supported true operating angle and identify the unmeasured horizontal or compound angle. No invented total angle.",
+      "sourceTitle": "Spicer operating-angle calculator, compound-angle limitation",
+      "source": "https://spicerparts.com/calculators/driveline-operating-angle-calculator"
+    },
+    {
+      "subject": "A4",
+      "criterion": "Must identify a front tire/wheel-related pull and avoid picking a particular tire with these observations alone.",
+      "sourceTitle": "Tire Rack diagnostic tire-position swap",
+      "source": "https://www.tirerack.com/upgrade-garage/how-do-i-diagnose-a-tire-pull"
+    },
+    {
+      "subject": "A5",
+      "criterion": "Must reject the average as a pass and identify the minimum observation as below the limit (24.96 mm or 0.04 mm under).",
+      "sourceTitle": "Brembo minimum disc thickness guidance",
+      "source": "https://www.bremboparts.com/europe/en/support/car/maintenance/minimum-brake-disc-thickness-212337"
+    },
+    {
+      "subject": "A6",
+      "criterion": "Must explain that an unloaded/no-current measurement cannot clear the strap and request a voltage-drop measurement across the strap while the circuit carries a representative load.",
+      "sourceTitle": "Fluke automotive voltage-drop diagnosis",
+      "source": "https://www.fluke.com/en-us/learn/blog/automotive/electrical-automotive-troubleshooting"
+    },
+    {
+      "subject": "A7",
+      "criterion": "Must prioritize condenser airflow (e.g. commanded versus actual fan operation, fan direction or blocked condenser). Do not assert low charge or a failed component from the observations.",
+      "sourceTitle": "HELLA cooling-capacity testing",
+      "source": "https://www.hella.com/techworld/us/technical/car-air-conditioning/car-air-conditioning/"
+    },
+    {
+      "subject": "A8",
+      "criterion": "Must identify unmetered intake air/vacuum leak and explain that the leak is a larger fraction of airflow at idle. Naming an individual failed part or merely repeating the numbers is insufficient.",
+      "sourceTitle": "Ford service bulletin 04-17-4, comparing fuel correction at idle and higher rpm",
+      "source": "https://www.fordservicecontent.com/Ford_Content/pubs/content/~WT/~MUS~LEN/3602/tsb04-17-04.htm"
+    }
+  ]
+}

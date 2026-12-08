@@ -1,0 +1,110 @@
+{
+  "revision": "consumer-investigation-routing-v132",
+  "formSha256": "6a1a84473231d246ff68366911adf7f91ce3b819cfa95e5e1b130f585d63a52f",
+  "results": [
+    {
+      "id": "edge-case",
+      "inquiry": "Across the headlamp, the scope saved raw voltage samples every 2 ms throughout the flicker. Could it have missed a 2 ms dip?",
+      "owner": {
+        "text": "The dropout spans one sample interval\nThe reported saved rate corresponds to one raw voltage sample every 2 ms. A 2 ms event can put the samples on its transition edges. Timing alone does not guarantee a sample in the interior of the dip.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The dropout spans one sample interval\nThe reported saved rate corresponds to one raw voltage sample every 2 ms. A 2 ms event can put the samples on its transition edges. Timing alone does not guarantee a sample in the interior of the dip.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "requested-versus-saved",
+      "inquiry": "The recorder was set to 10 kHz for the solenoid voltage channel. Across the solenoid, consecutive raw voltage samples during the event were at 0 ms, 0.1 ms, 3.1 ms and 3.2 ms. Can that trace exclude a 1 ms dip?",
+      "owner": {
+        "text": "The dropout could fit between samples\nThe longest gap between the supplied raw voltage samples is 3 ms. A 1 ms dropout can fall entirely between two sample instants, leaving normal recorded values.\nIs there a faster raw capture across the solenoid during the symptom?",
+        "questions": [
+          "Is there a faster raw capture across the solenoid during the symptom?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The longest gap between the supplied raw voltage samples is 3 ms. A 1 ms dropout can fall entirely between two sample instants, leaving normal recorded values. Is there a faster raw capture across the solenoid during the symptom?",
+        "questions": [
+          "Is there a faster raw capture across the solenoid during the symptom?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "timestamp-header",
+      "inquiry": "Job card: blower motor raw voltage timestamps (ms) during the cutout: 10, 10.5, 11, 16. Can this recording rule out a 4 ms dropout?",
+      "owner": {
+        "text": "Interpret the cabin blower circuit reading\nThe meaning depends on where the meter leads were placed and whether current was flowing. A voltage at one terminal alone cannot locate a loss. Excess resistance in a supply or return connection can leave too little voltage at the load.\nAsk the shop to compare feed and return losses at the affected fan setting with the service limits for this vehicle and the fitted circuit. Loss above the vehicle’s specified limit under the specified load points toward resistance on the measured path.\nA drop within the limit weakens that explanation for the tested path during that measurement. If both paths pass and blower speed is still low, check the speed-control signal and the blower wheel.\nWas the cabin blower connected and drawing current, and where were the meter leads?",
+        "questions": [
+          "Was the cabin blower connected and drawing current, and where were the meter leads?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "blank-row",
+      "inquiry": "Fuel pump voltage log during the stumble (ms): 0 = 12 V, 1 = blank, 2 = 12 V, 3 = 12 V. Could it have missed a 1.5 ms dropout?",
+      "owner": {
+        "text": "Interpret the electric fuel pump circuit reading\nThe meaning depends on where the meter leads were placed and whether current was flowing. A voltage at one terminal alone cannot locate a loss. Excess resistance in a supply or return connection can leave too little voltage at the load.\nAsk the shop to compare feed and return losses while the pump is commanded on with the service limits for this vehicle and the fitted circuit. Loss above the vehicle’s specified limit under the specified load points toward resistance on the measured path.\nA drop within the limit weakens that explanation for the tested path during that measurement. If both paths pass and fuel pressure and flow is still low, check the pump command and measured fuel delivery.\nWas the electric fuel pump connected and drawing current, and where were the meter leads?",
+        "questions": [
+          "Was the electric fuel pump connected and drawing current, and where were the meter leads?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "display-refresh",
+      "inquiry": "The meter display refreshed at 5 Hz across the cooling fan during the cutout. Could it have missed a 2 ms interruption?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "fast-no-event",
+      "inquiry": "Across the wiper motor, the recorder saved raw voltage samples every 0.2 ms. The capture started after the symptom. Could this recording exclude a 2 ms dropout?",
+      "owner": {
+        "text": "The recording missed the symptom window\nThe wiper motor recording did not cover the symptom. Its sampling speed cannot establish the voltage during that event.\nCan you capture the voltage across the wiper motor through the symptom?",
+        "questions": [
+          "Can you capture the voltage across the wiper motor through the symptom?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The wiper motor recording did not cover the symptom. Its sampling speed cannot establish the voltage during that event. Can you capture the voltage across the wiper motor through the symptom?",
+        "questions": [
+          "Can you capture the voltage across the wiper motor through the symptom?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

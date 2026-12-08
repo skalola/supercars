@@ -1,0 +1,74 @@
+{
+  "revision": "consumer-investigation-routing-v138",
+  "sha256": "f49160b06dd5f409597fbeccb48974c8c1859cca01fa63b6499ba28e643c2329",
+  "results": [
+    {
+      "id": "charging-speed",
+      "inquiry": "For this charging check the service sheet specifies 1,800 rpm. The shop recorded charging voltage at idle. Can I use that reading to fail the alternator?",
+      "owner": {
+        "text": "Confirm the conditions of the measurement\nThe procedure specifies 1800 RPM. The recorded measurement does not establish every required condition.\nWhat was the engine speed (1800 RPM specified) during that check?",
+        "questions": [
+          "What was the engine speed (1800 RPM specified) during that check?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The procedure specifies 1800 RPM. The recorded measurement does not establish every required condition. What was the engine speed (1800 RPM specified) during that check?",
+        "questions": [
+          "What was the engine speed (1800 RPM specified) during that check?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "charging-engine-state",
+      "inquiry": "The procedure requires measuring charging voltage with the engine idling. Battery voltage was recorded with the engine stopped. Does that result establish that the alternator is weak?",
+      "owner": {
+        "text": "Repeat the measurement under the specified conditions\nThe reported conditions included engine off. The supplied procedure requires engine idling. Have the shop repeat the charging voltage measurement under those conditions before using the result.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Repeat the measurement under the specified conditions\nThe reported conditions included engine off. The supplied procedure requires engine idling. Have the shop repeat the charging voltage measurement under those conditions before using the result.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "charging-missing",
+      "inquiry": "The service sheet specifies checking charging voltage at 2,000 rpm. The meter read 13.4 V. Is that enough to pass the charging check?",
+      "owner": {
+        "text": "Confirm the conditions of the measurement\nThe procedure specifies 2000 RPM. The recorded measurement does not establish every required condition.\nWhat was the engine speed (2000 RPM specified) during that check?",
+        "questions": [
+          "What was the engine speed (2000 RPM specified) during that check?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The procedure specifies 2000 RPM. The recorded measurement does not establish every required condition. What was the engine speed (2000 RPM specified) during that check?",
+        "questions": [
+          "What was the engine speed (2000 RPM specified) during that check?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "charging-matched",
+      "inquiry": "Charging voltage was recorded at 1,600 rpm. The procedure specifies checking charging voltage at 1,600 rpm. Does the recorded engine speed meet that test condition?",
+      "owner": {
+        "text": "The stated test conditions matched\nThe reported charging voltage check meets the supplied setup of 1600 RPM. Compare its result with the applicable service limit before deciding on repair.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The stated test conditions matched\nThe reported charging voltage check meets the supplied setup of 1600 RPM. Compare its result with the applicable service limit before deciding on repair.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    }
+  ]
+}

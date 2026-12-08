@@ -1,0 +1,10 @@
+[
+  {"subject":"A1","inquiry":"Cylinder 4 was held at compression TDC for a leak-down test. Air was heard at the tailpipe and the oil filler. Can I isolate one sealing path from this?"},
+  {"subject":"A2","inquiry":"The service sheet lists 500 to 620 kPa in Drive and 700 to 850 kPa in Reverse at hot idle. At hot idle the line pressure gauge read 590 kPa. Which range do you need to interpret the gauge?"},
+  {"subject":"A3","inquiry":"The driveshaft is spinning at 1,440 rpm. What frequency in Hz corresponds to one pulse per revolution?"},
+  {"subject":"A4","inquiry":"On a flat road the car drifted left. We crossed the front wheels. It drifted right on the same road. Between the runs we adjusted front toe. Does that isolate a wheel?"},
+  {"subject":"A5","inquiry":"The rotor thickness variation limit is 0.018 mm. At one radius, rotor thickness measurements ranged from 23.110 to 23.132 mm. How far outside the limit is this?"},
+  {"subject":"A6","inquiry":"Across the headlamp, the scope saved raw voltage samples every 2 ms. The recording ended before the symptom. Can I rule out a 6 ms dropout?"},
+  {"subject":"A7","inquiry":"The service chart for these conditions lists 6 to 10 °C at the center vent. At the center vent the probe read 12 °F. Is the temperature within range?"},
+  {"subject":"A8","inquiry":"At idle the misfire counter gained 6 counts in 15 seconds. At cruise it gained 24 counts over 2 minutes. Which had the lower rate per second?"}
+]

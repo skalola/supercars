@@ -1,0 +1,9 @@
+[
+  {"id":"feed","inquiry":"In the same loaded test the battery posts read 13 V. Motor negative to battery negative drops 150 mV. Battery positive to motor positive drops 1.25 V. Which side loses more and what voltage is left across the motor?","criterion":"Feed loses more. 11.6 V remains."},
+  {"id":"equal","inquiry":"In one loaded test the battery posts read 12 V. Battery positive to motor positive drops 500 mV; motor negative to battery negative drops 0.5 V. Which path loses more voltage?","criterion":"Equal losses of 0.5 V. 11 V remains."},
+  {"id":"timing","inquiry":"The battery posts read 12.4 V. Battery positive to motor positive drops 0.4 V; motor negative to battery negative drops 0.9 V. How much voltage reaches the motor?","criterion":"Ask whether the measurements describe the same loaded test. Withhold operating voltage."},
+  {"id":"over","inquiry":"The vehicle label specifies 0.50 kg. The shop recovered 560 grams of refrigerant. Recovery was complete. How does the charge compare with the label?","criterion":"60 g above the stated value. Withhold a leak or compressor diagnosis."},
+  {"id":"partial","inquiry":"The shop recovered 300 g of refrigerant. The label calls for 520 g. Recovery was incomplete. Does that prove the system was short?","criterion":"The recovered fraction cannot establish original charge. Do not present 220 g as a known vehicle shortfall."},
+  {"id":"missing","inquiry":"The shop recovered 0.45 kg of refrigerant. The label calls for 500 g. How much was the system short?","criterion":"Ask whether recovery was complete before deciding original charge."},
+  {"id":"equal-mass","inquiry":"Recovery was complete. The label calls for 475 g. The shop recovered 0.475 kg of refrigerant. Does this prove the compressor is healthy?","criterion":"Mass matches the stated label. Compressor performance remains unverified."}
+]

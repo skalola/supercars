@@ -1,0 +1,150 @@
+{
+  "revision": "consumer-investigation-routing-v116",
+  "formSha256": "fba90166b2d4aa2b9ea08a464360e7acd1fa620f9f222644c9216863bcc27bcb",
+  "results": [
+    {
+      "id": "phases-out-of-order",
+      "inquiry": "Work order: pull after R / before L. Both passes on the same flat lane. Completed move: RF → LF, LF → RF. What can we infer?",
+      "owner": {
+        "text": "The pull follows the front tire positions\nIt pulled left before the exchange and right afterward on the same level surface. That implicates the front tire/wheel pair. Both moved, so this test alone cannot identify which one. A shop can isolate the individual assembly with a permitted comparison against a known-good one.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The pull follows the front tire positions\nIt pulled left before the exchange and right afterward on the same level surface. That implicates the front tire/wheel pair. Both moved, so this test alone cannot identify which one. A shop can isolate the individual assembly with a permitted comparison against a known-good one.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "proposed-move",
+      "inquiry": "Job card says pull L before and R after. Same level lane for both runs. Plan for tomorrow: swap LF and RF. Which tire does that implicate?",
+      "owner": {
+        "text": "Confirm what changed between the runs\nThe pull was recorded as left and then right. The front wheel exchange is listed as a plan. Its completion between the runs has not been established.\nWhich wheels, if any, did the shop actually move between those two runs?",
+        "questions": [
+          "Which wheels, if any, did the shop actually move between those two runs?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The pull was recorded as left and then right. The front wheel exchange is listed as a plan. Its completion between the runs has not been established. Which wheels, if any, did the shop actually move between those two runs?",
+        "questions": [
+          "Which wheels, if any, did the shop actually move between those two runs?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "mixed-columns",
+      "inquiry": "Scanner labels are bank 2 LTFT and bank 1 STFT. The lower number was on the highway. What can I conclude about an intake leak?",
+      "owner": {
+        "text": "Match the fuel-trim channels before comparing speeds\nThe scan note names long-term trim (LTFT) on bank 2 and short-term trim (STFT) on bank 1. A comparison across different trim metrics and different cylinder banks cannot isolate the effect of engine speed.\nWhat were the total fuel corrections for the same bank at warm closed-loop idle and at steady raised RPM?",
+        "questions": [
+          "What were the total fuel corrections for the same bank at warm closed-loop idle and at steady raised RPM?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The scan note names long-term trim (LTFT) on bank 2 and short-term trim (STFT) on bank 1. A comparison across different trim metrics and different cylinder banks cannot isolate the effect of engine speed. What were the total fuel corrections for the same bank at warm closed-loop idle and at steady raised RPM?",
+        "questions": [
+          "What were the total fuel corrections for the same bank at warm closed-loop idle and at steady raised RPM?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "one-bank-mixed",
+      "inquiry": "Scan sheet lists short-term fuel trim on bank 2 and long-term fuel trim on bank 2. One climbed to +16%, the other stayed near zero. Does that prove a leak?",
+      "owner": {
+        "text": "Match the fuel-trim channels before comparing speeds\nThe scan note names short-term trim (STFT) on bank 2 and long-term trim (LTFT) on bank 2. A comparison across different trim metrics cannot isolate the effect of engine speed.\nWhat were the total fuel corrections for the same bank at warm closed-loop idle and at steady raised RPM?",
+        "questions": [
+          "What were the total fuel corrections for the same bank at warm closed-loop idle and at steady raised RPM?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The scan note names short-term trim (STFT) on bank 2 and long-term trim (LTFT) on bank 2. A comparison across different trim metrics cannot isolate the effect of engine speed. What were the total fuel corrections for the same bank at warm closed-loop idle and at steady raised RPM?",
+        "questions": [
+          "What were the total fuel corrections for the same bank at warm closed-loop idle and at steady raised RPM?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "touch-only",
+      "inquiry": "I ran a portable fan across the condenser. Discharge pressure fell. The outlet air felt colder to the touch. Which check should come next?",
+      "owner": {
+        "text": "Complete the airflow test\nThe vent was assessed by touch. High-side pressure fell.\nCan the shop repeat the comparison at the same A/C settings and record how vent temperature changes with added airflow?",
+        "questions": [
+          "Can the shop repeat the comparison at the same A/C settings and record how vent temperature changes with added airflow?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The vent was assessed by touch. High-side pressure fell. Can the shop repeat the comparison at the same A/C settings and record how vent temperature changes with added airflow?",
+        "questions": [
+          "Can the shop repeat the comparison at the same A/C settings and record how vent temperature changes with added airflow?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "guess-after-reading",
+      "inquiry": "Aimed a shop fan at the condenser. Head pressure went down. The technician suspects a faulty compressor. What does the comparison show?",
+      "owner": {
+        "text": "Check the response to condenser airflow\nHigh-side pressure fell. Compare the readings under the same A/C settings during the airflow test. The suggested cause still needs a confirming observation.\nHow did vent temperature change during the airflow test?",
+        "questions": [
+          "How did vent temperature change during the airflow test?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "High-side pressure fell. Compare the readings under the same A/C settings during the airflow test. The suggested cause still needs a confirming observation. How did vent temperature change during the airflow test?",
+        "questions": [
+          "How did vent temperature change during the airflow test?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "hand-and-probe",
+      "inquiry": "We aimed a fan at the condenser. High-side pressure dropped. I thought the outlet felt colder, but the thermometer held at 17 C before and after. Does this prove an airflow problem?",
+      "owner": {
+        "text": "The airflow test did not show a paired improvement\nThe vent was assessed by touch. High-side pressure fell. The vent thermometer read 17 °C both before and after airflow was added. This comparison alone cannot isolate a condenser airflow fault. Compare both pressures and vent temperature at the specified operating conditions before deciding on refrigerant or parts.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The airflow test did not show a paired improvement\nThe vent was assessed by touch. High-side pressure fell. The vent thermometer read 17 °C both before and after airflow was added. This comparison alone cannot isolate a condenser airflow fault. Compare both pressures and vent temperature at the specified operating conditions before deciding on refrigerant or parts.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "unlabeled-columns",
+      "inquiry": "Bank 1 and bank 2 are headings on a fuel-trim printout. Under them are +17% and +3%. The trim type and engine speed were cut off. Can I call an intake leak?",
+      "owner": {
+        "text": "Recover the missing scan labels\nThe scan shows +17% and +3%. The record identifies bank 1 and bank 2. The trim type and engine speed for each reading must be identified before these values can support a comparison.\nCan you share the labeled rows for one bank at idle and steady raised RPM, including the trim channel?",
+        "questions": [
+          "Can you share the labeled rows for one bank at idle and steady raised RPM, including the trim channel?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The scan shows +17% and +3%. The record identifies bank 1 and bank 2. The trim type and engine speed for each reading must be identified before these values can support a comparison. Can you share the labeled rows for one bank at idle and steady raised RPM, including the trim channel?",
+        "questions": [
+          "Can you share the labeled rows for one bank at idle and steady raised RPM, including the trim channel?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

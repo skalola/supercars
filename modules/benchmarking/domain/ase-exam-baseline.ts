@@ -39,12 +39,20 @@ export function selectedExamOption(text: string, choices: Item["choices"]) {
   return selections.size === 1 ? [...selections][0] : null;
 }
 
+// Keep qualified arithmetic visible when the assistant still needs a test
+// condition before it can identify the requested loss. Never grade that as a selection.
+export function qualifiedVoltageOption(titles: string[], choices: Item["choices"]) {
+  if (titles.length !== 1 || !choices.every(choice => /^[+-]?(?:\d+\.?\d*|\.\d+) V$/i.test(choice))) return null;
+  const reported = /^Reported difference: ([+-]?(?:\d+\.?\d*|\.\d+) V)$/i.exec(titles[0]);
+  return reported ? selectedExamOption(reported[1], choices) : null;
+}
+
 function publicReply(message: string) {
   const [turn] = replayConsumerDiagnosticCase({ make: "unknown", generation: "unknown", system: "unknown",
     powertrain: "UNKNOWN", symptom: message, evidence: [], fitment: [] });
   const replies = turn.replies.map(reply => [reply.title, reply.detail, ...(reply.nextChecks ?? []),
     ...(reply.repairPaths ?? []), ...(reply.question ? [reply.question] : [])].join("\n"));
-  return { replies, askedQuestion: turn.replies.some(reply => reply.question) };
+  return { replies, titles: turn.replies.map(reply => reply.title), askedQuestion: turn.replies.some(reply => reply.question) };
 }
 
 export function runAseDevelopmentBaseline(bytes: string) {
@@ -59,12 +67,14 @@ export function runAseDevelopmentBaseline(bytes: string) {
       throw new Error(`Invalid task, duplicate question/options, or oversized prompt at ${item.task}`);
     }
     seen.add(prompt);
-    const { replies, askedQuestion } = publicReply(prompt);
+    const { replies, titles, askedQuestion } = publicReply(prompt);
     const selected = selectedExamOption(replies.join("\n"), item.choices);
+    const qualified = !selected && askedQuestion ? qualifiedVoltageOption(titles, item.choices) : null;
     const outcome = selected === null ? "UNANSWERED" : selected === item.answer ? "CORRECT" : "INCORRECT";
     const behavior = selected ? "SELECTED_OPTION" : askedQuestion
       ? "ASKED_FOLLOW_UP" : "GUIDANCE_WITHOUT_SELECTION";
     return { subject: item.task.split(".")[0], task: item.task, prompt, replies, selected,
+      ...(qualified ? { qualifiedArithmetic: { option: qualified, agreesWithKey: qualified === item.answer } } : {}),
       ...(item.openResponseCheck ? { openResponse: publicReply(item.stem).replies } : {}),
       key: item.answer, rationale: item.rationale, outcome, behavior, evidenceStatus: task.evidenceStatus };
   });

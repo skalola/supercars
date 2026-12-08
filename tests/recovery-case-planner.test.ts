@@ -84,3 +84,20 @@ test("planner derives quote packages from requested units and packaging", () => 
   assert.equal(cases[0].proposedAction?.quantity, 2);
   assert.equal(cases[0].proposedAction?.suppliedUnits, 4);
 });
+
+test("the retailer planner separates explicit exclusions, contradictions and missing trim", () => {
+  const request = { kind: "UNRESOLVED_REQUEST", externalId: "r1", requestText: "Need filters", requestedComponent: application.component,
+    quantity: 1, make: "Ferrari", model: "F430", year: 2008 };
+  const exclude = { ...application, fitmentDecision: "EXCLUDED", requiredConfiguration: "" };
+  const evaluate = (rows: object[], input: object = request) => planRecoveryCases({ version: "1.0.0", records: [input, ...rows, inventory] }, now)[0];
+  const excluded = evaluate([exclude]);
+  assert.equal(excluded.status, "UNSUPPORTED");
+  assert.deepEqual(excluded.questions, []);
+  assert.deepEqual(excluded.evidenceReferences, [application.evidenceReference]);
+  const conflict = evaluate([exclude, { ...exclude, externalId: "b", evidenceReference: "another", fitmentDecision: "SUPPORTED" }]);
+  assert.match(conflict.reasons.join(" "), /conflict/);
+  assert.equal(conflict.proposedAction, null);
+  const trim = evaluate([{ ...application, requiredVariant: "Sport" }], { ...request, currentConfiguration: application.requiredConfiguration });
+  assert.equal(trim.status, "NEEDS_CLARIFICATION");
+  assert.match(trim.questions.join(" "), /trim: Sport/);
+});

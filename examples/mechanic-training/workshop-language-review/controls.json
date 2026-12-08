@@ -1,0 +1,34 @@
+[
+  {
+    "subject": "A1",
+    "inquiry": "The oil pressure lamp flickers at hot idle. The car is parked. Dipstick level is correct. A shop wants to order a pressure switch without measuring oil pressure. What would distinguish a switch or wiring fault from actual low oil pressure?"
+  },
+  {
+    "subject": "A2",
+    "inquiry": "An automatic started engaging Drive late after a pan service. The fill sheet for this gearbox specifies checking the level at 38–44 °C with the engine idling. The tech checked it at 31 °C with the engine off and called it full. Can that check clear the fluid level as a cause?"
+  },
+  {
+    "subject": "A3",
+    "inquiry": "A manual car has a hum that rises with road speed. The old road-test notes say it was equally loud in third and fourth at 45 mph. A wheel bearing and a final-drive bearing were both suggested. Can those notes identify which bearing to buy?"
+  },
+  {
+    "subject": "A4",
+    "inquiry": "The lower ball joint measured 0.8 mm of axial play with the suspension hanging. The applicable sheet gives a 0.5 mm maximum with the lower arm supported at the indicated point. Is that enough to condemn the joint?"
+  },
+  {
+    "subject": "A5",
+    "inquiry": "The right front brake stayed tight on the shop lift after the pedal was released. The shop opened that caliper's bleeder and the wheel immediately turned freely. Does that distinguish trapped hydraulic pressure from a binding slider, and does it prove the hose failed?"
+  },
+  {
+    "subject": "A6",
+    "inquiry": "A blower runs slowly on high. In one loaded test the battery posts read 12.8 V. Battery positive to motor positive drops 1.4 V; motor negative to battery negative drops 0.3 V. Which side loses more voltage, and how much is left across the motor?"
+  },
+  {
+    "subject": "A7",
+    "inquiry": "After a warm-cabin complaint a shop recovered 0.39 kg of refrigerant. The label calls for 550 g and the shop documented complete recovery. Does the shortfall tell us where it leaked or whether the compressor is weak? What can actually be concluded?"
+  },
+  {
+    "subject": "A8",
+    "inquiry": "Cylinder 6 was missing. We traded both its ignition coil and its spark plug with cylinder 2 at the same time. The same misfire then showed up on cylinder 2. The parts desk wants to order a coil. Have we isolated it?"
+  }
+]

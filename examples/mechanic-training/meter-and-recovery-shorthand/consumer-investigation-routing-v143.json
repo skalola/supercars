@@ -1,0 +1,70 @@
+{
+  "revision": "consumer-investigation-routing-v143",
+  "sha256": "a88898314897ff92c407ea9492e9f6f40426dceff1a2b48a77cf252945a055ee",
+  "results": [
+    {
+      "id": "pump",
+      "inquiry": "The pump is running. Same instant, meter log: pump minus to B- post 850 mV, batt posts 13.1 V, B+ post to pump plus 250 mV. How many volts reached the pump?",
+      "owner": {
+        "text": "12 V across the pump\nThe return (ground) side loses more voltage. The battery supplied 13.1 V. Subtracting 0.25 V on the feed and 0.85 V on the return leaves 12 V at the pump under this load. Compare the losses with the vehicle's limits before judging a connection or the pump.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "12 V across the pump\nThe return (ground) side loses more voltage. The battery supplied 13.1 V. Subtracting 0.25 V on the feed and 0.85 V on the return leaves 12 V at the pump under this load. Compare the losses with the vehicle's limits before judging a connection or the pump.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "no-timing",
+      "inquiry": "The fan is running on high. Meter log: batt posts 12 V, B+ post to fan + 0.4 V, fan minus to B- post 0.1 V. What's left for the fan?",
+      "owner": {
+        "text": "Confirm the loaded test\nThe meter locations and all three voltages are supplied.\nWere all three readings taken under the same steady load?",
+        "questions": [
+          "Were all three readings taken under the same steady load?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The meter locations and all three voltages are supplied. Were all three readings taken under the same steady load?",
+        "questions": [
+          "Were all three readings taken under the same steady load?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "excess",
+      "inquiry": "A/C ticket: factory fill 500 g. We pulled out 0.54 kg. The technician confirmed all the refrigerant was recovered. How many grams off was the charge?",
+      "owner": {
+        "text": "40 g above the label\nWith complete recovery, compare the measured 540 g with the specified 500 g. The system held more refrigerant than specified. Mass alone cannot locate a leak or establish compressor performance.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "40 g above the label\nWith complete recovery, compare the measured 540 g with the specified 500 g. The system held more refrigerant than specified. Mass alone cannot locate a leak or establish compressor performance.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "partial",
+      "inquiry": "AC ticket: factory fill 0.8 kg. We pulled out 620 g of refrigerant. Recovery was partial. How many grams low was the system?",
+      "owner": {
+        "text": "Only part of the charge was recovered\nThe shop recovered 620 g against a label value of 800 g. A partial recovery cannot establish the charge that was in the vehicle.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Only part of the charge was recovered\nThe shop recovered 620 g against a label value of 800 g. A partial recovery cannot establish the charge that was in the vehicle.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "subject": "A1",
+    "inquiry": "The shop repeated a leak-down test on cylinder 3 at compression TDC. Air was distinctly audible at the throttle opening; the exhaust outlet was quiet. Which sealing path should they investigate first?"
+  },
+  {
+    "subject": "A2",
+    "inquiry": "Our fill sheet says the final level on this automatic is checked between 32 and 42 C with the engine idling. The car is level, engine idling, but the scan tool read 56 C when the plug only dripped. Is that enough to sign off the level?"
+  },
+  {
+    "subject": "A3",
+    "inquiry": "Viewed from the side the gearbox output and propshaft both slope down by 2 degrees. Looking from above, the propshaft also angles to the right of the output. Is zero degrees a defensible front U-joint operating angle from these readings?"
+  },
+  {
+    "subject": "A4",
+    "inquiry": "The steering pulled left on a level test surface. Pressures and alignment are in spec. A shop swapped just the two matching non-directional front wheels side to side. Now it pulls right on the same surface. What has that swap isolated so far?"
+  },
+  {
+    "subject": "A5",
+    "inquiry": "I have a rotor stamped 25.00 mm minimum. My four valid readings from the swept surface are 25.18, 25.12, 24.96 and 25.10 mm. The average looks okay. Does the rotor meet the stated thickness limit?"
+  },
+  {
+    "subject": "A6",
+    "inquiry": "A shop measured zero volts across a headlamp ground strap while the lamp was disconnected. They marked the strap good under load. Does that reading support the conclusion, and what measurement would settle it?"
+  },
+  {
+    "subject": "A7",
+    "inquiry": "My A/C gets warm in the queue but cools on the move. In the bay, adding external airflow across the condenser brings the high-side pressure down and the vent gets colder. Which system check would you prioritize before changing the refrigerant charge?"
+  },
+  {
+    "subject": "A8",
+    "inquiry": "On a warm MAF-equipped gas engine in closed loop, total fuel correction on the same bank is +27% at idle and +5% at a steady 2500 rpm. No parts have been changed. What air-metering fault would you investigate first, and why does the change with rpm matter?"
+  }
+]

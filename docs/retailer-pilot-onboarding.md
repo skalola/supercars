@@ -12,6 +12,7 @@ Before sending a catalog, agree on the permitted use, named owner and specialist
 
 - Download the example application and inventory CSVs from [Data](https://developers.supercardash.com/data). They are synthetic mapping fixtures with an explicit exclusion, stale inventory, and a missing stock record.
 - Provide a stable source row ID and exact SKU. Preserve leading zeros. Supply make, model, applicable year bounds, configuration restrictions, the evidence reference, and explicit exclusions where documented.
+- Check mappings for trim, engine, transmission and fitment status. When two recognized columns could supply the same restriction, choose the authoritative column before preview. The “supersedes SKU” field preserves the previous part number for review. A replacement still needs its own applicable fitment evidence.
 - Provide stock in packages, units per package, a time-zone-qualified observation timestamp, and optional package price in currency minor units. Replace sample timestamps with genuine observation times for real imports.
 - Preview both files together. Confirm the vehicle coverage and excluded rows. Review missing stock, incomplete pricing, and missing year bounds. Preview validation confirms structure. A specialist must independently review fitment evidence.
 - Save the revision with a source reference tied to the authorization record. Have a workspace administrator activate the company catalog after reviewing rights and coverage.

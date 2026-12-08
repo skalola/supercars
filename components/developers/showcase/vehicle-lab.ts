@@ -11,6 +11,22 @@ const vehicle = { make: "Ferrari", model: "458 Italia", year: 2014 };
 const catalog = records.filter((r) => "model" in r);
 const brake = catalog.find((r) => r.productReference === "DEMO-458-PAD-A" && r.model === vehicle.model)!;
 const equipment = "demonstration brake package A";
+const alternativeEquipment = "demonstration brake package B";
+
+export const brakeWalkthroughAlternative = {
+  configuration: alternativeEquipment,
+  status: evaluateSolutionFitment([brake], vehicle, alternativeEquipment).status,
+};
+
+export const brakeWalkthroughFields = [
+  { label: "Vehicle", source: `${vehicle.year} ${vehicle.make} ${vehicle.model}`, rule: `${brake.yearStart} ${brake.make} ${brake.model}` },
+  { label: "Component", source: "front brake pads", rule: brake.component },
+  {
+    label: "Brake package",
+    source: equipment,
+    rule: ("requiredConfiguration" in brake ? brake.requiredConfiguration : undefined) ?? "",
+  },
+];
 
 export const components = [
   "Brake pads",

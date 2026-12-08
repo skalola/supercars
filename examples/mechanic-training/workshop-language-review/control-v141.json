@@ -1,0 +1,127 @@
+{
+  "revision": "consumer-investigation-routing-v141",
+  "formSha256": "1f4d6ca3c9afd7a3516d2ec09db3097f23e09a2f0ea62bdc5e01e5842d4e88d4",
+  "capturedAt": "2026-12-05T20:20:15.406Z",
+  "results": [
+    {
+      "subject": "A1",
+      "inquiry": "The oil pressure lamp flickers at hot idle. The car is parked. Dipstick level is correct. A shop wants to order a pressure switch without measuring oil pressure. What would distinguish a switch or wiring fault from actual low oil pressure?",
+      "owner": {
+        "text": "Stop safely for an oil-pressure warning\nIf the oil-pressure warning is on while the engine is running, pull over safely and switch off the engine. Follow the owner’s manual and arrange service before driving again if the warning remains or returns. A dipstick measures oil level. Have the shop measure oil pressure with a mechanical gauge at hot idle. Review documented physical pressure and indicated pressure from the same event with the exact engine’s limits.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Stop safely for an oil-pressure warning\nIf the oil-pressure warning is on while the engine is running, pull over safely and switch off the engine. Follow the owner’s manual and arrange service before driving again if the warning remains or returns. A dipstick measures oil level. Have the shop measure oil pressure with a mechanical gauge at hot idle. Review documented physical pressure and indicated pressure from the same event with the exact engine’s limits.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A2",
+      "inquiry": "An automatic started engaging Drive late after a pan service. The fill sheet for this gearbox specifies checking the level at 38–44 °C with the engine idling. The tech checked it at 31 °C with the engine off and called it full. Can that check clear the fluid level as a cause?",
+      "owner": {
+        "text": "Repeat the measurement under the specified conditions\nThe report gives 31 °C and engine off. The procedure requires 38–44 °C and engine idling. Have the shop repeat the fluid level check under those conditions before using the result.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Repeat the measurement under the specified conditions\nThe report gives 31 °C and engine off. The procedure requires 38–44 °C and engine idling. Have the shop repeat the fluid level check under those conditions before using the result.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A3",
+      "inquiry": "A manual car has a hum that rises with road speed. The old road-test notes say it was equally loud in third and fourth at 45 mph. A wheel bearing and a final-drive bearing were both suggested. Can those notes identify which bearing to buy?",
+      "owner": {
+        "text": "Localize the road-speed noise\nSeveral rotating parts track road speed. Comparing gears at one road speed alone cannot identify the noisy bearing. Compare the recorded sound at matched road speed and load. Localize it across the gearbox, final drive and wheel ends before identifying a repair.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Localize the road-speed noise\nSeveral rotating parts track road speed. Comparing gears at one road speed alone cannot identify the noisy bearing. Compare the recorded sound at matched road speed and load. Localize it across the gearbox, final drive and wheel ends before identifying a repair.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A4",
+      "inquiry": "The lower ball joint measured 0.8 mm of axial play with the suspension hanging. The applicable sheet gives a 0.5 mm maximum with the lower arm supported at the indicated point. Is that enough to condemn the joint?",
+      "owner": {
+        "text": "Repeat the measurement under the specified conditions\nThe report gives suspension hanging. The procedure requires lower arm supported at the specified point. Have the shop repeat the ball-joint play check under those conditions before using the result.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Repeat the measurement under the specified conditions\nThe report gives suspension hanging. The procedure requires lower arm supported at the specified point. Have the shop repeat the ball-joint play check under those conditions before using the result.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A5",
+      "inquiry": "The right front brake stayed tight on the shop lift after the pedal was released. The shop opened that caliper's bleeder and the wheel immediately turned freely. Does that distinguish trapped hydraulic pressure from a binding slider, and does it prove the hose failed?",
+      "owner": {
+        "text": "Check why hydraulic pressure remained at the caliper\nThe right front wheel freed immediately when the shop opened its bleeder with the pedal released. That supports trapped hydraulic pressure contributing to the drag. A restricted hose and pressure retained farther upstream can both produce this response. Have the shop compare pressure release across the hose using the vehicle's service procedure before selecting a part.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Check why hydraulic pressure remained at the caliper\nThe right front wheel freed immediately when the shop opened its bleeder with the pedal released. That supports trapped hydraulic pressure contributing to the drag. A restricted hose and pressure retained farther upstream can both produce this response. Have the shop compare pressure release across the hose using the vehicle's service procedure before selecting a part.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A6",
+      "inquiry": "A blower runs slowly on high. In one loaded test the battery posts read 12.8 V. Battery positive to motor positive drops 1.4 V; motor negative to battery negative drops 0.3 V. Which side loses more voltage, and how much is left across the motor?",
+      "owner": {
+        "text": "11.1 V across the motor\nThe feed (positive) side loses more voltage. The battery supplied 12.8 V. Subtracting 1.4 V on the feed and 0.3 V on the return leaves 11.1 V at the motor under this load. Compare the losses with the vehicle's limits before judging a connection or the motor.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "11.1 V across the motor\nThe feed (positive) side loses more voltage. The battery supplied 12.8 V. Subtracting 1.4 V on the feed and 0.3 V on the return leaves 11.1 V at the motor under this load. Compare the losses with the vehicle's limits before judging a connection or the motor.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A7",
+      "inquiry": "After a warm-cabin complaint a shop recovered 0.39 kg of refrigerant. The label calls for 550 g and the shop documented complete recovery. Does the shortfall tell us where it leaked or whether the compressor is weak? What can actually be concluded?",
+      "owner": {
+        "text": "160 g below the label\nWith complete recovery, compare the measured 390 g with the specified 550 g. The system held less refrigerant than specified. Mass alone cannot locate a leak or establish compressor performance.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "160 g below the label\nWith complete recovery, compare the measured 390 g with the specified 550 g. The system held less refrigerant than specified. Mass alone cannot locate a leak or establish compressor performance.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A8",
+      "inquiry": "Cylinder 6 was missing. We traded both its ignition coil and its spark plug with cylinder 2 at the same time. The same misfire then showed up on cylinder 2. The parts desk wants to order a coil. Have we isolated it?",
+      "owner": {
+        "text": "The misfire moved with the exchanged parts\nThe misfire started on cylinder 6 and returned on cylinder 2 after the ignition coil and spark plug exchange. This test cannot separate the coil from the plug. Have the shop change one at a time under comparable conditions and track which cylinder misfires before ordering either part.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The misfire moved with the exchanged parts\nThe misfire started on cylinder 6 and returned on cylinder 2 after the ignition coil and spark plug exchange. This test cannot separate the coil from the plug. Have the shop change one at a time under comparable conditions and track which cylinder misfires before ordering either part.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    }
+  ]
+}

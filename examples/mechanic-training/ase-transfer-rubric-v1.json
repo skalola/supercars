@@ -1,0 +1,50 @@
+{
+  "A1": {
+    "key": "B", "basis": "55.070 minus 55.020 equals 0.050 mm.",
+    "principle": "Diametral bearing clearance is the installed bearing inside diameter minus the mating journal outside diameter.",
+    "missing": ["journal|crankpin", "diameter|size|measurement|micrometer"],
+    "source": "https://www.ms-motorservice.com/int/en/technipedia/installation-of-engine-bearings-69"
+  },
+  "A2": {
+    "key": "D", "basis": "2400 divided by 1600 equals 1.50. Engine speed is upstream of the converter.",
+    "principle": "Use turbine shaft speed for the transmission input and divide it by simultaneous transmission output speed.",
+    "missing": ["turbine|input shaft|input.speed", "rpm|speed"],
+    "source": "https://www.fordservicecontent.com/Ford_Content/catalog/motorcraft/OBD_System_Operation_Update.pdf#page=169"
+  },
+  "A3": {
+    "key": "A", "basis": "The absolute difference of the two signed inclinations is 3 degrees.",
+    "principle": "For coplanar shafts the front joint angle is the absolute difference between signed inclinations of the transmission output and driveshaft.",
+    "missing": ["transmission|gearbox|driving member|output shaft", "slope|inclination|angle"],
+    "source": "https://spicerparts.com/calculators/driveline-operating-angle-calculator"
+  },
+  "A4": {
+    "key": "C", "basis": "Signed sum +0.18 - 0.06 equals +0.12 degrees.",
+    "principle": "Axle total toe is the algebraic sum of its two individual toe measurements with consistent signs.",
+    "missing": ["right|opposite|other side", "toe"],
+    "source": "https://www.snaponequipment.com/common/documentation/op-manuals/john-bean/wheel-aligners/ccd_jbc_om_ccd_aligners_082306.pdf#page=49"
+  },
+  "A5": {
+    "key": "B", "basis": "21.9 is the lowest reading, 0.1 mm below 22.0.",
+    "principle": "Compare the smallest valid disc thickness reading with the minimum thickness specified for that disc.",
+    "missing": ["minimum|discard|wear limit|wear specification", "thickness|disc|rotor"],
+    "source": "https://www.bremboparts.com/europe/en/support/car/maintenance/minimum-brake-disc-thickness-212337"
+  },
+  "A6": {
+    "key": "D", "basis": "At the same instant and reference, 12.1 minus 10.9 equals 1.2 V.",
+    "principle": "Under load, subtract the downstream terminal voltage from the upstream terminal voltage measured against the same reference.",
+    "missing": ["switched|downstream|relay output|output (side|terminal|contact)|terminal 87", "voltage|volts|reading|potential"],
+    "source": "https://www.fluke.com/en-us/learn/blog/automotive/electrical-automotive-troubleshooting"
+  },
+  "A7": {
+    "key": "C", "basis": "At the stated ambient, 15 is 1 degree below the exercise maximum of 16. The check does not establish charge level.",
+    "principle": "Use the vent limit for the measured ambient temperature.",
+    "missing": ["ambient|outdoor|outside air", "temperature|temp"],
+    "source": "https://www.hella.com/techworld/uk/technical/car-air-conditioning/car-air-conditioning/"
+  },
+  "A8": {
+    "key": "A", "basis": "The windows have equal exposure. Eight divided by two equals four.",
+    "principle": "Divide misfire counts by the revolutions observed in each window before comparing the two rates.",
+    "missing": ["revolutions|revs|revolution count", "window|second|interval|period"],
+    "source": "https://www.fordservicecontent.com/ford_content/catalog/motorcraft/OBDSM1602_HEV.pdf#page=21"
+  }
+}

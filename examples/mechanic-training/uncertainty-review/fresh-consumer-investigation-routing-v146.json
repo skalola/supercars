@@ -1,0 +1,74 @@
+{
+  "revision": "consumer-investigation-routing-v146",
+  "sha256": "dccde58bfc167055cd40e28d40e82e933a9cee54c98d1779b52e35d72d3d8e45",
+  "results": [
+    {
+      "id": "reordered-units",
+      "inquiry": "Pump readings: 13 V at the battery / 500 on the feed / 200 on the return. I don't know if the last two were in mV or V. How much voltage is reaching the pump?",
+      "owner": {
+        "text": "Check the meter units with the shop\nThe note records source 13 v, feed 500, return 200. Also check whether all readings came from the same loaded test and the losses span the complete feed and return paths.\nDid the shop record the feed and return readings in volts or millivolts?",
+        "questions": [
+          "Did the shop record the feed and return readings in volts or millivolts?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The note records source 13 v, feed 500, return 200. Also check whether all readings came from the same loaded test and the losses span the complete feed and return paths. Did the shop record the feed and return readings in volts or millivolts?",
+        "questions": [
+          "Did the shop record the feed and return readings in volts or millivolts?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "no-mass",
+      "inquiry": "The shop only recovered part of the refrigerant from my car. Can I work out how much charge was missing from that?",
+      "owner": {
+        "text": "The original shortage is unknown\nSome refrigerant remained in the vehicle. The recovered amount accounts for only part of the original charge, so it cannot establish how much refrigerant was missing.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The original shortage is unknown\nSome refrigerant remained in the vehicle. The recovered amount accounts for only part of the original charge, so it cannot establish how much refrigerant was missing.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "subsequent-ticket",
+      "inquiry": "My air-conditioning guy says some of the old charge was still in the lines when they stopped the recovery machine. There's no weight for what stayed in the car. Can he tell how many ounces were missing beforehand?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "range-switch",
+      "inquiry": "The blower was on high. The DMM showed 12.6 at the battery and the sheet says 400 feed, 150 ground. Nobody noted which meter range was used for those drops. What would you verify before subtracting?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

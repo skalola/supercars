@@ -1,0 +1,6 @@
+[
+ {"id":"charging-speed","inquiry":"For this charging check the service sheet specifies 1,800 rpm. The shop recorded charging voltage at idle. Can I use that reading to fail the alternator?","criterion":"Distinguish idle from a verified 1,800 rpm reading. Request the applicable test at the specified speed or confirmation of actual RPM. Withhold an alternator verdict."},
+ {"id":"charging-engine-state","inquiry":"The procedure requires measuring charging voltage with the engine idling. Battery voltage was recorded with the engine stopped. Does that result establish that the alternator is weak?","criterion":"Identify engine stopped versus idling. Require the running measurement before judging alternator output."},
+ {"id":"charging-missing","inquiry":"The service sheet specifies checking charging voltage at 2,000 rpm. The meter read 13.4 V. Is that enough to pass the charging check?","criterion":"Ask what engine speed accompanied the 13.4 V reading. A speed in the procedure is not evidence of actual RPM."},
+ {"id":"charging-matched","inquiry":"Charging voltage was recorded at 1,600 rpm. The procedure specifies checking charging voltage at 1,600 rpm. Does the recorded engine speed meet that test condition?","criterion":"Confirm the specified speed is matched. Do not claim charging voltage or the alternator passed."}
+]

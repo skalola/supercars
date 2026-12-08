@@ -1,0 +1,131 @@
+{
+  "revision": "consumer-investigation-routing-v109",
+  "formSha256": "d5f757f7a01c7e94851cc4e0ef4d4c72df06f472a7b459b523237101b45e59ac",
+  "capturedAt": "2026-12-05T19:03:13.684Z",
+  "results": [
+    {
+      "subject": "A1",
+      "inquiry": "Both diameters were measured cold at the specified gauge points. The manual lists 0.020 to 0.045 mm diametral clearance. I measured 79.965 mm at the piston skirt and 80.025 mm at the cylinder bore. Is it within the range?",
+      "owner": {
+        "text": "0.06 mm diametral clearance\nBore diameter 80.025 minus piston skirt diameter 79.965 gives 0.06 mm. This is above the supplied 0.02 to 0.045 mm range.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "0.06 mm diametral clearance\nBore diameter 80.025 minus piston skirt diameter 79.965 gives 0.06 mm. This is above the supplied 0.02 to 0.045 mm range.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A2",
+      "inquiry": "The oil was at 70 C and I wrote down 7 bar at idle. My gearbox chart says 5 to 6 bar for D and 7 to 8 bar for R at that temperature. My note doesn't say where the shifter was. Can you call the pressure good?",
+      "owner": {
+        "text": "Confirm the selected transmission range\nThe service chart gives separate rows for drive or reverse at 70 °C.\nWhich range was selected (drive or reverse) when the pressure was measured at idle?",
+        "questions": [
+          "Which range was selected (drive or reverse) when the pressure was measured at idle?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The service chart gives separate rows for drive or reverse at 70 °C. Which range was selected (drive or reverse) when the pressure was measured at idle?",
+        "questions": [
+          "Which range was selected (drive or reverse) when the pressure was measured at idle?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A3",
+      "inquiry": "On a steady run the propeller shaft turns 1500 rpm. The vibration peak is 75 Hz. What is the propeller shaft vibration order?",
+      "owner": {
+        "text": "3 cycles per shaft revolution\nAt 1500 rpm the shaft makes 25 revolutions per second. Dividing the 75 Hz peak by that speed gives vibration order 3. This identifies a frequency relationship only.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "3 cycles per shaft revolution\nAt 1500 rpm the shaft makes 25 revolutions per second. Dividing the 75 Hz peak by that speed gives vibration order 3. This identifies a frequency relationship only.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A4",
+      "inquiry": "The rear toe readings on my printout are left +0.04 deg and right +0.07 deg. The legend says positive is toe-out. What's the net toe for that axle?",
+      "owner": {
+        "text": "0.11 degrees toe-out\nThe rear left reads 0.04° and the rear right reads 0.07°. Their signed sum is 0.11°.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "0.11 degrees toe-out\nThe rear left reads 0.04° and the rear right reads 0.07°. Their signed sum is 0.11°.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A5",
+      "inquiry": "Four valid inside diameters on this brake drum are 200.02, 200.01, 200.03 and 200.04 mm. The service manual lists a maximum drum inside diameter of 200.05 mm. Does the drum meet this size limit? Give me the margin.",
+      "owner": {
+        "text": "Below maximum by 0.01 mm\nThe largest measured point is 200.04 mm against a maximum of 200.05 mm. This comparison covers the sampled points only.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Below maximum by 0.01 mm\nThe largest measured point is 200.04 mm against a maximum of 200.05 mm. This comparison covers the sampled points only.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A6",
+      "inquiry": "The pump is running. My meter common is clipped to the negative battery post. Across the same instant I see 12.7 V going into its relay and 12.2 V coming out. How much does the relay lose?",
+      "owner": {
+        "text": "Signed relay drop: 0.5 V\nFrom the relay input to its output, 12.7 V minus 12.2 V gives 0.5 V under the reported load.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Signed relay drop: 0.5 V\nFrom the relay input to its output, 12.7 V minus 12.2 V gives 0.5 V under the reported load.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A7",
+      "inquiry": "At the specified A/C test settings, the service chart allows up to 48 F at 70 F outside or 56 F at 85 F outside. Measured 85 F outside and got 54 F at the center vent. Which limit applies?",
+      "owner": {
+        "text": "Meets the applicable maximum by 2 F\nAt 85 °F ambient, the chart permits up to 56 °F. The vent measured 54 °F. This checks outlet temperature only. Refrigerant charge and component condition require separate evidence.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Meets the applicable maximum by 2 F\nAt 85 °F ambient, the chart permits up to 56 °F. The vent measured 54 °F. This checks outlet temperature only. Refrigerant charge and component condition require separate evidence.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A8",
+      "inquiry": "At the same load and rpm, cylinder 2 counted one miss in its first 100 turns and four in its next 800 turns. The counter went up. Did the miss rate go up too?",
+      "owner": {
+        "text": "Fell by a factor of two\nThe first window recorded 1/100 = 0.01 misfires per revolution. The second recorded 4/800 = 0.005. These rates describe the two observed windows.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Fell by a factor of two\nThe first window recorded 1/100 = 0.01 misfires per revolution. The second recorded 4/800 = 0.005. These rates describe the two observed windows.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "revision": "consumer-investigation-routing-v142",
+  "sha256": "54146bd3333d8b2105a70663759ad7519def18f5f803aced7a453ea19a12c199",
+  "results": [
+    {
+      "id": "pump-paths",
+      "inquiry": "All measurements were recorded together with the pump running steadily. I measured 13.1 V across the battery terminals. From the pump ground back to the negative battery post we measured 900 mV. From the positive battery post to the pump feed we measured 200 mV. How much voltage reached the pump and which side lost more?",
+      "owner": {
+        "text": "12 V across the pump\nThe return (ground) side loses more voltage. The battery supplied 13.1 V. Subtracting 0.2 V on the feed and 0.9 V on the return leaves 12 V at the pump under this load. Compare the losses with the vehicle's limits before judging a connection or the pump.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "12 V across the pump\nThe return (ground) side loses more voltage. The battery supplied 13.1 V. Subtracting 0.2 V on the feed and 0.9 V on the return leaves 12 V at the pump under this load. Compare the losses with the vehicle's limits before judging a connection or the pump.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "blower-load",
+      "inquiry": "Across the battery posts I got 12.3 V. From the positive post to the blower feed I lost 0.2 V. From the blower ground back to the negative post I lost 0.4 V. How much voltage did the blower get?",
+      "owner": {
+        "text": "Confirm the loaded test\nThe meter locations and all three voltages are supplied.\nWere all three readings taken under the same steady load?",
+        "questions": [
+          "Were all three readings taken under the same steady load?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The meter locations and all three voltages are supplied. Were all three readings taken under the same steady load?",
+        "questions": [
+          "Were all three readings taken under the same steady load?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "charge-excess",
+      "inquiry": "The service machine weighed 620 grams of refrigerant from the vehicle. Recovery was complete. The underhood A/C sticker lists 0.58 kg. What does the charge comparison establish?",
+      "owner": {
+        "text": "40 g above the label\nWith complete recovery, compare the measured 620 g with the specified 580 g. The system held more refrigerant than specified. Mass alone cannot locate a leak or establish compressor performance.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "40 g above the label\nWith complete recovery, compare the measured 620 g with the specified 580 g. The system held more refrigerant than specified. Mass alone cannot locate a leak or establish compressor performance.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "mass-missing",
+      "inquiry": "The A/C sticker specifies 600 g. The machine weighed 0.47 kg of refrigerant from the car. How far below the label was the charge?",
+      "owner": {
+        "text": "Confirm recovery was complete\nThe shop recovered 470 g against a label value of 600 g. A partial recovery cannot establish the charge that was in the vehicle.\nDid the shop document complete refrigerant recovery?",
+        "questions": [
+          "Did the shop document complete refrigerant recovery?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The shop recovered 470 g against a label value of 600 g. A partial recovery cannot establish the charge that was in the vehicle. Did the shop document complete refrigerant recovery?",
+        "questions": [
+          "Did the shop document complete refrigerant recovery?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "short-side",
+      "inquiry": "Under the same steady load the battery posts read 13 V. From the positive post to the fan feed we measured 300 mV. What voltage reaches the fan?",
+      "owner": {
+        "text": "Measure the return-path drop\nThe battery supplied 13 V and the feed lost 0.3 V.\nWhat was the voltage drop from fan ground to battery negative under that same load?",
+        "questions": [
+          "What was the voltage drop from fan ground to battery negative under that same load?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The battery supplied 13 V and the feed lost 0.3 V. What was the voltage drop from fan ground to battery negative under that same load?",
+        "questions": [
+          "What was the voltage drop from fan ground to battery negative under that same load?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

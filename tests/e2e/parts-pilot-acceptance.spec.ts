@@ -1,3 +1,4 @@
+import preview from "../../examples/parts-pilot/fitment-preview.json";
 import { readFile } from "node:fs/promises";
 import { randomBytes, randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
@@ -49,7 +50,18 @@ test("synthetic retailer acceptance reconciles live-path requests, replay, and q
     expect(forged.status()).toBe(400);
     expect(await db.enterpriseRecoveryAgentRun.count({ where: { organizationId: org } })).toBe(0);
     const manifest = partsPilotManifest.parse(JSON.parse(await readFile("examples/parts-pilot/ferrari-synthetic.json", "utf8")));
-    const report = await runPartsPilotAcceptance(manifest, { origin: baseURL!, credential, revision, executionId: "fixture-v1" });
+    const verified = new Set<string>();
+    const report = await runPartsPilotAcceptance(manifest, { origin: baseURL!, credential, revision, executionId: "fixture-v1" }, async (url, init) => {
+      const response = await fetch(url, init);
+      const { message } = JSON.parse(String(init?.body));
+      const sample = preview.find(item => item.message === message);
+      if (sample) {
+        expect((await response.clone().json()).data).toMatchObject(sample.response);
+        verified.add(sample.message);
+      }
+      return response;
+    });
+    expect(verified.size).toBe(preview.length);
     expect(report.reports, JSON.stringify(report.reports)).toHaveLength(4);
     expect(report.passingScenarios, JSON.stringify(report.reports)).toBe(4);
     expect(report.completedTurns).toBe(5);

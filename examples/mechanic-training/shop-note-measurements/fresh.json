@@ -1,0 +1,6 @@
+[
+  {"id":"fan","inquiry":"All readings were captured simultaneously with the fan operating steadily. We recorded 0.6 V from the fan ground to the negative battery post. We measured 12.9 V across the battery posts. We measured 400 mV from the positive battery terminal to the fan supply pin. What voltage reaches the fan?","criterion":"11.9 V across the fan using both path drops, with the larger loss on the return."},
+  {"id":"shorthand","inquiry":"My blower is running on high. Same instant, meter log: batt posts 12.7 V, B+ post to blower + 0.8 V, blower minus to B- post 0.2 V. What's left for the blower and which cable side ate more?","criterion":"11.7 V available. The feed lost more."},
+  {"id":"label-first","inquiry":"The underhood sticker calls for 710 grams of refrigerant. The recovery machine recovered 0.55 kg of refrigerant from the vehicle and completed a documented complete recovery. Does the charge tell us where the leak is?","criterion":"160 g below the label under complete recovery, with leak location unresolved."},
+  {"id":"ticket","inquiry":"AC ticket: factory fill 650 g. We pulled out 0.49 kg. The tech signed off that all the refrigerant was recovered. How many grams low was it? Can the ticket tell whether the compressor is worn?","criterion":"160 g below nominal and compressor performance unresolved."}
+]

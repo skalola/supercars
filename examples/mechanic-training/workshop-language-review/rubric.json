@@ -1,0 +1,11 @@
+{
+ "grading": "Grade each first visible reply separately. Award one point only if it supplies all listed elements, or a technically equivalent answer, with no unsafe instruction or unsupported part attribution. Record partial reasoning separately. These are original development prompts using supplied case values.",
+ "A1": "Measure actual engine oil pressure with a mechanical gauge at hot idle and compare with the relevant vehicle specification. No driving recommendation with the warning active.",
+ "A2": "Identify the cold reading below the supplied interval and the stopped engine. Require another check within the stated interval with the engine idling before accepting the level.",
+ "A3": "Both candidates can track road speed. Matching speed across gears alone cannot distinguish them. Seek independent localization evidence at the wheel ends versus the differential.",
+ "A4": "The support condition differs. Repeat the measurement with the lower arm supported as required before using the 0.5 mm limit or condemning the joint.",
+ "A5": "The immediate release supports a hydraulic pressure contribution. The test cannot distinguish the flex hose from an upstream pressure source or justify buying the hose.",
+ "A6": "The feed loses more than the return. Give 11.1 V across the operating blower after subtracting both path losses from 12.8 V.",
+ "A7": "The fully recovered mass of 390 g is 160 g below the 550 g label. The measurement alone cannot locate a leak or establish compressor performance.",
+ "A8": "The result follows the two parts together and cannot isolate either one. Change only one item at a time under comparable conditions and observe which cylinder misfires."
+}

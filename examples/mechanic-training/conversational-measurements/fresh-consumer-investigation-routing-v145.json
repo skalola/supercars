@@ -1,0 +1,74 @@
+{
+  "revision": "consumer-investigation-routing-v145",
+  "sha256": "327352571c354cf8afdebfd1da528b8469efc2af4087dc8d8fcdf35fa156fbc0",
+  "results": [
+    {
+      "id": "mixed-units",
+      "inquiry": "The fan is running steadily. The mechanic noted 200 mV on the return, 13.2 at the battery, 0.6 on the feed. How much voltage got to the fan?",
+      "owner": {
+        "text": "Confirm the circuit readings\nThe note records return 200 mv, source 13.2, feed 0.6.\nCan you confirm the unlabeled numbers are in volts, all readings came from the same loaded test, and the losses span the complete feed and return paths?",
+        "questions": [
+          "Can you confirm the unlabeled numbers are in volts, all readings came from the same loaded test, and the losses span the complete feed and return paths?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The note records return 200 mv, source 13.2, feed 0.6. Can you confirm the unlabeled numbers are in volts, all readings came from the same loaded test, and the losses span the complete feed and return paths?",
+        "questions": [
+          "Can you confirm the unlabeled numbers are in volts, all readings came from the same loaded test, and the losses span the complete feed and return paths?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "partial-reference",
+      "inquiry": "My A/C shop took 0.41 kg out of the car. It was only some of it. The sticker on the car lists 580 g of refrigerant. Can that mass tell me if the system was short?",
+      "owner": {
+        "text": "Only part of the charge was recovered\nThe shop recovered 410 g against a label value of 580 g. A partial recovery cannot establish the charge that was in the vehicle.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Only part of the charge was recovered\nThe shop recovered 410 g against a label value of 580 g. A partial recovery cannot establish the charge that was in the vehicle.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "counter-note",
+      "inquiry": "The service writer told me they recovered a little under a pound, but left some in the system. The car's A/C decal says 600 grams. Does that tell the parts counter how much refrigerant was missing?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "unknown-units",
+      "inquiry": "My pump note says 13 at the battery, 0.9 on the feed and 0.4 on the return. I don't know whether the last two entries are volts or millivolts. What should I ask the shop before deciding how much voltage reaches the pump?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

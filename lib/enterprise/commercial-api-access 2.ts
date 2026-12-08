@@ -1,0 +1,105 @@
+import "server-only";
+import { Prisma } from "@prisma/client";
+import { prisma } from "@/lib/prisma";
+import { verifyEnterpriseApiSecret } from "@/lib/enterprise/api-credentials";
+import { prismaEnterpriseApiClientRepository } from "@/lib/enterprise/prisma-control-plane";
+import type { EnterprisePrincipal } from "@/modules/enterprise/domain/api-client";
+import { evaluateEnterpriseCommercialAccess } from "@/modules/enterprise/domain/commercial-access";
+import type { EnterpriseUsageRepository } from "@/modules/enterprise/application/authorize-commercial-request";
+
+export const enterpriseCommercialClients = prismaEnterpriseApiClientRepository;
+export const enterpriseCommercialSecretVerifier = verifyEnterpriseApiSecret;
+
+export const prismaEnterpriseUsageRepository: EnterpriseUsageRepository = {
+  async reserve(principal, operation, now) {
+    const [entitlementRow, quotaRow] = await Promise.all([
+      prisma.enterpriseEntitlement.findUnique({
+        where: { organizationId_environment_operation: {
+          organizationId: principal.tenantId,
+          environment: principal.environment,
+          operation,
+        } },
+        select: { organizationId: true, environment: true, operation: true, status: true, startsAt: true, endsAt: true },
+      }),
+      prisma.enterpriseQuotaPolicy.findUnique({
+        where: { organizationId_environment_operation: {
+          organizationId: principal.tenantId,
+          environment: principal.environment,
+          operation,
+        } },
+        select: { organizationId: true, environment: true, operation: true, status: true, windowSeconds: true, requestLimit: true },
+      }),
+    ]);
+    const entitlement = entitlementRow && validEntitlementStatus(entitlementRow.status)
+      ? { ...entitlementRow, environment: principal.environment, status: entitlementRow.status }
+      : null;
+    const quota = quotaRow && validQuotaStatus(quotaRow.status)
+      ? { ...quotaRow, environment: principal.environment, status: quotaRow.status }
+      : null;
+    const access = evaluateEnterpriseCommercialAccess({
+      organizationId: principal.tenantId,
+      environment: principal.environment,
+      operation,
+      entitlement,
+      quota,
+      currentUsage: 0,
+      now,
+    });
+    if (!access.allowed) return access;
+
+    const windowSeconds = quota!.windowSeconds;
+    const bucketMillis = windowSeconds * 1000;
+    const bucketStart = new Date(Math.floor(now.getTime() / bucketMillis) * bucketMillis);
+    const rows = await prisma.$queryRaw<Array<{ requestCount: number }>>(Prisma.sql`
+      INSERT INTO "EnterpriseUsageBucket"
+        ("id", "organizationId", "environment", "operation", "bucketStart", "requestCount", "createdAt", "updatedAt")
+      VALUES
+        (${crypto.randomUUID()}, ${principal.tenantId}, ${principal.environment}, ${operation}, ${bucketStart}, 1, NOW(), NOW())
+      ON CONFLICT ("organizationId", "environment", "operation", "bucketStart")
+      DO UPDATE SET "requestCount" = "EnterpriseUsageBucket"."requestCount" + 1, "updatedAt" = NOW()
+      WHERE "EnterpriseUsageBucket"."requestCount" < ${quota!.requestLimit}
+      RETURNING "requestCount"
+    `);
+    if (rows.length === 0) return { allowed: false, code: "QUOTA_EXCEEDED" };
+    return {
+      allowed: true,
+      remaining: quota!.requestLimit - rows[0].requestCount,
+      resetsAt: new Date(bucketStart.getTime() + bucketMillis),
+    };
+  },
+};
+
+export async function recordEnterpriseAudit(input: {
+  requestId: string;
+  principal: EnterprisePrincipal | null;
+  method: string;
+  route: string;
+  resource: string;
+  requiredScope: string;
+  outcome: "ALLOWED" | "DENIED" | "RATE_LIMITED" | "ERROR";
+  status: number;
+}) {
+  try {
+    await prisma.enterpriseAuditEvent.create({ data: {
+      requestId: input.requestId,
+      organizationId: input.principal?.tenantId,
+      credentialId: input.principal?.id,
+      method: input.method.slice(0, 12),
+      route: input.route.split("?", 1)[0].slice(0, 240),
+      resource: input.resource,
+      requiredScope: input.requiredScope,
+      outcome: input.outcome,
+      status: input.status,
+    } });
+  } catch (error) {
+    console.error("Enterprise audit write failed", { requestId: input.requestId, error });
+  }
+}
+
+function validEntitlementStatus(value: string): value is "ACTIVE" | "SUSPENDED" | "REVOKED" {
+  return value === "ACTIVE" || value === "SUSPENDED" || value === "REVOKED";
+}
+
+function validQuotaStatus(value: string): value is "ACTIVE" | "SUSPENDED" {
+  return value === "ACTIVE" || value === "SUSPENDED";
+}

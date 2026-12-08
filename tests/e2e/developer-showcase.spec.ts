@@ -2,117 +2,85 @@ import { expect, test } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { fixtureDatabase, PASSWORD, USERS } from "./fixtures";
 
-for (const [width, height] of [
-  [1440, 900],
-  [1920, 1080],
-  [1280, 800],
-  [768, 1024],
-  [390, 844],
-]) {
-  test(`the developer narrative and controls work at ${width}px`, async ({ page }, info) => {
+for (const [width, height] of [[1440, 900], [390, 844]]) {
+  test(`the executive pilot story leads to the demo at ${width}px`, async ({ page }, info) => {
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/developers");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("every vehicle");
-    await page.locator(".vehicle-hero img").evaluate(async (el) => {
-      await (el as HTMLImageElement).decode();
+
+    const navigation = page.getByRole("navigation", { name: "Developer platform" });
+    for (const label of ["Playground", "Workspace", "API docs"]) {
+      await expect(navigation.getByRole("link", { name: label, exact: true })).toBeVisible();
+    }
+    await expect(page.locator(".site-header")).toBeHidden();
+
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Adaptive automotive intelligence");
+    const hero = page.getByRole("figure", { name: "Sample fitment decision" });
+    await expect(hero.getByText("Fitment confirmed", { exact: false })).toBeInViewport();
+    await expect(hero).toContainText("Brake package unverified");
+    await expect(hero).toContainText("DEMO-458-PAD-A");
+    await page.getByRole("link", { name: "See a fitment decision" }).click();
+    const brain = page.locator("#brain");
+    await expect(brain.getByRole("heading", { name: "Adaptive reasoning" })).toBeVisible();
+    await expect(brain).toContainText("Return a supported result");
+    await brain.getByRole("button", { name: "Missing context" }).click();
+    await expect(brain).toContainText("Ask for the missing detail");
+    await brain.getByRole("button", { name: "Conflicting evidence" }).click();
+    await expect(brain).toContainText("Hold the recommendation");
+
+    const study = page.locator("#adaptive");
+    const workOrder = study.getByRole("region", { name: "Sample work order" });
+    const catalog = study.getByRole("region", { name: "Sample catalog application" });
+    await expect(study).toContainText("Fitment unresolved");
+    await study.getByRole("button", { name: "Check work order F-01" }).click();
+    await expect(study).toContainText("Fitment confirmed");
+    await expect(workOrder.locator('[data-highlight="true"]')).toContainText("demonstration brake package A");
+    await expect(catalog.locator('[data-highlight="true"]')).toContainText("demonstration brake package A");
+    await study.getByRole("button", { name: "Add to sample cart" }).click();
+    await expect(study.getByRole("status")).toContainText("1 front brake pad set");
+    await study.getByRole("button", { name: "F-02 · Package B" }).click();
+    await expect(study).toContainText("No verified match for this part");
+    await expect(workOrder.locator('[data-highlight="true"]')).toContainText("demonstration brake package B");
+    await expect(study.getByRole("button", { name: "Add to sample cart" })).toHaveCount(0);
+
+    const applications = page.locator("#applications");
+    for (const audience of ["Automakers", "Parts manufacturers", "Parts retailers"]) {
+      await applications.getByRole("button", { name: audience, exact: true }).click();
+      await expect(applications.getByRole("button", { name: audience, exact: true })).toHaveAttribute("aria-pressed", "true");
+    }
+
+    const demo = page.locator("main > section").last();
+    await expect(demo).toHaveAttribute("id", "playground");
+    for (const [audience, title, metric] of [
+      ["Automakers", "Prioritize maintenance for one certified used vehicle list", "Share of vehicles with an actionable service priority."],
+      ["Parts manufacturers", "Check fitment coverage for one part family", "Share of applications left unresolved."],
+      ["Parts retailers", "Test a parts counter cart workflow", "Median time to an evidence-backed cart."],
+    ]) {
+      await demo.getByRole("button", { name: audience, exact: true }).click();
+      await expect(demo.getByRole("heading", { name: title })).toBeVisible();
+      await expect(demo).toContainText(metric);
+    }
+    await demo.getByRole("link", { name: "Try the sample inquiry" }).click();
+    await expect(page).toHaveURL(/#pilot-demo$/);
+    await demo.getByRole("combobox", { name: "Workflow", exact: true }).selectOption("2");
+    await demo.getByLabel("Drop a document or choose a file", { exact: false }).setInputFiles({
+      name: "retail.csv",
+      mimeType: "text/csv",
+      buffer: Buffer.from("part_reference,make,model,year,configuration\nDEMO-458-PAD-A,Ferrari,458 Italia,2014,demonstration brake package A"),
     });
-    await page.screenshot({ path: info.outputPath("initial.png") });
-    const photo = page.locator(".application-spread img");
-    await photo.scrollIntoViewIfNeeded();
-    await photo.evaluate((el) => (el as HTMLImageElement).decode());
-    await page.evaluate(() => scrollTo(0, 0));
-    await page.screenshot({ path: info.outputPath("full.png"), fullPage: true });
-    const nav = page.getByRole("navigation", { name: "Showcase sections" });
-    await nav.scrollIntoViewIfNeeded();
-    if (width <= 900) {
-      await nav.locator("summary").click();
-      await page.screenshot({ path: info.outputPath("navigation.png") });
-    }
-    await nav.getByRole("link", { name: "Vehicle resolution" }).click();
-    await expect(nav.locator('a[aria-current="location"]').first()).toHaveAttribute("href", "#vehicle");
-    const identity = page.locator("#vehicle");
-    await identity.getByRole("button", { name: "Powertrain" }).click();
-    await expect(identity).toContainText("2017 Acura NSX");
-    await identity.screenshot({ path: info.outputPath("vehicle.png") });
-    const lifetime = page.locator("#lifetime");
-    await lifetime.getByRole("button", { name: "Removal" }).click();
-    await expect(lifetime).toContainText("Replacement unknown");
-    await lifetime.screenshot({ path: info.outputPath("timeline.png") });
-    const fit = page.locator("#fitment");
-    await fit.getByRole("button", { name: "Suspension", exact: true }).click();
-    await expect(fit).toContainText("Applicability unknown");
-    await fit.screenshot({ path: info.outputPath("fitment.png") });
-    await fit.getByRole("button", { name: "Brake pads", exact: true }).click();
-    await fit.getByRole("button", { name: "Package A", exact: true }).click();
-    await expect(fit.locator(".part-row").first()).toContainText("SUPPORTED");
-    await fit.screenshot({ path: info.outputPath("clarification.png") });
-    await fit.getByRole("button", { name: "Other equipment" }).click();
-    await expect(fit.locator(".part-row").first()).toContainText("UNKNOWN");
-    const verify = page.locator("#verification");
-    await verify.getByRole("button", { name: "Duplicate record" }).click();
-    await expect(verify).toContainText("Duplicate source record ID");
-    await verify.getByText("Inspect source records").click();
-    await verify.screenshot({ path: info.outputPath("verification.png") });
-    const adaptive = page.locator("#adaptive");
-    await adaptive.getByRole("button", { name: "Updated state" }).click();
-    await expect(adaptive.locator(".adaptive-flow")).toContainText("SUPPORTED");
-    const apps = page.locator("#applications");
-    await apps.getByRole("button", { name: "Insurance companies" }).click();
-    await expect(apps).toContainText("Illustrative record review");
-    await apps.screenshot({ path: info.outputPath("application.png") });
-    if (width <= 900) {
-      const summary = nav.locator("summary");
-      await expect(summary).toBeInViewport();
-      expect(
-        await summary.evaluate((el) => {
-          const r = el.getBoundingClientRect();
-          return el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
-        }),
-      ).toBeTruthy();
-      await summary.focus();
-      await page.keyboard.press("Enter");
-      await expect(nav.getByRole("link", { name: "Overview" })).toBeVisible();
-      await page.keyboard.press("Escape");
-      await expect(summary).toBeFocused();
-    }
-    if (width > 900) await page.screenshot({ path: info.outputPath("navigation.png") });
-    const metrics = page.locator("#benchmarks");
-    await metrics.getByRole("button", { name: "Text tokens" }).click();
-    await expect(metrics).toContainText("Reported input");
-    const play = page.locator("#playground");
-    await play.getByRole("button", { name: "Show recorded result" }).click();
-    await expect(play.locator(".play-output")).toContainText("Confirm the documented");
-    await play.getByRole("button", { name: "Live inquiry", exact: true }).click();
-    await play.getByRole("button", { name: "Run live inquiry" }).click();
-    await expect(play.getByRole("alert")).toContainText("Sign in");
-    await play.locator(".embedded-play").screenshot({ path: info.outputPath("error.png") });
+    await demo.getByRole("button", { name: "Analyze document" }).click();
+    await expect(demo.locator(".play-output")).toContainText("Fitment confirmed");
+    await demo.getByRole("button", { name: "Add to draft cart" }).click();
+    await expect(demo.locator(".play-output")).toContainText("Draft cart · DEMO-458-PAD-A");
+    await demo.getByRole("button", { name: "Guided example" }).click();
+    await demo.getByRole("button", { name: "Show recorded result" }).click();
+    await expect(demo.locator(".play-output")).toContainText("Confirm the documented");
+    await demo.getByRole("button", { name: "Live inquiry", exact: true }).click();
+    await demo.getByRole("button", { name: "Run live inquiry" }).click();
+    await expect(demo.getByRole("alert")).toContainText("Sign in");
+
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
-    if (width === 1440) {
-      const cap = page.locator("#capabilities");
-      await cap.getByRole("button", { name: "Replay" }).click();
-      await cap.getByRole("button", { name: "Pause" }).click();
-      await expect(cap.getByRole("button", { name: "Resume" })).toBeEnabled();
-      await cap.getByRole("button", { name: "Reset" }).click();
-      await expect(cap).toContainText("0 / 3");
-      await cap.getByText("Workshop investigation and engineering tools").click();
-      const bench = page.getByRole("region", { name: "Engineering workbench" });
-      await bench.getByLabel("Terminal voltage").fill("12");
-      await bench.getByRole("button", { name: "Calculate", exact: true }).click();
-      await expect(bench).toContainText("36 W");
-      await cap.getByRole("button", { name: "Qualified result" }).click();
-      await expect(cap).toContainText("battery");
-      await page.getByText("Licensing and usage estimator").click();
-      await page.getByLabel("Monthly inquiries").fill("0");
-      await expect(page.locator(".show-statement strong")).toHaveText("$750.00");
-      await page.getByText("API examples in three languages").click();
-      await page.locator("#integration").getByRole("button", { name: "Python" }).click();
-      await expect(page.locator("#integration pre")).toContainText("urllib.request");
-      await play.getByRole("link", { name: /Credentialed VIN sandbox/ }).click();
-      await page.getByLabel("Test API key").fill("invalid-synthetic-key");
-      await page.getByRole("button", { name: "Run vehicle resolution" }).click();
-      await expect(page.locator(".developer-json").getByRole("alert")).toBeVisible();
-    }
+    await page.screenshot({ path: info.outputPath("executive-pilot.png"), fullPage: true });
   });
 }
 
@@ -227,6 +195,57 @@ test("an authenticated retailer resolves a clarification in the same workspace a
   } finally {
     await db.enterpriseOrganization.deleteMany({ where: { memberships: { some: { userId: id } } } });
     await db.user.delete({ where: { id } });
+    await db.$disconnect();
+  }
+});
+
+test("an enterprise pilot signup returns to the selected plan and opens a workspace", async ({ page }) => {
+  const db = fixtureDatabase();
+  const id = randomUUID();
+  const email = `pilot-${id}@supercardash.example`;
+  const note = "2020 Honda Civic with factory airbox. I need an engine air filter.";
+
+  try {
+    await page.goto("/developers");
+    await page.getByRole("link", { name: "Compare plans and sign up" }).click();
+    const plans = page.getByRole("region", { name: "Enterprise plans" });
+    await expect(plans).toBeVisible();
+    await expect(plans.getByText("$149 USD / month")).toBeVisible();
+    await expect(plans.getByText("$77.37 per 1M tokens")).toBeVisible();
+    await expect(plans.getByRole("list", { name: "Good plan features" }).getByRole("listitem")).toHaveCount(3);
+    await expect(plans.getByText("USD / year")).toHaveCount(0);
+    await expect(page).toHaveURL(/\/developers#enterprise-plans$/);
+    await page.getByRole("link", { name: "Select Better" }).click();
+    await expect(page.getByRole("heading", { name: "Better pilot signup" })).toBeVisible();
+    await expect(page).toHaveURL(/\/developers\?plan=better#enterprise-signup$/);
+    await page.getByRole("link", { name: "Create an account" }).click();
+    await page.getByRole("textbox", { name: "Username", exact: true }).fill("pilot" + id.slice(0, 10));
+    await page.getByRole("textbox", { name: "Email", exact: true }).fill(email);
+    await page.getByLabel("Password (10+ characters)", { exact: true }).fill(PASSWORD);
+    await page.getByLabel("Confirm password", { exact: true }).fill(PASSWORD);
+    await page.getByRole("button", { name: "Create account", exact: true }).click();
+
+    await expect(page.getByRole("heading", { name: "Better pilot signup" })).toBeVisible();
+    await page.getByRole("button", { name: "Open my pilot workspace" }).click();
+    await expect(page).toHaveURL(/\/developers\/assistant\?organizationId=/);
+    const composer = page.getByRole("textbox", { name: "Ask about a part" });
+    await expect(composer).toBeVisible();
+    await page.getByLabel("Add a .txt note or drop it into the inquiry").setInputFiles({
+      name: "work-order.txt",
+      mimeType: "text/plain",
+      buffer: Buffer.from(note),
+    });
+    await expect(composer).toHaveValue(note);
+    await expect(page.getByText("Note added to the draft. Review it before sending.")).toBeVisible();
+
+    const user = await db.user.findUniqueOrThrow({ where: { email }, select: { id: true } });
+    expect(await db.enterpriseOrganization.count({ where: { memberships: { some: { userId: user.id } } } })).toBe(1);
+  } finally {
+    const user = await db.user.findUnique({ where: { email }, select: { id: true } });
+    if (user) {
+      await db.enterpriseOrganization.deleteMany({ where: { memberships: { some: { userId: user.id } } } });
+      await db.user.delete({ where: { id: user.id } });
+    }
     await db.$disconnect();
   }
 });

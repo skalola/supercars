@@ -1,0 +1,149 @@
+{
+  "revision": "consumer-investigation-routing-v109",
+  "results": [
+    {
+      "id": "range",
+      "area": "A2",
+      "inquiry": "At idle the trans gauge read 540 kPa. ATF was at 60 C. At that temperature the manual gives 480-560 kPa for D and 790-900 kPa for R. I forgot to write down the gear. Can I sign off on that reading?",
+      "owner": {
+        "text": "Confirm the selected transmission range\nThe service chart gives separate rows for drive or reverse at 60 °C.\nWhich range was selected (drive or reverse) when the pressure was measured at idle?",
+        "questions": [
+          "Which range was selected (drive or reverse) when the pressure was measured at idle?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The service chart gives separate rows for drive or reverse at 60 °C. Which range was selected (drive or reverse) when the pressure was measured at idle?",
+        "questions": [
+          "Which range was selected (drive or reverse) when the pressure was measured at idle?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "toe",
+      "area": "A4",
+      "inquiry": "Front axle toe: left -0.12 deg, right +0.05 deg. The printout says negative is toe-in. What is the total front toe?",
+      "owner": {
+        "text": "0.07 degrees toe-in\nThe front left reads -0.12° and the front right reads 0.05°. Their signed sum is -0.07°.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "0.07 degrees toe-in\nThe front left reads -0.12° and the front right reads 0.05°. Their signed sum is -0.07°.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "relay",
+      "area": "A6",
+      "inquiry": "With the blower running, both probes were sampled simultaneously against battery negative. Relay input was 11.9 V. Its output was 11.4 V. What is the drop across the relay?",
+      "owner": {
+        "text": "Signed relay drop: 0.5 V\nFrom the relay input to its output, 11.9 V minus 11.4 V gives 0.5 V under the reported load.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Signed relay drop: 0.5 V\nFrom the relay input to its output, 11.9 V minus 11.4 V gives 0.5 V under the reported load.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "misfire",
+      "area": "A8",
+      "inquiry": "Load and engine speed stayed steady. Cylinder 4 logged 3 misses in its first 300 revolutions and 9 in its next 450 revolutions. Did its miss rate rise or fall?",
+      "owner": {
+        "text": "Doubled\nThe first window recorded 3/300 = 0.01 misfires per revolution. The second recorded 9/450 = 0.02. These rates describe the two observed windows.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Doubled\nThe first window recorded 3/300 = 0.01 misfires per revolution. The second recorded 9/450 = 0.02. These rates describe the two observed windows.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "range-reversed",
+      "area": "A2",
+      "inquiry": "Line pressure was 850 kPa at idle with the fluid at 72 C. The table for that temperature lists 800-900 kPa in R and 500-650 kPa in D. The selector was in D. Can I call the pressure good?",
+      "owner": {
+        "text": "Line pressure is above the supplied drive range\nThe idle reading was 850 kPa. At 72 °C, the supplied drive row spans 500 to 650 kPa. Confirm that the service procedure specifies idle for this comparison.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Line pressure is above the supplied drive range\nThe idle reading was 850 kPa. At 72 °C, the supplied drive row spans 500 to 650 kPa. Confirm that the service procedure specifies idle for this comparison.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "mixed-axles",
+      "area": "A4",
+      "inquiry": "Left front toe is +0.14 degrees and right rear toe is +0.09 degrees. What is the total front toe?",
+      "owner": {
+        "text": "Match the left and right toe readings\nTotal toe uses one left and one right reading from the requested axle.\nWhat did each side of the front axle read on this alignment report?",
+        "questions": [
+          "What did each side of the front axle read on this alignment report?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "Total toe uses one left and one right reading from the requested axle. What did each side of the front axle read on this alignment report?",
+        "questions": [
+          "What did each side of the front axle read on this alignment report?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "timing",
+      "area": "A6",
+      "inquiry": "The pump is running. Relative to battery negative, relay input is 12.3 V and switched output is 11.8 V. How much does the relay lose?",
+      "owner": {
+        "text": "Confirm the component voltage drop\nBoth terminal voltages are available from the same reference.\nWere both readings captured at the same instant under that load?",
+        "questions": [
+          "Were both readings captured at the same instant under that load?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "Both terminal voltages are available from the same reference. Were both readings captured at the same instant under that load?",
+        "questions": [
+          "Were both readings captured at the same instant under that load?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "unequal-cylinders",
+      "area": "A8",
+      "inquiry": "At the same load and speed, cylinder 1 recorded 3 misfires in 200 revolutions and cylinder 5 recorded 6 misfires in 200 revolutions. Did the misfire rate on cylinder 1 double?",
+      "owner": {
+        "text": "Compare two windows on the same cylinder\nThese readings refer to cylinders 1 and 5.\nWhat were the misfire count and crank revolutions for a second window on the cylinder you want to compare?",
+        "questions": [
+          "What were the misfire count and crank revolutions for a second window on the cylinder you want to compare?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "These readings refer to cylinders 1 and 5. What were the misfire count and crank revolutions for a second window on the cylinder you want to compare?",
+        "questions": [
+          "What were the misfire count and crank revolutions for a second window on the cylinder you want to compare?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

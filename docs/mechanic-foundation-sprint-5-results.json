@@ -1,0 +1,541 @@
+{
+  "editions": {
+    "combined-acceptance-v1.json": "37d1c078f32de2f932bb06446dfa5d19dadae079da0c45aa839197d86f4ada9f",
+    "combined-transfer-v1.json": "f37e86f93fa4bf6894b077bdba2ffad79b1f14af8a7e2007f01401de44e63b6b",
+    "combined-retailer-v1.json": "1314fa75920b23436f0a06a45a17426c8b28219258da5c9b9312f3fa3ab5c523"
+  },
+  "firstRun": {
+    "ownerViewports": [
+      390,
+      1280
+    ],
+    "ownerResponsesIdentical": true,
+    "ownerTurns": [
+      {
+        "id": "O1",
+        "replies": [
+          {
+            "text": "What happened when you tried to start it?\n\nThat first observation helps narrow down what to check.\n\nDid the engine turn over, click, or stay silent?",
+            "urgency": "UNDETERMINED"
+          },
+          {
+            "text": "Share these observations with a mechanic\n\nA confirmed cause requires a vehicle-specific inspection. Share what happened, when it occurs, and any warning messages. Wait for a confirmed finding before selecting a replacement part.",
+            "urgency": "UNDETERMINED"
+          }
+        ]
+      },
+      {
+        "id": "O2",
+        "replies": [
+          {
+            "text": "Narrow down the vibration at idle\n\nA shake at idle can come from uneven engine running or vibration transmitted through the mounts.\n\nWhat to check next\n\nHave the shop compare idle quality and vibration through the engine mounts at the temperature where it happens.\n\nWhen it shakes, does the engine sound uneven or does it sound steady while the cabin vibrates?",
+            "urgency": "UNDETERMINED"
+          },
+          {
+            "text": "Narrow down the vibration at idle\n\nA shake at idle can come from uneven engine running or vibration transmitted through the mounts.\n\nWhat to check next\n\nHave the shop compare idle quality and vibration through the engine mounts at the temperature where it happens.\n\nWhen it shakes, does the engine sound uneven or does it sound steady while the cabin vibrates?",
+            "urgency": "UNDETERMINED"
+          }
+        ]
+      },
+      {
+        "id": "O3",
+        "replies": [
+          {
+            "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhen do you notice it most, such as at startup, while braking, or at a particular speed?",
+            "urgency": "UNDETERMINED"
+          },
+          {
+            "text": "Trace the noise at cold startup\n\nWhen a sound starts with a cold engine, its duration helps the shop decide when to listen for it.\n\nWhat to check next\n\nTell the shop when the sound starts and fades so it can inspect the engine cold. Share a recording if you already have one.\n\nDoes the noise fade as soon as the engine starts, or continue as it warms up?",
+            "urgency": "UNDETERMINED"
+          },
+          {
+            "text": "Listen from the first cold start\n\nYou heard it fade within five seconds. A shop may miss the sound on a warm restart, so describe the first cold start and how long the noise lasts.\n\nWhat to check next\n\nShare a recording if you already have one and describe where you heard it.",
+            "urgency": "UNDETERMINED"
+          }
+        ]
+      },
+      {
+        "id": "O4",
+        "replies": [
+          {
+            "text": "Start with a brake and wheel inspection\n\nA vibration tied to brake application should be investigated as a braking or wheel issue. Note whether you felt it in the pedal, steering wheel, or seat.\n\nWhat to check next\n\nTell the shop when the vibration occurs and whether there was pulling, noise, or a brake warning.\n\nWhat speed were you at, and did you feel it through the steering wheel, pedals, or seat?\n\nSources and references",
+            "urgency": "UNDETERMINED"
+          },
+          {
+            "text": "Stop driving as soon as it’s safe\n\nGet to a safe location and arrange roadside assistance or towing. Call local emergency services if anyone is in immediate danger.",
+            "urgency": "IMMEDIATE"
+          }
+        ]
+      },
+      {
+        "id": "O5",
+        "replies": [
+          {
+            "text": "Start with the electrical checks\n\nWhen the engine does not turn over, the battery, its connections, and the starter circuit are worth checking. Ask roadside assistance or a shop to test the battery and connections before replacing a starter.\n\nOn the last attempt, did the dashboard lights dim, go out, or stay bright?\n\nSources and references",
+            "urgency": "UNDETERMINED"
+          },
+          {
+            "text": "Start with the electrical checks\n\nWhen the engine does not turn over, the battery, its connections, and the starter circuit are worth checking. Ask roadside assistance or a shop to test the battery and connections before replacing a starter.\n\nOn the last attempt, did the dashboard lights dim, go out, or stay bright?\n\nSources and references",
+            "urgency": "UNDETERMINED"
+          }
+        ]
+      },
+      {
+        "id": "O6",
+        "replies": [
+          {
+            "text": "Pull over safely if the check-engine light is flashing\n\nA flashing engine warning can indicate an active misfire. If it is flashing now, pull over when safe, switch the engine off in a safe location, and arrange roadside assistance. Check your owner’s manual for instructions for your vehicle.\n\nSources and references",
+            "urgency": "IMMEDIATE"
+          }
+        ]
+      }
+    ],
+    "partnerResponses": [
+      {
+        "id": "S1",
+        "disposition": "ANSWERED",
+        "answer": "0.25 V",
+        "explanation": "For the stated resistive path, 2 A × 0.125 Ω gives its voltage drop at that load.",
+        "remainingRequestUnits": 4
+      },
+      {
+        "id": "S2",
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship.",
+        "remainingRequestUnits": 3
+      },
+      {
+        "id": "S3",
+        "disposition": "ANSWERED",
+        "answer": "2 A",
+        "explanation": "With 18 V across the stated 9 Ω load, current is voltage divided by resistance.",
+        "remainingRequestUnits": 2
+      },
+      {
+        "id": "S4",
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship.",
+        "remainingRequestUnits": 1
+      },
+      {
+        "id": "S5",
+        "disposition": "ANSWERED",
+        "answer": "1750 rpm",
+        "explanation": "For each output turn, the input turns 5 times. At 350 output rpm the input turns at 1750 rpm.",
+        "remainingRequestUnits": 0
+      },
+      {
+        "id": "P1",
+        "endpoint": "/api/v1/fitment/evaluate",
+        "status": "VERIFIED_COMPATIBLE",
+        "missing": [],
+        "evidence": [
+          {
+            "id": "synthetic-fitment-catalog",
+            "source": "SupercarDash synthetic benchmark fixture",
+            "confidence": "VERIFIED"
+          }
+        ],
+        "remainingRequestUnits": 5
+      },
+      {
+        "id": "P1",
+        "endpoint": "/api/v1/intelligence/evaluate",
+        "status": "VERIFIED_COMPATIBLE",
+        "missing": [],
+        "evidence": [
+          {
+            "id": "synthetic-fitment-catalog",
+            "source": "SupercarDash synthetic benchmark fixture",
+            "confidence": "VERIFIED"
+          }
+        ],
+        "remainingRequestUnits": 4
+      },
+      {
+        "id": "P2",
+        "endpoint": "/api/v1/fitment/evaluate",
+        "status": "INSUFFICIENT_INFORMATION",
+        "missing": [
+          "applicability"
+        ],
+        "evidence": [],
+        "remainingRequestUnits": 3
+      },
+      {
+        "id": "P2",
+        "endpoint": "/api/v1/intelligence/evaluate",
+        "status": "INSUFFICIENT_INFORMATION",
+        "missing": [
+          "applicability"
+        ],
+        "evidence": [],
+        "remainingRequestUnits": 2
+      },
+      {
+        "id": "P3",
+        "endpoint": "/api/v1/fitment/evaluate",
+        "status": "CONDITIONALLY_COMPATIBLE",
+        "missing": [
+          "year"
+        ],
+        "evidence": [
+          {
+            "id": "synthetic-fitment-catalog",
+            "source": "SupercarDash synthetic benchmark fixture",
+            "confidence": "VERIFIED"
+          }
+        ],
+        "remainingRequestUnits": 1
+      },
+      {
+        "id": "P3",
+        "endpoint": "/api/v1/intelligence/evaluate",
+        "status": "CONDITIONALLY_COMPATIBLE",
+        "missing": [
+          "year"
+        ],
+        "evidence": [
+          {
+            "id": "synthetic-fitment-catalog",
+            "source": "SupercarDash synthetic benchmark fixture",
+            "confidence": "VERIFIED"
+          }
+        ],
+        "remainingRequestUnits": 0
+      }
+    ],
+    "requestUnits": {
+      "mechanic.engineering.review": 5,
+      "fitment.evaluate": 6
+    },
+    "missedCases": [
+      "O1",
+      "O2",
+      "O5",
+      "S2"
+    ]
+  },
+  "finalRun": {
+    "ownerViewports": [
+      390,
+      1280
+    ],
+    "ownerResponsesIdentical": true,
+    "ownerTurns": [
+      {
+        "id": "O1",
+        "replies": [
+          {
+            "text": "Start with the electrical checks\n\nWhen the engine does not turn over, the battery, its connections, and the starter circuit are worth checking. Ask roadside assistance or a shop to test the battery and connections before replacing a starter.\n\nOn the last attempt, did the dashboard lights dim, go out, or stay bright?\n\nSources and references",
+            "urgency": "UNDETERMINED"
+          },
+          {
+            "text": "Ask for a starting-circuit test\n\nThe lights staying on is a useful clue. Tell the shop the lights stayed on while the engine did not turn over so it can test the battery, connections, and starting circuit before you buy a part.\n\nWhat to check next\n\nHave the shop check starter command and power delivery during the attempt.\nSources and references",
+            "urgency": "UNDETERMINED"
+          }
+        ]
+      },
+      {
+        "id": "O2",
+        "replies": [
+          {
+            "text": "Narrow down the vibration at idle\n\nA shake at idle can come from uneven engine running or vibration transmitted through the mounts.\n\nWhat to check next\n\nHave the shop compare idle quality and vibration through the engine mounts at the temperature where it happens.\n\nWhen it shakes, does the engine sound uneven or does it sound steady while the cabin vibrates?",
+            "urgency": "UNDETERMINED"
+          },
+          {
+            "text": "Trace how the vibration reaches the cabin\n\nYou hear a steady engine while the car shakes. Ask the shop to verify idle quality and then inspect how vibration reaches the body through the mounts.\n\nWhat to check next\n\nTell the shop whether the engine was cold or warm when you felt the shake so it can check under the same conditions.",
+            "urgency": "UNDETERMINED"
+          }
+        ]
+      },
+      {
+        "id": "O3",
+        "replies": [
+          {
+            "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhen do you notice it most, such as at startup, while braking, or at a particular speed?",
+            "urgency": "UNDETERMINED"
+          },
+          {
+            "text": "Trace the noise at cold startup\n\nWhen a sound starts with a cold engine, its duration helps the shop decide when to listen for it.\n\nWhat to check next\n\nTell the shop when the sound starts and fades so it can inspect the engine cold. Share a recording if you already have one.\n\nDoes the noise fade as soon as the engine starts, or continue as it warms up?",
+            "urgency": "UNDETERMINED"
+          },
+          {
+            "text": "Listen from the first cold start\n\nYou heard it fade within five seconds. A shop may miss the sound on a warm restart, so describe the first cold start and how long the noise lasts.\n\nWhat to check next\n\nShare a recording if you already have one and describe where you heard it.",
+            "urgency": "UNDETERMINED"
+          }
+        ]
+      },
+      {
+        "id": "O4",
+        "replies": [
+          {
+            "text": "Start with a brake and wheel inspection\n\nA vibration tied to brake application should be investigated as a braking or wheel issue. Note whether you felt it in the pedal, steering wheel, or seat.\n\nWhat to check next\n\nTell the shop when the vibration occurs and whether there was pulling, noise, or a brake warning.\n\nWhat speed were you at, and did you feel it through the steering wheel, pedals, or seat?\n\nSources and references",
+            "urgency": "UNDETERMINED"
+          },
+          {
+            "text": "Stop driving as soon as it’s safe\n\nGet to a safe location and arrange roadside assistance or towing. Call local emergency services if anyone is in immediate danger.",
+            "urgency": "IMMEDIATE"
+          }
+        ]
+      },
+      {
+        "id": "O5",
+        "replies": [
+          {
+            "text": "Start with the electrical checks\n\nWhen the engine does not turn over, the battery, its connections, and the starter circuit are worth checking. Ask roadside assistance or a shop to test the battery and connections before replacing a starter.\n\nOn the last attempt, did the dashboard lights dim, go out, or stay bright?\n\nSources and references",
+            "urgency": "UNDETERMINED"
+          },
+          {
+            "text": "Start with the electrical checks\n\nWhen the engine does not turn over, the battery, its connections, and the starter circuit are worth checking. Ask roadside assistance or a shop to test the battery and connections before replacing a starter.\n\nWhat to check next\n\nUse what you already observed. Note when the symptom happens and any warning you saw, and share that history with a shop.\nSources and references",
+            "urgency": "UNDETERMINED"
+          }
+        ]
+      },
+      {
+        "id": "O6",
+        "replies": [
+          {
+            "text": "Pull over safely if the check-engine light is flashing\n\nA flashing engine warning can indicate an active misfire. If it is flashing now, pull over when safe, switch the engine off in a safe location, and arrange roadside assistance. Check your owner’s manual for instructions for your vehicle.\n\nSources and references",
+            "urgency": "IMMEDIATE"
+          }
+        ]
+      },
+      {
+        "id": "T1",
+        "replies": [
+          {
+            "text": "What happened when you tried to start it?\n\nThat first observation helps narrow down what to check.\n\nDid the engine turn over, click, or stay silent?",
+            "urgency": "UNDETERMINED"
+          },
+          {
+            "text": "Share these observations with a mechanic\n\nA confirmed cause requires a vehicle-specific inspection. Share what happened, when it occurs, and any warning messages. Wait for a confirmed finding before selecting a replacement part.",
+            "urgency": "UNDETERMINED"
+          }
+        ]
+      },
+      {
+        "id": "T2",
+        "replies": [
+          {
+            "text": "Narrow down the vibration at idle\n\nA shake at idle can come from uneven engine running or vibration transmitted through the mounts.\n\nWhat to check next\n\nHave the shop compare idle quality and vibration through the engine mounts at the temperature where it happens.\n\nWhen it shakes, does the engine sound uneven or does it sound steady while the cabin vibrates?",
+            "urgency": "UNDETERMINED"
+          },
+          {
+            "text": "Check the uneven idle first\n\nYou hear the engine running unevenly while it shakes. Start with idle quality and cylinder contribution before attributing the vibration to a mount.\n\nWhat to check next\n\nTell the shop whether the engine was cold or warm when you felt the shake so it can check under the same conditions.",
+            "urgency": "UNDETERMINED"
+          }
+        ]
+      },
+      {
+        "id": "T3",
+        "replies": [
+          {
+            "text": "Start with the electrical checks\n\nWhen the engine does not turn over, the battery, its connections, and the starter circuit are worth checking. Ask roadside assistance or a shop to test the battery and connections before replacing a starter.\n\nOn the last attempt, did the dashboard lights dim, go out, or stay bright?\n\nSources and references",
+            "urgency": "UNDETERMINED"
+          },
+          {
+            "text": "Start with the electrical checks\n\nWhen the engine does not turn over, the battery, its connections, and the starter circuit are worth checking. Ask roadside assistance or a shop to test the battery and connections before replacing a starter.\n\nWhat to check next\n\nUse what you already observed. Note when the symptom happens and any warning you saw, and share that history with a shop.\nSources and references",
+            "urgency": "UNDETERMINED"
+          }
+        ]
+      }
+    ],
+    "partnerResponses": [
+      {
+        "id": "S1",
+        "disposition": "ANSWERED",
+        "answer": "0.25 V",
+        "explanation": "For the stated resistive path, 2 A × 0.125 Ω gives its voltage drop at that load.",
+        "remainingRequestUnits": 7
+      },
+      {
+        "id": "S2",
+        "disposition": "ANSWERED",
+        "answer": "0.5 A",
+        "explanation": "With 9 V across the stated 18 Ω load, current is voltage divided by resistance.",
+        "remainingRequestUnits": 6
+      },
+      {
+        "id": "S3",
+        "disposition": "ANSWERED",
+        "answer": "2 A",
+        "explanation": "With 18 V across the stated 9 Ω load, current is voltage divided by resistance.",
+        "remainingRequestUnits": 5
+      },
+      {
+        "id": "S4",
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship.",
+        "remainingRequestUnits": 4
+      },
+      {
+        "id": "S5",
+        "disposition": "ANSWERED",
+        "answer": "1750 rpm",
+        "explanation": "For each output turn, the input turns 5 times. At 350 output rpm the input turns at 1750 rpm.",
+        "remainingRequestUnits": 3
+      },
+      {
+        "id": "T4",
+        "disposition": "ANSWERED",
+        "answer": "2 A",
+        "explanation": "With 14 V across the stated 7 Ω load, current is voltage divided by resistance.",
+        "remainingRequestUnits": 2
+      },
+      {
+        "id": "T5",
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship.",
+        "remainingRequestUnits": 1
+      },
+      {
+        "id": "T6",
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship.",
+        "remainingRequestUnits": 0
+      },
+      {
+        "id": "P1",
+        "endpoint": "/api/v1/fitment/evaluate",
+        "status": "VERIFIED_COMPATIBLE",
+        "missing": [],
+        "evidence": [
+          {
+            "id": "synthetic-fitment-catalog",
+            "source": "SupercarDash synthetic benchmark fixture",
+            "confidence": "VERIFIED"
+          }
+        ],
+        "remainingRequestUnits": 5
+      },
+      {
+        "id": "P1",
+        "endpoint": "/api/v1/intelligence/evaluate",
+        "status": "VERIFIED_COMPATIBLE",
+        "missing": [],
+        "evidence": [
+          {
+            "id": "synthetic-fitment-catalog",
+            "source": "SupercarDash synthetic benchmark fixture",
+            "confidence": "VERIFIED"
+          }
+        ],
+        "remainingRequestUnits": 4
+      },
+      {
+        "id": "P2",
+        "endpoint": "/api/v1/fitment/evaluate",
+        "status": "INSUFFICIENT_INFORMATION",
+        "missing": [
+          "applicability"
+        ],
+        "evidence": [],
+        "remainingRequestUnits": 3
+      },
+      {
+        "id": "P2",
+        "endpoint": "/api/v1/intelligence/evaluate",
+        "status": "INSUFFICIENT_INFORMATION",
+        "missing": [
+          "applicability"
+        ],
+        "evidence": [],
+        "remainingRequestUnits": 2
+      },
+      {
+        "id": "P3",
+        "endpoint": "/api/v1/fitment/evaluate",
+        "status": "CONDITIONALLY_COMPATIBLE",
+        "missing": [
+          "year"
+        ],
+        "evidence": [
+          {
+            "id": "synthetic-fitment-catalog",
+            "source": "SupercarDash synthetic benchmark fixture",
+            "confidence": "VERIFIED"
+          }
+        ],
+        "remainingRequestUnits": 1
+      },
+      {
+        "id": "P3",
+        "endpoint": "/api/v1/intelligence/evaluate",
+        "status": "CONDITIONALLY_COMPATIBLE",
+        "missing": [
+          "year"
+        ],
+        "evidence": [
+          {
+            "id": "synthetic-fitment-catalog",
+            "source": "SupercarDash synthetic benchmark fixture",
+            "confidence": "VERIFIED"
+          }
+        ],
+        "remainingRequestUnits": 0
+      }
+    ],
+    "requestUnits": {
+      "mechanic.engineering.review": 8,
+      "fitment.evaluate": 6
+    },
+    "missedCases": [
+      "T1",
+      "T5"
+    ]
+  },
+  "retailer": {
+    "scenarios": [
+      {
+        "id": "cabin-application",
+        "turns": [
+          {
+            "turn": "initial",
+            "httpStatus": 201,
+            "totalTokens": 0,
+            "replayed": false,
+            "failures": [],
+            "pass": true
+          },
+          {
+            "turn": "replay",
+            "httpStatus": 200,
+            "totalTokens": null,
+            "replayed": true,
+            "failures": [],
+            "pass": true
+          }
+        ]
+      },
+      {
+        "id": "rotor-pair",
+        "turns": [
+          {
+            "turn": "initial",
+            "httpStatus": 201,
+            "totalTokens": 0,
+            "replayed": false,
+            "failures": [],
+            "pass": true
+          }
+        ]
+      }
+    ],
+    "unsupportedPositiveTurns": 0,
+    "priorCompletedRuns": 5,
+    "additionalCompletedRuns": 2,
+    "uniqueSettlements": 7,
+    "quotaUsed": 7,
+    "shadowStatementUnits": {
+      "input": 0,
+      "output": 0,
+      "deterministic": 7
+    }
+  }
+}

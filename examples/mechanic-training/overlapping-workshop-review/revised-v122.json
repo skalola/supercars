@@ -1,0 +1,112 @@
+{
+  "revision": "consumer-investigation-routing-v122",
+  "formSha256": "6d6ef356fe92766132b291f8974e8ba720353ef343c3bd293c85d1755e624a4f",
+  "results": [
+    {
+      "id": "two-settings",
+      "inquiry": "We aimed a shop fan at the condenser. We raised engine speed. We also changed the blower setting. Head pressure dropped. Vent temperature fell. What can we conclude?",
+      "owner": {
+        "text": "Repeat the airflow comparison under matched conditions\nHigh-side pressure fell. Vent temperature fell. The engine speed and blower setting also changed during the test. The readings cannot isolate the effect of added airflow.\nWhat happened to high-side pressure and vent temperature when only condenser airflow changed and the engine speed and blower setting stayed constant?",
+        "questions": [
+          "What happened to high-side pressure and vent temperature when only condenser airflow changed and the engine speed and blower setting stayed constant?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "High-side pressure fell. Vent temperature fell. The engine speed and blower setting also changed during the test. The readings cannot isolate the effect of added airflow. What happened to high-side pressure and vent temperature when only condenser airflow changed and the engine speed and blower setting stayed constant?",
+        "questions": [
+          "What happened to high-side pressure and vent temperature when only condenser airflow changed and the engine speed and blower setting stayed constant?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "level-road",
+      "inquiry": "The car pulled left on a flat road. We crossed the front tires. Between the runs we adjusted the toe. Now it pulls right on the same road. Which tire does this implicate?",
+      "owner": {
+        "text": "Separate the wheel exchange from other changes\nThe pull was left before the exchange and right afterward. The toe also changed during the test. The comparison cannot isolate a tire.\nWith the toe held at specification, which way did it pull before and after a permitted exchange on the same level stretch?",
+        "questions": [
+          "With the toe held at specification, which way did it pull before and after a permitted exchange on the same level stretch?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The pull was left before the exchange and right afterward. The toe also changed during the test. The comparison cannot isolate a tire. With the toe held at specification, which way did it pull before and after a permitted exchange on the same level stretch?",
+        "questions": [
+          "With the toe held at specification, which way did it pull before and after a permitted exchange on the same level stretch?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "prior-repair",
+      "inquiry": "We corrected the tire pressures before both runs. The car pulled left on a flat road. We crossed the front tires. Now it pulls right on the same road. What can we conclude?",
+      "owner": {
+        "text": "The pull follows the front tire positions\nIt pulled left before the exchange and right afterward on the same level surface. That implicates the front tire/wheel pair. Both moved, so this test alone cannot identify which one. A shop can isolate the individual assembly with a permitted comparison against a known-good one.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The pull follows the front tire positions\nIt pulled left before the exchange and right afterward on the same level surface. That implicates the front tire/wheel pair. Both moved, so this test alone cannot identify which one. A shop can isolate the individual assembly with a permitted comparison against a known-good one.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "partial-order",
+      "inquiry": "We pointed a floor fan at the condenser. After the first reading we changed the temperature setting. Head pressure dropped. Vent temperature fell. What does this show?",
+      "owner": {
+        "text": "Repeat the airflow comparison under matched conditions\nHigh-side pressure fell. Vent temperature fell. The record is unclear about whether the temperature setting changed between observations. The readings cannot isolate the effect of added airflow.\nDid the temperature setting change between the two readings?",
+        "questions": [
+          "Did the temperature setting change between the two readings?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "High-side pressure fell. Vent temperature fell. The record is unclear about whether the temperature setting changed between observations. The readings cannot isolate the effect of added airflow. Did the temperature setting change between the two readings?",
+        "questions": [
+          "Did the temperature setting change between the two readings?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "stable-control",
+      "inquiry": "We aimed a shop fan at the condenser. Engine speed stayed the same. Head pressure decreased. The vent got colder. What should we check first?",
+      "owner": {
+        "text": "Check condenser airflow at low vehicle speed\nAdded airflow lowered both high-side pressure and vent temperature. Check actual fan operation, speed and direction against fan command, and inspect the condenser for blocked airflow. This test alone establishes neither refrigerant quantity nor a failed fan.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Check condenser airflow at low vehicle speed\nAdded airflow lowered both high-side pressure and vent temperature. Check actual fan operation, speed and direction against fan command, and inspect the condenser for blocked airflow. This test alone establishes neither refrigerant quantity nor a failed fan.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "unplaced-repair",
+      "inquiry": "The car pulled left on a flat road. We crossed the front tires. Now it pulls right on the same road. The shop adjusted the alignment. What does this show?",
+      "owner": {
+        "text": "Separate the wheel exchange from other changes\nThe pull was left before the exchange and right afterward. The record is unclear about whether the alignment changed between observations. The comparison cannot isolate a tire.\nDid the alignment change between the two runs?",
+        "questions": [
+          "Did the alignment change between the two runs?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The pull was left before the exchange and right afterward. The record is unclear about whether the alignment changed between observations. The comparison cannot isolate a tire. Did the alignment change between the two runs?",
+        "questions": [
+          "Did the alignment change between the two runs?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

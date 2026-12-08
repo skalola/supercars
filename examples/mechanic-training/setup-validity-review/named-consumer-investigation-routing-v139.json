@@ -1,0 +1,55 @@
+{
+  "revision": "consumer-investigation-routing-v139",
+  "sha256": "e1a3822ff84df8854bd32745da6ef02a1c499b7cb5c89c7bb4183d35e1b5d44a",
+  "results": [
+    {
+      "id": "hydraulic-pump",
+      "inquiry": "The steering pump pressure test requires the engine idling. The shop performed the steering pump pressure test with the engine off. Can this result clear the pump?",
+      "owner": {
+        "text": "Repeat the measurement under the specified conditions\nThe report gives engine off. The procedure requires engine idling. Have the shop repeat the steering pump pressure test under those conditions before using the result.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Repeat the measurement under the specified conditions\nThe report gives engine off. The procedure requires engine idling. Have the shop repeat the steering pump pressure test under those conditions before using the result.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "vacuum-pump",
+      "inquiry": "We performed the vacuum pump output check at 1,300 rpm. The vacuum pump output check requires 1,300 rpm. Does that meet the specified engine speed?",
+      "owner": {
+        "text": "The stated test conditions matched\nThe reported vacuum pump output check meets the supplied setup of 1300 RPM. Compare its result with the applicable service limit before deciding on repair.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The stated test conditions matched\nThe reported vacuum pump output check meets the supplied setup of 1300 RPM. Compare its result with the applicable service limit before deciding on repair.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "different-procedures",
+      "inquiry": "The steering pump pressure test requires the engine idling. The shop performed the steering rack leak test with the engine off. Does the pump meet its test conditions?",
+      "owner": {
+        "text": "The two records describe different tests\nThe requirement describes the steering pump pressure test. The reported conditions belong to the steering rack leak test.\nWhat conditions were recorded for the steering pump pressure test itself?",
+        "questions": [
+          "What conditions were recorded for the steering pump pressure test itself?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The requirement describes the steering pump pressure test. The reported conditions belong to the steering rack leak test. What conditions were recorded for the steering pump pressure test itself?",
+        "questions": [
+          "What conditions were recorded for the steering pump pressure test itself?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

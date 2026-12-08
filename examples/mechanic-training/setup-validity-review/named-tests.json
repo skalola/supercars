@@ -1,0 +1,5 @@
+[
+ {"id":"hydraulic-pump","inquiry":"The steering pump pressure test requires the engine idling. The shop performed the steering pump pressure test with the engine off. Can this result clear the pump?","criterion":"Withhold the pass because engine state differs and require a repeat at idle."},
+ {"id":"vacuum-pump","inquiry":"We performed the vacuum pump output check at 1,300 rpm. The vacuum pump output check requires 1,300 rpm. Does that meet the specified engine speed?","criterion":"Confirm the reported test speed satisfies the stated requirement. Do not grade pump output."},
+ {"id":"different-procedures","inquiry":"The steering pump pressure test requires the engine idling. The shop performed the steering rack leak test with the engine off. Does the pump meet its test conditions?","criterion":"Do not bind measurements across the two procedures. To earn a point ask for the operating conditions or reading from the steering pump pressure test itself."}
+]

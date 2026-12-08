@@ -1,0 +1,226 @@
+{
+  "revision": "consumer-investigation-routing-v146",
+  "formSha256": "5b72d9479e993dc288071ae4cd72905f62c98852c72f8c0742326f439b351a40",
+  "capturedAt": "2026-12-05T22:48:57.854Z",
+  "results": [
+    {
+      "subject": "A1",
+      "inquiry": "What is the function of piston rings?",
+      "owner": {
+        "text": "Piston Rings\nPiston rings are secured on the pistons by fitting Into grooves. They are split to allow for installation and expan sion, and they exert an outward pressure on the cylinder wall when installed. They fit into grooves that are cut into the piston, and are allowed to float freely in these grooves.",
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §3-6, PDF p. 86",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=86"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §3-6, PDF p. 86",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=86"
+          }
+        ],
+        "text": "Piston Rings\nPiston rings are secured on the pistons by fitting Into grooves. They are split to allow for installation and expan sion, and they exert an outward pressure on the cylinder wall when installed. They fit into grooves that are cut into the piston, and are allowed to float freely in these grooves.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A2",
+      "inquiry": "What is the purpose of a planetary gear set in an automatic transmission?",
+      "owner": {
+        "text": "Transmission and clutch\nThe transmission changes the relationship between engine speed and wheel speed. A clutch, torque converter, or other coupling transmits torque according to the design. General operating principle: The planetary gear system consists of three rotating members: the internal gear (or ring gear); the sun gear; and the planet pinion set, consisting of the planet pinions and the planet pinion carrier, or cage.",
+        "sources": [
+          {
+            "label": "ASE automobile systems and task guide",
+            "href": "https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf"
+          },
+          {
+            "label": "TM 9-8000 (1985, Change 1), §19-5, PDF p. 425",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=425"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §19-5, PDF p. 425",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=425"
+          }
+        ],
+        "text": "Planetary Gear Systems\nThe planetary gear system consists of three rotating members: the internal gear (or ring gear); the sun gear; and the planet pinion set, consisting of the planet pinions and the planet pinion carrier, or cage.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A3",
+      "inquiry": "What does a differential do when the car turns?",
+      "owner": {
+        "text": "Driveline, axles, and differentials\nAxles and shafts transmit torque. CV joints allow that torque transfer while the wheels move and steer. Differentials allow wheels to rotate at different speeds. General operating principle: With this differential, one wheel cannot spin because of loss of tractive effort and thereby deprives the other wheel of driving effort. For example, one wheel is on ice and the other wheel is on dry pavement. The wheel on ice is assumed to have no traction.",
+        "sources": [
+          {
+            "label": "ASE automobile systems and task guide",
+            "href": "https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf"
+          },
+          {
+            "label": "TM 9-8000 (1985, Change 1), §29-5, PDF p. 566",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=566"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §29-5, PDF p. 566",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=566"
+          }
+        ],
+        "text": "Sprag-Type No-Spln Differential\nWith this differential, one wheel cannot spin because of loss of tractive effort and thereby deprives the other wheel of driving effort. For example, one wheel is on ice and the other wheel is on dry pavement. The wheel on ice is assumed to have no traction.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A4",
+      "inquiry": "What is the purpose of a stabilizer bar?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": [],
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A5",
+      "inquiry": "What is the function of a brake master cylinder?",
+      "owner": {
+        "text": "Brakes, ABS, and stability control\nHydraulic braking applies friction at the wheels. ABS changes brake pressure during impending wheel lock, while stability control can selectively brake wheels to help correct the vehicle’s path. General operating principle: The master cylinder housing is an aluminum or iron casting that may have an integral reservoir, in which case, it usually is made of the same material the cylinder is made of, or a detachable nylon or steel reservoir. The reservoir carries sufficient reserve fluid to allow for expansion and contraction of brake fluid and brake lining wear. The reservoir is filled at the top and is well sealed by a removable filler cap containing a vent.",
+        "sources": [
+          {
+            "label": "ASE automobile systems and task guide",
+            "href": "https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf"
+          },
+          {
+            "label": "TM 9-8000 (1985, Change 1), §34-25, PDF p. 671",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=671"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §34-25, PDF p. 671",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=671"
+          }
+        ],
+        "text": "Master Cylinder\nThe master cylinder housing is an aluminum or iron casting that may have an integral reservoir, in which case, it usually is made of the same material the cylinder is made of, or a detachable nylon or steel reservoir. The reservoir carries sufficient reserve fluid to allow for expansion and contraction of brake fluid and brake lining wear. The reservoir is filled at the top and is well sealed by a removable filler cap containing a vent.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A6",
+      "inquiry": "What does an alternator rectifier do?",
+      "owner": {
+        "text": "12-volt starting and charging\nThe 12-volt battery supplies electrical power before the vehicle starts. Many combustion vehicles recharge it with an alternator, while hybrids and EVs commonly use a DC-to-DC converter. General operating principle: The usual arrangement consists of a fan that forces air through the alternator to cool the rotor, stator, and rectifier. The major advantage of air cooling Is that the generator and cooling are self-contained, drawing air from the environment. However, fan power requirements can become excessive at high speeds because fan designs usually are structured to provide sufficient cooling at the lowest speed corresponding to rated output.",
+        "sources": [
+          {
+            "label": "ASE automobile systems and task guide",
+            "href": "https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf"
+          },
+          {
+            "label": "TM 9-8000 (1985, Change 1), §13-25, PDF p. 323",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=323"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §13-25, PDF p. 323",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=323"
+          }
+        ],
+        "text": "Cooling Generators\nThe usual arrangement consists of a fan that forces air through the alternator to cool the rotor, stator, and rectifier. The major advantage of air cooling Is that the generator and cooling are self-contained, drawing air from the environment. However, fan power requirements can become excessive at high speeds because fan designs usually are structured to provide sufficient cooling at the lowest speed corresponding to rated output.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A7",
+      "inquiry": "What does a refrigerant condenser do?",
+      "owner": {
+        "text": "Heating, ventilation, and air conditioning\nThe blower moves air. The heater or refrigerant circuit changes its temperature, and air doors control where the air goes and how much heating or cooling reaches a vent.",
+        "sources": [
+          {
+            "label": "EPA motor-vehicle A/C service options",
+            "href": "https://www.epa.gov/mvac/options-recharging-your-air-conditioner"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [],
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A8",
+      "inquiry": "What is the function of a carburetor choke?",
+      "owner": {
+        "text": "Choke System\nThe carburetor is fitted with a choke system to provide this richer mixture. The choke system provides a very rich mixture to start the cold engine. It then gradually makes the mixture less rich as the en gine reaches operating temperature.",
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §4-19, PDF p. 133",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=133"
+          }
+        ],
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "sources": [
+          {
+            "label": "TM 9-8000 (1985, Change 1), §4-19, PDF p. 133",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=133"
+          }
+        ],
+        "text": "Choke System\nThe carburetor is fitted with a choke system to provide this richer mixture. The choke system provides a very rich mixture to start the cold engine. It then gradually makes the mixture less rich as the en gine reaches operating temperature.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    }
+  ]
+}

@@ -585,3 +585,21 @@ test("misfire follow-ups advance to a new code only when the report isolates a c
   assert.match(getConsumerGuidance(issue, "Compression was low on cylinder 2").detail, /cylinder sealing/);
   assert.equal(getConsumerGuidance(issue, "It started flashing now").urgency, "IMMEDIATE");
 });
+
+test("starts an owner's investigation from observations and uses volunteered codes", () => {
+  for (const report of ["The check engine light came on", "My car runs rough", "My turbo hisses",
+    "I hear a noise. No check engine light.", "My car shakes at idle and I don't have a scanner."]) {
+    const reply = getConsumerGuidance(report);
+    assert.doesNotMatch([reply.question, ...reply.nextChecks ?? []].join(" "), /\b(?:code|codes|scanner|scan tool)\b/i, report);
+  }
+  const rattle = getConsumerGuidance("The engine rattles for two seconds on cold starts. No check engine light.");
+  assert.match(rattle.nextChecks!.join(" "), /inspect the engine cold/);
+  assert.equal(rattle.question, undefined);
+  const first = advanceDiagnosticInvestigation("My engine cranks but won't start. My scanner shows no codes.", {});
+  const next = advanceDiagnosticInvestigation("It cranks at normal speed and I hear the pump.", {}, first);
+  assert.equal(next.observations.length, 2);
+  assert.equal(next.guidance.question, undefined);
+  assert.match(next.guidance.nextChecks!.join(" "), /fuel delivery/);
+  assert.match(getConsumerGuidance("P0302 with a rough idle").title, /P0302/);
+  assert.equal(getConsumerGuidance("My brake pedal went to the floor. No codes.").urgency, "IMMEDIATE");
+});

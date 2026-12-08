@@ -97,6 +97,18 @@ test("mechanic provider evaluation enforces admin, workspace, and idempotency bo
     expect(await review.json()).toMatchObject({ providerRequests: 0, result: { decision: "RECONCILE_FEEDBACK", selectedSamples: 3 } });
     expect((await page.request.post(endpoint, { headers, data: { ...capture, organizationId: randomUUID() } })).status()).toBe(403);
     expect((await page.request.post(endpoint, { headers, data: { ...capture, capture: { ...capture.capture, version: 99 } } })).status()).toBe(400);
+    for (const audience of ["CONSUMER", "SERVICE_SHOP"]) {
+      const adaptive = { organizationId, mode: "ADAPTIVE", executeProvider: true,
+        investigation: { audience, messages: ["Flames coming from under the hood"], identity: {}, candidates: [] } };
+      const assessment = await page.request.post(endpoint, { headers, data: adaptive });
+      expect(assessment.status()).toBe(200);
+      expect(await assessment.json()).toMatchObject({ assessment: { mode: "EXISTING_GUIDANCE", metrics: { providerCalls: 0, retrievalReads: 0 } } });
+      const unfamiliar = await page.request.post(endpoint, { headers, data: { ...adaptive, executeProvider: false,
+        investigation: { ...adaptive.investigation, messages: ["My car makes a hollow hoot at low speed.", "It happens after lifting off the throttle."] } } });
+      expect(await unfamiliar.json()).toMatchObject({ assessment: { mode: "BOUNDED_PROVIDER", providerEligible: true } });
+      const otherTenant = await page.request.post(endpoint, { headers, data: { ...adaptive, organizationId: randomUUID() } });
+      expect(otherTenant.status()).toBe(403);
+    }
     const oneNote = await page.request.post(endpoint, { headers, data: { organizationId, mode: "ACTUATOR_NOTE", note: "Both readouts say closed." } });
     expect(await oneNote.json()).toMatchObject({ providerRequests: 0, result: { suggestedRole: "UNKNOWN", followUp: expect.stringContaining("originate") } });
     expect(await db.enterpriseRecoveryAgentRun.count({ where: { organizationId } })).toBe(0);
@@ -229,3 +241,25 @@ test("a scoped sandbox partner can submit a structured capture with its own cred
     await db.$disconnect();
   }
 });
+
+for (const width of [320, 1280]) {
+  test(`reseller fitment preview works at ${width}px`, async ({ page, context, baseURL }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: new URL(baseURL!).origin });
+    await page.goto("/developers");
+    await page.getByRole("link", { name: "Test a fitment inquiry" }).click();
+    const preview = page.getByRole("region", { name: "Test a fitment inquiry" });
+    await expect(preview).toContainText("dataset supports fitment");
+    await preview.getByRole("button", { name: "Missing detail" }).click();
+    await expect(preview).toContainText("Confirm the documented vehicle detail");
+    await preview.getByRole("button", { name: "Excluded fit" }).click();
+    await expect(preview.getByRole("button", { name: "Excluded fit" })).toHaveAttribute("aria-pressed", "true");
+    await preview.getByText("API response fields").click();
+    await expect(preview.locator("pre").first()).toContainText("synthetic-explicit-488-pad-exclusion");
+    await preview.getByText("Server request", { exact: true }).click();
+    await preview.getByRole("button", { name: "Copy request" }).click();
+    await expect(preview.getByRole("status")).toHaveText("Copied");
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("2018 Ferrari 488 GTB");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
+  });
+}

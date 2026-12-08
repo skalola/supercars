@@ -1,0 +1,34 @@
+[
+  {
+    "subject": "A1",
+    "inquiry": "A machinist measured one cylinder bore along the thrust axis at three heights: 86.070 mm at the top of ring travel, 86.038 mm midway and 86.020 mm at the bottom. The supplied taper limit is 0.040 mm. What taper do these readings show, and what additional measurement would you need to evaluate out-of-round at the top?"
+  },
+  {
+    "subject": "A2",
+    "inquiry": "At steady cruise in the same gear, the controller requests zero torque-converter clutch slip. Simultaneous scan readings show engine speed of 2,080 rpm, turbine speed of 1,910 rpm and output speed of 1,300 rpm. How much converter slip is observed, and what does that tell you about the zero-slip request?"
+  },
+  {
+    "subject": "A3",
+    "inquiry": "My manual shifts smoothly with the engine off. At a standstill with the engine running, first is hard to engage and reverse grinds even after I hold the clutch down for ten seconds. Pedal travel looks normal. Which clutch condition best explains both observations, and what would you measure before recommending a clutch kit?"
+  },
+  {
+    "subject": "A4",
+    "inquiry": "There's play at the right front wheel during a steering linkage check. During small steering reversals, the outer tie-rod stud and knuckle start moving together, but the outer socket housing moves before the stud. The housing is secure on the rod and the stud is tight in the knuckle. Where does the observed lost motion occur?"
+  },
+  {
+    "subject": "A5",
+    "inquiry": "On a roller brake tester, peak front brake forces are 3.2 kN left and 2.4 kN right. The supplied procedure defines imbalance as the difference divided by the higher force, with a maximum of 20%. Does this axle meet that criterion, and can these readings alone identify a faulty caliper?"
+  },
+  {
+    "subject": "A6",
+    "inquiry": "My rear defogger barely warms up. With the grid switched on, battery-post voltage is 13.9 V. Relative to the negative battery post, the grid feed terminal is at 13.7 V and its ground terminal is at 3.1 V. How much voltage is across the grid, and which side of the wiring accounts for most of the loss?"
+  },
+  {
+    "subject": "A7",
+    "inquiry": "With manual fan control, the cabin blower works on high but stops at every lower setting. Two wiring layouts were used for this model year. I haven't identified which one this car has. What vehicle-specific information would you get before choosing the next electrical test or ordering a part?"
+  },
+  {
+    "subject": "A8",
+    "inquiry": "No fault code. A port-injected gasoline engine loses power under load. During the hesitation the specified rail pressure relative to manifold pressure is 300 kPa, but the measured differential falls to 185 kPa. The fuel pump command increases. What does that establish about delivery, and what check would help distinguish a pump power-supply problem from a hydraulic restriction?"
+  }
+]

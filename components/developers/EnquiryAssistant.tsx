@@ -87,6 +87,7 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
   const localHistory = (opened[organizationId] ?? []).filter((entry) => !serverHistory.some(({ id }) => id === entry.id));
   const history = [...serverHistory.filter(({ pinned }) => pinned), ...localHistory, ...serverHistory.filter(({ pinned }) => !pinned)].slice(0, 20);
   const [message, setMessage] = useState(sampleDraft ?? "");
+  const [noteStatus, setNoteStatus] = useState("");
   const [busy, setBusy] = useState(false);
   const [submitted, setSubmitted] = useState("");
   const [drawer, setDrawer] = useState(false);
@@ -141,6 +142,35 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
     } finally { setBusy(false); }
   }
 
+  async function addNote(files: FileList) {
+    if (busy) return;
+    const file = files[0];
+    if (files.length !== 1 || !/\.txt$/i.test(file.name) || file.size > 8192) {
+      setNoteStatus("Choose one plain-text (.txt) note under 8 KB.");
+      return;
+    }
+    const field = composer.current;
+    const original = field?.value;
+    const limit = field?.maxLength ?? 0;
+    try {
+      const note = (await file.text()).trim();
+      if (!field || field !== composer.current || original !== field.value) {
+        setNoteStatus("The draft changed while the note was loading. Attach it again.");
+        return;
+      }
+      const draft = [original?.trim(), note].filter(Boolean).join("\n\n");
+      if (!note || /[\u0000\uFFFD]/.test(note) || draft.length > limit) {
+        setNoteStatus(`Add a readable, nonempty text note that fits within the ${limit}-character inquiry limit.`);
+        return;
+      }
+      setMessage(draft);
+      setNoteStatus("Note added to the draft. Review it before sending.");
+      field.focus();
+    } catch {
+      setNoteStatus("The note could not be read. Try a different text file.");
+    }
+  }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy || !message.trim()) return;
@@ -150,6 +180,7 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
       : undefined;
     setBusy(true);
     setSubmitted(message.trim());
+    setNoteStatus("");
     setError("");
     try {
       const revision = conversation?.datasetRevision.id ?? selectedDatasetId ?? (demo ? await prepareAssistantDemo(organizationId) : undefined);
@@ -343,7 +374,17 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
             <span aria-hidden="true">🚗</span> {conversation.vehicle.mode === "MODEL" ? vehicleLabel(conversation.vehicle)
               : conversation.vehicle.identity ? vehicleLabel(conversation.vehicle.identity) : `VIN ending ${conversation.vehicle.vin.slice(-6)}`}
           </p>}
-          <div className="assistant-input">
+          <div
+            className="assistant-input"
+            onDragOver={(event) => {
+              if (event.dataTransfer.types.includes("Files")) event.preventDefault();
+            }}
+            onDrop={(event) => {
+              if (!event.dataTransfer.files.length) return;
+              event.preventDefault();
+              void addNote(event.dataTransfer.files);
+            }}
+          >
             <textarea ref={composer} aria-label={clarifying ? "Your clarification" : "Ask about a part"} placeholder={clarifying ? "Paste the customer’s reply…" : "Paste a customer’s inquiry, VIN, or part number."} value={message} required maxLength={last ? 500 : 1000} onChange={(event) => setMessage(event.target.value)} onKeyDown={(event) => {
               if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
                 event.preventDefault();
@@ -352,9 +393,19 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
             }} />
             <button aria-label="Submit inquiry" type="submit" disabled={busy || !message.trim() || (!conversation && !selectedDatasetId && !demo)}>Send</button>
           </div>
-
-
-
+          <label className="assistant-note-input">
+            Add a .txt note or drop it into the inquiry
+            <input
+              type="file"
+              accept=".txt,text/plain"
+              disabled={busy}
+              onChange={(event) => {
+                if (event.target.files?.length) void addNote(event.target.files);
+                event.target.value = "";
+              }}
+            />
+          </label>
+          <p className="assistant-note-status" role="status">{noteStatus}</p>
         </form>
       </section>
       {evidence && conversation && <aside className="assistant-evidence" aria-label="Inquiry evidence">

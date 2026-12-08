@@ -1,0 +1,34 @@
+[
+  {
+    "subject": "A1",
+    "inquiry": "Piston skirt reads 82.440 mm at the specified gauge point. Bore at its matching point is 82.495 mm. The build sheet calls for 0.040–0.060 mm diametral clearance. Where does this piston and bore pair land?"
+  },
+  {
+    "subject": "A2",
+    "inquiry": "In Drive at hot idle, the line pressure gauge reads 710 kPa. The service sheet for this transmission says 650–740 kPa in Drive and 800–900 kPa in Reverse at hot idle. Does the gauge reading pass the Drive check?"
+  },
+  {
+    "subject": "A3",
+    "inquiry": "At the vibration peak the propshaft was doing 1,860 rpm. One pulse per revolution of that shaft would show up at what frequency?"
+  },
+  {
+    "subject": "A4",
+    "inquiry": "Alignment printout in degrees: left front toe +0.18, right front toe -0.07. The spec on this sheet is for total front toe, +0.05 to +0.15. Are we inside it?"
+  },
+  {
+    "subject": "A5",
+    "inquiry": "Six equally spaced micrometer readings on this rotor ran from 24.382 to 24.404 mm, measured at one radius. The specified maximum thickness variation is 0.015 mm. How far over or under are we?"
+  },
+  {
+    "subject": "A6",
+    "inquiry": "Across the solenoid, consecutive raw voltage samples during the event were at 0 ms, 2 ms, 8 ms and 9 ms. Could the logger have missed a 4 ms dip?"
+  },
+  {
+    "subject": "A7",
+    "inquiry": "Shop test card for these exact conditions calls for 5 to 9 °C at the center vent. My calibrated probe there stabilized at 11 °C. How does that compare, and does this reading identify the failed component?"
+  },
+  {
+    "subject": "A8",
+    "inquiry": "On the same warmed-up bank the misfire counter gained 12 counts in 20 seconds at idle and 18 counts in 60 seconds at steady speed. Which test had the higher count rate per second?"
+  }
+]

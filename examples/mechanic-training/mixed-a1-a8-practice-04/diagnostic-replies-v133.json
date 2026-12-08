@@ -1,0 +1,115 @@
+{
+  "revision": "consumer-investigation-routing-v133",
+  "formSha256": "71877b7e0b0bf807b3bfd3c7daf70992fbfcebfcae577839fe3a0d588c273a35",
+  "results": [
+    {
+      "id": "A1-outlet-only",
+      "inquiry": "Cylinder 2 was held at compression TDC for a leak-down test. Air escaped from the tailpipe. Which sealing path would you investigate first?",
+      "owner": {
+        "text": "Check exhaust valve sealing\nAir reaching the exhaust directs attention to the exhaust valve and its seat.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Check exhaust valve sealing\nAir reaching the exhaust directs attention to the exhaust valve and its seat.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "A1-outlet-format",
+      "inquiry": "Leak-down on cylinder 2 at compression TDC. Air escaped from the tailpipe. Which sealing path should we investigate?",
+      "owner": {
+        "text": "Check exhaust valve sealing\nAir reaching the exhaust directs attention to the exhaust valve and its seat.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Check exhaust valve sealing\nAir reaching the exhaust directs attention to the exhaust valve and its seat.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "A4-road",
+      "inquiry": "The car pulled left on a level road. We crossed the front tires. The second pass was on the opposite road crown. Now it pulls right. What can we conclude?",
+      "owner": {
+        "text": "The road slope changed between runs\nThe pull was left before the exchange and right afterward. Road slope and tire position both changed, so this comparison cannot isolate a tire.\nWhat did the shop observe before and after the exchange on the same level stretch?",
+        "questions": [
+          "What did the shop observe before and after the exchange on the same level stretch?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The pull was left before the exchange and right afterward. Road slope and tire position both changed, so this comparison cannot isolate a tire. What did the shop observe before and after the exchange on the same level stretch?",
+        "questions": [
+          "What did the shop observe before and after the exchange on the same level stretch?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "A7-airflow",
+      "inquiry": "We aimed a shop fan at the condenser. Engine speed stayed the same. Head pressure dropped. The vent got cooler. What should we check first?",
+      "owner": {
+        "text": "Check condenser airflow at low vehicle speed\nAdded airflow lowered both high-side pressure and vent temperature. Check actual fan operation, speed and direction against fan command, and inspect the condenser for blocked airflow. This test alone establishes neither refrigerant quantity nor a failed fan.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Check condenser airflow at low vehicle speed\nAdded airflow lowered both high-side pressure and vent temperature. Check actual fan operation, speed and direction against fan command, and inspect the condenser for blocked airflow. This test alone establishes neither refrigerant quantity nor a failed fan.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "A8-conditional",
+      "inquiry": "On a warm MAF-equipped petrol engine in closed loop, combined fuel trim on bank 1 was +22% at idle and +3% at steady 2500 rpm. What can we conclude?",
+      "owner": {
+        "text": "Investigate unmetered intake air at idle\nTotal correction was 22% at idle and 3% at 2500 RPM. Correction fell by 19 percentage points. If the difference exceeds normal variation for this vehicle, a vacuum leak downstream of the MAF can admit air that makes up a greater share of total airflow at idle. Confirm the change is repeatable and inspect or leak-test the intake using the vehicle procedure before selecting a part.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Investigate unmetered intake air at idle\nTotal correction was 22% at idle and 3% at 2500 RPM. Correction fell by 19 percentage points. If the difference exceeds normal variation for this vehicle, a vacuum leak downstream of the MAF can admit air that makes up a greater share of total airflow at idle. Confirm the change is repeatable and inspect or leak-test the intake using the vehicle procedure before selecting a part.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "A1-clearance-setup",
+      "inquiry": "Both were measured cold at the specified gauge points. Piston skirt is 82.440 mm and bore is 82.495 mm. The manual allows 0.040 to 0.060 mm diametral clearance. Where does this pair land?",
+      "owner": {
+        "text": "0.055 mm diametral clearance\nBore diameter 82.495 minus piston skirt diameter 82.44 gives 0.055 mm. This is within the supplied 0.04 to 0.06 mm range.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "0.055 mm diametral clearance\nBore diameter 82.495 minus piston skirt diameter 82.44 gives 0.055 mm. This is within the supplied 0.04 to 0.06 mm range.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "A4-toe-subtask",
+      "inquiry": "Positive means toe-in. RF -0.07°, LF +0.18°. What's the front total toe?",
+      "owner": {
+        "text": "0.11 degrees toe-in\nThe front right reads -0.07° and the front left reads 0.18°. Their signed sum is 0.11°.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "0.11 degrees toe-in\nThe front right reads -0.07° and the front left reads 0.18°. Their signed sum is 0.11°.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    }
+  ]
+}

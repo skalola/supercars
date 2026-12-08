@@ -1,0 +1,97 @@
+[
+  {
+    "subject": "A1",
+    "question": "On an engine with a full-flow oil filter and an open filter bypass, why can oil still reach the bearings even though the element is plugged?",
+    "page": 228,
+    "section": "8-13",
+    "passageHash": "3e4787cf1edf1943a9a65e077c5df379cb18c3848bc7e4bdca54a7bee20e2854",
+    "criterion": "Explain the alternate path around the clogged element and continued oil supply.",
+    "checks": [
+      "bypass|without passing through",
+      "oil (?:supply|to circulate)|oil flow|lubricat"
+    ]
+  },
+  {
+    "subject": "A2",
+    "question": "An automatic transmission's valve body receives a change in throttle and road speed. What physical output of the valve body changes gear ratio?",
+    "page": 473,
+    "section": "23-3",
+    "passageHash": "ad85869bf91bcec1720609550293123bcf8dbadf09f1d36e610c742ae6d1b3dc",
+    "criterion": "Identify routed hydraulic pressure and the holding/applying elements.",
+    "checks": [
+      "hydraulic pressure|pressuriz",
+      "locking devices|clutch|bands"
+    ]
+  },
+  {
+    "subject": "A3",
+    "question": "The axle moves in an arc and the distance to the gearbox changes. Which motion of the propeller shaft slip joint accommodates that change?",
+    "page": 554,
+    "section": "28-2",
+    "passageHash": "fc21b45cf0ae94408b1b052a1dca65f9b566736e755cbaf1e850987de9f33801",
+    "criterion": "Attribute longitudinal sliding or telescoping to the slip joint.",
+    "checks": [
+      "telescop|slid|length"
+    ]
+  },
+  {
+    "subject": "A4",
+    "question": "A caster measurement is described as rearward steering-axis tilt. Viewed from which direction is that tilt defined, and how does caster affect the steering after a turn?",
+    "page": 642,
+    "section": "33-18",
+    "passageHash": "155c98f2a7af4150fbd94112e11b5bcd49b5daec9c9b0989fea46ce920aa1400",
+    "criterion": "Side view and tendency to recenter.",
+    "checks": [
+      "side",
+      "straight ahead|self.center|return"
+    ]
+  },
+  {
+    "subject": "A5",
+    "question": "A drum brake wheel cylinder receives hydraulic pressure. What should happen to its opposed pistons and shoes?",
+    "page": 669,
+    "section": "34-24",
+    "passageHash": "6672ac30097e9b04e4e29495e4251bcc5ea4f52f4917cd2f8f793514fb23683f",
+    "criterion": "Connect hydraulic pressure to pistons pushing shoes outward to the drum.",
+    "checks": [
+      "piston",
+      "outward|opposite directions",
+      "drum"
+    ]
+  },
+  {
+    "subject": "A6",
+    "question": "Two accessory lamps are wired in parallel across a supply. Under ideal wiring conditions, what voltage should each branch receive?",
+    "page": 278,
+    "section": "11-12",
+    "passageHash": "1619230f3fda97b1c838771884c815e8e1f3975e7e33faca100740bd6942b71d",
+    "criterion": "Each branch receives the full source voltage.",
+    "checks": [
+      "full voltage|source voltage|supply voltage|same voltage"
+    ]
+  },
+  {
+    "subject": "A7",
+    "question": "Across an A/C evaporator, cabin air gets colder. Which way is heat going between the air and the refrigerant?",
+    "page": 716,
+    "section": "37-3",
+    "passageHash": "248bba97ae4bb07e186c9da276d763c953daab1733618f9658ca10bfb5570e8a",
+    "criterion": "Heat passes from the air into the refrigerant.",
+    "checks": [
+      "absorb.{0,35}heat|heat (?:flows|moves|passes|transfers)",
+      "air"
+    ]
+  },
+  {
+    "subject": "A8",
+    "question": "A carbureted engine hesitates only on a sudden throttle opening. What transient mixture change is the accelerator pump designed to prevent, and how?",
+    "page": 131,
+    "section": "4-17",
+    "passageHash": "901533c1d9a408973bf83b2f503bab2b0e55ebcba92a8a7c444751ffc93bc612",
+    "criterion": "Explain transient lean mixture and brief enrichment; no diagnosis from timing alone.",
+    "checks": [
+      "lean",
+      "inject|charge of (?:fuel|gasoline)|squirt"
+    ]
+  }
+]

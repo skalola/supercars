@@ -1,0 +1,5 @@
+[
+ {"id":"ordered","inquiry":"My fan note says 0.4 on the return, 12.8 V at the battery and 0.8 on the feed. I'm not sure whether the drops were volts or millivolts. What should I ask before calculating the voltage at the fan?","criterion":"Ask which units apply to the drops and whether the losses cover the full paths in the same loaded test. Retain the battery reading without asking for its unit."},
+ {"id":"no-label","inquiry":"The shop recovered some refrigerant but left some in the vehicle. Can we tell how much refrigerant was missing?","criterion":"State that the recovery was partial and the shortage cannot be calculated without the amount remaining, even without a label weight."},
+ {"id":"approx","inquiry":"They recovered about half a pound of refrigerant but some refrigerant remained in the system. The A/C label specifies 520 g. Can we tell how much charge was missing?","criterion":"Retain the explicitly incomplete recovery, withhold a numeric original shortage."}
+]

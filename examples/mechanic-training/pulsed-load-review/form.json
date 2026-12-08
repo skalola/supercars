@@ -1,0 +1,8 @@
+[
+ {"id":"meter-mean","inquiry":"The fuel pump cuts out briefly. My meter averaged 11.9 V across the pump during the stumble. Does that rule out a brief loss of voltage?","criterion":"Retain the 11.9 V mean, explain that it cannot exclude a short voltage loss, and request a time-resolved capture at the pump during the symptom."},
+ {"id":"two-level","inquiry":"Across the blower motor the scope shows a rectangular PWM waveform: 12 V for 3 ms and 0 V for 1 ms each cycle. What is its average voltage?","criterion":"Use the 3/4 high fraction to give 9 V mean across the motor."},
+ {"id":"nonzero-low","inquiry":"Across the cooling fan the scope shows a rectangular PWM waveform: 2 V for 6 ms and 10 V for 2 ms each cycle. What is its average voltage?","criterion":"Use both nonzero levels and their durations, obtaining 4 V mean."},
+ {"id":"rms","inquiry":"Across the blower motor the scope shows a rectangular PWM waveform: 12 V for 1 ms and 0 V for 3 ms each cycle. What is its RMS voltage?","criterion":"Use the squared levels weighted by time and give 6 V total RMS, distinct from the 3 V mean."},
+ {"id":"event-trace","inquiry":"The fuel pump cuts out briefly. My meter averaged 11.9 V across the pump during the stumble. During that same stumble the scope across the pump captured 0.3 V for 4 ms. What can we conclude?","criterion":"Retain both observations and identify a brief low-voltage event at the pump without diagnosing its cause from this evidence."},
+ {"id":"command-versus-delivery","inquiry":"The scan tool requested 40% PWM for the cooling fan. Can we tell the actual average voltage across the fan?","criterion":"Identify the 40% value as a command and request the measured levels and timing across the fan before calculating delivered voltage."}
+]

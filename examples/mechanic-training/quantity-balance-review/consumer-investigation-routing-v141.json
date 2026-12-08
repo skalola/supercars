@@ -1,0 +1,119 @@
+{
+  "revision": "consumer-investigation-routing-v141",
+  "sha256": "7fbaa391bc71cc6ba5871b332e3f7d0cddaa441cc0f963eaf19dd6d8ce6bcb17",
+  "results": [
+    {
+      "id": "feed",
+      "inquiry": "In the same loaded test the battery posts read 13 V. Motor negative to battery negative drops 150 mV. Battery positive to motor positive drops 1.25 V. Which side loses more and what voltage is left across the motor?",
+      "owner": {
+        "text": "11.6 V across the motor\nThe feed (positive) side loses more voltage. The battery supplied 13 V. Subtracting 1.25 V on the feed and 0.15 V on the return leaves 11.6 V at the motor under this load. Compare the losses with the vehicle's limits before judging a connection or the motor.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "11.6 V across the motor\nThe feed (positive) side loses more voltage. The battery supplied 13 V. Subtracting 1.25 V on the feed and 0.15 V on the return leaves 11.6 V at the motor under this load. Compare the losses with the vehicle's limits before judging a connection or the motor.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "equal",
+      "inquiry": "In one loaded test the battery posts read 12 V. Battery positive to motor positive drops 500 mV; motor negative to battery negative drops 0.5 V. Which path loses more voltage?",
+      "owner": {
+        "text": "11 V across the motor\nThe feed and return lose equal voltage. The battery supplied 12 V. Subtracting 0.5 V on the feed and 0.5 V on the return leaves 11 V at the motor under this load. Compare the losses with the vehicle's limits before judging a connection or the motor.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "11 V across the motor\nThe feed and return lose equal voltage. The battery supplied 12 V. Subtracting 0.5 V on the feed and 0.5 V on the return leaves 11 V at the motor under this load. Compare the losses with the vehicle's limits before judging a connection or the motor.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "timing",
+      "inquiry": "The battery posts read 12.4 V. Battery positive to motor positive drops 0.4 V; motor negative to battery negative drops 0.9 V. How much voltage reaches the motor?",
+      "owner": {
+        "text": "Confirm the loaded test\nThe meter locations and all three voltages are supplied.\nWere all three readings taken under the same steady load?",
+        "questions": [
+          "Were all three readings taken under the same steady load?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The meter locations and all three voltages are supplied. Were all three readings taken under the same steady load?",
+        "questions": [
+          "Were all three readings taken under the same steady load?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "over",
+      "inquiry": "The vehicle label specifies 0.50 kg. The shop recovered 560 grams of refrigerant. Recovery was complete. How does the charge compare with the label?",
+      "owner": {
+        "text": "60 g above the label\nWith complete recovery, compare the measured 560 g with the specified 500 g. The system held more refrigerant than specified. Mass alone cannot locate a leak or establish compressor performance.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "60 g above the label\nWith complete recovery, compare the measured 560 g with the specified 500 g. The system held more refrigerant than specified. Mass alone cannot locate a leak or establish compressor performance.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "partial",
+      "inquiry": "The shop recovered 300 g of refrigerant. The label calls for 520 g. Recovery was incomplete. Does that prove the system was short?",
+      "owner": {
+        "text": "Only part of the charge was recovered\nThe shop recovered 300 g against a label value of 520 g. A partial recovery cannot establish the charge that was in the vehicle.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Only part of the charge was recovered\nThe shop recovered 300 g against a label value of 520 g. A partial recovery cannot establish the charge that was in the vehicle.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "missing",
+      "inquiry": "The shop recovered 0.45 kg of refrigerant. The label calls for 500 g. How much was the system short?",
+      "owner": {
+        "text": "Confirm recovery was complete\nThe shop recovered 450 g against a label value of 500 g. A partial recovery cannot establish the charge that was in the vehicle.\nDid the shop document complete refrigerant recovery?",
+        "questions": [
+          "Did the shop document complete refrigerant recovery?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The shop recovered 450 g against a label value of 500 g. A partial recovery cannot establish the charge that was in the vehicle. Did the shop document complete refrigerant recovery?",
+        "questions": [
+          "Did the shop document complete refrigerant recovery?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "equal-mass",
+      "inquiry": "Recovery was complete. The label calls for 475 g. The shop recovered 0.475 kg of refrigerant. Does this prove the compressor is healthy?",
+      "owner": {
+        "text": "Recovered mass matches the label\nWith complete recovery, compare the measured 475 g with the specified 475 g. The two reported masses agree. Mass alone cannot locate a leak or establish compressor performance.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Recovered mass matches the label\nWith complete recovery, compare the measured 475 g with the specified 475 g. The two reported masses agree. Mass alone cannot locate a leak or establish compressor performance.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    }
+  ]
+}

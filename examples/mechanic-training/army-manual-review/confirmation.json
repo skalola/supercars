@@ -1,0 +1,10 @@
+[
+  {"subject":"A1","inquiry":"An engine overheats at idle. Both radiator hoses get hot, but temperature drops when an external fan blows through the radiator. Which side of the heat exchanger deserves attention first, and does this prove the thermostat failed?"},
+  {"subject":"A2","inquiry":"The gearbox slips only on one upshift. The main line gauge stays in range throughout it. Does that reading establish that the individual apply piston held its required pressure? Explain which pressure observation is still missing."},
+  {"subject":"A3","inquiry":"On a turn the outside tire follows a longer path. With matching tires and good traction, what must an open differential let the two axle shafts do while it transmits drive?"},
+  {"subject":"A4","inquiry":"Both ends of a tie rod are intact, but its adjustment sleeve was turned. Which wheel alignment measurement changes directly, and can static camber tell us the result?"},
+  {"subject":"A5","inquiry":"Two front brake discs each have the same average thickness. Only the left disc has repeatable thickness differences around its circumference. What comparison should determine whether the left disc exceeds its thickness-variation limit?"},
+  {"subject":"A6","inquiry":"My starter turns slowly. During cranking a meter shows 1.3 V between the battery negative post and the starter case. What path does that reading describe, and would moving one probe to the engine block under the same load help localize the loss?"},
+  {"subject":"A7","inquiry":"The cabin blower sounds normal, but very little air reaches any outlet. A shop measures a large pressure drop across the cabin filter with the fan running. Which restriction does that localize, and would adding refrigerant correct the airflow problem?"},
+  {"subject":"A8","inquiry":"A misfire repeatedly moves to the other cylinder when two ignition coils are exchanged; plugs and injectors remained in place. What causal inference does the swap support, and which other components did this comparison leave in place?"}
+]

@@ -1,0 +1,135 @@
+{
+  "revision": "consumer-investigation-routing-v135",
+  "formSha256": "8fd0185b579bd3dbbe2967a9cd04a4b8d1a1739b0a20667b1a325f0aff36185e",
+  "capturedAt": "2026-12-05T20:04:29.496Z",
+  "results": [
+    {
+      "subject": "A1",
+      "inquiry": "Leak-down on cylinder 6 at compression TDC. Air was loudest at the oil filler. Which sealing path should we investigate?",
+      "owner": {
+        "text": "Check piston and cylinder sealing\nSome air can pass the rings normally. Excess leakage here points toward the rings, piston or cylinder wall.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Check piston and cylinder sealing\nSome air can pass the rings normally. Excess leakage here points toward the rings, piston or cylinder wall.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A2",
+      "inquiry": "Line pressure in Reverse at hot idle was 780 kPa. The service sheet gives 650 to 720 kPa in Drive and 810 to 880 kPa in Reverse at hot idle. Is the gauge reading in range?",
+      "owner": {
+        "text": "Line pressure is below the supplied reverse range\nThe idle reading was 780 kPa. At hot idle, the supplied reverse row spans 810 to 880 kPa. This grades the selected range at hot idle only.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Line pressure is below the supplied reverse range\nThe idle reading was 780 kPa. At hot idle, the supplied reverse row spans 810 to 880 kPa. This grades the selected range at hot idle only.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A3",
+      "inquiry": "Driveshaft speed is 2,460 rpm. At one vibration cycle per shaft revolution, what frequency would you expect in Hz?",
+      "owner": {
+        "text": "41 Hz at first order\nOne event per shaft revolution at 2460 rpm gives 2460 / 60 = 41 cycles per second. This predicts a frequency, without identifying its cause.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "41 Hz at first order\nOne event per shaft revolution at 2460 rpm gives 2460 / 60 = 41 cycles per second. This predicts a frequency, without identifying its cause.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A4",
+      "inquiry": "The truck pulled right on a flat lane. We crossed the front tires. Now it pulls left on the same lane. Both front tire pressures were corrected between passes. Can we conclude which tire is causing the pull?",
+      "owner": {
+        "text": "Separate the wheel exchange from other changes\nThe pull was right before the exchange and left afterward. The tire pressure also changed during the test. The front wheel positions changed as well. The comparison cannot isolate a tire.\nWith the tire pressure held at specification, which way did it pull before and after a permitted exchange on the same level stretch?",
+        "questions": [
+          "With the tire pressure held at specification, which way did it pull before and after a permitted exchange on the same level stretch?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The pull was right before the exchange and left afterward. The tire pressure also changed during the test. The front wheel positions changed as well. The comparison cannot isolate a tire. With the tire pressure held at specification, which way did it pull before and after a permitted exchange on the same level stretch?",
+        "questions": [
+          "With the tire pressure held at specification, which way did it pull before and after a permitted exchange on the same level stretch?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A5",
+      "inquiry": "At the same radius the measured rotor thickness ranged from 25.152 to 25.160 mm. The maximum allowed thickness variation is 0.012 mm. How much margin is there?",
+      "owner": {
+        "text": "0.008 mm, within range, 0.004 mm below the maximum\nMaximum minus minimum thickness (25.16 − 25.152) is 0.008 mm. The supplied limits are 0 to 0.012 mm. This checks thickness variation. Runout and minimum service thickness require their own measurements.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "0.008 mm, within range, 0.004 mm below the maximum\nMaximum minus minimum thickness (25.16 − 25.152) is 0.008 mm. The supplied limits are 0 to 0.012 mm. This checks thickness variation. Runout and minimum service thickness require their own measurements.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A6",
+      "inquiry": "The recorder was set to 8 kHz for the headlamp voltage channel. Could it have missed a 1 ms dip?",
+      "owner": {
+        "text": "Check the saved channel timing\nThe recorder setting corresponds to a nominal 0.125 ms interval. The actual spacing and any gaps on the saved headlamp channel are unknown.\nWhat were the consecutive raw voltage sample timestamps across the headlamp during the symptom?",
+        "questions": [
+          "What were the consecutive raw voltage sample timestamps across the headlamp during the symptom?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The recorder setting corresponds to a nominal 0.125 ms interval. The actual spacing and any gaps on the saved headlamp channel are unknown. What were the consecutive raw voltage sample timestamps across the headlamp during the symptom?",
+        "questions": [
+          "What were the consecutive raw voltage sample timestamps across the headlamp during the symptom?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A7",
+      "inquiry": "At the center vent we measured 8 °C. The shop test card for these conditions lists 4 to 8 °C at the center vent. Is this reading within range?",
+      "owner": {
+        "text": "8 °C, within range, at the maximum\nThe measured outlet temperature is 8 °C. The supplied limits are 4 to 8 °C. This checks cooling performance under the stated conditions. A vent temperature alone cannot identify the failed component.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "8 °C, within range, at the maximum\nThe measured outlet temperature is 8 °C. The supplied limits are 4 to 8 °C. This checks cooling performance under the stated conditions. A vent temperature alone cannot identify the failed component.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A8",
+      "inquiry": "At steady cruise the misfire counter gained 21 counts in 70 seconds. At idle it gained 9 counts in 15 seconds. Which time interval had the higher rate per second?",
+      "owner": {
+        "text": "Higher count rate at idle\nAt steady cruise, 21 / 70 s = 0.3 counts per second. At idle, 9 / 15 s = 0.6 counts per second. A per-revolution comparison would also need engine revolutions in each window.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Higher count rate at idle\nAt steady cruise, 21 / 70 s = 0.3 counts per second. At idle, 9 / 15 s = 0.6 counts per second. A per-revolution comparison would also need engine revolutions in each window.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    }
+  ]
+}

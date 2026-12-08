@@ -1,0 +1,24 @@
+import Link from "next/link";
+import { auth } from "@/auth";
+import { getIntegrationConsole } from "@/lib/enterprise/integration-console";
+
+export const dynamic = "force-dynamic";
+
+export default async function IntegrationCenterPage() {
+  const session = await auth();
+  if (!session?.user?.id) return <main className="developer-main"><section className="developer-heading"><p className="developer-kicker">Integration center</p><h1>Sign in to inspect integrations.</h1><a className="developer-primary" href="https://supercardash.com/login">Sign in on SupercarDash</a></section></main>;
+  const memberships = await getIntegrationConsole(session.user.id);
+  if (!memberships.length) return <main className="developer-main"><section className="developer-heading"><p className="developer-kicker">Integration center</p><h1>No developer organization is assigned.</h1><p>Integration adapters are administrator-configured and stay disabled until validated.</p><Link href="/developers/docs">Read the integration contract</Link></section></main>;
+  return (
+    <main className="developer-main">
+      <section className="developer-heading"><p className="developer-kicker">Integration center</p><h1>Bounded runs, explicit checkpoints, validated delivery.</h1><p>Adapters and webhook endpoints are administrator-configured. Secrets are never displayed, and no workflow runs until its validation state is active.</p></section>
+      {memberships.map(({ role, organization }) => <section className="developer-console" key={organization.id}>
+        <header><div><p className="developer-kicker">{role}</p><h2>{organization.name}</h2></div><span>{organization.integrationAdapters.length} adapters</span></header>
+        <div className="developer-card-grid">
+          <article className="developer-card"><h3>Adapters</h3>{organization.integrationAdapters.length ? organization.integrationAdapters.map((adapter) => <div className="developer-row" key={adapter.id}><span><strong>{adapter.name}</strong><small>{adapter.workflow} · {adapter.environment}{adapter.webhookUrl ? " · webhook configured" : ""}</small></span><em>{adapter.status}</em></div>) : <p className="developer-muted">No adapters configured.</p>}</article>
+          <article className="developer-card"><h3>Recent bounded runs</h3>{organization.batchRuns.length ? organization.batchRuns.map((run) => <div className="developer-row" key={run.id}><span><strong>{run.workflow}</strong><small>{run.processedCount}/{run.inputCount} processed · {run.failedCount} failed</small></span><em>{run.status}</em></div>) : <p className="developer-muted">No batch runs recorded.</p>}</article>
+        </div>
+      </section>)}
+    </main>
+  );
+}

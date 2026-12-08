@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { aseTaskCoverage } from "@/modules/benchmarking/domain/ase-foundation";
-import { examPrompt, runAseDevelopmentBaseline, selectedExamOption } from "@/modules/benchmarking/domain/ase-exam-baseline";
+import { examPrompt, qualifiedVoltageOption, runAseDevelopmentBaseline, selectedExamOption } from "@/modules/benchmarking/domain/ase-exam-baseline";
 
 const edition = readFileSync("examples/mechanic-training/ase-development-v1.json", "utf8");
 
@@ -44,4 +44,13 @@ test("the development baseline includes unanswered items and keeps untested subj
   const map = aseTaskCoverage();
   assert.deepEqual(new Set(items.map((item: { task: string }) => item.task.slice(0, item.task.lastIndexOf(".")))),
     new Set(map.topics.map(topic => topic.section)));
+});
+
+test("conditional arithmetic is visible without becoming an unconditional selection", () => {
+  const choices: [string, string, string, string] = ["0.2 V", "0.5 V", "0.7 V", "-0.7 V"];
+  assert.equal(qualifiedVoltageOption(["Reported difference: -0.7 V"], choices), "D");
+  assert.equal(selectedExamOption("Reported difference: -0.7 V", choices), null);
+  assert.equal(qualifiedVoltageOption(["Could this be 0.7 V?"], choices), null);
+  assert.equal(qualifiedVoltageOption(["Reported difference: 0.7 V", "Other reading"], choices), null);
+  assert.equal(qualifiedVoltageOption(["Reported difference: 0.7 V"], ["Feed side", "Output side", "0.7 V", "Return side"]), null);
 });

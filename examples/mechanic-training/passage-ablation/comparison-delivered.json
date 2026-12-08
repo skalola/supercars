@@ -1,0 +1,590 @@
+{
+  "formHash": "0be4b4ed6aea549864de68a2ab7c7cdee0500aba9c6a02315cde2735653dc574",
+  "capturedAt": "2026-12-05T23:03:25.533Z",
+  "results": [
+    {
+      "subject": "A1",
+      "normal": {
+        "traces": [
+          "1701516505bdfeb7a9219ef8efff886b9820eb3dc40c8f9dc35062981ff6445a",
+          "1701516505bdfeb7a9219ef8efff886b9820eb3dc40c8f9dc35062981ff6445a"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "Oil Filters\nAll oil in a full-flow system is circulated through the filter before it reaches the engine. When a full-flow system is used, it is necessary to incorporate a bypass valve In the oil filter to allow the oil to circulate through the system without passing through the element in the event that it becomes clogged. This will prevent the oil supply from being cut off to the engine.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §8-13, PDF p. 228",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=228"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §8-13, PDF p. 228",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=228"
+              }
+            ],
+            "text": "Oil Filters\nAll oil in a full-flow system is circulated through the filter before it reaches the engine. When a full-flow system is used, it is necessary to incorporate a bypass valve In the oil filter to allow the oil to circulate through the system without passing through the element in the event that it becomes clogged. This will prevent the oil supply from being cut off to the engine.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "3e4787cf1edf1943a9a65e077c5df379cb18c3848bc7e4bdca54a7bee20e2854",
+          "3e4787cf1edf1943a9a65e077c5df379cb18c3848bc7e4bdca54a7bee20e2854"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "Oil Filters\nWhen a full-flow system is used, it is necessary to incorporate a bypass valve In the oil filter to allow the oil to circulate through the system without passing through the element in the event that it becomes clogged. This will prevent the oil supply from being cut off to the engine.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §8-13, PDF p. 228",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=228"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §8-13, PDF p. 228",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=228"
+              }
+            ],
+            "text": "Oil Filters\nWhen a full-flow system is used, it is necessary to incorporate a bypass valve In the oil filter to allow the oil to circulate through the system without passing through the element in the event that it becomes clogged. This will prevent the oil supply from being cut off to the engine.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A2",
+      "normal": {
+        "traces": [
+          "a3424b9eebf37aebaacfd39f48c05a86559851b6e21fc5b5023b49b5ba75a774",
+          "a3424b9eebf37aebaacfd39f48c05a86559851b6e21fc5b5023b49b5ba75a774"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "Range Control System\nAs the information changes, the valve body changes its line pressure outputs accordingly. For the sake of simplicity, a two- speed transmission will be used to explain the operation of all of the typical components. A hypothetical, automatic transmission hydraulic system will be constructed in this paragraph .",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §23-14, PDF p. 487",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=487"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §23-14, PDF p. 487",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=487"
+              }
+            ],
+            "text": "Range Control System\nAs the information changes, the valve body changes its line pressure outputs accordingly. For the sake of simplicity, a two- speed transmission will be used to explain the operation of all of the typical components. A hypothetical, automatic transmission hydraulic system will be constructed in this paragraph .",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "ad85869bf91bcec1720609550293123bcf8dbadf09f1d36e610c742ae6d1b3dc",
+          "ad85869bf91bcec1720609550293123bcf8dbadf09f1d36e610c742ae6d1b3dc"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "Shifting\nThe hydraulic pressure that actuates these locking devices is controlled by the valve body. The valve body can be thought of as a hydraulic computer that receives signals that indicate vehicle speed, throttle position, and gearshift lever position. Based on this information, the valve body sends hydraulic pressure to the correct locking devices to produce the required gear ratios.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §23-3, PDF p. 473",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=473"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §23-3, PDF p. 473",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=473"
+              }
+            ],
+            "text": "Shifting\nThe hydraulic pressure that actuates these locking devices is controlled by the valve body. The valve body can be thought of as a hydraulic computer that receives signals that indicate vehicle speed, throttle position, and gearshift lever position. Based on this information, the valve body sends hydraulic pressure to the correct locking devices to produce the required gear ratios.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A3",
+      "normal": {
+        "traces": [
+          "d280e64a97e7cf9b38779a8cfc0d4127d6a2f473e30ddc26d41c1fe97ea26f9a",
+          "d280e64a97e7cf9b38779a8cfc0d4127d6a2f473e30ddc26d41c1fe97ea26f9a"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "Slip Joints\nA slip joint consists of a male and female spline, a grease seal, and a lubrication fitting. The male spline is an integral part of the propeller shaft and the female portion is fixed to the universal joint directly behind the transmission or transfer case. As the axle housing moves forward and backward, the slip joint gives freedom of movement in a horizontal direction and yet is capable of transmitting rotary motion.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §28-2, PDF p. 554",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=554"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §28-2, PDF p. 554",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=554"
+              }
+            ],
+            "text": "Slip Joints\nA slip joint consists of a male and female spline, a grease seal, and a lubrication fitting. The male spline is an integral part of the propeller shaft and the female portion is fixed to the universal joint directly behind the transmission or transfer case. As the axle housing moves forward and backward, the slip joint gives freedom of movement in a horizontal direction and yet is capable of transmitting rotary motion.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "fc21b45cf0ae94408b1b052a1dca65f9b566736e755cbaf1e850987de9f33801",
+          "fc21b45cf0ae94408b1b052a1dca65f9b566736e755cbaf1e850987de9f33801"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "Slip Joints\nA device known as a slip joint provides the necessary telescopic action for the propeller shaft.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §28-2, PDF p. 554",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=554"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §28-2, PDF p. 554",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=554"
+              }
+            ],
+            "text": "Slip Joints\nA device known as a slip joint provides the necessary telescopic action for the propeller shaft.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A4",
+      "normal": {
+        "traces": [
+          "155c98f2a7af4150fbd94112e11b5bcd49b5daec9c9b0989fea46ce920aa1400",
+          "155c98f2a7af4150fbd94112e11b5bcd49b5daec9c9b0989fea46ce920aa1400"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "Caster\nCaster is the angle, measured in degrees, that the steering knuckle pivots are tilted forward or backward from the vertical axis when viewed from the side. Caster tends to keep the front wheels pointed straight ahead, making it easier to return the wheels to a straight ahead position after a turn has been made. The principle is the same as that used in tilting the front fork of a bicycle, which makes it possible to ride the bicycle without firmly holding the handlebars.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §33-18, PDF p. 642",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=642"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §33-18, PDF p. 642",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=642"
+              }
+            ],
+            "text": "Caster\nCaster is the angle, measured in degrees, that the steering knuckle pivots are tilted forward or backward from the vertical axis when viewed from the side. Caster tends to keep the front wheels pointed straight ahead, making it easier to return the wheels to a straight ahead position after a turn has been made. The principle is the same as that used in tilting the front fork of a bicycle, which makes it possible to ride the bicycle without firmly holding the handlebars.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "155c98f2a7af4150fbd94112e11b5bcd49b5daec9c9b0989fea46ce920aa1400",
+          "155c98f2a7af4150fbd94112e11b5bcd49b5daec9c9b0989fea46ce920aa1400"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "Caster\nCaster is the angle, measured in degrees, that the steering knuckle pivots are tilted forward or backward from the vertical axis when viewed from the side. Caster tends to keep the front wheels pointed straight ahead, making it easier to return the wheels to a straight ahead position after a turn has been made. The principle is the same as that used in tilting the front fork of a bicycle, which makes it possible to ride the bicycle without firmly holding the handlebars.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §33-18, PDF p. 642",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=642"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §33-18, PDF p. 642",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=642"
+              }
+            ],
+            "text": "Caster\nCaster is the angle, measured in degrees, that the steering knuckle pivots are tilted forward or backward from the vertical axis when viewed from the side. Caster tends to keep the front wheels pointed straight ahead, making it easier to return the wheels to a straight ahead position after a turn has been made. The principle is the same as that used in tilting the front fork of a bicycle, which makes it possible to ride the bicycle without firmly holding the handlebars.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A5",
+      "normal": {
+        "traces": [
+          "6672ac30097e9b04e4e29495e4251bcc5ea4f52f4917cd2f8f793514fb23683f",
+          "6672ac30097e9b04e4e29495e4251bcc5ea4f52f4917cd2f8f793514fb23683f"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "Operation\nThe brake fluid enters each of the wheel cylinders between opposed pistons, making the pistons move the brake shoes outward against the brake-drum. As pressure on the pedal is increased, greater hydraulic pressure is built up within the wheel cylinders and, consequently, greater force is exerted against the ends of the shoes.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §34-24, PDF p. 669",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=669"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §34-24, PDF p. 669",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=669"
+              }
+            ],
+            "text": "Operation\nThe brake fluid enters each of the wheel cylinders between opposed pistons, making the pistons move the brake shoes outward against the brake-drum. As pressure on the pedal is increased, greater hydraulic pressure is built up within the wheel cylinders and, consequently, greater force is exerted against the ends of the shoes.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "6672ac30097e9b04e4e29495e4251bcc5ea4f52f4917cd2f8f793514fb23683f",
+          "6672ac30097e9b04e4e29495e4251bcc5ea4f52f4917cd2f8f793514fb23683f"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "Operation\nThe brake fluid enters each of the wheel cylinders between opposed pistons, making the pistons move the brake shoes outward against the brake-drum. As pressure on the pedal is increased, greater hydraulic pressure is built up within the wheel cylinders and, consequently, greater force is exerted against the ends of the shoes.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §34-24, PDF p. 669",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=669"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §34-24, PDF p. 669",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=669"
+              }
+            ],
+            "text": "Operation\nThe brake fluid enters each of the wheel cylinders between opposed pistons, making the pistons move the brake shoes outward against the brake-drum. As pressure on the pedal is increased, greater hydraulic pressure is built up within the wheel cylinders and, consequently, greater force is exerted against the ends of the shoes.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A6",
+      "normal": {
+        "traces": [
+          "7eea2717e76d17c6f9dc2ea86a33519e44c4b2390b38c1a446bfc01a3afd342a",
+          "7eea2717e76d17c6f9dc2ea86a33519e44c4b2390b38c1a446bfc01a3afd342a"
+        ],
+        "grades": {
+          "owner": false,
+          "partner": false
+        },
+        "replies": {
+          "owner": {
+            "text": "Accessory Items\nWhen the contact points are open (alternator not operating), the field circuit receives current from a lead that passes in series through an indicator lamp that is in parallel with a resistor. The field current will cause the lamp to light. As the alternator begins to produce, the field relay contact points will close, shunting the field circuit directly to battery voltage, causing the indicator lamp to go out.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §13-30, PDF p. 329",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=329"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §13-30, PDF p. 329",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=329"
+              }
+            ],
+            "text": "Accessory Items\nWhen the contact points are open (alternator not operating), the field circuit receives current from a lead that passes in series through an indicator lamp that is in parallel with a resistor. The field current will cause the lamp to light. As the alternator begins to produce, the field relay contact points will close, shunting the field circuit directly to battery voltage, causing the indicator lamp to go out.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "1619230f3fda97b1c838771884c815e8e1f3975e7e33faca100740bd6942b71d",
+          "1619230f3fda97b1c838771884c815e8e1f3975e7e33faca100740bd6942b71d"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "Circuit Configurations\nA parallel circuit consists of two or more resistance units (electrically operated components) connected in separate branches. In a parallel circuit, each component receives full voltage from the source. The following characteristics of parallel circuits are important.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §11-12, PDF p. 278",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=278"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §11-12, PDF p. 278",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=278"
+              }
+            ],
+            "text": "Circuit Configurations\nA parallel circuit consists of two or more resistance units (electrically operated components) connected in separate branches. In a parallel circuit, each component receives full voltage from the source. The following characteristics of parallel circuits are important.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A7",
+      "normal": {
+        "traces": [
+          "ef3a596d8f462289e9a1b74ea474cb380c3d75293a661627aed609ac4783c912",
+          "ef3a596d8f462289e9a1b74ea474cb380c3d75293a661627aed609ac4783c912"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "Evaporator\nThe evaporator is designed to absorb heat from the airstream directed into the driver’s compartment. It is a continuous tube looped back and forth through many cooling fins firmly attached to the tube. The evaporator dehumidifies the air by passing an airstream over the cool fins.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §37-6, PDF p. 720",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=720"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §37-6, PDF p. 720",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=720"
+              }
+            ],
+            "text": "Evaporator\nThe evaporator is designed to absorb heat from the airstream directed into the driver’s compartment. It is a continuous tube looped back and forth through many cooling fins firmly attached to the tube. The evaporator dehumidifies the air by passing an airstream over the cool fins.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "248bba97ae4bb07e186c9da276d763c953daab1733618f9658ca10bfb5570e8a",
+          "248bba97ae4bb07e186c9da276d763c953daab1733618f9658ca10bfb5570e8a"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "Refrigeration Cycle\nAs the low-pressure refrigerant moves through the coils in the evaporator, it absorbs heat from the airstream, therefore producing a cooling effect.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §37-3, PDF p. 716",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=716"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §37-3, PDF p. 716",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=716"
+              }
+            ],
+            "text": "Refrigeration Cycle\nAs the low-pressure refrigerant moves through the coils in the evaporator, it absorbs heat from the airstream, therefore producing a cooling effect.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      }
+    },
+    {
+      "subject": "A8",
+      "normal": {
+        "traces": [
+          "901533c1d9a408973bf83b2f503bab2b0e55ebcba92a8a7c444751ffc93bc612",
+          "901533c1d9a408973bf83b2f503bab2b0e55ebcba92a8a7c444751ffc93bc612"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "High-Speed and High-Speed Enrichment Circuits\nWhen the throttle valve Is suddenly opened, there is a corresponding sudden increase In the speed of the airflow through the carburetor. Because the air is lighter than the gasoline, it will accelerate quicker, causing a very lean mixture to reach the engine for a brief period. This would result in a severe lag In engine performance if not for the accelerator pump circuit. its job is to inject a measured charge of gasoline into the carburetor throat whenever the throttle valve is opened.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §4-17, PDF p. 131",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=131"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §4-17, PDF p. 131",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=131"
+              }
+            ],
+            "text": "High-Speed and High-Speed Enrichment Circuits\nWhen the throttle valve Is suddenly opened, there is a corresponding sudden increase In the speed of the airflow through the carburetor. Because the air is lighter than the gasoline, it will accelerate quicker, causing a very lean mixture to reach the engine for a brief period. This would result in a severe lag In engine performance if not for the accelerator pump circuit. its job is to inject a measured charge of gasoline into the carburetor throat whenever the throttle valve is opened.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      },
+      "supplied": {
+        "traces": [
+          "901533c1d9a408973bf83b2f503bab2b0e55ebcba92a8a7c444751ffc93bc612",
+          "901533c1d9a408973bf83b2f503bab2b0e55ebcba92a8a7c444751ffc93bc612"
+        ],
+        "grades": {
+          "owner": true,
+          "partner": true
+        },
+        "replies": {
+          "owner": {
+            "text": "High-Speed and High-Speed Enrichment Circuits\nWhen the throttle valve Is suddenly opened, there is a corresponding sudden increase In the speed of the airflow through the carburetor. Because the air is lighter than the gasoline, it will accelerate quicker, causing a very lean mixture to reach the engine for a brief period. This would result in a severe lag In engine performance if not for the accelerator pump circuit. its job is to inject a measured charge of gasoline into the carburetor throat whenever the throttle valve is opened.",
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §4-17, PDF p. 131",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=131"
+              }
+            ],
+            "questions": [],
+            "choices": []
+          },
+          "partner": {
+            "sources": [
+              {
+                "label": "TM 9-8000 (1985, Change 1), §4-17, PDF p. 131",
+                "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=131"
+              }
+            ],
+            "text": "High-Speed and High-Speed Enrichment Circuits\nWhen the throttle valve Is suddenly opened, there is a corresponding sudden increase In the speed of the airflow through the carburetor. Because the air is lighter than the gasoline, it will accelerate quicker, causing a very lean mixture to reach the engine for a brief period. This would result in a severe lag In engine performance if not for the accelerator pump circuit. its job is to inject a measured charge of gasoline into the carburetor throat whenever the throttle valve is opened.",
+            "questions": [],
+            "choices": [],
+            "disposition": "ANSWERED"
+          }
+        }
+      }
+    }
+  ]
+}

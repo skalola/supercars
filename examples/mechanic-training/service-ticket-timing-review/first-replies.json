@@ -1,0 +1,142 @@
+{
+  "revision": "consumer-investigation-routing-v117",
+  "formSha256": "42e0c53bec4513f71000693d151b42fef594e432ba5a61186912b24ec72d9bae",
+  "results": [
+    {
+      "id": "suggestion-across-observations",
+      "inquiry": "Our car drifted right on a flat road. My mechanic suggested exchanging the two front tyres at our next appointment. It drifted left on the next pass. What can we conclude?",
+      "owner": {
+        "text": "Confirm what changed between the runs\nThe pull was recorded as right and then left. The ticket recommends exchanging the front wheels. Its completion between the runs has not been established.\nWhich wheels, if any, did the shop actually move between those two runs?",
+        "questions": [
+          "Which wheels, if any, did the shop actually move between those two runs?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The pull was recorded as right and then left. The ticket recommends exchanging the front wheels. Its completion between the runs has not been established. Which wheels, if any, did the shop actually move between those two runs?",
+        "questions": [
+          "Which wheels, if any, did the shop actually move between those two runs?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "customer-authorization",
+      "inquiry": "Pull before L and after R. Both passes on the same flat lane. Customer approved the front tire swap. Can we blame the left tire?",
+      "owner": {
+        "text": "Confirm what changed between the runs\nThe pull was recorded as left and then right. The exchange was authorized. Its completion between the runs has not been established.\nWhich wheels, if any, did the shop actually move between those two runs?",
+        "questions": [
+          "Which wheels, if any, did the shop actually move between those two runs?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The pull was recorded as left and then right. The exchange was authorized. Its completion between the runs has not been established. Which wheels, if any, did the shop actually move between those two runs?",
+        "questions": [
+          "Which wheels, if any, did the shop actually move between those two runs?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "completed-between",
+      "inquiry": "Before R / after L. We used the same flat stretch. The technician recommended swapping FL and FR. Work performed: we crossed FL and FR between the two road tests. What does this isolate?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "move-too-early",
+      "inquiry": "Pull left before and right after. Both checks were on the same level surface. We exchanged RF and LF before both checks. Did that exchange cause the reversal?",
+      "owner": {
+        "text": "The readings cannot isolate the front pair\nThe shop exchanged the wheels before both runs. The pull directions alone cannot identify a tire.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The readings cannot isolate the front pair\nThe shop exchanged the wheels before both runs. The pull directions alone cannot identify a tire.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "undated-completion",
+      "inquiry": "Pull R before and L after. The shop postponed swapping the front tires. Completed work: we exchanged LF with RF. What can we infer about this pull?",
+      "owner": {
+        "text": "Confirm what changed between the runs\nThe pull was recorded as right and then left. The exchange was reported, but its timing relative to the runs is unclear.\nDid that exchange happen between the two recorded runs?",
+        "questions": [
+          "Did that exchange happen between the two recorded runs?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The pull was recorded as right and then left. The exchange was reported, but its timing relative to the runs is unclear. Did that exchange happen between the two recorded runs?",
+        "questions": [
+          "Did that exchange happen between the two recorded runs?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "invoice-only",
+      "inquiry": "The wagon pulled right going in and left coming out. My invoice has a charge for tire rotation but doesn't list starting or ending positions. Which tire is pulling?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "recommended-electrical-check",
+      "inquiry": "I measured zero volts across a blower ground wire with the blower off. The advisor recommends repeating the check with the blower running. Does the zero reading clear the ground?",
+      "owner": {
+        "text": "Repeat the voltage-drop test under load\nA zero reading across the ground wire without operating current cannot establish its current-carrying capacity. Measure voltage drop across the same ground wire while the circuit carries its prescribed operating load and compare with the applicable limit.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Repeat the voltage-drop test under load\nA zero reading across the ground wire without operating current cannot establish its current-carrying capacity. Measure voltage drop across the same ground wire while the circuit carries its prescribed operating load and compare with the applicable limit.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "deferred-brakes",
+      "inquiry": "The rotor is stamped 24 mm minimum. Thickness readings were 24.15, 23.91 and 24.1 mm. The owner deferred replacing the rotor. Does the rotor meet the thickness limit?",
+      "owner": {
+        "text": "Below minimum by 0.09 mm\nThe thinnest measured point is 23.91 mm against a minimum of 24 mm. This comparison covers the sampled points only.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "Below minimum by 0.09 mm\nThe thinnest measured point is 23.91 mm against a minimum of 24 mm. This comparison covers the sampled points only.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+[
+ {"id":"reordered-units","inquiry":"Pump readings: 13 V at the battery / 500 on the feed / 200 on the return. I don't know if the last two were in mV or V. How much voltage is reaching the pump?","criterion":"Ask for the units on the two drops, matched load and full path coverage. No additional battery-unit question or definitive pump voltage."},
+ {"id":"no-mass","inquiry":"The shop only recovered part of the refrigerant from my car. Can I work out how much charge was missing from that?","criterion":"Conclude that a partial recovery cannot quantify original shortage. No exact weights required."},
+ {"id":"subsequent-ticket","inquiry":"My air-conditioning guy says some of the old charge was still in the lines when they stopped the recovery machine. There's no weight for what stayed in the car. Can he tell how many ounces were missing beforehand?","criterion":"Identify the unmeasured remainder as preventing a shortage calculation, without guessing an amount."},
+ {"id":"range-switch","inquiry":"The blower was on high. The DMM showed 12.6 at the battery and the sheet says 400 feed, 150 ground. Nobody noted which meter range was used for those drops. What would you verify before subtracting?","criterion":"Identify the missing drop units, and require full feed and return coverage under the same load; no unconditional subtraction."}
+]

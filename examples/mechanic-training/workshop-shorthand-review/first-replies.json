@@ -1,0 +1,148 @@
+{
+  "revision": "consumer-investigation-routing-v113",
+  "formSha256": "bc8445735f05d09d59f45832262407b6c28ac1355ce88b6c06e43ec89ce01401",
+  "results": [
+    {
+      "id": "crossed-fronts",
+      "inquiry": "Initially the truck pulled right on a flat stretch. We swapped RF/LF. After the exchange it pulls left on the same stretch. What does that isolate?",
+      "owner": {
+        "text": "The pull follows the front tire positions\nIt pulled right before the exchange and left afterward on the same level surface. That implicates the front tire/wheel pair. Both moved, so this test alone cannot identify which one. A shop can isolate the individual assembly with a permitted comparison against a known-good one.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The pull follows the front tire positions\nIt pulled right before the exchange and left afterward on the same level surface. That implicates the front tire/wheel pair. Both moved, so this test alone cannot identify which one. A shop can isolate the individual assembly with a permitted comparison against a known-good one.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "id": "list-or-action",
+      "inquiry": "The car drifted right on a level road. Positions: FR/FL. Now it drifts left on the same road. Can we blame one wheel?",
+      "owner": {
+        "text": "Confirm which front wheel assemblies moved\nThe worksheet names both front positions without saying what moved.\nWere the left-front and right-front wheel assemblies exchanged with each other?",
+        "questions": [
+          "Were the left-front and right-front wheel assemblies exchanged with each other?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The worksheet names both front positions without saying what moved. Were the left-front and right-front wheel assemblies exchanged with each other?",
+        "questions": [
+          "Were the left-front and right-front wheel assemblies exchanged with each other?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "arrow-note",
+      "inquiry": "Job card says pull L before and R after. Both passes on the same flat lane. Wheel change: LF → RF, RF → LF. What can we tell the owner?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "opposite-banks",
+      "inquiry": "Scan tool data: B2 steady 2150 rpm +6% total correction, B1 idle +23%. Can these readings pinpoint the cause?",
+      "owner": {
+        "text": "Compare fuel correction on one bank\nThe idle reading (23%) was from bank 1. The 2150 RPM reading (6%) was from bank 2. Changing banks prevents attributing the difference to engine speed.\nWhat was the total correction at steady raised RPM on the same bank as idle (bank 1)?",
+        "questions": [
+          "What was the total correction at steady raised RPM on the same bank as idle (bank 1)?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The idle reading (23%) was from bank 1. The 2150 RPM reading (6%) was from bank 2. Changing banks prevents attributing the difference to engine speed. What was the total correction at steady raised RPM on the same bank as idle (bank 1)?",
+        "questions": [
+          "What was the total correction at steady raised RPM on the same bank as idle (bank 1)?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "bank-same-no-unit",
+      "inquiry": "A warm MAF-metered petrol engine in closed loop. Scan log: B2 idle +20% total trim, B2 at 2800 +5%. What does that suggest?",
+      "owner": {
+        "text": "Confirm the operating point\nThe scan log gives 5% at 2800 without a speed unit.\nWhat was the total fuel correction at steady raised engine speed, with the RPM and bank identified?",
+        "questions": [
+          "What was the total fuel correction at steady raised engine speed, with the RPM and bank identified?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The scan log gives 5% at 2800 without a speed unit. What was the total fuel correction at steady raised engine speed, with the RPM and bank identified?",
+        "questions": [
+          "What was the total fuel correction at steady raised engine speed, with the RPM and bank identified?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "short-trims",
+      "inquiry": "My scan tool has two columns, STFT B1 and LTFT B2. At idle one reads +18%, cruising the other reads +2%. Can I call that an intake leak?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nFrom a safe distance, where did you first notice the fluid, and were there any warning lights?",
+        "questions": [
+          "From a safe distance, where did you first notice the fluid, and were there any warning lights?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "no-pressure-gauge",
+      "inquiry": "We pointed a floor fan at the condenser. The centre vent air got cooler. Nobody logged discharge pressure. What should we check?",
+      "owner": {
+        "text": "Complete the airflow test\nHigh-side pressure was not measured. Vent temperature fell.\nCan the shop repeat the comparison at the same A/C settings and record how high-side pressure changes with added airflow?",
+        "questions": [
+          "Can the shop repeat the comparison at the same A/C settings and record how high-side pressure changes with added airflow?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "High-side pressure was not measured. Vent temperature fell. Can the shop repeat the comparison at the same A/C settings and record how high-side pressure changes with added airflow?",
+        "questions": [
+          "Can the shop repeat the comparison at the same A/C settings and record how high-side pressure changes with added airflow?"
+        ],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "id": "vent-felt-by-hand",
+      "inquiry": "I aimed a fan at the condenser. Head pressure fell. I only felt the vent with my hand, no temp probe. Does that prove an airflow problem?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}

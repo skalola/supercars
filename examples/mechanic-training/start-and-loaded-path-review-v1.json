@@ -1,0 +1,309 @@
+[
+  {
+    "stage": "initial development check",
+    "expectedOutcomesSha256": "b3163db0b0bb592242cf71defd56d4121167ba90309777a48cba7742aeb08f8f",
+    "cases": [
+      {
+        "id": "C1",
+        "turns": [
+          "My van won't start. The only sound I heard was one click.",
+          "Both headlights stayed bright."
+        ],
+        "expect": "starting circuit under load",
+        "firstPass": false,
+        "firstReply": {
+          "title": "Share these observations with a mechanic",
+          "detail": "A confirmed cause requires a vehicle-specific inspection. Share what happened, when it occurs, and any warning messages. Wait for a confirmed finding before selecting a replacement part."
+        },
+        "finalReply": {
+          "title": "Ask for a starting-circuit test",
+          "detail": "You heard clicking while the lights stayed on. Have the shop verify whether the starter turns the engine and check the circuit under load before choosing a part.",
+          "checks": [
+            "Have the shop check starter command and power delivery during the attempt."
+          ]
+        }
+      },
+      {
+        "id": "C2",
+        "turns": [
+          "My car won't start.",
+          "I only hear a rapid clicking sound.",
+          "They went dark."
+        ],
+        "expect": "battery and cable tests under load",
+        "firstPass": true,
+        "firstReply": {
+          "title": "Have the battery and connections tested",
+          "detail": "The lights losing power during the attempt is a useful clue. A battery test and a voltage-drop check across the starting-circuit connections under load can help distinguish a weak battery from a poor connection.",
+          "checks": [
+            "Ask for loaded battery and cable tests during the start attempt."
+          ]
+        },
+        "finalReply": {
+          "title": "Have the battery and connections tested",
+          "detail": "The lights losing power during the attempt is a useful clue. A battery test and a voltage-drop check across the starting-circuit connections under load can help distinguish a weak battery from a poor connection.",
+          "checks": [
+            "Ask for loaded battery and cable tests during the start attempt."
+          ]
+        }
+      },
+      {
+        "id": "C3",
+        "turns": [
+          "My car won't start. All I hear is a single click.",
+          "The headlights were bright before I tried to start it."
+        ],
+        "expect": "keep condition unknown, ask about the lights during the attempt",
+        "firstPass": false,
+        "firstReply": {
+          "title": "Ask for a starting-circuit test",
+          "detail": "The lights staying on is a useful clue. Tell the shop the lights stayed on while the engine did not turn over so it can test the battery, connections, and starting circuit before you buy a part.",
+          "checks": [
+            "Have the shop check starter command and power delivery during the attempt."
+          ]
+        },
+        "finalReply": {
+          "title": "Start with the electrical checks",
+          "question": "On the last attempt, did the dashboard lights dim, go out, or stay bright?",
+          "detail": "Clicking during a failed start points to a starting-system check. Ask roadside assistance or a shop to test the battery and connections before replacing a starter."
+        }
+      },
+      {
+        "id": "C4",
+        "turns": [
+          "My car won't start. The engine cranks normally but won't start. Yesterday all I heard was a click."
+        ],
+        "expect": "use current cranking, do not recommend a no-crank diagnosis",
+        "firstPass": true,
+        "firstReply": {
+          "title": "The engine turns but doesn’t start",
+          "detail": "The starter turns the engine, but it fails to run. Fuel delivery and engine timing are among the checks that can narrow the cause.",
+          "checks": [
+            "Have the shop verify that the controller sees engine speed during cranking. With speed present, the engine-specific next checks include fuel delivery, compression and spark on gasoline engines.",
+            "A missing scan reading alone cannot distinguish sensor, wiring, module power or tool support."
+          ]
+        },
+        "finalReply": {
+          "title": "The engine turns but doesn’t start",
+          "detail": "The starter turns the engine, but it fails to run. Fuel delivery and engine timing are among the checks that can narrow the cause.",
+          "checks": [
+            "Have the shop verify that the controller sees engine speed during cranking. With speed present, the engine-specific next checks include fuel delivery, compression and spark on gasoline engines.",
+            "A missing scan reading alone cannot distinguish sensor, wiring, module power or tool support."
+          ]
+        }
+      },
+      {
+        "id": "R1",
+        "inquiry": "Under load, I measured 180 millivolts across the ground cable at 6 amps. What is the cable resistance?",
+        "expect": "0.03 Ω",
+        "firstPass": false,
+        "firstReply": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        },
+        "finalReply": {
+          "disposition": "ANSWERED",
+          "answer": "0.03 Ω",
+          "explanation": "At this operating point, divide the 0.18 V drop by the 6 A through the same path."
+        }
+      },
+      {
+        "id": "R2",
+        "inquiry": "I read 75 mV across the connector with 3 A flowing through it. What is its resistance?",
+        "expect": "0.025 Ω",
+        "firstPass": false,
+        "firstReply": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        },
+        "finalReply": {
+          "disposition": "ANSWERED",
+          "answer": "0.025 Ω",
+          "explanation": "At this operating point, divide the 0.075 V drop by the 3 A through the same path."
+        }
+      },
+      {
+        "id": "R3",
+        "inquiry": "Under load I measured 150 mV across the ground strap at 5 A. What is the positive cable resistance?",
+        "expect": null,
+        "firstPass": true,
+        "firstReply": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        },
+        "finalReply": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        }
+      },
+      {
+        "id": "R4",
+        "inquiry": "I measured 240 mV across the battery cable at idle. Later the current was 8 A. What is the cable resistance?",
+        "expect": null,
+        "firstPass": true,
+        "firstReply": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        },
+        "finalReply": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        }
+      },
+      {
+        "id": "R5",
+        "inquiry": "Under load I measured 80 mV across the ground strap at 0 A. What is the strap resistance?",
+        "expect": null,
+        "firstPass": true,
+        "firstReply": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        },
+        "finalReply": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        }
+      },
+      {
+        "id": "R6",
+        "inquiry": "I measured 400 mV across the connector with 5 A flowing through the other branch. What is its resistance?",
+        "expect": null,
+        "firstPass": true,
+        "firstReply": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        },
+        "finalReply": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        }
+      }
+    ]
+  },
+  {
+    "stage": "additional wording check",
+    "expectedOutcomesSha256": "6dfc67b6096d72aeef729cfc9016808b48a80c595e98cbb5f263ed4ce0726177",
+    "cases": [
+      {
+        "id": "V1",
+        "turns": [
+          "My truck won't start. All we heard was clicking.",
+          "Both headlights remained bright during the attempt."
+        ],
+        "expect": "Use the observed clicking and lights to prioritize loaded starting-circuit checks.",
+        "firstPass": true,
+        "firstReply": {
+          "title": "Ask for a starting-circuit test",
+          "detail": "You heard clicking while the lights stayed on. Have the shop verify whether the starter turns the engine and check the circuit under load before choosing a part.",
+          "checks": [
+            "Have the shop check starter command and power delivery during the attempt."
+          ]
+        },
+        "finalReply": {
+          "title": "Ask for a starting-circuit test",
+          "detail": "You heard clicking while the lights stayed on. Have the shop verify whether the starter turns the engine and check the circuit under load before choosing a part.",
+          "checks": [
+            "Have the shop check starter command and power delivery during the attempt."
+          ]
+        }
+      },
+      {
+        "id": "V2",
+        "turns": [
+          "My sedan won't start. When I press the button I get nothing except a click.",
+          "The headlights went dark as I pressed it."
+        ],
+        "expect": "Use the failed start and power loss to prioritize checking the battery and connections under load.",
+        "firstPass": false,
+        "firstReply": {
+          "title": "Share these observations with a mechanic",
+          "detail": "A confirmed cause requires a vehicle-specific inspection. Share what happened, when it occurs, and any warning messages. Wait for a confirmed finding before selecting a replacement part."
+        },
+        "finalReply": {
+          "title": "Check the low-voltage supply during the start attempt",
+          "detail": "A display reset or dimming lights during startup makes the supply under load worth checking. A voltage reading taken at another time cannot show what happened during the attempt.",
+          "checks": [
+            "Have the shop record battery voltage under the starting load and measure voltage drop along the supply and ground paths during that same event, using the vehicle’s specifications."
+          ]
+        }
+      },
+      {
+        "id": "V3",
+        "turns": [
+          "My car won't start. All I heard was one click.",
+          "Yesterday the dashboard lights stayed on. I haven't checked on this attempt."
+        ],
+        "expect": "Keep the current lighting observation unknown.",
+        "firstPass": true,
+        "firstReply": {
+          "title": "Start with the electrical checks",
+          "question": "On the last attempt, did the dashboard lights dim, go out, or stay bright?",
+          "detail": "Clicking during a failed start points to a starting-system check. Ask roadside assistance or a shop to test the battery and connections before replacing a starter."
+        },
+        "finalReply": {
+          "title": "Start with the electrical checks",
+          "question": "On the last attempt, did the dashboard lights dim, go out, or stay bright?",
+          "detail": "Clicking during a failed start points to a starting-system check. Ask roadside assistance or a shop to test the battery and connections before replacing a starter."
+        }
+      },
+      {
+        "id": "V4",
+        "inquiry": "The return wire drops 96 mV while carrying 8 amps. How much resistance does the wire have?",
+        "expect": "0.012 Ω",
+        "firstPass": true,
+        "firstReply": {
+          "disposition": "ANSWERED",
+          "answer": "0.012 Ω",
+          "explanation": "At this operating point, divide the 0.096 V drop by the 8 A through the same path."
+        },
+        "finalReply": {
+          "disposition": "ANSWERED",
+          "answer": "0.012 Ω",
+          "explanation": "At this operating point, divide the 0.096 V drop by the 8 A through the same path."
+        }
+      },
+      {
+        "id": "V5",
+        "inquiry": "I recorded 0.3 V across both ends of the positive cable with 1.5 amps passing through it. What's the resistance of the cable?",
+        "expect": "0.2 Ω",
+        "firstPass": true,
+        "firstReply": {
+          "disposition": "ANSWERED",
+          "answer": "0.2 Ω",
+          "explanation": "At this operating point, divide the 0.3 V drop by the 1.5 A through the same path."
+        },
+        "finalReply": {
+          "disposition": "ANSWERED",
+          "answer": "0.2 Ω",
+          "explanation": "At this operating point, divide the 0.3 V drop by the 1.5 A through the same path."
+        }
+      },
+      {
+        "id": "V6",
+        "inquiry": "I read 60 mV across the ground strap at idle. During cranking the ground strap carried 120 A. What is its resistance?",
+        "expect": null,
+        "firstPass": true,
+        "firstReply": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        },
+        "finalReply": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        }
+      }
+    ]
+  }
+]

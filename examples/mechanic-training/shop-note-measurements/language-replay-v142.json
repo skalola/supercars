@@ -1,0 +1,137 @@
+{
+  "revision": "consumer-investigation-routing-v142",
+  "formSha256": "a619ac01bbff2c72c96ed08a6d20c7de9bacbe22d61541de5d41b5a57419fa2e",
+  "capturedAt": "2026-12-05T20:22:41.794Z",
+  "results": [
+    {
+      "subject": "A1",
+      "inquiry": "The red oil-pressure light comes on at traffic lights once the engine is hot. I shut it off and had it towed. The oil is at the full mark. Before buying a sender, what result should the shop get to tell a bad indication from low oil pressure?",
+      "owner": {
+        "text": "Stop safely for an oil-pressure warning\nIf the oil-pressure warning is on while the engine is running, pull over safely and switch off the engine. Follow the owner’s manual and arrange service before driving again if the warning remains or returns.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A2",
+      "inquiry": "The gearbox fill instructions say to read the level with the engine idling and the fluid between 38 and 44 °C. Our technician read it full at 31 °C after switching the engine off. Does the ticket rule out a level problem?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhen do you notice it most, such as at startup, while braking, or at a particular speed?",
+        "questions": [
+          "When do you notice it most, such as at startup, while braking, or at a particular speed?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A3",
+      "inquiry": "At 45 mph the whine sounds the same in third and fourth. One mechanic suspects the differential and another suspects a wheel bearing. Does our gear comparison separate them? What observation would?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhen do you notice it most, such as at startup, while braking, or at a particular speed?",
+        "questions": [
+          "When do you notice it most, such as at startup, while braking, or at a particular speed?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A4",
+      "inquiry": "The service sheet gives a 0.5 mm limit for lower ball-joint axial movement with the lower arm supported. The technician measured 0.8 mm with the wheels hanging free. Can we use that reading to order the joint?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A5",
+      "inquiry": "On the lift the right front wheel was hard to turn even with the brake pedal up. The mechanic cracked the bleed screw on that caliper and the same wheel freed up straight away. Does that pin it on the flex hose?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    },
+    {
+      "subject": "A6",
+      "inquiry": "All three readings were taken together with the blower running steadily on high. Across the battery posts I got 12.8 V. From the positive post to the motor's positive terminal I lost 1.4 V, and from the motor ground back to the negative post I lost 0.3 V. Which path lost more and what voltage did the blower get?",
+      "owner": {
+        "text": "11.1 V across the motor\nThe feed (positive) side loses more voltage. The battery supplied 12.8 V. Subtracting 1.4 V on the feed and 0.3 V on the return leaves 11.1 V at the motor under this load. Compare the losses with the vehicle's limits before judging a connection or the motor.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "11.1 V across the motor\nThe feed (positive) side loses more voltage. The battery supplied 12.8 V. Subtracting 1.4 V on the feed and 0.3 V on the return leaves 11.1 V at the motor under this load. Compare the losses with the vehicle's limits before judging a connection or the motor.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A7",
+      "inquiry": "The underhood A/C sticker specifies 550 grams. The service machine finished a documented complete recovery and weighed 0.39 kg of refrigerant from the car. How far off was the original charge? Does the weight identify the leak site or tell us whether the compressor works?",
+      "owner": {
+        "text": "160 g below the label\nWith complete recovery, compare the measured 390 g with the specified 550 g. The system held less refrigerant than specified. Mass alone cannot locate a leak or establish compressor performance.",
+        "questions": [],
+        "choices": []
+      },
+      "partner": {
+        "text": "160 g below the label\nWith complete recovery, compare the measured 390 g with the specified 550 g. The system held less refrigerant than specified. Mass alone cannot locate a leak or establish compressor performance.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ANSWERED"
+      }
+    },
+    {
+      "subject": "A8",
+      "inquiry": "We chased a miss on number 6. We moved its coil and plug together to number 2, with the parts from 2 going back into 6. On the same drive the miss showed up on 2 instead. Which part did that isolate, and what should the shop vary next?",
+      "owner": {
+        "text": "Gather one more detail\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\nWhat do you notice when you start, idle, or drive the car?",
+        "questions": [
+          "What do you notice when you start, idle, or drive the car?"
+        ],
+        "choices": []
+      },
+      "partner": {
+        "text": "The supplied observations do not establish a supported engineering relationship.",
+        "questions": [],
+        "choices": [],
+        "disposition": "ABSTAIN"
+      }
+    }
+  ]
+}
