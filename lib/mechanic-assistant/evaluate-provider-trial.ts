@@ -1,3 +1,4 @@
+import {controlInvestigationInput,presentControlResult} from "@/modules/mechanic-intelligence/domain/control-investigation-strategy";
 import { simultaneousReadingConflict } from "@/modules/mechanic-intelligence/domain/simultaneous-reading-conflict";
 import { incompatiblePublishedQuantity, type PhysicsStage } from "@/modules/mechanic-intelligence/domain/physics/engineering-request";
 import { investigateEngineeringObjectives } from "@/modules/mechanic-intelligence/domain/investigate-engineering-objectives";
@@ -105,6 +106,19 @@ async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof pr
         /^postgres(?:ql)?:\/\/[^/]*@127\.0\.0\.1:\d+\/scd_knowledge_studio_e2e\?schema=qual_physics_[a-z0-9_]+$/.test(process.env.DATABASE_URL ?? "")
         ? arm as PhysicsStage : "G";
       if (!controlledComparison && stage === "G" && process.env.MECHANIC_PROCEDURAL_REUSE === "1") {
+        const signals = controlInvestigationInput(input.observations);
+        if (signals) {
+          const {investigateWithPublishedControl} = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/control-strategy-publication");
+          const learned = await investigateWithPublishedControl(signals,input.cognitive,tenant);
+          retrievalOperations++;
+          if (learned) {
+            const answer:ConsumerGuidance={...presentControlResult(learned.result),urgency:guidance.urgency,sources:[{label:"Single-path control experiment and applicability",href:learned.source}]};
+            return {guidance:answer,
+            trace:{...context,retrievalOperations,mode:"VALIDATED_PROCEDURE",skillId:learned.id,skillRevision:learned.revision,
+              status:learned.result.status,reason:"VERIFIED_CONTROL_STRATEGY",observedStages:Object.keys(signals)},
+            decision:"REASONED" as const,usage:undefined,issue:undefined,retryAt:undefined};
+          }
+        }
         const { reuseObjectiveSkill } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/procedural-consolidation");
         const reuse = await reuseObjectiveSkill(input.observations, input.passages ?? [], input.cognitive, () => {retrievalOperations++;}, tenant);
         if (reuse) {
