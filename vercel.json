@@ -1,4 +1,9 @@
 {
+  "git": {
+    "deploymentEnabled": {
+      "codex/mechanic-intelligence-development": false
+    }
+  },
   "crons": [
     {
       "path": "/api/cron/meet-lifecycle",
