@@ -1,3 +1,4 @@
+import { actuationEvidenceGap } from "./physics/actuation-evidence";
 import { directObjectiveEvidenceGap } from "./physics/objective-operands";
 import { describeProblem } from "./physics/problem";
 import { resolveTransitionRequest } from "./physics/transition-request";
@@ -28,7 +29,7 @@ type Context = {
 const operations = {
   drivenNetwork: (ctx: Context) => ctx.stage === "G" && ctx.allowMeasurementTools ? drivenNetworkObjectives(ctx.turns) : undefined,
   projected: (ctx: Context) => ctx.stage === "G" && ctx.allowMeasurementTools ? (resolveTransitionRequest(ctx.turns) ?? projectedQuantityDecision(ctx.turns)) : undefined,
-  evidenceGap: (ctx: Context) => ctx.stage === "G" ? (repairVerification(ctx.turns) ?? diagnosticEvidenceGap(ctx.turns) ?? (ctx.allowMeasurementTools ? operatingEvidenceGap(ctx.turns) ?? directObjectiveEvidenceGap(describeProblem(ctx.turns)) : undefined)) : undefined,
+  evidenceGap: (ctx: Context) => ctx.stage === "G" ? (repairVerification(ctx.turns) ?? diagnosticEvidenceGap(ctx.turns) ?? actuationEvidenceGap(ctx.turns) ?? (ctx.allowMeasurementTools ? operatingEvidenceGap(ctx.turns) ?? directObjectiveEvidenceGap(describeProblem(ctx.turns)) : undefined)) : undefined,
   intervention: (ctx:Context) => ctx.stage === "G" ? (assessControlledInterventions(ctx.turns) ?? assessBundledIntervention(ctx.turns)) : undefined,
   recall: (ctx:Context) => recallEngineeringObservation(ctx.turns),
   siteComparison: (ctx: Context) => ctx.allowMeasurementTools && ctx.stage === "G" ? resolveSiteComparison(ctx.turns) : undefined,
