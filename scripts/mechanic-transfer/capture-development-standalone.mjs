@@ -37,19 +37,27 @@ const system = "Answer the automotive inquiry accurately and concisely. State mi
 const schema = { type: "object", properties: { answer: { type: "string" } }, required: ["answer"] };
 function ask(messages) {
   const started = performance.now();
-  const response = JSON.parse(execFileSync(driver, [], {
-    input: JSON.stringify({ system, schema, user: messages.join("\n\n") }) + "\n",
-    encoding: "utf8",
-    timeout: 90000,
-  }));
-  const { answer } = JSON.parse(response.raw);
-  assert.ok(typeof answer === "string" && answer.trim(), "Standalone returned an empty answer.");
-  return {
-    answer,
-    inputTokens: response.inputTextTokens,
-    outputTokens: response.outputTextTokens,
-    ms: Math.round(performance.now() - started),
-  };
+  try {
+    const response = JSON.parse(execFileSync(driver, [], {
+      input: JSON.stringify({ system, schema, user: messages.join("\n\n") }) + "\n",
+      encoding: "utf8",
+      timeout: 90000,
+      stdio: ["pipe", "pipe", "pipe"],
+    }));
+    const { answer } = JSON.parse(response.raw);
+    assert.ok(typeof answer === "string" && answer.trim(), "Standalone returned an empty answer.");
+    return {
+      answer,
+      inputTokens: response.inputTextTokens,
+      outputTokens: response.outputTextTokens,
+      ms: Math.round(performance.now() - started),
+    };
+  } catch (error) {
+    return {
+      error: error.code === "ETIMEDOUT" ? "DRIVER_TIMEOUT" : "DRIVER_RESPONSE_FAILED",
+      ms: Math.round(performance.now() - started),
+    };
+  }
 }
 
 const fd = openSync(output, "wx", 0o600);
@@ -70,7 +78,7 @@ try {
     const identity = { developmentIndex, domain: item.domain };
     record({ kind: "attempt", ...identity });
     const initial = ask([item.question]);
-    const reply = item.followUp
+    const reply = item.followUp && initial.answer
       ? ask([item.question, "Previous answer: " + initial.answer, item.followUp])
       : initial;
     record({ kind: "reply", ...identity, ...reply, ...(item.followUp && { initial }) });
