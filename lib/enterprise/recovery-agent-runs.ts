@@ -1,3 +1,4 @@
+import { controlInvestigationInput } from "@/modules/mechanic-intelligence/domain/control-investigation-strategy";
 import { publicPathExercises } from "@/modules/mechanic-intelligence/domain/loaded-path-experience";
 import { cognitiveRevision } from "@/modules/mechanic-intelligence/domain/cognitive-contract";
 import { directUnitConversion } from "@/modules/mechanic-intelligence/domain/engineering-perception";
@@ -133,13 +134,20 @@ export async function runShopEngineeringInquiry(principal: import("@/modules/ent
   const result = run.result;
   const trace = isRecord(result) ? result.reasoningTrace : undefined;
   if (run.replayed && isRecord(trace) && trace.mode === "VALIDATED_PROCEDURE") {
-    const { reuseObjectiveSkill } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/procedural-consolidation");
-    const current = process.env.MECHANIC_PROCEDURAL_REUSE === "1"
-      ? await reuseObjectiveSkill(trial.input.observations, trial.input.passages ?? [], "SHOP", undefined, principal.tenantId)
-      : null;
-    if (!current || current.skillId !== trace.skillId || current.skillRevision !== trace.skillRevision) {
-      throw new RecoveryAgentRunError("REVIEW_PROCEDURE_WITHDRAWN", 409);
+    let available = false;
+    if (process.env.MECHANIC_PROCEDURAL_REUSE === "1") {
+      if (trace.reason === "VERIFIED_CONTROL_STRATEGY") {
+        const signals = controlInvestigationInput(trial.input.observations);
+        const { investigateWithPublishedControl } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/control-strategy-publication");
+        const current = signals && await investigateWithPublishedControl(signals, "SHOP", principal.tenantId);
+        available = Boolean(current && current.id === trace.skillId && current.revision === trace.skillRevision);
+      } else {
+        const { reuseObjectiveSkill } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/procedural-consolidation");
+        const current = await reuseObjectiveSkill(trial.input.observations, trial.input.passages ?? [], "SHOP", undefined, principal.tenantId);
+        available = Boolean(current && current.skillId === trace.skillId && current.skillRevision === trace.skillRevision);
+      }
     }
+    if (!available) throw new RecoveryAgentRunError("REVIEW_PROCEDURE_WITHDRAWN", 409);
   }
   return run;
 }

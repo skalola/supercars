@@ -92,7 +92,8 @@ async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof pr
       const retrieved = (input.passages ?? []).flatMap(p=>(p.assertionIds ?? []).map(id=>({id,revision:p.sourceRevision})));
       const state = engineeringObservationState(input.observations);
       const observations = engineeringObservationTrace(input.observations, state);
-      const context = {retrieved,retrievalOperations,observations,turnCount:input.observations.length};
+      const adaptiveDecisions: {family:"CONTROL" | "OBJECTIVE"; decision:string}[] = [];
+      const context = {retrieved,retrievalOperations,observations,turnCount:input.observations.length,adaptiveDecisions};
       if (state.unresolved.size) return {guidance:{...guidance, title:"Confirm the corrected measurement",
         detail:"The correction does not identify a single earlier reading to replace.",
         question:"Which component and test condition does the corrected measurement apply to?",sources:[]},
@@ -116,18 +117,21 @@ async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof pr
         const signals = controlInvestigationInput(input.observations);
         if (signals) {
           const {investigateWithPublishedControl} = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/control-strategy-publication");
-          const learned = await investigateWithPublishedControl(signals,input.cognitive,tenant);
+          const learned = await investigateWithPublishedControl(signals,input.cognitive,tenant,
+            decision => adaptiveDecisions.push({family:"CONTROL",decision}));
           retrievalOperations++;
           if (learned) {
             const answer:ConsumerGuidance={...presentControlResult(learned.result),urgency:guidance.urgency,sources:[{label:"Single-path control experiment and applicability",href:learned.source}]};
             return {guidance:answer,
             trace:{...context,retrievalOperations,mode:"VALIDATED_PROCEDURE",skillId:learned.id,skillRevision:learned.revision,
-              status:learned.result.status,reason:"VERIFIED_CONTROL_STRATEGY",observedStages:Object.keys(signals)},
+              status:learned.result.status,reason:"VERIFIED_CONTROL_STRATEGY",observedStages:Object.keys(signals),
+              adaptiveExecution:learned.execution},
             decision:"REASONED" as const,usage:undefined,issue:undefined,retryAt:undefined};
           }
         }
         const { reuseObjectiveSkill } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/procedural-consolidation");
-        const reuse = await reuseObjectiveSkill(input.observations, input.passages ?? [], input.cognitive, () => {retrievalOperations++;}, tenant);
+        const reuse = await reuseObjectiveSkill(input.observations, input.passages ?? [], input.cognitive, () => {retrievalOperations++;}, tenant,
+          decision => adaptiveDecisions.push({family:"OBJECTIVE",decision}));
         if (reuse) {
           const presented = presentEngineeringInquiry(reuse.plan, guidance.urgency, input.observations);
           return { ...presented, trace:{ ...presented.trace, mode:"VALIDATED_PROCEDURE", skillId:reuse.skillId,
