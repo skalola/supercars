@@ -14,6 +14,10 @@ const pedalCommand = /\b(?:stood on|stomped (?:on|down on)|pushed|pressed|held|h
 const negligibleDeceleration = /\b(?:barely|hardly|only just) (?:slows?|slowed|stops?|stopped|shed|loses?|lost|drops?|dropped|reduces?|reduced) (?:down|any speed|speed|at all)\b|\b(?:would(?:n't| not)|did(?:n't| not)|does(?:n't| not)|won't|failed to) (?:slow(?: down)?|decelerate|lose speed|come to a stop)\b|\b(?:almost no|little to no|next to no) (?:deceleration|stopping (?:force|power)|braking)\b/i;
 const currentBrakeCommand = /\b(?:service |brake )?brake pedal (?:is |was )?(?:held down|pressed hard|fully applied|on the (?:floor|carpet))\b/i;
 const motionContext = /\b(?:car|van|vehicle|truck|suv|bus|trailer|coupe|driving|traffic|road|brakes?|braking)\b/i;
+const sustainedBrakeCommand = /\b(?:hold(?:ing)?|kept|keep(?:ing)?|held|maintain(?:ing)?) (?:steady |constant |firm |continuous |the |my |foot |brake )*(?:pressure|pedal|applied)\b/i;
+const collapsingBrake = /\b(?:pedal|it) (?:keeps? |just |slowly |gradually |still )*(?:sink(?:s|ing)?|sank|creep(?:s|ing)?|drop(?:s|ping)?|travels? farther|goes lower)\b/i;
+const repeatedBrakeApplications = /\b(?:pump(?:ing|ed)?|press(?:ing|ed)?|apply(?:ing)?|applied) (?:the |my )?(?:brake )?pedal (?:twice|repeatedly|(?:two|three|several) times)\b/i;
+const temporaryBrakeRecovery = /\b(?:only (?:then )?(?:gets?|got|regains?|regained|returns?|returned)|(?:gets?|got|returns?|returned|firms? up) (?:back |briefly|for a moment|for a second)|before (?:it |i |we )?(?:bites?|can stop|can slow down|feel(?:s)? firm|builds? pressure))\b/i;
 const vehicleObject = /^\s+(?:the|my|our) (?:car|vehicle|truck|van|suv)\b/i;
 const stopCircumstance = /^(?:\s*$|\s+(?:at|before|even|despite|in time|when|with|until|this morning|today|yesterday)\b)/i;
 const brakePerformance = /\b(?:takes? longer to stop|braking is weaker|(?:stopping|braking) distance (?:has )?increased|(?:cannot|can't|could not|couldn't) stop (?:the car|the vehicle)|(?:car|vehicle) (?:will not|won't) stop|(?:hard|difficult) to (?:stop|keep (?:it|the car) straight)|(?:cannot|can't) (?:keep (?:it|the car) straight|stop (?:safely|normally)))\b/i;
@@ -55,6 +59,10 @@ export function reportsBrakeLoss(report: string, priorBrakeContext = "") {
   const earlierCommand = priorBrakeContext.split(/[.!?;\n]/).filter(clause => clause.trim()).at(-1) ?? "";
   for (const sentence of report.split(/[.!?;\n]/)) {
     if (unreported.test(sentence) || /\b(?:clutch|accelerator|throttle|gas pedal|parking brake)\b/i.test(sentence)) continue;
+    if (brakeContext.test(sentence) && (
+        (affirmed(sentence, sustainedBrakeCommand.exec(sentence)) && affirmed(sentence, collapsingBrake.exec(sentence))) ||
+        (affirmed(sentence, repeatedBrakeApplications.exec(sentence)) && affirmed(sentence, temporaryBrakeRecovery.exec(sentence)))
+      )) return true;
     const command = affirmed(sentence, pedalCommand.exec(sentence)) ||
       (!unreported.test(earlierCommand) && affirmed(earlierCommand, currentBrakeCommand.exec(earlierCommand)) &&
         !/\b(?:released|let off|before pressing)\b/i.test(sentence));
