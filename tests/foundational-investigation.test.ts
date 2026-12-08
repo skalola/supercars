@@ -87,3 +87,12 @@ test("symbolic strategy acquisition requires independent numerical and unit agre
   assert.equal(run([first,{...second,expected:126}]),undefined);
   assert.equal(run([first,{...second,unit:"J"}]),undefined);
 });
+
+test("reported observations bind to every requested qualifier across long context",async()=>{
+  const {recallEngineeringObservation:recall}=await import("../modules/mechanic-intelligence/domain/recall-engineering-observation");
+  const lines=Array.from({length:10},(_,i)=>"Cylinder "+(i+1)+" dry compression was "+(150+i)+" psi.").join(" ");
+  assert.equal(recall([lines,"What dry compression did I report for cylinder 1?"])?.title,"Reported measurement: 150 psi");
+  assert.equal(recall([lines,"What wet compression did I report for cylinder 1?"]),undefined);
+  assert.equal(recall([lines,"What cylinder compression did I report?"]),undefined);
+  assert.equal(recall(["The fan measured 3 A.","Correction: the fan actually measured 4 A. What current was measured?"])?.title,"Reported measurement: 4 A");
+});

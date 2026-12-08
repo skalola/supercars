@@ -16,10 +16,10 @@ const unstableSupport = /\b(?:jack|stand|lift|wheel|vehicle)\s+(?:(?:is|was|has|
  // allowing a location between the subject and the change of state.
 const changedSupport = /\b(?:jack|stands?|supports?|lift)(?:\s+(?:under|beneath|on|at) (?:the |my |our )?(?:car|truck|vehicle|van|rear|front))?\s+(?:(?:then|has|had|just|suddenly|now)\s+)*(?:moved|gave way|shifted|slipped|collapsed|buckled)\b/i;
 const bodyBelow = /\b(?:my|your|his|her|their|a)\s+(?:head|hand|arm|body)\s+(?:underneath|beneath|under)\b/i;
-const rotatingPart = /(?<!seat[- ])\b(?:belts?|pulleys?|sprockets?|fans?|(?:fan|impeller) blades?|drive chains?|(?:drive|rotating) shafts?|flywheels?|rollers?)\b/i;
+const rotatingPart = /(?<!seat[- ])\b(?:belts?|pulleys?|sprockets?|fans?|(?:fan|impeller) blades?|drive chains?|(?:(?:drive|axle|output|input|propeller|rotating) )?shafts?|spindles?|flywheels?|rollers?)\b/i;
 const atRest = /\b(?:stopped|stationary|isolated and still|(?:not|no longer) (?:moving|running|rotating|turning|spinning))\b/i;
 const moving = /\b(?:spinning|rotating|moving|running|dragging|pulling|turning|idling)\b/i;
-const reachInto = /\b(?:reach(?:ing)? (?:in|into|between|through|toward|near)|(?:pull|grab|retrieve|remove|untangle|free)\b[^.!?]{0,45}\b(?:rag|cloth|sleeve|glove|debris)|(?:hand|fingers?) (?:in|near|between))\b/i;
+const reachInto = /\b(?:reach(?:ing)? (?:in|into|between|through|past|beyond|toward|near)|(?:pull|grab|retrieve|remove|untangle|free)\b[^.!?]{0,45}\b(?:rag|cloth|sleeve|glove|debris)|(?:hand|fingers?) (?:in|near|between))\b/i;
 const steeringInput = /\bsteering (?:wheel|input|column)\b/i;
 const lostResponse = /\b(?:without|neither)\s+(?:either |both |the |front |road |steered )*(?:wheels?|tires?|tyres?)\s+(?:moving|turning|responding)\b|\b(?:front |road |steered )?(?:wheels?|tires?|tyres?)\b[^.!?]{0,22}\b(?:do(?:es)? not|don['’]t|won['’]t|never|no longer|remain|stay)\s+(?:turn|move|respond|straight|still)\b/i;
 const unconfirmedSupport = /\b(?:if|once|when|might|should|will|must|isn[’']t|wasn[’']t|not|never|assum\w*|unsure|unknown|unverified|used to|previously)\b/i;

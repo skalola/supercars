@@ -5,7 +5,7 @@ const { fordTransmissionStop, gmInternalOilNoise, hondaBrakePedalSafety, hondaPa
 
 export const lossOfSafeRoadSpeed = /\b(?:cannot|can't|can no longer|unable to) (?:maintain (?:a )?safe (?:road )?speed|keep (?:up|pace) with (?:the )?traffic)\b/i;
 const cabinExhaust = /\b(?:exhaust(?: fumes| smell| odor)?\s+(?:(?:is|are) )?(?:inside|in|entering|coming into)|smells? (?:like )?exhaust (?:inside|in)) (?:the |my |our )?(?:car|cabin|truck)\b/i;
-const oilPressureWarning = /\b(?:(?:low|zero) oil pressure|no oil pressure(?! (?:issues?|problems?|codes?|faults?|sensor)\b)|oil[- ]pressure (?:reads?|shows?) low on the (?:dash(?:board)?|instrument panel)|oil[- ]pressure (?:(?:is|was) low|low|warning|light)|red oil (?:light|warning))\b/i;
+const oilPressureWarning = /\b(?:(?:low|zero) oil pressure|no oil pressure(?! (?:issues?|problems?|codes?|faults?|sensor)\b)|oil[- ]pressure (?:reads?|shows?) low on the (?:dash(?:board)?|instrument panel)|oil[- ]pressure (?:(?:is|was) low|low|warning|light)|red oil (?:light|warning)|(?:engine )?oil (?:light|warning)(?: lamp)? (?:is (?:on|lit)|came on|flickers?))\b/i;
 const zeroPressureReading = /\boil[- ]pressure (?:gauge )?(?:shows?|reads?|is(?: at)?) (?:zero|0(?:\.0+)?)(?!\d|\.\d)\b/i;
 export const oilPressureWarningGuidance = {
   urgency: "IMMEDIATE", title: "Stop safely for an oil-pressure warning",

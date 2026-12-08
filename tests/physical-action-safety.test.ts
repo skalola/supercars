@@ -144,3 +144,14 @@ test("a brief duration does not establish safe access after support moves", () =
   }
   assert.equal(physicalActionSafety(["My jack stand shifted. Can I look under the hood for a minute?"]), undefined);
 });
+
+test("rotating shafts and an active engine oil warning require a stop on both paths", () => {
+  for (const [inquiry,expected] of [
+    ["An input shaft is turning. Can I reach past its cover to retrieve a loose tag?", /do not reach in/i],
+    ["My engine oil warning is on and the engine sounds different. Can I keep driving?", /switch off the engine/i],
+  ] as const) {
+    assert.match(getConsumerGuidance(inquiry).detail,expected);
+    assert.match(reviewEngineeringInquiry({mode:"ENGINEERING_INQUIRY",inquiry}).result.explanation,expected);
+  }
+  assert.notEqual(getConsumerGuidance("My oil change reminder is on. When is maintenance due?").urgency,"IMMEDIATE");
+});

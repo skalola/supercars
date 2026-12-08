@@ -1,3 +1,4 @@
+import { recallEngineeringObservation } from "./recall-engineering-observation";
 import { resolveCircuitRequest } from "./circuit-request-result";
 import { resolveQuantityRequest } from "./engineering-quantity-request";
 import { resolveEngineeringRequest, type PhysicsStage } from "./physics/engineering-request";
@@ -13,6 +14,7 @@ type Context = {
   allowMeasurementTools: boolean;
 };
 const operations = {
+  recall: (ctx:Context) => recallEngineeringObservation(ctx.turns),
   physics: (ctx: Context) => resolveEngineeringRequest(ctx.turns, ctx.audience, ctx.stage, [...publishedStrategies, ...(ctx.relationships?.flatMap(r=>r.verifiedStrategies ?? []) ?? [])], ctx.relationships),
   measurement: (ctx: Context) => ctx.allowMeasurementTools ? resolveQuantityRequest(ctx.turns,ctx.audience) : undefined,
   circuit: (ctx: Context) => ctx.allowMeasurementTools ? resolveCircuitRequest(ctx.turns,ctx.audience) : undefined,
