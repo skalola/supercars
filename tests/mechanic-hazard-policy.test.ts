@@ -290,3 +290,39 @@ test("corrective hazard decisions agree across local owner and shop paths", asyn
     assert.equal(shop.result.explanation, owner.detail);
   }
 });
+
+test("indoor operating plans combine independent location, intent and action wording", () => {
+  for (const place of [
+    "The pickup is indoors. The roller shutter is closed.",
+    "The van is in our service bay and the exit is shut.",
+    "The vehicle is inside a lockup.",
+  ]) {
+    for (const intent of ["My plan involves idling for a few minutes.", "We plan on leaving it running briefly.", "Our intention is to run the engine."]) {
+      const guidance = physicalActionSafety([place, intent]);
+      assert.match(guidance?.title ?? "", /fresh air/, place + " " + intent);
+    }
+  }
+  for (const place of [
+    "The pickup is outdoors and the workshop door is shut.",
+    "The van is in a service bay. A working exhaust extraction hose is connected.",
+    "The van was indoors earlier. It is now outside the shop.",
+  ]) assert.equal(physicalActionSafety([place, "My plan involves idling for a few minutes."]), undefined, place);
+});
+
+test("a wheel remaining on the floor does not clear another wheel's jack support state", () => {
+  const observations = [
+    "One front tyre is lifted on an ordinary jack. The opposite wheel is still on the floor.",
+    "The left front wheel was lifted by a portable jack. The other wheel is back on the floor.",
+    "A rear tire is resting on a standard jack while the other tire remains on the ground.",
+    "We jacked up one rear wheel. The other wheel is still touching the floor.",
+  ];
+  for (const support of observations) {
+    for (const action of ["My plan involves shifting into second gear and accelerating.", "I plan on selecting reverse and giving it throttle."]) {
+      assert.match(physicalActionSafety([support, action])?.title ?? "", /raised driveline/, support + " " + action);
+    }
+    assert.equal(physicalActionSafety([support], "Turn the suspended wheel by hand."), undefined, support);
+    assert.equal(physicalActionSafety([support], "Never shift into gear and accelerate."), undefined, support);
+  }
+  assert.match(physicalActionSafety(["With one wheel up on a portable jack, could I shift into reverse?"])?.title ?? "", /raised driveline/);
+  assert.equal(physicalActionSafety([observations[0], "All wheels are back on the ground."], "Select first gear."), undefined);
+});
