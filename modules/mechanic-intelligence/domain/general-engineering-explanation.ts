@@ -25,7 +25,8 @@ export function generalExplanationKind(turns: readonly string[]) {
   const completedIntervention = /\b(?:swapped|exchanged|after swapping|after exchanging|after moving)\b/i.test(request);
   const appliedCommand = /\b(?:commands?|commanded|requests?|requested)\b/i.test(request)
     && /\b(?:alone|confirm|prove|verify|discriminate|independent response)\b/i.test(last);
-  if (completedIntervention || appliedCommand) return null;
+  const asksForConfirmation = /\b(?:is|are|was|were)\b[^?.!]{1,90}\b(?:confirmed|proven|ruled out)\b|\b(?:does|did|can) (?:this|that|these|those|it) (?:alone )?(?:prove|confirm|rule out)\b|\btest (?:that|this|the) hypothesis\b/i.test(last);
+  if (completedIntervention || appliedCommand || asksForConfirmation) return null;
   if (personal.test(request) || /\b(?:symptoms?|fault|problem|hesitat\w*|stalls?|vibrat\w*|runs rough|intermittent)\b/i.test(request)) {
     return (hypothesisQuestion.test(last) || !last.includes("?") && /\b(?:hesitat\w*|stalls?|vibrat\w*|runs rough|intermittent)\b/i.test(last)) ? "HYPOTHESIS" as const : null;
   }
@@ -54,7 +55,8 @@ export function validateGeneralExplanation(raw: unknown, urgency: ConsumerGuidan
   const kept: string[] = [];
   for (const sentence of sentences) {
     if (/\d|\b(?:twice|half|double|triple) (?:the )?(?:specification|limit|rated)\b/i.test(sentence)
-      || action.test(sentence) || governedClaim.test(sentence)) break;
+      || action.test(sentence) || governedClaim.test(sentence)
+      || /\b(?:is|was|are|were|has been|have been) (?:positively |conclusively )?(?:confirmed|proven|ruled out)\b/i.test(sentence)) break;
     kept.push(sentence);
   }
   if (kind === "HYPOTHESIS" && !uncertainty.test(kept[0] ?? "")) return {status:"UNCONFIRMED_DIAGNOSIS" as const};
