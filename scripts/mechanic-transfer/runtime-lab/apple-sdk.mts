@@ -60,7 +60,8 @@ for(const item of cases){
         }})}:{}
     });
     const verified=receipts.at(-1)?.result;
-    const requested=toolCatalog.find(t=>new RegExp("\\b"+t.id.replaceAll("_"," ")+"\\b","i").test(item.ask));
+    const objective=item.ask.split("?")[0].split(/\b(?:calculate|find|determine)\s+/i).at(-1)!.split(/\b(?:without|given|using|from)\b/i)[0];
+    const requested=toolCatalog.find(t=>new RegExp("\\b"+t.id.replaceAll("_"," ")+"\\b","i").test(objective));
     const missing=requested?.inputs.filter(d=>!active.some(q=>units[q.unit]===d));
     const prerequisite=missing?.length ? "Obtain the "+missing.join(" and ")+" at the same operating point." : "A validated calculation is required.";
     const answer=arm==="verified-tools" ? verified?.ok ?

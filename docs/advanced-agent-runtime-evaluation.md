@@ -41,3 +41,28 @@ On the eight-item application replay, both roles earned one point each in A1, A2
 ## Release decision
 
 Keep Vercel on hold. Both 365-inquiry forms remain sealed. Broad development eligibility, hosted comparisons on this candidate, end-to-end tier routing, general tool feedback and recovery, held-out cross-system strategy publication and reuse, and commercial latency/cost qualification remain outstanding. Local inference incurred zero provider fees. Local latency, token counts and simulated SDK timings do not establish hosted commercial unit economics.
+
+## Shared observation repair and runtime evaluation
+
+The original 5:1 inquiry had supplied two operands. The extractor recognized rpm but discarded colon notation because it lacked a unit suffix. Commit 2bc888d preserves a locally declared reduction as a dimensionless observation with its own source span. The shared calculation binds the measured shaft and selects multiplication or division from the requested shaft. Negative controls cover unrelated colon notation, a zero denominator, uncertain engagement, slip and a reading on the wrong shaft.
+
+| Development run | Shop | Owner | Interpretation |
+|---|---:|---:|---|
+| First application test on 2bc888d | 6/9 | 6/9 | Both routes answered the original question (500 rpm) and two new forward/reverse reductions (1,350 and 810 rpm). Three other problems failed. |
+| Same nine after observation repairs on 7a3e22a | 9/9 | 9/9 | Replay. Includes ordered temperature changes, an invalid measuring connection and a simultaneous component exchange. |
+| Subsequent eight-question panel on 7a3e22a | 6/8 | 6/8 | New panel containing a mix of new inquiries and existing concepts. The slippery clutch received generic guidance. A single resistor was treated as an unknown network. |
+| Same eight on 128e5f2 | 8/8 | 8/8 | Replay. Both paths explained the slip limitation and computed 12 V from the branch's current and resistance. |
+
+The standalone Apple model, the same model with SDK tool feedback, and the same loop with verified finalization answered four identical calculation/prerequisite inquiries. Each used the installed local model through an experimental structured-output adapter. The SDK executed SupercarDash's real calculation function. The constrained model decision was translated into an SDK tool call. This exercise establishes neither native Groq tool selection nor hosted latency.
+
+| Arm | Complete replies | Model calls | Reported input/output text tokens | Total elapsed time |
+|---|---:|---:|---:|---:|
+| Standalone | 2/4 | 4 | 420 | 4.12 s |
+| Tool feedback | 3/4 | 7 | 1,227 | 4.10 s |
+| Tool feedback with operand validation and finalization | 4/4 | 7 | 1,251 | 8.08 s |
+
+The ordinary tool loop gave a correct 27 W despite supplying the operands in the wrong order, then invented 1,600 W when only current was known. The verified loop recovered the order using dimensional compatibility. On the incomplete inquiry it requested voltage across the same device. All three arms used zero provider fees. The four synthetic inquiries were visible during prototype iteration. They justify testing the mechanism on a larger independent sample before adoption. Structured-generation schema tokens are additional to the text-token counts.
+
+The broader 16-inquiry development replay still misses vibration event frequency, fresh versus residual leak evidence, and machining direction versus a discard limit. Applying the full written criterion also requires limiting a bore measurement comparison to the sampled height. The numerical difference alone earns no credit. A single small-panel score cannot establish sealed eligibility, general adaptive strategy publication or commercial readiness.
+
+[Actual answers, frozen development criteria, run identifiers and model/tool receipts](../examples/mechanic-training/ase-model-based/acceleration/ratio-runtime-development.json.gz)
