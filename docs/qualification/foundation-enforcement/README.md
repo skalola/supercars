@@ -86,3 +86,24 @@ A local analytic bench generated two simultaneous readings from a known gain and
 An offline Apple-model experiment compared manual instructions, GEPA reflection and DSPy labeled demonstrations. All three scored 4/4 on the held-out spring and pump examples from the same product-relation schema. GEPA retained the manual instruction. No optimized instruction earned promotion. This measures physical identifiability on a small simulator family. It does not qualify unsupervised learning across the automotive domains. [Optimizer receipt](./identifiability-optimizer.json)
 
 Broader causal reasoning, generalized objective composition and recovery, independent curriculum coverage, strategy transfer, routing benefit and broad safety qualification remain open. Keep Agent Lightning outside production pending evidence of useful reward variation and transfer. No training run, sealed evaluation or release was authorized by this experiment.
+
+#### Qualification boundaries by phase
+
+| Phase | Demonstrated | Outstanding qualification |
+| --- | --- | --- |
+| 1. Model comparison | Two public inquiries across Groq sizes, effort, output limits and native tools | Larger matched sample, first-attempt baseline and authorized frontier reference |
+| 2. Verifier-guided reasoning | Shared paired objectives verified on owner and shop paths | Matched single-plan, revision, independent-candidate and adaptive search across unrelated objectives |
+| 3. Feedback | Wrong orientation, units, missing goals and inconsistent arithmetic rejected on paired tasks | Measured false acceptance and rejection on causal, conceptual and safety judgments |
+| 4. Optimization | Direct GEPA, DSPy GEPA, DSPy demonstrations and manual instructions each scored 4/4 on the same two held-out mechanisms | Closed-loop optimization using application verifier feedback and additional disjoint mechanisms |
+| 5. Engineering lab | An ideal sensor-pair bench and a two-world physical product model | Broader independently verified physical models, faults and curriculum |
+| 6. Experience | Previously recorded conditional reuse, withdrawal and rollback | Transfer to unfamiliar mechanism families under naturally occurring failures |
+| 7. Executable knowledge | Existing relation composition, site semantics and signed-change verification | Broad source-backed causal constraints, conflicting evidence and additional relationship families |
+| 8. Routing | Deterministic numerical results used zero provider calls on the hosted panel | Measured improvement per token from escalation on unresolved objectives |
+| 9. Observability | Per-inquiry answers, timings, application model calls and tokens captured | Complete earliest-failure attribution and broad adversarial verifier calibration |
+| 10. Qualification | 18/64 each on the broad development replay | Fresh independent coverage, comprehensive safety qualification, commercial parity and both sealed forms |
+
+The DSPy GEPA run retained the manual instruction. A proposed instruction specialized to voltage and current failed to improve the training score. The simulator supplied the physical labels. None of these runs optimized the production agent. [DSPy GEPA holdout](./dspy-gepa-physical-transfer.json)
+
+On a separate 12-trial operand-order bench, taking the first nomination solved 6/12. Revising on verifier feedback solved 12/12 with 18 candidate executions. Testing both possible orientations solved 12/12 with 24 executions. Adaptive escalation matched revision because each trial had just one possible ambiguity. The equal-readings controls required the correct operand identities even when reversing operands produced the same numerical answer. These were deterministic nominations and do not establish performance for independently proposed language-model plans. [Search ablation](./search-verifier-lab.json)
+
+Final runtime commit `0973ea3` passed 1,490 unit tests with zero skipped, TypeScript checking and the local webpack production build. The precision change accepts a correctly rounded signed difference and rejects its adjacent incorrect value. Authenticated application measurements above identify the exact earlier build used.
