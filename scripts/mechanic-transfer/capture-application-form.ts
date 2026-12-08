@@ -76,6 +76,7 @@ async function main() {
   assert.equal(new URL(databaseUrl).hostname, "127.0.0.1");
   const hostedKey = process.env.SCD_GROQ_QUALIFICATION_KEY;
   const localModel = process.env.COGNITIVE_LOCAL_MODEL;
+  const executableKnowledge = process.env.MECHANIC_EXECUTABLE_KNOWLEDGE === "1" ? "1" : "0";
   assert.ok(hostedKey ? option === "--normal-only" : localModel, "Hosted qualification requires the normal-only development mode");
   const seal = JSON.parse(readFileSync(resolve(formDir, "seal.json"), "utf8"));
   const bytes = readFileSync(resolve(formDir, "questions.json"));
@@ -169,6 +170,7 @@ async function main() {
           GROQ_MODEL: "openai/gpt-oss-20b",
           SCD_EVALUATION_LISTENER_NONCE: listenerNonce,
           MECHANIC_KNOWLEDGE_GRAPH: "1",
+          MECHANIC_EXECUTABLE_KNOWLEDGE: executableKnowledge,
           MECHANIC_PROCEDURAL_REUSE: "1",
           MECHANIC_PROVIDER_ORGANIZATIONS: org,
           MECHANIC_CONSUMER_REASONING_ORGANIZATION_ID: org,
@@ -225,6 +227,7 @@ async function main() {
       model: hostedKey ? "Groq openai/gpt-oss-20b" : "Apple SystemLanguageModel (loopback test transport)",
       driverSha256: hostedKey ? null : hash(readFileSync(localModel!)),
       knowledgeSha256: hash(JSON.stringify(grants)),
+      features: { knowledgeGraph: true, executableKnowledge: executableKnowledge === "1", proceduralReuse: true },
       publishedAssertions: grants.length,
     });
     const readRuns = () =>
