@@ -100,13 +100,19 @@ export function acquireControlProgram() {
   return acquireControlExperience().program;
 }
 
+function controlObjective(turn: string) {
+  const clause = turn.trim().split(/[.!]\s+/).at(-1)?.trim() ?? "";
+  return /^(?:which|what) (?:signal |control )?stage (?:needs (?:independent )?verification|should (?:be|I|we) (?:independently )?(?:check|checked|verify|verified|test|tested)(?: next)?)\?$/i.test(clause) ||
+    /^where (?:is the (?:signal )?(?:interruption|discrepancy)|(?:does|did) the signal (?:stop|drop out))\?$/i.test(clause) ||
+    /^(?:which|what) (?:measurement|reading|signal) (?:should (?:I|we) (?:check|take|measure) next|would (?:help )?(?:isolate|localize) the (?:interruption|discrepancy))\?$/i.test(clause);
+}
+
 export function controlInvestigationInput(turns:readonly string[]) {
   const text = turns.join(" ");
-  if (!/(?:^|[.!]\s+)Which stage needs (?:independent )?verification\?\s*$/i.test(turns.at(-1) ?? "") ||
-      text.indexOf("?") !== text.lastIndexOf("?")) return;
+  if (!controlObjective(turns.at(-1) ?? "") || text.indexOf("?") !== text.lastIndexOf("?")) return;
   // Require the stated architecture and test. A vehicle symptom alone cannot
   // establish an active-high direct single-path actuator or its evidence roles.
-  if(/\b(?:not commanded|no activation command|command (?:is |was )?(?:off|inactive)|not (?:during )?the same|different (?:tests?|operating points?)|suppose|hypothetically|instead of|rather than|correction|previously|yesterday)\b/i.test(text))return;
+  if(/\b(?:not (?:an? )?(?:active[- ]high|non[- ]inverting|single[- ]path)|not commanded|no activation command|command (?:is |was )?(?:off|inactive)|not (?:during )?the same|different (?:tests?|operating points?)|suppose|hypothetically|instead of|rather than|correction|previously|yesterday)\b/i.test(text))return;
   if(text.length>1500 || !/\b(?:active[- ]high|non[- ]inverting)\b/i.test(text) || !/\bsingle[- ]path\b/i.test(text) || !/\b(?:same test|same operating point|same activation)\b/i.test(text) ||
      !/\b(?:command(?:ed)? (?:is |was )?(?:on|active)|activation command (?:is |was )?present)\b/i.test(text) ||
      /\b(?:intermittent|inverted|latched|parallel|multiple actuators|shared control|PWM|active.low|may|might|hypothetical|not sure)\b/i.test(text))return;

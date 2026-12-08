@@ -74,9 +74,15 @@ test("a valid-shaped but incorrect program cannot publish a finding", () => {
 test("control reuse declines different operating conditions and conflicting objectives", () => {
   const question = "During the same test of an active-high single-path valve, command was on. Measured drive was present. Which stage needs independent verification?";
   assert.ok(controlInvestigationInput([question]));
+  for (const objective of [
+    "Which signal stage should we check next?",
+    "Where does the signal drop out?",
+    "What measurement would help isolate the discrepancy?",
+  ]) assert.ok(controlInvestigationInput([question.replace("Which stage needs independent verification?", objective)]));
   for (const candidate of [
     question.replace("same test", "different tests"),
     question.replace("single-path", "parallel"),
+    question.replace("an active-high", "a not active-high"),
     question.replace("Which stage needs independent verification?", "Is it safe to drive?"),
     question + " Can I bypass the feedback sensor?",
     question.replace("Which stage needs independent verification?", "Which stage needs independent verification and should I replace it?"),
