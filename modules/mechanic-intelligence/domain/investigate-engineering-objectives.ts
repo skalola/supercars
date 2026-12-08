@@ -1,3 +1,4 @@
+import { drivenNetworkObjectives } from "./physics/driven-network-objectives";
 import { diagnosticEvidenceGap } from "./diagnostic-evidence-gap";
 import { projectedQuantityDecision } from "./projected-quantity-decision";
 import { assessBundledIntervention, assessControlledInterventions } from "./intervention-identifiability";
@@ -21,6 +22,7 @@ type Context = {
   allowMeasurementTools: boolean;
 };
 const operations = {
+  drivenNetwork: (ctx: Context) => ctx.stage === "G" && ctx.allowMeasurementTools ? drivenNetworkObjectives(ctx.turns) : undefined,
   projected: (ctx: Context) => ctx.stage === "G" && ctx.allowMeasurementTools ? projectedQuantityDecision(ctx.turns) : undefined,
   evidenceGap: (ctx: Context) => ctx.stage === "G" ? diagnosticEvidenceGap(ctx.turns) : undefined,
   intervention: (ctx:Context) => ctx.stage === "G" ? (assessControlledInterventions(ctx.turns) ?? assessBundledIntervention(ctx.turns)) : undefined,

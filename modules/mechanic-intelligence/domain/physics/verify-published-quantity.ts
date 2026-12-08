@@ -43,6 +43,22 @@ export function incompatiblePublishedQuantity(
     return;
   }
   const p = describeProblem(turns);
+  // A correct intermediate value cannot satisfy a request for multiple
+  // different output dimensions. Read only the requested clauses here.
+  let allRequestedDimensionsPresent = false;
+  const clauses = p.ask.split(/,?\s+and\s+/i);
+  if (p.explicitRequest && clauses.length >= 2 && clauses.length <= 3) {
+    const named = clauses.map(clause => /^(?:(?:calculate|compute|find|determine|what (?:is|are)|how much)\s+)?(?:the |its )?(?:total |supply |branch )?(voltage|current|power|resistance|torque|pressure|force)\b/i.exec(clause.trim())?.[1].toLowerCase());
+    if (named.every((name): name is string => !!name) && new Set(named).size === named.length) {
+      const produced = new Set(calculations.flatMap(value =>
+        value && typeof value === "object" && "unit" in value && typeof value.unit === "string" &&
+        "value" in value && typeof value.value === "number" && Number.isFinite(value.value) ? [units[value.unit]] : []));
+      const missing = named.filter(name => !produced.has(name));
+      if (missing.length) return {target:missing.join(" and "),returned:units[terminal.unit],
+        detail:"The available calculations do not establish the requested "+missing.join(" and ")+". Verify each output for its specified component and operating condition."};
+      allRequestedDimensionsPresent = true;
+    }
+  }
   // A speed, pressure or volume can participate in a ratio without being the
   // requested ratio. Constrain only a directly requested output, never a ratio
   // mentioned as a given for some other calculation.
@@ -68,6 +84,7 @@ export function incompatiblePublishedQuantity(
     !p.explicitRequest ||
     !p.target ||
     !p.asksCalculation ||
+    allRequestedDimensionsPresent ||
     /\b(?:why|fault|cause|diagnos\w*|which component|next test)\b/i.test(p.ask)
   )
     return;
