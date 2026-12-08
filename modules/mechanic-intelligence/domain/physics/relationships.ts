@@ -119,6 +119,8 @@ export const computationalGrants = physicalRelationships.map((r) => ({
   state: "PUBLISHED" as "PUBLISHED" | "WITHDRAWN",
   uses: ["COMPUTE", "EXPLAIN"] as readonly string[],
 }));
+export type PhysicalRelationship = (typeof physicalRelationships)[number];
+
 export function authorizedRelationships(
   grants: readonly (typeof computationalGrants)[number][] = computationalGrants,
 ) {

@@ -5,6 +5,7 @@ export const grants = [
   "STORE",
   "INTERNAL_KNOWLEDGE_REVIEW",
   "AI_EXTRACTION",
+  "COMPUTE",
   "PROVIDER_CONTEXT",
   "CONSUMER_DISPLAY",
   "B2B_API",

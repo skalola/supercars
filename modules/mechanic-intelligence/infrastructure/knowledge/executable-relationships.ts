@@ -1,0 +1,78 @@
+import { createHash } from "node:crypto";
+import { prisma } from "@/lib/prisma";
+import { compileRelationship, relationshipRecord, type RelationshipRecord } from "../../domain/physics/declarative-relationship";
+import { authorizedRelationships, type PhysicalRelationship } from "../../domain/physics/relationships";
+import { assertGrants, normalized } from "./contracts";
+import { publishVerifiedAssertion } from "./publish-verified-assertion";
+
+const policy = "policy:verified-electrical-energy-v1";
+export const electricitySource = "https://www.eia.gov/energyexplained/electricity/measuring-electricity.php";
+export const electricityRights = "https://www.eia.gov/about/copyrights_reuse.php";
+export const sourceDigest = (bytes:Buffer) => createHash("sha256").update(bytes).digest("hex");
+
+// Source adapters supply restricted data. The generic compiler and planner
+// neither evaluate source text nor accept runtime expressions from a model.
+function extractElectricalEnergy(bytes:Buffer): RelationshipRecord {
+  if (bytes.length > 512_000) throw Error("Source exceeds import bound");
+  const text = bytes.toString("utf8").replace(/<[^>]+>/g," ").replace(/\s+/g," ");
+  if (!/one watthour is the energy of one watt used for one hour/i.test(text))
+    throw Error("The registered source does not support the proposed identity");
+  const witness = /a (\d+)-Watt \([^)]*\) light bulb for five hours, you have used (\d+) Wh/i.exec(text);
+  if (!witness || Number(witness[1]) * 5 !== Number(witness[2])) throw Error("Source example fails the independent energy check");
+  return { format:1, id:"steady-electrical-energy", terms:[{dimension:"energy",exponent:1},{dimension:"power",exponent:-1},{dimension:"time",exponent:-1}],
+    applicable:["constant power","steady power","constant input power"], excluded:["varying","intermittent","duty cycle","pwm","changing current","power fluctuates"],
+    positive:["time"], assumption:"Electrical input power is constant throughout the measured interval." };
+}
+
+export async function publishElectricalEnergy(sourceId:string, bytes:Buffer, action:"IMPORT"|"ROLLBACK"="IMPORT") {
+  return prisma.$transaction(async tx => {
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('mechanic-knowledge-publication'))`;
+    const source = await tx.mechanicKnowledgeSource.findUniqueOrThrow({where:{id:sourceId}});
+    assertGrants(source,"STORE","INTERNAL_KNOWLEDGE_REVIEW","COMPUTE");
+    const revision = /^energy-([1-9]\d{0,5})-([a-f0-9]{64})$/.exec(source.revision);
+    if (!revision || revision[2] !== sourceDigest(bytes) || source.url !== electricitySource ||
+        source.rightsReference !== electricityRights || source.organizationId !== null || source.license !== "US-GOV-PUBLIC-DOMAIN")
+      throw Error("Expected a rights-approved public EIA source revision bound to these bytes");
+    const record = extractElectricalEnergy(bytes);
+    const assertion = normalized({subject:"principle:"+record.id,predicate:"PRODUCES",object:"quantity:energy",scope:"general",
+      statement:"For constant electrical input power, energy delivered equals power multiplied by elapsed time.",
+      locator:electricitySource, conditions:[record.assumption], competencies:[],
+      uses:source.approvedUses.filter(use=>["COMPUTE","CONSUMER_DISPLAY","B2B_API"].includes(use))});
+    if (!compileRelationship(record,{version:Number(revision[1]),edition:source.code,source:{id:source.code,revision:source.revision,href:source.url}}))
+      throw Error("Dimensional verification failed");
+    return publishVerifiedAssertion(tx,source,assertion,{policy,sourceDigest:revision[2],record},policy,Number(revision[1]),action);
+  });
+}
+
+export async function executableRegistry(channel:"CONSUMER_DISPLAY"|"B2B_API", tenant?:string, countQuery?:()=>void):Promise<PhysicalRelationship[]> {
+  const builtins = authorizedRelationships();
+  const uses = ["COMPUTE",channel];
+  countQuery?.();
+  const rows = await prisma.mechanicAssertion.findMany({
+    where:{status:"PUBLISHED",scope:"general",affirmed:true,author:policy,predicate:"PRODUCES",uses:{hasEvery:uses},
+      source:{active:true,organizationId:null,url:electricitySource,rightsReference:electricityRights,approvedUses:{hasEvery:uses}}},
+    select:{subject:true,reviewNote:true,revision:true,source:{select:{code:true,revision:true,url:true}}},
+    take:17,
+  });
+  if (!rows.length || rows.length > 16) return builtins;
+  countQuery?.();
+  const negations = await prisma.mechanicAssertion.findMany({where:{
+    subject:{in:rows.map(row => row.subject)}, predicate:"PRODUCES", status:"PUBLISHED", affirmed:false,
+    source:{active:true,OR:[{organizationId:null}, ...(channel === "B2B_API" && tenant ? [{organizationId:tenant}] : [])]},
+  },select:{subject:true},distinct:["subject"]});
+  const excluded = new Set(negations.map(row => row.subject));
+  const extra:PhysicalRelationship[] = [];
+  for (const row of rows) {
+    if (excluded.has(row.subject)) continue;
+    let receipt;
+    try { receipt = JSON.parse(row.reviewNote ?? "null"); } catch { continue; }
+    if (receipt?.policy !== policy || receipt.conflict !== false || row.source.revision !== `energy-${row.revision}-${receipt.sourceDigest}`) continue;
+    const parsed = relationshipRecord.safeParse(receipt.record);
+    if (!parsed.success || row.subject !== "principle:"+parsed.data.id) continue;
+    const relationship = compileRelationship(parsed.data,{version:row.revision,edition:row.source.code,
+      source:{id:row.source.code,revision:row.source.revision,href:row.source.url}});
+    if (relationship) extra.push(relationship);
+  }
+  // An ambiguous publication must not shadow another live definition.
+  return [...builtins, ...extra.filter(r => !builtins.some(b => b.id === r.id) && extra.filter(x => x.id === r.id).length === 1)];
+}

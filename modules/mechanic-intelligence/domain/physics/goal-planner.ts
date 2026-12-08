@@ -109,10 +109,10 @@ function solve(rel: Relation, target: string, inputs: Pick<Path, "result" | "dim
 const dedupe = (items: PhysicsObservation[]) => [
   ...new Map(items.map((q) => [q.id, q])).values(),
 ];
-export function planPhysicalGoal(p: PhysicsProblem, stage: Stage, strategies = publishedStrategies) {
+export function planPhysicalGoal(p: PhysicsProblem, stage: Stage, strategies = publishedStrategies, registry = authorizedRelationships()) {
   const target = p.target!;
   const text = p.turns.join(" ");
-  const candidates = authorizedRelationships().filter((r) => eligible(r, text));
+  const candidates = registry.filter((r) => eligible(r, text));
   const temperatures = [...new Set(p.ask.toLowerCase().match(/\b(?:cold|cool|warm|hot|heated)\b/g) ?? [])];
   const requestedTemperature = temperatures.length === 1 ? temperatures[0] : undefined;
   const evidence = p.groups.map(group => {

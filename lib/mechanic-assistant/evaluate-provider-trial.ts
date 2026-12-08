@@ -115,7 +115,13 @@ async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof pr
             decision:"REASONED" as const, usage:undefined, issue:undefined, retryAt:undefined };
         }
       }
-      const physics = !controlledComparison ? resolveEngineeringRequest(input.observations, input.cognitive, stage) : undefined;
+      let registry;
+      if (!controlledComparison && stage === "G" && process.env.MECHANIC_EXECUTABLE_KNOWLEDGE === "1"
+          && input.observations.some(line => /\d/.test(line))) {
+        const { executableRegistry } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/executable-relationships");
+        registry = await executableRegistry(input.cognitive === "OWNER" ? "CONSUMER_DISPLAY" : "B2B_API", tenant, () => { context.retrievalOperations = ++retrievalOperations; });
+      }
+      const physics = !controlledComparison ? resolveEngineeringRequest(input.observations, input.cognitive, stage, undefined, registry) : undefined;
       const resolvedRequest = physics ?? (!controlledComparison && !guidance.nextTest && !guidance.equivalentAnswers?.length
         ? resolveQuantityRequest(input.observations, input.cognitive) ?? resolveCircuitRequest(input.observations, input.cognitive)
         : undefined);

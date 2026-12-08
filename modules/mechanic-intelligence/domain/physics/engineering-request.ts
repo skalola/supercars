@@ -43,6 +43,7 @@ export function resolveEngineeringRequest(
   audience: EngineeringAudience,
   stage: PhysicsStage = "G",
   strategies = publishedStrategies,
+  registry = authorizedRelationships(),
 ): EngineeringFinding | undefined {
   const text = turns.join(" ");
   if (
@@ -61,7 +62,7 @@ export function resolveEngineeringRequest(
     const experiments = last.trim().split(/(?<=\?)\s+/);
     if (turns.length === 1 && experiments.length > 1 && experiments.length <= 4
         && experiments.every(part => part.endsWith("?") && /[.!]\s+/.test(part))) {
-      const findings = experiments.map(part => solveEngineeringRequest([part], audience, stage, strategies));
+      const findings = experiments.map(part => solveEngineeringRequest([part], audience, stage, strategies, registry));
       const resolved = findings.flatMap(result => result ? [result] : []);
       if (resolved.length === experiments.length) {
         const incomplete = resolved.find(result => result.status !== "VALIDATED");
@@ -79,7 +80,7 @@ export function resolveEngineeringRequest(
     const clauses = /^([\s\S]*?\b(?:what|calculate|compute|find)\b[^?]*)[,?]\s*(?:and\s+)?does (?:that|this)(?: calculation| result)? (?:alone )?(?:prove|establish|confirm) ([^?]+)\?$/i.exec(last);
     if (clauses) {
       const primary = [...turns.slice(0, -1), clauses[1] + "?"];
-      const result = solveEngineeringRequest(primary, audience, stage, strategies);
+      const result = solveEngineeringRequest(primary, audience, stage, strategies, registry);
       const claim = clauses[2];
       const terminal = result?.calculations.at(-1);
       const unit = terminal && "unit" in terminal ? terminal.unit : undefined;
@@ -97,11 +98,11 @@ export function resolveEngineeringRequest(
       }
     }
   }
-  return solveEngineeringRequest(turns, audience, stage, strategies);
+  return solveEngineeringRequest(turns, audience, stage, strategies, registry);
 }
 
 function solveEngineeringRequest(turns: readonly string[], audience: EngineeringAudience, stage: PhysicsStage,
-  strategies: typeof publishedStrategies) {
+  strategies: typeof publishedStrategies, registry: typeof physicalRelationships) {
   const text = turns.join(" ");
   // The existing single-observation route checks source permission and can reuse
   // a published conversion. Its before/after receipts share one numeric contract.
@@ -135,7 +136,7 @@ function solveEngineeringRequest(turns: readonly string[], audience: Engineering
     p.target &&
     /\b(?:symbolically|in terms of|rearrang\w* the equation)\b/i.test(p.ask)
   ) {
-    const relations = authorizedRelationships().filter(
+    const relations = registry.filter(
       (r) =>
         p.target! in r.variables &&
         r.premise.test(text) &&
@@ -281,13 +282,13 @@ function solveEngineeringRequest(turns: readonly string[], audience: Engineering
   }
   if (
     !p.target ||
-    !physicalRelationships.some((r) => p.target! in r.variables) ||
+    !registry.some((r) => p.target! in r.variables) ||
     (p.intervalRequest && p.groups.some((g) => g.dimension === p.target))
   )
     return;
   // An identified relationship can explain its prerequisites even when its
   // physical premise is too weak to authorize a calculation.
-  const incomplete = authorizedRelationships().find(r =>
+  const incomplete = registry.find(r =>
     r.missingPremise && r.missingPremise.target === p.target && r.missingPremise.context.test(text) &&
     (!r.premise.test(text) || r.excludes?.test(text)));
   if (stage === "G" && incomplete?.missingPremise) {
@@ -304,14 +305,14 @@ function solveEngineeringRequest(turns: readonly string[], audience: Engineering
     return missing("Confirm the electrical supply and measurement basis",
       "Is this steady DC, or are these RMS readings across and through the same purely resistive element? Average power depends on what the voltage and current readings represent.");
   }
-  const hasApplicable = physicalRelationships.some(
+  const hasApplicable = registry.some(
     (r) => p.target! in r.variables && r.premise.test(text),
   );
   function operatingConditionGap() {
     if (stage !== "G") return;
     const conditions = [...new Set(p.ask.toLowerCase().match(/\b(?:cold|hot|warm|cool|heated)\b/g) ?? [])];
     const condition = conditions.length === 1 ? conditions[0] : undefined;
-    const relation = authorizedRelationships().find(r => r.id === "ohmic-branch" && p.target! in r.variables);
+    const relation = registry.find(r => r.id === "ohmic-branch" && p.target! in r.variables);
     if (condition && relation) {
       const inputs = Object.keys(relation.variables).filter(d => d !== p.target);
       const measurements = p.active.filter(q => ["MEASUREMENT","REPORTED"].includes(q.role));
@@ -359,7 +360,7 @@ function solveEngineeringRequest(turns: readonly string[], audience: Engineering
     return;
   }
   if (/\b(?:ratio|revolutions per|gear ratio)\b/i.test(p.ask)) return;
-  const planned = planPhysicalGoal(p, stage, strategies);
+  const planned = planPhysicalGoal(p, stage, strategies, registry);
   if (planned.exhausted)
     return missing(
       "A verified result could not be obtained",
@@ -422,7 +423,7 @@ function solveEngineeringRequest(turns: readonly string[], audience: Engineering
   const unit = p.targetUnit ?? planned.unit;
   const value = displayInterval(solution.result, planned.unit, unit);
   const relations = solution.steps.map(
-    (id) => physicalRelationships.find((r) => r.id === id)!,
+    (id) => registry.find((r) => r.id === id)!,
   );
   const assumptions = [...new Set(relations.map((r) => r.assumptions))].join(
     " ",
