@@ -1,3 +1,4 @@
+import { fixedReductionSpeed } from "./fixed-reduction";
 import { publishedStrategies } from "./strategy-memory";
 import { indirectMeasurementGap } from "./indirect-measurement";
 import { electricalDependency } from "./component-binding";
@@ -55,6 +56,8 @@ export function resolveEngineeringRequest(
   const scalar = directUnitConversion(turns);
   if (scalar && units[scalar.from] === units[scalar.to]) return;
   const p = describeProblem(turns);
+  const shaft = fixedReductionSpeed(p);
+  if (shaft) return shaft;
   const difference = temperatureMagnitude(p);
   if (difference) return difference;
   const statisticGap = stage === "G" && measuredMeanGap(p);

@@ -36,6 +36,15 @@ function extractReadings(turns: readonly string[]) {
   const readings: NumericObservation[] = [];
   turns.forEach((text, turn) => {
     const series = orderedReadings(text);
+    // Slash-free colon notation has no trailing unit. Only a locally declared
+    // reduction defines the direction of this dimensionless shaft ratio.
+    for (const match of text.matchAll(/(?<![\w.:+−-])(\d+(?:\.\d+)?)\s*:\s*(\d+(?:\.\d+)?)(?![\w:]|\.\d)/g)) {
+      const start = match.index!, end = start + match[0].length;
+      if (!/^\s+(?:gear\s+)?reduction\b/i.test(text.slice(end)) &&
+          !/\breduction(?: ratio)?(?: is| of| is set to)?\s*$/i.test(text.slice(0, start))) continue;
+      const rate = Number(match[1]) / Number(match[2]);
+      if (Number.isFinite(rate) && rate >= 1) readings.push({id:"", turn, start, end, quote:match[0], unit:"1", value:rate});
+    }
     // Bracket notation puts the shared unit after the closing delimiter.
     // Retain each endpoint as an observation, including its exact source span.
     const brackets = new RegExp("([\\[(])\\s*([+−-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+))\\s*,\\s*([+−-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+))\\s*([)\\]])\\s*("+measurementUnits.map(escape).join("|")+")(?![\\w²³/])","gu");
