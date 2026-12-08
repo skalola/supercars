@@ -1,5 +1,5 @@
 import {prisma} from "@/lib/prisma";
-import {acquireControlProgram,followControlProgram,stages,type ControlProgram,type Signals} from "../../domain/control-investigation-strategy";
+import {acquireControlExperience,verifyControlExecution,stages,type ControlProgram,type Signals} from "../../domain/control-investigation-strategy";
 import {assertGrants,digest,normalized} from "./contracts";
 import {publishVerifiedAssertion} from "./publish-verified-assertion";
 import {registerSource} from "./workflow";
@@ -19,7 +19,7 @@ export async function registerControlExperiment(code:string,revision:number) {
     organizationId:null,approvedUses:grants});
 }
 export async function publishControlExperiment(sourceId:string,action:"IMPORT"|"ROLLBACK"="IMPORT") {
-  const program=acquireControlProgram();
+  const {program, episodes, verifiedCases} = acquireControlExperience();
   return prisma.$transaction(async tx=>{
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('mechanic-knowledge-publication'))`;
     const source=await tx.mechanicKnowledgeSource.findUniqueOrThrow({where:{id:sourceId}});
@@ -29,7 +29,7 @@ export async function publishControlExperiment(sourceId:string,action:"IMPORT"|"
     const row=normalized({subject,predicate:"EXPLAINED_BY",object,scope:"general",locator,
       statement:"Compare the delivered drive, independent physical response and reported feedback in a single-path activation test.",
       conditions:["Direct single-path activation under one operating condition","No inverse, parallel, latched or intermittent control"],competencies:[],uses:grants.slice(-2)});
-    return publishVerifiedAssertion(tx,source,row,{policy,program,programDigest:digest(program),verification:"INDEPENDENT_NUMERICAL_BENCH",repairAuthorization:false},policy,Number(source.revision),action);
+    return publishVerifiedAssertion(tx,source,row,{policy,program,programDigest:digest(program),verification:"INDEPENDENT_NUMERICAL_BENCH",acquisition:{episodes,verifiedCases},repairAuthorization:false},policy,Number(source.revision),action);
   });
 }
 
@@ -40,18 +40,37 @@ function validProgram(raw:unknown,remaining:readonly string[]=stages):raw is Con
   const next=remaining.filter(s=>s!==raw.measure);
   return Object.keys(raw).length===3 && validProgram(raw.present,next) && validProgram(raw.absent,next);
 }
-export async function investigateWithPublishedControl(signals:Signals,audience:"SHOP"|"OWNER",tenant?:string) {
+type ControlReuseDecision = "NO_PUBLISHED_STRATEGY" | "VERIFICATION_REJECTION" |
+  "RETRIEVAL_FAILURE" | "EVIDENCE_INSUFFICIENCY" | "VERIFIED_REUSE";
+
+export async function investigateWithPublishedControl(
+  signals: Signals,
+  audience: "SHOP" | "OWNER",
+  tenant?: string,
+  onDecision?: (decision: ControlReuseDecision) => void,
+) {
   const use=audience==="SHOP"?"B2B_API":"CONSUMER_DISPLAY";
   const rows=await prisma.mechanicAssertion.findMany({where:{subject,object,predicate:"EXPLAINED_BY",status:"PUBLISHED",scope:"general",
     source:{active:true,OR:[{organizationId:null},...(audience==="SHOP" && tenant ? [{organizationId:tenant}]:[])]}},
-    select:{id:true,affirmed:true,uses:true,author:true,revision:true,reviewNote:true,source:{select:{organizationId:true,revision:true,url:true,approvedUses:true}}},take:3});
-  if(rows.length!==1)return;
+    select:{id:true,affirmed:true,uses:true,author:true,revision:true,reviewNote:true,source:{select:{organizationId:true,revision:true,url:true,approvedUses:true}}},take:3}).catch((error: unknown) => {
+      onDecision?.("RETRIEVAL_FAILURE");
+      throw error;
+    });
+  if (!rows.length) {
+    onDecision?.("NO_PUBLISHED_STRATEGY");
+    return;
+  }
+  const reject = () => { onDecision?.("VERIFICATION_REJECTION"); };
+  if (rows.length !== 1) return reject();
   const row=rows[0];
   if(!row.affirmed || row.author!==policy || row.source.organizationId!==null || row.source.url!==locator ||
     row.source.revision!==String(row.revision) || !row.uses.includes(use) ||
-    ![use,"SHARED_LEARNING"].every(g=>row.source.approvedUses.includes(g)))return;
-  let receipt;try {receipt=JSON.parse(row.reviewNote??"null");} catch{return;}
+    ![use,"SHARED_LEARNING"].every(g=>row.source.approvedUses.includes(g)))return reject();
+  let receipt;try {receipt=JSON.parse(row.reviewNote??"null");} catch{return reject();}
   if(receipt?.policy!==policy || receipt.conflict!==false || receipt.repairAuthorization!==false ||
-    !validProgram(receipt.program) || digest(receipt.program)!==receipt.programDigest)return;
-  return {id:row.id,revision:row.revision,source:locator,result:followControlProgram(receipt.program,signals)};
+    !validProgram(receipt.program) || digest(receipt.program)!==receipt.programDigest)return reject();
+  const execution = verifyControlExecution(receipt.program, signals);
+  if (!execution) return reject();
+  onDecision?.(execution.completion === "MODEL_RESULT" ? "VERIFIED_REUSE" : "EVIDENCE_INSUFFICIENCY");
+  return {id:row.id,revision:row.revision,source:locator,result:execution.result,execution};
 }

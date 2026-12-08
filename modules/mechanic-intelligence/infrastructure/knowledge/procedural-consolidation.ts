@@ -272,24 +272,30 @@ export async function withdrawObjectiveSkill(id: string) {
   });
 }
 
+type ObjectiveReuseDecision = "APPLICABILITY_MISMATCH" | "EVIDENCE_INSUFFICIENCY" |
+  "NO_ELIGIBLE_BINDING" | "VERIFICATION_REJECTION" | "RETRIEVAL_FAILURE" | "VERIFIED_REUSE";
+
 export async function reuseObjectiveSkill(
   turns: readonly string[],
   passages: readonly KnowledgePassage[],
   audience: "OWNER" | "SHOP",
   onLookup?: () => void,
   tenant?: string,
+  onDecision?: (decision: ObjectiveReuseDecision) => void,
 ) {
   const units = directUnitConversion(turns);
   const candidates = passages.flatMap((p) => p.assertionIds ?? []);
-  if (!candidates.length) return null;
-  const path =
-    !units && passages.some((p) => p.relation?.subject === voltageBalance)
-      ? matchedLoadedPath(turns)
-      : undefined;
-  if (!units && !path) return null;
+  const skip = (decision: ObjectiveReuseDecision) => {
+    onDecision?.(decision);
+    return null;
+  };
+  const path = units ? undefined : matchedLoadedPath(turns);
+  if (!units && !path) return skip("APPLICABILITY_MISMATCH");
+  if (!candidates.length || (path && !passages.some((p) => p.relation?.subject === voltageBalance)))
+    return skip("EVIDENCE_INSUFFICIENCY");
   const subject = units ? skillSubject(units.from, units.to) : pathSkill;
   const required = units && conversionRequirement(units.from, units.to);
-  if (units && !required) return null;
+  if (units && !required) return skip("APPLICABILITY_MISMATCH");
   const evidence = units
     ? Prisma.sql`e.author='policy:engineering-units-v1' AND src.code<>'synthetic-bench-metrology'
     AND (NOT (s."reviewNote"::jsonb ? 'evidenceRequirement') OR s."reviewNote"::jsonb -> 'evidenceRequirement' = ${JSON.stringify(required)}::jsonb)
@@ -318,16 +324,19 @@ export async function reuseObjectiveSkill(
     AND ${channel}=ANY(s.uses) AND ${channel}=ANY(e.uses) AND ${channel}=ANY(src."approvedUses")
     AND NOT EXISTS (SELECT 1 FROM "MechanicAssertion" n JOIN "MechanicKnowledgeSource" ns ON n."sourceId"=ns.id
       WHERE ns.active AND (ns."organizationId" IS NULL OR ns."organizationId"=${audience === "SHOP" ? (tenant ?? null) : null}) AND n.status='PUBLISHED' AND NOT n.affirmed AND n.subject IN (e.subject,s.subject)
-        AND ((n.predicate=e.predicate AND n.object=e.object) OR (n.predicate=s.predicate AND n.object=s.object))) LIMIT 1`;
-  if (!binding) return null;
+        AND ((n.predicate=e.predicate AND n.object=e.object) OR (n.predicate=s.predicate AND n.object=s.object))) LIMIT 1`.catch((error: unknown) => {
+      onDecision?.("RETRIEVAL_FAILURE");
+      throw error;
+    });
+  if (!binding) return skip("NO_ELIGIBLE_BINDING");
   const idx = passages.findIndex(
     (p) => p.assertionIds?.includes(binding.evidence) && p.sourceRevision === binding.edition,
   );
-  if (idx < 0) return null;
+  if (idx < 0) return skip("VERIFICATION_REJECTION");
   const calculation = units
     ? "convert q0 " + units.to
     : path && applyStoredPathProgram(binding.program, path);
-  if (!calculation) return null;
+  if (!calculation) return skip("VERIFICATION_REJECTION");
   const plan = applyCognitiveSelection(
     turns,
     {
@@ -340,5 +349,7 @@ export async function reuseObjectiveSkill(
     passages,
     audience,
   );
-  return plan ? { plan, skillId: binding.id, skillRevision: binding.revision } : null;
+  if (!plan) return skip("VERIFICATION_REJECTION");
+  onDecision?.("VERIFIED_REUSE");
+  return { plan, skillId: binding.id, skillRevision: binding.revision };
 }
