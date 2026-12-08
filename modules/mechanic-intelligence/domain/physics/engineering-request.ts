@@ -24,7 +24,7 @@ import {
 import { planPhysicalGoal } from "./goal-planner";
 import type { EngineeringAudience } from "../engineering-tools";
 
-import { measuredMeanGap } from "./verify-published-quantity";
+import { linearWorkEvidenceGap, measuredMeanGap } from "./verify-published-quantity";
 export { incompatiblePublishedQuantity } from "./verify-published-quantity";
 
 import { eligiblePhysicsRequest, type EngineeringFindingFor, type PhysicsStage } from "./engineering-finding";
@@ -101,6 +101,8 @@ function solveEngineeringRequest(turns: readonly string[], audience: Engineering
   const scalar = directUnitConversion(turns);
   if (scalar && units[scalar.from] === units[scalar.to]) return;
   const p = describeProblem(turns);
+  const workGap = stage === "G" && linearWorkEvidenceGap(p);
+  if (workGap) return workGap;
   const shaft = fixedReductionSpeed(p);
   if (shaft) return shaft;
   const difference = temperatureMagnitude(p);

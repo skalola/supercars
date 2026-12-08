@@ -93,3 +93,26 @@ test("transition enclosures and threshold decisions hold over generated integer 
     }
   }
 });
+
+test("point force and torque cannot establish linear work", t => {
+  const controls = [
+    "A seat track moves 0.3 m. The actuator force measured 80 N at the start of travel. Is the total work established?",
+    "A test carriage travels 0.4 m. The force at the end is 60 N and the force across the remainder is unknown. Can we calculate linear work?",
+  ];
+  for (const question of controls) {
+    for (const audience of ["OWNER", "SHOP"] as const) {
+      const finding = investigate(question, audience);
+      assert.equal(finding?.status, "MISSING_EVIDENCE");
+      assert.match(finding.detail, /force along the displacement over the full travel/);
+      assert.deepEqual(finding.calculations, []);
+      if (audience === "OWNER") t.diagnostic(JSON.stringify(finding.request));
+    }
+    for (const unit of ["N·m", "J"]) {
+      const mismatch = incompatiblePublishedQuantity([question], [{op: "torque", unit, args: ["q1", "q0"], value: 24}]);
+      assert.match(mismatch?.detail ?? "", /force along the displacement over the full travel/);
+    }
+  }
+  const constant = "A rail moves 0.3 m under a constant aligned force of 80 N throughout travel. Calculate the work in J.";
+  assert.equal(incompatiblePublishedQuantity([constant], [{op: "work", unit: "J", value: 24}]), undefined);
+  assert.equal(incompatiblePublishedQuantity([constant], [{op: "torque", unit: "N·m", value: 24}])?.target, "work");
+});
