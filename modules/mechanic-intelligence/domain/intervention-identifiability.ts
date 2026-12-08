@@ -19,7 +19,7 @@ export function compareInterventionTrials(factors: readonly string[], trials: re
 }
 
 const noun = "(?:[a-z][a-z-]* ){0,4}[a-z][a-z-]*";
-const bundled = new RegExp("^(?:[a-z -]{1,40} )?(?:changed|replaced|adjusted|exchanged) (?:both )?("+noun+") and ("+noun+") (?:together|simultaneously|at the same time)$","i");
+const bundled = new RegExp("^(?:(?:we|i|they|(?:(?:a|the|two) )?(?:technicians?|mechanics?|shops?|team)) )?(?:changed|replaced|adjusted|exchanged) (?:both )?("+noun+") and ("+noun+") (?:together|simultaneously|at the same time)$","i");
 const clear = new RegExp("^(?:afterward |afterwards |then )?("+noun+") (?:cleared|stopped|disappeared|went away)$","i");
 const question = new RegExp("^(?:is|was) ("+noun+") (?:proven|confirmed|definitely) (?:faulty|responsible|the cause)$","i");
 const normalize = (value:string) => value.toLowerCase().replace(/^(?:the|an?|its|both) /,"").trim();

@@ -16,7 +16,7 @@ test("counterfactual predictions agree with all observed experimental rows",()=>
 test("a causal conclusion requires a matched target and independent variation",()=>{
   const report="We adjusted the spring and the guide together. The oscillation disappeared. Was the spring confirmed responsible?";
   assert.equal(assessBundledIntervention([report])?.request.proof.compatible.length,2);
-  for(const change of [report.replace("the spring confirmed","the shaft confirmed"),report.replace("adjusted","never adjusted"),report.replace("together","separately")])
+  for(const change of [report.replace("the spring confirmed","the shaft confirmed"),report.replace("adjusted","never adjusted"),report.replace("We adjusted","Nobody adjusted"),report.replace("adjusted","almost adjusted"),report.replace("together","separately")])
     assert.equal(assessBundledIntervention([change]),undefined);
 });
 
