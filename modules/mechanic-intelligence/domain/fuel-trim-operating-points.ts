@@ -2,6 +2,8 @@ import { fuelTrimChannelComparison, hasIndividualFuelTrim, incompleteFuelTrimRec
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { mechanic100Sources } from "./mechanic-100-sources";
 
+import { workshopReport } from "./workshop-report";
+
 const source = mechanic100Sources.fordIdleTrim;
 const sources = [{ label: source.title, href: source.href }];
 const metricName = /\b(?:total|combined) (?:fuel )?(?:trim|correction)\b/g;
@@ -11,6 +13,24 @@ const operatingPoint = "(idle|(?:a steady |steady )?(\\d+(?:,\\d{3})*)\\s*rpm)";
 const valueFirst = new RegExp("^" + percent + " at " + operatingPoint + "$");
 const pointFirst = new RegExp("^at " + operatingPoint + "[,:]? +(?:(?:it|correction|trim) (?:is|was|reads) |i (?:recorded|measured|wrote down) )?" + percent + "$");
 type Sample = { value: number; resolution: number; rpm?: number; steady: boolean; unitKnown: boolean; bank?: string };
+
+export function qualitativeIdleTrimInquiry(inquiry: string): ConsumerGuidance | undefined {
+  const report = workshopReport(inquiry);
+  const objective = report.filter(row => row.role === "question").map(row => row.text).join(" ");
+  if (!/\b(?:vacuum leak|intake leak|unmetered air)\b/.test(objective)) return;
+  const evidence = report.filter(row => row.role !== "question");
+  if (!evidence.length || evidence.some(row => row.role !== "observation")) return;
+  const text = evidence.map(row => row.text).join(" ");
+  if (/\b(?:not|never|no|unchanged|smoke|repaired|replaced)\b|n't|%/.test(text)) return;
+  if (!/\b(?:lean|positive (?:fuel )?trim)\b[^.!?]{0,45}\bidle\b/.test(text)
+      || !/\b(?:fuel )?trims?\s+(?:improves?|improved|drops?|dropped|returns? to normal|normalizes?)\s+(?:at|with|as) (?:raised|higher|increased|elevated) (?:rpm|revs|engine speed)\b/.test(text)) return;
+  return {
+    urgency: "UNDETERMINED", informationalObjective: true,
+    title: "Test the intake for unmetered air",
+    detail: "An idle lean condition that improves at higher RPM is consistent with an intake leak. A leak can account for a larger share of intake airflow at idle. The trim pattern alone cannot confirm or locate it. Use the manufacturer’s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions.",
+    sources
+  };
+}
 
 function parsePoint(field: string, bank?: string): Sample | undefined {
   const ids = [...field.matchAll(bankName)];
