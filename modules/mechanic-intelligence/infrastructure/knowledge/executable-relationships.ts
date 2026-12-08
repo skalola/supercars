@@ -51,7 +51,12 @@ export async function publishElectricalEnergy(sourceId:string, bytes:Buffer, act
     }));
     const strategy = acquireVerifiedStrategy([...authorizedRelationships(),relation],exercises);
     if (!strategy) throw Error("Published relationship failed the independent composition checks");
-    return publishVerifiedAssertion(tx,source,assertion,{policy,sourceDigest:revision[2],record,strategy},policy,Number(revision[1]),action);
+    const inverseStrategy = acquireVerifiedStrategy([...authorizedRelationships(),relation], [
+      {inquiry:"A DC motor receives 480 J of electrical energy over 10 seconds at constant power. Voltage across the motor remains 12 V. Calculate current.",expected:4,unit:"A"},
+      {inquiry:"A DC lamp receives 300 J of electrical energy over 5 seconds at constant power. The lamp voltage is 12 V. Calculate current.",expected:5,unit:"A"},
+    ]);
+    if (!inverseStrategy) throw Error("Inverse relationship composition could not be independently verified");
+    return publishVerifiedAssertion(tx,source,assertion,{policy,sourceDigest:revision[2],record,strategy,inverseStrategy},policy,Number(revision[1]),action);
   });
 }
 
@@ -83,9 +88,12 @@ export async function executableRegistry(channel:"CONSUMER_DISPLAY"|"B2B_API", t
     const relationship = compileRelationship(parsed.data,{version:row.revision,edition:row.source.code,
       source:{id:row.source.code,revision:row.source.revision,href:row.source.url}});
     if (!relationship) continue;
-    const strategy = storedStrategy.safeParse(receipt.strategy);
-    if (strategy.success && strategy.data.steps.some(step=>step.relation===relationship.id))
-      relationship.verifiedStrategies=[strategy.data];
+    for (const raw of [receipt.strategy, receipt.inverseStrategy]) {
+      const strategy = storedStrategy.safeParse(raw);
+      if (strategy.success && strategy.data.steps.some(step=>step.relation===relationship.id)) {
+        (relationship.verifiedStrategies ??= []).push(strategy.data);
+      }
+    }
     extra.push(relationship);
   }
   // An ambiguous publication must not shadow another live definition.

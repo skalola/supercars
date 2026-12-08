@@ -39,6 +39,14 @@ async function main() {
         assert.deepEqual(computation.map(step => step.relation),["ohmic-branch","dc-power","steady-electrical-energy"]);
       }
       receipts.push({stage,role,result:result?.title,reusedStrategy,computation});
+      const transfer = "A DC fan receives 0.72 kJ of electrical energy over 0.5 minutes at constant power. The fan voltage is 24 V. Calculate current.";
+      const inverse = investigateEngineeringObjectives({turns:[transfer],audience:role,stage:"G",relationships:registry,allowMeasurementTools:true});
+      const inverseReuse = !!(inverse && "reusedStrategy" in inverse.request && inverse.request.reusedStrategy);
+      assert.equal(inverse?.status === "VALIDATED", expected);
+      assert.equal(inverseReuse, expected);
+      if (expected) assert.equal(inverse?.title, "current: 1 A");
+      receipts.push({stage,role,result:inverse?.title,reusedStrategy:inverseReuse,
+        computation:inverse && "computation" in inverse.request ? inverse.request.computation : []});
     }
     // Optional authenticated capture uses the existing immutable development harness.
     const [form, candidate, output] = process.argv.slice(3);
