@@ -8,7 +8,7 @@
         {
           "audience": "OWNER",
           "domain": "A1",
-          "reply": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "reply": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
           "ms": 851,
           "usage": [
             {
@@ -18,7 +18,8 @@
               "reservedTokens": 963,
               "lastErrorCode": null
             }
-          ]
+          ],
+          "pass": false
         },
         {
           "audience": "OWNER",
@@ -33,7 +34,8 @@
               "reservedTokens": 810,
               "lastErrorCode": null
             }
-          ]
+          ],
+          "pass": false
         },
         {
           "audience": "OWNER",
@@ -48,12 +50,13 @@
               "reservedTokens": 0,
               "lastErrorCode": null
             }
-          ]
+          ],
+          "pass": true
         },
         {
           "audience": "OWNER",
           "domain": "A4",
-          "reply": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+          "reply": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
           "ms": 869,
           "usage": [
             {
@@ -63,12 +66,13 @@
               "reservedTokens": 3839,
               "lastErrorCode": "PROVIDER_REQUEST_FAILED"
             }
-          ]
+          ],
+          "pass": false
         },
         {
           "audience": "OWNER",
           "domain": "A5",
-          "reply": "a − b gives 240 kPa.\n\nCompatible quantities and reference basis.",
+          "reply": "a \u2212 b gives 240 kPa.\n\nCompatible quantities and reference basis.",
           "ms": 846,
           "usage": [
             {
@@ -78,7 +82,8 @@
               "reservedTokens": 1062,
               "lastErrorCode": null
             }
-          ]
+          ],
+          "pass": false
         },
         {
           "audience": "OWNER",
@@ -93,12 +98,13 @@
               "reservedTokens": 0,
               "lastErrorCode": null
             }
-          ]
+          ],
+          "pass": true
         },
         {
           "audience": "OWNER",
           "domain": "A7",
-          "reply": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "reply": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
           "ms": 1364,
           "usage": [
             {
@@ -108,7 +114,8 @@
               "reservedTokens": 981,
               "lastErrorCode": null
             }
-          ]
+          ],
+          "pass": false
         },
         {
           "audience": "OWNER",
@@ -123,7 +130,8 @@
               "reservedTokens": 749,
               "lastErrorCode": null
             }
-          ]
+          ],
+          "pass": false
         },
         {
           "audience": "SHOP",
@@ -138,7 +146,8 @@
               "reservedTokens": 968,
               "lastErrorCode": null
             }
-          ]
+          ],
+          "pass": false
         },
         {
           "audience": "SHOP",
@@ -153,7 +162,8 @@
               "reservedTokens": 4106,
               "lastErrorCode": "PROVIDER_REQUEST_FAILED"
             }
-          ]
+          ],
+          "pass": false
         },
         {
           "audience": "SHOP",
@@ -168,7 +178,8 @@
               "reservedTokens": 0,
               "lastErrorCode": null
             }
-          ]
+          ],
+          "pass": true
         },
         {
           "audience": "SHOP",
@@ -183,12 +194,13 @@
               "reservedTokens": 3838,
               "lastErrorCode": "PROVIDER_REQUEST_FAILED"
             }
-          ]
+          ],
+          "pass": false
         },
         {
           "audience": "SHOP",
           "domain": "A5",
-          "reply": "a − b gives 240 kPa.\nCompatible quantities and reference basis.",
+          "reply": "a \u2212 b gives 240 kPa.\nCompatible quantities and reference basis.",
           "ms": 430,
           "usage": [
             {
@@ -198,7 +210,8 @@
               "reservedTokens": 959,
               "lastErrorCode": null
             }
-          ]
+          ],
+          "pass": false
         },
         {
           "audience": "SHOP",
@@ -213,7 +226,8 @@
               "reservedTokens": 0,
               "lastErrorCode": null
             }
-          ]
+          ],
+          "pass": true
         },
         {
           "audience": "SHOP",
@@ -228,7 +242,8 @@
               "reservedTokens": 3909,
               "lastErrorCode": "PROVIDER_REQUEST_FAILED"
             }
-          ]
+          ],
+          "pass": false
         },
         {
           "audience": "SHOP",
@@ -243,9 +258,16 @@
               "reservedTokens": 759,
               "lastErrorCode": null
             }
-          ]
+          ],
+          "pass": false
         }
-      ]
+      ],
+      "totals": {
+        "providerRequests": 12,
+        "promptTokens": 5573,
+        "completionTokens": 1678,
+        "reservedTokens": 22943
+      }
     },
     {
       "commit": "02dfe839e37569164d7f9c29975ff38aa71f6d44",
@@ -255,7 +277,7 @@
         {
           "audience": "OWNER",
           "domain": "A1",
-          "reply": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "reply": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
           "ms": 850,
           "usage": [
             {
@@ -265,7 +287,8 @@
               "reservedTokens": 963,
               "lastErrorCode": null
             }
-          ]
+          ],
+          "pass": false
         },
         {
           "audience": "OWNER",
@@ -280,7 +303,8 @@
               "reservedTokens": 845,
               "lastErrorCode": null
             }
-          ]
+          ],
+          "pass": false
         },
         {
           "audience": "OWNER",
@@ -295,12 +319,13 @@
               "reservedTokens": 0,
               "lastErrorCode": null
             }
-          ]
+          ],
+          "pass": true
         },
         {
           "audience": "OWNER",
           "domain": "A4",
-          "reply": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+          "reply": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
           "ms": 855,
           "usage": [
             {
@@ -310,7 +335,8 @@
               "reservedTokens": 3839,
               "lastErrorCode": "PROVIDER_REQUEST_FAILED"
             }
-          ]
+          ],
+          "pass": false
         },
         {
           "audience": "OWNER",
@@ -325,7 +351,8 @@
               "reservedTokens": 0,
               "lastErrorCode": null
             }
-          ]
+          ],
+          "pass": true
         },
         {
           "audience": "OWNER",
@@ -340,12 +367,13 @@
               "reservedTokens": 0,
               "lastErrorCode": null
             }
-          ]
+          ],
+          "pass": true
         },
         {
           "audience": "OWNER",
           "domain": "A7",
-          "reply": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "reply": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
           "ms": 849,
           "usage": [
             {
@@ -355,7 +383,8 @@
               "reservedTokens": 877,
               "lastErrorCode": null
             }
-          ]
+          ],
+          "pass": false
         },
         {
           "audience": "OWNER",
@@ -370,7 +399,8 @@
               "reservedTokens": 749,
               "lastErrorCode": null
             }
-          ]
+          ],
+          "pass": false
         },
         {
           "audience": "SHOP",
@@ -385,7 +415,8 @@
               "reservedTokens": 971,
               "lastErrorCode": null
             }
-          ]
+          ],
+          "pass": false
         },
         {
           "audience": "SHOP",
@@ -400,7 +431,8 @@
               "reservedTokens": 4106,
               "lastErrorCode": "PROVIDER_REQUEST_FAILED"
             }
-          ]
+          ],
+          "pass": false
         },
         {
           "audience": "SHOP",
@@ -415,7 +447,8 @@
               "reservedTokens": 0,
               "lastErrorCode": null
             }
-          ]
+          ],
+          "pass": true
         },
         {
           "audience": "SHOP",
@@ -430,7 +463,8 @@
               "reservedTokens": 3838,
               "lastErrorCode": "PROVIDER_REQUEST_FAILED"
             }
-          ]
+          ],
+          "pass": false
         },
         {
           "audience": "SHOP",
@@ -445,7 +479,8 @@
               "reservedTokens": 0,
               "lastErrorCode": null
             }
-          ]
+          ],
+          "pass": true
         },
         {
           "audience": "SHOP",
@@ -460,7 +495,8 @@
               "reservedTokens": 0,
               "lastErrorCode": null
             }
-          ]
+          ],
+          "pass": true
         },
         {
           "audience": "SHOP",
@@ -475,7 +511,8 @@
               "reservedTokens": 973,
               "lastErrorCode": null
             }
-          ]
+          ],
+          "pass": false
         },
         {
           "audience": "SHOP",
@@ -490,9 +527,16 @@
               "reservedTokens": 782,
               "lastErrorCode": null
             }
-          ]
+          ],
+          "pass": false
         }
-      ]
+      ],
+      "totals": {
+        "providerRequests": 10,
+        "promptTokens": 4621,
+        "completionTokens": 1539,
+        "reservedTokens": 17943
+      }
     }
   ]
 }
