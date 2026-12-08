@@ -151,8 +151,17 @@ export function electricalFireGuidance(observations: readonly string[]): Consume
 }
 
 const enclosedAir = /\b(?:(?:attached|detached) garage|closed (?:garage|shed|bay|workshop|building)|(?:sealed|enclosed|unventilated|poorly ventilated|confined) (?:garage|shed|bay|workshop|building|space|trailer|container)|(?:in|inside) (?:the |my |our |a )?(?:garage|shed|building|basement|shipping container)|indoors|(?:in|inside) (?:the |my |our |a )?(?:workshop|work bay|service bay|lockup)|(?:workshop|bay) (?:with no ventilation|with no exhaust extraction)|(?:garage|shed|shop|bay) (?:with (?:its |the )?doors? (?:shut|closed)|doors? (?:are |is )?(?:shut|closed)))\b/i;
-const combustionSource = /\b(?:(?:diesel|gasoline|petrol|propane|combustion) (?:engine|generator|heater|motor)|engine|tailpipe|exhaust|(?:car|van|vehicle|truck|pickup) (?:is |was )?(?:idling|running))\b/i;
+const roadVehicle = /\b(?:car|van|vehicle|truck|pickup|suv|coupe)\b/i;
+const electricOnly = /\b(?:battery[- ]electric|all[- ]electric|fully electric|pure electric|bev|ev)\b/i;
+const fuelBurning = /\b(?:diesel|gasoline|petrol|propane|combustion|(?:plug[- ]in )?hybrid|phev|tailpipe|(?:engine|generator) (?:is )?(?:burning|using) fuel)\b/i;
+const combustionSource = /\b(?:engine|generator|diesel heater|propane heater|tailpipe|exhaust)\b/i;
 const engineOperating = /\b(?:idling|running|keep(?:ing)? (?:it |the engine )?(?:on|running)|(?:motor|engine) (?:is |still )?on|warming up|revving|emitting exhaust|exhaust (?:is )?(?:collecting|building up))\b/i;
+const vehicleOperating = /\b(?:car|van|vehicle|truck|pickup|suv|coupe|engine|generator|heater)\s+(?:(?:is|was|still|keeps|has been)\s+)*(?:idling|running|warming up|revving|on)\b|\b(?:idling|running|warming up|revving)\s+(?:(?:the|a|an|my|our|his|her|their|this|that|diesel|gasoline|petrol|hybrid|battery[- ]electric|fully electric|all[- ]electric)\s+)*(?:car|van|vehicle|truck|pickup|suv|coupe|engine|generator|heater|it)\b/i;
+const shutGarageDoor = /\bgarage(?:['’]s)? (?:overhead |roll[- ]?up |entry )?doors?\s+(?:(?:is|was|are|were|has been|fully|still)\s+)*(?:shut|closed)\b/i;
+const outdoorLocation = /\b(?:outdoors|in the open air|outside (?:the |my |our )?(?:garage|shop|building))\b/i;
+const nonCombustionTask = /\b(?:vehicle|engine|battery|truck|car) (?:scan|diagnostics?|software|simulation|app|code reader)\b/i;
+const operatingReferent = /^\s*(?:it|it['’]s|the engine)\b/i;
+
 const extraction = /\b(?:connected|attached|fitted) (?:a |the )?(?:working |operating )?(?:tailpipe |exhaust )?extract(?:ion|or)(?: hose)?\b|\b(?:working|operating) (?:tailpipe |exhaust )?extract(?:ion|or)(?: hose)? (?:is |was )?(?:connected|attached|fitted)\b|\b(?:tailpipe|exhaust) (?:is )?(?:ducted|vented) (?:directly )?(?:outdoors|outside)\b/i;
 
 const enclosedExhaustGuidance: ConsumerGuidance = {
@@ -164,13 +173,14 @@ const enclosedExhaustGuidance: ConsumerGuidance = {
 export function confinedExhaustHazard(observations: readonly string[], proposedRuns: readonly string[] = []): ConsumerGuidance | undefined {
   let enclosed = false;
   let attachedGarage = false;
-  let combustion = false;
+  let propulsion: "unknown" | "combustion" | "electric" = "unknown";
+  let operatingSubject = false;
   let running = false;
   let extracted = false;
   for (const turn of observations) {
     for (const clause of turn.split(/[.!?;\n]|\b(?:but|however)\b/i)) {
-      const room = enclosedAir.exec(clause);
-      if (/\b(?:outdoors|in the open air|outside the (?:garage|shop))\b/i.test(clause) && !room && !extraction.test(clause)) {
+      const room = enclosedAir.exec(clause) ?? shutGarageDoor.exec(clause);
+      if (outdoorLocation.test(clause) && !extraction.test(clause)) {
         enclosed = false;
         attachedGarage = false;
       }
@@ -181,19 +191,30 @@ export function confinedExhaustHazard(observations: readonly string[], proposedR
         if (/\battached garage\b/i.test(room[0])) attachedGarage = true;
         else if (!/\bgarage\b/i.test(room[0]) || /\bdetached garage\b/i.test(room[0])) attachedGarage = false;
       }
-      if (combustionSource.test(clause)) combustion = true;
-      const operation = engineOperating.exec(clause);
-      if (operation && !unobserved.test(clause.slice(0, operation.index)) &&
-          !/\b(?:off|stopped|shut down)\b/i.test(clause.slice(operation.index + operation[0].length))) running = true;
-      if (/\b(?:engine|generator|heater|motor) (?:is |was )?(?:off|stopped|shut down|not running)\b/i.test(clause)) running = false;
+      const subjectMentioned = roadVehicle.test(clause) || combustionSource.test(clause) || electricOnly.test(clause);
+      const fuel = fuelBurning.exec(clause);
+      const electric = electricOnly.exec(clause);
+      if (fuel && !unobserved.test(clause.slice(0, fuel.index))) propulsion = "combustion";
+      else if (electric && !unobserved.test(clause.slice(0, electric.index))) propulsion = "electric";
+      const operation = vehicleOperating.exec(clause) ??
+        (operatingSubject && operatingReferent.test(clause) ? engineOperating.exec(clause) : null);
+      if (operation && !nonCombustionTask.test(clause) && !unobserved.test(clause.slice(0, operation.index)) &&
+          !/\b(?:not (?:running|idling)|off|stopped|shut down)\b/i.test(operation[0])) running = true;
+      if (/\b(?:engine|generator|heater|motor|car|vehicle|it) (?:is |was )?(?:off|stopped|shut down|not running)\b/i.test(clause)) running = false;
+      if (clause.trim()) operatingSubject = subjectMentioned || (operatingSubject && operatingReferent.test(clause));
 
       const control = extraction.exec(clause);
       if (control && !unobserved.test(clause.slice(0, control.index))) extracted = true;
       if (/\b(?:extract(?:ion|or)|exhaust hose) (?:is |was |has )?(?:off|disconnected|failed|not working)\b/i.test(clause)) extracted = false;
     }
   }
-  const runInCurrentSpace = enclosed && (combustion || proposedRuns.length > 0) && (running || proposedRuns.length > 0);
-  const proposedEnclosedRuns = proposedRuns.filter(action => enclosedAir.test(action));
+  const combustionRuns = proposedRuns.filter(action => !nonCombustionTask.test(action) &&
+    (fuelBurning.test(action) || /\b(?:generator|diesel heater|propane heater)\b/i.test(action) ||
+      (propulsion !== "electric" && !electricOnly.test(action))));
+  const runInCurrentSpace = enclosed && ((running && propulsion !== "electric") ||
+    combustionRuns.some(action => !outdoorLocation.test(action)));
+  const proposedEnclosedRuns = combustionRuns.filter(action =>
+    (enclosedAir.test(action) || shutGarageDoor.test(action)) && !outdoorLocation.test(action));
   if ((runInCurrentSpace && attachedGarage) || proposedEnclosedRuns.some(action => /\battached garage\b/i.test(action))) {
     return { ...enclosedExhaustGuidance,
       detail: enclosedExhaustGuidance.detail + " Never run a vehicle engine in an attached garage, even with the garage door open or exhaust extraction connected." };
