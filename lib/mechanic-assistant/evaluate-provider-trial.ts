@@ -1,3 +1,4 @@
+import { simultaneousReadingConflict } from "@/modules/mechanic-intelligence/domain/simultaneous-reading-conflict";
 import { resolveEngineeringRequest, incompatiblePublishedQuantity, type PhysicsStage } from "@/modules/mechanic-intelligence/domain/physics/engineering-request";
 import { resolveCircuitRequest } from "@/modules/mechanic-intelligence/domain/circuit-request-result";
 import { resolveQuantityRequest } from "@/modules/mechanic-intelligence/domain/engineering-quantity-request";
@@ -91,6 +92,12 @@ async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof pr
         question:"Which component and test condition does the corrected measurement apply to?",sources:[]},
         trace:{...context,mode:"UNRESOLVED_COMPARISON",status:"MISSING_EVIDENCE",reason:"AMBIGUOUS_CORRECTION"},
         decision:"REASONED" as const,usage:undefined,issue:undefined,retryAt:undefined};
+      const conflict = simultaneousReadingConflict(input.observations.at(-1)!);
+      if (conflict) return {
+        guidance: { ...conflict, urgency: guidance.urgency },
+        trace: { ...context, mode: "UNRESOLVED_COMPARISON", status: "MISSING_EVIDENCE", reason: "CONFLICTING_SIMULTANEOUS_READINGS" },
+        decision: "REASONED" as const, usage: undefined, issue: undefined, retryAt: undefined,
+      };
       const arm = process.env.SCD_PHYSICS_QUALIFICATION_STAGE;
       const stage: PhysicsStage = arm && ["C","D","E","F"].includes(arm) &&
         process.env.E2E_DATABASE_URL === process.env.DATABASE_URL &&

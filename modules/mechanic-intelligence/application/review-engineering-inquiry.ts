@@ -1,3 +1,4 @@
+import { simultaneousReadingConflict } from "../domain/simultaneous-reading-conflict";
 import { physicalActionSafety } from "../domain/physical-action-safety";
 import { continuedWorkshopComparison } from "../domain/workshop-comparison-pair";
 import { workshopComparisonSubject } from "../domain/workshop-relationship-index";
@@ -97,6 +98,10 @@ function composeEngineeringInquiry(input: Inquiry, vehicle?: ConfigurationVehicl
   const { turns, replay, urgent } = conversation;
   if (urgent) return {mode:input.mode, providerRequests:0, result:{disposition:"ANSWERED" as const,
     answer:urgent.title, explanation:urgent.detail, sources:urgent.sources}};
+  const conflict = simultaneousReadingConflict(turns.at(-1)!);
+  if (conflict) return { mode: input.mode, providerRequests: 0, result: {
+    disposition: "ABSTAIN" as const, answer: null, explanation: conflict.detail, sources: conflict.sources,
+  } };
   const path = conversation.electricalPath;
   if (path) return { mode: input.mode, providerRequests: 0, result: { disposition: "ANSWERED" as const,
     answer: path.title, explanation: path.detail, sources: path.sources,
