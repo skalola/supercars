@@ -7,7 +7,7 @@ import {
   lookupAgentKnowledge,
 } from "@/modules/mechanic-intelligence/infrastructure/knowledge/retrieval";
 
-import { outcomeSubject } from "@/modules/mechanic-intelligence/domain/operating-principle-index";
+import { outcomeSubject, proposedComponentNodes } from "@/modules/mechanic-intelligence/domain/operating-principle-index";
 
 export async function prepareSharedInquiry(
   turns: readonly string[],
@@ -38,10 +38,17 @@ export async function prepareSharedInquiry(
     if (process.env.MECHANIC_KNOWLEDGE_GRAPH === "1") {
       input.retrieveOutcome = async claim => {
         const target = outcomeSubject(claim, input.observations.join(" "));
-        if (!target) return;
-        const edges = await adjacentPublished([target.subject], ["PRODUCES"], context);
+        const nodes = proposedComponentNodes(claim);
+        if (target) nodes.unshift(target.subject);
+        if (!nodes.length) return;
+        const edges = await adjacentPublished(nodes, ["PRODUCES"], context);
         input.retrievalOperations = telemetry.queries;
-        const applicable = edges.filter(edge => edge.operatingPrinciple && edge.object === target.object);
+        // A full result window can hide a competing definition. Arbitrary
+        // free-text conditions cannot be inferred as satisfied by the caller.
+        if (edges.length >= 24) return;
+        const applicable = edges.filter(edge => edge.statement.length <= 440 && !edge.conditions.length &&
+          (edge.operatingPrinciple && edge.subject===target?.subject && edge.object===target.object ||
+           edge.subject.startsWith("component:") && nodes.includes(edge.subject) && /^function:[a-z][a-z0-9-]*$/.test(edge.object)));
         if (applicable.length !== 1) return;
         const edge = applicable[0];
         return {text:[edge.statement,...edge.conditions].join(" "), sourceRevision:edge.revision,

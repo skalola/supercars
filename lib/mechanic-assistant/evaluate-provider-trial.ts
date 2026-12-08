@@ -128,10 +128,16 @@ async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof pr
         const {title,detail,request,calculations,status} = resolvedRequest;
         const answer: ConsumerGuidance = {urgency:guidance.urgency,title,detail,sources:[]};
         const pending = "outcomeHypothesis" in resolvedRequest ? resolvedRequest.outcomeHypothesis : undefined;
+        const beforeLookup = input.retrievalOperations ?? 0;
         const evidence = status === "MISSING_EVIDENCE" && pending && input.retrieveOutcome
           ? await input.retrieveOutcome(pending) : undefined;
+        context.retrievalOperations += Math.max(0,(input.retrievalOperations ?? beforeLookup)-beforeLookup);
         if (evidence?.relation) {
-          const component = evidence.relation.subject.slice("principle:".length).replaceAll("-", " ");
+          for (const id of evidence.assertionIds ?? []) {
+            if (!context.retrieved.some(item=>item.id===id && item.revision===evidence.sourceRevision))
+              context.retrieved.push({id,revision:evidence.sourceRevision});
+          }
+          const component = evidence.relation.subject.split(":").at(-1)!.replaceAll("-", " ");
           const response = evidence.relation.object.slice("function:".length).replaceAll("-", " ");
           answer.detail += " For the " + component + ", the published operating principle is as follows. " + evidence.text;
           answer.nextChecks = ["Have the shop verify that the component is actuated under the reported conditions and independently check its output (" + response + ") against the applicable service specification."];

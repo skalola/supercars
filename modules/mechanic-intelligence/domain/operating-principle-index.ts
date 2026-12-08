@@ -49,3 +49,20 @@ export function outcomeSubject(claim: string, report: string) {
   });
   return hits.length === 1 ? {subject:"principle:" + hits[0].subject, object:"function:" + hits[0].function} : undefined;
 }
+
+// Graph component names are full canonical phrases. This lookup is independent
+// of the bundled edition so newly published functions can serve an existing agent.
+export function proposedComponentNodes(claim:string) {
+  const stop = new Set("a an the this that in into of on and or but is are was were can will does did at its not never with to has have".split(" "));
+  const words = claim.toLowerCase().match(/[a-z][a-z0-9-]*/g) ?? [];
+  const nodes = new Set<string>();
+  for (let start=0;start<words.length && nodes.size<36;start++) {
+    const name:string[]=[];
+    for (const word of words.slice(start,start+4)) {
+      if (stop.has(word)) break;
+      name.push(word);
+      if (nodes.size<36) nodes.add("component:"+name.join("-"));
+    }
+  }
+  return [...nodes];
+}

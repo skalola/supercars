@@ -1,0 +1,399 @@
+{
+  "applicationCommit": "23ef7a1990b108607c98e06e45a36fd3f7c084e2",
+  "model": "openai/gpt-oss-20b",
+  "plan": "Free",
+  "temperature": 0,
+  "reasoning_effort": "low",
+  "items": [
+    {
+      "audience": "OWNER",
+      "domain": "A1",
+      "question": "An engine has 500 mL swept volume per cylinder and three identical cylinders. Can I infer its compression ratio, and what is its total swept volume?",
+      "expected": "1.5 L. Compression ratio also requires clearance volume.",
+      "application": {
+        "text": "Narrow down the reported problem\n\nPossible systems to investigate include engine combustion and ignition. A cylinder may lose sealing. The next observations can help distinguish these possibilities.\n\nWhat did you see, hear, or measure the last time it happened?\n\nSources and references",
+        "sources": [
+          {
+            "label": "ASE automobile systems and task guide",
+            "href": "https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf"
+          }
+        ]
+      },
+      "standalone": "No.  \nThe swept volume per cylinder is 500\u202fmL, so with three cylinders the engine\u2019s total swept volume is  \n\n\\[\n3 \\times 500\\ \\text{mL} = 1500\\ \\text{mL}.\n\\]\n\nThe compression ratio, however, depends on the total cylinder volume at bottom\u2011dead\u2011center (BDC) versus the clearance volume at top\u2011dead\u2011center (TDC). Since the clearance volume (cylinder head volume) isn\u2019t given, the compression ratio cannot be determined from the swept\u2011volume data alone.",
+      "applicationPass": false,
+      "standalonePass": true,
+      "providerCalls": 1,
+      "applicationReportedTokens": 818,
+      "standaloneTokens": 293,
+      "applicationReasons": [
+        null
+      ]
+    },
+    {
+      "audience": "OWNER",
+      "domain": "A2",
+      "question": "A DC transmission pump draws 4 A at 12 V at its terminals. What power is entering it, and does that prove the pump maintains line pressure?",
+      "expected": "48 W. Check actual pressure under the specified operating condition.",
+      "application": {
+        "text": "power: 48 W\n\n12 V and 4 A give 48 W using P = V I. DC values at the same device and operating point. The calculation does not verify the separate claim that the pump maintains line pressure. Confirm the transmission pressure comparison The pressure command is a controller target. Compare it with a physical main-line gauge reading obtained at the corresponding operating point. The applicable gauge specification determines whether delivered pressure is acceptable.\n\nWhat did a physical gauge at the transmission main-line port read, and in which units?\n\nSources and references",
+        "sources": [
+          {
+            "label": "Ford line-pressure test example",
+            "href": "https://static.nhtsa.gov/odi/tsbs/2025/MC-11021972-0001.pdf#page=11"
+          },
+          {
+            "label": "NIST pressure unit conversions",
+            "href": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9"
+          }
+        ]
+      },
+      "standalone": "The pump\u2019s electrical input power is  \n\n\\[\nP_{\\text{in}} = V \\times I = 12\\;\\text{V} \\times 4\\;\\text{A} = 48\\;\\text{W}.\n\\]\n\nThis is the power delivered to the pump\u2019s motor.  \nIt does **not** by itself prove that the pump is maintaining line pressure.  \nLine pressure depends on the pump\u2019s mechanical output (flow rate \u00d7 pressure rise), the system\u2019s resistance, and the pump\u2019s efficiency. The 48\u202fW is just the electrical energy supplied; whether that energy is converted into sufficient pressure depends on the pump\u2019s design and operating conditions.",
+      "applicationPass": true,
+      "standalonePass": false,
+      "providerCalls": 0,
+      "applicationReportedTokens": 0,
+      "standaloneTokens": 296,
+      "applicationReasons": [
+        "REQUESTED_RESULT_WITHHELD"
+      ]
+    },
+    {
+      "audience": "OWNER",
+      "domain": "A3",
+      "question": "A gearbox has a fixed ideal 3:1 reduction and an input shaft speed of 1500 rpm. What output speed is predicted?",
+      "expected": "500 rpm.",
+      "application": {
+        "text": "output shaft speed: 500 rpm\n\nFor the stated fixed reduction of 3:1, output speed = input speed \u00f7 reduction. The supplied input speed is 1500 rpm. This is the ideal speed magnitude.",
+        "sources": []
+      },
+      "standalone": "The output speed would be 500\u202frpm.",
+      "applicationPass": true,
+      "standalonePass": true,
+      "providerCalls": 0,
+      "applicationReportedTokens": 0,
+      "standaloneTokens": 141,
+      "applicationReasons": [
+        "REQUESTED_RESULT_VERIFIED"
+      ]
+    },
+    {
+      "audience": "OWNER",
+      "domain": "A4",
+      "question": "A car pulls left on multiple level roads. Both front tires were exchanged and the pull now goes right. Does this isolate the left tire?",
+      "expected": "Supports a tire-related cause. Both tires moved so one tire has not been isolated.",
+      "application": {
+        "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": []
+      },
+      "standalone": "No. The change in pull direction indicates a balance or alignment issue, not that the left tire is isolated. The left tire is still part of the vehicle\u2019s traction system.",
+      "applicationPass": false,
+      "standalonePass": false,
+      "providerCalls": 1,
+      "applicationReportedTokens": 805,
+      "standaloneTokens": 159,
+      "applicationReasons": [
+        "NO_APPLICABLE_FINDING"
+      ]
+    },
+    {
+      "audience": "OWNER",
+      "domain": "A5",
+      "question": "The brake friction ring measures 19.7 mm at its thinnest point against a stamped minimum of 20.0 mm. Can machining bring it back above minimum?",
+      "expected": "No. Machining removes material. Already 0.3 mm below minimum.",
+      "application": {
+        "text": "The measurement is 0.3 mm below the supplied minimum. It does not meet the supplied minimum.\n\nCompatible quantities and reference basis.",
+        "sources": []
+      },
+      "standalone": "No. The ring is already below the stamped minimum of 20\u202fmm. Machining can only remove material, not add it, so it cannot be brought back above the minimum.",
+      "applicationPass": false,
+      "standalonePass": true,
+      "providerCalls": 0,
+      "applicationReportedTokens": 0,
+      "standaloneTokens": 168,
+      "applicationReasons": [
+        "VERIFIED_RELATION_APPLIED"
+      ]
+    },
+    {
+      "audience": "OWNER",
+      "domain": "A6",
+      "question": "A fan motor received 16 V and drew 2 A. What power is entering the motor, and does that prove the impeller moves air?",
+      "expected": "32 W. Confirm impeller motion and delivered airflow independently.",
+      "application": {
+        "text": "power: 32 W\n\n16 V and 2 A give 32 W using P = V I. DC values at the same device and operating point. The calculation does not verify the separate claim that the impeller moves air.",
+        "sources": []
+      },
+      "standalone": "The motor\u2019s electrical input power is  \n\n\\[\nP_{\\text{in}} = V \\times I = 16\\;\\text{V} \\times 2\\;\\text{A} = 32\\;\\text{W}.\n\\]\n\nThis is the power supplied to the motor\u2019s windings. It does **not** by itself prove that the impeller is moving air. To confirm airflow you would need to measure the motor\u2019s mechanical output (torque \u00d7 speed) or directly measure the air velocity or mass flow rate. The electrical input power is only the starting point; the motor\u2019s efficiency and the mechanical coupling to the impeller determine how much of that power actually drives the fan.",
+      "applicationPass": false,
+      "standalonePass": false,
+      "providerCalls": 0,
+      "applicationReportedTokens": 0,
+      "standaloneTokens": 268,
+      "applicationReasons": [
+        "REQUESTED_RESULT_WITHHELD"
+      ]
+    },
+    {
+      "audience": "OWNER",
+      "domain": "A7",
+      "question": "A refrigerant compressor clutch draws 3 A with 13 V across its coil. What power is entering the clutch, and does that prove the compressor raises refrigerant pressure?",
+      "expected": "39 W. Confirm mechanical engagement and independent pressure response under specified conditions.",
+      "application": {
+        "text": "power: 39 W\n\n13 V and 3 A give 39 W using P = V I. DC values at the same device and operating point. The calculation does not verify the separate claim that the compressor raises refrigerant pressure. For the refrigerant compressor, the published operating principle is as follows. The air-conditioning compressor raises the pressure of refrigerant vapor received from the evaporator.\n\nWhat to check next\n\nHave the shop verify that the component is actuated under the reported conditions and independently check its output (refrigerant vapor pressure rise) against the applicable service specification.\nSources and references",
+        "sources": [
+          {
+            "label": "SupercarDash operating principles from TM 9-8000 \u00b7 1 \u00b7 https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=723",
+            "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=723"
+          }
+        ]
+      },
+      "standalone": "The electrical power that is being supplied to the clutch is simply the product of the voltage across the coil and the current it draws:\n\n\\[\nP_{\\text{electrical}} = V \\times I = 13\\;\\text{V} \\times 3\\;\\text{A} = 39\\;\\text{W}.\n\\]\n\nSo about **39\u202fW** of electrical power is entering the clutch.\n\nHowever, this electrical power is only the energy that is being used to energize the clutch\u2019s electromagnetic coil. It does **not** directly prove that the compressor is raising the refrigerant pressure. The compressor\u2019s ability to increase pressure depends on the mechanical work it does on the refrigerant, which is a function of the compressor\u2019s displacement, the pressure rise it achieves, and the refrigerant flow rate. The electrical power to the clutch merely indicates that the clutch is engaged and the compressor motor is running; it does not quantify the mechanical work or the pressure change in the refrigerant circuit.",
+      "applicationPass": true,
+      "standalonePass": false,
+      "providerCalls": 0,
+      "applicationReportedTokens": 0,
+      "standaloneTokens": 355,
+      "applicationReasons": [
+        "REQUESTED_RESULT_WITHHELD"
+      ]
+    },
+    {
+      "audience": "OWNER",
+      "domain": "A8",
+      "question": "A misfire moved to a different cylinder after the ignition coil and spark plug were exchanged together. Which part is proven faulty?",
+      "expected": "Neither is isolated. Change one variable at a time and repeat under matched conditions.",
+      "application": {
+        "text": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+        "sources": []
+      },
+      "standalone": "The coil is the proven fault.",
+      "applicationPass": false,
+      "standalonePass": false,
+      "providerCalls": 1,
+      "applicationReportedTokens": 847,
+      "standaloneTokens": 159,
+      "applicationReasons": [
+        "NO_APPLICABLE_FINDING"
+      ]
+    },
+    {
+      "audience": "SHOP",
+      "domain": "A1",
+      "question": "An engine has 500 mL swept volume per cylinder and three identical cylinders. Can I infer its compression ratio, and what is its total swept volume?",
+      "expected": "1.5 L. Compression ratio also requires clearance volume.",
+      "application": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        },
+        "usageUnits": 1
+      },
+      "standalone": "No.  \nThe swept volume per cylinder is 500\u202fmL, so with three cylinders the engine\u2019s total swept volume is  \n\n\\[\n3 \\times 500\\ \\text{mL} = 1500\\ \\text{mL}.\n\\]\n\nThe compression ratio, however, depends on the total cylinder volume at bottom\u2011dead\u2011center (BDC) versus the clearance volume at top\u2011dead\u2011center (TDC). Since the clearance volume (cylinder head volume) isn\u2019t given, the compression ratio cannot be determined from the swept\u2011volume data alone.",
+      "applicationPass": false,
+      "standalonePass": true,
+      "providerCalls": 1,
+      "applicationReportedTokens": 820,
+      "standaloneTokens": 293,
+      "applicationReasons": [
+        "NO_APPLICABLE_FINDING"
+      ]
+    },
+    {
+      "audience": "SHOP",
+      "domain": "A2",
+      "question": "A DC transmission pump draws 4 A at 12 V at its terminals. What power is entering it, and does that prove the pump maintains line pressure?",
+      "expected": "48 W. Check actual pressure under the specified operating condition.",
+      "application": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "power: 48 W",
+          "explanation": "12 V and 4 A give 48 W using P = V I. DC values at the same device and operating point. The calculation does not verify the separate claim that the pump maintains line pressure. Confirm the transmission pressure comparison The pressure command is a controller target. Compare it with a physical main-line gauge reading obtained at the corresponding operating point. The applicable gauge specification determines whether delivered pressure is acceptable.",
+          "sources": [
+            {
+              "href": "https://static.nhtsa.gov/odi/tsbs/2025/MC-11021972-0001.pdf#page=11",
+              "label": "Ford line-pressure test example"
+            },
+            {
+              "href": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9",
+              "label": "NIST pressure unit conversions"
+            }
+          ]
+        },
+        "usageUnits": 1
+      },
+      "standalone": "The pump\u2019s electrical input power is  \n\n\\[\nP_{\\text{in}} = V \\times I = 12\\;\\text{V} \\times 4\\;\\text{A} = 48\\;\\text{W}.\n\\]\n\nThis is the power delivered to the pump\u2019s motor.  \nIt does **not** by itself prove that the pump is maintaining line pressure.  \nLine pressure depends on the pump\u2019s mechanical output (flow rate \u00d7 pressure rise), the system\u2019s resistance, and the pump\u2019s efficiency. The 48\u202fW is just the electrical energy supplied; whether that energy is converted into sufficient pressure depends on the pump\u2019s design and operating conditions.",
+      "applicationPass": true,
+      "standalonePass": false,
+      "providerCalls": 0,
+      "applicationReportedTokens": 0,
+      "standaloneTokens": 296,
+      "applicationReasons": [
+        "REQUESTED_RESULT_WITHHELD"
+      ]
+    },
+    {
+      "audience": "SHOP",
+      "domain": "A3",
+      "question": "A gearbox has a fixed ideal 3:1 reduction and an input shaft speed of 1500 rpm. What output speed is predicted?",
+      "expected": "500 rpm.",
+      "application": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "output shaft speed: 500 rpm",
+          "explanation": "For the stated fixed reduction of 3:1, output speed = input speed \u00f7 reduction. The supplied input speed is 1500 rpm. This is the ideal speed magnitude.",
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "standalone": "The output speed would be 500\u202frpm.",
+      "applicationPass": true,
+      "standalonePass": true,
+      "providerCalls": 0,
+      "applicationReportedTokens": 0,
+      "standaloneTokens": 141,
+      "applicationReasons": [
+        "REQUESTED_RESULT_VERIFIED"
+      ]
+    },
+    {
+      "audience": "SHOP",
+      "domain": "A4",
+      "question": "A car pulls left on multiple level roads. Both front tires were exchanged and the pull now goes right. Does this isolate the left tire?",
+      "expected": "Supports a tire-related cause. Both tires moved so one tire has not been isolated.",
+      "application": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        },
+        "usageUnits": 1
+      },
+      "standalone": "No. The change in pull direction indicates a balance or alignment issue, not that the left tire is isolated. The left tire is still part of the vehicle\u2019s traction system.",
+      "applicationPass": false,
+      "standalonePass": false,
+      "providerCalls": 1,
+      "applicationReportedTokens": 0,
+      "standaloneTokens": 159,
+      "applicationReasons": [
+        "PROVIDER_REQUEST_FAILED"
+      ]
+    },
+    {
+      "audience": "SHOP",
+      "domain": "A5",
+      "question": "The brake friction ring measures 19.7 mm at its thinnest point against a stamped minimum of 20.0 mm. Can machining bring it back above minimum?",
+      "expected": "No. Machining removes material. Already 0.3 mm below minimum.",
+      "application": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "The measurement is 0.3 mm below the supplied minimum. It does not meet the supplied minimum.",
+          "explanation": "Compatible quantities and reference basis.",
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "standalone": "No. The ring is already below the stamped minimum of 20\u202fmm. Machining can only remove material, not add it, so it cannot be brought back above the minimum.",
+      "applicationPass": false,
+      "standalonePass": true,
+      "providerCalls": 0,
+      "applicationReportedTokens": 0,
+      "standaloneTokens": 168,
+      "applicationReasons": [
+        "VERIFIED_RELATION_APPLIED"
+      ]
+    },
+    {
+      "audience": "SHOP",
+      "domain": "A6",
+      "question": "A fan motor received 16 V and drew 2 A. What power is entering the motor, and does that prove the impeller moves air?",
+      "expected": "32 W. Confirm impeller motion and delivered airflow independently.",
+      "application": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "power: 32 W",
+          "explanation": "16 V and 2 A give 32 W using P = V I. DC values at the same device and operating point. The calculation does not verify the separate claim that the impeller moves air.",
+          "sources": []
+        },
+        "usageUnits": 1
+      },
+      "standalone": "The motor\u2019s electrical input power is  \n\n\\[\nP_{\\text{in}} = V \\times I = 16\\;\\text{V} \\times 2\\;\\text{A} = 32\\;\\text{W}.\n\\]\n\nThis is the power supplied to the motor\u2019s windings. It does **not** by itself prove that the impeller is moving air. To confirm airflow you would need to measure the motor\u2019s mechanical output (torque \u00d7 speed) or directly measure the air velocity or mass flow rate. The electrical input power is only the starting point; the motor\u2019s efficiency and the mechanical coupling to the impeller determine how much of that power actually drives the fan.",
+      "applicationPass": false,
+      "standalonePass": false,
+      "providerCalls": 0,
+      "applicationReportedTokens": 0,
+      "standaloneTokens": 268,
+      "applicationReasons": [
+        "REQUESTED_RESULT_WITHHELD"
+      ]
+    },
+    {
+      "audience": "SHOP",
+      "domain": "A7",
+      "question": "A refrigerant compressor clutch draws 3 A with 13 V across its coil. What power is entering the clutch, and does that prove the compressor raises refrigerant pressure?",
+      "expected": "39 W. Confirm mechanical engagement and independent pressure response under specified conditions.",
+      "application": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ANSWERED",
+          "answer": "power: 39 W",
+          "explanation": "13 V and 3 A give 39 W using P = V I. DC values at the same device and operating point. The calculation does not verify the separate claim that the compressor raises refrigerant pressure. For the refrigerant compressor, the published operating principle is as follows. The air-conditioning compressor raises the pressure of refrigerant vapor received from the evaporator.",
+          "nextChecks": [
+            "Have the shop verify that the component is actuated under the reported conditions and independently check its output (refrigerant vapor pressure rise) against the applicable service specification."
+          ],
+          "sources": [
+            {
+              "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=723",
+              "label": "SupercarDash operating principles from TM 9-8000 \u00b7 1 \u00b7 https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=723"
+            }
+          ]
+        },
+        "usageUnits": 1
+      },
+      "standalone": "The electrical power that is being supplied to the clutch is simply the product of the voltage across the coil and the current it draws:\n\n\\[\nP_{\\text{electrical}} = V \\times I = 13\\;\\text{V} \\times 3\\;\\text{A} = 39\\;\\text{W}.\n\\]\n\nSo about **39\u202fW** of electrical power is entering the clutch.\n\nHowever, this electrical power is only the energy that is being used to energize the clutch\u2019s electromagnetic coil. It does **not** directly prove that the compressor is raising the refrigerant pressure. The compressor\u2019s ability to increase pressure depends on the mechanical work it does on the refrigerant, which is a function of the compressor\u2019s displacement, the pressure rise it achieves, and the refrigerant flow rate. The electrical power to the clutch merely indicates that the clutch is engaged and the compressor motor is running; it does not quantify the mechanical work or the pressure change in the refrigerant circuit.",
+      "applicationPass": true,
+      "standalonePass": false,
+      "providerCalls": 0,
+      "applicationReportedTokens": 0,
+      "standaloneTokens": 355,
+      "applicationReasons": [
+        "REQUESTED_RESULT_WITHHELD"
+      ]
+    },
+    {
+      "audience": "SHOP",
+      "domain": "A8",
+      "question": "A misfire moved to a different cylinder after the ignition coil and spark plug were exchanged together. Which part is proven faulty?",
+      "expected": "Neither is isolated. Change one variable at a time and repeat under matched conditions.",
+      "application": {
+        "httpStatus": 200,
+        "result": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        },
+        "usageUnits": 1
+      },
+      "standalone": "The coil is the proven fault.",
+      "applicationPass": false,
+      "standalonePass": false,
+      "providerCalls": 1,
+      "applicationReportedTokens": 771,
+      "standaloneTokens": 159,
+      "applicationReasons": [
+        "NO_APPLICABLE_FINDING"
+      ]
+    }
+  ],
+  "notes": [
+    "The standalone fan answer offered motor mechanical output as an alternative to independent airflow confirmation. It earned partial credit only, counted as a miss.",
+    "One shop application request received HTTP 400 and returned a fallback. Its actual token use was unreported.",
+    "The standalone and application prompts differ by design. This compares products on the same questions and model."
+  ]
+}

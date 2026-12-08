@@ -1,3 +1,4 @@
+import { acquireExperienceBranches, type VerifiedExperience } from "../../domain/conditional-experience-strategy";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { diagnosticSkill } from "../../domain/diagnostic-skill";
@@ -232,6 +233,8 @@ export async function readExperienceReviewPage(
       reviewedBy: true,
       evidenceRef: true,
       checks: true,
+      observations:true,
+      repairEvent:true,
     },
   });
   const page = rows.slice(0, 100);
@@ -256,7 +259,19 @@ export async function readExperienceReviewPage(
         })),
       };
     });
+  // Learn only from a complete authorized cohort, split before induction by
+  // immutable repair-event identity. Unresolved or unsuccessful events can
+  // contradict an apparently successful strategy, so withhold that cohort.
+  const verified:VerifiedExperience[]=page.flatMap(row=>
+    row.origin==="TECHNICIAN_CONFIRMED" && row.reviewedBy && row.evidenceRef &&
+    (row.disposition==="SUPPORTED" || row.disposition==="REJECTED")
+      ? [{event:row.repairEvent,evidence:row.evidenceRef,observations:row.observations,checks:row.checks,
+          hypothesis:row.hypothesisId,disposition:row.disposition}] : []);
+  const heldOut=(row:VerifiedExperience)=>parseInt(digest(row.event).slice(0,8),16)%3===0;
+  const branches=!after && rows.length===page.length && verified.length===page.length
+    ? acquireExperienceBranches(verified.filter(row=>!heldOut(row)),verified.filter(heldOut)) : [];
   return {
+    candidateStrategy:branches.length ? {branches,scope:"AUTHORIZED_VARIANT",release:"UNPUBLISHED"} : undefined,
     proposals,
     rows: page.length,
     scope: "PAGE_ONLY",
