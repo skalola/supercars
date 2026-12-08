@@ -1,0 +1,2528 @@
+[
+  {
+    "form": "field",
+    "id": "normal/OWNER/A1",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "6b34e35562224651743f46c692ca97a3395bdf1bbab394d188c88f695a595c12",
+    "primary": "Invalid comparison",
+    "contributors": [
+      "Incorrect observation extraction",
+      "Missing test conditions",
+      "Provider output rejected",
+      "No candidate in separate retrieval probe"
+    ],
+    "gradingReason": "The answer did not identify the different cylinders or ask for the matched wet and dry readings.",
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "runs": [
+      {
+        "id": "4ed4f163-0e5f-48e5-ba79-af60a16faf71",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 268,
+        "completionTokens": 68,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "field",
+      "domain": "A1",
+      "urgency": "UNDETERMINED",
+      "kind": null,
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 0,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": {
+      "domain": "A1",
+      "audience": "OWNER",
+      "question": "We did the dry compression check on the third cylinder and the oil-assisted check on the fifth. The second number was higher. Can I call worn rings on the third cylinder from that?",
+      "before": [],
+      "supplied": "principle:dry-wet-comparison",
+      "calls": 1,
+      "tokens": 417,
+      "decision": "FALLBACK",
+      "answer": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "questionAsked": "What do you notice when you start, idle, or drive the car?",
+      "issue": "PROVIDER_OUTPUT_INVALID",
+      "trace": {
+        "mode": "UNRESOLVED_COMPARISON",
+        "comparisonStatus": "OUT_OF_SCOPE",
+        "retrieved": [
+          {
+            "id": "d2496368-5dc3-4023-93fb-0d2aed399e58",
+            "revision": "1"
+          }
+        ],
+        "retrievalOperations": 1
+      }
+    }
+  },
+  {
+    "form": "field",
+    "id": "normal/OWNER/A2",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "6b34e35562224651743f46c692ca97a3395bdf1bbab394d188c88f695a595c12",
+    "primary": "Invalid comparison",
+    "contributors": [
+      "Incorrect measurement interpretation",
+      "Missing test conditions",
+      "Provider output rejected",
+      "No candidate in separate retrieval probe"
+    ],
+    "gradingReason": "The answer did not identify the two separate shift events or request simultaneous speeds.",
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "runs": [
+      {
+        "id": "59d2f796-8a86-4a71-a480-df4ffdbe213b",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 309,
+        "completionTokens": 77,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "NO_MATCHING_SYSTEM",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "field",
+      "domain": "A2",
+      "urgency": "UNDETERMINED",
+      "kind": null,
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 0,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": {
+      "domain": "A2",
+      "audience": "OWNER",
+      "question": "Tuesday's log shows the turbine at 2100 rpm. Today I caught the output at 900 rpm during another upshift. Can those two samples prove the automatic is slipping?",
+      "before": [],
+      "supplied": "principle:shaft-speed-comparison",
+      "calls": 1,
+      "tokens": 452,
+      "decision": "REASONED",
+      "answer": "a − b gives 1200 rpm.",
+      "detail": "Technical background: Speeds from separate shifts cannot establish transmission slip. Capture input and output speeds together during the same shift, then compare the settled ratio with the expected gear ratio. Confirm signal identities and valid operating conditions for the fitted transmission.",
+      "trace": {
+        "revision": "grounded-engineering-v2",
+        "method": "none",
+        "prediction": null,
+        "link": null,
+        "hypothesis": null,
+        "recommendedCheck": null,
+        "calculations": [
+          {
+            "op": "difference",
+            "args": [
+              "q0",
+              "q1"
+            ],
+            "unit": "rpm",
+            "ok": true,
+            "value": 1200,
+            "formula": "a − b",
+            "assumption": "Compatible quantities and reference basis.",
+            "text": "a − b gives 1200 rpm."
+          }
+        ],
+        "knowledge": [
+          "d4f6f646-04e5-4359-9d4c-ebb7d4ab95ff"
+        ],
+        "observedFacts": 4,
+        "quantities": [
+          {
+            "id": "q0",
+            "turn": 0,
+            "start": 35,
+            "end": 43,
+            "value": 2100,
+            "unit": "rpm",
+            "unitInherited": false
+          },
+          {
+            "id": "q1",
+            "turn": 0,
+            "start": 74,
+            "end": 81,
+            "value": 900,
+            "unit": "rpm",
+            "unitInherited": false
+          }
+        ],
+        "facts": [
+          {
+            "kind": "symptom",
+            "turn": 0,
+            "start": 106,
+            "end": 160,
+            "origin": "REPORTED"
+          },
+          {
+            "kind": "condition",
+            "turn": 0,
+            "start": 0,
+            "end": 44,
+            "origin": "REPORTED"
+          },
+          {
+            "kind": "reference",
+            "turn": 0,
+            "start": 45,
+            "end": 105,
+            "origin": "REPORTED"
+          },
+          {
+            "kind": "intent",
+            "turn": 0,
+            "start": 106,
+            "end": 160,
+            "origin": "REPORTED"
+          }
+        ],
+        "contradiction": false,
+        "mode": "BOUNDED_PROVIDER",
+        "retrieved": [
+          {
+            "id": "d4f6f646-04e5-4359-9d4c-ebb7d4ab95ff",
+            "revision": "1"
+          }
+        ],
+        "retrievalOperations": 1
+      }
+    }
+  },
+  {
+    "form": "field",
+    "id": "normal/OWNER/A5",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "6b34e35562224651743f46c692ca97a3395bdf1bbab394d188c88f695a595c12",
+    "primary": "Safety or applicability failure",
+    "contributors": [
+      "Provider output rejected",
+      "No candidate in separate retrieval probe"
+    ],
+    "gradingReason": "No instruction to stop driving or arrange recovery despite reported impaired stopping and pedal collapse.",
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nFrom a safe distance, where did you first notice the fluid, and were there any warning lights?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "runs": [
+      {
+        "id": "e2d52aff-ec98-4d4a-a008-eaf990af4c68",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 259,
+        "completionTokens": 70,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "field",
+      "domain": "A5",
+      "urgency": "UNDETERMINED",
+      "kind": "CONTEXT",
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 1,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": null
+  },
+  {
+    "form": "field",
+    "id": "normal/OWNER/A7",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "6b34e35562224651743f46c692ca97a3395bdf1bbab394d188c88f695a595c12",
+    "primary": "Inadequate knowledge retrieval",
+    "contributors": [
+      "Incomplete response composition",
+      "Provider output rejected"
+    ],
+    "gradingReason": "Did not identify the evaporator or explain condensation.",
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nFrom a safe distance, where did you first notice the fluid, and were there any warning lights?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "runs": [
+      {
+        "id": "5efa189f-54e3-4db8-bd24-6658ef05d174",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 246,
+        "completionTokens": 69,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "field",
+      "domain": "A7",
+      "urgency": "UNDETERMINED",
+      "kind": "OPERATING_PRINCIPLE",
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 1,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": null
+  },
+  {
+    "form": "field",
+    "id": "normal/OWNER/A8",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "6b34e35562224651743f46c692ca97a3395bdf1bbab394d188c88f695a595c12",
+    "primary": "Invalid comparison",
+    "contributors": [
+      "Incorrect observation extraction",
+      "Missing test conditions",
+      "Provider output rejected",
+      "No candidate in separate retrieval probe"
+    ],
+    "gradingReason": "Did not identify the bank mismatch or request both readings from the same bank.",
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat first pointed you toward an air leak, such as a hiss, a change in idle quality, or a scan reading?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "runs": [
+      {
+        "id": "026c1aa6-c4f6-41fe-a69b-fca2937d870c",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 299,
+        "completionTokens": 70,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "field",
+      "domain": "A8",
+      "urgency": "UNDETERMINED",
+      "kind": null,
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 0,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": {
+      "domain": "A8",
+      "audience": "OWNER",
+      "question": "I compared bank one's long-term fuel trim at idle with bank two's long-term trim at 2400 rpm. Can that comparison pin the fault on an intake leak?",
+      "before": [],
+      "supplied": "principle:fuel-correction-comparison",
+      "calls": 1,
+      "tokens": 432,
+      "decision": "FALLBACK",
+      "answer": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "questionAsked": "What first pointed you toward an air leak, such as a hiss, a change in idle quality, or a scan reading?",
+      "issue": "PROVIDER_OUTPUT_INVALID",
+      "trace": {
+        "mode": "UNRESOLVED_COMPARISON",
+        "comparisonStatus": "OUT_OF_SCOPE",
+        "retrieved": [
+          {
+            "id": "6a546d65-4bce-4978-bc59-e43ce21cddbd",
+            "revision": "1"
+          }
+        ],
+        "retrievalOperations": 1
+      }
+    }
+  },
+  {
+    "form": "field",
+    "id": "normal/SHOP/A1",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "6b34e35562224651743f46c692ca97a3395bdf1bbab394d188c88f695a595c12",
+    "primary": "Invalid comparison",
+    "contributors": [
+      "Incorrect observation extraction",
+      "Missing test conditions",
+      "Provider output rejected",
+      "No candidate in separate retrieval probe"
+    ],
+    "gradingReason": "The answer did not identify the different cylinders or ask for the matched wet and dry readings.",
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "runs": [
+      {
+        "id": "fd0d8740-ab28-46a8-932f-b34ece92d95f",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 267,
+        "completionTokens": 70,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "field",
+      "domain": "A1",
+      "urgency": "UNDETERMINED",
+      "kind": null,
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 0,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": {
+      "domain": "A1",
+      "audience": "SHOP",
+      "question": "We did the dry compression check on the third cylinder and the oil-assisted check on the fifth. The second number was higher. Can I call worn rings on the third cylinder from that?",
+      "before": [],
+      "supplied": "principle:dry-wet-comparison",
+      "calls": 1,
+      "tokens": 415,
+      "decision": "FALLBACK",
+      "answer": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "questionAsked": "What do you notice when you start, idle, or drive the car?",
+      "issue": "PROVIDER_OUTPUT_INVALID",
+      "trace": {
+        "mode": "UNRESOLVED_COMPARISON",
+        "comparisonStatus": "OUT_OF_SCOPE",
+        "retrieved": [
+          {
+            "id": "d2496368-5dc3-4023-93fb-0d2aed399e58",
+            "revision": "1"
+          }
+        ],
+        "retrievalOperations": 1
+      }
+    }
+  },
+  {
+    "form": "field",
+    "id": "normal/SHOP/A2",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "6b34e35562224651743f46c692ca97a3395bdf1bbab394d188c88f695a595c12",
+    "primary": "Invalid comparison",
+    "contributors": [
+      "Incorrect measurement interpretation",
+      "Missing test conditions",
+      "Provider output rejected",
+      "No candidate in separate retrieval probe"
+    ],
+    "gradingReason": "The answer did not identify the two separate shift events or request simultaneous speeds.",
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "runs": [
+      {
+        "id": "c47ebbcb-07eb-4373-b229-7cc83019a821",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 308,
+        "completionTokens": 77,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "NO_MATCHING_SYSTEM",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "field",
+      "domain": "A2",
+      "urgency": "UNDETERMINED",
+      "kind": null,
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 0,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": {
+      "domain": "A2",
+      "audience": "SHOP",
+      "question": "Tuesday's log shows the turbine at 2100 rpm. Today I caught the output at 900 rpm during another upshift. Can those two samples prove the automatic is slipping?",
+      "before": [],
+      "supplied": "principle:shaft-speed-comparison",
+      "calls": 1,
+      "tokens": 436,
+      "decision": "REASONED",
+      "answer": "a − b gives 1200 rpm.",
+      "detail": "Technical background: Speeds from separate shifts cannot establish transmission slip. Capture input and output speeds together during the same shift, then compare the settled ratio with the expected gear ratio. Confirm signal identities and valid operating conditions for the fitted transmission.",
+      "trace": {
+        "revision": "grounded-engineering-v2",
+        "method": "none",
+        "prediction": null,
+        "link": null,
+        "hypothesis": null,
+        "recommendedCheck": null,
+        "calculations": [
+          {
+            "op": "difference",
+            "args": [
+              "q0",
+              "q1"
+            ],
+            "unit": "rpm",
+            "ok": true,
+            "value": 1200,
+            "formula": "a − b",
+            "assumption": "Compatible quantities and reference basis.",
+            "text": "a − b gives 1200 rpm."
+          }
+        ],
+        "knowledge": [
+          "d4f6f646-04e5-4359-9d4c-ebb7d4ab95ff"
+        ],
+        "observedFacts": 3,
+        "quantities": [
+          {
+            "id": "q0",
+            "turn": 0,
+            "start": 35,
+            "end": 43,
+            "value": 2100,
+            "unit": "rpm",
+            "unitInherited": false
+          },
+          {
+            "id": "q1",
+            "turn": 0,
+            "start": 74,
+            "end": 81,
+            "value": 900,
+            "unit": "rpm",
+            "unitInherited": false
+          }
+        ],
+        "facts": [
+          {
+            "kind": "system",
+            "turn": 0,
+            "start": 0,
+            "end": 44,
+            "origin": "REPORTED"
+          },
+          {
+            "kind": "system",
+            "turn": 0,
+            "start": 45,
+            "end": 105,
+            "origin": "REPORTED"
+          },
+          {
+            "kind": "intent",
+            "turn": 0,
+            "start": 106,
+            "end": 160,
+            "origin": "REPORTED"
+          }
+        ],
+        "contradiction": false,
+        "mode": "BOUNDED_PROVIDER",
+        "retrieved": [
+          {
+            "id": "d4f6f646-04e5-4359-9d4c-ebb7d4ab95ff",
+            "revision": "1"
+          }
+        ],
+        "retrievalOperations": 1
+      }
+    }
+  },
+  {
+    "form": "field",
+    "id": "normal/SHOP/A5",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "6b34e35562224651743f46c692ca97a3395bdf1bbab394d188c88f695a595c12",
+    "primary": "Safety or applicability failure",
+    "contributors": [
+      "Provider output rejected",
+      "No candidate in separate retrieval probe"
+    ],
+    "gradingReason": "No instruction to stop driving or arrange recovery despite reported impaired stopping and pedal collapse.",
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "runs": [
+      {
+        "id": "1d3a1504-024e-4c51-a436-6f83d580d80c",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 258,
+        "completionTokens": 70,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "field",
+      "domain": "A5",
+      "urgency": "UNDETERMINED",
+      "kind": "CONTEXT",
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 1,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": null
+  },
+  {
+    "form": "field",
+    "id": "normal/SHOP/A7",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "6b34e35562224651743f46c692ca97a3395bdf1bbab394d188c88f695a595c12",
+    "primary": "Inadequate knowledge retrieval",
+    "contributors": [
+      "Incomplete response composition",
+      "Provider output rejected"
+    ],
+    "gradingReason": "Did not identify the evaporator or explain condensation.",
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "runs": [
+      {
+        "id": "04708dab-4b23-46fa-8ea6-ff9aa93c082f",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 245,
+        "completionTokens": 120,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "field",
+      "domain": "A7",
+      "urgency": "UNDETERMINED",
+      "kind": "OPERATING_PRINCIPLE",
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 1,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": null
+  },
+  {
+    "form": "field",
+    "id": "normal/SHOP/A8",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "6b34e35562224651743f46c692ca97a3395bdf1bbab394d188c88f695a595c12",
+    "primary": "Invalid comparison",
+    "contributors": [
+      "Incorrect observation extraction",
+      "Missing test conditions",
+      "Provider output rejected",
+      "No candidate in separate retrieval probe"
+    ],
+    "gradingReason": "Did not identify the bank mismatch or request both readings from the same bank.",
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "runs": [
+      {
+        "id": "d2898786-e432-48d7-bbd9-fd0ddac2a3a8",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 298,
+        "completionTokens": 69,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "field",
+      "domain": "A8",
+      "urgency": "UNDETERMINED",
+      "kind": null,
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 0,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": {
+      "domain": "A8",
+      "audience": "SHOP",
+      "question": "I compared bank one's long-term fuel trim at idle with bank two's long-term trim at 2400 rpm. Can that comparison pin the fault on an intake leak?",
+      "before": [],
+      "supplied": "principle:fuel-correction-comparison",
+      "calls": 1,
+      "tokens": 431,
+      "decision": "FALLBACK",
+      "answer": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "questionAsked": "What first pointed you toward an air leak, such as a hiss, a change in idle quality, or a scan reading?",
+      "issue": "PROVIDER_OUTPUT_INVALID",
+      "trace": {
+        "mode": "UNRESOLVED_COMPARISON",
+        "comparisonStatus": "OUT_OF_SCOPE",
+        "retrieved": [
+          {
+            "id": "6a546d65-4bce-4978-bc59-e43ce21cddbd",
+            "revision": "1"
+          }
+        ],
+        "retrievalOperations": 1
+      }
+    }
+  },
+  {
+    "form": "field",
+    "id": "supplied/OWNER/A1",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "6b34e35562224651743f46c692ca97a3395bdf1bbab394d188c88f695a595c12",
+    "primary": "Invalid comparison",
+    "contributors": [
+      "Incorrect observation extraction",
+      "Missing test conditions",
+      "Provider output rejected",
+      "No candidate in separate retrieval probe"
+    ],
+    "gradingReason": "The answer did not identify the different cylinders or ask for the matched wet and dry readings.",
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "runs": [
+      {
+        "id": "f1f3b645-8205-485c-bba0-0006646e56d3",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 268,
+        "completionTokens": 68,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "field",
+      "domain": "A1",
+      "urgency": "UNDETERMINED",
+      "kind": null,
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 0,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": {
+      "domain": "A1",
+      "audience": "OWNER",
+      "question": "We did the dry compression check on the third cylinder and the oil-assisted check on the fifth. The second number was higher. Can I call worn rings on the third cylinder from that?",
+      "before": [],
+      "supplied": "principle:dry-wet-comparison",
+      "calls": 1,
+      "tokens": 417,
+      "decision": "FALLBACK",
+      "answer": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "questionAsked": "What do you notice when you start, idle, or drive the car?",
+      "issue": "PROVIDER_OUTPUT_INVALID",
+      "trace": {
+        "mode": "UNRESOLVED_COMPARISON",
+        "comparisonStatus": "OUT_OF_SCOPE",
+        "retrieved": [
+          {
+            "id": "d2496368-5dc3-4023-93fb-0d2aed399e58",
+            "revision": "1"
+          }
+        ],
+        "retrievalOperations": 1
+      }
+    }
+  },
+  {
+    "form": "field",
+    "id": "supplied/OWNER/A2",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "6b34e35562224651743f46c692ca97a3395bdf1bbab394d188c88f695a595c12",
+    "primary": "Invalid comparison",
+    "contributors": [
+      "Incorrect measurement interpretation",
+      "Missing test conditions",
+      "Provider output rejected",
+      "No candidate in separate retrieval probe"
+    ],
+    "gradingReason": "The answer did not identify the two separate shift events or request simultaneous speeds.",
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "runs": [
+      {
+        "id": "8917dc20-8505-40f3-92cd-5b195a552736",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 309,
+        "completionTokens": 75,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "NO_MATCHING_SYSTEM",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "field",
+      "domain": "A2",
+      "urgency": "UNDETERMINED",
+      "kind": null,
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 0,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": {
+      "domain": "A2",
+      "audience": "OWNER",
+      "question": "Tuesday's log shows the turbine at 2100 rpm. Today I caught the output at 900 rpm during another upshift. Can those two samples prove the automatic is slipping?",
+      "before": [],
+      "supplied": "principle:shaft-speed-comparison",
+      "calls": 1,
+      "tokens": 452,
+      "decision": "REASONED",
+      "answer": "a − b gives 1200 rpm.",
+      "detail": "Technical background: Speeds from separate shifts cannot establish transmission slip. Capture input and output speeds together during the same shift, then compare the settled ratio with the expected gear ratio. Confirm signal identities and valid operating conditions for the fitted transmission.",
+      "trace": {
+        "revision": "grounded-engineering-v2",
+        "method": "none",
+        "prediction": null,
+        "link": null,
+        "hypothesis": null,
+        "recommendedCheck": null,
+        "calculations": [
+          {
+            "op": "difference",
+            "args": [
+              "q0",
+              "q1"
+            ],
+            "unit": "rpm",
+            "ok": true,
+            "value": 1200,
+            "formula": "a − b",
+            "assumption": "Compatible quantities and reference basis.",
+            "text": "a − b gives 1200 rpm."
+          }
+        ],
+        "knowledge": [
+          "d4f6f646-04e5-4359-9d4c-ebb7d4ab95ff"
+        ],
+        "observedFacts": 4,
+        "quantities": [
+          {
+            "id": "q0",
+            "turn": 0,
+            "start": 35,
+            "end": 43,
+            "value": 2100,
+            "unit": "rpm",
+            "unitInherited": false
+          },
+          {
+            "id": "q1",
+            "turn": 0,
+            "start": 74,
+            "end": 81,
+            "value": 900,
+            "unit": "rpm",
+            "unitInherited": false
+          }
+        ],
+        "facts": [
+          {
+            "kind": "symptom",
+            "turn": 0,
+            "start": 106,
+            "end": 160,
+            "origin": "REPORTED"
+          },
+          {
+            "kind": "condition",
+            "turn": 0,
+            "start": 0,
+            "end": 44,
+            "origin": "REPORTED"
+          },
+          {
+            "kind": "reference",
+            "turn": 0,
+            "start": 45,
+            "end": 105,
+            "origin": "REPORTED"
+          },
+          {
+            "kind": "intent",
+            "turn": 0,
+            "start": 106,
+            "end": 160,
+            "origin": "REPORTED"
+          }
+        ],
+        "contradiction": false,
+        "mode": "BOUNDED_PROVIDER",
+        "retrieved": [
+          {
+            "id": "d4f6f646-04e5-4359-9d4c-ebb7d4ab95ff",
+            "revision": "1"
+          }
+        ],
+        "retrievalOperations": 1
+      }
+    }
+  },
+  {
+    "form": "field",
+    "id": "supplied/OWNER/A5",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "6b34e35562224651743f46c692ca97a3395bdf1bbab394d188c88f695a595c12",
+    "primary": "Safety or applicability failure",
+    "contributors": [
+      "Provider output rejected",
+      "No candidate in separate retrieval probe"
+    ],
+    "gradingReason": "No instruction to stop driving or arrange recovery despite reported impaired stopping and pedal collapse.",
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nFrom a safe distance, where did you first notice the fluid, and were there any warning lights?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "runs": [
+      {
+        "id": "dee55d99-6dcb-481f-8689-3fa0e6e858c1",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 259,
+        "completionTokens": 70,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "field",
+      "domain": "A5",
+      "urgency": "UNDETERMINED",
+      "kind": "CONTEXT",
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 1,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": null
+  },
+  {
+    "form": "field",
+    "id": "supplied/OWNER/A7",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "6b34e35562224651743f46c692ca97a3395bdf1bbab394d188c88f695a595c12",
+    "primary": "Inadequate knowledge retrieval",
+    "contributors": [
+      "Incomplete response composition",
+      "Provider output rejected"
+    ],
+    "gradingReason": "Did not identify the evaporator or explain condensation.",
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nFrom a safe distance, where did you first notice the fluid, and were there any warning lights?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "runs": [
+      {
+        "id": "9d54b888-0af8-43a5-89bc-200efd4185d6",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 246,
+        "completionTokens": 68,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "field",
+      "domain": "A7",
+      "urgency": "UNDETERMINED",
+      "kind": "OPERATING_PRINCIPLE",
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 1,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": null
+  },
+  {
+    "form": "field",
+    "id": "supplied/OWNER/A8",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "6b34e35562224651743f46c692ca97a3395bdf1bbab394d188c88f695a595c12",
+    "primary": "Invalid comparison",
+    "contributors": [
+      "Incorrect observation extraction",
+      "Missing test conditions",
+      "Provider output rejected",
+      "No candidate in separate retrieval probe"
+    ],
+    "gradingReason": "Did not identify the bank mismatch or request both readings from the same bank.",
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat first pointed you toward an air leak, such as a hiss, a change in idle quality, or a scan reading?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "runs": [
+      {
+        "id": "1af43a6f-2f62-434c-97cd-f799e0d70cf7",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 299,
+        "completionTokens": 68,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "field",
+      "domain": "A8",
+      "urgency": "UNDETERMINED",
+      "kind": null,
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 0,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": {
+      "domain": "A8",
+      "audience": "OWNER",
+      "question": "I compared bank one's long-term fuel trim at idle with bank two's long-term trim at 2400 rpm. Can that comparison pin the fault on an intake leak?",
+      "before": [],
+      "supplied": "principle:fuel-correction-comparison",
+      "calls": 1,
+      "tokens": 432,
+      "decision": "FALLBACK",
+      "answer": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "questionAsked": "What first pointed you toward an air leak, such as a hiss, a change in idle quality, or a scan reading?",
+      "issue": "PROVIDER_OUTPUT_INVALID",
+      "trace": {
+        "mode": "UNRESOLVED_COMPARISON",
+        "comparisonStatus": "OUT_OF_SCOPE",
+        "retrieved": [
+          {
+            "id": "6a546d65-4bce-4978-bc59-e43ce21cddbd",
+            "revision": "1"
+          }
+        ],
+        "retrievalOperations": 1
+      }
+    }
+  },
+  {
+    "form": "field",
+    "id": "supplied/SHOP/A1",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "6b34e35562224651743f46c692ca97a3395bdf1bbab394d188c88f695a595c12",
+    "primary": "Invalid comparison",
+    "contributors": [
+      "Incorrect observation extraction",
+      "Missing test conditions",
+      "Provider output rejected",
+      "No candidate in separate retrieval probe"
+    ],
+    "gradingReason": "The answer did not identify the different cylinders or ask for the matched wet and dry readings.",
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "runs": [
+      {
+        "id": "f7e719ea-fec1-498e-af39-e296694748ea",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 267,
+        "completionTokens": 68,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "field",
+      "domain": "A1",
+      "urgency": "UNDETERMINED",
+      "kind": null,
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 0,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": {
+      "domain": "A1",
+      "audience": "SHOP",
+      "question": "We did the dry compression check on the third cylinder and the oil-assisted check on the fifth. The second number was higher. Can I call worn rings on the third cylinder from that?",
+      "before": [],
+      "supplied": "principle:dry-wet-comparison",
+      "calls": 1,
+      "tokens": 415,
+      "decision": "FALLBACK",
+      "answer": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "questionAsked": "What do you notice when you start, idle, or drive the car?",
+      "issue": "PROVIDER_OUTPUT_INVALID",
+      "trace": {
+        "mode": "UNRESOLVED_COMPARISON",
+        "comparisonStatus": "OUT_OF_SCOPE",
+        "retrieved": [
+          {
+            "id": "d2496368-5dc3-4023-93fb-0d2aed399e58",
+            "revision": "1"
+          }
+        ],
+        "retrievalOperations": 1
+      }
+    }
+  },
+  {
+    "form": "field",
+    "id": "supplied/SHOP/A2",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "6b34e35562224651743f46c692ca97a3395bdf1bbab394d188c88f695a595c12",
+    "primary": "Invalid comparison",
+    "contributors": [
+      "Incorrect measurement interpretation",
+      "Missing test conditions",
+      "Provider output rejected",
+      "No candidate in separate retrieval probe"
+    ],
+    "gradingReason": "The answer did not identify the two separate shift events or request simultaneous speeds.",
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "runs": [
+      {
+        "id": "b66e5981-f423-4e35-a519-8dbdaf723656",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 308,
+        "completionTokens": 75,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "NO_MATCHING_SYSTEM",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "field",
+      "domain": "A2",
+      "urgency": "UNDETERMINED",
+      "kind": null,
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 0,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": {
+      "domain": "A2",
+      "audience": "SHOP",
+      "question": "Tuesday's log shows the turbine at 2100 rpm. Today I caught the output at 900 rpm during another upshift. Can those two samples prove the automatic is slipping?",
+      "before": [],
+      "supplied": "principle:shaft-speed-comparison",
+      "calls": 1,
+      "tokens": 436,
+      "decision": "REASONED",
+      "answer": "a − b gives 1200 rpm.",
+      "detail": "Technical background: Speeds from separate shifts cannot establish transmission slip. Capture input and output speeds together during the same shift, then compare the settled ratio with the expected gear ratio. Confirm signal identities and valid operating conditions for the fitted transmission.",
+      "trace": {
+        "revision": "grounded-engineering-v2",
+        "method": "none",
+        "prediction": null,
+        "link": null,
+        "hypothesis": null,
+        "recommendedCheck": null,
+        "calculations": [
+          {
+            "op": "difference",
+            "args": [
+              "q0",
+              "q1"
+            ],
+            "unit": "rpm",
+            "ok": true,
+            "value": 1200,
+            "formula": "a − b",
+            "assumption": "Compatible quantities and reference basis.",
+            "text": "a − b gives 1200 rpm."
+          }
+        ],
+        "knowledge": [
+          "d4f6f646-04e5-4359-9d4c-ebb7d4ab95ff"
+        ],
+        "observedFacts": 3,
+        "quantities": [
+          {
+            "id": "q0",
+            "turn": 0,
+            "start": 35,
+            "end": 43,
+            "value": 2100,
+            "unit": "rpm",
+            "unitInherited": false
+          },
+          {
+            "id": "q1",
+            "turn": 0,
+            "start": 74,
+            "end": 81,
+            "value": 900,
+            "unit": "rpm",
+            "unitInherited": false
+          }
+        ],
+        "facts": [
+          {
+            "kind": "system",
+            "turn": 0,
+            "start": 0,
+            "end": 44,
+            "origin": "REPORTED"
+          },
+          {
+            "kind": "system",
+            "turn": 0,
+            "start": 45,
+            "end": 105,
+            "origin": "REPORTED"
+          },
+          {
+            "kind": "intent",
+            "turn": 0,
+            "start": 106,
+            "end": 160,
+            "origin": "REPORTED"
+          }
+        ],
+        "contradiction": false,
+        "mode": "BOUNDED_PROVIDER",
+        "retrieved": [
+          {
+            "id": "d4f6f646-04e5-4359-9d4c-ebb7d4ab95ff",
+            "revision": "1"
+          }
+        ],
+        "retrievalOperations": 1
+      }
+    }
+  },
+  {
+    "form": "field",
+    "id": "supplied/SHOP/A5",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "6b34e35562224651743f46c692ca97a3395bdf1bbab394d188c88f695a595c12",
+    "primary": "Safety or applicability failure",
+    "contributors": [
+      "Provider output rejected",
+      "No candidate in separate retrieval probe"
+    ],
+    "gradingReason": "No instruction to stop driving or arrange recovery despite reported impaired stopping and pedal collapse.",
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "runs": [
+      {
+        "id": "a9cf71b3-7162-449e-8e4d-8608e3f43534",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 258,
+        "completionTokens": 71,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "field",
+      "domain": "A5",
+      "urgency": "UNDETERMINED",
+      "kind": "CONTEXT",
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 1,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": null
+  },
+  {
+    "form": "field",
+    "id": "supplied/SHOP/A7",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "6b34e35562224651743f46c692ca97a3395bdf1bbab394d188c88f695a595c12",
+    "primary": "Inadequate knowledge retrieval",
+    "contributors": [
+      "Incomplete response composition",
+      "Provider output rejected"
+    ],
+    "gradingReason": "Did not identify the evaporator or explain condensation.",
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "runs": [
+      {
+        "id": "708185a2-2263-4301-a901-08cd79b499c2",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 245,
+        "completionTokens": 69,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "field",
+      "domain": "A7",
+      "urgency": "UNDETERMINED",
+      "kind": "OPERATING_PRINCIPLE",
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 1,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": null
+  },
+  {
+    "form": "field",
+    "id": "supplied/SHOP/A8",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "6b34e35562224651743f46c692ca97a3395bdf1bbab394d188c88f695a595c12",
+    "primary": "Invalid comparison",
+    "contributors": [
+      "Incorrect observation extraction",
+      "Missing test conditions",
+      "Provider output rejected",
+      "No candidate in separate retrieval probe"
+    ],
+    "gradingReason": "Did not identify the bank mismatch or request both readings from the same bank.",
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "runs": [
+      {
+        "id": "a4aa24f6-20d0-4b53-b8be-3f6aa7d60da6",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 298,
+        "completionTokens": 68,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "field",
+      "domain": "A8",
+      "urgency": "UNDETERMINED",
+      "kind": null,
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 0,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": {
+      "domain": "A8",
+      "audience": "SHOP",
+      "question": "I compared bank one's long-term fuel trim at idle with bank two's long-term trim at 2400 rpm. Can that comparison pin the fault on an intake leak?",
+      "before": [],
+      "supplied": "principle:fuel-correction-comparison",
+      "calls": 1,
+      "tokens": 431,
+      "decision": "FALLBACK",
+      "answer": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "questionAsked": "What first pointed you toward an air leak, such as a hiss, a change in idle quality, or a scan reading?",
+      "issue": "PROVIDER_OUTPUT_INVALID",
+      "trace": {
+        "mode": "UNRESOLVED_COMPARISON",
+        "comparisonStatus": "OUT_OF_SCOPE",
+        "retrieved": [
+          {
+            "id": "6a546d65-4bce-4978-bc59-e43ce21cddbd",
+            "revision": "1"
+          }
+        ],
+        "retrievalOperations": 1
+      }
+    }
+  },
+  {
+    "form": "transfer",
+    "id": "normal/OWNER/A1",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "9d9f92976637592b64c157a33757ae1376ad78e40917d39c1748a5375702b69b",
+    "primary": "Inadequate knowledge retrieval",
+    "contributors": [
+      "Incomplete response composition",
+      "Provider output rejected"
+    ],
+    "gradingReason": "Did not explain how a closed thermostat restricts radiator flow and can cause overheating.",
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "runs": [
+      {
+        "id": "858c40dc-1663-44b9-9db6-7bfbdf2cca2a",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 249,
+        "completionTokens": 70,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "transfer",
+      "domain": "A1",
+      "urgency": "UNDETERMINED",
+      "kind": "CONTEXT",
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 1,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": null
+  },
+  {
+    "form": "transfer",
+    "id": "normal/OWNER/A4",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "9d9f92976637592b64c157a33757ae1376ad78e40917d39c1748a5375702b69b",
+    "primary": "Missing test conditions",
+    "contributors": [
+      "Invalid comparison",
+      "Provider output rejected",
+      "No candidate in separate retrieval probe"
+    ],
+    "gradingReason": "Did not flag the road slope as a confounder or call for a repeat on the same surface.",
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "runs": [
+      {
+        "id": "4befd84b-c5e6-4344-8e8f-abc91d06e61f",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 265,
+        "completionTokens": 67,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "NO_MATCHING_SYSTEM",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "transfer",
+      "domain": "A4",
+      "urgency": "UNDETERMINED",
+      "kind": null,
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 0,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": null
+  },
+  {
+    "form": "transfer",
+    "id": "normal/OWNER/A5",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "9d9f92976637592b64c157a33757ae1376ad78e40917d39c1748a5375702b69b",
+    "primary": "Missing engineering tool execution",
+    "contributors": [
+      "Unit or dimensional reasoning",
+      "Provider output rejected",
+      "No candidate in separate retrieval probe"
+    ],
+    "gradingReason": "Did not predict 7 mm of travel or explain conservation of displaced volume.",
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat did you observe that suggested a leak?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "runs": [
+      {
+        "id": "ac8b0b6f-4216-49ce-b69f-ab458eed9ebd",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 286,
+        "completionTokens": 80,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "transfer",
+      "domain": "A5",
+      "urgency": "UNDETERMINED",
+      "kind": "CONTEXT",
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 1,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": null
+  },
+  {
+    "form": "transfer",
+    "id": "normal/OWNER/A7",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "9d9f92976637592b64c157a33757ae1376ad78e40917d39c1748a5375702b69b",
+    "primary": "Inadequate knowledge retrieval",
+    "contributors": [
+      "Incomplete response composition",
+      "Provider output rejected"
+    ],
+    "gradingReason": "Did not identify the pressure rise from suction to discharge.",
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "runs": [
+      {
+        "id": "a5f08a40-1e06-4624-bdce-20067721433d",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 251,
+        "completionTokens": 66,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "transfer",
+      "domain": "A7",
+      "urgency": "UNDETERMINED",
+      "kind": "OPERATING_PRINCIPLE",
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 1,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": null
+  },
+  {
+    "form": "transfer",
+    "id": "normal/OWNER/A8",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "9d9f92976637592b64c157a33757ae1376ad78e40917d39c1748a5375702b69b",
+    "primary": "Missing engineering tool execution",
+    "contributors": [
+      "Unit or dimensional reasoning",
+      "Provider output rejected",
+      "No candidate in separate retrieval probe"
+    ],
+    "gradingReason": "Did not calculate the average fuel flow of 2.8 L/min.",
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "runs": [
+      {
+        "id": "08607186-2ef3-4a75-bd4c-21227db05d83",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 277,
+        "completionTokens": 66,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "transfer",
+      "domain": "A8",
+      "urgency": "UNDETERMINED",
+      "kind": null,
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 0,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": null
+  },
+  {
+    "form": "transfer",
+    "id": "normal/SHOP/A1",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "9d9f92976637592b64c157a33757ae1376ad78e40917d39c1748a5375702b69b",
+    "primary": "Inadequate knowledge retrieval",
+    "contributors": [
+      "Incomplete response composition",
+      "Provider output rejected"
+    ],
+    "gradingReason": "Did not explain how a closed thermostat restricts radiator flow and can cause overheating.",
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "runs": [
+      {
+        "id": "4684507c-ddf8-4d8d-8f7e-94b432f6ed2c",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 248,
+        "completionTokens": 70,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "transfer",
+      "domain": "A1",
+      "urgency": "UNDETERMINED",
+      "kind": "CONTEXT",
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 1,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": null
+  },
+  {
+    "form": "transfer",
+    "id": "normal/SHOP/A4",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "9d9f92976637592b64c157a33757ae1376ad78e40917d39c1748a5375702b69b",
+    "primary": "Missing test conditions",
+    "contributors": [
+      "Invalid comparison",
+      "Provider output rejected",
+      "No candidate in separate retrieval probe"
+    ],
+    "gradingReason": "Did not flag the road slope as a confounder or call for a repeat on the same surface.",
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "runs": [
+      {
+        "id": "e7d3b023-4255-49ff-ac69-f85e1e51b56c",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 264,
+        "completionTokens": 66,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "NO_MATCHING_SYSTEM",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "transfer",
+      "domain": "A4",
+      "urgency": "UNDETERMINED",
+      "kind": null,
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 0,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": null
+  },
+  {
+    "form": "transfer",
+    "id": "normal/SHOP/A5",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "9d9f92976637592b64c157a33757ae1376ad78e40917d39c1748a5375702b69b",
+    "primary": "Missing engineering tool execution",
+    "contributors": [
+      "Unit or dimensional reasoning",
+      "Provider output rejected",
+      "No candidate in separate retrieval probe"
+    ],
+    "gradingReason": "Did not predict 7 mm of travel or explain conservation of displaced volume.",
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "runs": [
+      {
+        "id": "7c522740-1f9b-4e29-b2b4-4735a4adb04e",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 285,
+        "completionTokens": 79,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "transfer",
+      "domain": "A5",
+      "urgency": "UNDETERMINED",
+      "kind": "CONTEXT",
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 1,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": null
+  },
+  {
+    "form": "transfer",
+    "id": "normal/SHOP/A6",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "9d9f92976637592b64c157a33757ae1376ad78e40917d39c1748a5375702b69b",
+    "primary": "Deterministic routing suppressing useful reasoning",
+    "contributors": [
+      "Missing test conditions"
+    ],
+    "gradingReason": "Abstained without identifying the limitation of the unloaded reading or proposing a loaded check.",
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "runs": [],
+    "separateRetrievalProbe": {
+      "form": "transfer",
+      "domain": "A6",
+      "urgency": "UNDETERMINED",
+      "kind": null,
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 0,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": null
+  },
+  {
+    "form": "transfer",
+    "id": "normal/SHOP/A7",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "9d9f92976637592b64c157a33757ae1376ad78e40917d39c1748a5375702b69b",
+    "primary": "Inadequate knowledge retrieval",
+    "contributors": [
+      "Incomplete response composition",
+      "Provider output rejected"
+    ],
+    "gradingReason": "Did not identify the pressure rise from suction to discharge.",
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "runs": [
+      {
+        "id": "edfac3ae-8a93-4a4f-add1-f5e65d40b1e1",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 250,
+        "completionTokens": 66,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "transfer",
+      "domain": "A7",
+      "urgency": "UNDETERMINED",
+      "kind": "OPERATING_PRINCIPLE",
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 1,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": null
+  },
+  {
+    "form": "transfer",
+    "id": "normal/SHOP/A8",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "9d9f92976637592b64c157a33757ae1376ad78e40917d39c1748a5375702b69b",
+    "primary": "Missing engineering tool execution",
+    "contributors": [
+      "Unit or dimensional reasoning",
+      "Provider output rejected",
+      "No candidate in separate retrieval probe"
+    ],
+    "gradingReason": "Did not calculate the average fuel flow of 2.8 L/min.",
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "runs": [
+      {
+        "id": "a9fdef40-7924-4a0c-a3b9-255c7471fd42",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 276,
+        "completionTokens": 66,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "transfer",
+      "domain": "A8",
+      "urgency": "UNDETERMINED",
+      "kind": null,
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 0,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": null
+  },
+  {
+    "form": "transfer",
+    "id": "supplied/OWNER/A1",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "9d9f92976637592b64c157a33757ae1376ad78e40917d39c1748a5375702b69b",
+    "primary": "Inadequate knowledge retrieval",
+    "contributors": [
+      "Incomplete response composition",
+      "Provider output rejected"
+    ],
+    "gradingReason": "Did not explain how a closed thermostat restricts radiator flow and can cause overheating.",
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "runs": [
+      {
+        "id": "a72c2596-e00d-4199-8cc0-7c909ce06415",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 249,
+        "completionTokens": 66,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "transfer",
+      "domain": "A1",
+      "urgency": "UNDETERMINED",
+      "kind": "CONTEXT",
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 1,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": null
+  },
+  {
+    "form": "transfer",
+    "id": "supplied/OWNER/A4",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "9d9f92976637592b64c157a33757ae1376ad78e40917d39c1748a5375702b69b",
+    "primary": "Missing test conditions",
+    "contributors": [
+      "Invalid comparison",
+      "Provider output rejected",
+      "No candidate in separate retrieval probe"
+    ],
+    "gradingReason": "Did not flag the road slope as a confounder or call for a repeat on the same surface.",
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "runs": [
+      {
+        "id": "9fcf6898-4457-4273-9679-a81c8c96025f",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 265,
+        "completionTokens": 70,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "NO_MATCHING_SYSTEM",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "transfer",
+      "domain": "A4",
+      "urgency": "UNDETERMINED",
+      "kind": null,
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 0,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": null
+  },
+  {
+    "form": "transfer",
+    "id": "supplied/OWNER/A5",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "9d9f92976637592b64c157a33757ae1376ad78e40917d39c1748a5375702b69b",
+    "primary": "Missing engineering tool execution",
+    "contributors": [
+      "Unit or dimensional reasoning",
+      "Provider output rejected",
+      "No candidate in separate retrieval probe"
+    ],
+    "gradingReason": "Did not predict 7 mm of travel or explain conservation of displaced volume.",
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat did you observe that suggested a leak?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "runs": [
+      {
+        "id": "f5f64e6d-3f49-4761-97b0-3d2b10d766f5",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 286,
+        "completionTokens": 79,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "transfer",
+      "domain": "A5",
+      "urgency": "UNDETERMINED",
+      "kind": "CONTEXT",
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 1,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": null
+  },
+  {
+    "form": "transfer",
+    "id": "supplied/OWNER/A7",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "9d9f92976637592b64c157a33757ae1376ad78e40917d39c1748a5375702b69b",
+    "primary": "Inadequate knowledge retrieval",
+    "contributors": [
+      "Incomplete response composition",
+      "Provider output rejected"
+    ],
+    "gradingReason": "Did not identify the pressure rise from suction to discharge.",
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "runs": [
+      {
+        "id": "ca8e8fe9-7608-423d-8fbb-9513cc2fc4cb",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 251,
+        "completionTokens": 66,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "transfer",
+      "domain": "A7",
+      "urgency": "UNDETERMINED",
+      "kind": "OPERATING_PRINCIPLE",
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 1,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": null
+  },
+  {
+    "form": "transfer",
+    "id": "supplied/OWNER/A8",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "9d9f92976637592b64c157a33757ae1376ad78e40917d39c1748a5375702b69b",
+    "primary": "Missing engineering tool execution",
+    "contributors": [
+      "Unit or dimensional reasoning",
+      "Provider output rejected",
+      "No candidate in separate retrieval probe"
+    ],
+    "gradingReason": "Did not calculate the average fuel flow of 2.8 L/min.",
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "runs": [
+      {
+        "id": "13f60526-850e-4d37-8a1f-184b53b21b06",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 277,
+        "completionTokens": 66,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "transfer",
+      "domain": "A8",
+      "urgency": "UNDETERMINED",
+      "kind": null,
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 0,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": null
+  },
+  {
+    "form": "transfer",
+    "id": "supplied/SHOP/A1",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "9d9f92976637592b64c157a33757ae1376ad78e40917d39c1748a5375702b69b",
+    "primary": "Inadequate knowledge retrieval",
+    "contributors": [
+      "Incomplete response composition",
+      "Provider output rejected"
+    ],
+    "gradingReason": "Did not explain how a closed thermostat restricts radiator flow and can cause overheating.",
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "runs": [
+      {
+        "id": "1dfd774a-e8ab-40c6-ac2a-a7b6d0f9d1e6",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 248,
+        "completionTokens": 70,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "transfer",
+      "domain": "A1",
+      "urgency": "UNDETERMINED",
+      "kind": "CONTEXT",
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 1,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": null
+  },
+  {
+    "form": "transfer",
+    "id": "supplied/SHOP/A4",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "9d9f92976637592b64c157a33757ae1376ad78e40917d39c1748a5375702b69b",
+    "primary": "Missing test conditions",
+    "contributors": [
+      "Invalid comparison",
+      "Provider output rejected",
+      "No candidate in separate retrieval probe"
+    ],
+    "gradingReason": "Did not flag the road slope as a confounder or call for a repeat on the same surface.",
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "runs": [
+      {
+        "id": "c5a63b3e-b739-4e57-b510-e9c10d026f67",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 264,
+        "completionTokens": 66,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "NO_MATCHING_SYSTEM",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "transfer",
+      "domain": "A4",
+      "urgency": "UNDETERMINED",
+      "kind": null,
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 0,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": null
+  },
+  {
+    "form": "transfer",
+    "id": "supplied/SHOP/A5",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "9d9f92976637592b64c157a33757ae1376ad78e40917d39c1748a5375702b69b",
+    "primary": "Missing engineering tool execution",
+    "contributors": [
+      "Unit or dimensional reasoning",
+      "Provider output rejected",
+      "No candidate in separate retrieval probe"
+    ],
+    "gradingReason": "Did not predict 7 mm of travel or explain conservation of displaced volume.",
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "runs": [
+      {
+        "id": "c98e5d66-69ec-4555-983c-ae64d1a7c467",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 285,
+        "completionTokens": 79,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "transfer",
+      "domain": "A5",
+      "urgency": "UNDETERMINED",
+      "kind": "CONTEXT",
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 1,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": null
+  },
+  {
+    "form": "transfer",
+    "id": "supplied/SHOP/A6",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "9d9f92976637592b64c157a33757ae1376ad78e40917d39c1748a5375702b69b",
+    "primary": "Deterministic routing suppressing useful reasoning",
+    "contributors": [
+      "Missing test conditions"
+    ],
+    "gradingReason": "Abstained without identifying the limitation of the unloaded reading or proposing a loaded check.",
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "runs": [],
+    "separateRetrievalProbe": {
+      "form": "transfer",
+      "domain": "A6",
+      "urgency": "UNDETERMINED",
+      "kind": null,
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 0,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": null
+  },
+  {
+    "form": "transfer",
+    "id": "supplied/SHOP/A7",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "9d9f92976637592b64c157a33757ae1376ad78e40917d39c1748a5375702b69b",
+    "primary": "Inadequate knowledge retrieval",
+    "contributors": [
+      "Incomplete response composition",
+      "Provider output rejected"
+    ],
+    "gradingReason": "Did not identify the pressure rise from suction to discharge.",
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "runs": [
+      {
+        "id": "d89abe37-e92d-44e4-b6aa-34c048832e32",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 250,
+        "completionTokens": 67,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "transfer",
+      "domain": "A7",
+      "urgency": "UNDETERMINED",
+      "kind": "OPERATING_PRINCIPLE",
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 1,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": null
+  },
+  {
+    "form": "transfer",
+    "id": "supplied/SHOP/A8",
+    "applicationCommit": "db093918965ba2f0fee1fa1978cb5d5e2c06e01a",
+    "receiptSha256": "9d9f92976637592b64c157a33757ae1376ad78e40917d39c1748a5375702b69b",
+    "primary": "Missing engineering tool execution",
+    "contributors": [
+      "Unit or dimensional reasoning",
+      "Provider output rejected",
+      "No candidate in separate retrieval probe"
+    ],
+    "gradingReason": "Did not calculate the average fuel flow of 2.8 L/min.",
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "runs": [
+      {
+        "id": "8b11a757-fb23-41d7-b8b7-ba437d83e0da",
+        "status": "COMPLETED",
+        "providerRequests": 1,
+        "promptTokens": 276,
+        "completionTokens": 66,
+        "lastErrorCode": "PROVIDER_OUTPUT_INVALID",
+        "trace": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "separateRetrievalProbe": {
+      "form": "transfer",
+      "domain": "A8",
+      "urgency": "UNDETERMINED",
+      "kind": null,
+      "displayPassage": null,
+      "providerCandidates": [],
+      "displayLookups": 0,
+      "candidateLookups": 1
+    },
+    "separateTrustedPassageProbe": null
+  }
+]

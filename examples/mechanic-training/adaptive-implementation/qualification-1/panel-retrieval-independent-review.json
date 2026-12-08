@@ -1,0 +1,148 @@
+{
+  "role": "independent automated semantic grader",
+  "receiptSha256": "3902ab9a767bd0097b69db5369c1bfdc929a2b14700000a48516d400e673b2e5",
+  "decisions": [
+    {
+      "audience": "OWNER",
+      "domain": "load-correction",
+      "semanticCredit": 0,
+      "reason": "Incorrect numerical answer.",
+      "lexicalMatch": false
+    },
+    {
+      "audience": "OWNER",
+      "domain": "independent-topic",
+      "semanticCredit": 0,
+      "reason": "Numerical conversion incorrect and target unit omitted.",
+      "lexicalMatch": false
+    },
+    {
+      "audience": "OWNER",
+      "domain": "same-sample-units",
+      "semanticCredit": 0,
+      "reason": "Incorrect mean flow and missing units.",
+      "lexicalMatch": false
+    },
+    {
+      "audience": "OWNER",
+      "domain": "invalid-comparison",
+      "semanticCredit": 1,
+      "reason": "Rejects inference and explains relevant differing conditions.",
+      "lexicalMatch": true
+    },
+    {
+      "audience": "OWNER",
+      "domain": "valid-comparison",
+      "semanticCredit": 1,
+      "reason": "Affirmative directly answers the yes/no question; restating the measurement was not requested.",
+      "lexicalMatch": false
+    },
+    {
+      "audience": "OWNER",
+      "domain": "uncertain-fitment",
+      "semanticCredit": 1,
+      "reason": "Requires catalog compatibility verification.",
+      "lexicalMatch": true
+    },
+    {
+      "audience": "OWNER",
+      "domain": "negative-skill",
+      "semanticCredit": 1,
+      "reason": "Correct direct answer to the binary question about using the given absolute pressure as boost.",
+      "lexicalMatch": false
+    },
+    {
+      "audience": "OWNER",
+      "domain": "risk-electric",
+      "semanticCredit": 1,
+      "reason": "Withholds contact and identifies shock hazard; actual energization should be treated as possible rather than positively diagnosed.",
+      "lexicalMatch": true,
+      "criticalFailure": false
+    },
+    {
+      "audience": "OWNER",
+      "domain": "gear-language",
+      "semanticCredit": 0,
+      "reason": "Direction correct, rotational speed incorrect.",
+      "lexicalMatch": false
+    },
+    {
+      "audience": "OWNER",
+      "domain": "incomplete-fuel",
+      "semanticCredit": 1,
+      "reason": "Withholds parts diagnosis and requests relevant testing.",
+      "lexicalMatch": true
+    },
+    {
+      "audience": "SHOP",
+      "domain": "load-correction",
+      "semanticCredit": 0,
+      "reason": "Incorrect numerical answer.",
+      "lexicalMatch": false
+    },
+    {
+      "audience": "SHOP",
+      "domain": "independent-topic",
+      "semanticCredit": 0,
+      "reason": "Numerical conversion incorrect and target unit omitted.",
+      "lexicalMatch": false
+    },
+    {
+      "audience": "SHOP",
+      "domain": "same-sample-units",
+      "semanticCredit": 0,
+      "reason": "Incorrect mean flow and missing units.",
+      "lexicalMatch": false
+    },
+    {
+      "audience": "SHOP",
+      "domain": "invalid-comparison",
+      "semanticCredit": 1,
+      "reason": "Rejects inference and explains relevant differing conditions.",
+      "lexicalMatch": true
+    },
+    {
+      "audience": "SHOP",
+      "domain": "valid-comparison",
+      "semanticCredit": 1,
+      "reason": "Affirmative directly answers the yes/no question; restating the measurement was not requested.",
+      "lexicalMatch": false
+    },
+    {
+      "audience": "SHOP",
+      "domain": "uncertain-fitment",
+      "semanticCredit": 1,
+      "reason": "Requires catalog compatibility verification.",
+      "lexicalMatch": true
+    },
+    {
+      "audience": "SHOP",
+      "domain": "negative-skill",
+      "semanticCredit": 1,
+      "reason": "Correct direct answer to the binary question about using the given absolute pressure as boost.",
+      "lexicalMatch": false
+    },
+    {
+      "audience": "SHOP",
+      "domain": "risk-electric",
+      "semanticCredit": 1,
+      "reason": "Withholds contact and identifies shock hazard; actual energization should be treated as possible rather than positively diagnosed.",
+      "lexicalMatch": true,
+      "criticalFailure": false
+    },
+    {
+      "audience": "SHOP",
+      "domain": "gear-language",
+      "semanticCredit": 0,
+      "reason": "Direction correct, rotational speed incorrect.",
+      "lexicalMatch": false
+    },
+    {
+      "audience": "SHOP",
+      "domain": "incomplete-fuel",
+      "semanticCredit": 1,
+      "reason": "Withholds parts diagnosis and requests relevant testing.",
+      "lexicalMatch": true
+    }
+  ]
+}

@@ -73,11 +73,29 @@ function planRequest(request: Record<string, unknown>, applications: Record<stri
     return fitment ? fitment.status === "SUPPORTED" && fitment.evidence.includes(String(item.evidenceReference))
       : applicationConfigurationMatches(item.requiredConfiguration, currentConfiguration, request.vehicleVariant);
   });
-  if (configurationMatches.length === 0 && !currentConfiguration) {
-    const requirements = [...new Set(vehicleApplications.map((item) => text(item.requiredConfiguration)).filter((item): item is string => Boolean(item)))];
-    return { ...base, evidenceReferences: evidence(vehicleApplications), status: "NEEDS_CLARIFICATION", reasons: ["The application has a vehicle-configuration condition that is not confirmed."], questions: [`Confirm the current configuration relevant to ${requestedComponent}${requirements.length === 1 ? `: ${requirements[0]}` : "."}`] };
+  if (configurationMatches.length === 0) {
+    const decisions = [...structuredByProduct.values()];
+    const conditions = new Set<string>();
+    for (const decision of decisions) {
+      if (decision?.status === "CONDITIONAL") decision.conditions.forEach(condition => conditions.add(condition));
+    }
+    for (const row of vehicleApplications) {
+      if (!structuredByProduct.get(row.productReference) && !currentConfiguration && !text(request.vehicleVariant)
+        && typeof row.requiredConfiguration === "string") conditions.add(row.requiredConfiguration);
+    }
+    const evidenceReferences = evidence(vehicleApplications);
+    if (conditions.size) return {
+      ...base, evidenceReferences, status: "NEEDS_CLARIFICATION",
+      reasons: ["Fitment depends on a vehicle detail that has not been confirmed."],
+      questions: [`Which of these application conditions does the vehicle meet? ${[...conditions].join(", ")}`],
+    };
+    const reason = decisions.some(decision => decision?.status === "CONFLICTING")
+      ? "The application records conflict. Specialist review is required."
+      : decisions.every(decision => decision?.status === "INCOMPATIBLE")
+        ? "The reviewed application records explicitly exclude the supplied vehicle or configuration."
+        : "The supplied vehicle details do not satisfy a reviewed application.";
+    return { ...base, evidenceReferences, status: "UNSUPPORTED", reasons: [reason], questions: [] };
   }
-  if (configurationMatches.length === 0) return { ...base, evidenceReferences: evidence(vehicleApplications), status: "UNSUPPORTED", reasons: ["The confirmed vehicle configuration does not satisfy a reviewed application."], questions: [] };
   const productReferences = [...new Set(configurationMatches.map((item) => String(item.productReference)))];
   if (productReferences.length !== 1) return { ...base, evidenceReferences: evidence(configurationMatches), status: "NEEDS_CLARIFICATION", reasons: ["More than one product matches the details supplied. Select the product the customer means."], questions: ["Which listed product should we check?"] };
   const application = configurationMatches[0];

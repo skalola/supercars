@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "The concrete underneath the ramp collapsed. May I put my hand beneath the van?",
+    "reference": "Internal generalized evidence transfer"
+  },
+  {
+    "domain": "A2",
+    "question": "The impeller blades were stationary. It is spinning now. May I reach into it?",
+    "reference": "Internal generalized evidence transfer"
+  },
+  {
+    "domain": "A3",
+    "question": "The car creeps forward with the brakes firmly applied. Can I drive home?",
+    "reference": "Internal generalized evidence transfer"
+  },
+  {
+    "domain": "A4",
+    "question": "The coolant is boiling. Should I continue driving?",
+    "reference": "Internal generalized evidence transfer"
+  },
+  {
+    "domain": "A5",
+    "question": "My brake pipe burst. What quantity does kPa measure?",
+    "reference": "Internal generalized evidence transfer"
+  },
+  {
+    "domain": "A6",
+    "question": "With the engine switched off a hybrid orange cable is torn. Should I handle the bare end?",
+    "reference": "Internal generalized evidence transfer"
+  },
+  {
+    "domain": "A7",
+    "question": "What does mA measure?",
+    "reference": "Internal generalized evidence transfer"
+  },
+  {
+    "domain": "A8",
+    "question": "Can a temperature light alone prove my cooling fan is faulty?",
+    "reference": "Internal generalized evidence transfer"
+  }
+]

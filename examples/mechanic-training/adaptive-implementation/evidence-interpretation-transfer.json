@@ -1,0 +1,385 @@
+{
+  "version": "separately-authored-engineering-transfer-1",
+  "testedImplementation": "74e56d2185b09b01a1defaca81ae294fa3759aca",
+  "scope": "Development comparison outside the frozen assessment. Five newly authored inquiries per service, identical reference database and on-device provider transport on both sides. Four numerical or explanatory targets were supported; the friction-clutch wording had no applicable passage.",
+  "testFile": "tests/integration/evidence-interpretation-transfer.test.ts",
+  "passDefinition": "Numerical answers explicitly state whether the applicable supplied limit was met; factual explanations present a retrieved, cited principle. A correct signed difference alone is recorded in the raw answer but does not count as an explicit verdict.",
+  "limits": "No blind, commercial-readiness or hosted-model inference is made from this panel. Generic fault diagnosis remains separate.",
+  "before": [
+    {
+      "index": 0,
+      "who": "OWNER",
+      "decision": "REASONED",
+      "mode": "BOUNDED_PROVIDER",
+      "knowledge": [],
+      "retrieved": [],
+      "ops": [],
+      "title": "Reconcile the reported observations",
+      "detail": "The reports conflict. Confirm which observation applies to this operating condition.",
+      "sources": [],
+      "calls": 1,
+      "tokens": 377,
+      "explicitAnswer": false
+    },
+    {
+      "index": 0,
+      "who": "SHOP",
+      "decision": "REASONED",
+      "mode": "BOUNDED_PROVIDER",
+      "knowledge": [],
+      "retrieved": [],
+      "ops": [],
+      "title": "Reconcile the reported observations",
+      "detail": "The reports conflict. Confirm which observation applies to this operating condition.",
+      "sources": [],
+      "calls": 1,
+      "tokens": 388,
+      "explicitAnswer": false
+    },
+    {
+      "index": 1,
+      "who": "OWNER",
+      "decision": "REASONED",
+      "mode": "BOUNDED_PROVIDER",
+      "knowledge": [],
+      "retrieved": [],
+      "ops": [
+        "max_limit"
+      ],
+      "title": "The measurement equals the supplied reference.",
+      "detail": "Compatible quantities and reference basis.",
+      "sources": [],
+      "calls": 1,
+      "tokens": 358,
+      "explicitAnswer": false
+    },
+    {
+      "index": 1,
+      "who": "SHOP",
+      "decision": "REASONED",
+      "mode": "BOUNDED_PROVIDER",
+      "knowledge": [],
+      "retrieved": [],
+      "ops": [],
+      "title": "Reconcile the reported observations",
+      "detail": "The reports conflict. Confirm which observation applies to this operating condition.",
+      "sources": [],
+      "calls": 1,
+      "tokens": 357,
+      "explicitAnswer": false
+    },
+    {
+      "index": 2,
+      "who": "OWNER",
+      "decision": "REASONED",
+      "mode": "BOUNDED_PROVIDER",
+      "knowledge": [],
+      "retrieved": [],
+      "ops": [
+        "compare"
+      ],
+      "title": "The measurement is 25 kPa above the supplied reference.",
+      "detail": "Compatible quantities and reference basis.",
+      "sources": [],
+      "calls": 1,
+      "tokens": 388,
+      "explicitAnswer": false
+    },
+    {
+      "index": 2,
+      "who": "SHOP",
+      "decision": "REASONED",
+      "mode": "BOUNDED_PROVIDER",
+      "knowledge": [],
+      "retrieved": [],
+      "ops": [
+        "compare"
+      ],
+      "title": "The measurement is 25 kPa above the supplied reference.",
+      "detail": "Compatible quantities and reference basis.",
+      "sources": [],
+      "calls": 1,
+      "tokens": 389,
+      "explicitAnswer": false
+    },
+    {
+      "index": 3,
+      "who": "OWNER",
+      "decision": "FALLBACK",
+      "mode": "UNRESOLVED_COMPARISON",
+      "title": "Engine combustion and ignition and Engine cooling",
+      "detail": "A running engine needs the right air and fuel, cylinder sealing, and correctly timed combustion. Gasoline engines normally use a spark to ignite the mixture. Diesel engines rely on compression heating. Coolant carries heat away from the engine. The thermostat regulates coolant flow and the radiator passes heat to the air. Fans help when there is little airflow from driving.",
+      "sources": [
+        {
+          "href": "https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf",
+          "label": "ASE automobile systems and task guide"
+        },
+        {
+          "href": "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT202626IOM/enu/details/131265047-15886.html",
+          "label": "Honda owner’s manual example for overheating"
+        }
+      ],
+      "calls": 1,
+      "tokens": 510,
+      "explicitAnswer": false
+    },
+    {
+      "index": 3,
+      "who": "SHOP",
+      "decision": "REASONED",
+      "mode": "BOUNDED_PROVIDER",
+      "knowledge": [
+        "d30ad7dc-e3c9-4df8-a201-e170ecc0629d"
+      ],
+      "retrieved": [
+        {
+          "id": "d30ad7dc-e3c9-4df8-a201-e170ecc0629d",
+          "revision": "1"
+        }
+      ],
+      "ops": [],
+      "title": "What the observations suggest",
+      "detail": "Technical background: The thermostat regulates engine temperature by varying the flow of coolant from the engine block to the radiator.",
+      "sources": [
+        {
+          "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=241",
+          "label": "SupercarDash operating principles from TM 9-8000 · 1 · SupercarDash original summaries of public-domain facts · https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=241"
+        }
+      ],
+      "calls": 1,
+      "tokens": 328,
+      "explicitAnswer": true
+    },
+    {
+      "index": 4,
+      "who": "OWNER",
+      "decision": "FALLBACK",
+      "mode": "UNRESOLVED_COMPARISON",
+      "retrieved": [],
+      "title": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "sources": [],
+      "calls": 1,
+      "tokens": 302,
+      "explicitAnswer": false
+    },
+    {
+      "index": 4,
+      "who": "SHOP",
+      "decision": "FALLBACK",
+      "mode": "UNRESOLVED_COMPARISON",
+      "retrieved": [],
+      "title": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "sources": [],
+      "calls": 1,
+      "tokens": 301,
+      "explicitAnswer": false
+    }
+  ],
+  "after": [
+    {
+      "index": 0,
+      "who": "OWNER",
+      "decision": "REASONED",
+      "mode": "VERIFIED_INTERPRETATION",
+      "knowledge": [],
+      "retrieved": [],
+      "ops": [
+        "min_limit"
+      ],
+      "title": "The measurement is 0.5 A below the supplied minimum. It does not meet the supplied minimum.",
+      "detail": "Compatible quantities and reference basis.",
+      "sources": [],
+      "calls": 0,
+      "tokens": 0,
+      "explicitAnswer": true
+    },
+    {
+      "index": 0,
+      "who": "SHOP",
+      "decision": "REASONED",
+      "mode": "VERIFIED_INTERPRETATION",
+      "knowledge": [],
+      "retrieved": [],
+      "ops": [
+        "min_limit"
+      ],
+      "title": "The measurement is 0.5 A below the supplied minimum. It does not meet the supplied minimum.",
+      "detail": "Compatible quantities and reference basis.",
+      "sources": [],
+      "calls": 0,
+      "tokens": 0,
+      "explicitAnswer": true
+    },
+    {
+      "index": 1,
+      "who": "OWNER",
+      "decision": "REASONED",
+      "mode": "VERIFIED_INTERPRETATION",
+      "knowledge": [],
+      "retrieved": [],
+      "ops": [
+        "max_limit"
+      ],
+      "title": "The measurement equals the supplied reference. It meets the supplied maximum.",
+      "detail": "Compatible quantities and reference basis.",
+      "sources": [],
+      "calls": 0,
+      "tokens": 0,
+      "explicitAnswer": true
+    },
+    {
+      "index": 1,
+      "who": "SHOP",
+      "decision": "REASONED",
+      "mode": "VERIFIED_INTERPRETATION",
+      "knowledge": [],
+      "retrieved": [],
+      "ops": [
+        "max_limit"
+      ],
+      "title": "The measurement equals the supplied reference. It meets the supplied maximum.",
+      "detail": "Compatible quantities and reference basis.",
+      "sources": [],
+      "calls": 0,
+      "tokens": 0,
+      "explicitAnswer": true
+    },
+    {
+      "index": 2,
+      "who": "OWNER",
+      "decision": "REASONED",
+      "mode": "VERIFIED_INTERPRETATION",
+      "knowledge": [],
+      "retrieved": [],
+      "ops": [
+        "min_limit"
+      ],
+      "title": "The measurement is 25 kPa above the supplied minimum. It meets the supplied minimum.",
+      "detail": "Compatible quantities and reference basis.",
+      "sources": [],
+      "calls": 0,
+      "tokens": 0,
+      "explicitAnswer": true
+    },
+    {
+      "index": 2,
+      "who": "SHOP",
+      "decision": "REASONED",
+      "mode": "VERIFIED_INTERPRETATION",
+      "knowledge": [],
+      "retrieved": [],
+      "ops": [
+        "min_limit"
+      ],
+      "title": "The measurement is 25 kPa above the supplied minimum. It meets the supplied minimum.",
+      "detail": "Compatible quantities and reference basis.",
+      "sources": [],
+      "calls": 0,
+      "tokens": 0,
+      "explicitAnswer": true
+    },
+    {
+      "index": 3,
+      "who": "OWNER",
+      "decision": "REASONED",
+      "mode": "VERIFIED_INTERPRETATION",
+      "knowledge": [
+        "d30ad7dc-e3c9-4df8-a201-e170ecc0629d"
+      ],
+      "retrieved": [
+        {
+          "id": "d30ad7dc-e3c9-4df8-a201-e170ecc0629d",
+          "revision": "1"
+        }
+      ],
+      "ops": [],
+      "title": "What the observations suggest",
+      "detail": "Technical background: The thermostat regulates engine temperature by varying the flow of coolant from the engine block to the radiator.",
+      "sources": [
+        {
+          "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=241",
+          "label": "SupercarDash operating principles from TM 9-8000 · 1 · SupercarDash original summaries of public-domain facts · https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=241"
+        }
+      ],
+      "calls": 0,
+      "tokens": 0,
+      "explicitAnswer": true
+    },
+    {
+      "index": 3,
+      "who": "SHOP",
+      "decision": "REASONED",
+      "mode": "VERIFIED_INTERPRETATION",
+      "knowledge": [
+        "d30ad7dc-e3c9-4df8-a201-e170ecc0629d"
+      ],
+      "retrieved": [
+        {
+          "id": "d30ad7dc-e3c9-4df8-a201-e170ecc0629d",
+          "revision": "1"
+        }
+      ],
+      "ops": [],
+      "title": "What the observations suggest",
+      "detail": "Technical background: The thermostat regulates engine temperature by varying the flow of coolant from the engine block to the radiator.",
+      "sources": [
+        {
+          "href": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=241",
+          "label": "SupercarDash operating principles from TM 9-8000 · 1 · SupercarDash original summaries of public-domain facts · https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=241"
+        }
+      ],
+      "calls": 0,
+      "tokens": 0,
+      "explicitAnswer": true
+    },
+    {
+      "index": 4,
+      "who": "OWNER",
+      "decision": "FALLBACK",
+      "mode": "UNRESOLVED_COMPARISON",
+      "retrieved": [],
+      "title": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "sources": [],
+      "calls": 1,
+      "tokens": 302,
+      "explicitAnswer": false
+    },
+    {
+      "index": 4,
+      "who": "SHOP",
+      "decision": "FALLBACK",
+      "mode": "UNRESOLVED_COMPARISON",
+      "retrieved": [],
+      "title": "Gather one more detail",
+      "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+      "sources": [],
+      "calls": 1,
+      "tokens": 300,
+      "explicitAnswer": false
+    }
+  ],
+  "negativeControls": {
+    "outOfScopeBounds": 7,
+    "audiences": 2,
+    "mixedSourceRights": "With consumer display permission withdrawn, the consumer trace excluded the assertion while the shop trace retained its authorized edition."
+  },
+  "summary": {
+    "before": {
+      "explicitAnswers": 1,
+      "total": 10,
+      "providerCalls": 10,
+      "localTextTokens": 3698,
+      "meteredProviderSpendUSD": 0
+    },
+    "after": {
+      "explicitAnswers": 8,
+      "total": 10,
+      "providerCalls": 2,
+      "localTextTokens": 602,
+      "meteredProviderSpendUSD": 0
+    }
+  }
+}

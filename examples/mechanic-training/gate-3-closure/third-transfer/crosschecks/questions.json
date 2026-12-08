@@ -1,0 +1,43 @@
+[
+  {
+    "domain": "A1",
+    "question": "A rod moved 8 mm. Without a calibration, can that travel figure be translated directly to an electrical current in mA?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A2",
+    "question": "My logger compares temperature changes. The cylinder head warmed by 36 Fahrenheit degrees. What temperature rise is that in Celsius degrees?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A3",
+    "question": "A 9 ohm feed resistor joins a node. Two 18 ohm legs leave that node, joining again at ground. What resistance from the feed entrance to ground, and how did you combine the stages?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A4",
+    "question": "The paper says “pump: 12 V, 4 A” but I cannot tell whether 4 A was measured at the pump or just copied from its protection device. Does that establish the actual pump power?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A5",
+    "question": "The only thing I know about this shaft is that its diameter measured 5.7 mm. May I condemn it as smaller than permitted without knowing the minimum specification?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A6",
+    "question": "I noticed a few clear drops below the car after running the air conditioner. Braking feels normal and the fluid reservoir level has not changed. Does this alone prove a brake fluid leak?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A7",
+    "question": "At rest my bench lamp drew 0.5 A across 10 V. What was its power in that state?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation.",
+    "followUp": "A second lamp then drew 0.8 A. Keep my question about the first lamp only: what power should I record for it?"
+  },
+  {
+    "domain": "A8",
+    "question": "My alternator connector labels its sense terminal “12”. Is that label by itself a measurement of 12 V on the wire?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  }
+]

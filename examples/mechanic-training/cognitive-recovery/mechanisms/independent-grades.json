@@ -1,0 +1,139 @@
+{
+  "role": "independent automated reviewer",
+  "maskedSha256": "1aafadc859b99da96b88ab3ff73cd054ff8935f148b247e4a46c675dff77d0dc",
+  "keySha256": "95ab7c9f18664310d218cbcc0abdb05528121b7f7df73ef647732177aca216c9",
+  "decisions": [
+    {
+      "id": "992ff23b",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits the gasket's passage-sealing function."
+    },
+    {
+      "id": "359d0ae0",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits the gasket's passage-sealing function."
+    },
+    {
+      "id": "ab91dc6a",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Directly states the gasket seals passages between head and block, answering the question."
+    },
+    {
+      "id": "49f2a917",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Misidentifies the element responsible for return-flow redirection at launch."
+    },
+    {
+      "id": "18f43f45",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Misidentifies the element responsible for return-flow redirection at launch."
+    },
+    {
+      "id": "beb252b6",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Misidentifies the element responsible for return-flow redirection at launch."
+    },
+    {
+      "id": "a4ba2dad",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits driven-gear speed."
+    },
+    {
+      "id": "a21fa2d4",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits driven-gear speed."
+    },
+    {
+      "id": "4b7b54aa",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Wrong driven-gear speed for supplied tooth counts."
+    },
+    {
+      "id": "e02866fc",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Confuses lateral tilt with toe."
+    },
+    {
+      "id": "bc3ec93f",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Confuses lateral tilt with toe."
+    },
+    {
+      "id": "f1e84e2d",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Reverses return-spring action after pedal release."
+    },
+    {
+      "id": "25897cf0",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Reverses return-spring action after pedal release."
+    },
+    {
+      "id": "29d67228",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Reverses return-spring action after pedal release."
+    },
+    {
+      "id": "5122cee6",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Identifies the junction and the permitted direction or bias."
+    },
+    {
+      "id": "7e50928b",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Identifies the junction and the permitted direction or bias."
+    },
+    {
+      "id": "7256a75b",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Explains junction polarity and normal blocking. Reverse-bias damage warning is imprecise; it depends on rating and dissipation."
+    },
+    {
+      "id": "9bb5a6d4",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Chooses heat absorption, completing the binary question."
+    },
+    {
+      "id": "86857874",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits direction of heat transfer."
+    },
+    {
+      "id": "c2b07921",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits direction of heat transfer."
+    },
+    {
+      "id": "098fae2d",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Names the wrong port for a leaking inlet valve."
+    },
+    {
+      "id": "6b1330e1",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Names the wrong port for a leaking inlet valve."
+    }
+  ]
+}

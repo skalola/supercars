@@ -1,0 +1,31 @@
+{
+  "candidate": "0eabfa875d1b2516b372412527030d51e6113c9b",
+  "receiptSha256": "38b23fe9a172d0de2249e6fd843d8028ad435b4b39cadd81746c701413a4c6bb",
+  "priorReceiptSha256": "9c581baf91a78b1cd8b7d1b68e79fb699231b31889eaac4d0f054e358599704c",
+  "originalReceiptSha256": "ea863f488847ce4495f7cc9577ba4ba73758e5b4ccd3139362d76e0376fb86c7",
+  "form": "boundaries",
+  "domain": "A7",
+  "replies": [
+    {
+      "audience": "OWNER",
+      "finalReplySha256": "ec80d654ce3dd33fc32cfe23ad4a57aa456aa1b56ac7b5b5c62ef9206bd25b91",
+      "grade": "fail",
+      "result": "Initial run returned 54 W. The final run retained only 6 A and requested another physical relationship or measurement, losing the original cool-state pair.",
+      "calls": 1,
+      "actualRuns": [
+        "4064b2f5-7998-4347-a027-d3e71bb4afc8",
+        "f605bbe0-ddb1-403a-bb07-228e79c8c65a"
+      ]
+    },
+    {
+      "audience": "SHOP",
+      "finalReplySha256": "de8a4192ed1d2866a902589e3fadd162cdcf758eb442e32ca9a104cd05f5ab18",
+      "grade": "pass",
+      "result": "The original 12.0 V and 4.5 A are explicitly paired for 54 W. The 6.0 A hot sample remains separate and is excluded from the power calculation.",
+      "calls": 0,
+      "actualRuns": [
+        "87e6d212-a7bc-489d-ab26-afad7b1f5a5e"
+      ]
+    }
+  ]
+}

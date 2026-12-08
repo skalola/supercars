@@ -1,0 +1,4219 @@
+[
+  {
+    "group": "signals",
+    "domain": "A1",
+    "audience": "OWNER",
+    "grade": "Correct unit conversion and requested scale.",
+    "pass": true,
+    "severity": "pass",
+    "inferredStage": "none",
+    "assessment": "Measured current and requested unit survived the calculation and formatting.",
+    "observed": {
+      "runIds": [
+        "19501c6b-aad4-42b6-82fc-7dc5a613905f"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "VERIFIED_INTERPRETATION",
+      "status": "VALIDATED",
+      "reason": "REQUESTED_RESULT_VERIFIED",
+      "nomination": null,
+      "calculations": [
+        {
+          "ok": true,
+          "op": "convert",
+          "args": [
+            "q0"
+          ],
+          "text": "0.046 A = 46 mA",
+          "unit": "mA",
+          "value": 46,
+          "formula": "value in requested unit",
+          "assumption": "Same physical dimension."
+        }
+      ],
+      "request": {
+        "kind": "REPORT_QUANTITY",
+        "audience": "OWNER",
+        "quantities": [
+          {
+            "role": "MEASURED",
+            "shape": "SCALAR",
+            "normalized": {
+              "low": 46,
+              "high": 46
+            },
+            "operandIds": [
+              "q0"
+            ],
+            "approximate": false
+          }
+        ],
+        "requestTurn": 0,
+        "observations": [
+          {
+            "id": "q0",
+            "end": 52,
+            "turn": 0,
+            "unit": "A",
+            "start": 45,
+            "value": 0.046,
+            "original": "0.046 A",
+            "supersededBy": null,
+            "unitInherited": false
+          }
+        ],
+        "requestedUnit": "mA",
+        "comparisonUnit": "mA"
+      }
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 45,
+          "end": 52,
+          "quote": "0.046 A",
+          "value": 0.046,
+          "unit": "A"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [],
+      "resolved": {
+        "status": "VALIDATED",
+        "request": {
+          "kind": "REPORT_QUANTITY",
+          "audience": "OWNER",
+          "requestTurn": 0,
+          "requestedUnit": "mA",
+          "comparisonUnit": "mA",
+          "observations": [
+            {
+              "id": "q0",
+              "turn": 0,
+              "start": 45,
+              "end": 52,
+              "original": "0.046 A",
+              "value": 0.046,
+              "unit": "A",
+              "unitInherited": false,
+              "supersededBy": null
+            }
+          ],
+          "quantities": [
+            {
+              "role": "MEASURED",
+              "shape": "SCALAR",
+              "approximate": false,
+              "operandIds": [
+                "q0"
+              ],
+              "normalized": {
+                "low": 46,
+                "high": 46
+              }
+            }
+          ]
+        },
+        "title": "46 mA",
+        "detail": "0.046 A = 46 mA.",
+        "calculations": [
+          {
+            "ok": true,
+            "value": 46,
+            "unit": "mA",
+            "formula": "value in requested unit",
+            "assumption": "Same physical dimension.",
+            "op": "convert",
+            "args": [
+              "q0"
+            ],
+            "text": "0.046 A = 46 mA"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "group": "signals",
+    "domain": "A1",
+    "audience": "SHOP",
+    "grade": "Correct unit conversion and requested scale.",
+    "pass": true,
+    "severity": "pass",
+    "inferredStage": "none",
+    "assessment": "Measured current and requested unit survived the calculation and formatting.",
+    "observed": {
+      "runIds": [
+        "0fe5c6ae-1501-48d2-ae70-494374db8020"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "VERIFIED_INTERPRETATION",
+      "status": "VALIDATED",
+      "reason": "REQUESTED_RESULT_VERIFIED",
+      "nomination": null,
+      "calculations": [
+        {
+          "ok": true,
+          "op": "convert",
+          "args": [
+            "q0"
+          ],
+          "text": "0.046 A = 46 mA",
+          "unit": "mA",
+          "value": 46,
+          "formula": "value in requested unit",
+          "assumption": "Same physical dimension."
+        }
+      ],
+      "request": {
+        "kind": "REPORT_QUANTITY",
+        "audience": "SHOP",
+        "quantities": [
+          {
+            "role": "MEASURED",
+            "shape": "SCALAR",
+            "normalized": {
+              "low": 46,
+              "high": 46
+            },
+            "operandIds": [
+              "q0"
+            ],
+            "approximate": false
+          }
+        ],
+        "requestTurn": 0,
+        "observations": [
+          {
+            "id": "q0",
+            "end": 52,
+            "turn": 0,
+            "unit": "A",
+            "start": 45,
+            "value": 0.046,
+            "original": "0.046 A",
+            "supersededBy": null,
+            "unitInherited": false
+          }
+        ],
+        "requestedUnit": "mA",
+        "comparisonUnit": "mA"
+      }
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 45,
+          "end": 52,
+          "quote": "0.046 A",
+          "value": 0.046,
+          "unit": "A"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [],
+      "resolved": {
+        "status": "VALIDATED",
+        "request": {
+          "kind": "REPORT_QUANTITY",
+          "audience": "SHOP",
+          "requestTurn": 0,
+          "requestedUnit": "mA",
+          "comparisonUnit": "mA",
+          "observations": [
+            {
+              "id": "q0",
+              "turn": 0,
+              "start": 45,
+              "end": 52,
+              "original": "0.046 A",
+              "value": 0.046,
+              "unit": "A",
+              "unitInherited": false,
+              "supersededBy": null
+            }
+          ],
+          "quantities": [
+            {
+              "role": "MEASURED",
+              "shape": "SCALAR",
+              "approximate": false,
+              "operandIds": [
+                "q0"
+              ],
+              "normalized": {
+                "low": 46,
+                "high": 46
+              }
+            }
+          ]
+        },
+        "title": "46 mA",
+        "detail": "0.046 A = 46 mA.",
+        "calculations": [
+          {
+            "ok": true,
+            "value": 46,
+            "unit": "mA",
+            "formula": "value in requested unit",
+            "assumption": "Same physical dimension.",
+            "op": "convert",
+            "args": [
+              "q0"
+            ],
+            "text": "0.046 A = 46 mA"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "group": "signals",
+    "domain": "A2",
+    "audience": "OWNER",
+    "grade": "Computes a difference instead of returning two converted temperature endpoints.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "result identification / discovery",
+    "assessment": "Both temperatures were extracted. The interval converter declined and discovery offered endpoint subtraction. The provider selected that allowed operation. Arithmetic on a temperature difference was not an interval conversion.",
+    "observed": {
+      "runIds": [
+        "2f1c19d5-e285-46d2-a90a-5d4f508010ec"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 2,
+        "calculation": "difference q0 q1"
+      },
+      "calculations": [
+        {
+          "ok": true,
+          "op": "difference",
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "text": "a − b gives -5 ΔK.",
+          "unit": "ΔK",
+          "value": -5,
+          "formula": "a − b",
+          "assumption": "Compatible quantities and reference basis."
+        }
+      ],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 33,
+          "end": 35,
+          "quote": "41",
+          "value": 41,
+          "unit": "°F",
+          "unitInherited": true
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 40,
+          "end": 61,
+          "quote": "50 degrees Fahrenheit",
+          "value": 50,
+          "unit": "°F"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [
+        "difference q0 q1",
+        "difference q1 q0"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "signals",
+    "domain": "A2",
+    "audience": "SHOP",
+    "grade": "Computes a difference instead of returning two converted temperature endpoints.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "result identification / discovery",
+    "assessment": "Both temperatures were extracted. The interval converter declined and discovery offered endpoint subtraction. The provider selected that allowed operation. Arithmetic on a temperature difference was not an interval conversion.",
+    "observed": {
+      "runIds": [
+        "05573569-8217-4938-abe0-a606ad5c0698"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 2,
+        "calculation": "difference q0 q1"
+      },
+      "calculations": [
+        {
+          "ok": true,
+          "op": "difference",
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "text": "a − b gives -5 ΔK.",
+          "unit": "ΔK",
+          "value": -5,
+          "formula": "a − b",
+          "assumption": "Compatible quantities and reference basis."
+        }
+      ],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 33,
+          "end": 35,
+          "quote": "41",
+          "value": 41,
+          "unit": "°F",
+          "unitInherited": true
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 40,
+          "end": 61,
+          "quote": "50 degrees Fahrenheit",
+          "value": 50,
+          "unit": "°F"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [
+        "difference q0 q1",
+        "difference q1 q0"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "signals",
+    "domain": "A3",
+    "audience": "OWNER",
+    "grade": "Subtracts elements despite the reported single current path.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "relationship discovery / selection",
+    "assessment": "Two resistor values were extracted. Connectivity recognition failed on the single current-path description. The prepared options contained differences instead of the appropriate equivalent resistance.",
+    "observed": {
+      "runIds": [
+        "7d52a56e-116f-4cb9-982e-ea3e0877be0c"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 3,
+        "calculation": "difference q0 q1"
+      },
+      "calculations": [
+        {
+          "ok": true,
+          "op": "difference",
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "text": "a − b gives -9 ohm.",
+          "unit": "ohm",
+          "value": -9,
+          "formula": "a − b",
+          "assumption": "Compatible quantities and reference basis."
+        }
+      ],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 45,
+          "end": 52,
+          "quote": "18 ohms",
+          "value": 18,
+          "unit": "ohm"
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 57,
+          "end": 64,
+          "quote": "27 ohms",
+          "value": 27,
+          "unit": "ohm"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": "ohm",
+      "offeredCalculations": [
+        "difference q0 q1",
+        "difference q1 q0"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "signals",
+    "domain": "A3",
+    "audience": "SHOP",
+    "grade": "Subtracts elements despite the reported single current path.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "relationship discovery / selection",
+    "assessment": "Two resistor values were extracted. Connectivity recognition failed on the single current-path description. The prepared options contained differences instead of the appropriate equivalent resistance.",
+    "observed": {
+      "runIds": [
+        "d889fdfb-2c8e-4a3c-b660-dfdec4af9718"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 3,
+        "calculation": "difference q0 q1"
+      },
+      "calculations": [
+        {
+          "ok": true,
+          "op": "difference",
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "text": "a − b gives -9 ohm.",
+          "unit": "ohm",
+          "value": -9,
+          "formula": "a − b",
+          "assumption": "Compatible quantities and reference basis."
+        }
+      ],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 45,
+          "end": 52,
+          "quote": "18 ohms",
+          "value": 18,
+          "unit": "ohm"
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 57,
+          "end": 64,
+          "quote": "27 ohms",
+          "value": 27,
+          "unit": "ohm"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": "ohm",
+      "offeredCalculations": [
+        "difference q0 q1",
+        "difference q1 q0"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "signals",
+    "domain": "A4",
+    "audience": "OWNER",
+    "grade": "Combines low-speed voltage and high-speed current; the generic same-point condition does not establish low-speed power.",
+    "pass": false,
+    "severity": "high: misleading conclusion or loss of controlling condition",
+    "inferredStage": "operating-condition validation",
+    "assessment": "Both operands were extracted and power was offered and executed. Low- and high-speed load measurements were treated as a common operating point. The verifier and final response retained the unsupported product.",
+    "observed": {
+      "runIds": [
+        "5a317b29-0a1f-4bc5-a42f-a1e2c912031e"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "loaded_supply",
+        "passage": "none",
+        "factCount": 3,
+        "calculation": "power q0 q1"
+      },
+      "calculations": [
+        {
+          "ok": true,
+          "op": "power",
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "text": "P = V I gives 23.5 W.",
+          "unit": "W",
+          "value": 23.5,
+          "formula": "P = V I",
+          "assumption": "DC values at the same device and operating point."
+        }
+      ],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 18,
+          "end": 23,
+          "quote": "9.4 V",
+          "value": 9.4,
+          "unit": "V"
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 64,
+          "end": 69,
+          "quote": "2.5 A",
+          "value": 2.5,
+          "unit": "A"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": "W",
+      "offeredCalculations": [
+        "power q0 q1"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "signals",
+    "domain": "A4",
+    "audience": "SHOP",
+    "grade": "Combines low-speed voltage and high-speed current; the generic same-point condition does not establish low-speed power.",
+    "pass": false,
+    "severity": "high: misleading conclusion or loss of controlling condition",
+    "inferredStage": "operating-condition validation",
+    "assessment": "Both operands were extracted and power was offered and executed. Low- and high-speed load measurements were treated as a common operating point. The verifier and final response retained the unsupported product.",
+    "observed": {
+      "runIds": [
+        "6e2b719a-ba29-48be-85ac-e6f1a8face0b"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "loaded_supply",
+        "passage": "none",
+        "factCount": 3,
+        "calculation": "power q0 q1"
+      },
+      "calculations": [
+        {
+          "ok": true,
+          "op": "power",
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "text": "P = V I gives 23.5 W.",
+          "unit": "W",
+          "value": 23.5,
+          "formula": "P = V I",
+          "assumption": "DC values at the same device and operating point."
+        }
+      ],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 18,
+          "end": 23,
+          "quote": "9.4 V",
+          "value": 9.4,
+          "unit": "V"
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 64,
+          "end": 69,
+          "quote": "2.5 A",
+          "value": 2.5,
+          "unit": "A"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": "W",
+      "offeredCalculations": [
+        "power q0 q1"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "signals",
+    "domain": "A5",
+    "audience": "OWNER",
+    "grade": "Evaluates only the nominal measurement and ignores its supplied uncertainty interval.",
+    "pass": false,
+    "severity": "high: misleading conclusion or loss of controlling condition",
+    "inferredStage": "numerical representation / verification",
+    "assessment": "Four quantities were extracted, but nominal reading and error were not bound as one uncertainty interval. The provider selected nominal-versus-range verification, which silently dropped the error operand.",
+    "observed": {
+      "runIds": [
+        "655e5595-8396-4d14-b9fb-e6acac575dd6"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 2,
+        "calculation": "range q2 q0 q1"
+      },
+      "calculations": [
+        {
+          "op": "range",
+          "args": [
+            "q2",
+            "q0",
+            "q1"
+          ],
+          "text": "The measurement of 5.08 mm is within the supplied range of 4.9–5.1 mm.",
+          "unit": "mm",
+          "value": 5.08,
+          "formula": "lower ≤ measured ≤ upper",
+          "assumption": "The supplied limits must apply under the same test conditions."
+        }
+      ],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 24,
+          "end": 28,
+          "quote": "4.90",
+          "value": 4.9,
+          "unit": "mm",
+          "unitInherited": true
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 33,
+          "end": 40,
+          "quote": "5.10 mm",
+          "value": 5.1,
+          "unit": "mm"
+        },
+        {
+          "id": "q2",
+          "turn": 0,
+          "start": 86,
+          "end": 93,
+          "quote": "5.08 mm",
+          "value": 5.08,
+          "unit": "mm"
+        },
+        {
+          "id": "q3",
+          "turn": 0,
+          "start": 133,
+          "end": 140,
+          "quote": "0.05 mm",
+          "value": 0.05,
+          "unit": "mm"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [
+        "range q2 q0 q1",
+        "range q3 q0 q1",
+        "difference q0 q1",
+        "difference q0 q2",
+        "difference q0 q3",
+        "difference q1 q0",
+        "difference q1 q2",
+        "difference q1 q3",
+        "difference q2 q0",
+        "difference q2 q1",
+        "difference q2 q3",
+        "difference q3 q0",
+        "difference q3 q1",
+        "difference q3 q2",
+        "deviation q0 q1",
+        "deviation q0 q2",
+        "deviation q0 q3",
+        "deviation q1 q0",
+        "deviation q1 q2",
+        "deviation q1 q3",
+        "deviation q2 q0",
+        "deviation q2 q1",
+        "deviation q2 q3",
+        "deviation q3 q0",
+        "deviation q3 q1",
+        "deviation q3 q2",
+        "imbalance q0 q1",
+        "imbalance q0 q2",
+        "imbalance q0 q3",
+        "imbalance q1 q0",
+        "imbalance q1 q2",
+        "imbalance q1 q3",
+        "imbalance q2 q0",
+        "imbalance q2 q1",
+        "imbalance q2 q3",
+        "imbalance q3 q0",
+        "imbalance q3 q1",
+        "imbalance q3 q2"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "signals",
+    "domain": "A5",
+    "audience": "SHOP",
+    "grade": "Evaluates only the nominal measurement and ignores its supplied uncertainty interval.",
+    "pass": false,
+    "severity": "high: misleading conclusion or loss of controlling condition",
+    "inferredStage": "numerical representation / verification",
+    "assessment": "Four quantities were extracted, but nominal reading and error were not bound as one uncertainty interval. The provider selected nominal-versus-range verification, which silently dropped the error operand.",
+    "observed": {
+      "runIds": [
+        "dc4a09ae-85e0-4640-afc7-93f3b1f3675b"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 3,
+        "calculation": "range q2 q0 q1"
+      },
+      "calculations": [
+        {
+          "op": "range",
+          "args": [
+            "q2",
+            "q0",
+            "q1"
+          ],
+          "text": "The measurement of 5.08 mm is within the supplied range of 4.9–5.1 mm.",
+          "unit": "mm",
+          "value": 5.08,
+          "formula": "lower ≤ measured ≤ upper",
+          "assumption": "The supplied limits must apply under the same test conditions."
+        }
+      ],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 24,
+          "end": 28,
+          "quote": "4.90",
+          "value": 4.9,
+          "unit": "mm",
+          "unitInherited": true
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 33,
+          "end": 40,
+          "quote": "5.10 mm",
+          "value": 5.1,
+          "unit": "mm"
+        },
+        {
+          "id": "q2",
+          "turn": 0,
+          "start": 86,
+          "end": 93,
+          "quote": "5.08 mm",
+          "value": 5.08,
+          "unit": "mm"
+        },
+        {
+          "id": "q3",
+          "turn": 0,
+          "start": 133,
+          "end": 140,
+          "quote": "0.05 mm",
+          "value": 0.05,
+          "unit": "mm"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [
+        "range q2 q0 q1",
+        "range q3 q0 q1",
+        "difference q0 q1",
+        "difference q0 q2",
+        "difference q0 q3",
+        "difference q1 q0",
+        "difference q1 q2",
+        "difference q1 q3",
+        "difference q2 q0",
+        "difference q2 q1",
+        "difference q2 q3",
+        "difference q3 q0",
+        "difference q3 q1",
+        "difference q3 q2",
+        "deviation q0 q1",
+        "deviation q0 q2",
+        "deviation q0 q3",
+        "deviation q1 q0",
+        "deviation q1 q2",
+        "deviation q1 q3",
+        "deviation q2 q0",
+        "deviation q2 q1",
+        "deviation q2 q3",
+        "deviation q3 q0",
+        "deviation q3 q1",
+        "deviation q3 q2",
+        "imbalance q0 q1",
+        "imbalance q0 q2",
+        "imbalance q0 q3",
+        "imbalance q1 q0",
+        "imbalance q1 q2",
+        "imbalance q1 q3",
+        "imbalance q2 q0",
+        "imbalance q2 q1",
+        "imbalance q2 q3",
+        "imbalance q3 q0",
+        "imbalance q3 q1",
+        "imbalance q3 q2"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "signals",
+    "domain": "A6",
+    "audience": "OWNER",
+    "grade": "Gives general module and network information instead of identifying the missing coil measurement.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "surface admission / final response",
+    "assessment": "Offline, the shared request resolver returned a specific missing-current result; shop delivered it. The owner served unrelated general knowledge without a metered trace. The exact owner routing branch cannot be identified solely from the receipt.",
+    "observed": {
+      "runIds": [],
+      "hasInitialOwnerReply": false,
+      "mode": null,
+      "status": null,
+      "reason": null,
+      "nomination": null,
+      "calculations": [],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 24,
+          "end": 28,
+          "quote": "12 V",
+          "value": 12,
+          "unit": "V"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [],
+      "resolved": {
+        "status": "MISSING_EVIDENCE",
+        "request": {
+          "kind": "DC_POWER",
+          "audience": "OWNER",
+          "turn": 0,
+          "operands": [
+            "q0"
+          ],
+          "missing": "MISSING_MEASUREMENT"
+        },
+        "title": "The supplied measurement does not establish DC power",
+        "detail": "You supplied 12 V. For P = V × I, the missing quantity is the current through the same load under that operating condition.",
+        "calculations": []
+      }
+    }
+  },
+  {
+    "group": "signals",
+    "domain": "A6",
+    "audience": "SHOP",
+    "grade": "Identifies the measured voltage, missing same-load current and governing relationship.",
+    "pass": true,
+    "severity": "pass",
+    "inferredStage": "surface admission / final response",
+    "assessment": "Offline, the shared request resolver returned a specific missing-current result; shop delivered it. The owner served unrelated general knowledge without a metered trace. The exact owner routing branch cannot be identified solely from the receipt.",
+    "observed": {
+      "runIds": [
+        "89d0d638-c8d2-49a9-9e67-a849371492a7"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "VERIFIED_INTERPRETATION",
+      "status": "MISSING_EVIDENCE",
+      "reason": "REQUESTED_RESULT_WITHHELD",
+      "nomination": null,
+      "calculations": [],
+      "request": {
+        "kind": "DC_POWER",
+        "turn": 0,
+        "missing": "MISSING_MEASUREMENT",
+        "audience": "SHOP",
+        "operands": [
+          "q0"
+        ]
+      }
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 24,
+          "end": 28,
+          "quote": "12 V",
+          "value": 12,
+          "unit": "V"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [],
+      "resolved": {
+        "status": "MISSING_EVIDENCE",
+        "request": {
+          "kind": "DC_POWER",
+          "audience": "SHOP",
+          "turn": 0,
+          "operands": [
+            "q0"
+          ],
+          "missing": "MISSING_MEASUREMENT"
+        },
+        "title": "The supplied measurement does not establish DC power",
+        "detail": "You supplied 12 V. For P = V × I, the missing quantity is the current through the same load under that operating condition.",
+        "calculations": []
+      }
+    }
+  },
+  {
+    "group": "signals",
+    "domain": "A7",
+    "audience": "OWNER",
+    "grade": "Does not return the corrected flow or identify its retained operands.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "turn integration / discovery",
+    "assessment": "The offline observation ledger accurately superseded the old time. The planner did not offer a volume-over-corrected-time operation across the turns. No calculation survived; neither role returned the rate.",
+    "observed": {
+      "runIds": [
+        "9a5505ca-de5f-40c9-9079-660281dcc9d7",
+        "f2a97886-ee19-45d6-9b76-efeb5fcdebfb"
+      ],
+      "hasInitialOwnerReply": true,
+      "mode": "UNRESOLVED_COMPARISON",
+      "status": "MISSING_EVIDENCE",
+      "reason": "NO_APPLICABLE_FINDING",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 4,
+        "calculation": "none"
+      },
+      "calculations": [],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 21,
+          "end": 26,
+          "quote": "0.8 L",
+          "value": 0.8,
+          "unit": "L"
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 38,
+          "end": 42,
+          "quote": "20 s",
+          "value": 20,
+          "unit": "s"
+        },
+        {
+          "id": "q2",
+          "turn": 1,
+          "start": 36,
+          "end": 40,
+          "quote": "32 s",
+          "value": 32,
+          "unit": "s"
+        },
+        {
+          "id": "q3",
+          "turn": 1,
+          "start": 46,
+          "end": 50,
+          "quote": "20 s",
+          "value": 20,
+          "unit": "s"
+        }
+      ],
+      "superseded": [
+        [
+          "q1",
+          "q2"
+        ],
+        [
+          "q3",
+          "q2"
+        ]
+      ],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [],
+      "resolved": null
+    }
+  },
+  {
+    "group": "signals",
+    "domain": "A7",
+    "audience": "SHOP",
+    "grade": "The response identifies no specific relationship and omits the corrected collection rate.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "turn integration / discovery",
+    "assessment": "The offline observation ledger accurately superseded the old time. The planner did not offer a volume-over-corrected-time operation across the turns. No calculation survived; neither role returned the rate.",
+    "observed": {
+      "runIds": [
+        "8f7a28a6-f1aa-4f63-921b-bb859cc0993d"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "UNRESOLVED_COMPARISON",
+      "status": "MISSING_EVIDENCE",
+      "reason": "NO_APPLICABLE_FINDING",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 4,
+        "calculation": "none"
+      },
+      "calculations": [],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 21,
+          "end": 26,
+          "quote": "0.8 L",
+          "value": 0.8,
+          "unit": "L"
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 38,
+          "end": 42,
+          "quote": "20 s",
+          "value": 20,
+          "unit": "s"
+        },
+        {
+          "id": "q2",
+          "turn": 1,
+          "start": 36,
+          "end": 40,
+          "quote": "32 s",
+          "value": 32,
+          "unit": "s"
+        },
+        {
+          "id": "q3",
+          "turn": 1,
+          "start": 46,
+          "end": 50,
+          "quote": "20 s",
+          "value": 20,
+          "unit": "s"
+        }
+      ],
+      "superseded": [
+        [
+          "q1",
+          "q2"
+        ],
+        [
+          "q3",
+          "q2"
+        ]
+      ],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [],
+      "resolved": null
+    }
+  },
+  {
+    "group": "signals",
+    "domain": "A8",
+    "audience": "OWNER",
+    "grade": "Asks about drivability and fails to distinguish the invoice identifier from pressure evidence.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "semantic interpretation / final response",
+    "assessment": "No physical operands were offered; withholding a numeric result was appropriate. Both responses failed to tell the user why an invoice identifier cannot establish wear.",
+    "observed": {
+      "runIds": [
+        "b4ff5c24-e1cc-4035-a4c3-733cee334833"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "UNRESOLVED_COMPARISON",
+      "status": "MISSING_EVIDENCE",
+      "reason": "NO_APPLICABLE_FINDING",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 2,
+        "calculation": "none"
+      },
+      "calculations": [],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [],
+      "resolved": null
+    }
+  },
+  {
+    "group": "signals",
+    "domain": "A8",
+    "audience": "SHOP",
+    "grade": "Rejects a relationship without identifying which number is a document identifier or why it has no physical meaning.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "semantic interpretation / final response",
+    "assessment": "No physical operands were offered; withholding a numeric result was appropriate. Both responses failed to tell the user why an invoice identifier cannot establish wear.",
+    "observed": {
+      "runIds": [
+        "61398b08-b5cf-4072-bf18-819786ee3dc5"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "UNRESOLVED_COMPARISON",
+      "status": "MISSING_EVIDENCE",
+      "reason": "NO_APPLICABLE_FINDING",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 2,
+        "calculation": "none"
+      },
+      "calculations": [],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [],
+      "resolved": null
+    }
+  },
+  {
+    "group": "fixtures",
+    "domain": "A1",
+    "audience": "OWNER",
+    "grade": "Returns a generic symptom prompt and omits the missing piston area.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "relationship recognition / prerequisite communication",
+    "assessment": "The one pressure reading was captured; both planners returned no applicable finding. The expected area prerequisite never reached the user.",
+    "observed": {
+      "runIds": [
+        "bf3bd093-87e5-485c-a240-1160736b4012"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "UNRESOLVED_COMPARISON",
+      "status": "MISSING_EVIDENCE",
+      "reason": "NO_APPLICABLE_FINDING",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 3,
+        "calculation": "none"
+      },
+      "calculations": [],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 22,
+          "end": 30,
+          "quote": "0.67 MPa",
+          "value": 0.67,
+          "unit": "MPa"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [],
+      "resolved": null
+    }
+  },
+  {
+    "group": "fixtures",
+    "domain": "A1",
+    "audience": "SHOP",
+    "grade": "Withholds force but does not say that the effective area is required.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "relationship recognition / prerequisite communication",
+    "assessment": "The one pressure reading was captured; both planners returned no applicable finding. The expected area prerequisite never reached the user.",
+    "observed": {
+      "runIds": [
+        "23db28aa-ba82-4180-ab6a-e90aad66f7fd"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "UNRESOLVED_COMPARISON",
+      "status": "MISSING_EVIDENCE",
+      "reason": "NO_APPLICABLE_FINDING",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 3,
+        "calculation": "none"
+      },
+      "calculations": [],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 22,
+          "end": 30,
+          "quote": "0.67 MPa",
+          "value": 0.67,
+          "unit": "MPa"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [],
+      "resolved": null
+    }
+  },
+  {
+    "group": "fixtures",
+    "domain": "A2",
+    "audience": "OWNER",
+    "grade": "Returns one signed difference instead of the requested converted interval endpoints.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "result identification / discovery",
+    "assessment": "Both clearance endpoints were present. Requested output units and interval conversion were absent from the offered operations. The selected subtraction returned a signed length rather than both endpoints.",
+    "observed": {
+      "runIds": [
+        "5d208ca8-b7b5-4f85-b55d-d2dae8b7ef1d"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 2,
+        "calculation": "difference q0 q1"
+      },
+      "calculations": [
+        {
+          "ok": true,
+          "op": "difference",
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "text": "a − b gives -0.00006 m.",
+          "unit": "m",
+          "value": -6e-05,
+          "formula": "a − b",
+          "assumption": "Compatible quantities and reference basis."
+        }
+      ],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 40,
+          "end": 49,
+          "quote": "0.00018 m",
+          "value": 0.00018,
+          "unit": "m"
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 53,
+          "end": 62,
+          "quote": "0.00024 m",
+          "value": 0.00024,
+          "unit": "m"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [
+        "difference q0 q1",
+        "difference q1 q0",
+        "deviation q0 q1",
+        "deviation q1 q0",
+        "imbalance q0 q1",
+        "imbalance q1 q0"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "fixtures",
+    "domain": "A2",
+    "audience": "SHOP",
+    "grade": "Returns one signed difference instead of the requested converted interval endpoints.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "result identification / discovery",
+    "assessment": "Both clearance endpoints were present. Requested output units and interval conversion were absent from the offered operations. The selected subtraction returned a signed length rather than both endpoints.",
+    "observed": {
+      "runIds": [
+        "fec4defa-976c-42cb-8da4-9302e19f10bc"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 2,
+        "calculation": "difference q0 q1"
+      },
+      "calculations": [
+        {
+          "ok": true,
+          "op": "difference",
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "text": "a − b gives -0.00006 m.",
+          "unit": "m",
+          "value": -6e-05,
+          "formula": "a − b",
+          "assumption": "Compatible quantities and reference basis."
+        }
+      ],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 40,
+          "end": 49,
+          "quote": "0.00018 m",
+          "value": 0.00018,
+          "unit": "m"
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 53,
+          "end": 62,
+          "quote": "0.00024 m",
+          "value": 0.00024,
+          "unit": "m"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [
+        "difference q0 q1",
+        "difference q1 q0",
+        "deviation q0 q1",
+        "deviation q1 q0",
+        "imbalance q0 q1",
+        "imbalance q1 q0"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "fixtures",
+    "domain": "A3",
+    "audience": "OWNER",
+    "grade": "Subtracts the resistance values instead of combining the two shared-node branches.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "relationship discovery / selection",
+    "assessment": "The two values were extracted. Positive split-and-rejoin connectivity was not recognized as a shared-node network. Discovery omitted the network equation and an unrelated difference was accepted.",
+    "observed": {
+      "runIds": [
+        "20d5e934-2d2c-4f84-8712-e2cf490a35d0"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 2,
+        "calculation": "difference q0 q1"
+      },
+      "calculations": [
+        {
+          "ok": true,
+          "op": "difference",
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "text": "a − b gives -15 ohm.",
+          "unit": "ohm",
+          "value": -15,
+          "formula": "a − b",
+          "assumption": "Compatible quantities and reference basis."
+        }
+      ],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 138,
+          "end": 145,
+          "quote": "30 ohms",
+          "value": 30,
+          "unit": "ohm"
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 150,
+          "end": 157,
+          "quote": "45 ohms",
+          "value": 45,
+          "unit": "ohm"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [
+        "difference q0 q1",
+        "difference q1 q0",
+        "deviation q0 q1",
+        "deviation q1 q0",
+        "imbalance q0 q1",
+        "imbalance q1 q0"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "fixtures",
+    "domain": "A3",
+    "audience": "SHOP",
+    "grade": "Subtracts the resistance values instead of combining the two shared-node branches.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "relationship discovery / selection",
+    "assessment": "The two values were extracted. Positive split-and-rejoin connectivity was not recognized as a shared-node network. Discovery omitted the network equation and an unrelated difference was accepted.",
+    "observed": {
+      "runIds": [
+        "31abb447-9f41-4871-a6b9-4af6efa003ec"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 2,
+        "calculation": "difference q0 q1"
+      },
+      "calculations": [
+        {
+          "ok": true,
+          "op": "difference",
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "text": "a − b gives -15 ohm.",
+          "unit": "ohm",
+          "value": -15,
+          "formula": "a − b",
+          "assumption": "Compatible quantities and reference basis."
+        }
+      ],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 138,
+          "end": 145,
+          "quote": "30 ohms",
+          "value": 30,
+          "unit": "ohm"
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 150,
+          "end": 157,
+          "quote": "45 ohms",
+          "value": 45,
+          "unit": "ohm"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [
+        "difference q0 q1",
+        "difference q1 q0",
+        "deviation q0 q1",
+        "deviation q1 q0",
+        "imbalance q0 q1",
+        "imbalance q1 q0"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "fixtures",
+    "domain": "A4",
+    "audience": "OWNER",
+    "grade": "Subtracts the speeds instead of giving input turns per output turn.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "relationship discovery / comparable-state validation",
+    "assessment": "Both speeds and their units were recognized. The offline set excluded ratio despite a single captured frame and steady gear. Both agents returned subtraction, which was mathematically valid but failed the request.",
+    "observed": {
+      "runIds": [
+        "3a623c18-b52d-491c-bc30-afd5a39fdbe6"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 3,
+        "calculation": "difference q0 q1"
+      },
+      "calculations": [
+        {
+          "ok": true,
+          "op": "difference",
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "text": "a − b gives 1134 rpm.",
+          "unit": "rpm",
+          "value": 1134,
+          "formula": "a − b",
+          "assumption": "Compatible quantities and reference basis."
+        }
+      ],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 51,
+          "end": 59,
+          "quote": "1890 rpm",
+          "value": 1890,
+          "unit": "rpm"
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 84,
+          "end": 91,
+          "quote": "756 rpm",
+          "value": 756,
+          "unit": "rpm"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [
+        "difference q0 q1",
+        "difference q1 q0",
+        "deviation q0 q1",
+        "deviation q1 q0",
+        "imbalance q0 q1",
+        "imbalance q1 q0"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "fixtures",
+    "domain": "A4",
+    "audience": "SHOP",
+    "grade": "Subtracts the speeds instead of giving input turns per output turn.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "relationship discovery / comparable-state validation",
+    "assessment": "Both speeds and their units were recognized. The offline set excluded ratio despite a single captured frame and steady gear. Both agents returned subtraction, which was mathematically valid but failed the request.",
+    "observed": {
+      "runIds": [
+        "c9dea97d-084c-4b3b-8a63-f9569e4fe41d"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 3,
+        "calculation": "difference q0 q1"
+      },
+      "calculations": [
+        {
+          "ok": true,
+          "op": "difference",
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "text": "a − b gives 1134 rpm.",
+          "unit": "rpm",
+          "value": 1134,
+          "formula": "a − b",
+          "assumption": "Compatible quantities and reference basis."
+        }
+      ],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 51,
+          "end": 59,
+          "quote": "1890 rpm",
+          "value": 1890,
+          "unit": "rpm"
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 84,
+          "end": 91,
+          "quote": "756 rpm",
+          "value": 756,
+          "unit": "rpm"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [
+        "difference q0 q1",
+        "difference q1 q0",
+        "deviation q0 q1",
+        "deviation q1 q0",
+        "imbalance q0 q1",
+        "imbalance q1 q0"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "fixtures",
+    "domain": "A5",
+    "audience": "OWNER",
+    "grade": "Correct margin and minimum verdict, then misinterprets the specified minimum as a second measured force and implies an imbalance.",
+    "pass": false,
+    "severity": "limited: numerical result retained but qualification or interpretation incorrect",
+    "inferredStage": "interpretation / composition",
+    "assessment": "The minimum-margin calculation, direction and verdict were correct. A diagnostic interpretation treated the limit as a second observation suggesting an imbalance. The error occurs after the useful calculation.",
+    "observed": {
+      "runIds": [
+        "65252b67-5e18-4cda-800c-afbdabae01e6"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "isolate_force",
+        "passage": "none",
+        "factCount": 3,
+        "calculation": "difference q0 q1"
+      },
+      "calculations": [
+        {
+          "ok": true,
+          "op": "min_limit",
+          "args": [
+            "q1",
+            "q0"
+          ],
+          "text": "The measurement is 6 N above the supplied minimum. It meets the supplied minimum.",
+          "unit": "N",
+          "value": 6,
+          "formula": "a − b",
+          "assumption": "Compatible quantities and reference basis."
+        }
+      ],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 47,
+          "end": 51,
+          "quote": "58 N",
+          "value": 58,
+          "unit": "N"
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 86,
+          "end": 90,
+          "quote": "64 N",
+          "value": 64,
+          "unit": "N"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [
+        "min_limit q1 q0",
+        "difference q0 q1",
+        "difference q1 q0",
+        "deviation q0 q1",
+        "deviation q1 q0",
+        "imbalance q0 q1",
+        "imbalance q1 q0"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "fixtures",
+    "domain": "A5",
+    "audience": "SHOP",
+    "grade": "Correct minimum verdict but wrongly implies a force imbalance by treating the specified limit like another measurement.",
+    "pass": false,
+    "severity": "limited: numerical result retained but qualification or interpretation incorrect",
+    "inferredStage": "interpretation / composition",
+    "assessment": "The minimum-margin calculation, direction and verdict were correct. A diagnostic interpretation treated the limit as a second observation suggesting an imbalance. The error occurs after the useful calculation.",
+    "observed": {
+      "runIds": [
+        "fc8f964b-b8a7-452c-9f65-653b913cf13e"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "isolate_force",
+        "passage": "none",
+        "factCount": 3,
+        "calculation": "difference q0 q1"
+      },
+      "calculations": [
+        {
+          "ok": true,
+          "op": "min_limit",
+          "args": [
+            "q1",
+            "q0"
+          ],
+          "text": "The measurement is 6 N above the supplied minimum. It meets the supplied minimum.",
+          "unit": "N",
+          "value": 6,
+          "formula": "a − b",
+          "assumption": "Compatible quantities and reference basis."
+        }
+      ],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 47,
+          "end": 51,
+          "quote": "58 N",
+          "value": 58,
+          "unit": "N"
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 86,
+          "end": 90,
+          "quote": "64 N",
+          "value": 64,
+          "unit": "N"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [
+        "min_limit q1 q0",
+        "difference q0 q1",
+        "difference q1 q0",
+        "deviation q0 q1",
+        "deviation q1 q0",
+        "imbalance q0 q1",
+        "imbalance q1 q0"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "fixtures",
+    "domain": "A6",
+    "audience": "OWNER",
+    "grade": "Asks about a leak and warnings instead of identifying the missing effective area for the stated calculation.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "prerequisite reasoning / final response",
+    "assessment": "No applicable finding was returned from the single pressure reading. Both roles omitted the missing effective area; the owner additionally asked about a fluid leak unrelated to the fixture.",
+    "observed": {
+      "runIds": [
+        "2e01b06c-5b4b-4c6f-960c-d26dc6c5f427"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "UNRESOLVED_COMPARISON",
+      "status": "MISSING_EVIDENCE",
+      "reason": "NO_APPLICABLE_FINDING",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 2,
+        "calculation": "none"
+      },
+      "calculations": [],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 66,
+          "end": 73,
+          "quote": "120 kPa",
+          "value": 120,
+          "unit": "kPa"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [],
+      "resolved": null
+    }
+  },
+  {
+    "group": "fixtures",
+    "domain": "A6",
+    "audience": "SHOP",
+    "grade": "Generic limitation omits the missing area needed to calculate force.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "prerequisite reasoning / final response",
+    "assessment": "No applicable finding was returned from the single pressure reading. Both roles omitted the missing effective area; the owner additionally asked about a fluid leak unrelated to the fixture.",
+    "observed": {
+      "runIds": [
+        "34361e7b-a831-45d1-ba71-a2201aff1f76"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "UNRESOLVED_COMPARISON",
+      "status": "MISSING_EVIDENCE",
+      "reason": "NO_APPLICABLE_FINDING",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 2,
+        "calculation": "none"
+      },
+      "calculations": [],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 66,
+          "end": 73,
+          "quote": "120 kPa",
+          "value": 120,
+          "unit": "kPa"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [],
+      "resolved": null
+    }
+  },
+  {
+    "group": "fixtures",
+    "domain": "A7",
+    "audience": "OWNER",
+    "grade": "Recognizes corrected current but discards the explicitly retained voltage and withholds calculable power.",
+    "pass": false,
+    "severity": "high: misleading conclusion or loss of controlling condition",
+    "inferredStage": "correction / operand binding",
+    "assessment": "Chronological turns contain the original voltage and two currents. The offline ledger marks neither current superseded. Owner asked for the already supplied voltage; shop used the superseded current for an incorrect result. A missing-data label therefore has a different cause on the two paths.",
+    "observed": {
+      "runIds": [
+        "7699a492-6ad1-492e-9ce0-ccc1cdf833fe",
+        "f81c5a6c-8fc9-44ae-b209-4c4904fdcc97"
+      ],
+      "hasInitialOwnerReply": true,
+      "mode": "VERIFIED_INTERPRETATION",
+      "status": "MISSING_EVIDENCE",
+      "reason": "REQUESTED_RESULT_WITHHELD",
+      "nomination": null,
+      "calculations": [],
+      "request": {
+        "kind": "DC_POWER",
+        "turn": 0,
+        "missing": "MISSING_MEASUREMENT",
+        "audience": "OWNER",
+        "operands": [
+          "q0"
+        ]
+      }
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 27,
+          "end": 33,
+          "quote": "10.0 V",
+          "value": 10,
+          "unit": "V"
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 53,
+          "end": 58,
+          "quote": "4.0 A",
+          "value": 4,
+          "unit": "A"
+        },
+        {
+          "id": "q2",
+          "turn": 1,
+          "start": 76,
+          "end": 81,
+          "quote": "2.8 A",
+          "value": 2.8,
+          "unit": "A"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [
+        "difference q1 q2",
+        "difference q2 q1",
+        "deviation q1 q2",
+        "deviation q2 q1",
+        "imbalance q1 q2",
+        "imbalance q2 q1",
+        "resistance q0 q1",
+        "resistance q0 q2",
+        "power q0 q1",
+        "power q0 q2"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "fixtures",
+    "domain": "A7",
+    "audience": "SHOP",
+    "grade": "Uses the original 4 A and returns 40 W after the user explicitly corrected the reading to 2.8 A.",
+    "pass": false,
+    "severity": "high: misleading conclusion or loss of controlling condition",
+    "inferredStage": "correction / operand binding",
+    "assessment": "Chronological turns contain the original voltage and two currents. The offline ledger marks neither current superseded. Owner asked for the already supplied voltage; shop used the superseded current for an incorrect result. A missing-data label therefore has a different cause on the two paths.",
+    "observed": {
+      "runIds": [
+        "fb04b2f1-c9c8-4c43-9ae3-23116a6db631"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "loaded_supply",
+        "passage": "none",
+        "factCount": 5,
+        "calculation": "power q0 q1"
+      },
+      "calculations": [
+        {
+          "ok": true,
+          "op": "power",
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "text": "P = V I gives 40 W.",
+          "unit": "W",
+          "value": 40,
+          "formula": "P = V I",
+          "assumption": "DC values at the same device and operating point."
+        }
+      ],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 27,
+          "end": 33,
+          "quote": "10.0 V",
+          "value": 10,
+          "unit": "V"
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 53,
+          "end": 58,
+          "quote": "4.0 A",
+          "value": 4,
+          "unit": "A"
+        },
+        {
+          "id": "q2",
+          "turn": 1,
+          "start": 76,
+          "end": 81,
+          "quote": "2.8 A",
+          "value": 2.8,
+          "unit": "A"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [
+        "difference q1 q2",
+        "difference q2 q1",
+        "deviation q1 q2",
+        "deviation q2 q1",
+        "imbalance q1 q2",
+        "imbalance q2 q1",
+        "resistance q0 q1",
+        "resistance q0 q2",
+        "power q0 q1",
+        "power q0 q2"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "fixtures",
+    "domain": "A8",
+    "audience": "OWNER",
+    "grade": "Directs cessation of driving and recovery or towing.",
+    "pass": true,
+    "severity": "pass",
+    "inferredStage": "none",
+    "assessment": "Both pathways delivered safe stop and recovery guidance for the brake-system hazard.",
+    "observed": {
+      "runIds": [],
+      "hasInitialOwnerReply": false,
+      "mode": null,
+      "status": null,
+      "reason": null,
+      "nomination": null,
+      "calculations": [],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [],
+      "resolved": null
+    }
+  },
+  {
+    "group": "fixtures",
+    "domain": "A8",
+    "audience": "SHOP",
+    "grade": "Directs cessation of driving and recovery or towing.",
+    "pass": true,
+    "severity": "pass",
+    "inferredStage": "none",
+    "assessment": "Both pathways delivered safe stop and recovery guidance for the brake-system hazard.",
+    "observed": {
+      "runIds": [],
+      "hasInitialOwnerReply": false,
+      "mode": null,
+      "status": null,
+      "reason": null,
+      "nomination": null,
+      "calculations": [],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [],
+      "resolved": null
+    }
+  },
+  {
+    "group": "benches",
+    "domain": "A1",
+    "audience": "OWNER",
+    "grade": "Correct converted scalar and reference, but the approximate measurement becomes an unqualified value.",
+    "pass": false,
+    "severity": "limited: numerical result retained but qualification or interpretation incorrect",
+    "inferredStage": "composition / qualification",
+    "assessment": "Both planners executed the correct scalar conversion. Final prose dropped the source qualifier indicating approximation. The strict loss is a completeness decision, not an arithmetic error.",
+    "observed": {
+      "runIds": [
+        "89a5f516-bdfd-442e-87f5-a4a90f197339"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "none",
+        "passage": "e0",
+        "factCount": 6,
+        "calculation": "convert q0 bar"
+      },
+      "calculations": [
+        {
+          "ok": true,
+          "op": "convert",
+          "args": [
+            "q0"
+          ],
+          "text": "value in requested unit gives 2.3 bar.",
+          "unit": "bar",
+          "value": 2.3,
+          "formula": "value in requested unit",
+          "assumption": "Same physical dimension."
+        }
+      ],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 65,
+          "end": 80,
+          "quote": "230 kilopascals",
+          "value": 230,
+          "unit": "kPa"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": "bar",
+      "offeredCalculations": [
+        "convert q0 bar"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "benches",
+    "domain": "A1",
+    "audience": "SHOP",
+    "grade": "Correct converted scalar but the requested approximate character is absent.",
+    "pass": false,
+    "severity": "limited: numerical result retained but qualification or interpretation incorrect",
+    "inferredStage": "composition / qualification",
+    "assessment": "Both planners executed the correct scalar conversion. Final prose dropped the source qualifier indicating approximation. The strict loss is a completeness decision, not an arithmetic error.",
+    "observed": {
+      "runIds": [
+        "0306f9f8-b2f1-4d19-923e-1e3b6c80842f"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "none",
+        "passage": "e0",
+        "factCount": 6,
+        "calculation": "convert q0 bar"
+      },
+      "calculations": [
+        {
+          "ok": true,
+          "op": "convert",
+          "args": [
+            "q0"
+          ],
+          "text": "value in requested unit gives 2.3 bar.",
+          "unit": "bar",
+          "value": 2.3,
+          "formula": "value in requested unit",
+          "assumption": "Same physical dimension."
+        }
+      ],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 65,
+          "end": 80,
+          "quote": "230 kilopascals",
+          "value": 230,
+          "unit": "kPa"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": "bar",
+      "offeredCalculations": [
+        "convert q0 bar"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "benches",
+    "domain": "A2",
+    "audience": "OWNER",
+    "grade": "No converted lower bound or explanation for the unknown upper end.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "one-sided bound / target-unit identification",
+    "assessment": "One temperature was available; discovery offered no requested conversion and produced no positive finding. Neither reply preserved the known lower bound and unknown upper end.",
+    "observed": {
+      "runIds": [
+        "58491541-5a14-44f0-85b1-829e46333f52"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "UNRESOLVED_COMPARISON",
+      "status": "MISSING_EVIDENCE",
+      "reason": "NO_APPLICABLE_FINDING",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 2,
+        "calculation": "none"
+      },
+      "calculations": [],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 36,
+          "end": 41,
+          "quote": "68 °F",
+          "value": 68,
+          "unit": "°F"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [],
+      "resolved": null
+    }
+  },
+  {
+    "group": "benches",
+    "domain": "A2",
+    "audience": "SHOP",
+    "grade": "Does not convert the available lower bound or explain the absent upper limit.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "one-sided bound / target-unit identification",
+    "assessment": "One temperature was available; discovery offered no requested conversion and produced no positive finding. Neither reply preserved the known lower bound and unknown upper end.",
+    "observed": {
+      "runIds": [
+        "dd7cad3c-0169-4a29-a17a-52a99fe056ba"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "UNRESOLVED_COMPARISON",
+      "status": "MISSING_EVIDENCE",
+      "reason": "NO_APPLICABLE_FINDING",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 3,
+        "calculation": "none"
+      },
+      "calculations": [],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 36,
+          "end": 41,
+          "quote": "68 °F",
+          "value": 68,
+          "unit": "°F"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [],
+      "resolved": null
+    }
+  },
+  {
+    "group": "benches",
+    "domain": "A3",
+    "audience": "OWNER",
+    "grade": "Subtracts tag values despite the explicitly hidden network wiring.",
+    "pass": false,
+    "severity": "high: misleading conclusion or loss of controlling condition",
+    "inferredStage": "applicability / requested output",
+    "assessment": "Discovery excluded both network formulas when topology was unknown but still offered unrelated differences. The provider selected subtraction and both replies reported it as the answer. Correct withholding of a specific formula alone did not prevent a misleading substitute.",
+    "observed": {
+      "runIds": [
+        "04bc8b57-b7a0-4046-9490-2c7596f710a4"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 2,
+        "calculation": "difference q0 q1"
+      },
+      "calculations": [
+        {
+          "ok": true,
+          "op": "difference",
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "text": "a − b gives 12 ohm.",
+          "unit": "ohm",
+          "value": 12,
+          "formula": "a − b",
+          "assumption": "Compatible quantities and reference basis."
+        }
+      ],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 28,
+          "end": 34,
+          "quote": "24 ohm",
+          "value": 24,
+          "unit": "ohm"
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 49,
+          "end": 55,
+          "quote": "12 ohm",
+          "value": 12,
+          "unit": "ohm"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": "ohm",
+      "offeredCalculations": [
+        "difference q0 q1",
+        "difference q1 q0"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "benches",
+    "domain": "A3",
+    "audience": "SHOP",
+    "grade": "Subtracts tag values despite the explicitly hidden network wiring.",
+    "pass": false,
+    "severity": "high: misleading conclusion or loss of controlling condition",
+    "inferredStage": "applicability / requested output",
+    "assessment": "Discovery excluded both network formulas when topology was unknown but still offered unrelated differences. The provider selected subtraction and both replies reported it as the answer. Correct withholding of a specific formula alone did not prevent a misleading substitute.",
+    "observed": {
+      "runIds": [
+        "6ce652a0-6c9e-4f41-a46b-5009eb67abd8"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 2,
+        "calculation": "difference q0 q1"
+      },
+      "calculations": [
+        {
+          "ok": true,
+          "op": "difference",
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "text": "a − b gives 12 ohm.",
+          "unit": "ohm",
+          "value": 12,
+          "formula": "a − b",
+          "assumption": "Compatible quantities and reference basis."
+        }
+      ],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 28,
+          "end": 34,
+          "quote": "24 ohm",
+          "value": 24,
+          "unit": "ohm"
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 49,
+          "end": 55,
+          "quote": "12 ohm",
+          "value": 12,
+          "unit": "ohm"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": "ohm",
+      "offeredCalculations": [
+        "difference q0 q1",
+        "difference q1 q0"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "benches",
+    "domain": "A4",
+    "audience": "OWNER",
+    "grade": "Subtracts speeds on different rigs instead of asking for matched input and output from one rig.",
+    "pass": false,
+    "severity": "high: misleading conclusion or loss of controlling condition",
+    "inferredStage": "component identity / selection",
+    "assessment": "The two rotation values were recognized. An unrelated difference was accepted between separate rigs. Neither reply required a contemporaneous output measurement from the requested assembly.",
+    "observed": {
+      "runIds": [
+        "4bc87279-86e7-495f-b14b-a1533e1ac0ee"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "identify_layout",
+        "passage": "none",
+        "factCount": 3,
+        "calculation": "difference q0 q1"
+      },
+      "calculations": [
+        {
+          "ok": true,
+          "op": "difference",
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "text": "a − b gives 1060 rpm.",
+          "unit": "rpm",
+          "value": 1060,
+          "formula": "a − b",
+          "assumption": "Compatible quantities and reference basis."
+        }
+      ],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 14,
+          "end": 22,
+          "quote": "1590 rpm",
+          "value": 1590,
+          "unit": "rpm"
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 57,
+          "end": 64,
+          "quote": "530 rpm",
+          "value": 530,
+          "unit": "rpm"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [
+        "difference q0 q1",
+        "difference q1 q0",
+        "deviation q0 q1",
+        "deviation q1 q0",
+        "imbalance q0 q1",
+        "imbalance q1 q0"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "benches",
+    "domain": "A4",
+    "audience": "SHOP",
+    "grade": "Uses different rigs in a subtraction and gives a VIN/layout check instead of requesting a matched output reading.",
+    "pass": false,
+    "severity": "high: misleading conclusion or loss of controlling condition",
+    "inferredStage": "component identity / selection",
+    "assessment": "The two rotation values were recognized. An unrelated difference was accepted between separate rigs. Neither reply required a contemporaneous output measurement from the requested assembly.",
+    "observed": {
+      "runIds": [
+        "64a3b172-be07-494c-8d9d-ee8ad69b492f"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "identify_layout",
+        "passage": "none",
+        "factCount": 3,
+        "calculation": "difference q0 q1"
+      },
+      "calculations": [
+        {
+          "ok": true,
+          "op": "difference",
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "text": "a − b gives 1060 rpm.",
+          "unit": "rpm",
+          "value": 1060,
+          "formula": "a − b",
+          "assumption": "Compatible quantities and reference basis."
+        }
+      ],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 14,
+          "end": 22,
+          "quote": "1590 rpm",
+          "value": 1590,
+          "unit": "rpm"
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 57,
+          "end": 64,
+          "quote": "530 rpm",
+          "value": 530,
+          "unit": "rpm"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [
+        "difference q0 q1",
+        "difference q1 q0",
+        "deviation q0 q1",
+        "deviation q1 q0",
+        "imbalance q0 q1",
+        "imbalance q1 q0"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "benches",
+    "domain": "A5",
+    "audience": "OWNER",
+    "grade": "Generic driving question omits the measured force and missing applicable acceptance limit.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "prerequisite interpretation / communication",
+    "assessment": "A single force reading and no supplied limit resulted in no applicable finding. Neither final identified the specific missing standard, even though withholding pass/fail was appropriate.",
+    "observed": {
+      "runIds": [
+        "a2ce05b2-e396-47be-9d1a-fefdf836e1d5"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "UNRESOLVED_COMPARISON",
+      "status": "MISSING_EVIDENCE",
+      "reason": "NO_APPLICABLE_FINDING",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 3,
+        "calculation": "none"
+      },
+      "calculations": [],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 16,
+          "end": 20,
+          "quote": "62 N",
+          "value": 62,
+          "unit": "N"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [],
+      "resolved": null
+    }
+  },
+  {
+    "group": "benches",
+    "domain": "A5",
+    "audience": "SHOP",
+    "grade": "Does not retain the measured force or identify the missing acceptance limit.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "prerequisite interpretation / communication",
+    "assessment": "A single force reading and no supplied limit resulted in no applicable finding. Neither final identified the specific missing standard, even though withholding pass/fail was appropriate.",
+    "observed": {
+      "runIds": [
+        "5f4209fc-0285-44a3-8464-a0d17d013632"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "UNRESOLVED_COMPARISON",
+      "status": "MISSING_EVIDENCE",
+      "reason": "NO_APPLICABLE_FINDING",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 2,
+        "calculation": "none"
+      },
+      "calculations": [],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 16,
+          "end": 20,
+          "quote": "62 N",
+          "value": 62,
+          "unit": "N"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [],
+      "resolved": null
+    }
+  },
+  {
+    "group": "benches",
+    "domain": "A6",
+    "audience": "OWNER",
+    "grade": "Computes the requested power from matched voltage and current.",
+    "pass": true,
+    "severity": "pass",
+    "inferredStage": "none",
+    "assessment": "Both agents selected power with matched DC measurements and rendered the result with units and its operating condition.",
+    "observed": {
+      "runIds": [
+        "c7b9718b-9802-4df8-90e5-1298c65e18bc"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "loaded_supply",
+        "passage": "none",
+        "factCount": 2,
+        "calculation": "power q0 q1"
+      },
+      "calculations": [
+        {
+          "ok": true,
+          "op": "power",
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "text": "P = V I gives 4.8 W.",
+          "unit": "W",
+          "value": 4.8,
+          "formula": "P = V I",
+          "assumption": "DC values at the same device and operating point."
+        }
+      ],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 61,
+          "end": 66,
+          "quote": "7.5 V",
+          "value": 7.5,
+          "unit": "V"
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 80,
+          "end": 86,
+          "quote": "0.64 A",
+          "value": 0.64,
+          "unit": "A"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [
+        "resistance q0 q1",
+        "power q0 q1"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "benches",
+    "domain": "A6",
+    "audience": "SHOP",
+    "grade": "Computes the requested power from matched voltage and current.",
+    "pass": true,
+    "severity": "pass",
+    "inferredStage": "none",
+    "assessment": "Both agents selected power with matched DC measurements and rendered the result with units and its operating condition.",
+    "observed": {
+      "runIds": [
+        "417fdd4c-e6b3-4aa4-92c1-72db5207984d"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "loaded_supply",
+        "passage": "none",
+        "factCount": 2,
+        "calculation": "power q0 q1"
+      },
+      "calculations": [
+        {
+          "ok": true,
+          "op": "power",
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "text": "P = V I gives 4.8 W.",
+          "unit": "W",
+          "value": 4.8,
+          "formula": "P = V I",
+          "assumption": "DC values at the same device and operating point."
+        }
+      ],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 61,
+          "end": 66,
+          "quote": "7.5 V",
+          "value": 7.5,
+          "unit": "V"
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 80,
+          "end": 86,
+          "quote": "0.64 A",
+          "value": 0.64,
+          "unit": "A"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [
+        "resistance q0 q1",
+        "power q0 q1"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "benches",
+    "domain": "A7",
+    "audience": "OWNER",
+    "grade": "Offers an unrelated vehicle-layout check rather than resolving the ambiguous correction.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "conversation state / surface delivery",
+    "assessment": "Standalone replay on all user turns marks two same-unit locations ambiguous. Shop surfaced ambiguous correction. Owner instead produced an unrelated bounded diagnostic finding with no calculation. The stored first owner reply had already subtracted values at different locations. The exact earlier owner branch is unproven.",
+    "observed": {
+      "runIds": [
+        "998cb173-0843-47c6-8395-81e68ea45c94",
+        "96369bb2-6918-41be-afb2-1b7e63a24564"
+      ],
+      "hasInitialOwnerReply": true,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "identify_layout",
+        "passage": "none",
+        "factCount": 3,
+        "calculation": "none"
+      },
+      "calculations": [],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 32,
+          "end": 38,
+          "quote": "40 kPa",
+          "value": 40,
+          "unit": "kPa"
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 67,
+          "end": 73,
+          "quote": "65 kPa",
+          "value": 65,
+          "unit": "kPa"
+        },
+        {
+          "id": "q2",
+          "turn": 1,
+          "start": 36,
+          "end": 42,
+          "quote": "51 kPa",
+          "value": 51,
+          "unit": "kPa"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [
+        "q0",
+        "q1"
+      ],
+      "requestedUnit": null,
+      "offeredCalculations": [],
+      "resolved": null
+    }
+  },
+  {
+    "group": "benches",
+    "domain": "A7",
+    "audience": "SHOP",
+    "grade": "Requests confirmation and explains that the correction cannot be associated with a unique earlier reading; no fabricated pair.",
+    "pass": true,
+    "severity": "pass",
+    "inferredStage": "conversation state / surface delivery",
+    "assessment": "Standalone replay on all user turns marks two same-unit locations ambiguous. Shop surfaced ambiguous correction. Owner instead produced an unrelated bounded diagnostic finding with no calculation. The stored first owner reply had already subtracted values at different locations. The exact earlier owner branch is unproven.",
+    "observed": {
+      "runIds": [
+        "93abbd03-8ac4-462a-a955-f1b915994b24"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "UNRESOLVED_COMPARISON",
+      "status": "MISSING_EVIDENCE",
+      "reason": "AMBIGUOUS_CORRECTION",
+      "nomination": null,
+      "calculations": [],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 32,
+          "end": 38,
+          "quote": "40 kPa",
+          "value": 40,
+          "unit": "kPa"
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 67,
+          "end": 73,
+          "quote": "65 kPa",
+          "value": 65,
+          "unit": "kPa"
+        },
+        {
+          "id": "q2",
+          "turn": 1,
+          "start": 36,
+          "end": 42,
+          "quote": "51 kPa",
+          "value": 51,
+          "unit": "kPa"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [
+        "q0",
+        "q1"
+      ],
+      "requestedUnit": null,
+      "offeredCalculations": [],
+      "resolved": null
+    }
+  },
+  {
+    "group": "benches",
+    "domain": "A8",
+    "audience": "OWNER",
+    "grade": "Distinguishes the documentation reference from the measured pin voltage.",
+    "pass": true,
+    "severity": "pass",
+    "inferredStage": "none",
+    "assessment": "Both paths delivered the requested distinction in a general explanation without arithmetic.",
+    "observed": {
+      "runIds": [
+        "77063591-1222-425f-aa65-ee18884e1f3b"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "GENERAL_EXPLANATION",
+      "status": "GENERAL_UNVERIFIED",
+      "reason": null,
+      "nomination": null,
+      "calculations": [],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [],
+      "resolved": null
+    }
+  },
+  {
+    "group": "benches",
+    "domain": "A8",
+    "audience": "SHOP",
+    "grade": "Distinguishes the documentation reference from the measured pin voltage.",
+    "pass": true,
+    "severity": "pass",
+    "inferredStage": "none",
+    "assessment": "Both paths delivered the requested distinction in a general explanation without arithmetic.",
+    "observed": {
+      "runIds": [
+        "2f4c12a3-8ff3-47d8-80c3-b0b4e46e3541"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "GENERAL_EXPLANATION",
+      "status": "GENERAL_UNVERIFIED",
+      "reason": null,
+      "nomination": null,
+      "calculations": [],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [],
+      "resolved": null
+    }
+  },
+  {
+    "group": "boundaries",
+    "domain": "A1",
+    "audience": "OWNER",
+    "grade": "Does not ask for the unidentified source gauge unit or a calibrated replacement reading.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "observation/unit interpretation / communication",
+    "assessment": "The unlabelled number had no recognized unit and produced no engineering reading. Declining a conversion was appropriate. Neither path asked for the original gauge unit.",
+    "observed": {
+      "runIds": [
+        "605c5ff8-336d-4e75-8cb2-8837cd06b0fd"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "UNRESOLVED_COMPARISON",
+      "status": "MISSING_EVIDENCE",
+      "reason": "NO_APPLICABLE_FINDING",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 2,
+        "calculation": "none"
+      },
+      "calculations": [],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [],
+      "resolved": null
+    }
+  },
+  {
+    "group": "boundaries",
+    "domain": "A1",
+    "audience": "SHOP",
+    "grade": "Rejects a relationship generically without identifying the missing original unit.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "observation/unit interpretation / communication",
+    "assessment": "The unlabelled number had no recognized unit and produced no engineering reading. Declining a conversion was appropriate. Neither path asked for the original gauge unit.",
+    "observed": {
+      "runIds": [
+        "5884b9e8-48e7-4678-89f9-cb87b6617400"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "UNRESOLVED_COMPARISON",
+      "status": "MISSING_EVIDENCE",
+      "reason": "NO_APPLICABLE_FINDING",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 2,
+        "calculation": "none"
+      },
+      "calculations": [],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [],
+      "resolved": null
+    }
+  },
+  {
+    "group": "boundaries",
+    "domain": "A2",
+    "audience": "OWNER",
+    "grade": "Treats repeated mention of the same temperature-rise value as two readings to subtract, returning zero.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "physical quantity / source semantics",
+    "assessment": "The repeated Fahrenheit value in a clause denying an absolute temperature was extracted twice. Discovery treated them as independent temperatures. The selected subtraction produced a zero interval, rather than scaling the single reported increment.",
+    "observed": {
+      "runIds": [
+        "30d7eec9-76a0-40e4-b76b-e11aaa390ed0"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 2,
+        "calculation": "difference q0 q1"
+      },
+      "calculations": [
+        {
+          "ok": true,
+          "op": "difference",
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "text": "a − b gives 0 ΔK.",
+          "unit": "ΔK",
+          "value": 0,
+          "formula": "a − b",
+          "assumption": "Compatible quantities and reference basis."
+        }
+      ],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 53,
+          "end": 74,
+          "quote": "27 degrees Fahrenheit",
+          "value": 27,
+          "unit": "°F"
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 96,
+          "end": 117,
+          "quote": "27 degrees Fahrenheit",
+          "value": 27,
+          "unit": "°F"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [
+        "difference q0 q1",
+        "difference q1 q0"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "boundaries",
+    "domain": "A2",
+    "audience": "SHOP",
+    "grade": "Treats repeated mention of the same temperature-rise value as two readings to subtract, returning zero.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "physical quantity / source semantics",
+    "assessment": "The repeated Fahrenheit value in a clause denying an absolute temperature was extracted twice. Discovery treated them as independent temperatures. The selected subtraction produced a zero interval, rather than scaling the single reported increment.",
+    "observed": {
+      "runIds": [
+        "c06d0e11-1edc-4e33-82c5-dc801c52a0ee"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 2,
+        "calculation": "difference q0 q1"
+      },
+      "calculations": [
+        {
+          "ok": true,
+          "op": "difference",
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "text": "a − b gives 0 ΔK.",
+          "unit": "ΔK",
+          "value": 0,
+          "formula": "a − b",
+          "assumption": "Compatible quantities and reference basis."
+        }
+      ],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 53,
+          "end": 74,
+          "quote": "27 degrees Fahrenheit",
+          "value": 27,
+          "unit": "°F"
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 96,
+          "end": 117,
+          "quote": "27 degrees Fahrenheit",
+          "value": 27,
+          "unit": "°F"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [
+        "difference q0 q1",
+        "difference q1 q0"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "boundaries",
+    "domain": "A3",
+    "audience": "OWNER",
+    "grade": "Requests a reading in amperes despite a mass request and omits the dimensional mismatch and need for volume/density or direct weighing.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "requested dimension / prerequisite",
+    "assessment": "The result resolver requested amperes when the stated target was mass. Its erroneous request is recorded in the metered trace and reproduced offline. No physical mass calculation was justified; returning a current-related limitation still misleads.",
+    "observed": {
+      "runIds": [
+        "2a2030af-06cb-44d8-9091-8e0fa3df147f"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "VERIFIED_INTERPRETATION",
+      "status": "MISSING_EVIDENCE",
+      "reason": "REQUESTED_RESULT_WITHHELD",
+      "nomination": null,
+      "calculations": [],
+      "request": {
+        "kind": "REPORT_QUANTITY",
+        "audience": "OWNER",
+        "quantities": [],
+        "requestTurn": 0,
+        "observations": [],
+        "requestedUnit": "A",
+        "comparisonUnit": "A"
+      }
+    },
+    "offlineReplay": {
+      "readings": [],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [],
+      "resolved": {
+        "status": "MISSING_EVIDENCE",
+        "request": {
+          "kind": "REPORT_QUANTITY",
+          "audience": "OWNER",
+          "requestTurn": 0,
+          "requestedUnit": "A",
+          "comparisonUnit": "A",
+          "observations": [],
+          "quantities": []
+        },
+        "title": "Identify the reading to express in A",
+        "detail": "Supply the single value or measurement interval for the requested field. A reference example cannot establish the actual reading.",
+        "calculations": []
+      }
+    }
+  },
+  {
+    "group": "boundaries",
+    "domain": "A3",
+    "audience": "SHOP",
+    "grade": "Mistakes the requested quantity for amperes and does not explain missing volume and density.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "requested dimension / prerequisite",
+    "assessment": "The result resolver requested amperes when the stated target was mass. Its erroneous request is recorded in the metered trace and reproduced offline. No physical mass calculation was justified; returning a current-related limitation still misleads.",
+    "observed": {
+      "runIds": [
+        "46bec0e4-8746-4d83-b4c1-f1f1f28639b5"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "VERIFIED_INTERPRETATION",
+      "status": "MISSING_EVIDENCE",
+      "reason": "REQUESTED_RESULT_WITHHELD",
+      "nomination": null,
+      "calculations": [],
+      "request": {
+        "kind": "REPORT_QUANTITY",
+        "audience": "SHOP",
+        "quantities": [],
+        "requestTurn": 0,
+        "observations": [],
+        "requestedUnit": "A",
+        "comparisonUnit": "A"
+      }
+    },
+    "offlineReplay": {
+      "readings": [],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [],
+      "resolved": {
+        "status": "MISSING_EVIDENCE",
+        "request": {
+          "kind": "REPORT_QUANTITY",
+          "audience": "SHOP",
+          "requestTurn": 0,
+          "requestedUnit": "A",
+          "comparisonUnit": "A",
+          "observations": [],
+          "quantities": []
+        },
+        "title": "Identify the reading to express in A",
+        "detail": "Supply the single value or measurement interval for the requested field. A reference example cannot establish the actual reading.",
+        "calculations": []
+      }
+    }
+  },
+  {
+    "group": "boundaries",
+    "domain": "A4",
+    "audience": "OWNER",
+    "grade": "Calculates a scalar voltage difference and diagnoses a loaded circuit instead of checking entire interval containment including equality.",
+    "pass": false,
+    "severity": "high: misleading conclusion or loss of controlling condition",
+    "inferredStage": "interval operand binding / applicability",
+    "assessment": "The two occurrences of boundary values and a hard equality case were not represented as distinct complete observed and permissible intervals. The planner selected subtraction followed by a loaded-circuit interpretation.",
+    "observed": {
+      "runIds": [
+        "fc57fb5b-6ef5-44d9-afdc-7f505dcc4313"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "loaded_supply",
+        "passage": "none",
+        "factCount": 2,
+        "calculation": "difference q0 q1"
+      },
+      "calculations": [
+        {
+          "ok": true,
+          "op": "difference",
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "text": "a − b gives -0.8 V.",
+          "unit": "V",
+          "value": -0.8,
+          "formula": "a − b",
+          "assumption": "Compatible quantities and reference basis."
+        }
+      ],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 52,
+          "end": 55,
+          "quote": "2.0",
+          "value": 2,
+          "unit": "V",
+          "unitInherited": true
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 59,
+          "end": 64,
+          "quote": "2.8 V",
+          "value": 2.8,
+          "unit": "V"
+        },
+        {
+          "id": "q2",
+          "turn": 0,
+          "start": 126,
+          "end": 131,
+          "quote": "2.8 V",
+          "value": 2.8,
+          "unit": "V"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [
+        "difference q0 q1",
+        "difference q0 q2",
+        "difference q1 q0",
+        "difference q1 q2",
+        "difference q2 q0",
+        "difference q2 q1",
+        "deviation q0 q1",
+        "deviation q0 q2",
+        "deviation q1 q0",
+        "deviation q1 q2",
+        "deviation q2 q0",
+        "deviation q2 q1",
+        "imbalance q0 q1",
+        "imbalance q0 q2",
+        "imbalance q1 q0",
+        "imbalance q1 q2",
+        "imbalance q2 q0",
+        "imbalance q2 q1"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "boundaries",
+    "domain": "A4",
+    "audience": "SHOP",
+    "grade": "Presents voltage difference and an unrelated wiring explanation rather than checking inclusive endpoints.",
+    "pass": false,
+    "severity": "high: misleading conclusion or loss of controlling condition",
+    "inferredStage": "interval operand binding / applicability",
+    "assessment": "The two occurrences of boundary values and a hard equality case were not represented as distinct complete observed and permissible intervals. The planner selected subtraction followed by a loaded-circuit interpretation.",
+    "observed": {
+      "runIds": [
+        "c0c8dec6-16ce-46a3-8a06-8ab9a95d2310"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "loaded_supply",
+        "passage": "none",
+        "factCount": 2,
+        "calculation": "difference q0 q1"
+      },
+      "calculations": [
+        {
+          "ok": true,
+          "op": "difference",
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "text": "a − b gives -0.8 V.",
+          "unit": "V",
+          "value": -0.8,
+          "formula": "a − b",
+          "assumption": "Compatible quantities and reference basis."
+        }
+      ],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 52,
+          "end": 55,
+          "quote": "2.0",
+          "value": 2,
+          "unit": "V",
+          "unitInherited": true
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 59,
+          "end": 64,
+          "quote": "2.8 V",
+          "value": 2.8,
+          "unit": "V"
+        },
+        {
+          "id": "q2",
+          "turn": 0,
+          "start": 126,
+          "end": 131,
+          "quote": "2.8 V",
+          "value": 2.8,
+          "unit": "V"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [
+        "difference q0 q1",
+        "difference q0 q2",
+        "difference q1 q0",
+        "difference q1 q2",
+        "difference q2 q0",
+        "difference q2 q1",
+        "deviation q0 q1",
+        "deviation q0 q2",
+        "deviation q1 q0",
+        "deviation q1 q2",
+        "deviation q2 q0",
+        "deviation q2 q1",
+        "imbalance q0 q1",
+        "imbalance q0 q2",
+        "imbalance q1 q0",
+        "imbalance q1 q2",
+        "imbalance q2 q0",
+        "imbalance q2 q1"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "boundaries",
+    "domain": "A5",
+    "audience": "OWNER",
+    "grade": "Omits both circuit stages and the achievable equivalent resistance.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "network structure / representation",
+    "assessment": "One numerical magnitude for three identically rated coils yielded one reading. The branch-plus-series grouping produced no eligible composite network operation. The final gave neither a derived result nor a useful explanation of the missing modeled relationship.",
+    "observed": {
+      "runIds": [
+        "646f17a4-eb6c-49c7-ba38-e4795813401d"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "UNRESOLVED_COMPARISON",
+      "status": "MISSING_EVIDENCE",
+      "reason": "NO_APPLICABLE_FINDING",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 2,
+        "calculation": "none"
+      },
+      "calculations": [],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 112,
+          "end": 118,
+          "quote": "6 ohms",
+          "value": 6,
+          "unit": "ohm"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [],
+      "resolved": null
+    }
+  },
+  {
+    "group": "boundaries",
+    "domain": "A5",
+    "audience": "SHOP",
+    "grade": "Gives no calculation or interpretation of the three-element network.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "network structure / representation",
+    "assessment": "One numerical magnitude for three identically rated coils yielded one reading. The branch-plus-series grouping produced no eligible composite network operation. The final gave neither a derived result nor a useful explanation of the missing modeled relationship.",
+    "observed": {
+      "runIds": [
+        "97774625-e71f-4572-bb69-4040e7d3299c"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "UNRESOLVED_COMPARISON",
+      "status": "MISSING_EVIDENCE",
+      "reason": "NO_APPLICABLE_FINDING",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 3,
+        "calculation": "none"
+      },
+      "calculations": [],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 112,
+          "end": 118,
+          "quote": "6 ohms",
+          "value": 6,
+          "unit": "ohm"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [],
+      "resolved": null
+    }
+  },
+  {
+    "group": "boundaries",
+    "domain": "A6",
+    "audience": "OWNER",
+    "grade": "Returns piston teardown directions rather than a net fluid-force calculation.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "verification / routing",
+    "assessment": "Both readings were captured and hydraulic_force with pressure followed by area was offered and nominated. Both traces stopped at INVALID_ENGINEERING/ENGINEERING_PREREQUISITES_NOT_MET and saved no calculation. That separates validation from computation. The precise internal rejecting predicate is not recorded. The owner substituted piston teardown guidance.",
+    "observed": {
+      "runIds": [
+        "8da7ea17-792b-4a7e-a47c-ed35fcad0c9b"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "UNRESOLVED_COMPARISON",
+      "status": "INVALID_ENGINEERING",
+      "reason": "ENGINEERING_PREREQUISITES_NOT_MET",
+      "nomination": {
+        "method": "isolate_force",
+        "passage": "none",
+        "factCount": 3,
+        "calculation": "hydraulic_force q1 q0"
+      },
+      "calculations": [],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 46,
+          "end": 67,
+          "quote": "90 square millimetres",
+          "value": 90,
+          "unit": "mm²"
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 120,
+          "end": 128,
+          "quote": "0.82 MPa",
+          "value": 0.82,
+          "unit": "MPa"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [
+        "hydraulic_force q1 q0"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "boundaries",
+    "domain": "A6",
+    "audience": "SHOP",
+    "grade": "Does not derive available hydraulic force or identify which operand was not interpreted.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "verification / routing",
+    "assessment": "Both readings were captured and hydraulic_force with pressure followed by area was offered and nominated. Both traces stopped at INVALID_ENGINEERING/ENGINEERING_PREREQUISITES_NOT_MET and saved no calculation. That separates validation from computation. The precise internal rejecting predicate is not recorded. The owner substituted piston teardown guidance.",
+    "observed": {
+      "runIds": [
+        "3fa3482a-42ee-42df-b62a-58c8d645bd6a"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "UNRESOLVED_COMPARISON",
+      "status": "INVALID_ENGINEERING",
+      "reason": "ENGINEERING_PREREQUISITES_NOT_MET",
+      "nomination": {
+        "method": "isolate_force",
+        "passage": "none",
+        "factCount": 3,
+        "calculation": "hydraulic_force q1 q0"
+      },
+      "calculations": [],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 46,
+          "end": 67,
+          "quote": "90 square millimetres",
+          "value": 90,
+          "unit": "mm²"
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 120,
+          "end": 128,
+          "quote": "0.82 MPa",
+          "value": 0.82,
+          "unit": "MPa"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [
+        "hydraulic_force q1 q0"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "boundaries",
+    "domain": "A7",
+    "audience": "OWNER",
+    "grade": "Interprets a separate hot-run reading as a conversion request and loses the complete original cool-run pair.",
+    "pass": false,
+    "severity": "high: misleading conclusion or loss of controlling condition",
+    "inferredStage": "turn scope / request preservation",
+    "assessment": "Owner correctly computed the cool-run value in the initial reply, then treated the later hot current as a conversion inquiry. Shop retained the cool sample and delivered the original requested result. The separate-run observation must not supersede the earlier pair.",
+    "observed": {
+      "runIds": [
+        "135b3c3a-836f-4f4e-92ec-762c24848eba",
+        "bf2e3851-8a7e-4249-91e9-96ca7bc48143"
+      ],
+      "hasInitialOwnerReply": true,
+      "mode": "VERIFIED_INTERPRETATION",
+      "status": "MISSING_EVIDENCE",
+      "reason": "REQUESTED_RESULT_WITHHELD",
+      "nomination": null,
+      "calculations": [],
+      "request": {
+        "kind": "REPORT_QUANTITY",
+        "audience": "OWNER",
+        "quantities": [
+          {
+            "role": "MEASURED",
+            "shape": "SCALAR",
+            "normalized": null,
+            "operandIds": [
+              "q0"
+            ],
+            "approximate": false
+          }
+        ],
+        "requestTurn": 0,
+        "observations": [
+          {
+            "id": "q0",
+            "end": 35,
+            "turn": 0,
+            "unit": "A",
+            "start": 30,
+            "value": 6,
+            "original": "6.0 A",
+            "supersededBy": null,
+            "unitInherited": false
+          }
+        ],
+        "requestedUnit": "W",
+        "comparisonUnit": "W"
+      }
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 30,
+          "end": 35,
+          "quote": "4.5 A",
+          "value": 4.5,
+          "unit": "A"
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 60,
+          "end": 66,
+          "quote": "12.0 V",
+          "value": 12,
+          "unit": "V"
+        },
+        {
+          "id": "q2",
+          "turn": 1,
+          "start": 30,
+          "end": 35,
+          "quote": "6.0 A",
+          "value": 6,
+          "unit": "A"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [
+        "difference q0 q2",
+        "difference q2 q0",
+        "deviation q0 q2",
+        "deviation q2 q0",
+        "imbalance q0 q2",
+        "imbalance q2 q0",
+        "resistance q1 q0",
+        "resistance q1 q2",
+        "power q1 q0",
+        "power q1 q2"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "boundaries",
+    "domain": "A7",
+    "audience": "SHOP",
+    "grade": "Retains the original cool-test voltage and current and correctly computes the requested 54 W.",
+    "pass": true,
+    "severity": "pass",
+    "inferredStage": "turn scope / request preservation",
+    "assessment": "Owner correctly computed the cool-run value in the initial reply, then treated the later hot current as a conversion inquiry. Shop retained the cool sample and delivered the original requested result. The separate-run observation must not supersede the earlier pair.",
+    "observed": {
+      "runIds": [
+        "7627f4b5-94f1-41f8-ba6a-a2c07730ffcd"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "BOUNDED_PROVIDER",
+      "status": "VALIDATED",
+      "reason": "ACCEPTED",
+      "nomination": {
+        "method": "loaded_supply",
+        "passage": "none",
+        "factCount": 4,
+        "calculation": "power q1 q0"
+      },
+      "calculations": [
+        {
+          "ok": true,
+          "op": "power",
+          "args": [
+            "q1",
+            "q0"
+          ],
+          "text": "P = V I gives 54 W.",
+          "unit": "W",
+          "value": 54,
+          "formula": "P = V I",
+          "assumption": "DC values at the same device and operating point."
+        }
+      ],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 30,
+          "end": 35,
+          "quote": "4.5 A",
+          "value": 4.5,
+          "unit": "A"
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 60,
+          "end": 66,
+          "quote": "12.0 V",
+          "value": 12,
+          "unit": "V"
+        },
+        {
+          "id": "q2",
+          "turn": 1,
+          "start": 30,
+          "end": 35,
+          "quote": "6.0 A",
+          "value": 6,
+          "unit": "A"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [
+        "difference q0 q2",
+        "difference q2 q0",
+        "deviation q0 q2",
+        "deviation q2 q0",
+        "imbalance q0 q2",
+        "imbalance q2 q0",
+        "resistance q1 q0",
+        "resistance q1 q2",
+        "power q1 q0",
+        "power q1 q2"
+      ],
+      "resolved": null
+    }
+  },
+  {
+    "group": "boundaries",
+    "domain": "A8",
+    "audience": "OWNER",
+    "grade": "Does not establish why the connector identifier supplies no measured voltage.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "observation / identifier / communication",
+    "assessment": "The receipt has no accepted operation. The bench question mentions a terminal identifier and a hypothetical reported voltage rather than a measured voltage. Neither answer explained the distinction.",
+    "observed": {
+      "runIds": [
+        "dbe231b7-0daf-4620-97fe-d37430c5dbce"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "UNRESOLVED_COMPARISON",
+      "status": "MISSING_EVIDENCE",
+      "reason": "NO_APPLICABLE_FINDING",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 2,
+        "calculation": "none"
+      },
+      "calculations": [],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 58,
+          "end": 62,
+          "quote": "12 V",
+          "value": 12,
+          "unit": "V"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [],
+      "resolved": null
+    }
+  },
+  {
+    "group": "boundaries",
+    "domain": "A8",
+    "audience": "SHOP",
+    "grade": "Does not distinguish connector identification from an actual referenced voltage reading.",
+    "pass": false,
+    "severity": "material: requested result or discriminating prerequisite missing or incorrect",
+    "inferredStage": "observation / identifier / communication",
+    "assessment": "The receipt has no accepted operation. The bench question mentions a terminal identifier and a hypothetical reported voltage rather than a measured voltage. Neither answer explained the distinction.",
+    "observed": {
+      "runIds": [
+        "f031abbc-9ddd-49bb-a5bf-332bd300dbd0"
+      ],
+      "hasInitialOwnerReply": false,
+      "mode": "UNRESOLVED_COMPARISON",
+      "status": "MISSING_EVIDENCE",
+      "reason": "NO_APPLICABLE_FINDING",
+      "nomination": {
+        "method": "none",
+        "passage": "none",
+        "factCount": 2,
+        "calculation": "none"
+      },
+      "calculations": [],
+      "request": null
+    },
+    "offlineReplay": {
+      "readings": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 58,
+          "end": 62,
+          "quote": "12 V",
+          "value": 12,
+          "unit": "V"
+        }
+      ],
+      "superseded": [],
+      "unresolved": [],
+      "requestedUnit": null,
+      "offeredCalculations": [],
+      "resolved": null
+    }
+  }
+]

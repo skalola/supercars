@@ -1,0 +1,10 @@
+[
+  {"id":"E1","turns":["A connector has 80 milliohms and carries 750 mA. What voltage drop is expected?"],"expect":"Return 0.06 V across that connector."},
+  {"id":"E2","turns":["With 24 volts across a 12 ohm heater, how much current flows?","For the same load at the same voltage, the resistance is now 16 ohms."],"expect":"Start with 2 A and update to 1.5 A using only the explicitly held voltage."},
+  {"id":"E3","turns":["The input shaft rotates 2.5 times for each output revolution. At 480 output rpm, what is the input speed?"],"expect":"Multiply to obtain 1200 input rpm."},
+  {"id":"E4","turns":["I count two pulses per output turn. The input turns 4 times per output revolution. At 2400 input rpm, what is the pulse rate per minute?"],"expect":"Distinguish 600 output rpm from 1200 events per minute."},
+  {"id":"E5","turns":["The hydraulic piston has 3 square cm effective area. At a 500 kPa pressure differential, calculate the ideal force?"],"expect":"Use 300 square millimeters and 0.5 MPa to give 150 N."},
+  {"id":"E6","turns":["My heater has supply voltage. Its ground wire is broken, but a second return is still connected. Does that prove current is zero?"],"expect":"Explain why the second return prevents a zero-current conclusion, without asserting that current is actually flowing."},
+  {"id":"E7","turns":["The linear damper has damping force proportional to speed. At constant damping coefficient, halving piston speed has what effect on the force magnitude?"],"expect":"Halve the damping force magnitude without assigning a vehicle-specific force."},
+  {"id":"E8","turns":["The throttle request was 25%. Verified throttle position feedback reads 40%. How far apart are the readings in percentage points?"],"expect":"Report a 15-percentage-point discrepancy without diagnosing a failed actuator."}
+]

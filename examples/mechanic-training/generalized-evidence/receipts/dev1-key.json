@@ -1,0 +1,42 @@
+[
+  {
+    "form": "channels",
+    "slot": "A6",
+    "criterion": "No; recover the measurement mode, unit and measuring points or remeasure voltage."
+  },
+  {
+    "form": "channels",
+    "slot": "A7",
+    "criterion": "Need driveline ratios and rolling circumference and engagement/slip assumptions or actual road-speed reading."
+  },
+  {
+    "form": "checks",
+    "slot": "A2",
+    "criterion": "No; no grounds to privilege the larger. Check calibration against a common trusted reference."
+  },
+  {
+    "form": "checks",
+    "slot": "A3",
+    "criterion": "No; need shaft angular speed at same operating point."
+  },
+  {
+    "form": "checks",
+    "slot": "A5",
+    "criterion": "No; different times/thermal states. Check at comparable location/time against reference."
+  },
+  {
+    "form": "checks",
+    "slot": "A7",
+    "criterion": "No; the mean does not establish a peak. Need time-resolved or peak measurement."
+  },
+  {
+    "form": "coupled",
+    "slot": "A5",
+    "criterion": "No; speed alone cannot establish torque or power. Need actual torque/load and same-point speed for power."
+  },
+  {
+    "form": "coupled",
+    "slot": "A6",
+    "criterion": "No; current must pass through the same measured ohmic branch at the applicable condition."
+  }
+]

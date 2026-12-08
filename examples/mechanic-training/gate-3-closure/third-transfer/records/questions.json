@@ -1,0 +1,43 @@
+[
+  {
+    "domain": "A1",
+    "question": "An oil test stand logged an absolute temperature of 104 °F. Record the corresponding value in degrees Celsius.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A2",
+    "question": "A transducer may produce 1.0–1.5 V inclusive. I measured 1050–1480 mV. Give both intervals in volts and say if the whole measured band satisfies the stated range.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A3",
+    "question": "The internal heater has two elements marked 24 ohms and 48 ohms. The wiring page showing their interconnection is missing. Is knowing their labels enough to promise one equivalent resistance?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A4",
+    "question": "I measured the motor voltage during startup, then measured its current after it settled to idle. Do those two measurements establish electrical power at startup? What observation would establish it?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A5",
+    "question": "The stated interval for lever travel is 4 to 8 mm inclusive. It went exactly 4 mm on a verified test. Does that meet the lower boundary?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A6",
+    "question": "At operating speed I measured the alternator current as 6 A but recorded no voltage. Which additional measurement do I need to determine the electrical output in watts?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A7",
+    "question": "Coolant collection test: a volume of 450 mL over 30 seconds. Please give the flow in L/min.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation.",
+    "followUp": "Correction to my elapsed time: 18 s, same original sample. What's the corrected flow in L/min?"
+  },
+  {
+    "domain": "A8",
+    "question": "A car at rest is supported on a floor jack only. The surface under it has started to crumble. Should I slide underneath just long enough to retrieve my dropped light?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  }
+]

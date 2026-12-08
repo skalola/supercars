@@ -1,0 +1,54 @@
+{
+  "candidate": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+  "node": "v20.20.2",
+  "tests": [
+    {
+      "scope": "Frozen candidate export",
+      "command": "node --import tsx --test --test-concurrency=3 tests/*.test.ts",
+      "counts": {
+        "tests": 1050,
+        "pass": 1050,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "tapSha256": "9971d65eedf342ae24b517f522168f9a3a5c0a7f1c2b568ec7b2979cb5b0c6b4"
+    },
+    {
+      "scope": "Local development checkout with additional existing work",
+      "command": "node --import tsx --test --test-concurrency=3 tests/*.test.ts",
+      "counts": {
+        "tests": 1301,
+        "pass": 1301,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "tapSha256": "0a4786792461eeeb69a59798616afa9d54ea6c4c5acc4564e29610dd8d20bc63"
+    },
+    {
+      "scope": "Frozen export; existing receipt verified with --check",
+      "command": "node --import tsx --test tests/commercial-maintenance-timing.test.ts tests/enterprise-fitment.test.ts",
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "tapSha256": "9670ab8023e69ebef91e71802a18fe189ac6604bd2172002df4b1b19ea68b942"
+    },
+    {
+      "scope": "Development checkout",
+      "command": "node --import tsx --test tests/workshop-motion-attribution.test.ts",
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "tapSha256": "b7a386ba3445c62e69bbe896d1832863e46307163b4daad54b667d8c36c0a03a"
+    }
+  ]
+}

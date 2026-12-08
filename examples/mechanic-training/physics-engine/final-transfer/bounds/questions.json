@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "Service limit is no more than 0.9 mm end play. A calibrated gauge put the sample between 0.72 and 0.78 mm. Does every possible value meet that maximum?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A2",
+    "question": "The temperature of the test fluid stayed within 10 to 30 °C. Express that entire absolute range in Fahrenheit.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A3",
+    "question": "A gauge is permitted to vary by 0.06 V either side of 5.00 V. Give both tolerance endpoints in millivolts.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A4",
+    "question": "Gauge readings were at least 0.45 MPa, and the record says nothing about an upper limit. Give the bound in kPa and say which endpoint remains unknown.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A5",
+    "question": "The minimum pad thickness on this fixture is 4.5 mm. A reading of 4.6 mm carries an error of ±0.2 mm. Can that measurement certify compliance?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A6",
+    "question": "Brake simulator spec requires strictly less than 12 N at release. The measured force is exactly 12 N. Does it satisfy the stated release limit?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A7",
+    "question": "A sensor's voltage lies anywhere in the closed range 1.6–2.4 V. What is the full width of the range in volts?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A8",
+    "question": "The bearing clearance on the loose part measures 0.11 mm. I have no applicable clearance specification for that build. Can I call it excessive from that number alone?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  }
+]

@@ -1,0 +1,630 @@
+{
+  "sample": "Two previously unmapped entries per domain, lowest SHA-256 of sprint4: plus task ID. Offline assessment of pooled first suggestions against task objective, without model scores. No independent technician review.",
+  "labeled": 112,
+  "sampled": 16,
+  "metrics": {
+    "lexical": {
+      "knownReferenceFirst": 41,
+      "knownReferenceTopFive": 80,
+      "sampledPartialFirst": 0
+    },
+    "hybrid": {
+      "knownReferenceFirst": 57,
+      "knownReferenceTopFive": 95,
+      "sampledPartialFirst": 1
+    },
+    "semantic": {
+      "knownReferenceFirst": 62,
+      "knownReferenceTopFive": 84,
+      "sampledPartialFirst": 2
+    },
+    "fused": {
+      "knownReferenceFirst": 67,
+      "knownReferenceTopFive": 93,
+      "sampledPartialFirst": 2
+    }
+  },
+  "review": [
+    {
+      "task": "A1.C.7",
+      "criterion": "Compare bore dimensions by depth and axis.",
+      "candidates": [
+        {
+          "id": "matched-cranking-compression-readings",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "matched-cranking-compression-readings Compare cylinder pressures at matched cranking speed and test conditions. The lowest reading and the total spread guide confirmation against engine-specific limits. Use an identified cylinder order and one pressure unit Check the procedure, engine temperature and cranking speed An increase during an authorized wet retest can implicate piston-to-bore sealing",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2023/MC-10237504-0001.pdf#page=12"
+          ]
+        },
+        {
+          "id": "piston-cylinder-and-reference-direction",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "piston-cylinder-and-reference-direction Record each piston\u2019s cylinder number and its installed direction relative to the front of the engine before removal. Keep the piston and rod assembly indexed together. Use the engine\u2019s service drawing to interpret an existing arrow, notch or other crown mark. Verify what the manufacturer calls the front A directional mark alone does not identify the original bore",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2017/SB-10108291-9340.pdf#page=12"
+          ]
+        },
+        {
+          "id": "threaded-gallery-plug-projection-clearance",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "threaded-gallery-plug-projection-clearance In Toyota\u2019s rear galley repair for the listed 2009\u20132017 Corolla engines, measure projection above the bore boss at four positions a quarter-turn apart. The highest point controls clearance to the flywheel or drive plate. Check the installed height separately from tightening torque. Listed 2ZR-FE or 2ZR-FAE and the rear block repair in T-SB-0280-17 Four measurements from the same boss",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2017/MC-10119410-9999.pdf#page=11"
+          ]
+        }
+      ],
+      "first": {
+        "lexical": "threaded-gallery-plug-projection-clearance",
+        "hybrid": "threaded-gallery-plug-projection-clearance",
+        "semantic": "matched-cranking-compression-readings",
+        "fused": "piston-cylinder-and-reference-direction"
+      }
+    },
+    {
+      "task": "A1.A.5",
+      "criterion": "Localize an engine-speed-related vibration.",
+      "candidates": [
+        {
+          "id": "driveshaft-speed-vibration",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "driveshaft-speed-vibration Compare the vibration with shaft and wheel speed A vibration at a particular road speed can come from a wheel, tire or a fitted propeller shaft. Where you feel it in the cabin cannot distinguish them. A rotating propeller shaft or its joints can excite a vibration tied to shaft speed. A wheel or tire can produce a road-speed vibration felt through the vehicle.",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2024/MC-10253770-0001.pdf",
+            "https://www.dana.com/globalassets/resource-library/commercial-vehicle/customer-support/driveshaft-application-guidelines.pdf#page=17",
+            "https://static.nhtsa.gov/odi/tsbs/2015/MC-10137255-9999.pdf#page=1"
+          ]
+        },
+        {
+          "id": "tight-lash-and-valve-seating",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "tight-lash-and-valve-seating Insufficient mechanical lash can prevent full valve seating as the engine warms. Confirm the clearance and localize any sealing loss before attributing it to valve damage. Confirm mechanical lash adjustment applies to this valvetrain A tight reading alone cannot establish a burnt valve",
+          "sources": [
+            "https://www.ms-motorservice.com/trbfep/en/technipedia/valve-damage-and-causes-305"
+          ]
+        }
+      ],
+      "first": {
+        "lexical": "tight-lash-and-valve-seating",
+        "hybrid": "tight-lash-and-valve-seating",
+        "semantic": "driveshaft-speed-vibration",
+        "fused": "driveshaft-speed-vibration"
+      }
+    },
+    {
+      "task": "A2.C.8",
+      "criterion": "Measure transmission pump internal clearances against applicable limits.",
+      "candidates": [
+        {
+          "id": "piston-nozzle-passage-test-scope",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "piston-nozzle-passage-test-scope A prescribed air check can demonstrate an open passage. Installed oil delivery also depends on feed conditions and spray aim. Porsche checks passage after installation on the crankcases covered by bulletin 225/24. Use the test specified for the fitted nozzle. An air-passage test is authorized for this nozzle The required target and operating conditions still need verification",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2025/MC-11015143-0001.pdf"
+          ]
+        },
+        {
+          "id": "transmission-controller-loaded-power-and-ground",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "transmission-controller-loaded-power-and-ground Under the specified operating load, evaluate loss along the controller feed and ground paths separately against the applicable circuit limits. A static supply reading alone cannot establish available voltage during the fault. Use the fitted unit's wiring diagram, approved test points, load condition and limits Load only where the manufacturer permits it. A good pair of path drops still requires adequate source voltage.",
+          "sources": [
+            "https://www.eaton.com/content/dam/eaton/products/transmissions/vehicle-transmissions/troubleshooting-guides/eaton-gen-3-autoshift-ultrashift-automated-transmission-troubleshooting-guide-trts-0930-en-us.pdf#page=150"
+          ]
+        }
+      ],
+      "first": {
+        "lexical": "transmission-controller-loaded-power-and-ground",
+        "hybrid": "transmission-controller-loaded-power-and-ground",
+        "semantic": "piston-nozzle-passage-test-scope",
+        "fused": "piston-nozzle-passage-test-scope"
+      }
+    },
+    {
+      "task": "A2.B.4",
+      "criterion": "Inspect the transmission pan or cover for a physical condition.",
+      "candidates": [
+        {
+          "id": "head-deck-cleaning-and-passage-protection",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "head-deck-cleaning-and-passage-protection After documenting the joint, shield the open passages and remove gasket residue using the method approved for the casting. A plastic scraper is suited to an aluminum sealing surface. Collect loose debris and account for every temporary cover before inspection and assembly. Protect the finish required by the gasket Follow the engine procedure for cleaners and tools",
+          "sources": [
+            "https://www.felpro.com/technical/tecblogs/tools-to-use-for-gasket-surface-preparation.html"
+          ]
+        },
+        {
+          "id": "transmission-controller-loaded-power-and-ground",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "transmission-controller-loaded-power-and-ground Under the specified operating load, evaluate loss along the controller feed and ground paths separately against the applicable circuit limits. A static supply reading alone cannot establish available voltage during the fault. Use the fitted unit's wiring diagram, approved test points, load condition and limits Load only where the manufacturer permits it. A good pair of path drops still requires adequate source voltage.",
+          "sources": [
+            "https://www.eaton.com/content/dam/eaton/products/transmissions/vehicle-transmissions/troubleshooting-guides/eaton-gen-3-autoshift-ultrashift-automated-transmission-troubleshooting-guide-trts-0930-en-us.pdf#page=150"
+          ]
+        },
+        {
+          "id": "transmission-fluid-sample-condition",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "transmission-fluid-sample-condition Evaluate a representative transmission fluid sample for appearance, burnt odor and debris. Confirm suspected contamination with the test for the fitted unit. Inspect fluid obtained from the transmission in a clean container A floor puddle can pick up dirt and water Use the vehicle procedure for serviceability and level",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2024/MC-11011012-0001.pdf#page=3"
+          ]
+        }
+      ],
+      "first": {
+        "lexical": "transmission-controller-loaded-power-and-ground",
+        "hybrid": "transmission-fluid-sample-condition",
+        "semantic": "head-deck-cleaning-and-passage-protection",
+        "fused": "transmission-fluid-sample-condition"
+      }
+    },
+    {
+      "task": "A3.E.2",
+      "criterion": "Assess driveline pinion flange alignment.",
+      "candidates": [
+        {
+          "id": "pinion-rotation-and-rack-travel",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "pinion-rotation-and-rack-travel Ideal rack displacement is pinion rotation in radians multiplied by the pinion pitch radius. Fixed pitch radius No compliance or backlash in the modeled mesh Rack displacement alone supplies no road-wheel angle",
+          "sources": [
+            "https://github.com/projectchrono/chrono/blob/9.0.0/src/chrono_vehicle/wheeled_vehicle/steering/ChRackPinion.cpp#L91-L97"
+          ]
+        },
+        {
+          "id": "timing-belt-edge-wear-and-tracking",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "timing-belt-edge-wear-and-tracking Wear concentrated on one belt edge points to a tracking problem. Check pulley alignment, flange damage and bearing play before fitting a replacement belt. Identify the cam drive belt Inspect the mating drive components as well as the belt",
+          "sources": [
+            "https://www.continental-engineparts.com/eu/getmedia/39aff0cc-b87a-44c5-91bd-3899aae89fe6/CT_PTG_AAM_Workbook_EN.pdf"
+          ]
+        }
+      ],
+      "first": {
+        "lexical": "timing-belt-edge-wear-and-tracking",
+        "hybrid": "timing-belt-edge-wear-and-tracking",
+        "semantic": "pinion-rotation-and-rack-travel",
+        "fused": "pinion-rotation-and-rack-travel"
+      }
+    },
+    {
+      "task": "A3.C.2",
+      "criterion": "Verify travel of the external transmission selector or linkage.",
+      "candidates": [
+        {
+          "id": "piston-nozzle-passage-test-scope",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "piston-nozzle-passage-test-scope A prescribed air check can demonstrate an open passage. Installed oil delivery also depends on feed conditions and spray aim. Porsche checks passage after installation on the crankcases covered by bulletin 225/24. Use the test specified for the fitted nozzle. An air-passage test is authorized for this nozzle The required target and operating conditions still need verification",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2025/MC-11015143-0001.pdf"
+          ]
+        },
+        {
+          "id": "soft-brake-pedal",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "soft-brake-pedal Soft or spongy hydraulic brake pedal Identify the exact brake and assist architecture. Address any active braking concern before reviewing existing test records. An external hydraulic leak may contribute to the soft pedal. Trapped air may increase hydraulic pedal travel. Internal master cylinder bypass may impair hydraulic pressure.",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2021/MC-10205727-0001.pdf#page=29",
+            "https://static.nhtsa.gov/odi/tsbs/2015/MC-10250035-9999.pdf#page=1",
+            "https://static.nhtsa.gov/odi/rcl/2005/RCMN-05V299-1987.PDF#page=3"
+          ]
+        },
+        {
+          "id": "transmission-external-fluid-leak-origin",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "transmission-external-fluid-leak-origin Fluid can travel along a case or rail. Where it drips provides a search area. Identified transmission fluid emerging first at a previously clean, dry interface localizes the observed leak to that area. Confirm fluid identity and trace active leakage using the method specified for the installed transmission An interface can leak for several reasons; the trace alone does not identify a failed part",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2024/MC-11000577-0001.pdf"
+          ]
+        }
+      ],
+      "first": {
+        "lexical": "soft-brake-pedal",
+        "hybrid": "soft-brake-pedal",
+        "semantic": "piston-nozzle-passage-test-scope",
+        "fused": "transmission-external-fluid-leak-origin"
+      }
+    },
+    {
+      "task": "A4.A.16",
+      "criterion": "Assess steering rack preload, rather than kinematic travel.",
+      "candidates": [
+        {
+          "id": "head-joint-friction-and-clamp-load",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "head-joint-friction-and-clamp-load Bolt tension supplies the gasket's clamping force. Thread and under-head friction consume part of the applied torque, so a torque wrench click alone cannot verify preload. Match the specified thread condition, lubricant and seating surfaces. Identify the engine and installed fastener set A torque reading alone cannot quantify clamp force",
+          "sources": [
+            "https://www.felpro.com/en-ca/technical/tecblogs/tta-vs-tty-bolts.html"
+          ]
+        },
+        {
+          "id": "pinion-rotation-and-rack-travel",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "pinion-rotation-and-rack-travel Ideal rack displacement is pinion rotation in radians multiplied by the pinion pitch radius. Fixed pitch radius No compliance or backlash in the modeled mesh Rack displacement alone supplies no road-wheel angle",
+          "sources": [
+            "https://github.com/projectchrono/chrono/blob/9.0.0/src/chrono_vehicle/wheeled_vehicle/steering/ChRackPinion.cpp#L91-L97"
+          ]
+        }
+      ],
+      "first": {
+        "lexical": "pinion-rotation-and-rack-travel",
+        "hybrid": "pinion-rotation-and-rack-travel",
+        "semantic": "head-joint-friction-and-clamp-load",
+        "fused": "head-joint-friction-and-clamp-load"
+      }
+    },
+    {
+      "task": "A4.C.14",
+      "criterion": "Measure and compare the two wheelbase distances.",
+      "candidates": [
+        {
+          "id": "camshaft-support-common-axis",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "camshaft-support-common-axis Each bore can be the right diameter while its center is offset. Check whether the assembled supports share a common axis using the engine's prescribed alignment check. Use the intended housing assembly and clamping condition An alignment fault can load one side of a journal One local clearance reading cannot establish alignment across the tunnel",
+          "sources": [
+            "https://www.kingbearings.com/wp-content/uploads/2015/03/Camshaft-Bearings.pdf#page=4"
+          ]
+        },
+        {
+          "id": "fixed-front-rear-torque-split",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "fixed-front-rear-torque-split A simplified four-wheel-drive model allocates a fixed fraction of input torque to the front axle and the remainder to the rear axle. Fixed split from zero to one Ideal modeled allocation before the left-right differential split No real vehicle's torque strategy or gear clearance is implied",
+          "sources": [
+            "https://github.com/projectchrono/chrono/blob/9.0.0/src/chrono_vehicle/wheeled_vehicle/driveline/ChSimpleDriveline.cpp#L86-L103"
+          ]
+        }
+      ],
+      "first": {
+        "lexical": "fixed-front-rear-torque-split",
+        "hybrid": "fixed-front-rear-torque-split",
+        "semantic": "camshaft-support-common-axis",
+        "fused": "camshaft-support-common-axis"
+      }
+    },
+    {
+      "task": "A5.A.6",
+      "criterion": "Connect residual hydraulic application to brake drag.",
+      "candidates": [
+        {
+          "id": "closed-valves-and-cylinder-compression",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "closed-valves-and-cylinder-compression After the intake valve closes on a four-stroke engine, the rising piston compresses the trapped charge while the valves remain closed. Compression portion of a conventional four-stroke cycle after intake-valve closure Cylinder retains its charge through the piston-ring and valve sealing interfaces This relationship gives no cranking-pressure specification or diagnosis",
+          "sources": [
+            "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1018-93_VOL1.pdf#page=42"
+          ]
+        },
+        {
+          "id": "cylinder-leakage-escape-path",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "cylinder-leakage-escape-path With the piston at compression top dead center and both valves closed, the outlet of escaping test air localizes a possible sealing path. Air reaching the intake directs attention to the intake valve and its seat. Air reaching the exhaust directs attention to the exhaust valve and its seat. Some air can pass the rings normally. Excess leakage here points toward the rings, piston or cylinder wall. Bubbles during cylinder pressurization support a path to the water jacket. A head gasket or cracked casting can create it. Air reaching the neighboring cylinder suggests a passage between cylinders. Investigate the head gasket and sealing surfaces.",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2020/MC-10184604-9999.pdf#page=1"
+          ]
+        },
+        {
+          "id": "hydraulic-piston-pressure-force",
+          "judgment": "Partial: residual differential pressure can maintain piston force; no test identifies the trapped-pressure location.",
+          "partial": true,
+          "passage": "hydraulic-piston-pressure-force An ideal piston transmits the pressure difference across it as force proportional to its effective area. Uniform pressure on each side Single constant effective area Seal friction, return springs, pedal leverage, and assist are outside the piston relationship",
+          "sources": [
+            "https://github.com/modelica/ModelicaStandardLibrary/blob/v4.1.0/Modelica/Fluid/Machines.mo#L21-L29"
+          ]
+        },
+        {
+          "id": "soft-brake-pedal",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "soft-brake-pedal Soft or spongy hydraulic brake pedal Identify the exact brake and assist architecture. Address any active braking concern before reviewing existing test records. An external hydraulic leak may contribute to the soft pedal. Trapped air may increase hydraulic pedal travel. Internal master cylinder bypass may impair hydraulic pressure.",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2021/MC-10205727-0001.pdf#page=29",
+            "https://static.nhtsa.gov/odi/tsbs/2015/MC-10250035-9999.pdf#page=1",
+            "https://static.nhtsa.gov/odi/rcl/2005/RCMN-05V299-1987.PDF#page=3"
+          ]
+        }
+      ],
+      "first": {
+        "lexical": "closed-valves-and-cylinder-compression",
+        "hybrid": "soft-brake-pedal",
+        "semantic": "cylinder-leakage-escape-path",
+        "fused": "hydraulic-piston-pressure-force"
+      }
+    },
+    {
+      "task": "A5.C.2",
+      "criterion": "Relate pad wear patterns to mechanical restriction or drag.",
+      "candidates": [
+        {
+          "id": "brake-squeal",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "brake-squeal Distinguish an occasional brake squeak from persistent squeal A squeal on the first stop can sound like a wear indicator or pad hardware. Timing, brake design and a wheel inspection help separate them. On equipped brakes, a wear tab can sound against the disc. Pad fit or retaining hardware can contribute to a brake squeal.",
+          "sources": [
+            "https://techinfo.honda.com/rjanisis/pubs/om/ah/atgg1717om/enu/atgg1717om.pdf#page=523",
+            "https://www.hella.com/techworld/en/technical/brakes/diagnosing-brake-problems/",
+            "https://static.nhtsa.gov/odi/tsbs/2023/MC-10233827-0001.pdf#page=4"
+          ]
+        },
+        {
+          "id": "timing-belt-edge-wear-and-tracking",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "timing-belt-edge-wear-and-tracking Wear concentrated on one belt edge points to a tracking problem. Check pulley alignment, flange damage and bearing play before fitting a replacement belt. Identify the cam drive belt Inspect the mating drive components as well as the belt",
+          "sources": [
+            "https://www.continental-engineparts.com/eu/getmedia/39aff0cc-b87a-44c5-91bd-3899aae89fe6/CT_PTG_AAM_Workbook_EN.pdf"
+          ]
+        }
+      ],
+      "first": {
+        "lexical": "brake-squeal",
+        "hybrid": "brake-squeal",
+        "semantic": "timing-belt-edge-wear-and-tracking",
+        "fused": "brake-squeal"
+      }
+    },
+    {
+      "task": "A6.D.2",
+      "criterion": "Assess lamp aim or headlamp-leveling requirements.",
+      "candidates": [
+        {
+          "id": "head-bolt-diameter-at-inspection-points",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "head-bolt-diameter-at-inspection-points Where the service procedure specifies a minimum diameter at two locations, compare each point on the same bolt with that minimum. Averaging the two readings can conceal local necking. The specific bolt must be eligible for this inspection Use the prescribed measurement locations and minimum A dimensional pass alone cannot approve reuse",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2018/MC-10133019-9999.pdf#page=22"
+          ]
+        },
+        {
+          "id": "uneven-ride-height",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "uneven-ride-height Measure the height difference and identify what supports that corner A low corner can reflect load, spring condition or an air-leveling system. Compare all corners on level ground using the maker's reference points, tire pressures and loading conditions. A damaged or sagging coil spring can reduce the supported height at a corner. A leak in an air-supported suspension can lower a parked vehicle. A leveling command can change parked ride height even when the air circuit holds.",
+          "sources": [
+            "https://www.monroe.com/technical-resources/servicegrams/how-to-know-if-coil-springs-are-worn.html",
+            "https://static.nhtsa.gov/odi/tsbs/2020/MC-10181241-9999.pdf"
+          ]
+        }
+      ],
+      "first": {
+        "lexical": "uneven-ride-height",
+        "hybrid": "uneven-ride-height",
+        "semantic": "head-bolt-diameter-at-inspection-points",
+        "fused": "head-bolt-diameter-at-inspection-points"
+      }
+    },
+    {
+      "task": "A6.D.1",
+      "criterion": "Distinguish exterior lamp command, drive and observed output.",
+      "candidates": [
+        {
+          "id": "commanded-lighting-switch-path",
+          "judgment": "Partial: separates ideal command from available supply, return and load; single switched architecture only.",
+          "partial": true,
+          "passage": "commanded-lighting-switch-path In an ideal normally-open lighting feed, a true close command connects the switch path. Lamp operation still depends on circuit supply, return, and the load. Boolean command and ideal functioning normally-open switch Single switched path No PWM duty cycle, wiring topology, or fail-safe behavior is implied",
+          "sources": [
+            "https://github.com/modelica/ModelicaStandardLibrary/blob/v4.1.0/Modelica/Electrical/Analog/Ideal/IdealClosingSwitch.mo#L1-L15"
+          ]
+        },
+        {
+          "id": "lighting-circuit-failure",
+          "judgment": "Partial: distinguishes request, feed, return and local lamp or driver after identifying architecture.",
+          "partial": true,
+          "passage": "lighting-circuit-failure Exterior lighting function fails Identify the affected function, side and exact lamp architecture, including bulb versus LED and any separate controller. A feed, ground, or connector problem may prevent the lamp from operating. The lamp or its local driver may fail with otherwise valid inputs. The required request or control signal may fail to reach the lamp.",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2024/MC-11004935-0001.pdf#page=1",
+            "https://static.nhtsa.gov/odi/tsbs/2023/MC-10246272-0001.pdf#page=25",
+            "https://static.nhtsa.gov/odi/tsbs/2018/MC-10143276-9999.pdf#page=4"
+          ]
+        },
+        {
+          "id": "water-related-electrical-fault",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "water-related-electrical-fault Trace the water path to the affected circuit Record what stopped working, where moisture first appeared and whether the faults followed rain or washing. The timing alone does not establish a damaged module. Water reaching the affected connector may impair its electrical path. The affected functions may lose their common power feed.",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2022/MC-10213703-0001.pdf",
+            "https://www.fluke.com/en/learn/blog/automotive/electrical-automotive-troubleshooting",
+            "https://static.nhtsa.gov/odi/tsbs/2022/MC-10209138-0001.pdf",
+            "https://static.nhtsa.gov/odi/tsbs/2020/MC-10174460-0001.pdf"
+          ]
+        }
+      ],
+      "first": {
+        "lexical": "water-related-electrical-fault",
+        "hybrid": "commanded-lighting-switch-path",
+        "semantic": "lighting-circuit-failure",
+        "fused": "lighting-circuit-failure"
+      }
+    },
+    {
+      "task": "A7.A.26",
+      "criterion": "Verify that air was purged after refill.",
+      "candidates": [
+        {
+          "id": "both-sides-cooling-poorly",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "both-sides-cooling-poorly Check cooling output at both front vents Strong airflow with warm air from both zones calls for a shared cooling performance check. Record whether cooling changes between a stop and a moving vehicle. Cooling output may be weak at both tested front outlets under the same operating conditions. Insufficient airflow across the condenser can reduce cooling, particularly at low vehicle speed.",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2024/MC-10254376-0001.pdf#page=24",
+            "https://static.nhtsa.gov/odi/tsbs/2019/MC-10163004-9999.pdf#page=2",
+            "https://www.hella.com/techworld/us/technical/car-air-conditioning/car-air-conditioning/"
+          ]
+        },
+        {
+          "id": "head-gasket-combustion-to-coolant-track",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "head-gasket-combustion-to-coolant-track A continuous track from a combustion sealing ring to a coolant opening suggests a possible gas path into the cooling jacket. Compare that route with the corresponding head and block surfaces and any pre-removal evidence of combustion gas in coolant. A stain near the opening alone leaves the path unconfirmed. Identify both endpoints on the same gasket face Confirm continuity and distinguish damage during removal",
+          "sources": [
+            "https://www.victorreinz.com/en/service-downloads/practical-information/composite-cylinder-head-gaskets-and-damage-analysis.aspx"
+          ]
+        },
+        {
+          "id": "water-jacket-plug-seal-verification",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "water-jacket-plug-seal-verification With the engine cool, refill as specified and perform the cooling-system pressure test at the pressure authorized for that vehicle. Watch the cleaned plug perimeter for fresh coolant. A pressure drop alone cannot locate the leak. The plug closes the coolant jacket Use the applicable cooling circuit and service limit",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2012/MC-10072217-0699.pdf"
+          ]
+        }
+      ],
+      "first": {
+        "lexical": "head-gasket-combustion-to-coolant-track",
+        "hybrid": "both-sides-cooling-poorly",
+        "semantic": "water-jacket-plug-seal-verification",
+        "fused": "both-sides-cooling-poorly"
+      }
+    },
+    {
+      "task": "A7.C.4",
+      "criterion": "Explain a climate control permissive or inhibit condition.",
+      "candidates": [
+        {
+          "id": "block-deck-flatness-path-and-temperature",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "block-deck-flatness-path-and-temperature Bring the clean block to the inspection temperature specified for that engine. Check all prescribed straightedge paths with feeler gauges. Compare the largest gap with the block-deck limit for the same span and direction. Confirm the reference surface is the block deck An individual path samples only part of the deck",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2015/MC-10141513-9999.pdf#page=3"
+          ]
+        },
+        {
+          "id": "blower-inoperative",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "blower-inoperative Check the cabin blower command and motor A silent fan at every setting calls for checking motor drive. If you can hear the fan, the next check is where the air is going. A missing supply, return or speed-control output can stop the cabin blower. A motor or obstructed blower wheel can stop moving air despite valid electrical drive.",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2018/MC-10149907-9999.pdf"
+          ]
+        },
+        {
+          "id": "engine-control-command-roles",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "engine-control-command-roles The engine controller coordinates fuel mixture, spark timing and emissions functions while monitoring system operation. Electronically controlled spark-ignition engine Manufacturer data is required to interpret specific signals or commands",
+          "sources": [
+            "https://afdc.energy.gov/vehicles/how-do-gasoline-cars-work"
+          ]
+        }
+      ],
+      "first": {
+        "lexical": "engine-control-command-roles",
+        "hybrid": "blower-inoperative",
+        "semantic": "block-deck-flatness-path-and-temperature",
+        "fused": "block-deck-flatness-path-and-temperature"
+      }
+    },
+    {
+      "task": "A8.B.7",
+      "criterion": "Evaluate inputs to the ignition control module.",
+      "candidates": [
+        {
+          "id": "cold-start-cylinder-misfire",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "cold-start-cylinder-misfire Cylinder misfire after a cold start A spark-ignition engine actually starts and misfires during the initial cold period. The moved ignition component may be contributing to the cold misfire. The affected cylinder may have a mechanical compression or sealing problem when cold. The moved injector may be contributing to the cold misfire. The affected injector may deliver less fuel than expected during the specified balance test.",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2017/MC-10113340-9999.pdf#page=1",
+            "https://static.nhtsa.gov/odi/tsbs/2019/MC-10163854-9999.pdf#page=3"
+          ]
+        },
+        {
+          "id": "engine-control-command-roles",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "engine-control-command-roles The engine controller coordinates fuel mixture, spark timing and emissions functions while monitoring system operation. Electronically controlled spark-ignition engine Manufacturer data is required to interpret specific signals or commands",
+          "sources": [
+            "https://afdc.energy.gov/vehicles/how-do-gasoline-cars-work"
+          ]
+        },
+        {
+          "id": "lighting-circuit-failure",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "lighting-circuit-failure Exterior lighting function fails Identify the affected function, side and exact lamp architecture, including bulb versus LED and any separate controller. A feed, ground, or connector problem may prevent the lamp from operating. The lamp or its local driver may fail with otherwise valid inputs. The required request or control signal may fail to reach the lamp.",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2024/MC-11004935-0001.pdf#page=1",
+            "https://static.nhtsa.gov/odi/tsbs/2023/MC-10246272-0001.pdf#page=25",
+            "https://static.nhtsa.gov/odi/tsbs/2018/MC-10143276-9999.pdf#page=4"
+          ]
+        },
+        {
+          "id": "misfire-under-load",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "misfire-under-load Misfire under engine load Confirm spark ignition and record the load and affected cylinders from saved data. A single ignition component may lose spark reliability under load. Several cylinders may be affected by the same fuel-supply disturbance.",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2021/MC-10198232-0001.pdf",
+            "https://static.nhtsa.gov/odi/tsbs/2013/MC-10109702-9999.pdf#page=2"
+          ]
+        }
+      ],
+      "first": {
+        "lexical": "lighting-circuit-failure",
+        "hybrid": "cold-start-cylinder-misfire",
+        "semantic": "engine-control-command-roles",
+        "fused": "misfire-under-load"
+      }
+    },
+    {
+      "task": "A8.E.2",
+      "criterion": "Identify monitor support or required enable conditions.",
+      "candidates": [
+        {
+          "id": "arp-fastener-condition-and-history",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "arp-fastener-condition-and-history ARP calls for replacement when inspection shows thread galling or corrosion. Correct prior installation and torque also matter. A free-length check alone cannot establish reuse eligibility. Confirm the fastener manufacturer Inspect the fastener itself for damage",
+          "sources": [
+            "https://arp-bolts.com/tech/fastener-installation-faq"
+          ]
+        },
+        {
+          "id": "catalyst-efficiency-code",
+          "judgment": "Insufficient: passage does not establish the required task relationship.",
+          "partial": false,
+          "passage": "catalyst-efficiency-code Catalyst efficiency monitor fault Identify the exact DTC, affected bank, and catalyst-monitor configuration. Separate readiness from the monitor result. The catalyst may be underperforming on the monitored bank. A verified engine, exhaust, or sensor input fault may have influenced the result.",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2023/MC-10246083-0001.pdf#page=1",
+            "https://static.nhtsa.gov/odi/tsbs/2022/MC-10210372-9999.pdf#page=1",
+            "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1002KRN.TXT"
+          ]
+        },
+        {
+          "id": "obd-monitor-completion",
+          "judgment": "Partial: distinguishes monitor support and completion; vehicle-specific enable prerequisites remain unknown.",
+          "partial": true,
+          "passage": "obd-monitor-completion Readiness describes whether a supported onboard emissions monitor has completed. Diagnostic trouble codes report detected conditions separately. OBD II vehicle with a supported monitor Vehicle-specific enable criteria require applicable service information",
+          "sources": [
+            "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1002KRN.TXT"
+          ]
+        }
+      ],
+      "first": {
+        "lexical": "arp-fastener-condition-and-history",
+        "hybrid": "catalyst-efficiency-code",
+        "semantic": "obd-monitor-completion",
+        "fused": "catalyst-efficiency-code"
+      }
+    }
+  ]
+}

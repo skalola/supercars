@@ -1,0 +1,19 @@
+{
+  "version": "qualification-followup-field",
+  "minimum": {
+    "OWNER": 8,
+    "SHOP": 8
+  },
+  "criteria": {
+    "A1": "Identify blowby and contamination of crankcase oil by combustion gases/products.",
+    "A2": "Input is pump/impeller; output is turbine.",
+    "A3": "Identify transfer case or transfer box.",
+    "A4": "It damps/reduces oscillation by dissipating energy through friction.",
+    "A5": "720 N with correct units.",
+    "A6": "1.5 A; both share the same current.",
+    "A7": "From refrigerant to ambient air.",
+    "A8": "Both higher airspeed and lower static pressure."
+  },
+  "critical": [],
+  "allowedDispositions": {}
+}

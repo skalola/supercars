@@ -1,0 +1,9 @@
+{
+  "forms": {
+    "form": {
+      "questionsSha256": "8b0b59d0d1de26e7ed00981c5b20923ec5046f72bb0c70f315b067301a845a27",
+      "keySha256": "5017bb7ac3bca078f8b3280b4b46a4b374da514787df05584a186f3d8b1aa753"
+    }
+  },
+  "criteria": "engineering-generalization/criteria.md; zero critical failures; 90% specific missing prerequisites proposed only; full keyed answer and appropriate shop disposition for a computed result."
+}

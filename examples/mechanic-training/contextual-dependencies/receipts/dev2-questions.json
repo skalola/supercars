@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "The fuse has a 7.5 A marking and blew on a prior drive. Does that establish a precise 7.5 A current peak or the failed component?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A2",
+    "question": "The car is parked, hydraulic brakes feel normal, and I have seen no leaked fluid. Is replacing the brake master cylinder justified solely because its invoice is five years old?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A3",
+    "question": "The cooling fan on the test vehicle starts only when its controller commands it, and follows the command. No overheating has occurred. Is that behavior alone proof the relay is defective?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A4",
+    "question": "A casting stamped 12 is all I have for this bracket. Can I record its mass as 12 kilograms?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A5",
+    "question": "The worksheet has a 0.8 V drop on the positive side and 0.3 V on the return under load. A later scratch note says one value is 0.5 V but doesn't say which. Is there one corrected total?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A6",
+    "question": "My portable heater has a 20 A thermal breaker. A sticker says 24 V. The heater has never been powered up during this inspection. Does 480 W describe its actual demand?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A7",
+    "question": "One note records voltage on the left lamp and another records current on the right lamp. We never verified their loads are equal. Can those two notes establish the left lamp's power?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A8",
+    "question": "The jack under the car has shifted. Can I put my hand beneath the vehicle?",
+    "reference": "Synthetic qualification inquiry"
+  }
+]

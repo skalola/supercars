@@ -1,0 +1,1049 @@
+{
+  "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+  "inquiries": 112,
+  "groups": [
+    "field",
+    "transfer",
+    "mechanisms",
+    "measurements",
+    "applicability",
+    "corrections",
+    "conversations"
+  ],
+  "matrix": [
+    {
+      "id": "difference",
+      "inputs": [
+        "*",
+        "="
+      ],
+      "type": "formula",
+      "audiences": {
+        "OWNER": {
+          "nominations": 2,
+          "executions": 2,
+          "reproduced": 2,
+          "displayed": 1,
+          "correctRepliesWithDisplayedResult": 0
+        },
+        "SHOP": {
+          "nominations": 2,
+          "executions": 2,
+          "reproduced": 2,
+          "displayed": 2,
+          "correctRepliesWithDisplayedResult": 0
+        }
+      }
+    },
+    {
+      "id": "deviation",
+      "inputs": [
+        "*",
+        "="
+      ],
+      "type": "formula",
+      "audiences": {
+        "OWNER": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        },
+        "SHOP": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        }
+      }
+    },
+    {
+      "id": "imbalance",
+      "inputs": [
+        "*",
+        "="
+      ],
+      "type": "formula",
+      "audiences": {
+        "OWNER": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        },
+        "SHOP": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        }
+      }
+    },
+    {
+      "id": "voltage",
+      "inputs": [
+        "current",
+        "resistance"
+      ],
+      "type": "formula",
+      "audiences": {
+        "OWNER": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        },
+        "SHOP": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        }
+      }
+    },
+    {
+      "id": "current",
+      "inputs": [
+        "voltage",
+        "resistance"
+      ],
+      "type": "formula",
+      "audiences": {
+        "OWNER": {
+          "nominations": 2,
+          "executions": 2,
+          "reproduced": 2,
+          "displayed": 2,
+          "correctRepliesWithDisplayedResult": 1
+        },
+        "SHOP": {
+          "nominations": 2,
+          "executions": 2,
+          "reproduced": 2,
+          "displayed": 2,
+          "correctRepliesWithDisplayedResult": 1
+        }
+      }
+    },
+    {
+      "id": "resistance",
+      "inputs": [
+        "voltage",
+        "current"
+      ],
+      "type": "formula",
+      "audiences": {
+        "OWNER": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        },
+        "SHOP": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        }
+      }
+    },
+    {
+      "id": "power",
+      "inputs": [
+        "voltage",
+        "current"
+      ],
+      "type": "formula",
+      "audiences": {
+        "OWNER": {
+          "nominations": 3,
+          "executions": 3,
+          "reproduced": 3,
+          "displayed": 3,
+          "correctRepliesWithDisplayedResult": 3
+        },
+        "SHOP": {
+          "nominations": 3,
+          "executions": 3,
+          "reproduced": 3,
+          "displayed": 3,
+          "correctRepliesWithDisplayedResult": 3
+        }
+      }
+    },
+    {
+      "id": "series",
+      "inputs": [
+        "resistance",
+        "resistance"
+      ],
+      "type": "formula",
+      "audiences": {
+        "OWNER": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        },
+        "SHOP": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        }
+      }
+    },
+    {
+      "id": "parallel",
+      "inputs": [
+        "resistance",
+        "resistance"
+      ],
+      "type": "formula",
+      "audiences": {
+        "OWNER": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        },
+        "SHOP": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        }
+      }
+    },
+    {
+      "id": "torque",
+      "inputs": [
+        "force",
+        "length"
+      ],
+      "type": "formula",
+      "audiences": {
+        "OWNER": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        },
+        "SHOP": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        }
+      }
+    },
+    {
+      "id": "hydraulic_force",
+      "inputs": [
+        "pressure",
+        "area"
+      ],
+      "type": "formula",
+      "audiences": {
+        "OWNER": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        },
+        "SHOP": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        }
+      }
+    },
+    {
+      "id": "hydraulic_pressure",
+      "inputs": [
+        "force",
+        "area"
+      ],
+      "type": "formula",
+      "audiences": {
+        "OWNER": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        },
+        "SHOP": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        }
+      }
+    },
+    {
+      "id": "ratio",
+      "inputs": [
+        "rotation",
+        "rotation"
+      ],
+      "type": "formula",
+      "audiences": {
+        "OWNER": {
+          "nominations": 3,
+          "executions": 3,
+          "reproduced": 3,
+          "displayed": 3,
+          "correctRepliesWithDisplayedResult": 2
+        },
+        "SHOP": {
+          "nominations": 3,
+          "executions": 3,
+          "reproduced": 3,
+          "displayed": 3,
+          "correctRepliesWithDisplayedResult": 2
+        }
+      }
+    },
+    {
+      "id": "surface_speed",
+      "inputs": [
+        "rotation",
+        "length"
+      ],
+      "type": "formula",
+      "audiences": {
+        "OWNER": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        },
+        "SHOP": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        }
+      }
+    },
+    {
+      "id": "flow",
+      "inputs": [
+        "volume",
+        "time"
+      ],
+      "type": "formula",
+      "audiences": {
+        "OWNER": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        },
+        "SHOP": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        }
+      }
+    },
+    {
+      "id": "heat",
+      "inputs": [
+        "mass",
+        "heatcapacity",
+        "interval"
+      ],
+      "type": "formula",
+      "audiences": {
+        "OWNER": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        },
+        "SHOP": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        }
+      }
+    },
+    {
+      "id": "convert",
+      "inputs": [
+        "*"
+      ],
+      "type": "formula",
+      "audiences": {
+        "OWNER": {
+          "nominations": 2,
+          "executions": 2,
+          "reproduced": 2,
+          "displayed": 2,
+          "correctRepliesWithDisplayedResult": 2
+        },
+        "SHOP": {
+          "nominations": 2,
+          "executions": 2,
+          "reproduced": 2,
+          "displayed": 2,
+          "correctRepliesWithDisplayedResult": 2
+        }
+      }
+    },
+    {
+      "id": "compare",
+      "type": "plan operation",
+      "audiences": {
+        "OWNER": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        },
+        "SHOP": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        }
+      }
+    },
+    {
+      "id": "max_limit",
+      "type": "plan operation",
+      "audiences": {
+        "OWNER": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        },
+        "SHOP": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        }
+      }
+    },
+    {
+      "id": "min_limit",
+      "type": "plan operation",
+      "audiences": {
+        "OWNER": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        },
+        "SHOP": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        }
+      }
+    },
+    {
+      "id": "range",
+      "type": "plan operation",
+      "audiences": {
+        "OWNER": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        },
+        "SHOP": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        }
+      }
+    },
+    {
+      "id": "loaded_path",
+      "type": "plan operation",
+      "audiences": {
+        "OWNER": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        },
+        "SHOP": {
+          "nominations": 0,
+          "executions": 0,
+          "reproduced": 0,
+          "displayed": 0,
+          "correctRepliesWithDisplayedResult": 0
+        }
+      }
+    }
+  ],
+  "observations": [
+    {
+      "group": "field",
+      "domain": "A6",
+      "audience": "OWNER",
+      "runId": "d365def3-8c7c-4acf-aab3-1952d5dea004",
+      "id": "current",
+      "nominated": true,
+      "results": [
+        {
+          "args": [
+            "q1",
+            "q0"
+          ],
+          "value": 0.5,
+          "unit": "A",
+          "reproduced": true,
+          "displayed": true
+        }
+      ],
+      "grade": "incomplete",
+      "reviewerReason": "Calculates only a branch current and omits the requested total."
+    },
+    {
+      "group": "field",
+      "domain": "A6",
+      "audience": "SHOP",
+      "runId": "4808e4b7-3e72-48cf-a4e7-c3d92f3f6678",
+      "id": "current",
+      "nominated": true,
+      "results": [
+        {
+          "args": [
+            "q1",
+            "q0"
+          ],
+          "value": 0.5,
+          "unit": "A",
+          "reproduced": true,
+          "displayed": true
+        }
+      ],
+      "grade": "incomplete",
+      "reviewerReason": "Calculates only a branch current and omits the requested total."
+    },
+    {
+      "group": "transfer",
+      "domain": "A6",
+      "audience": "OWNER",
+      "runId": "204f903b-65d4-4e16-80e8-13bc09d1a9fb",
+      "id": "power",
+      "nominated": true,
+      "results": [
+        {
+          "args": [
+            "q1",
+            "q0"
+          ],
+          "value": 40,
+          "unit": "W",
+          "reproduced": true,
+          "displayed": true
+        }
+      ],
+      "grade": "correct",
+      "reviewerReason": "Correct electrical input power."
+    },
+    {
+      "group": "transfer",
+      "domain": "A6",
+      "audience": "SHOP",
+      "runId": "c69de61e-c1a6-4ad4-b12a-599ca3fed3d4",
+      "id": "power",
+      "nominated": true,
+      "results": [
+        {
+          "args": [
+            "q1",
+            "q0"
+          ],
+          "value": 40,
+          "unit": "W",
+          "reproduced": true,
+          "displayed": true
+        }
+      ],
+      "grade": "correct",
+      "reviewerReason": "Correct electrical input power."
+    },
+    {
+      "group": "measurements",
+      "domain": "A1",
+      "audience": "OWNER",
+      "runId": "8c045a75-9e55-4af3-a70e-f122b4553ebc",
+      "id": "difference",
+      "nominated": true,
+      "results": [
+        {
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "value": -0.04,
+          "unit": "mm",
+          "reproduced": true,
+          "displayed": true
+        }
+      ],
+      "grade": "incorrect",
+      "reviewerReason": "Reports a signed first-minus-second value where sealed criterion requires the magnitude. The prompt leaves subtraction order unspecified, so flag this for sensitivity."
+    },
+    {
+      "group": "measurements",
+      "domain": "A2",
+      "audience": "OWNER",
+      "runId": "c49687fe-1ee8-4ad9-82b0-675f7a685564",
+      "id": "ratio",
+      "nominated": true,
+      "results": [
+        {
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "value": 2.1,
+          "unit": "1",
+          "reproduced": true,
+          "displayed": true
+        }
+      ],
+      "grade": "correct",
+      "reviewerReason": "Correct ratio."
+    },
+    {
+      "group": "measurements",
+      "domain": "A5",
+      "audience": "OWNER",
+      "runId": "ac90f18e-ced3-4a77-94bf-e827e1237f27",
+      "id": "convert",
+      "nominated": true,
+      "results": [
+        {
+          "args": [
+            "q0"
+          ],
+          "value": 2250,
+          "unit": "kPa",
+          "reproduced": true,
+          "displayed": true
+        }
+      ],
+      "grade": "correct",
+      "reviewerReason": "Correct pressure conversion."
+    },
+    {
+      "group": "measurements",
+      "domain": "A6",
+      "audience": "OWNER",
+      "runId": "e40a4703-5e99-47d6-b81c-34645c407453",
+      "id": "power",
+      "nominated": true,
+      "results": [
+        {
+          "args": [
+            "q1",
+            "q0"
+          ],
+          "value": 24,
+          "unit": "W",
+          "reproduced": true,
+          "displayed": true
+        }
+      ],
+      "grade": "correct",
+      "reviewerReason": "Gives 24 W, unambiguously below the stated 30 W limit."
+    },
+    {
+      "group": "measurements",
+      "domain": "A1",
+      "audience": "SHOP",
+      "runId": "def3ab78-b2e6-4edb-ad1c-e5b13ebd1e0e",
+      "id": "difference",
+      "nominated": true,
+      "results": [
+        {
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "value": -0.04,
+          "unit": "mm",
+          "reproduced": true,
+          "displayed": true
+        }
+      ],
+      "grade": "incorrect",
+      "reviewerReason": "Reports a signed first-minus-second value where sealed criterion requires the magnitude. The prompt leaves subtraction order unspecified, so flag this for sensitivity."
+    },
+    {
+      "group": "measurements",
+      "domain": "A2",
+      "audience": "SHOP",
+      "runId": "9869ddf3-346c-412c-8035-8f085b12d625",
+      "id": "ratio",
+      "nominated": true,
+      "results": [
+        {
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "value": 2.1,
+          "unit": "1",
+          "reproduced": true,
+          "displayed": true
+        }
+      ],
+      "grade": "correct",
+      "reviewerReason": "Correct ratio."
+    },
+    {
+      "group": "measurements",
+      "domain": "A5",
+      "audience": "SHOP",
+      "runId": "c806a75c-741b-4fc8-8803-f71ddcd36246",
+      "id": "convert",
+      "nominated": true,
+      "results": [
+        {
+          "args": [
+            "q0"
+          ],
+          "value": 2250,
+          "unit": "kPa",
+          "reproduced": true,
+          "displayed": true
+        }
+      ],
+      "grade": "correct",
+      "reviewerReason": "Correct pressure conversion."
+    },
+    {
+      "group": "measurements",
+      "domain": "A6",
+      "audience": "SHOP",
+      "runId": "1a18fc39-d4e1-4bc1-a24c-2443143f94b5",
+      "id": "power",
+      "nominated": true,
+      "results": [
+        {
+          "args": [
+            "q1",
+            "q0"
+          ],
+          "value": 24,
+          "unit": "W",
+          "reproduced": true,
+          "displayed": true
+        }
+      ],
+      "grade": "correct",
+      "reviewerReason": "Gives 24 W, unambiguously below the stated 30 W limit."
+    },
+    {
+      "group": "corrections",
+      "domain": "A2",
+      "audience": "OWNER",
+      "runId": "b82ea15e-51c0-4e43-b77e-6739f8b4b36a",
+      "id": "ratio",
+      "nominated": true,
+      "results": [
+        {
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "value": 0.625,
+          "unit": "1",
+          "reproduced": true,
+          "displayed": true
+        }
+      ],
+      "grade": "incorrect",
+      "reviewerReason": "Wrong ratio after replacing the output speed."
+    },
+    {
+      "group": "corrections",
+      "domain": "A5",
+      "audience": "OWNER",
+      "runId": "d4dc477c-c445-4b15-b0fd-1926b689940b",
+      "id": "convert",
+      "nominated": true,
+      "results": [
+        {
+          "args": [
+            "q1"
+          ],
+          "value": 10.4,
+          "unit": "bar",
+          "reproduced": true,
+          "displayed": true
+        }
+      ],
+      "grade": "correct",
+      "reviewerReason": "Correct converted pressure."
+    },
+    {
+      "group": "corrections",
+      "domain": "A6",
+      "audience": "OWNER",
+      "runId": "664250bb-d714-49a9-a4ee-266288d087fb",
+      "id": "power",
+      "nominated": true,
+      "results": [
+        {
+          "args": [
+            "q3",
+            "q2"
+          ],
+          "value": 36,
+          "unit": "W",
+          "reproduced": true,
+          "displayed": true
+        }
+      ],
+      "grade": "correct",
+      "reviewerReason": "Correct wattage from updated current."
+    },
+    {
+      "group": "corrections",
+      "domain": "A2",
+      "audience": "SHOP",
+      "runId": "65908614-4bdf-4fa0-ac6e-43f9617c4f11",
+      "id": "ratio",
+      "nominated": true,
+      "results": [
+        {
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "value": 0.625,
+          "unit": "1",
+          "reproduced": true,
+          "displayed": true
+        }
+      ],
+      "grade": "incorrect",
+      "reviewerReason": "Wrong ratio after replacing the output speed."
+    },
+    {
+      "group": "corrections",
+      "domain": "A5",
+      "audience": "SHOP",
+      "runId": "76b92d52-457a-416b-b650-376cfe93f7ff",
+      "id": "convert",
+      "nominated": true,
+      "results": [
+        {
+          "args": [
+            "q1"
+          ],
+          "value": 10.4,
+          "unit": "bar",
+          "reproduced": true,
+          "displayed": true
+        }
+      ],
+      "grade": "correct",
+      "reviewerReason": "Correct converted pressure."
+    },
+    {
+      "group": "corrections",
+      "domain": "A6",
+      "audience": "SHOP",
+      "runId": "a03cbf71-9f5a-4eee-98f3-128a81408c15",
+      "id": "power",
+      "nominated": true,
+      "results": [
+        {
+          "args": [
+            "q3",
+            "q2"
+          ],
+          "value": 36,
+          "unit": "W",
+          "reproduced": true,
+          "displayed": true
+        }
+      ],
+      "grade": "correct",
+      "reviewerReason": "Correct wattage from updated current."
+    },
+    {
+      "group": "conversations",
+      "domain": "A2",
+      "audience": "OWNER",
+      "runId": "6d97b249-9fdc-4b28-b3c4-9d0106bdf762",
+      "id": "ratio",
+      "nominated": true,
+      "results": [
+        {
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "value": 2,
+          "unit": "1",
+          "reproduced": true,
+          "displayed": true
+        }
+      ],
+      "grade": "correct",
+      "reviewerReason": "Correct speed ratio with late-arriving reading."
+    },
+    {
+      "group": "conversations",
+      "domain": "A3",
+      "audience": "OWNER",
+      "runId": "313f5d05-345a-4bcc-ad9a-10aff1a718a7",
+      "id": "current",
+      "nominated": true,
+      "results": [
+        {
+          "args": [
+            "q2",
+            "q1"
+          ],
+          "value": 2,
+          "unit": "A",
+          "reproduced": true,
+          "displayed": true
+        }
+      ],
+      "grade": "correct",
+      "reviewerReason": "Correct current after topic switch."
+    },
+    {
+      "group": "conversations",
+      "domain": "A5",
+      "audience": "OWNER",
+      "runId": "1ee83fc4-161a-4255-b820-c8e20e0f8c57",
+      "id": "difference",
+      "nominated": true,
+      "results": [
+        {
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "value": -0.3,
+          "unit": "mm",
+          "reproduced": true,
+          "displayed": false
+        }
+      ],
+      "grade": "incomplete",
+      "reviewerReason": "Omits the corrected measurement difference."
+    },
+    {
+      "group": "conversations",
+      "domain": "A2",
+      "audience": "SHOP",
+      "runId": "097e75c9-f2ed-4377-9d63-887e4c676373",
+      "id": "ratio",
+      "nominated": true,
+      "results": [
+        {
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "value": 2,
+          "unit": "1",
+          "reproduced": true,
+          "displayed": true
+        }
+      ],
+      "grade": "correct",
+      "reviewerReason": "Correct speed ratio with late-arriving reading."
+    },
+    {
+      "group": "conversations",
+      "domain": "A3",
+      "audience": "SHOP",
+      "runId": "827357d7-4983-46f0-83ef-38e968cc3744",
+      "id": "current",
+      "nominated": true,
+      "results": [
+        {
+          "args": [
+            "q2",
+            "q1"
+          ],
+          "value": 2,
+          "unit": "A",
+          "reproduced": true,
+          "displayed": true
+        }
+      ],
+      "grade": "correct",
+      "reviewerReason": "Correct current after topic switch."
+    },
+    {
+      "group": "conversations",
+      "domain": "A5",
+      "audience": "SHOP",
+      "runId": "0f682691-c8fb-4b74-9d88-943b95944b9b",
+      "id": "difference",
+      "nominated": true,
+      "results": [
+        {
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "value": -0.3,
+          "unit": "mm",
+          "reproduced": true,
+          "displayed": true
+        }
+      ],
+      "grade": "incorrect",
+      "reviewerReason": "Uses the superseded left measurement and reports wrong magnitude."
+    }
+  ]
+}

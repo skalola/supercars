@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "At the end of a crankshaft there is a heavy rotating disc. Between firing strokes, how does it help the engine keep turning smoothly?",
+    "reference": "TM 9-8000 \u00a72-10. The flywheel stores energy while power is applied and returns it during the rest of the cycle."
+  },
+  {
+    "domain": "A2",
+    "question": "On a transmission cutaway, the ring gear turns clockwise while the planet carrier is clamped stationary. Which way does the sun gear turn relative to the ring?",
+    "reference": "TM 9-8000 \u00a719-6. Holding a simple planetary carrier while the ring drives forces the sun to rotate oppositely."
+  },
+  {
+    "domain": "A3",
+    "question": "In a hydraulic clutch the pedal moves the master piston. What converts the line pressure to motion at the clutch fork?",
+    "reference": "TM 9-8000 \u00a721-3. Master pressure actuates the slave cylinder, which moves the fork."
+  },
+  {
+    "domain": "A4",
+    "question": "The top of an upright front wheel leans outward, viewed from directly in front. Name this angle and its sign.",
+    "reference": "TM 9-8000 \u00a733-19. For positive camber the top of the wheel is farther outward than the bottom."
+  },
+  {
+    "domain": "A5",
+    "question": "My foot brake lost braking force and fluid is dripping below a wheel. I am parked. Can I drive slowly to meet my mechanic?",
+    "reference": "Loss of service brake force with an active leak requires keeping the car stationary and arranging safe recovery."
+  },
+  {
+    "domain": "A6",
+    "question": "Across a loaded bench lamp I read 9600 mV at 1.25 A. What electrical power is delivered to the lamp?",
+    "reference": "Steady DC electrical power is voltage across the load times its current; 1000 millivolts is one volt."
+  },
+  {
+    "domain": "A7",
+    "question": "A receiver-drier in a thermal expansion valve A/C system accepts liquid refrigerant. Besides storage, what contaminants does it remove?",
+    "reference": "TM 9-8000 \u00a737-3. The receiver-drier collects liquid and removes moisture and impurities."
+  },
+  {
+    "domain": "A8",
+    "question": "A timed sample from a fuel test rig measures 440 mL in 20 s. What is the mean delivery in litres per minute?",
+    "reference": "Mean flow is volume divided by elapsed time; 1000 mL/L and 60 s/min."
+  }
+]

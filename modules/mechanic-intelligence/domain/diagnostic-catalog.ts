@@ -1,4 +1,5 @@
-export const DIAGNOSTIC_CODE_PATTERN = /^[PBCU][0-3][0-9A-F]{3}$/;
+export const diagnosticCodeToken = "[PBCU][0-3][0-9A-F]{3}";
+export const DIAGNOSTIC_CODE_PATTERN = new RegExp(`^${diagnosticCodeToken}$`);
 export const MAX_DIAGNOSTIC_CODES = 8;
 
 export type CatalogCodeEntry = { title: string; scope: "GENERIC" } | { title: string; scope: "MAKE"; make: string };

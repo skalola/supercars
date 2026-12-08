@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "A 6 ohm test load has 18 V DC across its two terminals. How many amperes flow through it?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A2",
+    "question": "An actuator receives 15 V while drawing 0.8 A. How much electrical power is being delivered at that operating point?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A3",
+    "question": "The wheel test rig covers 72 m in a steady 8 s sample. What is the average linear speed in m/s?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A4",
+    "question": "An ideal hydraulic cylinder has a 6 cm² effective area. The actual pressure difference across it is 200 kPa. What net force does that create?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A5",
+    "question": "At steady idle I caught 160 mL of fuel in 12 seconds. What volume flow is that in litres per minute?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A6",
+    "question": "The input and output shafts were at 2500 rpm and 1000 rpm in the very same steady frame. What was the input/output speed ratio?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A7",
+    "question": "A test pump is rated at 80 W electrical input. Can that alone determine its hydraulic pressure rise?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A8",
+    "question": "A technician gives only a lever length of 0.2 m, with no applied force or direction. Is actual torque known?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  }
+]

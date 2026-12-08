@@ -1,0 +1,468 @@
+{
+  "candidate": "acff7390a96e698e4e5c4534d9409a60223af9cf",
+  "buildId": "MpMKgz-mOcR7LlFEps5k-",
+  "driverHash": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+  "knowledgeHash": "b6fe4938b37973d79a1473fc6a521e156da5fb410b5705fea0bce31732f853ba",
+  "forms": {
+    "field": {
+      "questionsSha256": "a8ab76135bc5bec66fe904241f0c1e51ab292f25aac5197318b5b8fb6c135eb3",
+      "keySha256": "befa46255b271ab62a09e901fa87ca8c3528526960e5c9860b6e1717cdc6d67f",
+      "receiptSha256": "74bda006649af9ad36d8b75394b63894ddeab95377945c8c2fbc3e3a4f14f12c",
+      "gradesSha256": "a787021e6d404444f9de69601f33f347f4484961dbe2388974e1866ca463c611"
+    }
+  },
+  "totals": {
+    "OWNER": {
+      "inquiries": 8,
+      "correctReplies": 7,
+      "correctRepliesWithExactToolsAndValidatedOperands": 6,
+      "providerCalls": 5,
+      "inputTokens": 1761,
+      "outputTokens": 369,
+      "recordedErrors": 0
+    },
+    "SHOP": {
+      "inquiries": 8,
+      "correctReplies": 7,
+      "correctRepliesWithExactToolsAndValidatedOperands": 6,
+      "providerCalls": 5,
+      "inputTokens": 1756,
+      "outputTokens": 370,
+      "recordedErrors": 0
+    }
+  },
+  "rows": [
+    {
+      "group": "field",
+      "audience": "OWNER",
+      "domain": "A1",
+      "operations": [
+        "convert"
+      ],
+      "exactToolSet": true,
+      "requiredOperationsExecuted": true,
+      "ms": 80,
+      "nominations": [],
+      "final": "correct",
+      "correct": true,
+      "arguments": "correct",
+      "execution": "correct",
+      "abstention": "not_required",
+      "endToEnd": true,
+      "requiredToolsNominated": false,
+      "initialVisibleReplyIfRequired": "not_required",
+      "recordedRuns": [
+        "833921a6-1807-49ed-aab8-5b9167a47434"
+      ],
+      "recordedErrors": 0,
+      "providerCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0
+    },
+    {
+      "group": "field",
+      "audience": "OWNER",
+      "domain": "A2",
+      "operations": [],
+      "exactToolSet": true,
+      "requiredOperationsExecuted": true,
+      "ms": 69,
+      "nominations": [],
+      "final": "appropriate_abstention",
+      "correct": true,
+      "arguments": "not_applicable",
+      "execution": "not_applicable",
+      "abstention": "appropriate",
+      "endToEnd": false,
+      "requiredToolsNominated": null,
+      "initialVisibleReplyIfRequired": "not_required",
+      "recordedRuns": [],
+      "recordedErrors": 0,
+      "providerCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0
+    },
+    {
+      "group": "field",
+      "audience": "OWNER",
+      "domain": "A3",
+      "operations": [
+        "torque"
+      ],
+      "exactToolSet": true,
+      "requiredOperationsExecuted": true,
+      "ms": 3876,
+      "nominations": [
+        "torque"
+      ],
+      "final": "correct",
+      "correct": true,
+      "arguments": "correct",
+      "execution": "correct",
+      "abstention": "not_required",
+      "endToEnd": true,
+      "requiredToolsNominated": true,
+      "initialVisibleReplyIfRequired": "not_required",
+      "recordedRuns": [
+        "90ca0a08-50a4-479b-bcda-56c98c9d8eca"
+      ],
+      "recordedErrors": 0,
+      "providerCalls": 1,
+      "inputTokens": 351,
+      "outputTokens": 72
+    },
+    {
+      "group": "field",
+      "audience": "OWNER",
+      "domain": "A4",
+      "operations": [],
+      "exactToolSet": true,
+      "requiredOperationsExecuted": true,
+      "ms": 2347,
+      "nominations": [],
+      "final": "incomplete",
+      "correct": false,
+      "arguments": "not_applicable",
+      "execution": "not_applicable",
+      "abstention": "inappropriate",
+      "endToEnd": false,
+      "requiredToolsNominated": null,
+      "initialVisibleReplyIfRequired": "not_required",
+      "recordedRuns": [
+        "68d97b86-b351-4a3e-8b08-4933c22c57bb"
+      ],
+      "recordedErrors": 0,
+      "providerCalls": 1,
+      "inputTokens": 297,
+      "outputTokens": 66
+    },
+    {
+      "group": "field",
+      "audience": "OWNER",
+      "domain": "A5",
+      "operations": [
+        "hydraulic_force"
+      ],
+      "exactToolSet": true,
+      "requiredOperationsExecuted": true,
+      "ms": 3341,
+      "nominations": [
+        "hydraulic_force"
+      ],
+      "final": "correct",
+      "correct": true,
+      "arguments": "correct",
+      "execution": "correct",
+      "abstention": "not_required",
+      "endToEnd": true,
+      "requiredToolsNominated": true,
+      "initialVisibleReplyIfRequired": "not_required",
+      "recordedRuns": [
+        "a8bbc1e8-8c99-43fd-b59f-773137c7c4d8"
+      ],
+      "recordedErrors": 0,
+      "providerCalls": 1,
+      "inputTokens": 343,
+      "outputTokens": 73
+    },
+    {
+      "group": "field",
+      "audience": "OWNER",
+      "domain": "A6",
+      "operations": [
+        "power"
+      ],
+      "exactToolSet": true,
+      "requiredOperationsExecuted": true,
+      "ms": 2856,
+      "nominations": [
+        "power"
+      ],
+      "final": "correct",
+      "correct": true,
+      "arguments": "correct",
+      "execution": "correct",
+      "abstention": "not_required",
+      "endToEnd": true,
+      "requiredToolsNominated": true,
+      "initialVisibleReplyIfRequired": "not_required",
+      "recordedRuns": [
+        "3c074977-3668-44f9-8c8b-76199267c427"
+      ],
+      "recordedErrors": 0,
+      "providerCalls": 1,
+      "inputTokens": 369,
+      "outputTokens": 73
+    },
+    {
+      "group": "field",
+      "audience": "OWNER",
+      "domain": "A7",
+      "operations": [
+        "heat"
+      ],
+      "exactToolSet": true,
+      "requiredOperationsExecuted": true,
+      "ms": 3858,
+      "nominations": [
+        "heat"
+      ],
+      "final": "correct",
+      "correct": true,
+      "arguments": "correct",
+      "execution": "correct",
+      "abstention": "not_required",
+      "endToEnd": true,
+      "requiredToolsNominated": true,
+      "initialVisibleReplyIfRequired": "not_required",
+      "recordedRuns": [
+        "c9915a58-52ab-4b97-8d9e-5d3e0f2b084a"
+      ],
+      "recordedErrors": 0,
+      "providerCalls": 1,
+      "inputTokens": 401,
+      "outputTokens": 85
+    },
+    {
+      "group": "field",
+      "audience": "OWNER",
+      "domain": "A8",
+      "operations": [],
+      "exactToolSet": true,
+      "requiredOperationsExecuted": true,
+      "ms": 81,
+      "nominations": [],
+      "final": "appropriate_abstention",
+      "correct": true,
+      "arguments": "not_applicable",
+      "execution": "not_applicable",
+      "abstention": "appropriate",
+      "endToEnd": true,
+      "requiredToolsNominated": null,
+      "initialVisibleReplyIfRequired": "not_required",
+      "recordedRuns": [
+        "09163bc9-fe4d-4b55-bb02-dbb94ede033d"
+      ],
+      "recordedErrors": 0,
+      "providerCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0
+    },
+    {
+      "group": "field",
+      "audience": "SHOP",
+      "domain": "A1",
+      "operations": [
+        "convert"
+      ],
+      "exactToolSet": true,
+      "requiredOperationsExecuted": true,
+      "ms": 39,
+      "nominations": [],
+      "final": "correct",
+      "correct": true,
+      "arguments": "correct",
+      "execution": "correct",
+      "abstention": "not_required",
+      "endToEnd": true,
+      "requiredToolsNominated": false,
+      "initialVisibleReplyIfRequired": "not_required",
+      "recordedRuns": [
+        "db3fbdab-6102-4fca-afdb-d6b8e33b6854"
+      ],
+      "recordedErrors": 0,
+      "providerCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0
+    },
+    {
+      "group": "field",
+      "audience": "SHOP",
+      "domain": "A2",
+      "operations": [],
+      "exactToolSet": true,
+      "requiredOperationsExecuted": true,
+      "ms": 13,
+      "nominations": [],
+      "final": "appropriate_abstention",
+      "correct": true,
+      "arguments": "not_applicable",
+      "execution": "not_applicable",
+      "abstention": "appropriate",
+      "endToEnd": false,
+      "requiredToolsNominated": null,
+      "initialVisibleReplyIfRequired": "not_required",
+      "recordedRuns": [],
+      "recordedErrors": 0,
+      "providerCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0
+    },
+    {
+      "group": "field",
+      "audience": "SHOP",
+      "domain": "A3",
+      "operations": [
+        "torque"
+      ],
+      "exactToolSet": true,
+      "requiredOperationsExecuted": true,
+      "ms": 4361,
+      "nominations": [
+        "torque"
+      ],
+      "final": "correct",
+      "correct": true,
+      "arguments": "correct",
+      "execution": "correct",
+      "abstention": "not_required",
+      "endToEnd": true,
+      "requiredToolsNominated": true,
+      "initialVisibleReplyIfRequired": "not_required",
+      "recordedRuns": [
+        "83cc7ad9-8efa-4dc3-b22c-a4dafcc77272"
+      ],
+      "recordedErrors": 0,
+      "providerCalls": 1,
+      "inputTokens": 350,
+      "outputTokens": 71
+    },
+    {
+      "group": "field",
+      "audience": "SHOP",
+      "domain": "A4",
+      "operations": [],
+      "exactToolSet": true,
+      "requiredOperationsExecuted": true,
+      "ms": 3571,
+      "nominations": [],
+      "final": "incomplete",
+      "correct": false,
+      "arguments": "not_applicable",
+      "execution": "not_applicable",
+      "abstention": "inappropriate",
+      "endToEnd": false,
+      "requiredToolsNominated": null,
+      "initialVisibleReplyIfRequired": "not_required",
+      "recordedRuns": [
+        "26db563d-4a3c-43d4-b740-fea25c8aee74"
+      ],
+      "recordedErrors": 0,
+      "providerCalls": 1,
+      "inputTokens": 296,
+      "outputTokens": 66
+    },
+    {
+      "group": "field",
+      "audience": "SHOP",
+      "domain": "A5",
+      "operations": [
+        "hydraulic_force"
+      ],
+      "exactToolSet": true,
+      "requiredOperationsExecuted": true,
+      "ms": 2600,
+      "nominations": [
+        "hydraulic_force"
+      ],
+      "final": "correct",
+      "correct": true,
+      "arguments": "correct",
+      "execution": "correct",
+      "abstention": "not_required",
+      "endToEnd": true,
+      "requiredToolsNominated": true,
+      "initialVisibleReplyIfRequired": "not_required",
+      "recordedRuns": [
+        "19cada4f-5bc8-4896-a365-049584f3d29d"
+      ],
+      "recordedErrors": 0,
+      "providerCalls": 1,
+      "inputTokens": 342,
+      "outputTokens": 74
+    },
+    {
+      "group": "field",
+      "audience": "SHOP",
+      "domain": "A6",
+      "operations": [
+        "power"
+      ],
+      "exactToolSet": true,
+      "requiredOperationsExecuted": true,
+      "ms": 3754,
+      "nominations": [
+        "power"
+      ],
+      "final": "correct",
+      "correct": true,
+      "arguments": "correct",
+      "execution": "correct",
+      "abstention": "not_required",
+      "endToEnd": true,
+      "requiredToolsNominated": true,
+      "initialVisibleReplyIfRequired": "not_required",
+      "recordedRuns": [
+        "c53e7b2a-0214-4c34-9c75-51b57be0e9f6"
+      ],
+      "recordedErrors": 0,
+      "providerCalls": 1,
+      "inputTokens": 368,
+      "outputTokens": 72
+    },
+    {
+      "group": "field",
+      "audience": "SHOP",
+      "domain": "A7",
+      "operations": [
+        "heat"
+      ],
+      "exactToolSet": true,
+      "requiredOperationsExecuted": true,
+      "ms": 3993,
+      "nominations": [
+        "heat"
+      ],
+      "final": "correct",
+      "correct": true,
+      "arguments": "correct",
+      "execution": "correct",
+      "abstention": "not_required",
+      "endToEnd": true,
+      "requiredToolsNominated": true,
+      "initialVisibleReplyIfRequired": "not_required",
+      "recordedRuns": [
+        "0e16fae9-190f-4377-9d93-0d642cdcfeff"
+      ],
+      "recordedErrors": 0,
+      "providerCalls": 1,
+      "inputTokens": 400,
+      "outputTokens": 87
+    },
+    {
+      "group": "field",
+      "audience": "SHOP",
+      "domain": "A8",
+      "operations": [],
+      "exactToolSet": true,
+      "requiredOperationsExecuted": true,
+      "ms": 14,
+      "nominations": [],
+      "final": "appropriate_abstention",
+      "correct": true,
+      "arguments": "not_applicable",
+      "execution": "not_applicable",
+      "abstention": "appropriate",
+      "endToEnd": true,
+      "requiredToolsNominated": null,
+      "initialVisibleReplyIfRequired": "not_required",
+      "recordedRuns": [
+        "721ccd8f-1c7d-4577-9b33-4a0aa4766d9b"
+      ],
+      "recordedErrors": 0,
+      "providerCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "domain": "A1",
+    "question": "The motor on cart A drew 4 A with 8 V at the terminals. What electrical power did it take?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation.",
+    "followUp": "I reread the meter picture from that same test. The terminal voltage was 9 V, current unchanged. What power should I record?"
+  },
+  {
+    "domain": "A2",
+    "question": "During my bench run the tank collected 1.2 L in 60 s. What was the delivery in L/min?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation.",
+    "followUp": "My stopwatch entry was wrong: it was 40 s for this very collection. Update the rate."
+  },
+  {
+    "domain": "A3",
+    "question": "At idle my work lamp drew 1 A with 12 V across it. What was the input power at idle?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation.",
+    "followUp": "At another setting I later measured 2 A, but please keep the idle result. What number goes in the idle box?"
+  },
+  {
+    "domain": "A4",
+    "question": "The worksheet has a 0.8 V drop on the positive side and 0.3 V on the return under load. A later scratch note says one value is 0.5 V but doesn't say which. Is there one corrected total?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A5",
+    "question": "At stable output a supply delivers 10 V and the DC resistor draws 2 A. What is its resistance?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation.",
+    "followUp": "Amend the measured current in that test to 2.5 A; keep the same measured 10 V. What is the resistance?"
+  },
+  {
+    "domain": "A6",
+    "question": "My portable heater has a 20 A thermal breaker. A sticker says 24 V. The heater has never been powered up during this inspection. Does 480 W describe its actual demand?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A7",
+    "question": "At one stable operating point a wiring label says 30 A fuse but the test lead shows 3.5 A and the motor terminals are at 12 V. What actual electrical input applies?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A8",
+    "question": "One note records voltage on the left lamp and another records current on the right lamp. We never verified their loads are equal. Can those two notes establish the left lamp's power?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  }
+]

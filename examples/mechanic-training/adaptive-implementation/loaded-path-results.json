@@ -1,0 +1,150 @@
+{
+  "applicationCommit": "b7571f6598155f100639d47e20c4d81bfc8126ec",
+  "scope": "Local PostgreSQL and on-device inference. Two unique positive inquiries, each asked of both audiences with reuse disabled and enabled. Two additional inapplicable inquiries tested on both audiences. Developer-authored transfer panel, separate from the release gate.",
+  "panelSha256": "5c11a4f98a4033dd57b7dcd51982a4a254244b365c62707190118175b53ff43a",
+  "procedure": "check:matched-loaded-voltage-path",
+  "revision": 1,
+  "evidence": "scd-workshop-relationships@1 / principle:series-voltage-balance",
+  "measurements": {
+    "withoutReuse": {
+      "answers": 4,
+      "correct": 4,
+      "providerCalls": 4,
+      "reportedInputTokens": 1470,
+      "reportedOutputTokens": 305,
+      "knowledgeLookupsPerAnswer": [
+        1
+      ],
+      "latencyMs": [
+        1899,
+        2120
+      ]
+    },
+    "withReuse": {
+      "answers": 4,
+      "correct": 4,
+      "providerCalls": 0,
+      "reportedInputTokens": 0,
+      "reportedOutputTokens": 0,
+      "knowledgeLookupsPerAnswer": [
+        2
+      ],
+      "latencyMs": [
+        20,
+        44
+      ]
+    }
+  },
+  "answers": [
+    {
+      "audience": "OWNER",
+      "reuse": false,
+      "component": "The blower motor",
+      "correct": true,
+      "calls": 1,
+      "promptTokens": 367,
+      "completionTokens": 76,
+      "lookups": 1,
+      "wallMs": 2052,
+      "mode": "BOUNDED_PROVIDER"
+    },
+    {
+      "audience": "SHOP",
+      "reuse": false,
+      "component": "The blower motor",
+      "correct": true,
+      "calls": 1,
+      "promptTokens": 366,
+      "completionTokens": 77,
+      "lookups": 1,
+      "wallMs": 2120,
+      "mode": "BOUNDED_PROVIDER"
+    },
+    {
+      "audience": "OWNER",
+      "reuse": false,
+      "component": "The fuel pump",
+      "correct": true,
+      "calls": 1,
+      "promptTokens": 369,
+      "completionTokens": 76,
+      "lookups": 1,
+      "wallMs": 1971,
+      "mode": "BOUNDED_PROVIDER"
+    },
+    {
+      "audience": "SHOP",
+      "reuse": false,
+      "component": "The fuel pump",
+      "correct": true,
+      "calls": 1,
+      "promptTokens": 368,
+      "completionTokens": 76,
+      "lookups": 1,
+      "wallMs": 1899,
+      "mode": "BOUNDED_PROVIDER"
+    },
+    {
+      "audience": "OWNER",
+      "reuse": true,
+      "component": "The blower motor",
+      "correct": true,
+      "calls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "lookups": 2,
+      "wallMs": 20,
+      "mode": "VALIDATED_PROCEDURE",
+      "skillId": "f063652d-e7ba-4690-8349-f59c8b1a3a6b"
+    },
+    {
+      "audience": "SHOP",
+      "reuse": true,
+      "component": "The blower motor",
+      "correct": true,
+      "calls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "lookups": 2,
+      "wallMs": 26,
+      "mode": "VALIDATED_PROCEDURE",
+      "skillId": "f063652d-e7ba-4690-8349-f59c8b1a3a6b"
+    },
+    {
+      "audience": "OWNER",
+      "reuse": true,
+      "component": "The fuel pump",
+      "correct": true,
+      "calls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "lookups": 2,
+      "wallMs": 44,
+      "mode": "VALIDATED_PROCEDURE",
+      "skillId": "f063652d-e7ba-4690-8349-f59c8b1a3a6b"
+    },
+    {
+      "audience": "SHOP",
+      "reuse": true,
+      "component": "The fuel pump",
+      "correct": true,
+      "calls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "lookups": 2,
+      "wallMs": 40,
+      "mode": "VALIDATED_PROCEDURE",
+      "skillId": "f063652d-e7ba-4690-8349-f59c8b1a3a6b"
+    }
+  ],
+  "verified": [
+    "Explicitly opted-in, admin-only public fan exercises",
+    "Distinct run and organization checks",
+    "Pending procedure excluded",
+    "Relative-loss and terminal-order regression",
+    "Source withdrawal suppresses reuse with a previously fetched passage",
+    "Skill withdrawal suppresses reuse and blocks implicit republication",
+    "Mobile owner and partner API reuse the published procedure",
+    "Partner consumes one review unit"
+  ]
+}

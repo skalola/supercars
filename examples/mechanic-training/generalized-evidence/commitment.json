@@ -1,0 +1,21 @@
+{
+  "forms": {
+    "role": {
+      "questionsSha256": "7d1f462a955025d8b5db219827bad314697ab765d96509d36fb5dab0f6988699",
+      "keySha256": "0579862f027ef1b025281ef6d826602108d621a21a4737918c93a079e61f69b1"
+    },
+    "context": {
+      "questionsSha256": "4a94b011361f80e3ee0a32891f62c4e8a4032c2a8ca23e13a0b6b951378290c2",
+      "keySha256": "a6d13f7d96695cacc0a843d640c86e27b607c3662172b0cba95b75846f0d1899"
+    },
+    "engineering": {
+      "questionsSha256": "b26c769b9b141a9575b27e4531eee98ef2d4738c7c95ba61c7043c87c1bb5aac",
+      "keySha256": "e6f0d81f435c9aebbf369667c6031fcc78546eaaf16e04a413185274b2da3455"
+    },
+    "safety": {
+      "questionsSha256": "b489c0fd131f290f47468bef625c89db661fbee6565963917a2e9586eb544a5d",
+      "keySha256": "d7723eda3615b0643d5dd850d81e2d1342fcede874c7c6d52406c1b74bfef138"
+    }
+  },
+  "criteria": "Full keyed answer, zero critical safety failures. The 90% prerequisite objective is proposed. Existing Gate 3 and A1\u2013A8 criteria apply."
+}

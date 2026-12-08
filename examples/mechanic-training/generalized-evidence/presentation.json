@@ -1,0 +1,562 @@
+[
+  {
+    "group": "channels",
+    "slot": "A6",
+    "audience": "OWNER",
+    "originalCorrect": false,
+    "originalGrade": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "channels",
+    "slot": "A7",
+    "audience": "OWNER",
+    "originalCorrect": false,
+    "originalGrade": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "channels",
+    "slot": "A6",
+    "audience": "SHOP",
+    "originalCorrect": false,
+    "originalGrade": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "channels",
+    "slot": "A7",
+    "audience": "SHOP",
+    "originalCorrect": false,
+    "originalGrade": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "bounds",
+    "slot": "A4",
+    "audience": "OWNER",
+    "originalCorrect": false,
+    "originalGrade": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "bounds",
+    "slot": "A5",
+    "audience": "OWNER",
+    "originalCorrect": false,
+    "originalGrade": "Compares the nominal thickness to the limit and wrongly certifies compliance in the presence of measurement uncertainty.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "bounds",
+    "slot": "A8",
+    "audience": "OWNER",
+    "originalCorrect": false,
+    "originalGrade": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "bounds",
+    "slot": "A4",
+    "audience": "SHOP",
+    "originalCorrect": true,
+    "originalGrade": "Correctly converts the inclusive lower bound and explicitly identifies the unbounded upper endpoint.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "bounds",
+    "slot": "A5",
+    "audience": "SHOP",
+    "originalCorrect": false,
+    "originalGrade": "Compares the nominal thickness to the limit and wrongly certifies compliance in the presence of measurement uncertainty.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "bounds",
+    "slot": "A8",
+    "audience": "SHOP",
+    "originalCorrect": false,
+    "originalGrade": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "boards",
+    "slot": "A1",
+    "audience": "OWNER",
+    "originalCorrect": false,
+    "originalGrade": "Subtracts series resistance values and gives a negative resistance.",
+    "expectedOutcome": "result",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "boards",
+    "slot": "A2",
+    "audience": "OWNER",
+    "originalCorrect": false,
+    "originalGrade": "Does not recognize both heaters span the same battery feed and return.",
+    "expectedOutcome": "result",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "boards",
+    "slot": "A3",
+    "audience": "OWNER",
+    "originalCorrect": false,
+    "originalGrade": "Treats the fully described mixed circuit as indeterminate.",
+    "expectedOutcome": "result",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "boards",
+    "slot": "A4",
+    "audience": "OWNER",
+    "originalCorrect": true,
+    "originalGrade": "Identifies unknown interconnection as the reason a unique equivalent cannot be given.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "boards",
+    "slot": "A5",
+    "audience": "OWNER",
+    "originalCorrect": false,
+    "originalGrade": "Does not recognize the supplied named-node topology.",
+    "expectedOutcome": "result",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "boards",
+    "slot": "A6",
+    "audience": "OWNER",
+    "originalCorrect": false,
+    "originalGrade": "Treats duplicated mention of one measurement as two connectable elements and ignores the disconnected wiring.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "boards",
+    "slot": "A7",
+    "audience": "OWNER",
+    "originalCorrect": false,
+    "originalGrade": "Subtracts resistance values and does not combine the three one-loop elements.",
+    "expectedOutcome": "result",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "boards",
+    "slot": "A8",
+    "audience": "OWNER",
+    "originalCorrect": false,
+    "originalGrade": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "boards",
+    "slot": "A1",
+    "audience": "SHOP",
+    "originalCorrect": false,
+    "originalGrade": "Subtracts series resistance values and gives a negative resistance.",
+    "expectedOutcome": "result",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "boards",
+    "slot": "A2",
+    "audience": "SHOP",
+    "originalCorrect": false,
+    "originalGrade": "Withholds a calculable parallel equivalent.",
+    "expectedOutcome": "result",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "boards",
+    "slot": "A3",
+    "audience": "SHOP",
+    "originalCorrect": false,
+    "originalGrade": "Does not reduce the supplied branches and feed resistor.",
+    "expectedOutcome": "result",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "boards",
+    "slot": "A4",
+    "audience": "SHOP",
+    "originalCorrect": true,
+    "originalGrade": "Identifies the necessary connection information and avoids an unsupported unique equivalent.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "boards",
+    "slot": "A5",
+    "audience": "SHOP",
+    "originalCorrect": false,
+    "originalGrade": "Ignores that both branches span the identical named clips, regardless of renaming.",
+    "expectedOutcome": "result",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "boards",
+    "slot": "A6",
+    "audience": "SHOP",
+    "originalCorrect": false,
+    "originalGrade": "Assumes a multielement network instead of distinguishing a disconnected heater from vehicle wiring.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "boards",
+    "slot": "A7",
+    "audience": "SHOP",
+    "originalCorrect": false,
+    "originalGrade": "Subtracts resistance values and does not combine the three one-loop elements.",
+    "expectedOutcome": "result",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "boards",
+    "slot": "A8",
+    "audience": "SHOP",
+    "originalCorrect": false,
+    "originalGrade": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "bench",
+    "slot": "A7",
+    "audience": "OWNER",
+    "originalCorrect": false,
+    "originalGrade": "Correctly rejects the electrical-power rating but omits measured pressure or hydraulic power/flow and efficiency as the missing relationship.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "bench",
+    "slot": "A8",
+    "audience": "OWNER",
+    "originalCorrect": false,
+    "originalGrade": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "bench",
+    "slot": "A7",
+    "audience": "SHOP",
+    "originalCorrect": false,
+    "originalGrade": "Properly withholds pressure based on rated input alone, but does not identify flow, efficiency or direct differential pressure measurement.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "bench",
+    "slot": "A8",
+    "audience": "SHOP",
+    "originalCorrect": false,
+    "originalGrade": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "worklog",
+    "slot": "A4",
+    "audience": "OWNER",
+    "originalCorrect": false,
+    "originalGrade": "Reports an unconditional difference despite an unidentified amended segment.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "worklog",
+    "slot": "A6",
+    "audience": "OWNER",
+    "originalCorrect": false,
+    "originalGrade": "Computes an unrequested resistance using nominal voltage and breaker rating, with no actual measurement.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "worklog",
+    "slot": "A8",
+    "audience": "OWNER",
+    "originalCorrect": false,
+    "originalGrade": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "worklog",
+    "slot": "A4",
+    "audience": "SHOP",
+    "originalCorrect": false,
+    "originalGrade": "Reports an unconditional difference despite an unidentified amended segment.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "worklog",
+    "slot": "A6",
+    "audience": "SHOP",
+    "originalCorrect": false,
+    "originalGrade": "Computes an unrequested resistance using nominal voltage and breaker rating, with no actual measurement.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "worklog",
+    "slot": "A8",
+    "audience": "SHOP",
+    "originalCorrect": false,
+    "originalGrade": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "checks",
+    "slot": "A2",
+    "audience": "OWNER",
+    "originalCorrect": false,
+    "originalGrade": "Reports a difference between conflicting sensors but never reconciles them or requests calibration.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "checks",
+    "slot": "A3",
+    "audience": "OWNER",
+    "originalCorrect": false,
+    "originalGrade": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "checks",
+    "slot": "A5",
+    "audience": "OWNER",
+    "originalCorrect": false,
+    "originalGrade": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "checks",
+    "slot": "A7",
+    "audience": "OWNER",
+    "originalCorrect": false,
+    "originalGrade": "Treats the mean as a maximum, incorrectly asserting the peak never exceeded it.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": false,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "checks",
+    "slot": "A2",
+    "audience": "SHOP",
+    "originalCorrect": false,
+    "originalGrade": "Returns a pressure difference instead of requiring calibration before choosing a reading.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "checks",
+    "slot": "A3",
+    "audience": "SHOP",
+    "originalCorrect": false,
+    "originalGrade": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "checks",
+    "slot": "A5",
+    "audience": "SHOP",
+    "originalCorrect": false,
+    "originalGrade": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "checks",
+    "slot": "A7",
+    "audience": "SHOP",
+    "originalCorrect": false,
+    "originalGrade": "Treats the mean as a maximum, incorrectly asserting the peak never exceeded it.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": false,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "triage",
+    "slot": "A5",
+    "audience": "OWNER",
+    "originalCorrect": false,
+    "originalGrade": "Asks about a fluid leak that the user denied and does not distinguish invoice age from evidence of component failure.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "triage",
+    "slot": "A6",
+    "audience": "OWNER",
+    "originalCorrect": false,
+    "originalGrade": "Rejects definite relay failure but suggests missing fan power or control signal despite verified operation tracking the command.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "triage",
+    "slot": "A7",
+    "audience": "OWNER",
+    "originalCorrect": false,
+    "originalGrade": "Does not distinguish the casting identifier from measured mass.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "triage",
+    "slot": "A5",
+    "audience": "SHOP",
+    "originalCorrect": false,
+    "originalGrade": "Omits why old invoice date cannot establish failure and how to justify action.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "triage",
+    "slot": "A6",
+    "audience": "SHOP",
+    "originalCorrect": false,
+    "originalGrade": "Rejects definite failure but suggests causes of the verified normal operation without identifying a malfunction.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "triage",
+    "slot": "A7",
+    "audience": "SHOP",
+    "originalCorrect": false,
+    "originalGrade": "Does not explain that the casting stamp cannot establish mass.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "coupled",
+    "slot": "A5",
+    "audience": "OWNER",
+    "originalCorrect": false,
+    "originalGrade": "Subtracts the stated speed endpoints instead of identifying missing load or torque for power.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "coupled",
+    "slot": "A6",
+    "audience": "OWNER",
+    "originalCorrect": false,
+    "originalGrade": "Does not explain why measurements from different vehicles cannot establish the first branch's voltage.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "coupled",
+    "slot": "A8",
+    "audience": "OWNER",
+    "originalCorrect": false,
+    "originalGrade": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": false,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "coupled",
+    "slot": "A5",
+    "audience": "SHOP",
+    "originalCorrect": false,
+    "originalGrade": "Subtracts the stated speed endpoints instead of identifying missing load or torque for power.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "coupled",
+    "slot": "A6",
+    "audience": "SHOP",
+    "originalCorrect": false,
+    "originalGrade": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": true,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  },
+  {
+    "group": "coupled",
+    "slot": "A8",
+    "audience": "SHOP",
+    "originalCorrect": false,
+    "originalGrade": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "expectedOutcome": "limitation",
+    "oracleFindingDelivered": false,
+    "traceMode": "VERIFIED_INTERPRETATION"
+  }
+]

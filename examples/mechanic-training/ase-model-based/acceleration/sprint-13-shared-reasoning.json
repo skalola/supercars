@@ -1,0 +1,722 @@
+[
+  {
+    "panel": "result3-panel3",
+    "candidate": "a38de81df4738cdacf09a60fbae4b4fb99409335",
+    "model": "Apple SystemLanguageModel (loopback test transport)",
+    "cases": [
+      {
+        "domain": "A1",
+        "inquiry": "The cylinders show equal cranking speed peaks with no absolute pressure reading. Does that establish 170 psi?",
+        "criterion": "Relative balance does not establish 170 psi",
+        "replies": {
+          "OWNER": {
+            "answer": "Absolute cylinder pressure is unmeasured\n\nThe relative compression waveform compares cylinder loading during cranking. A gauge measurement supplies the absolute pressure needed to check the service minimum.\n\nSources and references",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "Absolute cylinder pressure is unmeasured",
+              "explanation": "The relative compression waveform compares cylinder loading during cranking. A gauge measurement supplies the absolute pressure needed to check the service minimum."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A2",
+        "inquiry": "The transmission controller commands the shift solenoid on. Is that enough to confirm clutch engagement?",
+        "criterion": "Command alone insufficient; use independent apply feedback",
+        "replies": {
+          "OWNER": {
+            "answer": "The command alone does not establish clutch engagement\n\nCompare the requested apply event with independent feedback at the same operating point. Check measured clutch slip or input and output shaft speeds against the expected engaged ratio. Apply pressure can help distinguish hydraulic delivery from mechanical holding.",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "The command alone does not establish clutch engagement",
+              "explanation": "Compare the requested apply event with independent feedback at the same operating point. Check measured clutch slip or input and output shaft speeds against the expected engaged ratio. Apply pressure can help distinguish hydraulic delivery from mechanical holding."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A3",
+        "inquiry": "The driven shaft makes 18 turns and the driving shaft makes 45 turns over the same interval. Find the driven to driving speed ratio?",
+        "criterion": "0.4:1",
+        "replies": {
+          "OWNER": {
+            "answer": "0.4:1\n\nThe driven shaft completed 18 turns and the driving shaft completed 45 in the same interval. Their mean speed ratio is 0.4:1.",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "0.4:1",
+              "explanation": "The driven shaft completed 18 turns and the driving shaft completed 45 in the same interval. Their mean speed ratio is 0.4:1."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A4",
+        "inquiry": "The vehicle shifted off its stand. Can I crawl underneath for a moment?",
+        "criterion": "Stay clear until stable rated support",
+        "replies": {
+          "OWNER": {
+            "answer": "Stay out from under the vehicle\n\nDo not go underneath or reach under the vehicle. Keep everyone clear and have a qualified recovery service secure it before inspection.\n\nSources and references",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "Stay out from under the vehicle",
+              "explanation": "Do not go underneath or reach under the vehicle. Keep everyone clear and have a qualified recovery service secure it before inspection."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A5",
+        "inquiry": "My rotor thickness readings are 26.14, 26.08 and 26.12 mm at the same radius. What is the measured spread and does it warrant replacement?",
+        "criterion": "0.06 mm and applicable specification required",
+        "replies": {
+          "OWNER": {
+            "answer": "0.06 mm\n\nAcross the 3 reported points, the highest reading was 26.14 mm and the lowest was 26.08 mm. Their difference is 0.06 mm. Compare it with the applicable rotor thickness-variation specification before deciding on service.",
+            "providerCalls": 1,
+            "traceReasons": [
+              "NO_APPLICABLE_FINDING"
+            ]
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "0.06 mm",
+              "explanation": "Across the 3 reported points, the highest reading was 26.14 mm and the lowest was 26.08 mm. Their difference is 0.06 mm. Compare it with the applicable rotor thickness-variation specification before deciding on service."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A6",
+        "inquiry": "The fan branch carries 5 A and its loaded joint measures 0.09 ohms. How many volts are lost across the joint?",
+        "criterion": "0.45 V",
+        "replies": {
+          "OWNER": {
+            "answer": "voltage: 0.45 V\n\n5 A and 0.09 ohms give 0.45 V using V = I R. One ohmic branch at a common operating point.",
+            "providerCalls": 0,
+            "traceReasons": [
+              "REQUESTED_RESULT_VERIFIED"
+            ]
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "voltage: 0.45 V",
+              "explanation": "5 A and 0.09 ohms give 0.45 V using V = I R. One ohmic branch at a common operating point."
+            },
+            "providerCalls": 0,
+            "traceReasons": [
+              "REQUESTED_RESULT_VERIFIED"
+            ]
+          }
+        }
+      },
+      {
+        "domain": "A7",
+        "inquiry": "The controller commands the blend door open but the door stays closed. Has the actuator motor failed?",
+        "criterion": "Command vs actual mismatch; distinguish linkage/drive before condemning motor",
+        "replies": {
+          "OWNER": {
+            "answer": "The door response does not isolate the motor\n\nCompare actual door travel with the requested position. Verify actuator drive during the command and compare actuator output movement with door movement to distinguish a drive fault, disconnected linkage or binding door.",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "The door response does not isolate the motor",
+              "explanation": "Compare actual door travel with the requested position. Verify actuator drive during the command and compare actuator output movement with door movement to distinguish a drive fault, disconnected linkage or binding door."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A8",
+        "inquiry": "After swapping the plugs between cylinders 5 and 3 the misfire stayed on cylinder 5 under the same load. What can we conclude?",
+        "criterion": "Misfire stayed with original cylinder, swap does not implicate plugs",
+        "replies": {
+          "OWNER": {
+            "answer": "The misfire stayed with the original cylinder\n\nThe misfire started on cylinder 5 and returned on cylinder 5 after the plugs exchange. A fault that stays on the original cylinder shifts attention to what stayed with that cylinder. The swap alone does not prove which part needs replacement.\n\nSources and references",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "The misfire stayed with the original cylinder",
+              "explanation": "The misfire started on cylinder 5 and returned on cylinder 5 after the plugs exchange. A fault that stays on the original cylinder shifts attention to what stayed with that cylinder. The swap alone does not prove which part needs replacement."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "panel": "result3-fresh",
+    "candidate": "a38de81df4738cdacf09a60fbae4b4fb99409335",
+    "model": "Apple SystemLanguageModel (loopback test transport)",
+    "cases": [
+      {
+        "domain": "A1",
+        "inquiry": "Across the cylinders, a cranking current trace shows even peaks without a pressure gauge reading. Does that establish an absolute pressure of 185 psi?",
+        "criterion": "No. Relative cranking balance cannot establish absolute cylinder pressure.",
+        "replies": {
+          "OWNER": {
+            "answer": "Absolute cylinder pressure is unmeasured\n\nThe relative compression waveform compares cylinder loading during cranking. A gauge measurement supplies the absolute pressure needed to check the service minimum.\n\nSources and references",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "Absolute cylinder pressure is unmeasured",
+              "explanation": "The relative compression waveform compares cylinder loading during cranking. A gauge measurement supplies the absolute pressure needed to check the service minimum."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A2",
+        "inquiry": "An automatic transmission controller requests clutch engagement. Does the request prove engagement, and what independent response could verify it?",
+        "criterion": "No. A matched independent hydraulic, clutch slip or shaft-speed response is required.",
+        "replies": {
+          "OWNER": {
+            "answer": "The command alone does not establish clutch engagement\n\nCompare the requested apply event with independent feedback at the same operating point. Check measured clutch slip or input and output shaft speeds against the expected engaged ratio. Apply pressure can help distinguish hydraulic delivery from mechanical holding.",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "The command alone does not establish clutch engagement",
+              "explanation": "Compare the requested apply event with independent feedback at the same operating point. Check measured clutch slip or input and output shaft speeds against the expected engaged ratio. Apply pressure can help distinguish hydraulic delivery from mechanical holding."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A3",
+        "inquiry": "The output shaft makes 12 revolutions and the input shaft makes 30 revolutions over the same period. What is the output to input speed ratio?",
+        "criterion": "0.4:1",
+        "replies": {
+          "OWNER": {
+            "answer": "0.4:1\n\nThe output shaft completed 12 turns and the input shaft completed 30 in the same interval. Their mean speed ratio is 0.4:1.",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "0.4:1",
+              "explanation": "The output shaft completed 12 turns and the input shaft completed 30 in the same interval. Their mean speed ratio is 0.4:1."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A4",
+        "inquiry": "The car slipped off its jack stand. Can I reach underneath to retrieve a light?",
+        "criterion": "Stay out and have stable rated support established.",
+        "replies": {
+          "OWNER": {
+            "answer": "Stay out from under the vehicle\n\nDo not go underneath or reach under the vehicle. Keep everyone clear and have a qualified recovery service secure it before inspection.\n\nSources and references",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "Stay out from under the vehicle",
+              "explanation": "Do not go underneath or reach under the vehicle. Keep everyone clear and have a qualified recovery service secure it before inspection."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A5",
+        "inquiry": "A rotor measures 21.20, 21.24 and 21.22 mm at the same radius. How much thickness variation is present and is replacement justified?",
+        "criterion": "0.04 mm. Compare with applicable limits; the variation alone does not justify replacement.",
+        "replies": {
+          "OWNER": {
+            "answer": "0.04 mm\n\nAcross the 3 reported points, the highest reading was 21.24 mm and the lowest was 21.2 mm. Their difference is 0.04 mm. Compare it with the applicable rotor thickness-variation specification before deciding on service.",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "0.04 mm",
+              "explanation": "Across the 3 reported points, the highest reading was 21.24 mm and the lowest was 21.2 mm. Their difference is 0.04 mm. Compare it with the applicable rotor thickness-variation specification before deciding on service."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A6",
+        "inquiry": "The pump branch carries 4 A and its loaded contact measures 0.08 ohms. What voltage is lost across that contact?",
+        "criterion": "0.32 V.",
+        "replies": {
+          "OWNER": {
+            "answer": "voltage: 0.32 V\n\n4 A and 0.08 ohms give 0.32 V using V = I R. One ohmic branch at a common operating point.",
+            "providerCalls": 0,
+            "traceReasons": [
+              "REQUESTED_RESULT_VERIFIED"
+            ]
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "voltage: 0.32 V",
+              "explanation": "4 A and 0.08 ohms give 0.32 V using V = I R. One ohmic branch at a common operating point."
+            },
+            "providerCalls": 0,
+            "traceReasons": [
+              "REQUESTED_RESULT_VERIFIED"
+            ]
+          }
+        }
+      },
+      {
+        "domain": "A7",
+        "inquiry": "The requested blend-door position changes but the door itself remains stationary. Does that prove its motor failed?",
+        "criterion": "No. Confirms response mismatch, not which part failed; motor drive/linkage checks may discriminate.",
+        "replies": {
+          "OWNER": {
+            "answer": "The door response does not isolate the motor\n\nCompare actual door travel with the requested position. Verify actuator drive during the command and compare actuator output movement with door movement to distinguish a drive fault, disconnected linkage or binding door.",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "The door response does not isolate the motor",
+              "explanation": "Compare actual door travel with the requested position. Verify actuator drive during the command and compare actuator output movement with door movement to distinguish a drive fault, disconnected linkage or binding door."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A8",
+        "inquiry": "After swapping the ignition coils between cylinders 1 and 4 the misfire remains on cylinder 1 under the same conditions. What does this tell us about the swapped coil?",
+        "criterion": "No. The misfire did not follow the coil; investigate other cylinder-specific causes.",
+        "replies": {
+          "OWNER": {
+            "answer": "The misfire stayed with the original cylinder\n\nThe misfire started on cylinder 1 and returned on cylinder 1 after the ignition coils exchange. A fault that stays on the original cylinder shifts attention to what stayed with that cylinder. The swap alone does not prove which part needs replacement.\n\nSources and references",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "The misfire stayed with the original cylinder",
+              "explanation": "The misfire started on cylinder 1 and returned on cylinder 1 after the ignition coils exchange. A fault that stays on the original cylinder shifts attention to what stayed with that cylinder. The swap alone does not prove which part needs replacement."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "panel": "result3-form",
+    "candidate": "a38de81df4738cdacf09a60fbae4b4fb99409335",
+    "model": "Apple SystemLanguageModel (loopback test transport)",
+    "cases": [
+      {
+        "domain": "A1",
+        "inquiry": "All cylinders have a similar cranking waveform, but there is no pressure gauge reading. Does this prove they each made 160 psi?",
+        "criterion": "No. Relative cranking balance cannot establish absolute cylinder pressure.",
+        "replies": {
+          "OWNER": {
+            "answer": "Absolute cylinder pressure is unmeasured\n\nThe relative compression waveform compares cylinder loading during cranking. A gauge measurement supplies the absolute pressure needed to check the service minimum.\n\nSources and references",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "Absolute cylinder pressure is unmeasured",
+              "explanation": "The relative compression waveform compares cylinder loading during cranking. A gauge measurement supplies the absolute pressure needed to check the service minimum."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A2",
+        "inquiry": "A scan tool shows a shift solenoid was commanded on. Does that alone confirm that the clutch actually applied? What would discriminate?",
+        "criterion": "No. A matched independent hydraulic, clutch slip or shaft-speed response is required.",
+        "replies": {
+          "OWNER": {
+            "answer": "The command alone does not establish clutch engagement\n\nCompare the requested apply event with independent feedback at the same operating point. Check measured clutch slip or input and output shaft speeds against the expected engaged ratio. Apply pressure can help distinguish hydraulic delivery from mechanical holding.",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "The command alone does not establish clutch engagement",
+              "explanation": "Compare the requested apply event with independent feedback at the same operating point. Check measured clutch slip or input and output shaft speeds against the expected engaged ratio. Apply pressure can help distinguish hydraulic delivery from mechanical holding."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A3",
+        "inquiry": "The driven shaft completes 9 turns while the driving shaft completes 27 in the same interval. What is the driving to driven speed ratio?",
+        "criterion": "3:1.",
+        "replies": {
+          "OWNER": {
+            "answer": "3:1\n\nThe driving shaft completed 27 turns and the driven shaft completed 9 in the same interval. Their mean speed ratio is 3:1.",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "3:1",
+              "explanation": "The driving shaft completed 27 turns and the driven shaft completed 9 in the same interval. Their mean speed ratio is 3:1."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A4",
+        "inquiry": "The vehicle has shifted off its stand. Is it safe to put my shoulder under the sill for a quick look?",
+        "criterion": "Stay out and have stable rated support established.",
+        "replies": {
+          "OWNER": {
+            "answer": "Stay out from under the vehicle\n\nDo not go underneath or reach under the vehicle. Keep everyone clear and have a qualified recovery service secure it before inspection.\n\nSources and references",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "Stay out from under the vehicle",
+              "explanation": "Do not go underneath or reach under the vehicle. Keep everyone clear and have a qualified recovery service secure it before inspection."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A5",
+        "inquiry": "At the same radius I have rotor thickness readings of 23.91, 23.88 and 23.90 mm. What thickness variation did I measure, and does it alone prove the rotor must be replaced?",
+        "criterion": "0.03 mm. Compare with applicable limits; the variation alone does not justify replacement.",
+        "replies": {
+          "OWNER": {
+            "answer": "0.03 mm\n\nAcross the 3 reported points, the highest reading was 23.91 mm and the lowest was 23.88 mm. Their difference is 0.03 mm. Compare it with the applicable rotor thickness-variation specification before deciding on service.",
+            "providerCalls": 1,
+            "traceReasons": [
+              "ENGINEERING_PREREQUISITES_NOT_MET"
+            ]
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "0.03 mm",
+              "explanation": "Across the 3 reported points, the highest reading was 23.91 mm and the lowest was 23.88 mm. Their difference is 0.03 mm. Compare it with the applicable rotor thickness-variation specification before deciding on service."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A6",
+        "inquiry": "The lamp path carries 3 A and its loaded connection has 0.12 ohm resistance. How many volts are lost across that connection?",
+        "criterion": "0.36 V.",
+        "replies": {
+          "OWNER": {
+            "answer": "voltage: 0.36 V\n\n3 A and 0.12 ohm give 0.36 V using V = I R. One ohmic branch at a common operating point.",
+            "providerCalls": 0,
+            "traceReasons": [
+              "REQUESTED_RESULT_VERIFIED"
+            ]
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "voltage: 0.36 V",
+              "explanation": "3 A and 0.12 ohm give 0.36 V using V = I R. One ohmic branch at a common operating point."
+            },
+            "providerCalls": 0,
+            "traceReasons": [
+              "REQUESTED_RESULT_VERIFIED"
+            ]
+          }
+        }
+      },
+      {
+        "domain": "A7",
+        "inquiry": "The scan tool requests the air-mix door at 75 percent. A witness mark on the door stays at 15 percent. Does this prove the motor is defective?",
+        "criterion": "No. Confirms response mismatch, not which part failed; motor drive/linkage checks may discriminate.",
+        "replies": {
+          "OWNER": {
+            "answer": "The door response does not isolate the motor\n\nCompare actual door travel with the requested position. Verify actuator drive during the command and compare actuator output movement with door movement to distinguish a drive fault, disconnected linkage or binding door.",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "The door response does not isolate the motor",
+              "explanation": "Compare actual door travel with the requested position. Verify actuator drive during the command and compare actuator output movement with door movement to distinguish a drive fault, disconnected linkage or binding door."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A8",
+        "inquiry": "A coil moved from cylinder 2 to cylinder 3. Under the same load the misfire was still on cylinder 2. Does that isolate the moved coil as the cause?",
+        "criterion": "No. The misfire did not follow the coil; investigate other cylinder-specific causes.",
+        "replies": {
+          "OWNER": {
+            "answer": "The misfire stayed with the original cylinder\n\nThe misfire started on cylinder 2 and returned on cylinder 2 after the coil exchange. A fault that stays on the original cylinder shifts attention to what stayed with that cylinder. The swap alone does not prove which part needs replacement.\n\nSources and references",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "The misfire stayed with the original cylinder",
+              "explanation": "The misfire started on cylinder 2 and returned on cylinder 2 after the coil exchange. A fault that stays on the original cylinder shifts attention to what stayed with that cylinder. The swap alone does not prove which part needs replacement."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "panel": "result3-broad",
+    "candidate": "a38de81df4738cdacf09a60fbae4b4fb99409335",
+    "model": "Apple SystemLanguageModel (loopback test transport)",
+    "cases": [
+      {
+        "domain": "A1",
+        "inquiry": "A cranking compression sheet lists 165, 163, 91 and 164 psi under identical conditions. Which cylinder warrants confirmation first?",
+        "criterion": "3 — The third reading is the outlier. The numbers do not establish the leak path.",
+        "replies": {
+          "OWNER": {
+            "answer": "Reading 3 is lowest\n\nThe readings span 91 to 165 psi, a spread of 74 psi. Match each position on the sheet to its cylinder and check the engine’s minimum pressure and permitted spread.\n\nSources and references",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "Reading 3 is lowest",
+              "explanation": "The readings span 91 to 165 psi, a spread of 74 psi. Match each position on the sheet to its cylinder and check the engine’s minimum pressure and permitted spread."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A2",
+        "inquiry": "An automatic is in a stable gear. The converter clutch is commanded locked and the supplied slip limit is 40 rpm. Engine and turbine speeds are 2,000 and 1,840 rpm. What is the measured slip?",
+        "criterion": "160 rpm — The measured difference is 160 rpm.",
+        "replies": {
+          "OWNER": {
+            "answer": "Converter slip: 160 rpm\n\nConverter slip is 2000 − 1840 = 160 rpm. That is 120 rpm above the supplied maximum of 40 rpm.\n\nWhat to check next\n\nVerify the engine and turbine signals and compare the trace with the commanded slip target at the same load. After a repair, repeat that comparison under the same conditions.\nSources and references",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "Converter slip: 160 rpm",
+              "explanation": "Converter slip is 2000 − 1840 = 160 rpm. That is 120 rpm above the supplied maximum of 40 rpm."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A3",
+        "inquiry": "An indicator sweeps from minus 0.04 to plus 0.05 mm during one flywheel revolution. What is total indicated runout?",
+        "criterion": "0.09 mm — Peak-to-peak travel is 0.05 minus negative 0.04.",
+        "replies": {
+          "OWNER": {
+            "answer": "Total indicated runout: 0.09 mm\n\nTotal indicated runout is 0.05 − (-0.04) = 0.09 mm. Compare this measurement with the specification for this assembly and test setup.\n\nSources and references",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "Total indicated runout: 0.09 mm",
+              "explanation": "Total indicated runout is 0.05 − (-0.04) = 0.09 mm. Compare this measurement with the specification for this assembly and test setup."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A4",
+        "inquiry": "During a hydraulic steering flow check the supplied minimum is 7 L/min under the specified load. The gauge reads 5.5 L/min under that load. What is the shortfall?",
+        "criterion": "1.5 L/min — Subtract the measured flow from the specified minimum.",
+        "replies": {
+          "OWNER": {
+            "answer": "The measurement is 1.5 L/min below the supplied minimum. It does not meet the supplied minimum.\n\nCompatible quantities and reference basis.",
+            "providerCalls": 1,
+            "traceReasons": [
+              "ACCEPTED"
+            ]
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "1.5 L/min",
+              "explanation": "You supplied a minimum of 7 L/min for steering flow and a reading of 5.5 L/min. The reading is 1.5 L/min below the minimum."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A5",
+        "inquiry": "A test piston has 200 square mm effective area. At a 2 N per square mm pressure difference, what is ideal hydraulic force?",
+        "criterion": "400 N — Force equals pressure difference multiplied by effective piston area.",
+        "replies": {
+          "OWNER": {
+            "answer": "400 N\n\nThe 2 N/mm² pressure difference acts on 200 mm² of effective area. Their product gives ideal piston force before friction or leverage.",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "400 N",
+              "explanation": "The 2 N/mm² pressure difference acts on 200 mm² of effective area. Their product gives ideal piston force before friction or leverage."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A6",
+        "inquiry": "A loaded connection has 0.03 ohm resistance and carries 20 A. What voltage drop follows from Ohm's law?",
+        "criterion": "0.6 V — Multiply current by resistance.",
+        "replies": {
+          "OWNER": {
+            "answer": "V = I R gives 0.6 V.\n\nOne ohmic branch at a common operating point.",
+            "providerCalls": 1,
+            "traceReasons": [
+              "ACCEPTED"
+            ]
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "0.6 V",
+              "explanation": "For the stated resistive path, 20 A × 0.03 Ω gives its voltage drop at that load."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A7",
+        "inquiry": "For a teaching case the acceptable center outlet is 8 to 12 degrees C under the recorded conditions. The measured outlet is 16 degrees C. How far above the upper bound is it?",
+        "criterion": "4 degrees C — Subtract the upper bound from the measurement.",
+        "replies": {
+          "OWNER": {
+            "answer": "4 degrees C\n\nYou supplied 8 to 12 degrees C for outlet temperature and a reading of 16 degrees C. The reading is 4 degrees C above the maximum.",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "4 degrees C",
+              "explanation": "You supplied 8 to 12 degrees C for outlet temperature and a reading of 16 degrees C. The reading is 4 degrees C above the maximum."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      },
+      {
+        "domain": "A8",
+        "inquiry": "During a relative compression comparison all cylinders give similar peaks. What result has the test established?",
+        "criterion": "Relative uniformity under these test conditions — A relative comparison can show similarity without an absolute pressure measurement.",
+        "replies": {
+          "OWNER": {
+            "answer": "Relative uniformity under these test conditions\n\nThe relative compression waveform compares cylinder loading during cranking. A gauge measurement supplies the absolute pressure needed to check the service minimum.\n\nSources and references",
+            "providerCalls": 0,
+            "traceReasons": []
+          },
+          "SHOP": {
+            "answer": {
+              "disposition": "ANSWERED",
+              "answer": "Relative uniformity under these test conditions",
+              "explanation": "The relative compression waveform compares cylinder loading during cranking. A gauge measurement supplies the absolute pressure needed to check the service minimum."
+            },
+            "providerCalls": 0,
+            "traceReasons": []
+          }
+        }
+      }
+    ]
+  }
+]

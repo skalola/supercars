@@ -1,3 +1,5 @@
+import { referencesEngineeringHistory } from "./engineering-perception";
+import { readInquiryMessage } from "./inquiry-context";
 import { matchElectricPropulsion } from "./electric-propulsion-guidance";
 import { matchExhaustFamily } from "./exhaust-emissions-guidance";
 import { matchHvacFamily } from "./hvac-family-guidance";
@@ -24,6 +26,10 @@ const codeSystems = {
   COOLING: "cooling", CATALYST: "exhaust-emissions", BOOST: "air-and-boost", INTAKE_AIR: "air-and-boost", CAM_CRANK: "engine-combustion", TRANSMISSION_TEMPERATURE: "transmission",
 };
 const newQuestion = /\b(?:new (?:issue|problem|question)|separate (?:issue|problem|question)|unrelated)\b/i;
+// Keep the transition marker for routing, then evaluate only the new inquiry.
+export function withoutTopicMarker(message: string) {
+  return message.replace(/^(?:(?:new|separate|unrelated) (?:issue|problem|question)|unrelated)\s*[:.\-]\s*/i, "");
+}
 const returnToIssue = /\b(?:back to|return to|about (?:the|that|my) earlier|revisit)\b/i;
 const educationQuestion = /^(?:can you |please )?(?:explain how|how (?:does|do)|what (?:is|are) (?:a |an |the )?|what (?:does|do).{1,55} do\b)/i;
 const standaloneReport = /\b(?:my|our|the|this) (?:car|truck|vehicle|engine|door|gearbox|transmission)\b[^.!?]{0,30}\b(?:makes?|has|started|keeps?|sounds? like|won['’]t|doesn['’]t)\b/i;
@@ -49,6 +55,8 @@ function subjectOf(message: string) {
 }
 
 export function splitDistinctMechanicInquiries(message: string, identity: DiagnosticVehicleIdentity) {
+  const inquiry = readInquiryMessage(message);
+  if (inquiry.references.length || inquiry.choices) return [message];
   if (getConsumerGuidance(message, undefined, identity).urgency === "IMMEDIATE") return [message];
   const pieces = message.split(/\s+(?:and|also)\s+|[;\n]+/i).map((piece) => piece.trim()).filter(Boolean);
   if (pieces.length !== 2) return [message];
@@ -64,7 +72,7 @@ function sameVehicle(current: DiagnosticVehicleIdentity, prior: DiagnosticVehicl
 
 export function resolveConversationVehicle(message: string, selected: DiagnosticVehicleIdentity, previous?: DiagnosticInvestigation) {
   if (selected.modelSlug || selected.vin) return selected;
-  const reported = readReportedVehicleIdentity(message) ?? previous?.state.vehicle;
+  const reported = readReportedVehicleIdentity(readInquiryMessage(message).stem) ?? previous?.state.vehicle;
   return reported && (!selected.makeSlug || reported.makeSlug === selected.makeSlug) ? reported : selected;
 }
 
@@ -74,6 +82,7 @@ export function selectConversationInvestigation<T extends DiagnosticInvestigatio
 ): T | undefined {
   const active = history.at(-1);
   if (!active || !sameVehicle(identity, active.state.vehicle)) return undefined;
+  message = readInquiryMessage(message).stem;
   const codes = extractDiagnosticCodes(message);
   if (!newQuestion.test(message) && codes.length) {
     const matching = history.findLast((turn) => sameVehicle(identity, turn.state.vehicle)
@@ -87,6 +96,7 @@ export function selectConversationInvestigation<T extends DiagnosticInvestigatio
     if (matching) return matching;
   }
   if (newQuestion.test(message)) return undefined;
+  if (referencesEngineeringHistory(message, active.state.reports.map(report => report.text))) return active;
   const check = active.guidance.pendingCheck;
   if (check && reportsVehicleCheck(check, message)) return active;
   const currentSubject = subjectOf(active.observations[0]);

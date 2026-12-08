@@ -1,9 +1,12 @@
 import "server-only";
+import { reviewedInspections } from "@/modules/mechanic-intelligence/infrastructure/knowledge/commercial";
 import { prisma } from "@/lib/prisma";
 import { getApplicableMaintenanceRules } from "@/lib/maintenance/applicability";
 import { findEnterpriseFitmentPart } from "@/lib/parts/enterprise-fitment";
 import { MECHANIC_GENERAL_PROFILES } from "@/modules/mechanic-intelligence/domain/assistant-profiles";
 import { readReviewedMechanicKnowledge } from "@/modules/mechanic-intelligence/infrastructure/mechanic-knowledge-read";
+import type { EnterprisePrincipal } from "@/modules/enterprise/domain/api-client";
+import { sandboxIntelligenceRepositories } from "@/modules/intelligence-orchestration/infrastructure/sandbox-repositories";
 import type { IntelligenceRepositories } from "@/modules/intelligence-orchestration/domain/contracts";
 
 const sharedRepositories: Omit<IntelligenceRepositories, "mechanicRecommendations"> = {
@@ -45,10 +48,11 @@ const sharedRepositories: Omit<IntelligenceRepositories, "mechanicRecommendation
 export function getPrismaIntelligenceRepositories(organizationId: string): IntelligenceRepositories {
   return {
     ...sharedRepositories,
-    mechanicRecommendations(vehicle, symptoms) {
-      return readReviewedMechanicKnowledge(prisma, {
+    async mechanicRecommendations(vehicle, symptoms) {
+      const [legacy, graph] = await Promise.all([readReviewedMechanicKnowledge(prisma, {
         vehicle, symptoms, organizationId, profile: MECHANIC_GENERAL_PROFILES.SERVICE_SHOP, use: "B2B_API",
-      });
+      }), reviewedInspections(vehicle, symptoms, organizationId)]);
+      return { recommendations: [...legacy.recommendations, ...graph.recommendations], evidence: [...legacy.evidence, ...graph.evidence] };
     },
   };
 }
@@ -63,4 +67,8 @@ function verificationStatus(reviewStatus: string, confidence: string) {
   if (reviewStatus === "APPROVED" && /SOURCE_VERIFIED|HIGH/i.test(confidence)) return "VERIFIED" as const;
   if (reviewStatus === "APPROVED" || reviewStatus === "REVIEWED") return "REVIEWED" as const;
   return "NEEDS_REVIEW" as const;
+}
+
+export function intelligenceRepositoriesFor(principal: EnterprisePrincipal): IntelligenceRepositories {
+  return principal.environment === "test" ? sandboxIntelligenceRepositories : getPrismaIntelligenceRepositories(principal.tenantId);
 }

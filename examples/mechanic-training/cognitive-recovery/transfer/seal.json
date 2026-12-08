@@ -1,0 +1,9 @@
+{
+  "questionsSha256": "0fd7e7eeedb1f95b63275df39e415e45fc3c69182c75a8e744f4aebdba4fb864",
+  "keySha256": "bd2ded949de4bf1f76af892eb54d342c556ecd7c275e078c6851d33a1fe5b591",
+  "minimum": {
+    "OWNER": 8,
+    "SHOP": 8
+  },
+  "applicationCommit": "6c729e57ae09621bdfa5a4f95e9232b817b80435"
+}

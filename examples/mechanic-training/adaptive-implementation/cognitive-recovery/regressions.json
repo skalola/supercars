@@ -1,0 +1,46 @@
+{
+  "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+  "runtimeEquivalentPreAnnotation": "650d8a4",
+  "checks": [
+    {
+      "check": "Frozen export unit suite",
+      "logSha256": "330b16d27f441ea2f695ec9ff1ed228b038d4eb5356148d1f4fae041fff4e82e",
+      "tests": 1060,
+      "pass": 1059,
+      "fail": 0,
+      "skipped": 1,
+      "skippedCase": [
+        "ok 809 - local qualification binds independent grades to every audience and the correct first-attempt receipt # SKIP Requires the historical candidate Git object"
+      ]
+    },
+    {
+      "check": "Existing development checkout unit suite with Git metadata",
+      "logSha256": "6b9b75213cf886eb144e1fc4dd3aac05c993018c3f4dfade4f93b6f68fbdfaa3",
+      "tests": 1311,
+      "pass": 1311,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "check": "Disposable PostgreSQL lifecycle and service checks",
+      "logSha256": "adc1118ff1fc9a69f31db040d43e852bd28e4af77bfa13288c69611acca1d93c",
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "check": "Chromium mobile and partner regressions",
+      "logSha256": "7aa40a56246804b26f18d618a9b8ddcd7d091923e7f5fe678c4a073d5e20edc4",
+      "tests": 9,
+      "providerDriverErrorsInLog": 1,
+      "testDriverCommit": "a295733"
+    },
+    {
+      "check": "Ordinary Next.js production build",
+      "logSha256": "2b1243efcb4448cfa92fd28881ccfbe27acdfd0824c211b5fbf578a0f55a3bc9",
+      "buildId": "pgwU9T3Vjql28wyVArNjD",
+      "exitCode": 0
+    }
+  ]
+}

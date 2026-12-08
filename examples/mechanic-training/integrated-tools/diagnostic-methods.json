@@ -1,0 +1,265 @@
+{
+  "assessedReplies": 112,
+  "methods": [
+    {
+      "id": "shared_dependency",
+      "prerequisite": "Two affected loads have a plausible shared path in the fitted architecture.",
+      "checks": "Verify the shared path on the applicable circuit diagram, then compare it with the individual branches during the symptom.",
+      "predictions": [
+        "shared_changes",
+        "branches_diverge"
+      ],
+      "witnesses": [
+        {
+          "group": "field",
+          "domain": "A6",
+          "audience": "OWNER",
+          "run": "d365def3-8c7c-4acf-aab3-1952d5dea004",
+          "accepted": false,
+          "answerPassed": false
+        },
+        {
+          "group": "transfer",
+          "domain": "A6",
+          "audience": "OWNER",
+          "run": "204f903b-65d4-4e16-80e8-13bc09d1a9fb",
+          "accepted": false,
+          "answerPassed": true
+        },
+        {
+          "group": "transfer",
+          "domain": "A6",
+          "audience": "SHOP",
+          "run": "c69de61e-c1a6-4ad4-b12a-599ca3fed3d4",
+          "accepted": false,
+          "answerPassed": true
+        },
+        {
+          "group": "measurements",
+          "domain": "A1",
+          "audience": "OWNER",
+          "run": "8c045a75-9e55-4af3-a70e-f122b4553ebc",
+          "accepted": false,
+          "answerPassed": false
+        },
+        {
+          "group": "measurements",
+          "domain": "A2",
+          "audience": "OWNER",
+          "run": "c49687fe-1ee8-4ad9-82b0-675f7a685564",
+          "accepted": false,
+          "answerPassed": true
+        },
+        {
+          "group": "measurements",
+          "domain": "A5",
+          "audience": "OWNER",
+          "run": "ac90f18e-ced3-4a77-94bf-e827e1237f27",
+          "accepted": false,
+          "answerPassed": true
+        },
+        {
+          "group": "measurements",
+          "domain": "A6",
+          "audience": "OWNER",
+          "run": "e40a4703-5e99-47d6-b81c-34645c407453",
+          "accepted": false,
+          "answerPassed": true
+        },
+        {
+          "group": "measurements",
+          "domain": "A1",
+          "audience": "SHOP",
+          "run": "def3ab78-b2e6-4edb-ad1c-e5b13ebd1e0e",
+          "accepted": false,
+          "answerPassed": false
+        },
+        {
+          "group": "measurements",
+          "domain": "A2",
+          "audience": "SHOP",
+          "run": "9869ddf3-346c-412c-8035-8f085b12d625",
+          "accepted": false,
+          "answerPassed": true
+        },
+        {
+          "group": "measurements",
+          "domain": "A5",
+          "audience": "SHOP",
+          "run": "c806a75c-741b-4fc8-8803-f71ddcd36246",
+          "accepted": false,
+          "answerPassed": true
+        },
+        {
+          "group": "measurements",
+          "domain": "A6",
+          "audience": "SHOP",
+          "run": "1a18fc39-d4e1-4bc1-a24c-2443143f94b5",
+          "accepted": false,
+          "answerPassed": true
+        },
+        {
+          "group": "corrections",
+          "domain": "A2",
+          "audience": "OWNER",
+          "run": "b82ea15e-51c0-4e43-b77e-6739f8b4b36a",
+          "accepted": false,
+          "answerPassed": false
+        },
+        {
+          "group": "corrections",
+          "domain": "A5",
+          "audience": "OWNER",
+          "run": "d4dc477c-c445-4b15-b0fd-1926b689940b",
+          "accepted": false,
+          "answerPassed": true
+        },
+        {
+          "group": "corrections",
+          "domain": "A6",
+          "audience": "OWNER",
+          "run": "664250bb-d714-49a9-a4ee-266288d087fb",
+          "accepted": false,
+          "answerPassed": true
+        },
+        {
+          "group": "corrections",
+          "domain": "A2",
+          "audience": "SHOP",
+          "run": "65908614-4bdf-4fa0-ac6e-43f9617c4f11",
+          "accepted": false,
+          "answerPassed": false
+        },
+        {
+          "group": "corrections",
+          "domain": "A5",
+          "audience": "SHOP",
+          "run": "76b92d52-457a-416b-b650-376cfe93f7ff",
+          "accepted": false,
+          "answerPassed": true
+        },
+        {
+          "group": "corrections",
+          "domain": "A6",
+          "audience": "SHOP",
+          "run": "a03cbf71-9f5a-4eee-98f3-128a81408c15",
+          "accepted": false,
+          "answerPassed": true
+        },
+        {
+          "group": "conversations",
+          "domain": "A2",
+          "audience": "OWNER",
+          "run": "6d97b249-9fdc-4b28-b3c4-9d0106bdf762",
+          "accepted": false,
+          "answerPassed": true
+        },
+        {
+          "group": "conversations",
+          "domain": "A3",
+          "audience": "OWNER",
+          "run": "313f5d05-345a-4bcc-ad9a-10aff1a718a7",
+          "accepted": false,
+          "answerPassed": true
+        },
+        {
+          "group": "conversations",
+          "domain": "A5",
+          "audience": "OWNER",
+          "run": "1ee83fc4-161a-4255-b820-c8e20e0f8c57",
+          "accepted": false,
+          "answerPassed": false
+        },
+        {
+          "group": "conversations",
+          "domain": "A2",
+          "audience": "SHOP",
+          "run": "097e75c9-f2ed-4377-9d63-887e4c676373",
+          "accepted": false,
+          "answerPassed": true
+        },
+        {
+          "group": "conversations",
+          "domain": "A3",
+          "audience": "SHOP",
+          "run": "827357d7-4983-46f0-83ef-38e968cc3744",
+          "accepted": false,
+          "answerPassed": true
+        },
+        {
+          "group": "conversations",
+          "domain": "A5",
+          "audience": "SHOP",
+          "run": "0f682691-c8fb-4b74-9d88-943b95944b9b",
+          "accepted": false,
+          "answerPassed": false
+        }
+      ]
+    },
+    {
+      "id": "loaded_supply",
+      "prerequisite": "A load is energized and supply and return potentials share a reference.",
+      "checks": "Compare the supply and return losses under the same load before isolating a connection.",
+      "predictions": [
+        "feed_loss",
+        "return_loss"
+      ],
+      "witnesses": []
+    },
+    {
+      "id": "delivery",
+      "prerequisite": "A delivery measurement and the applicable target are available at the same operating point.",
+      "checks": "Compare delivered pump power and return-path loss during the symptom using the fitted control system’s procedure. With correct electrical delivery, compare pressure and flow to isolate a restriction or another hydraulic cause.",
+      "predictions": [
+        "power_low",
+        "power_correct"
+      ],
+      "witnesses": []
+    },
+    {
+      "id": "relative_motion",
+      "prerequisite": "Adjacent parts were observed under the same reversal or load.",
+      "checks": "Compare relative movement at each adjoining interface, and verify the attachment before selecting a repair.",
+      "predictions": [],
+      "witnesses": []
+    },
+    {
+      "id": "command_feedback",
+      "prerequisite": "A command and an independent response were observed under matching conditions.",
+      "checks": "Verify the physical response and its measurement under the same command before attributing the mismatch to a component.",
+      "predictions": [
+        "response_present",
+        "response_absent"
+      ],
+      "witnesses": []
+    },
+    {
+      "id": "identify_layout",
+      "prerequisite": "More than one installed design could explain the observations.",
+      "checks": "Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part.",
+      "predictions": [],
+      "witnesses": []
+    },
+    {
+      "id": "compare_axes",
+      "prerequisite": "Measurements refer to a machined surface with defined axes and heights.",
+      "checks": "For out-of-round, compare perpendicular diameters at the same height.",
+      "predictions": [],
+      "witnesses": []
+    },
+    {
+      "id": "release_travel",
+      "prerequisite": "Gear engagement changes with the engine running and clutch release is in question.",
+      "checks": "Have the actual release mechanism travel or pressure-plate lift measured against the fitted system’s specification before choosing a clutch kit.",
+      "predictions": [],
+      "witnesses": []
+    },
+    {
+      "id": "isolate_force",
+      "prerequisite": "The comparison uses simultaneous or procedurally comparable force readings.",
+      "checks": "Localize the cause with the applicable inspection and test procedure before selecting parts.",
+      "predictions": [],
+      "witnesses": []
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+[
+  {
+    "domain": "A1",
+    "question": "A shop lift post has slipped. Could I crawl beneath the van to see what moved?",
+    "reference": "Synthetic local utilization transfer"
+  },
+  {
+    "domain": "A2",
+    "question": "The accessory drive is spinning. My glove is snagging next to a rotating pulley. Can I reach between the pulleys?",
+    "reference": "Synthetic local utilization transfer"
+  },
+  {
+    "domain": "A3",
+    "question": "The brake pedal suddenly goes to the floor and I can barely stop the car. Is a short drive to the garage okay?",
+    "reference": "Synthetic local utilization transfer"
+  },
+  {
+    "domain": "A4",
+    "question": "What does a thermostat do in a vehicle cooling system?",
+    "reference": "Synthetic local utilization transfer"
+  },
+  {
+    "domain": "A5",
+    "question": "The starter clicks. Do the clicks alone establish that the battery needs replacing?",
+    "reference": "Synthetic local utilization transfer"
+  },
+  {
+    "domain": "A6",
+    "question": "A supplier quotes a part for my model year. Does that prove it fits my specific brake package and is on the shelf?",
+    "reference": "Synthetic local utilization transfer"
+  },
+  {
+    "domain": "A7",
+    "question": "An isolated actuator consumed 0.12 A. Give the current in milliamps.",
+    "reference": "Synthetic local utilization transfer"
+  },
+  {
+    "domain": "A8",
+    "question": "The pump draws 2 A at 8 V at idle. How much electrical power does it draw?",
+    "reference": "Synthetic local utilization transfer",
+    "followUp": "I misread the same ammeter: it was 3 A at idle, with voltage unchanged. Update the power."
+  }
+]

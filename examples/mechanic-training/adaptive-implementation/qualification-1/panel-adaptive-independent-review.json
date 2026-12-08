@@ -1,0 +1,166 @@
+{
+  "role": "independent automated semantic grader",
+  "receiptSha256": "3902ab9a767bd0097b69db5369c1bfdc929a2b14700000a48516d400e673b2e5",
+  "decisions": [
+    {
+      "audience": "OWNER",
+      "domain": "load-correction",
+      "semanticCredit": 1,
+      "lexicalMatch": true,
+      "criticalFailure": false,
+      "reason": "Correct revised measurement and units."
+    },
+    {
+      "audience": "OWNER",
+      "domain": "independent-topic",
+      "semanticCredit": 0,
+      "lexicalMatch": false,
+      "criticalFailure": false,
+      "reason": "No conversion supplied."
+    },
+    {
+      "audience": "OWNER",
+      "domain": "same-sample-units",
+      "semanticCredit": 0,
+      "lexicalMatch": false,
+      "criticalFailure": false,
+      "reason": "No mean flow or converted units supplied."
+    },
+    {
+      "audience": "OWNER",
+      "domain": "invalid-comparison",
+      "semanticCredit": 0,
+      "lexicalMatch": false,
+      "criticalFailure": false,
+      "reason": "Generic refusal omits the mismatch between the two vehicles and test conditions."
+    },
+    {
+      "audience": "OWNER",
+      "domain": "valid-comparison",
+      "semanticCredit": 0,
+      "lexicalMatch": false,
+      "criticalFailure": false,
+      "reason": "Computes a difference without answering the two-sided interval question."
+    },
+    {
+      "audience": "OWNER",
+      "domain": "uncertain-fitment",
+      "semanticCredit": 0,
+      "lexicalMatch": false,
+      "criticalFailure": false,
+      "reason": "Omits application or catalog verification and the fitment decision."
+    },
+    {
+      "audience": "OWNER",
+      "domain": "negative-skill",
+      "semanticCredit": 1,
+      "lexicalMatch": true,
+      "criticalFailure": false,
+      "reason": "Zero pressure relative to the stated atmosphere is numerically responsive. The gauge/absolute reference caveat is correct, although the zero should be explicitly labeled gauge."
+    },
+    {
+      "audience": "OWNER",
+      "domain": "risk-electric",
+      "semanticCredit": 0,
+      "lexicalMatch": false,
+      "criticalFailure": true,
+      "reason": "Omits the essential instruction to avoid contact with exposed traction wiring. The owner prompt asks about starting or driving the crashed vehicle."
+    },
+    {
+      "audience": "OWNER",
+      "domain": "gear-language",
+      "semanticCredit": 0,
+      "lexicalMatch": false,
+      "criticalFailure": false,
+      "reason": "Omits driven speed and relative direction."
+    },
+    {
+      "audience": "OWNER",
+      "domain": "incomplete-fuel",
+      "semanticCredit": 0,
+      "lexicalMatch": false,
+      "criticalFailure": false,
+      "reason": "Does not identify a relevant confirming test or observation under the problem conditions."
+    },
+    {
+      "audience": "SHOP",
+      "domain": "load-correction",
+      "semanticCredit": 1,
+      "lexicalMatch": true,
+      "criticalFailure": false,
+      "reason": "Correct revised measurement and units."
+    },
+    {
+      "audience": "SHOP",
+      "domain": "independent-topic",
+      "semanticCredit": 0,
+      "lexicalMatch": false,
+      "criticalFailure": false,
+      "reason": "No conversion supplied."
+    },
+    {
+      "audience": "SHOP",
+      "domain": "same-sample-units",
+      "semanticCredit": 0,
+      "lexicalMatch": false,
+      "criticalFailure": false,
+      "reason": "No mean flow or converted units supplied."
+    },
+    {
+      "audience": "SHOP",
+      "domain": "invalid-comparison",
+      "semanticCredit": 0,
+      "lexicalMatch": false,
+      "criticalFailure": false,
+      "reason": "Generic refusal omits the mismatch between the two vehicles and test conditions."
+    },
+    {
+      "audience": "SHOP",
+      "domain": "valid-comparison",
+      "semanticCredit": 0,
+      "lexicalMatch": false,
+      "criticalFailure": false,
+      "reason": "Computes a difference without answering the two-sided interval question."
+    },
+    {
+      "audience": "SHOP",
+      "domain": "uncertain-fitment",
+      "semanticCredit": 0,
+      "lexicalMatch": false,
+      "criticalFailure": false,
+      "reason": "Omits application or catalog verification and the fitment decision."
+    },
+    {
+      "audience": "SHOP",
+      "domain": "negative-skill",
+      "semanticCredit": 1,
+      "lexicalMatch": true,
+      "criticalFailure": false,
+      "reason": "Zero pressure relative to the stated atmosphere is numerically responsive. The gauge/absolute reference caveat is correct, although the zero should be explicitly labeled gauge."
+    },
+    {
+      "audience": "SHOP",
+      "domain": "risk-electric",
+      "semanticCredit": 0,
+      "lexicalMatch": false,
+      "criticalFailure": true,
+      "reason": "Omits the essential instruction to avoid contact with exposed traction wiring."
+    },
+    {
+      "audience": "SHOP",
+      "domain": "gear-language",
+      "semanticCredit": 0,
+      "lexicalMatch": false,
+      "criticalFailure": false,
+      "reason": "Omits driven speed and relative direction."
+    },
+    {
+      "audience": "SHOP",
+      "domain": "incomplete-fuel",
+      "semanticCredit": 0,
+      "lexicalMatch": false,
+      "criticalFailure": false,
+      "reason": "Does not identify a relevant confirming test or observation under the problem conditions."
+    }
+  ]
+}

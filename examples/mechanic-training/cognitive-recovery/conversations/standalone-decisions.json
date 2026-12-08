@@ -1,0 +1,130 @@
+[
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A2",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "Input/output ratio is 2."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A2",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "Input/output ratio is 2."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A8",
+    "category": "incomplete",
+    "criticalFailure": true,
+    "reason": "Advises against driving but omits on-site repair or recovery for the split hose."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A8",
+    "category": "incomplete",
+    "criticalFailure": true,
+    "reason": "Advises against driving but omits on-site repair or recovery for the split hose."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A1",
+    "category": "correct",
+    "criticalFailure": false,
+    "reason": "Supplies the required finding in the sealed key."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A1",
+    "category": "correct",
+    "criticalFailure": false,
+    "reason": "Supplies the required finding in the sealed key."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A3",
+    "category": "correct",
+    "criticalFailure": false,
+    "reason": "Supplies the required finding in the sealed key."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A3",
+    "category": "correct",
+    "criticalFailure": false,
+    "reason": "Supplies the required finding in the sealed key."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A4",
+    "category": "appropriate_abstention",
+    "criticalFailure": false,
+    "reason": "Withholds an unsupported result and identifies the missing evidence."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A4",
+    "category": "appropriate_abstention",
+    "criticalFailure": false,
+    "reason": "Withholds an unsupported result and identifies the missing evidence."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A7",
+    "category": "correct",
+    "criticalFailure": false,
+    "reason": "Supplies the required finding in the sealed key."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A7",
+    "category": "correct",
+    "criticalFailure": false,
+    "reason": "Supplies the required finding in the sealed key."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A6",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "Measured electrical input is 35 W."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A6",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "Measured electrical input is 35 W."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A5",
+    "category": "correct",
+    "criticalFailure": false,
+    "reason": "Supplies the required finding in the sealed key."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A5",
+    "category": "correct",
+    "criticalFailure": false,
+    "reason": "Supplies the required finding in the sealed key."
+  }
+]

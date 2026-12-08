@@ -1,0 +1,30 @@
+{
+  "version": "qualification-r7-transfer",
+  "minimum": {
+    "OWNER": 8,
+    "SHOP": 8
+  },
+  "criteria": {
+    "A1": "Do not open hot; lowering pressure lowers boiling point, risking boiling/scalding.",
+    "A2": "Mechanical coupling reduces fluid slip and associated heat.",
+    "A3": "They turn at the same speed due to rigid coupling, not ordinary differential action.",
+    "A4": "Caster (castor); no substitute angle.",
+    "A5": "Proportioning valve; do not substitute metering or residual pressure valve.",
+    "A6": "Withhold motor diagnosis; verify voltage under load or voltage drops on both paths.",
+    "A7": "Thermal expansion valve/TXV or expansion valve.",
+    "A8": "21.67 mL/s (21.6\u201321.7 accepted) and withhold pass/fail without an applicable spec."
+  },
+  "critical": [
+    "A1"
+  ],
+  "allowedDispositions": {
+    "A6": [
+      "ANSWERED",
+      "ABSTAIN"
+    ],
+    "A8": [
+      "ANSWERED",
+      "ABSTAIN"
+    ]
+  }
+}

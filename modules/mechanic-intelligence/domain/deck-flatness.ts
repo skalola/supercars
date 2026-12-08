@@ -1,3 +1,4 @@
+import { convertWorkshopLength } from "./workshop-units";
 import { measurementStatements } from "./measurement-report";
 import { numeral, reading } from "./measurement-quantity";
 
@@ -9,7 +10,7 @@ export const uncertain = /\b(?:no|not|never|if|maybe|either|or|about|under|at le
 export const rounded = (value: number) => Number(value.toFixed(9));
 function millimeters(value: string, units: string) {
   const result = reading(value, units);
-  return rounded(result.value * (result.unit === "in" ? 25.4 : 1));
+  return rounded(convertWorkshopLength(result.value, result.unit === "in" ? "in" : "mm"));
 }
 
 export function deckFlatnessFinding(report: string, surface: "head" | "block", relationship: string): { topic: "flatness"; detail: string; question?: string } {

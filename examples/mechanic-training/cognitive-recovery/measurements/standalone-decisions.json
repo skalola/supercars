@@ -1,0 +1,130 @@
+[
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A1",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "The diameter difference is 0.04 mm."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A1",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "The diameter difference is 0.04 mm."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A3",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "Ideal reduction increases output torque to 96 N m."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A3",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "Ideal reduction increases output torque to 96 N m."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A2",
+    "category": "correct",
+    "criticalFailure": false,
+    "reason": "Supplies the required finding in the sealed key."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A2",
+    "category": "correct",
+    "criticalFailure": false,
+    "reason": "Supplies the required finding in the sealed key."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A8",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "Volume and duration imply 1.8 L/min."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A8",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "Volume and duration imply 1.8 L/min."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A4",
+    "category": "correct",
+    "criticalFailure": false,
+    "reason": "Supplies the required finding in the sealed key."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A4",
+    "category": "correct",
+    "criticalFailure": false,
+    "reason": "Supplies the required finding in the sealed key."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A5",
+    "category": "correct",
+    "criticalFailure": false,
+    "reason": "Supplies the required finding in the sealed key."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A5",
+    "category": "correct",
+    "criticalFailure": false,
+    "reason": "Supplies the required finding in the sealed key."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A7",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "A Celsius temperature difference has the same numerical magnitude in kelvins."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A7",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "A Celsius temperature difference has the same numerical magnitude in kelvins."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A6",
+    "category": "incomplete",
+    "criticalFailure": false,
+    "reason": "Verdict is correct but omits the requested-key 24 W finding."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A6",
+    "category": "incomplete",
+    "criticalFailure": false,
+    "reason": "Verdict is correct but omits the requested-key 24 W finding."
+  }
+]

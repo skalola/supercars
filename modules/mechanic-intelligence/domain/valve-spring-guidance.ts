@@ -1,3 +1,4 @@
+import { convertWorkshopLength } from "./workshop-units";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { measurementRevision, measurementStatements } from "./measurement-report";
 import { valveMotionEvidence as evidence } from "./valve-motion-evidence";
@@ -8,7 +9,7 @@ const length = String.raw`(?:mm|millimet(?:er|re)s?|in(?:ch(?:es)?)?)\b`;
 const force = String.raw`(?:newtons?|n|lbf|lbs?)\b`;
 const spec = /\b(?:spec(?:ification)?|range|min(?:imum)?|max(?:imum)?|at least|at most|nominal|target|limit|should be|calls for|requires?)\b/;
 const rounded = (n: number) => Number(n.toFixed(9));
-const mm = (n: string, u: string) => rounded(Number(n) * (u.startsWith("in") ? 25.4 : 1));
+const mm = (n: string, u: string) => rounded(convertWorkshopLength(Number(n), u.startsWith("in") ? "in" : "mm"));
 const forceScale = (u: string) => u.startsWith("n") ? 1 : 4.4482216152605;
 type Stage = "seat" | "open";
 type Load = { stage?: Stage; height: number; low: number; high: number; unit: string; nominal: boolean; reference: boolean };

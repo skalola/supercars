@@ -1,8 +1,9 @@
+import { vehicleResolutionRequestSchema } from "@/modules/vehicle-resolution/domain/request-schema";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { authorizeEnterpriseRoute } from "@/lib/enterprise/commercial-route";
 import { recordEnterpriseAudit } from "@/lib/enterprise/commercial-api-access";
-import { findEnterpriseFitmentPart } from "@/lib/parts/enterprise-fitment";
+import { intelligenceRepositoriesFor } from "@/lib/enterprise/intelligence-repositories";
 import { prismaVehicleCatalogResolver, nhtsaVinIdentityProvider } from "@/lib/vehicles/vehicle-resolution-adapters";
 import { canAccessManufacturer } from "@/modules/enterprise/domain/api-client";
 import { canResolveSandboxVehicle } from "@/modules/enterprise/domain/sandbox-policy";
@@ -10,11 +11,7 @@ import { enterpriseError, enterpriseRequestId, enterpriseSuccess } from "@/modul
 import { evaluatePartFitment } from "@/modules/parts-intelligence/domain/fitment";
 import { resolveVehicle } from "@/modules/vehicle-resolution/application/resolve-vehicle";
 
-const vehicleSchema = z.discriminatedUnion("mode", [
-  z.object({ mode: z.literal("VIN"), vin: z.string().trim().min(1).max(32) }).strict(),
-  z.object({ mode: z.literal("MODEL"), make: z.string().trim().min(1).max(100), model: z.string().trim().min(1).max(140), year: z.number().int().min(1886).max(2200).optional(), variant: z.string().trim().max(140).optional() }).strict(),
-]);
-const requestSchema = z.object({ partId: z.string().uuid(), vehicle: vehicleSchema }).strict();
+const requestSchema = z.object({ partId: z.string().uuid(), vehicle: vehicleResolutionRequestSchema }).strict();
 
 export async function POST(request: Request) {
   const requestId = enterpriseRequestId(request.headers.get("x-request-id"));
@@ -52,7 +49,7 @@ export async function POST(request: Request) {
     }), { status: 403 });
   }
 
-  const part = await findEnterpriseFitmentPart(parsed.data.partId, resolution.candidate.makeId, resolution.candidate.modelId);
+  const part = await intelligenceRepositoriesFor(access.principal).fitmentPart(parsed.data.partId, resolution.candidate);
   if (!part) {
     await audit(request, requestId, access.principal, "DENIED", 404);
     return NextResponse.json(enterpriseError({ requestId, code: "PART_NOT_FOUND", message: "The requested part was not found." }), { status: 404 });

@@ -1,0 +1,44 @@
+[
+  {
+    "candidate": "acff7390a96e698e4e5c4534d9409a60223af9cf",
+    "localProductionBuild": {
+      "success": true,
+      "logSha256": "8819cddca20b8bb88029b007c8d36d08fadcb2cbb80f21aa7465aa2a9e5094a3"
+    },
+    "checkout": {
+      "tests": 1341,
+      "pass": 1341,
+      "fail": 0,
+      "skipped": 0,
+      "sha256": "177b30801a44115398dc201009eea8b4b94eb6b00c0e10ae14f419ad11082f50"
+    },
+    "gitExport": {
+      "tests": 1090,
+      "pass": 1089,
+      "fail": 0,
+      "skipped": 1,
+      "sha256": "433c8a019ba05411fb7ef037b543971ee7d8f7b4ca83ffd2e62620bf0a543725"
+    }
+  },
+  {
+    "candidate": "0eabfa875d1b2516b372412527030d51e6113c9b",
+    "localProductionBuild": {
+      "success": true,
+      "logSha256": "cde55daca97a84969e1282abb91e09329523119f045505c3fe1aef0e40d9080f"
+    },
+    "checkout": {
+      "tests": 1343,
+      "pass": 1343,
+      "fail": 0,
+      "skipped": 0,
+      "sha256": "9def7701c3b97c6f5c56dfb37c794251ec853e1b5a8a1931ffd9251f25bc140a"
+    },
+    "gitExport": {
+      "tests": 1092,
+      "pass": 1091,
+      "fail": 0,
+      "skipped": 1,
+      "sha256": "028c5ea2c690f371acd80437b4a53ea8d8de24615362ef8fe17c5e7c2fae8000"
+    }
+  }
+]

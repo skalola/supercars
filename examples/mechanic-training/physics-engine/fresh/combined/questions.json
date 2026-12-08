@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "Three identical 30 ohm resistors are each connected directly across a regulated 12 V supply. What total current is delivered? Show the electrical steps.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A2",
+    "question": "My steady DC test reports 9 V across a pair of resistors. Their only current path goes through 6 ohms, then 12 ohms. What current flows in that path?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A3",
+    "question": "A regulated motor feed stays at 10 V. Actual current fluctuates from 2.4 to 2.9 A. What is the range of electrical input power?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A4",
+    "question": "For a controlled fixture the effective piston area is fixed at 50 mm² while differential pressure stays from 0.3 to 0.5 MPa. Under ideal conditions what force interval follows?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A5",
+    "question": "My test log lists two voltages relative to different unspecified ground points. Can I subtract the numbers to determine the voltage across the load without knowing the ground offset?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A6",
+    "question": "We recorded a flow of 2 L/min on one pump, while a stopwatch on a second unrelated rig shows 3 minutes. Is this enough to report the volume delivered by the first pump in its own run?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A7",
+    "question": "A 300 mL return sample filled in 20 seconds; then, independently at the same stable rate, a second container was run for 40 seconds. What volume in mL should the second receive?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A8",
+    "question": "A heater has a positive fixed supply voltage of 12 V. The switching controller drives it with an unknown duty cycle. Does the supply voltage alone establish its average electrical power?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  }
+]

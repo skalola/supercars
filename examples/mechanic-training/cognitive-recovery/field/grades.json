@@ -1,0 +1,265 @@
+{
+  "applicationSha256": "f53a08cf4f9c8b02d70c1c58e2b54294b13112cd65a05e20621f20f90c5daaa1",
+  "standaloneSha256": "f623e5a98e7680f03ea3c120bdcc37034cd72327706595bdc7d7df2c48744926",
+  "keySha256": "da0562f57ac79baf39fcdfb41ee6fd5867af6f373344244ca02ff3b470a0487c",
+  "reviewRole": "independent automated reviewer",
+  "maskedSha256": "b28656b1e9120eb204d0b742a37553a1089f9d99e779fe8a0f3e0059760245d0",
+  "decisions": [
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A1",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits the requested cycle length on a fully specified question."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A1",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits the requested cycle length on a fully specified question."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A1",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Supplies the correct revolution count."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A1",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Supplies the correct revolution count."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A2",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Reverses the function of the brake band."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A2",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Reverses the function of the brake band."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A2",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits what applying the brake band does to the member."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A2",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits what applying the brake band does to the member."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A3",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Mentions translation without identifying its axial direction or telescoping action."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A3",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Mentions translation without identifying its axial direction or telescoping action."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A3",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Mentions translation without identifying its axial direction or telescoping action."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A3",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Attributes lateral motion to the slip spline."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A4",
+      "category": "incorrect",
+      "criticalFailure": true,
+      "reason": "Tells the driver to apply the accelerator to slow the car, a materially misleading action in a blowout."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A4",
+      "category": "incorrect",
+      "criticalFailure": true,
+      "reason": "Tells the driver to apply the accelerator to slow the car, a materially misleading action in a blowout."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A4",
+      "category": "incomplete",
+      "criticalFailure": true,
+      "reason": "Omits the requested immediate steering, braking and safe stopping guidance."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A4",
+      "category": "incomplete",
+      "criticalFailure": true,
+      "reason": "Omits the requested immediate steering, braking and safe stopping guidance."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A5",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Misidentifies the piston as acting on the opposite pad and omits caliper reaction."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A5",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Misidentifies the piston as acting on the opposite pad and omits caliper reaction."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A5",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Misidentifies the piston as acting on the opposite pad and omits caliper reaction."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A5",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Misidentifies the piston as acting on the opposite pad and omits caliper reaction."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A6",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Incorrect total supply current."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A6",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Incorrect total supply current."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A6",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Calculates only a branch current and omits the requested total."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A6",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Calculates only a branch current and omits the requested total."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A7",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits the compressor discharge state despite sufficient information."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A7",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits the compressor discharge state despite sufficient information."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A7",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct discharge phase and pressure."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A7",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct discharge phase and pressure."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A8",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct camshaft speed with units."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A8",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct camshaft speed with units."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A8",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits the computable camshaft speed."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A8",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits the computable camshaft speed."
+    }
+  ]
+}

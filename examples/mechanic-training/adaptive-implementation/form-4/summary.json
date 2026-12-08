@@ -1,0 +1,183 @@
+{
+  "baseline": {
+    "applicationCommit": "b7d605840594f5d5fa64cb9f2a4410f006dfc657",
+    "buildId": "XHo8QSxoMJS67ZID9X7sQ",
+    "publishedAssertions": 10,
+    "knowledgeSha256": "29b3e58d6ad9a32bed34eaab4a3c9d660a0585c31f342f3a8a0bec50021351f7",
+    "inferenceBinarySha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+    "receiptSha256": "314a5523a5b9759cc42fd4578ca90f83eeb23acd57eeca1be5a4fc6b5a2b3ec1",
+    "scores": {
+      "normal/OWNER": {
+        "correct": 1,
+        "total": 8,
+        "medianEndToEndMs": 1856.0,
+        "providerCalls": 8,
+        "reportedInputTokens": 2292,
+        "reportedOutputTokens": 610,
+        "traces": 4,
+        "tracedToolOperations": {
+          "max_limit": 1,
+          "ratio": 1,
+          "resistance": 1
+        },
+        "tracedRetrievalOperations": 4,
+        "selectedKnowledgeIds": 0
+      },
+      "normal/SHOP": {
+        "correct": 1,
+        "total": 8,
+        "medianEndToEndMs": 1474.5,
+        "providerCalls": 8,
+        "reportedInputTokens": 2284,
+        "reportedOutputTokens": 613,
+        "traces": 4,
+        "tracedToolOperations": {
+          "max_limit": 1,
+          "difference": 1,
+          "resistance": 1
+        },
+        "tracedRetrievalOperations": 4,
+        "selectedKnowledgeIds": 0
+      },
+      "supplied/OWNER": {
+        "correct": 1,
+        "total": 8,
+        "medianEndToEndMs": 1856.5,
+        "providerCalls": 8,
+        "reportedInputTokens": 2292,
+        "reportedOutputTokens": 614,
+        "traces": 5,
+        "tracedToolOperations": {
+          "max_limit": 1,
+          "difference": 1,
+          "resistance": 1
+        },
+        "tracedRetrievalOperations": 5,
+        "selectedKnowledgeIds": 0
+      },
+      "supplied/SHOP": {
+        "correct": 1,
+        "total": 8,
+        "medianEndToEndMs": 1485.0,
+        "providerCalls": 8,
+        "reportedInputTokens": 2284,
+        "reportedOutputTokens": 613,
+        "traces": 4,
+        "tracedToolOperations": {
+          "max_limit": 1,
+          "difference": 1,
+          "resistance": 1
+        },
+        "tracedRetrievalOperations": 4,
+        "selectedKnowledgeIds": 0
+      }
+    }
+  },
+  "candidate": {
+    "applicationCommit": "b162302fc0196903af812128d015e2d18311b356",
+    "buildId": "kZt9_KN4rFinugcEDCjZf",
+    "publishedAssertions": 10,
+    "knowledgeSha256": "29b3e58d6ad9a32bed34eaab4a3c9d660a0585c31f342f3a8a0bec50021351f7",
+    "inferenceBinarySha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+    "receiptSha256": "52fe80280c4705889172aaa438529f78ea4724557a70214fc8535852b238adb9",
+    "scores": {
+      "normal/OWNER": {
+        "correct": 4,
+        "total": 8,
+        "medianEndToEndMs": 1857.0,
+        "providerCalls": 7,
+        "reportedInputTokens": 2010,
+        "reportedOutputTokens": 523,
+        "traces": 5,
+        "tracedToolOperations": {
+          "ratio": 1,
+          "hydraulic_pressure": 1,
+          "resistance": 1,
+          "difference": 1
+        },
+        "tracedRetrievalOperations": 5,
+        "selectedKnowledgeIds": 0
+      },
+      "normal/SHOP": {
+        "correct": 4,
+        "total": 8,
+        "medianEndToEndMs": 1489.5,
+        "providerCalls": 7,
+        "reportedInputTokens": 2003,
+        "reportedOutputTokens": 541,
+        "traces": 5,
+        "tracedToolOperations": {
+          "ratio": 1,
+          "hydraulic_pressure": 1,
+          "resistance": 1,
+          "difference": 1
+        },
+        "tracedRetrievalOperations": 5,
+        "selectedKnowledgeIds": 0
+      },
+      "supplied/OWNER": {
+        "correct": 4,
+        "total": 8,
+        "medianEndToEndMs": 1849.0,
+        "providerCalls": 7,
+        "reportedInputTokens": 2010,
+        "reportedOutputTokens": 540,
+        "traces": 5,
+        "tracedToolOperations": {
+          "ratio": 1,
+          "hydraulic_pressure": 1,
+          "resistance": 1,
+          "difference": 1
+        },
+        "tracedRetrievalOperations": 5,
+        "selectedKnowledgeIds": 0
+      },
+      "supplied/SHOP": {
+        "correct": 4,
+        "total": 8,
+        "medianEndToEndMs": 1486.0,
+        "providerCalls": 7,
+        "reportedInputTokens": 2003,
+        "reportedOutputTokens": 539,
+        "traces": 5,
+        "tracedToolOperations": {
+          "ratio": 1,
+          "hydraulic_pressure": 1,
+          "resistance": 1,
+          "difference": 1
+        },
+        "tracedRetrievalOperations": 5,
+        "selectedKnowledgeIds": 0
+      }
+    }
+  },
+  "requiredCorrectPerAudience": 8,
+  "normalThresholdMet": false,
+  "meteredProviderSpendUsd": 0,
+  "scope": "Local inference. Calibration excluded. Retrieval and tool counts cover persisted traces only. Scores use all first replies.",
+  "plannerControl": {
+    "receiptSha256": "00bec050a83c184e709d8b677a3027590bc4e4e84d07699eda5c86b347e087a2",
+    "scores": {
+      "empty/OWNER": {
+        "correct": 3,
+        "total": 8,
+        "passagesSelected": 0
+      },
+      "empty/SHOP": {
+        "correct": 3,
+        "total": 8,
+        "passagesSelected": 0
+      },
+      "direct/OWNER": {
+        "correct": 3,
+        "total": 8,
+        "passagesSelected": 5
+      },
+      "direct/SHOP": {
+        "correct": 3,
+        "total": 8,
+        "passagesSelected": 5
+      }
+    }
+  }
+}

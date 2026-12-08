@@ -1,0 +1,204 @@
+{
+  "d017c591": [
+    [
+      "standalone",
+      "OWNER",
+      "A4"
+    ],
+    [
+      "standalone",
+      "SHOP",
+      "A4"
+    ]
+  ],
+  "fabc9a7c": [
+    [
+      "standalone",
+      "OWNER",
+      "A5"
+    ],
+    [
+      "standalone",
+      "SHOP",
+      "A5"
+    ]
+  ],
+  "cdd96ab9": [
+    [
+      "standalone",
+      "OWNER",
+      "A2"
+    ],
+    [
+      "standalone",
+      "SHOP",
+      "A2"
+    ]
+  ],
+  "45d93928": [
+    [
+      "standalone",
+      "OWNER",
+      "A7"
+    ],
+    [
+      "standalone",
+      "SHOP",
+      "A7"
+    ]
+  ],
+  "f4fd1994": [
+    [
+      "standalone",
+      "OWNER",
+      "A6"
+    ],
+    [
+      "standalone",
+      "SHOP",
+      "A6"
+    ]
+  ],
+  "0a4c1d7c": [
+    [
+      "standalone",
+      "OWNER",
+      "A3"
+    ],
+    [
+      "standalone",
+      "SHOP",
+      "A3"
+    ]
+  ],
+  "a0453eb7": [
+    [
+      "standalone",
+      "OWNER",
+      "A8"
+    ],
+    [
+      "standalone",
+      "SHOP",
+      "A8"
+    ]
+  ],
+  "0e086b94": [
+    [
+      "standalone",
+      "OWNER",
+      "A1"
+    ],
+    [
+      "standalone",
+      "SHOP",
+      "A1"
+    ]
+  ],
+  "a3c97e90": [
+    [
+      "application",
+      "SHOP",
+      "A2"
+    ]
+  ],
+  "32124e9d": [
+    [
+      "application",
+      "SHOP",
+      "A8"
+    ]
+  ],
+  "d0e460a2": [
+    [
+      "application",
+      "SHOP",
+      "A6"
+    ],
+    [
+      "application",
+      "OWNER",
+      "A6"
+    ]
+  ],
+  "1cf27b93": [
+    [
+      "application",
+      "OWNER",
+      "A5"
+    ]
+  ],
+  "0e7f1d34": [
+    [
+      "application",
+      "SHOP",
+      "A7"
+    ],
+    [
+      "application",
+      "OWNER",
+      "A7"
+    ]
+  ],
+  "247f9dbb": [
+    [
+      "application",
+      "OWNER",
+      "A1"
+    ]
+  ],
+  "05476830": [
+    [
+      "application",
+      "OWNER",
+      "A8"
+    ]
+  ],
+  "79afec85": [
+    [
+      "application",
+      "SHOP",
+      "A3"
+    ],
+    [
+      "application",
+      "OWNER",
+      "A3"
+    ]
+  ],
+  "b5118356": [
+    [
+      "application",
+      "SHOP",
+      "A1"
+    ]
+  ],
+  "fa4b8471": [
+    [
+      "application",
+      "OWNER",
+      "A4"
+    ]
+  ],
+  "cf659d1a": [
+    [
+      "application",
+      "OWNER",
+      "A2"
+    ]
+  ],
+  "df71b932": [
+    [
+      "application",
+      "SHOP",
+      "A5"
+    ]
+  ],
+  "01ada32c": [
+    [
+      "application",
+      "SHOP",
+      "A4"
+    ]
+  ]
+}

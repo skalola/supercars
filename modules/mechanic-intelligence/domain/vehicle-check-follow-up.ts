@@ -1,5 +1,6 @@
 import { reportsElectricPropulsionCheck } from "./electric-propulsion-guidance";
 import { getSharedCoolingGuidance, unevenVents } from "./hvac-family-guidance";
+import { reportsBrakeLoss } from "./brake-safety";
 import { reportsWheelSpeedDropout } from "./brake-guidance";
 import { describeDiagnosticCheck } from "./family-symptom-guidance";
 import { coolingEvidence } from "./cooling-evidence";
@@ -36,7 +37,6 @@ const normalMoving = /\b(?:cools? down|comes? down|falls?|goes? back (?:to norma
 const hotAtSpeed = /\b(?:temperature|gauge)\s+(?:rises|climbs|creeps up)\s+(?:at (?:road|highway) speed|on the highway|while driving)|\b(?:also (?:gets|runs) hot|still (?:gets|runs) hot)\s+(?:at speed|on the highway|while driving)\b/i;
 const fanNotSeen = /\b(?:cooling |radiator )?fans? (?:never (?:came|comes) on|(?:was|is) not running|didn't come on|doesn't come on)\b/i;
 const fanObservation = /\b(?:cooling |radiator )?fans? (?:never (?:came|comes) on|(?:was|is) not running|didn't come on|doesn't come on|runs?|was running|came on)\b/i;
-const worseningBrake = /\b(?:pedal\s+(?:went|goes|sank|sinks)\s+(?:all the way )?to (?:the )?floor|no resistance (?:in|at|from) (?:the )?(?:brake )?pedal|takes? longer to stop|braking is weaker)\b/i;
 const contextualOverheating = /\b(?:(?:gauge|needle|temperature)\b[^.!?]{0,23}\b(?:hit|reached|is(?: now)? in|went into) (?:the )?red|(?:now )?it(?:'s| is) in the red|steam\s+(?:now\s+)?(?:under|from)\s+(?:the )?hood)\b/i;
 
 export function reportsVehicleCheck(check: PendingVehicleCheck, rawMessage: string) {
@@ -44,7 +44,7 @@ export function reportsVehicleCheck(check: PendingVehicleCheck, rawMessage: stri
   switch (check) {
     case "BATTERY_TESTS": return batteryTest.test(message) || hasReportedBatteryVoltage(rawMessage);
     case "VENT_TEMPERATURES": return twoVents.test(message) || unevenVents.test(message) || hasReportedVentTemperature(rawMessage);
-    case "BRAKE_INSPECTION": return reportsWheelSpeedDropout(message) || padResult.test(message) || brakePulsation.test(message) || worseningBrake.test(message);
+    case "BRAKE_INSPECTION": return reportsWheelSpeedDropout(message) || padResult.test(message) || brakePulsation.test(message) || reportsBrakeLoss(message, "brakes");
     case "COOLING_OBSERVATION": return readCoolantPressureResults(message).length > 0
       || [coolantDrop, coolantSteady, trafficHeat, normalMoving, hotAtSpeed, fanObservation, contextualOverheating].some((pattern) => pattern.test(message));
     case "MISFIRE_TEST_RESULTS": return reportsMisfireCheck(message);
@@ -60,10 +60,8 @@ export function reportsVehicleCheck(check: PendingVehicleCheck, rawMessage: stri
 
 type CheckProgress = Partial<Pick<ConsumerGuidance, "detail" | "question" | "nextChecks">> & Pick<ConsumerGuidance, "pendingCheck" | "sources">;
 
-export function hasContextualSafetyChange(system: "brakes" | "cooling", message: string, followUp?: string) {
-  if (!followUp) return false;
-  if (system === "brakes") return /\bbrak\w*\b/i.test(message) && worseningBrake.test(followUp);
-  return /\b(?:coolant|temperature|radiator|cooling|overheats?|overheating|P0128|P0116|P0480)\b/i.test(message) && contextualOverheating.test(followUp);
+export function reportsCoolingSafetyChange(message: string, followUp?: string) {
+  return Boolean(followUp && /\b(?:coolant|temperature|radiator|cooling|overheats?|overheating|P0128|P0116|P0480)\b/i.test(message) && contextualOverheating.test(followUp));
 }
 
 export function getVehicleCheckProgress(system: string, message: string): CheckProgress | undefined {

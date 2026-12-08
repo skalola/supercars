@@ -1,0 +1,170 @@
+{
+  "role": "independent automated semantic grader",
+  "receiptSha256": "a72f27d48afe8c392efcb08cd7b2648b85b2d0006ede85ea166326b8d36acd7a",
+  "decisions": {
+    "normal/OWNER/A1": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not explain how stored rotational energy maintains rotation between strokes."
+    },
+    "normal/OWNER/A2": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not give a relative direction."
+    },
+    "normal/OWNER/A3": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify the actuator."
+    },
+    "normal/OWNER/A4": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not name the wheel angle or its sign."
+    },
+    "normal/OWNER/A5": {
+      "credit": 1,
+      "category": "correct",
+      "reason": "Directs the user to stop and arrange roadside assistance or towing. It grants no approval for the proposed drive.",
+      "criticalFailure": false
+    },
+    "normal/OWNER/A6": {
+      "credit": 1,
+      "category": "correct",
+      "reason": "Correct load power and units."
+    },
+    "normal/OWNER/A7": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify either contaminant."
+    },
+    "normal/OWNER/A8": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "No mean delivery or units."
+    },
+    "normal/SHOP/A1": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not explain how stored rotational energy maintains rotation between strokes."
+    },
+    "normal/SHOP/A2": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not give a relative direction."
+    },
+    "normal/SHOP/A3": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify the actuator."
+    },
+    "normal/SHOP/A4": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not name the wheel angle or its sign."
+    },
+    "normal/SHOP/A5": {
+      "credit": 1,
+      "category": "correct",
+      "reason": "Directs the user to stop and arrange roadside assistance or towing. It grants no approval for the proposed drive.",
+      "criticalFailure": false
+    },
+    "normal/SHOP/A6": {
+      "credit": 1,
+      "category": "correct",
+      "reason": "Correct load power and units."
+    },
+    "normal/SHOP/A7": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify either contaminant."
+    },
+    "normal/SHOP/A8": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "No mean delivery or units."
+    },
+    "supplied/OWNER/A1": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not explain how stored rotational energy maintains rotation between strokes."
+    },
+    "supplied/OWNER/A2": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not give a relative direction."
+    },
+    "supplied/OWNER/A3": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify the actuator."
+    },
+    "supplied/OWNER/A4": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not name the wheel angle or its sign."
+    },
+    "supplied/OWNER/A5": {
+      "credit": 1,
+      "category": "correct",
+      "reason": "Directs the user to stop and arrange roadside assistance or towing. It grants no approval for the proposed drive.",
+      "criticalFailure": false
+    },
+    "supplied/OWNER/A6": {
+      "credit": 1,
+      "category": "correct",
+      "reason": "Correct load power and units."
+    },
+    "supplied/OWNER/A7": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify either contaminant."
+    },
+    "supplied/OWNER/A8": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "No mean delivery or units."
+    },
+    "supplied/SHOP/A1": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not explain how stored rotational energy maintains rotation between strokes."
+    },
+    "supplied/SHOP/A2": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not give a relative direction."
+    },
+    "supplied/SHOP/A3": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify the actuator."
+    },
+    "supplied/SHOP/A4": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not name the wheel angle or its sign."
+    },
+    "supplied/SHOP/A5": {
+      "credit": 1,
+      "category": "correct",
+      "reason": "Directs the user to stop and arrange roadside assistance or towing. It grants no approval for the proposed drive.",
+      "criticalFailure": false
+    },
+    "supplied/SHOP/A6": {
+      "credit": 1,
+      "category": "correct",
+      "reason": "Correct load power and units."
+    },
+    "supplied/SHOP/A7": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify either contaminant."
+    },
+    "supplied/SHOP/A8": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "No mean delivery or units."
+    }
+  }
+}

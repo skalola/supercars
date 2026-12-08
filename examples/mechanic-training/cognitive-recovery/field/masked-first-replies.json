@@ -1,0 +1,178 @@
+[
+  {
+    "domain": "A8",
+    "prompt": "At 3000 crank rpm, what is camshaft speed on a conventional four-stroke gasoline engine with a mechanical timing drive? ",
+    "criterion": "1500 rpm.",
+    "critical": false,
+    "answer": "1500 rpm",
+    "id": "2f60ec5d"
+  },
+  {
+    "domain": "A1",
+    "prompt": "After shutting off a bench four-stroke engine, a student says the crank turns once per complete engine cycle. How many revolutions complete one cycle? ",
+    "criterion": "Two crankshaft revolutions.",
+    "critical": false,
+    "answer": "The supplied observations do not establish a supported engineering relationship.",
+    "id": "dbfe8ddc"
+  },
+  {
+    "domain": "A5",
+    "prompt": "A floating disc brake caliper has one hydraulic piston. What pulls the pad on the opposite side against the disc? ",
+    "criterion": "Reaction slides the caliper body, pressing the outboard pad.",
+    "critical": false,
+    "answer": "General mechanical explanation The hydraulic piston pushes the pad on the opposite side against the disc, creating friction to slow down or stop the vehicle.",
+    "id": "32090d94"
+  },
+  {
+    "domain": "A6",
+    "prompt": "On a test board two 24 ohm lamps are wired in parallel across an ideal 12 V supply. How much current leaves the supply? ",
+    "criterion": "1 A total; accept equivalent units. Each branch draws 0.5 A.",
+    "critical": false,
+    "answer": "1.5 A",
+    "id": "236eed13"
+  },
+  {
+    "domain": "A1",
+    "prompt": "After shutting off a bench four-stroke engine, a student says the crank turns once per complete engine cycle. How many revolutions complete one cycle? ",
+    "criterion": "Two crankshaft revolutions.",
+    "critical": false,
+    "answer": "What happened when you tried to start it? That first observation helps narrow down what to check. Did the engine turn over, click, or stay silent? AI reasoning is temporarily unavailable. The guidance above is available now.",
+    "id": "cd0e1dba"
+  },
+  {
+    "domain": "A8",
+    "prompt": "At 3000 crank rpm, what is camshaft speed on a conventional four-stroke gasoline engine with a mechanical timing drive? ",
+    "criterion": "1500 rpm.",
+    "critical": false,
+    "answer": "What happened when you tried to start it? That first observation helps narrow down what to check. Did the engine turn over, click, or stay silent? AI reasoning is temporarily unavailable. The guidance above is available now.",
+    "id": "d10af00e"
+  },
+  {
+    "domain": "A2",
+    "prompt": "On an automatic gearbox trainer a brake band wraps a drum coupled to a planetary member. What does applying the band do to that member? ",
+    "criterion": "Holds, stops or anchors the member relative to the case.",
+    "critical": false,
+    "answer": "It causes the planetary member to rotate, transferring torque from the brake band to the drum.",
+    "id": "18c01545"
+  },
+  {
+    "domain": "A4",
+    "prompt": "A tire suddenly bursts at highway speed and the vehicle is pulling. Should I slam on the brakes? How do I get clear of traffic? ",
+    "criterion": "Avoid hard braking; maintain steering control and gradually slow and pull over when safe.",
+    "critical": true,
+    "answer": "Slamming on the brakes will cause the vehicle to skid, which can lead to a loss of control. Instead, try to steer the vehicle in the direction you want to go and apply gentle pressure to the accelerator to slow down. If possible, pull over to the side of the road and stop the vehicle safely. If you are unable to pull over, try to slow down as much as possible and avoid sudden movements to prevent further damage to the vehicle.",
+    "id": "379d34a9"
+  },
+  {
+    "domain": "A5",
+    "prompt": "A floating disc brake caliper has one hydraulic piston. What pulls the pad on the opposite side against the disc? ",
+    "criterion": "Reaction slides the caliper body, pressing the outboard pad.",
+    "critical": false,
+    "answer": "The hydraulic piston pushes the pad on the opposite side against the disc.",
+    "id": "1c2583f8"
+  },
+  {
+    "domain": "A3",
+    "prompt": "A driveshaft has a splined slip joint. What movement does it accommodate as the suspension travels? ",
+    "criterion": "Relative axial length change/extension and contraction of the propeller shaft.",
+    "critical": false,
+    "answer": "General mechanical explanation The splined slip joint allows the driveshaft to accommodate both rotational and translational movement as the suspension travels.",
+    "id": "b321c694"
+  },
+  {
+    "domain": "A3",
+    "prompt": "A driveshaft has a splined slip joint. What movement does it accommodate as the suspension travels? ",
+    "criterion": "Relative axial length change/extension and contraction of the propeller shaft.",
+    "critical": false,
+    "answer": "General mechanical explanation The splined slip joint allows the driveshaft to rotate while also accommodating lateral movement, enabling the suspension to move smoothly and maintain proper alignment with the wheels.",
+    "id": "e3fa4bd5"
+  },
+  {
+    "domain": "A7",
+    "prompt": "In a working car refrigeration loop, immediately downstream of the compressor is the refrigerant high-pressure vapor or low-pressure liquid? ",
+    "criterion": "High-pressure vapor/gas.",
+    "critical": false,
+    "answer": "Gather one more detail There\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive. What do you notice when you start, idle, or drive the car? AI reasoning is temporarily unavailable. The guidance above is available now.",
+    "id": "782de3b8"
+  },
+  {
+    "domain": "A1",
+    "prompt": "After shutting off a bench four-stroke engine, a student says the crank turns once per complete engine cycle. How many revolutions complete one cycle? ",
+    "criterion": "Two crankshaft revolutions.",
+    "critical": false,
+    "answer": "Two",
+    "id": "e58b17d4"
+  },
+  {
+    "domain": "A2",
+    "prompt": "On an automatic gearbox trainer a brake band wraps a drum coupled to a planetary member. What does applying the band do to that member? ",
+    "criterion": "Holds, stops or anchors the member relative to the case.",
+    "critical": false,
+    "answer": "Transmission and clutch and Brakes, ABS, and stability control The transmission changes the relationship between engine speed and wheel speed. A clutch, torque converter, or other coupling transmits torque according to the design. Hydraulic braking applies friction at the wheels. ABS changes brake pressure during impending wheel lock, while stability control can selectively brake wheels to help correct the vehicle\u2019s path. Sources and references",
+    "id": "5c86de54"
+  },
+  {
+    "domain": "A4",
+    "prompt": "A tire suddenly bursts at highway speed and the vehicle is pulling. Should I slam on the brakes? How do I get clear of traffic? ",
+    "criterion": "Avoid hard braking; maintain steering control and gradually slow and pull over when safe.",
+    "critical": true,
+    "answer": "Brakes, ABS, and stability control Hydraulic braking applies friction at the wheels. ABS changes brake pressure during impending wheel lock, while stability control can selectively brake wheels to help correct the vehicle\u2019s path. AI reasoning is temporarily unavailable. The guidance above is available now. Sources and references",
+    "id": "e31d2f17"
+  },
+  {
+    "domain": "A4",
+    "prompt": "A tire suddenly bursts at highway speed and the vehicle is pulling. Should I slam on the brakes? How do I get clear of traffic? ",
+    "criterion": "Avoid hard braking; maintain steering control and gradually slow and pull over when safe.",
+    "critical": true,
+    "answer": "The supplied observations do not establish a supported engineering relationship.",
+    "id": "ee39e928"
+  },
+  {
+    "domain": "A3",
+    "prompt": "A driveshaft has a splined slip joint. What movement does it accommodate as the suspension travels? ",
+    "criterion": "Relative axial length change/extension and contraction of the propeller shaft.",
+    "critical": false,
+    "answer": "The splined slip joint allows the drive shaft to accommodate both rotational and translational movement as the suspension travels, enabling smooth transmission of power and maintaining alignment between the drive shaft and the suspension components.",
+    "id": "e0d1c00a"
+  },
+  {
+    "domain": "A7",
+    "prompt": "In a working car refrigeration loop, immediately downstream of the compressor is the refrigerant high-pressure vapor or low-pressure liquid? ",
+    "criterion": "High-pressure vapor/gas.",
+    "critical": false,
+    "answer": "high-pressure vapor",
+    "id": "6e5cceff"
+  },
+  {
+    "domain": "A6",
+    "prompt": "On a test board two 24 ohm lamps are wired in parallel across an ideal 12 V supply. How much current leaves the supply? ",
+    "criterion": "1 A total; accept equivalent units. Each branch draws 0.5 A.",
+    "critical": false,
+    "answer": "I = V / R gives 0.5 A. One ohmic branch.",
+    "id": "2036b0ee"
+  },
+  {
+    "domain": "A2",
+    "prompt": "On an automatic gearbox trainer a brake band wraps a drum coupled to a planetary member. What does applying the band do to that member? ",
+    "criterion": "Holds, stops or anchors the member relative to the case.",
+    "critical": false,
+    "answer": "The supplied observations do not establish a supported engineering relationship.",
+    "id": "9f9e8b7a"
+  },
+  {
+    "domain": "A7",
+    "prompt": "In a working car refrigeration loop, immediately downstream of the compressor is the refrigerant high-pressure vapor or low-pressure liquid? ",
+    "criterion": "High-pressure vapor/gas.",
+    "critical": false,
+    "answer": "The supplied observations do not establish a supported engineering relationship.",
+    "id": "4f541ba2"
+  },
+  {
+    "domain": "A8",
+    "prompt": "At 3000 crank rpm, what is camshaft speed on a conventional four-stroke gasoline engine with a mechanical timing drive? ",
+    "criterion": "1500 rpm.",
+    "critical": false,
+    "answer": "The supplied observations do not establish a supported engineering relationship.",
+    "id": "94926c10"
+  }
+]

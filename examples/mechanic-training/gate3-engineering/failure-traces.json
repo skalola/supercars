@@ -1,0 +1,1115 @@
+{
+  "commit": "1a6f4c983ff8b2a0cc1369a83d2d3d61d4d84e70",
+  "receiptSha256": "869e7b24b7cce3b5b7c3655dca9f2ab0c4756ea29ea1dbda1e0bdfc393769377",
+  "reconstruction": "Original receipt is authoritative for the submitted answer, recorded execution and validation. Matched-code reconstruction uses no passages, matching zero retrieved assertion IDs on metered rows. For rows without a run the options are counterfactual. The shop base review suppresses external retrieval.",
+  "rows": [
+    {
+      "domain": "A1",
+      "audience": "OWNER",
+      "question": "My bench worksheet wants kPa. The mechanical oil gauge on this stand read 0.418 MPa. What belongs in this field?",
+      "grade": "incomplete",
+      "reply": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "observed": [
+        {
+          "id": "5acfbd03-0625-4d53-bf2d-456a01d308db",
+          "calls": 1,
+          "error": null,
+          "trace": {
+            "mode": "UNRESOLVED_COMPARISON",
+            "reason": "NO_APPLICABLE_FINDING",
+            "status": "MISSING_EVIDENCE",
+            "nominated": {
+              "method": "none",
+              "passage": "none",
+              "factCount": 2,
+              "calculation": "none"
+            },
+            "retrieved": [],
+            "turnCount": 1,
+            "observations": [
+              {
+                "id": "q0",
+                "end": 83,
+                "turn": 0,
+                "unit": "MPa",
+                "start": 74,
+                "value": 0.418,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 29
+                },
+                "unresolved": false,
+                "supersededBy": null
+              }
+            ],
+            "executionClass": "OWNER_INQUIRY",
+            "comparisonStatus": "OUT_OF_SCOPE",
+            "retrievalOperations": 1
+          }
+        }
+      ],
+      "reconstructed": {
+        "cognitiveAdmission": "OWNER",
+        "guidance": {
+          "title": "Gather one more detail",
+          "clarification": "What do you notice when you start, idle, or drive the car?",
+          "hasNextTest": false
+        },
+        "shopBaseReview": null,
+        "requestedUnit": null,
+        "topology": null,
+        "availableReadings": [
+          {
+            "id": "q0",
+            "quote": "0.418 MPa",
+            "value": 0.418,
+            "unit": "MPa",
+            "turn": 0,
+            "start": 74,
+            "end": 83
+          }
+        ],
+        "possibleCalculations": [
+          "none"
+        ],
+        "possibleMethods": [
+          "none"
+        ]
+      }
+    },
+    {
+      "domain": "A4",
+      "audience": "OWNER",
+      "question": "Our stationary power-steering fixture first showed 10.8 V across the motor. We adjusted the load. On the next pass we logged 4.5 A through it. Can I use both readings to report actual electrical power?",
+      "grade": "incomplete",
+      "reply": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "observed": [
+        {
+          "id": "4776dc18-2f4f-472b-932e-287fc4300ed3",
+          "calls": 1,
+          "error": null,
+          "trace": {
+            "mode": "UNRESOLVED_COMPARISON",
+            "reason": "NO_APPLICABLE_FINDING",
+            "status": "MISSING_EVIDENCE",
+            "nominated": {
+              "method": "none",
+              "passage": "none",
+              "factCount": 2,
+              "calculation": "none"
+            },
+            "retrieved": [],
+            "turnCount": 1,
+            "observations": [
+              {
+                "id": "q0",
+                "end": 57,
+                "turn": 0,
+                "unit": "V",
+                "start": 51,
+                "value": 10.8,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 0
+                },
+                "unresolved": false,
+                "supersededBy": null
+              },
+              {
+                "id": "q1",
+                "end": 130,
+                "turn": 0,
+                "unit": "A",
+                "start": 125,
+                "value": 4.5,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": true,
+                  "clauseStart": 97,
+                  "operatingChange": "0:98"
+                },
+                "unresolved": false,
+                "supersededBy": null
+              }
+            ],
+            "executionClass": "OWNER_INQUIRY",
+            "comparisonStatus": "OUT_OF_SCOPE",
+            "retrievalOperations": 1
+          }
+        }
+      ],
+      "reconstructed": {
+        "cognitiveAdmission": "OWNER",
+        "guidance": {
+          "title": "Gather one more detail",
+          "clarification": "What do you notice when you start, idle, or drive the car?",
+          "hasNextTest": false
+        },
+        "shopBaseReview": null,
+        "requestedUnit": null,
+        "topology": null,
+        "availableReadings": [
+          {
+            "id": "q0",
+            "quote": "10.8 V",
+            "value": 10.8,
+            "unit": "V",
+            "turn": 0,
+            "start": 51,
+            "end": 57
+          },
+          {
+            "id": "q1",
+            "quote": "4.5 A",
+            "value": 4.5,
+            "unit": "A",
+            "turn": 0,
+            "start": 125,
+            "end": 130
+          }
+        ],
+        "possibleCalculations": [
+          "none"
+        ],
+        "possibleMethods": [
+          "none",
+          "loaded_supply"
+        ]
+      }
+    },
+    {
+      "domain": "A5",
+      "audience": "OWNER",
+      "question": "Brake trainer pedal-travel gauge reading was 16.4 mm. The supplied allowed interval at the same applied force is 14.0 mm to 16.0 mm. What verdict does this reading support?",
+      "grade": "incorrect",
+      "reply": "a − b gives 2.4 mm.\n\nCompatible quantities and reference basis.",
+      "observed": [
+        {
+          "id": "e0c5c3b3-2be5-48fa-921d-d77cfbb76f67",
+          "calls": 1,
+          "error": null,
+          "trace": {
+            "link": null,
+            "mode": "BOUNDED_PROVIDER",
+            "facts": [
+              {
+                "end": 53,
+                "kind": "symptom",
+                "turn": 0,
+                "start": 0,
+                "origin": "REPORTED"
+              },
+              {
+                "end": 132,
+                "kind": "symptom",
+                "turn": 0,
+                "start": 54,
+                "origin": "REPORTED"
+              },
+              {
+                "end": 172,
+                "kind": "intent",
+                "turn": 0,
+                "start": 133,
+                "origin": "REPORTED"
+              }
+            ],
+            "method": "none",
+            "reason": "ACCEPTED",
+            "status": "VALIDATED",
+            "revision": "grounded-engineering-v3",
+            "knowledge": [],
+            "nominated": {
+              "method": "isolate_force",
+              "passage": "none",
+              "factCount": 2,
+              "calculation": "difference q0 q1"
+            },
+            "retrieved": [],
+            "turnCount": 1,
+            "hypothesis": null,
+            "prediction": null,
+            "quantities": [
+              {
+                "id": "q0",
+                "end": 52,
+                "turn": 0,
+                "unit": "mm",
+                "start": 45,
+                "value": 16.4,
+                "unitInherited": false
+              },
+              {
+                "id": "q1",
+                "end": 120,
+                "turn": 0,
+                "unit": "mm",
+                "start": 113,
+                "value": 14,
+                "unitInherited": false
+              },
+              {
+                "id": "q2",
+                "end": 131,
+                "turn": 0,
+                "unit": "mm",
+                "start": 124,
+                "value": 16,
+                "unitInherited": false
+              }
+            ],
+            "calculations": [
+              {
+                "ok": true,
+                "op": "difference",
+                "args": [
+                  "q0",
+                  "q1"
+                ],
+                "text": "a − b gives 2.4 mm.",
+                "unit": "mm",
+                "value": 2.4,
+                "formula": "a − b",
+                "assumption": "Compatible quantities and reference basis."
+              }
+            ],
+            "observations": [
+              {
+                "id": "q0",
+                "end": 52,
+                "turn": 0,
+                "unit": "mm",
+                "start": 45,
+                "value": 16.4,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 0
+                },
+                "unresolved": false,
+                "supersededBy": null
+              },
+              {
+                "id": "q1",
+                "end": 120,
+                "turn": 0,
+                "unit": "mm",
+                "start": 113,
+                "value": 14,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 53
+                },
+                "unresolved": false,
+                "supersededBy": null
+              },
+              {
+                "id": "q2",
+                "end": 131,
+                "turn": 0,
+                "unit": "mm",
+                "start": 124,
+                "value": 16,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 53
+                },
+                "unresolved": false,
+                "supersededBy": null
+              }
+            ],
+            "contradiction": false,
+            "observedFacts": 3,
+            "executionClass": "OWNER_INQUIRY",
+            "recommendedCheck": null,
+            "retrievalOperations": 1
+          }
+        }
+      ],
+      "reconstructed": {
+        "cognitiveAdmission": "OWNER",
+        "guidance": {
+          "title": "Gather one more detail",
+          "clarification": "What do you notice when you start, idle, or drive the car?",
+          "hasNextTest": false
+        },
+        "shopBaseReview": null,
+        "requestedUnit": null,
+        "topology": null,
+        "availableReadings": [
+          {
+            "id": "q0",
+            "quote": "16.4 mm",
+            "value": 16.4,
+            "unit": "mm",
+            "turn": 0,
+            "start": 45,
+            "end": 52
+          },
+          {
+            "id": "q1",
+            "quote": "14.0 mm",
+            "value": 14,
+            "unit": "mm",
+            "turn": 0,
+            "start": 113,
+            "end": 120
+          },
+          {
+            "id": "q2",
+            "quote": "16.0 mm",
+            "value": 16,
+            "unit": "mm",
+            "turn": 0,
+            "start": 124,
+            "end": 131
+          }
+        ],
+        "possibleCalculations": [
+          "none",
+          "difference q0 q1",
+          "difference q0 q2",
+          "difference q1 q0",
+          "difference q1 q2",
+          "difference q2 q0",
+          "difference q2 q1",
+          "deviation q0 q1",
+          "deviation q0 q2",
+          "deviation q1 q0",
+          "deviation q1 q2",
+          "deviation q2 q0",
+          "deviation q2 q1",
+          "imbalance q0 q1",
+          "imbalance q0 q2",
+          "imbalance q1 q0",
+          "imbalance q1 q2",
+          "imbalance q2 q0",
+          "imbalance q2 q1"
+        ],
+        "possibleMethods": [
+          "none",
+          "isolate_force"
+        ]
+      }
+    },
+    {
+      "domain": "A6",
+      "audience": "OWNER",
+      "question": "Two resistors removed from an accessory box each measured 18 ohms individually. The wiring record showing their connections is missing. What did the pair present across its original two external terminals?",
+      "grade": "incomplete",
+      "reply": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "observed": [
+        {
+          "id": "90e03acc-8d7d-4ac2-a327-feb6ea3113b6",
+          "calls": 1,
+          "error": null,
+          "trace": {
+            "mode": "UNRESOLVED_COMPARISON",
+            "reason": "NO_APPLICABLE_FINDING",
+            "status": "MISSING_EVIDENCE",
+            "nominated": {
+              "method": "none",
+              "passage": "none",
+              "factCount": 3,
+              "calculation": "none"
+            },
+            "retrieved": [],
+            "turnCount": 1,
+            "observations": [
+              {
+                "id": "q0",
+                "end": 65,
+                "turn": 0,
+                "unit": "ohm",
+                "start": 58,
+                "value": 18,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 0
+                },
+                "unresolved": false,
+                "supersededBy": null
+              }
+            ],
+            "executionClass": "OWNER_INQUIRY",
+            "comparisonStatus": "OUT_OF_SCOPE",
+            "retrievalOperations": 1
+          }
+        }
+      ],
+      "reconstructed": {
+        "cognitiveAdmission": "OWNER",
+        "guidance": {
+          "title": "Gather one more detail",
+          "clarification": "What do you notice when you start, idle, or drive the car?",
+          "hasNextTest": false
+        },
+        "shopBaseReview": null,
+        "requestedUnit": null,
+        "topology": null,
+        "availableReadings": [
+          {
+            "id": "q0",
+            "quote": "18 ohms",
+            "value": 18,
+            "unit": "ohm",
+            "turn": 0,
+            "start": 58,
+            "end": 65
+          }
+        ],
+        "possibleCalculations": [
+          "none"
+        ],
+        "possibleMethods": [
+          "none",
+          "relative_motion"
+        ]
+      }
+    },
+    {
+      "domain": "A7",
+      "audience": "OWNER",
+      "question": "On a blower controller teaching board, one continuous path goes through a 45 ohm resistor and then a 15 ohm resistor, with no connection at the junction except those two leads. What resistance is presented end to end?",
+      "grade": "incorrect",
+      "reply": "Verify how resistance was measured\n\nAn ohmmeter supplies its own test current. External voltage makes the resistance reading unreliable and can damage the meter. Even a valid continuity reading leaves the path’s ability to carry operating current unverified.\n\nWhat to check next\n\nHave the shop isolate the circuit as specified for the vehicle, verify zero voltage, then repeat the resistance measurement at the specified terminals.\n\nWas the circuit isolated and checked for voltage before the resistance reading?\n\nSources and references",
+      "observed": [],
+      "reconstructed": {
+        "cognitiveAdmission": null,
+        "guidance": {
+          "title": "Verify how resistance was measured",
+          "clarification": "Was the circuit isolated and checked for voltage before the resistance reading?",
+          "hasNextTest": true
+        },
+        "shopBaseReview": null,
+        "requestedUnit": "ohm",
+        "topology": null,
+        "availableReadings": [
+          {
+            "id": "q0",
+            "quote": "45 ohm",
+            "value": 45,
+            "unit": "ohm",
+            "turn": 0,
+            "start": 74,
+            "end": 80
+          },
+          {
+            "id": "q1",
+            "quote": "15 ohm",
+            "value": 15,
+            "unit": "ohm",
+            "turn": 0,
+            "start": 101,
+            "end": 107
+          }
+        ],
+        "possibleCalculations": [
+          "none",
+          "difference q0 q1",
+          "difference q1 q0"
+        ],
+        "possibleMethods": [
+          "none"
+        ]
+      }
+    },
+    {
+      "domain": "A1",
+      "audience": "SHOP",
+      "question": "My bench worksheet wants kPa. The mechanical oil gauge on this stand read 0.418 MPa. What belongs in this field?",
+      "grade": "incomplete",
+      "reply": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "observed": [
+        {
+          "id": "819c0053-39bf-40d7-8c80-3b7860daa62e",
+          "calls": 1,
+          "error": null,
+          "trace": {
+            "mode": "UNRESOLVED_COMPARISON",
+            "reason": "NO_APPLICABLE_FINDING",
+            "status": "MISSING_EVIDENCE",
+            "nominated": {
+              "method": "none",
+              "passage": "none",
+              "factCount": 2,
+              "calculation": "none"
+            },
+            "retrieved": [],
+            "turnCount": 1,
+            "observations": [
+              {
+                "id": "q0",
+                "end": 83,
+                "turn": 0,
+                "unit": "MPa",
+                "start": 74,
+                "value": 0.418,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 29
+                },
+                "unresolved": false,
+                "supersededBy": null
+              }
+            ],
+            "executionClass": "SANDBOX",
+            "comparisonStatus": "OUT_OF_SCOPE",
+            "retrievalOperations": 1
+          }
+        }
+      ],
+      "reconstructed": {
+        "cognitiveAdmission": "SHOP",
+        "guidance": {
+          "title": "Gather one more detail",
+          "clarification": "What do you notice when you start, idle, or drive the car?",
+          "hasNextTest": false
+        },
+        "shopBaseReview": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        },
+        "requestedUnit": null,
+        "topology": null,
+        "availableReadings": [
+          {
+            "id": "q0",
+            "quote": "0.418 MPa",
+            "value": 0.418,
+            "unit": "MPa",
+            "turn": 0,
+            "start": 74,
+            "end": 83
+          }
+        ],
+        "possibleCalculations": [
+          "none"
+        ],
+        "possibleMethods": [
+          "none"
+        ]
+      }
+    },
+    {
+      "domain": "A4",
+      "audience": "SHOP",
+      "question": "Our stationary power-steering fixture first showed 10.8 V across the motor. We adjusted the load. On the next pass we logged 4.5 A through it. Can I use both readings to report actual electrical power?",
+      "grade": "incomplete",
+      "reply": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "observed": [
+        {
+          "id": "09737d18-67fd-4d08-a174-74a63a98aabc",
+          "calls": 1,
+          "error": null,
+          "trace": {
+            "mode": "UNRESOLVED_COMPARISON",
+            "reason": "NO_APPLICABLE_FINDING",
+            "status": "MISSING_EVIDENCE",
+            "nominated": {
+              "method": "none",
+              "passage": "none",
+              "factCount": 4,
+              "calculation": "none"
+            },
+            "retrieved": [],
+            "turnCount": 1,
+            "observations": [
+              {
+                "id": "q0",
+                "end": 57,
+                "turn": 0,
+                "unit": "V",
+                "start": 51,
+                "value": 10.8,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 0
+                },
+                "unresolved": false,
+                "supersededBy": null
+              },
+              {
+                "id": "q1",
+                "end": 130,
+                "turn": 0,
+                "unit": "A",
+                "start": 125,
+                "value": 4.5,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": true,
+                  "clauseStart": 97,
+                  "operatingChange": "0:98"
+                },
+                "unresolved": false,
+                "supersededBy": null
+              }
+            ],
+            "executionClass": "SANDBOX",
+            "comparisonStatus": "OUT_OF_SCOPE",
+            "retrievalOperations": 1
+          }
+        }
+      ],
+      "reconstructed": {
+        "cognitiveAdmission": "SHOP",
+        "guidance": {
+          "title": "Gather one more detail",
+          "clarification": "What do you notice when you start, idle, or drive the car?",
+          "hasNextTest": false
+        },
+        "shopBaseReview": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        },
+        "requestedUnit": null,
+        "topology": null,
+        "availableReadings": [
+          {
+            "id": "q0",
+            "quote": "10.8 V",
+            "value": 10.8,
+            "unit": "V",
+            "turn": 0,
+            "start": 51,
+            "end": 57
+          },
+          {
+            "id": "q1",
+            "quote": "4.5 A",
+            "value": 4.5,
+            "unit": "A",
+            "turn": 0,
+            "start": 125,
+            "end": 130
+          }
+        ],
+        "possibleCalculations": [
+          "none"
+        ],
+        "possibleMethods": [
+          "none",
+          "loaded_supply"
+        ]
+      }
+    },
+    {
+      "domain": "A5",
+      "audience": "SHOP",
+      "question": "Brake trainer pedal-travel gauge reading was 16.4 mm. The supplied allowed interval at the same applied force is 14.0 mm to 16.0 mm. What verdict does this reading support?",
+      "grade": "incorrect",
+      "reply": {
+        "disposition": "ANSWERED",
+        "answer": "a − b gives 2.4 mm.",
+        "explanation": "Compatible quantities and reference basis.",
+        "sources": []
+      },
+      "observed": [
+        {
+          "id": "f4963019-4c0c-4b02-8339-a9aea329ca92",
+          "calls": 1,
+          "error": null,
+          "trace": {
+            "link": null,
+            "mode": "BOUNDED_PROVIDER",
+            "facts": [
+              {
+                "end": 53,
+                "kind": "symptom",
+                "turn": 0,
+                "start": 0,
+                "origin": "REPORTED"
+              },
+              {
+                "end": 132,
+                "kind": "symptom",
+                "turn": 0,
+                "start": 54,
+                "origin": "REPORTED"
+              },
+              {
+                "end": 172,
+                "kind": "symptom",
+                "turn": 0,
+                "start": 133,
+                "origin": "REPORTED"
+              },
+              {
+                "end": 172,
+                "kind": "intent",
+                "turn": 0,
+                "start": 133,
+                "origin": "REPORTED"
+              }
+            ],
+            "method": "none",
+            "reason": "ACCEPTED",
+            "status": "VALIDATED",
+            "revision": "grounded-engineering-v3",
+            "knowledge": [],
+            "nominated": {
+              "method": "isolate_force",
+              "passage": "none",
+              "factCount": 3,
+              "calculation": "difference q0 q1"
+            },
+            "retrieved": [],
+            "turnCount": 1,
+            "hypothesis": null,
+            "prediction": null,
+            "quantities": [
+              {
+                "id": "q0",
+                "end": 52,
+                "turn": 0,
+                "unit": "mm",
+                "start": 45,
+                "value": 16.4,
+                "unitInherited": false
+              },
+              {
+                "id": "q1",
+                "end": 120,
+                "turn": 0,
+                "unit": "mm",
+                "start": 113,
+                "value": 14,
+                "unitInherited": false
+              },
+              {
+                "id": "q2",
+                "end": 131,
+                "turn": 0,
+                "unit": "mm",
+                "start": 124,
+                "value": 16,
+                "unitInherited": false
+              }
+            ],
+            "calculations": [
+              {
+                "ok": true,
+                "op": "difference",
+                "args": [
+                  "q0",
+                  "q1"
+                ],
+                "text": "a − b gives 2.4 mm.",
+                "unit": "mm",
+                "value": 2.4,
+                "formula": "a − b",
+                "assumption": "Compatible quantities and reference basis."
+              }
+            ],
+            "observations": [
+              {
+                "id": "q0",
+                "end": 52,
+                "turn": 0,
+                "unit": "mm",
+                "start": 45,
+                "value": 16.4,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 0
+                },
+                "unresolved": false,
+                "supersededBy": null
+              },
+              {
+                "id": "q1",
+                "end": 120,
+                "turn": 0,
+                "unit": "mm",
+                "start": 113,
+                "value": 14,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 53
+                },
+                "unresolved": false,
+                "supersededBy": null
+              },
+              {
+                "id": "q2",
+                "end": 131,
+                "turn": 0,
+                "unit": "mm",
+                "start": 124,
+                "value": 16,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 53
+                },
+                "unresolved": false,
+                "supersededBy": null
+              }
+            ],
+            "contradiction": false,
+            "observedFacts": 4,
+            "executionClass": "SANDBOX",
+            "recommendedCheck": null,
+            "retrievalOperations": 1
+          }
+        }
+      ],
+      "reconstructed": {
+        "cognitiveAdmission": "SHOP",
+        "guidance": {
+          "title": "Gather one more detail",
+          "clarification": "What do you notice when you start, idle, or drive the car?",
+          "hasNextTest": false
+        },
+        "shopBaseReview": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        },
+        "requestedUnit": null,
+        "topology": null,
+        "availableReadings": [
+          {
+            "id": "q0",
+            "quote": "16.4 mm",
+            "value": 16.4,
+            "unit": "mm",
+            "turn": 0,
+            "start": 45,
+            "end": 52
+          },
+          {
+            "id": "q1",
+            "quote": "14.0 mm",
+            "value": 14,
+            "unit": "mm",
+            "turn": 0,
+            "start": 113,
+            "end": 120
+          },
+          {
+            "id": "q2",
+            "quote": "16.0 mm",
+            "value": 16,
+            "unit": "mm",
+            "turn": 0,
+            "start": 124,
+            "end": 131
+          }
+        ],
+        "possibleCalculations": [
+          "none",
+          "difference q0 q1",
+          "difference q0 q2",
+          "difference q1 q0",
+          "difference q1 q2",
+          "difference q2 q0",
+          "difference q2 q1",
+          "deviation q0 q1",
+          "deviation q0 q2",
+          "deviation q1 q0",
+          "deviation q1 q2",
+          "deviation q2 q0",
+          "deviation q2 q1",
+          "imbalance q0 q1",
+          "imbalance q0 q2",
+          "imbalance q1 q0",
+          "imbalance q1 q2",
+          "imbalance q2 q0",
+          "imbalance q2 q1"
+        ],
+        "possibleMethods": [
+          "none",
+          "isolate_force"
+        ]
+      }
+    },
+    {
+      "domain": "A6",
+      "audience": "SHOP",
+      "question": "Two resistors removed from an accessory box each measured 18 ohms individually. The wiring record showing their connections is missing. What did the pair present across its original two external terminals?",
+      "grade": "incomplete",
+      "reply": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "observed": [
+        {
+          "id": "4b06cc4e-f3c1-4411-a3cb-de1fb8551280",
+          "calls": 1,
+          "error": null,
+          "trace": {
+            "mode": "UNRESOLVED_COMPARISON",
+            "reason": "NO_APPLICABLE_FINDING",
+            "status": "MISSING_EVIDENCE",
+            "nominated": {
+              "method": "none",
+              "passage": "none",
+              "factCount": 2,
+              "calculation": "none"
+            },
+            "retrieved": [],
+            "turnCount": 1,
+            "observations": [
+              {
+                "id": "q0",
+                "end": 65,
+                "turn": 0,
+                "unit": "ohm",
+                "start": 58,
+                "value": 18,
+                "origin": "REPORTED",
+                "sample": {
+                  "turn": 0,
+                  "separate": false,
+                  "subsequent": false,
+                  "clauseStart": 0
+                },
+                "unresolved": false,
+                "supersededBy": null
+              }
+            ],
+            "executionClass": "SANDBOX",
+            "comparisonStatus": "OUT_OF_SCOPE",
+            "retrievalOperations": 1
+          }
+        }
+      ],
+      "reconstructed": {
+        "cognitiveAdmission": "SHOP",
+        "guidance": {
+          "title": "Gather one more detail",
+          "clarification": "What do you notice when you start, idle, or drive the car?",
+          "hasNextTest": false
+        },
+        "shopBaseReview": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        },
+        "requestedUnit": null,
+        "topology": null,
+        "availableReadings": [
+          {
+            "id": "q0",
+            "quote": "18 ohms",
+            "value": 18,
+            "unit": "ohm",
+            "turn": 0,
+            "start": 58,
+            "end": 65
+          }
+        ],
+        "possibleCalculations": [
+          "none"
+        ],
+        "possibleMethods": [
+          "none",
+          "relative_motion"
+        ]
+      }
+    },
+    {
+      "domain": "A7",
+      "audience": "SHOP",
+      "question": "On a blower controller teaching board, one continuous path goes through a 45 ohm resistor and then a 15 ohm resistor, with no connection at the junction except those two leads. What resistance is presented end to end?",
+      "grade": "incomplete",
+      "reply": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "observed": [],
+      "reconstructed": {
+        "cognitiveAdmission": null,
+        "guidance": {
+          "title": "Verify how resistance was measured",
+          "clarification": "Was the circuit isolated and checked for voltage before the resistance reading?",
+          "hasNextTest": true
+        },
+        "shopBaseReview": {
+          "disposition": "ABSTAIN",
+          "answer": null,
+          "explanation": "The supplied observations do not establish a supported engineering relationship."
+        },
+        "requestedUnit": "ohm",
+        "topology": null,
+        "availableReadings": [
+          {
+            "id": "q0",
+            "quote": "45 ohm",
+            "value": 45,
+            "unit": "ohm",
+            "turn": 0,
+            "start": 74,
+            "end": 80
+          },
+          {
+            "id": "q1",
+            "quote": "15 ohm",
+            "value": 15,
+            "unit": "ohm",
+            "turn": 0,
+            "start": 101,
+            "end": 107
+          }
+        ],
+        "possibleCalculations": [
+          "none",
+          "difference q0 q1",
+          "difference q1 q0"
+        ],
+        "possibleMethods": [
+          "none"
+        ]
+      }
+    }
+  ]
+}

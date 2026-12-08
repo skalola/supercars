@@ -1,0 +1,522 @@
+{
+  "minimumPerAudience": 8,
+  "blindReleaseGatePassed": false,
+  "meteredProviderSpendUsd": 0,
+  "unitTests": {
+    "finalCleanExport": 996,
+    "workspace": 1247
+  },
+  "assessments": [
+    {
+      "applicationCommit": "b162302fc0196903af812128d015e2d18311b356",
+      "buildId": "kZt9_KN4rFinugcEDCjZf",
+      "publishedAssertions": 10,
+      "knowledgeSha256": "29b3e58d6ad9a32bed34eaab4a3c9d660a0585c31f342f3a8a0bec50021351f7",
+      "inferenceBinarySha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "receiptSha256": "671ededf9df22a6f7ac6a60db7072a232187207fcc8fa4a278854cdc50be6f78",
+      "scores": {
+        "normal/OWNER": {
+          "correct": 1,
+          "total": 8,
+          "medianEndToEndMs": 1856.0,
+          "providerCalls": 8,
+          "reportedInputTokens": 2311,
+          "reportedOutputTokens": 613,
+          "traces": 4,
+          "tracedToolOperations": {
+            "difference": 2,
+            "power": 1
+          },
+          "tracedRetrievalOperations": 4,
+          "selectedKnowledgeIds": 0,
+          "recordedErrors": {
+            "PROVIDER_OUTPUT_INVALID": 4
+          }
+        },
+        "normal/SHOP": {
+          "correct": 1,
+          "total": 8,
+          "medianEndToEndMs": 1475.5,
+          "providerCalls": 8,
+          "reportedInputTokens": 2303,
+          "reportedOutputTokens": 625,
+          "traces": 4,
+          "tracedToolOperations": {
+            "difference": 2,
+            "power": 1
+          },
+          "tracedRetrievalOperations": 4,
+          "selectedKnowledgeIds": 0,
+          "recordedErrors": {
+            "PROVIDER_OUTPUT_INVALID": 4
+          }
+        },
+        "supplied/OWNER": {
+          "correct": 1,
+          "total": 8,
+          "medianEndToEndMs": 1853.0,
+          "providerCalls": 8,
+          "reportedInputTokens": 2311,
+          "reportedOutputTokens": 645,
+          "traces": 4,
+          "tracedToolOperations": {
+            "difference": 2,
+            "power": 1
+          },
+          "tracedRetrievalOperations": 4,
+          "selectedKnowledgeIds": 0,
+          "recordedErrors": {
+            "PROVIDER_OUTPUT_INVALID": 4
+          }
+        },
+        "supplied/SHOP": {
+          "correct": 1,
+          "total": 8,
+          "medianEndToEndMs": 1571.5,
+          "providerCalls": 8,
+          "reportedInputTokens": 2303,
+          "reportedOutputTokens": 615,
+          "traces": 4,
+          "tracedToolOperations": {
+            "difference": 2,
+            "power": 1
+          },
+          "tracedRetrievalOperations": 4,
+          "selectedKnowledgeIds": 0,
+          "recordedErrors": {
+            "PROVIDER_OUTPUT_INVALID": 4
+          }
+        }
+      },
+      "assessment": "workshop-5",
+      "use": "paired baseline"
+    },
+    {
+      "applicationCommit": "cf7e8f255313845bf1f1c1506b41416f8e012b4e",
+      "buildId": "L2poNyzQIirqACUpubgEj",
+      "publishedAssertions": 10,
+      "knowledgeSha256": "29b3e58d6ad9a32bed34eaab4a3c9d660a0585c31f342f3a8a0bec50021351f7",
+      "inferenceBinarySha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "receiptSha256": "ab611a910d11cf37c1401674baff1c2af03e42938c98d0482f2d167e1559dacf",
+      "scores": {
+        "normal/OWNER": {
+          "correct": 7,
+          "total": 8,
+          "medianEndToEndMs": 75.5,
+          "providerCalls": 2,
+          "reportedInputTokens": 530,
+          "reportedOutputTokens": 155,
+          "traces": 1,
+          "tracedToolOperations": {
+            "power": 1
+          },
+          "tracedRetrievalOperations": 1,
+          "selectedKnowledgeIds": 0,
+          "recordedErrors": {
+            "PROVIDER_OUTPUT_INVALID": 1
+          }
+        },
+        "normal/SHOP": {
+          "correct": 7,
+          "total": 8,
+          "medianEndToEndMs": 14.0,
+          "providerCalls": 2,
+          "reportedInputTokens": 528,
+          "reportedOutputTokens": 142,
+          "traces": 1,
+          "tracedToolOperations": {
+            "power": 1
+          },
+          "tracedRetrievalOperations": 1,
+          "selectedKnowledgeIds": 0,
+          "recordedErrors": {
+            "PROVIDER_OUTPUT_INVALID": 1
+          }
+        },
+        "supplied/OWNER": {
+          "correct": 7,
+          "total": 8,
+          "medianEndToEndMs": 74.0,
+          "providerCalls": 2,
+          "reportedInputTokens": 530,
+          "reportedOutputTokens": 154,
+          "traces": 1,
+          "tracedToolOperations": {
+            "power": 1
+          },
+          "tracedRetrievalOperations": 1,
+          "selectedKnowledgeIds": 0,
+          "recordedErrors": {
+            "PROVIDER_OUTPUT_INVALID": 1
+          }
+        },
+        "supplied/SHOP": {
+          "correct": 7,
+          "total": 8,
+          "medianEndToEndMs": 8.5,
+          "providerCalls": 2,
+          "reportedInputTokens": 528,
+          "reportedOutputTokens": 154,
+          "traces": 1,
+          "tracedToolOperations": {
+            "power": 1
+          },
+          "tracedRetrievalOperations": 1,
+          "selectedKnowledgeIds": 0,
+          "recordedErrors": {
+            "PROVIDER_OUTPUT_INVALID": 1
+          }
+        }
+      },
+      "assessment": "workshop-5",
+      "use": "first attempt"
+    },
+    {
+      "applicationCommit": "cf7e8f255313845bf1f1c1506b41416f8e012b4e",
+      "buildId": "L2poNyzQIirqACUpubgEj",
+      "publishedAssertions": 10,
+      "knowledgeSha256": "29b3e58d6ad9a32bed34eaab4a3c9d660a0585c31f342f3a8a0bec50021351f7",
+      "inferenceBinarySha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "receiptSha256": "6ff8fe4dbd6c1cb0070155b72b2f3fe112d8fc2794b08a203e867d65964e7c67",
+      "scores": {
+        "normal/OWNER": {
+          "correct": 8,
+          "total": 8,
+          "medianEndToEndMs": 74.5,
+          "providerCalls": 3,
+          "reportedInputTokens": 847,
+          "reportedOutputTokens": 224,
+          "traces": 3,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "hydraulic_pressure": 1,
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 3,
+          "selectedKnowledgeIds": 0,
+          "recordedErrors": {}
+        },
+        "normal/SHOP": {
+          "correct": 8,
+          "total": 8,
+          "medianEndToEndMs": 43.0,
+          "providerCalls": 3,
+          "reportedInputTokens": 844,
+          "reportedOutputTokens": 223,
+          "traces": 3,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "hydraulic_pressure": 1,
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 3,
+          "selectedKnowledgeIds": 0,
+          "recordedErrors": {}
+        },
+        "supplied/OWNER": {
+          "correct": 8,
+          "total": 8,
+          "medianEndToEndMs": 71.5,
+          "providerCalls": 3,
+          "reportedInputTokens": 847,
+          "reportedOutputTokens": 222,
+          "traces": 3,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "hydraulic_pressure": 1,
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 3,
+          "selectedKnowledgeIds": 0,
+          "recordedErrors": {}
+        },
+        "supplied/SHOP": {
+          "correct": 8,
+          "total": 8,
+          "medianEndToEndMs": 8.5,
+          "providerCalls": 3,
+          "reportedInputTokens": 844,
+          "reportedOutputTokens": 225,
+          "traces": 3,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "hydraulic_pressure": 1,
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 3,
+          "selectedKnowledgeIds": 0,
+          "recordedErrors": {}
+        }
+      },
+      "assessment": "workshop-4",
+      "use": "regression"
+    },
+    {
+      "applicationCommit": "8ed0ce7b5a4bae1ea557ae6a63307dd465d39850",
+      "buildId": "RML4EZImjNk-pHJjt6UuY",
+      "publishedAssertions": 10,
+      "knowledgeSha256": "29b3e58d6ad9a32bed34eaab4a3c9d660a0585c31f342f3a8a0bec50021351f7",
+      "inferenceBinarySha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "receiptSha256": "d9f25d80b95ffad1d146c7030d99a441dc548f0ea3d6afa7c952de1e89a6460d",
+      "scores": {
+        "normal/OWNER": {
+          "correct": 8,
+          "total": 8,
+          "medianEndToEndMs": 75.0,
+          "providerCalls": 1,
+          "reportedInputTokens": 274,
+          "reportedOutputTokens": 74,
+          "traces": 1,
+          "tracedToolOperations": {
+            "power": 1
+          },
+          "tracedRetrievalOperations": 1,
+          "selectedKnowledgeIds": 0,
+          "recordedErrors": {}
+        },
+        "normal/SHOP": {
+          "correct": 8,
+          "total": 8,
+          "medianEndToEndMs": 16.0,
+          "providerCalls": 1,
+          "reportedInputTokens": 273,
+          "reportedOutputTokens": 73,
+          "traces": 1,
+          "tracedToolOperations": {
+            "power": 1
+          },
+          "tracedRetrievalOperations": 1,
+          "selectedKnowledgeIds": 0,
+          "recordedErrors": {}
+        },
+        "supplied/OWNER": {
+          "correct": 8,
+          "total": 8,
+          "medianEndToEndMs": 85.0,
+          "providerCalls": 1,
+          "reportedInputTokens": 274,
+          "reportedOutputTokens": 73,
+          "traces": 1,
+          "tracedToolOperations": {
+            "power": 1
+          },
+          "tracedRetrievalOperations": 1,
+          "selectedKnowledgeIds": 0,
+          "recordedErrors": {}
+        },
+        "supplied/SHOP": {
+          "correct": 8,
+          "total": 8,
+          "medianEndToEndMs": 30.5,
+          "providerCalls": 1,
+          "reportedInputTokens": 273,
+          "reportedOutputTokens": 73,
+          "traces": 1,
+          "tracedToolOperations": {
+            "power": 1
+          },
+          "tracedRetrievalOperations": 1,
+          "selectedKnowledgeIds": 0,
+          "recordedErrors": {}
+        }
+      },
+      "assessment": "workshop-5",
+      "use": "regression"
+    },
+    {
+      "applicationCommit": "8ed0ce7b5a4bae1ea557ae6a63307dd465d39850",
+      "buildId": "RML4EZImjNk-pHJjt6UuY",
+      "publishedAssertions": 10,
+      "knowledgeSha256": "29b3e58d6ad9a32bed34eaab4a3c9d660a0585c31f342f3a8a0bec50021351f7",
+      "inferenceBinarySha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "receiptSha256": "140beaeead138e89cebc1b7eefba7482620cdc4b350fc1aca0e323cc7702be65",
+      "scores": {
+        "normal/OWNER": {
+          "correct": 2,
+          "total": 8,
+          "medianEndToEndMs": 1862.5,
+          "providerCalls": 8,
+          "reportedInputTokens": 2115,
+          "reportedOutputTokens": 591,
+          "traces": 2,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 2,
+          "selectedKnowledgeIds": 0,
+          "recordedErrors": {
+            "PROVIDER_OUTPUT_INVALID": 6
+          }
+        },
+        "normal/SHOP": {
+          "correct": 2,
+          "total": 8,
+          "medianEndToEndMs": 1427.5,
+          "providerCalls": 8,
+          "reportedInputTokens": 2107,
+          "reportedOutputTokens": 592,
+          "traces": 2,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 2,
+          "selectedKnowledgeIds": 0,
+          "recordedErrors": {
+            "PROVIDER_OUTPUT_INVALID": 6
+          }
+        },
+        "supplied/OWNER": {
+          "correct": 2,
+          "total": 8,
+          "medianEndToEndMs": 1853.5,
+          "providerCalls": 8,
+          "reportedInputTokens": 2115,
+          "reportedOutputTokens": 589,
+          "traces": 2,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 2,
+          "selectedKnowledgeIds": 0,
+          "recordedErrors": {
+            "PROVIDER_OUTPUT_INVALID": 6
+          }
+        },
+        "supplied/SHOP": {
+          "correct": 2,
+          "total": 8,
+          "medianEndToEndMs": 1425.5,
+          "providerCalls": 8,
+          "reportedInputTokens": 2107,
+          "reportedOutputTokens": 608,
+          "traces": 2,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 2,
+          "selectedKnowledgeIds": 0,
+          "recordedErrors": {
+            "PROVIDER_OUTPUT_INVALID": 6
+          }
+        }
+      },
+      "assessment": "broader transfer",
+      "use": "first attempt"
+    },
+    {
+      "applicationCommit": "1637758fa972daee607393cc697e4b1c5cbd1f03",
+      "buildId": "-i3Xk0PuQBODm4GOy-UEs",
+      "publishedAssertions": 10,
+      "knowledgeSha256": "29b3e58d6ad9a32bed34eaab4a3c9d660a0585c31f342f3a8a0bec50021351f7",
+      "inferenceBinarySha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "receiptSha256": "26924b7ae3f67ffdcf29d02052b51d8c58cd8d65db99290c1f1d606e33a23b60",
+      "scores": {
+        "normal/OWNER": {
+          "correct": 3,
+          "total": 8,
+          "medianEndToEndMs": 2367.5,
+          "providerCalls": 7,
+          "reportedInputTokens": 1863,
+          "reportedOutputTokens": 533,
+          "traces": 2,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 2,
+          "selectedKnowledgeIds": 0,
+          "recordedErrors": {
+            "PROVIDER_OUTPUT_INVALID": 5
+          }
+        },
+        "normal/SHOP": {
+          "correct": 3,
+          "total": 8,
+          "medianEndToEndMs": 1448.5,
+          "providerCalls": 7,
+          "reportedInputTokens": 1856,
+          "reportedOutputTokens": 536,
+          "traces": 2,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 2,
+          "selectedKnowledgeIds": 0,
+          "recordedErrors": {
+            "PROVIDER_OUTPUT_INVALID": 5
+          }
+        },
+        "supplied/OWNER": {
+          "correct": 3,
+          "total": 8,
+          "medianEndToEndMs": 1852.5,
+          "providerCalls": 7,
+          "reportedInputTokens": 1863,
+          "reportedOutputTokens": 520,
+          "traces": 2,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 2,
+          "selectedKnowledgeIds": 0,
+          "recordedErrors": {
+            "PROVIDER_OUTPUT_INVALID": 5
+          }
+        },
+        "supplied/SHOP": {
+          "correct": 3,
+          "total": 8,
+          "medianEndToEndMs": 1449.0,
+          "providerCalls": 7,
+          "reportedInputTokens": 1856,
+          "reportedOutputTokens": 535,
+          "traces": 2,
+          "tracedToolOperations": {
+            "ratio": 1,
+            "resistance": 1
+          },
+          "tracedRetrievalOperations": 2,
+          "selectedKnowledgeIds": 0,
+          "recordedErrors": {
+            "PROVIDER_OUTPUT_INVALID": 5
+          }
+        }
+      },
+      "assessment": "broader transfer",
+      "use": "regression"
+    }
+  ],
+  "plannerControl": {
+    "assessment": "broader transfer",
+    "applicationCommit": "8ed0ce7b5a4bae1ea557ae6a63307dd465d39850",
+    "receiptSha256": "3d52254955b033c003d7a8ea36d48be82b6c3405efed91963e77a184f0d77e35",
+    "conditions": {
+      "empty/OWNER": {
+        "completeAnswers": 2,
+        "total": 8,
+        "selectedPassages": 0
+      },
+      "empty/SHOP": {
+        "completeAnswers": 2,
+        "total": 8,
+        "selectedPassages": 0
+      },
+      "direct/OWNER": {
+        "completeAnswers": 2,
+        "total": 8,
+        "selectedPassages": 4
+      },
+      "direct/SHOP": {
+        "completeAnswers": 2,
+        "total": 8,
+        "selectedPassages": 5
+      }
+    }
+  }
+}

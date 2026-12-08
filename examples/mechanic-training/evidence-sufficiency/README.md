@@ -1,0 +1,3 @@
+# Evidence sufficiency qualification
+
+Candidate ef2f3b9. Both actual routes completed eight of eight previously exposed mixed inquiries. On the precommitted internal transfer panel each completed A1–A4, A7 and A8. Both missed the inference from catalog imagery and the informal question about blaming the pump. The active brake hazard retained priority. On the broader development replay, the 23 missing-prerequisite inquiries still scored 4/23 for the owner and 5/23 for the shop. The focused improvement has not established general diagnostic capability. Production build and 1,128 unit tests passed locally. Gate 3 remains open.

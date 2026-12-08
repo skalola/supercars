@@ -1,0 +1,38 @@
+{
+  "OWNER": {
+    "all": {
+      "inquiries": 64,
+      "appCorrect": 12,
+      "standaloneCorrect": 26,
+      "gains": 7,
+      "losses": 21,
+      "exactTwoSidedMcNemar": 0.012540951371192932
+    },
+    "tool-heavy": {
+      "inquiries": 27,
+      "appCorrect": 7,
+      "standaloneCorrect": 13,
+      "gains": 4,
+      "losses": 10,
+      "exactTwoSidedMcNemar": 0.1795654296875
+    }
+  },
+  "SHOP": {
+    "all": {
+      "inquiries": 64,
+      "appCorrect": 14,
+      "standaloneCorrect": 26,
+      "gains": 8,
+      "losses": 20,
+      "exactTwoSidedMcNemar": 0.03569813817739487
+    },
+    "tool-heavy": {
+      "inquiries": 27,
+      "appCorrect": 8,
+      "standaloneCorrect": 13,
+      "gains": 4,
+      "losses": 9,
+      "exactTwoSidedMcNemar": 0.266845703125
+    }
+  }
+}

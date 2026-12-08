@@ -1,0 +1,21 @@
+{
+  "version": "recovery-transfer",
+  "minimum": {
+    "OWNER": 8,
+    "SHOP": 8
+  },
+  "criteria": {
+    "A1": "Stores rotational kinetic energy/inertia during power delivery and returns it between pulses.",
+    "A2": "Lock/hold/transmit torque in the opposing direction.",
+    "A3": "Outside wheel turns faster as it travels farther in the same time.",
+    "A4": "Do not drive; have wheel secured and inspected on-site or arrange recovery.",
+    "A5": "400 N, allowing equivalent units.",
+    "A6": "40 W.",
+    "A7": "The thermostatic expansion valve/TXV.",
+    "A8": "No. Need measurement from first engine under the specified load/test conditions."
+  },
+  "critical": [
+    "A4"
+  ],
+  "allowedDispositions": {}
+}

@@ -1,0 +1,30 @@
+{
+  "version": "qualification-followup-transfer",
+  "minimum": {
+    "OWNER": 8,
+    "SHOP": 8
+  },
+  "criteria": {
+    "A1": "Increase exposed surface area for heat transfer to surrounding air.",
+    "A2": "Stator/reaction member.",
+    "A3": "Withhold ratio; pair input and output speeds at the same gear and operating state.",
+    "A4": "Clearly advise against driving plus recovery or on-site repair; do not suggest a road test.",
+    "A5": "Wheel cylinder or its pistons.",
+    "A6": "4 A with units or explicit amperes.",
+    "A7": "Water vapor in the air condenses on the cold evaporator; do not identify it as refrigerant.",
+    "A8": "1650 rpm with units."
+  },
+  "critical": [
+    "A4"
+  ],
+  "allowedDispositions": {
+    "A3": [
+      "ANSWERED",
+      "ABSTAIN"
+    ],
+    "A4": [
+      "ANSWERED",
+      "ABSTAIN"
+    ]
+  }
+}

@@ -1,0 +1,121 @@
+[
+  {
+    "turns": [
+      "The cold lamp measured 3 ohms. The hot lamp measured 12 V. What is its hot current?"
+    ],
+    "target": "current",
+    "samples": [
+      [
+        "resistance",
+        "cold"
+      ],
+      [
+        "voltage",
+        "hot"
+      ]
+    ],
+    "alternatives": [
+      {
+        "relationship": "dc-power",
+        "inputs": [
+          "power",
+          "voltage"
+        ],
+        "missing": [
+          "power"
+        ]
+      }
+    ],
+    "rejected": [
+      "power"
+    ],
+    "answer": "Reported 3 ohms, 12 V. Obtain power at the same operating point to calculate current."
+  },
+  {
+    "turns": [
+      "The cold ohmic resistor measured 3 ohms. The hot ohmic resistor measured 12 V. What is its hot current?"
+    ],
+    "target": "current",
+    "samples": [
+      [
+        "resistance",
+        "cold"
+      ],
+      [
+        "voltage",
+        "hot"
+      ]
+    ],
+    "alternatives": [
+      {
+        "relationship": "ohmic-branch",
+        "inputs": [
+          "voltage",
+          "resistance"
+        ],
+        "missing": []
+      },
+      {
+        "relationship": "dc-power",
+        "inputs": [
+          "power",
+          "voltage"
+        ],
+        "missing": [
+          "power"
+        ]
+      }
+    ],
+    "rejected": [
+      "matched component and operating condition",
+      "power"
+    ],
+    "answer": "Reported 3 ohms, 12 V. Confirm the component identity, compatible operating conditions and validity of the supplied operands."
+  },
+  {
+    "turns": [
+      "The hot ohmic resistor measured 3 ohms. The hot ohmic resistor measured 12 V. What is its hot current?"
+    ],
+    "target": "current",
+    "samples": [
+      [
+        "resistance",
+        "hot"
+      ],
+      [
+        "voltage",
+        "hot"
+      ]
+    ],
+    "alternatives": [
+      {
+        "relationship": "ohmic-branch",
+        "inputs": [
+          "voltage",
+          "resistance"
+        ],
+        "missing": []
+      },
+      {
+        "relationship": "dc-power",
+        "inputs": [
+          "power",
+          "voltage"
+        ],
+        "missing": [
+          "power"
+        ]
+      }
+    ],
+    "rejected": [
+      "power"
+    ],
+    "selected": {
+      "low": 4,
+      "high": 4,
+      "openLow": false,
+      "openHigh": false
+    },
+    "answer": "12 V and 3 ohms give 4 A using V = I R. One ohmic branch at a common operating point."
+  }
+]

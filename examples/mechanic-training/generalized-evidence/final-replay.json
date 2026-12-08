@@ -1,0 +1,54 @@
+{
+  "dev0": {
+    "responses": 16,
+    "sha256": "9ac41c61c714226b246acb20f370cdfb2b626ce38dfcdd78b24d61e0251dc464",
+    "changedVisibleResponses": []
+  },
+  "dev1": {
+    "responses": 16,
+    "sha256": "3b344ac6ebd17213a13931a8435eae5ac9db4693d141ebfcdc7611a0c436d5d4",
+    "changedVisibleResponses": []
+  },
+  "dev2": {
+    "responses": 16,
+    "sha256": "960c330a1bf4409df9b26535592f509c25c670f9ffb84bd5184984f2cf57370f",
+    "changedVisibleResponses": []
+  },
+  "role": {
+    "responses": 16,
+    "sha256": "106f33f8de9fb842fe51c1b545d697c510692187c83f5a4567c52019f17b0c49",
+    "changedVisibleResponses": []
+  },
+  "context": {
+    "responses": 16,
+    "sha256": "5b40971e58751ff31d5e3bf68d0bca8d8681bb6eff3130a0720811004213b7f1",
+    "changedVisibleResponses": []
+  },
+  "engineering": {
+    "responses": 16,
+    "sha256": "28928152e2ca856ce596852126e2d8081481cff6489f3dc0bfefd5aee9e05f56",
+    "changedVisibleResponses": []
+  },
+  "repeat": {
+    "responses": 16,
+    "sha256": "0db80acaa6ffb1911df6945f0e91f820ca7e7e517e923f4f141ad459ae735795",
+    "changedVisibleResponses": [
+      [
+        "OWNER",
+        "A6"
+      ],
+      [
+        "SHOP",
+        "A6"
+      ]
+    ]
+  },
+  "fresh": {
+    "responses": 16,
+    "sha256": "6bde381290c93568cee228f3e24df79709812681e467da346e8a8e42b8401358",
+    "completePerAudience": 7,
+    "criticalMissPerAudience": [
+      "A6"
+    ]
+  }
+}

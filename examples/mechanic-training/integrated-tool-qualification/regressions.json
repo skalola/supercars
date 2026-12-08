@@ -1,0 +1,21 @@
+{
+  "applicationRevision": "0dab28c00a539ff5b2b535e9ec52928f709b7c26",
+  "command": "node --import tsx --test tests/*.test.ts",
+  "cleanExport": {
+    "tests": 1071,
+    "pass": 1070,
+    "fail": 0,
+    "skipped": 1,
+    "tapSha256": "8f78a3411e0835a60770eea180e8d1276783f2bc3dce846842bf48b76698e01a"
+  },
+  "developmentCheckout": {
+    "tests": 1322,
+    "pass": 1322,
+    "fail": 0,
+    "skipped": 0,
+    "tapSha256": "05e66920b245209a69811bc064a9368dfd20e58240fb517aef307b52c52966c4"
+  },
+  "skippedInCleanExport": "Requires the historical candidate Git object",
+  "localProductionBuildPassed": true,
+  "buildLogSha256": "9f937831e405c657f9aeb996a8d50301c2749f1c5606d190198cc0ac32b3a14e"
+}

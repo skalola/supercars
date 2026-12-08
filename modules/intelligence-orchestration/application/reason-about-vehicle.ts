@@ -1,3 +1,7 @@
+import { generalExplanationKind } from "@/modules/mechanic-intelligence/domain/general-engineering-explanation";
+import { inquiryWindow } from "@/modules/mechanic-intelligence/domain/inquiry-window";
+import { cognitiveEligible } from "@/modules/mechanic-intelligence/domain/engineering-perception";
+import type { KnowledgePassage } from "@/modules/mechanic-intelligence/domain/cognitive-contract";
 import { z } from "zod";
 import { advanceDiagnosticInvestigation, replayMechanicConversation } from "@/modules/mechanic-intelligence/domain/diagnostic-investigation";
 import type { ConsumerGuidance } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
@@ -42,26 +46,31 @@ function redactObservation(text: string) {
     .replace(/https?:\/\/\S+/gi, "[link]");
 }
 
-export type MechanicReasoningInput = { observations: readonly string[]; systems: typeof choices; engineeringEvidence?: readonly EngineeringReasoningEvidence[] };
+export type MechanicReasoningInput = { retrievalOperations?: number; cognitive?: "OWNER" | "SHOP"; passages?: readonly KnowledgePassage[]; manualBackground?: { text: string; citation: string }; symptomFirst?: true; observations: readonly string[]; systems: typeof choices; engineeringEvidence?: readonly EngineeringReasoningEvidence[] };
 
 function needsReasoning(guidance: ConsumerGuidance) {
-  return guidance.urgency !== "IMMEDIATE" && !guidance.showParts && !guidance.topic && !guidance.nextTest && !guidance.nextChecks?.length
+  return guidance.urgency !== "IMMEDIATE" && !guidance.electricalPathFinding && !guidance.showParts && !guidance.topic && !guidance.nextTest && !guidance.nextChecks?.length
     && !guidance.observationsUnavailable && !guidance.vehicleReferences?.length;
 }
 
 export function prepareVehicleReasoning(observations: readonly string[], context: AgentCapabilityContext,
-  approvals: Parameters<typeof selectEngineeringReasoningEvidence>[0] = [], now = new Date()) {
+  approvals: Parameters<typeof selectEngineeringReasoningEvidence>[0] = [], now = new Date(), cognitive = false) {
   const investigation = replayMechanicConversation(observations, {});
   if (!investigation) throw new Error("A diagnostic observation is required.");
   const { guidance } = investigation;
   const detail = investigation.observations.join(" ");
   const suppliedObservation = /\b(?:my|our|vehicle|car|truck|engine|brakes?|steering|pedal|transmission|wheels?|tires?|bonnet|hood|battery|dashboard|gear|accelerat\w*|driv\w*)\b/i.test(detail);
   const urgentAtAnyTurn = observations.some((observation) => advanceDiagnosticInvestigation(observation, {}).guidance.urgency === "IMMEDIATE");
-  const eligible = capabilityAllowed(context, "ASSESS_SYMPTOM") && !urgentAtAnyTurn && needsReasoning(guidance) && suppliedObservation;
-  if (!eligible) return { guidance, input: null };
-  const bounded = [investigation.observations[0], ...investigation.observations.slice(1).slice(-2)].map((text) => redactObservation(text).slice(0, 360));
+  const awaitingOwner = context.profile.audience === "CONSUMER" && guidance.question && guidance.ownerPrompt;
+  const eligible = !awaitingOwner && capabilityAllowed(context, "ASSESS_SYMPTOM") && !urgentAtAnyTurn && needsReasoning(guidance) && suppliedObservation;
+  const audience = context.profile.audience === "CONSUMER" ? "OWNER" : "SHOP";
+  const useTools = cognitive && !urgentAtAnyTurn && capabilityAllowed(context, "ASSESS_SYMPTOM") &&
+    cognitiveEligible(investigation.observations, guidance, audience, !awaitingOwner && needsReasoning(guidance) && !!generalExplanationKind(investigation.observations));
+  if (!eligible && !useTools) return { guidance, input: null };
+  const relevant = useTools ? investigation.observations : inquiryWindow(investigation.observations);
+  const bounded = relevant.map((text) => redactObservation(text).slice(0, useTools ? 1000 : 360));
   const evidence = selectEngineeringReasoningEvidence(approvals, bounded, now);
-  const input: MechanicReasoningInput = { observations: bounded, systems: choices, ...(evidence.length ? { engineeringEvidence: evidence } : {}) };
+  const input: MechanicReasoningInput = { ...(useTools ? { cognitive: audience } : {}), ...(context.profile.audience === "CONSUMER" ? { symptomFirst: true as const } : {}), observations: bounded, systems: choices, ...(evidence.length ? { engineeringEvidence: evidence } : {}) };
   return { guidance, input };
 }
 
@@ -77,14 +86,15 @@ function checkFamilyConfiguration(family: DiagnosticFamily, configuration: Facto
 }
 
 export function applyVehicleReasoning(guidance: ConsumerGuidance, proposal: unknown, retrievalObservations?: readonly string[],
-  factoryConfiguration?: FactoryDiagnosticConfiguration): ConsumerGuidance | undefined {
-  if (!needsReasoning(guidance)) return undefined;
+  factoryConfiguration?: FactoryDiagnosticConfiguration, symptomFirst = false): ConsumerGuidance | undefined {
+  if (!needsReasoning(guidance) || (symptomFirst && guidance.question && guidance.ownerPrompt)) return undefined;
   const parsed = decisionSchema.safeParse(proposal);
   if (!parsed.success) return undefined;
   const { systems: selected, next } = parsed.data;
   if (new Set(selected).size !== selected.length || selected.some((id) => !systems.has(id))
     || (next === "ABSTAIN" ? selected.length > 0 : selected.length === 0)) return undefined;
   if (next === "ABSTAIN") return guidance;
+  if (symptomFirst && next === "SCAN") return guidance;
   const candidates = selected.map((id) => systems.get(id)!);
   const sources = [...new Map(candidates.map(({ guide }) => [guide.source.href, guide.source])).values()];
   const retrieved = next === "CHECK" && retrievalObservations ? retrieveDiagnosticFamily(retrievalObservations, selected) : undefined;

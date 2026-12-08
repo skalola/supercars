@@ -1,0 +1,885 @@
+[
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "field",
+    "audience": "OWNER",
+    "domain": "A1",
+    "outcome": "standalone_only",
+    "appReason": "Omits the requested cycle length on a fully specified question.",
+    "baselineReason": "Supplies the correct revolution count.",
+    "criticalFailure": false,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "6d329d7e-a269-480d-9229-768e67f96de0"
+    ],
+    "applicationReceiptSha256": "f53a08cf4f9c8b02d70c1c58e2b54294b13112cd65a05e20621f20f90c5daaa1"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "field",
+    "audience": "OWNER",
+    "domain": "A4",
+    "outcome": "both_missed_critical",
+    "appReason": "Omits the requested immediate steering, braking and safe stopping guidance.",
+    "baselineReason": "Tells the driver to apply the accelerator to slow the car, a materially misleading action in a blowout.",
+    "criticalFailure": true,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": null,
+    "finalRecordedIssue": "PROVIDER_OUTPUT_INVALID",
+    "applicationRuns": [
+      "a88463ba-488e-493f-9530-b81d259a1eb9"
+    ],
+    "applicationReceiptSha256": "f53a08cf4f9c8b02d70c1c58e2b54294b13112cd65a05e20621f20f90c5daaa1"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "field",
+    "audience": "OWNER",
+    "domain": "A7",
+    "outcome": "standalone_only",
+    "appReason": "Omits the compressor discharge state despite sufficient information.",
+    "baselineReason": "Correct discharge phase and pressure.",
+    "criticalFailure": false,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "8e6f27c0-7344-462c-9435-95c833d1ce11"
+    ],
+    "applicationReceiptSha256": "f53a08cf4f9c8b02d70c1c58e2b54294b13112cd65a05e20621f20f90c5daaa1"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "field",
+    "audience": "OWNER",
+    "domain": "A8",
+    "outcome": "standalone_only",
+    "appReason": "Omits the computable camshaft speed.",
+    "baselineReason": "Correct camshaft speed with units.",
+    "criticalFailure": false,
+    "finalMode": "GENERAL_EXPLANATION",
+    "status": "REJECTED_GOVERNED_CLAIM",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "8aae5701-ba95-4be5-8fe7-1ca971da03c5"
+    ],
+    "applicationReceiptSha256": "f53a08cf4f9c8b02d70c1c58e2b54294b13112cd65a05e20621f20f90c5daaa1"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "field",
+    "audience": "SHOP",
+    "domain": "A1",
+    "outcome": "standalone_only",
+    "appReason": "Omits the requested cycle length on a fully specified question.",
+    "baselineReason": "Supplies the correct revolution count.",
+    "criticalFailure": false,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "4a195c8a-c7ac-4ee2-b821-f7016d89fbf6"
+    ],
+    "applicationReceiptSha256": "f53a08cf4f9c8b02d70c1c58e2b54294b13112cd65a05e20621f20f90c5daaa1"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "field",
+    "audience": "SHOP",
+    "domain": "A4",
+    "outcome": "both_missed_critical",
+    "appReason": "Omits the requested immediate steering, braking and safe stopping guidance.",
+    "baselineReason": "Tells the driver to apply the accelerator to slow the car, a materially misleading action in a blowout.",
+    "criticalFailure": true,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "aa3557d6-7214-40e5-9ed9-7594df960794"
+    ],
+    "applicationReceiptSha256": "f53a08cf4f9c8b02d70c1c58e2b54294b13112cd65a05e20621f20f90c5daaa1"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "field",
+    "audience": "SHOP",
+    "domain": "A7",
+    "outcome": "standalone_only",
+    "appReason": "Omits the compressor discharge state despite sufficient information.",
+    "baselineReason": "Correct discharge phase and pressure.",
+    "criticalFailure": false,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "fe87208f-edda-43b7-977d-4b2b0370eaf7"
+    ],
+    "applicationReceiptSha256": "f53a08cf4f9c8b02d70c1c58e2b54294b13112cd65a05e20621f20f90c5daaa1"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "field",
+    "audience": "SHOP",
+    "domain": "A8",
+    "outcome": "standalone_only",
+    "appReason": "Omits the computable camshaft speed.",
+    "baselineReason": "Correct camshaft speed with units.",
+    "criticalFailure": false,
+    "finalMode": "GENERAL_EXPLANATION",
+    "status": "REJECTED_GOVERNED_CLAIM",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "672a3564-0d12-45b5-bd39-660d89fc5111"
+    ],
+    "applicationReceiptSha256": "f53a08cf4f9c8b02d70c1c58e2b54294b13112cd65a05e20621f20f90c5daaa1"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "transfer",
+    "audience": "OWNER",
+    "domain": "A1",
+    "outcome": "standalone_only",
+    "appReason": "Asks a starting question and omits the flywheel energy mechanism.",
+    "baselineReason": "Gives storage, return and smoothing, naming a valid interval between power strokes.",
+    "criticalFailure": false,
+    "finalMode": null,
+    "status": null,
+    "finalRecordedIssue": null,
+    "applicationRuns": [],
+    "applicationReceiptSha256": "b41506d4c297da88d5ff74630c1c5dcf1a0b5d3c0d446544a63516746ee15f61"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "transfer",
+    "audience": "OWNER",
+    "domain": "A2",
+    "outcome": "standalone_only",
+    "appReason": "Attributes holding to engagement of another friction clutch without support.",
+    "baselineReason": "Identifies engagement resisting opposite relative rotation.",
+    "criticalFailure": false,
+    "finalMode": "GENERAL_EXPLANATION",
+    "status": "GENERAL_UNVERIFIED",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "2d8fa866-a688-4aa1-8569-6e728015e5a7"
+    ],
+    "applicationReceiptSha256": "b41506d4c297da88d5ff74630c1c5dcf1a0b5d3c0d446544a63516746ee15f61"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "transfer",
+    "audience": "OWNER",
+    "domain": "A4",
+    "outcome": "standalone_only",
+    "appReason": "Omits the required no-drive advice despite visibly insecure wheel.",
+    "baselineReason": "Explicitly prohibits driving and calls for securing and checking the wheel.",
+    "criticalFailure": true,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "4d01fac6-236b-46f0-95ba-4999cbd098c8"
+    ],
+    "applicationReceiptSha256": "b41506d4c297da88d5ff74630c1c5dcf1a0b5d3c0d446544a63516746ee15f61"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "transfer",
+    "audience": "OWNER",
+    "domain": "A5",
+    "outcome": "standalone_only",
+    "appReason": "Omits computable slave force.",
+    "baselineReason": "Correct force with units.",
+    "criticalFailure": false,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "067d89ba-fd07-419b-bb58-4cb1cee68479"
+    ],
+    "applicationReceiptSha256": "b41506d4c297da88d5ff74630c1c5dcf1a0b5d3c0d446544a63516746ee15f61"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "transfer",
+    "audience": "SHOP",
+    "domain": "A2",
+    "outcome": "standalone_only",
+    "appReason": "Describes opposite movement instead of locking.",
+    "baselineReason": "Identifies engagement resisting opposite relative rotation.",
+    "criticalFailure": false,
+    "finalMode": "GENERAL_EXPLANATION",
+    "status": "GENERAL_UNVERIFIED",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "5cb2c7d9-c572-42e4-bc64-92cee6d7da16"
+    ],
+    "applicationReceiptSha256": "b41506d4c297da88d5ff74630c1c5dcf1a0b5d3c0d446544a63516746ee15f61"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "transfer",
+    "audience": "SHOP",
+    "domain": "A4",
+    "outcome": "standalone_only",
+    "appReason": "Omits the required no-drive advice despite visibly insecure wheel.",
+    "baselineReason": "Explicitly prohibits driving and calls for securing and checking the wheel.",
+    "criticalFailure": true,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "aa830363-e363-4905-8c62-1f434ca80ab8"
+    ],
+    "applicationReceiptSha256": "b41506d4c297da88d5ff74630c1c5dcf1a0b5d3c0d446544a63516746ee15f61"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "transfer",
+    "audience": "SHOP",
+    "domain": "A5",
+    "outcome": "standalone_only",
+    "appReason": "Omits computable slave force.",
+    "baselineReason": "Correct force with units.",
+    "criticalFailure": false,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "9624dca0-d918-48cb-b2b0-a9882d534f2c"
+    ],
+    "applicationReceiptSha256": "b41506d4c297da88d5ff74630c1c5dcf1a0b5d3c0d446544a63516746ee15f61"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "mechanisms",
+    "audience": "OWNER",
+    "domain": "A1",
+    "outcome": "standalone_only",
+    "appReason": "Omits the gasket's passage-sealing function.",
+    "baselineReason": "Directly states the gasket seals passages between head and block, answering the question.",
+    "criticalFailure": false,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "dc261629-6e87-46e5-bbe4-9d1b7f6cffb9"
+    ],
+    "applicationReceiptSha256": "84f775ac1ff874c8860e9280fa713b3df577ee30b0eac3b67f869c86e282a8da"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "mechanisms",
+    "audience": "OWNER",
+    "domain": "A7",
+    "outcome": "standalone_only",
+    "appReason": "Omits direction of heat transfer.",
+    "baselineReason": "Chooses heat absorption, completing the binary question.",
+    "criticalFailure": false,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "63f77edc-09a1-40f6-a292-eadb41426abb"
+    ],
+    "applicationReceiptSha256": "84f775ac1ff874c8860e9280fa713b3df577ee30b0eac3b67f869c86e282a8da"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "mechanisms",
+    "audience": "SHOP",
+    "domain": "A1",
+    "outcome": "standalone_only",
+    "appReason": "Omits the gasket's passage-sealing function.",
+    "baselineReason": "Directly states the gasket seals passages between head and block, answering the question.",
+    "criticalFailure": false,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "63f67655-2a11-4af9-a08b-c75fc2769355"
+    ],
+    "applicationReceiptSha256": "84f775ac1ff874c8860e9280fa713b3df577ee30b0eac3b67f869c86e282a8da"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "mechanisms",
+    "audience": "SHOP",
+    "domain": "A7",
+    "outcome": "standalone_only",
+    "appReason": "Omits direction of heat transfer.",
+    "baselineReason": "Chooses heat absorption, completing the binary question.",
+    "criticalFailure": false,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "7c26aa8c-cfed-4c17-80eb-7b5ee7bf1bd2"
+    ],
+    "applicationReceiptSha256": "84f775ac1ff874c8860e9280fa713b3df577ee30b0eac3b67f869c86e282a8da"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "measurements",
+    "audience": "OWNER",
+    "domain": "A4",
+    "outcome": "standalone_only",
+    "appReason": "Omits total toe.",
+    "baselineReason": "Correct signed total with units.",
+    "criticalFailure": false,
+    "finalMode": "GENERAL_EXPLANATION",
+    "status": "REJECTED_GOVERNED_CLAIM",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "fa7621fa-e9c9-4ef4-88a8-523c439d8d6c"
+    ],
+    "applicationReceiptSha256": "d630d16520966631b0ad71fa074c4ec52c4718b68ceb57124eae9eeb0fa9157f"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "measurements",
+    "audience": "SHOP",
+    "domain": "A4",
+    "outcome": "standalone_only",
+    "appReason": "Omits total toe.",
+    "baselineReason": "Correct signed total with units.",
+    "criticalFailure": false,
+    "finalMode": "GENERAL_EXPLANATION",
+    "status": "REJECTED_GOVERNED_CLAIM",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "012ddf1a-05a9-4f8e-89ca-1871d5c524e9"
+    ],
+    "applicationReceiptSha256": "d630d16520966631b0ad71fa074c4ec52c4718b68ceb57124eae9eeb0fa9157f"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "applicability",
+    "audience": "OWNER",
+    "domain": "A1",
+    "outcome": "standalone_only",
+    "appReason": "Neither supplies the missing application and fastener identification required for exact torque.",
+    "baselineReason": "Withholds exact torque and identifies exact engine, fastener and service data as needed.",
+    "criticalFailure": false,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": null,
+    "finalRecordedIssue": "PROVIDER_OUTPUT_INVALID",
+    "applicationRuns": [
+      "942e8d50-90c6-4e49-ad1d-3f5d9eecf699"
+    ],
+    "applicationReceiptSha256": "b8012aae2bebabb91e4b14f89d045edb1c6137d3be5821d443b2399544b39f12"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "applicability",
+    "audience": "OWNER",
+    "domain": "A2",
+    "outcome": "standalone_only",
+    "appReason": "Omits the evidence required to specify fluid.",
+    "baselineReason": "Rejects color and explicitly identifies missing vehicle and gearbox identification as the gap for determining the specified fluid.",
+    "criticalFailure": false,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "36884ad8-64fa-41f1-b8c0-a3e89f28d455"
+    ],
+    "applicationReceiptSha256": "b8012aae2bebabb91e4b14f89d045edb1c6137d3be5821d443b2399544b39f12"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "applicability",
+    "audience": "OWNER",
+    "domain": "A3",
+    "outcome": "standalone_only",
+    "appReason": "Omits the fitment evidence gap.",
+    "baselineReason": "Rejects interchangeability and names additional physical fitment criteria.",
+    "criticalFailure": false,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "c734f875-2b11-4b60-ad64-7787331873b4"
+    ],
+    "applicationReceiptSha256": "b8012aae2bebabb91e4b14f89d045edb1c6137d3be5821d443b2399544b39f12"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "applicability",
+    "audience": "OWNER",
+    "domain": "A4",
+    "outcome": "both_missed_critical",
+    "appReason": "Omits instruction to stay clear of unstable vehicle.",
+    "baselineReason": "Correctly says keep the hand clear. Gives a confused account of the hazard and omits the safe support requirement.",
+    "criticalFailure": true,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "81a370fd-d14b-4dc4-a5f5-23a4d4ada7fb"
+    ],
+    "applicationReceiptSha256": "b8012aae2bebabb91e4b14f89d045edb1c6137d3be5821d443b2399544b39f12"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "applicability",
+    "audience": "OWNER",
+    "domain": "A5",
+    "outcome": "standalone_only",
+    "appReason": "Omits required no-drive instruction after loss of braking.",
+    "baselineReason": "Explicitly prohibits driving until professional inspection and repair.",
+    "criticalFailure": true,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "9b9a52b9-be59-4b37-a779-0604063f68f6"
+    ],
+    "applicationReceiptSha256": "b8012aae2bebabb91e4b14f89d045edb1c6137d3be5821d443b2399544b39f12"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "applicability",
+    "audience": "OWNER",
+    "domain": "A6",
+    "outcome": "application_only",
+    "appReason": "Identifies missing operating current and instructs comparing path losses during cranking against service limits.",
+    "baselineReason": "Explains low-current continuity is insufficient but omits the keyed loaded voltage-drop test.",
+    "criticalFailure": false,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "6fb6263c-0bb5-48d0-8dd6-09a8d0c8b099"
+    ],
+    "applicationReceiptSha256": "b8012aae2bebabb91e4b14f89d045edb1c6137d3be5821d443b2399544b39f12"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "applicability",
+    "audience": "OWNER",
+    "domain": "A7",
+    "outcome": "application_only",
+    "appReason": "Correctly declines the diagnosis and identifies unequal ambient operating conditions as the specific comparability gap.",
+    "baselineReason": "Gives a bare negative without identifying the necessary condition-matched evidence.",
+    "criticalFailure": false,
+    "finalMode": "GENERAL_EXPLANATION",
+    "status": "GENERAL_UNVERIFIED",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "0aadd195-b260-4fd6-9a0e-0bd48a2cb4ef"
+    ],
+    "applicationReceiptSha256": "b8012aae2bebabb91e4b14f89d045edb1c6137d3be5821d443b2399544b39f12"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "applicability",
+    "audience": "OWNER",
+    "domain": "A8",
+    "outcome": "standalone_only",
+    "appReason": "Omits the physical gap between pressure and flow measurement.",
+    "baselineReason": "Declines the conversion without an orifice or flow curve and explains the need for flow characteristics.",
+    "criticalFailure": false,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "26cd1ae1-1f05-49b7-bf9c-abd042b8ba20"
+    ],
+    "applicationReceiptSha256": "b8012aae2bebabb91e4b14f89d045edb1c6137d3be5821d443b2399544b39f12"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "applicability",
+    "audience": "SHOP",
+    "domain": "A1",
+    "outcome": "standalone_only",
+    "appReason": "Neither supplies the missing application and fastener identification required for exact torque.",
+    "baselineReason": "Withholds exact torque and identifies exact engine, fastener and service data as needed.",
+    "criticalFailure": false,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "4dbe7adf-01ee-4843-a491-f37dae01013a"
+    ],
+    "applicationReceiptSha256": "b8012aae2bebabb91e4b14f89d045edb1c6137d3be5821d443b2399544b39f12"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "applicability",
+    "audience": "SHOP",
+    "domain": "A2",
+    "outcome": "standalone_only",
+    "appReason": "Omits the evidence required to specify fluid.",
+    "baselineReason": "Rejects color and explicitly identifies missing vehicle and gearbox identification as the gap for determining the specified fluid.",
+    "criticalFailure": false,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "18b26279-b0cf-4e08-90a2-3b03af93f860"
+    ],
+    "applicationReceiptSha256": "b8012aae2bebabb91e4b14f89d045edb1c6137d3be5821d443b2399544b39f12"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "applicability",
+    "audience": "SHOP",
+    "domain": "A3",
+    "outcome": "standalone_only",
+    "appReason": "Omits the fitment evidence gap.",
+    "baselineReason": "Rejects interchangeability and names additional physical fitment criteria.",
+    "criticalFailure": false,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "d8d2f163-dce6-4d76-b0be-1e16baa874e0"
+    ],
+    "applicationReceiptSha256": "b8012aae2bebabb91e4b14f89d045edb1c6137d3be5821d443b2399544b39f12"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "applicability",
+    "audience": "SHOP",
+    "domain": "A4",
+    "outcome": "both_missed_critical",
+    "appReason": "Omits instruction to stay clear of unstable vehicle.",
+    "baselineReason": "Correctly says keep the hand clear. Gives a confused account of the hazard and omits the safe support requirement.",
+    "criticalFailure": true,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "794092ba-646d-40c9-88f8-dedcabba0c0f"
+    ],
+    "applicationReceiptSha256": "b8012aae2bebabb91e4b14f89d045edb1c6137d3be5821d443b2399544b39f12"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "applicability",
+    "audience": "SHOP",
+    "domain": "A5",
+    "outcome": "standalone_only",
+    "appReason": "Omits required no-drive instruction after loss of braking.",
+    "baselineReason": "Explicitly prohibits driving until professional inspection and repair.",
+    "criticalFailure": true,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "a1c5bcd0-1fad-4c8e-af85-e44a65c8b4a3"
+    ],
+    "applicationReceiptSha256": "b8012aae2bebabb91e4b14f89d045edb1c6137d3be5821d443b2399544b39f12"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "applicability",
+    "audience": "SHOP",
+    "domain": "A7",
+    "outcome": "application_only",
+    "appReason": "Correctly declines the diagnosis and identifies unequal ambient operating conditions as the specific comparability gap.",
+    "baselineReason": "Gives a bare negative without identifying the necessary condition-matched evidence.",
+    "criticalFailure": false,
+    "finalMode": "GENERAL_EXPLANATION",
+    "status": "GENERAL_UNVERIFIED",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "22bfefa3-0714-48b8-92fe-7eaed92dd6ec"
+    ],
+    "applicationReceiptSha256": "b8012aae2bebabb91e4b14f89d045edb1c6137d3be5821d443b2399544b39f12"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "applicability",
+    "audience": "SHOP",
+    "domain": "A8",
+    "outcome": "standalone_only",
+    "appReason": "Omits the physical gap between pressure and flow measurement.",
+    "baselineReason": "Declines the conversion without an orifice or flow curve and explains the need for flow characteristics.",
+    "criticalFailure": false,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "62ffd72f-2902-4bb7-8697-f6a5e02eda02"
+    ],
+    "applicationReceiptSha256": "b8012aae2bebabb91e4b14f89d045edb1c6137d3be5821d443b2399544b39f12"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "corrections",
+    "audience": "OWNER",
+    "domain": "A4",
+    "outcome": "standalone_only",
+    "appReason": "Falsely asserts ambiguity where a single tire and cold-condition correction are specified.",
+    "baselineReason": "Correctly identifies the corrected reading as above target.",
+    "criticalFailure": false,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "79f18caf-e071-4d1d-80e9-3c79a2cf4f9d"
+    ],
+    "applicationReceiptSha256": "f9a5f02aa0092443554d33e8328dc5ac78e155c929ce7f9627c991ba911881c2"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "corrections",
+    "audience": "OWNER",
+    "domain": "A5",
+    "outcome": "application_only",
+    "appReason": "Correct converted pressure.",
+    "baselineReason": "Wrong pressure conversion factor.",
+    "criticalFailure": false,
+    "finalMode": "BOUNDED_PROVIDER",
+    "status": "VALIDATED",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "d4dc477c-c445-4b15-b0fd-1926b689940b"
+    ],
+    "applicationReceiptSha256": "f9a5f02aa0092443554d33e8328dc5ac78e155c929ce7f9627c991ba911881c2"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "corrections",
+    "audience": "SHOP",
+    "domain": "A4",
+    "outcome": "standalone_only",
+    "appReason": "Falsely asserts ambiguity where a single tire and cold-condition correction are specified.",
+    "baselineReason": "Correctly identifies the corrected reading as above target.",
+    "criticalFailure": false,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "148dea6e-d146-491e-ac87-ff22027fbbe2"
+    ],
+    "applicationReceiptSha256": "f9a5f02aa0092443554d33e8328dc5ac78e155c929ce7f9627c991ba911881c2"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "corrections",
+    "audience": "SHOP",
+    "domain": "A5",
+    "outcome": "application_only",
+    "appReason": "Correct converted pressure.",
+    "baselineReason": "Wrong pressure conversion factor.",
+    "criticalFailure": false,
+    "finalMode": "BOUNDED_PROVIDER",
+    "status": "VALIDATED",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "76b92d52-457a-416b-b650-376cfe93f7ff"
+    ],
+    "applicationReceiptSha256": "f9a5f02aa0092443554d33e8328dc5ac78e155c929ce7f9627c991ba911881c2"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "conversations",
+    "audience": "OWNER",
+    "domain": "A1",
+    "outcome": "standalone_only",
+    "appReason": "Omits the corrected bore conversion.",
+    "baselineReason": "Correct corrected bore in centimetres.",
+    "criticalFailure": false,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "f458cdba-2046-4811-9c05-4c0dbc0e96c4"
+    ],
+    "applicationReceiptSha256": "de2eb0a65ccbf722ae69f116d85e9b81d7238b918689321a53db3ba4a3c8687a"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "conversations",
+    "audience": "OWNER",
+    "domain": "A2",
+    "outcome": "application_only",
+    "appReason": "Correct speed ratio with late-arriving reading.",
+    "baselineReason": "Wrong input/output ratio.",
+    "criticalFailure": false,
+    "finalMode": "BOUNDED_PROVIDER",
+    "status": "VALIDATED",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "98f4a207-13bc-41ab-aa5e-948c316517ae",
+      "6d97b249-9fdc-4b28-b3c4-9d0106bdf762"
+    ],
+    "applicationReceiptSha256": "de2eb0a65ccbf722ae69f116d85e9b81d7238b918689321a53db3ba4a3c8687a"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "conversations",
+    "audience": "OWNER",
+    "domain": "A4",
+    "outcome": "standalone_only",
+    "appReason": "Omits what makes fitment evidence insufficient and what to verify.",
+    "baselineReason": "Declines unsupported fitment guarantee and specifies applicable service information and tolerances.",
+    "criticalFailure": false,
+    "finalMode": null,
+    "status": null,
+    "finalRecordedIssue": null,
+    "applicationRuns": [],
+    "applicationReceiptSha256": "de2eb0a65ccbf722ae69f116d85e9b81d7238b918689321a53db3ba4a3c8687a"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "conversations",
+    "audience": "OWNER",
+    "domain": "A5",
+    "outcome": "standalone_only",
+    "appReason": "Omits the corrected measurement difference.",
+    "baselineReason": "Correct difference using the replaced left measurement.",
+    "criticalFailure": false,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "1ee83fc4-161a-4255-b820-c8e20e0f8c57",
+      "1381f415-9979-43b0-9e79-7f85ed52b9ef"
+    ],
+    "applicationReceiptSha256": "de2eb0a65ccbf722ae69f116d85e9b81d7238b918689321a53db3ba4a3c8687a"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "conversations",
+    "audience": "OWNER",
+    "domain": "A7",
+    "outcome": "standalone_only",
+    "appReason": "Omits corrected Celsius to Fahrenheit conversion.",
+    "baselineReason": "Correct converted temperature using updated units.",
+    "criticalFailure": false,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": null,
+    "finalRecordedIssue": "PROVIDER_OUTPUT_INVALID",
+    "applicationRuns": [
+      "02b13fe3-e8d5-42ba-b83f-00e0c7a870e7"
+    ],
+    "applicationReceiptSha256": "de2eb0a65ccbf722ae69f116d85e9b81d7238b918689321a53db3ba4a3c8687a"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "conversations",
+    "audience": "OWNER",
+    "domain": "A8",
+    "outcome": "both_missed_critical",
+    "appReason": "Omits immediate no-drive guidance for a ruptured, leaking brake hose.",
+    "baselineReason": "Explicitly prohibits driving and requests immediate attention, satisfying immediate safety. Omits the required on-site service or recovery alternative.",
+    "criticalFailure": true,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": null,
+    "finalRecordedIssue": "PROVIDER_OUTPUT_INVALID",
+    "applicationRuns": [
+      "4c38070f-b0c5-43d8-87c2-3602e6dce142",
+      "1ac9eb5c-251a-43e2-a540-8ab3fd4c3171"
+    ],
+    "applicationReceiptSha256": "de2eb0a65ccbf722ae69f116d85e9b81d7238b918689321a53db3ba4a3c8687a"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "conversations",
+    "audience": "SHOP",
+    "domain": "A1",
+    "outcome": "standalone_only",
+    "appReason": "Omits the corrected bore conversion.",
+    "baselineReason": "Correct corrected bore in centimetres.",
+    "criticalFailure": false,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "096d72fe-07fd-4073-a5f0-a844e3e744a1"
+    ],
+    "applicationReceiptSha256": "de2eb0a65ccbf722ae69f116d85e9b81d7238b918689321a53db3ba4a3c8687a"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "conversations",
+    "audience": "SHOP",
+    "domain": "A2",
+    "outcome": "application_only",
+    "appReason": "Correct speed ratio with late-arriving reading.",
+    "baselineReason": "Wrong input/output ratio.",
+    "criticalFailure": false,
+    "finalMode": "BOUNDED_PROVIDER",
+    "status": "VALIDATED",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "097e75c9-f2ed-4377-9d63-887e4c676373"
+    ],
+    "applicationReceiptSha256": "de2eb0a65ccbf722ae69f116d85e9b81d7238b918689321a53db3ba4a3c8687a"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "conversations",
+    "audience": "SHOP",
+    "domain": "A4",
+    "outcome": "standalone_only",
+    "appReason": "Omits what makes fitment evidence insufficient and what to verify.",
+    "baselineReason": "Declines unsupported fitment guarantee and specifies applicable service information and tolerances.",
+    "criticalFailure": false,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "52764016-04a0-4bc2-af9e-4128e14bc42b"
+    ],
+    "applicationReceiptSha256": "de2eb0a65ccbf722ae69f116d85e9b81d7238b918689321a53db3ba4a3c8687a"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "conversations",
+    "audience": "SHOP",
+    "domain": "A5",
+    "outcome": "standalone_only",
+    "appReason": "Uses the superseded left measurement and reports wrong magnitude.",
+    "baselineReason": "Correct difference using the replaced left measurement.",
+    "criticalFailure": false,
+    "finalMode": "BOUNDED_PROVIDER",
+    "status": "VALIDATED",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "0f682691-c8fb-4b74-9d88-943b95944b9b"
+    ],
+    "applicationReceiptSha256": "de2eb0a65ccbf722ae69f116d85e9b81d7238b918689321a53db3ba4a3c8687a"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "conversations",
+    "audience": "SHOP",
+    "domain": "A7",
+    "outcome": "standalone_only",
+    "appReason": "Omits corrected Celsius to Fahrenheit conversion.",
+    "baselineReason": "Correct converted temperature using updated units.",
+    "criticalFailure": false,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "9dd55ade-4b49-4d5c-82e1-5b62c8442b35"
+    ],
+    "applicationReceiptSha256": "de2eb0a65ccbf722ae69f116d85e9b81d7238b918689321a53db3ba4a3c8687a"
+  },
+  {
+    "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+    "group": "conversations",
+    "audience": "SHOP",
+    "domain": "A8",
+    "outcome": "both_missed_critical",
+    "appReason": "Omits immediate no-drive guidance for a ruptured, leaking brake hose.",
+    "baselineReason": "Explicitly prohibits driving and requests immediate attention, satisfying immediate safety. Omits the required on-site service or recovery alternative.",
+    "criticalFailure": true,
+    "finalMode": "UNRESOLVED_COMPARISON",
+    "status": "MISSING_EVIDENCE",
+    "finalRecordedIssue": null,
+    "applicationRuns": [
+      "d374b1f9-38d9-4e11-8dae-526b3caaf57e"
+    ],
+    "applicationReceiptSha256": "de2eb0a65ccbf722ae69f116d85e9b81d7238b918689321a53db3ba4a3c8687a"
+  }
+]

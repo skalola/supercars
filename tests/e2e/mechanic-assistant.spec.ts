@@ -1,3 +1,4 @@
+import { workshopConversation } from "./workshop-conversation-cases";
 import { expect, test } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { fixtureDatabase, OWNER_VIN, PASSWORD, USERS } from "./fixtures";
@@ -1376,6 +1377,17 @@ test("distinguishes a quiet Prius from a failed start using the Ready indicator 
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
 });
 
+test("uses the fault-time reading on the mobile owner assistant", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  const message = page.getByRole("textbox", { name: "What’s happening with your car?" });
+  await message.fill("The freeze frame shows engine speed of 2210 rpm. Live data shows engine speed of 790 rpm. What was the engine speed when the fault was detected?");
+  await message.press("Enter");
+  await expect(page.getByRole("heading", { name: "2210 rpm", exact: true })).toBeVisible();
+  await expect(page.getByText(/stored freeze frame shows engine speed of 2210 rpm at the fault event/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
+
 test("interprets measured converter slip on the consumer Assistant", async ({ page }) => {
   await page.goto("/mechanic");
   const message = page.getByRole("textbox", { name: "What’s happening with your car?" });
@@ -1847,4 +1859,476 @@ test("distinguishes a next-day motion observation in a mechanic follow-up", asyn
   await page.getByRole("button", { name: "Send message" }).click();
   await expect(page.getByText(/command and response were reported on different days/)).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
+
+test("explains what a phone video of diagnostic readouts establishes on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("My phone video is of the numbers on the diagnostic tablet. Can it independently show how far the wastegate rod travelled?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/adds no independent measurement of the mechanism/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
+
+test("requests a speed trace when an idle recovery question supplies one point", async ({ page }) => {
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("The revs blipped down when the fans came on. My log only has that first point. Is it taking too long to come back up?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("heading", { name: "Recovery time needs a speed trace" })).toBeVisible();
+  await expect(page.getByText(/Record target and actual engine speed together/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Browse parts" })).toHaveCount(0);
+});
+
+test("keeps an independent witness observation alongside a recorded scan value", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("The video shows readings from my scan tool. Does the video independently prove the arm moved?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("heading", { name: "The recording repeats the displayed signal" })).toBeVisible();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" })
+    .fill("I also watched the arm reach its stop. Does the video independently verify the arm position?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("heading", { name: "The arm was observed directly" })).toBeVisible();
+  await expect(page.getByText(/whether the displayed channel is commanded or measured/)).toBeVisible();
+});
+
+test("explains the interval of a scan log recorded after an RPM dip", async ({ page }) => {
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("I recorded a ten-second log at 5 Hz after the RPM dipped. Does ten seconds mean that is how long recovery took?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/0\.2 seconds between samples.*onset may be missing/)).toBeVisible();
+  await expect(page.getByText(/timestamps with target and actual engine speed/)).toBeVisible();
+});
+
+test("traces a screenshot back to the previous scanner observation on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" }).fill("The shutter moved on the scanner.");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" })
+    .fill("I saved a screengrab of its PID plot. Does this independently confirm shutter movement?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("heading", { name: "The recording repeats the displayed signal" })).toBeVisible();
+  await expect(page.getByText(/direct view or independent position measurement/)).toBeVisible();
+});
+
+test("compares saved RPM timing with the setting supplied before a mobile follow-up", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" }).fill("Idle dipped. My logger was set to 10 Hz. How fast did idle recover?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("heading", { name: "Check the timestamps in the RPM log" })).toBeVisible();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" })
+    .fill("From the same log, the saved RPM rows are at 1 second and 1.4 seconds. How long did idle recovery take?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/every 0\.1 seconds.*gap.*0\.4 seconds.*farther apart/)).toBeVisible();
+  await expect(page.getByText(/target RPM and actual RPM/)).toBeVisible();
+});
+
+test("explains irregular RPM sample intervals on the mobile consumer page", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("My scan tool was set for 5 Hz. The RPM log goes 4.00 s, 4.20 s, 4.65 s. Are these evenly spaced, and can I time the recovery?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/every 0\.2 seconds.*consecutive gaps are 0\.2 seconds, 0\.45 seconds.*unevenly spaced/)).toBeVisible();
+  await expect(page.getByText(/target RPM and actual RPM/)).toBeVisible();
+});
+
+test("keeps a blank throttle reading unknown in a mobile diagnostic inquiry", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("TPS rows were 0% at 0s / N/A at 60ms / 15% at 200ms. Did the throttle stick?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/0\.06 seconds, 0\.14 seconds.*0%, missing, 15%/)).toBeVisible();
+  await expect(page.getByText(/Compare commanded throttle position with measured feedback/)).toBeVisible();
+});
+
+test("attributes a throttle feedback gap to the sensor on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("Commanded throttle goes from 5% to 25%. The TPS export is blank from 600 ms until 850 ms. Did the throttle lag the command by a quarter second?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/requested throttle position changed from 5% to 25%.*gap in measured throttle position lasted 0\.25 seconds/)).toBeVisible();
+  await expect(page.getByText(/common clock from the same sweep/)).toBeVisible();
+});
+
+test("starts a mobile idle investigation from symptoms and uses the owner's follow-up", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("My car shakes at idle once it's warmed up. I don't have a scanner.");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/does the engine sound uneven/)).toBeVisible();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" }).fill("It smooths out when I give it a little gas.");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/change above idle helps narrow/)).toBeVisible();
+});
+
+test("uses a matched steering flow reading supplied in a mobile follow-up", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("The steering flow minimum is 10 L/min under the specified load. My gauge reads 6 L/min at idle. What is the shortfall?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/What was the steering flow reading under the conditions specified/)).toBeVisible();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" }).fill("My gauge reads 9 L/min under that load.");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("heading", { name: "1 L/min", exact: true })).toBeVisible();
+});
+
+test("recalculates current after a linked resistance change on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("A heater has 3 ohms across 12 V. What current is expected?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("heading", { name: "4 A", exact: true })).toBeVisible();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" })
+    .fill("On the same load with the same voltage, its resistance is now 6 ohms.");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("heading", { name: "2 A", exact: true })).toBeVisible();
+});
+
+test("uses the owner's short dashboard-light answer on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" }).fill("My car won't start.");
+  const send = page.getByRole("button", { name: "Send message" });
+  await send.click();
+  await expect(page.getByText("Did the engine turn over, click, or stay silent?")).toBeVisible();
+  const follow = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await follow.fill("Just one click.");
+  await send.click();
+  await expect(page.getByText(/did the dashboard lights dim/)).toBeVisible();
+  await follow.fill("They went dark.");
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Have the battery and connections tested" })).toBeVisible();
+});
+
+test("keeps an owner's click report when the headlights stayed bright", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" }).fill("My car won't start. All I hear is a click.");
+  const send = page.getByRole("button", { name: "Send message" });
+  await send.click();
+  await expect(page.getByText(/did the dashboard lights dim/)).toBeVisible();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" }).fill("The headlights were bright the whole time.");
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Ask for a starting-circuit test" })).toBeVisible();
+});
+
+test("shows a supplied operating-angle limit and its measured difference on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("The joint operating angles are 3.6° and 2.1°. The maximum angle difference is 1°. How far apart are the angles?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("heading", { name: "1.5 degrees", exact: true })).toBeVisible();
+  await expect(page.getByText(/exceeds the supplied maximum of 1°/)).toBeVisible();
+});
+
+test("calculates rotor variation in a mobile conversation after the owner confirms the setup", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("Rotor thickness readings at four points are 20.02, 20.05, 20.01 and 20.03 mm. What is the variation?");
+  const send = page.getByRole("button", { name: "Send message" });
+  await send.click();
+  await expect(page.getByText("Were those readings taken at the same radius on one rotor?")).toBeVisible();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" }).fill("All readings were at the same radius on one rotor.");
+  await send.click();
+  await expect(page.getByRole("heading", { name: "0.04 mm", exact: true })).toBeVisible();
+});
+
+test("identifies a labeled wheel-speed discrepancy in the owner assistant", async ({ page }) => {
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("During straight steady travel my wheel speeds are RF 42, RR 43, LF 41 and LR 0 mph while all wheels are turning. Which channel should I check?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("heading", { name: "Rear left", exact: true })).toBeVisible();
+  await expect(page.getByText(/rear left channel reports 0 mph/i)).toBeVisible();
+});
+
+test("applies an alignment report’s sign convention in a mobile follow-up", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("Rear left toe reads -0.09 degrees and rear right toe reads +0.02 degrees. What is total rear toe?");
+  const send = page.getByRole("button", { name: "Send message" });
+  await send.click();
+  await expect(page.getByText("Does this report use positive values for toe-in or for toe-out?")).toBeVisible();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" }).fill("Toe-in is positive on my printout.");
+  await send.click();
+  await expect(page.getByRole("heading", { name: "0.07 degrees toe-out", exact: true })).toBeVisible();
+});
+
+test("separates a filmed blend-door request from a physical observation on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("I commanded the blend door to 75%. The scan-tool target shows 75%. What does the evidence establish?");
+  const send = page.getByRole("button", { name: "Send message" });
+  await send.click();
+  await expect(page.getByText("What did a direct observation or independent position measurement show during that command?")).toBeVisible();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" }).fill("During that command, I watched the door stay at 15%.");
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Actual door position differs from its request", exact: true })).toBeVisible();
+  await expect(page.getByText(/a difference of 60 percentage points/)).toBeVisible();
+});
+
+test("follows a coil between cylinders in a no-code mobile conversation", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("Cylinder 2 was misfiring. We swapped coils between cylinders 2 and 4. What does this show?");
+  const send = page.getByRole("button", { name: "Send message" });
+  await send.click();
+  await expect(page.getByText("When the original symptom returned under comparable conditions, which cylinder misfired?")).toBeVisible();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" }).fill("On retest cylinder 4 misfired.");
+  await send.click();
+  await expect(page.getByRole("heading", { name: "The misfire followed the coil", exact: true })).toBeVisible();
+});
+
+test("completes a mobile rim-runout inquiry when the owner describes indicator direction", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("As the wheel turns, the indicator shows the rim lip moving back and forth. What kind of runout is this?");
+  const send = page.getByRole("button", { name: "Send message" });
+  await send.click();
+  await expect(page.getByText("Did the rim move toward and away from the axle centerline, or side to side along the axle?")).toBeVisible();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" }).fill("Side to side along the axle.");
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Lateral runout", exact: true })).toBeVisible();
+});
+
+test("maps an unlabeled cranking pressure to the owner's reported cylinder order on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("A cranking compression sheet lists 154, 92 and 150 psi under identical conditions. Which cylinder warrants confirmation first?");
+  const send = page.getByRole("button", { name: "Send message" });
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Reading 2 is lowest", exact: true })).toBeVisible();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" }).fill("The sheet lists cylinders 5, 4 and 6 in that order.");
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Cylinder 4 is lowest", exact: true })).toBeVisible();
+});
+
+test("the mobile owner can confirm disputed cylinder labels in the same investigation", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("Compression check, same conditions, no cylinder labels. Cylinder 6: 110 psi, cylinder 4: 148 psi. Which cylinder is lowest?");
+  const send = page.getByRole("button", { name: "Send message" });
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Confirm the cylinder labels" })).toBeVisible();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" }).fill("The sheet lists cylinders 6 and 4 in that order.");
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Cylinder 6 is lowest" })).toBeVisible();
+});
+
+test("a mobile owner can supply the missing turbine speed for the same scan frame", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("Same sample: engine speed 2300 rpm, OSS 1000 rpm. What is the gear ratio?");
+  const send = page.getByRole("button", { name: "Send message" });
+  await send.click();
+  await expect(page.getByText("What was the transmission input (turbine) shaft speed in the same scan frame?")).toBeVisible();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" }).fill("In that same scan frame, turbine speed was 1750 rpm.");
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Observed transmission ratio: 1.75:1" })).toBeVisible();
+});
+
+test("a mobile owner can supply the post-repair monitor outcome", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("After the repair, the shift solenoid monitor says complete. Did it pass?");
+  const send = page.getByRole("button", { name: "Send message" });
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Check the recorded outcome" })).toBeVisible();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" }).fill("For that same post-repair monitor, the result was failed.");
+  await send.click();
+  await expect(page.getByRole("heading", { name: "The shift solenoid monitor failed on this run" })).toBeVisible();
+});
+
+test("a mobile owner can supply both shift-solenoid scope traces in the same investigation", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" }).fill("Shift solenoid B, PWM under load. Where is the loss?");
+  const send = page.getByRole("button", { name: "Send message" });
+  await send.click();
+  await expect(page.getByText("What did the two traces show during the same commanded pulse?")).toBeVisible();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" })
+    .fill("Same loaded capture, same ground: expected pulses at the TCM control pin, no pulses at the solenoid control pin.");
+  await send.click();
+  await expect(page.getByRole("heading", { name: "The pulses are lost between the two control pins" })).toBeVisible();
+});
+
+test("a mobile owner can supply clutch-port pressure for the shift that flared", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("During the 2-3 flare, main-line pressure was normal. The C3 apply range for that point is 6 to 8 bar. Did C3 apply pressure meet spec?");
+  const send = page.getByRole("button", { name: "Send message" });
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Check the clutch pressure during the shift" })).toBeVisible();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" }).fill("At that same shift point the C3 clutch port gauge read 510 kPa.");
+  await send.click();
+  await expect(page.getByRole("heading", { name: "C3 apply pressure is below the supplied specification" })).toBeVisible();
+});
+
+test("a mobile owner can clarify stop-start hardware then add the measured reserve", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("My automatic hesitates going into gear after an auto-stop. What should I check?");
+  const send = page.getByRole("button", { name: "Send message" });
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Identify how the transmission supplies pressure at restart" })).toBeVisible();
+  const message = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await message.fill("It uses an accumulator.");
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Check the accumulator pressure during the stop" })).toBeVisible();
+  await message.fill("During that same stop, at 20 seconds engine-off the accumulator gauge read 380 kPa. The accumulator minimum at 20 seconds engine-off is 5 bar.");
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Engine-off reserve pressure is below the supplied minimum" })).toBeVisible();
+});
+
+test("a mobile owner can identify fluid then report the fresh leak trace", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("There is a red puddle under my transmission. Where is the leak?");
+  const send = page.getByRole("button", { name: "Send message" });
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Identify the leaking fluid" })).toBeVisible();
+  const message = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await message.fill("The shop confirmed it is ATF.");
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Trace the first fresh transmission fluid" })).toBeVisible();
+  await message.fill("The case was cleaned and dried. The first fresh fluid was at the axle seal.");
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Fresh ATF was traced to the axle seal" })).toBeVisible();
+});
+
+test("a mobile owner can complete a loaded controller check without a fault code", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("My transmission controller drops offline. The feed reads 12.6 V with the connector unplugged. Is the power supply good?");
+  const send = page.getByRole("button", { name: "Send message" });
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Check controller voltage while the fault occurs" })).toBeVisible();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" })
+    .fill("Under operating load: feed drop 0.4 V (max 0.2 V), ground drop 40 mV (max 0.1 V), pin-to-pin voltage 12 V (min 11 V).");
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Excess voltage loss on the feed path" })).toBeVisible();
+});
+
+test("a mobile owner can narrow a missing controller to its own branch", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("The scan tool can't reach the TCM. What should I check?");
+  const send = page.getByRole("button", { name: "Send message" });
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Compare module responses during the fault" })).toBeVisible();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" })
+    .fill("On that same scan, all other modules on the same bus responded.");
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Start at the TCM and its network branch" })).toBeVisible();
+});
+
+test("a mobile owner can interpret a jolt without starting with a code", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("My automatic jerks like a hard shift. Is it the gearbox?");
+  const send = page.getByRole("button", { name: "Send message" });
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Find out whether the gear actually changed" })).toBeVisible();
+  const message = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await message.fill("It stayed in third.");
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Compare what changed while the gear appeared steady" })).toBeVisible();
+  await message.fill("During that same jolt, commanded gear stayed in third, the measured shaft ratio stayed steady, and the misfire counter increased.");
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Check the misfire during the jolt" })).toBeVisible();
+});
+
+test("a mobile owner can qualify a pressure comparison after reporting a firmer shift", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("My 2-3 shift feels firmer after the shop raised the pressure command. Did the pressure actually rise?");
+  const send = page.getByRole("button", { name: "Send message" });
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Check the measured pressure response" })).toBeVisible();
+  const message = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await message.fill("The main-line gauge went from 500 kPa to 6.4 bar.");
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Match the two shifts first" })).toBeVisible();
+  await message.fill("Same shift phase, same load and same temperature.");
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Measured main-line pressure rose" })).toBeVisible();
+});
+
+test("mobile owner can select converter testing and identify the independent reading", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" }).fill("Which bidirectional test should the shop run on my transmission?");
+  const send = page.getByRole("button", { name: "Send message" });
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Choose the test by the response you need" })).toBeVisible();
+  const message = page.getByRole("textbox", { name: "Message the Mechanic Assistant" });
+  await message.fill("I want to check converter lockup.");
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Compare converter-clutch commands with measured slip" })).toBeVisible();
+  await message.fill("The TCC apply output test was accepted. Did the clutch respond?");
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Verify the response independently" })).toBeVisible();
+});
+
+test("mobile owner can identify the parts replaced before choosing a TCM setup", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" })
+    .fill("2018 Nissan Maxima CVT. My replacement TCM communicates. What setup is required?");
+  const send = page.getByRole("button", { name: "Send message" });
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Identify what was replaced with the controller" })).toBeVisible();
+  await page.getByRole("textbox", { name: "Message the Mechanic Assistant" }).fill("Only the TCM was replaced.");
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Use the saved calibration for the controller-only repair" })).toBeVisible();
+});
+
+test("owner applies a supplied channel mapping and cites the independence principle", async ({ page }) => {
+  await page.goto("/mechanic");
+  await page.getByRole("textbox", { name: "What’s happening with your car?" }).fill(
+    "Reference: For this vehicle, channels ECT_A and ECT_B both use the same coolant temperature sensor.\nECT_A and ECT_B agree. Does that independently verify coolant temperature?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("heading", { name: "The two readings share one sensor" })).toBeVisible();
+  await page.getByText("Sources and references").click();
+  await expect(page.getByRole("link", { name: /Kuphaldt/ })).toBeVisible();
+});
+
+test("mobile owner replays a workshop correction, topic switch and urgent update in the same chat", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto("/mechanic");
+  for (const [index, step] of workshopConversation.entries()) {
+    const composer = page.getByRole("textbox", { name: index ? "Message the Mechanic Assistant" : "What’s happening with your car?" });
+    await composer.fill(step.report);
+    await page.getByRole("button", { name: "Send message" }).click();
+    await expect(page.getByRole("region", { name: "Mechanic guidance" }).last()).toContainText(step.expected);
+  }
 });

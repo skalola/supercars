@@ -1,3 +1,4 @@
+import { transmissionServiceEvidence } from "./mechanical-measurement-evidence";
 import { electricPropulsionSources } from "./electric-propulsion-sources";
 import { exhaustEmissionsSources } from "./exhaust-emissions-sources";
 import { hvacSources } from "./hvac-sources";
@@ -84,8 +85,8 @@ export const mechanic100Sources = {
     applicability: "Listed Mazda vehicles illustrate the need to localize rolling noise before attributing it to a transmission or differential.", use: "PUBLIC_LINK_REFERENCE",
   },
   gmShiftAdaptation: {
-    sourceType: "OEM", title: "GM transmission shift adaptation and post-repair checks", revision: "16-NA-019, July 2024",
-    href: "https://static.nhtsa.gov/odi/tsbs/2024/MC-11005020-0001.pdf#page=2",
+    sourceType: "OEM", title: "GM transmission shift adaptation and post-repair checks", revision: transmissionServiceEvidence.shiftQuality.source.revision,
+    href: transmissionServiceEvidence.shiftQuality.source.url,
     applicability: "Listed GM eight-speed applications illustrate how adaptation and calibration relate to repair and shift feel. Confirm the exact vehicle procedure.", use: "PUBLIC_LINK_REFERENCE",
   },
   genesisShiftHarness: {

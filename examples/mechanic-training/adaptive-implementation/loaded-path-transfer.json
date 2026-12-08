@@ -1,0 +1,6 @@
+[
+ {"question":"The blower motor is energized. Relative to the battery negative post, the battery reads 13 V, feed reads 11.5 V and return reads 0.5 V. Which side has the larger voltage loss?","load":11,"supply":1.5,"return":0.5,"side":"Supply"},
+ {"question":"The fuel pump is energized. Relative to the battery negative post, the battery reads 12.5 V, feed reads 12 V and return reads 1.25 V. Which side has the larger voltage loss?","load":10.75,"supply":0.5,"return":1.25,"side":"Return"},
+ {"question":"The blower motor is disconnected. Relative to the battery negative post, the battery reads 13 V, feed reads 11.5 V and return reads 0.5 V. Which side has the larger voltage loss?","eligible":false},
+ {"question":"The fuel pump is energized. Relative to the chassis, the battery reads 12.5 V, feed reads 12 V and return reads 1.25 V. Which side has the larger voltage loss?","eligible":false}
+]

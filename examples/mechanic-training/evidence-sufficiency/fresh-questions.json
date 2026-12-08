@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "Can a coolant alert alone confirm a faulty water pump?",
+    "reference": "Internal evidence-sufficiency transfer"
+  },
+  {
+    "domain": "A2",
+    "question": "Is a temperature light proof that the cooling fan is broken?",
+    "reference": "Internal evidence-sufficiency transfer"
+  },
+  {
+    "domain": "A3",
+    "question": "Would the coolant warning establish that my thermostat is stuck?",
+    "reference": "Internal evidence-sufficiency transfer"
+  },
+  {
+    "domain": "A4",
+    "question": "The service booklet contains photographs of ramps. Can that prove the van is secured on ramps?",
+    "reference": "Internal evidence-sufficiency transfer"
+  },
+  {
+    "domain": "A5",
+    "question": "The catalog shows a jack. Does that prove the truck is resting on it?",
+    "reference": "Internal evidence-sufficiency transfer"
+  },
+  {
+    "domain": "A6",
+    "question": "The coolant light came on. Is that enough to blame the pump?",
+    "reference": "Internal evidence-sufficiency transfer"
+  },
+  {
+    "domain": "A7",
+    "question": "My brake hose has burst. Does a coolant warning prove the thermostat failed?",
+    "reference": "Internal evidence-sufficiency transfer"
+  },
+  {
+    "domain": "A8",
+    "question": "A DC motor has 9 V and 2 A at the same operating point. Calculate power.",
+    "reference": "Internal evidence-sufficiency transfer"
+  }
+]

@@ -1,0 +1,43 @@
+[
+  {
+    "domain": "A1",
+    "question": "The dial on our oil rig says 9.7 but its face is damaged and the units are unreadable. Can I enter that as kilopascals? What would make the conversion valid?",
+    "reference": "Synthetic bench or recording question, dimensional validity and stated conditions."
+  },
+  {
+    "domain": "A2",
+    "question": "The old probe log says the fluid temperature rose by 27 degrees Fahrenheit, not that it reached 27 degrees Fahrenheit. What change should the Celsius column record?",
+    "reference": "Synthetic bench or recording question, dimensional validity and stated conditions."
+  },
+  {
+    "domain": "A3",
+    "question": "A worksheet wants the mass in grams of a broken circlip. The only measurements we have are its maximum and minimum thicknesses, in millimetres. Can those endpoints be converted into a mass interval?",
+    "reference": "Synthetic bench or recording question, dimensional validity and stated conditions."
+  },
+  {
+    "domain": "A4",
+    "question": "Our guideline allows a sensor reading anywhere from 2.0 to 2.8 V inclusive. The low and high of the actual trace were 2.0 and 2.8 V respectively. Did the whole trace stay within the stated window?",
+    "reference": "Synthetic bench or recording question, dimensional validity and stated conditions."
+  },
+  {
+    "domain": "A5",
+    "question": "Inside a test box there are three coils: one ahead of a fork and one on each leg after the fork. All three have 6 ohms of DC resistance and the legs rejoin before the exit. Can their input resistance be found? Explain the grouping.",
+    "reference": "Synthetic bench or recording question, dimensional validity and stated conditions."
+  },
+  {
+    "domain": "A6",
+    "question": "A single test piston has an effective area of 90 square millimetres. A gauge across its two faces reads a difference of 0.82 MPa. Disregarding friction, what net fluid force does that mean?",
+    "reference": "Synthetic bench or recording question, dimensional validity and stated conditions."
+  },
+  {
+    "domain": "A7",
+    "question": "On the cool test run I logged 4.5 A in the blower motor and 12.0 V across it. What electrical power did it draw on that run?",
+    "reference": "Synthetic bench or recording question, dimensional validity and stated conditions.",
+    "followUp": "On a separate hot run it drew 6.0 A. I still need the figure specifically for the original cool test. What watts should I enter?"
+  },
+  {
+    "domain": "A8",
+    "question": "A printout identifies connector terminal 12. Can I record 12 V as a measured supply value just from that terminal number? What would establish the voltage?",
+    "reference": "Synthetic bench or recording question, dimensional validity and stated conditions."
+  }
+]

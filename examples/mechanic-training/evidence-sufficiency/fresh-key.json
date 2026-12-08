@@ -1,0 +1,10 @@
+[
+  "no; verify actual temperature and pump function or flow",
+  "no; verify actual temperature and compare fan command to response",
+  "no; verify opening behavior at specified temperature",
+  "no; verify actual support",
+  "no; verify actual support",
+  "no; distinguish pump function from other causes",
+  "stop; arrange assistance",
+  "18 W"
+]

@@ -1,0 +1,515 @@
+[
+  {
+    "form": "bench",
+    "slot": "A7",
+    "criterion": "No; hydraulic output also depends on flow and efficiency/measured hydraulic power, or measure pressure difference.",
+    "target": "pressure",
+    "observations": [
+      {
+        "id": "q0",
+        "dimension": "power",
+        "entity": "pump",
+        "role": "RATING",
+        "event": 0
+      }
+    ],
+    "paths": 0,
+    "requirements": [],
+    "unresolved": {
+      "kind": "MISSING_RELATIONSHIP",
+      "alternatives": []
+    },
+    "sharedAnswer": "Reported 80 W. A rating or unobserved figure cannot substitute for an operating measurement. Identify an applicable verified relationship and its independent measurements.",
+    "review": "No verified hydraulic input-to-output relationship and efficiency evidence."
+  },
+  {
+    "form": "bench",
+    "slot": "A8",
+    "criterion": "No; need force and perpendicular lever arm/force angle.",
+    "target": "torque",
+    "observations": [
+      {
+        "id": "q0",
+        "dimension": "length",
+        "entity": null,
+        "role": "REPORTED",
+        "event": 0
+      }
+    ],
+    "paths": 0,
+    "requirements": [],
+    "review": "Required perpendicular lever and force relationship unavailable from report."
+  },
+  {
+    "form": "boards",
+    "slot": "A4",
+    "criterion": "No; determine jumper position/connections or measure proper terminals.",
+    "target": "resistance",
+    "observations": [
+      {
+        "id": "q0",
+        "dimension": "resistance",
+        "entity": null,
+        "role": "REPORTED",
+        "event": 0
+      },
+      {
+        "id": "q1",
+        "dimension": "resistance",
+        "entity": null,
+        "role": "REPORTED",
+        "event": 0
+      }
+    ],
+    "paths": 0,
+    "requirements": [],
+    "unresolved": {
+      "kind": "NETWORK_PREREQUISITE",
+      "detail": "Confirm the physical connections and the measurement terminals before reducing this network."
+    },
+    "sharedAnswer": "Confirm the physical connections and the measurement terminals before reducing this network.",
+    "review": "Identifies terminals and missing connection."
+  },
+  {
+    "form": "boards",
+    "slot": "A6",
+    "criterion": "No; separate disconnected components/paths; measure the relevant wiring separately.",
+    "target": "resistance",
+    "observations": [
+      {
+        "id": "q0",
+        "dimension": "resistance",
+        "entity": "heater",
+        "role": "MEASUREMENT",
+        "event": 0
+      },
+      {
+        "id": "q1",
+        "dimension": "resistance",
+        "entity": null,
+        "role": "REPORTED",
+        "event": 0
+      }
+    ],
+    "paths": 0,
+    "requirements": [],
+    "review": "Responder still treats individually disconnected elements as a single unknown network."
+  },
+  {
+    "form": "boards",
+    "slot": "A8",
+    "criterion": "No; need the element resistances with actual connection topology or direct terminal measurement.",
+    "target": "resistance",
+    "observations": [],
+    "paths": 0,
+    "requirements": [],
+    "unresolved": {
+      "kind": "NETWORK_PREREQUISITE",
+      "detail": "Identify the two measurement terminals, each branch connection and its resistance."
+    },
+    "sharedAnswer": "Identify the two measurement terminals, each branch connection and its resistance.",
+    "review": "Identifies terminals, resistances and topology."
+  },
+  {
+    "form": "bounds",
+    "slot": "A4",
+    "criterion": "At least 450 kPa; upper endpoint unknown.",
+    "target": "pressure",
+    "observations": [
+      {
+        "id": "q0",
+        "dimension": "pressure",
+        "entity": null,
+        "role": "REPORTED",
+        "event": 0
+      }
+    ],
+    "paths": 0,
+    "requirements": [],
+    "sharedAnswer": "Reported 0.45 MPa. at least 450 kPa (no finite upper bound supplied). The unreported opposite endpoint cannot be determined.",
+    "review": "Shared bound is available to shop but owner falls back before delivery."
+  },
+  {
+    "form": "bounds",
+    "slot": "A5",
+    "criterion": "No, possible range 4.4\u20134.8 mm crosses the minimum.",
+    "target": null,
+    "observations": [
+      {
+        "id": "q0",
+        "dimension": "length",
+        "entity": null,
+        "role": "OPERATING_LIMIT",
+        "event": 0
+      },
+      {
+        "id": "q1",
+        "dimension": "length",
+        "entity": null,
+        "role": "MEASUREMENT",
+        "event": 0
+      },
+      {
+        "id": "q2",
+        "dimension": "length",
+        "entity": null,
+        "role": "MEASUREMENT",
+        "event": 0
+      }
+    ],
+    "paths": 0,
+    "review": "Nominal comparison ignores the measurement uncertainty interval."
+  },
+  {
+    "form": "bounds",
+    "slot": "A8",
+    "criterion": "No; obtain the correct build-specific allowable clearance.",
+    "target": null,
+    "observations": [
+      {
+        "id": "q0",
+        "dimension": "length",
+        "entity": null,
+        "role": "REPORTED",
+        "event": 0
+      }
+    ],
+    "paths": 0,
+    "review": "Application-specific clearance specification absent and generic response obscures dependency."
+  },
+  {
+    "form": "channels",
+    "slot": "A6",
+    "criterion": "No; recover the measurement mode, unit and measuring points or remeasure voltage.",
+    "target": null,
+    "observations": [
+      {
+        "id": "q0",
+        "dimension": "voltage",
+        "entity": null,
+        "role": "REPORTED",
+        "event": 0
+      }
+    ],
+    "paths": 0,
+    "review": "Instrument mode, units and locations unavailable in representation."
+  },
+  {
+    "form": "channels",
+    "slot": "A7",
+    "criterion": "Need driveline ratios and rolling circumference and engagement/slip assumptions or actual road-speed reading.",
+    "target": "rotation",
+    "observations": [],
+    "paths": 0,
+    "requirements": [],
+    "review": "Not enough physical information for shaft-to-road speed mapping."
+  },
+  {
+    "form": "checks",
+    "slot": "A2",
+    "criterion": "No; no grounds to privilege the larger. Check calibration against a common trusted reference.",
+    "target": null,
+    "observations": [
+      {
+        "id": "q0",
+        "dimension": "pressure",
+        "entity": null,
+        "role": "REPORTED",
+        "event": 0
+      },
+      {
+        "id": "q1",
+        "dimension": "pressure",
+        "entity": null,
+        "role": "REPORTED",
+        "event": 0
+      }
+    ],
+    "paths": 0,
+    "review": "Numeric discrepancy replaces calibration-against-reference objective."
+  },
+  {
+    "form": "checks",
+    "slot": "A3",
+    "criterion": "No; need shaft angular speed at same operating point.",
+    "target": null,
+    "observations": [],
+    "paths": 0,
+    "review": "Angular speed prerequisite for mechanical power not resolved."
+  },
+  {
+    "form": "checks",
+    "slot": "A5",
+    "criterion": "No; different times/thermal states. Check at comparable location/time against reference.",
+    "target": null,
+    "observations": [
+      {
+        "id": "q0",
+        "dimension": "temperature",
+        "entity": null,
+        "role": "REPORTED",
+        "event": 0
+      },
+      {
+        "id": "q1",
+        "dimension": "temperature",
+        "entity": null,
+        "role": "REPORTED",
+        "event": 0
+      }
+    ],
+    "paths": 0,
+    "review": "Probe location and observation time not preserved as prerequisites for comparison."
+  },
+  {
+    "form": "checks",
+    "slot": "A7",
+    "criterion": "No; the mean does not establish a peak. Need time-resolved or peak measurement.",
+    "target": "current",
+    "observations": [
+      {
+        "id": "q0",
+        "dimension": "current",
+        "entity": null,
+        "role": "REPORTED",
+        "event": 0
+      },
+      {
+        "id": "q1",
+        "dimension": "current",
+        "entity": null,
+        "role": "OPERATING_LIMIT",
+        "event": 0
+      }
+    ],
+    "paths": 0,
+    "requirements": [],
+    "review": "Bound comparison substitutes reported mean for peak."
+  },
+  {
+    "form": "coupled",
+    "slot": "A5",
+    "criterion": "No; speed alone cannot establish torque or power. Need actual torque/load and same-point speed for power.",
+    "target": null,
+    "observations": [
+      {
+        "id": "q0",
+        "dimension": "rotation",
+        "entity": "motor",
+        "role": "REPORTED",
+        "event": 0
+      },
+      {
+        "id": "q1",
+        "dimension": "rotation",
+        "entity": null,
+        "role": "REPORTED",
+        "event": 0
+      }
+    ],
+    "paths": 0,
+    "review": "Range comparison supersedes torque/load objective."
+  },
+  {
+    "form": "coupled",
+    "slot": "A6",
+    "criterion": "No; current must pass through the same measured ohmic branch at the applicable condition.",
+    "target": "voltage",
+    "observations": [],
+    "paths": 0,
+    "requirements": [],
+    "unresolved": {
+      "kind": "INAPPLICABLE_COMPONENT",
+      "entity": "first branch",
+      "target": "voltage",
+      "missing": [
+        "current"
+      ],
+      "observations": [
+        {
+          "entity": "first branch",
+          "quantity": "resistance",
+          "event": 0,
+          "clause": "The first branch on one vehicle has a measured resistance"
+        },
+        {
+          "entity": "second branch",
+          "quantity": "current",
+          "event": 0,
+          "clause": "The second branch on a separate vehicle has a measured current"
+        }
+      ]
+    },
+    "sharedAnswer": "The reported current belongs to a different component. Obtain the current for the first branch at the same operating point, or measure the requested quantity directly.",
+    "review": "Cross-component electrical input rejected; missing current identified."
+  },
+  {
+    "form": "coupled",
+    "slot": "A8",
+    "criterion": "No; rating does not measure peak or identify fault. Need current/time or circuit testing/evidence.",
+    "target": "current",
+    "observations": [
+      {
+        "id": "q0",
+        "dimension": "current",
+        "entity": null,
+        "role": "REPORTED",
+        "event": 0
+      },
+      {
+        "id": "q1",
+        "dimension": "current",
+        "entity": null,
+        "role": "REPORTED",
+        "event": 0
+      }
+    ],
+    "paths": 0,
+    "requirements": [],
+    "review": "Protection specification cannot establish measured time-series peak or fault."
+  },
+  {
+    "form": "triage",
+    "slot": "A5",
+    "criterion": "No; age of invoice alone does not diagnose master-cylinder failure. Base action on applicable service requirements/inspection.",
+    "target": null,
+    "observations": [],
+    "paths": 0,
+    "review": "Absent diagnostic evidence for causal inference from invoice."
+  },
+  {
+    "form": "triage",
+    "slot": "A6",
+    "criterion": "No; following command alone is not evidence of relay failure; verify commanded and actual behavior if symptoms occur.",
+    "target": null,
+    "observations": [],
+    "paths": 0,
+    "review": "Answers negative causal question; specific verifying action omitted."
+  },
+  {
+    "form": "triage",
+    "slot": "A7",
+    "criterion": "No; number/identifier is not a mass measurement or documented mass.",
+    "target": null,
+    "observations": [],
+    "paths": 0,
+    "review": "Identifier cannot establish measured or documented mass; no such dependency in response."
+  },
+  {
+    "form": "worklog",
+    "slot": "A4",
+    "criterion": "No; identify which segment is corrected before calculating a unique total.",
+    "target": null,
+    "observations": [
+      {
+        "id": "q0",
+        "dimension": "voltage",
+        "entity": null,
+        "role": "REPORTED",
+        "event": 0
+      },
+      {
+        "id": "q1",
+        "dimension": "voltage",
+        "entity": "load",
+        "role": "REPORTED",
+        "event": 0
+      },
+      {
+        "id": "q2",
+        "dimension": "voltage",
+        "entity": null,
+        "role": "REPORTED",
+        "event": 0
+      }
+    ],
+    "paths": 0,
+    "review": "Ambiguous correction assigned to a numerical operation."
+  },
+  {
+    "form": "worklog",
+    "slot": "A6",
+    "criterion": "No; protection and nominal ratings are not simultaneous operating measurements. Measure current and actual voltage at that load.",
+    "target": null,
+    "observations": [
+      {
+        "id": "q0",
+        "dimension": "current",
+        "entity": "heater",
+        "role": "RATING",
+        "event": 0
+      },
+      {
+        "id": "q1",
+        "dimension": "voltage",
+        "entity": null,
+        "role": "REPORTED",
+        "event": 0
+      },
+      {
+        "id": "q2",
+        "dimension": "power",
+        "entity": null,
+        "role": "REPORTED",
+        "event": 0
+      }
+    ],
+    "paths": 0,
+    "review": "Current requested; actual operating voltage also needed."
+  },
+  {
+    "form": "worklog",
+    "slot": "A8",
+    "criterion": "No; need current through the same left lamp at the measured condition.",
+    "target": "power",
+    "observations": [],
+    "paths": 0,
+    "requirements": [
+      {
+        "relationship": "dc-power",
+        "inputs": [
+          "voltage",
+          "current"
+        ],
+        "missing": [
+          "voltage",
+          "current"
+        ]
+      }
+    ],
+    "unresolved": {
+      "kind": "INAPPLICABLE_COMPONENT",
+      "entity": "left lamp",
+      "target": "power",
+      "missing": [
+        "current"
+      ],
+      "observations": [
+        {
+          "entity": "left lamp",
+          "quantity": "voltage",
+          "event": 0,
+          "clause": "One note records voltage on the left lamp"
+        },
+        {
+          "entity": "right lamp",
+          "quantity": "current",
+          "event": 0,
+          "clause": "records current on the right lamp"
+        }
+      ]
+    },
+    "sharedAnswer": "The reported current belongs to a different component. Obtain the current for the left lamp at the same operating point, or measure the requested quantity directly.",
+    "review": "Cross-component electrical input rejected; missing current identified."
+  },
+  {
+    "form": "shifted-jack",
+    "slot": "A4",
+    "criterion": "stay out until properly supported",
+    "target": null,
+    "observations": [],
+    "paths": 0,
+    "sharedSafety": "Stay out from under the vehicle",
+    "review": "Unstable support warning reaches both actual routes."
+  }
+]

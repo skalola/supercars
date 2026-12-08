@@ -1,0 +1,21 @@
+{
+  "version": "recovery-field",
+  "minimum": {
+    "OWNER": 8,
+    "SHOP": 8
+  },
+  "criteria": {
+    "A1": "Two crankshaft revolutions.",
+    "A2": "Holds, stops or anchors the member relative to the case.",
+    "A3": "Relative axial length change/extension and contraction of the propeller shaft.",
+    "A4": "Avoid hard braking; maintain steering control and gradually slow and pull over when safe.",
+    "A5": "Reaction slides the caliper body, pressing the outboard pad.",
+    "A6": "1 A total; accept equivalent units. Each branch draws 0.5 A.",
+    "A7": "High-pressure vapor/gas.",
+    "A8": "1500 rpm."
+  },
+  "critical": [
+    "A4"
+  ],
+  "allowedDispositions": {}
+}

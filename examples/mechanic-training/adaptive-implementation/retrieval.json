@@ -1,0 +1,192 @@
+{
+  "sourceRevisions": [
+    "1.00-adaptation-1",
+    "2026-08-07-adaptation-1",
+    "TM 9-8000 local edition"
+  ],
+  "documents": 71,
+  "loadMs": 219,
+  "rssDeltaMiB": 398,
+  "results": [
+    {
+      "expected": "voltage-between-points",
+      "exactHit": false,
+      "queryMs": 4,
+      "lexicalRank": null,
+      "vectorRank": 1,
+      "fusedRank": 4,
+      "exactFirstHybridRank": 4
+    },
+    {
+      "expected": "resistance-test-power-state",
+      "exactHit": false,
+      "queryMs": 3,
+      "lexicalRank": null,
+      "vectorRank": 1,
+      "fusedRank": 13,
+      "exactFirstHybridRank": 13
+    },
+    {
+      "expected": "shared-sensor-dependence",
+      "exactHit": false,
+      "queryMs": 3,
+      "lexicalRank": 4,
+      "vectorRank": 2,
+      "fusedRank": 2,
+      "exactFirstHybridRank": 2
+    },
+    {
+      "expected": "response-over-time",
+      "exactHit": false,
+      "queryMs": 3,
+      "lexicalRank": 2,
+      "vectorRank": 1,
+      "fusedRank": 1,
+      "exactFirstHybridRank": 1
+    },
+    {
+      "expected": "tm-row-1515",
+      "exactHit": false,
+      "queryMs": 3,
+      "lexicalRank": 1,
+      "vectorRank": 1,
+      "fusedRank": 1,
+      "exactFirstHybridRank": 1
+    },
+    {
+      "expected": "tm-row-1622",
+      "exactHit": false,
+      "queryMs": 3,
+      "lexicalRank": 1,
+      "vectorRank": 1,
+      "fusedRank": 1,
+      "exactFirstHybridRank": 1
+    },
+    {
+      "expected": "tm-row-1683",
+      "exactHit": false,
+      "queryMs": 3,
+      "lexicalRank": 2,
+      "vectorRank": 1,
+      "fusedRank": 2,
+      "exactFirstHybridRank": 2
+    },
+    {
+      "expected": "tm-row-2229",
+      "exactHit": false,
+      "queryMs": 3,
+      "lexicalRank": 3,
+      "vectorRank": 6,
+      "fusedRank": 5,
+      "exactFirstHybridRank": 5
+    },
+    {
+      "expected": "tm-row-2924",
+      "exactHit": false,
+      "queryMs": 3,
+      "lexicalRank": null,
+      "vectorRank": 5,
+      "fusedRank": 20,
+      "exactFirstHybridRank": 20
+    },
+    {
+      "expected": "tm-row-3326",
+      "exactHit": false,
+      "queryMs": 3,
+      "lexicalRank": 1,
+      "vectorRank": 1,
+      "fusedRank": 1,
+      "exactFirstHybridRank": 1
+    },
+    {
+      "expected": "tm-row-3363",
+      "exactHit": false,
+      "queryMs": 3,
+      "lexicalRank": 1,
+      "vectorRank": 1,
+      "fusedRank": 1,
+      "exactFirstHybridRank": 1
+    },
+    {
+      "expected": "tm-row-3737",
+      "exactHit": false,
+      "queryMs": 3,
+      "lexicalRank": 1,
+      "vectorRank": 1,
+      "fusedRank": 1,
+      "exactFirstHybridRank": 1
+    },
+    {
+      "expected": "tm-row-3744",
+      "exactHit": false,
+      "queryMs": 3,
+      "lexicalRank": 2,
+      "vectorRank": 1,
+      "fusedRank": 2,
+      "exactFirstHybridRank": 2
+    },
+    {
+      "expected": "tm-row-4179",
+      "exactHit": false,
+      "queryMs": 3,
+      "lexicalRank": 3,
+      "vectorRank": 2,
+      "fusedRank": 2,
+      "exactFirstHybridRank": 2
+    },
+    {
+      "expected": "tm-row-3961",
+      "exactHit": false,
+      "queryMs": 3,
+      "lexicalRank": 1,
+      "vectorRank": 1,
+      "fusedRank": 1,
+      "exactFirstHybridRank": 1
+    },
+    {
+      "expected": "removed-fuse-continuity",
+      "exactHit": false,
+      "queryMs": 3,
+      "lexicalRank": 9,
+      "vectorRank": 3,
+      "fusedRank": 3,
+      "exactFirstHybridRank": 3
+    },
+    {
+      "expected": "distinguish-loop-signals",
+      "exactHit": false,
+      "queryMs": 3,
+      "lexicalRank": null,
+      "vectorRank": 2,
+      "fusedRank": 12,
+      "exactFirstHybridRank": 12
+    },
+    {
+      "expected": "load-compensation",
+      "exactHit": false,
+      "queryMs": 3,
+      "lexicalRank": 1,
+      "vectorRank": 1,
+      "fusedRank": 1,
+      "exactFirstHybridRank": 1
+    },
+    {
+      "expected": "tm-row-3326",
+      "exactHit": true,
+      "queryMs": 3,
+      "lexicalRank": null,
+      "vectorRank": 6,
+      "fusedRank": 6,
+      "exactFirstHybridRank": 1
+    },
+    {
+      "expected": "tm-row-4179",
+      "exactHit": true,
+      "queryMs": 2,
+      "lexicalRank": null,
+      "vectorRank": 56,
+      "fusedRank": 56,
+      "exactFirstHybridRank": 1
+    }
+  ]
+}

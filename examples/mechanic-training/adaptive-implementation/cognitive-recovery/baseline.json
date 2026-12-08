@@ -1,0 +1,103 @@
+{
+  "candidate": "74e56d2185b09b01a1defaca81ae294fa3759aca",
+  "system": {
+    "name": "macOS",
+    "version": "26.6.2",
+    "build": "25G83"
+  },
+  "model": {
+    "apiIdentifier": "FoundationModels.SystemLanguageModel.default",
+    "weightsRevision": null,
+    "weightsRevisionStatus": "FoundationModels does not expose a checkpoint identifier through this driver. OS build and driver SHA identify the observable configuration.",
+    "driverSha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+    "contextTokens": 4096,
+    "contextSizeSource": "SystemLanguageModel.default.contextSize on the test host",
+    "sampling": "greedy",
+    "maximumResponseTokens": 800,
+    "sessions": "Fresh session, no history beyond explicit request.",
+    "counts": "Apple text-token counts exclude schema encoding overhead. Local metered spend USD 0; hosted unmeasured."
+  },
+  "application": {
+    "providerRequest": {
+      "temperature": 0,
+      "reasoning_effort": "low",
+      "include_reasoning": false,
+      "max_completion_tokens": 850,
+      "stream": false
+    },
+    "transport": "Intercepted loopback transport calls the real Apple model using its own greedy options and 800-token completion ceiling. Does not execute Groq.",
+    "knowledgeAssertions": 19,
+    "audience": "Prepared provider request includes OWNER or SHOP as the audience member of its JSON input; same system message for both roles."
+  },
+  "frozenSources": {
+    "scripts/mechanic-transfer/cognitive-model.swift": "4ddf05983d66699a6b2cd0a888c756e2c4d2a436dacb67a527d743251caf11cd",
+    "scripts/mechanic-transfer/local-inference-transport.cjs": "f9386e9c5b1fc020b4580b8feeaf173cc9558028402b0b58e0e48c1b5be4fe0d",
+    "lib/enterprise/recovery-agent-provider.ts": "d164f058dc5e0173f313e2ac1757ff0bd29d43a6d097d27cf6846b79bc77579d",
+    "lib/mechanic-assistant/evaluate-provider-trial.ts": "421c267a7f6d2a9aedecb3e15c62c1e375b5987197e4acaf83cac2f8a7949d9a",
+    "modules/mechanic-intelligence/domain/cognitive-investigation.ts": "3c8d3cd6d0a286b32e16842229efd3ec226af38b0bebdf609030535a9b7fe32d",
+    "modules/mechanic-intelligence/domain/engineering-plan-options.ts": "e3664bcbfd590cea1bf13aebc8cc01b706ed7ecddcf810446b0b8567b1b88581",
+    "modules/mechanic-intelligence/domain/engineering-plan.ts": "03230843b87ad3c34b8031d96649c0a337bd14d41e7c51e6af8f572bcddbe619",
+    "modules/mechanic-intelligence/domain/engineering-tools.ts": "571f1ac99b0c2e2c88fc46db29aa306765b404abe284495393031332e1cacd3a",
+    "modules/mechanic-intelligence/domain/assistant-profiles.ts": "344b00ed9e7a319983eb31c07cd8249c9603173a87443636854656eaad353ca4"
+  },
+  "questionAndScoringReceipts": {
+    "field": {
+      "questions.json": "232a54aa6b9841f3f5f54c3d3122f2732462d4dd0278fb1cf501b3eb87e4472b",
+      "key.json": "b3de95df4f19b77ce87a6b5f9beeffb57c3d52b534bc82e2b13a94bb2d42dd11",
+      "seal.json": "9121bac58b591aba1921e724f4e1687b1ea9113efb36f1036ea1e17c339fa350",
+      "marks.json": "f7e77bb0bfb73cbac32064ee97a49d02b2c83221432c84abdfb627b4e54ba27e",
+      "first-attempt.jsonl": "7d29f68ce32a230a32e95b4ffffe5142b2ef82231781572a4ab8b6a4e7f0730c",
+      "environment": {
+        "kind": "start",
+        "startedAt": "2026-12-06T13:47:28.904Z",
+        "applicationCommit": "74e56d2185b09b01a1defaca81ae294fa3759aca",
+        "buildId": "IkPSFmpEsMAND1L-jigQr",
+        "calibration": {
+          "providerRequests": 1,
+          "promptTokens": 280,
+          "completionTokens": 73
+        },
+        "questionsSha256": "232a54aa6b9841f3f5f54c3d3122f2732462d4dd0278fb1cf501b3eb87e4472b",
+        "keyCommitment": "b3de95df4f19b77ce87a6b5f9beeffb57c3d52b534bc82e2b13a94bb2d42dd11",
+        "model": "Apple SystemLanguageModel (loopback test transport)",
+        "driverSha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+        "knowledgeSha256": "b6fe4938b37973d79a1473fc6a521e156da5fb410b5705fea0bce31732f853ba",
+        "publishedAssertions": 19
+      }
+    },
+    "transfer": {
+      "questions.json": "e54acfbcdaca98157172887c36f113f34017de941aab820ed63b78d62980a9b3",
+      "key.json": "44a4a39401611bbab4b96d7b61be2fa51f9e9be5ed49bbb5c112786326251972",
+      "seal.json": "b812f8f7103edbd9246604d1fc1a1ed058adbb995afe9022571c8bca25c597f4",
+      "marks.json": "e44ce9644976b801e8adf54b4b95c20a30c2fe62fac0942dd684fc3d1d3909b6",
+      "first-attempt.jsonl": "5a7f492069d75a32d84641dea315c7386b868ca315aa03bc980d22bdbfb12ed7",
+      "environment": {
+        "kind": "start",
+        "startedAt": "2026-12-06T13:48:22.166Z",
+        "applicationCommit": "74e56d2185b09b01a1defaca81ae294fa3759aca",
+        "buildId": "IkPSFmpEsMAND1L-jigQr",
+        "calibration": {
+          "providerRequests": 1,
+          "promptTokens": 280,
+          "completionTokens": 73
+        },
+        "questionsSha256": "e54acfbcdaca98157172887c36f113f34017de941aab820ed63b78d62980a9b3",
+        "keyCommitment": "44a4a39401611bbab4b96d7b61be2fa51f9e9be5ed49bbb5c112786326251972",
+        "model": "Apple SystemLanguageModel (loopback test transport)",
+        "driverSha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+        "knowledgeSha256": "b6fe4938b37973d79a1473fc6a521e156da5fb410b5705fea0bce31732f853ba",
+        "publishedAssertions": 19
+      }
+    }
+  },
+  "comparisonPanel": {
+    "sha256": "021f53d3cead9df8a085162d2530cefc8be0dba0276e4b6f9924d4c9c0a41bcc",
+    "priorMetrics": "da028a77383a50e3c40925cab353eedb7d61a30a7aecc3c6730510d554bc99a5",
+    "releaseGate": "1149a6cae81394b479612393e71b946c11e2f2e794a25cf54e92ac1cb4d3e0e1"
+  },
+  "promptManifest": "rejected-plan-replays.jsonl contains the reconstructed system instruction, exact offered selection schema including tools, and input per failed inquiry.",
+  "historicalStatus": "Original proposed selections were not persisted. Replay rejection sites have case-level evidence and are marked separately from historical traces.",
+  "normalCaseCount": 27,
+  "replayCalls": 33,
+  "originalsWithRepeat": 6
+}

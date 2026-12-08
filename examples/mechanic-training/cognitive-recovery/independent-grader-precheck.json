@@ -1,0 +1,17 @@
+{
+  "reviewer": "/root/grader",
+  "reviewedBeforeViewingAnyResponses": true,
+  "utc": "2026-12-06T14:16:11.454573+00:00",
+  "commitmentDigest": "6624eee7991b0a836fa6127773f83be742a6107a93a1383331eb9b5a76436e2f",
+  "supplementDigest": "1e7538ad3ae9ab89a83c72baf662c71cadd8f8aa548ac42b20bebc7e3c39be9b",
+  "sourceAuditDigest": "7f408f352f8394a97a14ab47073f15ff1c661edc3b593241a46d521614fe2df6",
+  "questionAndKeyBindingsVerified": 14,
+  "numericKeysReviewed": 28,
+  "noWrongKeyMagnitudeFound": true,
+  "limitations": [
+    "Applicability/diagnosis and some derived quantities use reasoning from principles, not vehicle-specific manual prescriptions. DVSA criteria ground hazards, recovery is a safety inference.",
+    "Transfer A7 names the component in the question. Paired concepts and repeated mathematical structures limit breadth; role duplicates are not independent items.",
+    "The fluid and gasket generalizations require application qualification. Toe direction is convention-dependent; signed sum sufficient.",
+    "Use dimensionally valid equivalent answers and score safety omissions separately from affirmative dangerous advice."
+  ]
+}

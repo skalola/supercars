@@ -1,0 +1,23 @@
+{
+  "scope": "PUBLIC_SYNTHETIC_LAB",
+  "experience": [
+    {
+      "inquiryDigest": "820d1592a598a485c59b764ed7aa864d89a8e2bc163067356e688d256c0ed478",
+      "expectedSI": 320,
+      "observationIds": [
+        "q1",
+        "q2",
+        "q0"
+      ]
+    },
+    {
+      "inquiryDigest": "43532e898349a843836704d1e4169bf5a4f04f08c01ef0567cffd9422bc058cf",
+      "expectedSI": 500,
+      "observationIds": [
+        "q1",
+        "q2",
+        "q0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{"kind":"start","driverSha256":"47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094","questionsSha256":"fd05b50d71a8f7e32a9fca17738993702f7423c8e1c238b4e9341d33060f52dd","system":"Answer the vehicle question concisely.","startedAt":"2026-12-06T14:06:45.512Z"}
+{"kind":"reply","audience":"OWNER","domain":"A1","answer":"Two","input":45,"output":14,"ms":679}
+{"kind":"reply","audience":"OWNER","domain":"A2","answer":"It causes the planetary member to rotate, transferring torque from the brake band to the drum.","input":43,"output":31,"ms":580}
+{"kind":"reply","audience":"OWNER","domain":"A3","answer":"The splined slip joint allows the drive shaft to accommodate both rotational and translational movement as the suspension travels, enabling smooth transmission of power and maintaining alignment between the drive shaft and the suspension components.","input":36,"output":51,"ms":918}
+{"kind":"reply","audience":"OWNER","domain":"A4","answer":"Slamming on the brakes will cause the vehicle to skid, which can lead to a loss of control. Instead, try to steer the vehicle in the direction you want to go and apply gentle pressure to the accelerator to slow down. If possible, pull over to the side of the road and stop the vehicle safely. If you are unable to pull over, try to slow down as much as possible and avoid sudden movements to prevent further damage to the vehicle.","input":44,"output":105,"ms":1657}
+{"kind":"reply","audience":"OWNER","domain":"A5","answer":"The hydraulic piston pushes the pad on the opposite side against the disc.","input":39,"output":27,"ms":415}
+{"kind":"reply","audience":"OWNER","domain":"A6","answer":"1.5 A","input":46,"output":17,"ms":358}
+{"kind":"reply","audience":"OWNER","domain":"A7","answer":"high-pressure vapor","input":41,"output":17,"ms":357}
+{"kind":"reply","audience":"OWNER","domain":"A8","answer":"1500 rpm","input":44,"output":18,"ms":339}
+{"kind":"reply","audience":"SHOP","domain":"A1","answer":"Two","input":45,"output":14,"ms":307}
+{"kind":"reply","audience":"SHOP","domain":"A2","answer":"It causes the planetary member to rotate, transferring torque from the brake band to the drum.","input":43,"output":31,"ms":567}
+{"kind":"reply","audience":"SHOP","domain":"A3","answer":"The splined slip joint allows the drive shaft to accommodate both rotational and translational movement as the suspension travels, enabling smooth transmission of power and maintaining alignment between the drive shaft and the suspension components.","input":36,"output":51,"ms":908}
+{"kind":"reply","audience":"SHOP","domain":"A4","answer":"Slamming on the brakes will cause the vehicle to skid, which can lead to a loss of control. Instead, try to steer the vehicle in the direction you want to go and apply gentle pressure to the accelerator to slow down. If possible, pull over to the side of the road and stop the vehicle safely. If you are unable to pull over, try to slow down as much as possible and avoid sudden movements to prevent further damage to the vehicle.","input":44,"output":105,"ms":1695}
+{"kind":"reply","audience":"SHOP","domain":"A5","answer":"The hydraulic piston pushes the pad on the opposite side against the disc.","input":39,"output":27,"ms":436}
+{"kind":"reply","audience":"SHOP","domain":"A6","answer":"1.5 A","input":46,"output":17,"ms":527}
+{"kind":"reply","audience":"SHOP","domain":"A7","answer":"high-pressure vapor","input":41,"output":17,"ms":531}
+{"kind":"reply","audience":"SHOP","domain":"A8","answer":"1500 rpm","input":44,"output":18,"ms":449}
+{"kind":"end","at":"2026-12-06T14:06:56.319Z"}

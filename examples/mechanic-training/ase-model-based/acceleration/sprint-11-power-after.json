@@ -1,0 +1,86 @@
+{
+  "phase": "after",
+  "driverSha256": null,
+  "rows": [
+    {
+      "question": "An ohmic heating element drops 12 volts and draws 3 amps. What's its wattage?",
+      "role": "OWNER",
+      "answer": "Confirm the electrical supply and measurement basis Is this steady DC, or are these RMS readings across and through the same purely resistive element? Average power depends on what the voltage and current readings represent.",
+      "correct": true,
+      "elapsedMs": 10.403458,
+      "tool": null,
+      "modelCalls": 0,
+      "tokens": 0
+    },
+    {
+      "question": "An ohmic heating element drops 12 volts and draws 3 amps. What's its wattage?",
+      "role": "SHOP",
+      "answer": "Confirm the electrical supply and measurement basis Is this steady DC, or are these RMS readings across and through the same purely resistive element? Average power depends on what the voltage and current readings represent.",
+      "correct": true,
+      "elapsedMs": 2.0273329999999987,
+      "tool": null,
+      "modelCalls": 0,
+      "tokens": 0
+    },
+    {
+      "question": "The heater element has 8 V across it and draws 2 A. Calculate the power.",
+      "role": "OWNER",
+      "answer": "Confirm the electrical supply and measurement basis Is this steady DC, or are these RMS readings across and through the same purely resistive element? Average power depends on what the voltage and current readings represent.",
+      "correct": true,
+      "elapsedMs": 0.27958300000000236,
+      "tool": null,
+      "modelCalls": 0,
+      "tokens": 0
+    },
+    {
+      "question": "The heater element has 8 V across it and draws 2 A. Calculate the power.",
+      "role": "SHOP",
+      "answer": "Confirm the electrical supply and measurement basis Is this steady DC, or are these RMS readings across and through the same purely resistive element? Average power depends on what the voltage and current readings represent.",
+      "correct": true,
+      "elapsedMs": 0.2470420000000786,
+      "tool": null,
+      "modelCalls": 0,
+      "tokens": 0
+    },
+    {
+      "question": "A DC heating element drops 12 volts and draws 3 amps. What's its wattage?",
+      "role": "OWNER",
+      "answer": "power: 36 W 12 volts and 3 amps give 36 W using P = V I. DC values at the same device and operating point.",
+      "correct": true,
+      "elapsedMs": 1.6689580000000888,
+      "tool": "power",
+      "modelCalls": 0,
+      "tokens": 0
+    },
+    {
+      "question": "A DC heating element drops 12 volts and draws 3 amps. What's its wattage?",
+      "role": "SHOP",
+      "answer": "power: 36 W 12 volts and 3 amps give 36 W using P = V I. DC values at the same device and operating point.",
+      "correct": true,
+      "elapsedMs": 1.4486670000000004,
+      "tool": "power",
+      "modelCalls": 0,
+      "tokens": 0
+    },
+    {
+      "question": "A DC resistive load has 8 V across it and draws 2 A. Calculate power.",
+      "role": "OWNER",
+      "answer": "power: 16 W 8 V and 2 A give 16 W using P = V I. DC values at the same device and operating point.",
+      "correct": true,
+      "elapsedMs": 0.3532079999999951,
+      "tool": "power",
+      "modelCalls": 0,
+      "tokens": 0
+    },
+    {
+      "question": "A DC resistive load has 8 V across it and draws 2 A. Calculate power.",
+      "role": "SHOP",
+      "answer": "power: 16 W 8 V and 2 A give 16 W using P = V I. DC values at the same device and operating point.",
+      "correct": true,
+      "elapsedMs": 0.24374999999997726,
+      "tool": "power",
+      "modelCalls": 0,
+      "tokens": 0
+    }
+  ]
+}

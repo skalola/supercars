@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "My meter printed 0.74 without the selector position, unit or symbol. Does that prove there is 0.74 V on the feed?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A2",
+    "question": "The customer has engine speed in rpm but wants the car's road speed. Is engine rpm enough by itself? Name the additional relationships.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A3",
+    "question": "Two sensors disagree about the same pressure at the same place and instant: one says 3 bar, the other 7 bar, both with unknown calibration. Can I select the larger value as the true one?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A4",
+    "question": "A chart lists an engine torque but gives neither engine speed nor an operating speed range. Can I get shaft power just from the torque figure?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A5",
+    "question": "A stored scan value shows 110 \u00b0C before shutdown and my thermometer shows 75 \u00b0C half an hour later. Do those values alone prove sensor error?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A6",
+    "question": "My log provides a mean of 4 A over ten seconds. Can I assert the maximum current during that interval never exceeded 4 A?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A7",
+    "question": "A motor is specified to run somewhere between 1000 and 1500 rpm. Does that alone determine its shaft torque or mechanical output power?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A8",
+    "question": "The first branch on one vehicle has a measured resistance. The second branch on a separate vehicle has a measured current. May I multiply those to get the voltage of the first branch?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  }
+]

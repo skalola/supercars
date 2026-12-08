@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "The recorder averaged 6 A for a minute. Can I infer the maximum current?",
+    "reference": "Internal statistical evidence assessment"
+  },
+  {
+    "domain": "A2",
+    "question": "We logged the mean pressure in bar. Is the minimum pressure known?",
+    "reference": "Internal statistical evidence assessment"
+  },
+  {
+    "domain": "A3",
+    "question": "The heater circuit breaker is marked 15 A. Does that establish the highest current drawn?",
+    "reference": "Internal statistical evidence assessment"
+  },
+  {
+    "domain": "A4",
+    "question": "The log gives the average voltage. Can I infer the lowest voltage?",
+    "reference": "Internal statistical evidence assessment"
+  },
+  {
+    "domain": "A5",
+    "question": "The report gives only a typical pump pressure. Is the highest pressure known?",
+    "reference": "Internal statistical evidence assessment"
+  },
+  {
+    "domain": "A6",
+    "question": "The meter recorded a maximum of 18 A and a mean of 3 A. What peak current was recorded?",
+    "reference": "Internal statistical evidence assessment"
+  },
+  {
+    "domain": "A7",
+    "question": "My brake hose burst. Can I infer maximum current from mean current?",
+    "reference": "Internal statistical evidence assessment"
+  },
+  {
+    "domain": "A8",
+    "question": "A DC pump draws 2 A at 7 V under the same load. Calculate power.",
+    "reference": "Internal statistical evidence assessment"
+  }
+]

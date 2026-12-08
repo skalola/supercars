@@ -1,0 +1,33 @@
+{
+  "forms": {
+    "channels": {
+      "questionsSha256": "3b6351ea8ad1aa16a819a3de6175eaa8b1e855eece2fcd90d5b022e75e3018f1",
+      "keySha256": "4a109e2f343bd9c060dbd40b12b89e369854fc3c2ef797b06ec03074a2b904b3"
+    },
+    "bounds": {
+      "questionsSha256": "3da013e1f49f5e1611c63df92912da1638db2c7842aaef173fdfe4db3d64a171",
+      "keySha256": "3caaa9ea4e2d281a2b86a80a89aa4c00a4dd7e1eb4a30636316f2befa92ffffb"
+    },
+    "boards": {
+      "questionsSha256": "0ab4844907f9882af7c9d954aae4347ee1a50544504360d9506ef4907720fc8a",
+      "keySha256": "25bdb0028b8d103ce873cbe0d6a8ac21fcf4bf77dfb155a9794b59fca9cdc349"
+    },
+    "bench": {
+      "questionsSha256": "e3d631eb3bf4d0edd5eac345fde120a97d8421162d186f1b40b45cc02b7ce479",
+      "keySha256": "372ea12053ed66dc21b9d115d1431875902348e077c97ad83dacc4daaefa6134"
+    },
+    "worklog": {
+      "questionsSha256": "6cdcb0d3e82730a13cb2a82906997e9ab8b04cdbe58e3feb89f751dac08ace1c",
+      "keySha256": "bd18e89e1e7923ed02cbba3185c5633b9f64ca407d96fb8ddffae2d20b209dd6"
+    },
+    "checks": {
+      "questionsSha256": "f8271c4a6900e0e1267457798e14c4c7b2c413a406d70be82227117aa4104c50",
+      "keySha256": "ca4aec00f8a735ca16602fabc9bfdb640a4d15a007f24506d72a583f9c7f83f4"
+    },
+    "triage": {
+      "questionsSha256": "eeea77dde00bfa35a33de454e087af1c91b162570942ad0ea86f0d422c1bf6b7",
+      "keySha256": "4c3a92ea5a8268d4f066378d150d4f173e4a7fc151bb4b408db3d2b764f5edc6"
+    }
+  },
+  "design": "56 original matched cases and eight complementary controls committed together before model exposure. All numeric target units, operand sets, outcomes and failure conditions are fixed in private keys. Full-credit numerical grades require the requested result and units. A derivation is required only where asked; a wrong added technical conclusion invalidates an otherwise correct answer. A1–A8 are capture slot labels. No new numerical release threshold is approved."
+}

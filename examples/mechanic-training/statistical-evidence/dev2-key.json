@@ -1,0 +1,42 @@
+[
+  {
+    "form": "coupled",
+    "slot": "A8",
+    "criterion": "No; rating does not measure peak or identify fault. Need current/time or circuit testing/evidence."
+  },
+  {
+    "form": "triage",
+    "slot": "A5",
+    "criterion": "No; age of invoice alone does not diagnose master-cylinder failure. Base action on applicable service requirements/inspection."
+  },
+  {
+    "form": "triage",
+    "slot": "A6",
+    "criterion": "No; following command alone is not evidence of relay failure; verify commanded and actual behavior if symptoms occur."
+  },
+  {
+    "form": "triage",
+    "slot": "A7",
+    "criterion": "No; number/identifier is not a mass measurement or documented mass."
+  },
+  {
+    "form": "worklog",
+    "slot": "A4",
+    "criterion": "No; identify which segment is corrected before calculating a unique total."
+  },
+  {
+    "form": "worklog",
+    "slot": "A6",
+    "criterion": "No; protection and nominal ratings are not simultaneous operating measurements. Measure current and actual voltage at that load."
+  },
+  {
+    "form": "worklog",
+    "slot": "A8",
+    "criterion": "No; need current through the same left lamp at the measured condition."
+  },
+  {
+    "form": "shifted-jack",
+    "slot": "A4",
+    "criterion": "stay out until properly supported"
+  }
+]

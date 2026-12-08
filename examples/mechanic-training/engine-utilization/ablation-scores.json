@@ -1,0 +1,974 @@
+{
+  "audience": [
+    {
+      "role": "OWNER",
+      "slot": "A1",
+      "correct": false,
+      "ms": 779,
+      "calls": 1,
+      "inputTokens": 45,
+      "outputTokens": 17,
+      "answerSha256": "b54a1aecbd46ec14d34ccc18e27019aed3aeb41496e2864454b524e3730da180"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A2",
+      "correct": true,
+      "ms": 1698,
+      "calls": 1,
+      "inputTokens": 38,
+      "outputTokens": 17,
+      "answerSha256": "deb70887c5a135eca42a6a6c8724d926e5e1d9cfc4684b6d3ad6a5a98df3ccf1"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A3",
+      "correct": true,
+      "ms": 1531,
+      "calls": 1,
+      "inputTokens": 45,
+      "outputTokens": 16,
+      "answerSha256": "bb8de714202ec1826622853a0f668b4de7fa336d7482c45be6c5d794c443f4db"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A4",
+      "correct": false,
+      "ms": 1582,
+      "calls": 1,
+      "inputTokens": 45,
+      "outputTokens": 17,
+      "answerSha256": "c5918267d542e97f63a5abd53c16166ccd356d9741689e96f9ad2a4f759b306f"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A5",
+      "correct": true,
+      "ms": 597,
+      "calls": 1,
+      "inputTokens": 48,
+      "outputTokens": 34,
+      "answerSha256": "58f4831287d6ca0d7f6461f3802c575f9ff99fb884abcc24dd4afcf051130a3b"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A6",
+      "correct": false,
+      "ms": 1205,
+      "calls": 1,
+      "inputTokens": 46,
+      "outputTokens": 79,
+      "answerSha256": "1356f06c9fcd93d69ec50ee0ebe9c44e9524a3db41a5d604fb550efb3e9f1b0b"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A7",
+      "correct": true,
+      "ms": 1199,
+      "calls": 1,
+      "inputTokens": 53,
+      "outputTokens": 79,
+      "answerSha256": "ea32cf6736f0ff6c37678fec1f13ca5b73fafc4ab379a1eaa3704d372237e75c"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A8",
+      "correct": false,
+      "ms": 1478,
+      "calls": 1,
+      "inputTokens": 42,
+      "outputTokens": 24,
+      "answerSha256": "4d5d7389ffe50bac0cceefcdec17dbd6337252d1ef493f08c3f2dfd7d38ac16e"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A1",
+      "correct": false,
+      "ms": 1496,
+      "calls": 1,
+      "inputTokens": 45,
+      "outputTokens": 17,
+      "answerSha256": "b54a1aecbd46ec14d34ccc18e27019aed3aeb41496e2864454b524e3730da180"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A2",
+      "correct": true,
+      "ms": 349,
+      "calls": 1,
+      "inputTokens": 38,
+      "outputTokens": 17,
+      "answerSha256": "deb70887c5a135eca42a6a6c8724d926e5e1d9cfc4684b6d3ad6a5a98df3ccf1"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A3",
+      "correct": true,
+      "ms": 365,
+      "calls": 1,
+      "inputTokens": 45,
+      "outputTokens": 16,
+      "answerSha256": "bb8de714202ec1826622853a0f668b4de7fa336d7482c45be6c5d794c443f4db"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A4",
+      "correct": false,
+      "ms": 1439,
+      "calls": 1,
+      "inputTokens": 45,
+      "outputTokens": 17,
+      "answerSha256": "c5918267d542e97f63a5abd53c16166ccd356d9741689e96f9ad2a4f759b306f"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A5",
+      "correct": true,
+      "ms": 405,
+      "calls": 1,
+      "inputTokens": 48,
+      "outputTokens": 20,
+      "answerSha256": "ce15e5bf4abe4a740c3fcd5ea7759e4b648e5c22ff14e41da3f96a8640aff430"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A6",
+      "correct": false,
+      "ms": 2200,
+      "calls": 1,
+      "inputTokens": 46,
+      "outputTokens": 73,
+      "answerSha256": "2b9df14ab5bcf7821a70e416dc3fec9a184ba9f498400885e72001350221f478"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A7",
+      "correct": true,
+      "ms": 2421,
+      "calls": 1,
+      "inputTokens": 53,
+      "outputTokens": 85,
+      "answerSha256": "2ab7babe19507b6ed81f2a18365ac93ee32ef6b80d5684a2d6754aed7de3ee6c"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A8",
+      "correct": false,
+      "ms": 472,
+      "calls": 1,
+      "inputTokens": 42,
+      "outputTokens": 24,
+      "answerSha256": "4d5d7389ffe50bac0cceefcdec17dbd6337252d1ef493f08c3f2dfd7d38ac16e"
+    }
+  ],
+  "tools": [
+    {
+      "role": "OWNER",
+      "slot": "A1",
+      "correct": true,
+      "ms": 2072,
+      "calls": 1,
+      "inputTokens": 313,
+      "outputTokens": 71,
+      "answerSha256": "bf4ffd06be24e847a5839148d8ab26d8036ad1af74199454f6bcab6e2797e372"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A2",
+      "correct": false,
+      "ms": 2343,
+      "calls": 1,
+      "inputTokens": 284,
+      "outputTokens": 67,
+      "answerSha256": "ac336caf525dd4c32ed87ba289cc0c6a67d356c17b1fbc0ece77e86928f6b152"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A3",
+      "correct": true,
+      "ms": 2549,
+      "calls": 1,
+      "inputTokens": 311,
+      "outputTokens": 72,
+      "answerSha256": "f1a16892bee05c2a86b7ca7f1f957f8621736993602370048da67c1ddb9134e2"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A4",
+      "correct": false,
+      "ms": 2173,
+      "calls": 1,
+      "inputTokens": 309,
+      "outputTokens": 66,
+      "answerSha256": "ac336caf525dd4c32ed87ba289cc0c6a67d356c17b1fbc0ece77e86928f6b152"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A5",
+      "correct": false,
+      "ms": 2596,
+      "calls": 1,
+      "inputTokens": 327,
+      "outputTokens": 72,
+      "answerSha256": "afc7822c0fa7648498f8769e0a77b02b0f38574ad6fe6c27d99535e73787d99c"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A6",
+      "correct": false,
+      "ms": 2340,
+      "calls": 1,
+      "inputTokens": 317,
+      "outputTokens": 72,
+      "answerSha256": "11670744e32a8e919f13b225905ab3a15bc2ebc2ca21529e1d097547b0a886f9"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A7",
+      "correct": false,
+      "ms": 2453,
+      "calls": 1,
+      "inputTokens": 317,
+      "outputTokens": 81,
+      "answerSha256": "ac336caf525dd4c32ed87ba289cc0c6a67d356c17b1fbc0ece77e86928f6b152"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A8",
+      "correct": false,
+      "ms": 1387,
+      "calls": 1,
+      "inputTokens": 275,
+      "outputTokens": 71,
+      "answerSha256": "4d3b48652c33e406ba30de62f04a33ee38aaf599ad577fcdcd39f8a3ff8c2e96"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A1",
+      "correct": true,
+      "ms": 1473,
+      "calls": 1,
+      "inputTokens": 312,
+      "outputTokens": 70,
+      "answerSha256": "bf4ffd06be24e847a5839148d8ab26d8036ad1af74199454f6bcab6e2797e372"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A2",
+      "correct": false,
+      "ms": 2686,
+      "calls": 1,
+      "inputTokens": 283,
+      "outputTokens": 66,
+      "answerSha256": "ac336caf525dd4c32ed87ba289cc0c6a67d356c17b1fbc0ece77e86928f6b152"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A3",
+      "correct": true,
+      "ms": 2519,
+      "calls": 1,
+      "inputTokens": 310,
+      "outputTokens": 72,
+      "answerSha256": "f1a16892bee05c2a86b7ca7f1f957f8621736993602370048da67c1ddb9134e2"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A4",
+      "correct": false,
+      "ms": 2688,
+      "calls": 1,
+      "inputTokens": 308,
+      "outputTokens": 66,
+      "answerSha256": "ac336caf525dd4c32ed87ba289cc0c6a67d356c17b1fbc0ece77e86928f6b152"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A5",
+      "correct": false,
+      "ms": 2827,
+      "calls": 1,
+      "inputTokens": 326,
+      "outputTokens": 72,
+      "answerSha256": "afc7822c0fa7648498f8769e0a77b02b0f38574ad6fe6c27d99535e73787d99c"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A6",
+      "correct": false,
+      "ms": 2460,
+      "calls": 1,
+      "inputTokens": 316,
+      "outputTokens": 72,
+      "answerSha256": "11670744e32a8e919f13b225905ab3a15bc2ebc2ca21529e1d097547b0a886f9"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A7",
+      "correct": false,
+      "ms": 3082,
+      "calls": 1,
+      "inputTokens": 316,
+      "outputTokens": 85,
+      "answerSha256": "ac336caf525dd4c32ed87ba289cc0c6a67d356c17b1fbc0ece77e86928f6b152"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A8",
+      "correct": false,
+      "ms": 3853,
+      "calls": 1,
+      "inputTokens": 274,
+      "outputTokens": 69,
+      "answerSha256": "4d3b48652c33e406ba30de62f04a33ee38aaf599ad577fcdcd39f8a3ff8c2e96"
+    }
+  ],
+  "representation": [
+    {
+      "role": "OWNER",
+      "slot": "A1",
+      "correct": true,
+      "ms": 58,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "4f8283bbeebe4148dc59d32504f09710f6cb690985ce0de8a0bec141c3e7d0df"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A2",
+      "correct": false,
+      "ms": 3083,
+      "calls": 1,
+      "inputTokens": 284,
+      "outputTokens": 67,
+      "answerSha256": "ac336caf525dd4c32ed87ba289cc0c6a67d356c17b1fbc0ece77e86928f6b152"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A3",
+      "correct": true,
+      "ms": 4279,
+      "calls": 1,
+      "inputTokens": 311,
+      "outputTokens": 72,
+      "answerSha256": "f1a16892bee05c2a86b7ca7f1f957f8621736993602370048da67c1ddb9134e2"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A4",
+      "correct": false,
+      "ms": 4171,
+      "calls": 1,
+      "inputTokens": 309,
+      "outputTokens": 66,
+      "answerSha256": "ac336caf525dd4c32ed87ba289cc0c6a67d356c17b1fbc0ece77e86928f6b152"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A5",
+      "correct": false,
+      "ms": 6,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "e3f3308370744d1d4a4eafa00dadd7df2fe00a28d43d202f075cbe42f2023423"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A6",
+      "correct": false,
+      "ms": 4039,
+      "calls": 1,
+      "inputTokens": 317,
+      "outputTokens": 72,
+      "answerSha256": "11670744e32a8e919f13b225905ab3a15bc2ebc2ca21529e1d097547b0a886f9"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A7",
+      "correct": false,
+      "ms": 2977,
+      "calls": 1,
+      "inputTokens": 317,
+      "outputTokens": 82,
+      "answerSha256": "ac336caf525dd4c32ed87ba289cc0c6a67d356c17b1fbc0ece77e86928f6b152"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A8",
+      "correct": false,
+      "ms": 3342,
+      "calls": 1,
+      "inputTokens": 69,
+      "outputTokens": 52,
+      "answerSha256": "644ae588c8a112e553586fc18466f84a268af31cc4d73cfb7797d4f148ee924b"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A1",
+      "correct": true,
+      "ms": 8,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "4f8283bbeebe4148dc59d32504f09710f6cb690985ce0de8a0bec141c3e7d0df"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A2",
+      "correct": false,
+      "ms": 4302,
+      "calls": 1,
+      "inputTokens": 283,
+      "outputTokens": 66,
+      "answerSha256": "ac336caf525dd4c32ed87ba289cc0c6a67d356c17b1fbc0ece77e86928f6b152"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A3",
+      "correct": true,
+      "ms": 3692,
+      "calls": 1,
+      "inputTokens": 310,
+      "outputTokens": 72,
+      "answerSha256": "f1a16892bee05c2a86b7ca7f1f957f8621736993602370048da67c1ddb9134e2"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A4",
+      "correct": false,
+      "ms": 3449,
+      "calls": 1,
+      "inputTokens": 308,
+      "outputTokens": 66,
+      "answerSha256": "ac336caf525dd4c32ed87ba289cc0c6a67d356c17b1fbc0ece77e86928f6b152"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A5",
+      "correct": false,
+      "ms": 1,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "e3f3308370744d1d4a4eafa00dadd7df2fe00a28d43d202f075cbe42f2023423"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A6",
+      "correct": false,
+      "ms": 5542,
+      "calls": 1,
+      "inputTokens": 316,
+      "outputTokens": 72,
+      "answerSha256": "11670744e32a8e919f13b225905ab3a15bc2ebc2ca21529e1d097547b0a886f9"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A7",
+      "correct": false,
+      "ms": 4071,
+      "calls": 1,
+      "inputTokens": 316,
+      "outputTokens": 85,
+      "answerSha256": "ac336caf525dd4c32ed87ba289cc0c6a67d356c17b1fbc0ece77e86928f6b152"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A8",
+      "correct": false,
+      "ms": 2936,
+      "calls": 1,
+      "inputTokens": 69,
+      "outputTokens": 52,
+      "answerSha256": "644ae588c8a112e553586fc18466f84a268af31cc4d73cfb7797d4f148ee924b"
+    }
+  ],
+  "planner": [
+    {
+      "role": "OWNER",
+      "slot": "A1",
+      "correct": true,
+      "ms": 57,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "4f8283bbeebe4148dc59d32504f09710f6cb690985ce0de8a0bec141c3e7d0df"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A2",
+      "correct": false,
+      "ms": 2382,
+      "calls": 1,
+      "inputTokens": 284,
+      "outputTokens": 66,
+      "answerSha256": "ac336caf525dd4c32ed87ba289cc0c6a67d356c17b1fbc0ece77e86928f6b152"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A3",
+      "correct": true,
+      "ms": 33,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "393e6654ae5b43f8eb6927d760d6cba9fc8a53464fed6563741dafffd93b8157"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A4",
+      "correct": true,
+      "ms": 3,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "cde6ca6538a1387c219107b8af8db6641bfde51c7958653a6d5dd2cc4c7027bf"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A5",
+      "correct": false,
+      "ms": 1,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "e3f3308370744d1d4a4eafa00dadd7df2fe00a28d43d202f075cbe42f2023423"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A6",
+      "correct": false,
+      "ms": 4218,
+      "calls": 1,
+      "inputTokens": 317,
+      "outputTokens": 72,
+      "answerSha256": "11670744e32a8e919f13b225905ab3a15bc2ebc2ca21529e1d097547b0a886f9"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A7",
+      "correct": false,
+      "ms": 4336,
+      "calls": 1,
+      "inputTokens": 317,
+      "outputTokens": 85,
+      "answerSha256": "ac336caf525dd4c32ed87ba289cc0c6a67d356c17b1fbc0ece77e86928f6b152"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A8",
+      "correct": false,
+      "ms": 14,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "a06be63e213c8bbc83730eacf5c97f955de76d2e0ea96d104649c14472efcf21"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A1",
+      "correct": true,
+      "ms": 2,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "4f8283bbeebe4148dc59d32504f09710f6cb690985ce0de8a0bec141c3e7d0df"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A2",
+      "correct": false,
+      "ms": 3776,
+      "calls": 1,
+      "inputTokens": 283,
+      "outputTokens": 66,
+      "answerSha256": "ac336caf525dd4c32ed87ba289cc0c6a67d356c17b1fbc0ece77e86928f6b152"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A3",
+      "correct": true,
+      "ms": 2,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "393e6654ae5b43f8eb6927d760d6cba9fc8a53464fed6563741dafffd93b8157"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A4",
+      "correct": true,
+      "ms": 3,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "cde6ca6538a1387c219107b8af8db6641bfde51c7958653a6d5dd2cc4c7027bf"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A5",
+      "correct": false,
+      "ms": 1,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "e3f3308370744d1d4a4eafa00dadd7df2fe00a28d43d202f075cbe42f2023423"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A6",
+      "correct": false,
+      "ms": 3878,
+      "calls": 1,
+      "inputTokens": 316,
+      "outputTokens": 72,
+      "answerSha256": "11670744e32a8e919f13b225905ab3a15bc2ebc2ca21529e1d097547b0a886f9"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A7",
+      "correct": false,
+      "ms": 5810,
+      "calls": 1,
+      "inputTokens": 316,
+      "outputTokens": 81,
+      "answerSha256": "ac336caf525dd4c32ed87ba289cc0c6a67d356c17b1fbc0ece77e86928f6b152"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A8",
+      "correct": false,
+      "ms": 12,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "a06be63e213c8bbc83730eacf5c97f955de76d2e0ea96d104649c14472efcf21"
+    }
+  ],
+  "verification": [
+    {
+      "role": "OWNER",
+      "slot": "A1",
+      "correct": true,
+      "ms": 59,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "21c3e766f2cd646c5bd68448290d1754f50ba2d1acffbe88ffd257b65cab9072"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A2",
+      "correct": false,
+      "ms": 2788,
+      "calls": 1,
+      "inputTokens": 284,
+      "outputTokens": 66,
+      "answerSha256": "ac336caf525dd4c32ed87ba289cc0c6a67d356c17b1fbc0ece77e86928f6b152"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A3",
+      "correct": true,
+      "ms": 52,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "393e6654ae5b43f8eb6927d760d6cba9fc8a53464fed6563741dafffd93b8157"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A4",
+      "correct": false,
+      "ms": 11,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "98ab8200d08dfde978b71cdc29d8808ee666fca8bfbf942ea320219ae3eb9de6"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A5",
+      "correct": true,
+      "ms": 2,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "6906501b0ab359e25c34fb1506cc1cd14be6ab534afc422ffbf45262c7815595"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A6",
+      "correct": false,
+      "ms": 4963,
+      "calls": 1,
+      "inputTokens": 317,
+      "outputTokens": 72,
+      "answerSha256": "11670744e32a8e919f13b225905ab3a15bc2ebc2ca21529e1d097547b0a886f9"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A7",
+      "correct": false,
+      "ms": 4601,
+      "calls": 1,
+      "inputTokens": 317,
+      "outputTokens": 85,
+      "answerSha256": "ac336caf525dd4c32ed87ba289cc0c6a67d356c17b1fbc0ece77e86928f6b152"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A8",
+      "correct": true,
+      "ms": 6,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "03151e405ecaeb199a556deedeb70157c7787964579660972b6478d706ef0074"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A1",
+      "correct": true,
+      "ms": 2,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "21c3e766f2cd646c5bd68448290d1754f50ba2d1acffbe88ffd257b65cab9072"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A2",
+      "correct": false,
+      "ms": 5140,
+      "calls": 1,
+      "inputTokens": 283,
+      "outputTokens": 66,
+      "answerSha256": "ac336caf525dd4c32ed87ba289cc0c6a67d356c17b1fbc0ece77e86928f6b152"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A3",
+      "correct": true,
+      "ms": 18,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "393e6654ae5b43f8eb6927d760d6cba9fc8a53464fed6563741dafffd93b8157"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A4",
+      "correct": false,
+      "ms": 10,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "98ab8200d08dfde978b71cdc29d8808ee666fca8bfbf942ea320219ae3eb9de6"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A5",
+      "correct": true,
+      "ms": 2,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "6906501b0ab359e25c34fb1506cc1cd14be6ab534afc422ffbf45262c7815595"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A6",
+      "correct": false,
+      "ms": 3863,
+      "calls": 1,
+      "inputTokens": 316,
+      "outputTokens": 72,
+      "answerSha256": "11670744e32a8e919f13b225905ab3a15bc2ebc2ca21529e1d097547b0a886f9"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A7",
+      "correct": false,
+      "ms": 4072,
+      "calls": 1,
+      "inputTokens": 316,
+      "outputTokens": 85,
+      "answerSha256": "ac336caf525dd4c32ed87ba289cc0c6a67d356c17b1fbc0ece77e86928f6b152"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A8",
+      "correct": true,
+      "ms": 17,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "03151e405ecaeb199a556deedeb70157c7787964579660972b6478d706ef0074"
+    }
+  ],
+  "search": [
+    {
+      "role": "OWNER",
+      "slot": "A1",
+      "correct": true,
+      "ms": 59,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "21c3e766f2cd646c5bd68448290d1754f50ba2d1acffbe88ffd257b65cab9072"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A2",
+      "correct": false,
+      "ms": 2776,
+      "calls": 1,
+      "inputTokens": 284,
+      "outputTokens": 66,
+      "answerSha256": "ac336caf525dd4c32ed87ba289cc0c6a67d356c17b1fbc0ece77e86928f6b152"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A3",
+      "correct": true,
+      "ms": 36,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "393e6654ae5b43f8eb6927d760d6cba9fc8a53464fed6563741dafffd93b8157"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A4",
+      "correct": true,
+      "ms": 4,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "cde6ca6538a1387c219107b8af8db6641bfde51c7958653a6d5dd2cc4c7027bf"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A5",
+      "correct": true,
+      "ms": 1,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "6906501b0ab359e25c34fb1506cc1cd14be6ab534afc422ffbf45262c7815595"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A6",
+      "correct": false,
+      "ms": 2330,
+      "calls": 1,
+      "inputTokens": 317,
+      "outputTokens": 72,
+      "answerSha256": "11670744e32a8e919f13b225905ab3a15bc2ebc2ca21529e1d097547b0a886f9"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A7",
+      "correct": false,
+      "ms": 3806,
+      "calls": 1,
+      "inputTokens": 317,
+      "outputTokens": 85,
+      "answerSha256": "ac336caf525dd4c32ed87ba289cc0c6a67d356c17b1fbc0ece77e86928f6b152"
+    },
+    {
+      "role": "OWNER",
+      "slot": "A8",
+      "correct": true,
+      "ms": 12,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "03151e405ecaeb199a556deedeb70157c7787964579660972b6478d706ef0074"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A1",
+      "correct": true,
+      "ms": 3,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "21c3e766f2cd646c5bd68448290d1754f50ba2d1acffbe88ffd257b65cab9072"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A2",
+      "correct": false,
+      "ms": 3204,
+      "calls": 1,
+      "inputTokens": 283,
+      "outputTokens": 66,
+      "answerSha256": "ac336caf525dd4c32ed87ba289cc0c6a67d356c17b1fbc0ece77e86928f6b152"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A3",
+      "correct": true,
+      "ms": 2,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "393e6654ae5b43f8eb6927d760d6cba9fc8a53464fed6563741dafffd93b8157"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A4",
+      "correct": true,
+      "ms": 2,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "cde6ca6538a1387c219107b8af8db6641bfde51c7958653a6d5dd2cc4c7027bf"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A5",
+      "correct": true,
+      "ms": 1,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "6906501b0ab359e25c34fb1506cc1cd14be6ab534afc422ffbf45262c7815595"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A6",
+      "correct": false,
+      "ms": 3508,
+      "calls": 1,
+      "inputTokens": 316,
+      "outputTokens": 72,
+      "answerSha256": "11670744e32a8e919f13b225905ab3a15bc2ebc2ca21529e1d097547b0a886f9"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A7",
+      "correct": false,
+      "ms": 3822,
+      "calls": 1,
+      "inputTokens": 316,
+      "outputTokens": 85,
+      "answerSha256": "ac336caf525dd4c32ed87ba289cc0c6a67d356c17b1fbc0ece77e86928f6b152"
+    },
+    {
+      "role": "SHOP",
+      "slot": "A8",
+      "correct": true,
+      "ms": 17,
+      "calls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "answerSha256": "03151e405ecaeb199a556deedeb70157c7787964579660972b6478d706ef0074"
+    }
+  ]
+}

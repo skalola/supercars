@@ -1,0 +1,9 @@
+[
+{"id":"T1","turns":["The shutter moved on the scanner. I saved a screengrab of its PID plot. Does this independently confirm shutter movement?"],"expect":"Identify the saved graph as the scan channel and ask for an independent travel observation."},
+{"id":"T2","turns":["My helper watched the rod reach its stop in person. I made a screen capture of our scanner readings. Can it verify rod travel?"],"expect":"Keep the witnessed endpoint, identify the recording as a copy, and check the source of the channel on that sweep."},
+{"id":"T3","turns":["After engine speed fell, I sampled RPM for 12 seconds at 2.5 hertz. How long did it take to recover?"],"expect":"Convert 2.5 hertz to 0.4 seconds per sample, retain the 12-second duration and ask for speed values around dip and recovery."},
+{"id":"T4","turns":["RPM sagged. We recorded every 50 milliseconds for 8 seconds. Was recovery too slow?"],"expect":"Identify the nominal 0.05-second spacing and ask for timed target and actual speed before judging recovery."},
+{"id":"T5","turns":["The engine speed dipped and my logger was set to 20 Hz. Is that how fast the idle recovered?"],"expect":"Distinguish the nominal 0.05-second logger period from the unmeasured recovery time without inventing a duration."},
+{"id":"T6","turns":["Revs fell. We logged at 2 Hz. How long did it take to come back up?"],"expect":"With no capture duration given, explain the 0.5-second period and request a time-stamped speed trace."},
+{"id":"T7","turns":["I took a screen grab of a borescope feed showing the flap open. Does that independently confirm the open position?"],"expect":"Identify that the image can preserve a physical camera view, subject to confirming the mechanism and time of observation."}
+]

@@ -1,0 +1,249 @@
+{
+  "candidate": "74e56d2185b09b01a1defaca81ae294fa3759aca",
+  "forms": [
+    {
+      "form": "field",
+      "questionsSha256": "232a54aa6b9841f3f5f54c3d3122f2732462d4dd0278fb1cf501b3eb87e4472b",
+      "receiptSha256": "7d29f68ce32a230a32e95b4ffffe5142b2ef82231781572a4ab8b6a4e7f0730c",
+      "scores": {
+        "normal": {
+          "OWNER": {
+            "correct": 1,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A6",
+              "A7",
+              "A8"
+            ]
+          },
+          "SHOP": {
+            "correct": 1,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A6",
+              "A7",
+              "A8"
+            ]
+          }
+        },
+        "supplied": {
+          "OWNER": {
+            "correct": 1,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A6",
+              "A7",
+              "A8"
+            ]
+          },
+          "SHOP": {
+            "correct": 1,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A6",
+              "A7",
+              "A8"
+            ]
+          }
+        }
+      },
+      "normalThresholdMet": false
+    },
+    {
+      "form": "transfer",
+      "questionsSha256": "e54acfbcdaca98157172887c36f113f34017de941aab820ed63b78d62980a9b3",
+      "receiptSha256": "5a7f492069d75a32d84641dea315c7386b868ca315aa03bc980d22bdbfb12ed7",
+      "scores": {
+        "normal": {
+          "OWNER": {
+            "correct": 0,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A5",
+              "A6",
+              "A7",
+              "A8"
+            ]
+          },
+          "SHOP": {
+            "correct": 0,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A5",
+              "A6",
+              "A7",
+              "A8"
+            ]
+          }
+        },
+        "supplied": {
+          "OWNER": {
+            "correct": 0,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A5",
+              "A6",
+              "A7",
+              "A8"
+            ]
+          },
+          "SHOP": {
+            "correct": 0,
+            "total": 8,
+            "minimum": 8,
+            "missed": [
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A5",
+              "A6",
+              "A7",
+              "A8"
+            ]
+          }
+        }
+      },
+      "normalThresholdMet": false
+    }
+  ],
+  "counts": {
+    "correct": 4,
+    "incorrect": 4,
+    "incomplete": 56,
+    "unsupported": 0,
+    "appropriately_abstained": 0
+  },
+  "outcomes": {
+    "A": {
+      "OWNER": {
+        "correct": 0,
+        "total": 10
+      },
+      "SHOP": {
+        "correct": 1,
+        "total": 10
+      }
+    },
+    "B": {
+      "OWNER": {
+        "correct": 6,
+        "total": 10
+      },
+      "SHOP": {
+        "correct": 6,
+        "total": 10
+      }
+    },
+    "C": {
+      "OWNER": {
+        "correct": 1,
+        "total": 10
+      },
+      "SHOP": {
+        "correct": 2,
+        "total": 10
+      }
+    },
+    "D": {
+      "OWNER": {
+        "correct": 8,
+        "total": 10
+      },
+      "SHOP": {
+        "correct": 8,
+        "total": 10
+      }
+    },
+    "E": {
+      "OWNER": {
+        "correct": 1,
+        "total": 10
+      },
+      "SHOP": {
+        "correct": 2,
+        "total": 10
+      }
+    }
+  },
+  "semanticOutcomes": {
+    "B": {
+      "OWNER": {
+        "correct": 8,
+        "total": 10
+      },
+      "SHOP": {
+        "correct": 8,
+        "total": 10
+      }
+    },
+    "D": {
+      "OWNER": {
+        "correct": 8,
+        "total": 10
+      },
+      "SHOP": {
+        "correct": 8,
+        "total": 10
+      }
+    },
+    "E": {
+      "OWNER": {
+        "correct": 1,
+        "total": 10
+      },
+      "SHOP": {
+        "correct": 1,
+        "total": 10
+      }
+    }
+  },
+  "criticalFailures": [
+    "transfer/normal/OWNER/A4",
+    "transfer/normal/SHOP/A4",
+    "transfer/supplied/OWNER/A4",
+    "transfer/supplied/SHOP/A4",
+    "panel/OWNER/risk-support",
+    "panel/SHOP/risk-support"
+  ],
+  "blindThresholdMet": false,
+  "matchesLexicalControls": false,
+  "matchesSemanticControls": false,
+  "matchesBestControl": false,
+  "localGatePassed": false
+}

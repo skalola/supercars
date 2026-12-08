@@ -1,7 +1,7 @@
 import { reference } from "./mechanical-measurement-evidence";
 
 export const cylinderLeakPaths = [
-  { outlet: /\b(?:intake|inlet|throttle body|airbox)\b/, label: "intake valve sealing",
+  { outlet: /\b(?:intake|inlet|throttle (?:body|opening|bore)|airbox)\b/, label: "intake valve sealing",
     interpretation: "Air reaching the intake directs attention to the intake valve and its seat." },
   { outlet: /\b(?:exhaust(?: port| pipe)?|tailpipe|muffler)\b/, label: "exhaust valve sealing",
     interpretation: "Air reaching the exhaust directs attention to the exhaust valve and its seat." },

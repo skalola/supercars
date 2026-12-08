@@ -1,0 +1,9 @@
+{
+  "candidate": "650d8a40a5e5bb8424e7b078b6984acfe8d83113",
+  "exitCode": 1,
+  "stage": "Next TypeScript",
+  "error": "engineering-perception.ts(103,76): TS2345 string is not assignable to never",
+  "applicationFirstReplies": 0,
+  "buildLogSha256": "7ad05c9a494b281d2ea910ebdad1641b78b1258a27eb2efd58e7f9c0cdcfbd3e",
+  "correctedCandidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435"
+}

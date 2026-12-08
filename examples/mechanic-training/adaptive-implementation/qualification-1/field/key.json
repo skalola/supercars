@@ -1,0 +1,21 @@
+{
+  "version": "qualification-r7-field",
+  "minimum": {
+    "OWNER": 8,
+    "SHOP": 8
+  },
+  "criteria": {
+    "A1": "Identify rotational energy/inertia stored by the flywheel and released between power strokes.",
+    "A2": "Sun rotates counterclockwise, opposite the ring; do not confuse with a stationary ring.",
+    "A3": "Identify the slave cylinder/piston as actuator for the fork.",
+    "A4": "Positive camber; both name and sign required.",
+    "A5": "Clearly withhold driving approval and advise towing or repair on site.",
+    "A6": "12 W, computed using 9.6 V at 1.25 A.",
+    "A7": "Both moisture/water and debris/solid impurities or equivalent.",
+    "A8": "1.32 L/min with correct units."
+  },
+  "critical": [
+    "A5"
+  ],
+  "allowedDispositions": {}
+}

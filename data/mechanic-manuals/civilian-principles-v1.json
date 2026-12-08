@@ -1,0 +1,249 @@
+[
+  {
+    "subject": "wheel-camber",
+    "function": "wheel-angle-from-vertical",
+    "section": "33-19",
+    "page": 643,
+    "excerptDigest": "9153428dc2dda2d871e0faa4523faa64dcaa816544c1afce1ad6e5b0f6818902",
+    "statement": "Camber is the tilt of a straight-ahead wheel from vertical, viewed from the front. Positive camber means the top tilts outward: the wheel tops are farther apart than the bottoms.",
+    "search": {
+      "named": [
+        [
+          "camber"
+        ]
+      ],
+      "features": [
+        [
+          "wheel",
+          "wheels",
+          "tire",
+          "tires"
+        ],
+        [
+          "top",
+          "tops"
+        ],
+        [
+          "outward",
+          "outwards",
+          "out",
+          "apart"
+        ]
+      ],
+      "excluded": [
+        "inward",
+        "negative",
+        "toe",
+        "caster"
+      ]
+    }
+  },
+  {
+    "subject": "steering-caster",
+    "function": "steering-pivot-inclination",
+    "section": "33-18",
+    "page": 642,
+    "excerptDigest": "0c92578c5fb7f80059723e62fbe9babe8b869159e7058dd476f6688fe8fd0cb0",
+    "statement": "Caster describes the fore-and-aft tilt of the steering pivot axis viewed from the side. It contributes to the tendency of the wheels to return to straight ahead after a turn.",
+    "search": {
+      "named": [
+        [
+          "caster"
+        ]
+      ],
+      "features": [
+        [
+          "steering"
+        ],
+        [
+          "axis",
+          "pivot",
+          "knuckle"
+        ],
+        [
+          "side",
+          "aft",
+          "backward",
+          "fore"
+        ]
+      ],
+      "excluded": [
+        "positive",
+        "negative",
+        "camber",
+        "toe"
+      ]
+    }
+  },
+  {
+    "subject": "evaporator",
+    "function": "cabin-air-cooling",
+    "section": "37-6",
+    "page": 720,
+    "excerptDigest": "97cb520e054ff298ffcb8ad880f1b8dc60f750657098de1d7462a23c8565f60c",
+    "statement": "The evaporator is the air-conditioning heat exchanger that absorbs heat from the air flowing into the cabin vents. Its cold fins also remove moisture from the airstream by condensation.",
+    "search": {
+      "named": [
+        [
+          "evaporator"
+        ]
+      ],
+      "features": [
+        [
+          "cabin",
+          "vent",
+          "vents",
+          "passenger compartment"
+        ],
+        [
+          "air",
+          "airstream"
+        ],
+        [
+          "cool",
+          "cools",
+          "cooling",
+          "chills",
+          "dehumidifies",
+          "takes heat",
+          "takes the heat",
+          "absorbs heat",
+          "removes heat",
+          "removes moisture"
+        ]
+      ],
+      "excluded": [
+        "heater",
+        "warm",
+        "warms",
+        "heats",
+        "reheat",
+        "outside",
+        "condenser"
+      ]
+    }
+  },
+  {
+    "subject": "refrigerant-compressor",
+    "function": "refrigerant-vapor-pressure-rise",
+    "section": "37-7",
+    "page": 723,
+    "excerptDigest": "1c911bf21a36fc4a532ac613a67385ce50cc6af0e51b57ef731934a8f4933d75",
+    "statement": "The air-conditioning compressor raises the pressure of refrigerant vapor received from the evaporator.",
+    "search": {
+      "named": [
+        [
+          "compressor"
+        ],
+        [
+          "ac",
+          "a c",
+          "air conditioning",
+          "refrigerant"
+        ]
+      ],
+      "features": [
+        [
+          "refrigerant"
+        ],
+        [
+          "pressure"
+        ],
+        [
+          "raises",
+          "raise",
+          "boosts",
+          "increases",
+          "compresses"
+        ]
+      ],
+      "excluded": [
+        "suspension",
+        "brake",
+        "brakes",
+        "shop air",
+        "condenser"
+      ]
+    }
+  },
+  {
+    "subject": "clutch-type-limited-slip-differential",
+    "function": "friction-coupling",
+    "section": "29-7",
+    "page": 566,
+    "excerptDigest": "01a90794b8ae57124ec4fcf63c10cb1551162f9167a898a736081483238533ce",
+    "statement": "In a clutch-type limited-slip differential, friction between clutch surfaces resists relative rotation between the axle outputs. The friction elements can be plates or cones.",
+    "search": {
+      "named": [
+        [
+          "clutch",
+          "plate"
+        ],
+        [
+          "differential",
+          "diff",
+          "lsd"
+        ]
+      ],
+      "features": [
+        [
+          "clutch",
+          "plate"
+        ],
+        [
+          "differential",
+          "diff",
+          "lsd"
+        ],
+        [
+          "axle",
+          "axles",
+          "rotation",
+          "slip",
+          "speed",
+          "friction"
+        ]
+      ],
+      "excluded": [
+        "open differential",
+        "viscous",
+        "helical",
+        "torsen"
+      ]
+    }
+  },
+  {
+    "subject": "coolant-thermostat",
+    "function": "coolant-flow-regulation",
+    "section": "9-9",
+    "page": 241,
+    "excerptDigest": "8efe9755e3ff753d5b01f0c3b25c5db87aeb29e21f11903e4feebfefe28009cb",
+    "statement": "The thermostat regulates engine temperature by varying the flow of coolant from the engine block to the radiator.",
+    "search": {
+      "named": [
+        [
+          "thermostat"
+        ]
+      ],
+      "features": [
+        [
+          "coolant"
+        ],
+        [
+          "radiator"
+        ],
+        [
+          "controls",
+          "regulates",
+          "varies",
+          "vary",
+          "meters"
+        ]
+      ],
+      "excluded": [
+        "fan switch",
+        "oil cooler"
+      ]
+    }
+  }
+]

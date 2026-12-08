@@ -1,8 +1,9 @@
+import type { z } from "zod";
+import type { vehicleResolutionRequestSchema } from "./request-schema";
+
 export const VEHICLE_RESOLUTION_CONTRACT_VERSION = "1.0.0" as const;
 
-export type VehicleResolutionRequest =
-  | { mode: "MODEL"; make: string; model: string; year?: number; variant?: string }
-  | { mode: "VIN"; vin: string };
+export type VehicleResolutionRequest = z.infer<typeof vehicleResolutionRequestSchema>;
 
 export type VehicleResolutionEvidence = {
   id: string;

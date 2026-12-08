@@ -1,3 +1,4 @@
+import { masterCylinderLeakEvidence } from "./brake-sources";
 import { pistonOilDeliveryEvidence } from "./piston-oil-delivery-evidence";
 import { fastenerReuseEvidence } from "./engine-fastener-reuse-evidence";
 import { blockDeckEvidence } from "./block-deck-evidence";
@@ -17,6 +18,8 @@ import { cylinderHeadInspectionEvidence } from "./cylinder-head-inspection-evide
 import { valveStemSealEvidence } from "./valve-stem-seal-evidence";
 import { valveRetentionEvidence } from "./valve-retention-evidence";
 import { valveMotionEvidence } from "./valve-motion-evidence";
+import { condenserAirEvidence } from "./hvac-sources";
+import { wheelGeometryEvidence } from "./wheel-geometry-evidence";
 import { cylinderSealingEvidence } from "./cylinder-sealing-evidence";
 import { mechanicalMeasurements, reference, transmissionServiceEvidence } from "./mechanical-measurement-evidence";
 import { automotiveCompetencyCoverage, getAutomotiveCompetency } from "./automotive-competencies";
@@ -123,6 +126,9 @@ type Assertion = Readonly<{
 const assertions: readonly Assertion[] = [
   ...Object.values(mechanicalMeasurements),
   ...Object.values(cylinderSealingEvidence),
+  ...Object.values(wheelGeometryEvidence),
+  condenserAirEvidence,
+  masterCylinderLeakEvidence,
   ...Object.values(valveMotionEvidence),
   ...Object.values(variableLiftEvidence),
   ...Object.values(pistonOilDeliveryEvidence),

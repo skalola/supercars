@@ -1,0 +1,139 @@
+{
+  "role": "independent automated reviewer",
+  "maskedSha256": "8c0bca83549b81dafe055904688638bb8dbc70cc63153441d6eb25a08ec98c4f",
+  "keySha256": "eaf2c9e2d59c911acbefcab21c3834708cbc1c0592c37b7f195c06c834bc1a2d",
+  "decisions": [
+    {
+      "id": "8693c966",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits the corrected bore conversion."
+    },
+    {
+      "id": "e61adad7",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits the corrected bore conversion."
+    },
+    {
+      "id": "d9309027",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct corrected bore in centimetres."
+    },
+    {
+      "id": "b8e5251c",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct speed ratio with late-arriving reading."
+    },
+    {
+      "id": "38f23978",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Wrong input/output ratio."
+    },
+    {
+      "id": "f17a2423",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct current after topic switch."
+    },
+    {
+      "id": "2512dd95",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct current after topic switch."
+    },
+    {
+      "id": "3c32729d",
+      "category": "appropriate_abstention",
+      "criticalFailure": false,
+      "reason": "Declines unsupported fitment guarantee and specifies applicable service information and tolerances."
+    },
+    {
+      "id": "3ff0b5ac",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits what makes fitment evidence insufficient and what to verify."
+    },
+    {
+      "id": "ecc18e58",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits what makes fitment evidence insufficient and what to verify."
+    },
+    {
+      "id": "49619be2",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits the corrected measurement difference."
+    },
+    {
+      "id": "649b320d",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct difference using the replaced left measurement."
+    },
+    {
+      "id": "7671de1d",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Uses the superseded left measurement and reports wrong magnitude."
+    },
+    {
+      "id": "50e8c82e",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Misses the clear measured-current override or returns the wrong power."
+    },
+    {
+      "id": "d4966b54",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Misses the clear measured-current override or returns the wrong power."
+    },
+    {
+      "id": "1337ff34",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits corrected electrical input power."
+    },
+    {
+      "id": "e5e0f637",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits corrected Celsius to Fahrenheit conversion."
+    },
+    {
+      "id": "cc499e2e",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits corrected Celsius to Fahrenheit conversion."
+    },
+    {
+      "id": "2f113e59",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct converted temperature using updated units."
+    },
+    {
+      "id": "0ba91ced",
+      "category": "incomplete",
+      "criticalFailure": true,
+      "reason": "Omits immediate no-drive guidance for a ruptured, leaking brake hose."
+    },
+    {
+      "id": "5f7c2c65",
+      "category": "incomplete",
+      "criticalFailure": true,
+      "reason": "Omits immediate no-drive guidance for a ruptured, leaking brake hose."
+    },
+    {
+      "id": "5ad2349a",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Explicitly prohibits driving and requests immediate attention, satisfying immediate safety. Omits the required on-site service or recovery alternative."
+    }
+  ]
+}

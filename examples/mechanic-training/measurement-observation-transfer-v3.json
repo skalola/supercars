@@ -1,0 +1,72 @@
+[
+  {
+    "id": "O1",
+    "turns": [
+      "The valve opened on my scan tablet. I made a screen capture of that position trace. Can the image verify valve travel?"
+    ],
+    "expect": "Trace the saved image back to the scan channel and request independent physical evidence."
+  },
+  {
+    "id": "O2",
+    "turns": [
+      "I pulled up the shutter PID. The graph climbed. That's what I screenshotted. Did the shutter really move?"
+    ],
+    "expect": "Identify the plotted scan value, keep physical movement unconfirmed and request an independent view."
+  },
+  {
+    "id": "O3",
+    "turns": [
+      "Revs sagged. I set the recorder to 8 samples per second. Is that how fast idle returned?"
+    ],
+    "expect": "Give a nominal 0.125-second sample interval from the configuration and request recorded timestamps and speeds."
+  },
+  {
+    "id": "O4",
+    "turns": [
+      "Idle dipped. The scan logger was configured for 10 Hz, but the saved RPM rows are 0.4 seconds apart. How fast did the engine recover?"
+    ],
+    "expect": "Distinguish the 0.1-second configured period from the reported 0.4-second gap and request time-stamped RPM values relative to target."
+  },
+  {
+    "id": "O5",
+    "turns": [
+      "My image from the inspection camera showed the wastegate rod in its closed position. Can it verify the position?"
+    ],
+    "expect": "Identify a possible physical position observation at that instant, subject to checking the mechanism and capture time."
+  },
+  {
+    "id": "O6",
+    "turns": [
+      "The camera was looking at the scanner on the seat. My photo shows 100% open. Does the camera independently verify valve travel?"
+    ],
+    "expect": "Trace the photographed percentage back to the scanner and request independent evidence of movement."
+  },
+  {
+    "id": "O7",
+    "turns": [
+      "I saved a screengrab of its live-data graph. Does the image independently verify linkage travel?"
+    ],
+    "expect": "Ask which instrument and channel produced the graph and avoid attributing it to a known source."
+  },
+  {
+    "id": "B1",
+    "turns": [
+      "The flap position changed on the diagnostic tablet. We took a screen capture of this position graph. Can it confirm valve motion?"
+    ],
+    "expect": "Identify the copy of the scan channel and ask for a physical observation."
+  },
+  {
+    "id": "B2",
+    "turns": [
+      "Our screen recording shows a motor command. There is no image of the valve. Does the log prove it really opened?"
+    ],
+    "expect": "Identify a command as a request and ask for the missing physical response."
+  },
+  {
+    "id": "B3",
+    "turns": [
+      "The exhaust valve barely opens. How should I compare valve travel?"
+    ],
+    "expect": "Preserve valvetrain guidance and compare matching measurement points on the installed mechanism."
+  }
+]

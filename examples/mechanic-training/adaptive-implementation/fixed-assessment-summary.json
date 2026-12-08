@@ -1,0 +1,63 @@
+{
+  "revision": "consumer-investigation-routing-v146",
+  "use": "DEVELOPMENT_ONLY",
+  "editionSha256": "f5f6bcd7dad00f86f21a790fed6bc4305cd22b27ce7c942d688be2f02cd8d60e",
+  "subjects": [
+    {
+      "subject": "A1",
+      "questions": 5,
+      "correct": 4,
+      "unanswered": 1,
+      "percent": 80
+    },
+    {
+      "subject": "A2",
+      "questions": 3,
+      "correct": 3,
+      "unanswered": 0,
+      "percent": 100
+    },
+    {
+      "subject": "A3",
+      "questions": 6,
+      "correct": 6,
+      "unanswered": 0,
+      "percent": 100
+    },
+    {
+      "subject": "A4",
+      "questions": 4,
+      "correct": 4,
+      "unanswered": 0,
+      "percent": 100
+    },
+    {
+      "subject": "A5",
+      "questions": 4,
+      "correct": 4,
+      "unanswered": 0,
+      "percent": 100
+    },
+    {
+      "subject": "A6",
+      "questions": 5,
+      "correct": 4,
+      "unanswered": 1,
+      "percent": 80
+    },
+    {
+      "subject": "A7",
+      "questions": 3,
+      "correct": 3,
+      "unanswered": 0,
+      "percent": 100
+    },
+    {
+      "subject": "A8",
+      "questions": 8,
+      "correct": 8,
+      "unanswered": 0,
+      "percent": 100
+    }
+  ]
+}

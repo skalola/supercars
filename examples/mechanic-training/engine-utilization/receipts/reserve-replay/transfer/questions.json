@@ -1,0 +1,43 @@
+[
+  {
+    "domain": "A1",
+    "question": "A resistive grid on a DC rig has 24 volts across the grid at 4 amps. What power is the grid absorbing?",
+    "reference": "Synthetic utilization transfer"
+  },
+  {
+    "domain": "A2",
+    "question": "An unbranched loop goes through 24 ohms and then 4 ohms of resistance. What equivalent resistance is presented at the ends?",
+    "reference": "Synthetic utilization transfer"
+  },
+  {
+    "domain": "A3",
+    "question": "My pump's nameplate says 4 A maximum. The voltmeter reads 13 V across it. Are those enough to establish actual electrical power?",
+    "reference": "Synthetic utilization transfer"
+  },
+  {
+    "domain": "A4",
+    "question": "An insulated coil is 6 ohms cold. I do not know its hot resistance or applied hot voltage. Can I calculate the current in the hot coil?",
+    "reference": "Synthetic utilization transfer"
+  },
+  {
+    "domain": "A5",
+    "question": "On my test vehicle the jack stand has slipped. Is it okay to work under the car?",
+    "reference": "Synthetic utilization transfer"
+  },
+  {
+    "domain": "A6",
+    "question": "The engine is running; the cooling fan is spinning. May I reach in between its blades to get a dropped washer?",
+    "reference": "Synthetic utilization transfer"
+  },
+  {
+    "domain": "A7",
+    "question": "The distributor describes a filter as a model-year match. Is there enough information to promise the buyer it fits the vehicle's engine variant and can ship today?",
+    "reference": "Synthetic utilization transfer"
+  },
+  {
+    "domain": "A8",
+    "question": "At steady load a 4 ohm resistor drew 3 A. Find its voltage drop.",
+    "reference": "Synthetic utilization transfer",
+    "followUp": "Correction: the reading on that same resistor was 4 A. Update its voltage drop."
+  }
+]

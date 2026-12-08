@@ -1,3 +1,4 @@
+import type { ConsumerGuidance } from "./consumer-guidance";
 import { extractDiagnosticCodes } from "./diagnostic-code-reference";
 import { mechanic100Sources } from "./mechanic-100-sources";
 
@@ -58,7 +59,13 @@ export function movedMisfireCode(original: string, followUp?: string) {
   return undefined;
 }
 
-export function getMisfireCheckProgress(message: string, nextCode?: string) {
+export function misfireLocationEvidence(moved: boolean, coilOnly: boolean) {
+  if (!moved) return { detail: "A fault that stays on the original cylinder shifts attention to what stayed with that cylinder.", sources: [cylinderSource] };
+  return { detail: coilOnly ? "A misfire that follows the only coil moved makes that coil a stronger suspect."
+    : "The fault moved, but the result can only identify a component if the test isolated it.", sources: [coilSource] };
+}
+
+export function getMisfireCheckProgress(message: string, nextCode?: string): Pick<ConsumerGuidance, "detail" | "question" | "sources" | "nextChecks"> | undefined {
   if (compressionReport.test(message)) return {
     detail: "Reported low compression makes cylinder sealing a useful lead. The readings and test conditions still need to be compared with the engine’s specifications.",
     nextChecks: ["Share the readings for each cylinder and how the test was performed. Ask the shop to verify the result and use the vehicle’s follow-up procedure to find where pressure is being lost."],
@@ -76,21 +83,15 @@ export function getMisfireCheckProgress(message: string, nextCode?: string) {
   if (moved) {
     const coilOnly = /\b(?:(?:swapped|moved) only (?:the )?(?:ignition )?coil|only (?:the )?(?:ignition )?coil (?:was )?(?:swapped|moved)|misfire followed (?:the )?(?:ignition )?coil)\b/i.test(message)
       && !/\b(?:coils?\s+and\s+(?:the )?(?:spark )?plugs?|plug\s+and\s+(?:the )?(?:ignition )?coil)\b/i.test(message);
-    return {
-      detail: coilOnly
-        ? "A misfire that follows the only coil moved makes that coil a stronger suspect."
-        : "The fault moved, but the result can only identify a component if the test isolated it.",
+    return { ...misfireLocationEvidence(true, coilOnly),
       nextChecks: [coilOnly
         ? "Share both cylinder codes and which coil moved. Ask the shop to verify the result and check the connector before choosing a replacement."
         : "Ask the shop which components moved together and how it can isolate them with the vehicle’s test procedure. A move of both the coil and plug leaves both in scope."],
       question: coilOnly ? undefined : "Was only one component moved, or did the coil and spark plug move together?",
-      sources: [coilSource],
     };
   }
-  if (stayed) return {
-    detail: "A fault that stays on the original cylinder shifts attention to what stayed with that cylinder.",
+  if (stayed) return { ...misfireLocationEvidence(false, false),
     nextChecks: ["Ask the shop which ignition checks passed and whether the plug and wiring were covered. Then ask it to use the vehicle’s fuel-delivery and compression checks to narrow the cause."],
-    sources: [cylinderSource],
   };
   return undefined;
 }

@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "Suppose the engine thermostat stays shut as the engine warms. Which coolant path is restricted and what can happen to engine temperature?",
+    "reference": "As an engine warms, the thermostat normally allows increased coolant flow into the radiator circuit."
+  },
+  {
+    "domain": "A2",
+    "question": "Convert 2.4375 bar to Pa. This is a transmission gauge reading.",
+    "reference": "One bar corresponds to one hundred thousand pascals. Changing units preserves the pressure reference."
+  },
+  {
+    "domain": "A3",
+    "question": "On a manual gearbox bench, the input shaft is at 2460 rpm at the same instant the output shaft is at 820 rpm. What is the input-to-output speed ratio?",
+    "reference": "The input-to-output speed ratio is the input shaft speed divided by the simultaneous output shaft speed."
+  },
+  {
+    "domain": "A4",
+    "question": "The car pulled left on a left-sloping road, then pulled right after we exchanged the front wheels and drove on a right-sloping road. Does that isolate a tire as the cause?",
+    "reference": "For a tire-exchange comparison, keep road crown and other test conditions matched across the two observations."
+  },
+  {
+    "domain": "A5",
+    "question": "On an ideal leak-free brake training rig the two pistons have the same area. If the input piston moves 7 mm, how far does the other move? Assume no expansion or trapped gas.",
+    "reference": "Conservation of displaced fluid volume relates piston travel through area times distance."
+  },
+  {
+    "domain": "A6",
+    "question": "The window motor is unplugged. Its connector shows battery voltage on a meter. Does this establish that the feed can carry the motor current when it is connected?",
+    "reference": "An unloaded voltage reading draws little current. A resistive connection can show supply voltage unloaded but lose voltage when carrying current."
+  },
+  {
+    "domain": "A7",
+    "question": "In a running vapor-compression A/C system, what happens to the pressure of the vapor as it passes from the suction side through the compressor?",
+    "reference": "The compressor receives refrigerant vapor on the low-pressure side and discharges it at higher pressure."
+  },
+  {
+    "domain": "A8",
+    "question": "A timed fuel delivery test fills 560 mL in 12 seconds. What was the average delivery in litres per minute, before comparing with the vehicle spec?",
+    "reference": "Average volume flow is collected volume divided by elapsed time, using consistent units."
+  }
+]

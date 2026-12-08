@@ -1,0 +1,48 @@
+[
+  {
+    "target": "torque",
+    "inputs": [
+      "area",
+      "length",
+      "pressure"
+    ],
+    "revisions": [
+      "perpendicular-moment/scd-physical-equations-1/1/2e",
+      "piston-force/scd-physical-equations-1/1/2e"
+    ],
+    "steps": [
+      {
+        "relation": "piston-force",
+        "target": "force"
+      },
+      {
+        "relation": "perpendicular-moment",
+        "target": "torque"
+      }
+    ],
+    "verifiedMissing": [
+      "area"
+    ]
+  },
+  {
+    "target": "power",
+    "inputs": [
+      "current",
+      "resistance"
+    ],
+    "revisions": [
+      "dc-power/scd-physical-equations-1/1/2e",
+      "ohmic-branch/scd-physical-equations-1/1/2e"
+    ],
+    "steps": [
+      {
+        "relation": "ohmic-branch",
+        "target": "voltage"
+      },
+      {
+        "relation": "dc-power",
+        "target": "power"
+      }
+    ]
+  }
+]

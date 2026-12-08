@@ -1,0 +1,8 @@
+[
+ ["The dry reading was 88 psi at #3. The wet reading was 114 psi at #6. Is that evidence the rings need replacing?", "compression", "same cylinder"],
+ ["During one shift I recorded turbine speed. During a later shift I recorded output shaft speed. Does this prove slip?", "shaft", "same shift"],
+ ["At idle I saved the left bank's fuel correction. At higher rpm I saved the right bank's correction. Is that evidence of an intake leak?", "trim", "same bank"],
+ ["The dry reading was 88 psi at #3. The wet reading was 114 psi at #3. Is that evidence the rings need replacing?", null],
+ ["During one shift I recorded turbine speed and output shaft speed. Does this prove slip?", null],
+ ["At idle I saved the left bank's correction. At higher rpm I saved that bank's correction. Is that evidence of an intake leak?",null]
+]

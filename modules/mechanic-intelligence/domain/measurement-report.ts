@@ -28,7 +28,19 @@ export function measurementStatements(text: string) {
 
 // Multiple-choice alternatives are possible answers, never inspection findings.
 export function measurementQuestionStem(text: string) {
-  return text.split(/(?:^|\s)A[.)]\s+(?=[\s\S]*?\sB[.)]\s)/i)[0];
+  // In "logger A. ... logger B." the letters identify instruments. Preserve
+  // those sentences while still removing any answer choices that follow.
+  const choices = /(?:^|\s)A[.)]\s+(?=[\s\S]*?\sB[.)]\s)/gi;
+  for (const match of text.matchAll(choices)) {
+    const stem = text.slice(0, match.index);
+    // A period following the unit in "20 A." ends a measurement sentence.
+    // Likewise "logger A." names an instrument. Neither starts a choice list.
+    if (match[0].includes(".") && /(?:\d|\b(?:logger|recorder|clock|channel|sensor|instrument|scope))\s*$/i.test(stem)) continue;
+    // A standalone labeled list can explicitly report measurements, with no question.
+    if (!stem.trim() && !text.includes("?") && /\b(?:were|are) (?:both )?(?:measured|recorded|observed)\b/i.test(text)) continue;
+    return stem;
+  }
+  return text;
 }
 
 export const measurementQuestionStart = /^(?:can|could|does|will|would|is|are|should|what|why|where|which|how)\b/i;

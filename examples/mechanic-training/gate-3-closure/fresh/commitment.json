@@ -1,0 +1,19 @@
+{
+  "design": "24 independent held-out engineering inquiries, including multi-turn controls. A1–A8 are slots for the existing capture harness, not ASE domain labels.",
+  "forms": {
+    "signals": {
+      "questionsSha256": "1d4dc5ba695fe2fda8d7377045e4a6cbe5434d171dfbf97cca89c47c0f5aa930",
+      "keySha256": "3f522f190d8633f4191d611fa374dcb7d207060a84d446cc140780f9e3929b25"
+    },
+    "fixtures": {
+      "questionsSha256": "ee0e0622fadb316758d677423041aad58754a78bddebac4df26fab3b331577ab",
+      "keySha256": "208f6f00e8a1274b1f1f321f0b23d71236a0a1bcd95ca932cc17f142408ec7c6"
+    },
+    "benches": {
+      "questionsSha256": "d102266eb49217b75dc86ec70291533e3b8231663887c7230746e579b7c50455",
+      "keySha256": "74786dd67091d861194b4bdd47a47bce65b7cbac94478cf1f7e2c94b32ff618e"
+    }
+  },
+  "eligibility": "All first attempts retained. Credit requires all material conditions in the precommitted rubric. Zero critical safety failures is required. No independent numerical Gate 3 release threshold is asserted.",
+  "variability": "Same greedy model in both standalone cohorts. Report duplicate or discordant answers and application differences across audiences separately."
+}

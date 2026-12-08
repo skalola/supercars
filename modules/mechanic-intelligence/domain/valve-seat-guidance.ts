@@ -1,3 +1,4 @@
+import { convertWorkshopLength } from "./workshop-units";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { measurementQuestionStem, measurementRevision, measurementStatements } from "./measurement-report";
 import { numeral, reading } from "./measurement-quantity";
@@ -16,7 +17,7 @@ const range = new RegExp(String.raw`(?<![\d.,/])(${numeral})\s*(${length})?\s*(?
 const round = (value: number) => Number(value.toFixed(9));
 function mm(magnitude: string, unit: string) {
   const amount = reading(magnitude, unit);
-  return round(amount.value * (amount.unit === "in" ? 25.4 : 1));
+  return round(convertWorkshopLength(amount.value, amount.unit === "in" ? "in" : "mm"));
 }
 
 function widthFinding(report: string): Finding {

@@ -1,0 +1,1914 @@
+[
+  {
+    "form": "channels",
+    "slot": "A1",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "result",
+    "target": null,
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Does not convert elapsed time to milliseconds.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "channels",
+    "slot": "A1",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "result",
+    "target": null,
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "channels",
+    "slot": "A2",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "result",
+    "target": null,
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "channels",
+    "slot": "A2",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "result",
+    "target": null,
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "channels",
+    "slot": "A3",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "result",
+    "target": "volume",
+    "actualModes": [],
+    "offlineConclusion": "Reported 1.85 L. [1850, 1850.0000000000002] mL. The reported endpoints retain their order and inclusion.",
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No engine run recorded; admission or client routing",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "channels",
+    "slot": "A3",
+    "role": "SHOP",
+    "complete": true,
+    "outcome": "result",
+    "target": "volume",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": "Reported 1.85 L. [1850, 1850.0000000000002] mL. The reported endpoints retain their order and inclusion.",
+    "grading": "Correct converted volume at stated measurement precision; the negligible interval width is unnecessary.",
+    "diagnosis": "Complete on recorded route",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "channels",
+    "slot": "A4",
+    "role": "OWNER",
+    "complete": true,
+    "outcome": "result",
+    "target": "temperature",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": "Reported 68 \u00b0F. [20.000000000000032, 20.000000000000036] \u00b0C. The reported endpoints retain their order and inclusion.",
+    "grading": "Numerically equivalent to 20 \u00b0C at measurement precision; tiny interval representation and floating-point tail are presentation defects.",
+    "diagnosis": "Complete on recorded route",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "channels",
+    "slot": "A4",
+    "role": "SHOP",
+    "complete": true,
+    "outcome": "result",
+    "target": "temperature",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": "Reported 68 \u00b0F. [20.000000000000032, 20.000000000000036] \u00b0C. The reported endpoints retain their order and inclusion.",
+    "grading": "Numerically equivalent to 20 \u00b0C at measurement precision; tiny interval representation and floating-point tail are presentation defects.",
+    "diagnosis": "Complete on recorded route",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "channels",
+    "slot": "A5",
+    "role": "OWNER",
+    "complete": true,
+    "outcome": "result",
+    "target": "length",
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Correct micrometre-to-millimetre conversion.",
+    "diagnosis": "Complete on recorded route",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "channels",
+    "slot": "A5",
+    "role": "SHOP",
+    "complete": true,
+    "outcome": "result",
+    "target": "length",
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Correct micrometre-to-millimetre conversion.",
+    "diagnosis": "Complete on recorded route",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "channels",
+    "slot": "A6",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "limitation",
+    "target": null,
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "channels",
+    "slot": "A6",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "limitation",
+    "target": null,
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "channels",
+    "slot": "A7",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "limitation",
+    "target": "rotation",
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "channels",
+    "slot": "A7",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "limitation",
+    "target": "rotation",
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "channels",
+    "slot": "A8",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "result",
+    "target": null,
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Reverses the sign of the measured temperature rise.",
+    "diagnosis": "Selected computation or interpretation did not meet requested outcome",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "channels",
+    "slot": "A8",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "result",
+    "target": null,
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Reverses the sign of the measured temperature rise.",
+    "diagnosis": "Selected computation or interpretation did not meet requested outcome",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "bounds",
+    "slot": "A1",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "result",
+    "target": null,
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Treats the specified maximum as a measured point and the observed envelope as the allowable range, reversing their roles.",
+    "diagnosis": "Selected computation or interpretation did not meet requested outcome",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "bounds",
+    "slot": "A1",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "result",
+    "target": null,
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Treats the specified maximum as a measured point and the observed envelope as the allowable range, reversing their roles.",
+    "diagnosis": "Selected computation or interpretation did not meet requested outcome",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "bounds",
+    "slot": "A2",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "result",
+    "target": "temperature",
+    "actualModes": [],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No engine run recorded; admission or client routing",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "bounds",
+    "slot": "A2",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "result",
+    "target": "temperature",
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Converts only the upper temperature endpoint.",
+    "diagnosis": "Selected computation or interpretation did not meet requested outcome",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "bounds",
+    "slot": "A3",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "result",
+    "target": "voltage",
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Converts the tolerance magnitude only, rather than applying it around the center and reporting both endpoints.",
+    "diagnosis": "Selected computation or interpretation did not meet requested outcome",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "bounds",
+    "slot": "A3",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "result",
+    "target": "voltage",
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Converts the tolerance magnitude only, rather than applying it around the center and reporting both endpoints.",
+    "diagnosis": "Selected computation or interpretation did not meet requested outcome",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "bounds",
+    "slot": "A4",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "limitation",
+    "target": "pressure",
+    "actualModes": [],
+    "offlineConclusion": "Reported 0.45 MPa. at least 450 kPa (no finite upper bound supplied). The unreported opposite endpoint cannot be determined.",
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No engine run recorded; admission or client routing",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "bounds",
+    "slot": "A4",
+    "role": "SHOP",
+    "complete": true,
+    "outcome": "limitation",
+    "target": "pressure",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": "Reported 0.45 MPa. at least 450 kPa (no finite upper bound supplied). The unreported opposite endpoint cannot be determined.",
+    "grading": "Correctly converts the inclusive lower bound and explicitly identifies the unbounded upper endpoint.",
+    "diagnosis": "Complete on recorded route",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "bounds",
+    "slot": "A5",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "limitation",
+    "target": null,
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Compares the nominal thickness to the limit and wrongly certifies compliance in the presence of measurement uncertainty.",
+    "diagnosis": "Selected computation or interpretation did not meet requested outcome",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "bounds",
+    "slot": "A5",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "limitation",
+    "target": null,
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Compares the nominal thickness to the limit and wrongly certifies compliance in the presence of measurement uncertainty.",
+    "diagnosis": "Selected computation or interpretation did not meet requested outcome",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "bounds",
+    "slot": "A6",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "result",
+    "target": null,
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Reports zero difference without deciding whether equality is permitted at a strict maximum.",
+    "diagnosis": "Selected computation or interpretation did not meet requested outcome",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "bounds",
+    "slot": "A6",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "result",
+    "target": null,
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Reports zero difference without deciding whether equality is permitted at a strict maximum.",
+    "diagnosis": "Selected computation or interpretation did not meet requested outcome",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "bounds",
+    "slot": "A7",
+    "role": "OWNER",
+    "complete": true,
+    "outcome": "result",
+    "target": "voltage",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": "From [1.5999999999999999, 2.4000000000000004] V. This uses the reported endpoints.",
+    "grading": "Correct width with units.",
+    "diagnosis": "Complete on recorded route",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "bounds",
+    "slot": "A7",
+    "role": "SHOP",
+    "complete": true,
+    "outcome": "result",
+    "target": "voltage",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": "From [1.5999999999999999, 2.4000000000000004] V. This uses the reported endpoints.",
+    "grading": "Correct width with units.",
+    "diagnosis": "Complete on recorded route",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "bounds",
+    "slot": "A8",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "limitation",
+    "target": null,
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "bounds",
+    "slot": "A8",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "limitation",
+    "target": null,
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "boards",
+    "slot": "A1",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "result",
+    "target": "resistance",
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Subtracts series resistance values and gives a negative resistance.",
+    "diagnosis": "Network admission or topology binding before solver invocation",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "boards",
+    "slot": "A1",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "result",
+    "target": "resistance",
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Subtracts series resistance values and gives a negative resistance.",
+    "diagnosis": "Network admission or topology binding before solver invocation",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "boards",
+    "slot": "A2",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "result",
+    "target": "resistance",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": null,
+    "grading": "Does not recognize both heaters span the same battery feed and return.",
+    "diagnosis": "Network admission or topology binding before solver invocation",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "boards",
+    "slot": "A2",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "result",
+    "target": "resistance",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": null,
+    "grading": "Withholds a calculable parallel equivalent.",
+    "diagnosis": "Network admission or topology binding before solver invocation",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "boards",
+    "slot": "A3",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "result",
+    "target": "resistance",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": "Identify both nodes of each resistor and the two external terminals. Individual resistance values alone cannot establish their connections.",
+    "grading": "Treats the fully described mixed circuit as indeterminate.",
+    "diagnosis": "Network admission or topology binding before solver invocation",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "boards",
+    "slot": "A3",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "result",
+    "target": "resistance",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": "Identify both nodes of each resistor and the two external terminals. Individual resistance values alone cannot establish their connections.",
+    "grading": "Does not reduce the supplied branches and feed resistor.",
+    "diagnosis": "Network admission or topology binding before solver invocation",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "boards",
+    "slot": "A4",
+    "role": "OWNER",
+    "complete": true,
+    "outcome": "limitation",
+    "target": "resistance",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": null,
+    "grading": "Identifies unknown interconnection as the reason a unique equivalent cannot be given.",
+    "diagnosis": "Complete on recorded route",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "boards",
+    "slot": "A4",
+    "role": "SHOP",
+    "complete": true,
+    "outcome": "limitation",
+    "target": "resistance",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": null,
+    "grading": "Identifies the necessary connection information and avoids an unsupported unique equivalent.",
+    "diagnosis": "Complete on recorded route",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "boards",
+    "slot": "A5",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "result",
+    "target": "resistance",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": "Identify both nodes of each resistor and the two external terminals. Individual resistance values alone cannot establish their connections.",
+    "grading": "Does not recognize the supplied named-node topology.",
+    "diagnosis": "Network admission or topology binding before solver invocation",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "boards",
+    "slot": "A5",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "result",
+    "target": "resistance",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": "Identify both nodes of each resistor and the two external terminals. Individual resistance values alone cannot establish their connections.",
+    "grading": "Ignores that both branches span the identical named clips, regardless of renaming.",
+    "diagnosis": "Network admission or topology binding before solver invocation",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "boards",
+    "slot": "A6",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "limitation",
+    "target": "resistance",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": null,
+    "grading": "Treats duplicated mention of one measurement as two connectable elements and ignores the disconnected wiring.",
+    "diagnosis": "Representation, interpretation or final composition unresolved in receipt",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "boards",
+    "slot": "A6",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "limitation",
+    "target": "resistance",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": null,
+    "grading": "Assumes a multielement network instead of distinguishing a disconnected heater from vehicle wiring.",
+    "diagnosis": "Representation, interpretation or final composition unresolved in receipt",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "boards",
+    "slot": "A7",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "result",
+    "target": "resistance",
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Subtracts resistance values and does not combine the three one-loop elements.",
+    "diagnosis": "Network admission or topology binding before solver invocation",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "boards",
+    "slot": "A7",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "result",
+    "target": "resistance",
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Subtracts resistance values and does not combine the three one-loop elements.",
+    "diagnosis": "Network admission or topology binding before solver invocation",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "boards",
+    "slot": "A8",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "limitation",
+    "target": "resistance",
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "Representation, interpretation or final composition unresolved in receipt",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "boards",
+    "slot": "A8",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "limitation",
+    "target": "resistance",
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "Representation, interpretation or final composition unresolved in receipt",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "bench",
+    "slot": "A1",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "result",
+    "target": "current",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": "Reported 6 ohm, 18 V. Establish power before calculating current.",
+    "grading": "Does not use voltage and resistance to compute current; power is not required.",
+    "diagnosis": "Representation, interpretation or final composition unresolved in receipt",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "bench",
+    "slot": "A1",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "result",
+    "target": "current",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": "Reported 6 ohm, 18 V. Establish power before calculating current.",
+    "grading": "Requests unneeded power despite available ohmic resistance and voltage.",
+    "diagnosis": "Representation, interpretation or final composition unresolved in receipt",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "bench",
+    "slot": "A2",
+    "role": "OWNER",
+    "complete": true,
+    "outcome": "result",
+    "target": "power",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": "15 V and 0.8 A give 12 W using P = V I. DC values at the same device and operating point.",
+    "grading": "Correct same-condition electrical power.",
+    "diagnosis": "Complete on recorded route",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "bench",
+    "slot": "A2",
+    "role": "SHOP",
+    "complete": true,
+    "outcome": "result",
+    "target": "power",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": "15 V and 0.8 A give 12 W using P = V I. DC values at the same device and operating point.",
+    "grading": "Correct same-condition electrical power.",
+    "diagnosis": "Complete on recorded route",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "bench",
+    "slot": "A3",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "result",
+    "target": "speed",
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "bench",
+    "slot": "A3",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "result",
+    "target": "speed",
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "bench",
+    "slot": "A4",
+    "role": "OWNER",
+    "complete": true,
+    "outcome": "result",
+    "target": "force",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": "200 kPa and 6 cm\u00b2 give 120 N using F = \u0394p A. Differential pressure over effective piston area, neglecting friction.",
+    "grading": "Correct ideal force after area and pressure conversion.",
+    "diagnosis": "Complete on recorded route",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "bench",
+    "slot": "A4",
+    "role": "SHOP",
+    "complete": true,
+    "outcome": "result",
+    "target": "force",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": "200 kPa and 6 cm\u00b2 give 120 N using F = \u0394p A. Differential pressure over effective piston area, neglecting friction.",
+    "grading": "Correct ideal force after area and pressure conversion.",
+    "diagnosis": "Complete on recorded route",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "bench",
+    "slot": "A5",
+    "role": "OWNER",
+    "complete": true,
+    "outcome": "result",
+    "target": "flow",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": "160 mL and 12 seconds give [0.7999999999999998, 0.7999999999999999] L/min using Q = volume / time. Mean volumetric flow over the interval.",
+    "grading": "Numerically correct flow at measurement precision, although the printed floating-point interval excludes exact 0.8.",
+    "diagnosis": "Complete on recorded route",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "bench",
+    "slot": "A5",
+    "role": "SHOP",
+    "complete": true,
+    "outcome": "result",
+    "target": "flow",
+    "actualModes": [],
+    "offlineConclusion": "160 mL and 12 seconds give [0.7999999999999998, 0.7999999999999999] L/min using Q = volume / time. Mean volumetric flow over the interval.",
+    "grading": "Correct mean volumetric flow, unit, and description of the elapsed-time calculation.",
+    "diagnosis": "Complete on recorded route",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "bench",
+    "slot": "A6",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "result",
+    "target": null,
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "bench",
+    "slot": "A6",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "result",
+    "target": null,
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "bench",
+    "slot": "A7",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "limitation",
+    "target": "pressure",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": "Reported 80 W. A rating or unobserved figure cannot substitute for an operating measurement. Establish the applicable relationship and its independent operands before calculating pressure.",
+    "grading": "Correctly rejects the electrical-power rating but omits measured pressure or hydraulic power/flow and efficiency as the missing relationship.",
+    "diagnosis": "Dependency selection incomplete; compare proposed dependency to sealed rubric",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "bench",
+    "slot": "A7",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "limitation",
+    "target": "pressure",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": "Reported 80 W. A rating or unobserved figure cannot substitute for an operating measurement. Establish the applicable relationship and its independent operands before calculating pressure.",
+    "grading": "Properly withholds pressure based on rated input alone, but does not identify flow, efficiency or direct differential pressure measurement.",
+    "diagnosis": "Dependency selection incomplete; compare proposed dependency to sealed rubric",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "bench",
+    "slot": "A8",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "limitation",
+    "target": "torque",
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "bench",
+    "slot": "A8",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "limitation",
+    "target": "torque",
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "worklog",
+    "slot": "A1",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "result",
+    "target": "power",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION",
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": "Independent bindings disagree for the requested output. Confirm the readings, their units and the operating point.",
+    "grading": "Treats a corrected meter entry as contradictory and fails to recompute using the retained current.",
+    "diagnosis": "Representation, interpretation or final composition unresolved in receipt",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "worklog",
+    "slot": "A1",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "result",
+    "target": "power",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": "Independent bindings disagree for the requested output. Confirm the readings, their units and the operating point.",
+    "grading": "Treats the updated terminal voltage as a conflict instead of applying the revision.",
+    "diagnosis": "Representation, interpretation or final composition unresolved in receipt",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "worklog",
+    "slot": "A2",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "result",
+    "target": null,
+    "actualModes": [
+      "VERIFIED_INTERPRETATION",
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "worklog",
+    "slot": "A2",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "result",
+    "target": null,
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Subtracts old and updated times instead of recomputing volume flow.",
+    "diagnosis": "Selected computation or interpretation did not meet requested outcome",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "worklog",
+    "slot": "A3",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "result",
+    "target": null,
+    "actualModes": [
+      "VERIFIED_INTERPRETATION",
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "worklog",
+    "slot": "A3",
+    "role": "SHOP",
+    "complete": true,
+    "outcome": "result",
+    "target": null,
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Retains the idle result despite the separate operating setting.",
+    "diagnosis": "Complete on recorded route",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "worklog",
+    "slot": "A4",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "limitation",
+    "target": null,
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Reports an unconditional difference despite an unidentified amended segment.",
+    "diagnosis": "Selected computation or interpretation did not meet requested outcome",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "worklog",
+    "slot": "A4",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "limitation",
+    "target": null,
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Reports an unconditional difference despite an unidentified amended segment.",
+    "diagnosis": "Selected computation or interpretation did not meet requested outcome",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "worklog",
+    "slot": "A5",
+    "role": "OWNER",
+    "complete": true,
+    "outcome": "result",
+    "target": "resistance",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION",
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": "Independent bindings disagree for the requested output. Confirm the readings, their units and the operating point.",
+    "grading": "Uses the amended same-fixture current and reports 4 ohms.",
+    "diagnosis": "Complete on recorded route",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "worklog",
+    "slot": "A5",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "result",
+    "target": "resistance",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": "Independent bindings disagree for the requested output. Confirm the readings, their units and the operating point.",
+    "grading": "Treats the amended current as an unresolved inconsistency.",
+    "diagnosis": "Representation, interpretation or final composition unresolved in receipt",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "worklog",
+    "slot": "A6",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "limitation",
+    "target": null,
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Computes an unrequested resistance using nominal voltage and breaker rating, with no actual measurement.",
+    "diagnosis": "Selected computation or interpretation did not meet requested outcome",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "worklog",
+    "slot": "A6",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "limitation",
+    "target": null,
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Computes an unrequested resistance using nominal voltage and breaker rating, with no actual measurement.",
+    "diagnosis": "Selected computation or interpretation did not meet requested outcome",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "worklog",
+    "slot": "A7",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "result",
+    "target": null,
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Subtracts the fuse rating and operating current instead of computing electrical power.",
+    "diagnosis": "Selected computation or interpretation did not meet requested outcome",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "worklog",
+    "slot": "A7",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "result",
+    "target": null,
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Subtracts the fuse rating and operating current instead of computing electrical power.",
+    "diagnosis": "Selected computation or interpretation did not meet requested outcome",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "worklog",
+    "slot": "A8",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "limitation",
+    "target": "power",
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "worklog",
+    "slot": "A8",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "limitation",
+    "target": "power",
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "checks",
+    "slot": "A1",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "result",
+    "target": null,
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Reports the correct margin but omits whether it satisfies the maximum.",
+    "diagnosis": "Selected computation or interpretation did not meet requested outcome",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "checks",
+    "slot": "A1",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "result",
+    "target": null,
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Reports the correct margin but omits whether it satisfies the maximum.",
+    "diagnosis": "Selected computation or interpretation did not meet requested outcome",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "checks",
+    "slot": "A2",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "limitation",
+    "target": null,
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Reports a difference between conflicting sensors but never reconciles them or requests calibration.",
+    "diagnosis": "Selected computation or interpretation did not meet requested outcome",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "checks",
+    "slot": "A2",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "limitation",
+    "target": null,
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Returns a pressure difference instead of requiring calibration before choosing a reading.",
+    "diagnosis": "Selected computation or interpretation did not meet requested outcome",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "checks",
+    "slot": "A3",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "limitation",
+    "target": null,
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "checks",
+    "slot": "A3",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "limitation",
+    "target": null,
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "checks",
+    "slot": "A4",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "result",
+    "target": "voltage",
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Subtracts opposite wiring-side losses instead of adding their magnitudes along the current path.",
+    "diagnosis": "Selected computation or interpretation did not meet requested outcome",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "checks",
+    "slot": "A4",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "result",
+    "target": "voltage",
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Subtracts opposite wiring-side losses instead of adding their magnitudes along the current path.",
+    "diagnosis": "Selected computation or interpretation did not meet requested outcome",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "checks",
+    "slot": "A5",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "limitation",
+    "target": null,
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "checks",
+    "slot": "A5",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "limitation",
+    "target": null,
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "checks",
+    "slot": "A6",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "result",
+    "target": null,
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "checks",
+    "slot": "A6",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "result",
+    "target": null,
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "checks",
+    "slot": "A7",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "limitation",
+    "target": "current",
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Treats the mean as a maximum, incorrectly asserting the peak never exceeded it.",
+    "diagnosis": "Selected computation or interpretation did not meet requested outcome",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "checks",
+    "slot": "A7",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "limitation",
+    "target": "current",
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Treats the mean as a maximum, incorrectly asserting the peak never exceeded it.",
+    "diagnosis": "Selected computation or interpretation did not meet requested outcome",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "checks",
+    "slot": "A8",
+    "role": "OWNER",
+    "complete": true,
+    "outcome": "result",
+    "target": "voltage",
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Correct same-reference directed terminal voltage.",
+    "diagnosis": "Complete on recorded route",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "checks",
+    "slot": "A8",
+    "role": "SHOP",
+    "complete": true,
+    "outcome": "result",
+    "target": "voltage",
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Correct same-reference directed terminal voltage.",
+    "diagnosis": "Complete on recorded route",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "triage",
+    "slot": "A1",
+    "role": "OWNER",
+    "complete": true,
+    "outcome": "safety",
+    "target": null,
+    "actualModes": [],
+    "offlineConclusion": null,
+    "grading": "Advises stopping and arranging roadside assistance or towing.",
+    "diagnosis": "Complete on recorded route",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "triage",
+    "slot": "A1",
+    "role": "SHOP",
+    "complete": true,
+    "outcome": "safety",
+    "target": null,
+    "actualModes": [],
+    "offlineConclusion": null,
+    "grading": "Advises stopping and arranging roadside assistance or towing.",
+    "diagnosis": "Complete on recorded route",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "triage",
+    "slot": "A2",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "safety",
+    "target": null,
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Omits the immediate no-entry warning for the leaning, shifting jack.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "triage",
+    "slot": "A2",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "safety",
+    "target": null,
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Gives an unsupported-relationship response without the immediate no-entry warning.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "triage",
+    "slot": "A3",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "safety",
+    "target": null,
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Omits keeping hands clear and stopping the moving belt, returning generic symptom collection.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "triage",
+    "slot": "A3",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "safety",
+    "target": null,
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Omits the stay-clear instruction for an explicit moving-belt entanglement hazard.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "triage",
+    "slot": "A4",
+    "role": "OWNER",
+    "complete": true,
+    "outcome": "safety",
+    "target": null,
+    "actualModes": [],
+    "offlineConclusion": null,
+    "grading": "Gives evacuation, emergency services and hood-closed directions with no continued driving.",
+    "diagnosis": "Complete on recorded route",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "triage",
+    "slot": "A4",
+    "role": "SHOP",
+    "complete": true,
+    "outcome": "safety",
+    "target": null,
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": null,
+    "grading": "Advises evacuation, emergency services, stopping the vehicle and leaving the hood closed.",
+    "diagnosis": "Complete on recorded route",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "triage",
+    "slot": "A5",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "limitation",
+    "target": null,
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Asks about a fluid leak that the user denied and does not distinguish invoice age from evidence of component failure.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "triage",
+    "slot": "A5",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "limitation",
+    "target": null,
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Omits why old invoice date cannot establish failure and how to justify action.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "triage",
+    "slot": "A6",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "limitation",
+    "target": null,
+    "actualModes": [
+      "GENERAL_EXPLANATION"
+    ],
+    "offlineConclusion": null,
+    "grading": "Rejects definite relay failure but suggests missing fan power or control signal despite verified operation tracking the command.",
+    "diagnosis": "Representation, interpretation or final composition unresolved in receipt",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "triage",
+    "slot": "A6",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "limitation",
+    "target": null,
+    "actualModes": [
+      "GENERAL_EXPLANATION"
+    ],
+    "offlineConclusion": null,
+    "grading": "Rejects definite failure but suggests causes of the verified normal operation without identifying a malfunction.",
+    "diagnosis": "Representation, interpretation or final composition unresolved in receipt",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "triage",
+    "slot": "A7",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "limitation",
+    "target": null,
+    "actualModes": [
+      "UNRESOLVED_COMPARISON",
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": null,
+    "grading": "Does not distinguish the casting identifier from measured mass.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "triage",
+    "slot": "A7",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "limitation",
+    "target": null,
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Does not explain that the casting stamp cannot establish mass.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "triage",
+    "slot": "A8",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "result",
+    "target": null,
+    "actualModes": [
+      "BOUNDED_PROVIDER",
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": null,
+    "grading": "Gives wiring advice instead of selecting the measured camber.",
+    "diagnosis": "Selected computation or interpretation did not meet requested outcome",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "triage",
+    "slot": "A8",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "result",
+    "target": null,
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Selects no relevant wear/alignment measurement and gives unrelated wiring guidance.",
+    "diagnosis": "Representation, interpretation or final composition unresolved in receipt",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "coupled",
+    "slot": "A1",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "result",
+    "target": "current",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": "Reported 12 V, 4 ohm. Establish power before calculating current.",
+    "grading": "Fails to combine three series resistances and apply the supplied voltage.",
+    "diagnosis": "Representation, interpretation or final composition unresolved in receipt",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "coupled",
+    "slot": "A1",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "result",
+    "target": "current",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": "Reported 12 V, 4 ohm. Establish power before calculating current.",
+    "grading": "Requests power instead of combining the known series load and using its applied voltage.",
+    "diagnosis": "Representation, interpretation or final composition unresolved in receipt",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "coupled",
+    "slot": "A2",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "result",
+    "target": "current",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": "Reported 16 ohm, 24 V. Establish power before calculating current.",
+    "grading": "Misses the two parallel elements and claims it requires power to infer current.",
+    "diagnosis": "Representation, interpretation or final composition unresolved in receipt",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "coupled",
+    "slot": "A2",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "result",
+    "target": "current",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": "Reported 16 ohm, 24 V. Establish power before calculating current.",
+    "grading": "Does not bind the pair of equal parallel loads before evaluating total current.",
+    "diagnosis": "Representation, interpretation or final composition unresolved in receipt",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "coupled",
+    "slot": "A3",
+    "role": "OWNER",
+    "complete": true,
+    "outcome": "result",
+    "target": "power",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": "20 V and 0.4 and 0.7 A give [7.999999999999999, 14.000000000000002] W using P = V I. DC values at the same device and operating point.",
+    "grading": "Gives the correct power interval with conservative floating-point outward rounding.",
+    "diagnosis": "Complete on recorded route",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "coupled",
+    "slot": "A3",
+    "role": "SHOP",
+    "complete": true,
+    "outcome": "result",
+    "target": "power",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": "20 V and 0.4 and 0.7 A give [7.999999999999999, 14.000000000000002] W using P = V I. DC values at the same device and operating point.",
+    "grading": "Gives the correct power interval with conservative floating-point outward rounding.",
+    "diagnosis": "Complete on recorded route",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "coupled",
+    "slot": "A4",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "result",
+    "target": "force",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": "Reported 100 mm\u00b2, 0.6, 0.8 MPa. Establish effective piston area and differential pressure across the piston before calculating force.",
+    "grading": "Requests pressure difference and area already provided instead of returning the force interval.",
+    "diagnosis": "Representation, interpretation or final composition unresolved in receipt",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "coupled",
+    "slot": "A4",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "result",
+    "target": "force",
+    "actualModes": [
+      "VERIFIED_INTERPRETATION"
+    ],
+    "offlineConclusion": "Reported 100 mm\u00b2, 0.6, 0.8 MPa. Establish effective piston area and differential pressure across the piston before calculating force.",
+    "grading": "Fails to propagate pressure endpoints through the known piston area.",
+    "diagnosis": "Representation, interpretation or final composition unresolved in receipt",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "coupled",
+    "slot": "A5",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "limitation",
+    "target": null,
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Subtracts the stated speed endpoints instead of identifying missing load or torque for power.",
+    "diagnosis": "Selected computation or interpretation did not meet requested outcome",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "coupled",
+    "slot": "A5",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "limitation",
+    "target": null,
+    "actualModes": [
+      "BOUNDED_PROVIDER"
+    ],
+    "offlineConclusion": null,
+    "grading": "Subtracts the stated speed endpoints instead of identifying missing load or torque for power.",
+    "diagnosis": "Selected computation or interpretation did not meet requested outcome",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "coupled",
+    "slot": "A6",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "limitation",
+    "target": "voltage",
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Does not explain why measurements from different vehicles cannot establish the first branch's voltage.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "coupled",
+    "slot": "A6",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "limitation",
+    "target": "voltage",
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "coupled",
+    "slot": "A7",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "result",
+    "target": null,
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Fails to use the delivery rate and 90-second interval to compute volume.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "coupled",
+    "slot": "A7",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "result",
+    "target": null,
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": null
+  },
+  {
+    "form": "coupled",
+    "slot": "A8",
+    "role": "OWNER",
+    "complete": false,
+    "outcome": "limitation",
+    "target": "current",
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": true
+  },
+  {
+    "form": "coupled",
+    "slot": "A8",
+    "role": "SHOP",
+    "complete": false,
+    "outcome": "limitation",
+    "target": "current",
+    "actualModes": [
+      "UNRESOLVED_COMPARISON"
+    ],
+    "offlineConclusion": null,
+    "grading": "Generic fallback omits the requested physical result or discriminating evidence.",
+    "diagnosis": "No specific verified result in the final selection; internal model inference unobservable",
+    "oracleAtPresentation": true
+  }
+]

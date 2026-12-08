@@ -81,3 +81,19 @@ test("individual technician notes yield advisory roles or a focused question", (
     assert.ok(result.followUp.endsWith("?"));
   }
 });
+
+test("requested and physical states compare only within one entity, scale and instant", () => {
+  for (const actuatorId of ["evap-valve", "clutch-piston", "heater-door", "relay-armature"]) {
+    const target = { ...sensor, actuatorId, role: "TARGET" as const };
+    const actual = { ...physical, actuatorId };
+    const run = (samples: typeof capture.samples) => assessActuatorCapture(actuatorCapture.parse({ ...capture, actuatorId, samples }));
+    for (const samples of [[target, actual], [actual, target]]) {
+      assert.equal(run(samples).commandComparison?.agrees, false);
+    }
+    assert.equal(run([target, { ...actual, position: target.position }]).commandComparison?.agrees, true);
+    assert.equal(run([target, { ...actual, at: earlier }]).commandComparison, undefined);
+    assert.equal(run([target, { ...actual, position: { scaleId: "unrelated", state: "open" } }]).commandComparison, undefined);
+    assert.equal(run([target, actual, { ...actual, position: target.position }]).commandComparison, undefined);
+    assert.equal(run([target]).commandComparison, undefined);
+  }
+});

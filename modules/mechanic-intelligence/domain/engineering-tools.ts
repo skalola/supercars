@@ -5,6 +5,7 @@ import { create, unitDependencies } from "mathjs";
 const { unit: physicalUnit } = create(unitDependencies, {});
 const mathUnit: Record<string, string> = {
   Ω: "ohm",
+  "kΩ":"kohm", "µm":"um",
   "°C": "degC",
   "°F": "degF",
   "N·m": "N m",
@@ -17,8 +18,10 @@ const mathUnit: Record<string, string> = {
   "J/(kg·K)": "J/(kg K)",
   lb: "lbm",
   ΔK: "K",
+  "Δ°C": "degC",
+  "Δ°F": "degF",
 };
-const basis: Record<string, string> = {
+export const engineeringBasis: Record<string, string> = {
   voltage: "V",
   current: "A",
   resistance: "ohm",
@@ -42,11 +45,22 @@ const basis: Record<string, string> = {
   percent: "%",
   ratio: "1",
 };
+export function convertPhysicalUnit(value: number, from: string, to: string) {
+  if (!units[from] || units[from] !== units[to]) throw Error("Incompatible physical dimensions");
+  return convertKnown(value,from,to);
+}
 function convertKnown(value: number, from: string, to: string) {
   if (from === to) return value;
-  return physicalUnit(value, mathUnit[from] ?? from).toNumber(mathUnit[to] ?? to);
+  const source = mathUnit[from] ?? from, destination = mathUnit[to] ?? to;
+  if (units[from] === "interval" && units[to] === "interval") {
+    // Temperature differences use the scale factor without the absolute zero offset.
+    const scale = physicalUnit(1, source).toNumber(destination) - physicalUnit(0, source).toNumber(destination);
+    return value * scale;
+  }
+  return physicalUnit(value, source).toNumber(destination);
 }
 type Formula = {
+  purpose: string;
   inputs: readonly string[];
   output: string;
   equation: string;
@@ -57,6 +71,7 @@ type Formula = {
 };
 const formulas: Record<string, Formula> = {
   difference: {
+    purpose: "Signed difference between comparable readings",
     inputs: ["*", "="],
     output: "same",
     equation: "a − b",
@@ -64,6 +79,7 @@ const formulas: Record<string, Formula> = {
     compute: (a, b) => a - b,
   },
   deviation: {
+    purpose: "Percent deviation from a supplied nonzero reference",
     inputs: ["*", "="],
     output: "%",
     equation: "100 × (measured − reference) / |reference|",
@@ -71,6 +87,7 @@ const formulas: Record<string, Formula> = {
     compute: (a, b) => (100 * (a - b)) / Math.abs(b),
   },
   imbalance: {
+    purpose: "Relative imbalance between two nonnegative readings",
     inputs: ["*", "="],
     output: "%",
     equation: "100 × |a − b| / max(a,b)",
@@ -79,6 +96,7 @@ const formulas: Record<string, Formula> = {
     compute: (a, b) => (100 * Math.abs(a - b)) / Math.max(a, b),
   },
   voltage: {
+    purpose: "Voltage across one ohmic branch",
     inputs: ["current", "resistance"],
     output: "V",
     equation: "V = I R",
@@ -87,6 +105,7 @@ const formulas: Record<string, Formula> = {
     compute: (i, r) => i * r,
   },
   current: {
+    purpose: "Current through one ohmic branch",
     inputs: ["voltage", "resistance"],
     output: "A",
     equation: "I = V / R",
@@ -95,6 +114,7 @@ const formulas: Record<string, Formula> = {
     compute: (v, r) => v / r,
   },
   resistance: {
+    purpose: "Resistance inferred from branch voltage and current",
     inputs: ["voltage", "current"],
     output: "ohm",
     equation: "R = V / I",
@@ -102,6 +122,7 @@ const formulas: Record<string, Formula> = {
     compute: (v, i) => v / i,
   },
   power: {
+    purpose: "DC electrical power at one operating point",
     inputs: ["voltage", "current"],
     output: "W",
     equation: "P = V I",
@@ -109,6 +130,7 @@ const formulas: Record<string, Formula> = {
     compute: (v, i) => v * i,
   },
   series: {
+    purpose: "Equivalent resistance of two series-connected resistors",
     inputs: ["resistance", "resistance"],
     output: "ohm",
     equation: "R = R1 + R2",
@@ -117,6 +139,7 @@ const formulas: Record<string, Formula> = {
     compute: (a, b) => a + b,
   },
   parallel: {
+    purpose: "Equivalent resistance of two parallel-connected resistors",
     inputs: ["resistance", "resistance"],
     output: "ohm",
     equation: "R = R1 R2 / (R1 + R2)",
@@ -125,6 +148,7 @@ const formulas: Record<string, Formula> = {
     compute: (a, b) => (a * b) / (a + b),
   },
   torque: {
+    purpose: "Torque from perpendicular force and lever arm",
     inputs: ["force", "length"],
     output: "N·m",
     equation: "T = F r",
@@ -133,6 +157,7 @@ const formulas: Record<string, Formula> = {
     compute: (f, r) => f * r,
   },
   hydraulic_force: {
+    purpose: "Ideal piston force from differential pressure and effective area",
     inputs: ["pressure", "area"],
     output: "N",
     equation: "F = Δp A",
@@ -140,7 +165,17 @@ const formulas: Record<string, Formula> = {
     positive: [1],
     compute: (p, a) => p * a,
   },
+  hydraulic_pressure: {
+    purpose: "Ideal differential pressure from piston force and effective area",
+    inputs: ["force", "area"],
+    output: "Pa",
+    equation: "Δp = F / A",
+    assumption: "Net piston force over effective area, neglecting friction.",
+    positive: [1],
+    compute: (f, a) => f / a,
+  },
   ratio: {
+    purpose: "Simultaneous input-to-output shaft speed ratio",
     inputs: ["rotation", "rotation"],
     output: "1",
     equation: "ratio = input speed / output speed",
@@ -148,6 +183,7 @@ const formulas: Record<string, Formula> = {
     compute: (a, b) => a / b,
   },
   surface_speed: {
+    purpose: "Tangential speed from diameter and rotational speed",
     inputs: ["rotation", "length"],
     output: "m/s",
     equation: "v = π D rpm / 60",
@@ -156,6 +192,7 @@ const formulas: Record<string, Formula> = {
     compute: (rpm, d) => (Math.PI * d * rpm) / 60,
   },
   flow: {
+    purpose: "Mean volumetric flow over a measured collection interval",
     inputs: ["volume", "time"],
     output: "L/min",
     equation: "Q = volume / time",
@@ -165,6 +202,7 @@ const formulas: Record<string, Formula> = {
     compute: (v, t) => v / t,
   },
   heat: {
+    purpose: "Sensible heat transfer from mass, heat capacity and temperature change",
     inputs: ["mass", "heatcapacity", "interval"],
     output: "J",
     equation: "Q = m c ΔT",
@@ -173,6 +211,7 @@ const formulas: Record<string, Formula> = {
     compute: (m, c, t) => m * c * t,
   },
   convert: {
+    purpose: "Express a reported quantity in a compatible unit",
     inputs: ["*"],
     output: "same",
     equation: "value in requested unit",
@@ -180,7 +219,37 @@ const formulas: Record<string, Formula> = {
     compute: (v) => v,
   },
 };
-export const toolCatalog = Object.entries(formulas).map(([id, f]) => ({ id, inputs: f.inputs }));
+export const engineeringAudiences = ["OWNER", "SHOP"] as const;
+export type EngineeringAudience = (typeof engineeringAudiences)[number];
+export const ENGINEERING_DISCOVERY_LIMITS = { maxReadings: 12, maxChoices: 42 } as const;
+
+const formulaContract = {
+  version: 1,
+  kind: "formula",
+  audiences: engineeringAudiences,
+  restrictions: "Allowlisted units, finite operands and dimension-compatible outputs only.",
+  safety: "Arithmetic alone cannot confirm a failure, authorize a repair or supply a vehicle specification.",
+  evidence: "Use current observations for the same physical relationship; verify the stated operating assumptions.",
+  outputSchema: { ok: "true", value: "finite number", unit: "canonical unit", formula: "string", assumption: "string" },
+  failureReasons: [
+    "UNKNOWN_TOOL_OR_MISSING_INPUT", "INCOMPATIBLE_INPUT", "INVALID_DOMAIN",
+    "INVALID_OUTPUT_UNIT", "UNDEFINED_RESULT",
+  ],
+} as const;
+
+// Both agents discover formulas here; only eligible operation/operand IDs enter the model schema.
+export const toolCatalog = Object.entries(formulas).map(([id, f]) => ({
+  ...formulaContract,
+  id,
+  purpose: f.purpose,
+  inputs: f.inputs,
+  maxOperands: f.inputs.length,
+  outputUnit: f.output,
+  applicability: f.assumption,
+  equation: f.equation,
+  positiveOperands: f.positive ?? [],
+  nonnegativeOperands: f.nonnegative ?? [],
+}));
 export function calculateEngineering(op: string, readings: readonly Reading[], targetUnit?: string) {
   const f = Object.hasOwn(formulas, op) ? formulas[op] : null;
   if (!f || readings.length !== f.inputs.length)
@@ -191,7 +260,7 @@ export function calculateEngineering(op: string, readings: readonly Reading[], t
   });
   if (typed.some((u, i) => !u || !(f.inputs[i] === "*" || (f.inputs[i] === "=" ? typed[0] : f.inputs[i]) === u)))
     return { ok: false, reason: "INCOMPATIBLE_INPUT" } as const;
-  const values = typed.map((u, i) => convertKnown(readings[i].value, canonicalUnit(readings[i].unit)!, basis[u!]));
+  const values = typed.map((u, i) => convertKnown(readings[i].value, canonicalUnit(readings[i].unit)!, engineeringBasis[u!]));
   if (
     f.positive?.some((i) => values[i] <= 0) ||
     f.nonnegative?.some((i) => values[i] < 0) ||
@@ -210,7 +279,7 @@ export function calculateEngineering(op: string, readings: readonly Reading[], t
   // Suppress only roundoff at the scale of the operands when subtracting affine conversions.
   if (op === "difference" && Math.abs(computed) <= Number.EPSILON * Math.max(...values.map(Math.abs)))
     computed = 0;
-  const value = convertKnown(computed, basis[units[unit]], unit);
+  const value = convertKnown(computed, engineeringBasis[units[unit]], unit);
   return Number.isFinite(value)
     ? ({
         ok: true,
@@ -222,13 +291,14 @@ export function calculateEngineering(op: string, readings: readonly Reading[], t
     : ({ ok: false, reason: "UNDEFINED_RESULT" } as const);
 }
 
-export function applicableEngineeringTools(readings: readonly Reading[]) {
-  const dims = readings.map((r) => {
+export function applicableEngineeringTools(readings: readonly Reading[], audience: EngineeringAudience = "OWNER") {
+  if (readings.length > ENGINEERING_DISCOVERY_LIMITS.maxReadings) return [];
+  const dims = readings.flatMap((r) => {
     const name = canonicalUnit(r.unit);
-    return name ? units[name] : "unknown";
+    return name && Number.isFinite(r.value) ? [units[name]] : [];
   });
   return toolCatalog.filter((tool) =>
-    tool.inputs.every((d, i) =>
+    tool.audiences.includes(audience) && tool.inputs.every((d, i) =>
       d === "*"
         ? dims.length > 0
         : d === "="

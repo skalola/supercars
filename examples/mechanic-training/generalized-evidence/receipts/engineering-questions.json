@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "A DC lamp is measured at 18 V and 2 A together. Calculate power.",
+    "reference": "Internal generalized evidence transfer"
+  },
+  {
+    "domain": "A2",
+    "question": "A DC fan simultaneously draws 400 mA at 10 V. Calculate power.",
+    "reference": "Internal generalized evidence transfer"
+  },
+  {
+    "domain": "A3",
+    "question": "An ohmic resistor has 24 V across it and measures 8 ohms at the same operating point. Calculate current.",
+    "reference": "Internal generalized evidence transfer"
+  },
+  {
+    "domain": "A4",
+    "question": "A resistor of 8 ohms connects X to Y. A 14 ohm resistor connects Y to Z. Find equivalent resistance between X and Z.",
+    "reference": "Internal generalized evidence transfer"
+  },
+  {
+    "domain": "A5",
+    "question": "A pump consumes 300 W of electrical input. Can I infer discharge pressure with no flow data?",
+    "reference": "Internal generalized evidence transfer"
+  },
+  {
+    "domain": "A6",
+    "question": "I have 0.3 m from the pivot but no force reading or direction. Is the torque known?",
+    "reference": "Internal generalized evidence transfer"
+  },
+  {
+    "domain": "A7",
+    "question": "A plate has a minimum thickness of 7 mm. A reading of 7.1 mm carries an error of \u00b10.2 mm. Can I certify compliance?",
+    "reference": "Internal generalized evidence transfer"
+  },
+  {
+    "domain": "A8",
+    "question": "An engine was at 2600 rpm. Can that alone tell me road speed?",
+    "reference": "Internal generalized evidence transfer"
+  }
+]

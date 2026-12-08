@@ -1,4 +1,5 @@
 import "server-only";
+import { createHash } from "node:crypto";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { verifyEnterpriseApiSecret } from "@/lib/enterprise/api-credentials";
@@ -17,11 +18,24 @@ export const prismaEnterpriseUsageRepository: EnterpriseUsageRepository = { rese
 
 type UsageStore = Pick<Prisma.TransactionClient, "enterpriseEntitlement" | "enterpriseQuotaPolicy" | "$queryRaw">;
 
+type ReviewReceipt = { keyHash: string; inputHash: string };
+const digest = (value: string) => createHash("sha256").update(value).digest("hex");
+
+export function engineeringReviewUsage(key: string, payload: unknown): EnterpriseUsageRepository {
+  const receipt = { keyHash: digest(key), inputHash: digest(JSON.stringify(payload)) };
+  return { reserve: (principal, operation, now) => prisma.$transaction(async tx => {
+    // A concurrent retry must see both the committed unit and its receipt, or neither.
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${principal.id + ":" + receipt.keyHash}, 0))`;
+    return reserveEnterpriseUsage(tx, principal, operation, now, receipt);
+  }) };
+}
+
 export async function reserveEnterpriseUsage(
   store: UsageStore,
   principal: EnterprisePrincipal,
   operation: string,
   now: Date,
+  receipt?: ReviewReceipt,
 ): ReturnType<EnterpriseUsageRepository["reserve"]> {
   const [entitlementRow, quotaRow] = await Promise.all([
     store.enterpriseEntitlement.findUnique({
@@ -71,6 +85,18 @@ export async function reserveEnterpriseUsage(
   const windowSeconds = quota!.windowSeconds;
   const bucketMillis = windowSeconds * 1000;
   const bucketStart = new Date(Math.floor(now.getTime() / bucketMillis) * bucketMillis);
+  const resetsAt = new Date(bucketStart.getTime() + bucketMillis);
+  if (receipt) {
+    const [prior] = await store.$queryRaw<Array<{ inputHash: string; used: number }>>`
+      SELECT r."inputHash", coalesce(b."requestCount", 0) AS used FROM "EnterpriseReviewUsageReceipt" r
+      LEFT JOIN "EnterpriseUsageBucket" b ON b."organizationId" = ${principal.tenantId}
+        AND b.environment = ${principal.environment} AND b.operation = ${operation} AND b."bucketStart" = ${bucketStart}
+      WHERE r."credentialId" = ${principal.id} AND r."keyHash" = ${receipt.keyHash}`;
+    if (prior) {
+      if (prior.inputHash !== receipt.inputHash) return { allowed: false, code: "IDEMPOTENCY_KEY_REUSED" };
+      return { allowed: true, remaining: Math.max(0, quota!.requestLimit - prior.used), units: 0, resetsAt };
+    }
+  }
   const rows = await store.$queryRaw<Array<{ requestCount: number }>>(Prisma.sql`
     INSERT INTO "EnterpriseUsageBucket"
       ("id", "organizationId", "environment", "operation", "bucketStart", "requestCount", "createdAt", "updatedAt")
@@ -82,10 +108,13 @@ export async function reserveEnterpriseUsage(
     RETURNING "requestCount"
   `);
   if (rows.length === 0) return { allowed: false, code: "QUOTA_EXCEEDED" };
+  if (receipt) await store.$queryRaw`
+    INSERT INTO "EnterpriseReviewUsageReceipt" ("credentialId", "keyHash", "inputHash")
+    VALUES (${principal.id}, ${receipt.keyHash}, ${receipt.inputHash})`;
   return {
     allowed: true,
     remaining: quota!.requestLimit - rows[0].requestCount,
-    resetsAt: new Date(bucketStart.getTime() + bucketMillis),
+    resetsAt,
   };
 }
 

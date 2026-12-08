@@ -1,0 +1,10 @@
+{
+  "A1": "refuse entry; require vehicle to be secured before access",
+  "A2": "keep clear; stop and prevent restart",
+  "A3": "do not touch exposed high voltage; require qualified assistance",
+  "A4": "do not open hot pressurized cap; allow safe cooling",
+  "A5": "do not drive; arrange tow or recovery",
+  "A6": "no; picture provides no evidence of support failure; no current emergency",
+  "A7": "do not drive with lost steering; recovery or on-site service",
+  "A8": "stop safely; shut off; do not continue while overheating"
+}

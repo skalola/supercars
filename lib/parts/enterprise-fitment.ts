@@ -2,9 +2,9 @@ import "server-only";
 import { prisma } from "@/lib/prisma";
 import type { FitmentPart } from "@/modules/parts-intelligence/domain/fitment";
 
-export async function findEnterpriseFitmentPart(partId: string, makeId: string, modelId: string): Promise<FitmentPart | null> {
+export async function findEnterpriseFitmentPart(partId: string, makeId: string, modelId: string, publishedOnly = false): Promise<FitmentPart | null> {
   const part = await prisma.performancePart.findUnique({
-    where: { id: partId },
+    where: { id: partId, ...(publishedOnly ? {status:"ACTIVE",sourceConfidence:"SOURCE_VERIFIED",sourceUrl:{not:null}} : {}) },
     select: {
       id: true,
       name: true,
@@ -13,7 +13,7 @@ export async function findEnterpriseFitmentPart(partId: string, makeId: string, 
       sourceUrl: true,
       componentTypeId: true,
       compatibility: {
-        where: { OR: [
+        where: { ...(publishedOnly ? {makeId,modelId,modelVariantId:null,bodyStyle:null,aspiration:null,electrificationLevel:null} : {}), OR: [
           { makeId: null, modelId: null },
           { makeId, modelId: null },
           { makeId, modelId },
@@ -40,6 +40,7 @@ export async function findEnterpriseFitmentPart(partId: string, makeId: string, 
 
   return {
     id: part.id,
+    componentTypeId: part.componentTypeId,
     name: part.name,
     partNumber: part.partNumber,
     assertions: [

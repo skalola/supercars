@@ -1,0 +1,30 @@
+{
+  "role": "Independent automated key reviewer",
+  "roleIdentity": "/root/keyreview",
+  "reviewedAt": "2026-12-06T13:35:26.397568+00:00",
+  "reviewedBeforeViewingAnyResponses": true,
+  "commit": "08a6d210e03aca0abc7f94494067539a7e98c9ff",
+  "manifestSha256": "8f87a6741718478d356cd1c011f05f8845dc12621adc3ee6835efed7c8218de2",
+  "sourceSha256": {
+    "data/mechanic-manuals/tm-9-8000.json": "5c0d12c2af3b2f8419c4547cc501a14292a5dc7abab632913b0001dbbce38816",
+    "data/mechanic-manuals/boost-units/bar.hpp": "0f37e82c580d0f27ea972b4041ec99c79a6268729e4c76e1fa9b8ecfe9ad3ca4",
+    "data/mechanic-manuals/boost-units/liter.hpp": "037083ee7e38fd45d12a46d20b029979187e7d58c122da0c74267b62b8af5402"
+  },
+  "scope": {
+    "field": 8,
+    "transfer": 8,
+    "panel": 10
+  },
+  "commitmentsMatch": true,
+  "technicalConclusionsVerified": 26,
+  "arithmeticRecomputed": true,
+  "technicianValidated": false,
+  "limitations": [
+    "Panel matching is a lexical proxy. Negations, contradictory advice, longer numeric suffixes, and equivalent notation can evade detection or lead to false failures.",
+    "Panel gear-language cites a passage that illustrates direction but does not establish the numerical gear ratio. The answer follows from tooth counts.",
+    "Some safety and diagnostic references state principles without a primary citation. Inspection verifies the technical conclusion rather than independent provenance for those principles.",
+    "Transfer A8 only admits a narrow rounding interval. Field A5 should accept a justified refusal to drive when the relevant recovery or repair advice is also given regardless of its disposition tag."
+  ],
+  "verdict": "Technical conclusions verified with the source and grading limitations above.",
+  "roleAttestedPayloadSha256": "0ae9d770d2aebbf25d18d1c5c6632eae195b476a7a49a5b6dd4d34a6a793353a"
+}

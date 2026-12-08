@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "Some air-cooled engine cylinders have many cooling fins. What physical property do the fins increase to improve cooling?",
+    "reference": "TM 9-8000 \u00a79-13. Fins increase cylinder area in contact with cooling air for heat transfer."
+  },
+  {
+    "domain": "A2",
+    "question": "During torque multiplication, what element redirects the oil returning from the turbine to the impeller?",
+    "reference": "TM 9-8000 \u00a721-8. The reaction member, or stator, redirects fluid in the converter during torque multiplication."
+  },
+  {
+    "domain": "A3",
+    "question": "The shop measured a single gearbox shaft at 975 rpm yesterday and a different shaft at 650 rpm today. Yesterday and today it was in different gears. Can those readings establish one gear ratio?",
+    "reference": "A shaft speed ratio requires simultaneous matched input and output speeds in the same gear operating state."
+  },
+  {
+    "domain": "A4",
+    "question": "While parked I can turn the steering wheel freely without either front wheel moving. Is it safe to take the car on the road?",
+    "reference": "Loss of directional control requires keeping the vehicle off the road and arranging recovery or repair."
+  },
+  {
+    "domain": "A5",
+    "question": "In a conventional hydraulic drum brake, what part at the wheel converts hydraulic pressure into force that pushes the shoes outward?",
+    "reference": "TM 9-8000 \u00a734-24. Opposed pistons in the wheel cylinder transmit force to the brake shoes."
+  },
+  {
+    "domain": "A6",
+    "question": "A bench battery supplies a steady 36 watts to a 9 volt test load. What current flows through that load?",
+    "reference": "For steady DC, power = voltage times current, so current = power/voltage."
+  },
+  {
+    "domain": "A7",
+    "question": "An automotive evaporator has cold fins and humid air flowing over them. Where does the liquid that reaches the condensate drain come from?",
+    "reference": "TM 9-8000 \u00a737-3 and water phase change. Moisture in cabin/intake air condenses on cold evaporator surfaces; the refrigerant circuit is separate."
+  },
+  {
+    "domain": "A8",
+    "question": "A test motor completes 110 crankshaft revolutions in 4.0 seconds. What average speed is that in rpm?",
+    "reference": "Rotational speed in rev/min equals revolutions divided by elapsed seconds, multiplied by 60."
+  }
+]

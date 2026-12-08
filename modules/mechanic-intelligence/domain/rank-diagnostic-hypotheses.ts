@@ -3,7 +3,7 @@ import type { DiagnosticComponentComparisonRequirement, DiagnosticMeasurementReq
 import { getMechanic100Family, MECHANIC_100_VERSION } from "./mechanic-100";
 import { mechanic100Sources } from "./mechanic-100-sources";
 
-export const HYPOTHESIS_RANKING_VERSION = "1.11.0";
+export const HYPOTHESIS_RANKING_VERSION = "1.12.0";
 export const HYPOTHESIS_WEIGHTS = {
   SYMPTOM: { supports: 2, contradicts: -3 },
   REPORTED_TEST: { supports: 3, contradicts: -4 },
@@ -141,12 +141,31 @@ export function rankDiagnosticHypotheses(input: RankingInput) {
     if (findings.get(finding.id) !== "VERIFIED_TEST") findings.set(finding.id, finding.provenance);
   }
   const withheldFindingIds = [...withheld].filter((id) => !findings.has(id));
+  // Preserve the distinction between a proposed explanation and an observation
+  // admitted under the applicable procedure. A proposed outcome cannot rank itself.
+  const pendingTests = !withheldFindingIds.length ? [] : family.hypotheses.flatMap(hypothesis => {
+    const predictions = [
+      ...hypothesis.supports.map(observation => ({ observation, direction: "supports" as const })),
+      ...hypothesis.contradicts.map(observation => ({ observation, direction: "contradicts" as const })),
+    ];
+    return predictions.flatMap(({ observation, direction }) => {
+      if (!withheldFindingIds.includes(observation.id)) return [];
+      return [{ hypothesisId: hypothesis.id, findingId: observation.id, direction,
+        predictedOutcome: observation.description, sources: hypothesis.sources,
+        requiredConditions: observation.requiredTestConditions ?? [],
+        measurementRequirement: observation.measurementRequirement,
+        componentComparisonRequirement: observation.componentComparisonRequirement,
+        chargingComparisonRequirement: observation.chargingComparisonRequirement,
+        requiresVerifiedTest: observation.requiresVerifiedTest === true,
+      }];
+    });
+  });
   const contextFindings = context.flatMap(({ id, description, sources }) => {
     const provenance = findings.get(id);
     return provenance ? [{ id, description, sources, provenance }] : [];
   });
   const evidenceStatus = {
-    ...(withheldFindingIds.length ? { withheldFindingIds } : {}),
+    ...(withheldFindingIds.length ? { withheldFindingIds, pendingTests } : {}),
     ...(contextFindings.length ? { contextFindings } : {}),
   };
 

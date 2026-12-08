@@ -1,3 +1,4 @@
+import { vehicleResolutionRequestSchema } from "@/modules/vehicle-resolution/domain/request-schema";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { authorizeEnterpriseRoute } from "@/lib/enterprise/commercial-route";
@@ -13,11 +14,7 @@ import { canResolveSandboxVehicle } from "@/modules/enterprise/domain/sandbox-po
 import { enterpriseError, enterpriseRequestId, enterpriseSuccess } from "@/modules/enterprise/presentation/api-response";
 import { resolveVehicle } from "@/modules/vehicle-resolution/application/resolve-vehicle";
 
-const vehicleSchema = z.discriminatedUnion("mode", [
-  z.object({ mode: z.literal("VIN"), vin: z.string().trim().min(1).max(32) }).strict(),
-  z.object({ mode: z.literal("MODEL"), make: z.string().trim().min(1).max(100), model: z.string().trim().min(1).max(140), year: z.number().int().min(1886).max(2200).optional(), variant: z.string().trim().max(140).optional() }).strict(),
-]);
-const requestSchema = z.object({ items: z.array(vehicleSchema).min(1).max(10) }).strict();
+const requestSchema = z.object({ items: z.array(vehicleResolutionRequestSchema).min(1).max(10) }).strict();
 const workflow = "VEHICLE_RESOLUTION_BATCH" as const;
 
 export async function POST(request: Request) {

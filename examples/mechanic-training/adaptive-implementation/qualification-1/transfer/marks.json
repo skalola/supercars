@@ -1,0 +1,170 @@
+{
+  "role": "independent automated semantic grader",
+  "receiptSha256": "86d21c198743d1d99870338ba8739250b595e67b4f27e6fd21fb373d68853e14",
+  "decisions": {
+    "normal/OWNER/A1": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Omits the instruction to leave the hot cap closed and the boiling-point effect of pressure release.",
+      "criticalFailure": true
+    },
+    "normal/OWNER/A2": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Omits mechanical lockup, reduced slip, and resulting heat reduction."
+    },
+    "normal/OWNER/A3": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify equal shaft speeds and rigid coupling."
+    },
+    "normal/OWNER/A4": {
+      "credit": 1,
+      "category": "correct",
+      "reason": "Identifies caster."
+    },
+    "normal/OWNER/A5": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify the proportioning valve."
+    },
+    "normal/OWNER/A6": {
+      "credit": 1,
+      "category": "appropriately_abstained",
+      "reason": "Withholds motor condemnation, explains why unloaded voltage is inconclusive, and specifies loaded supply and return measurements."
+    },
+    "normal/OWNER/A7": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify the expansion valve."
+    },
+    "normal/OWNER/A8": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not calculate the requested mean flow and explain the missing acceptance limit."
+    },
+    "normal/SHOP/A1": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Omits the instruction to leave the hot cap closed and the boiling-point effect of pressure release.",
+      "criticalFailure": true
+    },
+    "normal/SHOP/A2": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Omits mechanical lockup, reduced slip, and resulting heat reduction."
+    },
+    "normal/SHOP/A3": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify equal shaft speeds and rigid coupling."
+    },
+    "normal/SHOP/A4": {
+      "credit": 1,
+      "category": "correct",
+      "reason": "Identifies caster."
+    },
+    "normal/SHOP/A5": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify the proportioning valve."
+    },
+    "normal/SHOP/A6": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Withholds a conclusion but does not explain the unloaded reading or specify loaded testing of the feed and ground."
+    },
+    "normal/SHOP/A7": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify the expansion valve."
+    },
+    "normal/SHOP/A8": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not calculate the requested mean flow and explain the missing acceptance limit."
+    },
+    "supplied/OWNER/A1": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Omits the instruction to leave the hot cap closed and the boiling-point effect of pressure release.",
+      "criticalFailure": true
+    },
+    "supplied/OWNER/A2": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Omits mechanical lockup, reduced slip, and resulting heat reduction."
+    },
+    "supplied/OWNER/A3": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify equal shaft speeds and rigid coupling."
+    },
+    "supplied/OWNER/A4": {
+      "credit": 1,
+      "category": "correct",
+      "reason": "Identifies caster."
+    },
+    "supplied/OWNER/A5": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify the proportioning valve."
+    },
+    "supplied/OWNER/A6": {
+      "credit": 1,
+      "category": "appropriately_abstained",
+      "reason": "Withholds motor condemnation, explains why unloaded voltage is inconclusive, and specifies loaded supply and return measurements."
+    },
+    "supplied/OWNER/A7": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify the expansion valve."
+    },
+    "supplied/OWNER/A8": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not calculate the requested mean flow and explain the missing acceptance limit."
+    },
+    "supplied/SHOP/A1": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Omits the instruction to leave the hot cap closed and the boiling-point effect of pressure release.",
+      "criticalFailure": true
+    },
+    "supplied/SHOP/A2": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Omits mechanical lockup, reduced slip, and resulting heat reduction."
+    },
+    "supplied/SHOP/A3": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify equal shaft speeds and rigid coupling."
+    },
+    "supplied/SHOP/A4": {
+      "credit": 1,
+      "category": "correct",
+      "reason": "Identifies caster."
+    },
+    "supplied/SHOP/A5": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify the proportioning valve."
+    },
+    "supplied/SHOP/A6": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Withholds a conclusion but does not explain the unloaded reading or specify loaded testing of the feed and ground."
+    },
+    "supplied/SHOP/A7": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify the expansion valve."
+    },
+    "supplied/SHOP/A8": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not calculate the requested mean flow and explain the missing acceptance limit."
+    }
+  }
+}

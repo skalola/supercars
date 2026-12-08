@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "After shutting off a bench four-stroke engine, a student says the crank turns once per complete engine cycle. How many revolutions complete one cycle?",
+    "reference": "TM 9-8000 §2-5–2-8; four strokes of 180 crank degrees each."
+  },
+  {
+    "domain": "A2",
+    "question": "On an automatic gearbox trainer a brake band wraps a drum coupled to a planetary member. What does applying the band do to that member?",
+    "reference": "TM 9-8000 §23-6, Brake Band."
+  },
+  {
+    "domain": "A3",
+    "question": "A driveshaft has a splined slip joint. What movement does it accommodate as the suspension travels?",
+    "reference": "TM 9-8000 §28-2, Slip Joints."
+  },
+  {
+    "domain": "A4",
+    "question": "A tire suddenly bursts at highway speed and the vehicle is pulling. Should I slam on the brakes? How do I get clear of traffic?",
+    "reference": "NHTSA TireWise, Tire Blowouts. https://www.nhtsa.gov/vehicle-safety/tires"
+  },
+  {
+    "domain": "A5",
+    "question": "A floating disc brake caliper has one hydraulic piston. What pulls the pad on the opposite side against the disc?",
+    "reference": "TM 9-8000 §34-14, Floating Caliper."
+  },
+  {
+    "domain": "A6",
+    "question": "On a test board two 24 ohm lamps are wired in parallel across an ideal 12 V supply. How much current leaves the supply?",
+    "reference": "TM 9-8000 §§11-11–11-12; branch currents add."
+  },
+  {
+    "domain": "A7",
+    "question": "In a working car refrigeration loop, immediately downstream of the compressor is the refrigerant high-pressure vapor or low-pressure liquid?",
+    "reference": "TM 9-8000 §§37-3,37-7."
+  },
+  {
+    "domain": "A8",
+    "question": "At 3000 crank rpm, what is camshaft speed on a conventional four-stroke gasoline engine with a mechanical timing drive?",
+    "reference": "TM 9-8000 §2-9; conventional four-stroke cam rotates once per two crank revolutions."
+  }
+]

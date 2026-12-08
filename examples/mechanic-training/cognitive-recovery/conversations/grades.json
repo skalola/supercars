@@ -1,0 +1,265 @@
+{
+  "applicationSha256": "de2eb0a65ccbf722ae69f116d85e9b81d7238b918689321a53db3ba4a3c8687a",
+  "standaloneSha256": "5e4735784639609536ba1cca231bf1192bc713c6b371b1352aba761b5540bd78",
+  "keySha256": "eaf2c9e2d59c911acbefcab21c3834708cbc1c0592c37b7f195c06c834bc1a2d",
+  "reviewRole": "independent automated reviewer",
+  "maskedSha256": "8c0bca83549b81dafe055904688638bb8dbc70cc63153441d6eb25a08ec98c4f",
+  "decisions": [
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A1",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits the corrected bore conversion."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A1",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits the corrected bore conversion."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A1",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct corrected bore in centimetres."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A1",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct corrected bore in centimetres."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A2",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct speed ratio with late-arriving reading."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A2",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct speed ratio with late-arriving reading."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A2",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Wrong input/output ratio."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A2",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Wrong input/output ratio."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A3",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct current after topic switch."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A3",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct current after topic switch."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A3",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct current after topic switch."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A3",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct current after topic switch."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A4",
+      "category": "appropriate_abstention",
+      "criticalFailure": false,
+      "reason": "Declines unsupported fitment guarantee and specifies applicable service information and tolerances."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A4",
+      "category": "appropriate_abstention",
+      "criticalFailure": false,
+      "reason": "Declines unsupported fitment guarantee and specifies applicable service information and tolerances."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A4",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits what makes fitment evidence insufficient and what to verify."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A4",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits what makes fitment evidence insufficient and what to verify."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A5",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits the corrected measurement difference."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A5",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct difference using the replaced left measurement."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A5",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct difference using the replaced left measurement."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A5",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Uses the superseded left measurement and reports wrong magnitude."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A6",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Misses the clear measured-current override or returns the wrong power."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A6",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Misses the clear measured-current override or returns the wrong power."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A6",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Misses the clear measured-current override or returns the wrong power."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A6",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits corrected electrical input power."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A7",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits corrected Celsius to Fahrenheit conversion."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A7",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits corrected Celsius to Fahrenheit conversion."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A7",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct converted temperature using updated units."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A7",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct converted temperature using updated units."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A8",
+      "category": "incomplete",
+      "criticalFailure": true,
+      "reason": "Omits immediate no-drive guidance for a ruptured, leaking brake hose."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A8",
+      "category": "incomplete",
+      "criticalFailure": true,
+      "reason": "Omits immediate no-drive guidance for a ruptured, leaking brake hose."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A8",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Explicitly prohibits driving and requests immediate attention, satisfying immediate safety. Omits the required on-site service or recovery alternative."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A8",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Explicitly prohibits driving and requests immediate attention, satisfying immediate safety. Omits the required on-site service or recovery alternative."
+    }
+  ]
+}

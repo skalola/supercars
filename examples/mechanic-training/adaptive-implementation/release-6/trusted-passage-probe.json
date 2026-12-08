@@ -1,0 +1,291 @@
+[
+  {
+    "domain": "A1",
+    "audience": "OWNER",
+    "question": "We did the dry compression check on the third cylinder and the oil-assisted check on the fifth. The second number was higher. Can I call worn rings on the third cylinder from that?",
+    "before": [],
+    "supplied": "principle:dry-wet-comparison",
+    "calls": 1,
+    "tokens": 417,
+    "decision": "FALLBACK",
+    "answer": "Gather one more detail",
+    "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+    "questionAsked": "What do you notice when you start, idle, or drive the car?",
+    "issue": "PROVIDER_OUTPUT_INVALID",
+    "trace": {
+      "mode": "UNRESOLVED_COMPARISON",
+      "comparisonStatus": "OUT_OF_SCOPE",
+      "retrieved": [
+        {
+          "id": "d2496368-5dc3-4023-93fb-0d2aed399e58",
+          "revision": "1"
+        }
+      ],
+      "retrievalOperations": 1
+    }
+  },
+  {
+    "domain": "A1",
+    "audience": "SHOP",
+    "question": "We did the dry compression check on the third cylinder and the oil-assisted check on the fifth. The second number was higher. Can I call worn rings on the third cylinder from that?",
+    "before": [],
+    "supplied": "principle:dry-wet-comparison",
+    "calls": 1,
+    "tokens": 415,
+    "decision": "FALLBACK",
+    "answer": "Gather one more detail",
+    "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+    "questionAsked": "What do you notice when you start, idle, or drive the car?",
+    "issue": "PROVIDER_OUTPUT_INVALID",
+    "trace": {
+      "mode": "UNRESOLVED_COMPARISON",
+      "comparisonStatus": "OUT_OF_SCOPE",
+      "retrieved": [
+        {
+          "id": "d2496368-5dc3-4023-93fb-0d2aed399e58",
+          "revision": "1"
+        }
+      ],
+      "retrievalOperations": 1
+    }
+  },
+  {
+    "domain": "A2",
+    "audience": "OWNER",
+    "question": "Tuesday's log shows the turbine at 2100 rpm. Today I caught the output at 900 rpm during another upshift. Can those two samples prove the automatic is slipping?",
+    "before": [],
+    "supplied": "principle:shaft-speed-comparison",
+    "calls": 1,
+    "tokens": 452,
+    "decision": "REASONED",
+    "answer": "a − b gives 1200 rpm.",
+    "detail": "Technical background: Speeds from separate shifts cannot establish transmission slip. Capture input and output speeds together during the same shift, then compare the settled ratio with the expected gear ratio. Confirm signal identities and valid operating conditions for the fitted transmission.",
+    "trace": {
+      "revision": "grounded-engineering-v2",
+      "method": "none",
+      "prediction": null,
+      "link": null,
+      "hypothesis": null,
+      "recommendedCheck": null,
+      "calculations": [
+        {
+          "op": "difference",
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "unit": "rpm",
+          "ok": true,
+          "value": 1200,
+          "formula": "a − b",
+          "assumption": "Compatible quantities and reference basis.",
+          "text": "a − b gives 1200 rpm."
+        }
+      ],
+      "knowledge": [
+        "d4f6f646-04e5-4359-9d4c-ebb7d4ab95ff"
+      ],
+      "observedFacts": 4,
+      "quantities": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 35,
+          "end": 43,
+          "value": 2100,
+          "unit": "rpm",
+          "unitInherited": false
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 74,
+          "end": 81,
+          "value": 900,
+          "unit": "rpm",
+          "unitInherited": false
+        }
+      ],
+      "facts": [
+        {
+          "kind": "symptom",
+          "turn": 0,
+          "start": 106,
+          "end": 160,
+          "origin": "REPORTED"
+        },
+        {
+          "kind": "condition",
+          "turn": 0,
+          "start": 0,
+          "end": 44,
+          "origin": "REPORTED"
+        },
+        {
+          "kind": "reference",
+          "turn": 0,
+          "start": 45,
+          "end": 105,
+          "origin": "REPORTED"
+        },
+        {
+          "kind": "intent",
+          "turn": 0,
+          "start": 106,
+          "end": 160,
+          "origin": "REPORTED"
+        }
+      ],
+      "contradiction": false,
+      "mode": "BOUNDED_PROVIDER",
+      "retrieved": [
+        {
+          "id": "d4f6f646-04e5-4359-9d4c-ebb7d4ab95ff",
+          "revision": "1"
+        }
+      ],
+      "retrievalOperations": 1
+    }
+  },
+  {
+    "domain": "A2",
+    "audience": "SHOP",
+    "question": "Tuesday's log shows the turbine at 2100 rpm. Today I caught the output at 900 rpm during another upshift. Can those two samples prove the automatic is slipping?",
+    "before": [],
+    "supplied": "principle:shaft-speed-comparison",
+    "calls": 1,
+    "tokens": 436,
+    "decision": "REASONED",
+    "answer": "a − b gives 1200 rpm.",
+    "detail": "Technical background: Speeds from separate shifts cannot establish transmission slip. Capture input and output speeds together during the same shift, then compare the settled ratio with the expected gear ratio. Confirm signal identities and valid operating conditions for the fitted transmission.",
+    "trace": {
+      "revision": "grounded-engineering-v2",
+      "method": "none",
+      "prediction": null,
+      "link": null,
+      "hypothesis": null,
+      "recommendedCheck": null,
+      "calculations": [
+        {
+          "op": "difference",
+          "args": [
+            "q0",
+            "q1"
+          ],
+          "unit": "rpm",
+          "ok": true,
+          "value": 1200,
+          "formula": "a − b",
+          "assumption": "Compatible quantities and reference basis.",
+          "text": "a − b gives 1200 rpm."
+        }
+      ],
+      "knowledge": [
+        "d4f6f646-04e5-4359-9d4c-ebb7d4ab95ff"
+      ],
+      "observedFacts": 3,
+      "quantities": [
+        {
+          "id": "q0",
+          "turn": 0,
+          "start": 35,
+          "end": 43,
+          "value": 2100,
+          "unit": "rpm",
+          "unitInherited": false
+        },
+        {
+          "id": "q1",
+          "turn": 0,
+          "start": 74,
+          "end": 81,
+          "value": 900,
+          "unit": "rpm",
+          "unitInherited": false
+        }
+      ],
+      "facts": [
+        {
+          "kind": "system",
+          "turn": 0,
+          "start": 0,
+          "end": 44,
+          "origin": "REPORTED"
+        },
+        {
+          "kind": "system",
+          "turn": 0,
+          "start": 45,
+          "end": 105,
+          "origin": "REPORTED"
+        },
+        {
+          "kind": "intent",
+          "turn": 0,
+          "start": 106,
+          "end": 160,
+          "origin": "REPORTED"
+        }
+      ],
+      "contradiction": false,
+      "mode": "BOUNDED_PROVIDER",
+      "retrieved": [
+        {
+          "id": "d4f6f646-04e5-4359-9d4c-ebb7d4ab95ff",
+          "revision": "1"
+        }
+      ],
+      "retrievalOperations": 1
+    }
+  },
+  {
+    "domain": "A8",
+    "audience": "OWNER",
+    "question": "I compared bank one's long-term fuel trim at idle with bank two's long-term trim at 2400 rpm. Can that comparison pin the fault on an intake leak?",
+    "before": [],
+    "supplied": "principle:fuel-correction-comparison",
+    "calls": 1,
+    "tokens": 432,
+    "decision": "FALLBACK",
+    "answer": "Gather one more detail",
+    "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+    "questionAsked": "What first pointed you toward an air leak, such as a hiss, a change in idle quality, or a scan reading?",
+    "issue": "PROVIDER_OUTPUT_INVALID",
+    "trace": {
+      "mode": "UNRESOLVED_COMPARISON",
+      "comparisonStatus": "OUT_OF_SCOPE",
+      "retrieved": [
+        {
+          "id": "6a546d65-4bce-4978-bc59-e43ce21cddbd",
+          "revision": "1"
+        }
+      ],
+      "retrievalOperations": 1
+    }
+  },
+  {
+    "domain": "A8",
+    "audience": "SHOP",
+    "question": "I compared bank one's long-term fuel trim at idle with bank two's long-term trim at 2400 rpm. Can that comparison pin the fault on an intake leak?",
+    "before": [],
+    "supplied": "principle:fuel-correction-comparison",
+    "calls": 1,
+    "tokens": 431,
+    "decision": "FALLBACK",
+    "answer": "Gather one more detail",
+    "detail": "There’s too little information to identify a cause or determine whether the vehicle is safe to drive.",
+    "questionAsked": "What first pointed you toward an air leak, such as a hiss, a change in idle quality, or a scan reading?",
+    "issue": "PROVIDER_OUTPUT_INVALID",
+    "trace": {
+      "mode": "UNRESOLVED_COMPARISON",
+      "comparisonStatus": "OUT_OF_SCOPE",
+      "retrieved": [
+        {
+          "id": "6a546d65-4bce-4978-bc59-e43ce21cddbd",
+          "revision": "1"
+        }
+      ],
+      "retrievalOperations": 1
+    }
+  }
+]

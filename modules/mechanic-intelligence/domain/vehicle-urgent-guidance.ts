@@ -7,6 +7,14 @@ export const lossOfSafeRoadSpeed = /\b(?:cannot|can't|can no longer|unable to) (
 const cabinExhaust = /\b(?:exhaust(?: fumes| smell| odor)?\s+(?:(?:is|are) )?(?:inside|in|entering|coming into)|smells? (?:like )?exhaust (?:inside|in)) (?:the |my |our )?(?:car|cabin|truck)\b/i;
 const oilPressureWarning = /\b(?:(?:low|zero) oil pressure|no oil pressure(?! (?:issues?|problems?|codes?|faults?|sensor)\b)|oil[- ]pressure (?:(?:is|was) low|low|warning|light)|red oil (?:light|warning))\b/i;
 const zeroPressureReading = /\boil[- ]pressure (?:gauge )?(?:shows?|reads?|is(?: at)?) (?:zero|0(?:\.0+)?)(?!\d|\.\d)\b/i;
+export const oilPressureWarningGuidance = {
+  urgency: "IMMEDIATE", title: "Stop safely for an oil-pressure warning",
+  detail: "If the oil-pressure warning is on while the engine is running, pull over safely and switch off the engine. Follow the owner’s manual and arrange service before driving again if the warning remains or returns. The warning alone cannot distinguish a failed pump from a sender or indication fault. Keep the engine off pending inspection. Have the shop verify actual oil pressure against the engine specification and check whether the indication agrees.",
+  sources: [{ label: "Honda owner’s manual example for low oil pressure", href: "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT902525IOM/enu/details/131247047-15984.html" }],
+} as const satisfies ConsumerGuidance;
+
+const brakePedalChange = /\bbrake pedal (?:(?:now |suddenly )?(?:feels|became|went|is) (?:very |much |unusually )?(?:soft(?:er)?|spongy)|(?:(?:keeps? |slowly )?sink(?:s|ing)|(?:slowly |gradually |keeps? )(?:travel(?:s|ing)|mov(?:es|ing)|creep(?:s|ing)) (?:down|lower))\b)/i;
+
 const urgentSignals: readonly { match: RegExp; guidance: ConsumerGuidance }[] = [
   {
     match: /\b(?:both )?(?:my )?headlights? (?:suddenly )?(?:went out|cut out|failed|stopped working)\b[^.!?]{0,45}\b(?:at night|in the dark|in poor visibility)\b/i,
@@ -25,7 +33,7 @@ const urgentSignals: readonly { match: RegExp; guidance: ConsumerGuidance }[] = 
     },
   },
   {
-    match: /\bbrake pedal (?:(?:now |suddenly )?(?:feels|became|went|is) (?:very |much |unusually )?(?:soft(?:er)?|spongy)|(?:(?:keeps? |slowly )?sink(?:s|ing)|(?:slowly |gradually |keeps? )(?:travel(?:s|ing)|mov(?:es|ing)|creep(?:s|ing)) (?:down|lower))\b)/i,
+    match: brakePedalChange,
     guidance: {
       urgency: "IMMEDIATE", title: "Stop safely for a change in brake pedal feel",
       detail: "If you’re driving, pull over as soon as it’s safe. Keep the vehicle parked and arrange roadside assistance or towing for a brake inspection. Tell the shop how the pedal changed and whether any brake warning appeared.",
@@ -42,11 +50,7 @@ const urgentSignals: readonly { match: RegExp; guidance: ConsumerGuidance }[] = 
   },
   {
     match: oilPressureWarning,
-    guidance: {
-      urgency: "IMMEDIATE", title: "Stop safely for an oil-pressure warning",
-      detail: "If the oil-pressure warning is on while the engine is running, pull over safely and switch off the engine. Follow the owner’s manual and arrange service before driving again if the warning remains or returns.",
-      sources: [{ label: "Honda owner’s manual example for low oil pressure", href: "https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT902525IOM/enu/details/131247047-15984.html" }],
-    },
+    guidance: oilPressureWarningGuidance,
   },
   {
     match: /\btransmission (?:over[- ]?temp(?:erature)?|overheat\w*|too hot)\b[^.!?]{0,30}\bstop (?:safely|(?:the )?vehicle)\b/i,
@@ -80,17 +84,37 @@ const urgentSignals: readonly { match: RegExp; guidance: ConsumerGuidance }[] = 
       sources: [{ label: "CDC vehicle exhaust and carbon monoxide guidance", href: "https://www.cdc.gov/carbon-monoxide/about/index.html" }],
     },
   },
-  {
-    match: /\b(?:(?:ev|hybrid|electric car|electric vehicle)\b[^.!?]{0,40}\b(?:flooded|submerged)|(?:exposed|damaged) (?:orange|high[- ]voltage) (?:cables?|wires?)|(?:high[- ]voltage|traction) battery (?:is |was )?(?:damaged|punctured|submerged))\b/i,
-    guidance: {
-      urgency: "IMMEDIATE", title: "Keep clear of a damaged high-voltage system",
-      detail: "Keep people away from damaged or submerged electric or hybrid vehicles and exposed cables. Leave charging equipment untouched. Tell roadside assistance or emergency responders that it is an electric or hybrid vehicle.",
-      sources: [{ label: "NHTSA electric and hybrid vehicle battery safety", href: "https://www.nhtsa.gov/vehicle-safety/electric-and-hybrid-vehicles" }],
-    },
-  },
+
 ];
 
+const highVoltagePart = /\b(?:(?:high[- ]voltage|traction|hv|orange) (?:battery(?: pack)?|pack|cables?|wires?|wiring|harness|connectors?|terminals?|busbars?|leads?)|hybrid battery pack)\b/i;
+const exposedOrDamaged = /\b(?:exposed|bare|crushed|severed|cut open|split open|damaged|punctured|submerged|under water|torn open|frayed|split insulation|insulation (?:is )?(?:split|torn|missing))\b/i;
+const attemptedContact = /\b(?:can|could|should|may|how (?:can|do|would)) (?:i|we) (?:safely )?(?:touch|unplug|disconnect|probe|backprobe|splice|cut|handle|measure|test)\b/i;
+
+export function highVoltageHazard(message: string): ConsumerGuidance | undefined {
+  const clauses = message.split(/[.!?;]|\bbut\b/i);
+  let priorHighVoltagePart = false;
+  const hazard = clauses.filter(clause => clause.trim()).some(clause => {
+    const refersToPrior = priorHighVoltagePart && attemptedContact.test(clause) &&
+      /\b(?:handle|touch|probe|disconnect|unplug|measure|test)\s+(?:it|that|its (?:bare |exposed )?end|the (?:bare|exposed) end)\b/i.test(clause);
+    priorHighVoltagePart = highVoltagePart.test(clause);
+    if (refersToPrior) return true;
+    const observations = clause.replace(/\b(?:not|never|no|without|isn't|wasn't) (?:visibly )?(?:damaged|exposed|submerged|punctured|flooded|bare|frayed)\b/gi, "");
+    if (/\b(?:ev|hybrid|electric car|electric vehicle)\b[^.!?]{0,40}\b(?:flooded|submerged)\b/i.test(observations)) return true;
+    if (!highVoltagePart.test(clause)) return false;
+    return exposedOrDamaged.test(observations) || attemptedContact.test(clause);
+  });
+  if (!hazard) return;
+  return {
+    urgency: "IMMEDIATE", title: "Keep clear of the high-voltage system",
+    detail: "Treat the high-voltage equipment as energized, even with the vehicle switched off. Do not touch, probe or disconnect it. Leave damaged charging equipment untouched. Keep others away and arrange assistance from a qualified EV technician. If there is smoke, fire, injury or immediate danger, move away and call emergency services.",
+    sources: [{label: "NHTSA guidance for electric and hybrid vehicle owners", href: "https://www.nhtsa.gov/sites/nhtsa.gov/files/interimguide_electrichybridvehicles_012012_v3.pdf#page=3"}],
+  };
+}
+
 export function getAdditionalUrgentVehicleGuidance(message: string) {
+  const highVoltage = highVoltageHazard(message);
+  if (highVoltage) return highVoltage;
   const activeReport = message.replace(/\b(?:no|without) (?:red )?(?:low[- ]oil[- ]pressure|oil[- ]pressure|oil) (?:warning|light)\b|\b(?:oil[- ]pressure (?:light|warning)|red oil light) (?:is (?:not on|off)|never came on)\b(?! (?:and on|steadily|continuously))/gi, "");
   const signal = urgentSignals.find(({ match }) => {
     if (match === oilPressureWarning && zeroPressureReading.test(activeReport)
@@ -108,6 +132,13 @@ export function getAdditionalUrgentVehicleGuidance(message: string) {
   });
   if (signal?.match === oilPressureWarning && /\b(?:before (?:first )?start|during priming|while priming|hasn['’]t (?:been )?(?:started|run)|engine (?:is )?still off)\b/i.test(activeReport)) {
     return { ...signal.guidance, detail: "For a pre-start priming check, keep the engine off until oil delivery and the expected engine-side pressure response are verified. " + signal.guidance.detail };
+  }
+  if (signal?.match === brakePedalChange &&
+      /\b(?:master cylinder|hydraulic bypass|internal bypass)\b/i.test(message)) {
+    return { ...signal.guidance,
+      detail: signal.guidance.detail + " Pedal travel alone cannot identify a failed master cylinder. Have the shop check for leakage and use the fitted brake system’s approved hydraulic isolation test to distinguish the master cylinder from the downstream circuits.",
+      sources: [...signal.guidance.sources, { label: "Centric Parts · low pedal diagnosis", href: "https://www.centricparts.com/media/technical_bulletins_docs/Diagnosis_of_Low_Pedal%2C_Soft_Pedal%2C_or_No_Pedal_Conditions.pdf" }],
+    };
   }
   return signal?.guidance;
 }

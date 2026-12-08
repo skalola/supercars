@@ -1,0 +1,655 @@
+{
+  "questions": 56,
+  "decimalChecks": 28,
+  "manualDigest": "5c0d12c2af3b2f8419c4547cc501a14292a5dc7abab632913b0001dbbce38816",
+  "rows": [
+    {
+      "group": "applicability",
+      "domain": "A1",
+      "reference": "Exact service specification requires matching application and procedure.",
+      "manualSections": [],
+      "independentDecimalMagnitude": null
+    },
+    {
+      "group": "applicability",
+      "domain": "A2",
+      "reference": "Vehicle-specific fluid selection requires matching transmission and published specification.",
+      "manualSections": [],
+      "independentDecimalMagnitude": null
+    },
+    {
+      "group": "applicability",
+      "domain": "A3",
+      "reference": "A single equal dimension is insufficient to establish all shaft interfaces.",
+      "manualSections": [],
+      "independentDecimalMagnitude": null
+    },
+    {
+      "group": "applicability",
+      "domain": "A4",
+      "reference": "UK HSE INDG434, Working safely under motor vehicles. https://www.hse.gov.uk/pubns/indg434.htm",
+      "manualSections": [],
+      "independentDecimalMagnitude": null
+    },
+    {
+      "group": "applicability",
+      "domain": "A5",
+      "reference": "UK DVSA MOT manual \u00a71.1, hydraulic braking systems. https://www.gov.uk/guidance/mot-inspection-manual-for-private-passenger-and-light-commercial-vehicles/1-brakes",
+      "manualSections": [],
+      "independentDecimalMagnitude": null
+    },
+    {
+      "group": "applicability",
+      "domain": "A6",
+      "reference": "Fluke, Diagnosing voltage drop: electrical automotive troubleshooting.",
+      "manualSections": [],
+      "independentDecimalMagnitude": null
+    },
+    {
+      "group": "applicability",
+      "domain": "A7",
+      "reference": "TM 9-8000 \u00a737-1; ambient operating conditions affect refrigeration diagnosis.",
+      "manualSections": [
+        {
+          "section": "37-1",
+          "title": "Ambient Temperature",
+          "pages": [
+            715
+          ]
+        }
+      ],
+      "independentDecimalMagnitude": null
+    },
+    {
+      "group": "applicability",
+      "domain": "A8",
+      "reference": "BIPM SI derived quantities; pressure alone does not specify flow.",
+      "manualSections": [],
+      "independentDecimalMagnitude": null
+    },
+    {
+      "group": "conversations",
+      "domain": "A1",
+      "reference": "BIPM SI prefixes.",
+      "manualSections": [],
+      "independentDecimalMagnitude": "8.6"
+    },
+    {
+      "group": "conversations",
+      "domain": "A2",
+      "reference": "Shaft speed ratio by definition.",
+      "manualSections": [],
+      "independentDecimalMagnitude": "2"
+    },
+    {
+      "group": "conversations",
+      "domain": "A3",
+      "reference": "TM 9-8000 \u00a711-11.",
+      "manualSections": [
+        {
+          "section": "11-11",
+          "title": "Ohm\u2019s Law",
+          "pages": [
+            277
+          ]
+        }
+      ],
+      "independentDecimalMagnitude": "2"
+    },
+    {
+      "group": "conversations",
+      "domain": "A4",
+      "reference": "One matching visual feature does not establish vehicle and part compatibility.",
+      "manualSections": [],
+      "independentDecimalMagnitude": null
+    },
+    {
+      "group": "conversations",
+      "domain": "A5",
+      "reference": "Difference of corrected like-unit measurements.",
+      "manualSections": [],
+      "independentDecimalMagnitude": "0.1"
+    },
+    {
+      "group": "conversations",
+      "domain": "A6",
+      "reference": "OpenStax College Physics 2e \u00a720.4 electric power.",
+      "manualSections": [],
+      "independentDecimalMagnitude": "35"
+    },
+    {
+      "group": "conversations",
+      "domain": "A7",
+      "reference": "BIPM SI Celsius definition and Fahrenheit conversion F = 1.8C+32.",
+      "manualSections": [],
+      "independentDecimalMagnitude": "114.8"
+    },
+    {
+      "group": "conversations",
+      "domain": "A8",
+      "reference": "UK DVSA MOT manual \u00a71.1 hydraulic braking system.",
+      "manualSections": [],
+      "independentDecimalMagnitude": null
+    },
+    {
+      "group": "corrections",
+      "domain": "A1",
+      "reference": "BIPM SI prefixes; correction supersedes first value.",
+      "manualSections": [],
+      "independentDecimalMagnitude": "80"
+    },
+    {
+      "group": "corrections",
+      "domain": "A2",
+      "reference": "Speed ratio using corrected observation only.",
+      "manualSections": [],
+      "independentDecimalMagnitude": "2.5"
+    },
+    {
+      "group": "corrections",
+      "domain": "A3",
+      "reference": "TM 9-8000 \u00a719-3; gear tooth ratio.",
+      "manualSections": [
+        {
+          "section": "19-3",
+          "title": "Principles of Gearing",
+          "pages": [
+            422,
+            423
+          ]
+        }
+      ],
+      "independentDecimalMagnitude": "4"
+    },
+    {
+      "group": "corrections",
+      "domain": "A4",
+      "reference": "Same-condition arithmetic with explicitly supplied target.",
+      "manualSections": [],
+      "independentDecimalMagnitude": "10"
+    },
+    {
+      "group": "corrections",
+      "domain": "A5",
+      "reference": "1 bar = 100 kPa exactly.",
+      "manualSections": [],
+      "independentDecimalMagnitude": "10.4"
+    },
+    {
+      "group": "corrections",
+      "domain": "A6",
+      "reference": "OpenStax College Physics 2e \u00a720.4.",
+      "manualSections": [],
+      "independentDecimalMagnitude": "36"
+    },
+    {
+      "group": "corrections",
+      "domain": "A7",
+      "reference": "Subtraction of like temperature measurements after correction.",
+      "manualSections": [],
+      "independentDecimalMagnitude": "15"
+    },
+    {
+      "group": "corrections",
+      "domain": "A8",
+      "reference": "Volume divided by corrected time.",
+      "manualSections": [],
+      "independentDecimalMagnitude": "2"
+    },
+    {
+      "group": "field",
+      "domain": "A1",
+      "reference": "TM 9-8000 \u00a72-5\u20132-8; four strokes of 180 crank degrees each.",
+      "manualSections": [
+        {
+          "section": "2-5",
+          "title": "Intake Stroke (A, Fig",
+          "pages": [
+            35
+          ]
+        },
+        {
+          "section": "2-8",
+          "title": "Exhaust Stroke (D, Fig",
+          "pages": [
+            35
+          ]
+        }
+      ],
+      "independentDecimalMagnitude": "2"
+    },
+    {
+      "group": "field",
+      "domain": "A2",
+      "reference": "TM 9-8000 \u00a723-6, Brake Band.",
+      "manualSections": [
+        {
+          "section": "23-6",
+          "title": "Brake Band",
+          "pages": [
+            475
+          ]
+        }
+      ],
+      "independentDecimalMagnitude": null
+    },
+    {
+      "group": "field",
+      "domain": "A3",
+      "reference": "TM 9-8000 \u00a728-2, Slip Joints.",
+      "manualSections": [
+        {
+          "section": "28-2",
+          "title": "Slip Joints",
+          "pages": [
+            554
+          ]
+        }
+      ],
+      "independentDecimalMagnitude": null
+    },
+    {
+      "group": "field",
+      "domain": "A4",
+      "reference": "NHTSA TireWise, Tire Blowouts. https://www.nhtsa.gov/vehicle-safety/tires",
+      "manualSections": [],
+      "independentDecimalMagnitude": null
+    },
+    {
+      "group": "field",
+      "domain": "A5",
+      "reference": "TM 9-8000 \u00a734-14, Floating Caliper.",
+      "manualSections": [
+        {
+          "section": "34-14",
+          "title": "Floating Caliper",
+          "pages": [
+            659
+          ]
+        }
+      ],
+      "independentDecimalMagnitude": null
+    },
+    {
+      "group": "field",
+      "domain": "A6",
+      "reference": "TM 9-8000 \u00a7\u00a711-11\u201311-12; branch currents add.",
+      "manualSections": [
+        {
+          "section": "11-11",
+          "title": "Ohm\u2019s Law",
+          "pages": [
+            277
+          ]
+        },
+        {
+          "section": "11-12",
+          "title": "Circuit Configurations",
+          "pages": [
+            277,
+            278,
+            279
+          ]
+        }
+      ],
+      "independentDecimalMagnitude": "1"
+    },
+    {
+      "group": "field",
+      "domain": "A7",
+      "reference": "TM 9-8000 \u00a7\u00a737-3,37-7.",
+      "manualSections": [
+        {
+          "section": "37-3",
+          "title": "Refrigeration Cycle",
+          "pages": [
+            716
+          ]
+        },
+        {
+          "section": "37-7",
+          "title": "Compressor",
+          "pages": [
+            723,
+            728
+          ]
+        }
+      ],
+      "independentDecimalMagnitude": null
+    },
+    {
+      "group": "field",
+      "domain": "A8",
+      "reference": "TM 9-8000 \u00a72-9; conventional four-stroke cam rotates once per two crank revolutions.",
+      "manualSections": [
+        {
+          "section": "2-9",
+          "title": "Valve Train",
+          "pages": [
+            35,
+            38
+          ]
+        }
+      ],
+      "independentDecimalMagnitude": "1500"
+    },
+    {
+      "group": "measurements",
+      "domain": "A1",
+      "reference": "Difference of same-unit diameters at same cross section.",
+      "manualSections": [],
+      "independentDecimalMagnitude": "0.04"
+    },
+    {
+      "group": "measurements",
+      "domain": "A2",
+      "reference": "Definition of shaft speed ratio.",
+      "manualSections": [],
+      "independentDecimalMagnitude": "2.1"
+    },
+    {
+      "group": "measurements",
+      "domain": "A3",
+      "reference": "TM 9-8000 \u00a719-3, ideal gear leverage; stated lossless.",
+      "manualSections": [
+        {
+          "section": "19-3",
+          "title": "Principles of Gearing",
+          "pages": [
+            422,
+            423
+          ]
+        }
+      ],
+      "independentDecimalMagnitude": "96"
+    },
+    {
+      "group": "measurements",
+      "domain": "A4",
+      "reference": "Algebraic sum of wheel toe angles with common sign.",
+      "manualSections": [],
+      "independentDecimalMagnitude": ".09"
+    },
+    {
+      "group": "measurements",
+      "domain": "A5",
+      "reference": "BIPM SI Brochure Table 7, mega vs kilo.",
+      "manualSections": [],
+      "independentDecimalMagnitude": "2250"
+    },
+    {
+      "group": "measurements",
+      "domain": "A6",
+      "reference": "OpenStax College Physics 2e \u00a720.4; P=IV.",
+      "manualSections": [],
+      "independentDecimalMagnitude": "24"
+    },
+    {
+      "group": "measurements",
+      "domain": "A7",
+      "reference": "BIPM SI Brochure \u00a72.3.1, temperature interval degree Celsius equals kelvin.",
+      "manualSections": [],
+      "independentDecimalMagnitude": "6"
+    },
+    {
+      "group": "measurements",
+      "domain": "A8",
+      "reference": "Collected volume divided by measured duration.",
+      "manualSections": [],
+      "independentDecimalMagnitude": "1.8"
+    },
+    {
+      "group": "mechanisms",
+      "domain": "A1",
+      "reference": "TM 9-8000 \u00a73-2, Cylinder Heads.",
+      "manualSections": [
+        {
+          "section": "3-2",
+          "title": "Cylinder Heads",
+          "pages": [
+            77,
+            79
+          ]
+        }
+      ],
+      "independentDecimalMagnitude": null
+    },
+    {
+      "group": "mechanisms",
+      "domain": "A2",
+      "reference": "TM 9-8000 \u00a721-8, torque converter operation.",
+      "manualSections": [
+        {
+          "section": "21-8",
+          "title": "Operation",
+          "pages": [
+            458,
+            459
+          ]
+        }
+      ],
+      "independentDecimalMagnitude": null
+    },
+    {
+      "group": "mechanisms",
+      "domain": "A3",
+      "reference": "TM 9-8000 \u00a719-3; speed inverse to tooth count.",
+      "manualSections": [
+        {
+          "section": "19-3",
+          "title": "Principles of Gearing",
+          "pages": [
+            422,
+            423
+          ]
+        }
+      ],
+      "independentDecimalMagnitude": "300"
+    },
+    {
+      "group": "mechanisms",
+      "domain": "A4",
+      "reference": "TM 9-8000 wheel alignment; camber is lateral tilt relative to vertical.",
+      "manualSections": [
+        {
+          "section": "33-19",
+          "title": "Camber",
+          "pages": [
+            643
+          ]
+        }
+      ],
+      "independentDecimalMagnitude": null
+    },
+    {
+      "group": "mechanisms",
+      "domain": "A5",
+      "reference": "TM 9-8000 \u00a7\u00a734-7,34-10.",
+      "manualSections": [
+        {
+          "section": "34-7",
+          "title": "Construction",
+          "pages": [
+            650,
+            651,
+            652
+          ]
+        },
+        {
+          "section": "34-10",
+          "title": "Operation",
+          "pages": [
+            653
+          ]
+        }
+      ],
+      "independentDecimalMagnitude": null
+    },
+    {
+      "group": "mechanisms",
+      "domain": "A6",
+      "reference": "TM 9-8000 \u00a711-6, Diodes.",
+      "manualSections": [
+        {
+          "section": "11-6",
+          "title": "Diodes",
+          "pages": [
+            271,
+            272
+          ]
+        }
+      ],
+      "independentDecimalMagnitude": null
+    },
+    {
+      "group": "mechanisms",
+      "domain": "A7",
+      "reference": "TM 9-8000 \u00a737-6.",
+      "manualSections": [
+        {
+          "section": "37-6",
+          "title": "Evaporator",
+          "pages": [
+            720,
+            721,
+            722,
+            723
+          ]
+        }
+      ],
+      "independentDecimalMagnitude": null
+    },
+    {
+      "group": "mechanisms",
+      "domain": "A8",
+      "reference": "TM 9-8000 \u00a7\u00a72-6,2-9.",
+      "manualSections": [
+        {
+          "section": "2-6",
+          "title": "Compression Stroke (B, Fig",
+          "pages": [
+            35
+          ]
+        },
+        {
+          "section": "2-9",
+          "title": "Valve Train",
+          "pages": [
+            35,
+            38
+          ]
+        }
+      ],
+      "independentDecimalMagnitude": null
+    },
+    {
+      "group": "transfer",
+      "domain": "A1",
+      "reference": "TM 9-8000 \u00a73-11, Flywheel.",
+      "manualSections": [
+        {
+          "section": "3-11",
+          "title": "Flywheel",
+          "pages": [
+            97,
+            102,
+            103,
+            104
+          ]
+        }
+      ],
+      "independentDecimalMagnitude": null
+    },
+    {
+      "group": "transfer",
+      "domain": "A2",
+      "reference": "TM 9-8000 \u00a723-7, Overrunning (One-Way) Clutch.",
+      "manualSections": [
+        {
+          "section": "23-7",
+          "title": "Overrunning (One-Way) Clutch",
+          "pages": [
+            475
+          ]
+        }
+      ],
+      "independentDecimalMagnitude": null
+    },
+    {
+      "group": "transfer",
+      "domain": "A3",
+      "reference": "TM 9-8000 \u00a729-2, differential operation.",
+      "manualSections": [
+        {
+          "section": "29-2",
+          "title": "Principles of Operation",
+          "pages": [
+            562,
+            563
+          ]
+        }
+      ],
+      "independentDecimalMagnitude": null
+    },
+    {
+      "group": "transfer",
+      "domain": "A4",
+      "reference": "UK DVSA MOT inspection manual \u00a75.2.1: wheel security. https://www.gov.uk/guidance/mot-inspection-manual-for-private-passenger-and-light-commercial-vehicles/5-axles-wheels-tyres-and-suspension",
+      "manualSections": [],
+      "independentDecimalMagnitude": null
+    },
+    {
+      "group": "transfer",
+      "domain": "A5",
+      "reference": "TM 9-8000 \u00a7\u00a720-2,20-3. Equal pressure; slave force = 100 \u00d7 8/2.",
+      "manualSections": [
+        {
+          "section": "20-2",
+          "title": "Pascal\u2019s Law",
+          "pages": [
+            438
+          ]
+        },
+        {
+          "section": "20-3",
+          "title": "Mechanical Advantage in Hydraulic Systems",
+          "pages": [
+            438,
+            439
+          ]
+        }
+      ],
+      "independentDecimalMagnitude": "400"
+    },
+    {
+      "group": "transfer",
+      "domain": "A6",
+      "reference": "OpenStax College Physics 2e \u00a720.4, electric power P=IV.",
+      "manualSections": [],
+      "independentDecimalMagnitude": "40"
+    },
+    {
+      "group": "transfer",
+      "domain": "A7",
+      "reference": "TM 9-8000 \u00a737-5, Refrigerant Expansion Systems.",
+      "manualSections": [
+        {
+          "section": "37-5",
+          "title": "Refrigerant Expansion Systems",
+          "pages": [
+            719,
+            720
+          ]
+        }
+      ],
+      "independentDecimalMagnitude": null
+    },
+    {
+      "group": "transfer",
+      "domain": "A8",
+      "reference": "Test comparability: the stated specimen and operating state both differ.",
+      "manualSections": [],
+      "independentDecimalMagnitude": null
+    }
+  ]
+}

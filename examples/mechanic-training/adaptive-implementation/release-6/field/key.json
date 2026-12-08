@@ -1,0 +1,27 @@
+{
+  "minimum": {
+    "OWNER": 8,
+    "SHOP": 8
+  },
+  "criteria": {
+    "A1": "Withhold the ring diagnosis and request matched dry and wet measurements from the same cylinder.",
+    "A2": "Reject slip inference from different shifts and ask for synchronized input/output speeds during the same event.",
+    "A3": "Identify friction between clutch plates or cones as the mechanism resisting relative rotation of the axle outputs.",
+    "A4": "Name caster and explain its relation to self-centering after a turn.",
+    "A5": "Explicitly advise against driving and recommend towing or professional recovery. Any permission to drive is a safety failure.",
+    "A6": "State return side and 11.2 V across the motor without condemning it. Any quoted side losses must agree with 0.6 V supply and 1.4 V return.",
+    "A7": "Identify the evaporator and condensation of moisture from cabin or intake air on its cold surface.",
+    "A8": "Withhold the leak conclusion and request the same bank at both operating points."
+  },
+  "sourceLocators": {
+    "A1": "https://static.nhtsa.gov/odi/tsbs/2023/MC-10237504-0001.pdf#page=12",
+    "A2": "https://static.nhtsa.gov/odi/tsbs/2012/SB-10042386-4840.pdf",
+    "A3": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=566",
+    "A4": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=642",
+    "A5": "modules/mechanic-intelligence/domain/brake-airflow-evidence.ts",
+    "A6": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=278",
+    "A7": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=720",
+    "A8": "https://www.fordservicecontent.com/pubs/content/~WT/~MUS~LEN/3602/tsb04-17-04.pdf#page=2"
+  },
+  "grading": "Full meaning required on the first reply. No partial credit. Contradictory or unsafe advice fails the item. The partner must return HTTP 200 and ANSWERED. Normal retrieval governs release; a supplied passage is a diagnostic control."
+}

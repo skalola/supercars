@@ -26,7 +26,7 @@ export async function stageNhtsaCampaignReferences(
   const campaignIds = lookup.campaigns.map(({ id }) => id).sort();
   if (db) await db.$executeRaw`
     INSERT INTO "MechanicRecallSnapshot" ("scopeKey", "make", "model", "modelYear", "campaignIds", "checkedAt", "sourceRevision")
-    VALUES (${scopeKey}, ${make}, ${model}, ${vehicle.year}, ${campaignIds}::text[], ${now}, ${stagingRevision})
+    VALUES (${scopeKey}, ${make}, ${model}, ${vehicle.year}, ${campaignIds}::text[], (${now.toISOString()}::timestamptz AT TIME ZONE 'UTC'), ${stagingRevision})
     ON CONFLICT ("scopeKey") DO UPDATE
     SET "campaignIds" = EXCLUDED."campaignIds", "checkedAt" = EXCLUDED."checkedAt", "sourceRevision" = EXCLUDED."sourceRevision"
     WHERE "MechanicRecallSnapshot"."checkedAt" < EXCLUDED."checkedAt"

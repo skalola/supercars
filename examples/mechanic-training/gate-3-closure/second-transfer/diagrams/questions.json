@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "The only datum on my heater sheet is 720 watts. Can that alone be translated into amperes for the feed circuit? If not, which other electrical measurement would settle it for a steady DC load?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A2",
+    "question": "Oil pressure is recorded as 200 to 240, but the units were torn off the sheet. Can I enter both endpoints in bar as they stand? What information must I recover?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A3",
+    "question": "In a defogger demonstration there is a 40-ohm strip from red terminal to black terminal. The second 60-ohm strip also starts at red and ends at black. What single resistance would the source see?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A4",
+    "question": "Two marks on the same gearbox were videoed together while load and gear were fixed. During that clip the input shaft turned 162 times and the output shaft turned 54 times. Give input turns per output turn.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A5",
+    "question": "Spring preload has to be at least 310 N. Our meter indicates 312 N with stated uncertainty of plus or minus 4 N. Based on this result alone, can we guarantee compliance? Include the possible values.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A6",
+    "question": "The DC blower voltage is 11.7 V with the motor turning. I forgot to measure how much current it took. Can you state the actual electrical power? What would we need?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A7",
+    "question": "Inlet and outlet gauge readings were 180 kPa and 75 kPa. I have another note that says one reading should actually be 90 kPa. Which pressure difference should I publish?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A8",
+    "question": "Two numbers appear on a service label: a drawing revision number and the measured pad thickness in millimetres. Which one should be compared with the specified wear limit?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  }
+]

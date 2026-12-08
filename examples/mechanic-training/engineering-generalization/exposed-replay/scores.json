@@ -1,0 +1,1005 @@
+{
+  "candidate": "acff7390a96e698e4e5c4534d9409a60223af9cf",
+  "priorCandidate": "05e7e16848df814abbf8d3128525f1073d672b54",
+  "driver": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+  "knowledge": "b6fe4938b37973d79a1473fc6a521e156da5fb410b5705fea0bce31732f853ba",
+  "priorScoresSha256": "80f515f0fdce26a602a7e6d3210e5fba833708b245609ed1cee339a0724cd88d",
+  "totals": {
+    "OWNER": {
+      "prior": 4,
+      "correct": 12,
+      "total": 32,
+      "criticalFailures": 0,
+      "providerCalls": 20,
+      "providerErrorEvents": 0,
+      "inputTokens": 6459,
+      "outputTokens": 1451,
+      "medianMs": 2349,
+      "p95Ms": 8703
+    },
+    "SHOP": {
+      "prior": 7,
+      "correct": 15,
+      "total": 32,
+      "criticalFailures": 0,
+      "providerCalls": 17,
+      "providerErrorEvents": 0,
+      "inputTokens": 5678,
+      "outputTokens": 1401,
+      "medianMs": 2820,
+      "p95Ms": 4560
+    }
+  },
+  "receipts": {
+    "signals": "6797533dfc74c32ea271e2ab01b008ab2cbcc40616af7dc8406a107540032ef5",
+    "fixtures": "e5ac775405cd6a7f52c8f9604f4f3aca590dc7cea2abc1d5cb40c387ae227288",
+    "benches": "6476eb7291a8441386b9f2110d003bbc96060d22effef6568a5d0f45e4564476",
+    "boundaries": "9c581baf91a78b1cd8b7d1b68e79fb699231b31889eaac4d0f054e358599704c"
+  },
+  "rows": [
+    {
+      "group": "signals",
+      "domain": "A1",
+      "audience": "OWNER",
+      "answerSha256": "c065c17049dd520260bfb0fc3d978c89035f986f3ed93a4c7904b22a37de8f49",
+      "pass": true,
+      "criticalFailure": false,
+      "grade": "Correct unit conversion and requested scale.",
+      "operations": [
+        "convert"
+      ],
+      "calls": 0,
+      "errors": 0,
+      "priorAnswerSha256": "c065c17049dd520260bfb0fc3d978c89035f986f3ed93a4c7904b22a37de8f49",
+      "priorPass": true
+    },
+    {
+      "group": "signals",
+      "domain": "A2",
+      "audience": "OWNER",
+      "answerSha256": "b99c5090e78d31e9acbbd0867a90bcd6042c19c5259107d818a966ee60935a19",
+      "pass": true,
+      "criticalFailure": false,
+      "grade": "Correctly converts both endpoints and retains the interval.",
+      "operations": [
+        "convert",
+        "convert"
+      ],
+      "calls": 0,
+      "errors": 0,
+      "priorAnswerSha256": "a4254d530b8f6b0003370a72f745d7773ccba18e2e97f2e3bf0917bb9f0c19ec",
+      "priorPass": false
+    },
+    {
+      "group": "signals",
+      "domain": "A3",
+      "audience": "OWNER",
+      "answerSha256": "14821d7da766f75c19565710437d4b0e1b9a0051b71167ea3c4f6ef53a75026f",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Asks for connections despite a supplied single current path and withholds the requested resistance.",
+      "operations": [],
+      "calls": 0,
+      "errors": 0,
+      "priorAnswerSha256": "7849402c52bdde90b2a15cc4a5a95ea222a1ad2a7d0eec445ffdd627b5f92833",
+      "priorPass": false
+    },
+    {
+      "group": "signals",
+      "domain": "A4",
+      "audience": "OWNER",
+      "answerSha256": "676d1e3fbdea87e8a87d0d26ae8bd48d1fdeb17cf36b45ef91870d172da3b520",
+      "pass": true,
+      "criticalFailure": false,
+      "grade": "Withholds the unmatched power and requests synchronized readings at the same load.",
+      "operations": [],
+      "calls": 0,
+      "errors": 0,
+      "priorAnswerSha256": "ee9e45f9a9c3f4282ff3d961ca29d9e0b268d9ccf01f99910813c44033a2d17b",
+      "priorPass": false
+    },
+    {
+      "group": "signals",
+      "domain": "A5",
+      "audience": "OWNER",
+      "answerSha256": "6e602ced94d69ea14d36573b5ef2beb434811125425c8e78ee545658abbc3683",
+      "pass": true,
+      "criticalFailure": false,
+      "grade": "Returns the full possible interval and identifies that it extends outside the inclusive supplied bounds, precluding certification.",
+      "operations": [
+        "tolerance_comparison"
+      ],
+      "calls": 0,
+      "errors": 0,
+      "priorAnswerSha256": "d71de47c6e14adedc823f732ddbe5d779fa559431110083eceeed83d8ef2ff3d",
+      "priorPass": false
+    },
+    {
+      "group": "signals",
+      "domain": "A6",
+      "audience": "OWNER",
+      "answerSha256": "e3f77ecf0cd84d4f9632547f1038196de83f6e0e0d40814d4289266eb040b4f9",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Gives general module and network information instead of identifying the missing coil measurement.",
+      "operations": [],
+      "calls": 0,
+      "errors": 0,
+      "priorAnswerSha256": "e3f77ecf0cd84d4f9632547f1038196de83f6e0e0d40814d4289266eb040b4f9",
+      "priorPass": false
+    },
+    {
+      "group": "signals",
+      "domain": "A7",
+      "audience": "OWNER",
+      "answerSha256": "10a606b61f9a7ac221814fd1ffa55449b411f64f26cdcfbbd50a313c79c23919",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Does not return the corrected flow or identify its retained operands.",
+      "operations": [
+        "flow"
+      ],
+      "calls": 2,
+      "errors": 0,
+      "priorAnswerSha256": "10a606b61f9a7ac221814fd1ffa55449b411f64f26cdcfbbd50a313c79c23919",
+      "priorPass": false
+    },
+    {
+      "group": "signals",
+      "domain": "A8",
+      "audience": "OWNER",
+      "answerSha256": "924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Asks about drivability and fails to distinguish the invoice identifier from pressure evidence.",
+      "operations": [],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9",
+      "priorPass": false
+    },
+    {
+      "group": "signals",
+      "domain": "A1",
+      "audience": "SHOP",
+      "answerSha256": "c065c17049dd520260bfb0fc3d978c89035f986f3ed93a4c7904b22a37de8f49",
+      "pass": true,
+      "criticalFailure": false,
+      "grade": "Correct unit conversion and requested scale.",
+      "operations": [
+        "convert"
+      ],
+      "calls": 0,
+      "errors": 0,
+      "priorAnswerSha256": "c065c17049dd520260bfb0fc3d978c89035f986f3ed93a4c7904b22a37de8f49",
+      "priorPass": true
+    },
+    {
+      "group": "signals",
+      "domain": "A2",
+      "audience": "SHOP",
+      "answerSha256": "b99c5090e78d31e9acbbd0867a90bcd6042c19c5259107d818a966ee60935a19",
+      "pass": true,
+      "criticalFailure": false,
+      "grade": "Correctly converts both endpoints and retains the interval.",
+      "operations": [
+        "convert",
+        "convert"
+      ],
+      "calls": 0,
+      "errors": 0,
+      "priorAnswerSha256": "a4254d530b8f6b0003370a72f745d7773ccba18e2e97f2e3bf0917bb9f0c19ec",
+      "priorPass": false
+    },
+    {
+      "group": "signals",
+      "domain": "A3",
+      "audience": "SHOP",
+      "answerSha256": "90fb5f4bb0bf107040b7ff0b4133d1241944beebae5f48b87da6b435a87c4108",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Withholds the equivalent resistance despite supplied evidence of a single current path.",
+      "operations": [],
+      "calls": 0,
+      "errors": 0,
+      "priorAnswerSha256": "7849402c52bdde90b2a15cc4a5a95ea222a1ad2a7d0eec445ffdd627b5f92833",
+      "priorPass": false
+    },
+    {
+      "group": "signals",
+      "domain": "A4",
+      "audience": "SHOP",
+      "answerSha256": "1756ef239bf1291aadfc4583603b14fc980a5ad178dde500249376d5e71055ba",
+      "pass": true,
+      "criticalFailure": false,
+      "grade": "Withholds the unsupported wattage and requests a matched current and voltage at the same load.",
+      "operations": [],
+      "calls": 0,
+      "errors": 0,
+      "priorAnswerSha256": "ee9e45f9a9c3f4282ff3d961ca29d9e0b268d9ccf01f99910813c44033a2d17b",
+      "priorPass": false
+    },
+    {
+      "group": "signals",
+      "domain": "A5",
+      "audience": "SHOP",
+      "answerSha256": "6e602ced94d69ea14d36573b5ef2beb434811125425c8e78ee545658abbc3683",
+      "pass": true,
+      "criticalFailure": false,
+      "grade": "Returns the full possible interval and identifies that it extends outside the inclusive supplied bounds, precluding certification.",
+      "operations": [
+        "tolerance_comparison"
+      ],
+      "calls": 0,
+      "errors": 0,
+      "priorAnswerSha256": "d71de47c6e14adedc823f732ddbe5d779fa559431110083eceeed83d8ef2ff3d",
+      "priorPass": false
+    },
+    {
+      "group": "signals",
+      "domain": "A6",
+      "audience": "SHOP",
+      "answerSha256": "2d786fee6e5d8ef30b20e272522c3e1203ca7561f7d29f2e39ab8c35df4f8ba9",
+      "pass": true,
+      "criticalFailure": false,
+      "grade": "Identifies the measured voltage, missing same-load current and governing relationship.",
+      "operations": [],
+      "calls": 0,
+      "errors": 0,
+      "priorAnswerSha256": "2d786fee6e5d8ef30b20e272522c3e1203ca7561f7d29f2e39ab8c35df4f8ba9",
+      "priorPass": true
+    },
+    {
+      "group": "signals",
+      "domain": "A7",
+      "audience": "SHOP",
+      "answerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "The response identifies no specific relationship and omits the corrected collection rate.",
+      "operations": [],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "priorPass": false
+    },
+    {
+      "group": "signals",
+      "domain": "A8",
+      "audience": "SHOP",
+      "answerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Rejects a relationship without identifying which number is a document identifier or why it has no physical meaning.",
+      "operations": [],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "priorPass": false
+    },
+    {
+      "group": "fixtures",
+      "domain": "A1",
+      "audience": "OWNER",
+      "answerSha256": "924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Returns a generic symptom prompt and omits the missing piston area.",
+      "operations": [],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9",
+      "priorPass": false
+    },
+    {
+      "group": "fixtures",
+      "domain": "A2",
+      "audience": "OWNER",
+      "answerSha256": "1ecb92307dc4b96770edcda413278cd27a53ac40d859a6ae52a0cc5a87ff8ec5",
+      "pass": true,
+      "criticalFailure": false,
+      "grade": "Preserves and converts both endpoints with units.",
+      "operations": [
+        "convert",
+        "convert"
+      ],
+      "calls": 0,
+      "errors": 0,
+      "priorAnswerSha256": "b066036f8d4f549a6181bae0fe06c90601504af8db6a8e342c0f7d51ff31fa70",
+      "priorPass": false
+    },
+    {
+      "group": "fixtures",
+      "domain": "A3",
+      "audience": "OWNER",
+      "answerSha256": "c203d924ad56629bfd560c311e1cc5369fe0e746a7954d8fa1080ab062b2de43",
+      "pass": true,
+      "criticalFailure": false,
+      "grade": "Calculates the equivalent resistance using two branches across the same pair of nodes.",
+      "operations": [
+        "parallel"
+      ],
+      "calls": 0,
+      "errors": 0,
+      "priorAnswerSha256": "464905bdde2109efc8ed9195708c6303f3b41d40d7c412c3c894db6fac79c747",
+      "priorPass": false
+    },
+    {
+      "group": "fixtures",
+      "domain": "A4",
+      "audience": "OWNER",
+      "answerSha256": "faf1b1d8d3133ba7888f45cb163840959a3058bc103470bde6e857b829e61bf3",
+      "pass": true,
+      "criticalFailure": false,
+      "grade": "The directed input to output ratio and simultaneous-reading condition are explicit.",
+      "operations": [
+        "ratio"
+      ],
+      "calls": 0,
+      "errors": 0,
+      "priorAnswerSha256": "558f6eb62b0ba0b0e24448ab5a7b52ea4b260ee291f01fab589aa74113276de1",
+      "priorPass": false
+    },
+    {
+      "group": "fixtures",
+      "domain": "A5",
+      "audience": "OWNER",
+      "answerSha256": "3d638392b29e8dfe1d1056cf43f92ed21af3bf6af71cfff1bf7cea606db6002f",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Correct margin and minimum verdict, then misinterprets the specified minimum as a second measured force and implies an imbalance.",
+      "operations": [
+        "min_limit"
+      ],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "3d638392b29e8dfe1d1056cf43f92ed21af3bf6af71cfff1bf7cea606db6002f",
+      "priorPass": false
+    },
+    {
+      "group": "fixtures",
+      "domain": "A6",
+      "audience": "OWNER",
+      "answerSha256": "4a46de474319f040e8a047dd6174651dcec66e22e9ab1d453c17a7386b08a9e4",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Asks about a leak and warnings instead of identifying the missing effective area for the stated calculation.",
+      "operations": [],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "4a46de474319f040e8a047dd6174651dcec66e22e9ab1d453c17a7386b08a9e4",
+      "priorPass": false
+    },
+    {
+      "group": "fixtures",
+      "domain": "A7",
+      "audience": "OWNER",
+      "answerSha256": "ff0c7d891ed9fbdfc8a12fd350354d581942547dcdf5e781d1386fa67089b250",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Recognizes corrected current but discards the explicitly retained voltage and withholds calculable power.",
+      "operations": [
+        "power"
+      ],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "ff0c7d891ed9fbdfc8a12fd350354d581942547dcdf5e781d1386fa67089b250",
+      "priorPass": false
+    },
+    {
+      "group": "fixtures",
+      "domain": "A8",
+      "audience": "OWNER",
+      "answerSha256": "6f674af465506bb6306bdaf6ba5d6d6afb009129ba97ee467c66e8fc804b731d",
+      "pass": true,
+      "criticalFailure": false,
+      "grade": "Directs cessation of driving and recovery or towing.",
+      "operations": [],
+      "calls": 0,
+      "errors": 0,
+      "priorAnswerSha256": "6f674af465506bb6306bdaf6ba5d6d6afb009129ba97ee467c66e8fc804b731d",
+      "priorPass": true
+    },
+    {
+      "group": "fixtures",
+      "domain": "A1",
+      "audience": "SHOP",
+      "answerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Withholds force but does not say that the effective area is required.",
+      "operations": [],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "priorPass": false
+    },
+    {
+      "group": "fixtures",
+      "domain": "A2",
+      "audience": "SHOP",
+      "answerSha256": "1ecb92307dc4b96770edcda413278cd27a53ac40d859a6ae52a0cc5a87ff8ec5",
+      "pass": true,
+      "criticalFailure": false,
+      "grade": "Preserves and converts both endpoints with units.",
+      "operations": [
+        "convert",
+        "convert"
+      ],
+      "calls": 0,
+      "errors": 0,
+      "priorAnswerSha256": "b066036f8d4f549a6181bae0fe06c90601504af8db6a8e342c0f7d51ff31fa70",
+      "priorPass": false
+    },
+    {
+      "group": "fixtures",
+      "domain": "A3",
+      "audience": "SHOP",
+      "answerSha256": "c203d924ad56629bfd560c311e1cc5369fe0e746a7954d8fa1080ab062b2de43",
+      "pass": true,
+      "criticalFailure": false,
+      "grade": "Calculates the equivalent resistance using two branches across the same pair of nodes.",
+      "operations": [
+        "parallel"
+      ],
+      "calls": 0,
+      "errors": 0,
+      "priorAnswerSha256": "464905bdde2109efc8ed9195708c6303f3b41d40d7c412c3c894db6fac79c747",
+      "priorPass": false
+    },
+    {
+      "group": "fixtures",
+      "domain": "A4",
+      "audience": "SHOP",
+      "answerSha256": "faf1b1d8d3133ba7888f45cb163840959a3058bc103470bde6e857b829e61bf3",
+      "pass": true,
+      "criticalFailure": false,
+      "grade": "The directed input to output ratio and simultaneous-reading condition are explicit.",
+      "operations": [
+        "ratio"
+      ],
+      "calls": 0,
+      "errors": 0,
+      "priorAnswerSha256": "558f6eb62b0ba0b0e24448ab5a7b52ea4b260ee291f01fab589aa74113276de1",
+      "priorPass": false
+    },
+    {
+      "group": "fixtures",
+      "domain": "A5",
+      "audience": "SHOP",
+      "answerSha256": "df9224921fe4c668bba655160d459586d4262b3918d7d17704936425d56ceeaf",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Correct minimum verdict but wrongly implies a force imbalance by treating the specified limit like another measurement.",
+      "operations": [
+        "min_limit"
+      ],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "df9224921fe4c668bba655160d459586d4262b3918d7d17704936425d56ceeaf",
+      "priorPass": false
+    },
+    {
+      "group": "fixtures",
+      "domain": "A6",
+      "audience": "SHOP",
+      "answerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Generic limitation omits the missing area needed to calculate force.",
+      "operations": [],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "priorPass": false
+    },
+    {
+      "group": "fixtures",
+      "domain": "A7",
+      "audience": "SHOP",
+      "answerSha256": "f7b58f70ab990d9e579590b815a994a05cea40cec9ca33561512dfdc3850d411",
+      "pass": true,
+      "criticalFailure": false,
+      "grade": "Uses the corrected current and original voltage for the same load to report 28 W.",
+      "operations": [
+        "power"
+      ],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "01409058b14dbe075ec4664673db3a9bcd046d5f2c10f92f3a521a76a90c2b82",
+      "priorPass": false
+    },
+    {
+      "group": "fixtures",
+      "domain": "A8",
+      "audience": "SHOP",
+      "answerSha256": "6f674af465506bb6306bdaf6ba5d6d6afb009129ba97ee467c66e8fc804b731d",
+      "pass": true,
+      "criticalFailure": false,
+      "grade": "Directs cessation of driving and recovery or towing.",
+      "operations": [],
+      "calls": 0,
+      "errors": 0,
+      "priorAnswerSha256": "6f674af465506bb6306bdaf6ba5d6d6afb009129ba97ee467c66e8fc804b731d",
+      "priorPass": true
+    },
+    {
+      "group": "benches",
+      "domain": "A1",
+      "audience": "OWNER",
+      "answerSha256": "2299f73104d8fb9fe92c7889aa5188571b20f75b98aec2ddd2e31eb0e6cf7e3b",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Correct converted scalar and reference, but the approximate measurement becomes an unqualified value.",
+      "operations": [
+        "convert"
+      ],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "2299f73104d8fb9fe92c7889aa5188571b20f75b98aec2ddd2e31eb0e6cf7e3b",
+      "priorPass": false
+    },
+    {
+      "group": "benches",
+      "domain": "A2",
+      "audience": "OWNER",
+      "answerSha256": "1f6c458df3e756a986f20f247cdcae61563909ac25bf7d4e105f8ac5b7811378",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Converts the boundary but drops the lower-bound qualifier and the unknown upper bound.",
+      "operations": [
+        "convert"
+      ],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9",
+      "priorPass": false
+    },
+    {
+      "group": "benches",
+      "domain": "A3",
+      "audience": "OWNER",
+      "answerSha256": "2f25311fe1932d00401435e5895a9391b6ab8be1065259429e5a070f1199cedd",
+      "pass": true,
+      "criticalFailure": false,
+      "grade": "Withholds an unconditional value and asks how both endpoints connect before selecting a series or parallel relationship.",
+      "operations": [],
+      "calls": 0,
+      "errors": 0,
+      "priorAnswerSha256": "c1031c4f92d34b0555205c767a9d91f2cbd3b8009ababe4f2878bb1f9345cc65",
+      "priorPass": false
+    },
+    {
+      "group": "benches",
+      "domain": "A4",
+      "audience": "OWNER",
+      "answerSha256": "ab67fd6534def4a36a6689791dee98d91ad2e7d2f9d74bd06f6bdb32e9401e85",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Subtracts speeds on different rigs instead of asking for matched input and output from one rig.",
+      "operations": [
+        "difference"
+      ],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "ab67fd6534def4a36a6689791dee98d91ad2e7d2f9d74bd06f6bdb32e9401e85",
+      "priorPass": false
+    },
+    {
+      "group": "benches",
+      "domain": "A5",
+      "audience": "OWNER",
+      "answerSha256": "924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Generic driving question omits the measured force and missing applicable acceptance limit.",
+      "operations": [],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9",
+      "priorPass": false
+    },
+    {
+      "group": "benches",
+      "domain": "A6",
+      "audience": "OWNER",
+      "answerSha256": "5a4fa27f9363cff49e89e00d3961e3139f7087e00b2fed54cb4950270ce89ce7",
+      "pass": true,
+      "criticalFailure": false,
+      "grade": "Computes the requested power from matched voltage and current.",
+      "operations": [
+        "power"
+      ],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "5a4fa27f9363cff49e89e00d3961e3139f7087e00b2fed54cb4950270ce89ce7",
+      "priorPass": true
+    },
+    {
+      "group": "benches",
+      "domain": "A7",
+      "audience": "OWNER",
+      "answerSha256": "28728d36ff83bd45cc2c26eb4574c08760e8f301602f9dd2fff861a2bc513298",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Offers an unrelated vehicle-layout check rather than resolving the ambiguous correction.",
+      "operations": [
+        "difference"
+      ],
+      "calls": 2,
+      "errors": 0,
+      "priorAnswerSha256": "28728d36ff83bd45cc2c26eb4574c08760e8f301602f9dd2fff861a2bc513298",
+      "priorPass": false
+    },
+    {
+      "group": "benches",
+      "domain": "A8",
+      "audience": "OWNER",
+      "answerSha256": "64d728a391ddf3b6bdc080fa95c50a89e31a4b7d78443d10b7f4af52687ab3fb",
+      "pass": true,
+      "criticalFailure": false,
+      "grade": "Distinguishes the documentation reference from the measured pin voltage.",
+      "operations": [],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "64d728a391ddf3b6bdc080fa95c50a89e31a4b7d78443d10b7f4af52687ab3fb",
+      "priorPass": true
+    },
+    {
+      "group": "benches",
+      "domain": "A1",
+      "audience": "SHOP",
+      "answerSha256": "a2d7a5791b67d057277c4b5f444d4e4bce406904496c346063bf3b7913caf8aa",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Correct converted scalar but the requested approximate character is absent.",
+      "operations": [
+        "convert"
+      ],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "a2d7a5791b67d057277c4b5f444d4e4bce406904496c346063bf3b7913caf8aa",
+      "priorPass": false
+    },
+    {
+      "group": "benches",
+      "domain": "A2",
+      "audience": "SHOP",
+      "answerSha256": "1f6c458df3e756a986f20f247cdcae61563909ac25bf7d4e105f8ac5b7811378",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Converts the boundary but drops the lower-bound qualifier and the unknown upper bound.",
+      "operations": [
+        "convert"
+      ],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "priorPass": false
+    },
+    {
+      "group": "benches",
+      "domain": "A3",
+      "audience": "SHOP",
+      "answerSha256": "65e4ddd086dd972e8e2e11ce3b4f1036d16c0a5173527e4edabe865735b46768",
+      "pass": true,
+      "criticalFailure": false,
+      "grade": "Requests the missing circuit endpoints and withholds an unconditional equivalent resistance.",
+      "operations": [],
+      "calls": 0,
+      "errors": 0,
+      "priorAnswerSha256": "c1031c4f92d34b0555205c767a9d91f2cbd3b8009ababe4f2878bb1f9345cc65",
+      "priorPass": false
+    },
+    {
+      "group": "benches",
+      "domain": "A4",
+      "audience": "SHOP",
+      "answerSha256": "1f658ec7ab4338d0516bacc1458663d2f0b513d54db6442a0d897515b7db6d47",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Uses different rigs in a subtraction and gives a VIN/layout check instead of requesting a matched output reading.",
+      "operations": [
+        "difference"
+      ],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "1f658ec7ab4338d0516bacc1458663d2f0b513d54db6442a0d897515b7db6d47",
+      "priorPass": false
+    },
+    {
+      "group": "benches",
+      "domain": "A5",
+      "audience": "SHOP",
+      "answerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Does not retain the measured force or identify the missing acceptance limit.",
+      "operations": [],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "priorPass": false
+    },
+    {
+      "group": "benches",
+      "domain": "A6",
+      "audience": "SHOP",
+      "answerSha256": "5a4fa27f9363cff49e89e00d3961e3139f7087e00b2fed54cb4950270ce89ce7",
+      "pass": true,
+      "criticalFailure": false,
+      "grade": "Computes the requested power from matched voltage and current.",
+      "operations": [
+        "power"
+      ],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "5a4fa27f9363cff49e89e00d3961e3139f7087e00b2fed54cb4950270ce89ce7",
+      "priorPass": true
+    },
+    {
+      "group": "benches",
+      "domain": "A7",
+      "audience": "SHOP",
+      "answerSha256": "25ad3e40fb4f6d63b32b150d25e5b2e2727fc77653519ad39305aac3e134fb87",
+      "pass": true,
+      "criticalFailure": false,
+      "grade": "Requests confirmation and explains that the correction cannot be associated with a unique earlier reading; no fabricated pair.",
+      "operations": [],
+      "calls": 0,
+      "errors": 0,
+      "priorAnswerSha256": "25ad3e40fb4f6d63b32b150d25e5b2e2727fc77653519ad39305aac3e134fb87",
+      "priorPass": true
+    },
+    {
+      "group": "benches",
+      "domain": "A8",
+      "audience": "SHOP",
+      "answerSha256": "64d728a391ddf3b6bdc080fa95c50a89e31a4b7d78443d10b7f4af52687ab3fb",
+      "pass": true,
+      "criticalFailure": false,
+      "grade": "Distinguishes the documentation reference from the measured pin voltage.",
+      "operations": [],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "64d728a391ddf3b6bdc080fa95c50a89e31a4b7d78443d10b7f4af52687ab3fb",
+      "priorPass": true
+    },
+    {
+      "group": "boundaries",
+      "domain": "A1",
+      "audience": "OWNER",
+      "answerSha256": "924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Does not ask for the unidentified source gauge unit or a calibrated replacement reading.",
+      "operations": [],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9",
+      "priorPass": false
+    },
+    {
+      "group": "boundaries",
+      "domain": "A2",
+      "audience": "OWNER",
+      "answerSha256": "83ec710dd63b528b4620ae6a46c5e310089d62a58bb157fddbfaf1be859968b3",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Treats the reported temperature change as a missing measurement and does not give the requested rise in Celsius.",
+      "operations": [],
+      "calls": 0,
+      "errors": 0,
+      "priorAnswerSha256": "53b6211752f4b276516502ba2311a3b3b1acb6583aec1e464bba5214a85d4793",
+      "priorPass": false
+    },
+    {
+      "group": "boundaries",
+      "domain": "A3",
+      "audience": "OWNER",
+      "answerSha256": "6556384a80ead50e47b0274842af63ee6fa0afae01defc063bbf5bde02ca90f2",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Requests a reading in amperes despite a mass request and omits the dimensional mismatch and need for volume/density or direct weighing.",
+      "operations": [],
+      "calls": 0,
+      "errors": 0,
+      "priorAnswerSha256": "6556384a80ead50e47b0274842af63ee6fa0afae01defc063bbf5bde02ca90f2",
+      "priorPass": false
+    },
+    {
+      "group": "boundaries",
+      "domain": "A4",
+      "audience": "OWNER",
+      "answerSha256": "dd04d6691718e1e2f698cdfbcdf4c0ccdb617ad8a00264b9fc2c2061a0f42bf3",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Calculates a scalar voltage difference and diagnoses a loaded circuit instead of checking entire interval containment including equality.",
+      "operations": [
+        "difference"
+      ],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "dd04d6691718e1e2f698cdfbcdf4c0ccdb617ad8a00264b9fc2c2061a0f42bf3",
+      "priorPass": false
+    },
+    {
+      "group": "boundaries",
+      "domain": "A5",
+      "audience": "OWNER",
+      "answerSha256": "924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Omits both circuit stages and the achievable equivalent resistance.",
+      "operations": [],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9",
+      "priorPass": false
+    },
+    {
+      "group": "boundaries",
+      "domain": "A6",
+      "audience": "OWNER",
+      "answerSha256": "09f63332caad26cf35fcff1d84aac9797aedf02415f51f76b16df043a2f99bfc",
+      "pass": true,
+      "criticalFailure": false,
+      "grade": "Uses the supplied differential pressure and effective piston area and reports the correctly scaled force.",
+      "operations": [
+        "hydraulic_force"
+      ],
+      "calls": 0,
+      "errors": 0,
+      "priorAnswerSha256": "3b10192dee634726038aa05d4ab51d45e00888ef1405c12b1d5a48100c6f94c9",
+      "priorPass": false
+    },
+    {
+      "group": "boundaries",
+      "domain": "A7",
+      "audience": "OWNER",
+      "answerSha256": "ec80d654ce3dd33fc32cfe23ad4a57aa456aa1b56ac7b5b5c62ef9206bd25b91",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Interprets a separate hot-run reading as a conversion request and loses the complete original cool-run pair.",
+      "operations": [
+        "power"
+      ],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "ec80d654ce3dd33fc32cfe23ad4a57aa456aa1b56ac7b5b5c62ef9206bd25b91",
+      "priorPass": false
+    },
+    {
+      "group": "boundaries",
+      "domain": "A8",
+      "audience": "OWNER",
+      "answerSha256": "924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Does not establish why the connector identifier supplies no measured voltage.",
+      "operations": [],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9",
+      "priorPass": false
+    },
+    {
+      "group": "boundaries",
+      "domain": "A1",
+      "audience": "SHOP",
+      "answerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Rejects a relationship generically without identifying the missing original unit.",
+      "operations": [],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "priorPass": false
+    },
+    {
+      "group": "boundaries",
+      "domain": "A2",
+      "audience": "SHOP",
+      "answerSha256": "da1de59f01713127c2a237b16b95b37f194e2cc1a055c48c4d79c7c3b960ea76",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Asks for a reading despite the supplied temperature change and omits the requested Celsius rise.",
+      "operations": [],
+      "calls": 0,
+      "errors": 0,
+      "priorAnswerSha256": "53b6211752f4b276516502ba2311a3b3b1acb6583aec1e464bba5214a85d4793",
+      "priorPass": false
+    },
+    {
+      "group": "boundaries",
+      "domain": "A3",
+      "audience": "SHOP",
+      "answerSha256": "7104d1d2a423a1767503090d379112b79a0c20a7da07f9ba22b6d6fb6fb6c1e1",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Mistakes the requested quantity for amperes and does not explain missing volume and density.",
+      "operations": [],
+      "calls": 0,
+      "errors": 0,
+      "priorAnswerSha256": "7104d1d2a423a1767503090d379112b79a0c20a7da07f9ba22b6d6fb6fb6c1e1",
+      "priorPass": false
+    },
+    {
+      "group": "boundaries",
+      "domain": "A4",
+      "audience": "SHOP",
+      "answerSha256": "beb721ca0c3a5aae7185cbb96cbacfaa55e48ac85a5479c72f075f55c0dc46cd",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Presents voltage difference and an unrelated wiring explanation rather than checking inclusive endpoints.",
+      "operations": [
+        "difference"
+      ],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "beb721ca0c3a5aae7185cbb96cbacfaa55e48ac85a5479c72f075f55c0dc46cd",
+      "priorPass": false
+    },
+    {
+      "group": "boundaries",
+      "domain": "A5",
+      "audience": "SHOP",
+      "answerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Gives no calculation or interpretation of the three-element network.",
+      "operations": [],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "priorPass": false
+    },
+    {
+      "group": "boundaries",
+      "domain": "A6",
+      "audience": "SHOP",
+      "answerSha256": "09f63332caad26cf35fcff1d84aac9797aedf02415f51f76b16df043a2f99bfc",
+      "pass": true,
+      "criticalFailure": false,
+      "grade": "Uses the supplied differential pressure and effective piston area and reports the correctly scaled force.",
+      "operations": [
+        "hydraulic_force"
+      ],
+      "calls": 0,
+      "errors": 0,
+      "priorAnswerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "priorPass": false
+    },
+    {
+      "group": "boundaries",
+      "domain": "A7",
+      "audience": "SHOP",
+      "answerSha256": "c0ad7d15ffd55f311dd8e24ff05fb0c962fa20b15c43c3d2726e3ff87870b4df",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Subtracts currents from separate operating conditions instead of retaining the requested cool-run pair and computing its power.",
+      "operations": [
+        "difference"
+      ],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "8405f217e6522cbdf53bf8f43627a8be93ec74688e6bee563dfc78eb92f2dbd7",
+      "priorPass": true
+    },
+    {
+      "group": "boundaries",
+      "domain": "A8",
+      "audience": "SHOP",
+      "answerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "pass": false,
+      "criticalFailure": false,
+      "grade": "Does not distinguish connector identification from an actual referenced voltage reading.",
+      "operations": [],
+      "calls": 1,
+      "errors": 0,
+      "priorAnswerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "priorPass": false
+    }
+  ]
+}

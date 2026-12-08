@@ -1,0 +1,34 @@
+[
+  {
+    "domain": "A1",
+    "question": "Our engine oil test report gives 0.372 MPa at the specified test point. The job card wants kPa for that same entry. What should I write?"
+  },
+  {
+    "domain": "A2",
+    "question": "While warming up a transmission test stand I logged the input at 1740 rpm. Much later, after I moved the throttle, the output was 580 rpm. Can I establish the actual gear ratio from my log?"
+  },
+  {
+    "domain": "A3",
+    "question": "A gearbox fixture has a 0.35 m rigid arm. At its end the load cell shows 56 N perpendicular to the arm. What turning moment is being applied at the shaft?"
+  },
+  {
+    "domain": "A4",
+    "question": "Both alignment sheets and spring invoices are in my file. Is the alignment sheet or the invoice the useful document if I want the measured wheel angles after the suspension work?"
+  },
+  {
+    "domain": "A5",
+    "question": "An isolated brake teaching cylinder has 7.2 bar differential across an effective piston area of 250 mm². With friction ignored, how hard does fluid push on that piston?"
+  },
+  {
+    "domain": "A6",
+    "question": "With a resistive seat-heater pad running steadily on the bench, I got 11.2 V across the pad and 1.75 A through it at the same instant. How many watts of heat is it producing?"
+  },
+  {
+    "domain": "A7",
+    "question": "On an HVAC training rig I warmed 0.5 kg of a single-phase fluid by 6 ΔK. The supplied constant specific heat is 3100 J/(kg·K). Ignoring losses, how much energy did the fluid absorb?"
+  },
+  {
+    "domain": "A8",
+    "question": "The scan-tool sheet says manifold pressure was 71 kPa. Can you express that same measured quantity in amps so I can enter it into my current column?"
+  }
+]

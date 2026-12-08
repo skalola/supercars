@@ -1,0 +1,35 @@
+[
+  {
+    "domain": "A1",
+    "question": "A trainer's cranking-oil test at its specified temperature gave 71 kPa. This exercise specifies a minimum of 75 kPa under those same conditions. Is it acceptable, and by what margin?"
+  },
+  {
+    "domain": "A2",
+    "question": "On a stationary transmission test board a measured pressure is 270 kPa under its reference conditions. The exercise specifies an allowed range of 240 kPa to 280 kPa. What should the test report say?"
+  },
+  {
+    "domain": "A3",
+    "question": "I checked axial travel on a differential training fixture: 0.64 mm. The target for this setup is 0.58 mm and no tolerance is given. How far and in which direction is the reading from the target?"
+  },
+  {
+    "domain": "A4",
+    "question": "Under the same test load, the tie-rod training indicator reads 0.39 mm travel; the exercise gives a maximum of 0.31 mm. Which side of the limit is this and by how much?"
+  },
+  {
+    "domain": "A5",
+    "question": "A brake-switch trainer has one ohmic resistor continuously connected across 11.5 V. How much current passes through it?",
+    "followUp": "I first wrote 23 ohms on my ticket. Correction: that branch is 46 ohms, not 23. What is its current now?"
+  },
+  {
+    "domain": "A6",
+    "question": "With the spare motor energized, all simultaneous readings use the battery negative post as reference: battery 13.2 V, motor feed 12.9 V and motor return 1.1 V. What voltage reaches the motor and which wiring side loses more?"
+  },
+  {
+    "domain": "A7",
+    "question": "On an isolated fan control trainer, the two ends of each resistor connect across the same pair of terminals. The individual resistances are 48 ohms and 16 ohms. What resistance would the pair present across those terminals?"
+  },
+  {
+    "domain": "A8",
+    "question": "The dynamic test of a steady ohmic dummy load on an injection trainer reads 8.64 V across it and 0.36 A through it simultaneously. What resistance do those two readings imply?"
+  }
+]

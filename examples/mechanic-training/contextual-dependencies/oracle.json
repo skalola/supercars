@@ -1,0 +1,110 @@
+[
+  {
+    "entity": "heater",
+    "volts": 6,
+    "amps": 2,
+    "goalRecognized": true,
+    "negativeWithTargetOnly": null,
+    "correctedPositivePower": 12,
+    "expected": 12,
+    "negativeWithCorrectBindingObserved": "MISSING_EVIDENCE",
+    "eligiblePlanCount": 1,
+    "expansions": 3
+  },
+  {
+    "entity": "heater",
+    "volts": 9,
+    "amps": 3,
+    "goalRecognized": true,
+    "negativeWithTargetOnly": null,
+    "correctedPositivePower": 27,
+    "expected": 27,
+    "negativeWithCorrectBindingObserved": "MISSING_EVIDENCE",
+    "eligiblePlanCount": 1,
+    "expansions": 3
+  },
+  {
+    "entity": "heater",
+    "volts": 12,
+    "amps": 2,
+    "goalRecognized": true,
+    "negativeWithTargetOnly": null,
+    "correctedPositivePower": 24,
+    "expected": 24,
+    "negativeWithCorrectBindingObserved": "MISSING_EVIDENCE",
+    "eligiblePlanCount": 1,
+    "expansions": 3
+  },
+  {
+    "entity": "pump",
+    "volts": 6,
+    "amps": 2,
+    "goalRecognized": true,
+    "negativeWithTargetOnly": null,
+    "correctedPositivePower": 12,
+    "expected": 12,
+    "negativeWithCorrectBindingObserved": "MISSING_EVIDENCE",
+    "eligiblePlanCount": 1,
+    "expansions": 3
+  },
+  {
+    "entity": "pump",
+    "volts": 9,
+    "amps": 3,
+    "goalRecognized": true,
+    "negativeWithTargetOnly": null,
+    "correctedPositivePower": 27,
+    "expected": 27,
+    "negativeWithCorrectBindingObserved": "MISSING_EVIDENCE",
+    "eligiblePlanCount": 1,
+    "expansions": 3
+  },
+  {
+    "entity": "pump",
+    "volts": 12,
+    "amps": 2,
+    "goalRecognized": true,
+    "negativeWithTargetOnly": null,
+    "correctedPositivePower": 24,
+    "expected": 24,
+    "negativeWithCorrectBindingObserved": "MISSING_EVIDENCE",
+    "eligiblePlanCount": 1,
+    "expansions": 3
+  },
+  {
+    "entity": "fan",
+    "volts": 6,
+    "amps": 2,
+    "goalRecognized": true,
+    "negativeWithTargetOnly": null,
+    "correctedPositivePower": 12,
+    "expected": 12,
+    "negativeWithCorrectBindingObserved": "MISSING_EVIDENCE",
+    "eligiblePlanCount": 1,
+    "expansions": 3
+  },
+  {
+    "entity": "fan",
+    "volts": 9,
+    "amps": 3,
+    "goalRecognized": true,
+    "negativeWithTargetOnly": null,
+    "correctedPositivePower": 27,
+    "expected": 27,
+    "negativeWithCorrectBindingObserved": "MISSING_EVIDENCE",
+    "eligiblePlanCount": 1,
+    "expansions": 3
+  },
+  {
+    "entity": "fan",
+    "volts": 12,
+    "amps": 2,
+    "goalRecognized": true,
+    "negativeWithTargetOnly": null,
+    "correctedPositivePower": 24,
+    "expected": 24,
+    "negativeWithCorrectBindingObserved": "MISSING_EVIDENCE",
+    "eligiblePlanCount": 1,
+    "expansions": 3
+  }
+]

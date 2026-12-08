@@ -1,0 +1,20 @@
+[
+  {
+    "full": true,
+    "loadMs": 376.066792,
+    "rssDeltaMiB": 137.109375,
+    "medianMs": 0.07629199999996672,
+    "p95Ms": 0.18154200000003584,
+    "handled": 480,
+    "iterations": 480
+  },
+  {
+    "full": true,
+    "loadMs": 290.093958,
+    "rssDeltaMiB": 106.40625,
+    "medianMs": 0.0800410000000511,
+    "p95Ms": 0.19595899999995936,
+    "handled": 480,
+    "iterations": 480
+  }
+]

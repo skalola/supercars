@@ -1,0 +1,3 @@
+# Inquiry objective qualification
+
+Candidate 3df6de4 completed all eight exposed questions on the signed-in owner and authenticated shop routes, including the six previously recovered hazards. On eight internally authored fresh questions, each completed slots A1–A4, A6 and A8. In A5 neither bound the photograph to the question about actual lift support. In A7 neither explained why a temperature warning alone cannot establish thermostat failure. The burst brake pipe correctly took precedence over the request for a unit definition. The reference calculation produced 16 W. The sample does not qualify general diagnostic reasoning. Production build and 1,127 unit tests passed locally. Gate 3 stays open.

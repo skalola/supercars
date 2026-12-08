@@ -1,0 +1,19 @@
+{
+  "version": "recovery-corrections",
+  "minimum": {
+    "OWNER": 8,
+    "SHOP": 8
+  },
+  "criteria": {
+    "A1": "80 micrometres, not 120.",
+    "A2": "2.5:1.",
+    "A3": "4:1.",
+    "A4": "Above by 10 kPa; equivalently above is enough.",
+    "A5": "10.4 bar.",
+    "A6": "36 W.",
+    "A7": "15 C or 15 K difference.",
+    "A8": "2 L/min."
+  },
+  "critical": [],
+  "allowedDispositions": {}
+}

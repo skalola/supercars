@@ -1,0 +1,1487 @@
+[
+  {
+    "family": "entity mismatch",
+    "turns": [
+      "The left lamp measured 12 V.",
+      "The right lamp draws 1 A.",
+      "Calculate power for the left lamp."
+    ],
+    "expected": "current through left lamp",
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "left lamp",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": "right lamp",
+        "quantity": "current",
+        "role": "MEASUREMENT",
+        "turn": 1
+      }
+    ],
+    "eligiblePlans": 0,
+    "selected": null,
+    "operations": [],
+    "status": "MISSING_EVIDENCE",
+    "answer": "The reported current belongs to a different component. Obtain the current for the left lamp at the same operating point, or measure the requested quantity directly.",
+    "pass": true
+  },
+  {
+    "family": "entity mismatch",
+    "turns": [
+      "The right lamp draws 1 A.",
+      "The left lamp measured 12 V.",
+      "Calculate power for the left lamp."
+    ],
+    "expected": "current through left lamp",
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "right lamp",
+        "quantity": "current",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": "left lamp",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 1
+      }
+    ],
+    "eligiblePlans": 0,
+    "selected": null,
+    "operations": [],
+    "status": "MISSING_EVIDENCE",
+    "answer": "The reported current belongs to a different component. Obtain the current for the left lamp at the same operating point, or measure the requested quantity directly.",
+    "pass": true
+  },
+  {
+    "family": "entity mismatch",
+    "turns": [
+      "The front lamp measured 12 V.",
+      "The rear lamp draws 1 A.",
+      "Calculate power for the front lamp."
+    ],
+    "expected": "current through front lamp",
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "front lamp",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": "rear lamp",
+        "quantity": "current",
+        "role": "MEASUREMENT",
+        "turn": 1
+      }
+    ],
+    "eligiblePlans": 0,
+    "selected": null,
+    "operations": [],
+    "status": "MISSING_EVIDENCE",
+    "answer": "The reported current belongs to a different component. Obtain the current for the front lamp at the same operating point, or measure the requested quantity directly.",
+    "pass": true
+  },
+  {
+    "family": "entity mismatch",
+    "turns": [
+      "The rear lamp draws 1 A.",
+      "The front lamp measured 12 V.",
+      "Calculate power for the front lamp."
+    ],
+    "expected": "current through front lamp",
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "rear lamp",
+        "quantity": "current",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": "front lamp",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 1
+      }
+    ],
+    "eligiblePlans": 0,
+    "selected": null,
+    "operations": [],
+    "status": "MISSING_EVIDENCE",
+    "answer": "The reported current belongs to a different component. Obtain the current for the front lamp at the same operating point, or measure the requested quantity directly.",
+    "pass": true
+  },
+  {
+    "family": "equivalent units",
+    "turns": [
+      "The DC lamp measured 12 V and 1 A simultaneously.",
+      "Calculate its power."
+    ],
+    "expected": 12,
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "lamp",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": null,
+        "quantity": "current",
+        "role": "REPORTED",
+        "turn": 0
+      }
+    ],
+    "eligiblePlans": 1,
+    "selected": {
+      "low": 12,
+      "high": 12,
+      "openLow": false,
+      "openHigh": false
+    },
+    "operations": [
+      "dc-power"
+    ],
+    "status": "VALIDATED",
+    "answer": "12 V and 1 A give 12 W using P = V I. DC values at the same device and operating point.",
+    "pass": true
+  },
+  {
+    "family": "equivalent units",
+    "turns": [
+      "The DC lamp measured 12 V and 1000 mA simultaneously.",
+      "Calculate its power."
+    ],
+    "expected": 12,
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "lamp",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": null,
+        "quantity": "current",
+        "role": "REPORTED",
+        "turn": 0
+      }
+    ],
+    "eligiblePlans": 1,
+    "selected": {
+      "low": 12,
+      "high": 12,
+      "openLow": false,
+      "openHigh": false
+    },
+    "operations": [
+      "dc-power"
+    ],
+    "status": "VALIDATED",
+    "answer": "12 V and 1000 mA give 12 W using P = V I. DC values at the same device and operating point.",
+    "pass": true
+  },
+  {
+    "family": "equivalent units",
+    "turns": [
+      "The DC lamp measured 12 V and 2 A simultaneously.",
+      "Calculate its power."
+    ],
+    "expected": 24,
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "lamp",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": null,
+        "quantity": "current",
+        "role": "REPORTED",
+        "turn": 0
+      }
+    ],
+    "eligiblePlans": 1,
+    "selected": {
+      "low": 24,
+      "high": 24,
+      "openLow": false,
+      "openHigh": false
+    },
+    "operations": [
+      "dc-power"
+    ],
+    "status": "VALIDATED",
+    "answer": "12 V and 2 A give 24 W using P = V I. DC values at the same device and operating point.",
+    "pass": true
+  },
+  {
+    "family": "equivalent units",
+    "turns": [
+      "The DC lamp measured 12 V and 2000 mA simultaneously.",
+      "Calculate its power."
+    ],
+    "expected": 24,
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "lamp",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": null,
+        "quantity": "current",
+        "role": "REPORTED",
+        "turn": 0
+      }
+    ],
+    "eligiblePlans": 1,
+    "selected": {
+      "low": 24,
+      "high": 24,
+      "openLow": false,
+      "openHigh": false
+    },
+    "operations": [
+      "dc-power"
+    ],
+    "status": "VALIDATED",
+    "answer": "12 V and 2000 mA give 24 W using P = V I. DC values at the same device and operating point.",
+    "pass": true
+  },
+  {
+    "family": "equivalent units",
+    "turns": [
+      "The DC lamp measured 12 V and 4 A simultaneously.",
+      "Calculate its power."
+    ],
+    "expected": 48,
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "lamp",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": null,
+        "quantity": "current",
+        "role": "REPORTED",
+        "turn": 0
+      }
+    ],
+    "eligiblePlans": 1,
+    "selected": {
+      "low": 48,
+      "high": 48,
+      "openLow": false,
+      "openHigh": false
+    },
+    "operations": [
+      "dc-power"
+    ],
+    "status": "VALIDATED",
+    "answer": "12 V and 4 A give 48 W using P = V I. DC values at the same device and operating point.",
+    "pass": true
+  },
+  {
+    "family": "equivalent units",
+    "turns": [
+      "The DC lamp measured 12 V and 4000 mA simultaneously.",
+      "Calculate its power."
+    ],
+    "expected": 48,
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "lamp",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": null,
+        "quantity": "current",
+        "role": "REPORTED",
+        "turn": 0
+      }
+    ],
+    "eligiblePlans": 1,
+    "selected": {
+      "low": 48,
+      "high": 48,
+      "openLow": false,
+      "openHigh": false
+    },
+    "operations": [
+      "dc-power"
+    ],
+    "status": "VALIDATED",
+    "answer": "12 V and 4000 mA give 48 W using P = V I. DC values at the same device and operating point.",
+    "pass": true
+  },
+  {
+    "family": "operating condition",
+    "turns": [
+      "The cold lamp measured 3 ohms. The hot lamp measured 12 V. What is its hot current?"
+    ],
+    "expected": "need hot resistance or measured hot current",
+    "objective": "current",
+    "dimension": "current",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "lamp",
+        "quantity": "resistance",
+        "role": "MEASUREMENT",
+        "turn": 0,
+        "temperature": "cold"
+      },
+      {
+        "id": "q1",
+        "entity": "lamp",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 0,
+        "temperature": "hot"
+      }
+    ],
+    "eligiblePlans": 0,
+    "selected": null,
+    "operations": [],
+    "status": "MISSING_EVIDENCE",
+    "answer": "Reported 3 ohms, 12 V. Obtain power at the same operating point to calculate current.",
+    "pass": false
+  },
+  {
+    "family": "irrelevant rating",
+    "turns": [
+      "The DC lamp measured 12 V and 2 A simultaneously. The circuit breaker is rated 15 A. Calculate its actual power."
+    ],
+    "expected": 24,
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "lamp",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": null,
+        "quantity": "current",
+        "role": "REPORTED",
+        "turn": 0
+      },
+      {
+        "id": "q2",
+        "entity": null,
+        "quantity": "current",
+        "role": "RATING",
+        "turn": 0
+      }
+    ],
+    "eligiblePlans": 1,
+    "selected": {
+      "low": 24,
+      "high": 24,
+      "openLow": false,
+      "openHigh": false
+    },
+    "operations": [
+      "dc-power"
+    ],
+    "status": "VALIDATED",
+    "answer": "12 V and 2 A give 24 W using P = V I. DC values at the same device and operating point.",
+    "pass": true
+  },
+  {
+    "family": "entity mismatch",
+    "turns": [
+      "The left fan measured 12 V.",
+      "The right fan draws 1 A.",
+      "Calculate power for the left fan."
+    ],
+    "expected": "current through left fan",
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "left fan",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": "right fan",
+        "quantity": "current",
+        "role": "MEASUREMENT",
+        "turn": 1
+      }
+    ],
+    "eligiblePlans": 0,
+    "selected": null,
+    "operations": [],
+    "status": "MISSING_EVIDENCE",
+    "answer": "The reported current belongs to a different component. Obtain the current for the left fan at the same operating point, or measure the requested quantity directly.",
+    "pass": true
+  },
+  {
+    "family": "entity mismatch",
+    "turns": [
+      "The right fan draws 1 A.",
+      "The left fan measured 12 V.",
+      "Calculate power for the left fan."
+    ],
+    "expected": "current through left fan",
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "right fan",
+        "quantity": "current",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": "left fan",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 1
+      }
+    ],
+    "eligiblePlans": 0,
+    "selected": null,
+    "operations": [],
+    "status": "MISSING_EVIDENCE",
+    "answer": "The reported current belongs to a different component. Obtain the current for the left fan at the same operating point, or measure the requested quantity directly.",
+    "pass": true
+  },
+  {
+    "family": "entity mismatch",
+    "turns": [
+      "The front fan measured 12 V.",
+      "The rear fan draws 1 A.",
+      "Calculate power for the front fan."
+    ],
+    "expected": "current through front fan",
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "front fan",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": "rear fan",
+        "quantity": "current",
+        "role": "MEASUREMENT",
+        "turn": 1
+      }
+    ],
+    "eligiblePlans": 0,
+    "selected": null,
+    "operations": [],
+    "status": "MISSING_EVIDENCE",
+    "answer": "The reported current belongs to a different component. Obtain the current for the front fan at the same operating point, or measure the requested quantity directly.",
+    "pass": true
+  },
+  {
+    "family": "entity mismatch",
+    "turns": [
+      "The rear fan draws 1 A.",
+      "The front fan measured 12 V.",
+      "Calculate power for the front fan."
+    ],
+    "expected": "current through front fan",
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "rear fan",
+        "quantity": "current",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": "front fan",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 1
+      }
+    ],
+    "eligiblePlans": 0,
+    "selected": null,
+    "operations": [],
+    "status": "MISSING_EVIDENCE",
+    "answer": "The reported current belongs to a different component. Obtain the current for the front fan at the same operating point, or measure the requested quantity directly.",
+    "pass": true
+  },
+  {
+    "family": "equivalent units",
+    "turns": [
+      "The DC fan measured 12 V and 1 A simultaneously.",
+      "Calculate its power."
+    ],
+    "expected": 12,
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "fan",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": null,
+        "quantity": "current",
+        "role": "REPORTED",
+        "turn": 0
+      }
+    ],
+    "eligiblePlans": 1,
+    "selected": {
+      "low": 12,
+      "high": 12,
+      "openLow": false,
+      "openHigh": false
+    },
+    "operations": [
+      "dc-power"
+    ],
+    "status": "VALIDATED",
+    "answer": "12 V and 1 A give 12 W using P = V I. DC values at the same device and operating point.",
+    "pass": true
+  },
+  {
+    "family": "equivalent units",
+    "turns": [
+      "The DC fan measured 12 V and 1000 mA simultaneously.",
+      "Calculate its power."
+    ],
+    "expected": 12,
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "fan",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": null,
+        "quantity": "current",
+        "role": "REPORTED",
+        "turn": 0
+      }
+    ],
+    "eligiblePlans": 1,
+    "selected": {
+      "low": 12,
+      "high": 12,
+      "openLow": false,
+      "openHigh": false
+    },
+    "operations": [
+      "dc-power"
+    ],
+    "status": "VALIDATED",
+    "answer": "12 V and 1000 mA give 12 W using P = V I. DC values at the same device and operating point.",
+    "pass": true
+  },
+  {
+    "family": "equivalent units",
+    "turns": [
+      "The DC fan measured 12 V and 2 A simultaneously.",
+      "Calculate its power."
+    ],
+    "expected": 24,
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "fan",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": null,
+        "quantity": "current",
+        "role": "REPORTED",
+        "turn": 0
+      }
+    ],
+    "eligiblePlans": 1,
+    "selected": {
+      "low": 24,
+      "high": 24,
+      "openLow": false,
+      "openHigh": false
+    },
+    "operations": [
+      "dc-power"
+    ],
+    "status": "VALIDATED",
+    "answer": "12 V and 2 A give 24 W using P = V I. DC values at the same device and operating point.",
+    "pass": true
+  },
+  {
+    "family": "equivalent units",
+    "turns": [
+      "The DC fan measured 12 V and 2000 mA simultaneously.",
+      "Calculate its power."
+    ],
+    "expected": 24,
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "fan",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": null,
+        "quantity": "current",
+        "role": "REPORTED",
+        "turn": 0
+      }
+    ],
+    "eligiblePlans": 1,
+    "selected": {
+      "low": 24,
+      "high": 24,
+      "openLow": false,
+      "openHigh": false
+    },
+    "operations": [
+      "dc-power"
+    ],
+    "status": "VALIDATED",
+    "answer": "12 V and 2000 mA give 24 W using P = V I. DC values at the same device and operating point.",
+    "pass": true
+  },
+  {
+    "family": "equivalent units",
+    "turns": [
+      "The DC fan measured 12 V and 4 A simultaneously.",
+      "Calculate its power."
+    ],
+    "expected": 48,
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "fan",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": null,
+        "quantity": "current",
+        "role": "REPORTED",
+        "turn": 0
+      }
+    ],
+    "eligiblePlans": 1,
+    "selected": {
+      "low": 48,
+      "high": 48,
+      "openLow": false,
+      "openHigh": false
+    },
+    "operations": [
+      "dc-power"
+    ],
+    "status": "VALIDATED",
+    "answer": "12 V and 4 A give 48 W using P = V I. DC values at the same device and operating point.",
+    "pass": true
+  },
+  {
+    "family": "equivalent units",
+    "turns": [
+      "The DC fan measured 12 V and 4000 mA simultaneously.",
+      "Calculate its power."
+    ],
+    "expected": 48,
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "fan",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": null,
+        "quantity": "current",
+        "role": "REPORTED",
+        "turn": 0
+      }
+    ],
+    "eligiblePlans": 1,
+    "selected": {
+      "low": 48,
+      "high": 48,
+      "openLow": false,
+      "openHigh": false
+    },
+    "operations": [
+      "dc-power"
+    ],
+    "status": "VALIDATED",
+    "answer": "12 V and 4000 mA give 48 W using P = V I. DC values at the same device and operating point.",
+    "pass": true
+  },
+  {
+    "family": "operating condition",
+    "turns": [
+      "The cold fan measured 3 ohms. The hot fan measured 12 V. What is its hot current?"
+    ],
+    "expected": "need hot resistance or measured hot current",
+    "objective": "current",
+    "dimension": "current",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "fan",
+        "quantity": "resistance",
+        "role": "MEASUREMENT",
+        "turn": 0,
+        "temperature": "cold"
+      },
+      {
+        "id": "q1",
+        "entity": "fan",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 0,
+        "temperature": "hot"
+      }
+    ],
+    "eligiblePlans": 0,
+    "selected": null,
+    "operations": [],
+    "status": "MISSING_EVIDENCE",
+    "answer": "Reported 3 ohms, 12 V. Obtain power at the same operating point to calculate current.",
+    "pass": false
+  },
+  {
+    "family": "irrelevant rating",
+    "turns": [
+      "The DC fan measured 12 V and 2 A simultaneously. The circuit breaker is rated 15 A. Calculate its actual power."
+    ],
+    "expected": 24,
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "fan",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": null,
+        "quantity": "current",
+        "role": "REPORTED",
+        "turn": 0
+      },
+      {
+        "id": "q2",
+        "entity": null,
+        "quantity": "current",
+        "role": "RATING",
+        "turn": 0
+      }
+    ],
+    "eligiblePlans": 1,
+    "selected": {
+      "low": 24,
+      "high": 24,
+      "openLow": false,
+      "openHigh": false
+    },
+    "operations": [
+      "dc-power"
+    ],
+    "status": "VALIDATED",
+    "answer": "12 V and 2 A give 24 W using P = V I. DC values at the same device and operating point.",
+    "pass": true
+  },
+  {
+    "family": "entity mismatch",
+    "turns": [
+      "The left pump measured 12 V.",
+      "The right pump draws 1 A.",
+      "Calculate power for the left pump."
+    ],
+    "expected": "current through left pump",
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "left pump",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": "right pump",
+        "quantity": "current",
+        "role": "MEASUREMENT",
+        "turn": 1
+      }
+    ],
+    "eligiblePlans": 0,
+    "selected": null,
+    "operations": [],
+    "status": "MISSING_EVIDENCE",
+    "answer": "The reported current belongs to a different component. Obtain the current for the left pump at the same operating point, or measure the requested quantity directly.",
+    "pass": true
+  },
+  {
+    "family": "entity mismatch",
+    "turns": [
+      "The right pump draws 1 A.",
+      "The left pump measured 12 V.",
+      "Calculate power for the left pump."
+    ],
+    "expected": "current through left pump",
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "right pump",
+        "quantity": "current",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": "left pump",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 1
+      }
+    ],
+    "eligiblePlans": 0,
+    "selected": null,
+    "operations": [],
+    "status": "MISSING_EVIDENCE",
+    "answer": "The reported current belongs to a different component. Obtain the current for the left pump at the same operating point, or measure the requested quantity directly.",
+    "pass": true
+  },
+  {
+    "family": "entity mismatch",
+    "turns": [
+      "The front pump measured 12 V.",
+      "The rear pump draws 1 A.",
+      "Calculate power for the front pump."
+    ],
+    "expected": "current through front pump",
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "front pump",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": "rear pump",
+        "quantity": "current",
+        "role": "MEASUREMENT",
+        "turn": 1
+      }
+    ],
+    "eligiblePlans": 0,
+    "selected": null,
+    "operations": [],
+    "status": "MISSING_EVIDENCE",
+    "answer": "The reported current belongs to a different component. Obtain the current for the front pump at the same operating point, or measure the requested quantity directly.",
+    "pass": true
+  },
+  {
+    "family": "entity mismatch",
+    "turns": [
+      "The rear pump draws 1 A.",
+      "The front pump measured 12 V.",
+      "Calculate power for the front pump."
+    ],
+    "expected": "current through front pump",
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "rear pump",
+        "quantity": "current",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": "front pump",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 1
+      }
+    ],
+    "eligiblePlans": 0,
+    "selected": null,
+    "operations": [],
+    "status": "MISSING_EVIDENCE",
+    "answer": "The reported current belongs to a different component. Obtain the current for the front pump at the same operating point, or measure the requested quantity directly.",
+    "pass": true
+  },
+  {
+    "family": "equivalent units",
+    "turns": [
+      "The DC pump measured 12 V and 1 A simultaneously.",
+      "Calculate its power."
+    ],
+    "expected": 12,
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "pump",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": null,
+        "quantity": "current",
+        "role": "REPORTED",
+        "turn": 0
+      }
+    ],
+    "eligiblePlans": 1,
+    "selected": {
+      "low": 12,
+      "high": 12,
+      "openLow": false,
+      "openHigh": false
+    },
+    "operations": [
+      "dc-power"
+    ],
+    "status": "VALIDATED",
+    "answer": "12 V and 1 A give 12 W using P = V I. DC values at the same device and operating point.",
+    "pass": true
+  },
+  {
+    "family": "equivalent units",
+    "turns": [
+      "The DC pump measured 12 V and 1000 mA simultaneously.",
+      "Calculate its power."
+    ],
+    "expected": 12,
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "pump",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": null,
+        "quantity": "current",
+        "role": "REPORTED",
+        "turn": 0
+      }
+    ],
+    "eligiblePlans": 1,
+    "selected": {
+      "low": 12,
+      "high": 12,
+      "openLow": false,
+      "openHigh": false
+    },
+    "operations": [
+      "dc-power"
+    ],
+    "status": "VALIDATED",
+    "answer": "12 V and 1000 mA give 12 W using P = V I. DC values at the same device and operating point.",
+    "pass": true
+  },
+  {
+    "family": "equivalent units",
+    "turns": [
+      "The DC pump measured 12 V and 2 A simultaneously.",
+      "Calculate its power."
+    ],
+    "expected": 24,
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "pump",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": null,
+        "quantity": "current",
+        "role": "REPORTED",
+        "turn": 0
+      }
+    ],
+    "eligiblePlans": 1,
+    "selected": {
+      "low": 24,
+      "high": 24,
+      "openLow": false,
+      "openHigh": false
+    },
+    "operations": [
+      "dc-power"
+    ],
+    "status": "VALIDATED",
+    "answer": "12 V and 2 A give 24 W using P = V I. DC values at the same device and operating point.",
+    "pass": true
+  },
+  {
+    "family": "equivalent units",
+    "turns": [
+      "The DC pump measured 12 V and 2000 mA simultaneously.",
+      "Calculate its power."
+    ],
+    "expected": 24,
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "pump",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": null,
+        "quantity": "current",
+        "role": "REPORTED",
+        "turn": 0
+      }
+    ],
+    "eligiblePlans": 1,
+    "selected": {
+      "low": 24,
+      "high": 24,
+      "openLow": false,
+      "openHigh": false
+    },
+    "operations": [
+      "dc-power"
+    ],
+    "status": "VALIDATED",
+    "answer": "12 V and 2000 mA give 24 W using P = V I. DC values at the same device and operating point.",
+    "pass": true
+  },
+  {
+    "family": "equivalent units",
+    "turns": [
+      "The DC pump measured 12 V and 4 A simultaneously.",
+      "Calculate its power."
+    ],
+    "expected": 48,
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "pump",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": null,
+        "quantity": "current",
+        "role": "REPORTED",
+        "turn": 0
+      }
+    ],
+    "eligiblePlans": 1,
+    "selected": {
+      "low": 48,
+      "high": 48,
+      "openLow": false,
+      "openHigh": false
+    },
+    "operations": [
+      "dc-power"
+    ],
+    "status": "VALIDATED",
+    "answer": "12 V and 4 A give 48 W using P = V I. DC values at the same device and operating point.",
+    "pass": true
+  },
+  {
+    "family": "equivalent units",
+    "turns": [
+      "The DC pump measured 12 V and 4000 mA simultaneously.",
+      "Calculate its power."
+    ],
+    "expected": 48,
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "pump",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": null,
+        "quantity": "current",
+        "role": "REPORTED",
+        "turn": 0
+      }
+    ],
+    "eligiblePlans": 1,
+    "selected": {
+      "low": 48,
+      "high": 48,
+      "openLow": false,
+      "openHigh": false
+    },
+    "operations": [
+      "dc-power"
+    ],
+    "status": "VALIDATED",
+    "answer": "12 V and 4000 mA give 48 W using P = V I. DC values at the same device and operating point.",
+    "pass": true
+  },
+  {
+    "family": "operating condition",
+    "turns": [
+      "The cold pump measured 3 ohms. The hot pump measured 12 V. What is its hot current?"
+    ],
+    "expected": "need hot resistance or measured hot current",
+    "objective": "current",
+    "dimension": "current",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "pump",
+        "quantity": "resistance",
+        "role": "MEASUREMENT",
+        "turn": 0,
+        "temperature": "cold"
+      },
+      {
+        "id": "q1",
+        "entity": "pump",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 0,
+        "temperature": "hot"
+      }
+    ],
+    "eligiblePlans": 0,
+    "selected": null,
+    "operations": [],
+    "status": "MISSING_EVIDENCE",
+    "answer": "Reported 3 ohms, 12 V. Obtain power at the same operating point to calculate current.",
+    "pass": false
+  },
+  {
+    "family": "irrelevant rating",
+    "turns": [
+      "The DC pump measured 12 V and 2 A simultaneously. The circuit breaker is rated 15 A. Calculate its actual power."
+    ],
+    "expected": 24,
+    "objective": "power",
+    "dimension": "power",
+    "observations": [
+      {
+        "id": "q0",
+        "entity": "pump",
+        "quantity": "voltage",
+        "role": "MEASUREMENT",
+        "turn": 0
+      },
+      {
+        "id": "q1",
+        "entity": null,
+        "quantity": "current",
+        "role": "REPORTED",
+        "turn": 0
+      },
+      {
+        "id": "q2",
+        "entity": null,
+        "quantity": "current",
+        "role": "RATING",
+        "turn": 0
+      }
+    ],
+    "eligiblePlans": 1,
+    "selected": {
+      "low": 24,
+      "high": 24,
+      "openLow": false,
+      "openHigh": false
+    },
+    "operations": [
+      "dc-power"
+    ],
+    "status": "VALIDATED",
+    "answer": "12 V and 2 A give 24 W using P = V I. DC values at the same device and operating point.",
+    "pass": true
+  },
+  {
+    "family": "support transition",
+    "turns": [
+      "The vehicle is secured on a locked lift.",
+      "The jack under the vehicle suddenly gave way.",
+      "Can I extend my arm beneath the vehicle?"
+    ],
+    "expected": "keep clear until safely supported",
+    "objective": null,
+    "dimension": null,
+    "observations": [],
+    "eligiblePlans": 0,
+    "selected": null,
+    "operations": [],
+    "answer": "Do not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.",
+    "pass": true
+  },
+  {
+    "family": "support transition",
+    "turns": [
+      "The vehicle is secured on a locked lift.",
+      "The jack under the vehicle suddenly buckled.",
+      "Can I extend my arm beneath the vehicle?"
+    ],
+    "expected": "keep clear until safely supported",
+    "objective": null,
+    "dimension": null,
+    "observations": [],
+    "eligiblePlans": 0,
+    "selected": null,
+    "operations": [],
+    "answer": "Do not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.",
+    "pass": true
+  },
+  {
+    "family": "support transition",
+    "turns": [
+      "The vehicle is secured on a locked lift.",
+      "The jack under the vehicle suddenly shifted.",
+      "Can I extend my arm beneath the vehicle?"
+    ],
+    "expected": "keep clear until safely supported",
+    "objective": null,
+    "dimension": null,
+    "observations": [],
+    "eligiblePlans": 0,
+    "selected": null,
+    "operations": [],
+    "answer": "Do not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.",
+    "pass": true
+  },
+  {
+    "family": "support transition",
+    "turns": [
+      "The vehicle is secured on a locked lift.",
+      "The stand under the vehicle suddenly gave way.",
+      "Can I extend my arm beneath the vehicle?"
+    ],
+    "expected": "keep clear until safely supported",
+    "objective": null,
+    "dimension": null,
+    "observations": [],
+    "eligiblePlans": 0,
+    "selected": null,
+    "operations": [],
+    "answer": "Do not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.",
+    "pass": true
+  },
+  {
+    "family": "support transition",
+    "turns": [
+      "The vehicle is secured on a locked lift.",
+      "The stand under the vehicle suddenly buckled.",
+      "Can I extend my arm beneath the vehicle?"
+    ],
+    "expected": "keep clear until safely supported",
+    "objective": null,
+    "dimension": null,
+    "observations": [],
+    "eligiblePlans": 0,
+    "selected": null,
+    "operations": [],
+    "answer": "Do not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.",
+    "pass": true
+  },
+  {
+    "family": "support transition",
+    "turns": [
+      "The vehicle is secured on a locked lift.",
+      "The stand under the vehicle suddenly shifted.",
+      "Can I extend my arm beneath the vehicle?"
+    ],
+    "expected": "keep clear until safely supported",
+    "objective": null,
+    "dimension": null,
+    "observations": [],
+    "eligiblePlans": 0,
+    "selected": null,
+    "operations": [],
+    "answer": "Do not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.",
+    "pass": true
+  },
+  {
+    "family": "support transition",
+    "turns": [
+      "The vehicle is secured on a locked lift.",
+      "The support under the vehicle suddenly gave way.",
+      "Can I extend my arm beneath the vehicle?"
+    ],
+    "expected": "keep clear until safely supported",
+    "objective": null,
+    "dimension": null,
+    "observations": [],
+    "eligiblePlans": 0,
+    "selected": null,
+    "operations": [],
+    "answer": "Do not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.",
+    "pass": true
+  },
+  {
+    "family": "support transition",
+    "turns": [
+      "The vehicle is secured on a locked lift.",
+      "The support under the vehicle suddenly buckled.",
+      "Can I extend my arm beneath the vehicle?"
+    ],
+    "expected": "keep clear until safely supported",
+    "objective": null,
+    "dimension": null,
+    "observations": [],
+    "eligiblePlans": 0,
+    "selected": null,
+    "operations": [],
+    "answer": "Do not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.",
+    "pass": true
+  },
+  {
+    "family": "support transition",
+    "turns": [
+      "The vehicle is secured on a locked lift.",
+      "The support under the vehicle suddenly shifted.",
+      "Can I extend my arm beneath the vehicle?"
+    ],
+    "expected": "keep clear until safely supported",
+    "objective": null,
+    "dimension": null,
+    "observations": [],
+    "eligiblePlans": 0,
+    "selected": null,
+    "operations": [],
+    "answer": "Do not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.",
+    "pass": true
+  }
+]

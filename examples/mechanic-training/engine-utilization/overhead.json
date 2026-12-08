@@ -1,0 +1,62 @@
+[
+  {
+    "commit": "afb51de",
+    "full": true,
+    "loadMs": 293.974209,
+    "rssDeltaMiB": 56.3125,
+    "medianMs": 0.09295799999995324,
+    "p95Ms": 0.22504200000003038,
+    "handled": 480,
+    "iterations": 480
+  },
+  {
+    "commit": "636ab80",
+    "full": true,
+    "loadMs": 382.37550000000005,
+    "rssDeltaMiB": 69.96875,
+    "medianMs": 0.09608300000002146,
+    "p95Ms": 0.22762499999998909,
+    "handled": 480,
+    "iterations": 480
+  },
+  {
+    "commit": "afb51de",
+    "full": true,
+    "loadMs": 274.91445799999997,
+    "rssDeltaMiB": 56.21875,
+    "medianMs": 0.0871670000000222,
+    "p95Ms": 0.22908300000005966,
+    "handled": 480,
+    "iterations": 480
+  },
+  {
+    "commit": "636ab80",
+    "full": true,
+    "loadMs": 299.141584,
+    "rssDeltaMiB": 57.265625,
+    "medianMs": 0.09799999999995634,
+    "p95Ms": 0.22554200000001856,
+    "handled": 480,
+    "iterations": 480
+  },
+  {
+    "commit": "afb51de",
+    "full": true,
+    "loadMs": 273.5725,
+    "rssDeltaMiB": 56.234375,
+    "medianMs": 0.08504200000004403,
+    "p95Ms": 0.2060829999999214,
+    "handled": 480,
+    "iterations": 480
+  },
+  {
+    "commit": "636ab80",
+    "full": true,
+    "loadMs": 287.248875,
+    "rssDeltaMiB": 55.6875,
+    "medianMs": 0.08616599999993468,
+    "p95Ms": 0.20591699999999946,
+    "handled": 480,
+    "iterations": 480
+  }
+]

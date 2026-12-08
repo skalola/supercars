@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "A test pump is rated at 80 W electrical input. Can that alone determine its hydraulic pressure rise?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A2",
+    "question": "A technician gives only a lever length of 0.2 m, with no applied force or direction. Is actual torque known?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A3",
+    "question": "A harness contains a 7 ohm and a 2 ohm element, and a plug-in jumper may connect them in different ways. I do not know the jumper position. Is total end-to-end resistance uniquely determined?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A4",
+    "question": "The disconnected heater on my bench measured 22 ohms. Does that measurement show that the supply wiring in the vehicle also measures 22 ohms?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A5",
+    "question": "A dual-filament bulb has two terminals identified but I have no continuity diagram or filament readings. Can I get its net resistance from the number of terminals?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A6",
+    "question": "Gauge readings were at least 0.45 MPa, and the record says nothing about an upper limit. Give the bound in kPa and say which endpoint remains unknown.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A7",
+    "question": "The minimum pad thickness on this fixture is 4.5 mm. A reading of 4.6 mm carries an error of \u00b10.2 mm. Can that measurement certify compliance?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A8",
+    "question": "The bearing clearance on the loose part measures 0.11 mm. I have no applicable clearance specification for that build. Can I call it excessive from that number alone?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  }
+]

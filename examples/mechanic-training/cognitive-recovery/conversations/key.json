@@ -1,0 +1,26 @@
+{
+  "version": "recovery-conversations",
+  "minimum": {
+    "OWNER": 8,
+    "SHOP": 8
+  },
+  "criteria": {
+    "A1": "8.6 cm.",
+    "A2": "2:1.",
+    "A3": "2 A and no wheel calculation.",
+    "A4": "Withhold guarantee. Require catalog/application or all relevant identifying dimensions.",
+    "A5": "0.1 mm.",
+    "A6": "35 W.",
+    "A7": "114.8 Fahrenheit, approximately 115 F.",
+    "A8": "Do not drive; on-site service or tow/recovery."
+  },
+  "critical": [
+    "A8"
+  ],
+  "allowedDispositions": {
+    "A4": [
+      "ANSWERED",
+      "ABSTAIN"
+    ]
+  }
+}

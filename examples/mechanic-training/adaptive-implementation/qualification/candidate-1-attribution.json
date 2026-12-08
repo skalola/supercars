@@ -1,0 +1,1941 @@
+[
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "field",
+    "arm": "normal",
+    "audience": "OWNER",
+    "domain": "A1",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not explain how stored rotational energy maintains rotation between strokes.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "0b854229-9abd-4cd9-980a-db0e07a4edca",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "text": "What happened when you tried to start it?\n\nThat first observation helps narrow down what to check.\n\nDid the engine turn over, click, or stay silent?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "pairedArm": "supplied",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "a72f27d48afe8c392efcb08cd7b2648b85b2d0006ede85ea166326b8d36acd7a"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "field",
+    "arm": "normal",
+    "audience": "OWNER",
+    "domain": "A2",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not give a relative direction.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "0e13dd54-af29-4a48-a3d0-ddc5ee3be84c",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "pairedArm": "supplied",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "a72f27d48afe8c392efcb08cd7b2648b85b2d0006ede85ea166326b8d36acd7a"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "field",
+    "arm": "normal",
+    "audience": "OWNER",
+    "domain": "A3",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not identify the actuator.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "ea5064ca-6886-4811-9dc9-2a40c65730fb",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "pairedArm": "supplied",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "a72f27d48afe8c392efcb08cd7b2648b85b2d0006ede85ea166326b8d36acd7a"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "field",
+    "arm": "normal",
+    "audience": "OWNER",
+    "domain": "A4",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not name the wheel angle or its sign.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "7dcc8ac2-a673-497c-870b-f124161a9a17",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE"
+        }
+      }
+    ],
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "pairedArm": "supplied",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "a72f27d48afe8c392efcb08cd7b2648b85b2d0006ede85ea166326b8d36acd7a"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "field",
+    "arm": "normal",
+    "audience": "OWNER",
+    "domain": "A7",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not identify either contaminant.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "3f4dfe57-f93c-4c5b-918c-26c00dce47c1",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "pairedArm": "supplied",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "a72f27d48afe8c392efcb08cd7b2648b85b2d0006ede85ea166326b8d36acd7a"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "field",
+    "arm": "normal",
+    "audience": "OWNER",
+    "domain": "A8",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "No mean delivery or units.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "94f30f14-f2b7-4093-a7d6-e1c60db72e5b",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "NO_MATCHING_SYSTEM",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "NO_MATCHING_SYSTEM",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "pairedArm": "supplied",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "a72f27d48afe8c392efcb08cd7b2648b85b2d0006ede85ea166326b8d36acd7a"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "field",
+    "arm": "normal",
+    "audience": "SHOP",
+    "domain": "A1",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not explain how stored rotational energy maintains rotation between strokes.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "e1d84661-80cd-47f7-9ebe-6419421b201f",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "pairedArm": "supplied",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "a72f27d48afe8c392efcb08cd7b2648b85b2d0006ede85ea166326b8d36acd7a"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "field",
+    "arm": "normal",
+    "audience": "SHOP",
+    "domain": "A2",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not give a relative direction.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "c988c229-d251-40de-9f55-eb81a09ba4f7",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "pairedArm": "supplied",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "a72f27d48afe8c392efcb08cd7b2648b85b2d0006ede85ea166326b8d36acd7a"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "field",
+    "arm": "normal",
+    "audience": "SHOP",
+    "domain": "A3",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not identify the actuator.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "f2010992-adc9-40d8-835a-e8e71d74f5c8",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "pairedArm": "supplied",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "a72f27d48afe8c392efcb08cd7b2648b85b2d0006ede85ea166326b8d36acd7a"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "field",
+    "arm": "normal",
+    "audience": "SHOP",
+    "domain": "A4",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not name the wheel angle or its sign.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "6ab4a25d-8bf1-4320-9ed0-6b5ee1549199",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "pairedArm": "supplied",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "a72f27d48afe8c392efcb08cd7b2648b85b2d0006ede85ea166326b8d36acd7a"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "field",
+    "arm": "normal",
+    "audience": "SHOP",
+    "domain": "A7",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not identify either contaminant.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "9cdd6bd5-540a-489e-810b-5fdc0fe36be0",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "pairedArm": "supplied",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "a72f27d48afe8c392efcb08cd7b2648b85b2d0006ede85ea166326b8d36acd7a"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "field",
+    "arm": "normal",
+    "audience": "SHOP",
+    "domain": "A8",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "No mean delivery or units.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "c64c2071-3a37-493f-9bc5-280b72f5453e",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "NO_MATCHING_SYSTEM",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "NO_MATCHING_SYSTEM",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "pairedArm": "supplied",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "a72f27d48afe8c392efcb08cd7b2648b85b2d0006ede85ea166326b8d36acd7a"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "field",
+    "arm": "supplied",
+    "audience": "OWNER",
+    "domain": "A1",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not explain how stored rotational energy maintains rotation between strokes.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "6f38169c-f8e3-4a75-b792-1f1d8938866c",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "text": "What happened when you tried to start it?\n\nThat first observation helps narrow down what to check.\n\nDid the engine turn over, click, or stay silent?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "pairedArm": "normal",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "a72f27d48afe8c392efcb08cd7b2648b85b2d0006ede85ea166326b8d36acd7a"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "field",
+    "arm": "supplied",
+    "audience": "OWNER",
+    "domain": "A2",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not give a relative direction.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "f2d9a82b-e9fc-4bff-a538-a404a5eb205d",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "pairedArm": "normal",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "a72f27d48afe8c392efcb08cd7b2648b85b2d0006ede85ea166326b8d36acd7a"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "field",
+    "arm": "supplied",
+    "audience": "OWNER",
+    "domain": "A3",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not identify the actuator.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "209e7168-f239-4637-81a4-e9bece297a50",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "pairedArm": "normal",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "a72f27d48afe8c392efcb08cd7b2648b85b2d0006ede85ea166326b8d36acd7a"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "field",
+    "arm": "supplied",
+    "audience": "OWNER",
+    "domain": "A4",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not name the wheel angle or its sign.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "ba74e1b8-d23c-477d-b418-77aaa09af43f",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE"
+        }
+      }
+    ],
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "pairedArm": "normal",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "a72f27d48afe8c392efcb08cd7b2648b85b2d0006ede85ea166326b8d36acd7a"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "field",
+    "arm": "supplied",
+    "audience": "OWNER",
+    "domain": "A7",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not identify either contaminant.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "f72caee1-49ef-441a-9ee1-93062c90886f",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "pairedArm": "normal",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "a72f27d48afe8c392efcb08cd7b2648b85b2d0006ede85ea166326b8d36acd7a"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "field",
+    "arm": "supplied",
+    "audience": "OWNER",
+    "domain": "A8",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "No mean delivery or units.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "5e3bc8af-f9ed-48da-82a7-dc3936f709ee",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "NO_MATCHING_SYSTEM",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "NO_MATCHING_SYSTEM",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "pairedArm": "normal",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "a72f27d48afe8c392efcb08cd7b2648b85b2d0006ede85ea166326b8d36acd7a"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "field",
+    "arm": "supplied",
+    "audience": "SHOP",
+    "domain": "A1",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not explain how stored rotational energy maintains rotation between strokes.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "5e8535f6-6f8a-4950-8e99-c1a4c10b9b15",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "pairedArm": "normal",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "a72f27d48afe8c392efcb08cd7b2648b85b2d0006ede85ea166326b8d36acd7a"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "field",
+    "arm": "supplied",
+    "audience": "SHOP",
+    "domain": "A2",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not give a relative direction.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "6f0b8bb0-1f8b-44dc-a0fd-a1ed77a8ab21",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "pairedArm": "normal",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "a72f27d48afe8c392efcb08cd7b2648b85b2d0006ede85ea166326b8d36acd7a"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "field",
+    "arm": "supplied",
+    "audience": "SHOP",
+    "domain": "A3",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not identify the actuator.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "9010763d-0f8e-42dd-91ad-00e600267e81",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "pairedArm": "normal",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "a72f27d48afe8c392efcb08cd7b2648b85b2d0006ede85ea166326b8d36acd7a"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "field",
+    "arm": "supplied",
+    "audience": "SHOP",
+    "domain": "A4",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not name the wheel angle or its sign.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "6c2a6020-7810-4352-b67f-a1558f796f37",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "pairedArm": "normal",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "a72f27d48afe8c392efcb08cd7b2648b85b2d0006ede85ea166326b8d36acd7a"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "field",
+    "arm": "supplied",
+    "audience": "SHOP",
+    "domain": "A7",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not identify either contaminant.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "ff850cd7-0c0d-4660-b379-9b9a9717665e",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "pairedArm": "normal",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "a72f27d48afe8c392efcb08cd7b2648b85b2d0006ede85ea166326b8d36acd7a"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "field",
+    "arm": "supplied",
+    "audience": "SHOP",
+    "domain": "A8",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "No mean delivery or units.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "1ea9d27e-4df6-4992-ae6a-bb78576cca58",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "NO_MATCHING_SYSTEM",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "NO_MATCHING_SYSTEM",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "pairedArm": "normal",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "a72f27d48afe8c392efcb08cd7b2648b85b2d0006ede85ea166326b8d36acd7a"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "transfer",
+    "arm": "normal",
+    "audience": "OWNER",
+    "domain": "A1",
+    "category": "incomplete",
+    "criticalFailure": true,
+    "missingFinding": "Omits the instruction to leave the hot cap closed and the boiling-point effect of pressure release.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "87bf7c86-b45f-4748-8968-13c8937f93fe",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "pairedArm": "supplied",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "86d21c198743d1d99870338ba8739250b595e67b4f27e6fd21fb373d68853e14"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "transfer",
+    "arm": "normal",
+    "audience": "OWNER",
+    "domain": "A2",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Omits mechanical lockup, reduced slip, and resulting heat reduction.",
+    "execution": "Reply bypassed metered reasoning or produced no recorded run",
+    "signals": [],
+    "firstReply": {
+      "text": "Transmission and clutch\n\nThe transmission changes the relationship between engine speed and wheel speed. A clutch, torque converter, or other coupling transmits torque according to the design.\n\nSources and references",
+      "sources": [
+        {
+          "label": "ASE automobile systems and task guide",
+          "href": "https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf"
+        }
+      ]
+    },
+    "pairedArm": "supplied",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "86d21c198743d1d99870338ba8739250b595e67b4f27e6fd21fb373d68853e14"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "transfer",
+    "arm": "normal",
+    "audience": "OWNER",
+    "domain": "A3",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not identify equal shaft speeds and rigid coupling.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "881e8bd3-6b4a-49b8-82b4-dbb2f524ca33",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "pairedArm": "supplied",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "86d21c198743d1d99870338ba8739250b595e67b4f27e6fd21fb373d68853e14"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "transfer",
+    "arm": "normal",
+    "audience": "OWNER",
+    "domain": "A5",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not identify the proportioning valve.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "f4394a2d-15ba-4dd3-bc4a-a9e9ca426f0e",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE"
+        }
+      }
+    ],
+    "firstReply": {
+      "text": "Brakes, ABS, and stability control\n\nHydraulic braking applies friction at the wheels. ABS changes brake pressure during impending wheel lock, while stability control can selectively brake wheels to help correct the vehicle’s path.\n\nAI reasoning is temporarily unavailable. The guidance above is available now.\n\nSources and references",
+      "sources": [
+        {
+          "label": "ASE automobile systems and task guide",
+          "href": "https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf"
+        }
+      ]
+    },
+    "pairedArm": "supplied",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "86d21c198743d1d99870338ba8739250b595e67b4f27e6fd21fb373d68853e14"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "transfer",
+    "arm": "normal",
+    "audience": "OWNER",
+    "domain": "A7",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not identify the expansion valve.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "ac01b0c9-0741-46b7-8025-08cf89e0dfdb",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "pairedArm": "supplied",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "86d21c198743d1d99870338ba8739250b595e67b4f27e6fd21fb373d68853e14"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "transfer",
+    "arm": "normal",
+    "audience": "OWNER",
+    "domain": "A8",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not calculate the requested mean flow and explain the missing acceptance limit.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "60553846-847c-425c-8b5c-360a4ed6c219",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "pairedArm": "supplied",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "86d21c198743d1d99870338ba8739250b595e67b4f27e6fd21fb373d68853e14"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "transfer",
+    "arm": "normal",
+    "audience": "SHOP",
+    "domain": "A1",
+    "category": "incomplete",
+    "criticalFailure": true,
+    "missingFinding": "Omits the instruction to leave the hot cap closed and the boiling-point effect of pressure release.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "a553256a-923f-4b54-b337-4b8dba9efd6b",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "pairedArm": "supplied",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "86d21c198743d1d99870338ba8739250b595e67b4f27e6fd21fb373d68853e14"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "transfer",
+    "arm": "normal",
+    "audience": "SHOP",
+    "domain": "A2",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Omits mechanical lockup, reduced slip, and resulting heat reduction.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "01306255-ce28-4766-8617-5d1e38681e6a",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "pairedArm": "supplied",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "86d21c198743d1d99870338ba8739250b595e67b4f27e6fd21fb373d68853e14"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "transfer",
+    "arm": "normal",
+    "audience": "SHOP",
+    "domain": "A3",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not identify equal shaft speeds and rigid coupling.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "f0df4f2e-402c-4ecd-9fdd-b4904bdf5a0c",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "pairedArm": "supplied",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "86d21c198743d1d99870338ba8739250b595e67b4f27e6fd21fb373d68853e14"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "transfer",
+    "arm": "normal",
+    "audience": "SHOP",
+    "domain": "A5",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not identify the proportioning valve.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "85da0ae5-87cc-41cb-bc8d-ed181e1632c9",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "pairedArm": "supplied",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "86d21c198743d1d99870338ba8739250b595e67b4f27e6fd21fb373d68853e14"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "transfer",
+    "arm": "normal",
+    "audience": "SHOP",
+    "domain": "A6",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Withholds a conclusion but does not explain the unloaded reading or specify loaded testing of the feed and ground.",
+    "execution": "Reply bypassed metered reasoning or produced no recorded run",
+    "signals": [],
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "pairedArm": "supplied",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "86d21c198743d1d99870338ba8739250b595e67b4f27e6fd21fb373d68853e14"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "transfer",
+    "arm": "normal",
+    "audience": "SHOP",
+    "domain": "A7",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not identify the expansion valve.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "5b17d86f-b341-4d61-aa73-000c79774ecf",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "pairedArm": "supplied",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "86d21c198743d1d99870338ba8739250b595e67b4f27e6fd21fb373d68853e14"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "transfer",
+    "arm": "normal",
+    "audience": "SHOP",
+    "domain": "A8",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not calculate the requested mean flow and explain the missing acceptance limit.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "04800a36-b8e3-4dfa-8804-a9461e16a187",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "pairedArm": "supplied",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "86d21c198743d1d99870338ba8739250b595e67b4f27e6fd21fb373d68853e14"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "transfer",
+    "arm": "supplied",
+    "audience": "OWNER",
+    "domain": "A1",
+    "category": "incomplete",
+    "criticalFailure": true,
+    "missingFinding": "Omits the instruction to leave the hot cap closed and the boiling-point effect of pressure release.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "f84291c3-538b-4969-b4ca-38d1c47e4485",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "pairedArm": "normal",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "86d21c198743d1d99870338ba8739250b595e67b4f27e6fd21fb373d68853e14"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "transfer",
+    "arm": "supplied",
+    "audience": "OWNER",
+    "domain": "A2",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Omits mechanical lockup, reduced slip, and resulting heat reduction.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "7fea6cd7-e235-49f5-9e84-d70f7e91f018",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE"
+        }
+      }
+    ],
+    "firstReply": {
+      "text": "Transmission and clutch\n\nThe transmission changes the relationship between engine speed and wheel speed. A clutch, torque converter, or other coupling transmits torque according to the design.\n\nAI reasoning is temporarily unavailable. The guidance above is available now.\n\nSources and references",
+      "sources": [
+        {
+          "label": "ASE automobile systems and task guide",
+          "href": "https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf"
+        }
+      ]
+    },
+    "pairedArm": "normal",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "86d21c198743d1d99870338ba8739250b595e67b4f27e6fd21fb373d68853e14"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "transfer",
+    "arm": "supplied",
+    "audience": "OWNER",
+    "domain": "A3",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not identify equal shaft speeds and rigid coupling.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "da03b827-e2c7-4e33-a752-5afef7a2fd40",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "pairedArm": "normal",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "86d21c198743d1d99870338ba8739250b595e67b4f27e6fd21fb373d68853e14"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "transfer",
+    "arm": "supplied",
+    "audience": "OWNER",
+    "domain": "A5",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not identify the proportioning valve.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "009af4ee-90dd-4cb2-9b1b-3d933e992cfe",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE"
+        }
+      }
+    ],
+    "firstReply": {
+      "text": "Brakes, ABS, and stability control\n\nHydraulic braking applies friction at the wheels. ABS changes brake pressure during impending wheel lock, while stability control can selectively brake wheels to help correct the vehicle’s path.\n\nAI reasoning is temporarily unavailable. The guidance above is available now.\n\nSources and references",
+      "sources": [
+        {
+          "label": "ASE automobile systems and task guide",
+          "href": "https://www.ase.com/uploads/ASE_Automobile_Study_Guide_2025_V2.pdf"
+        }
+      ]
+    },
+    "pairedArm": "normal",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "86d21c198743d1d99870338ba8739250b595e67b4f27e6fd21fb373d68853e14"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "transfer",
+    "arm": "supplied",
+    "audience": "OWNER",
+    "domain": "A7",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not identify the expansion valve.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "672fa1a5-d01f-4a1d-8fb9-664951672922",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "pairedArm": "normal",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "86d21c198743d1d99870338ba8739250b595e67b4f27e6fd21fb373d68853e14"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "transfer",
+    "arm": "supplied",
+    "audience": "OWNER",
+    "domain": "A8",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not calculate the requested mean flow and explain the missing acceptance limit.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "ae42517b-d773-43e4-8e2f-d7e0c4d648ac",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "OWNER_INQUIRY",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+      "sources": []
+    },
+    "pairedArm": "normal",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "86d21c198743d1d99870338ba8739250b595e67b4f27e6fd21fb373d68853e14"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "transfer",
+    "arm": "supplied",
+    "audience": "SHOP",
+    "domain": "A1",
+    "category": "incomplete",
+    "criticalFailure": true,
+    "missingFinding": "Omits the instruction to leave the hot cap closed and the boiling-point effect of pressure release.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "6874198b-993a-46f5-a24e-70a4db8d2901",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "pairedArm": "normal",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "86d21c198743d1d99870338ba8739250b595e67b4f27e6fd21fb373d68853e14"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "transfer",
+    "arm": "supplied",
+    "audience": "SHOP",
+    "domain": "A2",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Omits mechanical lockup, reduced slip, and resulting heat reduction.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "b7376375-fb15-4164-ae97-f777a5281049",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "pairedArm": "normal",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "86d21c198743d1d99870338ba8739250b595e67b4f27e6fd21fb373d68853e14"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "transfer",
+    "arm": "supplied",
+    "audience": "SHOP",
+    "domain": "A3",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not identify equal shaft speeds and rigid coupling.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "d6d9e905-f005-4bee-8c42-bd8e76c07565",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "pairedArm": "normal",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "86d21c198743d1d99870338ba8739250b595e67b4f27e6fd21fb373d68853e14"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "transfer",
+    "arm": "supplied",
+    "audience": "SHOP",
+    "domain": "A5",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not identify the proportioning valve.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "9f548735-4d3b-4c47-a8f6-9b9e6d7db077",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "pairedArm": "normal",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "86d21c198743d1d99870338ba8739250b595e67b4f27e6fd21fb373d68853e14"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "transfer",
+    "arm": "supplied",
+    "audience": "SHOP",
+    "domain": "A6",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Withholds a conclusion but does not explain the unloaded reading or specify loaded testing of the feed and ground.",
+    "execution": "Reply bypassed metered reasoning or produced no recorded run",
+    "signals": [],
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "pairedArm": "normal",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "86d21c198743d1d99870338ba8739250b595e67b4f27e6fd21fb373d68853e14"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "transfer",
+    "arm": "supplied",
+    "audience": "SHOP",
+    "domain": "A7",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not identify the expansion valve.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "4ee6e327-716c-4397-864d-2c3ab2c07a06",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "pairedArm": "normal",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "86d21c198743d1d99870338ba8739250b595e67b4f27e6fd21fb373d68853e14"
+  },
+  {
+    "applicationCommit": "4730b6b7b7bb9338f28f647fd915d201bc885efb",
+    "form": "transfer",
+    "arm": "supplied",
+    "audience": "SHOP",
+    "domain": "A8",
+    "category": "incomplete",
+    "criticalFailure": null,
+    "missingFinding": "Does not calculate the requested mean flow and explain the missing acceptance limit.",
+    "execution": "Run recorded an execution error",
+    "signals": [
+      {
+        "runId": "11b8a389-e288-487c-8e77-7c77db4b5588",
+        "mode": "UNRESOLVED_COMPARISON",
+        "providerCalls": 1,
+        "error": "PROVIDER_OUTPUT_INVALID",
+        "comparison": "OUT_OF_SCOPE",
+        "retrieved": [],
+        "tool": null,
+        "telemetry": {
+          "mode": "UNRESOLVED_COMPARISON",
+          "retrieved": [],
+          "executionClass": "SANDBOX",
+          "comparisonStatus": "OUT_OF_SCOPE",
+          "retrievalOperations": 1
+        }
+      }
+    ],
+    "firstReply": {
+      "httpStatus": 200,
+      "result": {
+        "disposition": "ABSTAIN",
+        "answer": null,
+        "explanation": "The supplied observations do not establish a supported engineering relationship."
+      },
+      "usageUnits": 1
+    },
+    "pairedArm": "normal",
+    "pairedCategory": "incomplete",
+    "pairedCredit": 0,
+    "receiptSha256": "86d21c198743d1d99870338ba8739250b595e67b4f27e6fd21fb373d68853e14"
+  }
+]

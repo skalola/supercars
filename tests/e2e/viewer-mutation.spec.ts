@@ -69,7 +69,7 @@ test("removing a saved model preserves its separately claimed VIN and passport",
     await expect(actions.getByRole("link", { name: "Claim This Car" })).toBeHidden();
     const vehicle = await prisma.vehicle.findUnique({ where: { vin: MEMBER_VIN }, select: { ownerId: true, status: true } });
     expect(vehicle).toEqual({ ownerId: USERS.member.id, status: "CLAIMED" });
-    expect(viewerRequests).toBe(2);
+    await expect.poll(() => viewerRequests).toBe(2);
   } finally {
     release();
     // Restore the shared synthetic fixture after exercising the real action.

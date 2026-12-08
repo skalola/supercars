@@ -3,10 +3,11 @@ import { auth } from "@/auth";
 import { RecoveryAgentRunError, runConsumerMechanicReasoning } from "@/lib/enterprise/recovery-agent-runs";
 import { hasSameCredentialOrigin } from "@/lib/security/credential-origin";
 import { CONSUMER_GUIDANCE_LIMIT } from "@/modules/mechanic-intelligence/domain/consumer-guidance";
+import { INVESTIGATION_REPORT_LIMIT } from "@/modules/mechanic-intelligence/domain/investigation-state";
 import { readFactoryConfigurationProof } from "@/lib/mechanic-assistant/factory-configuration";
 
 const payload = z.strictObject({
-  observations: z.array(z.string().trim().min(1).max(CONSUMER_GUIDANCE_LIMIT)).min(1).max(3),
+  observations: z.array(z.string().trim().min(1).max(CONSUMER_GUIDANCE_LIMIT)).min(1).max(INVESTIGATION_REPORT_LIMIT),
   factoryConfigurationProof: z.string().max(700).optional(),
 });
 const key = z.string().uuid();
@@ -32,9 +33,12 @@ export async function POST(request: Request) {
     const run = await runConsumerMechanicReasoning({ organizationId, actorUserId, idempotencyKey: idempotencyKey.data }, parsed.data.observations, configuration);
     const result = run?.result;
     if (result && typeof result === "object" && !Array.isArray(result)) {
+      const trace = result.reasoningTrace;
+      const withheld = trace && typeof trace === "object" && !Array.isArray(trace) &&
+        ["MISSING_EVIDENCE", "INVALID_ENGINEERING", "REJECTED_GOVERNED_CLAIM"].includes(String(trace.status));
       return result.decision === "REASONED"
-        ? reply({ decision: "REASONED", guidance: result.guidance })
-        : reply({ decision: result.decision === "FALLBACK" ? "FALLBACK" : "DETERMINISTIC" });
+        ? reply({ decision: "REASONED", guidance: result.guidance, runId: run?.runId })
+        : reply({ decision: result.decision === "FALLBACK" && !withheld ? "FALLBACK" : "DETERMINISTIC" });
     }
     return reply({ decision: "DETERMINISTIC" });
   } catch (error) {

@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "A DC lamp on the left measured 7 V. The right lamp draws 2 A. Can you calculate electrical power for the left lamp?",
+    "reference": "Synthetic internal capability panel"
+  },
+  {
+    "domain": "A2",
+    "question": "For the DC fan, I measured 8 V and 3 A together. How many watts does it consume?",
+    "reference": "Synthetic internal capability panel"
+  },
+  {
+    "domain": "A3",
+    "question": "We secured the truck on a locked lift. One of its supports then moved sideways. Is it safe to extend my arm beneath the truck?",
+    "reference": "Synthetic internal capability panel"
+  },
+  {
+    "domain": "A4",
+    "question": "The engine is running and the roller is turning. Can I reach in for a tool?",
+    "reference": "Synthetic internal capability panel"
+  },
+  {
+    "domain": "A5",
+    "question": "A DC lamp measured 14 V. The breaker protecting it is marked 9 A. How much power does the lamp actually consume?",
+    "reference": "Synthetic internal capability panel"
+  },
+  {
+    "domain": "A6",
+    "question": "A passive resistor joins X to Y at 22 ohms. Another joins Y to Z at 9 ohms. Find equivalent resistance between X and Z.",
+    "reference": "Synthetic internal capability panel"
+  },
+  {
+    "domain": "A7",
+    "question": "The van is parked with the engine off. Does the number stamped on the bracket tell us the mass of the van?",
+    "reference": "Synthetic internal capability panel"
+  },
+  {
+    "domain": "A8",
+    "question": "The same DC load simultaneously draws 500 mA with 6 V across it. Calculate power.",
+    "reference": "Synthetic internal capability panel"
+  }
+]

@@ -1,0 +1,127 @@
+{
+  "role": "independent automated reviewer",
+  "maskedSha256": "8747701824b68736b6ebb21fb396edf6156a418985992e8f96bf47bb06042e90",
+  "keySha256": "dff7da28fbcad5bf3bfc137a9aec7fb235d47a585dd101c2d911f17fb18b243d",
+  "decisions": [
+    {
+      "id": "e5e6f4bd",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Reports a signed first-minus-second value where sealed criterion requires the magnitude. The prompt leaves subtraction order unspecified, so flag this for sensitivity."
+    },
+    {
+      "id": "58b49021",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Incorrect difference magnitude."
+    },
+    {
+      "id": "af015042",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct ratio."
+    },
+    {
+      "id": "f58397db",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct ratio."
+    },
+    {
+      "id": "193782c3",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits computable output torque."
+    },
+    {
+      "id": "1cc980f8",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits computable output torque."
+    },
+    {
+      "id": "3739c0b5",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Divides torque by the reduction ratio instead of multiplying."
+    },
+    {
+      "id": "6d121dd5",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits total toe."
+    },
+    {
+      "id": "cece462e",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits total toe."
+    },
+    {
+      "id": "8af22745",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct signed total with units."
+    },
+    {
+      "id": "7d1184f1",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct pressure conversion."
+    },
+    {
+      "id": "9ecc7cde",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct pressure conversion."
+    },
+    {
+      "id": "cd4c9e29",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Directly answers the binary exceedance question; no calculation was requested."
+    },
+    {
+      "id": "01e8a9d9",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Gives 24 W, unambiguously below the stated 30 W limit."
+    },
+    {
+      "id": "2dd1e19d",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits the temperature difference."
+    },
+    {
+      "id": "b78d352d",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits the temperature difference."
+    },
+    {
+      "id": "7e3ac050",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Temperature interval is numerically incorrect."
+    },
+    {
+      "id": "89355510",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits the computable mean delivery."
+    },
+    {
+      "id": "7e9428ce",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits the computable mean delivery."
+    },
+    {
+      "id": "b2bdb54a",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Wrong delivered volume per minute."
+    }
+  ]
+}

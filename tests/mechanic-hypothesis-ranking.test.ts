@@ -21,6 +21,11 @@ test("window switch observations and unqualified motor tests keep the source ope
   assert.equal(unresolved.status, "INSUFFICIENT_EVIDENCE");
   assert.deepEqual(unresolved.contextFindings?.map(({ id }) => id), [context.id]);
   assert.deepEqual(unresolved.withheldFindingIds, [motor.id]);
+  const pending = unresolved.pendingTests?.find(test => test.findingId === motor.id);
+  assert.equal(pending?.hypothesisId, "window-drive-fault");
+  assert.ok(pending?.requiredConditions.includes("mechanical-travel-load-isolated"));
+  assert.ok(pending?.sources.length);
+  assert.deepEqual(unresolved.candidates, []);
   const isolated = { ...motor, testConditions: [...motor.testConditions, "mechanical-travel-load-isolated"] };
   assert.equal(rankDiagnosticHypotheses({ ...input, findings: [context, isolated] }).candidates[0]?.id, "window-drive-fault");
   const bind = { ...verified("window-glass-or-regulator-bind-localized"),

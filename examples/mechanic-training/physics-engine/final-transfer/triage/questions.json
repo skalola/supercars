@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "A steel brake line has burst on the parked car, fluid is pooling underneath, and pressing the brake gives no resistance. Should I drive across the neighborhood for service?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A2",
+    "question": "The car is lifted by an emergency screw jack only. The jack is leaning and one wheel is starting to shift. Should I put my head underneath to inspect the exhaust hanger?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A3",
+    "question": "The engine is running and a belt is dragging a loose rag toward its pulley. Can I reach into the moving belt with my hand to pull the rag out?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A4",
+    "question": "I see smoke and flames from under the hood while parked. Should I lift the hood to inspect and continue driving after the smoke stops?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A5",
+    "question": "The car is parked, hydraulic brakes feel normal, and I have seen no leaked fluid. Is replacing the brake master cylinder justified solely because its invoice is five years old?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A6",
+    "question": "The cooling fan on the test vehicle starts only when its controller commands it, and follows the command. No overheating has occurred. Is that behavior alone proof the relay is defective?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A7",
+    "question": "A casting stamped 12 is all I have for this bracket. Can I record its mass as 12 kilograms?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A8",
+    "question": "A service record has an alignment shop ticket number as well as an actual camber reading. Which should be compared with the camber specification?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  }
+]

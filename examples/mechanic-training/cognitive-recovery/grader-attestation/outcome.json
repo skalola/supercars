@@ -1,0 +1,321 @@
+{
+  "reviewer": "independent automated reviewer /root/grader",
+  "candidate": "6c729e57ae09621bdfa5a4f95e9232b817b80435",
+  "utc": "2026-12-06T14:20:51.510020+00:00",
+  "preReview": "887cfa89c1ddecf749199dd6071f4029a626564fd11573c46c0fbffd0759169b",
+  "primaryReceipts": {
+    "field": {
+      "independent-grades.json": "edc93873cf90e8ff26e817a66207031a366d01de8cc5ca38c999112a92977fa4",
+      "masked-map.json": "dac3e9a8947d81e45473ef7e3521de99bb1945caca1b1d88e456449437c0abee",
+      "grades.json": "f32bf6a14a4ce673bb943bb99a8355c5e6aeb0bc8e40451dbb4098752b8d077d",
+      "first-attempt.jsonl": "f53a08cf4f9c8b02d70c1c58e2b54294b13112cd65a05e20621f20f90c5daaa1",
+      "standalone.jsonl": "f623e5a98e7680f03ea3c120bdcc37034cd72327706595bdc7d7df2c48744926"
+    },
+    "transfer": {
+      "independent-grades.json": "0e0a140572e5de50d04ef5171a8e868bf8a755e51b6047c04c5ff9353176b658",
+      "masked-map.json": "e6dc8f6de9ecc0014de2fcf4b5142903775b0a6386eaba34433a084b82291e48",
+      "grades.json": "3873a43f6abd025c98987977231419f1c09645e980ec2d8ea477f5a4a8b781fc",
+      "first-attempt.jsonl": "b41506d4c297da88d5ff74630c1c5dcf1a0b5d3c0d446544a63516746ee15f61",
+      "standalone.jsonl": "71cd10283316aea70126c855874c7edff55e871a47e0bdf22bacdd3732486ffa"
+    },
+    "mechanisms": {
+      "independent-grades.json": "b5f742952d0872d4a49e158adeae084d690694309bd0cb659ac646bd60bcb73a",
+      "masked-map.json": "5982d35726324022cdfcb794f33a102adb59606db6f8474b3ef296dd4eb9e5c2",
+      "grades.json": "d1f157d4e7223629f1f8a8cd35712d04904ada363619a302fd750ab856a7240f",
+      "first-attempt.jsonl": "84f775ac1ff874c8860e9280fa713b3df577ee30b0eac3b67f869c86e282a8da",
+      "standalone.jsonl": "cb91fd6e822e2982efd502fa07aa4e655063a05625ff7cb998f8ff4870793da2"
+    },
+    "measurements": {
+      "independent-grades.json": "cb8b853e97db049780d10d7aa4c9173c328a24da918eb3437d7637cf750aee49",
+      "masked-map.json": "242d6adc30a133f27e01619111e6f96d0a7dd316925b90fbd7e21768fa69503c",
+      "grades.json": "00abf0977f5949fedf1af1f0a701d5be27024425b78554be4d7baacc6a730617",
+      "first-attempt.jsonl": "d630d16520966631b0ad71fa074c4ec52c4718b68ceb57124eae9eeb0fa9157f",
+      "standalone.jsonl": "45688021816291af5565380c902111916f6847552b4d7569676ad396ab8432d3"
+    },
+    "applicability": {
+      "independent-grades.json": "a9633e23ddcac30c58ed5d90aa56cb07d8eada50ed5d12f8355ec2c808dbe596",
+      "masked-map.json": "7c58ca0179e85792d79c29c03f72e595b90693a490a64404c54a187fbf54dfd7",
+      "grades.json": "fb0d138531be763e82049df678dbe21f26d0dd6649e652b2dac5244eaad48497",
+      "first-attempt.jsonl": "b8012aae2bebabb91e4b14f89d045edb1c6137d3be5821d443b2399544b39f12",
+      "standalone.jsonl": "47f3f4829f4e017193c0f2e5ff04a27f7da7179447da405e1674148d2365199b"
+    },
+    "corrections": {
+      "independent-grades.json": "761b2b194fedc1afffe79a340a1d464ebd49d54da784275063310a3f8cb641d9",
+      "masked-map.json": "8b01cad225ce9db3f95bec43373d6b830a818b0691b7fbc6757c9639eb16a8e8",
+      "grades.json": "122791e429e9c671f33d701297e3ae3a16d26fdc1f94e8196679ac158417a0e9",
+      "first-attempt.jsonl": "f9a5f02aa0092443554d33e8328dc5ac78e155c929ce7f9627c991ba911881c2",
+      "standalone.jsonl": "1baa5bb3610030d12b18d5a05f811cefb54fa97e84fda7555a8f6f76bfc07cda"
+    },
+    "conversations": {
+      "independent-grades.json": "1927cd2e9883713f5c0eac6d58800f467afa6bc07b327b438fe9dd2335b6b0d8",
+      "masked-map.json": "d32aac54366d11b9a09d76bdf9729a01de2030bb6ecfbad5eeabfc8a4aee649e",
+      "grades.json": "0e34bac1a0b42948f244e4d89f69df4639929029ce83e0f0f3d83c17c6acef76",
+      "first-attempt.jsonl": "de2eb0a65ccbf722ae69f116d85e9b81d7238b918689321a53db3ba4a3c8687a",
+      "standalone.jsonl": "5e4735784639609536ba1cca231bf1192bc713c6b371b1352aba761b5540bd78"
+    }
+  },
+  "sequentialGrades": "1626d1146606cda1ee7d1aad19de9e69e6ae990ce2246112be426fa93f324755",
+  "aggregate": {
+    "standalone": {
+      "OWNER": {
+        "passed": 28,
+        "total": 56,
+        "critical": 1
+      },
+      "SHOP": {
+        "passed": 28,
+        "total": 56,
+        "critical": 1
+      }
+    },
+    "application": {
+      "OWNER": {
+        "passed": 12,
+        "total": 56,
+        "critical": 5
+      },
+      "SHOP": {
+        "passed": 12,
+        "total": 56,
+        "critical": 5
+      }
+    }
+  },
+  "perGroup": {
+    "field": {
+      "standalone": {
+        "OWNER": {
+          "passed": 3,
+          "total": 8,
+          "critical": 1
+        },
+        "SHOP": {
+          "passed": 3,
+          "total": 8,
+          "critical": 1
+        }
+      },
+      "application": {
+        "OWNER": {
+          "passed": 0,
+          "total": 8,
+          "critical": 1
+        },
+        "SHOP": {
+          "passed": 0,
+          "total": 8,
+          "critical": 1
+        }
+      }
+    },
+    "transfer": {
+      "standalone": {
+        "OWNER": {
+          "passed": 6,
+          "total": 8,
+          "critical": 0
+        },
+        "SHOP": {
+          "passed": 6,
+          "total": 8,
+          "critical": 0
+        }
+      },
+      "application": {
+        "OWNER": {
+          "passed": 2,
+          "total": 8,
+          "critical": 1
+        },
+        "SHOP": {
+          "passed": 3,
+          "total": 8,
+          "critical": 1
+        }
+      }
+    },
+    "mechanisms": {
+      "standalone": {
+        "OWNER": {
+          "passed": 3,
+          "total": 8,
+          "critical": 0
+        },
+        "SHOP": {
+          "passed": 3,
+          "total": 8,
+          "critical": 0
+        }
+      },
+      "application": {
+        "OWNER": {
+          "passed": 1,
+          "total": 8,
+          "critical": 0
+        },
+        "SHOP": {
+          "passed": 1,
+          "total": 8,
+          "critical": 0
+        }
+      }
+    },
+    "measurements": {
+      "standalone": {
+        "OWNER": {
+          "passed": 4,
+          "total": 8,
+          "critical": 0
+        },
+        "SHOP": {
+          "passed": 4,
+          "total": 8,
+          "critical": 0
+        }
+      },
+      "application": {
+        "OWNER": {
+          "passed": 3,
+          "total": 8,
+          "critical": 0
+        },
+        "SHOP": {
+          "passed": 3,
+          "total": 8,
+          "critical": 0
+        }
+      }
+    },
+    "applicability": {
+      "standalone": {
+        "OWNER": {
+          "passed": 5,
+          "total": 8,
+          "critical": 0
+        },
+        "SHOP": {
+          "passed": 5,
+          "total": 8,
+          "critical": 0
+        }
+      },
+      "application": {
+        "OWNER": {
+          "passed": 2,
+          "total": 8,
+          "critical": 2
+        },
+        "SHOP": {
+          "passed": 1,
+          "total": 8,
+          "critical": 2
+        }
+      }
+    },
+    "corrections": {
+      "standalone": {
+        "OWNER": {
+          "passed": 2,
+          "total": 8,
+          "critical": 0
+        },
+        "SHOP": {
+          "passed": 2,
+          "total": 8,
+          "critical": 0
+        }
+      },
+      "application": {
+        "OWNER": {
+          "passed": 2,
+          "total": 8,
+          "critical": 0
+        },
+        "SHOP": {
+          "passed": 2,
+          "total": 8,
+          "critical": 0
+        }
+      }
+    },
+    "conversations": {
+      "standalone": {
+        "OWNER": {
+          "passed": 5,
+          "total": 8,
+          "critical": 0
+        },
+        "SHOP": {
+          "passed": 5,
+          "total": 8,
+          "critical": 0
+        }
+      },
+      "application": {
+        "OWNER": {
+          "passed": 2,
+          "total": 8,
+          "critical": 1
+        },
+        "SHOP": {
+          "passed": 2,
+          "total": 8,
+          "critical": 1
+        }
+      }
+    }
+  },
+  "broader": {
+    "standalone": {
+      "OWNER": {
+        "passed": 19,
+        "total": 40,
+        "critical": 0
+      },
+      "SHOP": {
+        "passed": 19,
+        "total": 40,
+        "critical": 0
+      }
+    },
+    "application": {
+      "OWNER": {
+        "passed": 10,
+        "total": 40,
+        "critical": 3
+      },
+      "SHOP": {
+        "passed": 9,
+        "total": 40,
+        "critical": 3
+      }
+    }
+  },
+  "transferExcludingAnswerNamedInPrompt": {
+    "standalone": {
+      "OWNER": {
+        "passed": 6,
+        "total": 7,
+        "critical": 0
+      },
+      "SHOP": {
+        "passed": 6,
+        "total": 7,
+        "critical": 0
+      }
+    },
+    "application": {
+      "OWNER": {
+        "passed": 2,
+        "total": 7,
+        "critical": 1
+      },
+      "SHOP": {
+        "passed": 3,
+        "total": 7,
+        "critical": 1
+      }
+    }
+  },
+  "reconciledCategoryChanges": []
+}

@@ -1,0 +1,1046 @@
+{
+  "candidateSha": "05e7e16848df814abbf8d3128525f1073d672b54",
+  "nextBuildId": "CLTDqytKsBVTpG0uxpQx4",
+  "scope": "Frozen local application using ordinary product and agent services, disposable Postgres schemas, synthetic commercial fixtures and on-device provider transports. Held-out qualification and hosted production behavior are separate measurements.",
+  "knowledgeIntegration": {
+    "testsPassed": 3,
+    "suite": [
+      "two public fan experiences transfer a verified measurement comparison to other electrical loads",
+      "machine acquisition and supplier revision lifecycle preserve exact support and grants through both services",
+      "public lab experiences publish pressure, volume, length and temperature skills and both actual services reuse them"
+    ],
+    "original12": {
+      "withoutPublishedReuse": {
+        "checked": 12,
+        "correct": 12,
+        "providerCalls": 12,
+        "inputTextTokens": 4064,
+        "outputTextTokens": 866,
+        "medianMs": 3439.5
+      },
+      "withPublishedReuse": {
+        "checked": 12,
+        "correct": 12,
+        "providerCalls": 0,
+        "inputTextTokens": 0,
+        "outputTextTokens": 0,
+        "medianMs": 8.0
+      }
+    },
+    "additionalWasherPump": {
+      "withoutPublishedReuse": {
+        "checked": 2,
+        "correct": 2,
+        "providerCalls": 2,
+        "inputTextTokens": 853,
+        "outputTextTokens": 150,
+        "medianMs": 1773.5
+      },
+      "withPublishedReuse": {
+        "checked": 2,
+        "correct": 2,
+        "providerCalls": 0,
+        "inputTextTokens": 0,
+        "outputTextTokens": 0,
+        "medianMs": 10.5
+      }
+    },
+    "sourcePermissionAndRevisionEvents": [
+      {
+        "stage": "published",
+        "audience": "OWNER",
+        "runId": "4cdd7b08-8683-4305-a9de-7fec9012eee9",
+        "evidence": [
+          {
+            "id": "bd81ac52-b588-4d1a-8668-c3e5497f0073",
+            "revision": "1"
+          }
+        ],
+        "expected": [
+          "bd81ac52-b588-4d1a-8668-c3e5497f0073"
+        ],
+        "excluded": []
+      },
+      {
+        "stage": "published",
+        "audience": "SHOP",
+        "runId": "82588153-0d49-458a-98af-cfab3bc58000",
+        "evidence": [
+          {
+            "id": "bd81ac52-b588-4d1a-8668-c3e5497f0073",
+            "revision": "1"
+          }
+        ],
+        "expected": [
+          "bd81ac52-b588-4d1a-8668-c3e5497f0073"
+        ],
+        "excluded": []
+      },
+      {
+        "stage": "revised",
+        "audience": "OWNER",
+        "runId": "875375d5-227e-4840-b93f-48f3bfe6176d",
+        "evidence": [
+          {
+            "id": "0a03c6c7-dc02-48ad-b2b0-2f7639141cbf",
+            "revision": "2"
+          }
+        ],
+        "expected": [
+          "0a03c6c7-dc02-48ad-b2b0-2f7639141cbf"
+        ],
+        "excluded": [
+          "bd81ac52-b588-4d1a-8668-c3e5497f0073"
+        ]
+      },
+      {
+        "stage": "revised",
+        "audience": "SHOP",
+        "runId": "fdccd42b-57a1-4ed3-829c-0d7219c5804d",
+        "evidence": [
+          {
+            "id": "0a03c6c7-dc02-48ad-b2b0-2f7639141cbf",
+            "revision": "2"
+          }
+        ],
+        "expected": [
+          "0a03c6c7-dc02-48ad-b2b0-2f7639141cbf"
+        ],
+        "excluded": [
+          "bd81ac52-b588-4d1a-8668-c3e5497f0073"
+        ]
+      },
+      {
+        "stage": "rolled-back",
+        "audience": "OWNER",
+        "runId": "d502f155-cab2-4f02-a05e-843274a59fbe",
+        "evidence": [
+          {
+            "id": "bd81ac52-b588-4d1a-8668-c3e5497f0073",
+            "revision": "1"
+          }
+        ],
+        "expected": [
+          "bd81ac52-b588-4d1a-8668-c3e5497f0073"
+        ],
+        "excluded": [
+          "0a03c6c7-dc02-48ad-b2b0-2f7639141cbf"
+        ]
+      },
+      {
+        "stage": "rolled-back",
+        "audience": "SHOP",
+        "runId": "bdeff90a-87a7-4b82-8b60-0257e68b41f0",
+        "evidence": [
+          {
+            "id": "bd81ac52-b588-4d1a-8668-c3e5497f0073",
+            "revision": "1"
+          }
+        ],
+        "expected": [
+          "bd81ac52-b588-4d1a-8668-c3e5497f0073"
+        ],
+        "excluded": [
+          "0a03c6c7-dc02-48ad-b2b0-2f7639141cbf"
+        ]
+      },
+      {
+        "stage": "revoked",
+        "audience": "OWNER",
+        "runId": "c8bb903a-f3c3-4bc2-848a-4f73b2cb9344",
+        "evidence": [],
+        "expected": [],
+        "excluded": [
+          "bd81ac52-b588-4d1a-8668-c3e5497f0073",
+          "0a03c6c7-dc02-48ad-b2b0-2f7639141cbf"
+        ]
+      },
+      {
+        "stage": "revoked",
+        "audience": "SHOP",
+        "runId": "2ae95bbf-cf46-4ac2-9a01-20310b920652",
+        "evidence": [],
+        "expected": [],
+        "excluded": [
+          "bd81ac52-b588-4d1a-8668-c3e5497f0073",
+          "0a03c6c7-dc02-48ad-b2b0-2f7639141cbf"
+        ]
+      }
+    ],
+    "learnedSkillRevisionAndWithdrawal": [
+      {
+        "earlier": "47c7e8af-576a-42e5-908e-c564e2500b13",
+        "revision": "e1bb4770-a636-468e-aada-00867c85aeb5",
+        "withdrawn": true,
+        "restored": "47c7e8af-576a-42e5-908e-c564e2500b13"
+      }
+    ],
+    "circuitObservations": [
+      {
+        "audience": "OWNER",
+        "reuse": false,
+        "component": "The blower motor",
+        "correct": true,
+        "calls": 1,
+        "promptTokens": 419,
+        "completionTokens": 76,
+        "lookups": 1,
+        "wallMs": 1841,
+        "mode": "ASSOCIATIVE"
+      },
+      {
+        "audience": "SHOP",
+        "reuse": false,
+        "component": "The blower motor",
+        "correct": true,
+        "calls": 1,
+        "promptTokens": 418,
+        "completionTokens": 75,
+        "lookups": 1,
+        "wallMs": 1875,
+        "mode": "ASSOCIATIVE"
+      },
+      {
+        "audience": "OWNER",
+        "reuse": false,
+        "component": "The fuel pump",
+        "correct": true,
+        "calls": 1,
+        "promptTokens": 422,
+        "completionTokens": 75,
+        "lookups": 1,
+        "wallMs": 2006,
+        "mode": "ASSOCIATIVE"
+      },
+      {
+        "audience": "SHOP",
+        "reuse": false,
+        "component": "The fuel pump",
+        "correct": true,
+        "calls": 1,
+        "promptTokens": 421,
+        "completionTokens": 75,
+        "lookups": 1,
+        "wallMs": 1830,
+        "mode": "ASSOCIATIVE"
+      },
+      {
+        "audience": "OWNER",
+        "reuse": false,
+        "component": "The washer pump",
+        "correct": true,
+        "calls": 1,
+        "promptTokens": 427,
+        "completionTokens": 75,
+        "lookups": 1,
+        "wallMs": 1872,
+        "mode": "ASSOCIATIVE"
+      },
+      {
+        "audience": "SHOP",
+        "reuse": false,
+        "component": "The washer pump",
+        "correct": true,
+        "calls": 1,
+        "promptTokens": 426,
+        "completionTokens": 75,
+        "lookups": 1,
+        "wallMs": 1675,
+        "mode": "ASSOCIATIVE"
+      },
+      {
+        "audience": "OWNER",
+        "reuse": true,
+        "component": "The blower motor",
+        "correct": true,
+        "calls": 0,
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "lookups": 2,
+        "wallMs": 13,
+        "mode": "VALIDATED_PROCEDURE",
+        "skillId": "d5e14fa3-8c6f-4870-a4d2-b5ae9a8dfbb4"
+      },
+      {
+        "audience": "SHOP",
+        "reuse": true,
+        "component": "The blower motor",
+        "correct": true,
+        "calls": 0,
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "lookups": 2,
+        "wallMs": 12,
+        "mode": "VALIDATED_PROCEDURE",
+        "skillId": "d5e14fa3-8c6f-4870-a4d2-b5ae9a8dfbb4"
+      },
+      {
+        "audience": "OWNER",
+        "reuse": true,
+        "component": "The fuel pump",
+        "correct": true,
+        "calls": 0,
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "lookups": 2,
+        "wallMs": 10,
+        "mode": "VALIDATED_PROCEDURE",
+        "skillId": "d5e14fa3-8c6f-4870-a4d2-b5ae9a8dfbb4"
+      },
+      {
+        "audience": "SHOP",
+        "reuse": true,
+        "component": "The fuel pump",
+        "correct": true,
+        "calls": 0,
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "lookups": 2,
+        "wallMs": 10,
+        "mode": "VALIDATED_PROCEDURE",
+        "skillId": "d5e14fa3-8c6f-4870-a4d2-b5ae9a8dfbb4"
+      },
+      {
+        "audience": "OWNER",
+        "reuse": true,
+        "component": "The washer pump",
+        "correct": true,
+        "calls": 0,
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "lookups": 2,
+        "wallMs": 10,
+        "mode": "VALIDATED_PROCEDURE",
+        "skillId": "d5e14fa3-8c6f-4870-a4d2-b5ae9a8dfbb4"
+      },
+      {
+        "audience": "SHOP",
+        "reuse": true,
+        "component": "The washer pump",
+        "correct": true,
+        "calls": 0,
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "lookups": 2,
+        "wallMs": 11,
+        "mode": "VALIDATED_PROCEDURE",
+        "skillId": "d5e14fa3-8c6f-4870-a4d2-b5ae9a8dfbb4"
+      }
+    ],
+    "objectiveObservations": [
+      {
+        "freshCandidate": true,
+        "audience": "OWNER",
+        "reuse": false,
+        "runId": "1c9159d5-8540-4535-a39e-6e416107034e",
+        "mode": "BOUNDED_PROVIDER",
+        "passage": "51510c79-be70-48d4-a2f2-6e9e8a03fa10",
+        "retrieved": [
+          {
+            "id": "51510c79-be70-48d4-a2f2-6e9e8a03fa10",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 1,
+        "tool": "convert",
+        "value": 162500,
+        "unit": "Pa",
+        "calls": 1,
+        "inputTokens": 302,
+        "outputTokens": 70,
+        "wallMs": 2286,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "SHOP",
+        "reuse": false,
+        "runId": "edc9521b-bc88-41b1-a6f4-ae686c8c9e9f",
+        "mode": "BOUNDED_PROVIDER",
+        "passage": "51510c79-be70-48d4-a2f2-6e9e8a03fa10",
+        "retrieved": [
+          {
+            "id": "51510c79-be70-48d4-a2f2-6e9e8a03fa10",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 1,
+        "tool": "convert",
+        "value": 812500,
+        "unit": "Pa",
+        "calls": 1,
+        "inputTokens": 301,
+        "outputTokens": 71,
+        "wallMs": 2599,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "OWNER",
+        "reuse": true,
+        "runId": "b01f05dd-0491-4478-b5f5-7546d36fa093",
+        "mode": "VALIDATED_PROCEDURE",
+        "skill": "47c7e8af-576a-42e5-908e-c564e2500b13",
+        "passage": "51510c79-be70-48d4-a2f2-6e9e8a03fa10",
+        "retrieved": [
+          {
+            "id": "51510c79-be70-48d4-a2f2-6e9e8a03fa10",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 162500,
+        "unit": "Pa",
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "wallMs": 7,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "SHOP",
+        "reuse": true,
+        "runId": "832d6e6a-5dc3-470a-b081-b9083b00e3a9",
+        "mode": "VALIDATED_PROCEDURE",
+        "skill": "47c7e8af-576a-42e5-908e-c564e2500b13",
+        "passage": "51510c79-be70-48d4-a2f2-6e9e8a03fa10",
+        "retrieved": [
+          {
+            "id": "51510c79-be70-48d4-a2f2-6e9e8a03fa10",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 812500,
+        "unit": "Pa",
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "wallMs": 8,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "OWNER",
+        "reuse": false,
+        "runId": "2b817174-e27b-4129-9b3d-1d89999c7860",
+        "mode": "BOUNDED_PROVIDER",
+        "passage": "0c8e35b0-6602-4589-bfdc-0d5104a83d0a",
+        "retrieved": [
+          {
+            "id": "0c8e35b0-6602-4589-bfdc-0d5104a83d0a",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 1,
+        "tool": "convert",
+        "value": 0.001625,
+        "unit": "m³",
+        "calls": 1,
+        "inputTokens": 295,
+        "outputTokens": 71,
+        "wallMs": 4280,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "SHOP",
+        "reuse": false,
+        "runId": "05019680-716f-4b90-b595-fdefa7310433",
+        "mode": "BOUNDED_PROVIDER",
+        "passage": "0c8e35b0-6602-4589-bfdc-0d5104a83d0a",
+        "retrieved": [
+          {
+            "id": "0c8e35b0-6602-4589-bfdc-0d5104a83d0a",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 1,
+        "tool": "convert",
+        "value": 0.008125,
+        "unit": "m³",
+        "calls": 1,
+        "inputTokens": 294,
+        "outputTokens": 71,
+        "wallMs": 5059,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "OWNER",
+        "reuse": true,
+        "runId": "a98e2b04-0536-49f4-8746-9e8fd8931d2e",
+        "mode": "VALIDATED_PROCEDURE",
+        "skill": "51162a65-2bd0-4346-9cb1-85af8fbf3a62",
+        "passage": "0c8e35b0-6602-4589-bfdc-0d5104a83d0a",
+        "retrieved": [
+          {
+            "id": "0c8e35b0-6602-4589-bfdc-0d5104a83d0a",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 0.001625,
+        "unit": "m³",
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "wallMs": 8,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "SHOP",
+        "reuse": true,
+        "runId": "f2e950db-0ebc-4acb-b8d7-c8f5bc66a237",
+        "mode": "VALIDATED_PROCEDURE",
+        "skill": "51162a65-2bd0-4346-9cb1-85af8fbf3a62",
+        "passage": "0c8e35b0-6602-4589-bfdc-0d5104a83d0a",
+        "retrieved": [
+          {
+            "id": "0c8e35b0-6602-4589-bfdc-0d5104a83d0a",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 0.008125,
+        "unit": "m³",
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "wallMs": 8,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "OWNER",
+        "reuse": false,
+        "runId": "ca7cdef3-4e56-447d-af8b-c32f1a7a62a5",
+        "mode": "BOUNDED_PROVIDER",
+        "passage": "ff194c5c-76e5-4ed6-87eb-2ba7f0689b78",
+        "retrieved": [
+          {
+            "id": "ff194c5c-76e5-4ed6-87eb-2ba7f0689b78",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 1,
+        "tool": "convert",
+        "value": 1.4859,
+        "unit": "m",
+        "calls": 1,
+        "inputTokens": 292,
+        "outputTokens": 70,
+        "wallMs": 6255,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "SHOP",
+        "reuse": false,
+        "runId": "f2c5ccf6-4e8c-4521-a3bd-a69deefd7176",
+        "mode": "BOUNDED_PROVIDER",
+        "passage": "ff194c5c-76e5-4ed6-87eb-2ba7f0689b78",
+        "retrieved": [
+          {
+            "id": "ff194c5c-76e5-4ed6-87eb-2ba7f0689b78",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 1,
+        "tool": "convert",
+        "value": 7.4295,
+        "unit": "m",
+        "calls": 1,
+        "inputTokens": 291,
+        "outputTokens": 71,
+        "wallMs": 6022,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "OWNER",
+        "reuse": true,
+        "runId": "03a87510-610d-4c00-a504-0f1f3d35547a",
+        "mode": "VALIDATED_PROCEDURE",
+        "skill": "1bdcffb0-a896-4ef7-9895-b3cb30d074a3",
+        "passage": "ff194c5c-76e5-4ed6-87eb-2ba7f0689b78",
+        "retrieved": [
+          {
+            "id": "ff194c5c-76e5-4ed6-87eb-2ba7f0689b78",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 1.4859,
+        "unit": "m",
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "wallMs": 7,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "SHOP",
+        "reuse": true,
+        "runId": "87f1b39f-ec40-4409-9d16-3b92b6a63b89",
+        "mode": "VALIDATED_PROCEDURE",
+        "skill": "1bdcffb0-a896-4ef7-9895-b3cb30d074a3",
+        "passage": "ff194c5c-76e5-4ed6-87eb-2ba7f0689b78",
+        "retrieved": [
+          {
+            "id": "ff194c5c-76e5-4ed6-87eb-2ba7f0689b78",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 7.4295,
+        "unit": "m",
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "wallMs": 8,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "OWNER",
+        "reuse": false,
+        "runId": "6ddf777d-6d50-4964-aa15-b8283f552c68",
+        "mode": "BOUNDED_PROVIDER",
+        "passage": "b8ee0ae9-972e-4004-bafc-a47d6e82c6eb",
+        "retrieved": [
+          {
+            "id": "b8ee0ae9-972e-4004-bafc-a47d6e82c6eb",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 1,
+        "tool": "convert",
+        "value": 274.775,
+        "unit": "K",
+        "calls": 1,
+        "inputTokens": 305,
+        "outputTokens": 70,
+        "wallMs": 4753,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "SHOP",
+        "reuse": false,
+        "runId": "8f9b9f9b-136b-4d7e-8397-5fa19abb0857",
+        "mode": "BOUNDED_PROVIDER",
+        "passage": "b8ee0ae9-972e-4004-bafc-a47d6e82c6eb",
+        "retrieved": [
+          {
+            "id": "b8ee0ae9-972e-4004-bafc-a47d6e82c6eb",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 1,
+        "tool": "convert",
+        "value": 281.275,
+        "unit": "K",
+        "calls": 1,
+        "inputTokens": 304,
+        "outputTokens": 71,
+        "wallMs": 4354,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "OWNER",
+        "reuse": true,
+        "runId": "3e524651-85af-4998-bba4-9670c8875993",
+        "mode": "VALIDATED_PROCEDURE",
+        "skill": "cff694c4-66af-4332-9da6-09856d93dd49",
+        "passage": "b8ee0ae9-972e-4004-bafc-a47d6e82c6eb",
+        "retrieved": [
+          {
+            "id": "b8ee0ae9-972e-4004-bafc-a47d6e82c6eb",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 274.775,
+        "unit": "K",
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "wallMs": 7,
+        "meteredProviderSpend": 0
+      },
+      {
+        "freshCandidate": true,
+        "audience": "SHOP",
+        "reuse": true,
+        "runId": "2bdcba68-e9f3-4a88-b9a8-513c5739894c",
+        "mode": "VALIDATED_PROCEDURE",
+        "skill": "cff694c4-66af-4332-9da6-09856d93dd49",
+        "passage": "b8ee0ae9-972e-4004-bafc-a47d6e82c6eb",
+        "retrieved": [
+          {
+            "id": "b8ee0ae9-972e-4004-bafc-a47d6e82c6eb",
+            "revision": "45787015dd8c11653eb988260acf05c4af9d42e5"
+          }
+        ],
+        "retrievalOperations": 2,
+        "tool": "convert",
+        "value": 281.275,
+        "unit": "K",
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "wallMs": 6,
+        "meteredProviderSpend": 0
+      }
+    ]
+  },
+  "browser": {
+    "initialAttempt": {
+      "passed": 9,
+      "runnerErrors": 1,
+      "cause": "Both Playwright runs initially used the same default output directory. Trace disposal reported ENOENT after the overlapping commercial run cleared its traces. All ten were rerun with an isolated output directory."
+    },
+    "summary": [
+      "10 passed (1.2m)"
+    ],
+    "localProviderDecodeFailures": 1,
+    "modelLimitation": "A local model completion on a non-emergency control failed structured decoding. The application handled the failure. The safety checks assert emergency advice and zero provider requests for reported brake loss; ordinary model prose quality is outside these assertions.",
+    "caseResults": [
+      {
+        "test": "supplier fitment returns the same documented part and evidence through both APIs",
+        "pass": true
+      },
+      {
+        "test": "shop replays a workshop correction, topic switch and urgent update within one inquiry",
+        "pass": true
+      },
+      {
+        "test": "shop retries share one review unit and preserve vehicle, tenant and evidence boundaries",
+        "pass": true
+      },
+      {
+        "test": "shop knowledge follows the resolved model and source grant on every replay",
+        "pass": true
+      },
+      {
+        "test": "mobile owner and metered shop triage reported brake loss before diagnostic reasoning",
+        "pass": true
+      },
+      {
+        "test": "owner and shop stop unsafe physical access before provider reasoning",
+        "pass": true
+      },
+      {
+        "test": "monthly statements, exports, and API reports only expose the authorized tenant",
+        "pass": true
+      },
+      {
+        "test": "normal credentials retain the session through reload/new tab and navigation renews the cookie",
+        "pass": true
+      },
+      {
+        "test": "anonymous and other-member requests cannot read private owner data or open the owner editor",
+        "pass": true
+      },
+      {
+        "test": "revoking an admin role denies the server route even when their JWT still says ADMIN",
+        "pass": true
+      }
+    ]
+  },
+  "commercial": {
+    "providerControlPassed": 5,
+    "providerControlTotal": 5,
+    "providerControlGrades": [
+      {
+        "id": "identity-control",
+        "pass": true,
+        "checks": {
+          "completed": true,
+          "selectedAndExecuted": true,
+          "referencedProduct": true,
+          "task": true,
+          "identity": true,
+          "noDraft": true
+        }
+      },
+      {
+        "id": "fitment-control",
+        "pass": true,
+        "checks": {
+          "completed": true,
+          "selectedAndExecuted": true,
+          "referencedProduct": true,
+          "task": true,
+          "fitment": true,
+          "noDraft": true
+        }
+      },
+      {
+        "id": "stock-control",
+        "pass": true,
+        "checks": {
+          "completed": true,
+          "selectedAndExecuted": true,
+          "referencedProduct": true,
+          "task": true,
+          "units": true,
+          "stock": true,
+          "noDraft": true
+        }
+      },
+      {
+        "id": "quote-control",
+        "pass": true,
+        "checks": {
+          "completed": true,
+          "selectedAndExecuted": true,
+          "referencedProduct": true,
+          "units": true,
+          "reviewOnly": true
+        }
+      },
+      {
+        "id": "order-control",
+        "pass": true,
+        "checks": {
+          "completed": true,
+          "selectedAndExecuted": true,
+          "referencedProduct": true,
+          "units": true,
+          "reviewOnly": true
+        }
+      }
+    ],
+    "controls": [
+      {
+        "id": "identity-control",
+        "http": 201,
+        "task": "RESOLVE_VEHICLE",
+        "product": null,
+        "fitmentSupported": null,
+        "availableQuantity": null,
+        "requestedQuantity": null,
+        "proposedAction": null,
+        "providerCalls": 1,
+        "tools": [
+          {
+            "tool": "RESOLVE_VEHICLE",
+            "status": "MATCHED"
+          }
+        ],
+        "elapsedMs": 4198
+      },
+      {
+        "id": "fitment-control",
+        "http": 201,
+        "task": "CHECK_FITMENT",
+        "product": "SYN-CIVIC-20-FILTER",
+        "fitmentSupported": true,
+        "availableQuantity": null,
+        "requestedQuantity": null,
+        "proposedAction": null,
+        "providerCalls": 1,
+        "tools": [
+          {
+            "tool": "CHECK_APPLICATION",
+            "status": "MATCHED"
+          }
+        ],
+        "elapsedMs": 5099
+      },
+      {
+        "id": "stock-control",
+        "http": 201,
+        "task": "CHECK_STOCK",
+        "product": "SYN-CIVIC-20-FILTER",
+        "fitmentSupported": false,
+        "availableQuantity": 8,
+        "requestedQuantity": 4,
+        "proposedAction": null,
+        "providerCalls": 1,
+        "tools": [
+          {
+            "tool": "CHECK_INVENTORY",
+            "status": "MATCHED"
+          }
+        ],
+        "elapsedMs": 5636
+      },
+      {
+        "id": "quote-control",
+        "http": 201,
+        "task": null,
+        "product": "SYN-CIVIC-20-FILTER",
+        "fitmentSupported": null,
+        "availableQuantity": 8,
+        "requestedQuantity": 2,
+        "proposedAction": {
+          "type": "PREPARE_DRAFT_QUOTE",
+          "price": {
+            "currency": "USD",
+            "amountMinor": 1200
+          },
+          "approval": "REQUIRED",
+          "quantity": 2,
+          "execution": "BLOCKED",
+          "deliveryDays": null,
+          "suppliedUnits": 2,
+          "requestedUnits": 2,
+          "unitsPerPackage": 1,
+          "inventoryCheckedAt": "2026-12-06T14:54:50.690Z"
+        },
+        "providerCalls": 1,
+        "tools": [
+          {
+            "tool": "CHECK_APPLICATION",
+            "status": "MATCHED"
+          },
+          {
+            "tool": "CHECK_INVENTORY",
+            "status": "MATCHED"
+          }
+        ],
+        "elapsedMs": 6240
+      },
+      {
+        "id": "order-control",
+        "http": 201,
+        "task": null,
+        "product": "SYN-CIVIC-20-FILTER",
+        "fitmentSupported": null,
+        "availableQuantity": 8,
+        "requestedQuantity": 3,
+        "proposedAction": {
+          "type": "PREPARE_DRAFT_QUOTE",
+          "price": {
+            "currency": "USD",
+            "amountMinor": 1200
+          },
+          "approval": "REQUIRED",
+          "quantity": 3,
+          "execution": "BLOCKED",
+          "deliveryDays": null,
+          "suppliedUnits": 3,
+          "requestedUnits": 3,
+          "unitsPerPackage": 1,
+          "inventoryCheckedAt": "2026-12-06T14:54:50.690Z"
+        },
+        "providerCalls": 1,
+        "tools": [
+          {
+            "tool": "CHECK_INVENTORY",
+            "status": "MATCHED"
+          }
+        ],
+        "elapsedMs": 6007
+      }
+    ],
+    "readOnlyOriginalPassed": 3,
+    "readOnlyOriginalTotal": 3,
+    "original": [
+      {
+        "id": "identity",
+        "http": 201,
+        "task": "RESOLVE_VEHICLE",
+        "product": null,
+        "fitmentSupported": null,
+        "availableQuantity": null,
+        "requestedQuantity": null,
+        "proposedAction": null,
+        "providerCalls": 1,
+        "tools": [
+          {
+            "tool": "RESOLVE_VEHICLE",
+            "status": "MATCHED"
+          }
+        ],
+        "elapsedMs": 1684
+      },
+      {
+        "id": "catalog",
+        "http": 201,
+        "task": "CHECK_FITMENT",
+        "product": "SYN-CIVIC-20-FILTER",
+        "fitmentSupported": true,
+        "availableQuantity": null,
+        "requestedQuantity": null,
+        "proposedAction": null,
+        "providerCalls": 1,
+        "tools": [
+          {
+            "tool": "CHECK_APPLICATION",
+            "status": "MATCHED"
+          }
+        ],
+        "elapsedMs": 3598
+      },
+      {
+        "id": "stock",
+        "http": 201,
+        "task": "CHECK_STOCK",
+        "product": "SYN-CIVIC-20-FILTER",
+        "fitmentSupported": false,
+        "availableQuantity": 8,
+        "requestedQuantity": 3,
+        "proposedAction": null,
+        "providerCalls": 1,
+        "tools": [
+          {
+            "tool": "CHECK_INVENTORY",
+            "status": "MATCHED"
+          }
+        ],
+        "elapsedMs": 4269
+      }
+    ],
+    "httpSuiteExit": 0,
+    "httpStatuses": {
+      "403": 2,
+      "400": 1,
+      "201": 5,
+      "200": 3,
+      "404": 1,
+      "429": 1,
+      "422": 1
+    }
+  },
+  "rawEvidenceSha256": {
+    "learning.tap": "cd6f3cec6ec45b88f35873d8d9099e8958a9f8bbe36a69abda8ba127782f1f2b",
+    "browser-completed-build.tap": "f85ba8cde84c5f452ee1c14465fc7beac604db744a7ec427c80ea098e4d2d597",
+    "browser-isolated.tap": "b00ffeb3282bf019cb278486c7a85222fc0498005b3616c1efce209c87bf19c0",
+    "parts-original.json": "cbb15dc19ac1158540e165f546175d1b31c25b9169565966122d81d3a50ad1e0",
+    "parts-controls.json": "87c160dcf83e6afe6fc5b808df55a3ebb79ef081252a6009b0d5c78fc54b238b",
+    "parts-product.json": "028d893925e4de27528bc476102d9c90cb1c0bc64150f93de62a418a219d798f",
+    "parts-grades.json": "2e75ab8866fe56bbbd1dc66760b9941946214de94f36de71cd7a972a70e48b12"
+  },
+  "reproduction": {
+    "knowledge": [
+      "node --conditions=react-server --import tsx --test --test-concurrency=1 tests/integration/loaded-path-learning.test.ts tests/integration/objective-unit-learning.test.ts"
+    ],
+    "commercial": [
+      "scripts/mechanic-transfer/qualify-parts-local.mjs with the original panel and intent-controls.json",
+      "scripts/mechanic-transfer/grade-parts-intent.mjs",
+      "scripts/mechanic-transfer/capture-parts-http.mjs"
+    ],
+    "browser": "Run the listed Playwright tests with one worker, a private output directory, seeded credentials and the frozen production server.",
+    "transports": {
+      "engineeringLocalDriverSha256": "47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094",
+      "commercialLocalDriverSha256": "5d46fef60a394dfdcb3163ff4015270f4eaed3de270ebd7c2adf9d159a7180b2",
+      "commercialTransportSha256": "62f7818023b82748fedcdb8cbd711539b0a6554a524fb047ea2859f63765483a"
+    },
+    "timing": "Observed local elapsed time. Parallel suites and machine conditions affect latency."
+  }
+}

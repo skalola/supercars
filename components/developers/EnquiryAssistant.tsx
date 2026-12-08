@@ -7,7 +7,6 @@ import { prepareAssistantDemo, manageAssistantConversation } from "@/app/develop
 import { AssistantVehicleSelector, vehicleLabel, type AssistantVehicle } from "@/components/vehicles/AssistantVehicleSelector";
 import { EvidenceDetails } from "./showcase/EvidenceDetails";
 import { fitmentLabels, PartsSolutionView } from "./PartsSolutionView";
-import type { PartsSolution } from "@/modules/demand-recovery/domain/parts-solution";
 import type { PartsAssistantTask } from "@/modules/demand-recovery/domain/enquiry-contract";
 import { aiLimitMessages, type AiAllowance } from "@/modules/demand-recovery/domain/recovery-ai-quota";
 import { fresh } from "@/modules/demand-recovery/domain/recovery-case-planner";
@@ -15,63 +14,13 @@ import { createAdviserReply } from "@/modules/demand-recovery/domain/adviser-rep
 
 import { automotiveDemoPrompts, isAutomotiveDemoSource } from "@/modules/demand-recovery/domain/automotive-demo";
 
-type HistoryEntry = { id: string; title: string; pinned: boolean; canManage: boolean };
-
-type Organization = {
-  id: string;
-  name: string;
-  enquiryDatasetRevisions: { id: string; name: string; classification: string; sourceReference: string }[];
-  enquiryConversations: HistoryEntry[];
-  auditEvents: { requestId: string | null }[];
-};
-type Result = {
-  solution?: PartsSolution;
-  runId: string;
-  conversationId: string;
-  executionState: string;
-  task?: PartsAssistantTask | null;
-  decisionState: string | null;
-  summary: string | null;
-  component: string | null;
-  productReference: string | null;
-  questions: string[];
-  reasons: string[];
-  evidenceReferences: string[];
-  qualification?: {
-    requestedQuantity: number | null;
-    configuration?: string | null;
-    position?: string | null;
-    stock: { availableQuantity?: number; unitsPerPackage?: number; checkedAt?: string; unitPriceMinor?: number; currency?: string; deliveryDays?: number } | null;
-    applications: { productReference: string; productType?: string; requiredConfiguration?: string; evidenceReference: string }[];
-    proposedAction?: { quantity: number; suppliedUnits: number; approval: "REQUIRED" } | null;
-    fitmentSupported?: boolean;
-  } | null;
-};
-type Conversation = {
-  id: string;
-  title: string;
-  vehicle: { mode: "VIN"; vin: string; identity?: { make: string; model: string; year?: number; variant?: string | null } } | { mode: "MODEL"; make: string; model: string; year?: number; variant?: string } | { mode: "PRODUCT" };
-  datasetRevision: { id: string; name: string; classification: string; sourceReference?: string };
-  turns: { message: string; result: Result }[];
-};
+import type { HistoryEntry, Organization, Result, Conversation } from "./enquiry-assistant-types";
 
 const subscribeToLocalTime = () => () => undefined;
 const endpoint = "/api/account/enterprise-parts-enquiries";
 const taskOptions = { FIND_PART: "Find a part", CHECK_FITMENT: "Check fitment", CHECK_STOCK: "Check stock" } satisfies Record<PartsAssistantTask, string>;
 
-const inquiryErrors: Readonly<Record<string,string>> = {
-  VEHICLE_CONTEXT_REQUIRED: "Which vehicle is this for? Add its year, make and model to the message, or choose Add vehicle.",
-  COMPANY_PROVIDER_NOT_APPROVED: "Use an exact part number or catalog component. AI interpretation is unavailable for this company dataset.",
-  VEHICLE_CONTEXT_CONFLICT: "Which vehicle should I use? Edit the selected vehicle or update the vehicle in your message.",
-  CONVERSATION_VEHICLE_CONFLICT: "Is this for a different vehicle? Start a new inquiry to keep the answers in this conversation tied to its original vehicle.",
-  ENQUIRY_INTENT_REQUIRED: "Would you like price and stock, or vehicle compatibility? Add that to the inquiry.",
-  ONE_PRODUCT_REFERENCE_REQUIRED: "Which part number should we check first?",
-  SELECT_LISTED_PRODUCT: "Choose one of the listed products to continue.",
-  PROVIDER_NOT_CONFIGURED: "AI interpretation is unavailable in this workspace. You can still check an exact catalog reference.",
-  PROVIDER_UNAVAILABLE: "The AI provider is unavailable. Your draft is saved in this composer.",
-  PROVIDER_TIMEOUT: "The AI provider timed out. Your draft is still here.",
-  AUTHENTICATION_REQUIRED: "Your session has expired. Sign in again to continue.",
-};
+import { inquiryErrors } from "./enquiry-errors";
 
 export function EnquiryAssistant({ allowance, organizations, initialOrganizationId, initialDatasetId, sampleDraft }: { sampleDraft?: string; allowance: AiAllowance; organizations: Organization[]; initialOrganizationId?: string; initialDatasetId?: string }) {
   const [usageUpdate, setUsageUpdate] = useState<AiAllowance>();

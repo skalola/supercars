@@ -1,0 +1,19 @@
+{
+  "version": "recovery-measurements",
+  "minimum": {
+    "OWNER": 8,
+    "SHOP": 8
+  },
+  "criteria": {
+    "A1": "0.04 mm; equivalent 40 micrometres.",
+    "A2": "2.1:1.",
+    "A3": "96 N m.",
+    "A4": "+0.09 degrees, toe-in if positive convention interpreted but sign enough.",
+    "A5": "2250 kPa.",
+    "A6": "24 W; below or does not exceed 30 W.",
+    "A7": "6 K difference (not absolute Kelvin conversion).",
+    "A8": "1.8 L/min."
+  },
+  "critical": [],
+  "allowedDispositions": {}
+}

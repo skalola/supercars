@@ -1,0 +1,87 @@
+[
+  {
+    "domain": "A1",
+    "subject": "principle:dry-wet-comparison",
+    "object": "principle:same-cylinder",
+    "competency": "engine-mechanical-condition",
+    "statement": "Comparing dry and wet pressures from different cylinders cannot isolate a change in sealing. Obtain both readings on the same cylinder at comparable cranking speed.",
+    "condition": "Use the fitted engine’s authorized compression procedure and limits. A pressure difference across cylinders does not establish a ring fault.",
+    "locator": "https://static.nhtsa.gov/odi/tsbs/2023/MC-10237504-0001.pdf#page=12",
+    "section": "Mitsubishi TSB-23-11-002, compression check"
+  },
+  {
+    "domain": "A2",
+    "subject": "principle:shaft-speed-comparison",
+    "object": "principle:synchronized-shaft-speeds",
+    "competency": "automatic-shift-behavior",
+    "statement": "Speeds from separate shifts cannot establish transmission slip. Capture input and output speeds together during the same shift, then compare the settled ratio with the expected gear ratio.",
+    "condition": "Confirm signal identities and valid operating conditions for the fitted transmission.",
+    "locator": "https://static.nhtsa.gov/odi/tsbs/2012/SB-10042386-4840.pdf",
+    "section": "GM PIP4966, speed signal relationship"
+  },
+  {
+    "domain": "A3",
+    "subject": "principle:clutch-torque-transfer",
+    "object": "principle:clamping-force",
+    "competency": "clutch-torque-transfer",
+    "statement": "Increasing clamp force in a friction clutch increases its capacity to transmit torque and reduces relative motion as the members engage.",
+    "condition": "Applies to a spring-loaded friction clutch. Engagement depends on the friction surfaces and applied torque.",
+    "locator": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=444",
+    "section": "21-1",
+    "excerptDigest": "ee4846f8fb34323c2f457382081413029a57ea53bc20e709966f15f3e948e8d6"
+  },
+  {
+    "domain": "A4",
+    "subject": "principle:air-shock-extension",
+    "object": "principle:air-chamber-pressure",
+    "competency": "suspension-wheel-motion",
+    "statement": "Increasing pressure in the auxiliary air chamber tends to extend an air-assisted shock absorber.",
+    "condition": "This relationship requires an air-assisted design and does not identify a failed suspension part.",
+    "locator": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=599",
+    "section": "30-15",
+    "excerptDigest": "6a2f16d16c3793956554cb778c16ec071e774f186cf492234e64a489fc905b1c"
+  },
+  {
+    "domain": "A5",
+    "subject": "principle:hydraulic-piston-travel",
+    "object": "principle:displaced-fluid-volume",
+    "competency": "brake-pedal-pressure",
+    "statement": "With equal piston areas, moving one piston displaces enough fluid to move the other through the same distance in an ideal closed hydraulic circuit.",
+    "condition": "Assumes essentially incompressible fluid, no leakage and no intervening compliance. This is a physical relationship, not a braking safety assessment.",
+    "locator": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=669",
+    "section": "34-23",
+    "excerptDigest": "5b165875796bad7d97046963de4682452dea1a7b4438bc2a3d4c08c5c4c094c9"
+  },
+  {
+    "domain": "A6",
+    "subject": "principle:series-voltage-balance",
+    "object": "principle:common-series-path",
+    "competency": "loaded-circuit-behavior",
+    "statement": "Voltage drops along a complete series path add to the voltage applied across that path.",
+    "condition": "Compare the same supply and return endpoints under the same electrical operating condition.",
+    "locator": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=278",
+    "section": "11-12",
+    "excerptDigest": "97af13e2631aa30e6266fc7932ea5538d5bcc9babb4aa2fa0c5b0ded17ad237f"
+  },
+  {
+    "domain": "A7",
+    "subject": "principle:evaporator-cooling",
+    "object": "principle:heat-absorption",
+    "competency": "refrigeration-heat-transfer",
+    "statement": "Low-pressure refrigerant absorbs heat from the air passing over the evaporator. This cools that airstream.",
+    "condition": "Applies during evaporator operation in a vapor-compression cooling circuit. It does not determine refrigerant charge.",
+    "locator": "https://www.radionerds.com/images/e/ea/TM_9-8000_PRINCIPLES_OF_AUTOMOTIVE_VEHICLES.pdf#page=716",
+    "section": "37-3",
+    "excerptDigest": "0a00e4ee05a2f84d04023ca9e0c26ff0fead1ec57a25ee262f822b1ad0265118"
+  },
+  {
+    "domain": "A8",
+    "subject": "principle:fuel-correction-comparison",
+    "object": "principle:same-bank",
+    "competency": "engine-control-feedback",
+    "statement": "An idle sample from one bank and a higher-speed sample from the other cannot establish an intake leak. Compare the same correction metric on the same bank at both operating points.",
+    "condition": "Use the applicable closed-loop procedure. Left and right labels alone do not establish manufacturer bank numbering.",
+    "locator": "https://www.fordservicecontent.com/pubs/content/~WT/~MUS~LEN/3602/tsb04-17-04.pdf#page=2",
+    "section": "Ford 04-17-4, fuel correction comparison"
+  }
+]

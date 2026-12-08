@@ -1,0 +1,61 @@
+{
+  "version": "commercial-domain-v2",
+  "generatedAt": "2026-12-08T01:00:25.809Z",
+  "products": {
+    "SERVICE": {
+      "sourceDigest": "ff2152ddd8351d4bf346d72560cd76860acdd1ebb290800529eb8fc6eb46ed1b",
+      "cases": [
+        {
+          "name": "schedule remains available without asserting that a vehicle is overdue",
+          "passed": true,
+          "elapsedMs": 0.393167
+        },
+        {
+          "name": "confirmed history supports elapsed-time and mileage calculations",
+          "passed": true,
+          "elapsedMs": 0.675333
+        },
+        {
+          "name": "never combines the mileage from one service event with the date of another",
+          "passed": true,
+          "elapsedMs": 0.086083
+        },
+        {
+          "name": "conflicting odometer readings require history confirmation and invalid intervals cannot establish due status",
+          "passed": true,
+          "elapsedMs": 0.130792
+        }
+      ]
+    },
+    "PARTS": {
+      "sourceDigest": "be1c9d868459f874a86df404739029bedf53a39cb5dd73780f53beb9bc55c756",
+      "cases": [
+        {
+          "name": "fitment becomes verified only with a complete trusted matching assertion",
+          "passed": true,
+          "elapsedMs": 0.429709
+        },
+        {
+          "name": "missing vehicle attributes produce conditional compatibility",
+          "passed": true,
+          "elapsedMs": 0.238875
+        },
+        {
+          "name": "positive-record mismatch is unknown, not falsely incompatible",
+          "passed": true,
+          "elapsedMs": 0.052584
+        },
+        {
+          "name": "only an explicit exclusion produces incompatible",
+          "passed": true,
+          "elapsedMs": 0.084541
+        },
+        {
+          "name": "applies a catalog exclusion only to its qualified configuration",
+          "passed": true,
+          "elapsedMs": 0.17825
+        }
+      ]
+    }
+  }
+}

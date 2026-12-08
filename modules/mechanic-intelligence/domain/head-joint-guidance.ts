@@ -1,3 +1,4 @@
+import { convertWorkshopLength } from "./workshop-units";
 import type { ConsumerGuidance } from "./consumer-guidance";
 import { cylinderHeadInspectionEvidence } from "./cylinder-head-inspection-evidence";
 import { headJointEvidence } from "./head-joint-evidence";
@@ -28,7 +29,7 @@ function boltDimensions(report: string) {
     if (!match) return new Map<Dimension, number>();
     const key = sample ? sample[1].toUpperCase() as "A" | "B" : "minimum";
     const parsed = reading(match[sample ? 2 : 1], match[sample ? 3 : 2]);
-    const mm = Number((parsed.value * (parsed.unit === "in" ? 25.4 : 1)).toFixed(9));
+    const mm = Number((convertWorkshopLength(parsed.value, parsed.unit === "in" ? "in" : "mm")).toFixed(9));
     if (!Number.isFinite(mm) || mm <= 0 || values.has(key)) return new Map<Dimension, number>();
     values.set(key, mm);
   }

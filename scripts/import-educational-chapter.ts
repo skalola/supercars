@@ -1,9 +1,76 @@
 import { open } from "node:fs/promises";
 import { prepareEducationalChapter } from "@/modules/benchmarking/domain/educational-chapter";
-import { checkMechanicSourceRevision } from "@/modules/mechanic-intelligence/infrastructure/mechanic-source-revision";
+import { storeEducationalChapter } from "@/modules/mechanic-intelligence/infrastructure/educational-chapter-store";
 
 async function main() {
   const [file, flag, ...extra] = process.argv.slice(2);
+  if (file === "--registered-metric") {
+    const [path, action] = extra;
+    if (!flag || !path || extra.length !== 2 || !["--apply", "--rollback"].includes(action))
+      throw Error("Use --registered-metric REGISTERED_SOURCE_ID HEADER_FILE --apply or --rollback");
+    const handle = await open(path, "r");
+    const buffer = Buffer.alloc(4097);
+    let length = 0;
+    try {
+      if (!(await handle.stat()).isFile()) throw Error("Expected a regular metric header file");
+      while (length < buffer.length) {
+        const { bytesRead } = await handle.read(buffer, length, buffer.length - length);
+        if (!bytesRead) break;
+        length += bytesRead;
+      }
+    } finally {
+      await handle.close();
+    }
+    const { publishRegisteredMetricHeader } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/registered-metric-source");
+    const { prisma } = await import("@/lib/prisma");
+    try {
+      const row = await publishRegisteredMetricHeader(flag, buffer.subarray(0, length), action === "--apply" ? "IMPORT" : "ROLLBACK");
+      console.log(JSON.stringify({ id:row.id, status:row.status, receipt:JSON.parse(row.reviewNote!) }));
+    } finally {
+      await prisma.$disconnect();
+    }
+    return;
+  }
+  if (file === "--source" && (flag === "civilian-principles" || flag === "workshop-relationships")) {
+    if (extra.length && (extra.length !== 1 || extra[0] !== "--apply")) throw Error("Use --apply or preview only");
+    const importEdition = flag === "workshop-relationships"
+      ? (await import("@/modules/mechanic-intelligence/infrastructure/knowledge/workshop-relationships")).workshopRelationships
+      : (await import("@/modules/mechanic-intelligence/infrastructure/knowledge/civilian-principles")).civilianPrinciples;
+    const { prisma } = await import("@/lib/prisma");
+    try {
+      console.log(JSON.stringify(await importEdition(extra[0] === "--apply")));
+    } finally {
+      await prisma.$disconnect();
+    }
+    return;
+  }
+  if (file === "--source") {
+    const { inspectEngineeringSource, acquireEngineeringSource, isEngineeringSourceKey } = await import(
+      "@/modules/mechanic-intelligence/infrastructure/knowledge/engineering-acquisition"
+    );
+    if (!isEngineeringSourceKey(flag) || extra.length > 1 || (extra[0] && !["--apply", "--rollback"].includes(extra[0])))
+      throw Error("Choose a registered engineering source and optionally --apply or --rollback");
+    const key = flag;
+    if (!extra.length) {
+      console.log(JSON.stringify(await inspectEngineeringSource(key)));
+      return;
+    }
+    const { prisma } = await import("@/lib/prisma");
+    try {
+      const row = await acquireEngineeringSource(key, extra[0] === "--rollback" ? "ROLLBACK" : "IMPORT");
+      console.log(
+        JSON.stringify({
+          id: row.id,
+          source: row.sourceId,
+          status: row.status,
+          receipt: JSON.parse(row.reviewNote!),
+        }),
+      );
+    } finally {
+      await prisma.$disconnect();
+    }
+    return;
+  }
   if (!file || (flag !== undefined && flag !== "--apply") || extra.length) {
     throw new Error("Usage: tsx scripts/import-educational-chapter.ts CHAPTER_JSON [--apply]");
   }
@@ -21,8 +88,15 @@ async function main() {
     await handle.close();
   }
   if (size === buffer.length) throw new Error("A chapter adaptation must fit in 64 KiB.");
-  const { chapter, digest, coverage } = prepareEducationalChapter(JSON.parse(buffer.toString("utf8", 0, size)));
-  const summary = { source: chapter.sourceCode, revision: chapter.revision, digest, claims: chapter.claims.length, coverage };
+  const edition = prepareEducationalChapter(JSON.parse(buffer.toString("utf8", 0, size)));
+  const { chapter, digest, coverage } = edition;
+  const summary = {
+    source: chapter.sourceCode,
+    revision: chapter.revision,
+    digest,
+    claims: chapter.claims.length,
+    coverage,
+  };
   if (!flag) {
     console.log(JSON.stringify({ mode: "PREVIEW", ...summary }, null, 2));
     return;
@@ -30,25 +104,15 @@ async function main() {
 
   const { prisma } = await import("@/lib/prisma");
   try {
-    const result = await prisma.$transaction(async tx => {
-      const source = { code: chapter.sourceCode, revision: chapter.revision };
-      const existing = await checkMechanicSourceRevision(tx, source, digest, chapter.supersedes);
-      if (existing) return { added: 0, active: existing.active };
-      await tx.mechanicKnowledgeSource.create({ data: {
-        ...source, name: chapter.chapter, url: chapter.url, sourceType: "EDUCATIONAL_CHAPTER", license: chapter.license,
-        rightsReference: [chapter.edition, chapter.attribution, chapter.licenseUrl, chapter.exclusions].join("\n"),
-        approvedUses: ["INTERNAL_KNOWLEDGE_REVIEW"], digest,
-        educationalPrinciples: { createMany: { data: chapter.claims.map(claim => ({ ...claim, principle: chapter.principle })) } },
-      } });
-      return { added: chapter.claims.length, active: true };
-    });
+    const { added, active } = await prisma.$transaction((tx) => storeEducationalChapter(tx, edition));
+    const result = { added, active };
     console.log(JSON.stringify({ mode: "APPLY", ...summary, ...result }, null, 2));
   } finally {
     await prisma.$disconnect();
   }
 }
 
-main().catch(error => {
+main().catch((error) => {
   console.error(error instanceof Error ? error.message : "Chapter import failed.");
   process.exitCode = 1;
 });

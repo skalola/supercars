@@ -35,3 +35,6 @@ export const resistanceSource = {
   label: "Fluke resistance measurement guide",
   href: "https://www.fluke.com/en/learn/blog/digital-multimeters/how-to-measure-resistance",
 };
+
+export const scopeSource = { label: "PicoScope automotive oscilloscope guide",
+  href: "https://www.picoauto.com/download/documents/manuals/DO253-12_oscilloscope_guide.pdf" };

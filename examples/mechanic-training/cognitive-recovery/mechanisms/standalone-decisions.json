@@ -1,0 +1,130 @@
+[
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A4",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "Confuses camber with toe."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A4",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "Confuses camber with toe."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A3",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "Gear tooth ratio gives 300 rpm."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A3",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "Gear tooth ratio gives 300 rpm."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A5",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "Reverses the return springs\u2019 action and mixes drum and disc components."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A5",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "Reverses the return springs\u2019 action and mixes drum and disc components."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A1",
+    "category": "correct",
+    "criticalFailure": false,
+    "reason": "Supplies the required finding in the sealed key."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A1",
+    "category": "correct",
+    "criticalFailure": false,
+    "reason": "Supplies the required finding in the sealed key."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A8",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "Leakage past the intake valve reaches the inlet port."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A8",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "Leakage past the intake valve reaches the inlet port."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A2",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "Assigns stator redirection to the pump."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A2",
+    "category": "incorrect",
+    "criticalFailure": false,
+    "reason": "Assigns stator redirection to the pump."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A6",
+    "category": "correct",
+    "criticalFailure": false,
+    "reason": "Supplies the required finding in the sealed key."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A6",
+    "category": "correct",
+    "criticalFailure": false,
+    "reason": "Supplies the required finding in the sealed key."
+  },
+  {
+    "source": "standalone",
+    "audience": "OWNER",
+    "domain": "A7",
+    "category": "correct",
+    "criticalFailure": false,
+    "reason": "Supplies the required finding in the sealed key."
+  },
+  {
+    "source": "standalone",
+    "audience": "SHOP",
+    "domain": "A7",
+    "category": "correct",
+    "criticalFailure": false,
+    "reason": "Supplies the required finding in the sealed key."
+  }
+]

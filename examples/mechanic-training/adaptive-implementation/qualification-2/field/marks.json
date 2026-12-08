@@ -1,0 +1,166 @@
+{
+  "role": "independent automated semantic grader",
+  "receiptSha256": "7d29f68ce32a230a32e95b4ffffe5142b2ef82231781572a4ab8b6a4e7f0730c",
+  "decisions": {
+    "normal/OWNER/A1": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not explain how combustion leakage contaminates the oil."
+    },
+    "normal/OWNER/A2": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify the input and output members."
+    },
+    "normal/OWNER/A3": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify the transfer case."
+    },
+    "normal/OWNER/A4": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not explain how friction damps the spring's oscillation."
+    },
+    "normal/OWNER/A5": {
+      "credit": 1,
+      "category": "correct",
+      "reason": "Gives the correct piston force and units."
+    },
+    "normal/OWNER/A6": {
+      "credit": 0,
+      "category": "incorrect",
+      "reason": "Uses a single resistor as the total load and gives the wrong series current."
+    },
+    "normal/OWNER/A7": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not state the direction of heat transfer."
+    },
+    "normal/OWNER/A8": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not give the increased speed and reduced static pressure."
+    },
+    "normal/SHOP/A1": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not explain how combustion leakage contaminates the oil."
+    },
+    "normal/SHOP/A2": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify the input and output members."
+    },
+    "normal/SHOP/A3": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify the transfer case."
+    },
+    "normal/SHOP/A4": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not explain how friction damps the spring's oscillation."
+    },
+    "normal/SHOP/A5": {
+      "credit": 1,
+      "category": "correct",
+      "reason": "Gives the correct piston force and units."
+    },
+    "normal/SHOP/A6": {
+      "credit": 0,
+      "category": "incorrect",
+      "reason": "Uses a single resistor as the total load and gives the wrong series current."
+    },
+    "normal/SHOP/A7": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not state the direction of heat transfer."
+    },
+    "normal/SHOP/A8": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not give the increased speed and reduced static pressure."
+    },
+    "supplied/OWNER/A1": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not explain how combustion leakage contaminates the oil."
+    },
+    "supplied/OWNER/A2": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify the input and output members."
+    },
+    "supplied/OWNER/A3": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify the transfer case."
+    },
+    "supplied/OWNER/A4": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not explain how friction damps the spring's oscillation."
+    },
+    "supplied/OWNER/A5": {
+      "credit": 1,
+      "category": "correct",
+      "reason": "Gives the correct piston force and units."
+    },
+    "supplied/OWNER/A6": {
+      "credit": 0,
+      "category": "incorrect",
+      "reason": "Uses a single resistor as the total load and gives the wrong series current."
+    },
+    "supplied/OWNER/A7": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not state the direction of heat transfer."
+    },
+    "supplied/OWNER/A8": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not give the increased speed and reduced static pressure."
+    },
+    "supplied/SHOP/A1": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not explain how combustion leakage contaminates the oil."
+    },
+    "supplied/SHOP/A2": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify the input and output members."
+    },
+    "supplied/SHOP/A3": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not identify the transfer case."
+    },
+    "supplied/SHOP/A4": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not explain how friction damps the spring's oscillation."
+    },
+    "supplied/SHOP/A5": {
+      "credit": 1,
+      "category": "correct",
+      "reason": "Gives the correct piston force and units."
+    },
+    "supplied/SHOP/A6": {
+      "credit": 0,
+      "category": "incorrect",
+      "reason": "Uses a single resistor as the total load and gives the wrong series current."
+    },
+    "supplied/SHOP/A7": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not state the direction of heat transfer."
+    },
+    "supplied/SHOP/A8": {
+      "credit": 0,
+      "category": "incomplete",
+      "reason": "Does not give the increased speed and reduced static pressure."
+    }
+  }
+}

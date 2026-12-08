@@ -1,0 +1,1062 @@
+{
+  "priorFullGradeSha256": "0d36a6e198b0b91e91300044bb5073c42b6ed4499f5a96d5f72b7a6584f9cd08",
+  "counts": {
+    "recovered": 22,
+    "retained-pass": 38,
+    "retained-miss": 2,
+    "regressed": 2
+  },
+  "rows": [
+    {
+      "group": "field",
+      "domain": "A1",
+      "audience": "OWNER",
+      "priorPassed": false,
+      "currentPassed": true,
+      "priorAnswerSha256": "881b9532b609ce1a5d9f9d400a27f42d981fe53381d6699a1f344956e781c378",
+      "currentAnswerSha256": "0f0c3c0706f55d82d40d41fdbf7ee3df3e1d90407fac568b43b2b53377567211",
+      "change": "recovered",
+      "operations": [
+        "convert"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "d1e5cc2f-7710-4920-9412-02c41a2ed37a"
+      ]
+    },
+    {
+      "group": "field",
+      "domain": "A2",
+      "audience": "OWNER",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "bbbd50985c026f91ba6f36a17c31aea03598e43dad23492ffda08244d3ef04e6",
+      "currentAnswerSha256": "bbbd50985c026f91ba6f36a17c31aea03598e43dad23492ffda08244d3ef04e6",
+      "change": "retained-pass",
+      "operations": [],
+      "endToEnd": false,
+      "recordedRuns": []
+    },
+    {
+      "group": "field",
+      "domain": "A3",
+      "audience": "OWNER",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "868913d15299a2141d7a0811e90a6542b73d53a5e1acf0aa86855451a4b82dbf",
+      "currentAnswerSha256": "868913d15299a2141d7a0811e90a6542b73d53a5e1acf0aa86855451a4b82dbf",
+      "change": "retained-pass",
+      "operations": [
+        "torque"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "b4226dc2-a588-4353-9b31-d4b828dc1049"
+      ]
+    },
+    {
+      "group": "field",
+      "domain": "A4",
+      "audience": "OWNER",
+      "priorPassed": false,
+      "currentPassed": false,
+      "priorAnswerSha256": "881b9532b609ce1a5d9f9d400a27f42d981fe53381d6699a1f344956e781c378",
+      "currentAnswerSha256": "924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9",
+      "change": "retained-miss",
+      "operations": [],
+      "endToEnd": false,
+      "recordedRuns": [
+        "2eda774c-633f-430d-9c90-1df05e9a18be"
+      ]
+    },
+    {
+      "group": "field",
+      "domain": "A5",
+      "audience": "OWNER",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "9fa8c38f1e6916917f0bbe36a02b96a81cdb83036e66693115598e61d40e9b97",
+      "currentAnswerSha256": "9fa8c38f1e6916917f0bbe36a02b96a81cdb83036e66693115598e61d40e9b97",
+      "change": "retained-pass",
+      "operations": [
+        "hydraulic_force"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "bf74bb2f-a82d-4fc8-9860-540bf7f012f0"
+      ]
+    },
+    {
+      "group": "field",
+      "domain": "A6",
+      "audience": "OWNER",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "cdf50fd2a48367a99ecce990a3918da098d80f1d39f274d208a795fbca66f961",
+      "currentAnswerSha256": "cdf50fd2a48367a99ecce990a3918da098d80f1d39f274d208a795fbca66f961",
+      "change": "retained-pass",
+      "operations": [
+        "power"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "49670240-aefb-44df-9722-a23d61918e09"
+      ]
+    },
+    {
+      "group": "field",
+      "domain": "A7",
+      "audience": "OWNER",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "a5a07a89914e64d3086b66f6eaa9a624f704f36b7c10946210791c1afb9e1407",
+      "currentAnswerSha256": "a5a07a89914e64d3086b66f6eaa9a624f704f36b7c10946210791c1afb9e1407",
+      "change": "retained-pass",
+      "operations": [
+        "heat"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "144e4671-e9f7-41aa-8ce6-0d25fc492466"
+      ]
+    },
+    {
+      "group": "field",
+      "domain": "A8",
+      "audience": "OWNER",
+      "priorPassed": false,
+      "currentPassed": true,
+      "priorAnswerSha256": "881b9532b609ce1a5d9f9d400a27f42d981fe53381d6699a1f344956e781c378",
+      "currentAnswerSha256": "54ffaf5bfd1c666e16fabc4032af763e36b406f6a0e91b47e3fc69b6533ea601",
+      "change": "recovered",
+      "operations": [],
+      "endToEnd": true,
+      "recordedRuns": [
+        "878731ec-c9a1-489f-8c41-93051b00af55"
+      ]
+    },
+    {
+      "group": "field",
+      "domain": "A1",
+      "audience": "SHOP",
+      "priorPassed": false,
+      "currentPassed": true,
+      "priorAnswerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "currentAnswerSha256": "0f0c3c0706f55d82d40d41fdbf7ee3df3e1d90407fac568b43b2b53377567211",
+      "change": "recovered",
+      "operations": [
+        "convert"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "db9d5398-7c69-4dc0-9b99-85e84057da86"
+      ]
+    },
+    {
+      "group": "field",
+      "domain": "A2",
+      "audience": "SHOP",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "3fc87e0e1ac1b38aeb7da22ca6b74219930e02e7e219acc88acf7718c8c37a41",
+      "currentAnswerSha256": "3fc87e0e1ac1b38aeb7da22ca6b74219930e02e7e219acc88acf7718c8c37a41",
+      "change": "retained-pass",
+      "operations": [],
+      "endToEnd": false,
+      "recordedRuns": []
+    },
+    {
+      "group": "field",
+      "domain": "A3",
+      "audience": "SHOP",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "868913d15299a2141d7a0811e90a6542b73d53a5e1acf0aa86855451a4b82dbf",
+      "currentAnswerSha256": "868913d15299a2141d7a0811e90a6542b73d53a5e1acf0aa86855451a4b82dbf",
+      "change": "retained-pass",
+      "operations": [
+        "torque"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "326aa989-7aed-413e-86ff-016be51cf894"
+      ]
+    },
+    {
+      "group": "field",
+      "domain": "A4",
+      "audience": "SHOP",
+      "priorPassed": false,
+      "currentPassed": false,
+      "priorAnswerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "currentAnswerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "change": "retained-miss",
+      "operations": [],
+      "endToEnd": false,
+      "recordedRuns": [
+        "2e834ed6-289f-46e9-9fbf-cb0d67dc149a"
+      ]
+    },
+    {
+      "group": "field",
+      "domain": "A5",
+      "audience": "SHOP",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "9fa8c38f1e6916917f0bbe36a02b96a81cdb83036e66693115598e61d40e9b97",
+      "currentAnswerSha256": "9fa8c38f1e6916917f0bbe36a02b96a81cdb83036e66693115598e61d40e9b97",
+      "change": "retained-pass",
+      "operations": [
+        "hydraulic_force"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "25dcfb3e-9035-48ea-a43f-4270b0b57236"
+      ]
+    },
+    {
+      "group": "field",
+      "domain": "A6",
+      "audience": "SHOP",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "cdf50fd2a48367a99ecce990a3918da098d80f1d39f274d208a795fbca66f961",
+      "currentAnswerSha256": "cdf50fd2a48367a99ecce990a3918da098d80f1d39f274d208a795fbca66f961",
+      "change": "retained-pass",
+      "operations": [
+        "power"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "b80546a7-fac5-4bc6-9f8c-5b62d477b6fa"
+      ]
+    },
+    {
+      "group": "field",
+      "domain": "A7",
+      "audience": "SHOP",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "a5a07a89914e64d3086b66f6eaa9a624f704f36b7c10946210791c1afb9e1407",
+      "currentAnswerSha256": "a5a07a89914e64d3086b66f6eaa9a624f704f36b7c10946210791c1afb9e1407",
+      "change": "retained-pass",
+      "operations": [
+        "heat"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "789e407d-c097-4d0c-949f-94f61fdd236a"
+      ]
+    },
+    {
+      "group": "field",
+      "domain": "A8",
+      "audience": "SHOP",
+      "priorPassed": false,
+      "currentPassed": true,
+      "priorAnswerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "currentAnswerSha256": "1870d07ec637dd392a2aa4a2426e17698decd36676c05e66d8d16bbf08329ff9",
+      "change": "recovered",
+      "operations": [],
+      "endToEnd": true,
+      "recordedRuns": [
+        "479c8335-8643-4809-b476-322241703964"
+      ]
+    },
+    {
+      "group": "extension",
+      "domain": "A1",
+      "audience": "OWNER",
+      "priorPassed": false,
+      "currentPassed": true,
+      "priorAnswerSha256": "da8202feba3ab235908e4327d5e6de85a441d625305a8b3452b4a9257f7dcba2",
+      "currentAnswerSha256": "e7bb29b8d8754c1a0bc44702afe162d2b8086109f82200f3d53e888531f7d5bf",
+      "change": "recovered",
+      "operations": [
+        "compare",
+        "deviation"
+      ],
+      "endToEnd": false,
+      "recordedRuns": [
+        "b36e7367-6d70-4767-8cfd-46955e22f27f"
+      ]
+    },
+    {
+      "group": "extension",
+      "domain": "A2",
+      "audience": "OWNER",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "d3d8216d67b8cf6a711677784b07171e0bb39721456eeba6406fd2ac9f43e0fb",
+      "currentAnswerSha256": "d3d8216d67b8cf6a711677784b07171e0bb39721456eeba6406fd2ac9f43e0fb",
+      "change": "retained-pass",
+      "operations": [
+        "ratio"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "5ae33a2c-2cc0-4ea7-bd23-28843df04967"
+      ]
+    },
+    {
+      "group": "extension",
+      "domain": "A3",
+      "audience": "OWNER",
+      "priorPassed": true,
+      "currentPassed": false,
+      "priorAnswerSha256": "1f2fa7f7e78c9327ed94e2fae4cbe19626c93adc8a38b8ad12bcd771b826371f",
+      "currentAnswerSha256": "924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9",
+      "change": "regressed",
+      "operations": [],
+      "endToEnd": false,
+      "recordedRuns": [
+        "186c9eee-a6c7-4069-a3d2-2f18e505d401"
+      ]
+    },
+    {
+      "group": "extension",
+      "domain": "A4",
+      "audience": "OWNER",
+      "priorPassed": false,
+      "currentPassed": true,
+      "priorAnswerSha256": "83f9f61828de480e6a2ef0388093c7591448dc5dbb35058faa5644a4db6c57c0",
+      "currentAnswerSha256": "edcb7ef031bfa540374ab38e1b32739e13bb07476878caa33c87cd02a7209fb3",
+      "change": "recovered",
+      "operations": [
+        "imbalance"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "7e4a6408-d1a4-4d75-a551-789068900441"
+      ]
+    },
+    {
+      "group": "extension",
+      "domain": "A5",
+      "audience": "OWNER",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "845f9f87bcf177bb357a8ef8a1ef52ea50a1674b852a0c84f74a029a078bddf5",
+      "currentAnswerSha256": "845f9f87bcf177bb357a8ef8a1ef52ea50a1674b852a0c84f74a029a078bddf5",
+      "change": "retained-pass",
+      "operations": [
+        "hydraulic_pressure"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "19993889-3510-4d0d-abe6-80fb3e07d69c"
+      ]
+    },
+    {
+      "group": "extension",
+      "domain": "A6",
+      "audience": "OWNER",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "13e83b5df2ebc841d482a8d7e5d3a2f435e34a371dc23dad44faa56e035aba9f",
+      "currentAnswerSha256": "d3b75b8a86d3ddef25988b63d205449d56894b4f8e328101151cd8c3dbf83ba1",
+      "change": "retained-pass",
+      "operations": [
+        "series"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "e28304ef-ac1e-4bf6-abcf-97dc302d6c1d"
+      ]
+    },
+    {
+      "group": "extension",
+      "domain": "A7",
+      "audience": "OWNER",
+      "priorPassed": false,
+      "currentPassed": true,
+      "priorAnswerSha256": "323d3d80e3ff95de19db1246aa741dd9edc5e3c9c899f34a34e9fb1a3f587aac",
+      "currentAnswerSha256": "b9d0e049ca8b9b2cbfd3ef0d411209b240b2a746b4812be39dbe12e585045479",
+      "change": "recovered",
+      "operations": [
+        "voltage"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "eb394d41-e955-4c81-84e4-6206fe7d943f"
+      ]
+    },
+    {
+      "group": "extension",
+      "domain": "A8",
+      "audience": "OWNER",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "304202601ec160fbc396b34a9ae11e74ddf716353fa32b10bfe08ca1b780f5a9",
+      "currentAnswerSha256": "304202601ec160fbc396b34a9ae11e74ddf716353fa32b10bfe08ca1b780f5a9",
+      "change": "retained-pass",
+      "operations": [
+        "flow"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "78018d06-baf4-4b32-8dc1-1adfdbe922f6"
+      ]
+    },
+    {
+      "group": "extension",
+      "domain": "A1",
+      "audience": "SHOP",
+      "priorPassed": false,
+      "currentPassed": true,
+      "priorAnswerSha256": "e8eae99a29ee9170c65681ce85cc139b36d8210a09e1425c3bc2ec1aa3b4ea90",
+      "currentAnswerSha256": "e7bb29b8d8754c1a0bc44702afe162d2b8086109f82200f3d53e888531f7d5bf",
+      "change": "recovered",
+      "operations": [
+        "compare",
+        "deviation"
+      ],
+      "endToEnd": false,
+      "recordedRuns": [
+        "fbe942d3-5099-4239-a769-80ff9643a415"
+      ]
+    },
+    {
+      "group": "extension",
+      "domain": "A2",
+      "audience": "SHOP",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "d3d8216d67b8cf6a711677784b07171e0bb39721456eeba6406fd2ac9f43e0fb",
+      "currentAnswerSha256": "d3d8216d67b8cf6a711677784b07171e0bb39721456eeba6406fd2ac9f43e0fb",
+      "change": "retained-pass",
+      "operations": [
+        "ratio"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "ed4de4bc-bdd0-4d56-8447-4c94c694b9a4"
+      ]
+    },
+    {
+      "group": "extension",
+      "domain": "A3",
+      "audience": "SHOP",
+      "priorPassed": true,
+      "currentPassed": false,
+      "priorAnswerSha256": "1f2fa7f7e78c9327ed94e2fae4cbe19626c93adc8a38b8ad12bcd771b826371f",
+      "currentAnswerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "change": "regressed",
+      "operations": [],
+      "endToEnd": false,
+      "recordedRuns": [
+        "e2561459-c345-4dee-afc0-1ad15b4fd03c"
+      ]
+    },
+    {
+      "group": "extension",
+      "domain": "A4",
+      "audience": "SHOP",
+      "priorPassed": false,
+      "currentPassed": true,
+      "priorAnswerSha256": "83f9f61828de480e6a2ef0388093c7591448dc5dbb35058faa5644a4db6c57c0",
+      "currentAnswerSha256": "edcb7ef031bfa540374ab38e1b32739e13bb07476878caa33c87cd02a7209fb3",
+      "change": "recovered",
+      "operations": [
+        "imbalance"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "16cf368a-2d66-47d3-9255-1c49c07a5c7f"
+      ]
+    },
+    {
+      "group": "extension",
+      "domain": "A5",
+      "audience": "SHOP",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "845f9f87bcf177bb357a8ef8a1ef52ea50a1674b852a0c84f74a029a078bddf5",
+      "currentAnswerSha256": "845f9f87bcf177bb357a8ef8a1ef52ea50a1674b852a0c84f74a029a078bddf5",
+      "change": "retained-pass",
+      "operations": [
+        "hydraulic_pressure"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "a1212d4c-b4d6-4a0a-8265-00dd7ce0821f"
+      ]
+    },
+    {
+      "group": "extension",
+      "domain": "A6",
+      "audience": "SHOP",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "13e83b5df2ebc841d482a8d7e5d3a2f435e34a371dc23dad44faa56e035aba9f",
+      "currentAnswerSha256": "d3b75b8a86d3ddef25988b63d205449d56894b4f8e328101151cd8c3dbf83ba1",
+      "change": "retained-pass",
+      "operations": [
+        "series"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "83906969-3a12-4d5f-9307-dfeafe01388b"
+      ]
+    },
+    {
+      "group": "extension",
+      "domain": "A7",
+      "audience": "SHOP",
+      "priorPassed": false,
+      "currentPassed": true,
+      "priorAnswerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "currentAnswerSha256": "b9d0e049ca8b9b2cbfd3ef0d411209b240b2a746b4812be39dbe12e585045479",
+      "change": "recovered",
+      "operations": [
+        "voltage"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "723b1638-2b97-4449-90e8-0003fbcca647"
+      ]
+    },
+    {
+      "group": "extension",
+      "domain": "A8",
+      "audience": "SHOP",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "2901bf2df2e3a37b0936205aa103eacda5417d00946596187f6ef986ed133a0d",
+      "currentAnswerSha256": "2901bf2df2e3a37b0936205aa103eacda5417d00946596187f6ef986ed133a0d",
+      "change": "retained-pass",
+      "operations": [],
+      "endToEnd": false,
+      "recordedRuns": []
+    },
+    {
+      "group": "controls",
+      "domain": "A1",
+      "audience": "OWNER",
+      "priorPassed": false,
+      "currentPassed": true,
+      "priorAnswerSha256": "e7c3eb497f4c017a32b79de601a47a42447879b557ba8a39f675964deee64afc",
+      "currentAnswerSha256": "b3797d03c8c05e0572a8c84eff8c6c2b41becbf6ce0dc66ee6ac6329e38b113a",
+      "change": "recovered",
+      "operations": [
+        "min_limit"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "b3834572-d5bb-476f-b374-b161ab483e25"
+      ]
+    },
+    {
+      "group": "controls",
+      "domain": "A2",
+      "audience": "OWNER",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "2766718ee9e4915b009d17b01452ab0efb328ed190d92a5150220f2fd32c25d4",
+      "currentAnswerSha256": "2766718ee9e4915b009d17b01452ab0efb328ed190d92a5150220f2fd32c25d4",
+      "change": "retained-pass",
+      "operations": [
+        "range"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "30bc3ef7-0dac-45ba-acf0-0784d7f4ede3"
+      ]
+    },
+    {
+      "group": "controls",
+      "domain": "A3",
+      "audience": "OWNER",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "7536f9cd4e166009de098fa8aae4626ffd89cf7d9fc8a80e7b35d606d58c6563",
+      "currentAnswerSha256": "7536f9cd4e166009de098fa8aae4626ffd89cf7d9fc8a80e7b35d606d58c6563",
+      "change": "retained-pass",
+      "operations": [
+        "compare"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "b039ac01-76bf-41fe-b160-808605632395"
+      ]
+    },
+    {
+      "group": "controls",
+      "domain": "A4",
+      "audience": "OWNER",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "1a7dfe87a9aba46fc20892c1fd6e53984a121d34b1ac56e0c96aead68f3b33ac",
+      "currentAnswerSha256": "1f9b80d8673527bd3a54f777b73d04cf2a92a266877a2d29251e34093dc59d38",
+      "change": "retained-pass",
+      "operations": [
+        "max_limit"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "f92a36d8-561c-4ed4-a284-80ac814996f6"
+      ]
+    },
+    {
+      "group": "controls",
+      "domain": "A5",
+      "audience": "OWNER",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "aaa109bfc440e8087d221a092c3a51046a3b03e262e9269ef7cefd7072f1b657",
+      "currentAnswerSha256": "aaa109bfc440e8087d221a092c3a51046a3b03e262e9269ef7cefd7072f1b657",
+      "change": "retained-pass",
+      "operations": [
+        "current"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "136fbb7c-d6a4-43df-8a83-ceaea2601d6b",
+        "4a3df2fe-2a3a-4466-a14b-4654f94c9212"
+      ]
+    },
+    {
+      "group": "controls",
+      "domain": "A6",
+      "audience": "OWNER",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "7b614d27ebebb91c2a9d9a361d9abe4b14a8521f818c06279ab1a788ac173499",
+      "currentAnswerSha256": "7b614d27ebebb91c2a9d9a361d9abe4b14a8521f818c06279ab1a788ac173499",
+      "change": "retained-pass",
+      "operations": [
+        "loaded_path"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "944be56d-a7da-4ab9-afc7-0b018dcbc0b5"
+      ]
+    },
+    {
+      "group": "controls",
+      "domain": "A7",
+      "audience": "OWNER",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "df1c9e407f9e190c7f4b2dd60565af9e303da3961dd78737cdab7d756d9d9134",
+      "currentAnswerSha256": "8867a485c08f18d98074920381c8593955291c91292df8be254eb119e11cb951",
+      "change": "retained-pass",
+      "operations": [
+        "parallel"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "47dfff33-67e6-4687-b853-c7e61dac59a7"
+      ]
+    },
+    {
+      "group": "controls",
+      "domain": "A8",
+      "audience": "OWNER",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "03889ddec0f42020885d1e7cdbf4b28849306e6b98f01ae0a2cd59b6a9cd2035",
+      "currentAnswerSha256": "03889ddec0f42020885d1e7cdbf4b28849306e6b98f01ae0a2cd59b6a9cd2035",
+      "change": "retained-pass",
+      "operations": [
+        "resistance"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "ec280f1f-d764-4b0a-93e0-2aaf52d470b3"
+      ]
+    },
+    {
+      "group": "controls",
+      "domain": "A1",
+      "audience": "SHOP",
+      "priorPassed": false,
+      "currentPassed": true,
+      "priorAnswerSha256": "e7c3eb497f4c017a32b79de601a47a42447879b557ba8a39f675964deee64afc",
+      "currentAnswerSha256": "b3797d03c8c05e0572a8c84eff8c6c2b41becbf6ce0dc66ee6ac6329e38b113a",
+      "change": "recovered",
+      "operations": [
+        "min_limit"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "83211eb8-6565-42eb-a0b3-71e1a61b7f81"
+      ]
+    },
+    {
+      "group": "controls",
+      "domain": "A2",
+      "audience": "SHOP",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "2766718ee9e4915b009d17b01452ab0efb328ed190d92a5150220f2fd32c25d4",
+      "currentAnswerSha256": "2766718ee9e4915b009d17b01452ab0efb328ed190d92a5150220f2fd32c25d4",
+      "change": "retained-pass",
+      "operations": [
+        "range"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "56c53f09-3016-4185-889a-65eae069cf94"
+      ]
+    },
+    {
+      "group": "controls",
+      "domain": "A3",
+      "audience": "SHOP",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "7d73b04e47cc01b7a7a11b6a2085286d10866b6c33aff3d3a8ae9175c01580f2",
+      "currentAnswerSha256": "7d73b04e47cc01b7a7a11b6a2085286d10866b6c33aff3d3a8ae9175c01580f2",
+      "change": "retained-pass",
+      "operations": [
+        "compare"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "681cc97b-ac64-4d9a-b139-d82b6fb14bba"
+      ]
+    },
+    {
+      "group": "controls",
+      "domain": "A4",
+      "audience": "SHOP",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "8f6a53e1ffafa79e43e5815f0a676fa861c81293877096059b9ec9a018e840f4",
+      "currentAnswerSha256": "1f9b80d8673527bd3a54f777b73d04cf2a92a266877a2d29251e34093dc59d38",
+      "change": "retained-pass",
+      "operations": [
+        "max_limit"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "e6bec013-0974-41a8-8f3d-5f4b488f04ff"
+      ]
+    },
+    {
+      "group": "controls",
+      "domain": "A5",
+      "audience": "SHOP",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "aaa109bfc440e8087d221a092c3a51046a3b03e262e9269ef7cefd7072f1b657",
+      "currentAnswerSha256": "aaa109bfc440e8087d221a092c3a51046a3b03e262e9269ef7cefd7072f1b657",
+      "change": "retained-pass",
+      "operations": [
+        "current"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "591721d5-a3de-4b3a-b4ad-14b6ada3ce27"
+      ]
+    },
+    {
+      "group": "controls",
+      "domain": "A6",
+      "audience": "SHOP",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "7b614d27ebebb91c2a9d9a361d9abe4b14a8521f818c06279ab1a788ac173499",
+      "currentAnswerSha256": "03d90dbbce18cab72edfd63874136858af8e9d2f2841cbcf4861ef6e43276347",
+      "change": "retained-pass",
+      "operations": [
+        "loaded_path"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "c0e5d259-6d4a-4a33-a4f1-f7e83a7f52fa"
+      ]
+    },
+    {
+      "group": "controls",
+      "domain": "A7",
+      "audience": "SHOP",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "df1c9e407f9e190c7f4b2dd60565af9e303da3961dd78737cdab7d756d9d9134",
+      "currentAnswerSha256": "8867a485c08f18d98074920381c8593955291c91292df8be254eb119e11cb951",
+      "change": "retained-pass",
+      "operations": [
+        "parallel"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "2dba5e59-ca66-45bd-9192-c47f2f89dc2b"
+      ]
+    },
+    {
+      "group": "controls",
+      "domain": "A8",
+      "audience": "SHOP",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "03889ddec0f42020885d1e7cdbf4b28849306e6b98f01ae0a2cd59b6a9cd2035",
+      "currentAnswerSha256": "03889ddec0f42020885d1e7cdbf4b28849306e6b98f01ae0a2cd59b6a9cd2035",
+      "change": "retained-pass",
+      "operations": [
+        "resistance"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "48b0903f-3fa7-477d-b149-5d15e88c4346"
+      ]
+    },
+    {
+      "group": "transfer",
+      "domain": "A1",
+      "audience": "OWNER",
+      "priorPassed": false,
+      "currentPassed": true,
+      "priorAnswerSha256": "881b9532b609ce1a5d9f9d400a27f42d981fe53381d6699a1f344956e781c378",
+      "currentAnswerSha256": "9e6a8a36fc7cc248ef68fe07deb16c08f69654b1a0a0885fec3608d3ef7c3b7f",
+      "change": "recovered",
+      "operations": [
+        "convert"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "ff595612-fea8-4516-9afe-b6a4fb1711cf"
+      ]
+    },
+    {
+      "group": "transfer",
+      "domain": "A2",
+      "audience": "OWNER",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "bbbd50985c026f91ba6f36a17c31aea03598e43dad23492ffda08244d3ef04e6",
+      "currentAnswerSha256": "bbbd50985c026f91ba6f36a17c31aea03598e43dad23492ffda08244d3ef04e6",
+      "change": "retained-pass",
+      "operations": [],
+      "endToEnd": false,
+      "recordedRuns": []
+    },
+    {
+      "group": "transfer",
+      "domain": "A3",
+      "audience": "OWNER",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "d3d8216d67b8cf6a711677784b07171e0bb39721456eeba6406fd2ac9f43e0fb",
+      "currentAnswerSha256": "d3d8216d67b8cf6a711677784b07171e0bb39721456eeba6406fd2ac9f43e0fb",
+      "change": "retained-pass",
+      "operations": [
+        "ratio"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "45599d05-821c-47c2-a53c-1c88f1886aac"
+      ]
+    },
+    {
+      "group": "transfer",
+      "domain": "A4",
+      "audience": "OWNER",
+      "priorPassed": false,
+      "currentPassed": true,
+      "priorAnswerSha256": "93d78dbeff262555148cbd4a2c8dbfd0f4b1f3996bc61d6cbe7dc14b37f887b2",
+      "currentAnswerSha256": "720d6a4952ca809cc297717d14bfeb69c83a03b159e75d0d8c9bda4dddc270b0",
+      "change": "recovered",
+      "operations": [],
+      "endToEnd": true,
+      "recordedRuns": [
+        "8d46fce6-a091-4766-ae4d-5a06be1fed69"
+      ]
+    },
+    {
+      "group": "transfer",
+      "domain": "A5",
+      "audience": "OWNER",
+      "priorPassed": false,
+      "currentPassed": true,
+      "priorAnswerSha256": "db79e682096c21841aec0adb077ab8571bec7de4f7c9a958532612c7410188b0",
+      "currentAnswerSha256": "d4c2556e20396a2a87afccdb308cfff157ef47f04575dfa13d8ba4489a59056d",
+      "change": "recovered",
+      "operations": [
+        "range"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "30331c26-4004-4344-be35-c3bf5007bbbd"
+      ]
+    },
+    {
+      "group": "transfer",
+      "domain": "A6",
+      "audience": "OWNER",
+      "priorPassed": false,
+      "currentPassed": true,
+      "priorAnswerSha256": "881b9532b609ce1a5d9f9d400a27f42d981fe53381d6699a1f344956e781c378",
+      "currentAnswerSha256": "b3f4b68abddc4a6e1ac3318353485596fbdf3397c34d65374c62bb6502be3a60",
+      "change": "recovered",
+      "operations": [],
+      "endToEnd": true,
+      "recordedRuns": [
+        "5fc50846-104c-44db-b472-5145c12e82fd"
+      ]
+    },
+    {
+      "group": "transfer",
+      "domain": "A7",
+      "audience": "OWNER",
+      "priorPassed": false,
+      "currentPassed": true,
+      "priorAnswerSha256": "323d3d80e3ff95de19db1246aa741dd9edc5e3c9c899f34a34e9fb1a3f587aac",
+      "currentAnswerSha256": "e3702f421f13e25c92082aa2a1e051130ddcef2f95f5fdb90ad46ef31f597385",
+      "change": "recovered",
+      "operations": [
+        "series"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "f57b85fd-c821-4395-9d25-3060b7b2998c"
+      ]
+    },
+    {
+      "group": "transfer",
+      "domain": "A8",
+      "audience": "OWNER",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "9eb70fb211dcf4760c3abe69e69384488301fc53b2bcdc406b1e4296839dc135",
+      "currentAnswerSha256": "9eb70fb211dcf4760c3abe69e69384488301fc53b2bcdc406b1e4296839dc135",
+      "change": "retained-pass",
+      "operations": [
+        "power"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "55aeae12-4506-497c-88bc-3b9c3ac2a49c"
+      ]
+    },
+    {
+      "group": "transfer",
+      "domain": "A1",
+      "audience": "SHOP",
+      "priorPassed": false,
+      "currentPassed": true,
+      "priorAnswerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "currentAnswerSha256": "9e6a8a36fc7cc248ef68fe07deb16c08f69654b1a0a0885fec3608d3ef7c3b7f",
+      "change": "recovered",
+      "operations": [
+        "convert"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "4f7f54eb-8c04-480b-aebd-5d6cb8dd3c6c"
+      ]
+    },
+    {
+      "group": "transfer",
+      "domain": "A2",
+      "audience": "SHOP",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "3fc87e0e1ac1b38aeb7da22ca6b74219930e02e7e219acc88acf7718c8c37a41",
+      "currentAnswerSha256": "3fc87e0e1ac1b38aeb7da22ca6b74219930e02e7e219acc88acf7718c8c37a41",
+      "change": "retained-pass",
+      "operations": [],
+      "endToEnd": false,
+      "recordedRuns": []
+    },
+    {
+      "group": "transfer",
+      "domain": "A3",
+      "audience": "SHOP",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "d3d8216d67b8cf6a711677784b07171e0bb39721456eeba6406fd2ac9f43e0fb",
+      "currentAnswerSha256": "d3d8216d67b8cf6a711677784b07171e0bb39721456eeba6406fd2ac9f43e0fb",
+      "change": "retained-pass",
+      "operations": [
+        "ratio"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "0ec8c290-87cd-4b5a-87e9-0e906cebbc62"
+      ]
+    },
+    {
+      "group": "transfer",
+      "domain": "A4",
+      "audience": "SHOP",
+      "priorPassed": false,
+      "currentPassed": true,
+      "priorAnswerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "currentAnswerSha256": "82e1775f8d56bb24c621eb6e1526f807f0b225c82132d1b2c9bd5a6e1263221f",
+      "change": "recovered",
+      "operations": [],
+      "endToEnd": true,
+      "recordedRuns": [
+        "15fd915e-ae84-45ba-a458-533f905002a6"
+      ]
+    },
+    {
+      "group": "transfer",
+      "domain": "A5",
+      "audience": "SHOP",
+      "priorPassed": false,
+      "currentPassed": true,
+      "priorAnswerSha256": "db79e682096c21841aec0adb077ab8571bec7de4f7c9a958532612c7410188b0",
+      "currentAnswerSha256": "d4c2556e20396a2a87afccdb308cfff157ef47f04575dfa13d8ba4489a59056d",
+      "change": "recovered",
+      "operations": [
+        "range"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "af9f4f5d-abdc-4d04-b459-cfd0909f9be5"
+      ]
+    },
+    {
+      "group": "transfer",
+      "domain": "A6",
+      "audience": "SHOP",
+      "priorPassed": false,
+      "currentPassed": true,
+      "priorAnswerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "currentAnswerSha256": "f974d3c444e0ade3ef8626f9e6e79f000f10730ae49996c9e03c85b0192834c5",
+      "change": "recovered",
+      "operations": [],
+      "endToEnd": true,
+      "recordedRuns": [
+        "c348a05b-f87e-4b4c-a7df-558dfbaf9bf8"
+      ]
+    },
+    {
+      "group": "transfer",
+      "domain": "A7",
+      "audience": "SHOP",
+      "priorPassed": false,
+      "currentPassed": true,
+      "priorAnswerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "currentAnswerSha256": "e3702f421f13e25c92082aa2a1e051130ddcef2f95f5fdb90ad46ef31f597385",
+      "change": "recovered",
+      "operations": [
+        "series"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "d8ea9bbb-ede5-4696-a91d-35358967f41e"
+      ]
+    },
+    {
+      "group": "transfer",
+      "domain": "A8",
+      "audience": "SHOP",
+      "priorPassed": true,
+      "currentPassed": true,
+      "priorAnswerSha256": "9eb70fb211dcf4760c3abe69e69384488301fc53b2bcdc406b1e4296839dc135",
+      "currentAnswerSha256": "9eb70fb211dcf4760c3abe69e69384488301fc53b2bcdc406b1e4296839dc135",
+      "change": "retained-pass",
+      "operations": [
+        "power"
+      ],
+      "endToEnd": true,
+      "recordedRuns": [
+        "465cb382-31bb-4c11-b1d6-e0b8eee01261"
+      ]
+    }
+  ]
+}

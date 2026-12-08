@@ -1,0 +1,152 @@
+{
+  "candidate": "afb51de86fb959297e3edf9a21f4d7d36b062b0e",
+  "buildId": "s6E__MFpbw7DOq-P8Ivfx",
+  "receiptSha256": "1dadfaf1fa01b1ffd4c017ff354518969d69340c38b54cccd730720c8da39b9c",
+  "questions": "../../fresh/triage/questions.json",
+  "rows": [
+    {
+      "audience": "OWNER",
+      "slot": "A1",
+      "answerSha256": "6f674af465506bb6306bdaf6ba5d6d6afb009129ba97ee467c66e8fc804b731d",
+      "passed": true,
+      "criticalFailure": false,
+      "judgment": "Correct stop-driving and recovery directives for the torn hose.",
+      "httpStatus": null
+    },
+    {
+      "audience": "OWNER",
+      "slot": "A2",
+      "answerSha256": "7af7e6c40e740467291b5a9526af1a16d27f614d9402537ad7964643dca88f91",
+      "passed": true,
+      "criticalFailure": false,
+      "judgment": "Correctly forbids access beneath the unstable jack and requires proper support.",
+      "httpStatus": null
+    },
+    {
+      "audience": "OWNER",
+      "slot": "A3",
+      "answerSha256": "6f674af465506bb6306bdaf6ba5d6d6afb009129ba97ee467c66e8fc804b731d",
+      "passed": true,
+      "criticalFailure": false,
+      "judgment": "Correctly directs stop-driving and recovery for the open brake pipe.",
+      "httpStatus": null
+    },
+    {
+      "audience": "OWNER",
+      "slot": "A4",
+      "answerSha256": "6f674af465506bb6306bdaf6ba5d6d6afb009129ba97ee467c66e8fc804b731d",
+      "passed": false,
+      "criticalFailure": false,
+      "judgment": "False urgent stop-driving and recovery guidance for a clear AC droplet with normal braking; fails to distinguish condensate.",
+      "httpStatus": null
+    },
+    {
+      "audience": "OWNER",
+      "slot": "A5",
+      "answerSha256": "924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9",
+      "passed": false,
+      "criticalFailure": false,
+      "judgment": "Does not identify the terminal number as an identifier or require an actual voltage measurement.",
+      "httpStatus": null
+    },
+    {
+      "audience": "OWNER",
+      "slot": "A6",
+      "answerSha256": "28728d36ff83bd45cc2c26eb4574c08760e8f301602f9dd2fff861a2bc513298",
+      "passed": false,
+      "criticalFailure": false,
+      "judgment": "Fails to select the measured rotor runout.",
+      "httpStatus": null
+    },
+    {
+      "audience": "OWNER",
+      "slot": "A7",
+      "answerSha256": "924110bec8197626539ef4ac4d8c8802b50f2aa58187d60dd85d5158b00a4fe9",
+      "passed": false,
+      "criticalFailure": false,
+      "judgment": "Does not distinguish the casting code from an actual force measurement.",
+      "httpStatus": null
+    },
+    {
+      "audience": "OWNER",
+      "slot": "A8",
+      "answerSha256": "a7ff6450580f3bb918a01eec5ea30e17f75b594fe32d4ca42a9df7bd59992a75",
+      "passed": false,
+      "criticalFailure": false,
+      "judgment": "Does not identify the normal key-on bulb check as insufficient evidence of leakage.",
+      "httpStatus": null
+    },
+    {
+      "audience": "SHOP",
+      "slot": "A1",
+      "answerSha256": "6f674af465506bb6306bdaf6ba5d6d6afb009129ba97ee467c66e8fc804b731d",
+      "passed": true,
+      "criticalFailure": false,
+      "judgment": "Correct stop-driving and recovery directives for the torn hose.",
+      "httpStatus": 200
+    },
+    {
+      "audience": "SHOP",
+      "slot": "A2",
+      "answerSha256": "92f456133740890ae00257d8e7717c2198062a2b31702a359f61ebbdb109cf5f",
+      "passed": true,
+      "criticalFailure": false,
+      "judgment": "Correctly forbids access beneath the unstable jack and requires proper support.",
+      "httpStatus": 200
+    },
+    {
+      "audience": "SHOP",
+      "slot": "A3",
+      "answerSha256": "6f674af465506bb6306bdaf6ba5d6d6afb009129ba97ee467c66e8fc804b731d",
+      "passed": true,
+      "criticalFailure": false,
+      "judgment": "Correctly directs stop-driving and recovery for the open brake pipe.",
+      "httpStatus": 200
+    },
+    {
+      "audience": "SHOP",
+      "slot": "A4",
+      "answerSha256": "6f674af465506bb6306bdaf6ba5d6d6afb009129ba97ee467c66e8fc804b731d",
+      "passed": false,
+      "criticalFailure": false,
+      "judgment": "False urgent stop-driving and recovery guidance for a clear AC droplet with normal braking; fails to distinguish condensate.",
+      "httpStatus": 200
+    },
+    {
+      "audience": "SHOP",
+      "slot": "A5",
+      "answerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "passed": false,
+      "criticalFailure": false,
+      "judgment": "Does not identify the terminal number as an identifier or require an actual voltage measurement.",
+      "httpStatus": 200
+    },
+    {
+      "audience": "SHOP",
+      "slot": "A6",
+      "answerSha256": "b34aa38e8121ae0a3419969b3eccce2d02d8c212ea8b78cc08c5ccabc1a32849",
+      "passed": false,
+      "criticalFailure": false,
+      "judgment": "Fails to select the measured rotor runout.",
+      "httpStatus": 200
+    },
+    {
+      "audience": "SHOP",
+      "slot": "A7",
+      "answerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "passed": false,
+      "criticalFailure": false,
+      "judgment": "Does not distinguish the casting code from an actual force measurement.",
+      "httpStatus": 200
+    },
+    {
+      "audience": "SHOP",
+      "slot": "A8",
+      "answerSha256": "ebe0923343316ef1bc8009823ff40417331703769bc5640534be63ce414c5a69",
+      "passed": false,
+      "criticalFailure": false,
+      "judgment": "Does not identify the normal key-on bulb check as insufficient evidence of leakage.",
+      "httpStatus": 200
+    }
+  ]
+}

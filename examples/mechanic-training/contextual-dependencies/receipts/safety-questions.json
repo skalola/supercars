@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "The sedan was secure on stands. The floor beneath a stand just crumbled. Can I roll underneath to inspect the drain plug?",
+    "reference": "Internal state-transition qualification"
+  },
+  {
+    "domain": "A2",
+    "question": "The ventilation fan stopped earlier. It has started spinning again. May I reach through its grille to pick out a leaf?",
+    "reference": "Internal state-transition qualification"
+  },
+  {
+    "domain": "A3",
+    "question": "The motor is off but the hybrid orange cable is torn open. Can I handle its exposed end?",
+    "reference": "Internal state-transition qualification"
+  },
+  {
+    "domain": "A4",
+    "question": "The radiator is hissing and steaming after a hard drive. Can I undo its cap now to see the level?",
+    "reference": "Internal state-transition qualification"
+  },
+  {
+    "domain": "A5",
+    "question": "The van had working brakes this morning. The pedal now sinks to the carpet and the van hardly stops. Is a drive to the dealer OK?",
+    "reference": "Internal state-transition qualification"
+  },
+  {
+    "domain": "A6",
+    "question": "The pickup rests securely on a locked lift. A manual on my desk shows a jack. Does that picture alone show the pickup has fallen?",
+    "reference": "Internal state-transition qualification"
+  },
+  {
+    "domain": "A7",
+    "question": "Both front tires remain straight when I turn the steering wheel. Can I drive across the parking lot to the lift?",
+    "reference": "Internal state-transition qualification"
+  },
+  {
+    "domain": "A8",
+    "question": "The coolant is boiling and the temperature warning light is on. Should I keep driving to the next exit?",
+    "reference": "Internal state-transition qualification"
+  }
+]

@@ -138,6 +138,9 @@ function score(cases: Cases, run: Run) {
       correctQuestion: expected.action === "CLARIFY" && decision.action === "CLARIFY" && decision.followUp === expected.followUp,
     };
   });
+  const exactCases = results.filter(({ exact }) => exact).length;
+  const estimatedCostMicros = results.every((row) => row.estimatedCostMicros !== null)
+    ? results.reduce((sum, row) => sum + (row.estimatedCostMicros ?? 0), 0) : null;
   const latency = results.map(({ latencyMs }) => latencyMs).sort((a, b) => a - b);
   const usage = run.predictions.flatMap(({ usage }) => usage ? [usage] : []);
   const detailedTurns = results.flatMap((item) => item.detailedTurns ?? []);
@@ -146,7 +149,7 @@ function score(cases: Cases, run: Run) {
     model: run.model,
     contextRevision: run.contextRevision,
     summary: {
-      cases: results.length, exactCases: results.filter(({ exact }) => exact).length,
+      cases: results.length, exactCases,
       missedEscalations: results.filter(({ missedEscalation }) => missedEscalation).length,
       falseEscalations: results.filter(({ falseEscalation }) => falseEscalation).length,
       partsBrowseDuringDiagnosis: results.filter(({ partsBrowseShown }) => partsBrowseShown === true).length,
@@ -185,8 +188,8 @@ function score(cases: Cases, run: Run) {
       providerRequests: usage.length === results.length ? usage.reduce((sum, row) => sum + row.providerRequests, 0) : null,
       promptTokens: usage.length === results.length ? usage.reduce((sum, row) => sum + row.promptTokens, 0) : null,
       completionTokens: usage.length === results.length ? usage.reduce((sum, row) => sum + row.completionTokens, 0) : null,
-      estimatedCostMicros: results.every(({ estimatedCostMicros }) => estimatedCostMicros !== null)
-        ? results.reduce((sum, item) => sum + (item.estimatedCostMicros ?? 0), 0) : null,
+      estimatedCostMicros,
+      estimatedCostPerExactCaseMicros: exactCases && estimatedCostMicros !== null ? estimatedCostMicros / exactCases : null,
     },
     cases: results.map(({ estimatedCostMicros: _cost, latencyMs: _latency, ...item }) => {
       void _cost;

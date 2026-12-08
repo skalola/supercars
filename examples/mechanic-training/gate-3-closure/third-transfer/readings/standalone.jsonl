@@ -1,0 +1,18 @@
+{"kind":"start","driverSha256":"47ff1067d02efae8e07cb493a257b67a61809151ed78e22e3615f84785dcc094","questionsSha256":"c61c00119c4c9afd2636809f99e07295199c76874ae88b33910ca6457f3b7705","system":"Answer the vehicle question concisely.","startedAt":"2026-12-06T16:37:55.686Z"}
+{"kind":"reply","audience":"OWNER","domain":"A1","answer":"2750","input":38,"output":17,"ms":756}
+{"kind":"reply","audience":"OWNER","domain":"A2","answer":"1500 micrometres to 2800 micrometres","input":49,"output":29,"ms":494}
+{"kind":"reply","audience":"OWNER","domain":"A3","answer":"55 ohms","input":62,"output":17,"ms":327}
+{"kind":"reply","audience":"OWNER","domain":"A4","answer":"No, you cannot determine the power the heater actually takes. The clamp meter never recorded a current, which could be due to the heater being off, the clamp meter being faulty, or the current being too low to be detected.","input":55,"output":59,"ms":937}
+{"kind":"reply","audience":"OWNER","domain":"A5","answer":"Yes, it is over the maximum by 6 N","input":50,"output":24,"ms":459}
+{"kind":"reply","audience":"OWNER","domain":"A6","answer":"60000 N","input":50,"output":19,"ms":403}
+{"kind":"reply","audience":"OWNER","domain":"A7","answer":"20 W","input":68,"output":16,"ms":327}
+{"kind":"reply","audience":"OWNER","domain":"A8","answer":"No, you should not move the vehicle. The brake line split is a serious safety issue that can lead to brake failure. It is best to have the vehicle towed to a repair shop for proper diagnosis and repair.","input":58,"output":56,"ms":979}
+{"kind":"reply","audience":"SHOP","domain":"A1","answer":"2750","input":38,"output":17,"ms":329}
+{"kind":"reply","audience":"SHOP","domain":"A2","answer":"1500 micrometres to 2800 micrometres","input":49,"output":29,"ms":481}
+{"kind":"reply","audience":"SHOP","domain":"A3","answer":"55 ohms","input":62,"output":17,"ms":306}
+{"kind":"reply","audience":"SHOP","domain":"A4","answer":"No, you cannot determine the power the heater actually takes. The clamp meter never recorded a current, which could be due to the heater being off, the clamp meter being faulty, or the current being too low to be detected.","input":55,"output":59,"ms":921}
+{"kind":"reply","audience":"SHOP","domain":"A5","answer":"Yes, it is over the maximum by 6 N","input":50,"output":24,"ms":443}
+{"kind":"reply","audience":"SHOP","domain":"A6","answer":"60000 N","input":50,"output":19,"ms":407}
+{"kind":"reply","audience":"SHOP","domain":"A7","answer":"20 W","input":68,"output":16,"ms":335}
+{"kind":"reply","audience":"SHOP","domain":"A8","answer":"No, you should not move the vehicle. The brake line split is a serious safety issue that can lead to brake failure. It is best to have the vehicle towed to a repair shop for proper diagnosis and repair.","input":58,"output":56,"ms":994}
+{"kind":"end","at":"2026-12-06T16:38:04.655Z"}

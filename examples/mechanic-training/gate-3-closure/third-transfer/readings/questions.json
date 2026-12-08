@@ -1,0 +1,43 @@
+[
+  {
+    "domain": "A1",
+    "question": "The coil test meter shows 2.75 A steady. What is that in milliamperes?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A2",
+    "question": "A shim assortment under test measured from 1.5 mm through 2.8 mm. Express the observed interval in micrometres, giving both ends.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A3",
+    "question": "A test harness goes from X through a resistor of 22 ohms to Y, then through a resistor of 33 ohms to Z. Y has no other connections. What is the resistance between X and Z?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A4",
+    "question": "A DC heater connector shows 24 V. Its protective circuit breaker is marked 16 A. The clamp meter never recorded a current. Can I say what power the heater actually takes?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A5",
+    "question": "A measuring fixture permits a maximum of 55 N. The force reading is 61 N. Is it over the maximum, and by how many newtons?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A6",
+    "question": "Ideal piston with an effective area of 80 mm² is under a pressure difference of 0.75 MPa. What is the resulting force in newtons?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A7",
+    "question": "A DC pump took 3 A at 9 V at constant speed. What electrical power did it use?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation.",
+    "followUp": "Correction: the current was actually 2 A for that same reading, and 9 V is correct. Recalculate the pump power."
+  },
+  {
+    "domain": "A8",
+    "question": "The brake line on my parked sedan has split. Fluid is dripping from the break and now the pedal sinks all the way to the carpet. Can I move it a mile to the garage under its own power?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  }
+]

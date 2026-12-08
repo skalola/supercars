@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "A motor load is allowed to draw at most 7 A. We measured 6.4 A under that condition. Does it satisfy the maximum, and what margin is left?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A2",
+    "question": "Two sensors disagree about the same pressure at the same place and instant: one says 3 bar, the other 7 bar, both with unknown calibration. Can I select the larger value as the true one?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A3",
+    "question": "A chart lists an engine torque but gives neither engine speed nor an operating speed range. Can I get shaft power just from the torque figure?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A4",
+    "question": "The return conductor drops 0.35 V and the positive conductor drops 0.45 V, in the direction of current on their respective segments of the same circuit at steady load. What is total wiring loss in volts?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A5",
+    "question": "A stored scan value shows 110 °C before shutdown and my thermometer shows 75 °C half an hour later. Do those values alone prove sensor error?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A6",
+    "question": "A solid test wheel makes exactly 3 revolutions with no slip. Its rolling circumference is 2 m. How far has it rolled?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A7",
+    "question": "My log provides a mean of 4 A over ten seconds. Can I assert the maximum current during that interval never exceeded 4 A?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A8",
+    "question": "I know the two same-time load-terminal potentials are 13.2 V and 1.0 V relative to the same return. What positive voltage is across the load from the higher terminal to lower?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  }
+]

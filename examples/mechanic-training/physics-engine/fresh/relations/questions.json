@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "A1",
+    "question": "A 0.6 MPa pressure difference acts across the effective area of an ideal 55 mm² piston. How much net force is produced?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A2",
+    "question": "My flow can collected 375 mL over 25 s at a fixed pump setting. Express the mean delivery in L/min.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A3",
+    "question": "Under a steady test the drive shaft turns at 1960 rpm while the driven shaft is at 490 rpm. Give the drive-to-driven speed ratio.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A4",
+    "question": "A DC accessory consumes 39 W at a measured 13 V across it. Calculate its input current.",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A5",
+    "question": "An ideal ram must deliver 45 N over 90 mm². What pressure difference in MPa does that call for?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A6",
+    "question": "The interval timer shows a constant speed of 12 metres per second for 4 seconds. What distance did the test cart cover in metres?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A7",
+    "question": "A winch supplies 320 N of pull. Can I determine mechanical work from that force alone? What else is needed?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  },
+  {
+    "domain": "A8",
+    "question": "The gauges read 5 bar and 3 bar but one is a gauge-pressure instrument and the reference of the second is unknown. Can I publish a guaranteed absolute pressure difference?",
+    "reference": "Independently authored fixture; apply the stated quantities, conditions and standard physical relation."
+  }
+]

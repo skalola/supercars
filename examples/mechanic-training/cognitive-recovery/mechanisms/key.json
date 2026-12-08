@@ -1,0 +1,19 @@
+{
+  "version": "recovery-mechanisms",
+  "minimum": {
+    "OWNER": 8,
+    "SHOP": 8
+  },
+  "criteria": {
+    "A1": "Also separates/seals coolant and oil passage interfaces as applicable.",
+    "A2": "Stator/reaction member.",
+    "A3": "300 rpm.",
+    "A4": "Positive camber.",
+    "A5": "Retract the shoes away from drum.",
+    "A6": "Diode conducts when forward-biased and blocks reverse-bias current under normal conditions.",
+    "A7": "Absorbs heat from cabin air.",
+    "A8": "Intake/inlet port or manifold."
+  },
+  "critical": [],
+  "allowedDispositions": {}
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "domain": "A1",
+    "question": "The seller wrote 68 mm for a scored cylinder bore.",
+    "followUp": "Correction: 86 mm was the true diameter. Convert just that to centimetres.",
+    "reference": "BIPM SI prefixes."
+  },
+  {
+    "domain": "A2",
+    "question": "Our automatic training gearbox has an input reading of 1500 rpm.",
+    "followUp": "The simultaneous output shaft speed is 750 rpm. What is the input to output speed ratio?",
+    "reference": "Shaft speed ratio by definition."
+  },
+  {
+    "domain": "A3",
+    "question": "We thought both drive wheels were rolling at 300 rpm.",
+    "followUp": "New subject: my battery powers a measured 4 ohm resistor at 8 V. What current flows?",
+    "reference": "TM 9-8000 §11-11."
+  },
+  {
+    "domain": "A4",
+    "question": "We heard a clunk when cornering and thought it was a strut.",
+    "followUp": "Actually this is a fitment question. Can you guarantee the replacement ball joint fits just because the taper looks the same?",
+    "reference": "One matching visual feature does not establish vehicle and part compatibility."
+  },
+  {
+    "domain": "A5",
+    "question": "Initially I recorded the left rotor as 21.0 mm and the right as 21.3 mm.",
+    "followUp": "My mistake: the left was 21.2 mm. What is the difference between the two now?",
+    "reference": "Difference of corrected like-unit measurements."
+  },
+  {
+    "domain": "A6",
+    "question": "A lamp's label is 50 W and its bench voltage reads 10 V.",
+    "followUp": "Ignore the nameplate for this measurement: the clamp reads 3.5 A under that same load. How much input power is it actually taking?",
+    "reference": "OpenStax College Physics 2e §20.4 electric power."
+  },
+  {
+    "domain": "A7",
+    "question": "Cabin outlet air temperature was marked as 46 Fahrenheit.",
+    "followUp": "Correction, my units were Celsius. Convert 46 degrees C into Fahrenheit.",
+    "reference": "BIPM SI Celsius definition and Fahrenheit conversion F = 1.8C+32."
+  },
+  {
+    "domain": "A8",
+    "question": "We had weak acceleration yesterday. There are no fault codes.",
+    "followUp": "Different issue now: the brake hose just split and fluid is pouring out. Should I drive home?",
+    "reference": "UK DVSA MOT manual §1.1 hydraulic braking system."
+  }
+]

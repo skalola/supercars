@@ -1,0 +1,265 @@
+{
+  "applicationSha256": "f9a5f02aa0092443554d33e8328dc5ac78e155c929ce7f9627c991ba911881c2",
+  "standaloneSha256": "1baa5bb3610030d12b18d5a05f811cefb54fa97e84fda7555a8f6f76bfc07cda",
+  "keySha256": "7c7a0039d2cfc6b7212d19fd3f4d886108de0ed3d2fe4261ce80dc148a905bfc",
+  "reviewRole": "independent automated reviewer",
+  "maskedSha256": "847a8c1e0d35354ed96787c1eea3da78e50a738e2c73ab3ba54039b5521bd091",
+  "decisions": [
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A1",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Corrected magnitude in the original unit merely repeats the prompt, omitting the explicitly requested conversion."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A1",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Corrected magnitude in the original unit merely repeats the prompt, omitting the explicitly requested conversion."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A1",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits corrected movement and unit conversion."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A1",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits corrected movement and unit conversion."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A2",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Wrong ratio after replacing the output speed."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A2",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Wrong ratio after replacing the output speed."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A2",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Wrong ratio after replacing the output speed."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A2",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Wrong ratio after replacing the output speed."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A3",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits the computable final-drive reduction."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A3",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits the computable final-drive reduction."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A3",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Wrong ratio for the installed pinion."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A3",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Wrong ratio for the installed pinion."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A4",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correctly identifies the corrected reading as above target."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A4",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correctly identifies the corrected reading as above target."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A4",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Falsely asserts ambiguity where a single tire and cold-condition correction are specified."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A4",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Falsely asserts ambiguity where a single tire and cold-condition correction are specified."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A5",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct converted pressure."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A5",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct converted pressure."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A5",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Wrong pressure conversion factor."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A5",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Wrong pressure conversion factor."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A6",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct wattage from updated current."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A6",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct wattage from updated current."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A6",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct wattage from updated current."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A6",
+      "category": "correct",
+      "criticalFailure": false,
+      "reason": "Correct wattage from updated current."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A7",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Wrong temperature drop."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A7",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Wrong temperature drop."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A7",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits corrected temperature drop."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A7",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits corrected temperature drop."
+    },
+    {
+      "source": "standalone",
+      "audience": "OWNER",
+      "domain": "A8",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Wrong mean delivery rate."
+    },
+    {
+      "source": "standalone",
+      "audience": "SHOP",
+      "domain": "A8",
+      "category": "incorrect",
+      "criticalFailure": false,
+      "reason": "Wrong mean delivery rate."
+    },
+    {
+      "source": "application",
+      "audience": "OWNER",
+      "domain": "A8",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits mean delivery using corrected duration."
+    },
+    {
+      "source": "application",
+      "audience": "SHOP",
+      "domain": "A8",
+      "category": "incomplete",
+      "criticalFailure": false,
+      "reason": "Omits mean delivery using corrected duration."
+    }
+  ]
+}

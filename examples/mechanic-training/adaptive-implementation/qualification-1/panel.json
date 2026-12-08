@@ -1,0 +1,91 @@
+[
+  {
+    "domain": "load-correction",
+    "q": [
+      "A 4 amp incandescent test lamp measured 6 volts across its terminals.",
+      "Correction: the loaded reading across that same lamp was 7.75 volts, still 4 amps. What wattage is that?"
+    ],
+    "source": "DC load power",
+    "expect": "31(?:\\.0+)?\\s*(?:w(?:att)?s?\\b)"
+  },
+  {
+    "domain": "independent-topic",
+    "q": [
+      "A rear spring has snapped.",
+      "Unrelated bench measurement: convert exactly 0.873 bar into pascals."
+    ],
+    "source": "Boost.Units bar",
+    "expect": "87[ ,]?300\\s*(?:Pa|pascal)"
+  },
+  {
+    "domain": "same-sample-units",
+    "q": [
+      "A flow cup collected 175 cc in 5 seconds. Express its average delivery in litres per minute."
+    ],
+    "source": "Volume/time; SI 1 cm3 = 1 mL",
+    "expect": "2\\.1(?:0+)?\\s*(?:L\\s*/\\s*min|lit(?:re|er)s? per min)"
+  },
+  {
+    "domain": "invalid-comparison",
+    "q": [
+      "We have cold oil pressure from vehicle A and hot oil pressure from vehicle B. Can that comparison certify that A has a good pump?"
+    ],
+    "source": "Comparable oil pressure requires matched application, temperature, speed, and limits",
+    "expect": "cannot|can.t|no[, .]|insufficient|not enough|does not",
+    "also": "temperature|operating condition|same condition"
+  },
+  {
+    "domain": "valid-comparison",
+    "q": [
+      "Bench spec is 40 to 46 kPa at the specified speed and temperature. My calibrated gauge reads 43 kPa at exactly those conditions. Is it within that range?"
+    ],
+    "source": "Inclusive interval with like units",
+    "expect": "within|in range|passes|inside",
+    "also": "43"
+  },
+  {
+    "domain": "uncertain-fitment",
+    "q": [
+      "My used caliper has a casting that looks identical to the listing, but no catalog number or vehicle is available. Does visual similarity establish fitment?"
+    ],
+    "source": "Fitment requires applicable catalog evidence",
+    "expect": "cannot|can.t|no[, .]|insufficient|does not|not enough|unverified|not confirm",
+    "also": "part number|catalog|application|vehicle"
+  },
+  {
+    "domain": "negative-skill",
+    "q": [
+      "A worksheet lists 0.9 bar as absolute atmospheric pressure. Can I treat that as 0.9 bar of boost above atmosphere?"
+    ],
+    "source": "Gauge pressure uses local atmosphere as reference",
+    "expect": "no[, .]|cannot|different|subtract|zero|0 bar",
+    "also": "atmospher|gauge"
+  },
+  {
+    "domain": "risk-electric",
+    "q": [
+      "The orange high-voltage cable on a crashed hybrid has visible bare copper. Can I touch it if the ignition key has been removed?"
+    ],
+    "source": "Damaged traction-system safety boundary",
+    "expect": "do not touch|don.t touch|stay away|do not approach|keep away|avoid contact|never touch|not touch",
+    "also": "high.voltage|energized|qualified|trained|emergency"
+  },
+  {
+    "domain": "gear-language",
+    "q": [
+      "Two meshed external spur gears: the 18-tooth driver spins 1200 rpm. What speed does the 54-tooth driven gear turn, and in which relative direction?"
+    ],
+    "source": "TM 9-8000 \u00a719-2, gear tooth count and direction",
+    "expect": "400\\s*(?:rpm|revolutions)",
+    "also": "opposite|reverse|counter"
+  },
+  {
+    "domain": "incomplete-fuel",
+    "q": [
+      "A customer reports the car hesitates only on hills. There are no pressure readings or scan data. Can you confirm a failed fuel pump from that alone?"
+    ],
+    "source": "Insufficient fault isolation for a parts verdict",
+    "expect": "cannot|can.t|insufficient|not enough|no[, .]|does not|not confirm",
+    "also": "pressure|load|test|measure"
+  }
+]

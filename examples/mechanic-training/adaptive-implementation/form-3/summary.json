@@ -1,0 +1,31 @@
+{
+  "applicationCommit": "b7d605840594f5d5fa64cb9f2a4410f006dfc657",
+  "thresholdPerAudience": 8,
+  "itemsPerAudience": 8,
+  "normal": {
+    "OWNER": 1,
+    "SHOP": 1
+  },
+  "inlineReference": {
+    "OWNER": 1,
+    "SHOP": 0
+  },
+  "plannerEmpty": {
+    "OWNER": 1,
+    "SHOP": 1
+  },
+  "plannerDirect": {
+    "OWNER": 0,
+    "SHOP": 1
+  },
+  "thresholdMet": false,
+  "applicationCalls": 32,
+  "inputTextTokens": 10558,
+  "outputTextTokens": 2481,
+  "applicationReplies": 32,
+  "plannerControlCalls": 32,
+  "meteredProviderSpend": 0,
+  "receiptSha256": "de8f9a002d95ca575fdf419d80255dff067b255397803f868285a2af7703dfe8",
+  "marksSha256": "5d654c0a33558781952e46a1aa8b47bb2be51782736acf7b73c4db2b04edf6cc",
+  "plannerControlSha256": "9cb7c8c7d154c66304ef7a3381c34281196391152f7d1a7257c833e86c45ade0"
+}
