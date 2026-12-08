@@ -137,3 +137,115 @@ export function presentControlResult(result:ReturnType<typeof followControlProgr
   return {title:"Localize the discrepancy at the "+description[result.stage],
     detail:"Under the stated single-path assumption, the first unsupported stage is the "+description[result.stage]+". Confirm its input and output under the same conditions before attributing a component fault. This comparison cannot establish a repair."};
 }
+
+export const parallelStages = ["branchA", "branchB", "total"] as const;
+type ParallelStage = typeof parallelStages[number];
+export const parallelHypotheses = ["neither", "a-only", "b-only", "both"] as const;
+type ParallelHypothesis = typeof parallelHypotheses[number];
+export type ParallelSignals = Partial<Record<ParallelStage, boolean>>;
+export type ParallelProgram =
+  | { stop: ParallelHypothesis }
+  | { measure: ParallelStage; present: ParallelProgram; absent: ParallelProgram };
+
+export function acquireParallelExperience() {
+  // Public calibration. Independently remove or restore each input and record
+  // which paths contribute and whether any flow reaches the common output.
+  const episodes = parallelHypotheses.map((label, mask) => {
+    const inletA = mask & 1 ? 2 : 0;
+    const inletB = mask & 2 ? 3 : 0;
+    return { label, values: { branchA: inletA > 0, branchB: inletB > 0, total: inletA + inletB > 0 } };
+  });
+  const learn = (rows: typeof episodes, remaining: readonly ParallelStage[]): ParallelProgram => {
+    if (rows.length === 1) return { stop: rows[0].label };
+    const choices = remaining.map(measure => ({
+      measure, present: rows.filter(row => row.values[measure]), absent: rows.filter(row => !row.values[measure]),
+    })).filter(choice => choice.present.length && choice.absent.length).sort((a, b) =>
+      Math.max(a.present.length, a.absent.length) - Math.max(b.present.length, b.absent.length));
+    const [best] = choices;
+    if (!best) throw Error("No measurement separates competing branch hypotheses");
+    const next = remaining.filter(stage => stage !== best.measure);
+    return { measure: best.measure, present: learn(best.present, next), absent: learn(best.absent, next) };
+  };
+  const program = learn(episodes, parallelStages);
+  const values = [undefined, false, true] as const;
+  let verifiedCases = 0;
+  for (const branchA of values) for (const branchB of values) for (const total of values) {
+    if (!verifyParallelExecution(program, { branchA, branchB, total })) throw Error("Parallel verification failed");
+    verifiedCases++;
+  }
+  return { program, episodes, verifiedCases };
+}
+
+export function verifyParallelExecution(program: ParallelProgram, signals: ParallelSignals) {
+  // Independent conservation oracle for the positive/zero measurement
+  // alphabet. With no reverse flow, a positive total needs at least one input.
+  const states = parallelHypotheses.map(label => ({
+    label,
+    branchA: label === "a-only" || label === "both",
+    branchB: label === "b-only" || label === "both",
+    total: label !== "neither",
+  })).filter(state => parallelStages.every(stage => signals[stage] === undefined || signals[stage] === state[stage]));
+  const trace = { hypotheses: states.map(state => state.label), evaluated: [] as ParallelStage[] };
+  if (!states.length) return { ...trace, status: "CONFLICT" } as const;
+  let node = program;
+  for (let depth = 0; depth <= parallelStages.length; depth++) {
+    if ("stop" in node) {
+      if (states.length === 1 && states[0].label === node.stop)
+        return { ...trace, status: "HYPOTHESIS", hypothesis: node.stop } as const;
+      return;
+    }
+    const stage = node.measure;
+    const present = states.filter(state => state[stage]).length;
+    if (signals[stage] === undefined && present > 0 && present < states.length)
+      return { ...trace, status: "MISSING_EVIDENCE", stage } as const;
+    trace.evaluated.push(stage);
+    node = present ? node.present : node.absent;
+  }
+}
+
+export function parallelInvestigationInput(turns: readonly string[]) {
+  const turn = turns.at(-1) ?? "";
+  // Require one contemporaneous snapshot with declared conservation
+  // conditions. Earlier turns cannot silently supply branch readings.
+  if (turns.length !== 1 || turn.length > 1500 || turn.indexOf("?") !== turn.lastIndexOf("?") ||
+    !/\b(?:two parallel|parallel branches)\b/i.test(turn) ||
+    !/\b(?:steady[- ]state|steady operating point)\b/i.test(turn) ||
+    !/\bno (?:reverse flow|backfeed)\b/i.test(turn) ||
+    !/\b(?:common|combined) (?:outlet|output|bus)\b/i.test(turn) ||
+    /\b(?:not (?:two parallel|steady)|intermittent|series|third branch|different (?:tests?|times)|hypothetical|before|after|earlier)\b/i.test(turn)) return;
+  const objective = turn.trim().split(/[.!]\s+/).at(-1) ?? "";
+  if (!/^(?:which (?:branches|branch|path|paths) (?:is |are )?(?:contributing|delivering|supplying)(?: (?:flow|current))?|(?:which|what) (?:branch )?(?:measurement|reading) (?:would distinguish the branches|should (?:I|we) check next))\?$/i.test(objective)) return;
+  const electrical = /\b(?:current|amps?|amperes?)\b/i.test(turn);
+  const fluid = /\b(?:flow|liters? per minute|l\/min)\b/i.test(turn);
+  if (electrical === fluid) return;
+  const quantity = electrical ? "current" : "flow";
+  const facts = new RegExp("\\b(branch [AB]|(?:common|combined|total) (?:outlet|output|bus)?)\\s*" + quantity +
+    "\\s+(?:(?:is|was|measures)\\s+)?(zero|positive|nonzero)\\b", "gi");
+  const signals: ParallelSignals = {};
+  for (const [, site, state] of turn.matchAll(facts)) {
+    const key = /^branch a$/i.test(site) ? "branchA" : /^branch b$/i.test(site) ? "branchB" : "total";
+    if (signals[key] !== undefined) return;
+    signals[key] = state.toLowerCase() !== "zero";
+  }
+  return Object.keys(signals).length ? signals : undefined;
+}
+
+export function presentParallelResult(result: NonNullable<ReturnType<typeof verifyParallelExecution>>) {
+  if (result.status === "CONFLICT") return {
+    title: "The branch and combined measurements conflict",
+    detail: "Confirm the branch identities, measurement direction and steady operating point before drawing a conclusion.",
+  };
+  if (result.status === "MISSING_EVIDENCE") {
+    const site = { branchA: "branch A", branchB: "branch B", total: "the combined output" }[result.stage];
+    return { title: "Verify the contribution at " + site,
+      detail: "An independent measurement at " + site + " under the same operating condition distinguishes the remaining explanations. Have a technician follow the system’s test procedure." };
+  }
+  const descriptions = {
+    neither: "Neither branch contributes",
+    "a-only": "Only branch A contributes",
+    "b-only": "Only branch B contributes",
+    both: "Both branches contribute",
+  };
+  return { title: descriptions[result.hypothesis],
+    detail: "This describes contribution in the stated steady test. The measurements do not establish why a branch is inactive or authorize a repair." };
+}

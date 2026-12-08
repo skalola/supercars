@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {acquireControlProgram,controlInvestigationInput,followControlProgram,verifyControlExecution,stages,type Signals} from "../modules/mechanic-intelligence/domain/control-investigation-strategy";
+import {acquireControlProgram,controlInvestigationInput,followControlProgram,verifyControlExecution,stages,type Signals,acquireParallelExperience,parallelInvestigationInput,verifyParallelExecution,type ParallelSignals} from "../modules/mechanic-intelligence/domain/control-investigation-strategy";
 test("an acquired decision tree selects a new measurement or localizes the unsupported stage",()=>{
   const program=acquireControlProgram();
   const setup="During the same test of an active-high single-path valve, command was on. ";
@@ -87,4 +87,56 @@ test("control reuse declines different operating conditions and conflicting obje
     question + " Can I bypass the feedback sensor?",
     question.replace("Which stage needs independent verification?", "Which stage needs independent verification and should I replace it?"),
   ]) assert.equal(controlInvestigationInput([candidate]), undefined);
+});
+
+test("the acquired parallel strategy transfers between hydraulic and electrical conservation fixtures", () => {
+  const {program, verifiedCases} = acquireParallelExperience();
+  assert.equal(verifiedCases, 27);
+  const mechanisms = [
+    (a: boolean, b: boolean) => {
+      const branchA = a ? 120 / 8 : 0;
+      const branchB = b ? 90 / 6 : 0;
+      return [branchA, branchB, branchA + branchB];
+    },
+    (a: boolean, b: boolean) => {
+      const branchA = a ? (13.4 - 12.8) / 0.15 : 0;
+      const branchB = b ? (13.2 - 12.8) / 0.25 : 0;
+      return [branchA, branchB, branchA + branchB];
+    },
+  ];
+  for (const measure of mechanisms) {
+    for (const a of [false, true]) for (const b of [false, true]) {
+      const readings = measure(a, b);
+      const signals: ParallelSignals = {total: readings[2] > 0};
+      const expected = a ? b ? "both" : "a-only" : b ? "b-only" : "neither";
+      for (let remaining = 2; remaining >= 0; remaining--) {
+        const result = verifyParallelExecution(program, signals);
+        assert.ok(result);
+        if (result.status === "HYPOTHESIS") {
+          assert.equal(result.hypothesis, expected);
+          break;
+        }
+        assert.equal(result.status, "MISSING_EVIDENCE");
+        assert.ok(remaining);
+        signals[result.stage] = readings[result.stage === "branchA" ? 0 : result.stage === "branchB" ? 1 : 2] > 0;
+      }
+    }
+  }
+  assert.equal(verifyParallelExecution({stop:"both"}, {total:true}), undefined);
+  assert.equal(verifyParallelExecution(program, {total:false, branchB:true})?.status, "CONFLICT");
+});
+
+test("parallel applicability requires a declared steady topology and a contribution objective", () => {
+  const hydraulic = "Two parallel pumps feed a common outlet at steady state with no reverse flow. Branch A flow is zero. Common outlet flow is positive. Which branch is contributing flow?";
+  const electrical = "Two parallel supplies feed a common bus at steady state with no backfeed. Branch B current is positive. Combined bus current is positive. What measurement should we check next?";
+  assert.deepEqual(parallelInvestigationInput([hydraulic]), {branchA:false,total:true});
+  assert.deepEqual(parallelInvestigationInput([electrical]), {branchB:true,total:true});
+  for (const disallowed of [
+    hydraulic.replace("no reverse flow", "reverse flow"),
+    hydraulic.replace("steady state", "different tests"),
+    hydraulic.replace("Two parallel", "Two series"),
+    hydraulic.replace("Which branch is contributing flow?", "Should I replace pump A?"),
+    hydraulic + " Which part should I buy?",
+    electrical.replace("Branch B current is positive.", "Branch B current is positive. Branch B current is zero."),
+  ]) assert.equal(parallelInvestigationInput([disallowed]), undefined);
 });
