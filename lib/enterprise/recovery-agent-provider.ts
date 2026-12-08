@@ -129,7 +129,7 @@ export async function selectMechanicCheck(checks: readonly string[], execution: 
   });
 }
 
-export async function planCognitiveInquiry(input: MechanicReasoningInput, execution: ProviderReservation, mode: "PLAN" | "EXPLAIN" | "INVESTIGATE" = "PLAN", allowRecovery = true) {
+export async function planCognitiveInquiry(input: MechanicReasoningInput, execution: ProviderReservation, mode: "PLAN" | "EXPLAIN" | "INVESTIGATE" = "PLAN", allowRecovery = true, objectives?: import("@/modules/mechanic-intelligence/domain/physics/mechanical-tool-session").MechanicalToolSession["objectives"]) {
   const audience = input.cognitive;
   if (!audience || typeof execution?.reserve !== "function") throw new RecoveryAgentProviderError("MECHANIC_SELECTION_INVALID");
   const {prepareCognitiveSelection, reviewCognitiveSelection} = await import("@/modules/mechanic-intelligence/domain/cognitive-investigation");
@@ -138,7 +138,7 @@ export async function planCognitiveInquiry(input: MechanicReasoningInput, execut
   const { investigationPrompt, readInvestigationEnvelope } = await import("@/modules/mechanic-intelligence/domain/model-investigation");
   const prepare = (evidence: typeof passages, enableEvidenceRequest = false) => {
     const selection = prepareCognitiveSelection(input.observations, evidence, audience, enableEvidenceRequest);
-    return investigation ? investigationPrompt(selection) : selection;
+    return investigation ? investigationPrompt(selection, objectives) : selection;
   };
   const selection = mode !== "EXPLAIN" ? prepare(passages, allowRecovery && !!input.retrieveEvidence) : undefined;
   const prompt = selection ?? (await import("@/modules/mechanic-intelligence/domain/general-engineering-explanation")).generalExplanationPrompt(input.observations, audience);
@@ -165,13 +165,17 @@ export async function planCognitiveInquiry(input: MechanicReasoningInput, execut
     let review = selection ? verify() : undefined;
     let recovery;
     let evidenceRetry = false;
+    let objectiveEvidence: Awaited<ReturnType<NonNullable<typeof input.retrieveObjectiveEvidence>>> | undefined;
     const nomination = selectionOf();
     if (selection && allowRecovery && input.retrieveEvidence && isRecord(nomination) &&
         typeof nomination.evidenceRequest === "string" && nomination.contradiction === "none") {
       const requested = nomination.evidenceRequest;
       const span = selection.spans.find(candidate => candidate.id === requested);
       if (span && budget - usage.totalTokens >= Buffer.byteLength(JSON.stringify(body), "utf8") + 256) {
-        const extra = await input.retrieveEvidence(span.text);
+        objectiveEvidence = investigation ? await input.retrieveObjectiveEvidence?.(span) : undefined;
+        const extra = objectiveEvidence
+          ? objectiveEvidence.status === "UNRESOLVED" ? [] : objectiveEvidence.evidence.map(item => item.passage)
+          : await input.retrieveEvidence(span.text);
         const existingIds = new Set(passages.flatMap(passage => passage.assertionIds ?? []));
         const additions = extra.filter(passage => passage.assertionIds?.some(id => !existingIds.has(id))).slice(0, 2);
         if (additions.length) {
@@ -233,7 +237,8 @@ export async function planCognitiveInquiry(input: MechanicReasoningInput, execut
         }
       }
     }
-    return { plan, finding: investigation ? readInvestigationEnvelope(plan)?.finding : undefined, review, recovery, evidenceRetry, passages, usage:{...usage,durationMs:Date.now()-startedAt} };
+    const proposed = investigation ? readInvestigationEnvelope(plan) : undefined;
+    return { plan, proposed, review, recovery, evidenceRetry, objectiveEvidence, passages, usage:{...usage,durationMs:Date.now()-startedAt} };
   });
 }
 

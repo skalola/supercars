@@ -1,4 +1,5 @@
 import "server-only";
+import { retrieveObjectiveEvidence } from "@/modules/mechanic-intelligence/infrastructure/knowledge/objective-evidence";
 import { prepareVehicleReasoning } from "@/modules/intelligence-orchestration/application/reason-about-vehicle";
 import { MECHANIC_GENERAL_PROFILES } from "@/modules/mechanic-intelligence/domain/assistant-profiles";
 import {
@@ -54,6 +55,11 @@ export async function prepareSharedInquiry(
         return {text:[edge.statement,...edge.conditions].join(" "), sourceRevision:edge.revision,
           relation:{subject:edge.subject,predicate:edge.predicate,object:edge.object}, assertionIds:[edge.id],
           source:{label:[edge.name, edge.revision, edge.locator].join(" · "), href:edge.locator.startsWith("https://") ? edge.locator : edge.url}};
+      };
+      input.retrieveObjectiveEvidence = async objective => {
+        const receipt = await retrieveObjectiveEvidence({turns:input.observations, objective}, context);
+        input.retrievalOperations = telemetry.queries;
+        return receipt;
       };
       input.retrieveEvidence = async span => {
         const passages = await cognitivePassages([span], context);
