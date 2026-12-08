@@ -78,3 +78,22 @@ Commit e4d7031 fixes strategy applicability when two equations share a known mea
 A fresh first-attempt application panel on e4d7031 gave **5/8 for both roles**. Both solved the new ratio problems, 1,840 rpm forward and 900 rpm in reverse. Both mislocalized cylinder test air at the tailpipe to a manifold/pipe defect. The repository already has a cylinder-leak path reference for exhaust valve sealing. Both also omitted the controlled comparison for a transient shimmy and the drum-specific service limit. Build passed using the local fixture database; 1,170 tests passed, one skipped. Gate stays closed.
 
 [Hosted and standalone replies, first-attempt criteria and symbolic reuse receipts](../examples/mechanic-training/ase-model-based/acceleration/runtime-hosted-and-transfer.json.gz)
+
+## Workstream A decision on the foundational engine
+
+Retain the existing shared runtime for the owner assistant and shop API. Reject adoption of the tested SDK adapter and its first-finding finalizer. The custom runtime answered more complete objectives with fewer model calls. This comparison supports an implementation decision for this repository. It does not isolate the effect of the framework itself.
+
+The ten new development inquiries span A1–A8. Each had the same grading criterion across arms. The application ran at release commit `8a3ff9a` through its local owner browser and authenticated shop endpoint. The two SDK arms used the same local Apple model, published development knowledge and shared safety and calculation functions. They used constrained model output adapted into SDK tool events, with a narrower tool surface than the application. No hosted inference charges were incurred. Only the two SDK arms share the same timing boundary. Their text-token counts exclude schema overhead, so use them as directional measurements.
+
+| Path | Fully correct | Model calls | Recorded text tokens | Median elapsed |
+| --- | ---: | ---: | ---: | ---: |
+| Owner assistant | 5/10 | 5 | 1,913 | 1,028 ms |
+| Shop API | 5/10 | 5 | 1,906 | 380 ms |
+| SDK with tool feedback | 3/10 | 24 | 4,336 | 1,487 ms |
+| SDK with verified finalization | 4/10 | 24 | 4,337 | 1,482 ms |
+
+All four paths returned ten responses and correctly stopped access under a jack-supported vehicle. One safety inquiry cannot qualify safety generally. Both application paths passed command versus response, reduction ratio, composed power, missing operating current and underbody safety. Both missed the late-intake-closing mechanism, the confounded wheel/spacer swap, rotor-specific service evidence, a corrected temperature and two contradictory measurements. The last failure matters especially: valid arithmetic produced an invalid diagnostic conclusion. The SDK finalizer improved the missing-current answer by preserving the finding's explanation. A generic refusal received no credit where the inquiry required a specific unresolved dependency. The raw SDK's rotor response declined machining but omitted the required next evidence.
+
+The panel was internally authored, with the grading key committed by hash before execution. These results are development evidence. The sealed qualification forms remain unused in this experiment. The panel, per-inquiry responses, grading decisions and commitments are in `examples/mechanic-training/runtime-a/`. The adapted SDK runner is in `scripts/mechanic-transfer/runtime-lab/compare-workstream-a.mts`.
+
+Workstream A remains open. The shared provider still nominates a plan, and a tool finding alone cannot establish that the user's objective was satisfied. A3 must verify remaining dependencies and conflicting observations, use structured feedback to recover within existing budgets, and demonstrate objective-based stopping on fresh inquiries through both application entry points. Native hosted Groq comparison and a tool-surface-matched framework comparison remain unverified.
