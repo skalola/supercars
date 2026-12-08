@@ -7,6 +7,7 @@ import { units } from "../../domain/engineering-units";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import civilianFacets from "@/data/mechanic-manuals/civilian-principles-v1.json";
+import { approvedObjectiveAssertion, publishedObjectiveCandidates, type GroundedPublishedObjective } from "./published-objective-coverage";
 
 import { findArmyManualPassage } from "../army-manual-retrieval";
 import { asksForManualExplanation, manualInquiryKind } from "../../domain/manual-grounding";
@@ -42,6 +43,7 @@ export type PublishedEdge = {
   operatingPrinciple?: boolean;
   workshopRelationship?: boolean;
   lexicalMatches?: number;
+  groundedObjective?: GroundedPublishedObjective;
 };
 
 const generalUse = ["EXPLAINED_BY", "DEPENDS_ON", "PRODUCES", "PERFORMS", "PART_OF"];
@@ -162,10 +164,17 @@ export async function searchPublished(inquiry: string, context: KnowledgeContext
   if (!terms.length) return [];
   if (context.telemetry) context.telemetry.queries++;
   const expression = terms.join(" | ");
+  const objectives = asksForManualExplanation(kind) || kind === "IDENTIFICATION"
+    ? publishedObjectiveCandidates(inquiry, operatingPrincipleSubject(inquiry))
+    : [];
+  const covered = objectives.filter(objective => objective.complete).map(objective => objective.subject);
+  const approved = covered.length
+    ? Prisma.sql`((${civilianEdition} OR ${workshopEdition}) AND a.subject IN (${Prisma.join(covered)}))`
+    : Prisma.sql`FALSE`;
   const matchesConcept = Prisma.sql`(${civilianEdition} AND a.subject=facets.subject)`;
   const theory = asksForManualExplanation(kind) ? workshopTheorySubject(inquiry) : undefined;
   const workshopMatch = Prisma.sql`(${workshopEdition} AND a.subject=${theory ?? ""})`;
-  return prisma.$queryRaw<
+  const rows = await prisma.$queryRaw<
     PublishedEdge[]
   >`SELECT ${projection}, cardinality(ARRAY(
       SELECT unnest(tsvector_to_array(doc.words))
@@ -176,10 +185,20 @@ export async function searchPublished(inquiry: string, context: KnowledgeContext
     CROSS JOIN LATERAL (SELECT to_tsvector('english',a.subject || ' ' || a.object || ' ' || a.statement) AS words) doc
     CROSS JOIN to_tsquery('english',${expression}) q WHERE ${access(context)}
     AND a.predicate IN (${Prisma.join(diagnostic ? [...generalUse, "CAN_CAUSE", "CHECKED_BY", "REQUIRES"] : generalUse)})
-    AND (a.author <> 'policy:workshop-relationships-v1' OR ${workshopMatch})
-    AND (a.author <> 'policy:civilian-principles-v1' OR ${matchesConcept})
-    AND (${matchesConcept} OR ${workshopMatch} OR doc.words @@ q)
-    ORDER BY ${matchesConcept} DESC NULLS LAST, ${workshopMatch} DESC, "lexicalMatches" DESC, ts_rank_cd(doc.words,q) DESC, a.id LIMIT 6`;
+    AND (a.author <> 'policy:workshop-relationships-v1' OR ${workshopMatch} OR ${approved})
+    AND (a.author <> 'policy:civilian-principles-v1' OR ${matchesConcept} OR ${approved})
+    AND (${matchesConcept} OR ${workshopMatch} OR ${approved} OR doc.words @@ q)
+    ORDER BY CASE WHEN ${approved} THEN 1 ELSE 0 END DESC, ${matchesConcept} DESC NULLS LAST, ${workshopMatch} DESC, "lexicalMatches" DESC, ts_rank_cd(doc.words,q) DESC, a.id LIMIT 6`;
+  if (!objectives.length) return rows;
+  return rows.flatMap(row => {
+    const objective = objectives.find(candidate => candidate.subject === row.subject);
+    if (!objective) return [];
+    if (!objective.complete || !(row.operatingPrinciple || row.workshopRelationship) ||
+        !approvedObjectiveAssertion(row)) return [];
+    return [{ ...row, groundedObjective: {
+      assertionId: row.id, sourceRevision: row.revision, coveredResults: objective.coveredResults,
+    } }];
+  });
 }
 
 export async function adjacentPublished(
@@ -211,11 +230,11 @@ export async function lookupAgentKnowledge(inquiry: string, context: KnowledgeCo
   if (process.env.MECHANIC_KNOWLEDGE_GRAPH !== "1") {
     if (context.channel === "B2B_API" && context.provider) return null;
     const legacy = findArmyManualPassage(inquiry);
-    return legacy ? { ...legacy, assertionId: null, assertionIds: [] as string[] } : null;
+    return legacy ? { ...legacy, groundedObjective: undefined, assertionId: null, assertionIds: [] as string[] } : null;
   }
   const kind = manualInquiryKind(inquiry);
   const identification = kind === "IDENTIFICATION";
-  if ((!kind && !context.provider) || (identification && !operatingPrincipleSubject(inquiry))) return null;
+  if (!kind && !context.provider) return null;
   const edges = await searchPublished(inquiry, context);
   const edge = edges.find((e) => {
     if ([e.statement, ...e.conditions].join(" ").length > 950) return false;
@@ -238,6 +257,7 @@ export async function lookupAgentKnowledge(inquiry: string, context: KnowledgeCo
     if (next) selected.push(next);
   }
   return {
+    ...(edge.groundedObjective ? { groundedObjective: edge.groundedObjective } : {}),
     comparisonSubject: edge.workshopRelationship && kind === "WORKSHOP_COMPARISON" ? edge.subject : undefined,
     operatingPrinciple: edge.operatingPrinciple || (edge.workshopRelationship && asksForManualExplanation(kind)),
     assertionId: edge.id,
@@ -256,7 +276,7 @@ export async function cognitivePassages(turns: readonly string[], context: Knowl
   const edges = await searchPublished(inquiry, searchContext, true);
   const identifiers = inquiryIdentifiers(inquiry);
   const seen=new Set<string>();
-  const passage=(e:PublishedEdge)=>({sourceRevision:e.revision,text:[e.statement,...e.conditions].join(" "),relation:{subject:e.subject,predicate:e.predicate,object:e.object},assertionIds:[e.id],
+  const passage=(e:PublishedEdge)=>({...(e.groundedObjective ? { groundedObjective: e.groundedObjective } : {}),sourceRevision:e.revision,text:[e.statement,...e.conditions].join(" "),relation:{subject:e.subject,predicate:e.predicate,object:e.object},assertionIds:[e.id],
     source:{label:[e.name,e.revision,e.license,e.locator].join(" · "),href:e.locator.startsWith("https://")?e.locator:e.url}});
   const select = (rows: PublishedEdge[]) => rows.flatMap(e => {
     if((!e.operatingPrinciple && !e.workshopRelationship && (e.lexicalMatches ?? 0)<2 && !exactEndpoint(e,identifiers)) || seen.has(e.statement))return [];
