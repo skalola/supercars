@@ -39,14 +39,14 @@ type Finding = NonNullable<ReturnType<(typeof operations)[Operation]>>;
 type Objective = {question:string;status:"CALCULATED"|"NOT_ESTABLISHED_BY_CALCULATION";requiredEvidence?:string};
 function execute(context: Context) {
   const rejected: {operation: Operation; outcome: string; detail: string}[] = [];
-  let unresolved: {id: Operation; finding: Finding} | undefined;
+  let unresolved: {id: Operation; finding: Finding; detail: string} | undefined;
   for (const id of Object.keys(operations) as Operation[]) {
     const result = operations[id](context);
     if (!result) continue;
     const objectives = "objectives" in result ? result.objectives : undefined;
-    const finding: Finding = context.stage === "G" && result.status === "VALIDATED" &&
-      objectives?.some(objective => objective.status === "NOT_ESTABLISHED_BY_CALCULATION")
-      ? {...result, status: "MISSING_EVIDENCE"} : result;
+    const incomplete = context.stage === "G" && result.status === "VALIDATED" &&
+      objectives?.some(objective => objective.status === "NOT_ESTABLISHED_BY_CALCULATION");
+    const finding = incomplete ? {...result, status: "MISSING_EVIDENCE" as const} : result;
     const candidate = {id, finding};
     if (context.stage !== "G") return candidate;
     const mismatch = finding.status === "VALIDATED" ?
@@ -57,13 +57,15 @@ function execute(context: Context) {
         rejected, selected: id, outcome: finding.status
       }}}};
     }
-    rejected.push({operation: id, outcome: "OBJECTIVE_MISMATCH", detail: mismatch.detail});
-    unresolved ??= {id, finding: {...finding, status: "MISSING_EVIDENCE", title: "The requested result is undetermined",
-      detail: mismatch.detail, calculations: [], objectives: undefined}};
+    const {detail} = mismatch;
+    rejected.push({operation: id, outcome: "OBJECTIVE_MISMATCH", detail});
+    unresolved ??= {id, finding: result, detail};
   }
-  if (unresolved) return {id: unresolved.id, finding: {...unresolved.finding, request: {
-    ...unresolved.finding.request, objectiveVerification: {rejected, outcome: "MISSING_EVIDENCE"}
-  }}};
+  if (unresolved) return {id: unresolved.id, finding: {
+    title: "The requested result is undetermined", detail: unresolved.detail,
+    status: "MISSING_EVIDENCE" as const, calculations: [], objectives: undefined,
+    request: {...unresolved.finding.request, objectiveVerification: {rejected, outcome: "MISSING_EVIDENCE"}}
+  }};
 }
 
 function investigateQuantity(context: Context, goal: QuantityObjective) {
@@ -153,5 +155,9 @@ export function investigateEngineeringObjectives(context: Context) {
   const selected = execute(context);
   if (!selected) return;
   const finding = selected.finding;
-  return {...finding,objectives:"objectives" in finding ? finding.objectives : undefined};
+  return {
+    ...finding,
+    detail: finding.detail ?? "Verify the requested result with applicable evidence.",
+    objectives: "objectives" in finding ? finding.objectives : undefined,
+  };
 }
