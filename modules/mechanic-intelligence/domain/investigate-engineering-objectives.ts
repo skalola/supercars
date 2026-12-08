@@ -1,3 +1,5 @@
+import { directObjectiveEvidenceGap } from "./physics/objective-operands";
+import { describeProblem } from "./physics/problem";
 import { resolveTransitionRequest } from "./physics/transition-request";
 import { operatingEvidenceGap, repairVerification } from "./physics/operating-conditions";
 import { drivenNetworkObjectives } from "./physics/driven-network-objectives";
@@ -26,7 +28,7 @@ type Context = {
 const operations = {
   drivenNetwork: (ctx: Context) => ctx.stage === "G" && ctx.allowMeasurementTools ? drivenNetworkObjectives(ctx.turns) : undefined,
   projected: (ctx: Context) => ctx.stage === "G" && ctx.allowMeasurementTools ? (resolveTransitionRequest(ctx.turns) ?? projectedQuantityDecision(ctx.turns)) : undefined,
-  evidenceGap: (ctx: Context) => ctx.stage === "G" ? (repairVerification(ctx.turns) ?? diagnosticEvidenceGap(ctx.turns) ?? (ctx.allowMeasurementTools ? operatingEvidenceGap(ctx.turns) : undefined)) : undefined,
+  evidenceGap: (ctx: Context) => ctx.stage === "G" ? (repairVerification(ctx.turns) ?? diagnosticEvidenceGap(ctx.turns) ?? (ctx.allowMeasurementTools ? operatingEvidenceGap(ctx.turns) ?? directObjectiveEvidenceGap(describeProblem(ctx.turns)) : undefined)) : undefined,
   intervention: (ctx:Context) => ctx.stage === "G" ? (assessControlledInterventions(ctx.turns) ?? assessBundledIntervention(ctx.turns)) : undefined,
   recall: (ctx:Context) => recallEngineeringObservation(ctx.turns),
   siteComparison: (ctx: Context) => ctx.allowMeasurementTools && ctx.stage === "G" ? resolveSiteComparison(ctx.turns) : undefined,
@@ -81,11 +83,13 @@ function investigateQuantity(context: Context, goal: QuantityObjective) {
     const last = finding.calculations.at(-1);
     const matched = last && "unit" in last && typeof last.unit === "string" &&
       units[last.unit] === goal.quantity && "value" in last && typeof last.value === "number" && Number.isFinite(last.value);
-    if (finding.status === "VALIDATED" && matched && !incompatiblePublishedQuantity(goal.turns, finding.calculations)) {
+    const mismatch = finding.status === "VALIDATED" && incompatiblePublishedQuantity(goal.turns, finding.calculations);
+    if (finding.status === "VALIDATED" && matched && !mismatch) {
       attempts.push({operation, outcome:"VERIFIED"});
       return {goal, finding, attempts, requirement:undefined};
     }
     attempts.push({operation, outcome:finding.status === "VALIDATED" ? "OBJECTIVE_MISMATCH" : finding.status});
+    if (mismatch) requirement ??= mismatch.detail;
     if (finding.status === "MISSING_EVIDENCE") {
       requirement ??= finding.detail;
       // Preserve applicability and contradictory-evidence decisions from the physics planner.

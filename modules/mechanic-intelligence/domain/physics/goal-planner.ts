@@ -1,3 +1,4 @@
+import { operandComponent, requestedComponent } from "./component-binding";
 import { applicableStrategy, publishedStrategies, strategyShape } from "./strategy-memory";
 import { compareEvidence } from "./evidence-compatibility";
 import { engineeringBasis } from "../engineering-tools";
@@ -10,7 +11,6 @@ import {
 import type {
   PhysicsProblem,
   PhysicsObservation,
-  QuantityGroup,
 } from "./problem";
 type Stage = "C" | "D" | "E" | "F" | "G";
 type Relation = (typeof physicalRelationships)[number];
@@ -115,11 +115,16 @@ export function planPhysicalGoal(p: PhysicsProblem, stage: Stage, strategies = p
   const candidates = registry.filter((r) => eligible(r, text));
   const temperatures = [...new Set(p.ask.toLowerCase().match(/\b(?:cold|cool|warm|hot|heated)\b/g) ?? [])];
   const requestedTemperature = temperatures.length === 1 ? temperatures[0] : undefined;
+  const component = stage === "G" && requestedComponent(p.ask);
   const evidence = p.groups.map(group => {
-    const decisions = group.points.map(point => compareEvidence({
-      dimension:group.dimension, statistic:["MEAN","MIN","MAX","TOTAL"].includes(point.statistic) ? "INSTANT" : "UNSPECIFIED", condition:requestedTemperature,
-    }, {dimension:point.dimension,role:point.role,statistic:point.statistic,
-      component:point.component,condition:point.sample.temperatureState,window:point.window}));
+    const decisions = group.points.map(point => {
+      const binding = component ? operandComponent(point.fragment, component.kind) : undefined;
+      return compareEvidence({
+        dimension:group.dimension, statistic:["MEAN","MIN","MAX","TOTAL"].includes(point.statistic) ? "INSTANT" : "UNSPECIFIED",
+        condition:requestedTemperature, component:component && binding?.id ? component.id : undefined,
+      }, {dimension:point.dimension,role:point.role,statistic:point.statistic,
+        component:binding?.id ?? point.component,condition:point.sample.temperatureState,window:point.window});
+    });
     const rejected = decisions.find(d => d.outcome !== "SATISFIES" && d.outcome !== "CONDITIONAL");
     const rejection = rejected?.reason === "Different condition" ? "DIFFERENT_OPERATING_CONDITION" :
       rejected?.reason ?? (stage === "D" && !scalar(group.interval) ? "NON_SCALAR_OPERAND" : undefined);
@@ -163,6 +168,7 @@ export function planPhysicalGoal(p: PhysicsProblem, stage: Stage, strategies = p
           role: point.role, statistic:point.statistic, window:point.window, rejection,
         })));
       const obligations = missing.map(dimension => ({dimension, role:"OPERATING_MEASUREMENT", condition:requestedTemperature,
+        component:component ? component.id : undefined,
         rejected:bindings.filter(binding => binding.dimension === dimension && binding.rejection)}));
       const learned = stage === "G" && missing.length === 1 && chain.length > 1 &&
         evidence.every(item => !item.rejection) && shape.inputs.length === inputs.length - 1 &&

@@ -116,3 +116,89 @@ test("point force and torque cannot establish linear work", t => {
   assert.equal(incompatiblePublishedQuantity([constant], [{op: "work", unit: "J", value: 24}]), undefined);
   assert.equal(incompatiblePublishedQuantity([constant], [{op: "torque", unit: "N·m", value: 24}])?.target, "work");
 });
+
+test("component-specific leaves give scoped prerequisites across systems", t => {
+  for (const [wrong, right, needed, op, unit] of [
+    [
+      "The left piston effective area is 20 cm2. The right piston differential pressure is 300 kPa. Calculate force at the left piston.",
+      "The left piston effective area is 20 cm2. The left piston differential pressure is 300 kPa. Calculate force at the left piston.",
+      /differential pressure across the piston for the left piston/, "hydraulic_force", "N",
+    ],
+    [
+      "The right injector current measured 2 A under load. What is the actual current at the left injector under load?",
+      "The left injector current measured 2 A under load. Convert the measured current at the left injector to mA.",
+      /current for the left injector/, "current", "A",
+    ],
+  ] as const) {
+    for (const audience of ["OWNER", "SHOP"] as const) {
+      const invalid = investigate(wrong, audience);
+      assert.equal(invalid?.status, "MISSING_EVIDENCE");
+      assert.match(invalid.detail, needed);
+      if (audience === "OWNER") t.diagnostic(JSON.stringify({request: invalid.request, detail: invalid.detail}));
+      assert.equal(investigate(right, audience)?.status, "VALIDATED");
+    }
+    assert.match(incompatiblePublishedQuantity([wrong], [{op, unit, value: 600, args: ["q0", "q1"]}])?.detail ?? "", /different component/);
+    assert.equal(incompatiblePublishedQuantity([right], [{op, unit, value: 600, args: ["q0", "q1"]}]), undefined);
+  }
+});
+
+test("the same numeric result can have incompatible evidence provenance", t => {
+  const examples = [
+    ["The left fan current was estimated at 2 A. What is the actual current through the left fan in mA?", "mA", /estimate or assumption/],
+    ["The controller shows a commanded current of 2 A. What is the actual current through the solenoid in mA?", "mA", /estimate or assumption/],
+    ["The left pump voltage averaged 12 V. What is the instantaneous voltage at the left pump?", "V", /instantaneous voltage/],
+    ["The coil supply measured 12 V relative to chassis ground. What is its voltage relative to sensor ground?", "V", /using sensor ground as the reference/],
+    ["The coil supply measured 12 V. What is its voltage relative to ground?", "V", /using ground as the reference/],
+    ["The reservoir measured 122 kPa absolute. What is its gauge pressure?", "kPa", /using gauge as the reference/],
+  ] as const;
+  for (const [question, unit, expected] of examples) {
+    const result = investigate(question);
+    assert.equal(result?.status, "MISSING_EVIDENCE", question);
+    assert.match(result.detail, expected);
+    const nomination = {op: "conversion", unit, value: 12, args: ["q0"]};
+    assert.match(incompatiblePublishedQuantity([question], [nomination])?.detail ?? "", expected);
+    t.diagnostic(JSON.stringify({request: result.request, detail: result.detail}));
+  }
+});
+
+test("repair verification scopes the reported symptom and keeps causal attribution open", t => {
+  const before = "Before repair, the front strut rattle was observed hot in gear 3 at 1800 rpm.";
+  const after = " After repair, the front strut rattle did not recur hot in gear 3 at 1800 rpm.";
+  const verify = " Does this verify the repair?";
+  const valid = investigate(before + after + verify);
+  assert.equal(valid?.status, "VALIDATED");
+  const attribution = investigate(before + after + " Does this prove the parts replaced caused the symptom?");
+  assert.equal(attribution?.status, "MISSING_EVIDENCE");
+  assert.match(attribution.detail, /isolate that change/);
+  const differentGear = investigate(before + after.replace("gear 3", "gear 2") + verify);
+  assert.equal(differentGear?.status, "MISSING_EVIDENCE");
+  assert.match(differentGear.detail, /Confirm gear 3 in the retest/);
+  const differentComponent = investigate(before + after + " Does this verify the rear strut repair?");
+  assert.equal(differentComponent?.status, "MISSING_EVIDENCE");
+  assert.match(differentComponent.detail, /observations of the same symptom for the rear strut/);
+  t.diagnostic(JSON.stringify([valid.request, attribution.request, differentGear.request, differentComponent.request]));
+});
+
+test("matching component and load independently controls eligibility over generated variants", () => {
+  let cases = 0;
+  for (const component of ["motor", "injector", "fan", "heater"]) {
+    for (const side of ["left", "right"]) {
+      for (const expectedLoaded of [true, false]) {
+        for (const sameSide of [true, false]) {
+          for (const sameLoad of [true, false]) {
+            const observationSide = sameSide ? side : side === "left" ? "right" : "left";
+            const observationLoad = expectedLoaded === sameLoad ? "under load" : "open-circuit";
+            const requiredLoad = expectedLoaded ? "under load" : "open-circuit";
+            for (const voltage of [4.5, 12.6]) {
+              const question = `The ${observationSide} ${component} voltage measured ${voltage} V ${observationLoad}. What is the actual ${side} ${component} voltage ${requiredLoad}?`;
+              const nomination = {op: "voltage", unit: "V", value: voltage, args: ["q0"]};
+              assert.equal(Boolean(incompatiblePublishedQuantity([question], [nomination])), !(sameSide && sameLoad), question);
+              cases++;
+            }
+          }
+        }
+      }
+    }
+  }
+  assert.equal(cases, 128);
+});

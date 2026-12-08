@@ -1,3 +1,4 @@
+import { incompatibleObjectiveOperands } from "./objective-operands";
 import { resolveTransitionRequest } from "./transition-request";
 import { incompatibleOperatingOperands, operatingEvidenceGap } from "./operating-conditions";
 import { projectedQuantityDecision } from "../projected-quantity-decision";
@@ -76,7 +77,7 @@ export function incompatiblePublishedQuantity(
       (units[terminal.unit] === "torque" || ("op" in terminal && terminal.op === "torque")))
     return {target: "work", returned: "torque", detail: "Establish work from force along the displacement or torque over angular displacement, as applicable. A torque value alone does not establish transferred energy."};
   if ("args" in terminal && Array.isArray(terminal.args)) {
-    const incompatible = incompatibleOperatingOperands(p, terminal.args);
+    const incompatible = incompatibleObjectiveOperands(p, terminal.args) ?? incompatibleOperatingOperands(p, terminal.args);
     if (incompatible) return {...incompatible, returned: units[terminal.unit]};
   }
   // A correct intermediate value cannot satisfy a request for multiple
