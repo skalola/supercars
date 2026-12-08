@@ -19,3 +19,15 @@ export function coordinatedQuantityGoals(turns: readonly string[]): QuantityObje
     return {quantity, question, turns:[request[1] + question]};
   });
 }
+
+export function separateEvidenceClaim(turns: readonly string[]) {
+  if (turns.length !== 1 || !eligiblePhysicsRequest(turns)) return;
+  const match = /^([^?!]*[.!]\s+(?:calculate|compute|determine|find|give)\s+[^?!,]+?)[,?]?\s+and\s+(?:say whether|explain whether|can|does|do)\s+(?:these observations|those observations|the measurements|those measurements|this result|that result|this|that|they)\s+(?:alone\s+)?(?:establish(?:es)?|confirm(?:s)?|prove(?:s)?)\s+([^?!.]+)[?!.]?$/i.exec(turns[0]);
+  if (!match || match[2].length > 180) return;
+  // Overlapping quantity names may be a restatement, or another computable
+  // objective. Leave those to the quantity planner.
+  const requested = match[1].split(/[.!]\s+/).at(-1)!.toLowerCase().split(/\W+/);
+  const claimed = match[2].toLowerCase().split(/\W+/);
+  if (claimed.some(word => scalarNames.has(word) && requested.includes(word))) return;
+  return {primary:match[1] + ".", claim:match[2].trim()};
+}

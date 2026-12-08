@@ -1,4 +1,4 @@
-import { coordinatedQuantityGoals, type QuantityObjective } from "./coordinated-quantity-goals";
+import { coordinatedQuantityGoals, separateEvidenceClaim, type QuantityObjective } from "./coordinated-quantity-goals";
 import { incompatiblePublishedQuantity } from "./physics/verify-published-quantity";
 import { units } from "./engineering-units";
 import { resolveSiteComparison } from "./site-comparison-objective";
@@ -82,6 +82,22 @@ export function investigateEngineeringObjectives(context: Context) {
         quantity:row.goal.quantity, attempts:row.attempts, evidence:row.finding?.request
       }))},
     };
+  }
+  const claim = context.stage === "G" && context.allowMeasurementTools && separateEvidenceClaim(context.turns);
+  if (claim) {
+    const scalar = execute({...context, turns:[claim.primary]});
+    // A numeric result cannot verify a separate physical observation. Existing
+    // scoped outcome retrieval can identify the observable or a published check.
+    if (scalar?.finding.status === "VALIDATED" && scalar.finding.calculations.length &&
+        !incompatiblePublishedQuantity([claim.primary], scalar.finding.calculations)) {
+      const requirement = "Obtain independent evidence that establishes " + claim.claim + " under the same operating conditions.";
+      const objectives: Objective[] = [
+        {question:claim.primary, status:"CALCULATED"},
+        {question:claim.claim, status:"NOT_ESTABLISHED_BY_CALCULATION", requiredEvidence:requirement}
+      ];
+      return {...scalar.finding, status:"MISSING_EVIDENCE" as const, outcomeHypothesis:claim.claim,
+        detail:scalar.finding.detail + " " + requirement, objectives};
+    }
   }
   const parts = text.split(/(?<=\?)\s+/);
   if (context.stage === "G" && context.turns.length === 1 && text.length <= 3500 &&

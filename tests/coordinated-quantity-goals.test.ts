@@ -24,3 +24,13 @@ test("shared-observation parser declines qualified, unsafe and independently sco
     "A reading is 3 V. Calculate voltage and voltage."
   ]) assert.equal(coordinatedQuantityGoals([report]), undefined);
 });
+
+test("numeric completion retains the independent physical claim for authorized evidence retrieval", () => {
+  for (const audience of ["OWNER", "SHOP"] as const) {
+    const report = "An ohmic DC motor draws 3 A with 14 V across its terminals. Calculate its power and can these observations establish actual shaft movement?";
+    const result = investigateEngineeringObjectives({turns:[report], audience, stage:"G", allowMeasurementTools:true});
+    assert.equal(result?.status, "MISSING_EVIDENCE");
+    assert.match(result.title, /42 W/);
+    assert.ok("outcomeHypothesis" in result && result.outcomeHypothesis === "actual shaft movement");
+  }
+});
