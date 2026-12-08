@@ -50,7 +50,8 @@ function missingReference(facts:string[], ask:string) {
     /\b(?:nominal|expected|rated|not|no|specification)\b/i.test(measured)) return;
   const used = reference.exec(measured)?.[1].toLowerCase(), needed = reference.exec(missing)?.[1].toLowerCase();
   if (!used || !needed || used===needed) return;
-  const device = /across (?:the |a |an )?([a-z-]+)/i.exec(ask)?.[1].toLowerCase();
+  const referencedDevice = /(?:the )?([a-z-]+) sees .+ across its supply and return\b/i.exec(ask)?.[1];
+  const device = referencedDevice?.toLowerCase() ?? /across (?:the |a |an )?([a-z-]+)/i.exec(ask)?.[1].toLowerCase();
   if (!device || !needed.split(" ").includes(device)) return;
   return {title:"The voltage across the device is undetermined",
     detail:"The reading uses "+used+" as its reference. Establish the supply voltage relative to "+needed+" at the same operating point, or measure the offset between those references. Without it, the terminal-to-terminal voltage is unknown.",

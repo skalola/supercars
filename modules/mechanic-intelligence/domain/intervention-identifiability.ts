@@ -51,7 +51,7 @@ export function assessBundledIntervention(turns:readonly string[]) {
   const observation = clear.exec(parts.at(-1)!);
   if (!factors || !observation) return;
   const named = question.exec(ask)?.[1];
-  const isolate = /^does (?:this|that) isolate (?:the original |the )?([a-z -]+)$/i.exec(ask)?.[1];
+  const isolate = /^does (?:this|that) isolate (?!which\b)(?:the original |the )?([a-z -]+)$/i.exec(ask)?.[1];
   const target = normalize(named ?? isolate ?? "");
   if (target) {
     const one = factors.filter(factor=>factor===target || factor.endsWith(" "+target)).length===1;
