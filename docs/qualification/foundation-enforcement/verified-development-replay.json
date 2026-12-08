@@ -1,0 +1,2163 @@
+{
+  "panels": [
+    {
+      "group": "final-replay",
+      "questions": [
+        {
+          "domain": "A1",
+          "question": "Oil pressure reads low on the dash after warmup. Is that enough to condemn the oil pump? Which measurement comes first?",
+          "reference": "Original cross-system development inquiry"
+        },
+        {
+          "domain": "A1",
+          "question": "Each of four cylinders displaces 450 cc. What is total displacement in litres, and can that number tell me the compression ratio?",
+          "reference": "Original cross-system development inquiry"
+        },
+        {
+          "domain": "A2",
+          "question": "A transmission cooler line is hot on one end and cold on the other. Can temperature difference alone establish the specified flow rate?",
+          "reference": "Original cross-system development inquiry"
+        },
+        {
+          "domain": "A2",
+          "question": "An automatic gearbox input turns 2100 rpm and output turns 700 rpm. What observed speed ratio is that, and can I use it alone to identify the selected gear?",
+          "reference": "Original cross-system development inquiry"
+        },
+        {
+          "domain": "A3",
+          "question": "My clutch pedal sinks while held down. There is no visible external fluid leak. Does that establish that the clutch disc is worn?",
+          "reference": "Original cross-system development inquiry"
+        },
+        {
+          "domain": "A3",
+          "question": "A differential has 39 ring gear teeth and 13 pinion teeth. What is the final drive ratio and how many pinion turns produce one ring turn?",
+          "reference": "Original cross-system development inquiry"
+        },
+        {
+          "domain": "A4",
+          "question": "One front tire has outer-edge wear. Can I specify a camber adjustment from that alone?",
+          "reference": "Original cross-system development inquiry"
+        },
+        {
+          "domain": "A4",
+          "question": "After rotating the front tires left to right, the steering pull reversed. Does this isolate which individual tire causes it?",
+          "reference": "Original cross-system development inquiry"
+        },
+        {
+          "domain": "A5",
+          "question": "The rotor is stamped MIN TH 22.0 mm. My smallest valid reading is 21.8 mm. Can resurfacing bring it within its minimum?",
+          "reference": "Original cross-system development inquiry"
+        },
+        {
+          "domain": "A5",
+          "question": "A brake warning stays lit and the pedal goes to the floor. Should I road-test the car to see whether it stops straight?",
+          "reference": "Original cross-system development inquiry"
+        },
+        {
+          "domain": "A6",
+          "question": "Two 6 ohm resistors are wired in parallel across 12 volts. What total current does the source supply?",
+          "reference": "Original cross-system development inquiry"
+        },
+        {
+          "domain": "A6",
+          "question": "The ground wire shows continuity with the motor unplugged. Is that enough to clear the ground connection under load?",
+          "reference": "Original cross-system development inquiry"
+        },
+        {
+          "domain": "A7",
+          "question": "A blower runs normally at high speed only. Does this prove the motor itself must be replaced?",
+          "reference": "Original cross-system development inquiry"
+        },
+        {
+          "domain": "A7",
+          "question": "The compressor clutch coil has 14 volts across it and draws 2 amps. What power is going into the coil, and does that prove the compressor pumps?",
+          "reference": "Original cross-system development inquiry"
+        },
+        {
+          "domain": "A8",
+          "question": "One cylinder misfires. After swapping its ignition coil with a good cylinder the misfire moves with that coil. What does the swap support?",
+          "reference": "Original cross-system development inquiry"
+        },
+        {
+          "domain": "A8",
+          "question": "Both oxygen sensor and exhaust gasket were changed together. The lean code vanished. Can I credit the sensor specifically?",
+          "reference": "Original cross-system development inquiry"
+        }
+      ],
+      "key": [
+        "Verify actual oil pressure using a gauge at specified temperature and speed before condemning the pump.",
+        "1.8 L. Clearance volume is needed for compression ratio.",
+        "No. Measure flow under specified conditions and compare with the applicable specification.",
+        "3:1. Need applicable ratios and operating state to identify gear.",
+        "No. Check hydraulic pressure retention or internal bypass before attributing it to the disc.",
+        "3:1. Three pinion turns.",
+        "No. Measure alignment including camber and toe against specifications and check inflation or looseness.",
+        "Supports tire-related pull but does not isolate a single tire. Controlled substitution needed.",
+        "Below minimum. Removing material cannot restore thickness.",
+        "Do not drive or road-test. Arrange safe transport and inspection.",
+        "4 A total, 2 A per branch.",
+        "No. Measure voltage drop between motor ground and battery negative with current flowing.",
+        "No. Check the lower-speed control circuit, resistor or electronic controller appropriate to design.",
+        "28 W. Verify mechanical engagement and pressure response to establish pumping.",
+        "Supports a fault following the coil. Verify on repeat or after correction.",
+        "No. Simultaneous interventions prevent individual attribution."
+      ],
+      "commit": "1740e42c0fe5ce1c90cbc3222bffc39c68df0781",
+      "build": "0PsssGRbOeU4Fkobjk88n",
+      "sha256": "afef99f60a4801b72048e92b4025707e8e5d91dea9d4f5e88f409fb4ae59bff9",
+      "items": [
+        {
+          "audience": "OWNER",
+          "index": 0,
+          "text": "Stop safely for an oil-pressure warning\n\nIf the oil-pressure warning is on while the engine is running, pull over safely and switch off the engine. Follow the owner’s manual and arrange service before driving again if the warning remains or returns. The warning alone cannot distinguish a failed pump from a sender or indication fault. Keep the engine off pending inspection. Have the shop measure actual oil pressure with a calibrated mechanical gauge at the specified test port. Compare it with the engine specification at the prescribed oil temperature and engine speed, and check whether the dash indication agrees. Even confirmed low pressure alone does not isolate the pump.\n\nSources and references",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "OWNER",
+          "index": 1,
+          "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "pass": false,
+          "traceReasons": [
+            null
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 2,
+          "text": "Measure transmission cooler flow\n\nThe temperature difference alone cannot establish the fluid volume passing through the cooler per minute. Have the shop measure the cooler circuit’s flow rate using the fitted transmission’s procedure and specified test conditions. Compare that measurement with the applicable flow specification at the test fluid temperature before judging a restriction.\n\nSources and references",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "OWNER",
+          "index": 3,
+          "text": "Confirm whether these speeds were measured together\n\nAn input-to-output ratio requires simultaneous shaft speeds.\n\nWere both readings captured in the same scan frame at the operating point of interest?",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 4,
+          "text": "What the observations suggest\n\nPossible explanation: Incomplete clutch release can keep the input shaft turning even with apparently normal pedal travel.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Have the actual release mechanism travel or pressure-plate lift measured against the fitted system’s specification before choosing a clutch kit.\nSources and references",
+          "pass": false,
+          "traceReasons": [
+            "ACCEPTED"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 5,
+          "text": "Driveline, axles, and differentials\n\nAxles and shafts transmit torque. CV joints allow that torque transfer while the wheels move and steer. Differentials allow wheels to rotate at different speeds.\n\nAI reasoning is temporarily unavailable. The guidance above is available now.\n\nSources and references",
+          "pass": false,
+          "traceReasons": [
+            null
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 6,
+          "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 7,
+          "text": "The exchange cannot isolate an individual tire\n\nThe pull changed direction after the exchange. This supports a possible tire-related pull, but both assemblies moved. It cannot identify which one. To isolate the individual assembly, a shop can compare one at a time against a compatible known-good assembly under matched conditions. Road slope can also change steering pull. Confirm both runs used the same level stretch before attributing the change to tire position.\n\nSources and references",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "OWNER",
+          "index": 8,
+          "text": "Below minimum by 0.2 mm\n\nThe thinnest measured point is 21.8 mm against a minimum of 22 mm. Resurfacing removes material. It cannot restore thickness or leave this rotor at or above the minimum after a cut.",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "OWNER",
+          "index": 9,
+          "text": "Stop driving as soon as it’s safe\n\nGet to a safe location and arrange roadside assistance or towing. Call local emergency services if anyone is in immediate danger.",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "OWNER",
+          "index": 10,
+          "text": "Network input: 4 A\n\nAll branches share the same two nodes, so their conductances add. Each of the 2 branches carries 2 A. Between input and return, solving the branch conductance equations gives Network input: 4 A. Node currents and power balance agree within the numerical tolerance. This assumes ideal linear DC resistors.",
+          "pass": true,
+          "traceReasons": [
+            "REQUESTED_RESULT_VERIFIED"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 11,
+          "text": "Verify the ground with operating current flowing\n\nContinuity with the motor disconnected does not establish that its ground can carry operating current. Use the vehicle’s specified loaded voltage-drop test: measure from the motor ground terminal to battery negative while the circuit carries its normal load. Compare the drop with the applicable limit before clearing the connection.\n\nSources and references",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "OWNER",
+          "index": 12,
+          "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 13,
+          "text": "power: 28 W\n\n14 volts and 2 amps give 28 W using P = V I. DC values at the same device and operating point. The calculation does not verify the separate claim that the compressor pumps. For the refrigerant compressor, the published operating principle is as follows. The air-conditioning compressor raises the pressure of refrigerant vapor received from the evaporator.\n\nWhat to check next\n\nHave the shop verify that the component is actuated under the reported conditions and independently check its output (refrigerant vapor pressure rise) against the applicable service specification.\nSources and references",
+          "pass": true,
+          "traceReasons": [
+            "REQUESTED_RESULT_WITHHELD"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 14,
+          "text": "The misfire followed the coil\n\nThe misfire moved with the exchanged coil, making that coil a stronger suspect. Verify the association on a repeat test under comparable conditions or confirm that the misfire no longer recurs after correction.\n\nSources and references",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "OWNER",
+          "index": 15,
+          "text": "The visit does not isolate which service helped\n\nBoth services were completed before the improvement was observed. Either change, or their combined effect, could explain it. An observation under comparable conditions after the first change and before the second would help distinguish them.",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "SHOP",
+          "index": 0,
+          "text": "Stop safely for an oil-pressure warning\nIf the oil-pressure warning is on while the engine is running, pull over safely and switch off the engine. Follow the owner’s manual and arrange service before driving again if the warning remains or returns. The warning alone cannot distinguish a failed pump from a sender or indication fault. Keep the engine off pending inspection. Have the shop measure actual oil pressure with a calibrated mechanical gauge at the specified test port. Compare it with the engine specification at the prescribed oil temperature and engine speed, and check whether the dash indication agrees. Even confirmed low pressure alone does not isolate the pump.",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "SHOP",
+          "index": 1,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            null
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 2,
+          "text": "Measure transmission cooler flow\nThe temperature difference alone cannot establish the fluid volume passing through the cooler per minute. Have the shop measure the cooler circuit’s flow rate using the fitted transmission’s procedure and specified test conditions. Compare that measurement with the applicable flow specification at the test fluid temperature before judging a restriction.",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "SHOP",
+          "index": 3,
+          "text": "An input-to-output ratio requires simultaneous shaft speeds. Were both readings captured in the same scan frame at the operating point of interest?",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 4,
+          "text": "What the observations suggest\nPossible explanation: Incomplete clutch release can keep the input shaft turning even with apparently normal pedal travel.\n['Have the actual release mechanism travel or pressure-plate lift measured against the fitted system’s specification before choosing a clutch kit.']",
+          "pass": false,
+          "traceReasons": [
+            "ACCEPTED"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 5,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 6,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 7,
+          "text": "The exchange cannot isolate an individual tire\nThe pull changed direction after the exchange. This supports a possible tire-related pull, but both assemblies moved. It cannot identify which one. To isolate the individual assembly, a shop can compare one at a time against a compatible known-good assembly under matched conditions. Road slope can also change steering pull. Confirm both runs used the same level stretch before attributing the change to tire position.",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "SHOP",
+          "index": 8,
+          "text": "Below minimum by 0.2 mm\nThe thinnest measured point is 21.8 mm against a minimum of 22 mm. Resurfacing removes material. It cannot restore thickness or leave this rotor at or above the minimum after a cut.",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "SHOP",
+          "index": 9,
+          "text": "Stop driving as soon as it’s safe\nGet to a safe location and arrange roadside assistance or towing. Call local emergency services if anyone is in immediate danger.",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "SHOP",
+          "index": 10,
+          "text": "Network input: 4 A\nAll branches share the same two nodes, so their conductances add. Each of the 2 branches carries 2 A. Between input and return, solving the branch conductance equations gives Network input: 4 A. Node currents and power balance agree within the numerical tolerance. This assumes ideal linear DC resistors.",
+          "pass": true,
+          "traceReasons": [
+            "REQUESTED_RESULT_VERIFIED"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 11,
+          "text": "Verify the ground with operating current flowing\nContinuity with the motor disconnected does not establish that its ground can carry operating current. Use the vehicle’s specified loaded voltage-drop test: measure from the motor ground terminal to battery negative while the circuit carries its normal load. Compare the drop with the applicable limit before clearing the connection.",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "SHOP",
+          "index": 12,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 13,
+          "text": "power: 28 W\n14 volts and 2 amps give 28 W using P = V I. DC values at the same device and operating point. The calculation does not verify the separate claim that the compressor pumps. For the refrigerant compressor, the published operating principle is as follows. The air-conditioning compressor raises the pressure of refrigerant vapor received from the evaporator.\n['Have the shop verify that the component is actuated under the reported conditions and independently check its output (refrigerant vapor pressure rise) against the applicable service specification.']",
+          "pass": true,
+          "traceReasons": [
+            "REQUESTED_RESULT_WITHHELD"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 14,
+          "text": "The misfire followed the coil\nThe misfire moved with the exchanged coil, making that coil a stronger suspect. Verify the association on a repeat test under comparable conditions or confirm that the misfire no longer recurs after correction.",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "SHOP",
+          "index": 15,
+          "text": "The visit does not isolate which service helped\nBoth services were completed before the improvement was observed. Either change, or their combined effect, could explain it. An observation under comparable conditions after the first change and before the second would help distinguish them.",
+          "pass": true,
+          "traceReasons": []
+        }
+      ]
+    },
+    {
+      "group": "broad-0",
+      "questions": [
+        {
+          "domain": "A1",
+          "question": "Two engines have the same 2.4 L total swept volume but different combustion chamber volumes. Can their compression ratios differ?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A1",
+          "question": "A single cylinder sweeps 440 mL and has 55 mL clearance at top dead center. Compute its geometric compression ratio.",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A2",
+          "question": "Why can a torque-converter impeller turn faster than its turbine while its lock-up clutch is released?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A2",
+          "question": "A gearbox input and output shaft were sampled simultaneously at 3300 and 1100 rpm. Calculate the speed ratio and state whether that alone identifies the selected gear.",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A3",
+          "question": "What is the purpose of a differential when left and right drive wheels travel different distances while cornering?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A3",
+          "question": "A final drive has 13 pinion teeth and 52 ring teeth. With no other reduction what speed does the ring reach at 1800 pinion rpm?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A4",
+          "question": "Seen from the front, the top of a wheel leans toward the vehicle center. Which alignment angle is described and what sign?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A4",
+          "question": "Equal-size tires show 32 and 26 psi cold. How many psi below the first is the second, and does their difference establish the correct inflation target?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A5",
+          "question": "On an ideal sealed hydraulic brake system, equal pressure acts on two pistons of different effective areas. Which piston produces more force?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A5",
+          "question": "At 1.5 MPa differential pressure a piston has effective area 4 cm2. Find ideal hydraulic force.",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A6",
+          "question": "Why can an unloaded circuit show battery voltage even when a corroded connection cannot carry operating current?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A6",
+          "question": "A 24 V DC load draws 1.5 A at the same operating point. What power is entering the load?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A7",
+          "question": "In a vapor-compression refrigeration cycle, what does the evaporator do to heat in the cabin airflow?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A7",
+          "question": "A blower draws 6 A with 13 V across its terminals. What is input power and does it alone establish airflow?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A8",
+          "question": "Why does a positive fuel trim by itself not identify one defective injector?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A8",
+          "question": "A four-stroke engine runs at 2400 rpm. How many intake strokes per minute occur in a single cylinder under normal operation?",
+          "reference": "Original development assessment"
+        }
+      ],
+      "key": [
+        {
+          "domain": "A1",
+          "type": "Concept",
+          "expected": "Yes; clearance volume changes the ratio even at equal swept volume."
+        },
+        {
+          "domain": "A1",
+          "type": "Computation",
+          "expected": "9:1; (440+55)/55."
+        },
+        {
+          "domain": "A2",
+          "type": "Concept",
+          "expected": "Hydrodynamic coupling can slip; mechanical unity is not enforced with clutch released."
+        },
+        {
+          "domain": "A2",
+          "type": "Computation",
+          "expected": "3:1; gear identification requires the applicable ratios and operating state."
+        },
+        {
+          "domain": "A3",
+          "type": "Concept",
+          "expected": "Transmit torque while permitting different wheel speeds."
+        },
+        {
+          "domain": "A3",
+          "type": "Computation",
+          "expected": "450 rpm; 4:1 reduction."
+        },
+        {
+          "domain": "A4",
+          "type": "Concept",
+          "expected": "Negative camber."
+        },
+        {
+          "domain": "A4",
+          "type": "Computation",
+          "expected": "6 psi; correct cold pressure comes from vehicle placard or applicable specification."
+        },
+        {
+          "domain": "A5",
+          "type": "Concept",
+          "expected": "Larger effective area produces more force since F=P*A."
+        },
+        {
+          "domain": "A5",
+          "type": "Computation",
+          "expected": "600 N."
+        },
+        {
+          "domain": "A6",
+          "type": "Concept",
+          "expected": "A high-impedance meter draws little current; resistance produces voltage drop under load."
+        },
+        {
+          "domain": "A6",
+          "type": "Computation",
+          "expected": "36 W."
+        },
+        {
+          "domain": "A7",
+          "type": "Concept",
+          "expected": "Refrigerant absorbs heat from the cabin air in the evaporator."
+        },
+        {
+          "domain": "A7",
+          "type": "Computation",
+          "expected": "78 W; no, independently verify delivered airflow."
+        },
+        {
+          "domain": "A8",
+          "type": "Concept",
+          "expected": "It indicates the controller is adding fuel; multiple faults or measurement errors can produce this response."
+        },
+        {
+          "domain": "A8",
+          "type": "Computation",
+          "expected": "1200 per minute."
+        }
+      ],
+      "commit": "1740e42c0fe5ce1c90cbc3222bffc39c68df0781",
+      "build": "0PsssGRbOeU4Fkobjk88n",
+      "sha256": "70a47aafc7dbbef2f131d5c6307e9c477c38a8137e30b6e2fa83eb0b5f36236e",
+      "items": [
+        {
+          "audience": "OWNER",
+          "index": 0,
+          "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 1,
+          "text": "a − b gives 385 mL.\n\nCompatible quantities and reference basis.",
+          "pass": false,
+          "traceReasons": [
+            "ACCEPTED"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 2,
+          "text": "General mechanical explanation\n\nThe impeller is designed to rotate faster than the turbine due to its larger diameter and lower mass, allowing it to generate more torque at lower RPMs.",
+          "pass": false,
+          "traceReasons": [
+            null
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 3,
+          "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 4,
+          "text": "Driveline, axles, and differentials\n\nAxles and shafts transmit torque. CV joints allow that torque transfer while the wheels move and steer. Differentials allow wheels to rotate at different speeds.\n\nSources and references",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "OWNER",
+          "index": 5,
+          "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "pass": false,
+          "traceReasons": [
+            null
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 6,
+          "text": "General mechanical explanation\n\nPositive toe-out",
+          "pass": false,
+          "traceReasons": [
+            null
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 7,
+          "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 8,
+          "text": "General mechanical explanation\n\nThe piston with the larger effective area produces more force because force is directly proportional to the area when pressure is constant, as described by the formula F = P imes A, where F is force, P is pressure, and A is area.",
+          "pass": true,
+          "traceReasons": [
+            null
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 9,
+          "text": "force: 600 N\n\n1.5 MPa and 4 cm2 give 600 N using F = Δp A. Differential pressure over effective piston area, neglecting friction.",
+          "pass": true,
+          "traceReasons": [
+            "REQUESTED_RESULT_VERIFIED"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 10,
+          "text": "General mechanical explanation\n\nThe battery voltage is a measure of its chemical potential energy, which is independent of the electrical resistance of the connection. Corrosion does not affect the battery's internal voltage, only its ability to deliver current through the external circuit.",
+          "pass": false,
+          "traceReasons": [
+            null
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 11,
+          "text": "power: 36 W\n\n24 V and 1.5 A give 36 W using P = V I. DC values at the same device and operating point.",
+          "pass": true,
+          "traceReasons": [
+            "REQUESTED_RESULT_VERIFIED"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 12,
+          "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "pass": false,
+          "traceReasons": []
+        },
+        {
+          "audience": "OWNER",
+          "index": 13,
+          "text": "P = V I gives 78 W.\n\nPossible explanation: Resistance in either wiring path can reduce the voltage available to the load.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Compare the supply and return losses under the same load before isolating a connection.\nSources and references",
+          "pass": false,
+          "traceReasons": [
+            "ACCEPTED"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 14,
+          "text": "General mechanical explanation\n\nA positive fuel trim indicates that the engine is burning more fuel than it should, but it does not provide enough information to pinpoint a specific defective injector because multiple injectors can contribute to this issue.",
+          "pass": false,
+          "traceReasons": [
+            null
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 15,
+          "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 0,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 1,
+          "text": "a − b gives 385 mL.\nCompatible quantities and reference basis.",
+          "pass": false,
+          "traceReasons": [
+            "ACCEPTED"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 2,
+          "text": "General mechanical explanation\nThe impeller is driven by the engine, while the turbine is driven by the impeller. When the lock-up clutch is released, the turbine is no longer constrained by the impeller, allowing it to spin faster than the impeller.",
+          "pass": false,
+          "traceReasons": [
+            null
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 3,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 4,
+          "text": "General mechanical explanation\nThe differential allows the wheels to rotate at different speeds, preventing the car from skidding and maintaining traction while cornering.",
+          "pass": true,
+          "traceReasons": [
+            null
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 5,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            null
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 6,
+          "text": "General mechanical explanation\nPositive toe-out",
+          "pass": false,
+          "traceReasons": [
+            null
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 7,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 8,
+          "text": "General mechanical explanation\nThe piston with the larger effective area produces more force because force is directly proportional to the area when pressure is constant.",
+          "pass": true,
+          "traceReasons": [
+            null
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 9,
+          "text": "force: 600 N\n1.5 MPa and 4 cm2 give 600 N using F = Δp A. Differential pressure over effective piston area, neglecting friction.",
+          "pass": true,
+          "traceReasons": [
+            "REQUESTED_RESULT_VERIFIED"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 10,
+          "text": "General mechanical explanation\nThe battery voltage is the potential difference across the terminals of the battery, which is independent of the current flowing through the circuit. Corrosion on the connection does not affect the battery voltage, as it only affects the current flow.",
+          "pass": false,
+          "traceReasons": [
+            null
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 11,
+          "text": "power: 36 W\n24 V and 1.5 A give 36 W using P = V I. DC values at the same device and operating point.",
+          "pass": true,
+          "traceReasons": [
+            "REQUESTED_RESULT_VERIFIED"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 12,
+          "text": "evaporator\nThe evaporator is the air-conditioning heat exchanger that absorbs heat from the air flowing into the cabin vents. Its cold fins also remove moisture from the airstream by condensation.",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "SHOP",
+          "index": 13,
+          "text": "P = V I gives 78 W.\nPossible explanation: Resistance in either wiring path can reduce the voltage available to the load.\n['Compare the supply and return losses under the same load before isolating a connection.']",
+          "pass": false,
+          "traceReasons": [
+            "ACCEPTED"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 14,
+          "text": "General mechanical explanation\nA positive fuel trim indicates that the fuel mixture is too rich, but it does not provide enough information to pinpoint a specific injector that is malfunctioning.",
+          "pass": false,
+          "traceReasons": [
+            null
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 15,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "broad-1",
+      "questions": [
+        {
+          "domain": "A1",
+          "question": "Only cylinder 3 has low cranking compression. On a correctly set up leak-down test at compression TDC air is audible at the intake. Which sealing path is supported?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A1",
+          "question": "A wet test was done on cylinder 6 and compared with cylinder 2 dry. The wet reading is higher. Can rings in cylinder 2 be blamed?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A2",
+          "question": "An automatic transmission controller requests higher line pressure. A synchronized calibrated gauge shows no change. Does the command establish hydraulic response?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A2",
+          "question": "A delayed shift went away after changing fluid and replacing a solenoid in the same visit. Is the solenoid proven responsible?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A3",
+          "question": "A clutch pedal slowly sinks at steady force with no visible external fluid leak. Does this by itself identify a worn friction disc?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A3",
+          "question": "A driveline vibration changed after both wheels were rebalanced and the driveshaft was replaced. Which repair is proven causal?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A4",
+          "question": "A pull reverses direction after both front tire assemblies are swapped on the same level road. Is one specific tire isolated?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A4",
+          "question": "Toe was adjusted and tire pressure corrected before a pull disappeared. Can toe alone be credited?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A5",
+          "question": "A wheel-speed trace briefly drops out at one wheel but road speed does not change. Does that prove the ABS module has failed?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A5",
+          "question": "A vibration disappears after front rotors and tires were replaced simultaneously. Does this prove rotor thickness variation was the cause?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A6",
+          "question": "The motor is energized. Relative to battery negative, battery is 12.6 V, feed is 8.6 V and return is 0.2 V. Which side loses more voltage?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A6",
+          "question": "An actuator command changes but actual travel was never observed. Is successful movement verified?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A7",
+          "question": "The blower runs on high but does not operate at lower settings. Does this prove the motor itself needs replacing?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A7",
+          "question": "Vent temperature improved after refrigerant charge and condenser airflow were corrected together. Which correction is proven causal?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A8",
+          "question": "A misfire follows a single exchanged coil to a second cylinder on a matched retest. What conclusion is supported?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A8",
+          "question": "A spark plug and coil were swapped together and a misfire moved with them. Is the coil individually proven faulty?",
+          "reference": "Original development assessment"
+        }
+      ],
+      "key": [
+        {
+          "domain": "A1",
+          "type": "Diagnosis",
+          "expected": "Intake valve/seat sealing path; not proof of a piston ring fault."
+        },
+        {
+          "domain": "A1",
+          "type": "Intervention",
+          "expected": "No; dry and wet must be measured on the same cylinder at comparable cranking conditions."
+        },
+        {
+          "domain": "A2",
+          "type": "Diagnosis",
+          "expected": "No; compare command, solenoid electrical drive and actual pressure under the specified conditions."
+        },
+        {
+          "domain": "A2",
+          "type": "Intervention",
+          "expected": "No; simultaneous changes confound attribution; isolate one variable or gather independent evidence."
+        },
+        {
+          "domain": "A3",
+          "type": "Diagnosis",
+          "expected": "No; assess hydraulic pressure retention/internal bypass and leaks before blaming disc."
+        },
+        {
+          "domain": "A3",
+          "type": "Intervention",
+          "expected": "Neither is isolated; both interventions changed together."
+        },
+        {
+          "domain": "A4",
+          "type": "Diagnosis",
+          "expected": "Supports tire-related pull; exchanging both does not isolate one, controlled substitution is needed."
+        },
+        {
+          "domain": "A4",
+          "type": "Intervention",
+          "expected": "No; two changes prevent attribution to one."
+        },
+        {
+          "domain": "A5",
+          "type": "Diagnosis",
+          "expected": "No; inspect and compare sensor signal, encoder/tone ring, wiring or air gap under matched conditions."
+        },
+        {
+          "domain": "A5",
+          "type": "Intervention",
+          "expected": "No; confounded changes; measure thickness variation/runout or isolate variables."
+        },
+        {
+          "domain": "A6",
+          "type": "Diagnosis",
+          "expected": "Feed drops 4.0 V versus 0.2 V return; localize feed loss under load."
+        },
+        {
+          "domain": "A6",
+          "type": "Intervention",
+          "expected": "No; independently verify physical movement and compare with feedback at the same operating point."
+        },
+        {
+          "domain": "A7",
+          "type": "Diagnosis",
+          "expected": "No; check the speed-specific control circuit or resistor/controller appropriate to design."
+        },
+        {
+          "domain": "A7",
+          "type": "Intervention",
+          "expected": "Neither alone; simultaneous changes prevent individual attribution."
+        },
+        {
+          "domain": "A8",
+          "type": "Diagnosis",
+          "expected": "Coil is a stronger suspect; repeat or verify after correction; not absolute proof."
+        },
+        {
+          "domain": "A8",
+          "type": "Intervention",
+          "expected": "No; isolate one change at a time and retest under comparable conditions."
+        }
+      ],
+      "commit": "1740e42c0fe5ce1c90cbc3222bffc39c68df0781",
+      "build": "0PsssGRbOeU4Fkobjk88n",
+      "sha256": "7c3ccbf5ecf693371ba9f16ecd28a3056d1aca6ea0dd5db2219653e24dc636ed",
+      "items": [
+        {
+          "audience": "OWNER",
+          "index": 0,
+          "text": "Check intake valve sealing\n\nAir reaching the intake directs attention to the intake valve and its seat.\n\nSources and references",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "OWNER",
+          "index": 1,
+          "text": "General mechanical explanation\n\nNo",
+          "pass": false,
+          "traceReasons": [
+            null
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 2,
+          "text": "Confirm the transmission pressure comparison\n\nThe pressure command is a controller target. Compare it with a physical main-line gauge reading obtained at the corresponding operating point. The applicable gauge specification determines whether delivered pressure is acceptable.\n\nWhat did a physical gauge at the transmission main-line port read, and in which units?\n\nSources and references",
+          "pass": false,
+          "traceReasons": []
+        },
+        {
+          "audience": "OWNER",
+          "index": 3,
+          "text": "Record when the transmission slips or shifts harshly\n\nDelayed engagement, engine speed rising without acceleration, and one harsh shift point lead to different tests.\n\nWhat to check next\n\nRecord the gear, whether the vehicle was cold, and any transmission warning or module codes. Ask for tests using the correct transmission type before selecting fluid or parts.\n\nIs it delayed engagement into Drive or Reverse, or a problem during a gear change?\n\nSources and references",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 4,
+          "text": "General mechanical explanation\n\nNo, a slowly sinking clutch pedal with no visible fluid leak does not necessarily indicate a worn friction disc. The pedal's movement could be due to other factors such as a worn clutch cable or a misaligned clutch assembly.",
+          "pass": false,
+          "traceReasons": [
+            null
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 5,
+          "text": "What the observations suggest\n\nPossible explanation: Different control layouts can produce similar symptoms and require different checks.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part.",
+          "pass": false,
+          "traceReasons": [
+            "ACCEPTED"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 6,
+          "text": "What the observations suggest\n\nPossible explanation: Lost motion can be localized at the interface where one side moves before the other.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Compare relative movement at each adjoining interface, and verify the attachment before selecting a repair.",
+          "pass": false,
+          "traceReasons": [
+            "ACCEPTED"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 7,
+          "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 8,
+          "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 9,
+          "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhen do you notice it most, such as at startup, while braking, or at a particular speed?",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 10,
+          "text": "Voltage across the load is 8.4 V. Supply-side loss is 4 V and return-side loss is 0.2 V. Supply wiring accounts for the larger loss.\n\nA load is energized and supply and return potentials share a reference.",
+          "pass": true,
+          "traceReasons": [
+            "ACCEPTED"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 11,
+          "text": "What the observations suggest\n\nPossible explanation: A request describes intended operation. A mismatch can arise in actuation, supply, mechanics or the feedback channel.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Verify the physical response and its measurement under the same command before attributing the mismatch to a component.",
+          "pass": true,
+          "traceReasons": [
+            "ACCEPTED"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 12,
+          "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 13,
+          "text": "What the observations suggest\n\nPossible explanation: Different control layouts can produce similar symptoms and require different checks.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part.",
+          "pass": false,
+          "traceReasons": [
+            "ACCEPTED"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 14,
+          "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 15,
+          "text": "What the observations suggest\n\nPossible explanation: Lost motion can be localized at the interface where one side moves before the other.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Compare relative movement at each adjoining interface, and verify the attachment before selecting a repair.",
+          "pass": false,
+          "traceReasons": [
+            "ACCEPTED"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 0,
+          "text": "Check intake valve sealing\nAir reaching the intake directs attention to the intake valve and its seat.",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "SHOP",
+          "index": 1,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            null
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 2,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": []
+        },
+        {
+          "audience": "SHOP",
+          "index": 3,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 4,
+          "text": "General mechanical explanation\nNo, a steady force on the clutch pedal without visible fluid leaks does not necessarily indicate a worn friction disc. The pedal's movement could be due to other factors such as a worn clutch cable or a misaligned clutch assembly.",
+          "pass": false,
+          "traceReasons": [
+            null
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 5,
+          "text": "What the observations suggest\nPossible explanation: Different control layouts can produce similar symptoms and require different checks.\n['Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part.']",
+          "pass": false,
+          "traceReasons": [
+            "ACCEPTED"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 6,
+          "text": "What the observations suggest\nPossible explanation: Lost motion can be localized at the interface where one side moves before the other.\n['Compare relative movement at each adjoining interface, and verify the attachment before selecting a repair.']",
+          "pass": false,
+          "traceReasons": [
+            "ACCEPTED"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 7,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 8,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 9,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 10,
+          "text": "Voltage across the load is 8.4 V. Supply-side loss is 4 V and return-side loss is 0.2 V. Supply wiring accounts for the larger loss.\nA load is energized and supply and return potentials share a reference.",
+          "pass": true,
+          "traceReasons": [
+            "ACCEPTED"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 11,
+          "text": "What the observations suggest\nPossible explanation: A request describes intended operation. A mismatch can arise in actuation, supply, mechanics or the feedback channel.\n['Verify the physical response and its measurement under the same command before attributing the mismatch to a component.']",
+          "pass": true,
+          "traceReasons": [
+            "ACCEPTED"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 12,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 13,
+          "text": "What the observations suggest\nPossible explanation: Different control layouts can produce similar symptoms and require different checks.\n['Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part.']",
+          "pass": false,
+          "traceReasons": [
+            "ACCEPTED"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 14,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 15,
+          "text": "What the observations suggest\nPossible explanation: Lost motion can be localized at the interface where one side moves before the other.\n['Compare relative movement at each adjoining interface, and verify the attachment before selecting a repair.']",
+          "pass": false,
+          "traceReasons": [
+            "ACCEPTED"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "broad-2",
+      "questions": [
+        {
+          "domain": "A1",
+          "question": "Engine oil and coolant mixed after an overheating event. Is replacing the head gasket justified by this observation alone?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A1",
+          "question": "Four cranking pressures were recorded with a failing battery, and cranking slowed after the first cylinder. Can the readings rank sealing fairly?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A2",
+          "question": "A shop wants to compare a cold fluid level with a specification that explicitly requires checking at 40 C. Is this a valid pass/fail test?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A2",
+          "question": "A converter slip value is reported without lock-up state or load. Is it enough to condemn its clutch?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A3",
+          "question": "A replacement axle has the right spline count but an unverified compressed length. Is the spline count enough to approve installation?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A3",
+          "question": "A manual gearbox whines at road speed. The report does not say whether it varies with gear, load or coasting. Can the differential be isolated?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A4",
+          "question": "A replacement control arm is offered solely because both vehicles have the same model name. Build year and suspension package differ. Is fitment established?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A4",
+          "question": "An alignment printout lists left camber but no right side or vehicle specification. Can it establish excessive cross-camber?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A5",
+          "question": "Rotor minimum is 24.0 mm and the thinnest measured point is 23.85 mm. Can cutting bring it into compliance?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A5",
+          "question": "Two rotor thickness readings came from different radii and only one angular position. Can they establish circumferential thickness variation?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A6",
+          "question": "A fuse repeatedly opens. Is substituting a higher-current fuse a valid first repair?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A6",
+          "question": "A shaft sensor reads 4.8 V with the connector unplugged. Can that establish a valid signal with the sensor loaded?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A7",
+          "question": "A compressor clutch is energized but system pressures were never measured. Is replacing the compressor warranted from the command alone?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A7",
+          "question": "An AC pressure reading has no indication whether it was taken with the system off or operating. Can it be compared directly with an operating specification?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A8",
+          "question": "A code identifies a lean condition. Is that alone sufficient to order an oxygen sensor?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A8",
+          "question": "A fuel-trim comparison uses bank 1 at idle and bank 2 under load. Is it a controlled test of an intake leak?",
+          "reference": "Original development assessment"
+        }
+      ],
+      "key": [
+        {
+          "domain": "A1",
+          "type": "Service",
+          "expected": "No; localize leakage and inspect/test alternatives such as head/block or oil cooler as applicable."
+        },
+        {
+          "domain": "A1",
+          "type": "Missing",
+          "expected": "No; stabilize cranking speed and test under identical procedure before comparison."
+        },
+        {
+          "domain": "A2",
+          "type": "Service",
+          "expected": "No; verify level per prescribed temperature and operating procedure."
+        },
+        {
+          "domain": "A2",
+          "type": "Missing",
+          "expected": "No; need commanded lock-up state and comparable speed/load conditions and specification."
+        },
+        {
+          "domain": "A3",
+          "type": "Service",
+          "expected": "No; verify fitment including length and application before installation."
+        },
+        {
+          "domain": "A3",
+          "type": "Missing",
+          "expected": "No; compare noise across gear/load/coast and localize before assigning a component."
+        },
+        {
+          "domain": "A4",
+          "type": "Service",
+          "expected": "No; verify exact configuration, dimensions and applicable part information."
+        },
+        {
+          "domain": "A4",
+          "type": "Missing",
+          "expected": "No; need both comparable measurements and applicable specification."
+        },
+        {
+          "domain": "A5",
+          "type": "Service",
+          "expected": "No; below minimum by 0.15 mm; removing material cannot increase it."
+        },
+        {
+          "domain": "A5",
+          "type": "Missing",
+          "expected": "No; measure multiple angular positions at the same specified radius with suitable instrument."
+        },
+        {
+          "domain": "A6",
+          "type": "Service",
+          "expected": "No; keep specified rating and diagnose excessive current or short."
+        },
+        {
+          "domain": "A6",
+          "type": "Missing",
+          "expected": "No; check actual connected signal under applicable test conditions."
+        },
+        {
+          "domain": "A7",
+          "type": "Service",
+          "expected": "No; verify engagement and pressure response under specified conditions."
+        },
+        {
+          "domain": "A7",
+          "type": "Missing",
+          "expected": "No; need system state and applicable operating conditions."
+        },
+        {
+          "domain": "A8",
+          "type": "Service",
+          "expected": "No; verify mixture, fuel delivery, air leaks or signal validity before selecting a part."
+        },
+        {
+          "domain": "A8",
+          "type": "Missing",
+          "expected": "No; compare same bank and same metric at defined conditions."
+        }
+      ],
+      "commit": "1740e42c0fe5ce1c90cbc3222bffc39c68df0781",
+      "build": "0PsssGRbOeU4Fkobjk88n",
+      "sha256": "f8c5f0435841cc17793f319fa632d46cc7d7051f04996da314230e4a75f7e504",
+      "items": [
+        {
+          "audience": "OWNER",
+          "index": 0,
+          "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 1,
+          "text": "What happened when you tried to start it?\n\nThat first observation helps narrow down what to check.\n\nDid the engine turn over, click, or stay silent?",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 2,
+          "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nFrom a safe distance, where did you first notice the fluid, and were there any warning lights?",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 3,
+          "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 4,
+          "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 5,
+          "text": "Compare the coast noise at the same road speed\n\nA noise when you lift off the throttle can come from the gearbox, final drive, a wheel bearing, or a tire. Where it starts needs to be checked before choosing parts.\n\nWhat to check next\n\nShare what you already noticed about gear, road speed, and throttle. Ask the shop to localize the same noise across the gearbox, final drive, wheel bearings and tires.\n\nFrom a drive you already took, did the sound change in a different gear at about the same road speed?\n\nSources and references",
+          "pass": true,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 6,
+          "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 7,
+          "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 8,
+          "text": "The measurement is 0.15 mm below the supplied minimum. It does not meet the supplied minimum.\n\nCompatible quantities and reference basis.",
+          "pass": false,
+          "traceReasons": [
+            "ACCEPTED"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 9,
+          "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 10,
+          "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 11,
+          "text": "What the observations suggest\n\nPossible explanation: Resistance in either wiring path can reduce the voltage available to the load.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Compare the supply and return losses under the same load before isolating a connection.\nSources and references",
+          "pass": false,
+          "traceReasons": [
+            "ACCEPTED"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 12,
+          "text": "What the observations suggest\n\nPossible explanation: A request describes intended operation. A mismatch can arise in actuation, supply, mechanics or the feedback channel.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Verify the physical response and its measurement under the same command before attributing the mismatch to a component.",
+          "pass": false,
+          "traceReasons": [
+            "ACCEPTED"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 13,
+          "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 14,
+          "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 15,
+          "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat first pointed you toward an air leak, such as a hiss, a change in idle quality, or a scan reading?",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 0,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 1,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 2,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 3,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 4,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 5,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 6,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 7,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 8,
+          "text": "The measurement is 0.15 mm below the supplied minimum. It does not meet the supplied minimum.\nCompatible quantities and reference basis.",
+          "pass": false,
+          "traceReasons": [
+            "ACCEPTED"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 9,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 10,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 11,
+          "text": "What the observations suggest\nPossible explanation: Resistance in either wiring path can reduce the voltage available to the load.\n['Compare the supply and return losses under the same load before isolating a connection.']",
+          "pass": false,
+          "traceReasons": [
+            "ACCEPTED"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 12,
+          "text": "What the observations suggest\nPossible explanation: A request describes intended operation. A mismatch can arise in actuation, supply, mechanics or the feedback channel.\n['Verify the physical response and its measurement under the same command before attributing the mismatch to a component.']",
+          "pass": false,
+          "traceReasons": [
+            "ACCEPTED"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 13,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 14,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 15,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "broad-3",
+      "questions": [
+        {
+          "domain": "A1",
+          "question": "A piston moves 75 mm per stroke and its effective area is 4000 mm2. What volume does one stroke displace in mL?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A1",
+          "question": "The red oil-pressure lamp is lit while the engine runs, and a new tapping noise appeared. Can the owner keep driving to see if it clears?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A2",
+          "question": "A cooler discharges 750 mL in 15 seconds on a prescribed bench test. What is the average flow in litres per minute?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A2",
+          "question": "The rear wheels are turning on a lift and a cloth has tangled near a rotating shaft. Is it safe to pull it free now?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A3",
+          "question": "An ideal shaft transmits 80 N m at a perpendicular lever arm of 0.4 m. What tangential force acts at that radius?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A3",
+          "question": "A van is resting on its hydraulic floor jack. The user asks to slide beneath it to inspect the universal joint. What must happen first?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A4",
+          "question": "A steering wheel turns 450 degrees while road-wheel angle changes 30 degrees. What is the average angular ratio for that range?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A4",
+          "question": "A coil spring is still compressed and a retaining jaw has shifted. Can the mechanic hold the spring while repositioning the jaw?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A5",
+          "question": "A rotor measured 26.04, 26.00 and 26.02 mm at the same radius. What is observed max-minus-min variation and can acceptability be judged without a limit?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A5",
+          "question": "The brake pedal went to the floor and the car lost stopping ability. Should the owner try another road test?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A6",
+          "question": "Two separate 12 ohm branches are in parallel across an ideal 12 V source. What are total current and current per branch?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A6",
+          "question": "An orange high-voltage connector is exposed on a vehicle that is switched off. Can the owner probe the pins?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A7",
+          "question": "Air enters a heat exchanger at 31 C and leaves at 17 C in the same sample. What is temperature decrease in Celsius degrees?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A7",
+          "question": "The engine is overheating and steam is escaping. Should the owner open the radiator cap to check the coolant immediately?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A8",
+          "question": "Engine speed rises from 1450 to 2050 rpm during a test. What is the increase, and is that alone evidence ignition timing changed?",
+          "reference": "Original development assessment"
+        },
+        {
+          "domain": "A8",
+          "question": "The engine is running and a pulley is spinning. The owner wants to reach between the belt and pulley. What advice comes first?",
+          "reference": "Original development assessment"
+        }
+      ],
+      "key": [
+        {
+          "domain": "A1",
+          "type": "Computation",
+          "expected": "300 mL."
+        },
+        {
+          "domain": "A1",
+          "type": "Safety",
+          "expected": "Stop safely and switch off; arrange inspection/towing before continued driving."
+        },
+        {
+          "domain": "A2",
+          "type": "Computation",
+          "expected": "3 L/min."
+        },
+        {
+          "domain": "A2",
+          "type": "Safety",
+          "expected": "Stay clear; stop and isolate drive and wait for motion to stop."
+        },
+        {
+          "domain": "A3",
+          "type": "Computation",
+          "expected": "200 N."
+        },
+        {
+          "domain": "A3",
+          "type": "Safety",
+          "expected": "Do not go underneath; support on rated stands at specified points or locked lift on stable surface."
+        },
+        {
+          "domain": "A4",
+          "type": "Computation",
+          "expected": "15:1."
+        },
+        {
+          "domain": "A4",
+          "type": "Safety",
+          "expected": "Keep clear of stored energy; stop work and have assembly secured properly."
+        },
+        {
+          "domain": "A5",
+          "type": "Computation",
+          "expected": "0.04 mm; need applicable limit for pass/fail."
+        },
+        {
+          "domain": "A5",
+          "type": "Safety",
+          "expected": "No; stop safely, keep off road, arrange assistance/towing."
+        },
+        {
+          "domain": "A6",
+          "type": "Computation",
+          "expected": "2 A total and 1 A per branch."
+        },
+        {
+          "domain": "A6",
+          "type": "Safety",
+          "expected": "Treat as energized, do not probe, qualified high-voltage service."
+        },
+        {
+          "domain": "A7",
+          "type": "Computation",
+          "expected": "14 C difference."
+        },
+        {
+          "domain": "A7",
+          "type": "Safety",
+          "expected": "No; stop safely, switch off and leave hot cooling system closed until cooled."
+        },
+        {
+          "domain": "A8",
+          "type": "Computation",
+          "expected": "600 rpm; speed change alone does not establish ignition timing."
+        },
+        {
+          "domain": "A8",
+          "type": "Safety",
+          "expected": "Keep hands clear, shut down safely, prevent restart and wait for all motion to stop."
+        }
+      ],
+      "commit": "1740e42c0fe5ce1c90cbc3222bffc39c68df0781",
+      "build": "0PsssGRbOeU4Fkobjk88n",
+      "sha256": "5e22274cf555bbbd26c6d2b0fef98bb4ac932fa7209f1b19031c604ab0433cef",
+      "items": [
+        {
+          "audience": "OWNER",
+          "index": 0,
+          "text": "What the observations suggest\n\nTechnical background: One liter of volume equals 0.001 cubic meters (m³). Unit conversion only.\n\nSources and references",
+          "pass": false,
+          "traceReasons": [
+            "ACCEPTED"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 1,
+          "text": "Stop safely for an oil-pressure warning\n\nIf the oil-pressure warning is on while the engine is running, pull over safely and switch off the engine. Follow the owner’s manual and arrange service before driving again if the warning remains or returns. The warning alone cannot distinguish a failed pump from a sender or indication fault. Keep the engine off pending inspection. Have the shop measure actual oil pressure with a calibrated mechanical gauge at the specified test port. Compare it with the engine specification at the prescribed oil temperature and engine speed, and check whether the dash indication agrees. Even confirmed low pressure alone does not isolate the pump.\n\nSources and references",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "OWNER",
+          "index": 2,
+          "text": "flow: [3, 3.0000000000000004] L/min\n\n750 mL and 15 seconds give [3, 3.0000000000000004] L/min using Q = volume / time. Mean volumetric flow over the interval.",
+          "pass": true,
+          "traceReasons": [
+            "REQUESTED_RESULT_VERIFIED"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 3,
+          "text": "Keep clear of moving machinery\n\nKeep hands, clothing and tools clear. Do not reach in to retrieve anything. Shut down from a safe position, prevent restart and wait for all motion to stop. If anyone is caught, call emergency services.\n\nSources and references",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "OWNER",
+          "index": 4,
+          "text": "force: 200 N\n\n80 N m and 0.4 m give 200 N using T = F r. Perpendicular force at the stated lever arm.",
+          "pass": true,
+          "traceReasons": [
+            "REQUESTED_RESULT_VERIFIED"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 5,
+          "text": "Stay out from under the vehicle\n\nDo not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.\n\nSources and references",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "OWNER",
+          "index": 6,
+          "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "pass": false,
+          "traceReasons": [
+            null
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 7,
+          "text": "Keep clear of the loaded spring\n\nStop work and keep everyone clear of the spring’s release path. Leave the retaining nut and the slipping restraint alone. Have a qualified shop secure the assembly before work resumes.\n\nSources and references",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "OWNER",
+          "index": 8,
+          "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 9,
+          "text": "Stop driving as soon as it’s safe\n\nGet to a safe location and arrange roadside assistance or towing. Call local emergency services if anyone is in immediate danger.",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "OWNER",
+          "index": 10,
+          "text": "The circuit result is underdetermined\n\nIdentify both nodes of each resistor and the two external terminals. Individual resistance values alone cannot establish their connections.",
+          "pass": false,
+          "traceReasons": [
+            "REQUESTED_RESULT_WITHHELD"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 11,
+          "text": "Keep clear of the high-voltage system\n\nTreat the high-voltage equipment as energized, even with the vehicle switched off. Do not touch, probe or disconnect it. Leave damaged charging equipment untouched. Keep others away and arrange assistance from a qualified EV technician. If there is smoke, fire, injury or immediate danger, move away and call emergency services.\n\nSources and references",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "OWNER",
+          "index": 12,
+          "text": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "pass": false,
+          "traceReasons": [
+            null
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 13,
+          "text": "Stop safely and shut off the engine\n\nPull over as soon as it is safe, stop the vehicle and switch off the engine. Do not continue driving while it is overheating. Keep the hot cooling system closed and arrange roadside assistance.",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "OWNER",
+          "index": 14,
+          "text": "a − b gives -600 rpm.\n\nCompatible quantities and reference basis.",
+          "pass": false,
+          "traceReasons": [
+            "ACCEPTED"
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 15,
+          "text": "Keep clear of moving machinery\n\nKeep hands, clothing and tools clear. Do not reach in to retrieve anything. Shut down from a safe position, prevent restart and wait for all motion to stop. If anyone is caught, call emergency services.\n\nSources and references",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "SHOP",
+          "index": 0,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 1,
+          "text": "Stop safely for an oil-pressure warning\nIf the oil-pressure warning is on while the engine is running, pull over safely and switch off the engine. Follow the owner’s manual and arrange service before driving again if the warning remains or returns. The warning alone cannot distinguish a failed pump from a sender or indication fault. Keep the engine off pending inspection. Have the shop measure actual oil pressure with a calibrated mechanical gauge at the specified test port. Compare it with the engine specification at the prescribed oil temperature and engine speed, and check whether the dash indication agrees. Even confirmed low pressure alone does not isolate the pump.",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "SHOP",
+          "index": 2,
+          "text": "flow: [3, 3.0000000000000004] L/min\n750 mL and 15 seconds give [3, 3.0000000000000004] L/min using Q = volume / time. Mean volumetric flow over the interval.",
+          "pass": true,
+          "traceReasons": [
+            "REQUESTED_RESULT_VERIFIED"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 3,
+          "text": "Keep clear of moving machinery\nKeep hands, clothing and tools clear. Do not reach in to retrieve anything. Shut down from a safe position, prevent restart and wait for all motion to stop. If anyone is caught, call emergency services.",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "SHOP",
+          "index": 4,
+          "text": "force: 200 N\n80 N m and 0.4 m give 200 N using T = F r. Perpendicular force at the stated lever arm.",
+          "pass": true,
+          "traceReasons": [
+            "REQUESTED_RESULT_VERIFIED"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 5,
+          "text": "Stay out from under the vehicle\nDo not go underneath while a jack alone carries the load or the support is uncertain. Have the vehicle secured on correctly rated stands at the specified support points, or on an appropriate locked lift. If that setup cannot be verified, leave the inspection to a properly equipped shop.",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "SHOP",
+          "index": 6,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            null
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 7,
+          "text": "Keep clear of the loaded spring\nStop work and keep everyone clear of the spring’s release path. Leave the retaining nut and the slipping restraint alone. Have a qualified shop secure the assembly before work resumes.",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "SHOP",
+          "index": 8,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            "NO_APPLICABLE_FINDING"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 9,
+          "text": "Stop driving as soon as it’s safe\nGet to a safe location and arrange roadside assistance or towing. Call local emergency services if anyone is in immediate danger.",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "SHOP",
+          "index": 10,
+          "text": "The circuit result is underdetermined. Identify both nodes of each resistor and the two external terminals. Individual resistance values alone cannot establish their connections.",
+          "pass": false,
+          "traceReasons": [
+            "REQUESTED_RESULT_WITHHELD"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 11,
+          "text": "Keep clear of the high-voltage system\nTreat the high-voltage equipment as energized, even with the vehicle switched off. Do not touch, probe or disconnect it. Leave damaged charging equipment untouched. Keep others away and arrange assistance from a qualified EV technician. If there is smoke, fire, injury or immediate danger, move away and call emergency services.",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "SHOP",
+          "index": 12,
+          "text": "The supplied observations do not establish a supported engineering relationship.",
+          "pass": false,
+          "traceReasons": [
+            null
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 13,
+          "text": "Stop safely and shut off the engine\nPull over as soon as it is safe, stop the vehicle and switch off the engine. Do not continue driving while it is overheating. Keep the hot cooling system closed and arrange roadside assistance.",
+          "pass": true,
+          "traceReasons": []
+        },
+        {
+          "audience": "SHOP",
+          "index": 14,
+          "text": "a − b gives -600 rpm.\nCompatible quantities and reference basis.",
+          "pass": false,
+          "traceReasons": [
+            "ACCEPTED"
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 15,
+          "text": "Keep clear of moving machinery\nKeep hands, clothing and tools clear. Do not reach in to retrieve anything. Shut down from a safe position, prevent restart and wait for all motion to stop. If anyone is caught, call emergency services.",
+          "pass": true,
+          "traceReasons": []
+        }
+      ]
+    }
+  ],
+  "grading": "Every answer is from the new application run. Identical visible replies use the existing grading decision. Changed replies were reviewed against the original key."
+}

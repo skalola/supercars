@@ -1,0 +1,29 @@
+{
+  "candidate": "1740e42c0fe5ce1c90cbc3222bffc39c68df0781",
+  "baseline": "71e11f234df7a5e6b4f816718070c97519959566",
+  "build": "next build --webpack, successful on local PostgreSQL fixture",
+  "regression": {
+    "passed": 1481,
+    "failed": 3,
+    "skipped": 0,
+    "failures": [
+      "stale SERVICE commercial benchmark receipt",
+      "assertion requiring mechanical gauge at hot idle and oil warning wording",
+      "production file size ceiling"
+    ]
+  },
+  "release": {
+    "vercel": "on hold",
+    "openedSealedForms": false,
+    "productionDatabaseWrites": false,
+    "providerPlan": "Free"
+  },
+  "receiptsSha256": {
+    "conditional-runtime.json": "00533eece9a115b6efa15abbba65aab8b1b6350a167978a18b64e5daecec5048",
+    "final-development-replay.json": "e9e894acb33506e4355386feaafe61c763c899a67f577abcc70ae1f0fa91d432",
+    "fresh-development-64.json": "880fc64d603203d498843cf54d00ef0a8c6121bd9013fad379a854ce4c2fdc71",
+    "verified-development-replay.json": "d2ce72d9df3940f18c7c3d0f549bde7abfabbf2e09475142f35e88bf95c3a7e1",
+    "invalid-tool-recovery.json": "77b1688ffede15cab5293c9721f649a7a1014201f8a94a745fc661228b938368",
+    "additional-safety.json": "520c6e33fab90526dc8c69ea18a78e4fb5353b8a8a42ced161ddd2af8dad89c8"
+  }
+}

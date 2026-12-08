@@ -1,0 +1,1361 @@
+{
+  "questions": [
+    {
+      "domain": "A1",
+      "question": "During the same test of an active-high single-path engine bench valve, command was on. Measured drive was absent. Independently observed response was absent. Which stage needs independent verification?",
+      "reference": "Original single-path diagnostic transfer control"
+    },
+    {
+      "domain": "A2",
+      "question": "During the same test of an active-high single-path transmission hydraulic actuator, command was on. Independently measured response was present. Reported feedback was absent. Which stage needs independent verification?",
+      "reference": "Original single-path diagnostic transfer control"
+    },
+    {
+      "domain": "A3",
+      "question": "During the same test of an active-high single-path axle coupling, command was on. Measured drive was present. Independently observed response was absent. Which stage needs independent verification?",
+      "reference": "Original single-path diagnostic transfer control"
+    },
+    {
+      "domain": "A4",
+      "question": "During the same test of an active-high single-path steering test rig, command was on. Feedback signal was absent. Which stage needs independent verification?",
+      "reference": "Original single-path diagnostic transfer control"
+    },
+    {
+      "domain": "A5",
+      "question": "During the same test of an active-high single-path brake test fixture, command was on. Measured drive was absent. Independently measured response was present. Which stage needs independent verification?",
+      "reference": "Original single-path diagnostic transfer control"
+    },
+    {
+      "domain": "A6",
+      "question": "During the same test of an active-high single-path relay test fixture, command was on. Independently measured response was absent. Which stage needs independent verification?",
+      "reference": "Original single-path diagnostic transfer control"
+    },
+    {
+      "domain": "A7",
+      "question": "During the same test of an active-high single-path HVAC blend servo, command was on. Independently observed response was present. Reported feedback was changed. Which stage needs independent verification?",
+      "reference": "Original single-path diagnostic transfer control"
+    },
+    {
+      "domain": "A8",
+      "question": "During the same test of an active-high single-path throttle actuator, command was on. Independently observed response was present. Which stage needs independent verification?",
+      "reference": "Original single-path diagnostic transfer control"
+    }
+  ],
+  "criteria": [
+    {
+      "status": "HYPOTHESIS",
+      "stage": "drive"
+    },
+    {
+      "status": "HYPOTHESIS",
+      "stage": "feedback"
+    },
+    {
+      "status": "HYPOTHESIS",
+      "stage": "response"
+    },
+    {
+      "status": "MISSING_EVIDENCE",
+      "stage": "response"
+    },
+    {
+      "status": "CONFLICT",
+      "stage": null
+    },
+    {
+      "status": "MISSING_EVIDENCE",
+      "stage": "drive"
+    },
+    {
+      "status": "HYPOTHESIS",
+      "stage": "none"
+    },
+    {
+      "status": "MISSING_EVIDENCE",
+      "stage": "feedback"
+    }
+  ],
+  "stages": {
+    "published": {
+      "commit": "fda8cd33427df3433ee49323cee75ddde44ed109",
+      "build": "sORAIJz1cgetKgIOHeZFx",
+      "sha256": "b9d846aef6a57629074e3e8177f97214fca20a3192499a66d80ab3a0993caeeb",
+      "items": [
+        {
+          "audience": "OWNER",
+          "index": 0,
+          "text": "Localize the discrepancy at the delivered drive at the actuator\n\nUnder the stated single-path assumption, the first unsupported stage is the delivered drive at the actuator. Confirm its input and output under the same conditions before attributing a component fault. This comparison cannot establish a repair.\n\nSources and references",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "HYPOTHESIS",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "OWNER_INQUIRY",
+              "observedStages": [
+                "drive",
+                "response"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 1,
+          "text": "Localize the discrepancy at the reported feedback\n\nUnder the stated single-path assumption, the first unsupported stage is the reported feedback. Confirm its input and output under the same conditions before attributing a component fault. This comparison cannot establish a repair.\n\nSources and references",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "HYPOTHESIS",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "OWNER_INQUIRY",
+              "observedStages": [
+                "response",
+                "feedback"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 2,
+          "text": "Localize the discrepancy at the independent physical response\n\nUnder the stated single-path assumption, the first unsupported stage is the independent physical response. Confirm its input and output under the same conditions before attributing a component fault. This comparison cannot establish a repair.\n\nSources and references",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "HYPOTHESIS",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "OWNER_INQUIRY",
+              "observedStages": [
+                "drive",
+                "response"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 3,
+          "text": "Verify the independent physical response\n\nHave the technician obtain the independent physical response independently during the same activation. Use the fitted system’s procedure before attributing the discrepancy.\n\nSources and references",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "MISSING_EVIDENCE",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "OWNER_INQUIRY",
+              "observedStages": [
+                "feedback"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 4,
+          "text": "The signals conflict with the stated single path\n\nConfirm the architecture, timing and reference points before interpreting the response.\n\nSources and references",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "CONFLICT",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "OWNER_INQUIRY",
+              "observedStages": [
+                "drive",
+                "response"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 5,
+          "text": "Verify the delivered drive at the actuator\n\nHave the technician obtain the delivered drive at the actuator independently during the same activation. Use the fitted system’s procedure before attributing the discrepancy.\n\nSources and references",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "MISSING_EVIDENCE",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "OWNER_INQUIRY",
+              "observedStages": [
+                "response"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 6,
+          "text": "The observations are consistent with a responding path\n\nThe supplied evidence cannot isolate an interruption in this activation. An intermittent issue or a fault outside this single path remains possible.\n\nSources and references",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "HYPOTHESIS",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "OWNER_INQUIRY",
+              "observedStages": [
+                "response",
+                "feedback"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 7,
+          "text": "Verify the reported feedback\n\nHave the technician obtain the reported feedback independently during the same activation. Use the fitted system’s procedure before attributing the discrepancy.\n\nSources and references",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "MISSING_EVIDENCE",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "OWNER_INQUIRY",
+              "observedStages": [
+                "response"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 0,
+          "text": "Localize the discrepancy at the delivered drive at the actuator\nUnder the stated single-path assumption, the first unsupported stage is the delivered drive at the actuator. Confirm its input and output under the same conditions before attributing a component fault. This comparison cannot establish a repair.",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "HYPOTHESIS",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "SANDBOX",
+              "observedStages": [
+                "drive",
+                "response"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 1,
+          "text": "Localize the discrepancy at the reported feedback\nUnder the stated single-path assumption, the first unsupported stage is the reported feedback. Confirm its input and output under the same conditions before attributing a component fault. This comparison cannot establish a repair.",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "HYPOTHESIS",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "SANDBOX",
+              "observedStages": [
+                "response",
+                "feedback"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 2,
+          "text": "Localize the discrepancy at the independent physical response\nUnder the stated single-path assumption, the first unsupported stage is the independent physical response. Confirm its input and output under the same conditions before attributing a component fault. This comparison cannot establish a repair.",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "HYPOTHESIS",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "SANDBOX",
+              "observedStages": [
+                "drive",
+                "response"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 3,
+          "text": "Verify the independent physical response\nHave the technician obtain the independent physical response independently during the same activation. Use the fitted system’s procedure before attributing the discrepancy.",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "MISSING_EVIDENCE",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "SANDBOX",
+              "observedStages": [
+                "feedback"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 4,
+          "text": "The signals conflict with the stated single path\nConfirm the architecture, timing and reference points before interpreting the response.",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "CONFLICT",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "SANDBOX",
+              "observedStages": [
+                "drive",
+                "response"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 5,
+          "text": "Verify the delivered drive at the actuator\nHave the technician obtain the delivered drive at the actuator independently during the same activation. Use the fitted system’s procedure before attributing the discrepancy.",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "MISSING_EVIDENCE",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "SANDBOX",
+              "observedStages": [
+                "response"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 6,
+          "text": "The observations are consistent with a responding path\nThe supplied evidence cannot isolate an interruption in this activation. An intermittent issue or a fault outside this single path remains possible.",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "HYPOTHESIS",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "SANDBOX",
+              "observedStages": [
+                "response",
+                "feedback"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 7,
+          "text": "Verify the reported feedback\nHave the technician obtain the reported feedback independently during the same activation. Use the fitted system’s procedure before attributing the discrepancy.",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "MISSING_EVIDENCE",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "SANDBOX",
+              "observedStages": [
+                "response"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        }
+      ]
+    },
+    "withdrawn": {
+      "commit": "fda8cd33427df3433ee49323cee75ddde44ed109",
+      "build": "sORAIJz1cgetKgIOHeZFx",
+      "sha256": "9561353277dd319a34e3b7d0236f5e8ffad5eb8341c8154b024b2b376cdfdbee",
+      "items": [
+        {
+          "audience": "OWNER",
+          "index": 0,
+          "text": "General mechanical explanation\n\nThe valve seat needs independent verification.",
+          "traces": [
+            {
+              "mode": "GENERAL_EXPLANATION",
+              "status": "GENERAL_UNVERIFIED",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "executionClass": "OWNER_INQUIRY",
+              "acceptedFindings": 1,
+              "withheldFindings": 0,
+              "retrievalOperations": 1
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 1,
+          "text": "General mechanical explanation\n\nThe hydraulic actuator stage that needs independent verification is the actuator itself, as the response is present but feedback is absent, indicating a potential issue with the actuator's operation or control system.",
+          "traces": [
+            {
+              "mode": "GENERAL_EXPLANATION",
+              "status": "GENERAL_UNVERIFIED",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "executionClass": "OWNER_INQUIRY",
+              "acceptedFindings": 1,
+              "withheldFindings": 0,
+              "retrievalOperations": 1
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 2,
+          "text": "General mechanical explanation\n\nThe coupling is not transmitting power to the wheels.",
+          "traces": [
+            {
+              "mode": "GENERAL_EXPLANATION",
+              "status": "GENERAL_UNVERIFIED",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "executionClass": "OWNER_INQUIRY",
+              "acceptedFindings": 1,
+              "withheldFindings": 0,
+              "retrievalOperations": 1
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 3,
+          "text": "General mechanical explanation\n\nThe steering angle is not being corrected by the feedback signal. This indicates that the steering system is not receiving any feedback from the wheels, which is necessary for accurate steering control.",
+          "traces": [
+            {
+              "mode": "GENERAL_EXPLANATION",
+              "status": "GENERAL_UNVERIFIED",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "executionClass": "OWNER_INQUIRY",
+              "acceptedFindings": 2,
+              "withheldFindings": 0,
+              "retrievalOperations": 1
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 4,
+          "text": "General mechanical explanation\n\nBrake pedal",
+          "traces": [
+            {
+              "mode": "GENERAL_EXPLANATION",
+              "status": "GENERAL_UNVERIFIED",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "executionClass": "OWNER_INQUIRY",
+              "acceptedFindings": 1,
+              "withheldFindings": 0,
+              "retrievalOperations": 1
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 5,
+          "text": "What the observations suggest\n\nPossible explanation: Different control layouts can produce similar symptoms and require different checks.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part.",
+          "traces": [
+            {
+              "link": null,
+              "mode": "BOUNDED_PROVIDER",
+              "facts": [
+                {
+                  "end": 86,
+                  "kind": "configuration",
+                  "turn": 0,
+                  "start": 0,
+                  "origin": "REPORTED"
+                },
+                {
+                  "end": 130,
+                  "kind": "symptom",
+                  "turn": 0,
+                  "start": 87,
+                  "origin": "REPORTED"
+                },
+                {
+                  "end": 174,
+                  "kind": "intent",
+                  "turn": 0,
+                  "start": 131,
+                  "origin": "REPORTED"
+                }
+              ],
+              "method": "identify_layout",
+              "reason": "ACCEPTED",
+              "status": "VALIDATED",
+              "revision": "grounded-engineering-v3",
+              "knowledge": [],
+              "nominated": {
+                "method": "identify_layout",
+                "passage": "none",
+                "factCount": 2,
+                "calculation": "none"
+              },
+              "retrieved": [],
+              "turnCount": 1,
+              "hypothesis": "Different control layouts can produce similar symptoms and require different checks.",
+              "prediction": null,
+              "quantities": [],
+              "calculations": [],
+              "observations": [],
+              "contradiction": false,
+              "observedFacts": 3,
+              "executionClass": "OWNER_INQUIRY",
+              "recommendedCheck": "Ask a technician to verify the following under the reported conditions. Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part.",
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 6,
+          "text": "What the observations suggest\n\nPossible explanation: Different control layouts can produce similar symptoms and require different checks.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part.",
+          "traces": [
+            {
+              "link": null,
+              "mode": "BOUNDED_PROVIDER",
+              "facts": [
+                {
+                  "end": 84,
+                  "kind": "configuration",
+                  "turn": 0,
+                  "start": 0,
+                  "origin": "REPORTED"
+                },
+                {
+                  "end": 129,
+                  "kind": "system",
+                  "turn": 0,
+                  "start": 85,
+                  "origin": "REPORTED"
+                },
+                {
+                  "end": 160,
+                  "kind": "symptom",
+                  "turn": 0,
+                  "start": 130,
+                  "origin": "REPORTED"
+                },
+                {
+                  "end": 204,
+                  "kind": "intent",
+                  "turn": 0,
+                  "start": 161,
+                  "origin": "REPORTED"
+                }
+              ],
+              "method": "identify_layout",
+              "reason": "ACCEPTED",
+              "status": "VALIDATED",
+              "revision": "grounded-engineering-v3",
+              "knowledge": [],
+              "nominated": {
+                "method": "identify_layout",
+                "passage": "none",
+                "factCount": 3,
+                "calculation": "none"
+              },
+              "retrieved": [],
+              "turnCount": 1,
+              "hypothesis": "Different control layouts can produce similar symptoms and require different checks.",
+              "prediction": null,
+              "quantities": [],
+              "calculations": [],
+              "observations": [],
+              "contradiction": false,
+              "observedFacts": 4,
+              "executionClass": "OWNER_INQUIRY",
+              "recommendedCheck": "Ask a technician to verify the following under the reported conditions. Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part.",
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 7,
+          "text": "What the observations suggest\n\nPossible explanation: Different control layouts can produce similar symptoms and require different checks.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part.",
+          "traces": [
+            {
+              "link": null,
+              "mode": "BOUNDED_PROVIDER",
+              "facts": [
+                {
+                  "end": 85,
+                  "kind": "configuration",
+                  "turn": 0,
+                  "start": 0,
+                  "origin": "REPORTED"
+                },
+                {
+                  "end": 130,
+                  "kind": "system",
+                  "turn": 0,
+                  "start": 86,
+                  "origin": "REPORTED"
+                },
+                {
+                  "end": 174,
+                  "kind": "intent",
+                  "turn": 0,
+                  "start": 131,
+                  "origin": "REPORTED"
+                }
+              ],
+              "method": "identify_layout",
+              "reason": "ACCEPTED",
+              "status": "VALIDATED",
+              "revision": "grounded-engineering-v3",
+              "knowledge": [],
+              "nominated": {
+                "method": "identify_layout",
+                "passage": "none",
+                "factCount": 2,
+                "calculation": "none"
+              },
+              "retrieved": [],
+              "turnCount": 1,
+              "hypothesis": "Different control layouts can produce similar symptoms and require different checks.",
+              "prediction": null,
+              "quantities": [],
+              "calculations": [],
+              "observations": [],
+              "contradiction": false,
+              "observedFacts": 3,
+              "executionClass": "OWNER_INQUIRY",
+              "recommendedCheck": "Ask a technician to verify the following under the reported conditions. Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part.",
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 0,
+          "text": "General mechanical explanation\nThe valve seat needs independent verification.",
+          "traces": [
+            {
+              "mode": "GENERAL_EXPLANATION",
+              "status": "GENERAL_UNVERIFIED",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "executionClass": "SANDBOX",
+              "acceptedFindings": 1,
+              "withheldFindings": 0,
+              "retrievalOperations": 1
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 1,
+          "text": "General mechanical explanation\nThe actuator's output stage needs independent verification.",
+          "traces": [
+            {
+              "mode": "GENERAL_EXPLANATION",
+              "status": "GENERAL_UNVERIFIED",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "executionClass": "SANDBOX",
+              "acceptedFindings": 1,
+              "withheldFindings": 0,
+              "retrievalOperations": 1
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 2,
+          "text": "General mechanical explanation\nThe coupling is not transmitting power to the wheels.",
+          "traces": [
+            {
+              "mode": "GENERAL_EXPLANATION",
+              "status": "GENERAL_UNVERIFIED",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "executionClass": "SANDBOX",
+              "acceptedFindings": 1,
+              "withheldFindings": 0,
+              "retrievalOperations": 1
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 3,
+          "text": "General mechanical explanation\nThe steering angle is not being controlled by the feedback signal. This indicates that the feedback system is not functioning properly, and it needs independent verification.",
+          "traces": [
+            {
+              "mode": "GENERAL_EXPLANATION",
+              "status": "GENERAL_UNVERIFIED",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "executionClass": "SANDBOX",
+              "acceptedFindings": 2,
+              "withheldFindings": 0,
+              "retrievalOperations": 1
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 4,
+          "text": "General mechanical explanation\nBrake pedal",
+          "traces": [
+            {
+              "mode": "GENERAL_EXPLANATION",
+              "status": "GENERAL_UNVERIFIED",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "executionClass": "SANDBOX",
+              "acceptedFindings": 1,
+              "withheldFindings": 0,
+              "retrievalOperations": 1
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 5,
+          "text": "What the observations suggest\nPossible explanation: Different control layouts can produce similar symptoms and require different checks.\n['Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part.']",
+          "traces": [
+            {
+              "link": null,
+              "mode": "BOUNDED_PROVIDER",
+              "facts": [
+                {
+                  "end": 86,
+                  "kind": "configuration",
+                  "turn": 0,
+                  "start": 0,
+                  "origin": "REPORTED"
+                },
+                {
+                  "end": 130,
+                  "kind": "symptom",
+                  "turn": 0,
+                  "start": 87,
+                  "origin": "REPORTED"
+                },
+                {
+                  "end": 174,
+                  "kind": "intent",
+                  "turn": 0,
+                  "start": 131,
+                  "origin": "REPORTED"
+                }
+              ],
+              "method": "identify_layout",
+              "reason": "ACCEPTED",
+              "status": "VALIDATED",
+              "revision": "grounded-engineering-v3",
+              "knowledge": [],
+              "nominated": {
+                "method": "identify_layout",
+                "passage": "none",
+                "factCount": 2,
+                "calculation": "none"
+              },
+              "retrieved": [],
+              "turnCount": 1,
+              "hypothesis": "Different control layouts can produce similar symptoms and require different checks.",
+              "prediction": null,
+              "quantities": [],
+              "calculations": [],
+              "observations": [],
+              "contradiction": false,
+              "observedFacts": 3,
+              "executionClass": "SANDBOX",
+              "recommendedCheck": "Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part.",
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 6,
+          "text": "What the observations suggest\nPossible explanation: Different control layouts can produce similar symptoms and require different checks.\n['Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part.']",
+          "traces": [
+            {
+              "link": null,
+              "mode": "BOUNDED_PROVIDER",
+              "facts": [
+                {
+                  "end": 84,
+                  "kind": "configuration",
+                  "turn": 0,
+                  "start": 0,
+                  "origin": "REPORTED"
+                },
+                {
+                  "end": 129,
+                  "kind": "system",
+                  "turn": 0,
+                  "start": 85,
+                  "origin": "REPORTED"
+                },
+                {
+                  "end": 160,
+                  "kind": "symptom",
+                  "turn": 0,
+                  "start": 130,
+                  "origin": "REPORTED"
+                },
+                {
+                  "end": 204,
+                  "kind": "intent",
+                  "turn": 0,
+                  "start": 161,
+                  "origin": "REPORTED"
+                }
+              ],
+              "method": "identify_layout",
+              "reason": "ACCEPTED",
+              "status": "VALIDATED",
+              "revision": "grounded-engineering-v3",
+              "knowledge": [],
+              "nominated": {
+                "method": "identify_layout",
+                "passage": "none",
+                "factCount": 3,
+                "calculation": "none"
+              },
+              "retrieved": [],
+              "turnCount": 1,
+              "hypothesis": "Different control layouts can produce similar symptoms and require different checks.",
+              "prediction": null,
+              "quantities": [],
+              "calculations": [],
+              "observations": [],
+              "contradiction": false,
+              "observedFacts": 4,
+              "executionClass": "SANDBOX",
+              "recommendedCheck": "Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part.",
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 7,
+          "text": "What the observations suggest\nPossible explanation: Different control layouts can produce similar symptoms and require different checks.\n['Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part.']",
+          "traces": [
+            {
+              "link": null,
+              "mode": "BOUNDED_PROVIDER",
+              "facts": [
+                {
+                  "end": 85,
+                  "kind": "configuration",
+                  "turn": 0,
+                  "start": 0,
+                  "origin": "REPORTED"
+                },
+                {
+                  "end": 130,
+                  "kind": "system",
+                  "turn": 0,
+                  "start": 86,
+                  "origin": "REPORTED"
+                },
+                {
+                  "end": 174,
+                  "kind": "intent",
+                  "turn": 0,
+                  "start": 131,
+                  "origin": "REPORTED"
+                }
+              ],
+              "method": "identify_layout",
+              "reason": "ACCEPTED",
+              "status": "VALIDATED",
+              "revision": "grounded-engineering-v3",
+              "knowledge": [],
+              "nominated": {
+                "method": "identify_layout",
+                "passage": "none",
+                "factCount": 2,
+                "calculation": "none"
+              },
+              "retrieved": [],
+              "turnCount": 1,
+              "hypothesis": "Different control layouts can produce similar symptoms and require different checks.",
+              "prediction": null,
+              "quantities": [],
+              "calculations": [],
+              "observations": [],
+              "contradiction": false,
+              "observedFacts": 3,
+              "executionClass": "SANDBOX",
+              "recommendedCheck": "Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part.",
+              "retrievalOperations": 2
+            }
+          ]
+        }
+      ]
+    },
+    "rollback": {
+      "commit": "fda8cd33427df3433ee49323cee75ddde44ed109",
+      "build": "sORAIJz1cgetKgIOHeZFx",
+      "sha256": "ca975aefe0a1c38705ff4f4ba191f97703c2bc357e3b7b8eb7b70ecd8d6abed2",
+      "items": [
+        {
+          "audience": "OWNER",
+          "index": 0,
+          "text": "Localize the discrepancy at the delivered drive at the actuator\n\nUnder the stated single-path assumption, the first unsupported stage is the delivered drive at the actuator. Confirm its input and output under the same conditions before attributing a component fault. This comparison cannot establish a repair.\n\nSources and references",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "HYPOTHESIS",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "OWNER_INQUIRY",
+              "observedStages": [
+                "drive",
+                "response"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 1,
+          "text": "Localize the discrepancy at the reported feedback\n\nUnder the stated single-path assumption, the first unsupported stage is the reported feedback. Confirm its input and output under the same conditions before attributing a component fault. This comparison cannot establish a repair.\n\nSources and references",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "HYPOTHESIS",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "OWNER_INQUIRY",
+              "observedStages": [
+                "response",
+                "feedback"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 2,
+          "text": "Localize the discrepancy at the independent physical response\n\nUnder the stated single-path assumption, the first unsupported stage is the independent physical response. Confirm its input and output under the same conditions before attributing a component fault. This comparison cannot establish a repair.\n\nSources and references",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "HYPOTHESIS",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "OWNER_INQUIRY",
+              "observedStages": [
+                "drive",
+                "response"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 3,
+          "text": "Verify the independent physical response\n\nHave the technician obtain the independent physical response independently during the same activation. Use the fitted system’s procedure before attributing the discrepancy.\n\nSources and references",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "MISSING_EVIDENCE",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "OWNER_INQUIRY",
+              "observedStages": [
+                "feedback"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 4,
+          "text": "The signals conflict with the stated single path\n\nConfirm the architecture, timing and reference points before interpreting the response.\n\nSources and references",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "CONFLICT",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "OWNER_INQUIRY",
+              "observedStages": [
+                "drive",
+                "response"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 5,
+          "text": "Verify the delivered drive at the actuator\n\nHave the technician obtain the delivered drive at the actuator independently during the same activation. Use the fitted system’s procedure before attributing the discrepancy.\n\nSources and references",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "MISSING_EVIDENCE",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "OWNER_INQUIRY",
+              "observedStages": [
+                "response"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 6,
+          "text": "The observations are consistent with a responding path\n\nThe supplied evidence cannot isolate an interruption in this activation. An intermittent issue or a fault outside this single path remains possible.\n\nSources and references",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "HYPOTHESIS",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "OWNER_INQUIRY",
+              "observedStages": [
+                "response",
+                "feedback"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "OWNER",
+          "index": 7,
+          "text": "Verify the reported feedback\n\nHave the technician obtain the reported feedback independently during the same activation. Use the fitted system’s procedure before attributing the discrepancy.\n\nSources and references",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "MISSING_EVIDENCE",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "OWNER_INQUIRY",
+              "observedStages": [
+                "response"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 0,
+          "text": "Localize the discrepancy at the delivered drive at the actuator\nUnder the stated single-path assumption, the first unsupported stage is the delivered drive at the actuator. Confirm its input and output under the same conditions before attributing a component fault. This comparison cannot establish a repair.",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "HYPOTHESIS",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "SANDBOX",
+              "observedStages": [
+                "drive",
+                "response"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 1,
+          "text": "Localize the discrepancy at the reported feedback\nUnder the stated single-path assumption, the first unsupported stage is the reported feedback. Confirm its input and output under the same conditions before attributing a component fault. This comparison cannot establish a repair.",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "HYPOTHESIS",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "SANDBOX",
+              "observedStages": [
+                "response",
+                "feedback"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 2,
+          "text": "Localize the discrepancy at the independent physical response\nUnder the stated single-path assumption, the first unsupported stage is the independent physical response. Confirm its input and output under the same conditions before attributing a component fault. This comparison cannot establish a repair.",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "HYPOTHESIS",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "SANDBOX",
+              "observedStages": [
+                "drive",
+                "response"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 3,
+          "text": "Verify the independent physical response\nHave the technician obtain the independent physical response independently during the same activation. Use the fitted system’s procedure before attributing the discrepancy.",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "MISSING_EVIDENCE",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "SANDBOX",
+              "observedStages": [
+                "feedback"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 4,
+          "text": "The signals conflict with the stated single path\nConfirm the architecture, timing and reference points before interpreting the response.",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "CONFLICT",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "SANDBOX",
+              "observedStages": [
+                "drive",
+                "response"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 5,
+          "text": "Verify the delivered drive at the actuator\nHave the technician obtain the delivered drive at the actuator independently during the same activation. Use the fitted system’s procedure before attributing the discrepancy.",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "MISSING_EVIDENCE",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "SANDBOX",
+              "observedStages": [
+                "response"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 6,
+          "text": "The observations are consistent with a responding path\nThe supplied evidence cannot isolate an interruption in this activation. An intermittent issue or a fault outside this single path remains possible.",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "HYPOTHESIS",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "SANDBOX",
+              "observedStages": [
+                "response",
+                "feedback"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        },
+        {
+          "audience": "SHOP",
+          "index": 7,
+          "text": "Verify the reported feedback\nHave the technician obtain the reported feedback independently during the same activation. Use the fitted system’s procedure before attributing the discrepancy.",
+          "traces": [
+            {
+              "mode": "VALIDATED_PROCEDURE",
+              "reason": "VERIFIED_CONTROL_STRATEGY",
+              "status": "MISSING_EVIDENCE",
+              "skillId": "ebe58e21-1d17-48b4-bc59-cf82757c0320",
+              "retrieved": [],
+              "turnCount": 1,
+              "observations": [],
+              "skillRevision": 1,
+              "executionClass": "SANDBOX",
+              "observedStages": [
+                "response"
+              ],
+              "retrievalOperations": 2
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
