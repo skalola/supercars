@@ -19,7 +19,7 @@ export function measuredMeanGap(p: ReturnType<typeof describeProblem>) {
 export function incompatiblePublishedQuantity(
   turns: readonly string[],
   calculations: readonly unknown[],
-) {
+): {target: string; returned: string; detail: string} | undefined {
   if (!calculations.length || !turns.length || turns.join("").length > 3500)
     return;
   const terminal = calculations.at(-1);
@@ -42,7 +42,7 @@ export function incompatiblePublishedQuantity(
         terminal.args.length !== expected.args.length || terminal.args.some((arg,i)=>arg !== expected.args[i]) ||
         terminal.unit !== expected.unit || !("value" in terminal) || terminal.value !== expected.value) {
       const target = transition ? "resulting-state decision" : /compression ratio/i.test(turns.join(" ")) ? "ratio" : "finished thickness decision";
-      return {target,returned:units[terminal.unit],detail:decision.status === "MISSING_EVIDENCE" ? decision.detail :
+      return {target,returned:units[terminal.unit],detail:decision.status === "MISSING_EVIDENCE" && decision.detail ? decision.detail :
         "The reported calculation does not establish the requested " + target + " from its applicable measurements."};
     }
     return;
