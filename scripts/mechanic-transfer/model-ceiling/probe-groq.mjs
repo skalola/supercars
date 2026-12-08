@@ -1,3 +1,4 @@
+import { questions } from "./public-questions.mjs";
 // All inputs here are exportable, original bench inquiries. Never accept a form or rubric path.
 import {readFileSync, openSync, writeSync, closeSync} from "node:fs";
 import {setTimeout as delay} from "node:timers/promises";
@@ -7,10 +8,6 @@ const endpoint = "https://api.groq.com/openai/v1";
 const headers = {authorization:"Bearer "+key, "content-type":"application/json"};
 const fd = openSync(receipt, "wx", 0o600);
 const record = row => writeSync(fd, JSON.stringify(row)+"\n");
-const questions = [
-  "A hypothetical belt drive has an input pulley of 30 teeth and an output pulley of 75 teeth. At 1000 input rpm with no slip, give output rpm and say whether this establishes transmitted torque. Answer in one sentence.",
-  "A test cell shows 160 kPa absolute at the inlet and 400 kPa absolute at the outlet during the same observation. Give the outlet-to-inlet pressure ratio and the pressure increase, including their units.",
-];
 const history=[];
 async function waitForCapacity(tokens) {
   for (;;) {

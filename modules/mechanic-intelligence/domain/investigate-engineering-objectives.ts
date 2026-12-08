@@ -1,3 +1,4 @@
+import { resolveSiteComparison } from "./site-comparison-objective";
 import { recallEngineeringObservation } from "./recall-engineering-observation";
 import { resolveCircuitRequest } from "./circuit-request-result";
 import { resolveQuantityRequest } from "./engineering-quantity-request";
@@ -15,6 +16,7 @@ type Context = {
 };
 const operations = {
   recall: (ctx:Context) => recallEngineeringObservation(ctx.turns),
+  siteComparison: (ctx: Context) => ctx.allowMeasurementTools && ctx.stage === "G" ? resolveSiteComparison(ctx.turns) : undefined,
   physics: (ctx: Context) => resolveEngineeringRequest(ctx.turns, ctx.audience, ctx.stage, [...publishedStrategies, ...(ctx.relationships?.flatMap(r=>r.verifiedStrategies ?? []) ?? [])], ctx.relationships),
   measurement: (ctx: Context) => ctx.allowMeasurementTools ? resolveQuantityRequest(ctx.turns,ctx.audience) : undefined,
   circuit: (ctx: Context) => ctx.allowMeasurementTools ? resolveCircuitRequest(ctx.turns,ctx.audience) : undefined,
