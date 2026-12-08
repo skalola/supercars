@@ -21,6 +21,8 @@ export type KnowledgeContext = {
   systems?: readonly string[];
   codes?: readonly string[];
   measurements?: readonly string[];
+  /** Verified target and condition labels from an unresolved objective in this inquiry. */
+  unresolvedObjective?: readonly string[];
 };
 export type PublishedEdge = {
   id: string;
@@ -208,20 +210,33 @@ export async function lookupAgentKnowledge(inquiry: string, context: KnowledgeCo
 
 /** Only published, currently authorized assertions are eligible for provider context. */
 export async function cognitivePassages(turns: readonly string[], context: KnowledgeContext) {
-  const edges = await searchPublished(turns.at(-1) ?? "", { ...context, provider:true, observations:turns.slice(0,-1) }, true);
-  const terms=searchExpression(turns.at(-1) ?? "", {observations:turns.slice(0,-1)});
+  const inquiry = turns.at(-1) ?? "";
+  const observations = turns.slice(0, -1);
+  const searchContext = { ...context, provider: true, observations };
+  const edges = await searchPublished(inquiry, searchContext, true);
+  const identifiers = inquiryIdentifiers(inquiry);
   const seen=new Set<string>();
   const passage=(e:PublishedEdge)=>({sourceRevision:e.revision,text:[e.statement,...e.conditions].join(" "),relation:{subject:e.subject,predicate:e.predicate,object:e.object},assertionIds:[e.id],
     source:{label:[e.name,e.revision,e.license,e.locator].join(" · "),href:e.locator.startsWith("https://")?e.locator:e.url}});
-  const candidates=edges.flatMap(e => {
+  const select = (rows: PublishedEdge[], terms: string[]) => rows.flatMap(e => {
     const words=new Set((e.subject+" "+e.object+" "+e.statement).toLowerCase().match(/[a-z0-9]+/g));
-    if((!e.operatingPrinciple && !e.workshopRelationship && terms.filter(t=>words.has(t)).length<2 && !exactEndpoint(e,inquiryIdentifiers(turns.at(-1) ?? ""))) || seen.has(e.statement))return [];
+    if((!e.operatingPrinciple && !e.workshopRelationship && terms.filter(t=>words.has(t)).length<2 && !exactEndpoint(e,identifiers)) || seen.has(e.statement))return [];
     if(context.channel==="CONSUMER_DISPLAY" && (e.predicate==="CHECKED_BY" || e.predicate==="REQUIRES"))return [];
     const text=[e.statement,...e.conditions].join(" ");
     if (text.length > 440) return [];
     seen.add(e.statement);
     return [passage(e)];
   }).slice(0,2);
+  let candidates = select(edges, searchExpression(inquiry, searchContext));
+  // One additional authorized read for a known gap. Preserve exact binding on
+  // VIN-free identifier queries and never turn a contradicted claim into evidence.
+  if (!candidates.length && !identifiers.length && context.unresolvedObjective?.length) {
+    const objective = context.unresolvedObjective.slice(0, 4).map(label => label.slice(0, 80)).join(" ");
+    const terms = searchExpression(objective, {});
+    if (terms.length >= 2 && !inquiryIdentifiers(objective).length) {
+      candidates = select(await searchPublished(terms.join(" "), searchContext, true), terms);
+    }
+  }
   const cause=candidates.find(c=>c.relation.predicate==="CAN_CAUSE" && c.relation.subject.startsWith("failure:"));
   if(!cause||context.channel!=="B2B_API")return candidates;
   // A published cause can lead to one authorized distinguishing test or conditional repair.
