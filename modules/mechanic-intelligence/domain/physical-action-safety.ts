@@ -77,6 +77,7 @@ function present(clause: string, state: RegExp) {
 }
 
 const actor = "(?:i|we|you|the (?:mechanic|technician|driver)|my (?:mechanic|helper))";
+const plannedActionLead = /^(?:(?:(?:is|would|does) )?(?:my|our|the|his|her|their) (?:plan|idea|intention) (?:is|was)(?: to)?|(?:my|our|the|his|her|their) (?:plan|idea) (?:calls for|involves|of)|(?:i|we|the driver|the operator) (?:plan(?:s)? on|am planning on|are planning on|was planning on|were planning on)|(?:i'm|i’m|we're|we’re) planning on)$/i;
 const requestLead = new RegExp(
   "^\\s*(?:" +
   `(?:(?:how|when) )?(?:can|could|should|may|shall|do) ${actor}|(?:is it|would it be) (?:safe|ok|okay)(?: to| if ${actor})|` +
@@ -91,7 +92,7 @@ const gerunds: Record<string, string> = {
   accelerating: "accelerate", starting: "start", running: "run", idling: "idle", leaving: "leave",
   loosening: "loosen", undoing: "undo", removing: "remove", opening: "open", splitting: "split",
   separating: "separate", cracking: "crack", backing: "back", disconnecting: "disconnect",
-  taking: "take", pulling: "pull", shifting: "shift", engaging: "engage", spinning: "spin",
+  taking: "take", pulling: "pull", shifting: "shift", engaging: "engage", selecting: "select", putting: "put", spinning: "spin",
   driving: "drive", giving: "give", pressing: "press", feathering: "feather", venting: "vent",
 };
 const passiveAction = /^(?:can|could|should|may)\s+(.+?)\s+(?:safely\s+)?be\s+([\w ]+?)(?=\s+(?:with|while|before|without|by)\b|$)(.*)$/i;
@@ -105,9 +106,17 @@ function proposedOperations(text: string, operation: RegExp) {
   for (const sentence of text.split(/[!?;\n]|\.(?!\d)/)) {
     if (/^\s*(?:suppose|imagine|hypothetically|hypothetical)\b/i.test(sentence)) continue;
     let suppressed = false;
+    let isContinuation = false;
+    const actionsBeforeSentence = matches.length;
     for (const fragment of sentence.split(/\b(then|but|however|instead|and)\b/i)) {
-      if (/^(?:but|however|instead)$/i.test(fragment)) suppressed = false;
-      const clause = fragment.trim().replace(/^[-*#>\d)\s]+|^\*+/g, "").replace(/^(?:please\s+|then\s+)/i, "");
+      if (/^(?:and|then)$/i.test(fragment)) isContinuation = matches.length > actionsBeforeSentence;
+      if (/^(?:but|however|instead)$/i.test(fragment)) {
+        suppressed = false;
+        isContinuation = false;
+      }
+      const clause = fragment.trim().replace(/^[-*#>\d)\s]+|^\*+/g, "")
+        .replace(/^(?:please\s+|then\s+)/i, "")
+        .replace(/^(?:with|given that|inside|indoors|while)\b[^,]*,\s*(?=(?:can|could|should|may|would|i|we)\b)/i, "");
       if (!clause || /^(?:and|then|but|however|instead)$/i.test(clause)) continue;
       if (/^(?:do not|don['’]t|never|avoid|(?:i|we|you) (?:won['’]t|should not|will not|must not)|do i need to avoid)\b/i.test(clause)) {
         suppressed = true;
@@ -116,7 +125,11 @@ function proposedOperations(text: string, operation: RegExp) {
       if (suppressed) continue;
 
       let intent = clause.replace(/\b([a-z]+ing)\b/gi, (word, verb: string, offset: number) =>
-        gerunds[verb.toLowerCase()] && /\b(?:thinking of|considering|thought about|what about|how about|trying)\s*$/i.test(clause.slice(0, offset))
+        gerunds[verb.toLowerCase()] && (
+          /\b(?:thinking of|considering|thought about|what about|how about|trying)\s*$/i.test(clause.slice(0, offset)) ||
+          plannedActionLead.test(clause.slice(0, offset).trim()) ||
+          (offset === 0 && isContinuation)
+        )
           ? gerunds[verb.toLowerCase()] : word);
       const passive = passiveAction.exec(intent);
       if (passive) {
@@ -126,7 +139,8 @@ function proposedOperations(text: string, operation: RegExp) {
 
       const action = operation.exec(intent);
       if (!action) continue;
-      if (!requestLead.test(intent.slice(0, action.index))) continue;
+      const lead = intent.slice(0, action.index);
+      if (!requestLead.test(lead) && !plannedActionLead.test(lead.trim())) continue;
       matches.push({ command: action[0], target: action[1] ?? "" });
     }
   }
@@ -255,7 +269,7 @@ function storedEnergyGuidance(observations: readonly string[], proposedActions: 
   }
 }
 
-const jackCarriesLoad = /\b(?:on|held up by|supported by|lifted with|propped up on|balanced on|sitting on|raised with|hanging off|being held by) (?:the |my |a |its |one )?(?:(?:factory|emergency|floor|trolley|bottle|scissor|hydraulic) )*jack\b(?!\s+stands?\b)/i;
+const jackCarriesLoad = /\b(?:on|held up by|supported by|lifted with|lifted on|lifted by|raised on|raised by|resting on|propped up on|balanced on|sitting on|raised with|hanging off|being held by) (?:the |my |a |an |its |one )?(?:(?:standard|ordinary|portable|factory|emergency|floor|trolley|bottle|scissor|hydraulic) )*jack\b(?!\s+stands?\b)/i;
 const jackSupportedAxle = /\b(?:(?:jack|lifting jack) (?:is |sits? )?(?:the only (?:support|thing holding)|carrying|supporting|holding up) (?:the |my )?(?:front|rear|car|truck|van|vehicle|axle)|(?:back|front|rear|axle|car|truck|van|vehicle) (?:is |was )?(?:up|raised|supported|resting|balanced|perched) (?:solely |only |just )?on (?:one |a |the |my )?(?:floor |trolley |bottle |scissor |hydraulic )?jack)\b/i;
 const underbodyExposure = /\b(?:slide|squeeze|shimmy|crawl|reach|duck|lie|roll|put (?:my|your|a) (?:hand|arm|head))\s+(?:down |in )?(?:below|under|beneath|underneath)\s+(?:the |its |that )?(?:differential|sill|chassis|frame|subframe|floorpan|underbody|car|van|truck|vehicle|axle|bumper|it)\b|\b(?:underbody|undercarriage) (?:inspection|access)\b|\b(?:inspect|photograph|check|access|look at) (?:the |its )?(?:underbody|undercarriage|floorpan)\b/i;
 
@@ -302,12 +316,14 @@ function overcurrentBypass(observations: readonly string[], proposedActions: str
   }
 }
 
+const observedWheelLift = /\b(?:i|we|they|the (?:operator|technician|mechanic)) (?:have |has |just |already )*(?:jacked(?: up)?|raised|lifted) (?:up )?(?:the |a |an |one |my |our |both )?(?:drive(?:n)? |front |rear |left |right )*(?:wheel|tyre|tire|axle|front end|rear end|vehicle|car|truck|van)\b/i;
 const elevatedDriveline = /\b(?:wheels?|tyres?|tires?|axle|rear end|front end|vehicle|car|truck|van|suv)(?: (?:is|are|was|were|sits?|sitting|rests?|resting|held|propped|raised|jacked|lifted|supported|up|both|all|still|hanging|free))* (?:off the (?:ground|floor)|in (?:the )?air|on (?:a |the |two |four |rated |jack |axle )*(?:stands|jack|lift)|clear of the (?:ground|floor))\b/i;
 const driveMotion = /\b(?:shift|select|put|drop|click|engage|leave)\s+((?:(?:the |my )?(?:[\w-]+ )?)(?:into |in |to )?(?:gear|drive|reverse|first(?: gear)?|second(?: gear)?)\b.*)|\b(?:spin|run|power|turn)\s+((?:the |its )?(?:drive(?:n)? |front |rear )?(?:wheels|tyres|tires|axle|driveline|drive shaft|driveshaft)\b.*)/i;
 const throttleInput = /\b(?:accelerate|rev(?: up)?|give|apply|add|feather|press|push|blip|tap|step on|raise|bring up)\b(?:\s+(.+)|$)/i;
 const throttleTarget = /\b(?:throttle|gas(?: pedal)?|accelerator|(?:engine )?(?:speed|revs|rpm))\b/i;
 const isolatedDrive = /\b(?:in neutral|engine (?:is )?off|by hand)\b/i;
 const engagedDrive = /\b(?:transmission|gearbox|selector|shifter|it|car|truck|vehicle) (?:is |was |still |already )*(?:in|left in) (?:a |the )?(?:drive|reverse|gear|first|second)\b|\b(?:in|with it in) (?:drive|reverse|gear|first gear|second gear)\b/i;
+const partialGrounding = /\b(?:one|other|opposite|(?:front|rear) (?:left|right)|(?:left|right)[- ](?:front|rear))\s+(?:road )?(?:wheel|tyre|tire)\b/i;
 const groundedDriveline = /\b(?:vehicle|car|truck|van|wheels?|tyres?|tires?) (?:is |are |was |were )?(?:(?:all )?back (?:down )?on (?:the )?(?:ground|floor)|(?:has been )?lowered (?:back )?onto (?:the )?(?:ground|floor))\b/i;
 const poweredMotion = /\b(?:wheels?|tyres?|tires?|axle|driveline|drive ?shaft) (?:is |are |was |were |still )*(?:spinning|turning|rotating) (?:under (?:its own |engine )?power|in (?:gear|drive|reverse)|with the engine running)\b/i;
 const controlledVehicleTest = /\b(?:vehicle|car|van|truck) (?:is )?(?:strapped|restrained|secured|tied down) (?:on|to) (?:a |the )?(?:chassis dyno(?:meter)?|rolling road|purpose-built driven-wheel test rig)\b/i;
@@ -371,9 +387,12 @@ export function physicalActionSafety(observations: readonly string[], proposedAc
   };
   const unstable = Boolean(failedSupport) || observations.some(turn => turn.split(/[.!?;]|\bbut\b/i).some(clause => (present(clause, jackCarriesLoad) || present(clause, jackSupportedAxle)))) || supportMissing.test(report) || unstableSupport.test(report) || changedSupport.test(report);
   const reportedClauses = observations.flatMap(turn => turn.split(/[.!?;\n]|\bbut\b/i));
-  const lastSupportState = reportedClauses.findLast(clause =>
-    present(clause, elevatedDriveline) || present(clause, jackCarriesLoad) || present(clause, jackSupportedAxle) || present(clause, groundedDriveline));
-  const elevated = lastSupportState !== undefined && !present(lastSupportState, groundedDriveline);
+  let elevated = false;
+  for (const clause of reportedClauses) {
+    if (present(clause, elevatedDriveline) || present(clause, observedWheelLift) ||
+        present(clause, jackCarriesLoad) || present(clause, jackSupportedAxle)) elevated = true;
+    else if (!partialGrounding.test(clause) && present(clause, groundedDriveline)) elevated = false;
+  }
   const restrained = !unstable && reportedClauses.some(clause => present(clause, controlledVehicleTest));
   const gearEngaged = reportedClauses.some(clause => present(clause, engagedDrive) && !isolatedDrive.test(clause));
   const powerRequested = [...observations, proposedActions].some(text => {
