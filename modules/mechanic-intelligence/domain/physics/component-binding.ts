@@ -1,6 +1,6 @@
 // Identifiers are scoped to the conversation. An unqualified noun is never
 // evidence that two separately labelled units are the same physical component.
-const noun = "motor|pump|lamp|fan|load|coil|resistor|heater|piston|shaft|branch|cylinder";
+const noun = "motor|pump|lamp|fan|load|coil|resistor|heater|piston|shaft|branch|cylinder|actuator|caliper|wheel|rotor|injector|strut|damper|reservoir";
 const qualifier = "left|right|front|rear|first|second|third";
 const named = new RegExp("\\b(?:(" + qualifier + ")\\s+)?(" + noun +
   ")(?:\\s+(?:on (?:the )?(" + qualifier + ")|(#?\\d+|[A-Z](?![a-zA-Z]))))?\\b", "g");
@@ -10,8 +10,23 @@ export function componentBindings(text: string) {
     const [, before, kind, after, rawLabel] = match;
     const label = rawLabel && /^(?:#?\d+|[A-Z])$/.test(rawLabel) ? rawLabel : undefined;
     return {id:[before ?? after, kind, label].filter(Boolean).join(" ").toLowerCase(),
-      qualified:Boolean(before || after || label)};
+      qualified:Boolean(before || after || label), kind: kind.toLowerCase()};
   });
+}
+
+export function requestedComponent(ask: string) {
+  if (/\b(?:compar\w*|difference|change|ratio|between|combined|both|equivalent|in series|in parallel)\b/i.test(ask)) return;
+  const bindings = componentBindings(ask).filter(component => component.qualified);
+  const distinct = new Map(bindings.map(component => [component.id, component]));
+  if (distinct.size === 1) return [...distinct.values()][0];
+}
+
+export function operandComponent(fragment: string, kind: string) {
+  const candidates = componentBindings(fragment).filter(candidate => candidate.kind === kind);
+  const ids = new Set(candidates.map(candidate => candidate.id));
+  return candidates.length ? {
+    id: ids.size === 1 && candidates.every(candidate => candidate.qualified) ? candidates[0].id : undefined,
+  } : undefined;
 }
 
 export function electricalDependency(turns: readonly string[], ask: string, target: string | undefined) {

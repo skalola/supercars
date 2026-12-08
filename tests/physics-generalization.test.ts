@@ -387,3 +387,21 @@ test("counted resistors bind their shared value to each component", () => {
     assert.equal(answer.title, "Network input: " + expected + " A");
   }
 });
+
+test("independent physics experiments retain each relationship source and revision", t => {
+  const dc = "A DC motor has 12 V across it and draws 3 A. What is the power?";
+  const hydraulic = "A hydraulic piston has an effective area of 0.002 m2. Differential pressure is 200 kPa. What is the force?";
+  const finding = resolveEngineeringRequest([dc + " " + hydraulic], "SHOP");
+  assert.equal(finding?.status, "VALIDATED");
+  assert.ok("experiments" in finding.request);
+  const experiments = finding.request.experiments;
+  assert.equal(experiments.length, 2);
+  assert.deepEqual(
+    experiments.map(({request}) => "sources" in request ? request.sources.map(source => source.id) : []),
+    [["dc-power"], ["piston-force"]],
+  );
+  assert.ok(experiments.every(({request}) => "sources" in request &&
+    request.sources.every(source => Boolean(source.version && source.source))));
+  assert.ok("sources" in finding.request && finding.request.sources[0].id === "dc-power");
+  t.diagnostic(JSON.stringify(experiments.map(({request}) => "sources" in request ? request.sources : [])));
+});

@@ -1,3 +1,4 @@
+import { describeMeasurementPrerequisite } from "./objective-operands";
 import { fixedReductionSpeed } from "./fixed-reduction";
 import { publishedStrategies } from "./strategy-memory";
 import { indirectMeasurementGap } from "./indirect-measurement";
@@ -23,13 +24,15 @@ import {
 } from "./relationships";
 import { planPhysicalGoal } from "./goal-planner";
 import type { EngineeringAudience } from "../engineering-tools";
-
 import { linearWorkEvidenceGap, measuredMeanGap } from "./verify-published-quantity";
 export { incompatiblePublishedQuantity } from "./verify-published-quantity";
 
 import { eligiblePhysicsRequest, type EngineeringFindingFor, type PhysicsStage } from "./engineering-finding";
 export type { PhysicsStage } from "./engineering-finding";
-type EngineeringFinding = EngineeringFindingFor<NonNullable<ReturnType<typeof solveEngineeringRequest>>>;
+type SingleEngineeringFinding = EngineeringFindingFor<NonNullable<ReturnType<typeof solveEngineeringRequest>>>;
+type EngineeringFinding = SingleEngineeringFinding | (SingleEngineeringFinding & {
+  request: {experiments: {request: SingleEngineeringFinding["request"]}[]};
+});
 export function resolveEngineeringRequest(
   turns: readonly string[],
   audience: EngineeringAudience,
@@ -52,6 +55,7 @@ export function resolveEngineeringRequest(
         const first = incomplete ?? resolved[0];
         return { ...first, title: resolved.map(result => result.title).join(" · "),
           detail: resolved.map(result => result.detail).join("\n\n"),
+          request: {...first.request, experiments: resolved.map(result => ({request: result.request}))},
           calculations: resolved.flatMap(result => [...result.calculations] as EngineeringFinding["calculations"][number][]),
           objectives: resolved.map((result, index) => ({
             question: experiments[index], status: result.status === "VALIDATED" ? "CALCULATED" : "NOT_ESTABLISHED_BY_CALCULATION",
@@ -389,22 +393,18 @@ function solveEngineeringRequest(turns: readonly string[], audience: Engineering
       return;
     const path = planned.requirements[0];
     const missingInputs = path?.missing ?? [];
-    const measurements: Record<string,string> = {
-      voltage: "voltage across the load", current: "current through the load",
-      resistance: "the operating resistance of the same component",
-      area: "effective piston area", pressure: "differential pressure across the piston",
-    };
-    const required = missingInputs.map(d => measurements[d] ?? d).join(" and ");
+    const required = missingInputs.map(d => describeMeasurementPrerequisite(d, path?.chain)).join(" and ");
+    const location = path?.obligations[0]?.component ? ` for the ${path.obligations[0].component}` : "";
     const other = required && planned.requirements.find(route =>
       route.missing.length > 0 && (path?.learned || route.chain.length > 1) &&
       route.missing.some(d => !missingInputs.includes(d)));
-    const alternative = other ? other.missing.map(d => measurements[d] ?? d).join(" and ") : "";
+    const alternative = other ? other.missing.map(d => describeMeasurementPrerequisite(d, other.chain)).join(" and ") : "";
     const condition = path?.requestedTemperature ? ` under the requested ${path.requestedTemperature} condition` : " at the same operating point";
     const failure = missing(
       `The requested ${p.target} is undetermined`,
       [p.active.length ? `Reported ${p.active.map(q => q.quote).join(", ")}.` : "",
        rated.length ? "A rating or unobserved figure cannot substitute for an operating measurement." : "",
-       required ? `Obtain ${required}${condition} to calculate ${p.target}.${alternative ? ` Alternatively, obtain ${alternative}${condition}.` : ""}`
+       required ? `Obtain ${required}${location}${condition} to calculate ${p.target}.${alternative ? ` Alternatively, obtain ${alternative}${location}${condition}.` : ""}`
          : path ? "Confirm the component identity, compatible operating conditions and validity of the supplied operands."
          : "Identify an applicable verified relationship and its independent measurements."].filter(Boolean).join(" "),
     );
@@ -412,7 +412,6 @@ function solveEngineeringRequest(turns: readonly string[], audience: Engineering
       kind: required ? "MISSING_MEASUREMENT" : path ? "UNRESOLVED_BINDING" : "MISSING_RELATIONSHIP",
       alternatives: planned.requirements,
     }}};
-
   }
   const unit = p.targetUnit ?? planned.unit;
   const value = displayInterval(solution.result, planned.unit, unit);
