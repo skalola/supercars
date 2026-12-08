@@ -1,3 +1,4 @@
+import { projectedQuantityDecision } from "../projected-quantity-decision";
 import { units } from "../engineering-units";
 import { describeProblem } from "./problem";
 
@@ -28,6 +29,19 @@ export function incompatiblePublishedQuantity(
     !units[terminal.unit]
   )
     return;
+  const decision = projectedQuantityDecision(turns);
+  if (decision) {
+    const expected = decision.calculations[0];
+    if (!expected || !("op" in terminal) || terminal.op !== expected.op ||
+        !("args" in terminal) || !Array.isArray(terminal.args) ||
+        terminal.args.length !== expected.args.length || terminal.args.some((arg,i)=>arg !== expected.args[i]) ||
+        terminal.unit !== expected.unit || !("value" in terminal) || terminal.value !== expected.value) {
+      const target = /compression ratio/i.test(turns.join(" ")) ? "ratio" : "finished thickness decision";
+      return {target,returned:units[terminal.unit],detail:decision.status === "MISSING_EVIDENCE" ? decision.detail :
+        "The reported calculation does not establish the requested " + target + " from its applicable measurements."};
+    }
+    return;
+  }
   const p = describeProblem(turns);
   // A speed, pressure or volume can participate in a ratio without being the
   // requested ratio. Constrain only a directly requested output, never a ratio

@@ -1,3 +1,4 @@
+import { projectedQuantityDecision } from "./projected-quantity-decision";
 import { assessBundledIntervention, assessControlledInterventions } from "./intervention-identifiability";
 import { coordinatedQuantityGoals, separateEvidenceClaim, type QuantityObjective } from "./coordinated-quantity-goals";
 import { incompatiblePublishedQuantity } from "./physics/verify-published-quantity";
@@ -19,6 +20,7 @@ type Context = {
   allowMeasurementTools: boolean;
 };
 const operations = {
+  projected: (ctx: Context) => ctx.stage === "G" && ctx.allowMeasurementTools ? projectedQuantityDecision(ctx.turns) : undefined,
   intervention: (ctx:Context) => ctx.stage === "G" ? (assessControlledInterventions(ctx.turns) ?? assessBundledIntervention(ctx.turns)) : undefined,
   recall: (ctx:Context) => recallEngineeringObservation(ctx.turns),
   siteComparison: (ctx: Context) => ctx.allowMeasurementTools && ctx.stage === "G" ? resolveSiteComparison(ctx.turns) : undefined,
