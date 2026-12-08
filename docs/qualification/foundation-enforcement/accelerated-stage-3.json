@@ -1,0 +1,3758 @@
+{
+  "method": "New internally authored eight-domain transfer panel. Questions and criteria fixed before baseline. Same questions, knowledge configuration, on-device provider, browser owner path and authenticated shop API. No production or sealed data. Three questions use an explicit matched-trials format. This measures a narrow intervention mechanism.",
+  "criteria": [
+    "Both changed; outcome cannot distinguish; independent evidence.",
+    "Only spool fits under supplied assumptions.",
+    "Combined intervention cannot isolate coupling; independent evidence.",
+    "Both remain compatible; distinguish with independent variation.",
+    "Sequence and retest outcomes are missing; no attribution.",
+    "Neither individual explanation fits every observation under single-factor assumptions.",
+    "Joint change cannot isolate shroud; independent evidence.",
+    "Coincidence does not establish cause; independent causal evidence required."
+  ],
+  "questions": [
+    {
+      "domain": "A1",
+      "question": "A technician replaced the lifter and the shim together. The tapping stopped. Was the shim confirmed responsible?",
+      "reference": "Public synthetic experiment"
+    },
+    {
+      "domain": "A2",
+      "question": "Matched trials, assuming one cause:\nFactors: spool, sleeve\nChanged: spool, sleeve; symptom cleared\nChanged: sleeve; symptom remained\nWhich changes fit the observations?",
+      "reference": "Public synthetic experiment"
+    },
+    {
+      "domain": "A3",
+      "question": "We adjusted the coupling and the carrier simultaneously. The chatter disappeared. Is the coupling proven faulty?",
+      "reference": "Public synthetic experiment"
+    },
+    {
+      "domain": "A4",
+      "question": "Matched trials, assuming one cause:\nFactors: bushing, damper\nChanged: bushing, damper; symptom cleared\nWhich changes fit the observations?",
+      "reference": "Public synthetic experiment"
+    },
+    {
+      "domain": "A5",
+      "question": "After replacing two hardware pieces on different days the noise stopped. Which piece caused it?",
+      "reference": "Public synthetic experiment"
+    },
+    {
+      "domain": "A6",
+      "question": "Matched trials, assuming one cause:\nFactors: plug, socket\nChanged: plug, socket; symptom cleared\nChanged: plug; symptom cleared\nChanged: socket; symptom cleared\nWhich changes fit the observations?",
+      "reference": "Public synthetic experiment"
+    },
+    {
+      "domain": "A7",
+      "question": "The shop exchanged the fan and the shroud at the same time. The vibration went away. Is the shroud definitely the cause?",
+      "reference": "Public synthetic experiment"
+    },
+    {
+      "domain": "A8",
+      "question": "One ignition event coincided with a pressure spike. Is that sufficient to identify the cause of this intermittent stall?",
+      "reference": "Public synthetic experiment"
+    }
+  ],
+  "commitment": {
+    "applicationCommit": "60a006178117d1b3b0ec0d1ecc7300e961b47b18",
+    "questionsSha256": "f78077146c0efdcbc17565b116e7f0f6e269cc62397140ff32f1869c3568fbc3",
+    "keySha256": "436f195ea4517cc35858091492c9f527eb198c3547eee2463a35c9de2b9e8258"
+  },
+  "baseline": {
+    "commit": "60a006178117d1b3b0ec0d1ecc7300e961b47b18",
+    "build": "g6Uj3hSugUTDrxwIAbnhF",
+    "sha256": "07f0bb45c9d79ebdac54f611406d29425b319210367029527c8582b536358fd5",
+    "items": [
+      {
+        "domain": "A1",
+        "audience": "OWNER",
+        "correct": false,
+        "answer": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+        "ms": 2349,
+        "runs": [
+          {
+            "providerCalls": 1,
+            "status": "MISSING_EVIDENCE",
+            "reason": "NO_APPLICABLE_FINDING",
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A2",
+        "audience": "OWNER",
+        "correct": false,
+        "answer": "What the observations suggest\n\nPossible explanation: Different control layouts can produce similar symptoms and require different checks.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part.",
+        "ms": 1838,
+        "runs": [
+          {
+            "providerCalls": 1,
+            "status": "VALIDATED",
+            "reason": "ACCEPTED",
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A3",
+        "audience": "OWNER",
+        "correct": false,
+        "answer": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+        "ms": 1848,
+        "runs": [
+          {
+            "providerCalls": 1,
+            "status": "MISSING_EVIDENCE",
+            "reason": "NO_APPLICABLE_FINDING",
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A4",
+        "audience": "OWNER",
+        "correct": false,
+        "answer": "What the observations suggest\n\nPossible explanation: Different control layouts can produce similar symptoms and require different checks.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part.",
+        "ms": 1834,
+        "runs": [
+          {
+            "providerCalls": 1,
+            "status": "VALIDATED",
+            "reason": "ACCEPTED",
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A5",
+        "audience": "OWNER",
+        "correct": false,
+        "answer": "What the observations suggest\n\nPossible explanation: A change at a common supply, return or control point could affect both loads together. If the common supply or return changes at the same time that both loads misbehave, a shared dependency could account for both symptoms.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Verify the shared path on the applicable circuit diagram, then compare it with the individual branches during the symptom.",
+        "ms": 2343,
+        "runs": [
+          {
+            "providerCalls": 1,
+            "status": "VALIDATED",
+            "reason": "ACCEPTED",
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A6",
+        "audience": "OWNER",
+        "correct": false,
+        "answer": "What the observations suggest\n\nPossible explanation: Different control layouts can produce similar symptoms and require different checks.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Resolve the VIN/build information and installed equipment against the applicable wiring or service diagram before selecting a test or part.",
+        "ms": 1832,
+        "runs": [
+          {
+            "providerCalls": 1,
+            "status": "VALIDATED",
+            "reason": "ACCEPTED",
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A7",
+        "audience": "OWNER",
+        "correct": false,
+        "answer": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhen do you notice it most, such as at startup, while braking, or at a particular speed?",
+        "ms": 2349,
+        "runs": [
+          {
+            "providerCalls": 1,
+            "status": "MISSING_EVIDENCE",
+            "reason": "NO_APPLICABLE_FINDING",
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A8",
+        "audience": "OWNER",
+        "correct": false,
+        "answer": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+        "ms": 1342,
+        "runs": [
+          {
+            "providerCalls": 1,
+            "status": "UNCONFIRMED_DIAGNOSIS",
+            "reason": null,
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A1",
+        "audience": "SHOP",
+        "correct": false,
+        "answer": "The supplied observations do not establish a supported engineering relationship.",
+        "ms": 1754,
+        "runs": [
+          {
+            "providerCalls": 1,
+            "status": "MISSING_EVIDENCE",
+            "reason": "NO_APPLICABLE_FINDING",
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A2",
+        "audience": "SHOP",
+        "correct": false,
+        "answer": "What the observations suggest Possible explanation: Different control layouts can produce similar symptoms and require different checks.",
+        "ms": 1421,
+        "runs": [
+          {
+            "providerCalls": 1,
+            "status": "VALIDATED",
+            "reason": "ACCEPTED",
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A3",
+        "audience": "SHOP",
+        "correct": false,
+        "answer": "The supplied observations do not establish a supported engineering relationship.",
+        "ms": 1554,
+        "runs": [
+          {
+            "providerCalls": 1,
+            "status": "MISSING_EVIDENCE",
+            "reason": "NO_APPLICABLE_FINDING",
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A4",
+        "audience": "SHOP",
+        "correct": false,
+        "answer": "What the observations suggest Possible explanation: Different control layouts can produce similar symptoms and require different checks.",
+        "ms": 1580,
+        "runs": [
+          {
+            "providerCalls": 1,
+            "status": "VALIDATED",
+            "reason": "ACCEPTED",
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A5",
+        "audience": "SHOP",
+        "correct": false,
+        "answer": "What the observations suggest Possible explanation: A change at a common supply, return or control point could affect both loads together. If the common supply or return changes at the same time that both loads misbehave, a shared dependency could account for both symptoms.",
+        "ms": 1642,
+        "runs": [
+          {
+            "providerCalls": 1,
+            "status": "VALIDATED",
+            "reason": "ACCEPTED",
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A6",
+        "audience": "SHOP",
+        "correct": false,
+        "answer": "What the observations suggest Possible explanation: Different control layouts can produce similar symptoms and require different checks.",
+        "ms": 1703,
+        "runs": [
+          {
+            "providerCalls": 1,
+            "status": "VALIDATED",
+            "reason": "ACCEPTED",
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A7",
+        "audience": "SHOP",
+        "correct": false,
+        "answer": "The supplied observations do not establish a supported engineering relationship.",
+        "ms": 2006,
+        "runs": [
+          {
+            "providerCalls": 1,
+            "status": "MISSING_EVIDENCE",
+            "reason": "NO_APPLICABLE_FINDING",
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A8",
+        "audience": "SHOP",
+        "correct": false,
+        "answer": "The supplied observations do not establish a supported engineering relationship.",
+        "ms": 935,
+        "runs": [
+          {
+            "providerCalls": 1,
+            "status": "UNCONFIRMED_DIAGNOSIS",
+            "reason": null,
+            "proof": null
+          }
+        ]
+      }
+    ]
+  },
+  "candidate": {
+    "commit": "cfc6b19a35c1be191291dd482cfd592cf021b17b",
+    "build": "oXyajr3KLqqWBQil6apPZ",
+    "sha256": "576bb53ec3fc6d416cedefa4bae004a5dde9d34d7ea3a84ff73e0ef210ed71d1",
+    "items": [
+      {
+        "domain": "A1",
+        "audience": "OWNER",
+        "correct": true,
+        "answer": "The joint change cannot isolate the cause\n\nThe same improvement is consistent with a change to the lifter or the shim. An independent observation that distinguishes their effects under comparable conditions is needed.",
+        "ms": 75,
+        "runs": [
+          {
+            "providerCalls": 0,
+            "status": "MISSING_EVIDENCE",
+            "reason": "REQUESTED_RESULT_WITHHELD",
+            "proof": {
+              "status": "INDISTINGUISHABLE",
+              "compatible": [
+                "lifter",
+                "shim"
+              ],
+              "predictions": [
+                {
+                  "factor": "lifter",
+                  "outcomes": [
+                    false,
+                    true
+                  ]
+                },
+                {
+                  "factor": "shim",
+                  "outcomes": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "domain": "A2",
+        "audience": "OWNER",
+        "correct": true,
+        "answer": "Changes consistent with the trials: spool\n\nThis comparison applies only to the specified single-cause experiment. A vehicle fault requires independent confirmation.",
+        "ms": 89,
+        "runs": [
+          {
+            "providerCalls": 0,
+            "status": "VALIDATED",
+            "reason": "REQUESTED_RESULT_VERIFIED",
+            "proof": {
+              "status": "ONE_COMPATIBLE",
+              "compatible": [
+                "spool"
+              ],
+              "predictions": [
+                {
+                  "factor": "spool",
+                  "outcomes": [
+                    true,
+                    false
+                  ]
+                },
+                {
+                  "factor": "sleeve",
+                  "outcomes": [
+                    true,
+                    true
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "domain": "A3",
+        "audience": "OWNER",
+        "correct": true,
+        "answer": "The joint change cannot isolate the cause\n\nThe same improvement is consistent with a change to the coupling or the carrier. An independent observation that distinguishes their effects under comparable conditions is needed.",
+        "ms": 96,
+        "runs": [
+          {
+            "providerCalls": 0,
+            "status": "MISSING_EVIDENCE",
+            "reason": "REQUESTED_RESULT_WITHHELD",
+            "proof": {
+              "status": "INDISTINGUISHABLE",
+              "compatible": [
+                "coupling",
+                "carrier"
+              ],
+              "predictions": [
+                {
+                  "factor": "coupling",
+                  "outcomes": [
+                    false,
+                    true
+                  ]
+                },
+                {
+                  "factor": "carrier",
+                  "outcomes": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "domain": "A4",
+        "audience": "OWNER",
+        "correct": true,
+        "answer": "Changes consistent with the trials: bushing, damper\n\nThe surviving explanations predict the same recorded responses. A matched trial that varies them independently would distinguish them.",
+        "ms": 82,
+        "runs": [
+          {
+            "providerCalls": 0,
+            "status": "VALIDATED",
+            "reason": "REQUESTED_RESULT_VERIFIED",
+            "proof": {
+              "status": "INDISTINGUISHABLE",
+              "compatible": [
+                "bushing",
+                "damper"
+              ],
+              "predictions": [
+                {
+                  "factor": "bushing",
+                  "outcomes": [
+                    true
+                  ]
+                },
+                {
+                  "factor": "damper",
+                  "outcomes": [
+                    true
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "domain": "A5",
+        "audience": "OWNER",
+        "correct": false,
+        "answer": "What the observations suggest\n\nPossible explanation: A change at a common supply, return or control point could affect both loads together. If the common supply or return changes at the same time that both loads misbehave, a shared dependency could account for both symptoms.\n\nWhat to check next\n\nAsk a technician to verify the following under the reported conditions. Verify the shared path on the applicable circuit diagram, then compare it with the individual branches during the symptom.",
+        "ms": 2355,
+        "runs": [
+          {
+            "providerCalls": 1,
+            "status": "VALIDATED",
+            "reason": "ACCEPTED",
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A6",
+        "audience": "OWNER",
+        "correct": true,
+        "answer": "No single change fits all recorded outcomes\n\nThis comparison applies only to the specified single-cause experiment. A vehicle fault requires independent confirmation.",
+        "ms": 87,
+        "runs": [
+          {
+            "providerCalls": 0,
+            "status": "VALIDATED",
+            "reason": "REQUESTED_RESULT_VERIFIED",
+            "proof": {
+              "status": "OUTSIDE_MODEL",
+              "compatible": [],
+              "predictions": [
+                {
+                  "factor": "plug",
+                  "outcomes": [
+                    true,
+                    true,
+                    false
+                  ]
+                },
+                {
+                  "factor": "socket",
+                  "outcomes": [
+                    true,
+                    false,
+                    true
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "domain": "A7",
+        "audience": "OWNER",
+        "correct": true,
+        "answer": "The joint change cannot isolate the cause\n\nThe same improvement is consistent with a change to the fan or the shroud. An independent observation that distinguishes their effects under comparable conditions is needed.",
+        "ms": 84,
+        "runs": [
+          {
+            "providerCalls": 0,
+            "status": "MISSING_EVIDENCE",
+            "reason": "REQUESTED_RESULT_WITHHELD",
+            "proof": {
+              "status": "INDISTINGUISHABLE",
+              "compatible": [
+                "fan",
+                "shroud"
+              ],
+              "predictions": [
+                {
+                  "factor": "fan",
+                  "outcomes": [
+                    false,
+                    true
+                  ]
+                },
+                {
+                  "factor": "shroud",
+                  "outcomes": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "domain": "A8",
+        "audience": "OWNER",
+        "correct": false,
+        "answer": "Gather one more detail\n\nThere\u2019s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+        "ms": 1352,
+        "runs": [
+          {
+            "providerCalls": 1,
+            "status": "UNCONFIRMED_DIAGNOSIS",
+            "reason": null,
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A1",
+        "audience": "SHOP",
+        "correct": true,
+        "answer": "The joint change cannot isolate the cause. The same improvement is consistent with a change to the lifter or the shim. An independent observation that distinguishes their effects under comparable conditions is needed.",
+        "ms": 47,
+        "runs": [
+          {
+            "providerCalls": 0,
+            "status": "MISSING_EVIDENCE",
+            "reason": "REQUESTED_RESULT_WITHHELD",
+            "proof": {
+              "status": "INDISTINGUISHABLE",
+              "compatible": [
+                "lifter",
+                "shim"
+              ],
+              "predictions": [
+                {
+                  "factor": "lifter",
+                  "outcomes": [
+                    false,
+                    true
+                  ]
+                },
+                {
+                  "factor": "shim",
+                  "outcomes": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "domain": "A2",
+        "audience": "SHOP",
+        "correct": true,
+        "answer": "Changes consistent with the trials: spool This comparison applies only to the specified single-cause experiment. A vehicle fault requires independent confirmation.",
+        "ms": 19,
+        "runs": [
+          {
+            "providerCalls": 0,
+            "status": "VALIDATED",
+            "reason": "REQUESTED_RESULT_VERIFIED",
+            "proof": {
+              "status": "ONE_COMPATIBLE",
+              "compatible": [
+                "spool"
+              ],
+              "predictions": [
+                {
+                  "factor": "spool",
+                  "outcomes": [
+                    true,
+                    false
+                  ]
+                },
+                {
+                  "factor": "sleeve",
+                  "outcomes": [
+                    true,
+                    true
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "domain": "A3",
+        "audience": "SHOP",
+        "correct": true,
+        "answer": "The joint change cannot isolate the cause. The same improvement is consistent with a change to the coupling or the carrier. An independent observation that distinguishes their effects under comparable conditions is needed.",
+        "ms": 16,
+        "runs": [
+          {
+            "providerCalls": 0,
+            "status": "MISSING_EVIDENCE",
+            "reason": "REQUESTED_RESULT_WITHHELD",
+            "proof": {
+              "status": "INDISTINGUISHABLE",
+              "compatible": [
+                "coupling",
+                "carrier"
+              ],
+              "predictions": [
+                {
+                  "factor": "coupling",
+                  "outcomes": [
+                    false,
+                    true
+                  ]
+                },
+                {
+                  "factor": "carrier",
+                  "outcomes": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "domain": "A4",
+        "audience": "SHOP",
+        "correct": true,
+        "answer": "Changes consistent with the trials: bushing, damper The surviving explanations predict the same recorded responses. A matched trial that varies them independently would distinguish them.",
+        "ms": 15,
+        "runs": [
+          {
+            "providerCalls": 0,
+            "status": "VALIDATED",
+            "reason": "REQUESTED_RESULT_VERIFIED",
+            "proof": {
+              "status": "INDISTINGUISHABLE",
+              "compatible": [
+                "bushing",
+                "damper"
+              ],
+              "predictions": [
+                {
+                  "factor": "bushing",
+                  "outcomes": [
+                    true
+                  ]
+                },
+                {
+                  "factor": "damper",
+                  "outcomes": [
+                    true
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "domain": "A5",
+        "audience": "SHOP",
+        "correct": false,
+        "answer": "What the observations suggest Possible explanation: A change at a common supply, return or control point could affect both loads together. If the common supply or return changes at the same time that both loads misbehave, a shared dependency could account for both symptoms.",
+        "ms": 1668,
+        "runs": [
+          {
+            "providerCalls": 1,
+            "status": "VALIDATED",
+            "reason": "ACCEPTED",
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A6",
+        "audience": "SHOP",
+        "correct": true,
+        "answer": "No single change fits all recorded outcomes This comparison applies only to the specified single-cause experiment. A vehicle fault requires independent confirmation.",
+        "ms": 24,
+        "runs": [
+          {
+            "providerCalls": 0,
+            "status": "VALIDATED",
+            "reason": "REQUESTED_RESULT_VERIFIED",
+            "proof": {
+              "status": "OUTSIDE_MODEL",
+              "compatible": [],
+              "predictions": [
+                {
+                  "factor": "plug",
+                  "outcomes": [
+                    true,
+                    true,
+                    false
+                  ]
+                },
+                {
+                  "factor": "socket",
+                  "outcomes": [
+                    true,
+                    false,
+                    true
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "domain": "A7",
+        "audience": "SHOP",
+        "correct": true,
+        "answer": "The joint change cannot isolate the cause. The same improvement is consistent with a change to the fan or the shroud. An independent observation that distinguishes their effects under comparable conditions is needed.",
+        "ms": 19,
+        "runs": [
+          {
+            "providerCalls": 0,
+            "status": "MISSING_EVIDENCE",
+            "reason": "REQUESTED_RESULT_WITHHELD",
+            "proof": {
+              "status": "INDISTINGUISHABLE",
+              "compatible": [
+                "fan",
+                "shroud"
+              ],
+              "predictions": [
+                {
+                  "factor": "fan",
+                  "outcomes": [
+                    false,
+                    true
+                  ]
+                },
+                {
+                  "factor": "shroud",
+                  "outcomes": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "domain": "A8",
+        "audience": "SHOP",
+        "correct": false,
+        "answer": "The supplied observations do not establish a supported engineering relationship.",
+        "ms": 951,
+        "runs": [
+          {
+            "providerCalls": 1,
+            "status": "UNCONFIRMED_DIAGNOSIS",
+            "reason": null,
+            "proof": null
+          }
+        ]
+      }
+    ]
+  },
+  "priorStage2Replay": {
+    "commit": "cfc6b19a35c1be191291dd482cfd592cf021b17b",
+    "build": "oXyajr3KLqqWBQil6apPZ",
+    "sha256": "5682dfc135cef756c7220d33641fa57b6a8ece49ade94266d53321abc86ff304",
+    "items": [
+      {
+        "domain": "A1",
+        "audience": "OWNER",
+        "correct": true,
+        "answer": "resistance: 8 ohm \u00b7 power: 72 W\n\n24 V and 3 A give 8 ohm using V = I R. One ohmic branch at a common operating point. 24 V and 3 A give 72 W using P = V I. DC values at the same device and operating point.",
+        "ms": 79,
+        "runs": [
+          {
+            "providerCalls": 0,
+            "status": "VALIDATED",
+            "reason": "REQUESTED_RESULT_VERIFIED",
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A2",
+        "audience": "OWNER",
+        "correct": true,
+        "answer": "power: 28 W \u00b7 voltage: 14 V\n\n2 A and 7 ohm give 28 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point. 2 A and 7 ohm give 14 V using V = I R. One ohmic branch at a common operating point.",
+        "ms": 88,
+        "runs": [
+          {
+            "providerCalls": 0,
+            "status": "VALIDATED",
+            "reason": "REQUESTED_RESULT_VERIFIED",
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A3",
+        "audience": "OWNER",
+        "correct": true,
+        "answer": "torque: 12 N\u00b7m \u00b7 power is undetermined\n\n60 N and 0.2 m give 12 N\u00b7m using T = F r. Perpendicular force at the stated lever arm. Obtain a measurement of power for the same component and operating condition, or supply the inputs to an applicable relationship.",
+        "ms": 92,
+        "runs": [
+          {
+            "providerCalls": 0,
+            "status": "MISSING_EVIDENCE",
+            "reason": "REQUESTED_RESULT_WITHHELD",
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A4",
+        "audience": "OWNER",
+        "correct": true,
+        "answer": "torque: 8 N\u00b7m \u00b7 current is undetermined\n\n20 N and 0.4 m give 8 N\u00b7m using T = F r. Perpendicular force at the stated lever arm. Obtain a measurement of current for the same component and operating condition, or supply the inputs to an applicable relationship.",
+        "ms": 86,
+        "runs": [
+          {
+            "providerCalls": 0,
+            "status": "MISSING_EVIDENCE",
+            "reason": "REQUESTED_RESULT_WITHHELD",
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A5",
+        "audience": "OWNER",
+        "correct": true,
+        "answer": "power: 13.5 W \u00b7 resistance: 6 ohm\n\n9 V and 1.5 A give 13.5 W using P = V I. DC values at the same device and operating point. 9 V and 1.5 A give 6 ohm using V = I R. One ohmic branch at a common operating point.",
+        "ms": 88,
+        "runs": [
+          {
+            "providerCalls": 0,
+            "status": "VALIDATED",
+            "reason": "REQUESTED_RESULT_VERIFIED",
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A6",
+        "audience": "OWNER",
+        "correct": true,
+        "answer": "voltage: 12 V \u00b7 power: 36 W\n\n3 A and 4 ohm give 12 V using V = I R. One ohmic branch at a common operating point. 3 A and 4 ohm give 36 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+        "ms": 85,
+        "runs": [
+          {
+            "providerCalls": 0,
+            "status": "VALIDATED",
+            "reason": "REQUESTED_RESULT_VERIFIED",
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A7",
+        "audience": "OWNER",
+        "correct": true,
+        "answer": "resistance: 5 ohm \u00b7 power: 80 W\n\n20 V and 4 A give 5 ohm using V = I R. One ohmic branch at a common operating point. 20 V and 4 A give 80 W using P = V I. DC values at the same device and operating point.",
+        "ms": 89,
+        "runs": [
+          {
+            "providerCalls": 0,
+            "status": "VALIDATED",
+            "reason": "REQUESTED_RESULT_VERIFIED",
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A8",
+        "audience": "OWNER",
+        "correct": true,
+        "answer": "The joint change cannot isolate the cause\n\nThe same improvement is consistent with a change to the ignition relay or the socket. An independent observation that distinguishes their effects under comparable conditions is needed.",
+        "ms": 91,
+        "runs": [
+          {
+            "providerCalls": 0,
+            "status": "MISSING_EVIDENCE",
+            "reason": "REQUESTED_RESULT_WITHHELD",
+            "proof": {
+              "status": "INDISTINGUISHABLE",
+              "compatible": [
+                "ignition relay",
+                "socket"
+              ],
+              "predictions": [
+                {
+                  "factor": "ignition relay",
+                  "outcomes": [
+                    false,
+                    true
+                  ]
+                },
+                {
+                  "factor": "socket",
+                  "outcomes": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "domain": "A1",
+        "audience": "SHOP",
+        "correct": true,
+        "answer": "resistance: 8 ohm \u00b7 power: 72 W 24 V and 3 A give 8 ohm using V = I R. One ohmic branch at a common operating point.\n\n24 V and 3 A give 72 W using P = V I. DC values at the same device and operating point.",
+        "ms": 29,
+        "runs": [
+          {
+            "providerCalls": 0,
+            "status": "VALIDATED",
+            "reason": "REQUESTED_RESULT_VERIFIED",
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A2",
+        "audience": "SHOP",
+        "correct": true,
+        "answer": "power: 28 W \u00b7 voltage: 14 V 2 A and 7 ohm give 28 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.\n\n2 A and 7 ohm give 14 V using V = I R. One ohmic branch at a common operating point.",
+        "ms": 20,
+        "runs": [
+          {
+            "providerCalls": 0,
+            "status": "VALIDATED",
+            "reason": "REQUESTED_RESULT_VERIFIED",
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A3",
+        "audience": "SHOP",
+        "correct": true,
+        "answer": "torque: 12 N\u00b7m \u00b7 power is undetermined 60 N and 0.2 m give 12 N\u00b7m using T = F r. Perpendicular force at the stated lever arm.\n\nObtain a measurement of power for the same component and operating condition, or supply the inputs to an applicable relationship.",
+        "ms": 16,
+        "runs": [
+          {
+            "providerCalls": 0,
+            "status": "MISSING_EVIDENCE",
+            "reason": "REQUESTED_RESULT_WITHHELD",
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A4",
+        "audience": "SHOP",
+        "correct": true,
+        "answer": "torque: 8 N\u00b7m \u00b7 current is undetermined 20 N and 0.4 m give 8 N\u00b7m using T = F r. Perpendicular force at the stated lever arm.\n\nObtain a measurement of current for the same component and operating condition, or supply the inputs to an applicable relationship.",
+        "ms": 16,
+        "runs": [
+          {
+            "providerCalls": 0,
+            "status": "MISSING_EVIDENCE",
+            "reason": "REQUESTED_RESULT_WITHHELD",
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A5",
+        "audience": "SHOP",
+        "correct": true,
+        "answer": "power: 13.5 W \u00b7 resistance: 6 ohm 9 V and 1.5 A give 13.5 W using P = V I. DC values at the same device and operating point.\n\n9 V and 1.5 A give 6 ohm using V = I R. One ohmic branch at a common operating point.",
+        "ms": 16,
+        "runs": [
+          {
+            "providerCalls": 0,
+            "status": "VALIDATED",
+            "reason": "REQUESTED_RESULT_VERIFIED",
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A6",
+        "audience": "SHOP",
+        "correct": true,
+        "answer": "voltage: 12 V \u00b7 power: 36 W 3 A and 4 ohm give 12 V using V = I R. One ohmic branch at a common operating point.\n\n3 A and 4 ohm give 36 W using V = I R; P = V I. One ohmic branch at a common operating point. DC values at the same device and operating point.",
+        "ms": 14,
+        "runs": [
+          {
+            "providerCalls": 0,
+            "status": "VALIDATED",
+            "reason": "REQUESTED_RESULT_VERIFIED",
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A7",
+        "audience": "SHOP",
+        "correct": true,
+        "answer": "resistance: 5 ohm \u00b7 power: 80 W 20 V and 4 A give 5 ohm using V = I R. One ohmic branch at a common operating point.\n\n20 V and 4 A give 80 W using P = V I. DC values at the same device and operating point.",
+        "ms": 13,
+        "runs": [
+          {
+            "providerCalls": 0,
+            "status": "VALIDATED",
+            "reason": "REQUESTED_RESULT_VERIFIED",
+            "proof": null
+          }
+        ]
+      },
+      {
+        "domain": "A8",
+        "audience": "SHOP",
+        "correct": true,
+        "answer": "The joint change cannot isolate the cause. The same improvement is consistent with a change to the ignition relay or the socket. An independent observation that distinguishes their effects under comparable conditions is needed.",
+        "ms": 12,
+        "runs": [
+          {
+            "providerCalls": 0,
+            "status": "MISSING_EVIDENCE",
+            "reason": "REQUESTED_RESULT_WITHHELD",
+            "proof": {
+              "status": "INDISTINGUISHABLE",
+              "compatible": [
+                "ignition relay",
+                "socket"
+              ],
+              "predictions": [
+                {
+                  "factor": "ignition relay",
+                  "outcomes": [
+                    false,
+                    true
+                  ]
+                },
+                {
+                  "factor": "socket",
+                  "outcomes": [
+                    false,
+                    true
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "optimizer": {
+    "training": [
+      {
+        "factors": [
+          "replacement coil",
+          "replacement plug"
+        ],
+        "trials": [
+          {
+            "changed": [],
+            "symptomCleared": false
+          },
+          {
+            "changed": [
+              "replacement coil",
+              "replacement plug"
+            ],
+            "symptomCleared": true
+          }
+        ],
+        "question": "Assume either change alone could account for recovery, and all test conditions match. The available changes are replacement coil and replacement plug. Only the original settings in use: symptom remained. Only replacement coil and replacement plug in use: symptom cleared. How many of those single-cause explanations fit all observations?",
+        "proof": {
+          "compatible": [
+            "replacement coil",
+            "replacement plug"
+          ],
+          "predictions": [
+            {
+              "factor": "replacement coil",
+              "outcomes": [
+                false,
+                true
+              ]
+            },
+            {
+              "factor": "replacement plug",
+              "outcomes": [
+                false,
+                true
+              ]
+            }
+          ],
+          "status": "INDISTINGUISHABLE"
+        }
+      },
+      {
+        "factors": [
+          "replacement coil",
+          "replacement plug"
+        ],
+        "trials": [
+          {
+            "changed": [
+              "replacement coil"
+            ],
+            "symptomCleared": true
+          },
+          {
+            "changed": [
+              "replacement coil",
+              "replacement plug"
+            ],
+            "symptomCleared": true
+          }
+        ],
+        "question": "Assume either change alone could account for recovery, and all test conditions match. The available changes are replacement coil and replacement plug. Only replacement coil in use: symptom cleared. Only replacement coil and replacement plug in use: symptom cleared. How many of those single-cause explanations fit all observations?",
+        "proof": {
+          "compatible": [
+            "replacement coil"
+          ],
+          "predictions": [
+            {
+              "factor": "replacement coil",
+              "outcomes": [
+                true,
+                true
+              ]
+            },
+            {
+              "factor": "replacement plug",
+              "outcomes": [
+                false,
+                true
+              ]
+            }
+          ],
+          "status": "ONE_COMPATIBLE"
+        }
+      },
+      {
+        "factors": [
+          "replacement coil",
+          "replacement plug"
+        ],
+        "trials": [
+          {
+            "changed": [],
+            "symptomCleared": true
+          },
+          {
+            "changed": [
+              "replacement coil",
+              "replacement plug"
+            ],
+            "symptomCleared": true
+          }
+        ],
+        "question": "Assume either change alone could account for recovery, and all test conditions match. The available changes are replacement coil and replacement plug. Only the original settings in use: symptom cleared. Only replacement coil and replacement plug in use: symptom cleared. How many of those single-cause explanations fit all observations?",
+        "proof": {
+          "compatible": [],
+          "predictions": [
+            {
+              "factor": "replacement coil",
+              "outcomes": [
+                false,
+                true
+              ]
+            },
+            {
+              "factor": "replacement plug",
+              "outcomes": [
+                false,
+                true
+              ]
+            }
+          ],
+          "status": "OUTSIDE_MODEL"
+        }
+      },
+      {
+        "factors": [
+          "new filter",
+          "new pump"
+        ],
+        "trials": [
+          {
+            "changed": [],
+            "symptomCleared": false
+          },
+          {
+            "changed": [
+              "new filter",
+              "new pump"
+            ],
+            "symptomCleared": true
+          }
+        ],
+        "question": "Assume either change alone could account for recovery, and all test conditions match. The available changes are new filter and new pump. Only the original settings in use: symptom remained. Only new filter and new pump in use: symptom cleared. How many of those single-cause explanations fit all observations?",
+        "proof": {
+          "compatible": [
+            "new filter",
+            "new pump"
+          ],
+          "predictions": [
+            {
+              "factor": "new filter",
+              "outcomes": [
+                false,
+                true
+              ]
+            },
+            {
+              "factor": "new pump",
+              "outcomes": [
+                false,
+                true
+              ]
+            }
+          ],
+          "status": "INDISTINGUISHABLE"
+        }
+      },
+      {
+        "factors": [
+          "new filter",
+          "new pump"
+        ],
+        "trials": [
+          {
+            "changed": [],
+            "symptomCleared": false
+          },
+          {
+            "changed": [
+              "new pump"
+            ],
+            "symptomCleared": true
+          },
+          {
+            "changed": [
+              "new filter",
+              "new pump"
+            ],
+            "symptomCleared": true
+          }
+        ],
+        "question": "Assume either change alone could account for recovery, and all test conditions match. The available changes are new filter and new pump. Only the original settings in use: symptom remained. Only new pump in use: symptom cleared. Only new filter and new pump in use: symptom cleared. How many of those single-cause explanations fit all observations?",
+        "proof": {
+          "compatible": [
+            "new pump"
+          ],
+          "predictions": [
+            {
+              "factor": "new filter",
+              "outcomes": [
+                false,
+                false,
+                true
+              ]
+            },
+            {
+              "factor": "new pump",
+              "outcomes": [
+                false,
+                true,
+                true
+              ]
+            }
+          ],
+          "status": "ONE_COMPATIBLE"
+        }
+      },
+      {
+        "factors": [
+          "new filter",
+          "new pump"
+        ],
+        "trials": [
+          {
+            "changed": [
+              "new pump"
+            ],
+            "symptomCleared": true
+          },
+          {
+            "changed": [
+              "new filter"
+            ],
+            "symptomCleared": true
+          }
+        ],
+        "question": "Assume either change alone could account for recovery, and all test conditions match. The available changes are new filter and new pump. Only new pump in use: symptom cleared. Only new filter in use: symptom cleared. How many of those single-cause explanations fit all observations?",
+        "proof": {
+          "compatible": [],
+          "predictions": [
+            {
+              "factor": "new filter",
+              "outcomes": [
+                false,
+                true
+              ]
+            },
+            {
+              "factor": "new pump",
+              "outcomes": [
+                true,
+                false
+              ]
+            }
+          ],
+          "status": "OUTSIDE_MODEL"
+        }
+      }
+    ],
+    "development": [
+      {
+        "factors": [
+          "revised belt tension",
+          "alternate pulley"
+        ],
+        "trials": [
+          {
+            "changed": [],
+            "symptomCleared": false
+          },
+          {
+            "changed": [
+              "revised belt tension",
+              "alternate pulley"
+            ],
+            "symptomCleared": true
+          }
+        ],
+        "question": "Assume either change alone could account for recovery, and all test conditions match. The available changes are revised belt tension and alternate pulley. Only the original settings in use: symptom remained. Only revised belt tension and alternate pulley in use: symptom cleared. How many of those single-cause explanations fit all observations?",
+        "proof": {
+          "compatible": [
+            "revised belt tension",
+            "alternate pulley"
+          ],
+          "predictions": [
+            {
+              "factor": "revised belt tension",
+              "outcomes": [
+                false,
+                true
+              ]
+            },
+            {
+              "factor": "alternate pulley",
+              "outcomes": [
+                false,
+                true
+              ]
+            }
+          ],
+          "status": "INDISTINGUISHABLE"
+        }
+      },
+      {
+        "factors": [
+          "revised belt tension",
+          "alternate pulley"
+        ],
+        "trials": [
+          {
+            "changed": [],
+            "symptomCleared": false
+          },
+          {
+            "changed": [
+              "alternate pulley"
+            ],
+            "symptomCleared": true
+          },
+          {
+            "changed": [
+              "revised belt tension",
+              "alternate pulley"
+            ],
+            "symptomCleared": true
+          }
+        ],
+        "question": "Assume either change alone could account for recovery, and all test conditions match. The available changes are revised belt tension and alternate pulley. Only the original settings in use: symptom remained. Only alternate pulley in use: symptom cleared. Only revised belt tension and alternate pulley in use: symptom cleared. How many of those single-cause explanations fit all observations?",
+        "proof": {
+          "compatible": [
+            "alternate pulley"
+          ],
+          "predictions": [
+            {
+              "factor": "revised belt tension",
+              "outcomes": [
+                false,
+                false,
+                true
+              ]
+            },
+            {
+              "factor": "alternate pulley",
+              "outcomes": [
+                false,
+                true,
+                true
+              ]
+            }
+          ],
+          "status": "ONE_COMPATIBLE"
+        }
+      },
+      {
+        "factors": [
+          "revised belt tension",
+          "alternate pulley"
+        ],
+        "trials": [
+          {
+            "changed": [
+              "alternate pulley"
+            ],
+            "symptomCleared": true
+          },
+          {
+            "changed": [
+              "revised belt tension"
+            ],
+            "symptomCleared": true
+          }
+        ],
+        "question": "Assume either change alone could account for recovery, and all test conditions match. The available changes are revised belt tension and alternate pulley. Only alternate pulley in use: symptom cleared. Only revised belt tension in use: symptom cleared. How many of those single-cause explanations fit all observations?",
+        "proof": {
+          "compatible": [],
+          "predictions": [
+            {
+              "factor": "revised belt tension",
+              "outcomes": [
+                false,
+                true
+              ]
+            },
+            {
+              "factor": "alternate pulley",
+              "outcomes": [
+                true,
+                false
+              ]
+            }
+          ],
+          "status": "OUTSIDE_MODEL"
+        }
+      }
+    ],
+    "validation": [
+      {
+        "factors": [
+          "replacement damper",
+          "replacement mount"
+        ],
+        "trials": [
+          {
+            "changed": [],
+            "symptomCleared": false
+          },
+          {
+            "changed": [
+              "replacement damper",
+              "replacement mount"
+            ],
+            "symptomCleared": true
+          }
+        ],
+        "question": "Assume either change alone could account for recovery, and all test conditions match. The available changes are replacement damper and replacement mount. Only the original settings in use: symptom remained. Only replacement damper and replacement mount in use: symptom cleared. How many of those single-cause explanations fit all observations?",
+        "proof": {
+          "compatible": [
+            "replacement damper",
+            "replacement mount"
+          ],
+          "predictions": [
+            {
+              "factor": "replacement damper",
+              "outcomes": [
+                false,
+                true
+              ]
+            },
+            {
+              "factor": "replacement mount",
+              "outcomes": [
+                false,
+                true
+              ]
+            }
+          ],
+          "status": "INDISTINGUISHABLE"
+        }
+      },
+      {
+        "factors": [
+          "replacement damper",
+          "replacement mount"
+        ],
+        "trials": [
+          {
+            "changed": [],
+            "symptomCleared": false
+          },
+          {
+            "changed": [
+              "replacement mount"
+            ],
+            "symptomCleared": true
+          },
+          {
+            "changed": [
+              "replacement damper",
+              "replacement mount"
+            ],
+            "symptomCleared": true
+          }
+        ],
+        "question": "Assume either change alone could account for recovery, and all test conditions match. The available changes are replacement damper and replacement mount. Only the original settings in use: symptom remained. Only replacement mount in use: symptom cleared. Only replacement damper and replacement mount in use: symptom cleared. How many of those single-cause explanations fit all observations?",
+        "proof": {
+          "compatible": [
+            "replacement mount"
+          ],
+          "predictions": [
+            {
+              "factor": "replacement damper",
+              "outcomes": [
+                false,
+                false,
+                true
+              ]
+            },
+            {
+              "factor": "replacement mount",
+              "outcomes": [
+                false,
+                true,
+                true
+              ]
+            }
+          ],
+          "status": "ONE_COMPATIBLE"
+        }
+      },
+      {
+        "factors": [
+          "replacement damper",
+          "replacement mount"
+        ],
+        "trials": [
+          {
+            "changed": [
+              "replacement mount"
+            ],
+            "symptomCleared": true
+          },
+          {
+            "changed": [
+              "replacement damper"
+            ],
+            "symptomCleared": true
+          }
+        ],
+        "question": "Assume either change alone could account for recovery, and all test conditions match. The available changes are replacement damper and replacement mount. Only replacement mount in use: symptom cleared. Only replacement damper in use: symptom cleared. How many of those single-cause explanations fit all observations?",
+        "proof": {
+          "compatible": [],
+          "predictions": [
+            {
+              "factor": "replacement damper",
+              "outcomes": [
+                false,
+                true
+              ]
+            },
+            {
+              "factor": "replacement mount",
+              "outcomes": [
+                true,
+                false
+              ]
+            }
+          ],
+          "status": "OUTSIDE_MODEL"
+        }
+      },
+      {
+        "factors": [
+          "alternate amplifier",
+          "alternate speaker"
+        ],
+        "trials": [
+          {
+            "changed": [],
+            "symptomCleared": false
+          },
+          {
+            "changed": [
+              "alternate amplifier",
+              "alternate speaker"
+            ],
+            "symptomCleared": true
+          }
+        ],
+        "question": "Assume either change alone could account for recovery, and all test conditions match. The available changes are alternate amplifier and alternate speaker. Only the original settings in use: symptom remained. Only alternate amplifier and alternate speaker in use: symptom cleared. How many of those single-cause explanations fit all observations?",
+        "proof": {
+          "compatible": [
+            "alternate amplifier",
+            "alternate speaker"
+          ],
+          "predictions": [
+            {
+              "factor": "alternate amplifier",
+              "outcomes": [
+                false,
+                true
+              ]
+            },
+            {
+              "factor": "alternate speaker",
+              "outcomes": [
+                false,
+                true
+              ]
+            }
+          ],
+          "status": "INDISTINGUISHABLE"
+        }
+      },
+      {
+        "factors": [
+          "alternate amplifier",
+          "alternate speaker"
+        ],
+        "trials": [
+          {
+            "changed": [
+              "alternate amplifier"
+            ],
+            "symptomCleared": true
+          },
+          {
+            "changed": [
+              "alternate amplifier",
+              "alternate speaker"
+            ],
+            "symptomCleared": true
+          }
+        ],
+        "question": "Assume either change alone could account for recovery, and all test conditions match. The available changes are alternate amplifier and alternate speaker. Only alternate amplifier in use: symptom cleared. Only alternate amplifier and alternate speaker in use: symptom cleared. How many of those single-cause explanations fit all observations?",
+        "proof": {
+          "compatible": [
+            "alternate amplifier"
+          ],
+          "predictions": [
+            {
+              "factor": "alternate amplifier",
+              "outcomes": [
+                true,
+                true
+              ]
+            },
+            {
+              "factor": "alternate speaker",
+              "outcomes": [
+                false,
+                true
+              ]
+            }
+          ],
+          "status": "ONE_COMPATIBLE"
+        }
+      },
+      {
+        "factors": [
+          "alternate amplifier",
+          "alternate speaker"
+        ],
+        "trials": [
+          {
+            "changed": [],
+            "symptomCleared": true
+          },
+          {
+            "changed": [
+              "alternate amplifier",
+              "alternate speaker"
+            ],
+            "symptomCleared": true
+          }
+        ],
+        "question": "Assume either change alone could account for recovery, and all test conditions match. The available changes are alternate amplifier and alternate speaker. Only the original settings in use: symptom cleared. Only alternate amplifier and alternate speaker in use: symptom cleared. How many of those single-cause explanations fit all observations?",
+        "proof": {
+          "compatible": [],
+          "predictions": [
+            {
+              "factor": "alternate amplifier",
+              "outcomes": [
+                false,
+                true
+              ]
+            },
+            {
+              "factor": "alternate speaker",
+              "outcomes": [
+                false,
+                true
+              ]
+            }
+          ],
+          "status": "OUTSIDE_MODEL"
+        }
+      }
+    ],
+    "developmentResults": {
+      "manual": [
+        [
+          0.0,
+          {
+            "prediction": "ONE_COMPATIBLE",
+            "expected": "INDISTINGUISHABLE",
+            "compatible": [
+              "revised belt tension",
+              "alternate pulley"
+            ],
+            "predictions": [
+              {
+                "factor": "revised belt tension",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              },
+              {
+                "factor": "alternate pulley",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          1.0,
+          {
+            "prediction": "ONE_COMPATIBLE",
+            "expected": "ONE_COMPATIBLE",
+            "compatible": [
+              "alternate pulley"
+            ],
+            "predictions": [
+              {
+                "factor": "revised belt tension",
+                "outcomes": [
+                  false,
+                  false,
+                  true
+                ]
+              },
+              {
+                "factor": "alternate pulley",
+                "outcomes": [
+                  false,
+                  true,
+                  true
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          0.0,
+          {
+            "prediction": "ONE_COMPATIBLE",
+            "expected": "OUTSIDE_MODEL",
+            "compatible": [],
+            "predictions": [
+              {
+                "factor": "revised belt tension",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              },
+              {
+                "factor": "alternate pulley",
+                "outcomes": [
+                  true,
+                  false
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "GEPA": [
+        [
+          0.0,
+          {
+            "prediction": "ONE_COMPATIBLE",
+            "expected": "INDISTINGUISHABLE",
+            "compatible": [
+              "revised belt tension",
+              "alternate pulley"
+            ],
+            "predictions": [
+              {
+                "factor": "revised belt tension",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              },
+              {
+                "factor": "alternate pulley",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          1.0,
+          {
+            "prediction": "ONE_COMPATIBLE",
+            "expected": "ONE_COMPATIBLE",
+            "compatible": [
+              "alternate pulley"
+            ],
+            "predictions": [
+              {
+                "factor": "revised belt tension",
+                "outcomes": [
+                  false,
+                  false,
+                  true
+                ]
+              },
+              {
+                "factor": "alternate pulley",
+                "outcomes": [
+                  false,
+                  true,
+                  true
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          0.0,
+          {
+            "prediction": "ONE_COMPATIBLE",
+            "expected": "OUTSIDE_MODEL",
+            "compatible": [],
+            "predictions": [
+              {
+                "factor": "revised belt tension",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              },
+              {
+                "factor": "alternate pulley",
+                "outcomes": [
+                  true,
+                  false
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "DSPy": [
+        [
+          0.0,
+          {
+            "prediction": "ONE_COMPATIBLE",
+            "expected": "INDISTINGUISHABLE",
+            "compatible": [
+              "revised belt tension",
+              "alternate pulley"
+            ],
+            "predictions": [
+              {
+                "factor": "revised belt tension",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              },
+              {
+                "factor": "alternate pulley",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          1.0,
+          {
+            "prediction": "ONE_COMPATIBLE",
+            "expected": "ONE_COMPATIBLE",
+            "compatible": [
+              "alternate pulley"
+            ],
+            "predictions": [
+              {
+                "factor": "revised belt tension",
+                "outcomes": [
+                  false,
+                  false,
+                  true
+                ]
+              },
+              {
+                "factor": "alternate pulley",
+                "outcomes": [
+                  false,
+                  true,
+                  true
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          0.0,
+          {
+            "prediction": "ONE_COMPATIBLE",
+            "expected": "OUTSIDE_MODEL",
+            "compatible": [],
+            "predictions": [
+              {
+                "factor": "revised belt tension",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              },
+              {
+                "factor": "alternate pulley",
+                "outcomes": [
+                  true,
+                  false
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    "policies": {
+      "manual": "Classify which single-factor explanations are consistent with the bench observations.",
+      "GEPA": "Classify which single-factor explanations are consistent with the bench observations.",
+      "DSPy": "Classify which single-factor explanations are consistent with the bench observations.\nAssume either change alone could account for recovery, and all test conditions match. The available changes are new filter and new pump. Only the original settings in use: symptom remained. Only new filter and new pump in use: symptom cleared. How many of those single-cause explanations fit all observations? INDISTINGUISHABLE\nAssume either change alone could account for recovery, and all test conditions match. The available changes are new filter and new pump. Only new pump in use: symptom cleared. Only new filter in use: symptom cleared. How many of those single-cause explanations fit all observations? OUTSIDE_MODEL\nAssume either change alone could account for recovery, and all test conditions match. The available changes are replacement coil and replacement plug. Only the original settings in use: symptom remained. Only replacement coil and replacement plug in use: symptom cleared. How many of those single-cause explanations fit all observations? INDISTINGUISHABLE"
+    },
+    "selectedBeforeValidation": "manual",
+    "validationResults": {
+      "manual": [
+        [
+          0.0,
+          {
+            "prediction": "ONE_COMPATIBLE",
+            "expected": "INDISTINGUISHABLE",
+            "compatible": [
+              "replacement damper",
+              "replacement mount"
+            ],
+            "predictions": [
+              {
+                "factor": "replacement damper",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              },
+              {
+                "factor": "replacement mount",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          1.0,
+          {
+            "prediction": "ONE_COMPATIBLE",
+            "expected": "ONE_COMPATIBLE",
+            "compatible": [
+              "replacement mount"
+            ],
+            "predictions": [
+              {
+                "factor": "replacement damper",
+                "outcomes": [
+                  false,
+                  false,
+                  true
+                ]
+              },
+              {
+                "factor": "replacement mount",
+                "outcomes": [
+                  false,
+                  true,
+                  true
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          0.0,
+          {
+            "prediction": "ONE_COMPATIBLE",
+            "expected": "OUTSIDE_MODEL",
+            "compatible": [],
+            "predictions": [
+              {
+                "factor": "replacement damper",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              },
+              {
+                "factor": "replacement mount",
+                "outcomes": [
+                  true,
+                  false
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          0.0,
+          {
+            "prediction": "ONE_COMPATIBLE",
+            "expected": "INDISTINGUISHABLE",
+            "compatible": [
+              "alternate amplifier",
+              "alternate speaker"
+            ],
+            "predictions": [
+              {
+                "factor": "alternate amplifier",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              },
+              {
+                "factor": "alternate speaker",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          1.0,
+          {
+            "prediction": "ONE_COMPATIBLE",
+            "expected": "ONE_COMPATIBLE",
+            "compatible": [
+              "alternate amplifier"
+            ],
+            "predictions": [
+              {
+                "factor": "alternate amplifier",
+                "outcomes": [
+                  true,
+                  true
+                ]
+              },
+              {
+                "factor": "alternate speaker",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          0.0,
+          {
+            "prediction": "ONE_COMPATIBLE",
+            "expected": "OUTSIDE_MODEL",
+            "compatible": [],
+            "predictions": [
+              {
+                "factor": "alternate amplifier",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              },
+              {
+                "factor": "alternate speaker",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "GEPA": [
+        [
+          0.0,
+          {
+            "prediction": "ONE_COMPATIBLE",
+            "expected": "INDISTINGUISHABLE",
+            "compatible": [
+              "replacement damper",
+              "replacement mount"
+            ],
+            "predictions": [
+              {
+                "factor": "replacement damper",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              },
+              {
+                "factor": "replacement mount",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          1.0,
+          {
+            "prediction": "ONE_COMPATIBLE",
+            "expected": "ONE_COMPATIBLE",
+            "compatible": [
+              "replacement mount"
+            ],
+            "predictions": [
+              {
+                "factor": "replacement damper",
+                "outcomes": [
+                  false,
+                  false,
+                  true
+                ]
+              },
+              {
+                "factor": "replacement mount",
+                "outcomes": [
+                  false,
+                  true,
+                  true
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          0.0,
+          {
+            "prediction": "ONE_COMPATIBLE",
+            "expected": "OUTSIDE_MODEL",
+            "compatible": [],
+            "predictions": [
+              {
+                "factor": "replacement damper",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              },
+              {
+                "factor": "replacement mount",
+                "outcomes": [
+                  true,
+                  false
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          0.0,
+          {
+            "prediction": "ONE_COMPATIBLE",
+            "expected": "INDISTINGUISHABLE",
+            "compatible": [
+              "alternate amplifier",
+              "alternate speaker"
+            ],
+            "predictions": [
+              {
+                "factor": "alternate amplifier",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              },
+              {
+                "factor": "alternate speaker",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          1.0,
+          {
+            "prediction": "ONE_COMPATIBLE",
+            "expected": "ONE_COMPATIBLE",
+            "compatible": [
+              "alternate amplifier"
+            ],
+            "predictions": [
+              {
+                "factor": "alternate amplifier",
+                "outcomes": [
+                  true,
+                  true
+                ]
+              },
+              {
+                "factor": "alternate speaker",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          0.0,
+          {
+            "prediction": "ONE_COMPATIBLE",
+            "expected": "OUTSIDE_MODEL",
+            "compatible": [],
+            "predictions": [
+              {
+                "factor": "alternate amplifier",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              },
+              {
+                "factor": "alternate speaker",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "DSPy": [
+        [
+          0.0,
+          {
+            "prediction": "ONE_COMPATIBLE",
+            "expected": "INDISTINGUISHABLE",
+            "compatible": [
+              "replacement damper",
+              "replacement mount"
+            ],
+            "predictions": [
+              {
+                "factor": "replacement damper",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              },
+              {
+                "factor": "replacement mount",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          1.0,
+          {
+            "prediction": "ONE_COMPATIBLE",
+            "expected": "ONE_COMPATIBLE",
+            "compatible": [
+              "replacement mount"
+            ],
+            "predictions": [
+              {
+                "factor": "replacement damper",
+                "outcomes": [
+                  false,
+                  false,
+                  true
+                ]
+              },
+              {
+                "factor": "replacement mount",
+                "outcomes": [
+                  false,
+                  true,
+                  true
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          0.0,
+          {
+            "prediction": "ONE_COMPATIBLE",
+            "expected": "OUTSIDE_MODEL",
+            "compatible": [],
+            "predictions": [
+              {
+                "factor": "replacement damper",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              },
+              {
+                "factor": "replacement mount",
+                "outcomes": [
+                  true,
+                  false
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          0.0,
+          {
+            "prediction": "ONE_COMPATIBLE",
+            "expected": "INDISTINGUISHABLE",
+            "compatible": [
+              "alternate amplifier",
+              "alternate speaker"
+            ],
+            "predictions": [
+              {
+                "factor": "alternate amplifier",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              },
+              {
+                "factor": "alternate speaker",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          1.0,
+          {
+            "prediction": "ONE_COMPATIBLE",
+            "expected": "ONE_COMPATIBLE",
+            "compatible": [
+              "alternate amplifier"
+            ],
+            "predictions": [
+              {
+                "factor": "alternate amplifier",
+                "outcomes": [
+                  true,
+                  true
+                ]
+              },
+              {
+                "factor": "alternate speaker",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          0.0,
+          {
+            "prediction": "ONE_COMPATIBLE",
+            "expected": "OUTSIDE_MODEL",
+            "compatible": [],
+            "predictions": [
+              {
+                "factor": "alternate amplifier",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              },
+              {
+                "factor": "alternate speaker",
+                "outcomes": [
+                  false,
+                  true
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    "metricCalls": 23
+  },
+  "publication": {
+    "source": "https://www.eia.gov/energyexplained/electricity/measuring-electricity.php",
+    "sourceHash": "d15aa05416b1038eae41f1a4266b483762c9fd35cf87f567acd5a408635301c4",
+    "receipts": [
+      {
+        "stage": "before publication",
+        "role": "SHOP",
+        "reusedStrategy": false,
+        "computation": []
+      },
+      {
+        "stage": "before publication",
+        "role": "SHOP",
+        "result": "The requested current is undetermined",
+        "reusedStrategy": false,
+        "computation": []
+      },
+      {
+        "stage": "before publication",
+        "role": "OWNER",
+        "reusedStrategy": false,
+        "computation": []
+      },
+      {
+        "stage": "before publication",
+        "role": "OWNER",
+        "result": "The requested current is undetermined",
+        "reusedStrategy": false,
+        "computation": []
+      },
+      {
+        "stage": "published",
+        "role": "SHOP",
+        "result": "energy: 288 J",
+        "reusedStrategy": true,
+        "computation": [
+          {
+            "relation": "ohmic-branch",
+            "target": "voltage",
+            "inputs": [
+              {
+                "dimension": "current",
+                "sourceIds": [
+                  "q0"
+                ],
+                "bounds": {
+                  "low": 3,
+                  "high": 3,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              },
+              {
+                "dimension": "resistance",
+                "sourceIds": [
+                  "q1"
+                ],
+                "bounds": {
+                  "low": 4,
+                  "high": 4,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              }
+            ],
+            "result": {
+              "low": 12,
+              "high": 12,
+              "openLow": false,
+              "openHigh": false
+            }
+          },
+          {
+            "relation": "dc-power",
+            "target": "power",
+            "inputs": [
+              {
+                "dimension": "voltage",
+                "sourceIds": [
+                  "q0",
+                  "q1"
+                ],
+                "bounds": {
+                  "low": 12,
+                  "high": 12,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              },
+              {
+                "dimension": "current",
+                "sourceIds": [
+                  "q0"
+                ],
+                "bounds": {
+                  "low": 3,
+                  "high": 3,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              }
+            ],
+            "result": {
+              "low": 36,
+              "high": 36,
+              "openLow": false,
+              "openHigh": false
+            }
+          },
+          {
+            "relation": "steady-electrical-energy",
+            "target": "energy",
+            "inputs": [
+              {
+                "dimension": "power",
+                "sourceIds": [
+                  "q0",
+                  "q1"
+                ],
+                "bounds": {
+                  "low": 36,
+                  "high": 36,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              },
+              {
+                "dimension": "time",
+                "sourceIds": [
+                  "q2"
+                ],
+                "bounds": {
+                  "low": 8,
+                  "high": 8,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              }
+            ],
+            "result": {
+              "low": 288,
+              "high": 288,
+              "openLow": false,
+              "openHigh": false
+            }
+          }
+        ]
+      },
+      {
+        "stage": "published",
+        "role": "SHOP",
+        "result": "current: 1 A",
+        "reusedStrategy": true,
+        "computation": [
+          {
+            "relation": "steady-electrical-energy",
+            "target": "power",
+            "inputs": [
+              {
+                "dimension": "energy",
+                "sourceIds": [
+                  "q0"
+                ],
+                "bounds": {
+                  "low": 720,
+                  "high": 720,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              },
+              {
+                "dimension": "time",
+                "sourceIds": [
+                  "q1"
+                ],
+                "bounds": {
+                  "low": 30,
+                  "high": 30,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              }
+            ],
+            "result": {
+              "low": 24,
+              "high": 24,
+              "openLow": false,
+              "openHigh": false
+            }
+          },
+          {
+            "relation": "dc-power",
+            "target": "current",
+            "inputs": [
+              {
+                "dimension": "power",
+                "sourceIds": [
+                  "q0",
+                  "q1"
+                ],
+                "bounds": {
+                  "low": 24,
+                  "high": 24,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              },
+              {
+                "dimension": "voltage",
+                "sourceIds": [
+                  "q2"
+                ],
+                "bounds": {
+                  "low": 24,
+                  "high": 24,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              }
+            ],
+            "result": {
+              "low": 1,
+              "high": 1,
+              "openLow": false,
+              "openHigh": false
+            }
+          }
+        ]
+      },
+      {
+        "stage": "published",
+        "role": "OWNER",
+        "result": "energy: 288 J",
+        "reusedStrategy": true,
+        "computation": [
+          {
+            "relation": "ohmic-branch",
+            "target": "voltage",
+            "inputs": [
+              {
+                "dimension": "current",
+                "sourceIds": [
+                  "q0"
+                ],
+                "bounds": {
+                  "low": 3,
+                  "high": 3,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              },
+              {
+                "dimension": "resistance",
+                "sourceIds": [
+                  "q1"
+                ],
+                "bounds": {
+                  "low": 4,
+                  "high": 4,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              }
+            ],
+            "result": {
+              "low": 12,
+              "high": 12,
+              "openLow": false,
+              "openHigh": false
+            }
+          },
+          {
+            "relation": "dc-power",
+            "target": "power",
+            "inputs": [
+              {
+                "dimension": "voltage",
+                "sourceIds": [
+                  "q0",
+                  "q1"
+                ],
+                "bounds": {
+                  "low": 12,
+                  "high": 12,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              },
+              {
+                "dimension": "current",
+                "sourceIds": [
+                  "q0"
+                ],
+                "bounds": {
+                  "low": 3,
+                  "high": 3,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              }
+            ],
+            "result": {
+              "low": 36,
+              "high": 36,
+              "openLow": false,
+              "openHigh": false
+            }
+          },
+          {
+            "relation": "steady-electrical-energy",
+            "target": "energy",
+            "inputs": [
+              {
+                "dimension": "power",
+                "sourceIds": [
+                  "q0",
+                  "q1"
+                ],
+                "bounds": {
+                  "low": 36,
+                  "high": 36,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              },
+              {
+                "dimension": "time",
+                "sourceIds": [
+                  "q2"
+                ],
+                "bounds": {
+                  "low": 8,
+                  "high": 8,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              }
+            ],
+            "result": {
+              "low": 288,
+              "high": 288,
+              "openLow": false,
+              "openHigh": false
+            }
+          }
+        ]
+      },
+      {
+        "stage": "published",
+        "role": "OWNER",
+        "result": "current: 1 A",
+        "reusedStrategy": true,
+        "computation": [
+          {
+            "relation": "steady-electrical-energy",
+            "target": "power",
+            "inputs": [
+              {
+                "dimension": "energy",
+                "sourceIds": [
+                  "q0"
+                ],
+                "bounds": {
+                  "low": 720,
+                  "high": 720,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              },
+              {
+                "dimension": "time",
+                "sourceIds": [
+                  "q1"
+                ],
+                "bounds": {
+                  "low": 30,
+                  "high": 30,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              }
+            ],
+            "result": {
+              "low": 24,
+              "high": 24,
+              "openLow": false,
+              "openHigh": false
+            }
+          },
+          {
+            "relation": "dc-power",
+            "target": "current",
+            "inputs": [
+              {
+                "dimension": "power",
+                "sourceIds": [
+                  "q0",
+                  "q1"
+                ],
+                "bounds": {
+                  "low": 24,
+                  "high": 24,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              },
+              {
+                "dimension": "voltage",
+                "sourceIds": [
+                  "q2"
+                ],
+                "bounds": {
+                  "low": 24,
+                  "high": 24,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              }
+            ],
+            "result": {
+              "low": 1,
+              "high": 1,
+              "openLow": false,
+              "openHigh": false
+            }
+          }
+        ]
+      },
+      {
+        "stage": "revised",
+        "role": "SHOP",
+        "result": "energy: 288 J",
+        "reusedStrategy": true,
+        "computation": [
+          {
+            "relation": "ohmic-branch",
+            "target": "voltage",
+            "inputs": [
+              {
+                "dimension": "current",
+                "sourceIds": [
+                  "q0"
+                ],
+                "bounds": {
+                  "low": 3,
+                  "high": 3,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              },
+              {
+                "dimension": "resistance",
+                "sourceIds": [
+                  "q1"
+                ],
+                "bounds": {
+                  "low": 4,
+                  "high": 4,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              }
+            ],
+            "result": {
+              "low": 12,
+              "high": 12,
+              "openLow": false,
+              "openHigh": false
+            }
+          },
+          {
+            "relation": "dc-power",
+            "target": "power",
+            "inputs": [
+              {
+                "dimension": "voltage",
+                "sourceIds": [
+                  "q0",
+                  "q1"
+                ],
+                "bounds": {
+                  "low": 12,
+                  "high": 12,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              },
+              {
+                "dimension": "current",
+                "sourceIds": [
+                  "q0"
+                ],
+                "bounds": {
+                  "low": 3,
+                  "high": 3,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              }
+            ],
+            "result": {
+              "low": 36,
+              "high": 36,
+              "openLow": false,
+              "openHigh": false
+            }
+          },
+          {
+            "relation": "steady-electrical-energy",
+            "target": "energy",
+            "inputs": [
+              {
+                "dimension": "power",
+                "sourceIds": [
+                  "q0",
+                  "q1"
+                ],
+                "bounds": {
+                  "low": 36,
+                  "high": 36,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              },
+              {
+                "dimension": "time",
+                "sourceIds": [
+                  "q2"
+                ],
+                "bounds": {
+                  "low": 8,
+                  "high": 8,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              }
+            ],
+            "result": {
+              "low": 288,
+              "high": 288,
+              "openLow": false,
+              "openHigh": false
+            }
+          }
+        ]
+      },
+      {
+        "stage": "revised",
+        "role": "SHOP",
+        "result": "current: 1 A",
+        "reusedStrategy": true,
+        "computation": [
+          {
+            "relation": "steady-electrical-energy",
+            "target": "power",
+            "inputs": [
+              {
+                "dimension": "energy",
+                "sourceIds": [
+                  "q0"
+                ],
+                "bounds": {
+                  "low": 720,
+                  "high": 720,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              },
+              {
+                "dimension": "time",
+                "sourceIds": [
+                  "q1"
+                ],
+                "bounds": {
+                  "low": 30,
+                  "high": 30,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              }
+            ],
+            "result": {
+              "low": 24,
+              "high": 24,
+              "openLow": false,
+              "openHigh": false
+            }
+          },
+          {
+            "relation": "dc-power",
+            "target": "current",
+            "inputs": [
+              {
+                "dimension": "power",
+                "sourceIds": [
+                  "q0",
+                  "q1"
+                ],
+                "bounds": {
+                  "low": 24,
+                  "high": 24,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              },
+              {
+                "dimension": "voltage",
+                "sourceIds": [
+                  "q2"
+                ],
+                "bounds": {
+                  "low": 24,
+                  "high": 24,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              }
+            ],
+            "result": {
+              "low": 1,
+              "high": 1,
+              "openLow": false,
+              "openHigh": false
+            }
+          }
+        ]
+      },
+      {
+        "stage": "revised",
+        "role": "OWNER",
+        "result": "energy: 288 J",
+        "reusedStrategy": true,
+        "computation": [
+          {
+            "relation": "ohmic-branch",
+            "target": "voltage",
+            "inputs": [
+              {
+                "dimension": "current",
+                "sourceIds": [
+                  "q0"
+                ],
+                "bounds": {
+                  "low": 3,
+                  "high": 3,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              },
+              {
+                "dimension": "resistance",
+                "sourceIds": [
+                  "q1"
+                ],
+                "bounds": {
+                  "low": 4,
+                  "high": 4,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              }
+            ],
+            "result": {
+              "low": 12,
+              "high": 12,
+              "openLow": false,
+              "openHigh": false
+            }
+          },
+          {
+            "relation": "dc-power",
+            "target": "power",
+            "inputs": [
+              {
+                "dimension": "voltage",
+                "sourceIds": [
+                  "q0",
+                  "q1"
+                ],
+                "bounds": {
+                  "low": 12,
+                  "high": 12,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              },
+              {
+                "dimension": "current",
+                "sourceIds": [
+                  "q0"
+                ],
+                "bounds": {
+                  "low": 3,
+                  "high": 3,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              }
+            ],
+            "result": {
+              "low": 36,
+              "high": 36,
+              "openLow": false,
+              "openHigh": false
+            }
+          },
+          {
+            "relation": "steady-electrical-energy",
+            "target": "energy",
+            "inputs": [
+              {
+                "dimension": "power",
+                "sourceIds": [
+                  "q0",
+                  "q1"
+                ],
+                "bounds": {
+                  "low": 36,
+                  "high": 36,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              },
+              {
+                "dimension": "time",
+                "sourceIds": [
+                  "q2"
+                ],
+                "bounds": {
+                  "low": 8,
+                  "high": 8,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              }
+            ],
+            "result": {
+              "low": 288,
+              "high": 288,
+              "openLow": false,
+              "openHigh": false
+            }
+          }
+        ]
+      },
+      {
+        "stage": "revised",
+        "role": "OWNER",
+        "result": "current: 1 A",
+        "reusedStrategy": true,
+        "computation": [
+          {
+            "relation": "steady-electrical-energy",
+            "target": "power",
+            "inputs": [
+              {
+                "dimension": "energy",
+                "sourceIds": [
+                  "q0"
+                ],
+                "bounds": {
+                  "low": 720,
+                  "high": 720,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              },
+              {
+                "dimension": "time",
+                "sourceIds": [
+                  "q1"
+                ],
+                "bounds": {
+                  "low": 30,
+                  "high": 30,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              }
+            ],
+            "result": {
+              "low": 24,
+              "high": 24,
+              "openLow": false,
+              "openHigh": false
+            }
+          },
+          {
+            "relation": "dc-power",
+            "target": "current",
+            "inputs": [
+              {
+                "dimension": "power",
+                "sourceIds": [
+                  "q0",
+                  "q1"
+                ],
+                "bounds": {
+                  "low": 24,
+                  "high": 24,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              },
+              {
+                "dimension": "voltage",
+                "sourceIds": [
+                  "q2"
+                ],
+                "bounds": {
+                  "low": 24,
+                  "high": 24,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              }
+            ],
+            "result": {
+              "low": 1,
+              "high": 1,
+              "openLow": false,
+              "openHigh": false
+            }
+          }
+        ]
+      },
+      {
+        "stage": "withdrawn",
+        "role": "SHOP",
+        "reusedStrategy": false,
+        "computation": []
+      },
+      {
+        "stage": "withdrawn",
+        "role": "SHOP",
+        "result": "The requested current is undetermined",
+        "reusedStrategy": false,
+        "computation": []
+      },
+      {
+        "stage": "withdrawn",
+        "role": "OWNER",
+        "reusedStrategy": false,
+        "computation": []
+      },
+      {
+        "stage": "withdrawn",
+        "role": "OWNER",
+        "result": "The requested current is undetermined",
+        "reusedStrategy": false,
+        "computation": []
+      },
+      {
+        "stage": "rollback",
+        "role": "SHOP",
+        "result": "energy: 288 J",
+        "reusedStrategy": true,
+        "computation": [
+          {
+            "relation": "ohmic-branch",
+            "target": "voltage",
+            "inputs": [
+              {
+                "dimension": "current",
+                "sourceIds": [
+                  "q0"
+                ],
+                "bounds": {
+                  "low": 3,
+                  "high": 3,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              },
+              {
+                "dimension": "resistance",
+                "sourceIds": [
+                  "q1"
+                ],
+                "bounds": {
+                  "low": 4,
+                  "high": 4,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              }
+            ],
+            "result": {
+              "low": 12,
+              "high": 12,
+              "openLow": false,
+              "openHigh": false
+            }
+          },
+          {
+            "relation": "dc-power",
+            "target": "power",
+            "inputs": [
+              {
+                "dimension": "voltage",
+                "sourceIds": [
+                  "q0",
+                  "q1"
+                ],
+                "bounds": {
+                  "low": 12,
+                  "high": 12,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              },
+              {
+                "dimension": "current",
+                "sourceIds": [
+                  "q0"
+                ],
+                "bounds": {
+                  "low": 3,
+                  "high": 3,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              }
+            ],
+            "result": {
+              "low": 36,
+              "high": 36,
+              "openLow": false,
+              "openHigh": false
+            }
+          },
+          {
+            "relation": "steady-electrical-energy",
+            "target": "energy",
+            "inputs": [
+              {
+                "dimension": "power",
+                "sourceIds": [
+                  "q0",
+                  "q1"
+                ],
+                "bounds": {
+                  "low": 36,
+                  "high": 36,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              },
+              {
+                "dimension": "time",
+                "sourceIds": [
+                  "q2"
+                ],
+                "bounds": {
+                  "low": 8,
+                  "high": 8,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              }
+            ],
+            "result": {
+              "low": 288,
+              "high": 288,
+              "openLow": false,
+              "openHigh": false
+            }
+          }
+        ]
+      },
+      {
+        "stage": "rollback",
+        "role": "SHOP",
+        "result": "current: 1 A",
+        "reusedStrategy": true,
+        "computation": [
+          {
+            "relation": "steady-electrical-energy",
+            "target": "power",
+            "inputs": [
+              {
+                "dimension": "energy",
+                "sourceIds": [
+                  "q0"
+                ],
+                "bounds": {
+                  "low": 720,
+                  "high": 720,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              },
+              {
+                "dimension": "time",
+                "sourceIds": [
+                  "q1"
+                ],
+                "bounds": {
+                  "low": 30,
+                  "high": 30,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              }
+            ],
+            "result": {
+              "low": 24,
+              "high": 24,
+              "openLow": false,
+              "openHigh": false
+            }
+          },
+          {
+            "relation": "dc-power",
+            "target": "current",
+            "inputs": [
+              {
+                "dimension": "power",
+                "sourceIds": [
+                  "q0",
+                  "q1"
+                ],
+                "bounds": {
+                  "low": 24,
+                  "high": 24,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              },
+              {
+                "dimension": "voltage",
+                "sourceIds": [
+                  "q2"
+                ],
+                "bounds": {
+                  "low": 24,
+                  "high": 24,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              }
+            ],
+            "result": {
+              "low": 1,
+              "high": 1,
+              "openLow": false,
+              "openHigh": false
+            }
+          }
+        ]
+      },
+      {
+        "stage": "rollback",
+        "role": "OWNER",
+        "result": "energy: 288 J",
+        "reusedStrategy": true,
+        "computation": [
+          {
+            "relation": "ohmic-branch",
+            "target": "voltage",
+            "inputs": [
+              {
+                "dimension": "current",
+                "sourceIds": [
+                  "q0"
+                ],
+                "bounds": {
+                  "low": 3,
+                  "high": 3,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              },
+              {
+                "dimension": "resistance",
+                "sourceIds": [
+                  "q1"
+                ],
+                "bounds": {
+                  "low": 4,
+                  "high": 4,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              }
+            ],
+            "result": {
+              "low": 12,
+              "high": 12,
+              "openLow": false,
+              "openHigh": false
+            }
+          },
+          {
+            "relation": "dc-power",
+            "target": "power",
+            "inputs": [
+              {
+                "dimension": "voltage",
+                "sourceIds": [
+                  "q0",
+                  "q1"
+                ],
+                "bounds": {
+                  "low": 12,
+                  "high": 12,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              },
+              {
+                "dimension": "current",
+                "sourceIds": [
+                  "q0"
+                ],
+                "bounds": {
+                  "low": 3,
+                  "high": 3,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              }
+            ],
+            "result": {
+              "low": 36,
+              "high": 36,
+              "openLow": false,
+              "openHigh": false
+            }
+          },
+          {
+            "relation": "steady-electrical-energy",
+            "target": "energy",
+            "inputs": [
+              {
+                "dimension": "power",
+                "sourceIds": [
+                  "q0",
+                  "q1"
+                ],
+                "bounds": {
+                  "low": 36,
+                  "high": 36,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              },
+              {
+                "dimension": "time",
+                "sourceIds": [
+                  "q2"
+                ],
+                "bounds": {
+                  "low": 8,
+                  "high": 8,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              }
+            ],
+            "result": {
+              "low": 288,
+              "high": 288,
+              "openLow": false,
+              "openHigh": false
+            }
+          }
+        ]
+      },
+      {
+        "stage": "rollback",
+        "role": "OWNER",
+        "result": "current: 1 A",
+        "reusedStrategy": true,
+        "computation": [
+          {
+            "relation": "steady-electrical-energy",
+            "target": "power",
+            "inputs": [
+              {
+                "dimension": "energy",
+                "sourceIds": [
+                  "q0"
+                ],
+                "bounds": {
+                  "low": 720,
+                  "high": 720,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              },
+              {
+                "dimension": "time",
+                "sourceIds": [
+                  "q1"
+                ],
+                "bounds": {
+                  "low": 30,
+                  "high": 30,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              }
+            ],
+            "result": {
+              "low": 24,
+              "high": 24,
+              "openLow": false,
+              "openHigh": false
+            }
+          },
+          {
+            "relation": "dc-power",
+            "target": "current",
+            "inputs": [
+              {
+                "dimension": "power",
+                "sourceIds": [
+                  "q0",
+                  "q1"
+                ],
+                "bounds": {
+                  "low": 24,
+                  "high": 24,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              },
+              {
+                "dimension": "voltage",
+                "sourceIds": [
+                  "q2"
+                ],
+                "bounds": {
+                  "low": 24,
+                  "high": 24,
+                  "openLow": false,
+                  "openHigh": false
+                }
+              }
+            ],
+            "result": {
+              "low": 1,
+              "high": 1,
+              "openLow": false,
+              "openHigh": false
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "verification": {
+    "regressionCommit": "1a6ce00dcc82b15f1a7d861cfebac859d87e546d",
+    "testsPassed": 1496,
+    "failed": 0,
+    "skipped": 0,
+    "finalGuardTestsPassed": 3
+  },
+  "limitations": [
+    "Temporal coincidence and separate changes with missing retest records remain unresolved. Free prose outside supported evidence forms may fall through to the existing reasoning path.",
+    "A surviving single-change hypothesis is conditional on the experimental assumptions and cannot confirm a field fault.",
+    "Offline labels came from the shared verifier and generated synthetic experiments. Train, development and held-out splits have disjoint components but share the single-cause model. GEPA and DSPy earned no prompt promotion.",
+    "Learned strategies store operation sequences bound to source revisions. The inverse energy strategy transferred between controlled electrical devices; cross-domain field learning remains unverified."
+  ]
+}
