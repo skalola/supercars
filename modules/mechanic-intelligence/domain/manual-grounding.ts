@@ -52,6 +52,8 @@ export function manualInquiryKind(inquiry: string, identifyFunction = true) {
   // An embedded quantity clause describes a function ("controls how much ..."). A direct
   // request for a quantity or vehicle specification must still take the measured-data path.
   const decisionText = inquiry.replace(/\b(regulates?|controls?|determines?) how (?:much|many)\b/gi, "$1 the amount of");
+  if (!caseDecision.test(decisionText) && /\b(?:what|which) (?:liquid|fluid|substance|material)\b/i.test(inquiry) &&
+      /\b(?:where|how|why)\b/i.test(inquiry) && /\b(?:originate|origin|come from|form|produced|source)\b/i.test(inquiry)) return "OPERATING_PRINCIPLE";
   if (!caseDecision.test(decisionText)) {
     if (/\b(?:how (?:does|do) .+ work|what (?:is|are) (?:an? |the )?(?:purpose|function|role) of|what does (?:an? |the )?.+ do\b|explain (?:how|why|the function)|what (?:is|are) (?:an? |the )?[\w -]{3,50}\?\s*$)/i.test(inquiry)) return "THEORY";
     if (explanatoryRequest.test(inquiry) && operatingBehavior.test(inquiry)) return "OPERATING_PRINCIPLE";

@@ -3,8 +3,8 @@ import { compareInterventionConditions } from "./intervention-result";
 
 const dimensions = {
   temperature: {warm:/\b(?:warm|hot)\b/i, cold:/\bcold\b/i},
-  load: {loaded:/\bunder load\b/i, unloaded:/\b(?:unloaded|no.load)\b/i},
-  operation: {idle:/\bidl(?:e|ing)\b/i, acceleration:/\b(?:acceleration|accelerating)\b/i}
+  load: {loaded:/\b(?:under load|uphill|loaded pull|climb)\b/i, unloaded:/\b(?:unloaded|no.load)\b/i},
+  operation: {idle:/\bidl(?:e|es|ing)\b/i, acceleration:/\b(?:acceleration|accelerating)\b/i}
 };
 
 function conditions(statement:string) {
@@ -20,15 +20,17 @@ function conditions(statement:string) {
 function unmatchedRetest(facts:string[], ask:string) {
   if (!/\b(?:repair|fix|retest|corrected|resolved)\b/i.test(ask) ||
       !/\b(?:verify|verified|confirm|confirmed|prove|proven|establish)\b/i.test(ask)) return;
-  const original = facts.filter(s => /\b(?:occurred|happened|appeared|present) only\b/i.test(s) &&
+  const original = facts.filter(s => /\b(?:occurs?|occurred|happens?|happened|appears?|appeared|present) only\b/i.test(s) &&
     !/\b(?:not|never|no)\b/i.test(s));
-  const retest = facts.filter(s => /\b(?:test|retest|retested)\b/i.test(s) &&
+  const smooth = /\b(?:runs?|idles?|operates?) (?:normally|smoothly)\b/i;
+  const retest = facts.filter(s => smooth.test(s) || /\b(?:test|retest|retested)\b/i.test(s) &&
     /\b(?:absent|disappeared|did not (?:occur|return|recur)|didn't (?:occur|return|recur))\b/i.test(s));
   if (original.length !== 1 || retest.length !== 1 || original[0] === retest[0] || facts.length !== 2) return;
-  const symptom = /([a-z-]+) (?:occurred|happened|appeared|was present) only/i.exec(original[0])?.[1];
+  const symptom = /([a-z-]+) (?:that |which )?(?:occurs?|happens?|appears?|occurred|happened|appeared|was present) only/i.exec(original[0])?.[1];
   const subject = /([a-z-]+) (?:was absent|disappeared|did not|didn't)/i.exec(retest[0])?.[1];
-  if (!symptom || !subject || ![symptom,"it","symptom","noise"].includes(subject.toLowerCase())) return;
-  if (subject.toLowerCase() === "noise" && !["tapping","buzz","rattle","knock","noise"].includes(symptom.toLowerCase())) return;
+  if (!symptom || (!smooth.test(retest[0]) && (!subject || ![symptom,"it","symptom","noise"].includes(subject.toLowerCase())))) return;
+  if (subject?.toLowerCase() === "noise" && !["tapping","buzz","rattle","knock","noise"].includes(symptom.toLowerCase())) return;
+  if (smooth.test(retest[0]) && !/\b(?:hesitation|stumble|misfire|surge|vibration|rattle|knock|noise|roughness|shudder)\b/i.test(symptom)) return;
   const baseline=conditions(original[0]), observed=conditions(retest[0]);
   if (!baseline || !observed) return;
   const comparison = compareInterventionConditions({baseline,retest:observed});
@@ -97,5 +99,8 @@ export function diagnosticEvidenceGap(turns:readonly string[]) {
   const parts=turns[0].trim().split(/[.!?](?:\s+|$)/).filter(Boolean);
   const ask=parts.pop();
   if (!ask || !turns[0].trimEnd().endsWith("?")) return;
-  return indirectObservationGap(turns[0]) ?? unmatchedRetest(parts,ask) ?? missingReference(parts,ask);
+  const firstQuestion = turns[0].match(/(?:^|[.!]\s+)([^.!?]+\?)/)?.[1];
+  const trailing = firstQuestion ? turns[0].slice(turns[0].indexOf(firstQuestion)+firstQuestion.length).trim() : "";
+  const retestFacts = firstQuestion && (!trailing || /^(?:what (?:is missing|else is needed)|which conditions? (?:is|are) missing)\?$/i.test(trailing)) ? turns[0].split(firstQuestion)[0].trim().split(/[.!](?:\s+|$)/).filter(Boolean) : parts;
+  return indirectObservationGap(turns[0]) ?? unmatchedRetest(retestFacts,firstQuestion ?? ask) ?? missingReference(parts,ask);
 }

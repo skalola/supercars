@@ -23,6 +23,9 @@ export function verifiedInterpretation(
       p.sourceRevision &&
       p.relation &&
       subjects.includes(p.relation.subject) &&
+      // An identity alone cannot complete a second, causal objective.
+      (!/\b(?:where (?:does|did|would).+come from|how (?:does|did).+(?:form|originate))\b/i.test(text) ||
+        /\b(?:from|by|because|causes?|produces?|forms?|condens\w*)\b/i.test(p.text)) &&
       ["PRODUCES", "DEPENDS_ON"].includes(p.relation.predicate)
         ? [i]
         : [],

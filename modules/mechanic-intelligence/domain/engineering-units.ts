@@ -49,6 +49,7 @@ export const units: Record<string, string> = {
   mL: "volume",
   s: "time",
   min: "time",
+  rad: "angle", deg: "angle",
   J: "energy",
   "J/(kg·K)": "heatcapacity",
   ΔK: "interval",
@@ -58,6 +59,7 @@ export const units: Record<string, string> = {
   "1": "ratio",
 };
 const aliases: Record<string, string> = {
+  radians:"rad", radian:"rad", degrees:"deg", degree:"deg",
   millivolt: "mV", millivolts: "mV", milliamp: "mA", milliamps: "mA", milliamperes: "mA",
   micrometres:"µm", micrometers:"µm", microns:"µm", um:"µm", kiloohms:"kΩ", kohm:"kΩ",
   millimeters: "mm", millimetres: "mm", centimeters: "cm", centimetres: "cm", inches: "in",

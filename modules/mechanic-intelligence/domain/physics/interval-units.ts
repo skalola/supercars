@@ -88,6 +88,13 @@ export function convertEndpoint(
   if (!Number.isFinite(value)) return value;
   if (from === to && !reportedDecimal) return value;
   const x = reportedDecimal ? decimal(String(value)) : binaryFraction(value);
+  // Bound pi on both sides before rational outward rounding (degrees/radians).
+  if (from !== to && units[from] === "angle") {
+    const useUpper = (value >= 0) === upper;
+    const pi = decimal((from === "deg" ? useUpper : !useUpper) ? "3.141592653589793239" : "3.141592653589793238");
+    const factor:Rational = from === "deg" ? [pi[0],pi[1]*BigInt(180)] : [pi[1]*BigInt(180),pi[0]];
+    return rounded(mul(x,factor),upper);
+  }
   const mid = add(
     mul(x, scales[from] ?? [one, one]),
     offset[from] ?? [zero, one],

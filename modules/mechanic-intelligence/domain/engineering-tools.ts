@@ -31,6 +31,7 @@ export const engineeringBasis: Record<string, string> = {
   rotation: "rpm",
   force: "N",
   torque: "N·m",
+  angle: "rad",
   area: "m²",
   speed: "m/s",
   temperature: "K",
@@ -155,6 +156,11 @@ const formulas: Record<string, Formula> = {
     assumption: "Perpendicular force at the stated lever arm.",
     positive: [1],
     compute: (f, r) => f * r,
+  },
+  rotational_work: {
+    purpose:"Mechanical work over angular displacement", inputs:["torque","angle"], output:"J",
+    equation:"W = T θ", assumption:"Constant torque about the rotation axis; signed displacement in radians.",
+    compute:(torque,angle)=>torque*angle,
   },
   hydraulic_force: {
     purpose: "Ideal piston force from differential pressure and effective area",

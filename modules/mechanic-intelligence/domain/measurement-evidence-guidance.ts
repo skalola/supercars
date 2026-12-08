@@ -70,6 +70,13 @@ function circuitMethod(report: string, question: string): Method | undefined {
       .map(match => /battery/i.test(match[1]) ? "battery" : "chassis");
     if (new Set(references).size > 1) return "voltageReference";
   }
+  // A reported loaded drop is a different operating point from the open-circuit voltage.
+  // When judging only the unloaded reading, do not pool the two as Ohm-law operands.
+  if (/\b(?:unloaded|open.circuit|disconnected)\b/i.test(question) &&
+      /\b(?:rule out|exclude|prove|verify|establish)\b/i.test(question) &&
+      /\b(?:resistance|capacity|current|performance)\b/i.test(question) &&
+      /\b(?:unloaded|open.circuit|disconnected)\b/i.test(report) && electricalReading.test(report) &&
+      /\b(?:under load|load (?:connected|applied)|loaded (?:drop|test))\b/i.test(report)) return "loadedCapacity";
   const facts = circuitReportFacts(inquiry);
   if (!facts.capacity || facts.load !== "UNLOADED" || !electricalReading.test(report)) return;
   // Check that the load state and the voltage actually refer to the same power circuit.

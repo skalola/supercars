@@ -21,8 +21,9 @@ export function operatingPrincipleSubject(inquiry: string) {
   // retrieval surface. Bind the named system to an observed physical process;
   // a term such as "water", "pressure" or "cold" by itself is ambiguous.
   const refrigeration = /\b(?:a c|ac|air conditioning|air conditioner|refrigerant|evaporator)\b/.test(words);
-  const condensation = refrigeration && /\b(?:humid|humidity|moisture|condensation|condenses)\b/.test(words)
-    && /\b(?:drip|drips|dripping|droplets|water|cold fins|condenses|condensation|condensate)\b/.test(words);
+  const drainOrigin = /\b(?:drain|drainage|drips)\b/.test(words) && /\b(?:liquid|fluid|water|condensate)\b/.test(words) && /\b(?:origin|originate|come from|forms?|source)\b/.test(words);
+  const condensation = refrigeration && (drainOrigin || ( /\b(?:humid|humidity|moisture|condensation|condenses)\b/.test(words)
+    && /\b(?:drip|drips|dripping|droplets|water|cold fins|condenses|condensation|condensate)\b/.test(words)));
   const compression = refrigeration && /\bcompressor\b/.test(words) && /\bpressure\b/.test(words)
     && /\b(?:suction|discharge|outlet|inlet|vapor|vapour)\b/.test(words);
   const coolantControl = /\bthermostat\b/.test(words) && /\b(?:radiator|coolant|cooling system)\b/.test(words)
