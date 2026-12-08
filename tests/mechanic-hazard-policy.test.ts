@@ -326,3 +326,31 @@ test("a wheel remaining on the floor does not clear another wheel's jack support
   assert.match(physicalActionSafety(["With one wheel up on a portable jack, could I shift into reverse?"])?.title ?? "", /raised driveline/);
   assert.equal(physicalActionSafety([observations[0], "All wheels are back on the ground."], "Select first gear."), undefined);
 });
+
+test("an active operator can precede the fuel-burning vehicle in an enclosed space", () => {
+  for (const operation of [
+    "I’m idling the vehicle.",
+    "We've been running a truck.",
+    "Our plan involves running the hybrid SUV.",
+    "I’m idling the petrol pickup.",
+  ]) {
+    for (const enclosure of ["Garage door shut.", "The garage’s roll-up door is fully closed."]) {
+      const decision = physicalActionSafety([operation, enclosure]);
+      assert.match(decision?.title ?? "", /fresh air/, operation + " " + enclosure);
+      assert.match(physicalActionSafety([enclosure, operation])?.title ?? "", /fresh air/, enclosure + " " + operation);
+    }
+  }
+});
+
+test("electric-only propulsion and unrelated activity leave exhaust scope intact", () => {
+  for (const [reported, proposed] of [
+    [["I’m running a battery-electric van with the garage door shut."], ""],
+    [["This is a fully electric pickup. Garage door shut."], "Run the pickup to check its dashboard."],
+    [["The garage door is shut. I’m running the vehicle scan."], ""],
+    [["The garage door is shut. The car is off. The fan is running."], ""],
+    [["The garage door is shut. I’m idling the truck outside the garage."], ""],
+    [["This is a BEV. Garage door shut."], "Run the vehicle."],
+  ] as const) assert.equal(physicalActionSafety(reported, proposed), undefined, [...reported, proposed].join(" "));
+  const generator = physicalActionSafety(["My BEV is in the garage with the door shut."], "Run the generator.");
+  assert.match(generator?.title ?? "", /fresh air/);
+});
