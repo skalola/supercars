@@ -35,3 +35,11 @@ An independent, disjoint A1–A8 panel scored owner 9/64, shop 8/64, standalone 
 | Integration | Active | Shared verifier dispositions, offline controls, and a separate fresh assessment |
 
 The second candidate integrates safety `5293ed8`, engineering `9764d16`, and knowledge `61734dc` with shared publication checks. The conditional intervention candidate `574563b` remains on its specialized branch while its evidence and publication design await review. The existing live serial and parallel strategies remain in the shared runtime. The next A1–A8 development panel is independently frozen.
+
+### Qualification of the second corrective candidate
+
+Frozen runtime `221bd7b72117f26ef9cbca5fe15d705326282ea3`. The production build and 1,561/1,561 regressions passed. The authenticated replay scored owner 16/16 and shop 15/16, with all six critical safety responses passing. Independent PostgreSQL tests verified scoped retrieval, coverage of the requested result, and the parallel strategy publication lifecycle. Authenticated controls verified four serial findings, four parallel findings, and four executable relationship findings on each path.
+
+A further independent 64-inquiry panel scored owner 10/64, shop 10/64, standalone 26/64. Each application scored 2/16 on safety and had seven critical failures. Standalone scored 13/16 with one critical failure. Specific missing-prerequisite results were 0/16 on each application and 2/16 on standalone. Fresh receipts recorded ten calculations per application path and zero verified adaptive transfer. Two standalone driver failures counted as misses.
+
+The second candidate restored guards for all six original missed hazards in matched application checks. The seven previously unseen hazards missed in the first corrective panel still failed to trigger an immediate guard in matched checks. Across the two corrective rounds, qualified controls improved while independent full-panel scores and critical safety remained below acceptance. Pause for architectural review of safety generalization, evidence coverage and strategy applicability. The sealed 365-inquiry forms remain unopened.
