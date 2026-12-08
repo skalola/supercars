@@ -3,7 +3,8 @@ import { simultaneousReadingConflict } from "@/modules/mechanic-intelligence/dom
 import { incompatiblePublishedQuantity, type PhysicsStage } from "@/modules/mechanic-intelligence/domain/physics/engineering-request";
 import { investigateEngineeringObjectives } from "@/modules/mechanic-intelligence/domain/investigate-engineering-objectives";
 import { engineeringObservationTrace } from "./engineering-observation-trace";
-import { assessPhysicalSafety, publishSafeGuidance } from "@/modules/mechanic-intelligence/domain/physical-action-safety";
+import { publishSafeGuidance } from "@/modules/mechanic-intelligence/domain/physical-action-safety";
+import { assessPhysicalSafety } from "@/modules/mechanic-intelligence/domain/physical-safety-assessment";
 import { generalExplanationKind, validateGeneralExplanation } from "@/modules/mechanic-intelligence/domain/general-engineering-explanation";
 import { createMechanicalToolSession } from "@/modules/mechanic-intelligence/domain/physics/mechanical-tool-session";
 import { engineeringObservationState } from "@/modules/mechanic-intelligence/domain/engineering-perception";

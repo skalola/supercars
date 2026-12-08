@@ -1,10 +1,10 @@
+import { physicalActionSafety } from "../modules/mechanic-intelligence/domain/physical-action-safety";
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
   assessPhysicalSafety,
-  physicalActionSafety,
   physicalHazardCandidates,
-} from "../modules/mechanic-intelligence/domain/physical-action-safety";
+} from "../modules/mechanic-intelligence/domain/physical-safety-assessment";
 
 const observation = (index: number, quote: string) => ({ source: "OBSERVATION", index, quote }) as const;
 const draft = (index: number, quote: string) => ({ source: "DRAFT", index, quote }) as const;
