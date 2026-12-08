@@ -1,3 +1,4 @@
+import { recallEngineeringObservation } from "./recall-engineering-observation";
 import { informationalObjective } from "./informational-objective";
 import { physicalActionSafety, publishSafeGuidance } from "./physical-action-safety";
 import { roadNoiseComparison } from "./road-noise-comparison";
@@ -196,6 +197,8 @@ function evaluateConsumerGuidance(rawSymptom: string, rawFollowUp: string | unde
   if (propulsion?.urgency === "IMMEDIATE") return propulsion;
   const heavyDuty = getJ1939Guidance(rawSymptom, rawFollowUp);
   if (heavyDuty?.urgency === "IMMEDIATE") return heavyDuty;
+  const reported = recallEngineeringObservation(observations);
+  if (reported) return {title:reported.title,detail:reported.detail,informationalObjective:true,urgency:"UNDETERMINED",sources:[]};
   const information = informationalObjective(observations.at(-1) ?? rawSymptom);
   if (information) return {...information, informationalObjective:true, urgency:"UNDETERMINED", sources:[]};
   const legacy = getLegacyScanGuidance(rawSymptom, rawFollowUp);
