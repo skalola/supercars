@@ -12,6 +12,7 @@ import { condenserAirflowComparison, missingAirflowReading } from "./condenser-a
 import { fuelTrimOperatingPoints } from "./fuel-trim-operating-points";
 
 type WorkshopFinding = Pick<ConsumerGuidance, "title" | "detail" | "sources" | "question" | "testComparisonStatus"> & {
+  pairReversed?: boolean;
   confirmation?: string;
   denial?: string;
 };
@@ -86,6 +87,11 @@ export function comparativeWorkshopInquiry(report: string, question: string, upd
     }
   }
   if (result) {
+    if (result.pairReversed && /\b(?:which|individual|left|right)\b/.test(question)
+      && /\b(?:tires?|tyres?|wheels?|assembly)\b/.test(question)) {
+      return { title: "The exchange cannot isolate an individual tire", detail: result.detail + " Confirm both runs used the same level stretch before attributing the change to tire position.",
+        sources: result.sources, informationalObjective: true as const, urgency: "UNDETERMINED" as const };
+    }
     if (wheelPositionRecord(report) && result.question && /\brule out (?:the )?(?:tires|tyres)\b/.test(question)) {
       return { ...result, detail: "The available comparison cannot rule out a tire contribution. " + result.detail,
         testComparisonStatus: "INCOMPARABLE" as const, urgency: "UNDETERMINED" as const };
