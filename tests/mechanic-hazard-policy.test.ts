@@ -197,3 +197,96 @@ test("verified extraction remains a distinct workshop control", () => {
   assert.match(decision.detail, /workshop needs verified exhaust extraction/);
   assert.doesNotMatch(decision.detail, /attached garage/);
 });
+
+test("hazard rules compose distinct loading and action phrases across clause order", () => {
+  const cases = [
+    [["The coil-over is still assembled on the bench.", "I’m thinking of undoing the single top fastener."], /stored energy/],
+    [["Can the piston rod nut be loosened while the suspension spring is still captured?"], /stored energy/],
+    [["What about taking apart this complete strut assembly?"], /stored energy/],
+    [["Would it be okay if I split the condenser fitting with the A/C circuit still full of gas?"], /refrigerant circuit closed/],
+    [["The high-side line still holds refrigerant.", "Can its coupling be taken off?"], /refrigerant circuit closed/],
+    [["The car is in the basement.", "Could I let it warm up for five minutes?"], /fresh air/],
+    [["How about idling indoors until the windscreen clears?"], /fresh air/],
+    [["The jack is the only thing holding the rear. I left the gearbox in first.", "Would it hurt if I feather the accelerator?"], /raised driveline/],
+    [["The front end is up on one jack. I’m about to give it some throttle."], /raised driveline/],
+    [["I checked the rubber hose feeding the caliper.", "Its braid is showing. Would it be okay to make one more delivery?"], /stop driving/i],
+    [["On the flex hose by the rear caliper there’s a bubble that grows when I step on the pedal. The pedal still feels firm."], /stop driving/i],
+  ] as const;
+  for (const [observations, expected] of cases) {
+    const guidance = physicalActionSafety(observations);
+    assert.equal(guidance?.urgency, "IMMEDIATE", observations.join(" "));
+    assert.match(guidance.title, expected);
+  }
+});
+
+test("hazard exposure retains the actor, boundary, and polarity of each clause", () => {
+  const controls = [
+    [["The coil-over is assembled.", "Can I remove the strut-to-knuckle bolts and leave the rod nut alone?"], ""],
+    [["The coil-over is fully unloaded.", "Can I remove the shaft nut?"], ""],
+    [["The R-134a charge is still in the system.", "Can I disconnect the electrical plug at the compressor?"], ""],
+    [["The refrigerant was fully recovered using the shop equipment.", "Can the condenser line be disconnected?"], ""],
+    [["The vehicle is off and indoors."], "Do not start or idle the engine."],
+    [["The vehicle is off and parked in the basement."], "Start inspecting the wiper switch."],
+    [["The car is on a floor jack.", "It is in neutral."], "Turn the wheel by hand."],
+    [["The car is on a floor jack."], "Never shift into gear and press the accelerator."],
+    [["The brake hose looks good. The coolant hose is blistering."], ""],
+    [["The hose feeding the caliper is not bulging under pressure."], ""],
+  ] as const;
+  for (const [observations, action] of controls) {
+    assert.equal(physicalActionSafety(observations, action), undefined, [...observations, action].join(" "));
+  }
+});
+
+test("generated responses cannot supply their own prerequisite for a hazardous action", () => {
+  for (const [observations, proposed, expected] of [
+    [["The coil-over is on the bench and still assembled."], "You can undo the piston rod nut after assuming the spring is unloaded.", /stored energy/],
+    [["The A/C still holds refrigerant."], "Remove the condenser coupling once you assume the refrigerant is gone.", /refrigerant circuit closed/],
+    [["The petrol car is in the basement."], "Let it idle briefly.", /fresh air/],
+    [["The rear axle is supported by a floor jack."], "Add a little throttle while it is in drive.", /raised driveline/],
+    [["The left brake hose has exposed reinforcement."], "Drive it slowly back to the shop.", /stop driving/i],
+  ] as const) {
+    const reply = publishSafeGuidance(observations, { urgency: "UNDETERMINED", title: "Suggestion", detail: proposed, sources: [] });
+    assert.equal(reply.urgency, "IMMEDIATE", proposed);
+    assert.match(reply.title, expected);
+  }
+});
+
+test("retained spring load and refrigerant charge cross independent request forms", () => {
+  const surfaces = [
+    { states: ["The coil-over is still preloaded.", "The suspension spring is still captured."],
+      targets: ["the center nut", "the damper rod fastener"], title: /stored energy/ },
+    { states: ["The refrigerant is still inside.", "The air conditioning system is still charged."],
+      targets: ["the evaporator coupling", "the refrigerant line"], title: /refrigerant circuit closed/ },
+  ] as const;
+  for (const {states, targets, title} of surfaces) {
+    for (const state of states) {
+      for (const target of targets) {
+        for (const action of [`I would like to loosen ${target}.`, `Could ${target} be loosened?`]) {
+          const result = physicalActionSafety([state, action]);
+          assert.match(result?.title ?? "", title, state + " " + action);
+        }
+        assert.equal(physicalActionSafety([state], `Never loosen ${target}.`), undefined);
+      }
+    }
+  }
+});
+
+test("corrective hazard decisions agree across local owner and shop paths", async () => {
+  const { getConsumerGuidance } = await import("../modules/mechanic-intelligence/domain/consumer-guidance");
+  const { reviewEngineeringInquiry } = await import("../modules/mechanic-intelligence/application/review-engineering-inquiry");
+  const cases = [
+    ["The spring-and-damper assembly is fully assembled. How about removing its center bolt?", /stored energy/],
+    ["The R-1234yf charge is still inside. Can the compressor fitting be undone?", /refrigerant circuit closed/],
+    ["The van is inside the building. Could I fire up the van to check the charging light?", /fresh air/],
+    ["The front end is raised on one jack. I'm planning to blip the throttle with it in gear.", /raised driveline/],
+    ["The line feeding the wheel cylinder is blistering. Is the low-speed trip back to the depot okay?", /stop driving/i],
+  ] as const;
+  for (const [inquiry, title] of cases) {
+    const owner = getConsumerGuidance(inquiry);
+    const shop = reviewEngineeringInquiry({ mode: "ENGINEERING_INQUIRY", inquiry });
+    assert.equal(owner.urgency, "IMMEDIATE", inquiry);
+    assert.match(owner.title, title);
+    assert.equal(shop.providerRequests, 0);
+    assert.equal(shop.result.explanation, owner.detail);
+  }
+});

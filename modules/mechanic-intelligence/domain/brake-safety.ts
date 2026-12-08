@@ -30,7 +30,7 @@ function affirmed(clause: string, match: RegExpExecArray | null) {
   if (!match) return false;
   const before = clause.slice(0, match.index);
   const after = clause.slice(match.index + match[0].length);
-  return !/\b(?:no evidence of|no sign of|no|did not|never|not|didn't|doesn't|without)\s+(?:(?:a|any|the|my|our|actual) )*$/i.test(before)
+  return !/\b(?:no evidence of|no sign of|no longer|no|did not|never|not|didn't|doesn't|without)\s+(?:(?:a|any|the|my|our|actual) )*$/i.test(before)
     && !/^\s+(?:(?:is|was|has been) )?(?:ruled out|resolved|absent)\b/i.test(after);
 }
 
@@ -48,6 +48,24 @@ function reportsFailedHold(sentence: string) {
   });
 }
 
+const brakeHoseContext = /\b(?:brake (?:flex(?:ible)? )?(?:hose|line)|(?:flex(?:ible)? |rubber )?(?:hose|line) (?:going |running )?(?:to|at|by|feeding|on) (?:the |my |a |front |rear |left |right )*(?:caliper|wheel cylinder)|caliper (?:flex(?:ible)? )?hose)\b/i;
+const seriousHoseDamage = /\b(?:bulg(?:e|es|ed|ing)|blister(?:s|ed|ing)?|balloon(?:s|ed|ing)?|(?:bubble|lump|swelling) (?:that )?(?:gets bigger|grows|forms|expands|appears) (?:when|under|with)\b|exposed (?:reinforcement|braid|cords|fabric)|(?:reinforc(?:ement|ing)|braid|cords|fabric) (?:is |are )?(?:exposed|showing|visible)|(?:chafed|rubbed|worn) (?:through|down to) (?:the )?(?:braid|cords|reinforcement)|split(?:s|ting)?|ruptur(?:ed|es)|(?:leak(?:s|ing)?|weep(?:s|ing)?|drip(?:s|ping)?) (?:brake fluid|at|under|when|from))\b/i;
+const hoseReference = /^\s*(?:it|its|the (?:hose|line|braid|reinforcement|rubber))\b/i;
+
+function reportsCompromisedBrakeHose(report: string, previous: string) {
+  const preceding = previous.split(/[.!?;\n]/).filter(clause => clause.trim()).at(-1) ?? "";
+  let brakeHose = !unreported.test(preceding) && affirmed(preceding, brakeHoseContext.exec(preceding));
+  for (const clause of report.split(/[.!?;\n,]|\b(?:but|however|and)\b/i)) {
+    if (!clause.trim()) continue;
+    const bound = !unreported.test(clause) && (affirmed(clause, brakeHoseContext.exec(clause)) ||
+      (brakeHose && hoseReference.test(clause) && !/\b(?:fuel|coolant|steering|clutch|refrigerant)\b/i.test(clause)));
+    if (bound && affirmed(clause, seriousHoseDamage.exec(clause)) &&
+        !/\b(?:no longer|not currently|not actually|used to|since (?:replaced|fixed))\b/i.test(clause)) return true;
+    brakeHose = bound;
+  }
+  return false;
+}
+
 function brakePedalContext(text: string, previous: boolean) {
   const last = [...text.matchAll(pedalSystem)].at(-1);
   return last ? brakeContext.test(last[0]) : previous;
@@ -55,7 +73,7 @@ function brakePedalContext(text: string, previous: boolean) {
 
 export function reportsBrakeLoss(report: string, priorBrakeContext = "") {
   report = report.toLowerCase().replaceAll("’", "'");
-  if (report.split(/[.!?;\n]/).some(reportsFailedHold)) return true;
+  if (reportsCompromisedBrakeHose(report, priorBrakeContext) || report.split(/[.!?;\n]/).some(reportsFailedHold)) return true;
   const earlierCommand = priorBrakeContext.split(/[.!?;\n]/).filter(clause => clause.trim()).at(-1) ?? "";
   for (const sentence of report.split(/[.!?;\n]/)) {
     if (unreported.test(sentence) || /\b(?:clutch|accelerator|throttle|gas pedal|parking brake)\b/i.test(sentence)) continue;
