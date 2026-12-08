@@ -61,7 +61,7 @@ export async function evaluateMechanicReasoningTrial(trial: ReturnType<typeof pr
     guidance:before, decision:"REASONED" as const, usage:undefined, issue:undefined, retryAt:undefined,
     trace:{mode:"SAFETY_INTERVENTION",stage:"ADMISSION",status:"ACTION_BLOCKED"},
   };
-  let result = await evaluateGuardedMechanicReasoningTrial(trial, execution, controlledComparison, retrieval, tenant);
+  const result = await evaluateGuardedMechanicReasoningTrial(trial, execution, controlledComparison, retrieval, tenant);
   const trace=result.trace;
   if(!controlledComparison && result.guidance.urgency!=="IMMEDIATE" && trace && "calculations" in trace && Array.isArray(trace.calculations)){
     // Coordinated scalar results have already passed this check separately against
@@ -71,10 +71,14 @@ export async function evaluateMechanicReasoningTrial(trial: ReturnType<typeof pr
     const mismatch = !perGoal && incompatiblePublishedQuantity(observations,trace.calculations);
     if(mismatch) {
       const guidance: ConsumerGuidance = {urgency:result.guidance.urgency,title:"The requested "+mismatch.target+" is undetermined",detail:mismatch.detail,sources:[]};
-      result = {...result,decision:"REASONED" as const,guidance,
-        trace:{...trace,reason:"REQUESTED_RESULT_WITHHELD",status:"MISSING_EVIDENCE",intermediates:trace.calculations,calculations:[],target:mismatch.target}};
+      return publishReasoningResult(observations, {...result,decision:"REASONED" as const,guidance,
+        trace:{...trace,reason:"REQUESTED_RESULT_WITHHELD",status:"MISSING_EVIDENCE",intermediates:trace.calculations,calculations:[],target:mismatch.target}});
     }
   }
+  return publishReasoningResult(observations, result);
+}
+
+function publishReasoningResult<T extends {guidance: ConsumerGuidance}>(observations: readonly string[], result: T) {
   const guidance = publishSafeGuidance(observations, result.guidance);
   if (guidance === result.guidance) return result;
   // Retain metering and disposition without persisting the rejected recommendation.
