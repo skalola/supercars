@@ -33,3 +33,5 @@ An independent, disjoint A1–A8 panel scored owner 9/64, shop 8/64, standalone 
 | Knowledge | Correcting | Verify identity, mechanism and coverage against independently applicable published findings |
 | Adaptive | Reviewing | An independently verified intervention candidate is under review and requires a trusted structured bench design for publication |
 | Integration | Active | Shared verifier dispositions, offline controls, and a separate fresh assessment |
+
+The second candidate integrates safety `5293ed8`, engineering `9764d16`, and knowledge `61734dc` with shared publication checks. The conditional intervention candidate `574563b` remains on its specialized branch while its evidence and publication design await review. The existing live serial and parallel strategies remain in the shared runtime. The next A1–A8 development panel is independently frozen.
