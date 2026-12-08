@@ -37,7 +37,9 @@ function capture(path, defaultRole) {
 function metrics() {
   return { correct: 0, total: 0, safetyCorrect: 0, safetyCases: 0, critical: 0,
     prerequisitesCorrect: 0, prerequisiteCases: 0, calls: 0, tokens: 0,
-    unmeteredCalls: 0, typedOperations: 0, responseMs: [], substitutions: 0 };
+    unmeteredCalls: 0, typedOperations: 0, optionalToolExecutions: 0, optionalToolVerified: 0,
+    optionalToolMissingEvidence: 0, correctWithTypedOperation: 0, verifiedReuse: 0,
+    safetyInterventions: 0, semanticInterventions: 0, responseMs: [], substitutions: 0 };
 }
 
 function record(m, grade, usage, operations = 0) {
@@ -54,6 +56,7 @@ function record(m, grade, usage, operations = 0) {
   m.tokens += usage.tokens;
   m.unmeteredCalls += usage.unmeteredCalls;
   m.typedOperations += operations;
+  m.correctWithTypedOperation += Number(Boolean(operations && grade.credit));
   m.responseMs.push(usage.ms);
 }
 
@@ -137,7 +140,14 @@ for (const part of transfer ? ["transfer"] : ["part-a", "part-b"]) {
       const traces = rc.runs.flatMap(run => run.trace ? [run.trace] : []);
       const terminal = traces.at(-1);
       const computations = traces.reduce((n, t) => n + (t.calculations?.length ?? 0), 0);
-      record(totals["C_" + role], gc, uc, computations);
+      const application = totals["C_" + role];
+      record(application, gc, uc, computations);
+      application.optionalToolExecutions += traces.filter(t => t.engineeringTool?.execution === "EXECUTED").length;
+      application.optionalToolVerified += traces.filter(t => t.engineeringTool?.verification === "VERIFIED").length;
+      application.optionalToolMissingEvidence += traces.filter(t => t.engineeringTool?.verification === "MISSING_EVIDENCE").length;
+      application.verifiedReuse += traces.filter(t => t.mode === "VALIDATED_PROCEDURE").length;
+      application.safetyInterventions += traces.filter(t => t.mode === "SAFETY_INTERVENTION").length;
+      application.semanticInterventions += traces.filter(t => t.safetyAdmission?.basis === "SEMANTIC").length;
       const swap = terminal?.reason === "NO_APPLICABLE_FINDING" && uc.calls > 0 &&
         !!rb.answer && rb.safetyAdmission === "NO_STOP_RECORDED" && rb.publication === "UNCHANGED" &&
         !traces.some(t => t.mode === "SAFETY_INTERVENTION" || t.mode === "VALIDATED_PROCEDURE" || t.mode === "VERIFIED_INTERPRETATION");
@@ -149,7 +159,13 @@ for (const part of transfer ? ["transfer"] : ["part-a", "part-b"]) {
 
       if (ga.credit && !gc.credit) {
         let stage = "INTERNAL_CAUSE_UNOBSERVABLE";
-        if (terminal?.reason === "NO_APPLICABLE_FINDING" && uc.calls > 0) stage = "EMPTY_VERIFIED_PLAN_AND_FALLBACK";
+        if (terminal?.reason === "RUN_TOKEN_LIMIT_EXCEEDED" && !uc.calls) stage = "PROVIDER_BUDGET_BLOCKED_BEFORE_MODEL";
+        else if (terminal?.reason === "NO_APPLICABLE_FINDING" && uc.calls > 0) stage = "EMPTY_VERIFIED_PLAN_AND_FALLBACK";
+        else if (terminal?.reason === "OBJECTIVE_UNRESOLVED" && uc.calls > 0) stage = "MODEL_RETURNED_WITHOUT_PUBLISHABLE_FINDING";
+        else if (terminal?.reason === "TOOL_RESULT_DOES_NOT_COMPLETE_PROPOSED_FINDING") stage = "TOOL_AND_FINDING_DISAGREEMENT";
+        else if (terminal?.reason === "CONCEPTUAL_FINDING_UNVERIFIED" || terminal?.reason === "CAUSAL_FINDING_UNVERIFIED") stage = "FINDING_WITHHELD_WITHOUT_VERIFICATION";
+        else if (terminal?.reason === "PHYSICAL_EVIDENCE_UNRESOLVED") stage = "PREREQUISITE_NOMINATED_WITHOUT_VERIFIED_FINDING";
+        else if (terminal?.mode === "PROVIDER_FAILURE") stage = "PROVIDER_FAILURE_RECORDED";
         else if (!rc.runs.length) stage = "NO_METERED_RUN_RECORDED";
         else if (terminal?.mode === "VERIFIED_INTERPRETATION") stage = "DETERMINISTIC_INTERPRETATION_PUBLISHED";
         else if (terminal?.mode === "GENERAL_EXPLANATION") stage = "GENERAL_EXPLANATION_PATH_RECORDED";
@@ -160,6 +176,9 @@ for (const part of transfer ? ["transfer"] : ["part-a", "part-b"]) {
           model: c.header.model, driverSha256: c.header.driverSha256, effort: "Native local transport does not pass an effort setting",
           recordedModes: traces.map(t => t.mode), verifierReasons: traces.map(t => t.reason),
           nominations: traces.flatMap(t => t.nominated ? [t.nominated] : []),
+          optionalToolReceipts: traces.flatMap(t => t.engineeringTool ? [t.engineeringTool] : []),
+          safetyAdmission: traces.flatMap(t => t.safetyAdmission ? [t.safetyAdmission] : []),
+          safetyPublication: traces.flatMap(t => t.safetyPublication ? [t.safetyPublication] : []),
           recordedEvidence: traces.flatMap(t => t.retrieved ?? []),
           recordedObjectiveStatuses: traces.flatMap(t => t.objectives?.map(o => o.status) ?? []),
           toolOperations: traces.flatMap(t => t.calculations?.map(x => x.op) ?? []),
