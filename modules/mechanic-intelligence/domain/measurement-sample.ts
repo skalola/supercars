@@ -147,19 +147,25 @@ export function unmatchedOperatingPoint(report: string, question: string) {
 
   // Two services preceding a single observed improvement provide one joint
   // outcome. An intermediate retest would be different evidence.
-  if (/\bwhich (?:change|service|repair|adjustment|one)\b/i.test(question) &&
+  if (/\b(?:which (?:change|service|repair|adjustment|one)|credit|attribute)\b/i.test(question) &&
       !/\b(?:before|between|separately|individually|first|retested|never|not|didn't|only)\b/i.test(report)) {
     const statements = workshopReport(report);
-    if (statements.length === 1 && statements[0].role === "observation") {
+    let actions: string[] = [];
+    if (statements.length === 2 && statements.every(row => row.role === "observation")
+        && /^(?:the |a )?(?:lean code|fault code|code|symptom|misfire|noise|rattle|vibration) (?:vanished|disappeared|stopped|went away)$/.test(statements[1].text)) {
+      const paired = /^both (?:the )?([a-z-]+(?: [a-z-]+){0,2}) and (?:the )?([a-z-]+(?: [a-z-]+){0,2}) were (?:changed|replaced|repaired|adjusted) together$/.exec(statements[0].text);
+      if (paired) actions = paired.slice(1);
+    } else if (statements.length === 1 && statements[0].role === "observation") {
       const changed = /\b(?:vibration|noise|symptom|rattle|misfire|knock) (?:disappeared|stopped|improved|went away) after (.+?) and (.+?) (?:during|at|on|in) (?:the same|one) (?:visit|appointment|session)$/.exec(statements[0].text);
       const completedService = /^(?:the |a |an )?[a-z-]+(?: [a-z-]+){0,3} (?:was|were) (?:balanced|adjusted|aligned|replaced|cleaned|repaired|performed|done)$/;
-      if (changed && changed[1] !== changed[2] && changed.slice(1).every(action => completedService.test(action)) &&
-          interventionResult(["vehicle"], changed.slice(1), {location:"vehicle", changed:true}) === "multiple-changes") {
+      if (changed && changed.slice(1).every(action => completedService.test(action))) actions = changed.slice(1);
+    }
+    if (actions.length === 2 && actions[0] !== actions[1] &&
+        interventionResult(["vehicle"], actions, {location:"vehicle", changed:true}) === "multiple-changes") {
         return {topic:"MEASUREMENT" as const, urgency:"UNDETERMINED" as const, testComparisonStatus:"INCOMPARABLE" as const,
           title:"The visit does not isolate which service helped",
           detail:"Both services were completed before the improvement was observed. Either change, or their combined effect, could explain it. An observation under comparable conditions after the first change and before the second would help distinguish them.",
-          sources:[]};
-      }
+          sources:[], ...(statements.length === 2 ? {informationalObjective:true as const} : {})};
     }
   }
 
