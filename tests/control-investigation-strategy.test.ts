@@ -151,6 +151,8 @@ test("parallel numeric reports bind compatible units and preserve a single contr
   for (const disallowed of [
     electrical.replace("400 mA", "400 mV"),
     electrical.replace("1 A", "10 A"),
+    electrical.replace("Second feed measures 0.6 A. ", "").replace("1 A", "0.3 A"),
+    fluid.replace("0 L/min", "10 L/min"),
     electrical.replace("0.6 A", "-0.6 A"),
     fluid.replace("9.5 litres per minute", "9.5 A"),
     fluid.replace("Which pump is feeding the outlet?", "Which pump is feeding the outlet and do I need to replace it?"),

@@ -252,9 +252,15 @@ export function parallelInvestigationInput(turns: readonly string[]) {
   // Keep exact arithmetic comparisons to exact readings. A mismatch rejects
   // applicability and leaves the normal acquisition/verification path in charge.
   const { branchA, branchB, total } = readings;
-  if (branchA?.magnitude !== undefined && branchB?.magnitude !== undefined && total?.magnitude !== undefined &&
-      Math.abs(branchA.magnitude + branchB.magnitude - total.magnitude) > 1e-9 *
-        Math.max(total.magnitude, branchA.magnitude, branchB.magnitude)) return;
+  const totalMagnitude = total?.magnitude;
+  if (totalMagnitude !== undefined) {
+    const a = branchA?.magnitude;
+    const b = branchB?.magnitude;
+    const tolerance = 1e-9 * Math.max(totalMagnitude, a ?? 0, b ?? 0);
+    if ((a !== undefined && a - totalMagnitude > tolerance) ||
+        (b !== undefined && b - totalMagnitude > tolerance) ||
+        (a !== undefined && b !== undefined && Math.abs(a + b - totalMagnitude) > tolerance)) return;
+  }
 
   const signals: ParallelSignals = {};
   for (const stage of parallelStages) if (readings[stage]) signals[stage] = readings[stage].present;
