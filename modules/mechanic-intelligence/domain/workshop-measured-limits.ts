@@ -74,6 +74,17 @@ const rotor: LimitCheck = {
   scope: "This checks thickness variation. Runout and minimum service thickness require their own measurements.",
 };
 
+// A stated variation is already a difference. It can be compared with a
+// variation limit, but it cannot supply either absolute thickness endpoint.
+const reportedVariation: LimitCheck = {
+  inquiry: /^(?:does (?:it|this|that) pass (?:the )?(?:thickness )?variation check|is (?:this |the )?(?:thickness )?variation (?:within|above|below))\b/,
+  sample: new RegExp(`^(?:the |this )?(?:(?:front|rear|left|right) )?(?:brake )?(?:rotor|disc) (?:has a measured|shows a measured) thickness variation of ${quantity}\\s*(mm|inches)$`),
+  reference: new RegExp(`^(?:the )?(?:service limit|maximum (?:allowed )?thickness variation) for (?:that|this|the same) (?:rotor|disc) is ${quantity}\\s*(mm|inches)$`),
+  measure: m => valueOf(m[1]) >= 0 ? {value:valueOf(m[1]), unit:m[2], basis:"The measured thickness variation"} : undefined,
+  limits: m => ({low:0, high:valueOf(m[1]), unit:m[2]}),
+  scope: "This comparison uses the stated limit as the maximum variation for this rotor. To assess remaining service thickness, measure the rotor at its thinnest specified inspection point and compare that absolute thickness with the minimum service thickness for the fitted rotor.",
+};
+
 const toe: LimitCheck = {
   inquiry: /^(?:are we (?:inside|within) (?:it|the range)|is (?:the )?total toe (?:in range|within spec))\?$/,
   sample: new RegExp(`^(?:the )?alignment (?:printout|sheet|report) in degrees: (left|right) (front|rear) toe ${quantity}, (left|right) (front|rear) toe ${quantity}$`),
@@ -88,7 +99,7 @@ const toe: LimitCheck = {
 // Bind every statement exactly once. A chart row cannot supply an observed
 // value, and extra statements can change the instrument, location or test setup.
 export function workshopMeasuredLimits(report: string, question: string, updates: readonly string[] = []) {
-  for (const check of [rotor, vent, toe]) {
+  for (const check of [rotor, reportedVariation, vent, toe]) {
     if (!check.inquiry.test(question) && !(check.missing && comparisonRequest.test(question))) continue;
     const fields = [{ pattern: check.sample, source: "reading" }, { pattern: check.reference, source: "reference" }] as const;
     let bound = inspectWorkshopFields(report, fields);
