@@ -1,0 +1,50 @@
+{
+  "candidate": "02dfe83",
+  "method": "Prior grading retained after reviewing all four changed replies against existing criteria. Two withheld a ratio without identifying the required physical volumes, one retained loaded voltage localization, and one returned an irrelevant unit conversion.",
+  "panels": [
+    {
+      "group": "final-replay",
+      "receiptSha256": "79167e0682ede905351de671c753eaa67d65f65e5d4f514f4316e6f87b1e0bc4",
+      "correct": {
+        "OWNER": 10,
+        "SHOP": 10
+      },
+      "totalPerAgent": 16
+    },
+    {
+      "group": "broad-0",
+      "receiptSha256": "7b0a8b6b5b9c47dd8622e057c8b9ffee9851eff6b60f9fe1e23f64e762a2d93b",
+      "correct": {
+        "OWNER": 4,
+        "SHOP": 5
+      },
+      "totalPerAgent": 16
+    },
+    {
+      "group": "broad-1",
+      "receiptSha256": "e6649b4df48cf12f9a503c47b48fb7ba989daf707d1e1029136a28ebcdcc8216",
+      "correct": {
+        "OWNER": 3,
+        "SHOP": 3
+      },
+      "totalPerAgent": 16
+    },
+    {
+      "group": "broad-2",
+      "receiptSha256": "6691b11f249ce79e043ce45d14eb241e2523ab1f7ee6321178a75ca58da8ca33",
+      "correct": {
+        "OWNER": 1
+      },
+      "totalPerAgent": 16
+    },
+    {
+      "group": "broad-3",
+      "receiptSha256": "be08424c49e15748006c9d89d1a4e44d780ff8d894f465d9aeb94e4323a5ec29",
+      "correct": {
+        "OWNER": 10,
+        "SHOP": 10
+      },
+      "totalPerAgent": 16
+    }
+  ]
+}

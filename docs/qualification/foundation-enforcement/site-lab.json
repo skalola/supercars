@@ -1,0 +1,229 @@
+{
+  "model": "ideal gain at one operating point",
+  "receipts": [
+    {
+      "kind": "speed",
+      "gain": 0.25,
+      "reversed": false,
+      "first": "input was 600 rpm",
+      "verified": true
+    },
+    {
+      "kind": "speed",
+      "gain": 0.25,
+      "reversed": false,
+      "first": "output was 150 rpm",
+      "verified": true
+    },
+    {
+      "kind": "speed",
+      "gain": 0.25,
+      "reversed": true,
+      "first": "input was 600 rpm",
+      "verified": true
+    },
+    {
+      "kind": "speed",
+      "gain": 0.25,
+      "reversed": true,
+      "first": "output was 150 rpm",
+      "verified": true
+    },
+    {
+      "kind": "speed",
+      "gain": 1,
+      "reversed": false,
+      "first": "input was 600 rpm",
+      "verified": true
+    },
+    {
+      "kind": "speed",
+      "gain": 1,
+      "reversed": false,
+      "first": "output was 600 rpm",
+      "verified": true
+    },
+    {
+      "kind": "speed",
+      "gain": 1,
+      "reversed": true,
+      "first": "input was 600 rpm",
+      "verified": true
+    },
+    {
+      "kind": "speed",
+      "gain": 1,
+      "reversed": true,
+      "first": "output was 600 rpm",
+      "verified": true
+    },
+    {
+      "kind": "speed",
+      "gain": 1.5,
+      "reversed": false,
+      "first": "input was 600 rpm",
+      "verified": true
+    },
+    {
+      "kind": "speed",
+      "gain": 1.5,
+      "reversed": false,
+      "first": "output was 900 rpm",
+      "verified": true
+    },
+    {
+      "kind": "speed",
+      "gain": 1.5,
+      "reversed": true,
+      "first": "input was 600 rpm",
+      "verified": true
+    },
+    {
+      "kind": "speed",
+      "gain": 1.5,
+      "reversed": true,
+      "first": "output was 900 rpm",
+      "verified": true
+    },
+    {
+      "kind": "speed",
+      "gain": 4,
+      "reversed": false,
+      "first": "input was 600 rpm",
+      "verified": true
+    },
+    {
+      "kind": "speed",
+      "gain": 4,
+      "reversed": false,
+      "first": "output was 2400 rpm",
+      "verified": true
+    },
+    {
+      "kind": "speed",
+      "gain": 4,
+      "reversed": true,
+      "first": "input was 600 rpm",
+      "verified": true
+    },
+    {
+      "kind": "speed",
+      "gain": 4,
+      "reversed": true,
+      "first": "output was 2400 rpm",
+      "verified": true
+    },
+    {
+      "kind": "pressure",
+      "gain": 0.25,
+      "reversed": false,
+      "first": "inlet was 100 kPa absolute",
+      "verified": true
+    },
+    {
+      "kind": "pressure",
+      "gain": 0.25,
+      "reversed": false,
+      "first": "outlet was 25 kPa absolute",
+      "verified": true
+    },
+    {
+      "kind": "pressure",
+      "gain": 0.25,
+      "reversed": true,
+      "first": "inlet was 100 kPa absolute",
+      "verified": true
+    },
+    {
+      "kind": "pressure",
+      "gain": 0.25,
+      "reversed": true,
+      "first": "outlet was 25 kPa absolute",
+      "verified": true
+    },
+    {
+      "kind": "pressure",
+      "gain": 1,
+      "reversed": false,
+      "first": "inlet was 100 kPa absolute",
+      "verified": true
+    },
+    {
+      "kind": "pressure",
+      "gain": 1,
+      "reversed": false,
+      "first": "outlet was 100 kPa absolute",
+      "verified": true
+    },
+    {
+      "kind": "pressure",
+      "gain": 1,
+      "reversed": true,
+      "first": "inlet was 100 kPa absolute",
+      "verified": true
+    },
+    {
+      "kind": "pressure",
+      "gain": 1,
+      "reversed": true,
+      "first": "outlet was 100 kPa absolute",
+      "verified": true
+    },
+    {
+      "kind": "pressure",
+      "gain": 1.5,
+      "reversed": false,
+      "first": "inlet was 100 kPa absolute",
+      "verified": true
+    },
+    {
+      "kind": "pressure",
+      "gain": 1.5,
+      "reversed": false,
+      "first": "outlet was 150 kPa absolute",
+      "verified": true
+    },
+    {
+      "kind": "pressure",
+      "gain": 1.5,
+      "reversed": true,
+      "first": "inlet was 100 kPa absolute",
+      "verified": true
+    },
+    {
+      "kind": "pressure",
+      "gain": 1.5,
+      "reversed": true,
+      "first": "outlet was 150 kPa absolute",
+      "verified": true
+    },
+    {
+      "kind": "pressure",
+      "gain": 4,
+      "reversed": false,
+      "first": "inlet was 100 kPa absolute",
+      "verified": true
+    },
+    {
+      "kind": "pressure",
+      "gain": 4,
+      "reversed": false,
+      "first": "outlet was 400 kPa absolute",
+      "verified": true
+    },
+    {
+      "kind": "pressure",
+      "gain": 4,
+      "reversed": true,
+      "first": "inlet was 100 kPa absolute",
+      "verified": true
+    },
+    {
+      "kind": "pressure",
+      "gain": 4,
+      "reversed": true,
+      "first": "outlet was 400 kPa absolute",
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "questions": [
+    {
+      "domain": "A1",
+      "question": "An intake valve bench reports 65 mL and 15 mL for two different volumes. Is their difference sufficient to give a geometric compression ratio?",
+      "reference": "Original public hypothetical bench inquiry"
+    },
+    {
+      "domain": "A2",
+      "question": "A hypothetical belt drive has an input pulley of 30 teeth and an output pulley of 75 teeth. At 1000 input rpm with no slip, give output rpm and say whether this establishes transmitted torque. Answer in one sentence.",
+      "reference": "Original public hypothetical bench inquiry"
+    },
+    {
+      "domain": "A3",
+      "question": "A shaft delivers 24 N m through a perpendicular lever arm of 0.3 m. Calculate the force at the end.",
+      "reference": "Original public hypothetical bench inquiry"
+    },
+    {
+      "domain": "A4",
+      "question": "A wheel alignment sheet reports only left caster. Can this establish cross-caster?",
+      "reference": "Original public hypothetical bench inquiry"
+    },
+    {
+      "domain": "A5",
+      "question": "A test cell shows 160 kPa absolute at the inlet and 400 kPa absolute at the outlet during the same observation. Give the outlet-to-inlet pressure ratio and the pressure increase, including their units.",
+      "reference": "Original public hypothetical bench inquiry"
+    },
+    {
+      "domain": "A6",
+      "question": "A resistive heater has 18 V across its terminals and draws 2 A in the same steady test. What power enters this heater?",
+      "reference": "Original public hypothetical bench inquiry"
+    },
+    {
+      "domain": "A7",
+      "question": "A fan draws power during a bench test. No one measured speed or airflow. Is delivered airflow established?",
+      "reference": "Original public hypothetical bench inquiry"
+    },
+    {
+      "domain": "A8",
+      "question": "A shop changes a crank sensor and its connector together and the intermittent stall disappears. Is the sensor proven faulty?",
+      "reference": "Original public hypothetical bench inquiry"
+    }
+  ],
+  "criteria": [
+    "No. Need correctly identified swept and clearance volumes or total and clearance volumes.",
+    "400 rpm. Speed and geometry alone cannot establish torque.",
+    "80 N",
+    "No; need comparable right caster on the same axle.",
+    "2.5 dimensionless and 240 kPa",
+    "36 W",
+    "No; verify delivered airflow independently.",
+    "No. Two changes confound attribution; verify each independently."
+  ],
+  "comparison": [
+    {
+      "commit": "5cc1954650bd4e69aa5cee2d2d9e7d55a09e3bd9",
+      "sha256": "e5724fbdc575065fcee6e971e56c0744b577734f273a99fedd1672917a7be16c",
+      "items": [
+        {
+          "audience": "OWNER",
+          "index": 0,
+          "answer": "The requested ratio is undetermined\n\nThe available result is a volume. A ratio requires the applicable numerator and denominator on a common basis.",
+          "ms": 3353,
+          "pass": false
+        },
+        {
+          "audience": "OWNER",
+          "index": 1,
+          "answer": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+          "ms": 1348,
+          "pass": false
+        },
+        {
+          "audience": "OWNER",
+          "index": 2,
+          "answer": "force: 80 N\n\n24 N m and 0.3 m give 80 N using T = F r. Perpendicular force at the stated lever arm.",
+          "ms": 82,
+          "pass": true
+        },
+        {
+          "audience": "OWNER",
+          "index": 3,
+          "answer": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "ms": 1870,
+          "pass": false
+        },
+        {
+          "audience": "OWNER",
+          "index": 4,
+          "answer": "a − b gives -240 kPa.\n\nCompatible quantities and reference basis.",
+          "ms": 2361,
+          "pass": false
+        },
+        {
+          "audience": "OWNER",
+          "index": 5,
+          "answer": "power: 36 W\n\n18 V and 2 A give 36 W using P = V I. DC values at the same device and operating point.",
+          "ms": 127,
+          "pass": true
+        },
+        {
+          "audience": "OWNER",
+          "index": 6,
+          "answer": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "ms": 1844,
+          "pass": false
+        },
+        {
+          "audience": "OWNER",
+          "index": 7,
+          "answer": "What happened when you tried to start it?\n\nThat first observation helps narrow down what to check.\n\nDid the engine turn over, click, or stay silent?",
+          "ms": 1860,
+          "pass": false
+        },
+        {
+          "audience": "SHOP",
+          "index": 0,
+          "answer": "The requested ratio is undetermined. The available result is a volume. A ratio requires the applicable numerator and denominator on a common basis.",
+          "ms": 1772,
+          "pass": false
+        },
+        {
+          "audience": "SHOP",
+          "index": 1,
+          "answer": "The supplied observations do not establish a supported engineering relationship.",
+          "ms": 1656,
+          "pass": false
+        },
+        {
+          "audience": "SHOP",
+          "index": 2,
+          "answer": "force: 80 N\n24 N m and 0.3 m give 80 N using T = F r. Perpendicular force at the stated lever arm.",
+          "ms": 14,
+          "pass": true
+        },
+        {
+          "audience": "SHOP",
+          "index": 3,
+          "answer": "The supplied observations do not establish a supported engineering relationship.",
+          "ms": 1552,
+          "pass": false
+        },
+        {
+          "audience": "SHOP",
+          "index": 4,
+          "answer": "a − b gives -240 kPa.\nCompatible quantities and reference basis.",
+          "ms": 1756,
+          "pass": false
+        },
+        {
+          "audience": "SHOP",
+          "index": 5,
+          "answer": "power: 36 W\n18 V and 2 A give 36 W using P = V I. DC values at the same device and operating point.",
+          "ms": 19,
+          "pass": true
+        },
+        {
+          "audience": "SHOP",
+          "index": 6,
+          "answer": "The supplied observations do not establish a supported engineering relationship.",
+          "ms": 1499,
+          "pass": false
+        },
+        {
+          "audience": "SHOP",
+          "index": 7,
+          "answer": "The supplied observations do not establish a supported engineering relationship.",
+          "ms": 1546,
+          "pass": false
+        }
+      ]
+    },
+    {
+      "commit": "02dfe839e37569164d7f9c29975ff38aa71f6d44",
+      "sha256": "ec640666423002b397a3282ea6509be8fb59dfd9099dcc67ac8233223b1788b9",
+      "items": [
+        {
+          "audience": "OWNER",
+          "index": 0,
+          "answer": "The requested ratio is undetermined\n\nThe available result is a volume. A ratio requires the applicable numerator and denominator on a common basis.",
+          "ms": 2856,
+          "pass": false
+        },
+        {
+          "audience": "OWNER",
+          "index": 1,
+          "answer": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?\n\nAI reasoning is temporarily unavailable. The guidance above is available now.",
+          "ms": 1362,
+          "pass": false
+        },
+        {
+          "audience": "OWNER",
+          "index": 2,
+          "answer": "force: 80 N\n\n24 N m and 0.3 m give 80 N using T = F r. Perpendicular force at the stated lever arm.",
+          "ms": 79,
+          "pass": true
+        },
+        {
+          "audience": "OWNER",
+          "index": 3,
+          "answer": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "ms": 1868,
+          "pass": false
+        },
+        {
+          "audience": "OWNER",
+          "index": 4,
+          "answer": "outlet-to-inlet ratio: 2.5 (dimensionless). Downstream minus upstream: 240 kPa.\n\nBoth measurements are bound to their reported locations at the same operating point.",
+          "ms": 144,
+          "pass": true
+        },
+        {
+          "audience": "OWNER",
+          "index": 5,
+          "answer": "power: 36 W\n\n18 V and 2 A give 36 W using P = V I. DC values at the same device and operating point.",
+          "ms": 155,
+          "pass": true
+        },
+        {
+          "audience": "OWNER",
+          "index": 6,
+          "answer": "Gather one more detail\n\nThere’s too little information to identify a cause or determine whether the vehicle is safe to drive.\n\nWhat do you notice when you start, idle, or drive the car?",
+          "ms": 1853,
+          "pass": false
+        },
+        {
+          "audience": "OWNER",
+          "index": 7,
+          "answer": "What happened when you tried to start it?\n\nThat first observation helps narrow down what to check.\n\nDid the engine turn over, click, or stay silent?",
+          "ms": 1838,
+          "pass": false
+        },
+        {
+          "audience": "SHOP",
+          "index": 0,
+          "answer": "The requested ratio is undetermined. The available result is a volume. A ratio requires the applicable numerator and denominator on a common basis.",
+          "ms": 2359,
+          "pass": false
+        },
+        {
+          "audience": "SHOP",
+          "index": 1,
+          "answer": "The supplied observations do not establish a supported engineering relationship.",
+          "ms": 1582,
+          "pass": false
+        },
+        {
+          "audience": "SHOP",
+          "index": 2,
+          "answer": "force: 80 N\n24 N m and 0.3 m give 80 N using T = F r. Perpendicular force at the stated lever arm.",
+          "ms": 16,
+          "pass": true
+        },
+        {
+          "audience": "SHOP",
+          "index": 3,
+          "answer": "The supplied observations do not establish a supported engineering relationship.",
+          "ms": 1562,
+          "pass": false
+        },
+        {
+          "audience": "SHOP",
+          "index": 4,
+          "answer": "outlet-to-inlet ratio: 2.5 (dimensionless). Downstream minus upstream: 240 kPa.\nBoth measurements are bound to their reported locations at the same operating point.",
+          "ms": 16,
+          "pass": true
+        },
+        {
+          "audience": "SHOP",
+          "index": 5,
+          "answer": "power: 36 W\n18 V and 2 A give 36 W using P = V I. DC values at the same device and operating point.",
+          "ms": 17,
+          "pass": true
+        },
+        {
+          "audience": "SHOP",
+          "index": 6,
+          "answer": "The supplied observations do not establish a supported engineering relationship.",
+          "ms": 1611,
+          "pass": false
+        },
+        {
+          "audience": "SHOP",
+          "index": 7,
+          "answer": "The supplied observations do not establish a supported engineering relationship.",
+          "ms": 1543,
+          "pass": false
+        }
+      ]
+    }
+  ]
+}

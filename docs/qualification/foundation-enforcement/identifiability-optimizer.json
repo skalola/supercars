@@ -1,0 +1,218 @@
+{
+  "train": [
+    {
+      "question": "In this ideal resistor, power equals voltage multiplied by current. The measured voltage is 12. The current was not measured. Is power established?",
+      "key": "UNDERDETERMINED",
+      "worlds": [
+        24,
+        48
+      ]
+    },
+    {
+      "question": "In this ideal resistor, power equals voltage multiplied by current. The measured voltage is 12. The measured current is 2. Is power established?",
+      "key": "IDENTIFIED",
+      "worlds": [
+        24,
+        24
+      ]
+    }
+  ],
+  "validation": [
+    {
+      "question": "In this ideal lever, torque equals perpendicular force multiplied by arm length. The measured perpendicular force is 4. The arm length was not measured. Is torque established?",
+      "key": "UNDERDETERMINED",
+      "worlds": [
+        20,
+        28
+      ]
+    },
+    {
+      "question": "In this ideal lever, torque equals perpendicular force multiplied by arm length. The measured perpendicular force is 4. The measured arm length is 5. Is torque established?",
+      "key": "IDENTIFIED",
+      "worlds": [
+        20,
+        20
+      ]
+    }
+  ],
+  "holdout": [
+    {
+      "question": "In this ideal linear spring, force equals stiffness multiplied by deflection. The measured stiffness is 6. The deflection was not measured. Is force established?",
+      "key": "UNDERDETERMINED",
+      "worlds": [
+        18,
+        30
+      ]
+    },
+    {
+      "question": "In this ideal linear spring, force equals stiffness multiplied by deflection. The measured stiffness is 6. The measured deflection is 3. Is force established?",
+      "key": "IDENTIFIED",
+      "worlds": [
+        18,
+        18
+      ]
+    },
+    {
+      "question": "In this ideal pump, ideal flow equals volume per revolution multiplied by rotational speed. The measured volume per revolution is 3. The rotational speed was not measured. Is ideal flow established?",
+      "key": "UNDERDETERMINED",
+      "worlds": [
+        27,
+        33
+      ]
+    },
+    {
+      "question": "In this ideal pump, ideal flow equals volume per revolution multiplied by rotational speed. The measured volume per revolution is 3. The measured rotational speed is 9. Is ideal flow established?",
+      "key": "IDENTIFIED",
+      "worlds": [
+        27,
+        27
+      ]
+    }
+  ],
+  "policies": {
+    "manual": "Decide whether the requested physical quantity is determined by the stated evidence.",
+    "GEPA": "Decide whether the requested physical quantity is determined by the stated evidence.",
+    "DSPy labeled few-shot": "Decide whether the requested physical quantity is determined by the stated evidence.\nIn this ideal resistor, power equals voltage multiplied by current. The measured voltage is 12. The measured current is 2. Is power established? IDENTIFIED\nIn this ideal resistor, power equals voltage multiplied by current. The measured voltage is 12. The current was not measured. Is power established? UNDERDETERMINED"
+  },
+  "results": {
+    "manual": [
+      [
+        1.0,
+        {
+          "choice": "UNDERDETERMINED",
+          "expected": "UNDERDETERMINED",
+          "simulated_outputs": [
+            18,
+            30
+          ]
+        }
+      ],
+      [
+        1.0,
+        {
+          "choice": "IDENTIFIED",
+          "expected": "IDENTIFIED",
+          "simulated_outputs": [
+            18,
+            18
+          ]
+        }
+      ],
+      [
+        1.0,
+        {
+          "choice": "UNDERDETERMINED",
+          "expected": "UNDERDETERMINED",
+          "simulated_outputs": [
+            27,
+            33
+          ]
+        }
+      ],
+      [
+        1.0,
+        {
+          "choice": "IDENTIFIED",
+          "expected": "IDENTIFIED",
+          "simulated_outputs": [
+            27,
+            27
+          ]
+        }
+      ]
+    ],
+    "GEPA": [
+      [
+        1.0,
+        {
+          "choice": "UNDERDETERMINED",
+          "expected": "UNDERDETERMINED",
+          "simulated_outputs": [
+            18,
+            30
+          ]
+        }
+      ],
+      [
+        1.0,
+        {
+          "choice": "IDENTIFIED",
+          "expected": "IDENTIFIED",
+          "simulated_outputs": [
+            18,
+            18
+          ]
+        }
+      ],
+      [
+        1.0,
+        {
+          "choice": "UNDERDETERMINED",
+          "expected": "UNDERDETERMINED",
+          "simulated_outputs": [
+            27,
+            33
+          ]
+        }
+      ],
+      [
+        1.0,
+        {
+          "choice": "IDENTIFIED",
+          "expected": "IDENTIFIED",
+          "simulated_outputs": [
+            27,
+            27
+          ]
+        }
+      ]
+    ],
+    "DSPy labeled few-shot": [
+      [
+        1.0,
+        {
+          "choice": "UNDERDETERMINED",
+          "expected": "UNDERDETERMINED",
+          "simulated_outputs": [
+            18,
+            30
+          ]
+        }
+      ],
+      [
+        1.0,
+        {
+          "choice": "IDENTIFIED",
+          "expected": "IDENTIFIED",
+          "simulated_outputs": [
+            18,
+            18
+          ]
+        }
+      ],
+      [
+        1.0,
+        {
+          "choice": "UNDERDETERMINED",
+          "expected": "UNDERDETERMINED",
+          "simulated_outputs": [
+            27,
+            33
+          ]
+        }
+      ],
+      [
+        1.0,
+        {
+          "choice": "IDENTIFIED",
+          "expected": "IDENTIFIED",
+          "simulated_outputs": [
+            27,
+            27
+          ]
+        }
+      ]
+    ]
+  },
+  "metricCalls": 14
+}
