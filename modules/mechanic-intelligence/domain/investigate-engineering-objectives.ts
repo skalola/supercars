@@ -1,3 +1,5 @@
+import { resolveTransitionRequest } from "./physics/transition-request";
+import { operatingEvidenceGap, repairVerification } from "./physics/operating-conditions";
 import { drivenNetworkObjectives } from "./physics/driven-network-objectives";
 import { diagnosticEvidenceGap } from "./diagnostic-evidence-gap";
 import { projectedQuantityDecision } from "./projected-quantity-decision";
@@ -23,8 +25,8 @@ type Context = {
 };
 const operations = {
   drivenNetwork: (ctx: Context) => ctx.stage === "G" && ctx.allowMeasurementTools ? drivenNetworkObjectives(ctx.turns) : undefined,
-  projected: (ctx: Context) => ctx.stage === "G" && ctx.allowMeasurementTools ? projectedQuantityDecision(ctx.turns) : undefined,
-  evidenceGap: (ctx: Context) => ctx.stage === "G" ? diagnosticEvidenceGap(ctx.turns) : undefined,
+  projected: (ctx: Context) => ctx.stage === "G" && ctx.allowMeasurementTools ? (resolveTransitionRequest(ctx.turns) ?? projectedQuantityDecision(ctx.turns)) : undefined,
+  evidenceGap: (ctx: Context) => ctx.stage === "G" ? (repairVerification(ctx.turns) ?? diagnosticEvidenceGap(ctx.turns) ?? (ctx.allowMeasurementTools ? operatingEvidenceGap(ctx.turns) : undefined)) : undefined,
   intervention: (ctx:Context) => ctx.stage === "G" ? (assessControlledInterventions(ctx.turns) ?? assessBundledIntervention(ctx.turns)) : undefined,
   recall: (ctx:Context) => recallEngineeringObservation(ctx.turns),
   siteComparison: (ctx: Context) => ctx.allowMeasurementTools && ctx.stage === "G" ? resolveSiteComparison(ctx.turns) : undefined,
@@ -36,10 +38,32 @@ type Operation = keyof typeof operations;
 type Finding = NonNullable<ReturnType<(typeof operations)[Operation]>>;
 type Objective = {question:string;status:"CALCULATED"|"NOT_ESTABLISHED_BY_CALCULATION";requiredEvidence?:string};
 function execute(context: Context) {
+  const rejected: {operation: Operation; outcome: string; detail: string}[] = [];
+  let unresolved: {id: Operation; finding: Finding} | undefined;
   for (const id of Object.keys(operations) as Operation[]) {
-    const finding = operations[id](context);
-    if (finding) return {id,finding};
+    const result = operations[id](context);
+    if (!result) continue;
+    const objectives = "objectives" in result ? result.objectives : undefined;
+    const finding: Finding = context.stage === "G" && result.status === "VALIDATED" &&
+      objectives?.some(objective => objective.status === "NOT_ESTABLISHED_BY_CALCULATION")
+      ? {...result, status: "MISSING_EVIDENCE"} : result;
+    const candidate = {id, finding};
+    if (context.stage !== "G") return candidate;
+    const mismatch = finding.status === "VALIDATED" ?
+      incompatiblePublishedQuantity(context.turns, finding.calculations) : undefined;
+    if (!mismatch) {
+      if (!rejected.length) return candidate;
+      return {id, finding: {...finding, request: {...finding.request, objectiveVerification: {
+        rejected, selected: id, outcome: finding.status
+      }}}};
+    }
+    rejected.push({operation: id, outcome: "OBJECTIVE_MISMATCH", detail: mismatch.detail});
+    unresolved ??= {id, finding: {...finding, status: "MISSING_EVIDENCE", title: "The requested result is undetermined",
+      detail: mismatch.detail, calculations: [], objectives: undefined}};
   }
+  if (unresolved) return {id: unresolved.id, finding: {...unresolved.finding, request: {
+    ...unresolved.finding.request, objectiveVerification: {rejected, outcome: "MISSING_EVIDENCE"}
+  }}};
 }
 
 function investigateQuantity(context: Context, goal: QuantityObjective) {

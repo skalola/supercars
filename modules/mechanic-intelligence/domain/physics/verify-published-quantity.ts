@@ -1,3 +1,5 @@
+import { resolveTransitionRequest } from "./transition-request";
+import { incompatibleOperatingOperands, operatingEvidenceGap } from "./operating-conditions";
 import { projectedQuantityDecision } from "../projected-quantity-decision";
 import { units } from "../engineering-units";
 import { describeProblem } from "./problem";
@@ -29,20 +31,27 @@ export function incompatiblePublishedQuantity(
     !units[terminal.unit]
   )
     return;
-  const decision = projectedQuantityDecision(turns);
+  const conditionGap = operatingEvidenceGap(turns);
+  if (conditionGap) return {target: conditionGap.request.target, returned: units[terminal.unit], detail: conditionGap.detail};
+  const transition = resolveTransitionRequest(turns);
+  const decision = transition ?? projectedQuantityDecision(turns);
   if (decision) {
     const expected = decision.calculations[0];
-    if (!expected || !("op" in terminal) || terminal.op !== expected.op ||
+    if (decision.status !== "VALIDATED" || !expected || !("op" in terminal) || terminal.op !== expected.op ||
         !("args" in terminal) || !Array.isArray(terminal.args) ||
         terminal.args.length !== expected.args.length || terminal.args.some((arg,i)=>arg !== expected.args[i]) ||
         terminal.unit !== expected.unit || !("value" in terminal) || terminal.value !== expected.value) {
-      const target = /compression ratio/i.test(turns.join(" ")) ? "ratio" : "finished thickness decision";
+      const target = transition ? "resulting-state decision" : /compression ratio/i.test(turns.join(" ")) ? "ratio" : "finished thickness decision";
       return {target,returned:units[terminal.unit],detail:decision.status === "MISSING_EVIDENCE" ? decision.detail :
         "The reported calculation does not establish the requested " + target + " from its applicable measurements."};
     }
     return;
   }
   const p = describeProblem(turns);
+  if ("args" in terminal && Array.isArray(terminal.args)) {
+    const incompatible = incompatibleOperatingOperands(p, terminal.args);
+    if (incompatible) return {...incompatible, returned: units[terminal.unit]};
+  }
   // A correct intermediate value cannot satisfy a request for multiple
   // different output dimensions. Read only the requested clauses here.
   let allRequestedDimensionsPresent = false;
