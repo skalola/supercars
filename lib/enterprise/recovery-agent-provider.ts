@@ -237,7 +237,7 @@ export async function planCognitiveInquiry(input: MechanicReasoningInput, execut
         }
       }
     }
-    const proposed = investigation ? readInvestigationEnvelope(plan) : undefined;
+    const proposed = investigation ? readInvestigationEnvelope(plan, selection?.spans) : undefined;
     return { plan, proposed, review, recovery, evidenceRetry, objectiveEvidence, passages, usage:{...usage,durationMs:Date.now()-startedAt} };
   });
 }

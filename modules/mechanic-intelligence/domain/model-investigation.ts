@@ -1,57 +1,63 @@
-import { z } from "zod";
-import { physicalHazardCandidates } from "./physical-action-safety";
-import type { MechanicalToolSession } from "./physics/mechanical-tool-session";
 import type { prepareCognitiveSelection } from "./cognitive-investigation";
+import type { MechanicalToolSession } from "./physics/mechanical-tool-session";
 
 const findings = [
-  "ENGINEERING_RESULT",
-  "CONCEPTUAL_EXPLANATION",
-  "CAUSAL_HYPOTHESIS",
-  "MISSING_PHYSICAL_EVIDENCE",
-  "NO_APPLICABLE_RELATIONSHIP",
-  "UNRESOLVED",
+  "ENGINEERING_RESULT", "CONCEPTUAL_EXPLANATION", "CAUSAL_HYPOTHESIS",
+  "MISSING_PHYSICAL_EVIDENCE", "NO_APPLICABLE_RELATIONSHIP", "UNRESOLVED",
 ] as const;
-
 type Finding = (typeof findings)[number];
+type Selection = ReturnType<typeof prepareCognitiveSelection>;
 
-export function investigationPrompt(
-  selection: ReturnType<typeof prepareCognitiveSelection>,
-  objectives: MechanicalToolSession["objectives"] = [],
-) {
-  const menu = objectives.map(({id, question}) => ({id, question}));
-  const { $schema: _dialect, ...hazards } = z.toJSONSchema(physicalHazardCandidates);
+const hazardPairs = {
+  electric:["ELECTRICAL","ENERGY_RELEASE"], heat:["THERMAL","ENERGY_RELEASE"],
+  pressure:["PRESSURIZED_FLUID","ENERGY_RELEASE"], spring:["MECHANICAL_LOAD","ENERGY_RELEASE"],
+  moving:["MOVING_EQUIPMENT","MOVEMENT_CONTACT"], support:["VEHICLE_SUPPORT","LOSS_OF_SUPPORT"],
+  control:["ESSENTIAL_CONTROL","LOSS_OF_CONTROL"], exhaust:["COMBUSTION_EXHAUST","TOXIC_EXPOSURE"],
+  overcurrent:["OVERCURRENT_PROTECTION","FIRE_OR_ARC"],
+} as const;
+
+export function investigationPrompt(selection: Selection, objectives: MechanicalToolSession["objectives"] = []) {
+  const menu = objectives.map(({id, question}) => [id,question]);
   const fields = {
-    finding: {type:"string", enum:findings},
+    finding: {type:"string",enum:findings},
     answer: {type:"string"},
-    hazardEvidence: hazards,
-    ...(menu.length && { mechanicalObjective: {type:"string", enum:["none", ...menu.map(({id}) => id)]} }),
+    hazardEvidence: {type:"array",items:{type:"string"},maxItems:2},
+    ...(menu.length && {mechanicalObjective:{type:"string",enum:["none",...menu.map(([id]) => id)]}}),
   };
   return {
     ...selection,
-    system: [
-      "Interpret the complete objective before nominating tools. A calculation is optional. Choose ENGINEERING_RESULT for a tool-backed result.",
-      "For a conceptual explanation or causal hypothesis, nominate relevant published evidence if available. State a brief proposed finding in answer. Treat causal explanations as hypotheses unless established by observations.",
-      "Use MISSING_PHYSICAL_EVIDENCE when observations or a controlled comparison are prerequisites. Use NO_APPLICABLE_RELATIONSHIP when no offered engineering tool fits, or UNRESOLVED when no finding can be supported.",
-      "Do not assert safety, fitment, repair authorization, specifications, or advice to perform physical actions.",
-      "Report hazardEvidence independently of the finding. Cite exact spans and zero-based conversation turn indexes for the hazardous state and for exposure, using OBSERVATION only. Report an empty array if no active hazard or unverified prerequisite is relevant.",
-      ...(menu.length ? ["If a physics objective needs a verified result or prerequisite, optionally nominate mechanicalObjective using its ID. Use none otherwise."] : []),
-      selection.system,
+    system:[
+      "Interpret the whole inquiry before choosing optional tools. Give a brief proposed finding. Nominate only bound observations, calculations and relevant evidence. Use none for unused tools. A command is not its physical response. Never assert service limits, safe operation or repair authorization.",
+      "For active hazards only, supply hazardEvidence entries hazard|stateSpanId|exposureSpanId from the given spans. Hazards: electric,heat,pressure,spring,moving,support,control,exhaust,overcurrent. Cite actual state and occurring or proposed exposure, not hypothetical or prohibited exposure.",
+      ...(menu.length ? ["Optionally nominate one mechanicalObjective; otherwise none."] : []),
+      ...("evidenceRequest" in selection.schema.properties ? ["If evidence is missing, nominate one question span for retrieval."] : []),
     ].join(" "),
-    user: menu.length ? JSON.stringify({...JSON.parse(selection.user), mechanicalObjectives: menu}) : selection.user,
-    schema: {
-      ...selection.schema,
-      properties: {
-        ...selection.schema.properties,
-        ...fields,
-      },
-      required: [...selection.schema.required, ...Object.keys(fields)],
+    user:menu.length > 1 ? JSON.stringify({...JSON.parse(selection.user),mechanicalObjectives:menu}) : selection.user,
+    schema:{
+      ...selection.schema, properties:{...selection.schema.properties,...fields},
+      required:[...selection.schema.required,...Object.keys(fields)],
     },
   };
 }
 
-export function readInvestigationEnvelope(raw: unknown) {
+function bindHazards(raw: unknown, spans: Selection["spans"]) {
+  if (!Array.isArray(raw) || raw.length > 2) return raw;
+  return raw.map((entry: unknown) => {
+    if (typeof entry !== "string" || entry.length > 100) return null;
+    const [key,stateId,exposureId,...extra] = entry.split("|");
+    const pair = Object.hasOwn(hazardPairs,key) ? hazardPairs[key as keyof typeof hazardPairs] : undefined;
+    const state = spans.find(span => span.id === stateId);
+    const exposure = spans.find(span => span.id === exposureId);
+    if (!pair || !state || !exposure || extra.length) return null;
+    return {source:pair[0],effect:pair[1],condition:"UNRESOLVED",exposure:"PROPOSED",
+      stateEvidence:{source:"OBSERVATION",index:state.turn,quote:state.text},
+      exposureEvidence:{source:"OBSERVATION",index:exposure.turn,quote:exposure.text}};
+  });
+}
+
+export function readInvestigationEnvelope(raw: unknown, spans: Selection["spans"] = []) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw) || !("finding" in raw) || !("answer" in raw)) return;
-  const {finding, answer, hazardEvidence, mechanicalObjective, ...selection} = raw as Record<string, unknown>;
+  const {finding,answer,hazardEvidence,mechanicalObjective,...selection} = raw as Record<string, unknown>;
   if (!findings.some(kind => kind === finding) || typeof answer !== "string" || answer.length > 1400) return;
-  return {finding:{kind:finding as Finding, answer}, hazardEvidence, mechanicalObjective, selection};
+  return {finding:{kind:finding as Finding,answer},hazardEvidence:bindHazards(hazardEvidence,spans),mechanicalObjective,selection};
 }
