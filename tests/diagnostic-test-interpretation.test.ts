@@ -86,3 +86,11 @@ test("matched tire pressure cannot authorize a pump test, even after a fuel-syst
   }
   assert.ok(prepareCognitiveSelection([fuel], [], "OWNER").schema.properties.method.enum.includes("delivery"));
 });
+
+test("a compromised measuring connection invalidates absolute pressure attribution", () => {
+  for (const system of ["fuel pressure", "compression", "vacuum"]) {
+    const input = `The ${system} gauge adapter leaks. Can this result establish the cause?`;
+    assert.equal(assessDiagnosticTest(input).status, "INVALID_TEST_SETUP");
+    assert.notEqual(assessDiagnosticTest(input.replace("leaks","might leak")).status, "INVALID_TEST_SETUP");
+  }
+});

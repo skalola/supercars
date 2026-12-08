@@ -2,7 +2,7 @@ import { diagnosticTestPrinciples } from "./diagnostic-test-principles";
 import { workshopReport } from "./workshop-report";
 import type { ConsumerGuidance } from "./consumer-guidance";
 
-const seeksInterpretation = /\b(?:mean|indicate|imply|prove|establish|tell|identify|cause|suggest|conclude|rule out|suspect|support|confirm|diagnos\w*|enough|distinguish\w*|isolate|check|sensor|recommend|single out)\b/i;
+const seeksInterpretation = /\b(?:mean|validate|indicate|imply|prove|establish|tell|identify|cause|suggest|conclude|rule out|suspect|support|confirm|diagnos\w*|enough|distinguish\w*|isolate|check|sensor|recommend|single out)\b/i;
 const unrelatedRequest = /\b(?:how (?:many|much)|compute|calculate|convert|specification|how (?:to|do i) replace|part number|torque spec|drive it|safe to drive)\b/i;
 const uncertain = /\b(?:if|would|might|maybe|could|plan(?:ned)? to|expected to|never|no(?! other change)|not|without|skipped|didn't|doesn't|failed to|unverified|unconfirmed)\b/;
 const confounded = /\b(?:also (?:changed|added|replaced|swapped|repaired|adjusted)|at the same time (?:we|i)|(?:added|changed|adjusted|topped up|recharged) (?:the )?refrigerant|multiple changes|different cylinder|unrelated test|another vehicle|correction|before (?:we |i )?(?:add(?:ing|ed)?|us(?:ing|ed)|chang(?:ing|ed)|switch(?:ing|ed)|the retest))\b/;
@@ -30,6 +30,15 @@ export function assessDiagnosticTest(message: string) {
   const proposed = proposedTestConclusion(statements, question);
   if (proposed) return { status: "PROPOSED_TEST", guidance: proposed } as const;
   const facts = statements.filter(s => s.role === "observation");
+  const compromisedInstrument = facts.some(f => !uncertain.test(f.text) &&
+    /\b(?:(?:tester|gauge|test) (?:fitting|hose|adapter|adaptor|connection) (?:is leaking|leaks|leaked)|leaking (?:tester|gauge|test) (?:fitting|hose|adapter|adaptor|connection))\b/.test(f.text));
+  if (compromisedInstrument && /\b(?:pressures?|compression|vacuum)\b/i.test(message) &&
+    !/\b(?:retested|resealed|sealed and|new adapter|new fitting|leak repaired)\b/i.test(message)) {
+    return {status:"INVALID_TEST_SETUP",guidance:{topic:"MEASUREMENT", urgency:"UNDETERMINED",
+      title:"Verify the test connection before interpreting the readings",
+      detail:"A leak in the measuring setup can affect every reading. Agreement between readings cannot validate their absolute values or isolate a vehicle fault. Have the shop correct the leak and repeat the measurement under the specified conditions.",
+      sources:[], testComparisonStatus:"INCOMPARABLE"} satisfies ConsumerGuidance} as const;
+  }
   const matches = diagnosticTestPrinciples.filter(p => facts.some(s => p.subject.test(s.text)));
   if (matches.length !== 1) return { status: matches.length ? "AMBIGUOUS_SYSTEM" : "NO_MATCHING_SYSTEM" } as const;
   const [p] = matches;
