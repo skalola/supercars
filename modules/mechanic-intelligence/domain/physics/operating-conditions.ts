@@ -24,7 +24,7 @@ const conditions = {
   },
 };
 
-function operatingConditions(text: string) {
+export function operatingConditions(text: string) {
   if (/\b(?:not|never|without|unless|instead of|or)\b/i.test(text)) return;
   const result: Record<string, string> = {};
   for (const [dimension, states] of Object.entries(conditions)) {
