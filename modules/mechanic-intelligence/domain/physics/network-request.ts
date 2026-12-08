@@ -26,6 +26,13 @@ export function networkRequest(p: PhysicsProblem) {
   if (!topologyEvidence || !["resistance", "power", "current", "voltage"].includes(p.target ?? "")) return;
   if (!aggregate && (!resistors.length || !/\b(?:network|resistors?|branches|equivalent resistance|resistive|resistance across)\b/i.test(text) ||
     !/\b(?:equivalent|network|total|terminals?|nodes?|branches|branch|posts|supply|input resistance|end.to.end|across|between)\b/i.test(p.ask))) return;
+  // A question about one resistor carrying its own measured current is
+  // a branch calculation. Its external node names are immaterial to V = IR.
+  const branchCurrent = p.active.find(q => q.dimension === "current");
+  if (p.target === "voltage" && resistors.length === 1 && branchCurrent &&
+      branchCurrent.sentence === resistors[0].sentence &&
+      /\bresistor (?:carries|conducts|draws)\b/i.test(branchCurrent.sentence) &&
+      !/\b(?:branches|network|total|series|parallel|other|another|supply)\b/i.test(text)) return;
   const missing = (reason: string) => ({
     title: "The circuit result is underdetermined",
     detail: reason,
