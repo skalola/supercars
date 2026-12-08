@@ -1,3 +1,4 @@
+import { intakeClosingExplanation } from "./valve-motion-guidance";
 import { rotorMachiningScope } from "./workshop-measured-limits";
 import { commandResponseInquiry } from "./command-response-inquiry";
 import { timedVolumeCalculation } from "./timed-volume";
@@ -311,6 +312,8 @@ export function continueEngineeringCalculation(message: string, previous: string
 
 export function engineeringCalculation(raw: string, previous?: string): ConsumerGuidance | undefined {
   raw = continuedWorkshopComparison(previous, raw) ?? raw;
+  const timing = intakeClosingExplanation(raw);
+  if (timing) return timing;
   const balance = workshopQuantityBalance(raw);
   if (balance) return balance;
   const shift = (previous ? interpretTransmissionInquiry(previous, [raw]) : undefined) ?? interpretTransmissionInquiry(raw);

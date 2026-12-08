@@ -67,7 +67,7 @@ export const valveMotionEvidence = {
   phase: {
     id: "intake-centerline-crank-reference", competencyIds,
     relationship: "The intake centerline locates peak intake lift relative to crankshaft top dead center. A larger ATDC reading places the event later. Peak lift describes how far the valve travels.",
-    intakeClosing: "Intake closing helps determine when the rising piston begins compressing the trapped charge. A cylinder can hold pressure at compression TDC while a shifted valve event affects cranking pressure.",
+    intakeClosing: "At cranking speed, if the intake valve stays open as the piston rises, some charge can flow back into the intake. Later closing leaves less piston travel to compress the trapped charge, shortening the effective compression stroke and potentially lowering cranking pressure. A static sealing test with the valves closed cannot establish when they close.",
     assumptions: ["Use the same intake lobe and profile", "Compare crankshaft degrees on the same TDC reference in the prescribed base timing state", "Use the procedure and reference for this camshaft"],
     source: reference("comp-intake-centerline", "COMP Cams", "Valve Timing Tutorial, intake centerline and phasing",
       "https://www.compcams.com/valve-timing-tutorial/"),

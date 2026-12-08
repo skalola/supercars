@@ -81,6 +81,15 @@ function valveTravel(text: string) {
     : "Does the difference also appear at the corresponding follower or lobe?");
 }
 
+export function intakeClosingExplanation(inquiry: string): ConsumerGuidance | undefined {
+  if (!/\b(?:why|explain|how (?:can|could|does|would)|what (?:happens|effect))\b/i.test(inquiry) ||
+      !/\b(?:cranking (?:pressure|compression)|(?:pressure|compression) (?:while|during) cranking)\b/i.test(inquiry)) return;
+  const delayedEvent = /\b(?:late (?:intake|inlet)[ -]valve (?:closure|closing)|(?:intake|inlet) valve (?:clos(?:es|ing) (?:too |very )?late(?:r)?|(?:remains|stays) open (?:as|while|after|into)))\b/i;
+  if (!delayedEvent.test(inquiry) || /\b(?:how (?:much|many)|calculate|specification|safe to|should I (?:drive|replace))\b/i.test(inquiry)) return;
+  return { ...reply("phase", "Later intake closing shortens the effective compression stroke", evidence.phase.intakeClosing),
+    informationalObjective: true };
+}
+
 export function valveMotionGuidance(stem: string, earlier?: string): ConsumerGuidance | undefined {
   const prior = earlier?.split(/(?:^|\s)A[.)]\s+/i)[0].toLowerCase() ?? "";
   // Only the topic can carry over. Both dimensions or both angles must come
