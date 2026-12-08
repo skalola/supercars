@@ -1,4 +1,4 @@
-import { convertPhysicalUnit, engineeringBasis } from "../engineering-tools";
+import { calculateEngineering, convertPhysicalUnit, engineeringBasis } from "../engineering-tools";
 import { convertEndpoint } from "./interval-units";
 import { bounds, compareBounds, type Bounds } from "./interval";
 import type { PhysicsProblem, QuantityGroup } from "./problem";
@@ -205,4 +205,22 @@ export function resolveBounds(p: PhysicsProblem) {
       },
     ],
   };
+}
+
+export function temperatureMagnitude(p: PhysicsProblem) {
+  if (p.explicitRequest && p.target === "interval" && /\bmagnitude\b/i.test(p.ask) && !p.unresolved.length &&
+    p.groups.length === 2 && p.groups.every(group => group.dimension === "temperature" && group.shape === "SCALAR" &&
+      !group.approximate && ["MEASUREMENT","REPORTED"].includes(group.role))) {
+    const points = p.groups.map(group => group.points[0]);
+    const unit = p.targetUnit ?? (points[0].unit === points[1].unit ? "Δ" + points[0].unit : "ΔK");
+    const delta = calculateEngineering("difference", points, unit);
+    if (delta.ok) {
+      const magnitude = Math.abs(delta.value);
+      const args = points.map(point => point.id);
+      return {title:`Temperature change magnitude: ${magnitude} ${unit}`,
+        detail:`The magnitude is the absolute difference between ${points[0].quote} and ${points[1].quote}.`,
+        status:"VALIDATED" as const, request:{target:"interval",classification:"UNIQUELY_SOLVABLE", observations:args},
+        calculations:[{op:"absolute_difference",args,value:magnitude,unit,formula:"|T₁ − T₂|"}]};
+    }
+  }
 }
