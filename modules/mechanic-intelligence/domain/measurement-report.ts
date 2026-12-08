@@ -33,8 +33,11 @@ export function measurementQuestionStem(text: string) {
   const choices = /(?:^|\s)A[.)]\s+(?=[\s\S]*?\sB[.)]\s)/gi;
   for (const match of text.matchAll(choices)) {
     const stem = text.slice(0, match.index);
-    if (match[0].includes(".") && (/\b(?:logger|recorder|clock|channel|sensor|instrument|scope)\s*$/i.test(stem)
-      || (/\d$/.test(stem.trimEnd()) && /^\s*A[.)]\s/m.test(text.slice(match.index + match[0].length))))) continue;
+    // A period following the unit in "20 A." ends a measurement sentence.
+    // Likewise "logger A." names an instrument. Neither starts a choice list.
+    if (match[0].includes(".") && /(?:\d|\b(?:logger|recorder|clock|channel|sensor|instrument|scope))\s*$/i.test(stem)) continue;
+    // A standalone labeled list can explicitly report measurements, with no question.
+    if (!stem.trim() && !text.includes("?") && /\b(?:were|are) (?:both )?(?:measured|recorded|observed)\b/i.test(text)) continue;
     return stem;
   }
   return text;

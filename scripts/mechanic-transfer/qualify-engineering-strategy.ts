@@ -66,3 +66,22 @@ if (process.argv.includes("--publish")) {
   writeFileSync("examples/mechanic-training/ase-model-based/acceleration/sprint-8-strategy-experience.json", JSON.stringify({scope:"PUBLIC_SYNTHETIC_LAB", experience},null,2)+"\n");
   writeFileSync("modules/mechanic-intelligence/domain/physics/published-strategies.json",JSON.stringify([candidate],null,2)+"\n");
 }
+
+// Reverse the direction of both registered relationships with procedural reuse disabled.
+// Independent expectation in Pa is torque / (perpendicular arm × piston area).
+for (const role of ["OWNER", "SHOP"] as const) {
+  for (const [torque, arm, areaCm2] of [[36, 0.2, 4], [54, 0.3, 6]]) {
+    const inquiry = "An ideal hydraulic piston acts perpendicular to a lever. The measured torque is " + torque +
+      " N·m. Effective piston area is " + areaCm2 + " cm2. The moment arm is " + arm +
+      " m. What differential pressure in kPa acts on the piston?";
+    const answer = run(inquiry, [], role);
+    assert.ok(answer && "computation" in answer.request && answer.request.computation);
+    const steps = answer.request.computation;
+    assert.deepEqual(steps.map(s => [s.relation, s.target]), [["perpendicular-moment", "force"], ["piston-force", "pressure"]]);
+    const expectedPa = torque / (arm * areaCm2 / 10_000);
+    assert.ok(Math.abs(steps[1].result.low - expectedPa) <= 1e-9 * expectedPa);
+    assert.equal(steps[1].result.low, steps[1].result.high);
+    assert.equal(answer.request.reusedStrategy, false);
+    console.log({ role, expectedPa, steps, providerCalls: 0 });
+  }
+}
