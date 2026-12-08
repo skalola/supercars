@@ -1,4 +1,4 @@
-import {controlInvestigationInput,presentControlResult} from "@/modules/mechanic-intelligence/domain/control-investigation-strategy";
+import {controlInvestigationInput,parallelInvestigationInput,presentControlResult,presentParallelResult} from "@/modules/mechanic-intelligence/domain/control-investigation-strategy";
 import { simultaneousReadingConflict } from "@/modules/mechanic-intelligence/domain/simultaneous-reading-conflict";
 import { incompatiblePublishedQuantity, type PhysicsStage } from "@/modules/mechanic-intelligence/domain/physics/engineering-request";
 import { investigateEngineeringObjectives } from "@/modules/mechanic-intelligence/domain/investigate-engineering-objectives";
@@ -131,6 +131,23 @@ async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof pr
               status:learned.result.status,reason:"VERIFIED_CONTROL_STRATEGY",observedStages:Object.keys(signals),
               adaptiveExecution:learned.execution},
             decision:"REASONED" as const,usage:undefined,issue:undefined,retryAt:undefined};
+          }
+        }
+        const parallelSignals = parallelInvestigationInput(input.observations);
+        if (parallelSignals) {
+          const { investigateWithPublishedParallel } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/control-strategy-publication");
+          const learned = await investigateWithPublishedParallel(parallelSignals, input.cognitive, tenant,
+            decision => adaptiveDecisions.push({family:"CONTROL",decision}));
+          retrievalOperations++;
+          if (learned) {
+            const answer: ConsumerGuidance = { ...presentParallelResult(learned.result), urgency: guidance.urgency,
+              sources: [{label:"Parallel branch contribution and applicability",href:learned.source}] };
+            const completion = learned.result.status === "HYPOTHESIS" ? "MODEL_RESULT" : "EVIDENCE_REQUIRED";
+            return {guidance:answer,
+              trace:{...context,retrievalOperations,mode:"VALIDATED_PROCEDURE",skillId:learned.id,skillRevision:learned.revision,
+                status:learned.result.status,reason:"VERIFIED_PARALLEL_STRATEGY",
+                adaptiveExecution:{...learned.result,completion}},
+              decision:"REASONED" as const,usage:undefined,issue:undefined,retryAt:undefined};
           }
         }
         const { reuseObjectiveSkill } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/procedural-consolidation");

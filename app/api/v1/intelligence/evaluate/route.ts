@@ -1,3 +1,4 @@
+import { parallelInvestigationInput } from "@/modules/mechanic-intelligence/domain/control-investigation-strategy";
 import { hasOutstandingCalculation } from "@/modules/mechanic-intelligence/domain/engineering-perception";
 import { vehicleResolutionRequestSchema } from "@/modules/vehicle-resolution/domain/request-schema";
 import { RecoveryAgentRunError, runShopEngineeringInquiry } from "@/lib/enterprise/recovery-agent-runs";
@@ -113,7 +114,7 @@ export async function POST(request: Request) {
       : reviewActuatorInput(parsed.data.input);
     let data: unknown = deterministic;
     if (needsKnowledge && "disposition" in deterministic.result && !input.reference &&
-      (deterministic.result.disposition === "ABSTAIN" || hasOutstandingCalculation([conversation?.pairedInquiry ?? turns.at(-1)!],deterministic.result.answer ?? ""))) {
+      (deterministic.result.disposition === "ABSTAIN" || parallelInvestigationInput(turns) || hasOutstandingCalculation([conversation?.pairedInquiry ?? turns.at(-1)!],deterministic.result.answer ?? ""))) {
       try {
         const run=await runShopEngineeringInquiry(access.principal,turns,resolution.candidate.modelId,key ?? crypto.randomUUID());
         if (run?.replayed && ["RUNNING", "CANCEL_REQUESTED"].includes(run.status)) {
@@ -125,7 +126,8 @@ export async function POST(request: Request) {
         if(result && typeof result==="object" && !Array.isArray(result) && result.decision==="REASONED" && result.guidance && typeof result.guidance==="object" && !Array.isArray(result.guidance)){
           const g=result.guidance;
           const trace = result.reasoningTrace;
-          const safetyIntervention = trace && typeof trace === "object" && !Array.isArray(trace) && trace.mode === "SAFETY_INTERVENTION";
+          const authoritative = trace && typeof trace === "object" && !Array.isArray(trace) &&
+            (trace.mode === "SAFETY_INTERVENTION" || trace.mode === "VALIDATED_PROCEDURE");
           const withheld = trace && typeof trace === "object" && !Array.isArray(trace) &&
             trace.reason === "REQUESTED_RESULT_WITHHELD" && Array.isArray(trace.calculations) && !trace.calculations.length;
           if (withheld) {
@@ -133,7 +135,7 @@ export async function POST(request: Request) {
               explanation:[g.title,g.detail].filter(Boolean).join(". "),nextChecks:g.nextChecks,sources:g.sources},trace};
           } else {
             data={mode:input.mode,providerRequests,result:{disposition:"ANSWERED",answer:g.title,
-              explanation:!safetyIntervention && deterministic.result.disposition === "ANSWERED" ? [g.detail, deterministic.result.answer, deterministic.result.explanation].filter(Boolean).join(" ") : g.detail,
+              explanation:!authoritative && deterministic.result.disposition === "ANSWERED" ? [g.detail, deterministic.result.answer, deterministic.result.explanation].filter(Boolean).join(" ") : g.detail,
               nextChecks:g.nextChecks,sources:g.sources},trace};
           }
         } else if(run) data={...deterministic,providerRequests};

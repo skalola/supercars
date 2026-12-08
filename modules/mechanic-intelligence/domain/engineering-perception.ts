@@ -1,3 +1,4 @@
+import { parallelInvestigationInput } from "./control-investigation-strategy";
 import { measurementQuestionStem } from "./measurement-report";
 import { operatingPrincipleSubject } from "./operating-principle-index";
 import { workshopTheorySubject } from "./workshop-relationship-index";
@@ -250,6 +251,7 @@ export function cognitiveEligible(
     guidance.topic === "OBD_RECORD"
   )
     return false;
+  if (parallelInvestigationInput(turns)) return true;
   if (guidance.equivalentAnswers?.length || guidance.nextTest || (guidance.topic === "MEASUREMENT" && !guidance.question)) {
     return hasOutstandingCalculation(turns,guidance.title);
   }

@@ -1,5 +1,5 @@
 import { authorizedRelationships } from "@/modules/mechanic-intelligence/domain/physics/relationships";
-import { controlInvestigationInput } from "@/modules/mechanic-intelligence/domain/control-investigation-strategy";
+import { controlInvestigationInput, parallelInvestigationInput } from "@/modules/mechanic-intelligence/domain/control-investigation-strategy";
 import { publicPathExercises } from "@/modules/mechanic-intelligence/domain/loaded-path-experience";
 import { cognitiveRevision } from "@/modules/mechanic-intelligence/domain/cognitive-contract";
 import { directUnitConversion } from "@/modules/mechanic-intelligence/domain/engineering-perception";
@@ -142,6 +142,13 @@ async function procedureStillAvailable(trial: ReturnType<typeof prepareMechanicR
     if (!signals) return false;
     const { investigateWithPublishedControl } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/control-strategy-publication");
     const current = await investigateWithPublishedControl(signals, input.cognitive, tenant);
+    return Boolean(current && current.id === trace.skillId && current.revision === trace.skillRevision);
+  }
+  if (trace.reason === "VERIFIED_PARALLEL_STRATEGY") {
+    const signals = parallelInvestigationInput(input.observations);
+    if (!signals) return false;
+    const { investigateWithPublishedParallel } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/control-strategy-publication");
+    const current = await investigateWithPublishedParallel(signals, input.cognitive, tenant);
     return Boolean(current && current.id === trace.skillId && current.revision === trace.skillRevision);
   }
   const { reuseObjectiveSkill } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/procedural-consolidation");
