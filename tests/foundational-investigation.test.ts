@@ -75,3 +75,15 @@ test("investigation preserves a verified experiment when another independently s
     assert.deepEqual(result.objectives?.map(o=>o.status),["CALCULATED","NOT_ESTABLISHED_BY_CALCULATION"]);
   }
 });
+
+test("symbolic strategy acquisition requires independent numerical and unit agreement across exercises",async () => {
+  const {acquireVerifiedStrategy} = await import("../modules/mechanic-intelligence/domain/physics/acquire-verified-strategy");
+  const {authorizedRelationships} = await import("../modules/mechanic-intelligence/domain/physics/relationships");
+  const fixture=(pressure:number,expected:number)=>({inquiry:"An ideal hydraulic piston pushes perpendicular to a lever with a 0.25 m moment arm. Differential pressure is "+pressure+" kPa. Effective piston area is 0.004 m2. Calculate torque.",expected,unit:"N·m"});
+  const first=fixture(320,320),second=fixture(125,125);
+  const run=(exercises:typeof first[])=>acquireVerifiedStrategy(authorizedRelationships(),exercises);
+  assert.deepEqual(run([first,second])?.steps.map(s=>s.target),["force","torque"]);
+  assert.equal(run([first,first]),undefined);
+  assert.equal(run([first,{...second,expected:126}]),undefined);
+  assert.equal(run([first,{...second,unit:"J"}]),undefined);
+});

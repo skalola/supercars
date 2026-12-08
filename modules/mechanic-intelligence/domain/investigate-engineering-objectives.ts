@@ -1,6 +1,7 @@
 import { resolveCircuitRequest } from "./circuit-request-result";
 import { resolveQuantityRequest } from "./engineering-quantity-request";
 import { resolveEngineeringRequest, type PhysicsStage } from "./physics/engineering-request";
+import { publishedStrategies } from "./physics/strategy-memory";
 import type { PhysicalRelationship } from "./physics/relationships";
 import type { EngineeringAudience } from "./engineering-tools";
 
@@ -12,7 +13,7 @@ type Context = {
   allowMeasurementTools: boolean;
 };
 const operations = {
-  physics: (ctx: Context) => resolveEngineeringRequest(ctx.turns, ctx.audience, ctx.stage, undefined, ctx.relationships),
+  physics: (ctx: Context) => resolveEngineeringRequest(ctx.turns, ctx.audience, ctx.stage, [...publishedStrategies, ...(ctx.relationships?.flatMap(r=>r.verifiedStrategies ?? []) ?? [])], ctx.relationships),
   measurement: (ctx: Context) => ctx.allowMeasurementTools ? resolveQuantityRequest(ctx.turns,ctx.audience) : undefined,
   circuit: (ctx: Context) => ctx.allowMeasurementTools ? resolveCircuitRequest(ctx.turns,ctx.audience) : undefined,
 };

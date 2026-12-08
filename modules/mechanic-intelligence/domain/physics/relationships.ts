@@ -119,7 +119,7 @@ export const computationalGrants = physicalRelationships.map((r) => ({
   state: "PUBLISHED" as "PUBLISHED" | "WITHDRAWN",
   uses: ["COMPUTE", "EXPLAIN"] as readonly string[],
 }));
-export type PhysicalRelationship = (typeof physicalRelationships)[number];
+export type PhysicalRelationship = (typeof physicalRelationships)[number] & { verifiedStrategies?: import("./strategy-memory").EngineeringStrategy[] };
 
 export function authorizedRelationships(
   grants: readonly (typeof computationalGrants)[number][] = computationalGrants,

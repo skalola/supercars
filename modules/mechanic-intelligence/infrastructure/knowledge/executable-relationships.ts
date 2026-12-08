@@ -1,3 +1,5 @@
+import { acquireVerifiedStrategy } from "../../domain/physics/acquire-verified-strategy";
+import { z } from "zod";
 import { createHash } from "node:crypto";
 import { prisma } from "@/lib/prisma";
 import { compileRelationship, relationshipRecord, type RelationshipRecord } from "../../domain/physics/declarative-relationship";
@@ -5,6 +7,9 @@ import { authorizedRelationships, type PhysicalRelationship } from "../../domain
 import { assertGrants, normalized } from "./contracts";
 import { publishVerifiedAssertion } from "./publish-verified-assertion";
 
+const token = z.string().min(1).max(240);
+const storedStrategy = z.strictObject({target:token, inputs:z.array(token).max(8),revisions:z.array(token).max(12),
+  steps:z.array(z.strictObject({relation:token,target:token})).min(2).max(5)});
 const policy = "policy:verified-electrical-energy-v1";
 export const electricitySource = "https://www.eia.gov/energyexplained/electricity/measuring-electricity.php";
 export const electricityRights = "https://www.eia.gov/about/copyrights_reuse.php";
@@ -38,9 +43,15 @@ export async function publishElectricalEnergy(sourceId:string, bytes:Buffer, act
       statement:"For constant electrical input power, energy delivered equals power multiplied by elapsed time.",
       locator:electricitySource, conditions:[record.assumption], competencies:[],
       uses:source.approvedUses.filter(use=>["COMPUTE","CONSUMER_DISPLAY","B2B_API"].includes(use))});
-    if (!compileRelationship(record,{version:Number(revision[1]),edition:source.code,source:{id:source.code,revision:source.revision,href:source.url}}))
-      throw Error("Dimensional verification failed");
-    return publishVerifiedAssertion(tx,source,assertion,{policy,sourceDigest:revision[2],record},policy,Number(revision[1]),action);
+    const relation = compileRelationship(record,{version:Number(revision[1]),edition:source.code,source:{id:source.code,revision:source.revision,href:source.url}});
+    if (!relation) throw Error("Dimensional verification failed");
+    const exercises = [[2,3,10],[4,2,5]].map(([amps,ohms,seconds])=>({
+      inquiry:"An ohmic DC heater carries "+amps+" A and its electrical resistance is "+ohms+" ohm. It runs at constant power for "+seconds+" seconds. Calculate its energy in J.",
+      expected:amps*amps*ohms*seconds,unit:"J",
+    }));
+    const strategy = acquireVerifiedStrategy([...authorizedRelationships(),relation],exercises);
+    if (!strategy) throw Error("Published relationship failed the independent composition checks");
+    return publishVerifiedAssertion(tx,source,assertion,{policy,sourceDigest:revision[2],record,strategy},policy,Number(revision[1]),action);
   });
 }
 
@@ -71,7 +82,11 @@ export async function executableRegistry(channel:"CONSUMER_DISPLAY"|"B2B_API", t
     if (!parsed.success || row.subject !== "principle:"+parsed.data.id) continue;
     const relationship = compileRelationship(parsed.data,{version:row.revision,edition:row.source.code,
       source:{id:row.source.code,revision:row.source.revision,href:row.source.url}});
-    if (relationship) extra.push(relationship);
+    if (!relationship) continue;
+    const strategy = storedStrategy.safeParse(receipt.strategy);
+    if (strategy.success && strategy.data.steps.some(step=>step.relation===relationship.id))
+      relationship.verifiedStrategies=[strategy.data];
+    extra.push(relationship);
   }
   // An ambiguous publication must not shadow another live definition.
   return [...builtins, ...extra.filter(r => !builtins.some(b => b.id === r.id) && extra.filter(x => x.id === r.id).length === 1)];

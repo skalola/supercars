@@ -4,7 +4,7 @@ import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { getE2eEnvironment } from "../../tests/e2e/environment";
-import { resolveEngineeringRequest } from "../../modules/mechanic-intelligence/domain/physics/engineering-request";
+import { investigateEngineeringObjectives } from "../../modules/mechanic-intelligence/domain/investigate-engineering-objectives";
 
 async function main() {
   Object.assign(process.env, getE2eEnvironment().env);
@@ -16,7 +16,7 @@ async function main() {
   const hash = sourceDigest(bytes);
   const code = "eia-energy-" + randomUUID();
   const sources:string[] = [];
-  const receipts: { stage: string; role: string; result?: string; computation: unknown }[] = [];
+  const receipts: { stage: string; role: string; result?: string; reusedStrategy:boolean; computation: unknown }[] = [];
   const register = async (order:number) => {
     const source = await registerSource({code,revision:`energy-${order}-${hash}`,name:"US EIA – Measuring electricity",
       organizationId:null,license:"US-GOV-PUBLIC-DOMAIN",rightsReference:electricityRights,url:electricitySource,
@@ -24,19 +24,21 @@ async function main() {
     sources.push(source.id);
     return source.id;
   };
-  const inquiry = "An ohmic DC heater carries 2 A; its electrical resistance is 3 ohm. It runs at constant power for 10 seconds. Calculate its energy in J.";
+  const inquiry = "An ohmic DC heater carries 3 A; its electrical resistance is 4 ohm. It runs at constant power for 8 seconds. Calculate its energy in J.";
   async function observe(stage:string, expected:boolean) {
     for (const role of ["SHOP","OWNER"] as const) {
       const registry = await executableRegistry(role === "SHOP" ? "B2B_API" : "CONSUMER_DISPLAY");
-      const result = resolveEngineeringRequest([inquiry],role,"G",[],registry);
+      const result = investigateEngineeringObjectives({turns:[inquiry], audience:role,stage:"G",relationships:registry,allowMeasurementTools:true});
       const computation = result && "computation" in result.request ? result.request.computation : [];
       assert.equal(registry.some(r => r.id === "steady-electrical-energy"),expected);
       assert.equal(result?.status === "VALIDATED",expected);
+      const reusedStrategy = !!(result && "reusedStrategy" in result.request && result.request.reusedStrategy);
+      assert.equal(reusedStrategy,expected);
       if (expected) {
-        assert.equal(result?.title,"energy: 120 J");
+        assert.equal(result?.title,"energy: 288 J");
         assert.deepEqual(computation.map(step => step.relation),["ohmic-branch","dc-power","steady-electrical-energy"]);
       }
-      receipts.push({stage,role,result:result?.title,computation});
+      receipts.push({stage,role,result:result?.title,reusedStrategy,computation});
     }
     // Optional authenticated capture uses the existing immutable development harness.
     const [form, candidate, output] = process.argv.slice(3);
