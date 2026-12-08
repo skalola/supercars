@@ -128,28 +128,24 @@ export async function runShopEngineeringInquiry(principal: import("@/modules/ent
   if (!trial.input?.cognitive) return null;
   const model=configuredGroqModel();
   const source={version:"shop-cognitive-v1",records:[]};
-  const run = await runMeteredMechanic({ organizationId:principal.tenantId, actorUserId:null, credential:{id:principal.id,environment:principal.environment},
+  return runMeteredMechanic({ organizationId:principal.tenantId, actorUserId:null, credential:{id:principal.id,environment:principal.environment},
     idempotencyKey:"shop-cognitive:"+fingerprint([principal.id,requestKey]), source,model,inputHash:fingerprint([source.version,trial.input,model,modelId]) },
     {mode:"REASONING",trial});
-  const result = run.result;
-  const trace = isRecord(result) ? result.reasoningTrace : undefined;
-  if (run.replayed && isRecord(trace) && trace.mode === "VALIDATED_PROCEDURE") {
-    let available = false;
-    if (process.env.MECHANIC_PROCEDURAL_REUSE === "1") {
-      if (trace.reason === "VERIFIED_CONTROL_STRATEGY") {
-        const signals = controlInvestigationInput(trial.input.observations);
-        const { investigateWithPublishedControl } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/control-strategy-publication");
-        const current = signals && await investigateWithPublishedControl(signals, "SHOP", principal.tenantId);
-        available = Boolean(current && current.id === trace.skillId && current.revision === trace.skillRevision);
-      } else {
-        const { reuseObjectiveSkill } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/procedural-consolidation");
-        const current = await reuseObjectiveSkill(trial.input.observations, trial.input.passages ?? [], "SHOP", undefined, principal.tenantId);
-        available = Boolean(current && current.skillId === trace.skillId && current.skillRevision === trace.skillRevision);
-      }
-    }
-    if (!available) throw new RecoveryAgentRunError("REVIEW_PROCEDURE_WITHDRAWN", 409);
+}
+
+async function procedureStillAvailable(trial: ReturnType<typeof prepareMechanicReasoningTrial>, trace: Record<string, unknown>, tenant: string) {
+  const input = trial.input;
+  if (!input?.cognitive || process.env.MECHANIC_PROCEDURAL_REUSE !== "1") return false;
+  if (trace.reason === "VERIFIED_CONTROL_STRATEGY") {
+    const signals = controlInvestigationInput(input.observations);
+    if (!signals) return false;
+    const { investigateWithPublishedControl } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/control-strategy-publication");
+    const current = await investigateWithPublishedControl(signals, input.cognitive, tenant);
+    return Boolean(current && current.id === trace.skillId && current.revision === trace.skillRevision);
   }
-  return run;
+  const { reuseObjectiveSkill } = await import("@/modules/mechanic-intelligence/infrastructure/knowledge/procedural-consolidation");
+  const current = await reuseObjectiveSkill(input.observations, input.passages ?? [], input.cognitive, undefined, tenant);
+  return Boolean(current && current.skillId === trace.skillId && current.skillRevision === trace.skillRevision);
 }
 
 async function runMeteredMechanic(execution: RecoveryRunInput & { source: Source; inputHash: string; model: string },
@@ -157,6 +153,9 @@ async function runMeteredMechanic(execution: RecoveryRunInput & { source: Source
   const run = await reserveRun({ ...execution, provider: "GROQ" });
   if (run.replayed && prepared.mode === "REASONING" && isRecord(run.value.result) && isRecord(run.value.result.reasoningTrace)) {
     const trace = run.value.result.reasoningTrace;
+    if (trace.mode === "VALIDATED_PROCEDURE" && !await procedureStillAvailable(prepared.trial, trace, execution.organizationId)) {
+      throw new RecoveryAgentRunError("REVIEW_PROCEDURE_WITHDRAWN", 409);
+    }
     if (trace.mode === "VERIFIED_INTERPRETATION" && Array.isArray(trace.knowledge)) {
       const available = new Set(prepared.trial.input?.passages?.flatMap(p=>p.assertionIds ?? []));
       if (trace.knowledge.some(id=>typeof id !== "string" || !available.has(id))) throw new RecoveryAgentRunError("REVIEW_EVIDENCE_WITHDRAWN",409);
