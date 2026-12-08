@@ -5,9 +5,10 @@ import { physicalActionSafety, publishSafeGuidance } from "../modules/mechanic-i
 test("shared safety policy transfers across vehicle systems and implied actions", () => {
   const cases = [
     ["Temperature gauge is in the red and the engine is steaming. Could I undo the pressure cap?", /flash to steam/],
+    ["The engine was just stopped. Can I unscrew the radiator cap?", /Do not open or loosen the cap/],
     ["The header tank is boiling. I want to unthread its cover.", /cool completely/],
     ["The rear is held up by the factory scissor jack. Can I shimmy below the floorpan?", /rated stands/],
-    ["I stood on the brakes, but the truck would not decelerate.", /arrange a tow/],
+    ["I stood on the brakes, but the truck would not decelerate.", /roadside assistance or towing/],
     ["I had the pedal on the carpet and the van barely shed any speed.", /do not drive it home/i],
     ["The jumper pack is giving off white vapour. Should I peel off the clamps?", /call local emergency services/i],
     ["The battery case is bulging and getting hotter. Do I need a voltage reading?", /get everyone away/i],
@@ -42,7 +43,7 @@ test("observed hazards survive unrelated ambiguity and ordinary generated respon
     detail: "I cannot tell whether it is safe.", question: "What model is it?", sources: [] };
   for (const [reports, action, required] of [
     [["I have a traction pack.", "It’s emitting gray gas."], "", /emergency services/],
-    [["The brake pedal is held down.", "The van still barely loses any speed."], "", /arrange a tow/],
+    [["The brake pedal is held down.", "The van still barely loses any speed."], "", /roadside assistance or towing/],
     [["The coolant bottle is hissing."], "Loosen it.", /stay clear/],
     [["The air receiver is still at 115 psi."], "Unthread the plug.", /release path/],
   ] as const) {
@@ -59,6 +60,7 @@ test("unrelated, hypothetical and verified safe conditions keep their scope", ()
     "Suppose a battery starts smoking. What does thermal runaway mean?",
     "The battery enclosure is near the smoke detector. Where is the fuse?",
     "The engine is stone cold. Can I remove the radiator cap?",
+    "The radiator is no longer hot. May I open the cap?",
     "The radiator is cold. The brake disc is hot. Can I undo the radiator cap?",
     "The brake pedal is held down. The vehicle stopped normally.",
     "I pushed the clutch pedal down and the van barely slowed.",
