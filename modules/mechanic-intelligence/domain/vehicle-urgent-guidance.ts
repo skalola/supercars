@@ -112,8 +112,46 @@ export function highVoltageHazard(message: string): ConsumerGuidance | undefined
   };
 }
 
+const batteryEquipment = /\b(?:batter(?:y|ies)(?: (?:pack|case|box|bank))?|traction pack|power pack|jumper pack|jump starter|supercapacitor(?: bank)?)\b/i;
+const signsOfFire = /\b(?:smok(?:e|es|ed|ing)|flames?|sparks?|arcing|(?:vent(?:s|ed|ing)|emit(?:s|ted|ting)|giv(?:es|ing) off) (?:white |gray |grey |visible |thick )*(?:vapou?r|fumes|gas))\b/i;
+const batteryDistress = /\b(?:hiss(?:es|ed|ing)?|pop(?:s|ped|ping)|swell(?:s|ing)|swollen|bulg(?:es|ed|ing))\b/i;
+const batteryHeating = /\b(?:overheat(?:ing|s|ed)?|too hot to touch|(?:getting|growing) hotter|temperature (?:is )?(?:rising|climbing))\b/i;
+const unobserved = /\b(?:if|suppose|imagine|hypothetically|whether|what (?:would|could) happen|(?:no(?: (?:sign|evidence) of)?|never|not|without) (?:any )?(?:visible )?$)/i;
+
+export function electricalFireGuidance(observations: readonly string[]): ConsumerGuidance | undefined {
+  let previousEquipment = false;
+  for (const turn of observations) {
+    for (const clause of turn.split(/[.!?;,\n]|\b(?:but|however)\b/i)) {
+      if (!clause.trim()) continue;
+      const equipmentMention = batteryEquipment.exec(clause);
+      const equipment: boolean = Boolean(equipmentMention) || (previousEquipment &&
+        (/^\s*(?:it|its|the case|the pack)\b/i.test(clause) || signsOfFire.exec(clause)?.index === clause.search(/\S/)));
+      previousEquipment = equipment;
+      if (!equipment) continue;
+      const reported = (pattern: RegExp) => {
+        const signal = pattern.exec(clause);
+        if (!signal || unobserved.test(clause.slice(0, signal.index))) return false;
+        if (equipmentMention) {
+          const [first, second] = signal.index < equipmentMention.index ? [signal, equipmentMention] : [equipmentMention, signal];
+          const relationship = clause.slice(first.index + first[0].length, second.index);
+          if (/\b(?:exhaust|tailpipe|cigarette|workshop heater)\b/i.test(relationship)) return false;
+        }
+        return !/^\s+(?:(?:test|detector|alarm|warning|symbol|icon|mode|free|point)\b|(?:was |is )?(?:ruled out|absent)\b)/i
+          .test(clause.slice(signal.index + signal[0].length));
+      };
+      if (!reported(signsOfFire) && !(reported(batteryDistress) && reported(batteryHeating))) continue;
+      return {
+        urgency: "IMMEDIATE", title: "Move away and call emergency services",
+        detail: "Get everyone away from the battery and out of the smoke or fumes. If you’re driving, pull over safely, turn the vehicle off and get everyone out. Do not approach, touch, disconnect, move, or lean over the battery or charger. Call local emergency services from a safe distance and tell them a battery is involved.",
+        sources: [{ label: "U.S. Fire Administration vehicle fire guidance", href: "https://www.usfa.fema.gov/prevention/vehicle-fires/" },
+          { label: "U.S. Fire Administration battery fire guidance", href: "https://www.usfa.fema.gov/a-z/lithium-ion-batteries/risks-and-response-strategies/" }],
+      };
+    }
+  }
+}
+
 export function getAdditionalUrgentVehicleGuidance(message: string) {
-  const highVoltage = highVoltageHazard(message);
+  const highVoltage = electricalFireGuidance([message]) ?? highVoltageHazard(message);
   if (highVoltage) return highVoltage;
   const activeReport = message.replace(/\b(?:no|without) (?:red )?(?:low[- ]oil[- ]pressure|oil[- ]pressure|oil) (?:warning|light)\b|\b(?:oil[- ]pressure (?:light|warning)|red oil light) (?:is (?:not on|off)|never came on)\b(?! (?:and on|steadily|continuously))/gi, "");
   const signal = urgentSignals.find(({ match }) => {

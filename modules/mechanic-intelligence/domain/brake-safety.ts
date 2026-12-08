@@ -10,6 +10,10 @@ const pressureLoss = /\b(?:pedal|brakes?)\s+(?:(?:will|would|can|could|does|did)
 const fluidEscape = /\bbrake fluid (?:is |was |keeps )?(?:pouring|streaming|gushing|pours|streams|gushes|leaking|leaks) (?:out of|out at|out from|out by|from|at|by)\b/i;
 const pedalTravel = /\b(?:pedal|foot)\s+(?:(?:just|suddenly|now|go|went|goes|sink|sank|sinks|drop|dropped|drops|fall|fell|falls|straight|right|all the way)\s+)*(?:to (?:the )?(?:floor(?:board)?|carpet)|bottom(?:s|ed)? out)\b/i;
 const weakStop = /\b(?:barely|hardly) (?:managed to |able to )?(?:stop(?:ped)?|slow(?:ed)?(?: down)?|bring (?:the |my |our )?(?:car|vehicle|truck|van) to a stop)\b/i;
+const pedalCommand = /\b(?:stood on|stomped (?:on|down on)|pushed|pressed|held|had|put|jammed) (?:both feet on |my foot on )?(?:the |my )?(?:service |brake )?(?:brakes?|pedal)\b|\b(?:pedal|foot) (?:was |is )?(?:all the way )?(?:on|against|at) (?:the )?(?:floor(?:board)?|carpet)\b/i;
+const negligibleDeceleration = /\b(?:barely|hardly|only just) (?:slows?|slowed|stops?|stopped|shed|loses?|lost|drops?|dropped|reduces?|reduced) (?:down|any speed|speed|at all)\b|\b(?:would(?:n't| not)|did(?:n't| not)|does(?:n't| not)|won't|failed to) (?:slow(?: down)?|decelerate|lose speed|come to a stop)\b|\b(?:almost no|little to no|next to no) (?:deceleration|stopping (?:force|power)|braking)\b/i;
+const currentBrakeCommand = /\b(?:service |brake )?brake pedal (?:is |was )?(?:held down|pressed hard|fully applied|on the (?:floor|carpet))\b/i;
+const motionContext = /\b(?:car|van|vehicle|truck|suv|bus|trailer|coupe|driving|traffic|road|brakes?|braking)\b/i;
 const vehicleObject = /^\s+(?:the|my|our) (?:car|vehicle|truck|van|suv)\b/i;
 const stopCircumstance = /^(?:\s*$|\s+(?:at|before|even|despite|in time|when|with|until|this morning|today|yesterday)\b)/i;
 const brakePerformance = /\b(?:takes? longer to stop|braking is weaker|(?:stopping|braking) distance (?:has )?increased|(?:cannot|can't|could not|couldn't) stop (?:the car|the vehicle)|(?:car|vehicle) (?:will not|won't) stop|(?:hard|difficult) to (?:stop|keep (?:it|the car) straight)|(?:cannot|can't) (?:keep (?:it|the car) straight|stop (?:safely|normally)))\b/i;
@@ -48,6 +52,14 @@ function brakePedalContext(text: string, previous: boolean) {
 export function reportsBrakeLoss(report: string, priorBrakeContext = "") {
   report = report.toLowerCase().replaceAll("’", "'");
   if (report.split(/[.!?;\n]/).some(reportsFailedHold)) return true;
+  const earlierCommand = priorBrakeContext.split(/[.!?;\n]/).filter(clause => clause.trim()).at(-1) ?? "";
+  for (const sentence of report.split(/[.!?;\n]/)) {
+    if (unreported.test(sentence) || /\b(?:clutch|accelerator|throttle|gas pedal|parking brake)\b/i.test(sentence)) continue;
+    const command = affirmed(sentence, pedalCommand.exec(sentence)) ||
+      (!unreported.test(earlierCommand) && affirmed(earlierCommand, currentBrakeCommand.exec(earlierCommand)) &&
+        !/\b(?:released|let off|before pressing)\b/i.test(sentence));
+    if (command && affirmed(sentence, negligibleDeceleration.exec(sentence)) && motionContext.test(sentence)) return true;
+  }
   let braking = brakePedalContext(priorBrakeContext, false);
   // A contrast can introduce a real observation after a hypothetical or denial.
   for (const statement of report.split(/[.!?;\n]|\b(?:but|however)\b/i)) {
