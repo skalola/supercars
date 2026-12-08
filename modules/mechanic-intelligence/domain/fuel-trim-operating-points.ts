@@ -15,19 +15,26 @@ const pointFirst = new RegExp("^at " + operatingPoint + "[,:]? +(?:(?:it|correct
 type Sample = { value: number; resolution: number; rpm?: number; steady: boolean; unitKnown: boolean; bank?: string };
 
 export function qualitativeIdleTrimInquiry(inquiry: string): ConsumerGuidance | undefined {
+  if (/\b(?:safe|drive home|smoke from|fire|overheat\w*)\b/i.test(inquiry)) return;
   const report = workshopReport(inquiry);
   const objective = report.filter(row => row.role === "question").map(row => row.text).join(" ");
-  if (!/\b(?:vacuum leak|intake leak|unmetered air)\b/.test(objective)) return;
+  if (!/\b(?:vacuum leak|intake[- ](?:side|leak|fault|hypothesis)|unmetered air)\b/.test(objective)) return;
   const evidence = report.filter(row => row.role !== "question");
   if (!evidence.length || evidence.some(row => row.role !== "observation")) return;
   const text = evidence.map(row => row.text).join(" ");
   if (/\b(?:not|never|no|unchanged|smoke|repaired|replaced)\b|n't|%/.test(text)) return;
-  if (!/\b(?:lean|positive (?:fuel )?trim)\b[^.!?]{0,45}\bidle\b/.test(text)
-      || !/\b(?:fuel )?trims?\s+(?:improves?|improved|drops?|dropped|returns? to normal|normalizes?)\s+(?:at|with|as) (?:raised|higher|increased|elevated) (?:rpm|revs|engine speed)\b/.test(text)) return;
+  const idle = /\b(?:lean|positive (?:fuel )?trims?)\b[^.!?]{0,45}\bidle\b/.exec(text);
+  if (!idle) return;
+  const afterIdle = text.slice(idle.index + idle[0].length);
+  // Bind both the direction of correction and the change in engine speed.
+  // A second bank, another sensor or an opposite trend breaks that inference.
+  if (/\b(?:bank|sensor|pressure|voltage|temperature|flow|throttle|negative|worse|worsens|unchanged|rich)\b/.test(afterIdle)) return;
+  const improvement = /\b(?:improves?|improved|drops?|dropped|returns? to normal|normalizes?|(?:approach(?:es)?|falls? (?:toward|towards)|moves? (?:toward|towards)) zero)\s+(?:at|with|as) (?:a )?(?:(?:raised|higher|increased|elevated) (?:rpm|revs|engine speed)|(?:rpm|engine speed|revs) (?:increases?|rises?))\b/;
+  if (!improvement.test(afterIdle)) return;
   return {
     urgency: "UNDETERMINED", informationalObjective: true,
     title: "Test the intake for unmetered air",
-    detail: "An idle lean condition that improves at higher RPM is consistent with an intake leak. A leak can account for a larger share of intake airflow at idle. The trim pattern alone cannot confirm or locate it. Use the manufacturer’s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions.",
+    detail: "Positive fuel trim means fuel is being added. An idle lean condition that improves at higher RPM is consistent with unmetered intake air. A leak can account for a larger share of intake airflow at idle. The pattern alone neither confirms a leak nor identifies a failed injector. Use the manufacturer’s intake smoke-test procedure and inspect for smoke escaping at a point that should be sealed. After correcting a verified leak, compare same-bank fuel trims again under the original conditions.",
     sources
   };
 }
