@@ -555,3 +555,33 @@
 @media (min-width: 1024px) {
   .enterprise-hero-layout { grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); }
 }
+
+.product-replay { display: grid; gap: .85rem; min-width: 0; }
+.product-replay .vehicle-intelligence-card { min-width: 0; }
+.product-replay .home-actions { margin-top: 0; }
+.product-replay-bar, .product-replay-booking, .embedded-agent-layout {
+  display: grid; align-items: start; gap: .9rem; min-width: 0;
+}
+.product-replay-bar {
+  padding: .85rem; border: 1px solid var(--home-line); border-radius: .55rem;
+  background: var(--home-panel);
+}
+.product-replay-bar small, .product-replay-parts small { display: block; color: var(--home-muted); }
+.product-replay-parts li { display: grid; grid-template-columns: 2.15rem minmax(0, 1fr); align-items: center; gap: .3rem .75rem; }
+.product-replay-parts li > span { grid-column: 2; }
+.product-replay-parts svg, .embedded-agent-store svg { width: 2rem; color: var(--home-accent); fill: none; stroke: currentColor; stroke-width: 1.5; }
+.embedded-agent-store { display: grid; justify-items: start; gap: .6rem; padding: 1rem; border-block-end: 1px solid var(--home-line); }
+.embedded-agent-store h3, .product-replay-booking h3 { margin: 0; }
+.embedded-agent-chat { min-width: 0; padding: 1rem; background: #111923; border: 1px solid #334459; border-radius: .75rem; }
+.embedded-agent-chat ol { list-style: none; padding: 0; display: grid; gap: .5rem; margin-block: 1rem; }
+.embedded-agent-chat li { width: fit-content; max-width: 95%; background: #253449; padding: .65rem .85rem; border-radius: .65rem .65rem .65rem .15rem; }
+.embedded-agent-chat li[data-speaker=customer] { justify-self: end; background: #3a2530; border-radius: .65rem .65rem .15rem .65rem; }
+.embedded-agent-chat small { display: block; margin-top: .7rem; color: var(--home-muted); }
+@media (min-width: 690px) {
+  .product-replay-bar { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .product-replay-booking { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .embedded-agent-layout { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); }
+  .embedded-agent-store { border-block-end: 0; }
+  .product-replay-parts li { grid-template-columns: 2.15rem minmax(0, 1fr) minmax(8rem, auto); }
+  .product-replay-parts li > span { grid-column: auto; }
+}

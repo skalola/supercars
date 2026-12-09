@@ -6,14 +6,9 @@ import { enterprisePilotPath, findAgentPilotPlan } from "@/modules/enterprise-bi
 import { IntelligencePackages } from "@/components/developers/commerce/IntelligencePackages";
 import { startEnterpriseWorkspace } from "./plans/start-workspace";
 
-import { ConfigurationExplorer } from "@/components/developers/commerce/VehicleDiagrams";
-import { ServiceHandoff, VehicleHistory } from "@/components/developers/commerce/LifecycleDiagrams";
-import { JourneyNavigation, PartsWorkbench, ServiceDashboard } from "@/components/developers/commerce/LifecycleWorkbench";
-
+import { JourneyNavigation } from "@/components/developers/commerce/LifecycleWorkbench";
+import { BookingReplay, EmbeddedAgentReplay, HistoryReplay, MaintenanceReplay, PartsReplay, ProductReplay, VehicleReplay } from "@/components/developers/commerce/ProductReplay";
 import { EnterpriseSolutions } from "@/components/developers/commerce/EnterpriseSections";
-import { EnterpriseTrust } from "@/components/developers/commerce/EnterpriseEvidence";
-import { RequestCode } from "@/components/developers/showcase/RequestCode";
-import { ENTERPRISE_API_VERSION } from "@/modules/enterprise/presentation/api-response";
 
 type Search = Promise<{ plan?: string | string[] }>;
 async function SandboxSignup({ searchParams, signedIn }: { searchParams: Search; signedIn: boolean }) {
@@ -65,9 +60,9 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
                 <Image src="/images/models/ferrari/458-italia/hero.jpg" alt="Red Ferrari 458 Italia" fill sizes="(max-width: 1023px) 94vw, 55vw" preload />
               </div>
               <figcaption>
-                <a href="#product" data-cta="hero_vehicle"><small>Actual vehicle</small><strong>458 Italia</strong><span>VIN + service · modifications checked</span></a>
-                <a href="#verification" data-cta="hero_parts"><small>Parts basket</small><strong>4 pads · 2 rotors</strong><span>Factory brakes · fitment checked</span></a>
-                <a href="#ecosystem" data-cta="hero_service"><small>Service shop</small><strong>Front brake job</strong><span>Draft quote · review required</span></a>
+                <a href="#product" data-cta="hero_vehicle"><small>Actual vehicle</small><strong>458 Italia</strong><span>Vehicle Passport · air filter next</span></a>
+                <a href="#verification" data-cta="hero_parts"><small>Parts basket</small><strong>4 pads · 2 rotors</strong><span>Repair basket · factory brake package</span></a>
+                <a href="#ecosystem" data-cta="hero_service"><small>Service shop</small><strong>Front brake job</strong><span>Service appointment · draft review</span></a>
                 <a href="#brain" data-cta="hero_history"><small>Vehicle history</small><strong>Installation recorded</strong><span>Informs the next service</span></a>
               </figcaption>
               <span className="lifecycle-hero-badge">Illustrative</span>
@@ -78,16 +73,22 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
         <JourneyNavigation />
 
         <div className="commerce-story-content commerce-polish">
+          <section id="use-cases" className="home-container home-section commerce-section">
+            <header className="home-section-heading"><h2>Business solutions</h2></header>
+            <EnterpriseSolutions />
+          </section>
+
+          <ProductReplay>
           <section id="product" className="commerce-section home-band">
             <div className="home-container home-section">
               <header className="home-section-heading"><h2>More than a VIN.</h2><p>Know the car as it exists today.</p></header>
-              <div id="configuration" className="commerce-primary-visual"><ConfigurationExplorer /></div>
+              <div id="configuration" className="commerce-primary-visual"><VehicleReplay /></div>
             </div>
           </section>
 
           <section id="capabilities" className="home-container home-section commerce-section">
             <header className="home-section-heading"><h2>Know what it needs.</h2><p>Turn vehicle history into the next service.</p></header>
-            <ServiceDashboard />
+            <MaintenanceReplay />
           </section>
 
           <section id="verification" className="home-band commerce-section">
@@ -95,59 +96,36 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
               <span id="adaptive" className="home-anchor" />
               <span id="job-basket" className="home-anchor" />
               <header className="home-section-heading"><h2>Find what actually fits.</h2><p>The right parts for the actual car.</p></header>
-              <PartsWorkbench />
+              <PartsReplay />
             </div>
           </section>
 
           <section id="ecosystem" className="home-container home-section commerce-section">
             <header className="home-section-heading"><h2>From cart to service bay.</h2><p>Bring the parts, quote and shop together.</p></header>
-            <ServiceHandoff />
+            <BookingReplay />
           </section>
 
           <section id="brain" className="home-band commerce-section">
             <div className="home-container home-section">
               <header className="home-section-heading"><h2>Every service tells a story.</h2><p>One vehicle record that grows with every service.</p></header>
-              <VehicleHistory />
+              <HistoryReplay />
             </div>
           </section>
 
-          <section id="use-cases" className="home-container home-section commerce-section">
-            <header className="home-section-heading"><h2>Business solutions</h2></header>
-            <EnterpriseSolutions />
-          </section>
-
-          <section id="benchmarks" className="home-band commerce-section">
-            <div className="home-container home-section">
-              <span id="enterprise-trust" className="home-anchor" />
-              <span id="model-card" className="home-anchor" />
-              <header className="home-section-heading"><h2>Built on evidence. Designed for trust.</h2></header>
-              <EnterpriseTrust />
-            </div>
-          </section>
+          </ProductReplay>
           <section id="api-integration" className="home-container home-section commerce-section">
             <span id="pilot" className="home-anchor" />
-            <div className="enterprise-api-feature">
-              <div>
-                <header className="home-section-heading">
-                  <h2>Build with SupercarDash.</h2>
-                  <p>Integrate vehicle, maintenance, repair and parts intelligence into your applications.</p>
-                </header>
-                <div className="home-actions">
-                  <a className="home-button home-primary" href={signupHref} data-cta="integration_sandbox">Get API access</a>
-                  <a className="home-button home-secondary" href="/developers/docs" data-cta="integration_docs">View documentation</a>
-                </div>
-              </div>
-              <RequestCode message="I need four front brake pads for a 2014 Ferrari 458 Italia. OEM only." response={JSON.stringify({
-                requestId: "sample-request",
-                apiVersion: ENTERPRISE_API_VERSION,
-                data: {
-                  component: "front brake pads",
-                  productReference: null,
-                  questions: ["Which front brake package is installed?"],
-                  unresolvedConditions: ["Installed front brake package"],
-                },
-                usage: { operation: "parts.enquiry.execute", units: 1, remaining: null, resetsAt: null },
-              }, null, 2)} />
+            <span id="benchmarks" className="home-anchor" />
+            <span id="enterprise-trust" className="home-anchor" />
+            <span id="model-card" className="home-anchor" />
+            <header className="home-section-heading">
+              <h2>Bring automotive intelligence to your website.</h2>
+              <p>Embed SupercarDash into your existing customer experience through our API.</p>
+            </header>
+            <EmbeddedAgentReplay />
+            <div className="home-actions">
+              <a className="home-button home-primary" href={signupHref} data-cta="integration_sandbox">Get API access</a>
+              <a className="home-button home-secondary" href="/developers/docs" data-cta="integration_docs">View documentation</a>
             </div>
           </section>
           <section id="pricing" className="home-band commerce-section">

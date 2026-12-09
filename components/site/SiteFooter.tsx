@@ -9,7 +9,7 @@ const footerLinks = [
   ["Product", [
     ["Developer Portal", "/developers"],
     ["Vehicle configuration", "#product"],
-    ["Benchmarks", "#benchmarks"],
+    ["Evaluation methodology", "/developers/docs#orchestration"],
     ["Intelligence in Action", "/developers/playground?mode=pilot"],
     ["API console", "/developers/playground?mode=api"],
     ["Workspace", "/developers/console"],
@@ -20,8 +20,8 @@ const footerLinks = [
     ["Use cases", "#use-cases"],
   ]],
   ["Security", [
-    ["Model card and oversight", "#model-card"],
-    ["Knowledge verification", "#brain"],
+    ["API access controls", "/developers/docs#authentication"],
+    ["Fitment coverage", "/developers/docs#fitment"],
   ]],
   ["Legal", [
     ["Privacy policy", "/legal/privacy"],
