@@ -1,5 +1,3 @@
-import { SANDBOX_PART_ID, SANDBOX_VEHICLE_FIXTURES } from "@/modules/enterprise/domain/sandbox-policy";
-
 export const developerOrigin = "https://developers.supercardash.com";
 export const contactEmail = "support@supercars.market";
 export const sandboxLogin = (plan = "good", register = false, origin = "") =>
@@ -40,13 +38,7 @@ export const useCases = [
 ] as const;
 
 export const pricing = [
-  { name: "Starter", monthlyUsd: 149, volume: "{{ALLOWANCE: Starter inquiries per month}}", summary: "Validate fitment for one team or workflow.", loginPlan: "good" },
-  { name: "Growth", monthlyUsd: 279, volume: "{{ALLOWANCE: Growth inquiries per month}}", summary: "Expand into recurring retailer or catalog operations.", loginPlan: "better" },
-  { name: "Enterprise", monthlyUsd: null, volume: "VIN volume scoped with your team", summary: "Plan a rollout across systems, teams or locations.", loginPlan: null },
+  { id: "sandbox", name: "Sandbox", audience: "Developers exploring the platform", availability: "Get started", features: ["Scoped test keys and example vehicles", "Browser-only fitment and repair-job examples", "Documentation and strict usage limits"] },
+  { id: "commerce", name: "Commerce Intelligence", audience: "Retailers, parts platforms and service businesses", availability: "Request API access", features: ["Pilot scope can include vehicle resolution and fitment", "Evaluate maintenance or parts sourcing with approved inputs", "Production access and metered usage subject to qualification"] },
+  { id: "advanced", name: "Advanced Intelligence", audience: "Professional automotive and enterprise teams", availability: "Contact sales", features: ["Evaluate complex configurations and job requirements", "Review verified knowledge and procedure coverage", "Scope higher usage and enterprise integration"] },
 ] as const;
-
-export const fitmentEndpoint = "https://supercardash.com/api/v1/fitment/evaluate";
-export const apiExampleBody = {
-  partId: SANDBOX_PART_ID,
-  vehicle: { mode: "VIN", vin: SANDBOX_VEHICLE_FIXTURES[0].vin },
-};

@@ -8,34 +8,24 @@ import { FitmentTrace } from "@/components/developers/homepage/FitmentTrace";
 import { UseCases } from "@/components/developers/homepage/UseCases";
 import { Benchmarks } from "@/components/developers/homepage/Benchmarks";
 import { PlaygroundDisclosure } from "@/components/developers/homepage/PlaygroundDisclosure";
-import { apiExampleBody, contactEmail, fitmentEndpoint, fitmentFixture, pricing, sandboxLogin } from "./homepage-config";
+import { contactEmail, pricing, sandboxLogin } from "./homepage-config";
 import { findAgentPilotPlan } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
 import { startEnterpriseWorkspace } from "./plans/start-workspace";
+
+import { HeroVehicle, ConfigurationExplorer, ComponentGraph } from "@/components/developers/commerce/VehicleDiagrams";
+import { MaintenanceDiagram, RepairDiagram, FitmentDiagram, VerificationDiagram } from "@/components/developers/commerce/IntelligenceDiagrams";
+import { KnowledgeLifecycle, CommerceEcosystem } from "@/components/developers/commerce/LifecycleDiagrams";
+import { IntelligencePlayground } from "@/components/developers/IntelligencePlayground";
 
 type Search = Promise<{ plan?: string | string[]; sample?: string | string[] }>;
 const supportLink = `mailto:${contactEmail}`;
 const footerLinks = [
-  ["Product", [["Fitment resolution", "#product"], ["Benchmarks", "#benchmarks"], ["Playground", "#pilot-demo"], ["Workspace", "/developers/console"], ["API docs", "/developers/docs"]]],
+  ["Product", [["Vehicle configuration", "#product"], ["Benchmarks", "#benchmarks"], ["Playground", "#integration"], ["Workspace", "/developers/console"], ["API docs", "/developers/docs"]]],
   ["Company", [["SupercarDash", "https://supercardash.com"], ["Use cases", "#use-cases"]]],
-  ["Security", [["Security posture", "#security"], ["Model card", "#model-card"]]],
+  ["Security", [["Model card and oversight", "#model-card"], ["Knowledge verification", "#brain"]]],
   ["Legal", [["Privacy policy", "https://supercardash.com/legal/privacy"], ["Terms of use", "https://supercardash.com/legal/terms"]]],
   ["Contact", [["Request a pilot", "#pilot"], ["Email our team", supportLink]]],
 ] as const;
-
-const apiCurl = `curl -X POST ${fitmentEndpoint} \\
-  -H "Authorization: Bearer $SCD_API_KEY" \\
-  -H "Content-Type: application/json" \\
-  -d '${JSON.stringify(apiExampleBody, null, 2)}'`;
-const apiJs = `const response = await fetch("${fitmentEndpoint}", {
-  method: "POST",
-  headers: {
-    Authorization: "Bearer " + process.env.SCD_API_KEY,
-    "Content-Type": "application/json",
-  },
-  body: JSON.stringify(${JSON.stringify(apiExampleBody, null, 2)}),
-});
-if (!response.ok) throw new Error("Fitment request failed: " + response.status);
-const result = await response.json();`;
 
 async function SandboxSignup({ searchParams, loginOrigin }: { searchParams: Search; loginOrigin: string }) {
   const { plan } = await searchParams;
@@ -78,16 +68,16 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
       <a className="home-skip" href="#developer-content">Skip to content</a>
       <header className="home-header">
         <div className="home-container home-header-inner">
-          <a href="https://supercardash.com" className="home-wordmark" data-cta="header_main_site" aria-label="SupercarDash main site">
+          <a href="https://supercardash.com" className="home-wordmark" data-cta="header_main_site" aria-label="SupercarDash Developers, link to main site">
             {/* A small, local logo needs no image optimizer. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/developer-mark.webp" width="30" height="30" alt="" />
             <span>SupercarDash <small>Developers</small></span>
           </a>
           <nav aria-label="Developer platform" className="home-menu">
-            <a href="#product" data-cta="nav_product">Product</a>
-            <a href="#use-cases" data-cta="nav_use_cases">Use cases</a>
-            <a href="#benchmarks" data-cta="nav_benchmarks">Benchmarks</a>
+            <a href="#product" data-cta="nav_product">Configuration</a>
+            <a href="#capabilities" data-cta="nav_capabilities">Capabilities</a>
+            <a href="#integration" data-cta="nav_playground">Playground</a>
             <a href="/developers/docs" data-cta="nav_docs">Docs</a>
             <a href="#pricing" data-cta="nav_pricing">Pricing</a>
           </nav>
@@ -98,160 +88,96 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
         </div>
       </header>
       <main id="developer-content">
-        <section id="overview" className="home-container home-hero">
-          <div>
-            <p className="home-overline"><span className="home-signal" aria-hidden="true" /> Adaptive automotive intelligence</p>
-            <h1>Verified parts fitment <em>from VIN to cart.</em></h1>
-            <p className="home-lede">Give automakers, parts teams, and developers one evidence-backed workflow in place of manual VIN, work order, and catalog lookups.</p>
+        <section id="overview" className="home-container commerce-hero">
+          <div className="commerce-lead">
+            <p className="home-overline"><span className="home-signal" aria-hidden="true" /> Automotive Commerce Intelligence</p>
+            <h1>Intelligence for every vehicle. <em>Even the ones that aren’t stock.</em></h1>
+            <p className="home-lede">Vehicle configuration, maintenance, repair and parts intelligence through one API.</p>
             <div className="home-actions">
-              <a className="home-button home-primary" href="#pilot" data-pilot="" data-cta="hero_pilot">Request a pilot <span aria-hidden="true">↗</span></a>
-              <a className="home-button home-secondary" href="#pilot-demo" data-cta="hero_playground">Try the playground <span aria-hidden="true">↓</span></a>
+              <a className="home-button home-primary" href="#integration" data-cta="hero_api">Explore the API <span aria-hidden="true">↓</span></a>
+              <a className="home-button home-secondary" href="/developers/docs" data-cta="hero_docs">View documentation <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <figure className="home-decision" aria-label="Fitment decision using illustrative application data">
-            <div className="home-decision-head"><span><span className="home-signal" aria-hidden="true" /> Sample fitment decision</span><span className="home-mono">{fitmentFixture.workOrder}</span></div>
-            <div className="home-decision-vehicle"><span className="home-overline">Vehicle resolved</span><strong>{fitmentFixture.vehicle.year} {fitmentFixture.vehicle.make} {fitmentFixture.vehicle.model}</strong><span className="home-mono">{fitmentFixture.vehicle.vinLabel}</span></div>
-            <div className="home-decision-evidence">
-              <div><span>Work order</span><strong>{fitmentFixture.compatiblePackage} brakes</strong></div>
-              <div><span>Catalog rule</span><strong>{fitmentFixture.compatiblePackage} required</strong></div>
-            </div>
-            <figcaption><div><span className="home-positive">✓ Fitment confirmed</span><strong>{fitmentFixture.component}</strong></div><span className="home-mono">{fitmentFixture.partNumber}</span></figcaption>
-          </figure>
+          <HeroVehicle />
         </section>
 
-        <section aria-label="Platform proof and coverage" className="home-trust-band">
-          <dl className="home-container home-trust">
-            <div><dt>Design partners</dt><dd className="home-placeholder">{"{{LOGOS: approved design partners}}"}</dd></div>
-            <div><dt>Vehicle coverage</dt><dd className="home-placeholder">{"{{makes covered}}"}</dd></div>
-            <div><dt>VIN resolution</dt><dd className="home-placeholder">{"{{VINs resolved}}"}</dd></div>
-            <div id="security"><dt>Security posture</dt><dd className="home-placeholder">{"{{SECURITY: verified controls and policies}}"}</dd></div>
-          </dl>
+        <section id="product" className="commerce-section home-band">
+          <div className="home-container home-section">
+            <header className="home-section-heading"><p className="home-overline">Beyond the VIN</p><h2>The VIN is only the beginning.</h2><p>Understand the vehicle as it exists today. Explore configurations based on supplied records.</p></header>
+            <ConfigurationExplorer />
+          </div>
         </section>
 
-        <section id="product" className="home-container home-section">
+        <section id="configuration" className="home-container home-section commerce-section">
+          <header className="home-section-heading"><p className="home-overline">Vehicle configuration intelligence</p><h2>Every component. Every connection.</h2></header>
+          <ComponentGraph />
+        </section>
+
+        <section id="capabilities" className="home-band commerce-section">
+          <div className="home-container home-section">
+            <header className="home-section-heading"><h2>One engine. Three capabilities.</h2><p>Illustrative workflows show the inputs that change each decision.</p></header>
+            <div className="commerce-capabilities"><MaintenanceDiagram /><RepairDiagram /><FitmentDiagram /></div>
+          </div>
+        </section>
+
+        <section id="verification" className="home-container home-section commerce-section">
           <span id="adaptive" className="home-anchor" />
-          <header className="home-section-heading">
-            <p className="home-overline">Product</p>
-            <h2>When the VIN leaves a question</h2>
-            <p>Compare the service record with the catalog rule. Change the brake package to see what the evidence supports.</p>
-          </header>
-          <FitmentTrace />
+          <header className="home-section-heading"><p className="home-overline">Evidence and reasoning</p><h2>Compatibility is verified, not guessed.</h2><p>Known constraints and calculations narrow the candidates. Applicable evidence determines the outcome.</p></header>
+          <VerificationDiagram />
+          <details className="home-disclosure commerce-extra"><summary data-cta="open_work_order">Compare work order and catalog evidence</summary><FitmentTrace /></details>
+          <details id="benchmarks" className="home-disclosure commerce-extra"><summary data-cta="open_benchmarks">Benchmark methodology and results</summary><Benchmarks /></details>
         </section>
 
-        <section id="benchmarks" className="home-band">
+        <section id="brain" className="home-band commerce-section">
           <div className="home-container home-section">
-            <header className="home-section-heading"><p className="home-overline">Benchmarks</p><h2>Measure accuracy and review time</h2></header>
-            <Benchmarks />
+            <header className="home-section-heading"><p className="home-overline">Knowledge verification</p><h2>Intelligence that improves with verified knowledge.</h2></header>
+            <KnowledgeLifecycle />
+            <details id="model-card" className="home-disclosure commerce-extra">
+              <summary data-cta="model_card">Model card and oversight</summary>
+              <p>Designed for vehicle lookup, maintenance triage and parts decisions using supplied evidence. Coverage depends on the source and configuration. A person reviews unresolved or conflicting findings and approves safety-critical work and final orders.</p>
+            </details>
           </div>
         </section>
 
-        <section id="use-cases" className="home-container home-section">
-          <span id="applications" className="home-anchor" />
-          <header className="home-section-heading"><p className="home-overline">Use cases</p><h2>Start with one workflow</h2></header>
-          <UseCases />
+        <section id="integration" className="home-container home-section commerce-section">
+          <header className="home-section-heading"><p className="home-overline">Developer playground</p><h2>Build with automotive intelligence.</h2><p>Run a scoped API request or inspect a fixed sandbox example.</p></header>
+          <IntelligencePlayground />
+          <div className="commerce-extra" id="playground"><div id="pilot-demo" className="home-playground">
+            <h3>Test a document</h3><p>Open a maintenance list, catalog file, or parts inquiry.</p>
+            <Suspense fallback={<p role="status">Loading the document sample…</p>}><Playground searchParams={searchParams} /></Suspense>
+          </div></div>
         </section>
 
-        <section id="integration" className="home-band">
-          <div className="home-container home-section home-integration">
-            <div className="home-section-heading">
-              <p className="home-overline">Integration</p><h2>Call fitment from your application</h2>
-              <p>Send a VIN and catalog part ID. Use the decision, evidence, and unresolved attributes in your approval flow. Request a key with the <code>fitment:evaluate</code> scope to run this endpoint.</p>
-              <div className="home-actions">
-                <a className="home-button home-secondary" href="/developers/docs" data-cta="integration_docs">Read the API docs <span aria-hidden="true">↗</span></a>
-                <a href="#pilot" data-pilot="api" data-cta="integration_api_access">Request fitment API access</a>
-              </div>
-              <dl className="home-service-stats">
-                <div><dt>API latency</dt><dd className="home-placeholder">{"{{METRIC: p95 fitment latency}}"}</dd></div>
-                <div><dt>API uptime</dt><dd className="home-placeholder">{"{{METRIC: API uptime and window}}"}</dd></div>
-              </dl>
-            </div>
-            <div className="home-panel home-code">
-              <details open><summary data-cta="integration_curl">cURL · POST /api/v1/fitment/evaluate</summary><pre tabIndex={0}><code>{apiCurl}</code></pre></details>
-              <details><summary data-cta="integration_javascript">JavaScript · server-side Fetch</summary><pre tabIndex={0}><code>{apiJs}</code></pre></details>
-            </div>
-          </div>
-        </section>
-
-        <section id="model-card" className="home-container home-section">
-          <span id="brain" className="home-anchor" />
-          <header className="home-section-heading">
-            <p className="home-overline">Model card</p>
-            <h2>How the agent reaches a decision</h2>
-            <p>The planner uses automotive knowledge to choose targeted calculations and catalog checks. An evidence check decides what to confirm, ask, or escalate. Verified outcomes can inform future checks.</p>
-          </header>
-          <dl className="home-panel home-model">
-            <div><dt>Intended use</dt><dd>Vehicle resolution, maintenance triage, fitment review, and draft quotes or carts.</dd></div>
-            <div><dt>Inputs and outputs</dt><dd>VINs, service records and catalog applications produce decisions, evidence references, and follow-up questions.</dd></div>
-            <div><dt>Coverage</dt><dd className="home-placeholder">{"{{COVERAGE: validated markets, model years, and part categories}}"}</dd></div>
-            <div><dt>Out of scope</dt><dd>Final safety, repair, installation, warranty and purchasing decisions.</dd></div>
-            <div><dt>Human oversight</dt><dd>Review unresolved or conflicting evidence. A person approves safety-critical repairs and final orders.</dd></div>
-          </dl>
-        </section>
-
-        <section id="pilot" className="home-band">
+        <section id="ecosystem" className="home-band commerce-section">
           <div className="home-container home-section">
-            <header className="home-section-heading"><p className="home-overline">Pilot</p><h2>Validate it with your own cases</h2></header>
-            <div className="home-pilot-grid">
-              <article className="home-panel"><h3>What you bring</h3><p>A representative VIN set, the relevant catalog or service data, and known outcomes for review.</p></article>
-              <article className="home-panel"><h3>What we measure</h3><p>Fitment accuracy, time per case, and clarification rate against an agreed baseline.</p></article>
-              <article className="home-panel"><h3>Timeline</h3><p>Scope and data review → run the cases → review results together.</p><p className="home-placeholder">{"{{TIMELINE: pilot duration after data approval}}"}</p></article>
-            </div>
-            <div className="home-actions">
-              <a className="home-button home-primary" href={supportLink} data-pilot="" data-cta="pilot_section_request">Request a pilot <span aria-hidden="true">↗</span></a>
-              <a href={supportLink} data-cta="pilot_section_email">Email our team</a>
-            </div>
-            <div id="playground">
-              <div id="pilot-demo" className="home-playground">
-              <h3>Try it with a sample document</h3>
-              <p>Test a maintenance list, catalog application file, or retail inquiry in the playground.</p>
-              <Suspense fallback={<p role="status">Loading the playground…</p>}><Playground searchParams={searchParams} /></Suspense>
-              </div>
-            </div>
+            <header className="home-section-heading"><p className="home-overline">Automotive commerce</p><h2>From vehicle intelligence to automotive commerce.</h2></header>
+            <CommerceEcosystem />
+            <details className="home-disclosure commerce-extra" id="use-cases"><summary data-cta="open_use_cases">Explore pilot workflows by team</summary><UseCases /></details>
           </div>
         </section>
 
-        <section id="pricing" className="home-container home-section">
-          <span id="enterprise-plans" className="home-anchor" />
-          <header className="home-section-heading">
-            <p className="home-overline">Pricing</p><h2>Choose by workflow volume</h2>
-            <p>Workspace fees are monthly. We’ll confirm capacity and commercial terms before plan activation.</p>
-          </header>
-          <div className="home-pricing">
-            {pricing.map((plan) => (
-              <article key={plan.name} className="home-panel" data-featured={plan.name === "Growth"}>
-                <h3>{plan.name}</h3>
-                <p className="home-price">{plan.monthlyUsd !== null ? <>${plan.monthlyUsd}<span> / month</span></> : "Contact us"}</p>
-                <p className={plan.loginPlan ? "home-placeholder" : undefined}>{plan.volume}</p>
-                <p>{plan.summary}</p>
-                {plan.loginPlan ? (
-                  <a className="home-button home-secondary" href={sandboxLogin(plan.loginPlan, true, loginOrigin)} data-cta={`pricing_${plan.name.toLowerCase()}_signup`}>Start in the sandbox</a>
-                ) : (
-                  <a className="home-button home-primary" href="#pilot" data-pilot="" data-cta="pricing_enterprise_pilot">Discuss enterprise</a>
-                )}
-              </article>
-            ))}
-          </div>
-          <Suspense><SandboxSignup searchParams={searchParams} loginOrigin={loginOrigin} /></Suspense>
+        <section id="pilot" className="home-container commerce-pilot">
+          <div><p className="home-overline">Enterprise pilot</p><h2>Validate a workflow on your own cases.</h2><p>Bring representative VINs and records. Agree on the evidence, review time, and success criteria.</p></div>
+          <a className="home-button home-secondary" href={supportLink} data-pilot="" data-cta="pilot_section_request">Request a pilot <span aria-hidden="true">↗</span></a>
         </section>
 
-        <section id="faq" className="home-band">
-          <div className="home-container home-section home-faq">
-            <header className="home-section-heading"><p className="home-overline">FAQ</p><h2>Before you get started</h2></header>
-            <div>
-              <details className="home-disclosure"><summary data-cta="faq_vin">What happens when the VIN is incomplete?</summary><p>The agent identifies what is unresolved and asks for the missing detail. Candidate fitment stays unconfirmed until the evidence supports it.</p></details>
-              <details className="home-disclosure"><summary data-cta="faq_access">Can my team test this before signing a contract?</summary><p>Use the document playground or create a sandbox account for test credentials and sample inquiries.</p></details>
-              <details className="home-disclosure"><summary data-cta="faq_documents">Which files can I use in the document sample?</summary><p>The analyzer accepts CSV and plain-text records. The sample runs in your browser and keeps the file there.</p></details>
-              <details className="home-disclosure"><summary data-cta="faq_orders">Does the agent place orders?</summary><p>The retail workflow can prepare a draft cart for review. Your team controls the final purchase.</p></details>
-            </div>
-          </div>
-        </section>
-
-        <section className="home-container home-final">
-          <p className="home-overline">SupercarDash Developers</p>
-          <h2>Bring us the fitment cases your team still checks by hand.</h2>
-          <div className="home-actions">
-            <a className="home-button home-primary" href="#pilot" data-pilot="" data-cta="final_pilot">Request a pilot <span aria-hidden="true">↗</span></a>
-            <a className="home-button home-secondary" href={signupHref} data-cta="final_signup">Create a sandbox account</a>
+        <section id="pricing" className="home-band commerce-section">
+          <div className="home-container home-section">
+            <span id="enterprise-plans" className="home-anchor" />
+            <header className="home-section-heading"><p className="home-overline">API access and pricing</p><h2>Choose the intelligence your business needs.</h2><p>Sandbox requests are bounded. Paid access, usage and pricing are scoped during qualification.</p></header>
+            <ol className="commerce-tiers" aria-label="Commercial intelligence tiers">
+              {pricing.map((tier) => (
+                <li key={tier.id}>
+                  <span className="home-overline">{tier.id === "sandbox" ? "Test access" : "Planned commercial tier"}</span>
+                  <h3>{tier.name}</h3><p>{tier.audience}</p>
+                  <ul>{tier.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+                  {tier.id === "sandbox"
+                    ? <a className="home-button home-primary" href={signupHref} data-cta="pricing_sandbox">{tier.availability}</a>
+                    : <a className="home-button home-secondary" href="#pilot" data-pilot="api" data-cta={`pricing_${tier.id}`}>{tier.availability}</a>}
+                </li>
+              ))}
+            </ol>
+            <Suspense><SandboxSignup searchParams={searchParams} loginOrigin={loginOrigin} /></Suspense>
           </div>
         </section>
       </main>

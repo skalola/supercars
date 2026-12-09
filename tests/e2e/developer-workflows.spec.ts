@@ -177,9 +177,16 @@ test("a signed-in shop can issue, use, and revoke a bounded maintenance-only san
       data: { product, vehicle: { mode: "MODEL", make: "Ferrari", model: "F430", year }, mileage: 32000,
         serviceRecords: [{ mileage: 20000, description: "[Synthetic scheduled inspection]" }] },
     });
-    const valid = await evaluate("SERVICE");
+    await page.goto("/developers/playground");
+    const playground = page.locator(".commerce-api-workbench");
+    await playground.getByLabel("API capability").selectOption({ label: "Maintenance recommendation" });
+    await playground.getByLabel("API key", { exact: true }).fill(key);
+    const serviceResponse = page.waitForResponse((response) => response.url().endsWith("/api/v1/intelligence/evaluate"));
+    await playground.getByRole("button", { name: "Execute request" }).click();
+    const valid = await serviceResponse;
     expect(valid.status()).toBe(200);
     expect((await valid.json()).data.codes).toEqual(["MAINTENANCE_DUE"]);
+    await expect(playground.getByText("Decision · ACTION", { exact: true })).toBeVisible();
     const wrongScope = await evaluate("MECHANIC");
     expect(wrongScope.status()).toBe(403);
     expect((await wrongScope.json()).error.code).toBe("INSUFFICIENT_SCOPE");
@@ -187,7 +194,7 @@ test("a signed-in shop can issue, use, and revoke a bounded maintenance-only san
     for (let i = 0; i < 3; i++) expect((await evaluate("SERVICE")).status()).toBe(200);
     expect((await evaluate("SERVICE")).status()).toBe(429);
 
-    await page.reload();
+    await page.goto("/developers/console?workflow=service-shop");
     await expect(panel.getByLabel("Test key", { exact: true })).toHaveCount(0);
     await panel.getByRole("button", { name: "Revoke test key" }).click();
     await expect(panel.getByRole("button", { name: "Create test key" })).toBeVisible();

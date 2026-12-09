@@ -4,10 +4,11 @@ import { DeveloperNav } from "@/components/developers/DeveloperNav";
 import { developerOrigin } from "./homepage-config";
 import "./portal.css";
 import "./homepage.css";
+import "./commerce.css";
 
-const title = "VIN, parts fitment and automotive intelligence API | SupercarDash Developers";
-const description = "Resolve vehicles, check parts fitment and turn evidence into draft quotes and carts with the SupercarDash developer platform.";
-const image = { url: `${developerOrigin}/images/developer-platform-og.png`, width: 1200, height: 630, alt: "SupercarDash Developers. Verified parts fitment from VIN to cart." };
+const title = "Automotive Commerce Intelligence API | SupercarDash Developers";
+const description = "Vehicle configuration, maintenance, repair and parts intelligence for factory and modified vehicles. Explore scoped APIs and illustrative workflows.";
+const image = { url: `${developerOrigin}/images/developer-platform-og.png`, width: 1200, height: 630, alt: "SupercarDash Developers. Intelligence for factory and modified vehicles." };
 
 export const metadata: Metadata = {
   title: { absolute: title },

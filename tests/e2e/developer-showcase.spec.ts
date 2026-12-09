@@ -2,48 +2,61 @@ import { expect, test } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { fixtureDatabase, PASSWORD, USERS } from "./fixtures";
 
-for (const [width, height] of [[1440, 900], [390, 844]]) {
-  test(`buyers can inspect a fitment decision and open their pilot at ${width}px`, async ({ page }, info) => {
+for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
+  test(`buyers can inspect configuration and evaluate a pilot at ${width}px`, async ({ page }, info) => {
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/developers");
-
-    const navigation = page.getByRole("navigation", { name: "Developer platform" });
-    for (const label of ["Product", "Use cases", "Benchmarks", "Docs", "Pricing"]) {
-      await expect(navigation.getByRole("link", { name: label, exact: true })).toBeVisible();
-    }
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Intelligence for every vehicle. Even the ones that aren’t stock.");
     await expect(page.locator(".site-header")).toBeHidden();
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Verified parts fitment from VIN to cart.");
-    const hero = page.getByRole("figure", { name: "Fitment decision using illustrative application data" });
-    await expect(hero.getByText("Fitment confirmed", { exact: false })).toBeInViewport();
-    await expect(hero).toContainText("BP-458-164A");
+    const nav = page.getByRole("navigation", { name: "Developer platform" });
+    for (const label of ["Configuration", "Capabilities", "Playground", "Docs", "Pricing"]) {
+      await expect(nav.getByRole("link", { name: label, exact: true })).toBeVisible();
+    }
 
-    await navigation.getByRole("link", { name: "Product", exact: true }).click();
-    const study = page.locator("#product");
-    await expect(study).toContainText("Clarification required");
-    await study.getByRole("button", { name: "Carbon ceramic", exact: true }).click();
-    await expect(study).toContainText("Fitment confirmed");
-    await study.getByRole("button", { name: "Add to draft cart" }).click();
-    await expect(study).toContainText("Draft cart contains BP-458-164A");
-    await study.getByRole("button", { name: "Steel conversion" }).click();
-    await expect(study).toContainText("Match ruled out");
-    await expect(study.getByRole("button", { name: "Add to draft cart" })).toHaveCount(0);
+    const hero = page.locator("#overview");
+    await hero.getByRole("button", { name: "Engine", exact: true }).focus();
+    await page.keyboard.press("Enter");
+    await expect(hero.getByRole("img")).toHaveAccessibleName(/engine highlighted/);
+    const configuration = page.locator("#product");
+    await configuration.getByRole("button", { name: "Modified vehicle", exact: true }).click();
+    await expect(configuration).toContainText("Aftermarket front brake kit");
+    await expect(configuration).toContainText("Engine, transmission, and electrical service rules are unchanged");
+    await configuration.getByRole("button", { name: "Engine-swapped vehicle" }).click();
+    await expect(configuration).toContainText("Donor engine assembly");
 
-    const tabs = page.getByRole("tablist", { name: "Use cases by industry" });
-    await tabs.getByRole("tab", { name: "Automakers" }).focus();
-    await page.keyboard.press("ArrowRight");
-    await expect(tabs.getByRole("tab", { name: "Parts manufacturers" })).toHaveAttribute("aria-selected", "true");
-    await page.keyboard.press("End");
-    const retailerPilot = page.getByRole("link", { name: "Pilot retail fitment" });
-    await retailerPilot.click();
-    const dialog = page.getByRole("dialog", { name: "Request a pilot" });
-    await expect(dialog.getByRole("combobox", { name: "Use case" })).toHaveValue("retailer");
-    await page.keyboard.press("Escape");
-    await expect(retailerPilot).toBeFocused();
+    const graph = page.locator("#configuration");
+    await graph.getByRole("button", { name: /R03/ }).click();
+    await graph.getByRole("button", { name: "Transmission", exact: true }).click();
+    await graph.getByRole("button", { name: "Physical interfaces", exact: false }).click();
+    await expect(graph.locator(".commerce-inspector")).toContainText("Factory gearbox with adapter");
+    await page.getByRole("button", { name: "History missing" }).click();
+    await expect(page.getByText("Last service mileage needed")).toBeVisible();
+    await page.getByRole("button", { name: "Hardware", exact: true }).click();
+    await expect(page.getByText(/Confirm clips/)).toBeVisible();
+    await page.getByRole("button", { name: "Potential candidate" }).click();
+    await expect(page.getByText(/An approved application is still needed/)).toBeVisible();
 
-    await page.getByRole("link", { name: "Try the playground" }).click();
+    const verification = page.locator(".commerce-verification");
+    await verification.getByRole("button", { name: "Remove clearance measurement" }).click();
+    await expect(verification.getByText("Clarification required", { exact: true })).toBeVisible();
+    await verification.getByRole("button", { name: "Restore clearance measurement" }).click();
+    await expect(verification.getByText(/203 mm − 198 mm = 5 mm/)).toBeVisible();
+    await page.getByRole("button", { name: "Reusable strategies", exact: false }).click();
+    await expect(page.getByText("Qualification required", { exact: true })).toBeVisible();
+
+    await page.getByRole("link", { name: "Explore the API" }).click();
+    const api = page.locator(".commerce-api-workbench");
+    await api.getByLabel("API capability").selectOption({ label: "Repair-job decomposition" });
+    const calls: string[] = [];
+    page.on("request", (request) => { if (request.url().includes("/api/v1/")) calls.push(request.url()); });
+    await api.getByRole("button", { name: "Run sandbox example" }).click();
+    await expect(api.getByText("Review the complete front brake job", { exact: true })).toBeVisible();
+    expect(calls).toEqual([]);
+
+    await page.goto("/developers?sample=retailer#pilot-demo");
     const demo = page.locator("#pilot-demo");
-    await demo.getByRole("combobox", { name: "Workflow", exact: true }).selectOption("2");
+    await expect(demo.getByRole("combobox", { name: "Workflow", exact: true })).toHaveValue("2");
     await demo.getByLabel("Drop a document or choose a file", { exact: false }).setInputFiles({
       name: "retail.csv",
       mimeType: "text/csv",
@@ -53,15 +66,15 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     await expect(demo.locator(".play-output")).toContainText("Fitment confirmed");
     await demo.getByRole("button", { name: "Add to draft cart" }).click();
     await expect(demo.locator(".play-output")).toContainText("Draft cart · DEMO-458-PAD-A");
-    await demo.getByRole("button", { name: "Guided example" }).click();
-    await demo.getByRole("button", { name: "Show recorded result" }).click();
-    await expect(demo.locator(".play-output")).toContainText("Confirm the documented");
-    await demo.getByRole("button", { name: "Live inquiry", exact: true }).click();
-    await demo.getByRole("button", { name: "Run live inquiry" }).click();
-    await expect(demo.getByRole("alert")).toContainText("Sign in");
 
+    const access = page.locator("#pricing").getByRole("link", { name: "Request API access" });
+    await access.click();
+    await expect(page.getByRole("dialog").getByRole("combobox", { name: "Use case" })).toHaveValue("api");
+    await page.keyboard.press("Escape");
+    await expect(access).toBeFocused();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
-    await page.screenshot({ path: info.outputPath("developer-homepage.png"), fullPage: true });
+    await page.goto("/developers");
+    await page.screenshot({ path: info.outputPath("commerce-homepage.png"), fullPage: true });
   });
 }
 
@@ -190,9 +203,11 @@ test("an enterprise pilot signup returns to the selected plan and opens a worksp
     await page.goto("/developers");
     await page.getByRole("navigation", { name: "Developer platform" }).getByRole("link", { name: "Pricing" }).click();
     const plans = page.locator("#pricing");
-    await expect(plans.getByText("$149 / month")).toBeVisible();
+    await expect(plans.getByRole("heading", { name: "Sandbox", exact: true })).toBeVisible();
+    await expect(plans.getByRole("heading", { name: "Commerce Intelligence", exact: true })).toBeVisible();
+    await expect(plans.getByRole("heading", { name: "Advanced Intelligence", exact: true })).toBeVisible();
     await expect(plans.getByText(/GPT-OSS|per 1M tokens|USD \/ year/)).toHaveCount(0);
-    await plans.getByRole("article").filter({ hasText: "Growth" }).getByRole("link", { name: "Start in the sandbox" }).click();
+    await plans.getByRole("link", { name: "Get started" }).click();
     await expect(page).toHaveURL(/\/login\?/);
     await page.getByRole("textbox", { name: "Username", exact: true }).fill("pilot" + id.slice(0, 10));
     await page.getByRole("textbox", { name: "Email", exact: true }).fill(email);
