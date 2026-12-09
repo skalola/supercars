@@ -435,3 +435,36 @@
 @media (min-width: 1050px) {
   .commerce-tiers.intelligence-tiers { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+.lifecycle-loop { margin-block: .8rem; }
+.lifecycle-loop li:last-child { border-color: var(--home-accent); }
+.lifecycle-fitment { margin-block: 1rem; }
+.lifecycle-handoff .commerce-diagram-split { align-items: start; }
+.lifecycle-handoff .home-button { margin-top: 1rem; }
+.lifecycle-history {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+.lifecycle-history li {
+  position: relative;
+  border-inline-start: 2px solid var(--home-line);
+  padding: 0 0 1.3rem 1rem;
+}
+.lifecycle-history li::before {
+  position: absolute;
+  inset: .25rem auto auto -.35rem;
+  width: .6rem;
+  height: .6rem;
+  border-radius: 50%;
+  background: var(--home-accent);
+  content: "";
+}
+.lifecycle-history li :is(span, strong) { display: block; }
+.lifecycle-history li span { font-size: .8rem; color: var(--home-muted); }
+.lifecycle-history p { margin: .35rem 0 0; }
+@media (min-width: 1050px) {
+  .lifecycle-history { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .lifecycle-history li { border-inline-start: 0; border-block-start: 2px solid var(--home-line); padding: 1rem .85rem 0 0; }
+  .lifecycle-history li::before { inset: -.35rem auto auto 0; }
+}
