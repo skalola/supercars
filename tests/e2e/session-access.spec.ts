@@ -236,7 +236,7 @@ test("anonymous and other-member requests cannot read private owner data or open
   await expect(page.getByRole("heading", { name: "Edit Passport", exact: true })).toBeHidden();
 });
 
-test("signed-in marketplace orders appear inside the Transactions body", async ({ page }) => {
+test("signed-in marketplace orders appear only in the Parts transaction tab", async ({ page }) => {
   const prisma = fixtureDatabase();
   const title = "E2E marketplace purchase";
   const orderId = "e2e-transactions-page-order";
@@ -273,17 +273,37 @@ test("signed-in marketplace orders appear inside the Transactions body", async (
     const banner = page.getByRole("banner");
     const body = page.getByRole("main");
     const heading = body.getByRole("heading", { level: 1 });
-    const order = body.getByRole("region", { name: "Part Transactions" }).getByRole("link", { name: new RegExp(title) });
+    const categories = body.getByRole("group", { name: "Transaction categories" });
+    const partsTab = categories.getByRole("button", { name: "Parts 1", exact: true });
+    const allTab = categories.getByRole("button", { name: /^All / });
+    const parts = body.getByRole("region", { name: "Part Transactions" });
+    const order = parts.getByRole("link", { name: new RegExp(title) });
 
-    await expect(order).toHaveAttribute("href", `/parts/orders/${orderId}`);
+    await expect(parts).toHaveCount(0);
     for (const width of [1280, 390]) {
       await page.setViewportSize({ width, height: 850 });
+      await partsTab.press("Enter");
+      await expect(page).toHaveURL(/\/transactions\?tab=PARTS$/);
+      await expect(partsTab).toHaveAttribute("aria-pressed", "true");
+      await expect(order).toHaveAttribute("href", `/parts/orders/${orderId}`);
       const headerBounds = (await banner.boundingBox())!;
       const headingBounds = (await heading.boundingBox())!;
+      const categoriesBounds = (await categories.boundingBox())!;
       const orderBounds = (await order.boundingBox())!;
       expect(headingBounds.y).toBeGreaterThanOrEqual(headerBounds.y + headerBounds.height);
-      expect(orderBounds.y).toBeGreaterThan(headingBounds.y + headingBounds.height);
+      expect(orderBounds.y).toBeGreaterThan(categoriesBounds.y + categoriesBounds.height);
+      await allTab.click();
+      await expect(parts).toHaveCount(0);
     }
+
+    await page.goto("/transactions?tab=PARTS");
+    await expect(order).toBeVisible();
+    const search = body.getByRole("searchbox", { name: "Search by part name" });
+    await search.fill("unmatched title");
+    await search.press("Enter");
+    await expect(parts.getByText("No matching parts orders.")).toBeVisible();
+    await body.getByRole("button", { name: "Clear", exact: true }).click();
+    await expect(order).toBeVisible();
   } finally {
     await prisma.userPartOrder.deleteMany({ where: { id: orderId } });
     await prisma.userPartListing.deleteMany({ where: { id: listingId } });

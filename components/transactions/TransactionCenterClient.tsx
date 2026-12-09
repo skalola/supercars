@@ -4,14 +4,9 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import type { UserFulfillmentCategory } from "@/lib/fulfillment/service";
 
-export type FilterCategory =
-  | "ALL"
-  | "BUYING"
-  | "SELLING"
-  | "SERVICE_BOOKINGS"
-  | "INSURANCE_REQUESTS"
-  | "TRANSPORT_REQUESTS";
+type FilterCategory = UserFulfillmentCategory | "PARTS";
 
 export interface TransactionCenterItem {
   id: string;
@@ -63,6 +58,7 @@ export interface TransactionCenterItem {
 }
 
 interface TransactionCenterClientProps {
+  children?: React.ReactNode;
   transactions: TransactionCenterItem[];
   activeTab: FilterCategory;
   searchQuery: string;
@@ -76,7 +72,8 @@ interface TransactionCenterClientProps {
 }
 
 const tabs: Array<{ id: FilterCategory; label: string }> = [
-  { id: "ALL", label: "All" },
+  { id: "ALL", label: "All requests" },
+  { id: "PARTS", label: "Parts" },
   { id: "BUYING", label: "Buying" },
   { id: "SELLING", label: "Selling" },
   { id: "SERVICE_BOOKINGS", label: "Service" },
@@ -85,6 +82,7 @@ const tabs: Array<{ id: FilterCategory; label: string }> = [
 ];
 
 export function TransactionCenterClient({
+  children,
   transactions,
   activeTab,
   searchQuery,
@@ -93,6 +91,8 @@ export function TransactionCenterClient({
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const showParts = activeTab === "PARTS";
+  const searchLabel = showParts ? "Search by part name" : "Search VIN, vehicle, or partner";
 
   function updateFilters(updates: Record<string, string | undefined>) {
     const params = new URLSearchParams(searchParams.toString());
@@ -107,20 +107,15 @@ export function TransactionCenterClient({
 
   return (
     <>
-      <section className="transaction-summary-grid" style={styles.summaryGrid} aria-label="Transaction summary">
-        <SummaryStat label="Total" value={summary.total.toLocaleString()} />
-        <SummaryStat label="Active" value={summary.active.toLocaleString()} tone="blue" />
-        <SummaryStat label="Needs Review" value={summary.attention.toLocaleString()} tone="red" />
-        <SummaryStat label="Captured" value={`$${summary.captured.toLocaleString()}`} tone="green" />
-      </section>
-
       <section className="transaction-toolbar transaction-center-toolbar" style={styles.toolbar}>
-        <div style={styles.tabContainer}>
+        <div role="group" aria-label="Transaction categories" style={styles.tabContainer}>
           {tabs.map((tab) => {
             const active = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
+                type="button"
+                aria-pressed={active}
                 onClick={() => updateFilters({ tab: tab.id === "ALL" ? undefined : tab.id })}
                 style={{ ...styles.tabBtn, ...(active ? styles.activeTabBtn : {}) }}
               >
@@ -132,8 +127,10 @@ export function TransactionCenterClient({
         </div>
         <div style={styles.searchWrap}>
           <input
+            key={searchQuery}
             type="search"
-            placeholder="Search VIN, vehicle, or partner"
+            aria-label={searchLabel}
+            placeholder={searchLabel}
             defaultValue={searchQuery}
             onKeyDown={(event) => {
               if (event.key === "Enter") updateFilters({ q: event.currentTarget.value.trim() || undefined });
@@ -148,20 +145,30 @@ export function TransactionCenterClient({
         </div>
       </section>
 
-      {transactions.length === 0 ? (
-        <section style={styles.emptyState}>
-          <h2 style={styles.emptyTitle}>No matching transactions</h2>
-          <p style={styles.emptyText}>{searchQuery ? `No results for "${searchQuery}".` : "New requests will appear here as soon as they are created."}</p>
-          <Link href="/makes" style={styles.secondaryAction}>
-            Explore models
-          </Link>
-        </section>
-      ) : (
-        <section className="transaction-list" style={styles.list}>
-          {transactions.map((tx) => (
-            <TransactionRow key={tx.id} tx={tx} />
-          ))}
-        </section>
+      {showParts ? children : (
+        <>
+          <section className="transaction-summary-grid" style={styles.summaryGrid} aria-label="Transaction summary">
+            <SummaryStat label="Total" value={summary.total.toLocaleString()} />
+            <SummaryStat label="Active" value={summary.active.toLocaleString()} tone="blue" />
+            <SummaryStat label="Needs Review" value={summary.attention.toLocaleString()} tone="red" />
+            <SummaryStat label="Captured" value={`$${summary.captured.toLocaleString()}`} tone="green" />
+          </section>
+          {transactions.length === 0 ? (
+            <section style={styles.emptyState}>
+              <h2 style={styles.emptyTitle}>No matching transactions</h2>
+              <p style={styles.emptyText}>{searchQuery ? `No results for "${searchQuery}".` : "New requests will appear here as soon as they are created."}</p>
+              <Link href="/makes" style={styles.secondaryAction}>
+                Explore models
+              </Link>
+            </section>
+          ) : (
+            <section className="transaction-list" style={styles.list}>
+              {transactions.map((tx) => (
+                <TransactionRow key={tx.id} tx={tx} />
+              ))}
+            </section>
+          )}
+        </>
       )}
     </>
   );
@@ -379,8 +386,8 @@ const styles: Record<string, React.CSSProperties> = {
   },
   tabContainer: {
     display: "flex",
+    flexWrap: "wrap",
     gap: "6px",
-    overflowX: "auto",
     paddingBottom: "4px",
   },
   tabBtn: {
