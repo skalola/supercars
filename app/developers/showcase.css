@@ -491,14 +491,6 @@
   color: var(--dev-text);
   text-underline-offset: 0.2em;
 }
-.developer-nav .developer-wordmark[aria-current="page"] span {
-  color: white;
-}
-@media (max-width: 760px) {
-  .developer-nav:has(.developer-wordmark) {
-    position: static;
-  }
-}
 .assistant-evidence-candidate {
   padding: 0.65rem 0;
 }

@@ -124,6 +124,38 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
   });
 }
 
+test("developer pages share the homepage navigation and its actions", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 760 });
+  const header = page.getByRole("banner");
+  const mainNav = header.getByRole("navigation", { name: "Developer platform" });
+  const signIn = header.getByRole("link", { name: "Sign in", exact: true });
+
+  for (const path of ["", "/assistant", "/playground?mode=api", "/console", "/docs"]) {
+    await page.goto(`/developers${path}`);
+    await expect(header).toHaveCount(1);
+    await expect(header).toHaveCSS("position", "sticky");
+    await expect(mainNav.getByRole("link")).toHaveText(["Sandbox", "API", "Docs", "Pricing"]);
+    await expect(header.getByRole("link", { name: "SupercarDash main site" })).toHaveAttribute("href", "https://supercardash.com");
+    await expect(header.getByRole("link", { name: "SupercarDash Developers", exact: true })).toHaveAttribute("href", "/developers");
+    await expect(signIn).toHaveAttribute("href", `/login?${new URLSearchParams({ returnTo: `/developers${path}` })}`);
+    const signInBounds = (await signIn.boundingBox())!;
+    const pilotBounds = (await header.getByRole("link", { name: "Request pilot" }).boundingBox())!;
+    expect(signInBounds.x).toBeGreaterThanOrEqual(pilotBounds.x + pilotBounds.width);
+    expect(signInBounds.x + signInBounds.width).toBeLessThanOrEqual(320);
+  }
+
+  await header.getByRole("link", { name: "Skip to content" }).press("Enter");
+  await expect(page.locator("#developer-content")).toBeFocused();
+  await header.getByRole("link", { name: "Request pilot" }).click();
+  const dialog = page.getByRole("dialog", { name: "Request a pilot" });
+  await expect(dialog).toBeVisible();
+  await expect(page).toHaveURL(/\/developers\/docs#developer-content$/);
+  await dialog.getByRole("button", { name: "Close pilot request" }).click();
+  await mainNav.getByRole("link", { name: "Pricing" }).click();
+  await expect(page).toHaveURL(/\/developers#pricing$/);
+  await expect(page.locator("#pricing").getByRole("heading", { level: 2 })).toBeInViewport();
+});
+
 test("the six workflow links stay pinned on the left on desktop and fit on mobile", async ({ page }) => {
   const workflow = page.getByRole("navigation", { name: "Commerce workflow" });
   const sectionIds = ["product", "capabilities", "verification", "job-basket", "ecosystem", "brain"];
@@ -239,7 +271,7 @@ test("an existing account can resume a developer deep link without signing in ag
 
   await page.locator(".home-menu").getByRole("link", { name: "Sandbox", exact: true }).click();
   await expect(page).toHaveURL(/\/developers\/assistant$/);
-  const sandboxHeader = page.locator(".developer-nav");
+  const sandboxHeader = page.locator(".home-header");
   await expect(sandboxHeader.getByRole("link", { name: "Sandbox", exact: true })).toHaveAttribute("aria-current", "page");
   await sandboxHeader.getByRole("button", { name: "Open account menu" }).click();
   await sandboxHeader.getByRole("menuitem", { name: "Log out", exact: true }).click();

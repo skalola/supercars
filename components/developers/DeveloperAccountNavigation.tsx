@@ -4,7 +4,6 @@ import { useSyncExternalStore } from "react";
 import { SiteUserAccount } from "@/components/site/SiteAccountNavigation";
 import { useNavigationSession } from "@/components/site/use-navigation-session";
 import { loginHref } from "@/lib/auth/return-to";
-import type { SessionNavigationContext } from "@/lib/auth/session-context";
 import { isDeveloperHostname } from "@/lib/developer-host";
 import { SITE_URL } from "@/lib/seo";
 
@@ -16,11 +15,8 @@ function getAccountOrigin() {
   return isDeveloperHostname(hostname) ? SITE_URL : "";
 }
 
-export function DeveloperAccountNavigation({ initialNavigation, returnPath }: {
-  initialNavigation?: SessionNavigationContext;
-  returnPath: string;
-}) {
-  const session = useNavigationSession() ?? initialNavigation;
+export function DeveloperAccountNavigation({ returnPath }: { returnPath: string }) {
+  const session = useNavigationSession();
   const origin = useSyncExternalStore(subscribeToLocation, getAccountOrigin, () => SITE_URL);
   const resolveSharedHref = (path: string) => origin + path;
 

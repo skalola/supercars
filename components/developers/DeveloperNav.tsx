@@ -7,48 +7,40 @@ import { Suspense } from "react";
 import { DeveloperAccountNavigation } from "@/components/developers/DeveloperAccountNavigation";
 import { SITE_URL } from "@/lib/seo";
 
-const links = [
-  ["Sandbox", "assistant", ["assistant", "playground", "workflows"]],
-  ["Workspace", "console", ["console", "data", "results", "billing", "pilots", "evaluate", "integrations"]],
-  ["API docs", "docs", ["api", "docs"]],
-] as const;
-
 export function DeveloperNav() {
   const segment = useSelectedLayoutSegment();
-  if (!segment) return null;
+  const homePrefix = segment ? "/developers" : "";
 
   return (
-    <header className="developer-nav">
-      <div className="developer-brand">
-        <a className="developer-main-site" href={SITE_URL} aria-label="SupercarDash main site">
-          <Image src="/images/supercar-dash-icon.png" alt="" width={32} height={32} />
-        </a>
-        <Link className="developer-wordmark" href="/developers">
-          <span>SupercarDash Developers</span>
-        </Link>
-      </div>
-      <nav className="developer-nav-links" aria-label="Developer platform">
-        {links.map(([label, slug, sections]) => (
-          <Link
-            key={slug}
-            href={`/developers/${slug}`}
-            aria-current={
-              segment === slug ? "page" : sections.some((item) => item === segment) ? "location" : undefined
-            }
-          >
-            {label}
+    <header className="home-header">
+      <a className="home-skip" href="#developer-content">Skip to content</a>
+      <div className="home-container home-header-inner">
+        <div className="home-brand">
+          <a className="home-brand-logo" href={SITE_URL} data-cta="header_main_site" aria-label="SupercarDash main site">
+            <Image src="/images/developer-mark.webp" alt="" width={30} height={30} unoptimized />
+          </a>
+          <Link href="/developers" className="home-wordmark" data-cta="header_developer_home" aria-current={!segment ? "page" : undefined}>
+            SupercarDash <small>Developers</small>
           </Link>
-        ))}
-      </nav>
-      <Suspense fallback={<div className="developer-user-account" aria-busy="true" />}>
-        <DeveloperPageAccount segment={segment} />
-      </Suspense>
+        </div>
+        <nav className="home-menu" aria-label="Developer platform">
+          <Link href="/developers/assistant" data-cta="nav_sandbox" aria-current={segment === "assistant" ? "page" : undefined}>Sandbox</Link>
+          <Link href="/developers/playground?mode=api" data-cta="nav_api_console" aria-current={segment === "api" || segment === "playground" ? "location" : undefined}>API</Link>
+          <Link href="/developers/docs" data-cta="nav_docs" aria-current={segment === "docs" ? "page" : undefined}>Docs</Link>
+          <a href={`${homePrefix}#pricing`} data-cta="nav_pricing">Pricing</a>
+        </nav>
+        <div className="home-account">
+          <a href={`${homePrefix}#pilot`} className="home-button home-primary" data-pilot="" data-cta="header_pilot">Request pilot</a>
+          <Suspense fallback={<div className="developer-user-account" aria-busy="true" />}>
+            <DeveloperPageAccount returnPath={segment ? `/developers/${segment}` : "/developers"} />
+          </Suspense>
+        </div>
+      </div>
     </header>
   );
 }
 
-function DeveloperPageAccount({ segment }: { segment: string }) {
+function DeveloperPageAccount({ returnPath }: { returnPath: string }) {
   const search = useSearchParams().toString();
-  const returnPath = `/developers/${segment}${search ? `?${search}` : ""}`;
-  return <DeveloperAccountNavigation returnPath={returnPath} />;
+  return <DeveloperAccountNavigation returnPath={search ? `${returnPath}?${search}` : returnPath} />;
 }

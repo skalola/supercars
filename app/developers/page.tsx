@@ -1,9 +1,7 @@
 import Image from "next/image";
 import { loginHref } from "@/lib/auth/return-to";
-import { getSessionNavigationContext } from "@/lib/auth/session-context";
 import { Suspense } from "react";
 import { auth } from "@/auth";
-import { DeveloperAccountNavigation } from "@/components/developers/DeveloperAccountNavigation";
 import { FitmentTrace } from "@/components/developers/homepage/FitmentTrace";
 import { UseCases } from "@/components/developers/homepage/UseCases";
 import { Benchmarks } from "@/components/developers/homepage/Benchmarks";
@@ -59,34 +57,12 @@ async function Playground({ searchParams }: { searchParams: Search }) {
 }
 
 export default async function DeveloperLandingPage({ searchParams }: { searchParams: Search }) {
-  const navigation = getSessionNavigationContext(await auth());
-  const { isSignedIn: signedIn } = navigation;
+  const signedIn = Boolean((await auth())?.user?.id);
   const sandboxPath = enterprisePilotPath(findAgentPilotPlan("good"));
   const signupHref = signedIn ? sandboxPath : loginHref(sandboxPath, true);
   return (
     <div className="developer-home">
-      <a className="home-skip" href="#developer-content">Skip to content</a>
-      <header className="home-header">
-        <div className="home-container home-header-inner">
-          <a href="https://supercardash.com" className="home-wordmark" data-cta="header_main_site" aria-label="SupercarDash Developers, link to main site">
-            {/* A small, local logo needs no image optimizer. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/developer-mark.webp" width="30" height="30" alt="" />
-            <span>SupercarDash <small>Developers</small></span>
-          </a>
-          <nav aria-label="Developer platform" className="home-menu">
-            <a href="/developers/assistant" data-cta="nav_sandbox">Sandbox</a>
-            <a href="/developers/playground?mode=api" data-cta="nav_api_console">API</a>
-            <a href="/developers/docs" data-cta="nav_docs">Docs</a>
-            <a href="#pricing" data-cta="nav_pricing">Pricing</a>
-          </nav>
-          <div className="home-account">
-            <a href="#pilot" className="home-button home-primary" data-pilot="" data-cta="header_pilot">Request pilot</a>
-            <DeveloperAccountNavigation initialNavigation={navigation} returnPath="/developers" />
-          </div>
-        </div>
-      </header>
-      <main id="developer-content" className="commerce-home-layout">
+      <main className="commerce-home-layout">
         <section id="overview" className="commerce-hero">
           <div className="commerce-hero-media" aria-hidden="true">
             <Image src="/images/garage-home-hero.png" alt="" fill sizes="100vw" preload />

@@ -19,7 +19,7 @@ export function ChapterNav() {
     const root = document.querySelector<HTMLElement>(".editorial");
     const headers = [
       document.querySelector<HTMLElement>(".site-header"),
-      document.querySelector<HTMLElement>(".developer-nav"),
+      document.querySelector<HTMLElement>(".home-header"),
     ].filter((el): el is HTMLElement => !!el);
     const position = () => {
       const bottom = Math.max(

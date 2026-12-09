@@ -26,7 +26,9 @@ export default function DeveloperLayout({ children }: { children: ReactNode }) {
     <DeveloperInteractions>
       <div className="developer-layout-content">
         <DeveloperNav />
-        {children}
+        <div id="developer-content" className="developer-page-content" tabIndex={-1}>
+          {children}
+        </div>
       </div>
       <DeveloperFooter year={new Date().getFullYear()} />
     </DeveloperInteractions>
