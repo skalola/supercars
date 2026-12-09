@@ -178,6 +178,8 @@ test("a signed-in shop can issue, use, and revoke a bounded maintenance-only san
         serviceRecords: [{ mileage: 20000, description: "[Synthetic scheduled inspection]" }] },
     });
     await page.goto("/developers/playground");
+    await expect(page.getByRole("heading", { name: "Follow one vehicle from record to outcome." })).toBeVisible();
+    await page.getByRole("navigation", { name: "Playground mode" }).getByRole("link", { name: "API console" }).click();
     const playground = page.locator(".commerce-api-workbench");
     await playground.getByLabel("API capability").selectOption({ label: "Maintenance recommendation" });
     await playground.getByLabel("API key", { exact: true }).fill(key);

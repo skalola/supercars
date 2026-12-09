@@ -15,17 +15,25 @@ import { startEnterpriseWorkspace } from "./plans/start-workspace";
 import { HeroVehicle, ConfigurationExplorer, ComponentGraph } from "@/components/developers/commerce/VehicleDiagrams";
 import { MaintenanceDiagram, RepairDiagram, FitmentDiagram, VerificationDiagram } from "@/components/developers/commerce/IntelligenceDiagrams";
 import { KnowledgeLifecycle, CommerceEcosystem } from "@/components/developers/commerce/LifecycleDiagrams";
-import { IntelligencePlayground } from "@/components/developers/IntelligencePlayground";
+import { GuidedPilot } from "@/components/developers/commerce/GuidedPilot";
+import { commerceSteps } from "@/components/developers/commerce/pilot-workflow";
 
 type Search = Promise<{ plan?: string | string[]; sample?: string | string[] }>;
 const supportLink = `mailto:${contactEmail}`;
 const footerLinks = [
-  ["Product", [["Vehicle configuration", "#product"], ["Benchmarks", "#benchmarks"], ["Playground", "#integration"], ["Workspace", "/developers/console"], ["API docs", "/developers/docs"]]],
+  ["Product", [["Vehicle configuration", "#product"], ["Benchmarks", "#benchmarks"], ["Guided pilot", "#integration"], ["API console", "/developers/playground?mode=api"], ["Workspace", "/developers/console"], ["API docs", "/developers/docs"]]],
   ["Company", [["SupercarDash", "https://supercardash.com"], ["Use cases", "#use-cases"]]],
   ["Security", [["Model card and oversight", "#model-card"], ["Knowledge verification", "#brain"]]],
   ["Legal", [["Privacy policy", "https://supercardash.com/legal/privacy"], ["Terms of use", "https://supercardash.com/legal/terms"]]],
   ["Contact", [["Request a pilot", "#pilot"], ["Email our team", supportLink]]],
 ] as const;
+
+function FlowHeading({ index }: { index: number }) {
+  const { title, subtitle } = commerceSteps[index];
+  return <header className="home-section-heading commerce-flow-heading">
+    <span className="home-overline" aria-hidden="true">0{index + 1}</span><h2>{title}</h2><p>{subtitle}</p>
+  </header>;
+}
 
 async function SandboxSignup({ searchParams, loginOrigin }: { searchParams: Search; loginOrigin: string }) {
   const { plan } = await searchParams;
@@ -75,9 +83,9 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
             <span>SupercarDash <small>Developers</small></span>
           </a>
           <nav aria-label="Developer platform" className="home-menu">
-            <a href="#product" data-cta="nav_product">Configuration</a>
-            <a href="#capabilities" data-cta="nav_capabilities">Capabilities</a>
-            <a href="#integration" data-cta="nav_playground">Playground</a>
+            <a href="#product" data-cta="nav_product">Workflow</a>
+            <a href="#integration" data-cta="nav_playground">Guided pilot</a>
+            <a href="/developers/playground?mode=api" data-cta="nav_api_console">API</a>
             <a href="/developers/docs" data-cta="nav_docs">Docs</a>
             <a href="#pricing" data-cta="nav_pricing">Pricing</a>
           </nav>
@@ -92,67 +100,93 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
           <div className="commerce-lead">
             <p className="home-overline"><span className="home-signal" aria-hidden="true" /> Automotive Commerce Intelligence</p>
             <h1>Intelligence for every vehicle. <em>Even the ones that aren’t stock.</em></h1>
-            <p className="home-lede">Vehicle configuration, maintenance, repair and parts intelligence through one API.</p>
+            <p className="home-lede">Carry the actual vehicle configuration from the first service decision through fitment, the transaction, and verified history.</p>
             <div className="home-actions">
-              <a className="home-button home-primary" href="#integration" data-cta="hero_api">Explore the API <span aria-hidden="true">↓</span></a>
+              <a className="home-button home-primary" href="#integration" data-cta="hero_guided_pilot">Try the guided pilot <span aria-hidden="true">↓</span></a>
               <a className="home-button home-secondary" href="/developers/docs" data-cta="hero_docs">View documentation <span aria-hidden="true">↗</span></a>
             </div>
           </div>
           <HeroVehicle />
         </section>
 
-        <section id="product" className="commerce-section home-band">
+        <nav className="home-container commerce-story-nav" aria-label="Commerce workflow">
+          <ol>{commerceSteps.map(({ id, short, title }, index) => (
+            <li key={id}><a href={`#${id}`} aria-label={`${short}: ${title}`} data-cta={`workflow_${id}`}><span>0{index + 1}</span>{short}</a></li>
+          ))}</ol>
+        </nav>
+
+        <section id={commerceSteps[0].id} className="commerce-section home-band">
           <div className="home-container home-section">
-            <header className="home-section-heading"><p className="home-overline">Beyond the VIN</p><h2>The VIN is only the beginning.</h2><p>Understand the vehicle as it exists today. Explore configurations based on supplied records.</p></header>
+            <FlowHeading index={0} />
             <ConfigurationExplorer />
-          </div>
-        </section>
-
-        <section id="configuration" className="home-container home-section commerce-section">
-          <header className="home-section-heading"><p className="home-overline">Vehicle configuration intelligence</p><h2>Every component. Every connection.</h2></header>
-          <ComponentGraph />
-        </section>
-
-        <section id="capabilities" className="home-band commerce-section">
-          <div className="home-container home-section">
-            <header className="home-section-heading"><h2>One engine. Three capabilities.</h2><p>Illustrative workflows show the inputs that change each decision.</p></header>
-            <div className="commerce-capabilities"><MaintenanceDiagram /><RepairDiagram /><FitmentDiagram /></div>
-          </div>
-        </section>
-
-        <section id="verification" className="home-container home-section commerce-section">
-          <span id="adaptive" className="home-anchor" />
-          <header className="home-section-heading"><p className="home-overline">Evidence and reasoning</p><h2>Compatibility is verified, not guessed.</h2><p>Known constraints and calculations narrow the candidates. Applicable evidence determines the outcome.</p></header>
-          <VerificationDiagram />
-          <details className="home-disclosure commerce-extra"><summary data-cta="open_work_order">Compare work order and catalog evidence</summary><FitmentTrace /></details>
-          <details id="benchmarks" className="home-disclosure commerce-extra"><summary data-cta="open_benchmarks">Benchmark methodology and results</summary><Benchmarks /></details>
-        </section>
-
-        <section id="brain" className="home-band commerce-section">
-          <div className="home-container home-section">
-            <header className="home-section-heading"><p className="home-overline">Knowledge verification</p><h2>Intelligence that improves with verified knowledge.</h2></header>
-            <KnowledgeLifecycle />
-            <details id="model-card" className="home-disclosure commerce-extra">
-              <summary data-cta="model_card">Model card and oversight</summary>
-              <p>Designed for vehicle lookup, maintenance triage and parts decisions using supplied evidence. Coverage depends on the source and configuration. A person reviews unresolved or conflicting findings and approves safety-critical work and final orders.</p>
+            <details id="configuration" className="home-disclosure commerce-extra">
+              <summary data-cta="open_configuration_graph">Inspect the component graph</summary><ComponentGraph />
             </details>
           </div>
         </section>
 
-        <section id="integration" className="home-container home-section commerce-section">
-          <header className="home-section-heading"><p className="home-overline">Developer playground</p><h2>Build with automotive intelligence.</h2><p>Run a scoped API request or inspect a fixed sandbox example.</p></header>
-          <IntelligencePlayground />
-          <div className="commerce-extra" id="playground"><div id="pilot-demo" className="home-playground">
-            <h3>Test a document</h3><p>Open a maintenance list, catalog file, or parts inquiry.</p>
-            <Suspense fallback={<p role="status">Loading the document sample…</p>}><Playground searchParams={searchParams} /></Suspense>
-          </div></div>
+        <section id={commerceSteps[1].id} className="home-container home-section commerce-section">
+          <FlowHeading index={1} />
+          <div className="commerce-needs">
+            <MaintenanceDiagram />
+            <div className="commerce-objective">
+              <span className="home-overline">Confirmed repair</span>
+              <ol className="commerce-mini-flow" aria-label="Confirmed repair objective"><li>Technician finding</li><li>Front axle confirmed</li><li>Repair scope approved</li></ol>
+              <strong>Replace front pads and rotors</strong>
+            </div>
+          </div>
         </section>
 
-        <section id="ecosystem" className="home-band commerce-section">
+        <section id={commerceSteps[2].id} className="home-band commerce-section">
           <div className="home-container home-section">
-            <header className="home-section-heading"><p className="home-overline">Automotive commerce</p><h2>From vehicle intelligence to automotive commerce.</h2></header>
+            <span id="adaptive" className="home-anchor" />
+            <FlowHeading index={2} />
+            <VerificationDiagram />
+            <details className="home-disclosure commerce-extra"><summary data-cta="open_work_order">Compare work order and catalog evidence</summary><FitmentTrace /></details>
+            <details className="home-disclosure commerce-extra"><summary data-cta="open_fitment_outcomes">Inspect fitment outcomes</summary><FitmentDiagram /></details>
+            <details id="benchmarks" className="home-disclosure commerce-extra"><summary data-cta="open_benchmarks">Benchmark methodology and results</summary><Benchmarks /></details>
+          </div>
+        </section>
+
+        <section id={commerceSteps[3].id} className="home-container home-section commerce-section">
+          <FlowHeading index={3} />
+          <div className="commerce-board commerce-basket-illustration">
+            <RepairDiagram />
+          </div>
+        </section>
+
+        <section id={commerceSteps[4].id} className="home-band commerce-section">
+          <div className="home-container home-section">
+            <FlowHeading index={4} />
             <CommerceEcosystem />
             <details className="home-disclosure commerce-extra" id="use-cases"><summary data-cta="open_use_cases">Explore pilot workflows by team</summary><UseCases /></details>
+          </div>
+        </section>
+
+        <section id={commerceSteps[5].id} className="home-container home-section commerce-section">
+          <FlowHeading index={5} />
+          <KnowledgeLifecycle />
+          <details id="model-card" className="home-disclosure commerce-extra">
+            <summary data-cta="model_card">Model card and oversight</summary>
+            <p>Designed for vehicle lookup, maintenance triage and parts decisions using supplied evidence. Coverage depends on the source and configuration. A person reviews unresolved or conflicting findings and approves safety-critical work and final orders.</p>
+          </details>
+        </section>
+
+        <section id="integration" className="home-band commerce-section">
+          <div className="home-container home-section">
+            <header className="home-section-heading">
+              <p className="home-overline">Guided pilot</p><h2>Follow one vehicle from record to outcome.</h2>
+              <p>Choose a vehicle and see how the agent carries each decision forward.</p>
+            </header>
+            <GuidedPilot />
+            <div className="home-actions commerce-extra">
+              <a className="home-button home-secondary" href="/developers/playground?mode=api" data-cta="pilot_api_console">Open the API console</a>
+              <a href="#pilot-demo" data-cta="pilot_document">Try a document sample</a>
+            </div>
+            <div className="commerce-extra" id="playground"><div id="pilot-demo" className="home-playground">
+              <h3>Test a document</h3><p>Open a maintenance list, catalog file, or parts inquiry.</p>
+              <Suspense fallback={<p role="status">Loading the document sample…</p>}><Playground searchParams={searchParams} /></Suspense>
+            </div></div>
           </div>
         </section>
 

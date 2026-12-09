@@ -30,7 +30,7 @@ export default function DeveloperDocsPage() {
         <p>The synthetic parts-evaluation fixture uses <code>{SANDBOX_PART_ID}</code>. Test evaluation never reads private owner history or unrestricted production parts data.</p>
         <h2 id="errors">Errors and quotas</h2>
         <p>Use the response <code>requestId</code> for support. A 429 response means the organization’s configured window is exhausted. The API does not poll, and usage is aggregated into bounded window rows.</p>
-        <p><Link href="/developers/playground">Run this request in the playground →</Link></p>
+        <p><Link href="/developers/playground?mode=api">Run this request in the API console →</Link></p>
       </article>
     </main>
   );

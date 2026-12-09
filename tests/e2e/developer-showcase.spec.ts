@@ -10,7 +10,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Intelligence for every vehicle. Even the ones that aren’t stock.");
     await expect(page.locator(".site-header")).toBeHidden();
     const nav = page.getByRole("navigation", { name: "Developer platform" });
-    for (const label of ["Configuration", "Capabilities", "Playground", "Docs", "Pricing"]) {
+    for (const label of ["Workflow", "Guided pilot", "API", "Docs", "Pricing"]) {
       await expect(nav.getByRole("link", { name: label, exact: true })).toBeVisible();
     }
 
@@ -26,6 +26,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(configuration).toContainText("Donor engine assembly");
 
     const graph = page.locator("#configuration");
+    await graph.getByText("Inspect the component graph").click();
     await graph.getByRole("button", { name: /R03/ }).click();
     await graph.getByRole("button", { name: "Transmission", exact: true }).click();
     await graph.getByRole("button", { name: "Physical interfaces", exact: false }).click();
@@ -34,6 +35,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(page.getByText("Last service mileage needed")).toBeVisible();
     await page.getByRole("button", { name: "Hardware", exact: true }).click();
     await expect(page.getByText(/Confirm clips/)).toBeVisible();
+    await page.getByText("Inspect fitment outcomes").click();
     await page.getByRole("button", { name: "Potential candidate" }).click();
     await expect(page.getByText(/An approved application is still needed/)).toBeVisible();
 
@@ -45,13 +47,45 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await page.getByRole("button", { name: "Reusable strategies", exact: false }).click();
     await expect(page.getByText("Qualification required", { exact: true })).toBeVisible();
 
-    await page.getByRole("link", { name: "Explore the API" }).click();
-    const api = page.locator(".commerce-api-workbench");
-    await api.getByLabel("API capability").selectOption({ label: "Repair-job decomposition" });
+    const story = page.locator("main > section");
+    const storyHeadings = await story.locator(".commerce-flow-heading > h2").allTextContents();
+    expect(storyHeadings).toEqual([
+      "Know the actual vehicle", "Know what the vehicle needs", "Know what fits",
+      "Know everything the job requires", "Enable the transaction", "Learn from the outcome",
+    ]);
+
+    await page.getByRole("link", { name: "Try the guided pilot" }).click();
+    const pilot = page.locator(".guided-pilot");
     const calls: string[] = [];
     page.on("request", (request) => { if (request.url().includes("/api/v1/")) calls.push(request.url()); });
-    await api.getByRole("button", { name: "Run sandbox example" }).click();
-    await expect(api.getByText("Review the complete front brake job", { exact: true })).toBeVisible();
+    await pilot.getByLabel("Sample vehicle").selectOption({ label: "2018 Ferrari 488 GTB" });
+    await pilot.getByRole("button", { name: "Next · Objective" }).click();
+    await pilot.getByRole("button", { name: "Scheduled maintenance" }).click();
+    await expect(pilot.getByText("Filter service due · 800 mi past interval")).toBeVisible();
+    await pilot.getByRole("button", { name: "Confirmed brake repair" }).click();
+    await pilot.getByRole("button", { name: "Next · Fitment" }).click();
+    await expect(pilot.getByText("Which brake package is installed?")).toBeVisible();
+    await pilot.getByRole("button", { name: "Use the installer work order" }).click();
+    await expect(pilot.getByText("Catalog supports the selected parts")).toBeVisible();
+    await pilot.getByRole("button", { name: "Next · Basket" }).click();
+    await expect(pilot.getByText("Stock confirmation needed", { exact: true })).toBeVisible();
+    await expect(pilot.getByText(/Brake cleaner · consumable/)).toBeVisible();
+    await pilot.getByRole("button", { name: "Next · Transaction" }).click();
+    await expect(pilot.getByRole("button", { name: "Prepare draft quote" })).toHaveCount(0);
+    await pilot.getByRole("button", { name: "Prepare stock request" }).click();
+    await pilot.getByRole("button", { name: "Next · Outcome" }).click();
+    await expect(pilot.getByText("Awaiting a completion record")).toBeVisible();
+
+    await pilot.getByLabel("Sample vehicle").selectOption({ label: "2014 Ferrari 458 Italia" });
+    await expect(pilot.getByRole("heading", { name: "Know the actual vehicle" })).toBeVisible();
+    await pilot.getByRole("button", { name: "Step 5: Enable the transaction" }).click();
+    await pilot.getByRole("button", { name: "Prepare draft quote" }).click();
+    await expect(pilot.getByText("$958.00 sample parts subtotal · approval required")).toBeVisible();
+    await pilot.getByRole("button", { name: "Next · Outcome" }).click();
+    await pilot.getByRole("button", { name: "Review sample completion record" }).click();
+    await expect(pilot.getByText("Verified sample outcome")).toBeVisible();
+    await pilot.getByRole("button", { name: "Restart pilot" }).click();
+    await expect(pilot.getByRole("heading", { name: "Know the actual vehicle" })).toBeVisible();
     expect(calls).toEqual([]);
 
     await page.goto("/developers?sample=retailer#pilot-demo");

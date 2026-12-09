@@ -9,7 +9,7 @@ function SystemControls({ selected, select }: { selected: number; select: (index
   </div>;
 }
 
-function VehicleDrawing({ selected, affected = [], select }: { selected: number; affected?: readonly string[]; select: (index: number) => void }) {
+export function VehicleDrawing({ selected, affected = [], select }: { selected: number; affected?: readonly string[]; select?: (index: number) => void }) {
   const [x, y] = systems[selected].position;
   return (
     <svg className="commerce-vehicle-svg" viewBox="0 0 570 294" role="img" aria-label={`Vehicle engineering schematic with ${systems[selected].name.toLowerCase()} highlighted`}>
@@ -32,7 +32,7 @@ function VehicleDrawing({ selected, affected = [], select }: { selected: number;
         <path d={`M${x} ${y}H${x < 280 ? 245 : 387}V146H285`} />
         <circle cx="285" cy="146" r="5" />
       </g>
-      {systems.map(({ name, position }, index) => <g key={name} className="commerce-hotspot" data-active={index === selected} data-affected={affected.includes(name)} onClick={() => select(index)} aria-hidden="true">
+      {systems.map(({ name, position }, index) => <g key={name} className="commerce-hotspot" data-active={index === selected} data-affected={affected.includes(name)} data-interactive={Boolean(select)} onClick={select ? () => select(index) : undefined} aria-hidden="true">
         <circle cx={position[0]} cy={position[1]} r="19" className="commerce-hit-target" />
         <circle cx={position[0]} cy={position[1]} r="11" /><text x={position[0]} y={position[1] + 3} textAnchor="middle">{index + 1}</text>
       </g>)}
