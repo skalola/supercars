@@ -369,16 +369,48 @@ test("a new vehicle owner cannot inherit the previous owner's private documents"
   }
 });
 
-test("revoking an admin role denies the server route even when their JWT still says ADMIN", async ({ page }) => {
+test("a regular member has no Admin Portal link on the main site or developer portal", async ({ page }) => {
+  await signIn(page, USERS.member);
+
+  for (const path of [`/garage/${USERS.member.username}`, "/developers"]) {
+    await page.goto(path);
+    const checked = page.waitForResponse(response =>
+      response.request().method() === "POST" && Boolean(response.request().headers()["next-action"])
+    );
+    await page.getByRole("button", { name: "Open account menu" }).click();
+    expect((await checked).ok()).toBe(true);
+    await expect(page.getByRole("menuitem", { name: "Transactions", exact: true })).toBeVisible();
+    await expect(page.getByRole("menuitem", { name: "Admin Portal", exact: true })).toHaveCount(0);
+  }
+});
+
+test("a revoked admin loses the menu item and server access with the same session", async ({ page }) => {
   const prisma = fixtureDatabase();
   try {
     await signIn(page, USERS.revokedAdmin, "/admin/overview");
     await expect(page.getByRole("heading", { name: "Command Center", exact: true })).toBeVisible();
     expect((await page.request.get(`/api/account/admin-club-members?clubId=${CLUB_ID}`)).status()).toBe(200);
+    await page.goto("/");
+    const toggle = page.getByRole("button", { name: "Open account menu" });
+    const menuItem = page.getByRole("menuitem", { name: "Admin Portal", exact: true });
+    await toggle.click();
+    await expect(menuItem).toHaveAttribute("href", "/admin");
+    await page.getByRole("main").getByRole("heading", { level: 1 }).click();
+
     await prisma.user.update({ where: { id: USERS.revokedAdmin.id }, data: { role: "USER" } });
 
     const session = await (await page.request.get("/api/auth/session")).json();
     expect(session.user.id).toBe(USERS.revokedAdmin.id);
+    const navigation = await (await page.request.get("/api/account/navigation")).json();
+    expect(navigation.isAdmin).toBe(false);
+    expect(navigation.profileHref).toBe(`/garage/${USERS.revokedAdmin.username}`);
+    const checked = page.waitForResponse(response =>
+      response.request().method() === "POST" && Boolean(response.request().headers()["next-action"])
+    );
+    await toggle.click();
+    expect((await checked).ok()).toBe(true);
+    await expect(page.getByRole("menuitem", { name: "Transactions", exact: true })).toBeVisible();
+    await expect(menuItem).toHaveCount(0);
     expect((await page.request.get(`/api/account/admin-club-members?clubId=${CLUB_ID}`)).status()).toBe(401);
     expect((await page.request.get(`/api/vehicle-documents/${PRIVATE_DOCUMENT_ID}`)).status()).toBe(403);
     const vehicleState = await (await page.request.get(`/api/account/vehicle-state?vin=${OWNER_VIN}`)).json();

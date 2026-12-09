@@ -18,8 +18,8 @@ export function SiteHeaderSession() {
   const previousPath = useRef(pathname);
 
   useEffect(() => {
-    // One JWT-only request on a new document verifies any sessionStorage hint
-    // and forwards the renewed cookie. Mounted consumers share this request.
+    // One request on a new document verifies any sessionStorage hint and
+    // forwards the renewed cookie. Mounted consumers share this request.
     void refreshNavigationSession({ force: true });
     const stopListening = listenForNavigationSessionChanges();
     let focusTimeout: number | undefined;

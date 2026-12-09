@@ -24,12 +24,11 @@ export const signedOutSessionNavigation: SessionNavigationContext = {
   profileImageUrl: null,
 };
 
-export function getSessionNavigationContext(session: Session | null): SessionNavigationContext {
+export function getSessionNavigationContext(session: Session | null, isAdmin = false): SessionNavigationContext {
   const user = session?.user;
   if (!user?.id) return signedOutSessionNavigation;
 
   const username = normalizeUsername(user.username);
-  const isAdmin = user.role === "ADMIN";
   const garageHref = username ? `/garage/${encodeURIComponent(username)}` : "/onboarding";
 
   return {

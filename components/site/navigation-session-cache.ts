@@ -49,13 +49,19 @@ function isFresh(cached: CachedNavigationSession, now = Date.now()) {
   return hasUsableDisplay(cached, now) && now - cached.cachedAt < ttl;
 }
 
+function withoutAdminShortcut(state: SessionNavigationContext): SessionNavigationContext {
+  return state.isAdmin ? { ...state, isAdmin: false, profileHref: state.garageHref } : state;
+}
+
 function initialize() {
   if (initialized || typeof window === "undefined") return;
   initialized = true;
   try {
     const raw = window.sessionStorage.getItem(NAV_SESSION_KEY);
     const cached = raw ? JSON.parse(raw) as CachedNavigationSession : null;
-    if (cached && isNavigationState(cached.state) && hasUsableDisplay(cached)) current = cached;
+    if (cached && isNavigationState(cached.state) && hasUsableDisplay(cached)) {
+      current = { ...cached, state: withoutAdminShortcut(cached.state) };
+    }
     else window.sessionStorage.removeItem(NAV_SESSION_KEY);
   } catch {
     // Browser storage is optional; authentication is maintained by the cookie.
@@ -90,7 +96,7 @@ export function notifyNavigationSession(state: SessionNavigationContext) {
   initialized = true;
   current = { cachedAt: Date.now(), state };
   try {
-    window.sessionStorage.setItem(NAV_SESSION_KEY, JSON.stringify(current));
+    window.sessionStorage.setItem(NAV_SESSION_KEY, JSON.stringify({ ...current, state: withoutAdminShortcut(state) }));
   } catch {
     // In-memory state still works with browser storage disabled.
   }

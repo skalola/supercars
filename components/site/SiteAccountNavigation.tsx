@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { logoutAction } from "@/app/actions/auth-session";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { getAccountMenuAdminUserId, logoutAction } from "@/app/actions/auth-session";
 import { ClaimVinButton } from "@/components/garage/ClaimVinButton";
 import { runSessionMutation } from "@/components/site/navigation-session-cache";
 import type { NavigationLink } from "@/components/site/navigation-model";
 
 type SiteUserAccountProps = {
+  userId: string | null;
   isSignedIn: boolean;
   isAdmin: boolean;
   userLabel: string;
@@ -48,22 +49,42 @@ export function SiteAccountNavigation({
 }
 
 export function SiteUserAccount({
-  isSignedIn, isAdmin, userLabel, profileHref, garageHref, trackersHref, profileImageUrl, resolveSharedHref, onNavigate, developer,
+  userId, isSignedIn, isAdmin, userLabel, profileHref, garageHref, trackersHref, profileImageUrl, resolveSharedHref, onNavigate, developer,
 }: SiteUserAccountProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [verifiedAdminId, setVerifiedAdminId] = useState<string | null>(null);
   const accountRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const adminCheck = useRef<{ userId: string; request: Promise<string | null> } | null>(null);
   const isDeveloperAccount = Boolean(developer);
+
+  const closeMenu = useCallback(() => {
+    adminCheck.current = null;
+    setVerifiedAdminId(null);
+    setIsOpen(false);
+  }, []);
+
+  function verifyAdminAccess() {
+    if (!userId || adminCheck.current?.userId === userId) return;
+    setVerifiedAdminId(null);
+    const check = { userId, request: getAccountMenuAdminUserId().catch(() => null) };
+    adminCheck.current = check;
+    void check.request.then((confirmedId) => {
+      if (adminCheck.current !== check) return;
+      adminCheck.current = null;
+      if (confirmedId === check.userId) setVerifiedAdminId(confirmedId);
+    });
+  }
 
   useEffect(() => {
     if (!isSignedIn) return;
     function handlePointerDown(event: PointerEvent) {
-      if (!accountRef.current?.contains(event.target as Node)) setIsOpen(false);
+      if (!accountRef.current?.contains(event.target as Node)) closeMenu();
     }
     function handleEscape(event: KeyboardEvent) {
       if (event.key !== "Escape" || !accountRef.current) return;
       if (isDeveloperAccount && accountRef.current.contains(document.activeElement)) toggleRef.current?.focus();
-      setIsOpen(false);
+      closeMenu();
     }
     document.addEventListener("pointerdown", handlePointerDown);
     document.addEventListener("keydown", handleEscape);
@@ -71,10 +92,10 @@ export function SiteUserAccount({
       document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleEscape);
     };
-  }, [isDeveloperAccount, isSignedIn]);
+  }, [closeMenu, isDeveloperAccount, isSignedIn]);
 
   function closeAccount() {
-    setIsOpen(false);
+    closeMenu();
     onNavigate?.();
   }
 
@@ -83,7 +104,16 @@ export function SiteUserAccount({
   }
 
   return isSignedIn ? (
-    <div ref={accountRef} className={`site-account-menu${isOpen ? " is-open" : ""}`}>
+    <div
+      ref={accountRef}
+      className={`site-account-menu${isOpen ? " is-open" : ""}`}
+      onPointerEnter={(event) => {
+        if (!isDeveloperAccount && event.pointerType === "mouse") verifyAdminAccess();
+      }}
+      onFocus={(event) => {
+        if (!isDeveloperAccount && !event.currentTarget.contains(event.relatedTarget)) verifyAdminAccess();
+      }}
+    >
       <Link href={developer || profileHref.startsWith("/garage") ? resolveSharedHref(profileHref) : profileHref}
         className="site-profile-button" aria-label={userLabel} onClick={closeAccount}>
         {profileImageUrl ? (
@@ -93,13 +123,19 @@ export function SiteUserAccount({
         )}
         <span className="site-profile-name">{userLabel}</span>
       </Link>
-      <button ref={toggleRef} type="button" className="site-account-toggle" aria-label="Open account menu" aria-haspopup="menu" aria-expanded={isOpen} onClick={() => setIsOpen((open) => !open)}>
+      <button ref={toggleRef} type="button" className="site-account-toggle" aria-label="Open account menu" aria-haspopup="menu" aria-expanded={isOpen} onClick={() => {
+        if (isOpen) closeMenu();
+        else {
+          setIsOpen(true);
+          verifyAdminAccess();
+        }
+      }}>
         <span aria-hidden="true" />
       </button>
       <div className="site-account-dropdown" role="menu" aria-label="Account menu">
         {developer && <Link href={developer.workspaceHref} className="site-account-link" role="menuitem" data-cta="header_workspace" onClick={closeAccount}>Workspace</Link>}
         <Link href={accountHref("/profile/edit")} className="site-account-link" role="menuitem" onClick={closeAccount}>Edit Profile</Link>
-        {isAdmin ? <Link href={accountHref("/admin")} className="site-account-link" role="menuitem" onClick={closeAccount}>Admin Portal</Link> : null}
+        {userId && verifiedAdminId === userId ? <Link href={accountHref("/admin")} prefetch={false} className="site-account-link" role="menuitem" onClick={closeAccount}>Admin Portal</Link> : null}
         <Link href={resolveSharedHref(garageHref)} className="site-account-link" role="menuitem" onClick={closeAccount}>My Garage</Link>
         {!developer && <ClaimVinButton label="Claim Car" isSignedIn={isSignedIn} variant="menu" onOpen={closeAccount} />}
         {!isAdmin && trackersHref ? <Link href={resolveSharedHref(trackersHref)} className="site-account-link" role="menuitem" onClick={closeAccount}>Trackers</Link> : null}

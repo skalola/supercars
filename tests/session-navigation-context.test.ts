@@ -36,8 +36,8 @@ test("builds user navigation entirely from session claims", () => {
   });
 });
 
-test("routes administrators to the command center without exposing an avatar", () => {
-  const context = getSessionNavigationContext({
+test("requires a verified role to route the account avatar to the command center", () => {
+  const session = {
     user: {
       id: "admin-1",
       role: "ADMIN",
@@ -47,8 +47,11 @@ test("routes administrators to the command center without exposing an avatar", (
       image: "https://example.com/admin.jpg",
     },
     expires: "2099-01-01T00:00:00.000Z",
-  } satisfies Session);
+  } satisfies Session;
+  const context = getSessionNavigationContext(session, true);
 
+  assert.equal(getSessionNavigationContext(session).profileHref, "/garage/admin");
+  assert.equal(getSessionNavigationContext(session).isAdmin, false);
   assert.equal(context.profileHref, "/admin");
   assert.equal(context.garageHref, "/garage/admin");
   assert.equal(context.trackersHref, null);
@@ -83,7 +86,7 @@ test("administrators retain dashboard access while their personal garage needs o
   const context = getSessionNavigationContext({
     user: { id: "admin-new", role: "ADMIN", username: null, name: "Admin" },
     expires: "2099-01-01T00:00:00.000Z",
-  } satisfies Session);
+  } satisfies Session, true);
 
   assert.equal(context.profileHref, "/admin");
   assert.equal(context.garageHref, "/onboarding");

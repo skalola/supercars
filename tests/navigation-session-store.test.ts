@@ -3,6 +3,7 @@ import test, { afterEach, beforeEach, mock } from "node:test";
 import type { SessionNavigationContext } from "../lib/auth/session-context";
 import {
   clearCachedNavigationSession,
+  NAV_SESSION_KEY,
   getNavigationSessionSnapshot,
   listenForNavigationSessionChanges,
   notifyNavigationSession,
@@ -61,6 +62,15 @@ test("concurrent navigation checks share one request and fresh state avoids anot
   await refreshNavigationSession();
   assert.equal(fetchMock.mock.callCount(), 1);
   assert.equal(getNavigationSessionSnapshot()?.userId, "a");
+});
+
+test("admin shortcuts are not retained in browser storage", () => {
+  notifyNavigationSession({ ...member("administrator"), isAdmin: true, profileHref: "/admin" });
+
+  assert.equal(getNavigationSessionSnapshot()?.profileHref, "/admin");
+  const cached = JSON.parse(browser.sessionStorage.getItem(NAV_SESSION_KEY) ?? "null");
+  assert.equal(cached.state.isAdmin, false);
+  assert.equal(cached.state.profileHref, "/garage/administrator");
 });
 
 test("invalidating an account ignores an old response even if its fetch ignores abort", async () => {

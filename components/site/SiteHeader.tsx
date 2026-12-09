@@ -12,6 +12,7 @@ import { fetchCatalogModelsByMakeSlug } from "@/lib/makes/client";
 import type { NavigationModel } from "@/components/site/navigation-model";
 
 export type SiteHeaderProps = {
+  userId: string | null;
   isSignedIn: boolean;
   isAdmin: boolean;
   userLabel: string;
@@ -27,7 +28,7 @@ function getCurrentHostname() {
   return window.location.hostname;
 }
 
-export function SiteHeader({ isSignedIn, isAdmin, userLabel, profileHref, garageHref, trackersHref, profileImageUrl }: SiteHeaderProps) {
+export function SiteHeader({ userId, isSignedIn, isAdmin, userLabel, profileHref, garageHref, trackersHref, profileImageUrl }: SiteHeaderProps) {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isMobileMakesOpen, setIsMobileMakesOpen] = useState(false);
   const [isMakesOpen, setIsMakesOpen] = useState(false);
@@ -134,6 +135,7 @@ export function SiteHeader({ isSignedIn, isAdmin, userLabel, profileHref, garage
         onNavigate={closeMenus}
       />
       <SiteAccountNavigation
+        userId={userId}
         isSignedIn={isSignedIn}
         isAdmin={isAdmin}
         userLabel={userLabel}
