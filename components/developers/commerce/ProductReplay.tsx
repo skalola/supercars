@@ -9,7 +9,7 @@ import { CategoryLineIcon } from "@/components/parts/storefront/CategoryLineIcon
 import { getMaintenanceHealth, getMaintenanceSummary } from "@/modules/maintenance/domain/maintenance-health";
 import { projectServiceRecordRows, type ServiceRecordSource } from "@/modules/service-intelligence/presentation/service-records";
 import { buildPilotCase, miles, pilotRequirementLabel, pilotVehicles } from "./pilot-workflow";
-import { AgentConversation, AgentProductScene, HeroAgentReplay, useAgentScene } from "./AgentConversation";
+import { AgentConversation, AgentProductScene, OverviewReplay, useAgentScene } from "./AgentConversation";
 import { ConfigurationExplorer } from "./VehicleDiagrams";
 
 const car = pilotVehicles[0];
@@ -66,12 +66,13 @@ export function ProductReplay({ children }: { children: ReactNode }) {
   }}>{children}</ReplayContext.Provider>;
 }
 
-export function HomepageHeroReplay() {
-  return <HeroAgentReplay subtotal={sampleSubtotal} />;
+export function WorkspaceOverview() {
+  return <OverviewReplay subtotal={sampleSubtotal} />;
 }
 
 export function VehicleReplay() {
   const [buildOverride, setShowBuild] = useState<boolean>();
+  const { configuration, changeConfiguration } = useContext(ReplayContext);
   const { hasEvent } = useAgentScene();
   const showBuild = buildOverride ?? hasEvent("records");
   return <div className="product-replay" data-evidence-active={hasEvent("vehicle")}>
@@ -83,7 +84,7 @@ export function VehicleReplay() {
       <button type="button" aria-pressed={!showBuild} onClick={() => setShowBuild(false)}>Configuration</button>
       <button type="button" aria-pressed={showBuild} onClick={() => setShowBuild(true)}>Recorded modifications</button>
     </div>
-    {showBuild ? <BuildSheetPanel rows={[{ id: "factory-brakes", categoryLabel: "Brakes", partLabel: "Factory carbon-ceramic package", detailLabel: "Verified in sample inspection · no conversion recorded", source: "MANUAL" }]} performance={{ stockHorsepowerLabel: "Unavailable", stockTorqueLabel: "Unavailable", currentHorsepowerLabel: "Unavailable", currentTorqueLabel: "Unavailable", horsepowerGainLabel: null, torqueGainLabel: null }} /> : <ConfigurationExplorer />}
+    {showBuild ? <BuildSheetPanel rows={[{ id: "factory-brakes", categoryLabel: "Brakes", partLabel: "Factory carbon-ceramic package", detailLabel: "Verified in sample inspection · no conversion recorded", source: "MANUAL" }]} performance={{ stockHorsepowerLabel: "Unavailable", stockTorqueLabel: "Unavailable", currentHorsepowerLabel: "Unavailable", currentTorqueLabel: "Unavailable", horsepowerGainLabel: null, torqueGainLabel: null }} /> : <ConfigurationExplorer initialRevision={configuration === "conversion" ? 1 : 0} onRevisionChange={revision => changeConfiguration(revision === 0 ? "factory" : revision === 1 ? "conversion" : "unknown")} />}
     <p className="commerce-note">The VIN describes the factory build. Recorded service and installations establish the current configuration.</p>
   </div>;
 }
@@ -104,6 +105,22 @@ export function MaintenanceReplay() {
       <div><strong>Front pads and rotors</strong><small>Technician-confirmed sample repair</small></div>
       <a className="home-button home-secondary" href="#ecosystem" data-cta="maintenance_booking_replay">See booking preparation</a>
     </div>
+  </div>;
+}
+
+export function RepairReplay() {
+  const { hasEvent } = useAgentScene();
+  return <div className="commerce-board product-replay" data-evidence-active={hasEvent("components")}>
+    <div className="commerce-board-label"><span><i /> Technician-confirmed job · {car.model}</span><span>SAMPLE REPAIR</span></div>
+    <h3>Front pads and rotors</h3>
+    <ul className="pilot-list" aria-label="Repair requirements">
+      {sampleSolution.requirements.map(item => <li key={item.component}>
+        <strong>{item.requiredUnits ? `${item.requiredUnits} × ` : ""}{pilotRequirementLabel(item.component)}</strong>
+        <span>{item.relationship === "OPTIONAL" ? "Confirm hardware with the shop" : "Included in the sample job"}</span>
+      </li>)}
+    </ul>
+    <p className="commerce-note">Confirm the installed brake package, companion hardware and shop capability before ordering.</p>
+    <a className="home-button home-secondary" href="#verification" data-cta="repair_view_parts">Review parts and fitment</a>
   </div>;
 }
 
@@ -135,7 +152,9 @@ export function PartsReplay() {
           <CategoryLineIcon slug="brakes" />
           <div><strong>{item.requiredUnits ? `${item.requiredUnits} × ` : ""}{pilotRequirementLabel(item.component)}</strong>
             <small>{supported && candidate ? candidate.reference : "Application to confirm"}</small></div>
-          <span>{supported && candidate ? "Sample fitment supported" : item.relationship === "OPTIONAL" ? "Check if required" : "Needs evidence"}</span>
+          <span>{supported && candidate ? "Sample fitment supported" : item.relationship === "OPTIONAL" ? "Check if required" : "Needs evidence"}
+            {supported && candidate?.commerce.packagePriceMinor != null && <small>{formatMoney(candidate.commerce.packagePriceMinor)} / sample pack</small>}
+          </span>
         </li>;
       })}
     </ul>
@@ -203,8 +222,8 @@ export function EmbeddedAgentReplay() {
       <button type="button" aria-pressed={retailer} onClick={() => setScenario("retailer")}>Retailer</button>
       <button type="button" aria-pressed={!retailer} onClick={() => setScenario("embeddedService")}>Service shop</button>
     </div>
-    <div className="embedded-agent-layout">
-      <AgentConversation scene={scenario} embedded />
+    <div className="unified-embedded-site">
+      <AgentConversation scene={scenario} embedded>
       <div className="embedded-agent-store">
         <h3>{retailer ? "Shop parts by vehicle" : "Plan your next service"}</h3>
         <CategoryLineIcon slug={retailer ? "brakes" : "maintenance-service"} />
@@ -224,6 +243,7 @@ export function EmbeddedAgentReplay() {
           <a className="home-button home-secondary" href={retailer ? "#verification" : "#capabilities"} data-cta="embedded_agent_result">{retailer ? "Review the parts basket" : "Review service needs"}</a>
         </div>}
       </div>
+      </AgentConversation>
     </div>
   </div>;
 }

@@ -6,9 +6,7 @@ import { enterprisePilotPath, findAgentPilotPlan } from "@/modules/enterprise-bi
 import { IntelligencePackages } from "@/components/developers/commerce/IntelligencePackages";
 import { startEnterpriseWorkspace } from "./plans/start-workspace";
 
-import { JourneyNavigation } from "@/components/developers/commerce/LifecycleWorkbench";
-import { BookingAgentScene, EmbeddedAgentReplay, HistoryReplay, HomepageHeroReplay, MaintenanceReplay, PartsAgentScene, ProductReplay, VehicleReplay } from "@/components/developers/commerce/ProductReplay";
-import { AgentPlayback, AgentProductScene } from "@/components/developers/commerce/AgentConversation";
+import { UnifiedAgentWorkspace } from "@/components/developers/commerce/LifecycleWorkbench";
 import { EnterpriseSolutions } from "@/components/developers/commerce/EnterpriseSections";
 
 type Search = Promise<{ plan?: string | string[] }>;
@@ -43,31 +41,33 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
   const sandboxPath = enterprisePilotPath(findAgentPilotPlan("good"));
   const signupHref = signedIn ? sandboxPath : loginHref(sandboxPath, true);
   return (
-    <div className="developer-home">
+    <div className="developer-home unified-agent-home">
       <main className="commerce-home-layout">
-        <AgentPlayback>
         <section id="overview" className="commerce-hero">
           <div className="home-container enterprise-hero-layout">
             <div className="commerce-lead">
               <p className="home-overline commerce-platform-name">SupercarDash Intelligence</p>
               <h1>Every car. Every part. Every service.</h1>
-              <p className="home-lede">One agent. From vehicle knowledge to service fulfillment.</p>
+              <p className="home-lede">One automotive agent. From vehicle knowledge to service fulfillment.</p>
               <div className="home-actions">
                 <a className="home-button home-primary" href="/developers/assistant" data-cta="hero_try_supercardash">Try the agent <span aria-hidden="true">↓</span></a>
                 <a className="home-button home-secondary" href="/developers/docs" data-cta="hero_docs">Explore the API <span aria-hidden="true">↗</span></a>
               </div>
             </div>
-            <figure className="agent-hero" id="integration" aria-label="SupercarDash Agent sample replay">
+            <figure className="agent-hero unified-hero-preview" aria-label="Preview of the SupercarDash Agent workspace">
               <figcaption className="agent-hero-profile">
                 <Image src="/images/models/ferrari/458-italia/hero.jpg" alt="Red Ferrari 458 Italia" width={160} height={100} sizes="100px" />
                 <div><small>Vehicle passport · sample</small><strong>2014 Ferrari 458 Italia</strong><span>34,900 mi · Service history available</span></div>
               </figcaption>
-              <HomepageHeroReplay />
+              <div className="unified-hero-result">
+                <p>“Help me take care of my Ferrari.”</p>
+                <dl><div><dt>Service recommendation</dt><dd>Air filter · 35,000 mi</dd></div><div><dt>Prepared outcome</dt><dd>Brake basket · shop review draft</dd></div></dl>
+                <a href="#integration" className="enterprise-quiet-link" data-cta="hero_workspace">Preview the workspace <span aria-hidden="true">↓</span></a>
+              </div>
             </figure>
           </div>
         </section>
 
-        <JourneyNavigation />
 
         <div className="commerce-story-content commerce-polish">
           <section id="use-cases" className="home-container home-section commerce-section">
@@ -75,53 +75,18 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
             <EnterpriseSolutions />
           </section>
 
-          <ProductReplay>
-          <section id="product" className="commerce-section home-band">
-            <div className="home-container home-section">
-              <header className="home-section-heading"><h2>Know the car beyond the VIN.</h2><p>Know the car as it exists today.</p></header>
-              <div id="configuration" className="commerce-primary-visual"><AgentProductScene scene="vehicle"><VehicleReplay /></AgentProductScene></div>
-            </div>
-          </section>
+          <UnifiedAgentWorkspace />
 
-          <section id="capabilities" className="home-container home-section commerce-section">
-            <header className="home-section-heading"><h2>Know what needs attention.</h2><p>Turn vehicle history into the next service.</p></header>
-            <AgentProductScene scene="maintenance"><MaintenanceReplay /></AgentProductScene>
-          </section>
-
-          <section id="verification" className="home-band commerce-section">
-            <div className="home-container home-section">
-              <span id="adaptive" className="home-anchor" />
-              <span id="job-basket" className="home-anchor" />
-              <header className="home-section-heading"><h2>Find the right parts. Build the complete cart.</h2><p>The right parts for the actual car.</p></header>
-              <PartsAgentScene />
-            </div>
-          </section>
-
-          <section id="ecosystem" className="home-container home-section commerce-section">
-            <header className="home-section-heading"><h2>From conversation to service bay.</h2><p>Bring the parts, quote and shop together.</p></header>
-            <BookingAgentScene />
-          </section>
-
-          <section id="brain" className="home-band commerce-section">
-            <div className="home-container home-section">
-              <header className="home-section-heading"><h2>Every service becomes part of the car.</h2><p>One vehicle record that grows with every service.</p></header>
-              <AgentProductScene scene="history"><HistoryReplay /></AgentProductScene>
-            </div>
-          </section>
-
-          </ProductReplay>
           <section id="api-integration" className="home-container home-section commerce-section">
             <span id="pilot" className="home-anchor" />
             <span id="benchmarks" className="home-anchor" />
             <span id="enterprise-trust" className="home-anchor" />
             <span id="model-card" className="home-anchor" />
             <header className="home-section-heading">
-              <h2>Your business. Our intelligence.</h2>
-              <p>Bring the SupercarDash Agent into your existing customer experience.</p>
+              <h2>Your data. Your customers. Your systems.</h2>
+              <p>Bring SupercarDash intelligence into your existing applications and authorized business environments.</p>
             </header>
-            <EmbeddedAgentReplay />
             <div className="agent-architecture" aria-label="Example enterprise integration architecture">
-              <h3>Your data. Your customers. Your systems.</h3>
               <ol>
                 <li><strong>Your application</strong><span>Website or internal workflow</span></li>
                 <li><strong>SupercarDash Agent</strong><span>Scoped credentials and organization isolation</span></li>
@@ -143,7 +108,6 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
             </div>
           </section>
         </div>
-        </AgentPlayback>
       </main>
     </div>
   );

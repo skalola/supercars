@@ -41,8 +41,8 @@ export function VehicleDrawing({ selected, affected = [], select }: { selected: 
   );
 }
 
-export function ConfigurationExplorer() {
-  const [revision, change] = useState(0);
+export function ConfigurationExplorer({ initialRevision = 0, onRevisionChange }: { initialRevision?: number; onRevisionChange?: (revision: number) => void } = {}) {
+  const [revision, change] = useState(initialRevision);
   const [selected, select] = useState(1);
   const current = revisions[revision];
   const record = configurationRecord(revision, selected);
@@ -51,7 +51,7 @@ export function ConfigurationExplorer() {
     <div className="commerce-board" role="region" aria-label="Vehicle configuration explorer">
       <div className="commerce-board-label"><span><i /> VIN {fitmentFixture.vehicle.vinLabel}</span><span>ILLUSTRATIVE · {current.id}</span></div>
       <div className="commerce-controls commerce-choice-bar" role="group" aria-label="Configuration revision">
-        {configurationNames.map((label, index) => <button key={label} type="button" aria-pressed={revision === index} data-cta={`configuration_${index}`} onClick={() => { change(index); select(index === 2 ? 0 : 1); }}>{label}</button>)}
+        {configurationNames.map((label, index) => <button key={label} type="button" aria-pressed={revision === index} data-cta={`configuration_${index}`} onClick={() => { change(index); select(index === 2 ? 0 : 1); onRevisionChange?.(index); }}>{label}</button>)}
       </div>
       <div className="commerce-diagram-split">
         <div><VehicleDrawing selected={selected} select={select} affected={current.affected} /><SystemControls selected={selected} select={select} /></div>
