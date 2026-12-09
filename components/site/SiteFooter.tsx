@@ -85,7 +85,7 @@ export function SiteFooter({ year, developer = false }: { year: number; develope
           ))}
         </nav>
         <div className="site-footer-bottom">
-          <span>© {year} Smartware Labs d/b/a SupercarDash. All rights reserved.</span>
+          <span>© {Math.max(year, 2027)} Supercar Dash. All rights reserved.</span>
           <FooterAccount workspaceHref={footerHref(workspacePath, developer, segment)} />
         </div>
       </div>
