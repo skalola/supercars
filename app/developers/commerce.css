@@ -614,3 +614,26 @@
   .agent-product-scene { grid-template-columns: minmax(0, .68fr) minmax(0, 1.32fr); }
   .agent-architecture ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+.hero-agent-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; list-style: none; padding: 0; margin: .85rem 0 0; }
+.hero-agent-results li { display: grid; gap: .15rem; min-height: 4.2rem; padding: .55rem; border: 1px solid var(--home-line); border-radius: .45rem; }
+.hero-agent-results li span { color: var(--home-muted); font-size: .8rem; }
+.hero-agent-results li[data-ready=true], [data-evidence-active=true] { box-shadow: inset 0 0 0 1px #548973; }
+.demo-catalog-line[data-revealed=false] { visibility: hidden; }
+.agent-replay-conversation ol { height: 15rem; overflow: auto; overscroll-behavior: contain; }
+.hero-agent-replay .agent-replay-conversation ol { height: 18rem; max-height: none; }
+.agent-replay-conversation ol li:last-child { scroll-margin-block-end: .5rem; }
+.embedded-agent-replay .embedded-agent-layout { grid-template-columns: minmax(0, 1fr); }
+.embedded-agent-replay .embedded-agent-store { border: 0; align-content: start; }
+.embedded-agent-update { display: grid; gap: .5rem; }
+@media (min-width: 900px) {
+  .agent-product-scene, .embedded-agent-replay .embedded-agent-layout { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .agent-replay-conversation ol, .hero-agent-replay .agent-replay-conversation ol { height: auto; min-height: 0; max-height: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .agent-replay-conversation li { animation: agent-message-in .18s ease-out; }
+  @keyframes agent-message-in { from { opacity: .35; } to { opacity: 1; } }
+}
