@@ -203,11 +203,11 @@ test("the six workflow links stay pinned on the left on desktop and fit on mobil
   await expect(page.locator("#brain").getByRole("heading", { level: 2 }).first()).toBeInViewport();
 });
 
-test("the developer footer is shared and its links work from inside the portal", async ({ page }) => {
+test("the main site and developer portal share a footer with links to the right host", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/developers");
   const footer = page.getByRole("contentinfo");
-  const links = footer.getByRole("navigation", { name: "Developer footer" });
+  const links = footer.getByRole("navigation", { name: "Footer", exact: true });
   await expect(links.getByRole("link", { name: "Vehicle configuration" })).toHaveAttribute("href", "#product");
   const homeLinks = await links.getByRole("link").allTextContents();
 
@@ -217,6 +217,7 @@ test("the developer footer is shared and its links work from inside the portal",
     await expect(links.getByRole("link")).toHaveText(homeLinks);
     await expect(links.getByRole("link", { name: "Vehicle configuration" })).toHaveAttribute("href", "/developers#product");
     await expect(links.getByRole("link", { name: "Privacy policy" })).toHaveAttribute("href", "https://supercardash.com/legal/privacy");
+    await expect(links.getByRole("link", { name: "Financial privacy" })).toHaveAttribute("href", "https://supercardash.com/legal/financial-privacy");
   }
 
   const pilotLink = links.getByRole("link", { name: "Request a pilot" });
@@ -232,8 +233,14 @@ test("the developer footer is shared and its links work from inside the portal",
   await expect(page.locator("#product")).toBeInViewport();
 
   await page.goto("/");
-  await expect(footer.getByRole("navigation", { name: "Footer", exact: true })).toBeVisible();
-  await expect(links).toHaveCount(0);
+  await expect(footer).toHaveCount(1);
+  await expect(links.getByRole("link")).toHaveText(homeLinks);
+  await expect(links.getByRole("link", { name: "Vehicle configuration" })).toHaveAttribute("href", "https://developers.supercardash.com/#product");
+  await expect(links.getByRole("link", { name: "API console" })).toHaveAttribute("href", "https://developers.supercardash.com/playground?mode=api");
+  await expect(links.getByRole("link", { name: "Request a pilot" })).toHaveAttribute("href", "https://developers.supercardash.com/#pilot");
+  await links.getByRole("link", { name: "Financial privacy" }).click();
+  await expect(page).toHaveURL(/\/legal\/financial-privacy$/);
+  await expect(footer).toHaveCount(1);
 });
 
 test("an existing account can resume a developer deep link without signing in again", async ({ page }) => {
@@ -411,8 +418,8 @@ test("an authenticated retailer resolves a clarification in the same workspace a
     await page.screenshot({ path: info.outputPath("retailer-mobile.png"), animations: "disabled" });
     const footer = page.getByRole("contentinfo");
     await footer.scrollIntoViewIfNeeded();
-    await expect(footer.getByRole("navigation", { name: "Developer footer" })).toBeInViewport();
-    await expect(footer.locator(".home-footer-bottom").getByRole("link", { name: "Workspace" })).toBeVisible();
+    await expect(footer.getByRole("navigation", { name: "Footer", exact: true })).toBeInViewport();
+    await expect(footer.locator(".site-footer-bottom").getByRole("link", { name: "Workspace" })).toBeVisible();
   } finally {
     await db.enterpriseOrganization.deleteMany({ where: { memberships: { some: { userId: id } } } });
     await db.user.delete({ where: { id } });

@@ -88,7 +88,7 @@ export default function RootLayout({
         <div className="site-shell">
           <SiteHeaderSession />
           {children}
-          <SiteFooter />
+          <SiteFooter year={new Date().getFullYear()} />
         </div>
         <Analytics />
       </body>

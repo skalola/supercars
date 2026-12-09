@@ -8872,39 +8872,73 @@ canvas {
 }
 
 .site-footer {
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-  background:
-    linear-gradient(180deg, rgba(10, 10, 12, 0.96), rgba(3, 3, 4, 0.98)),
-    radial-gradient(circle at 50% 0%, rgba(226, 15, 27, 0.12), transparent 42%);
-  color: rgba(255, 255, 255, 0.72);
+  --footer-line: #3c4651;
+  --footer-muted: #b4bec8;
+  --footer-accent: #ff9699;
+  border-top: 1px solid var(--footer-line);
+  background: #14161d;
+  color: #f4f5f3;
+  padding-block: 1.7rem 1.1rem;
+  font: .85rem/1.55 system-ui, sans-serif;
 }
 
 .site-footer-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
-  max-width: 80rem;
+  width: min(100% - 2rem, 74rem);
   margin-inline: auto;
-  padding: 2rem clamp(1rem, 4vw, 2rem);
-  font-size: .875rem;
 }
+
 .site-footer-links {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .25rem 1rem;
+  gap: 1rem;
 }
-.site-footer-links a { display: flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
-@media (min-width: 52rem) {
-  .site-footer-layout { grid-template-columns: minmax(0, 1fr) minmax(0, auto); align-items: center; }
-  .site-footer-links { display: flex; flex-wrap: wrap; justify-content: end; }
+
+.site-footer h2 {
+  margin: 0;
+  font-size: .85rem;
+  font-weight: 750;
 }
-.site-footer a,
-.site-footer div {
-  color: rgba(255, 255, 255, 0.72);
+
+.site-footer a {
+  color: inherit;
+  text-underline-offset: .22em;
+}
+
+.site-footer-links a {
+  display: block;
+  color: var(--footer-muted);
+  margin-top: .36rem;
+  width: fit-content;
+  overflow-wrap: anywhere;
 }
 
 .site-footer a:hover {
-  color: #ffffff;
+  color: var(--footer-accent);
+}
+
+.site-footer a:focus-visible {
+  outline: 2px solid var(--footer-accent);
+  outline-offset: 4px;
+}
+
+.site-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .65rem;
+  padding-top: .9rem;
+  margin-top: 1.3rem;
+  border-top: 1px solid var(--footer-line);
+  color: var(--footer-muted);
+}
+
+@media (min-width: 550px) {
+  .site-footer-layout { width: min(100% - 3rem, 74rem); }
+  .site-footer-links { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+@media (min-width: 850px) {
+  .site-footer-layout { width: min(100% - 5rem, 74rem); }
 }
 
 .site-brand-lockup {

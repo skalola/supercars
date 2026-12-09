@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { DeveloperFooter } from "@/components/developers/DeveloperFooter";
 import { DeveloperInteractions } from "@/components/developers/DeveloperInteractions";
 import { DeveloperNav } from "@/components/developers/DeveloperNav";
+import { SiteFooter } from "@/components/site/SiteFooter";
 import { developerOrigin } from "./homepage-config";
 import "./portal.css";
 import "./homepage.css";
@@ -30,7 +30,7 @@ export default function DeveloperLayout({ children }: { children: ReactNode }) {
           {children}
         </div>
       </div>
-      <DeveloperFooter year={new Date().getFullYear()} />
+      <SiteFooter year={new Date().getFullYear()} developer />
     </DeveloperInteractions>
   );
 }
