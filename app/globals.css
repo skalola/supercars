@@ -3982,8 +3982,8 @@ canvas {
 .transaction-part-orders {
   display: grid;
   gap: 14px;
-  width: min(1480px, calc(100% - 32px));
-  margin: 24px auto 0;
+  width: min(1360px, 100%);
+  margin-inline: auto;
   padding: 18px;
   border: 1px solid rgba(255,255,255,.12);
   border-radius: 7px;
@@ -4053,7 +4053,7 @@ canvas {
   .part-order-workflow form > button, .part-order-workflow > button.is-danger { grid-column: auto; justify-self: stretch; }
   .part-order-actions { flex-direction: column; }
   .part-order-actions a { justify-content: center; }
-  .transaction-part-orders { width: calc(100% - 20px); padding: 14px; }
+  .transaction-part-orders { padding: 14px; }
   .transaction-part-order-list a { grid-template-columns: minmax(0, 1fr) auto; gap: 5px 12px; }
   .transaction-part-order-list span,
   .transaction-part-order-list small { grid-column: 1; }
@@ -13541,6 +13541,25 @@ canvas {
 
 .transaction-page-shell {
   gap: 18px;
+}
+
+.transaction-center-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 20px;
+}
+
+.transaction-center-header h1 {
+  line-height: 1.1;
+}
+
+.transaction-center-header p {
+  font-size: 14px;
+}
+
+.transaction-center-header .garage-primary-button {
+  flex: none;
 }
 
 .transaction-center-toolbar input::placeholder {

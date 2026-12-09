@@ -236,6 +236,61 @@ test("anonymous and other-member requests cannot read private owner data or open
   await expect(page.getByRole("heading", { name: "Edit Passport", exact: true })).toBeHidden();
 });
 
+test("signed-in marketplace orders appear inside the Transactions body", async ({ page }) => {
+  const prisma = fixtureDatabase();
+  const title = "E2E marketplace purchase";
+  const orderId = "e2e-transactions-page-order";
+  const listingId = "e2e-transactions-page-listing";
+
+  try {
+    await prisma.userPartOrder.create({
+      data: {
+        id: orderId,
+        buyer: { connect: { id: USERS.member.id } },
+        seller: { connect: { id: USERS.owner.id } },
+        listing: {
+          create: {
+            id: listingId,
+            sellerId: USERS.owner.id,
+            componentTypeId: "e2e-brake-pads",
+            title,
+            description: "Synthetic marketplace listing.",
+            condition: "USED",
+            priceCents: 15_000,
+            status: "SOLD",
+          },
+        },
+        itemAmountCents: 15_000,
+        platformFeeCents: 750,
+        totalAmountCents: 15_000,
+        connectedAccountId: "acct_e2e",
+        checkoutKey: orderId,
+        status: "PAID",
+      },
+    });
+
+    await signIn(page, USERS.member, "/transactions");
+    const banner = page.getByRole("banner");
+    const body = page.getByRole("main");
+    const heading = body.getByRole("heading", { level: 1 });
+    const order = body.getByRole("region", { name: "Part Transactions" }).getByRole("link", { name: new RegExp(title) });
+
+    await expect(order).toHaveAttribute("href", `/parts/orders/${orderId}`);
+    for (const width of [1280, 390]) {
+      await page.setViewportSize({ width, height: 850 });
+      const headerBounds = (await banner.boundingBox())!;
+      const headingBounds = (await heading.boundingBox())!;
+      const orderBounds = (await order.boundingBox())!;
+      expect(headingBounds.y).toBeGreaterThanOrEqual(headerBounds.y + headerBounds.height);
+      expect(orderBounds.y).toBeGreaterThan(headingBounds.y + headingBounds.height);
+    }
+  } finally {
+    await prisma.userPartOrder.deleteMany({ where: { id: orderId } });
+    await prisma.userPartListing.deleteMany({ where: { id: listingId } });
+    await prisma.$disconnect();
+  }
+});
+
 test("a new vehicle owner cannot inherit the previous owner's private documents", async ({ page }) => {
   const prisma = fixtureDatabase();
   try {

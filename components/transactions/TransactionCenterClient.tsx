@@ -63,7 +63,6 @@ export interface TransactionCenterItem {
 }
 
 interface TransactionCenterClientProps {
-  userId?: string;
   transactions: TransactionCenterItem[];
   activeTab: FilterCategory;
   searchQuery: string;
@@ -86,7 +85,6 @@ const tabs: Array<{ id: FilterCategory; label: string }> = [
 ];
 
 export function TransactionCenterClient({
-  userId,
   transactions,
   activeTab,
   searchQuery,
@@ -108,20 +106,7 @@ export function TransactionCenterClient({
   }
 
   return (
-    <main className="garage-page-shell transaction-page-shell">
-      <section className="garage-page-header transaction-center-header" style={styles.header}>
-        <div>
-          <div className="garage-page-eyebrow">Transactions</div>
-          <h1 style={styles.title}>Your SUPERCAR DASH Requests</h1>
-          <p style={styles.subtitle}>Purchases, service bookings, insurance quotes, and transport requests in one place.</p>
-        </div>
-        {!userId && (
-          <Link href="/login" className="garage-primary-button" style={styles.primaryAction}>
-            Sign in
-          </Link>
-        )}
-      </section>
-
+    <>
       <section className="transaction-summary-grid" style={styles.summaryGrid} aria-label="Transaction summary">
         <SummaryStat label="Total" value={summary.total.toLocaleString()} />
         <SummaryStat label="Active" value={summary.active.toLocaleString()} tone="blue" />
@@ -178,7 +163,7 @@ export function TransactionCenterClient({
           ))}
         </section>
       )}
-    </main>
+    </>
   );
 }
 
@@ -340,32 +325,12 @@ function toneColor(tone?: "blue" | "green" | "red"): string {
 const styles: Record<string, React.CSSProperties> = {
   container: {
   },
-  header: {
-    display: "flex",
-    justifyContent: "space-between",
-    gap: "20px",
-    alignItems: "flex-start",
-  },
   eyebrow: {
     fontSize: "12px",
     fontWeight: 800,
     color: "#64748B",
     textTransform: "uppercase",
     letterSpacing: "0.06em",
-  },
-  title: {
-    lineHeight: 1.1,
-    margin: "8px 0 0",
-  },
-  subtitle: {
-    fontSize: "14px",
-    maxWidth: "680px",
-    color: "rgba(255, 255, 255, 0.66)",
-    lineHeight: 1.65,
-    margin: "14px 0 0",
-  },
-  primaryAction: {
-    flex: "0 0 auto",
   },
   secondaryAction: {
     display: "inline-flex",

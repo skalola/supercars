@@ -1,4 +1,3 @@
-import React from "react";
 import { auth } from "@/auth";
 import {
   getUserFulfillmentSummary,
@@ -126,7 +125,20 @@ export default async function TransactionsPage({
   });
 
   return (
-    <>
+    <main className="garage-page-shell transaction-page-shell">
+      <header className="garage-page-header transaction-center-header">
+        <div>
+          <div className="garage-page-eyebrow">Transactions</div>
+          <h1>Your SUPERCAR DASH Requests</h1>
+          <p>Purchases, service bookings, insurance quotes, and transport requests in one place.</p>
+        </div>
+        {!userId && (
+          <Link href="/login" className="garage-primary-button">
+            Sign in
+          </Link>
+        )}
+      </header>
+
       {userId && partOrders.length ? (
         <section className="transaction-part-orders" aria-labelledby="part-order-history-title">
           <div><span>Garage Marketplace</span><h2 id="part-order-history-title">Part Transactions</h2></div>
@@ -148,7 +160,6 @@ export default async function TransactionsPage({
         </section>
       ) : null}
       <TransactionCenterClient
-        userId={userId}
         transactions={items}
         activeTab={category}
         searchQuery={search || ""}
@@ -161,7 +172,7 @@ export default async function TransactionsPage({
         preserveParams={{ tab: category, q: search }}
         ariaLabel="Transaction pages"
       />
-    </>
+    </main>
   );
 }
 
