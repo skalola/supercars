@@ -375,3 +375,21 @@
 .enterprise-solution-preview .enterprise-record > div {
   display: flex; align-items: baseline; justify-content: space-between; gap: .5rem 1.25rem; flex-wrap: wrap;
 }
+
+.commerce-platform-name { margin-bottom: .75rem; }
+.commerce-polish .home-section { padding-block: clamp(2.4rem, 4vw, 3.8rem); }
+.commerce-polish .home-section-heading { margin-bottom: 1.25rem; }
+.pilot-workspace-status { display: grid; gap: .2rem; }
+.pilot-workspace-status span { color: var(--home-muted); font-size: .8rem; }
+.pilot-candidates section { padding-block: .65rem; }
+.pilot-candidates h4 { margin: 0; font-size: .9rem; }
+.pilot-candidates .pilot-list li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.pilot-candidates .pilot-list strong { overflow-wrap: anywhere; }
+.configuration-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.enterprise-method { border-block: 1px solid var(--home-line); margin-top: 1rem; padding: .85rem 0; }
+.enterprise-method h3, .enterprise-method p { margin: 0; }
+.enterprise-method p { color: var(--home-muted); margin-top: .35rem; }
+.commerce-pilot .pilot-scope { flex: 1 0 100%; }
+@media (min-width: 760px) {
+  .commerce-pilot .pilot-scope { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+}
