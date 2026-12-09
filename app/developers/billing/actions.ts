@@ -1,13 +1,15 @@
 "use server";
 
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { loginHref } from "@/lib/auth/return-to";
+import { getSharedSessionCookie } from "@/lib/auth/session-config";
 import { DEVELOPER_ORIGIN, isDeveloperHostname } from "@/lib/developer-host";
-import { openAgentBillingPortal, scheduleAgentUpgrade, startAgentCheckout } from "@/lib/enterprise/agent-billing";
+import { canPurchaseAgentPlan, getAgentBillingAccount, openAgentBillingPortal, scheduleAgentUpgrade, startAgentCheckout } from "@/lib/enterprise/agent-billing";
+import { agentCheckoutEnabled } from "@/lib/enterprise/agent-billing-stripe";
 import { reportServerError } from "@/lib/observability/error-reporting";
-import { agentBillingPath, findAgentPilotPlan, type AgentPilotPlan } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
+import { agentBillingPath, agentCheckoutIntentCookie, agentCheckoutPath, findAgentPilotPlan, type AgentPilotPlan } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
 
 async function billingReturnUrl() {
   const host = (await headers()).get("host")?.toLowerCase() ?? "";
@@ -32,21 +34,51 @@ export async function changeAgentPlan(form: FormData) {
   if (!plan) redirect(agentBillingPath());
   const user = (await auth())?.user;
   if (!user?.id || !user.email) redirect(loginHref(agentBillingPath(plan)));
-  const action = form.get("intent");
-  let destination: string | null;
+  let destination: string;
   try {
-    if (action === "upgrade") {
-      await scheduleAgentUpgrade(user.id, plan);
-      destination = billingStatus("upgrade-scheduled");
-    } else if (action === "checkout") {
-      destination = await startAgentCheckout({ id: user.id, email: user.email }, plan, await billingReturnUrl());
-    } else {
-      destination = billingStatus("unavailable", plan);
-    }
+    await scheduleAgentUpgrade(user.id, plan);
+    destination = billingStatus("upgrade-scheduled");
   } catch (error) {
     reportServerError(error, { route: "/developers/billing" });
     destination = billingStatus("unavailable", plan);
   }
+  redirect(destination);
+}
+
+export async function openAgentCheckout(_previous: { error: string } | null, form: FormData) {
+  const plan = findAgentPilotPlan(form.get("plan"));
+  if (!plan) return { error: "Choose a valid plan to continue." };
+  if (!agentCheckoutEnabled()) return { error: "Online checkout is currently unavailable." };
+
+  const cookieStore = await cookies();
+  const resuming = form.get("resume") === "yes";
+  if (resuming && cookieStore.get(agentCheckoutIntentCookie)?.value !== plan.id) {
+    return { error: "This checkout request expired. Choose a plan again from pricing." };
+  }
+  const cookieOptions = getSharedSessionCookie(process.env)?.options ?? { httpOnly: true, sameSite: "lax" as const, path: "/" };
+  const user = (await auth())?.user;
+  if (!user?.id) {
+    cookieStore.set(agentCheckoutIntentCookie, plan.id, { ...cookieOptions, maxAge: 900 });
+    redirect(loginHref(agentCheckoutPath(plan)));
+  }
+  if (!user.email) return { error: "Add an email address to your account to continue to Stripe." };
+
+  let destination: string | null;
+  try {
+    const account = await getAgentBillingAccount(user.id);
+    if (account.pending) {
+      destination = agentBillingPath(plan);
+    } else {
+      if (!canPurchaseAgentPlan(account.workspace?.id)) {
+        return { error: "Your workspace needs company-data approval before checkout. Request a pilot to get started." };
+      }
+      destination = await startAgentCheckout({ id: user.id, email: user.email }, plan, await billingReturnUrl());
+    }
+  } catch (error) {
+    reportServerError(error, { route: "/developers/checkout" });
+    return { error: "Stripe Checkout couldn’t open. Try again in a moment." };
+  }
+  if (cookieStore.has(agentCheckoutIntentCookie)) cookieStore.set(agentCheckoutIntentCookie, "", { ...cookieOptions, maxAge: 0 });
   redirect(destination ?? billingStatus("checkout-return"));
 }
 

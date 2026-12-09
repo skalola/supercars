@@ -92,3 +92,6 @@
 .billingPlan[data-selected="true"] { border-color: #ed5461; }
 .checkoutReview form { margin-top: .4rem; }
 @media (max-width: 720px) { .billingOverview, .billingPlans { grid-template-columns: minmax(0, 1fr); } }
+
+.agentCheckout { display: grid; justify-items: start; gap: .45rem; }
+.agentCheckout p { margin: 0; }

@@ -156,7 +156,7 @@
 .commerce-tiers .commerce-plan-rate { color: #fff; font-size: .9rem; }
 .commerce-pricing-note { color: var(--home-muted); }
 .commerce-pricing-note a { color: #fff; text-decoration: underline; text-underline-offset: .2em; }
-.commerce-tiers .home-button { margin-top: auto; }
+.commerce-tiers > li > :is(.home-button, form) { margin-top: auto; }
 .commerce-api-workbench { grid-template-columns: minmax(0,1fr); }
 .commerce-api-workbench form > p { padding-block: .33rem; }
 .commerce-api-workbench form label { gap: .35rem; }
