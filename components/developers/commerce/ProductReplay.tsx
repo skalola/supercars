@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import { fitmentFixture } from "@/app/developers/homepage-config";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { BuildSheetPanel } from "@/components/vehicle-workspace/BuildSheetPanel";
 import { MaintenancePanel } from "@/components/vehicle-workspace/MaintenancePanel";
@@ -9,7 +11,7 @@ import { CategoryLineIcon } from "@/components/parts/storefront/CategoryLineIcon
 import { getMaintenanceHealth, getMaintenanceSummary } from "@/modules/maintenance/domain/maintenance-health";
 import { projectServiceRecordRows, type ServiceRecordSource } from "@/modules/service-intelligence/presentation/service-records";
 import { buildPilotCase, miles, pilotRequirementLabel, pilotVehicles } from "./pilot-workflow";
-import { AgentConversation, AgentProductScene, OverviewReplay, useAgentScene } from "./AgentConversation";
+import { AgentConversation, AgentProductScene, useAgentScene } from "./AgentConversation";
 import { ConfigurationExplorer } from "./VehicleDiagrams";
 
 const car = pilotVehicles[0];
@@ -24,7 +26,7 @@ const sampleTotal = sampleSolution.basket?.total;
 const currency = sampleTotal?.currency ?? "USD";
 const formatMoney = (minor: number) => new Intl.NumberFormat("en-US", { style: "currency", currency }).format(minor / 100);
 
-export const sampleSubtotal = sampleTotal ? formatMoney(sampleTotal.amountMinor) : "Pricing pending";
+const sampleSubtotal = sampleTotal ? formatMoney(sampleTotal.amountMinor) : "Pricing pending";
 
 type Configuration = "factory" | "unknown" | "conversion";
 type ReplayState = {
@@ -66,26 +68,28 @@ export function ProductReplay({ children }: { children: ReactNode }) {
   }}>{children}</ReplayContext.Provider>;
 }
 
-export function WorkspaceOverview() {
-  return <OverviewReplay subtotal={sampleSubtotal} />;
-}
-
 export function VehicleReplay() {
   const [buildOverride, setShowBuild] = useState<boolean>();
   const { configuration, changeConfiguration } = useContext(ReplayContext);
   const { hasEvent } = useAgentScene();
   const showBuild = buildOverride ?? hasEvent("records");
   return <div className="product-replay" data-evidence-active={hasEvent("vehicle")}>
-    <PassportCard view={{ title: "Vehicle Passport", status: "Sample record", logoUrl: null, source: null, fields: [
-      { label: "Vehicle", value: car.label }, { label: "Identity", value: "Sample vehicle 458" },
+    <div className="agent-vehicle-passport">
+      <Image src="/images/models/ferrari/458-italia/hero.jpg" alt="Red Ferrari 458 Italia" width={360} height={240} sizes="(max-width: 650px) 90vw, 260px" />
+      <PassportCard view={{ title: "Vehicle Passport", status: "Sample record", logoUrl: null, source: null, fields: [
+      { label: "Vehicle", value: car.label }, { label: "Sample VIN", value: fitmentFixture.vehicle.vinLabel },
       { label: "Odometer", value: miles(car.mileage) }, { label: "Factory record", value: "Carbon-ceramic front brakes" },
     ] }} />
+    </div>
     <div className="commerce-controls" role="group" aria-label="Vehicle record view">
       <button type="button" aria-pressed={!showBuild} onClick={() => setShowBuild(false)}>Configuration</button>
       <button type="button" aria-pressed={showBuild} onClick={() => setShowBuild(true)}>Recorded modifications</button>
     </div>
     {showBuild ? <BuildSheetPanel rows={[{ id: "factory-brakes", categoryLabel: "Brakes", partLabel: "Factory carbon-ceramic package", detailLabel: "Verified in sample inspection · no conversion recorded", source: "MANUAL" }]} performance={{ stockHorsepowerLabel: "Unavailable", stockTorqueLabel: "Unavailable", currentHorsepowerLabel: "Unavailable", currentTorqueLabel: "Unavailable", horsepowerGainLabel: null, torqueGainLabel: null }} /> : <ConfigurationExplorer initialRevision={configuration === "conversion" ? 1 : 0} onRevisionChange={revision => changeConfiguration(revision === 0 ? "factory" : revision === 1 ? "conversion" : "unknown")} />}
-    <p className="commerce-note">The VIN describes the factory build. Recorded service and installations establish the current configuration.</p>
+    <div className="home-actions">
+      <a className="home-button home-secondary" href="#brain" data-cta="vehicle_history">View service history</a>
+      <a className="home-button home-secondary" href="#capabilities" data-cta="vehicle_maintenance">Check maintenance</a>
+    </div>
   </div>;
 }
 
@@ -103,7 +107,10 @@ export function MaintenanceReplay() {
       <MaintenancePanel {...due} serviceName={maintenanceRule.serviceName} description="Sample maintenance schedule · 5,000-mile interval" health={getMaintenanceHealth(car.mileage, [maintenanceRule], sampleHistory)} />}
     <div className="product-replay-bar" data-evidence-active={hasEvent("recommendation")}>
       <div><strong>Front pads and rotors</strong><small>Technician-confirmed sample repair</small></div>
-      <a className="home-button home-secondary" href="#ecosystem" data-cta="maintenance_booking_replay">See booking preparation</a>
+      <div className="agent-next-actions">
+        <a className="home-button home-secondary" href="#repair" data-cta="maintenance_repair_replay">View repair details</a>
+        <a className="home-button home-secondary" href="#ecosystem" data-cta="maintenance_booking_replay">See booking preparation</a>
+      </div>
     </div>
   </div>;
 }
@@ -112,7 +119,7 @@ export function RepairReplay() {
   const { hasEvent } = useAgentScene();
   return <div className="commerce-board product-replay" data-evidence-active={hasEvent("components")}>
     <div className="commerce-board-label"><span><i /> Technician-confirmed job · {car.model}</span><span>SAMPLE REPAIR</span></div>
-    <h3>Front pads and rotors</h3>
+    <h3 className="agent-repair-title"><CategoryLineIcon slug="brakes" /> Front pads and rotors</h3>
     <ul className="pilot-list" aria-label="Repair requirements">
       {sampleSolution.requirements.map(item => <li key={item.component}>
         <strong>{item.requiredUnits ? `${item.requiredUnits} × ` : ""}{pilotRequirementLabel(item.component)}</strong>
@@ -134,6 +141,16 @@ export function BookingAgentScene() {
   return <AgentProductScene scene={configuration === "factory" ? "booking" : "bookingHold"}><BookingReplay /></AgentProductScene>;
 }
 
+function SampleCartLines() {
+  return <ul className="pilot-list agent-cart-lines" aria-label="Sample cart items">
+    {sampleSolution.basket?.lines.map(line => <li key={line.reference}>
+      <div><strong>{pilotRequirementLabel(line.component)}</strong><small>{line.reference} · {line.units} required</small></div>
+      <span>{line.packagesNeeded} pack{line.packagesNeeded === 1 ? "" : "s"} · {line.packagePriceMinor == null ? "Price pending" : formatMoney(line.packagePriceMinor) + " each"}</span>
+      <strong>{line.linePriceMinor == null ? "Pending" : formatMoney(line.linePriceMinor)}</strong>
+    </li>)}
+  </ul>;
+}
+
 export function PartsReplay() {
   const { configuration, changeConfiguration, cart, quote, addCart, prepareQuote } = useContext(ReplayContext);
   const { hasEvent } = useAgentScene();
@@ -153,18 +170,20 @@ export function PartsReplay() {
           <div><strong>{item.requiredUnits ? `${item.requiredUnits} × ` : ""}{pilotRequirementLabel(item.component)}</strong>
             <small>{supported && candidate ? candidate.reference : "Application to confirm"}</small></div>
           <span>{supported && candidate ? "Sample fitment supported" : item.relationship === "OPTIONAL" ? "Check if required" : "Needs evidence"}
-            {supported && candidate?.commerce.packagePriceMinor != null && <small>{formatMoney(candidate.commerce.packagePriceMinor)} / sample pack</small>}
+            {supported && candidate?.commerce.packagePriceMinor != null && <small>{formatMoney(candidate.commerce.packagePriceMinor)} / sample pack{candidate.commerce.packagesAvailable !== null && ` · ${candidate.commerce.packagesAvailable} in sample stock`}</small>}
           </span>
         </li>;
       })}
     </ul>
     <p className="commerce-note" aria-live="polite">{supported ? "Factory equipment record and sample catalog agree. Supplier offers and pricing need confirmation." : configuration === "unknown" ? "Which brake package is installed?" : "Supplier application required for the conversion."}</p>
+    {cart && <SampleCartLines />}
     <div className="product-replay-bar" data-evidence-active={cart} role="status">
       <div><strong>{cart ? sampleSubtotal : "Sample cart pending"}</strong><small>{quote ? "Draft parts quote · final pricing pending" : "Parts subtotal · labor and tax excluded"}</small></div>
     </div>
     <div className="home-actions">
       <button type="button" className="home-button home-primary" disabled={!supported || cart} onClick={addCart}>{cart ? "Sample cart added" : "Add to sample cart"}</button>
       <button type="button" className="home-button home-secondary" disabled={!supported || quote} onClick={prepareQuote}>{quote ? "Sample quote prepared" : "Prepare sample quote"}</button>
+      {cart && <a className="home-button home-secondary" href="#ecosystem" data-cta="cart_find_shop">Find a service shop</a>}
       <a className="home-button home-secondary" href="https://supercardash.com/parts?make=ferrari&model=458-italia" data-cta="demo_public_catalog">Browse live offers</a>
     </div>
   </div>;
@@ -178,10 +197,7 @@ export function BookingReplay() {
     <div className="product-replay-booking">
       <section>
         <h3>Parts cart</h3>
-        {cart ? <ul className="pilot-list" aria-label="Cart items">{sampleSolution.basket?.lines.map(line => <li key={line.component}>
-          <strong>{line.packagesNeeded} × {pilotRequirementLabel(line.component)}</strong>
-          <span>{line.linePriceMinor !== null ? formatMoney(line.linePriceMinor) : "Price pending"} · sample stock</span>
-        </li>)}</ul> : <p>Add the brake basket to see the sample cart.</p>}
+        {cart ? <SampleCartLines /> : <p>Add the brake basket to see the sample cart.</p>}
         <p><strong>{cart ? sampleSubtotal : "Pending"}</strong> sample parts subtotal</p>
         <small>Labor, taxes and final total pending shop review.</small>
       </section>
@@ -191,6 +207,7 @@ export function BookingReplay() {
         <p>{cart && hasEvent("shop") ? "Sample brake specialist selected" : "Sample service team"} · New York demo location · availability unconfirmed.</p>
         <button className="home-button home-secondary" type="button" disabled={!cart || shopDraft} onClick={prepareShop}>Prepare shop review</button>
         <p className="commerce-note" role="status">{shopDraft ? "Draft prepared for review in this replay. No request sent." : "Appointment requires shop confirmation."}</p>
+        {shopDraft && <a className="home-button home-secondary" href="#brain" data-cta="booking_past_records">View past service records</a>}
       </section>
     </div>
   </div>;
@@ -207,7 +224,8 @@ export function HistoryReplay() {
         <small>{reviewed ? "Later fitment checks can account for the reviewed replacement." : "A draft appointment does not establish completed service."}</small></div>
       <button className="home-button home-secondary" type="button" aria-pressed={reviewed} onClick={() => setReviewed(!reviewed)}>Replay technician sign-off</button>
     </div>
-    <p className="commerce-note" aria-live="polite">Sample records only. Access and retention depend on record and workspace permissions.</p>
+    <a className="home-button home-secondary" href="#capabilities" data-cta="history_next_service">Check the next service</a>
+    <p className="commerce-note">Sample records only. Access and retention depend on record and workspace permissions.</p>
   </div>;
 }
 
