@@ -57,6 +57,8 @@ test("developer console projections never select credential hashes or owner data
 
 test("playground calls the actual commercial endpoint without persisting the key", () => {
   const source = readFileSync(resolve("components/developers/IntelligencePlayground.tsx"), "utf8");
-  assert.match(source, /fetch\("\/api\/v1\/vehicles\/resolve"/);
+  const examples = readFileSync(resolve("components/developers/commerce/playground-examples.ts"), "utf8");
+  assert.match(examples, /endpoint: "\/api\/v1\/vehicles\/resolve"/);
+  assert.match(source, /fetch\(endpoint, \{ method: "POST"/);
   assert.doesNotMatch(source, /localStorage|sessionStorage|document\.cookie/);
 });
