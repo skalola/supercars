@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { DeveloperFooter } from "@/components/developers/DeveloperFooter";
+import { DeveloperInteractions } from "@/components/developers/DeveloperInteractions";
 import { DeveloperNav } from "@/components/developers/DeveloperNav";
 import { developerOrigin } from "./homepage-config";
 import "./portal.css";
@@ -20,5 +22,13 @@ export const metadata: Metadata = {
 };
 
 export default function DeveloperLayout({ children }: { children: ReactNode }) {
-  return <section className="developer-shell"><DeveloperNav />{children}</section>;
+  return (
+    <DeveloperInteractions>
+      <div className="developer-layout-content">
+        <DeveloperNav />
+        {children}
+      </div>
+      <DeveloperFooter year={new Date().getFullYear()} />
+    </DeveloperInteractions>
+  );
 }

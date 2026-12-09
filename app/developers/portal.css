@@ -50,9 +50,11 @@
 .developer-vehicle-fields label { margin: 0; }
 .developer-import-preview hr { border: 0; border-top: 1px solid var(--dev-line); margin: 1.5rem 0; }
 
-.site-shell:has(> .developer-shell) > .site-header,
-.site-shell:has(.developer-assistant) > .site-footer { display: none; }
-.developer-shell:has(> .developer-assistant) {
+.site-shell:has(> .developer-shell) > :is(.site-header, .site-footer) { display: none; }
+.developer-shell { display: flex; flex-direction: column; }
+.developer-layout-content { flex: 1; }
+.developer-layout-content:has(> .developer-assistant) {
+  flex: none;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   height: 100dvh;

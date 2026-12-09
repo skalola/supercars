@@ -3,9 +3,7 @@ import { loginHref } from "@/lib/auth/return-to";
 import { getSessionNavigationContext } from "@/lib/auth/session-context";
 import { Suspense } from "react";
 import { auth } from "@/auth";
-import { HomeInteractions } from "@/components/developers/homepage/HomeInteractions";
 import { DeveloperAccountNavigation } from "@/components/developers/DeveloperAccountNavigation";
-import { DeveloperAccountLink } from "@/components/developers/homepage/DeveloperAccountLink";
 import { FitmentTrace } from "@/components/developers/homepage/FitmentTrace";
 import { UseCases } from "@/components/developers/homepage/UseCases";
 import { Benchmarks } from "@/components/developers/homepage/Benchmarks";
@@ -22,14 +20,6 @@ import { commerceSteps } from "@/components/developers/commerce/pilot-workflow";
 
 type Search = Promise<{ plan?: string | string[]; sample?: string | string[] }>;
 const supportLink = `mailto:${contactEmail}`;
-const footerLinks = [
-  ["Product", [["Vehicle configuration", "#product"], ["Benchmarks", "#benchmarks"], ["Guided pilot", "#integration"], ["API console", "/developers/playground?mode=api"], ["Workspace", "/developers/console"], ["API docs", "/developers/docs"]]],
-  ["Company", [["SupercarDash", "https://supercardash.com"], ["Use cases", "#use-cases"]]],
-  ["Security", [["Model card and oversight", "#model-card"], ["Knowledge verification", "#brain"]]],
-  ["Legal", [["Privacy policy", "https://supercardash.com/legal/privacy"], ["Terms of use", "https://supercardash.com/legal/terms"]]],
-  ["Contact", [["Request a pilot", "#pilot"], ["Email our team", supportLink]]],
-] as const;
-
 function FlowHeading({ index }: { index: number }) {
   const { title, subtitle } = commerceSteps[index];
   return <header className="home-section-heading commerce-flow-heading">
@@ -74,7 +64,7 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
   const sandboxPath = enterprisePilotPath(findAgentPilotPlan("good"));
   const signupHref = signedIn ? sandboxPath : loginHref(sandboxPath, true);
   return (
-    <HomeInteractions>
+    <div className="developer-home">
       <a className="home-skip" href="#developer-content">Skip to content</a>
       <header className="home-header">
         <div className="home-container home-header-inner">
@@ -219,19 +209,6 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
           </div>
         </section>
       </main>
-      <footer className="home-footer">
-        <div className="home-container">
-          <nav aria-label="Developer footer" className="home-footer-grid">
-            {footerLinks.map(([group, links]) => (
-              <div key={group}>
-                <h2>{group}</h2>
-                {links.map(([label, href]) => <a key={label} href={href} data-pilot={href === "#pilot" ? "" : undefined} data-cta={`footer_${label.toLowerCase().replaceAll(" ", "_")}`}>{label}</a>)}
-              </div>
-            ))}
-          </nav>
-          <div className="home-footer-bottom"><span>© {new Date().getFullYear()} Smartware Labs d/b/a SupercarDash</span><DeveloperAccountLink signedIn={signedIn} /></div>
-        </div>
-      </footer>
-    </HomeInteractions>
+    </div>
   );
 }

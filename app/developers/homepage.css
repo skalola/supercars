@@ -1,14 +1,14 @@
-.developer-shell:has(> .developer-home) > .developer-nav,
-.site-shell:has(.developer-home) > .site-footer { display: none; }
+.developer-shell {
+  --home-bg: #101317;
+  --home-panel: #161b21;
+  --home-line: #3c4651;
+  --home-text: #f4f5f3;
+  --home-muted: #b4bec8;
+  --home-accent: #ff9699;
+  --home-green: #9ce7bc;
+}
 
 .developer-home {
-  --home-bg: #101217;
-  --home-panel: #191c24;
-  --home-line: #383e4b;
-  --home-text: #f7f8fb;
-  --home-muted: #b8c0cf;
-  --home-accent: #ff8f98;
-  --home-green: #9ce7bc;
   background: var(--home-bg);
   color: var(--home-text);
   font: 1rem/1.55 system-ui, sans-serif;
@@ -16,12 +16,12 @@
 
 .developer-home :is(h1, h2, h3, p, figure, dl, dd, ol) { margin: 0; }
 .developer-home :is(h1, h2, h3) { color: var(--home-text); }
-.developer-home a { color: inherit; text-underline-offset: .22em; }
-.developer-home a:hover { color: var(--home-accent); }
+.developer-home a, .home-footer a { color: inherit; text-underline-offset: .22em; }
+.developer-home a:hover, .home-footer a:hover { color: var(--home-accent); }
 .developer-home [hidden] { display: none !important; }
 .developer-home :is([id], .home-anchor) { scroll-margin-top: 8rem; }
-.developer-home :is(button, a, input, select, summary, pre):focus-visible { outline: 2px solid var(--home-accent); outline-offset: 4px; }
-.developer-home .home-container { margin-inline: auto; }
+:is(.developer-home, .home-footer, .home-dialog) :is(button, a, input, select, summary, pre):focus-visible { outline: 2px solid var(--home-accent); outline-offset: 4px; }
+.developer-home .home-container, .home-footer .home-container { margin-inline: auto; }
 .home-container { width: min(100% - 2rem, 74rem); }
 .home-skip { position: fixed; inset: .5rem auto auto .5rem; transform: translateY(-150%); background: var(--home-panel); padding: .6rem 1rem; z-index: 80; }
 .home-skip:focus { transform: none; }
@@ -141,15 +141,16 @@
 .home-final { text-align: center; padding-block: clamp(3.2rem, 8vw, 7rem); }
 .home-final h2 { margin: .6rem auto 1.15rem; max-width: 24ch; }
 .home-final .home-actions { justify-content: center; }
-.home-footer { border-top: 1px solid var(--home-line); background: #14161d; padding-block: 1.7rem 1.1rem; font-size: .85rem; }
+.home-footer { border-top: 1px solid var(--home-line); background: #14161d; color: var(--home-text); padding-block: 1.7rem 1.1rem; font: .85rem/1.55 system-ui, sans-serif; }
 .home-footer-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
-.home-footer h2 { font-size: .85rem; font-weight: 750; }
+.home-footer h2 { margin: 0; font-size: .85rem; font-weight: 750; }
 .home-footer-grid a { display: block; color: var(--home-muted); margin-top: .36rem; width: fit-content; }
 .home-footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .65rem; padding-top: .9rem; margin-top: 1.3rem; border-top: 1px solid var(--home-line); color: var(--home-muted); }
-.home-dialog { position: fixed; inset: 0; margin: auto; width: min(38rem,calc(100% - 1.4rem)); max-height: calc(100dvh - 2rem); overflow: auto; padding: 0; border: 1px solid #687082; border-radius: .75rem; color: var(--home-text); background: var(--home-panel); }
+.home-dialog { position: fixed; inset: 0; margin: auto; width: min(38rem,calc(100% - 1.4rem)); max-height: calc(100dvh - 2rem); overflow: auto; padding: 0; border: 1px solid #687082; border-radius: .75rem; color: var(--home-text); background: var(--home-panel); font: 1rem/1.55 system-ui, sans-serif; }
 .home-dialog::backdrop { background: #0a0b0ed9; }
 .home-dialog-inner { position: relative; padding: clamp(1rem, 3vw, 1.6rem); }
-.home-dialog h2 { font-size: 1.75rem; line-height: 1.18; padding-right: 2.6rem; }
+.home-dialog h2 { margin: 0; font-size: 1.75rem; line-height: 1.18; padding-right: 2.6rem; }
+.home-dialog h3 { margin: 0; }
 .home-dialog p { color: var(--home-muted); margin-block: .45rem .85rem; }
 .home-dialog [role=alert] { color: #ffd6a6; }
 .home-close { position: absolute; top: .55rem; right: .55rem; width: 44px; height: 44px; background: #252a35; color: var(--home-text); border: 1px solid #5e6678; border-radius: .4rem; font-size: 1.45rem; cursor: pointer; }

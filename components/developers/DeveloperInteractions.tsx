@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import { contactEmail, useCases } from "@/app/developers/homepage-config";
 import { sendPilotRequest } from "@/app/developers/homepage-actions";
 
-export function HomeInteractions({ children }: { children: ReactNode }) {
+export function DeveloperInteractions({ children }: { children: ReactNode }) {
   const scope = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
@@ -54,7 +54,7 @@ export function HomeInteractions({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="developer-home" ref={scope} onClick={handleClick}>
+    <div className="developer-shell" ref={scope} onClick={handleClick}>
       {children}
       <dialog ref={dialog} className="home-dialog" aria-labelledby="pilot-form-title" onCancel={(event) => { if (pending) event.preventDefault(); }} onClose={() => opener.current?.focus()}>
         <div className="home-dialog-inner">

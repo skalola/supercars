@@ -124,6 +124,39 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
   });
 }
 
+test("the developer footer is shared and its links work from inside the portal", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/developers");
+  const footer = page.getByRole("contentinfo");
+  const links = footer.getByRole("navigation", { name: "Developer footer" });
+  await expect(links.getByRole("link", { name: "Vehicle configuration" })).toHaveAttribute("href", "#product");
+  const homeLinks = await links.getByRole("link").allTextContents();
+
+  for (const route of ["assistant", "console", "docs"]) {
+    await page.goto(`/developers/${route}`);
+    await expect(footer).toHaveCount(1);
+    await expect(links.getByRole("link")).toHaveText(homeLinks);
+    await expect(links.getByRole("link", { name: "Vehicle configuration" })).toHaveAttribute("href", "/developers#product");
+    await expect(links.getByRole("link", { name: "Privacy policy" })).toHaveAttribute("href", "https://supercardash.com/legal/privacy");
+  }
+
+  const pilotLink = links.getByRole("link", { name: "Request a pilot" });
+  await pilotLink.click();
+  const dialog = page.getByRole("dialog", { name: "Request a pilot" });
+  await expect(dialog).toBeVisible();
+  await expect(page).toHaveURL(/\/developers\/docs$/);
+  await dialog.getByRole("button", { name: "Close pilot request" }).click();
+  await expect(pilotLink).toBeFocused();
+
+  await links.getByRole("link", { name: "Vehicle configuration" }).click();
+  await expect(page).toHaveURL(/\/developers#product$/);
+  await expect(page.locator("#product")).toBeInViewport();
+
+  await page.goto("/");
+  await expect(footer.getByRole("navigation", { name: "Footer", exact: true })).toBeVisible();
+  await expect(links).toHaveCount(0);
+});
+
 test("an existing account can resume a developer deep link without signing in again", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 760 });
   await page.goto("/developers");
@@ -297,6 +330,10 @@ test("an authenticated retailer resolves a clarification in the same workspace a
     if (await jump.isVisible()) await jump.click();
     await expect(send).toBeInViewport();
     await page.screenshot({ path: info.outputPath("retailer-mobile.png"), animations: "disabled" });
+    const footer = page.getByRole("contentinfo");
+    await footer.scrollIntoViewIfNeeded();
+    await expect(footer.getByRole("navigation", { name: "Developer footer" })).toBeInViewport();
+    await expect(footer.locator(".home-footer-bottom").getByRole("link", { name: "Workspace" })).toBeVisible();
   } finally {
     await db.enterpriseOrganization.deleteMany({ where: { memberships: { some: { userId: id } } } });
     await db.user.delete({ where: { id } });
