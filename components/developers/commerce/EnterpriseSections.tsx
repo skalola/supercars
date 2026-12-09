@@ -1,8 +1,8 @@
 const audiences = [
-  { label: "Parts retailers", benefit: "Find the right parts.", mark: "□" },
-  { label: "Repair shops", benefit: "Receive better-prepared jobs.", mark: "⚙" },
-  { label: "Dealerships", benefit: "Connect service and parts demand.", mark: "▥" },
-  { label: "Automotive platforms", benefit: "Integrate the vehicle lifecycle.", mark: "‹/›" },
+  { label: "Parts retailers", benefit: "Help customers find the right parts.", mark: "□" },
+  { label: "Repair shops", benefit: "Receive better-prepared service jobs.", mark: "⚙" },
+  { label: "Dealerships", benefit: "Connect vehicle history with service and parts.", mark: "▥" },
+  { label: "Automotive platforms", benefit: "Add automotive intelligence to existing products.", mark: "‹/›" },
 ];
 
 export function EnterpriseSolutions() {

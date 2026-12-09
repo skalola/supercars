@@ -27,8 +27,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(hero.getByRole("img", { name: "Red Ferrari 458 Italia" })).toBeVisible();
     await expect(hero.getByRole("link", { name: "Try SupercarDash" })).toHaveAttribute("href", "/developers/playground?mode=pilot");
     await expect(hero.getByRole("link", { name: "Explore the API" })).toHaveAttribute("href", "/developers/docs");
-    await expect(page.locator("#benchmarks")).toContainText("Real-world fitment outcomes are unavailable");
-    await expect(page.locator("#use-cases")).toContainText("Integrate the vehicle lifecycle.");
+    await expect(page.locator("#use-cases")).toContainText("Add automotive intelligence to existing products.");
 
     const configuration = page.getByRole("region", { name: "Vehicle configuration explorer" });
     await configuration.getByRole("button", { name: "Engine", exact: true }).focus();
@@ -39,18 +38,23 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await configuration.getByRole("button", { name: "Engine-swapped vehicle" }).click();
     await expect(configuration).toContainText("Donor engine assembly");
 
-    await page.getByRole("button", { name: "History missing" }).click();
-    await expect(page.getByText("Last service mileage needed")).toBeVisible();
+    await page.getByRole("button", { name: "Past service" }).click();
+    await expect(page.locator("#capabilities")).toContainText("Filter replaced");
+    await page.getByRole("button", { name: "Upcoming service" }).click();
+    await expect(page.locator("#capabilities")).toContainText("Next Recommended Service");
     const basket = page.locator("#verification");
     await basket.getByRole("button", { name: "Configuration unknown" }).click();
     await expect(basket.getByText("Which brake package is installed?")).toBeVisible();
     await basket.getByRole("button", { name: "Steel conversion" }).click();
     await expect(basket.getByText("Supplier application required for the conversion.")).toBeVisible();
     await basket.getByRole("button", { name: "Factory brakes" }).click();
-    await expect(basket.getByText("Sample basket ready for review")).toBeVisible();
+    await basket.getByRole("button", { name: "Add to sample cart" }).click();
+    await expect(page.locator("#ecosystem")).toContainText("$958.00");
+    await page.getByRole("button", { name: "Prepare shop review" }).click();
+    await expect(page.locator("#ecosystem")).toContainText("No request sent.");
 
-    await expect(page.getByRole("list", { name: "Vehicle history timeline" })).toContainText("technician sign-off");
-    await expect(page.locator("#ecosystem")).toContainText("Pending shop acceptance and scheduling");
+    await page.getByRole("button", { name: "Replay technician sign-off" }).click();
+    await expect(page.locator("#brain")).toContainText("technician sign-off");
     for (const heading of [
       "More than a VIN.", "Know what it needs.", "Find what actually fits.", "From cart to service bay.", "Every service tells a story.",
     ]) await expect(page.locator(".commerce-story-content").getByRole("heading", { name: heading, level: 2, exact: true })).toBeVisible();
@@ -116,8 +120,12 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     const access = page.locator("#api-integration").getByRole("link", { name: "Get API access" });
     await expect(page.getByRole("link", { name: "Get Free", exact: true })).toHaveAttribute("href", "https://supercardash.com/mechanic");
     const api = page.locator("#api-integration");
-    await api.getByRole("button", { name: "Response", exact: true }).click();
-    await expect(api.locator("pre")).toContainText("parts.enquiry.execute");
+    await api.getByRole("button", { name: "Run example question" }).click();
+    await expect(api).toContainText("Which front brake package is on the car?");
+    await api.getByRole("button", { name: "Use the sample record" }).click();
+    await expect(api.getByRole("link", { name: "Review the parts basket" })).toHaveAttribute("href", "#verification");
+    await api.getByRole("button", { name: "Service shop", exact: true }).click();
+    await expect(api.getByRole("button", { name: "Run example question" })).toBeVisible();
     await access.click();
     await expect(page).toHaveURL(/\/login\?/);
     expect(new URL(page.url()).searchParams.get("mode")).toBe("register");
