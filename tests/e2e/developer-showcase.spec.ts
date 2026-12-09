@@ -495,22 +495,48 @@ test("an enterprise pilot signup opens a workspace with private usage and plan c
     expect(await db.enterpriseOrganization.count({ where: { memberships: { some: { userId: user.id } } } })).toBe(1);
     const organizationId = new URL(page.url()).searchParams.get("organizationId")!;
     const member = await db.user.findFirstOrThrow({ where: { id: { not: user.id } }, select: { id: true } });
+    const now = new Date();
+    const lastMonth = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 15));
     await db.enterpriseRecoveryAgentRun.createMany({ data: [
-      { organizationId, idempotencyKey: "billing-usage-owner", inputHash: "fixture", actorUserId: user.id, provider: "GROQ", model: "fixture", status: "COMPLETED", input: {}, completedAt: new Date(), promptTokens: 1100, completionTokens: 134, totalTokens: 1234 },
-      { organizationId, idempotencyKey: "billing-usage-other", inputHash: "fixture", actorUserId: member.id, provider: "GROQ", model: "fixture", status: "COMPLETED", input: {}, completedAt: new Date(), promptTokens: 8000, completionTokens: 888, totalTokens: 8888 },
+      { organizationId, idempotencyKey: "billing-usage-owner", inputHash: "fixture", actorUserId: user.id, provider: "GROQ", model: "fixture", status: "COMPLETED", input: {}, completedAt: now, promptTokens: 1100, completionTokens: 134, totalTokens: 1234 },
+      { organizationId, idempotencyKey: "billing-usage-owner-previous", inputHash: "fixture", actorUserId: user.id, provider: "GROQ", model: "fixture", status: "COMPLETED", input: {}, completedAt: lastMonth, promptTokens: 500, completionTokens: 178, totalTokens: 678 },
+      { organizationId, idempotencyKey: "billing-usage-other", inputHash: "fixture", actorUserId: member.id, provider: "GROQ", model: "fixture", status: "COMPLETED", input: {}, completedAt: now, promptTokens: 8000, completionTokens: 888, totalTokens: 8888 },
     ] });
     await page.getByRole("button", { name: "Open account menu" }).click();
     await page.getByRole("menuitem", { name: "Usage & billing" }).click();
     await expect(page.getByRole("heading", { name: "Usage & billing" })).toBeVisible();
+    const billingSections = page.getByRole("navigation", { name: "Billing sections" });
+    const tokenTotals = page.getByRole("region", { name: "Token usage" }).locator("dl");
+    await expect(billingSections.getByRole("link", { name: "Usage" })).toHaveAttribute("aria-current", "page");
+    await expect(tokenTotals.getByText("1,234", { exact: true })).toBeVisible();
+    const inputMetric = page.getByRole("button", { name: "Input", exact: true });
+    await inputMetric.focus();
+    await page.keyboard.press("Enter");
+    await expect(inputMetric).toHaveAttribute("aria-pressed", "true");
+    await page.getByText("View daily breakdown", { exact: true }).click();
+    await expect(page.getByRole("table", { name: "Daily token usage (UTC)" })).toContainText("1,234");
+    await expect(page.getByText("8,888")).toHaveCount(0);
+    await page.screenshot({ path: info.outputPath("usage-billing-desktop.png"), fullPage: true, animations: "disabled" });
+
+    await page.getByLabel("Usage month (UTC)").fill(lastMonth.toISOString().slice(0, 7));
+    await page.getByRole("button", { name: "View month" }).click();
+    await expect(tokenTotals.getByText("678", { exact: true })).toBeVisible();
+    await expect(tokenTotals.getByText("1,234", { exact: true })).toHaveCount(0);
+    await page.getByRole("link", { name: "Current period" }).click();
+    await expect(tokenTotals.getByText("1,234", { exact: true })).toBeVisible();
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    await page.screenshot({ path: info.outputPath("usage-mobile.png"), fullPage: true, animations: "disabled" });
+    await billingSections.getByRole("link", { name: "Payments & invoices" }).click();
+    await expect(page.getByRole("heading", { name: "Payments & invoices" })).toBeVisible();
+    await expect(page.getByText(/after you start a paid subscription/)).toBeVisible();
+    await page.getByRole("link", { name: "View plans" }).click();
+    await expect(billingSections.getByRole("link", { name: "Plan", exact: true })).toHaveAttribute("aria-current", "page");
     for (const [name, features] of Object.entries(planFeatures)) {
       const card = page.locator("#plans").getByRole("heading", { name, exact: true }).locator("..");
       await expect(card.getByRole("listitem")).toHaveText(features);
     }
-    await expect(page.getByRole("table", { name: "Daily token usage (UTC)" })).toContainText("1,234");
-    await expect(page.getByText("8,888")).toHaveCount(0);
-    await page.screenshot({ path: info.outputPath("usage-billing-desktop.png"), fullPage: true, animations: "disabled" });
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.getByRole("link", { name: "View plans" }).click();
     await expect.poll(async () => {
       const nav = await page.getByRole("banner").boundingBox();
       const plansHeading = await page.getByRole("heading", { name: "Compare plans" }).boundingBox();
@@ -518,7 +544,7 @@ test("an enterprise pilot signup opens a workspace with private usage and plan c
     }).toBe(true);
     await page.getByRole("button", { name: "Choose Better" }).click();
     await expect(page.locator("#plans").getByRole("alert")).toHaveText("Online checkout is currently unavailable.");
-    await expect(page).toHaveURL(/\/developers\/billing#plans$/);
+    await expect(page).toHaveURL(/\/developers\/billing\?view=plans$/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: info.outputPath("usage-billing-mobile.png"), fullPage: true, animations: "disabled" });

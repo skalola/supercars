@@ -83,14 +83,15 @@ export async function openAgentCheckout(_previous: { error: string } | null, for
 }
 
 export async function manageAgentBilling() {
+  const paymentsHref = `${agentBillingPath()}?view=billing`;
   const userId = (await auth())?.user?.id;
-  if (!userId) redirect(loginHref(agentBillingPath()));
+  if (!userId) redirect(loginHref(paymentsHref));
   let destination: string;
   try {
     destination = await openAgentBillingPortal(userId, await billingReturnUrl());
   } catch (error) {
     reportServerError(error, { route: "/developers/billing" });
-    destination = billingStatus("unavailable");
+    destination = `${paymentsHref}&status=unavailable`;
   }
   redirect(destination);
 }
