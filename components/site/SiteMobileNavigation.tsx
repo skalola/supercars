@@ -8,6 +8,7 @@ type SiteMobileNavigationProps = {
   garageHref: string;
   myPartsHref: string;
   makerSiteActive: boolean;
+  showAssistant: boolean;
   makerSlug: string | null;
   links: NavigationLink[];
   makes: NavigationMake[];
@@ -26,6 +27,7 @@ export function SiteMobileNavigation({
   garageHref,
   myPartsHref,
   makerSiteActive,
+  showAssistant,
   makerSlug,
   links,
   makes,
@@ -49,7 +51,8 @@ export function SiteMobileNavigation({
         <span aria-hidden="true" />
         <span aria-hidden="true" />
       </button>
-      <nav className={`site-mobile-nav${isOpen ? " is-open" : ""}`} aria-label="Mobile navigation" aria-hidden={!isOpen}>
+      <nav className={`site-mobile-nav${isOpen ? " is-open" : ""}`} aria-label="Mobile navigation" aria-hidden={!isOpen} inert={!isOpen}>
+        {showAssistant && <Link className="site-nav-link site-mobile-assistant-link" href="/mechanic" prefetch={false} onClick={onNavigate}>Mechanic Assistant</Link>}
         {links.map((link) => link.label === "Garage" && isSignedIn ? (
           <div key={`${link.label}:${link.href}`} className="site-mobile-garage-group">
             <Link href={resolveSharedHref(garageHref)} className="site-nav-link" onClick={onNavigate}>Garage</Link>

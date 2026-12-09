@@ -1,12 +1,12 @@
-import { SiteEmblem } from "@/components/site/SiteEmblem";
+import Image from "next/image";
 
 type SiteBrandProps = {
   makerSite: { hostname: string; displayName: string } | null;
-  mainSiteHref?: string;
+  mainSiteHref: string;
   onNavigate: () => void;
 };
 
-export function SiteBrand({ makerSite, mainSiteHref = makerSite ? "https://supercardash.com" : "/", onNavigate }: SiteBrandProps) {
+export function SiteBrand({ makerSite, mainSiteHref, onNavigate }: SiteBrandProps) {
   return (
     <div className="site-brand-lockup">
       <a
@@ -15,7 +15,7 @@ export function SiteBrand({ makerSite, mainSiteHref = makerSite ? "https://super
         aria-label="SUPERCAR DASH main site"
         onClick={onNavigate}
       >
-        <SiteEmblem />
+        <Image src="/images/supercar-dash-wordmark.svg" alt="" width={360} height={78} loading="eager" unoptimized />
       </a>
       {makerSite ? (
         <a
