@@ -3,13 +3,23 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams, useSelectedLayoutSegment } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, useSyncExternalStore } from "react";
 import { DeveloperAccountNavigation } from "@/components/developers/DeveloperAccountNavigation";
 import { SITE_URL } from "@/lib/seo";
+
+function subscribeToHashChanges(onChange: () => void) {
+  window.addEventListener("hashchange", onChange);
+  window.addEventListener("popstate", onChange);
+  return () => {
+    window.removeEventListener("hashchange", onChange);
+    window.removeEventListener("popstate", onChange);
+  };
+}
 
 export function DeveloperNav() {
   const segment = useSelectedLayoutSegment();
   const homePrefix = segment ? "/developers" : "";
+  const pricingSelected = useSyncExternalStore(subscribeToHashChanges, () => window.location.hash === "#pricing", () => false);
 
   return (
     <header className="home-header">
@@ -27,7 +37,7 @@ export function DeveloperNav() {
           <Link href="/developers/assistant" data-cta="nav_sandbox" aria-current={segment === "assistant" ? "page" : undefined}>Sandbox</Link>
           <Link href="/developers/playground?mode=api" data-cta="nav_api_console" aria-current={segment === "api" || segment === "playground" ? "location" : undefined}>API</Link>
           <Link href="/developers/docs" data-cta="nav_docs" aria-current={segment === "docs" ? "page" : undefined}>Docs</Link>
-          <a href={`${homePrefix}#pricing`} data-cta="nav_pricing">Pricing</a>
+          <a href={`${homePrefix}#pricing`} data-cta="nav_pricing" aria-current={!segment && pricingSelected ? "location" : undefined}>Pricing</a>
         </nav>
         <div className="home-account">
           <a href={`${homePrefix}#pilot`} className="home-button home-primary" data-pilot="" data-cta="header_pilot">Request pilot</a>

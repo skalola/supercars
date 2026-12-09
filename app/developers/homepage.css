@@ -34,8 +34,8 @@
 .home-wordmark { min-width: 0; border-inline-start: 1px solid var(--home-line); text-decoration: none; font-size: .79rem; font-weight: 800; line-height: 1.12; padding: .65rem 0 .65rem .55rem; }
 .home-wordmark small { display: block; color: var(--home-muted); font-size: .7rem; font-weight: 600; margin-top: .16rem; }
 .home-menu { grid-column: 1 / -1; grid-row: 2; display: flex; justify-content: space-between; gap: .45rem; padding-block: .12rem; }
-.home-menu a { display: inline-grid; align-items: center; min-height: 42px; text-decoration: none; white-space: nowrap; }
-.home-menu a[aria-current] { color: var(--home-accent); }
+.home-menu a { display: inline-grid; align-items: center; min-height: 42px; padding-inline: .65rem; border-radius: .45rem; text-decoration: none; white-space: nowrap; }
+.home-menu a[aria-current] { background: #c82238; color: #fff; }
 .home-menu a, .home-account { font-size: .75rem; font-weight: 650; }
 .home-account { display: flex; align-items: center; gap: .6rem; }
 .home-account .home-button { min-height: 40px; padding: .4rem .65rem; }

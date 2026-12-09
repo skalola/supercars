@@ -128,13 +128,23 @@ test("developer pages share the homepage navigation and its actions", async ({ p
   await page.setViewportSize({ width: 320, height: 760 });
   const header = page.getByRole("banner");
   const mainNav = header.getByRole("navigation", { name: "Developer platform" });
+  const activeLink = mainNav.locator("a[aria-current]");
   const signIn = header.getByRole("link", { name: "Sign in", exact: true });
 
-  for (const path of ["", "/assistant", "/playground?mode=api", "/console", "/docs"]) {
+  for (const [path, selected] of [
+    ["", null], ["/assistant", "Sandbox"], ["/playground?mode=api", "API"], ["/console", null], ["/docs", "Docs"],
+  ] as const) {
     await page.goto(`/developers${path}`);
     await expect(header).toHaveCount(1);
     await expect(header).toHaveCSS("position", "sticky");
     await expect(mainNav.getByRole("link")).toHaveText(["Sandbox", "API", "Docs", "Pricing"]);
+    if (selected) {
+      await expect(activeLink).toHaveText(selected);
+      await expect(activeLink).toHaveCSS("background-color", "rgb(200, 34, 56)");
+      await expect(activeLink).toHaveCSS("color", "rgb(255, 255, 255)");
+    } else {
+      await expect(activeLink).toHaveCount(0);
+    }
     await expect(header.getByRole("link", { name: "SupercarDash main site" })).toHaveAttribute("href", "https://supercardash.com");
     await expect(header.getByRole("link", { name: "SupercarDash Developers", exact: true })).toHaveAttribute("href", "/developers");
     await expect(signIn).toHaveAttribute("href", `/login?${new URLSearchParams({ returnTo: `/developers${path}` })}`);
@@ -154,6 +164,13 @@ test("developer pages share the homepage navigation and its actions", async ({ p
   await mainNav.getByRole("link", { name: "Pricing" }).click();
   await expect(page).toHaveURL(/\/developers#pricing$/);
   await expect(page.locator("#pricing").getByRole("heading", { level: 2 })).toBeInViewport();
+  await expect(activeLink).toHaveText("Pricing");
+  await expect(activeLink).toHaveCSS("background-color", "rgb(200, 34, 56)");
+  await expect(activeLink).toHaveCSS("color", "rgb(255, 255, 255)");
+  await page.getByRole("navigation", { name: "Commerce workflow" }).getByRole("link", { name: /^Vehicle/ }).click();
+  await expect(activeLink).toHaveCount(0);
+  await page.goBack();
+  await expect(activeLink).toHaveText("Pricing");
 });
 
 test("the six workflow links stay pinned on the left on desktop and fit on mobile", async ({ page }) => {
