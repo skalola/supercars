@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 export const SITE_NAME = "SUPERCAR DASH";
 export const SITE_URL = "https://supercardash.com";
+export const SITE_LOGO_PATH = "/images/supercar-dash-logo-emblem-only.png";
 export const DEFAULT_DESCRIPTION =
   "Build a digital garage, explore VIN-backed enthusiast vehicles, follow market intelligence, discover meets, and find parts matched to your car.";
 export const DEFAULT_SOCIAL_IMAGE = "/images/garage-home-hero.png";
