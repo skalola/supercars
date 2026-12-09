@@ -20,23 +20,22 @@ const intelligence = [
 export default function AboutPage() {
   return (
     <main className={styles.page}>
+      <header className={styles.hero}>
+        <div className={styles.heroImage}>
+          <Image
+            src="/images/garage-home-hero.png"
+            alt="Red sports car parked in a garage"
+            fill
+            preload
+            sizes="(max-width: 760px) 134vw, 100vw"
+          />
+        </div>
+        <div className={styles.heroCopy}>
+          <h1>About SupercarDash</h1>
+          <p className={styles.lede}>We build adaptive automotive intelligence for drivers and the businesses that support them.</p>
+        </div>
+      </header>
       <div className={styles.container}>
-        <header className={styles.hero}>
-          <div className={styles.heroImage}>
-            <Image
-              src="/images/garage-home-hero.png"
-              alt="Red sports car parked in a garage"
-              fill
-              preload
-              sizes="(max-width: 760px) calc((100vw - 32px) * 1.34), (max-width: 1212px) calc(100vw - 32px), 1180px"
-            />
-          </div>
-          <div className={styles.heroCopy}>
-            <h1>About SupercarDash</h1>
-            <p className={styles.lede}>We build adaptive automotive intelligence for drivers and the businesses that support them.</p>
-          </div>
-        </header>
-
         <section className={styles.story} aria-labelledby="vehicle-heading">
           <h2 id="vehicle-heading">The vehicle comes first</h2>
           <p>A VIN gives us a starting point. Factory options, service history, and modifications help explain what the car needs and what fits. We bring the available records and confirmed details together to support maintenance, fitment, and repair decisions about that specific car.</p>

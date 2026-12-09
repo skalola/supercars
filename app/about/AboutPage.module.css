@@ -32,16 +32,16 @@
 .hero {
   position: relative;
   isolation: isolate;
-  min-block-size: clamp(23rem, 43vw, 35rem);
+  min-block-size: max(23rem, 43vw);
   overflow: hidden;
-  border: 1px solid #34363d;
-  border-radius: .85rem;
   background: #101113;
 }
 
 .heroCopy {
   position: relative;
-  padding: clamp(1.25rem, 4.5vw, 4rem);
+  width: min(100% - 32px, 1180px);
+  margin-inline: auto;
+  padding-block: clamp(2rem, 5vw, 5rem);
 }
 .page .lede { max-width: 37ch; margin-top: .85rem; color: #e7e8eb; font-size: clamp(1.02rem, 2vw, 1.35rem); }
 .heroImage {
@@ -54,7 +54,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #101113 0%, #101113bf 24%, transparent 60%);
+  background: linear-gradient(180deg, #101113 0%, #101113bf 24%, transparent 58%, transparent 83%, #101113 100%);
 }
 
 .story {
@@ -142,8 +142,8 @@
 
 @media (max-width: 760px) {
   .hero { min-block-size: 0; }
-  .heroCopy { padding-block-end: calc((100vw - 32px) * .58); }
+  .heroCopy { padding-block-end: 58vw; }
   .heroImage { inset-block-start: auto; aspect-ratio: 4 / 3; }
-  .heroImage::after { background: linear-gradient(180deg, #101113, transparent 44%); }
+  .heroImage::after { background: linear-gradient(180deg, #101113, transparent 44%, transparent 82%, #101113); }
   .story, .audiences { grid-template-columns: minmax(0, 1fr); }
 }
