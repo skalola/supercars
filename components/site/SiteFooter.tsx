@@ -1,7 +1,6 @@
 "use client";
 
 import { useSelectedLayoutSegment } from "next/navigation";
-import { contactEmail } from "@/app/developers/homepage-config";
 import { useNavigationSession } from "@/components/site/use-navigation-session";
 import { loginHref } from "@/lib/auth/return-to";
 import { DEVELOPER_ORIGIN, getCanonicalDeveloperPath, isDeveloperPath } from "@/lib/developer-host";
@@ -32,7 +31,7 @@ const footerLinks = [
   ]],
   ["Contact", [
     ["Request a pilot", "#pilot"],
-    ["Email our team", `mailto:${contactEmail}`],
+    ["Email our team", "mailto:hello@supercardash.com"],
   ]],
 ] as const;
 

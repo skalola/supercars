@@ -226,6 +226,7 @@ test("the main site and developer portal share a footer with links to the right 
   const footer = page.getByRole("contentinfo");
   const links = footer.getByRole("navigation", { name: "Footer", exact: true });
   await expect(links.getByRole("link", { name: "Vehicle configuration" })).toHaveAttribute("href", "#product");
+  await expect(links.getByRole("link", { name: "Email our team" })).toHaveAttribute("href", "mailto:hello@supercardash.com");
   const homeLinks = await links.getByRole("link").allTextContents();
 
   for (const route of ["assistant", "console", "docs"]) {
@@ -255,6 +256,7 @@ test("the main site and developer portal share a footer with links to the right 
   await expect(links.getByRole("link", { name: "Vehicle configuration" })).toHaveAttribute("href", "https://developers.supercardash.com/#product");
   await expect(links.getByRole("link", { name: "API console" })).toHaveAttribute("href", "https://developers.supercardash.com/playground?mode=api");
   await expect(links.getByRole("link", { name: "Request a pilot" })).toHaveAttribute("href", "https://developers.supercardash.com/#pilot");
+  await expect(links.getByRole("link", { name: "Email our team" })).toHaveAttribute("href", "mailto:hello@supercardash.com");
   await links.getByRole("link", { name: "Financial privacy" }).click();
   await expect(page).toHaveURL(/\/legal\/financial-privacy$/);
   await expect(footer).toHaveCount(1);
