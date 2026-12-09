@@ -14,6 +14,12 @@ export function agentBillingMode() {
   return null;
 }
 
+export function agentCheckoutPublishableKey() {
+  const mode = agentBillingMode();
+  const key = process.env.STRIPE_PUBLISHABLE_KEY?.trim() ?? "";
+  return mode && /^pk_(live|test)_[a-zA-Z0-9]+$/.test(key) && key.startsWith(`pk_${mode}_`) ? key : null;
+}
+
 export function agentStripePrices(plan: AgentPilotPlan) {
   const prefix = agentPlanCode(plan);
   const base = process.env[prefix + "_STRIPE_BASE_PRICE_ID"]?.trim() ?? "";

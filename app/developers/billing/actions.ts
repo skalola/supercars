@@ -7,7 +7,7 @@ import { loginHref } from "@/lib/auth/return-to";
 import { getSharedSessionCookie } from "@/lib/auth/session-config";
 import { DEVELOPER_ORIGIN, isDeveloperHostname } from "@/lib/developer-host";
 import { canPurchaseAgentPlan, getAgentBillingAccount, openAgentBillingPortal, scheduleAgentUpgrade, startAgentCheckout } from "@/lib/enterprise/agent-billing";
-import { agentCheckoutEnabled } from "@/lib/enterprise/agent-billing-stripe";
+import { agentCheckoutEnabled, agentCheckoutPublishableKey } from "@/lib/enterprise/agent-billing-stripe";
 import { reportServerError } from "@/lib/observability/error-reporting";
 import { agentBillingPath, agentCheckoutIntentCookie, agentCheckoutPath, findAgentPilotPlan, type AgentPilotPlan } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
 
@@ -45,10 +45,14 @@ export async function changeAgentPlan(form: FormData) {
   redirect(destination);
 }
 
-export async function openAgentCheckout(_previous: { error: string } | null, form: FormData) {
+export type EmbeddedAgentCheckout = { clientSecret: string; publishableKey: string; planName: string; returnUrl: string };
+type AgentCheckoutResult = { error: string } | { checkout: EmbeddedAgentCheckout };
+
+export async function openAgentCheckout(form: FormData): Promise<AgentCheckoutResult> {
   const plan = findAgentPilotPlan(form.get("plan"));
   if (!plan) return { error: "Choose a valid plan to continue." };
-  if (!agentCheckoutEnabled()) return { error: "Online checkout is currently unavailable." };
+  const publishableKey = agentCheckoutPublishableKey();
+  if (!publishableKey || !agentCheckoutEnabled()) return { error: "Online checkout is currently unavailable." };
 
   const cookieStore = await cookies();
   const resuming = form.get("resume") === "yes";
@@ -63,23 +67,28 @@ export async function openAgentCheckout(_previous: { error: string } | null, for
   }
   if (!user.email) return { error: "Add an email address to your account to continue to Stripe." };
 
-  let destination: string | null;
+  const returnUrl = await billingReturnUrl();
+  returnUrl.searchParams.set("status", "checkout-return");
+  let clientSecret: string | null = null;
+  let pendingSubscription: boolean;
   try {
     const account = await getAgentBillingAccount(user.id);
-    if (account.pending) {
-      destination = agentBillingPath(plan);
-    } else {
+    pendingSubscription = account.pending;
+    if (!pendingSubscription) {
       if (!canPurchaseAgentPlan(account.workspace?.id)) {
         return { error: "Your workspace needs company-data approval before checkout. Request a pilot to get started." };
       }
-      destination = await startAgentCheckout({ id: user.id, email: user.email }, plan, await billingReturnUrl());
+      clientSecret = await startAgentCheckout({ id: user.id, email: user.email }, plan, returnUrl);
     }
   } catch (error) {
     reportServerError(error, { route: "/developers/checkout" });
     return { error: "Stripe Checkout couldn’t open. Try again in a moment." };
   }
-  if (cookieStore.has(agentCheckoutIntentCookie)) cookieStore.set(agentCheckoutIntentCookie, "", { ...cookieOptions, maxAge: 0 });
-  redirect(destination ?? billingStatus("checkout-return"));
+  // Keep the intent on the resume page so buyers can close the dialog and try again.
+  if (!resuming && cookieStore.has(agentCheckoutIntentCookie)) cookieStore.set(agentCheckoutIntentCookie, "", { ...cookieOptions, maxAge: 0 });
+  if (pendingSubscription) redirect(agentBillingPath(plan));
+  if (!clientSecret) redirect(billingStatus("checkout-return"));
+  return { checkout: { clientSecret, publishableKey, planName: plan.name, returnUrl: returnUrl.href } };
 }
 
 export async function manageAgentBilling() {

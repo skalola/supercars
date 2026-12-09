@@ -75,5 +75,41 @@
 .planFeatures li { display: flex; gap: .5rem; }
 .planFeatures li span { color: var(--billing-feature-check, #ff8993); font-weight: 750; }
 
-.agentCheckout { display: grid; justify-items: start; gap: .45rem; }
-.agentCheckout p { margin: 0; }
+.checkoutDialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(calc(100% - 1.5rem), 66rem);
+  max-height: calc(100dvh - 1.5rem);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid #3e424b;
+  border-radius: .9rem;
+  background: #fff;
+  color: #15171b;
+}
+.checkoutDialog[data-error] { max-width: 32rem; }
+.checkoutDialog::backdrop { background: rgb(3 5 9 / 78%); }
+.checkoutDialog > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .65rem 1rem;
+  background: #171a21;
+  color: #fff;
+}
+.checkoutDialog h2 { margin: 0; font-size: 1.1rem; }
+.checkoutClose {
+  min-height: 44px;
+  padding: .35rem .65rem;
+  border: 1px solid #707580;
+  border-radius: .4rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+.checkoutClose:focus-visible { outline: 2px solid #ff8793; outline-offset: 2px; }
+.checkoutMessage { margin: 0; padding: 1rem; }
+.checkoutMount { min-width: 0; }
