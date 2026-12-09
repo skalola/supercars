@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { SiteAccountNavigation } from "@/components/site/SiteAccountNavigation";
 import { SiteBrand } from "@/components/site/SiteBrand";
+import { SiteEmblem } from "@/components/site/SiteEmblem";
 import { SiteMobileNavigation } from "@/components/site/SiteMobileNavigation";
 import { SitePrimaryNavigation } from "@/components/site/SitePrimaryNavigation";
 import { appendGarageTab, navigationMakes, primaryNavigationLinks, secondaryNavigationLinks } from "@/components/site/navigation-model";
@@ -41,6 +42,7 @@ export function SiteHeader({ userId, isSignedIn, isAdmin, userLabel, profileHref
   const developerSite = isDeveloperHostname(hostname);
   const showAssistant = !makerSite && !developerSite;
   const mainSiteOrigin = makerSite ? getMainSiteOrigin() : null;
+  const mainSiteHref = developerSite ? getMainSiteOrigin() : mainSiteOrigin ?? "/";
   const resolveSharedHref = (href: string) => mainSiteOrigin && href.startsWith("/") ? `${mainSiteOrigin}${href}` : href;
   const makesRef = useRef<HTMLDivElement | null>(null);
   const garageRef = useRef<HTMLDivElement | null>(null);
@@ -96,44 +98,50 @@ export function SiteHeader({ userId, isSignedIn, isAdmin, userLabel, profileHref
 
   return (
     <header className={`site-header${showAssistant ? " site-header-with-assistant" : ""}`}>
-      <SiteBrand makerSite={makerSite} mainSiteHref={developerSite ? getMainSiteOrigin() : undefined} onNavigate={closeMenus} />
-      <SiteMobileNavigation
-        isOpen={isMobileOpen}
-        isMakesOpen={isMobileMakesOpen}
-        isSignedIn={isSignedIn}
-        garageHref={garageHref}
-        myPartsHref={myPartsHref}
-        makerSiteActive={Boolean(makerSite)}
-        makerSlug={makerSlug}
-        links={[...primaryNavigationLinks, ...secondaryNavigationLinks]}
-        makes={navigationMakes}
-        models={makerModels}
-        modelLoadState={modelLoadState}
-        resolveSharedHref={resolveSharedHref}
-        onToggle={() => setIsMobileOpen((open) => !open)}
-        onToggleMakes={toggleMobileVehicleMenu}
-        onNavigate={closeMenus}
-      />
-      <SitePrimaryNavigation
-        isSignedIn={isSignedIn}
-        isGarageOpen={isGarageOpen}
-        isMakesOpen={isMakesOpen}
-        garageHref={garageHref}
-        myPartsHref={myPartsHref}
-        makerSiteActive={Boolean(makerSite)}
-        makerSlug={makerSlug}
-        links={primaryNavigationLinks}
-        makes={navigationMakes}
-        models={makerModels}
-        modelLoadState={modelLoadState}
-        garageRef={garageRef}
-        makesRef={makesRef}
-        resolveSharedHref={resolveSharedHref}
-        onToggleGarage={() => setIsGarageOpen((open) => !open)}
-        onToggleMakes={toggleDesktopVehicleMenu}
-        onPrepareModels={loadMakerModels}
-        onNavigate={closeMenus}
-      />
+      <div className="site-header-start">
+        <a className="site-header-emblem" href={mainSiteHref} aria-label="SupercarDash home" onClick={closeMenus}>
+          <SiteEmblem />
+        </a>
+        <SiteMobileNavigation
+          isOpen={isMobileOpen}
+          isMakesOpen={isMobileMakesOpen}
+          isSignedIn={isSignedIn}
+          garageHref={garageHref}
+          myPartsHref={myPartsHref}
+          makerSiteActive={Boolean(makerSite)}
+          showAssistant={showAssistant}
+          makerSlug={makerSlug}
+          links={[...primaryNavigationLinks, ...secondaryNavigationLinks]}
+          makes={navigationMakes}
+          models={makerModels}
+          modelLoadState={modelLoadState}
+          resolveSharedHref={resolveSharedHref}
+          onToggle={() => setIsMobileOpen((open) => !open)}
+          onToggleMakes={toggleMobileVehicleMenu}
+          onNavigate={closeMenus}
+        />
+        <SitePrimaryNavigation
+          isSignedIn={isSignedIn}
+          isGarageOpen={isGarageOpen}
+          isMakesOpen={isMakesOpen}
+          garageHref={garageHref}
+          myPartsHref={myPartsHref}
+          makerSiteActive={Boolean(makerSite)}
+          makerSlug={makerSlug}
+          links={primaryNavigationLinks}
+          makes={navigationMakes}
+          models={makerModels}
+          modelLoadState={modelLoadState}
+          garageRef={garageRef}
+          makesRef={makesRef}
+          resolveSharedHref={resolveSharedHref}
+          onToggleGarage={() => setIsGarageOpen((open) => !open)}
+          onToggleMakes={toggleDesktopVehicleMenu}
+          onPrepareModels={loadMakerModels}
+          onNavigate={closeMenus}
+        />
+      </div>
+      <SiteBrand makerSite={makerSite} mainSiteHref={mainSiteHref} onNavigate={closeMenus} />
       <SiteAccountNavigation
         userId={userId}
         isSignedIn={isSignedIn}
