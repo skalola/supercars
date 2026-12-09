@@ -5,6 +5,7 @@ import { enterprisePilotPath, findAgentPilotPlan } from "@/modules/enterprise-bi
 import { IntelligencePackages } from "@/components/developers/commerce/IntelligencePackages";
 import { startEnterpriseWorkspace } from "./plans/start-workspace";
 
+import { EnterpriseSolutions } from "@/components/developers/commerce/EnterpriseSections";
 import { UnifiedAgentWorkspace } from "@/components/developers/commerce/LifecycleWorkbench";
 
 type Search = Promise<{ plan?: string | string[] }>;
@@ -77,6 +78,7 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
               <span id="enterprise-plans" className="home-anchor" />
               <span id="use-cases" className="home-anchor" />
               <header className="home-section-heading"><h2>Business Solutions</h2></header>
+              <EnterpriseSolutions />
               <IntelligencePackages />
               <Suspense><SandboxSignup searchParams={searchParams} signedIn={signedIn} /></Suspense>
             </div>

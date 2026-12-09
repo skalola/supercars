@@ -4,7 +4,7 @@ import { useEffect, useState, type KeyboardEvent, type MouseEvent } from "react"
 import { AgentPlayback, AgentProductScene, businessContexts, type BusinessContext } from "./AgentConversation";
 import {
   BookingAgentScene, EmbeddedAgentReplay, HistoryReplay, MaintenanceReplay, PartsAgentScene,
-  ProductReplay, RepairReplay, VehicleReplay,
+  ProductReplay, RepairReplay, VehiclePassportReplay, VehicleConfigurationReplay, MaintenanceServiceActions, PartsReplay, HistoryRecordUpdate, type ClientScene,
 } from "./ProductReplay";
 
 const experiences = [
@@ -14,10 +14,10 @@ const experiences = [
   { label: "Parts", id: "verification", title: "Find the right parts. Build the complete cart." },
   { label: "Booking", id: "ecosystem", title: "From conversation to service bay." },
   { label: "History", id: "brain", title: "Every service becomes part of the car." },
-  { label: "Integration", id: "agent-integration", title: "Your business. Our intelligence." },
+  { label: "Integration", id: "agent-integration", title: "The agent on your website." },
 ] as const;
 
-const aliases: Record<string, string> = { integration: "product", configuration: "product", adaptive: "verification", "job-basket": "verification" };
+const aliases: Record<string, string> = { integration: "product", configuration: "product", "service-integration": "agent-integration", adaptive: "verification", "job-basket": "verification" };
 
 function readExperience(hash: string) {
   const id = hash.slice(1);
@@ -26,22 +26,26 @@ function readExperience(hash: string) {
 }
 
 const panels = [
-  <AgentProductScene key="vehicle" scene="vehicle"><VehicleReplay /></AgentProductScene>,
-  <AgentProductScene key="maintenance" scene="maintenance"><MaintenanceReplay /></AgentProductScene>,
-  <AgentProductScene key="repair" scene="repair"><RepairReplay /></AgentProductScene>,
+  <AgentProductScene key="vehicle" scene="vehicle" visuals={{ passport: <VehiclePassportReplay />, configuration: <VehicleConfigurationReplay /> }} />,
+  <AgentProductScene key="maintenance" scene="maintenance" visuals={{ maintenance: <MaintenanceReplay />, serviceActions: <MaintenanceServiceActions /> }} />,
+  <AgentProductScene key="repair" scene="repair" visuals={{ repair: <RepairReplay />, parts: <PartsReplay continueToCart /> }} />,
   <PartsAgentScene key="parts" />,
   <BookingAgentScene key="booking" />,
-  <AgentProductScene key="history" scene="history"><HistoryReplay /></AgentProductScene>,
-  <EmbeddedAgentReplay key="integration" />,
+  <AgentProductScene key="history" scene="history" visuals={{ history: <HistoryReplay />, recordUpdate: <HistoryRecordUpdate /> }} />,
 ];
 
 export function UnifiedAgentWorkspace() {
   const [selected, setSelected] = useState(0);
   const [audience, setAudience] = useState<BusinessContext>("Vehicle owner");
   const panel = experiences[selected];
+  const [clientScene, setClientScene] = useState<ClientScene>("retailer");
 
   useEffect(() => {
-    function synchronize() { setSelected(readExperience(window.location.hash)); }
+    function synchronize() {
+      const hash = window.location.hash;
+      setSelected(readExperience(hash));
+      if (hash === "#service-integration") setClientScene("embeddedService");
+    }
     synchronize();
     window.addEventListener("hashchange", synchronize);
     window.addEventListener("popstate", synchronize);
@@ -61,9 +65,10 @@ export function UnifiedAgentWorkspace() {
     else if (tabBounds.left < railBounds.left) rail.scrollLeft -= railBounds.left - tabBounds.left + 8;
   }, [selected]);
 
-  function select(index: number) {
+  function select(index: number, hash = `#${experiences[index].id}`) {
     if (index === selected) return;
-    window.history.pushState(null, "", `#${experiences[index].id}`);
+    window.history.pushState(null, "", hash);
+    if (hash === "#service-integration") setClientScene("embeddedService");
     setSelected(index);
   }
 
@@ -80,9 +85,9 @@ export function UnifiedAgentWorkspace() {
   function followResult(event: MouseEvent<HTMLElement>) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     const href = (event.target as HTMLElement).closest("a")?.getAttribute("href");
-    if (!href?.startsWith("#") || !experiences.some(item => `#${item.id}` === href)) return;
+    if (!href?.startsWith("#") || (!experiences.some(item => `#${item.id}` === href) && !Object.hasOwn(aliases, href.slice(1)))) return;
     event.preventDefault();
-    select(readExperience(href));
+    select(readExperience(href), href);
     document.getElementById("agent-tabpanel")?.focus();
   }
 
@@ -104,7 +109,7 @@ export function UnifiedAgentWorkspace() {
             </select>
           </label>
         </div>
-        <AgentPlayback audience={audience}><ProductReplay>{panels[selected]}</ProductReplay></AgentPlayback>
+        <AgentPlayback audience={audience}><ProductReplay>{panel.id === "agent-integration" ? <EmbeddedAgentReplay scenario={clientScene} setScenario={setClientScene} /> : panels[selected]}</ProductReplay></AgentPlayback>
       </div>
     </div>
   </div>;

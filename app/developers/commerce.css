@@ -597,9 +597,6 @@
 .agent-hero-profile :is(small, span), .hero-agent-outcome :is(small, span) { font-size: .8rem; color: var(--home-muted); }
 .agent-replay-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .45rem; }
 .agent-replay-heading span { color: var(--home-muted); font-size: .8rem; }
-.agent-replay-conversation ol { display: grid; gap: .55rem; list-style: none; margin: 1rem 0; padding: 0; }
-.agent-replay-conversation li { width: fit-content; max-width: 96%; padding: .65rem .8rem; background: #233145; border-radius: .7rem .7rem .7rem .15rem; }
-.agent-replay-conversation li[data-speaker=customer] { justify-self: end; background: #3a2530; border-radius: .7rem .7rem .15rem .7rem; }
 .hero-agent-outcome { display: block; margin-top: .7rem; padding: .65rem .85rem; border: 1px solid var(--home-line); border-radius: .55rem; text-decoration: none; }
 .hero-agent-outcome[data-agent-ready=true], .agent-product-scene[data-agent-ready=true] .agent-product-result { outline: 1px solid #9ad7bf; outline-offset: 2px; }
 .agent-product-scene { display: grid; align-items: start; gap: 1rem; }
@@ -620,21 +617,15 @@
 .hero-agent-results li span { color: var(--home-muted); font-size: .8rem; }
 .hero-agent-results li[data-ready=true], [data-evidence-active=true] { box-shadow: inset 0 0 0 1px #548973; }
 .demo-catalog-line[data-revealed=false] { visibility: hidden; }
-.agent-replay-conversation ol { height: 15rem; overflow: auto; overscroll-behavior: contain; }
-.hero-agent-replay .agent-replay-conversation ol { height: 18rem; max-height: none; }
-.agent-replay-conversation ol li:last-child { scroll-margin-block-end: .5rem; }
 .embedded-agent-replay .embedded-agent-layout { grid-template-columns: minmax(0, 1fr); }
 .embedded-agent-replay .embedded-agent-store { border: 0; align-content: start; }
 .embedded-agent-update { display: grid; gap: .5rem; }
 @media (min-width: 900px) {
   .agent-product-scene, .embedded-agent-replay .embedded-agent-layout { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .agent-replay-conversation ol, .hero-agent-replay .agent-replay-conversation ol { height: auto; min-height: 0; max-height: none; }
-}
 
 @media (prefers-reduced-motion: no-preference) {
-  .agent-replay-conversation li { animation: agent-message-in .18s ease-out; }
+  .agent-transcript > li { animation: agent-message-in .18s ease-out; }
   @keyframes agent-message-in { from { opacity: .35; } to { opacity: 1; } }
 }
 
@@ -668,12 +659,8 @@
 .unified-agent-header p { color: var(--home-muted); margin: .4rem 0 1rem; }
 .unified-agent-main .agent-product-scene { display: block; }
 .unified-agent-main .agent-replay-conversation { border: 0; background: transparent; padding: 0; }
-.unified-agent-main .agent-replay-conversation ol { height: 11rem; margin-block: .8rem; }
-.unified-agent-main .agent-replay-conversation li { max-width: min(86%, 47rem); }
-.unified-agent-main .agent-inline-result { margin-top: 1.1rem; }
 .unified-agent-main .agent-overview-result .home-button { margin-top: .6rem; }
 .unified-agent-main .hero-agent-results { margin-top: 0; }
-.unified-agent-main .agent-product-scene[data-agent-ready=true] .agent-inline-result { border-block-start: 1px solid #548973; padding-block-start: .65rem; }
 .unified-embedded-site .embedded-agent-store { background: #151e28; padding: .85rem; border-radius: .55rem; }
 @media (min-width: 780px) {
   .unified-hero-result dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -685,9 +672,6 @@
   .unified-agent-main { border-inline-start: 1px solid var(--home-line); }
   .unified-agent-main .hero-agent-results { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .unified-agent-main .agent-replay-conversation ol { height: auto; }
-}
 
 .full-agent-hero { padding: clamp(1.15rem, 3.5vw, 3rem) 0; }
 .full-agent-hero > header { max-width: 74rem; margin-bottom: 1.5rem; }
@@ -697,8 +681,6 @@
 .full-agent-header h2 { margin: 0; font-size: clamp(1.15rem, 2vw, 1.65rem); }
 .full-agent-header label { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; color: var(--home-muted); font-size: .85rem; }
 .full-agent-header select { min-height: 40px; padding: .35rem .5rem; background: #1d2734; color: #fff; border: 1px solid #63758b; border-radius: .4rem; font: inherit; }
-.full-agent-hero .agent-replay-conversation ol { min-height: 5.6rem; height: auto; max-height: 13rem; }
-.full-agent-hero .agent-inline-result { margin-top: .85rem; }
 .agent-vehicle-passport { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
 .agent-vehicle-passport img { width: 100%; height: 100%; max-height: 12rem; object-fit: cover; border-radius: .55rem; }
 .agent-next-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -721,4 +703,45 @@
 }
 @media (max-width: 689px) {
   .agent-vehicle-passport img { max-height: 8.5rem; }
+}
+
+
+.agent-transcript {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  min-height: 9rem;
+  overflow-anchor: none;
+}
+.agent-transcript > li { min-width: 0; }
+.agent-transcript > li > p { margin: 0; }
+.agent-transcript > li[data-speaker=customer] {
+  justify-self: end;
+  max-width: min(88%, 34rem);
+  padding: .65rem .85rem;
+  background: #392937;
+  border-radius: .85rem .85rem .2rem .85rem;
+}
+.agent-transcript > li[data-speaker=assistant] { width: 100%; }
+.agent-message-product { width: 100%; min-width: 0; margin-top: .65rem; }
+.agent-message-product .commerce-board { max-width: none; }
+.agent-message-product .embedded-agent-store { border: 0; padding: 0; }
+.agent-pause {
+  padding: .12rem .25rem;
+  background: transparent;
+  border: 0;
+  color: var(--home-muted);
+  text-decoration: underline;
+  font: inherit;
+  font-size: .8rem;
+  cursor: pointer;
+}
+.agent-review-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .65rem; margin: 0; }
+.agent-review-facts dt { color: var(--home-muted); font-size: .8rem; }
+.agent-review-facts dd { margin: .25rem 0 0; font-weight: 650; }
+#pricing .lifecycle-audiences { margin: .65rem 0 1.2rem; }
+@media (max-width: 689px) {
+  .agent-vehicle-passport > img { order: 1; }
 }
