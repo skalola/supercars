@@ -236,11 +236,12 @@ test("anonymous and other-member requests cannot read private owner data or open
   await expect(page.getByRole("heading", { name: "Edit Passport", exact: true })).toBeHidden();
 });
 
-test("signed-in marketplace orders appear only in the Parts transaction tab", async ({ page }) => {
+test("the Parts tab shows marketplace orders and their own summary counts", async ({ page }) => {
   const prisma = fixtureDatabase();
   const title = "E2E marketplace purchase";
   const orderId = "e2e-transactions-page-order";
   const listingId = "e2e-transactions-page-listing";
+  const soldListingId = "e2e-transactions-sold-listing";
 
   try {
     await prisma.userPartOrder.create({
@@ -256,17 +257,46 @@ test("signed-in marketplace orders appear only in the Parts transaction tab", as
             title,
             description: "Synthetic marketplace listing.",
             condition: "USED",
-            priceCents: 15_000,
+            priceCents: 15_025,
             status: "SOLD",
           },
         },
-        itemAmountCents: 15_000,
+        itemAmountCents: 15_025,
         platformFeeCents: 750,
-        totalAmountCents: 15_000,
+        totalAmountCents: 15_025,
         connectedAccountId: "acct_e2e",
         checkoutKey: orderId,
         status: "PAID",
       },
+    });
+    await prisma.userPartListing.create({
+      data: {
+        id: soldListingId,
+        sellerId: USERS.member.id,
+        componentTypeId: "e2e-brake-pads",
+        title: "E2E marketplace sale",
+        description: "Synthetic marketplace listing.",
+        condition: "USED",
+        priceCents: 2_600,
+        status: "SOLD",
+      },
+    });
+    await prisma.userPartOrder.createMany({
+      data: [
+        { key: "completed", status: "COMPLETED", cents: 2_600, listingId: soldListingId, buyerId: USERS.owner.id, sellerId: USERS.member.id },
+        { key: "checkout", status: "CHECKOUT_PENDING", cents: 5_500, listingId, buyerId: USERS.member.id, sellerId: USERS.owner.id },
+        { key: "disputed", status: "DISPUTED", cents: 18_000, listingId, buyerId: USERS.member.id, sellerId: USERS.owner.id },
+        { key: "refunded", status: "REFUNDED", cents: 5_200, listingId, buyerId: USERS.member.id, sellerId: USERS.owner.id },
+        { key: "other-user", status: "PAID", cents: 100_000, listingId, buyerId: USERS.onboarding.id, sellerId: USERS.owner.id },
+      ].map(({ key, cents, ...order }) => ({
+        ...order,
+        id: `${orderId}-${key}`,
+        checkoutKey: `${orderId}-${key}`,
+        connectedAccountId: "acct_e2e",
+        itemAmountCents: cents,
+        platformFeeCents: 0,
+        totalAmountCents: cents,
+      })),
     });
 
     await signIn(page, USERS.member, "/transactions");
@@ -274,10 +304,11 @@ test("signed-in marketplace orders appear only in the Parts transaction tab", as
     const body = page.getByRole("main");
     const heading = body.getByRole("heading", { level: 1 });
     const categories = body.getByRole("group", { name: "Transaction categories" });
-    const partsTab = categories.getByRole("button", { name: "Parts 1", exact: true });
+    const partsTab = categories.getByRole("button", { name: "Parts 5", exact: true });
     const allTab = categories.getByRole("button", { name: /^All / });
     const parts = body.getByRole("region", { name: "Part Transactions" });
-    const order = parts.getByRole("link", { name: new RegExp(title) });
+    const order = parts.locator(`a[href="/parts/orders/${orderId}"]`);
+    const summary = body.getByRole("region", { name: "Transaction summary" });
 
     await expect(parts).toHaveCount(0);
     for (const width of [1280, 390]) {
@@ -285,7 +316,10 @@ test("signed-in marketplace orders appear only in the Parts transaction tab", as
       await partsTab.press("Enter");
       await expect(page).toHaveURL(/\/transactions\?tab=PARTS$/);
       await expect(partsTab).toHaveAttribute("aria-pressed", "true");
-      await expect(order).toHaveAttribute("href", `/parts/orders/${orderId}`);
+      await expect(order).toContainText(title);
+      await expect(summary.locator(":scope > div")).toHaveText([
+        /^Total\s*5$/, /^Active\s*2$/, /^Needs Review\s*1$/, /^Captured\s*\$176\.25$/,
+      ]);
       const headerBounds = (await banner.boundingBox())!;
       const headingBounds = (await heading.boundingBox())!;
       const categoriesBounds = (await categories.boundingBox())!;
@@ -302,11 +336,13 @@ test("signed-in marketplace orders appear only in the Parts transaction tab", as
     await search.fill("unmatched title");
     await search.press("Enter");
     await expect(parts.getByText("No matching parts orders.")).toBeVisible();
+    await expect(summary.locator(":scope > div").first()).toHaveText(/^Total\s*5$/);
     await body.getByRole("button", { name: "Clear", exact: true }).click();
     await expect(order).toBeVisible();
   } finally {
-    await prisma.userPartOrder.deleteMany({ where: { id: orderId } });
-    await prisma.userPartListing.deleteMany({ where: { id: listingId } });
+    const listings = [listingId, soldListingId];
+    await prisma.userPartOrder.deleteMany({ where: { listingId: { in: listings } } });
+    await prisma.userPartListing.deleteMany({ where: { id: { in: listings } } });
     await prisma.$disconnect();
   }
 });

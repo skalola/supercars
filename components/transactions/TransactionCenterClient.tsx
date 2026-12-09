@@ -145,30 +145,27 @@ export function TransactionCenterClient({
         </div>
       </section>
 
-      {showParts ? children : (
-        <>
-          <section className="transaction-summary-grid" style={styles.summaryGrid} aria-label="Transaction summary">
-            <SummaryStat label="Total" value={summary.total.toLocaleString()} />
-            <SummaryStat label="Active" value={summary.active.toLocaleString()} tone="blue" />
-            <SummaryStat label="Needs Review" value={summary.attention.toLocaleString()} tone="red" />
-            <SummaryStat label="Captured" value={`$${summary.captured.toLocaleString()}`} tone="green" />
-          </section>
-          {transactions.length === 0 ? (
-            <section style={styles.emptyState}>
-              <h2 style={styles.emptyTitle}>No matching transactions</h2>
-              <p style={styles.emptyText}>{searchQuery ? `No results for "${searchQuery}".` : "New requests will appear here as soon as they are created."}</p>
-              <Link href="/makes" style={styles.secondaryAction}>
-                Explore models
-              </Link>
-            </section>
-          ) : (
-            <section className="transaction-list" style={styles.list}>
-              {transactions.map((tx) => (
-                <TransactionRow key={tx.id} tx={tx} />
-              ))}
-            </section>
-          )}
-        </>
+      <section className="transaction-summary-grid" style={styles.summaryGrid} aria-label="Transaction summary">
+        <SummaryStat label="Total" value={summary.total.toLocaleString()} />
+        <SummaryStat label="Active" value={summary.active.toLocaleString()} tone="blue" />
+        <SummaryStat label="Needs Review" value={summary.attention.toLocaleString()} tone="red" />
+        <SummaryStat label="Captured" value={`$${summary.captured.toLocaleString()}`} tone="green" />
+      </section>
+
+      {showParts ? children : transactions.length === 0 ? (
+        <section style={styles.emptyState}>
+          <h2 style={styles.emptyTitle}>No matching transactions</h2>
+          <p style={styles.emptyText}>{searchQuery ? `No results for "${searchQuery}".` : "New requests will appear here as soon as they are created."}</p>
+          <Link href="/makes" style={styles.secondaryAction}>
+            Explore models
+          </Link>
+        </section>
+      ) : (
+        <section className="transaction-list" style={styles.list}>
+          {transactions.map((tx) => (
+            <TransactionRow key={tx.id} tx={tx} />
+          ))}
+        </section>
       )}
     </>
   );

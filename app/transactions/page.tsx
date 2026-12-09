@@ -20,6 +20,7 @@ const transactionCategories = new Set<UserFulfillmentCategory>([
   "INSURANCE_REQUESTS",
   "TRANSPORT_REQUESTS",
 ]);
+const emptyTotals = { total: 0, active: 0, attention: 0, captured: 0 };
 
 export default async function TransactionsPage({
   searchParams,
@@ -42,22 +43,19 @@ export default async function TransactionsPage({
     ? { ...ownedPartOrders, listing: { title: { contains: search, mode: "insensitive" } } }
     : ownedPartOrders;
 
-  const [summary, partOrderCount, searchedTransactionCount] = await Promise.all([
+  const [requestSummary, partSummary, searchedTransactionCount] = await Promise.all([
     userId ? getUserFulfillmentSummary(userId) : {
-      total: 0,
-      active: 0,
-      attention: 0,
-      captured: 0,
+      ...emptyTotals,
       tabCounts: { ALL: 0, BUYING: 0, SELLING: 0, SERVICE_BOOKINGS: 0, INSURANCE_REQUESTS: 0, TRANSPORT_REQUESTS: 0 },
     },
-    ownedPartOrders ? prisma.userPartOrder.count({ where: ownedPartOrders }) : 0,
+    getPartOrderTotals(ownedPartOrders, showParts),
     userId && search
       ? showParts && matchingPartOrders
         ? prisma.userPartOrder.count({ where: matchingPartOrders })
         : getUserFulfillmentTransactionCount(userId, filters)
       : null,
   ]);
-  const totalTransactions = searchedTransactionCount ?? (showParts ? partOrderCount : summary.tabCounts[category]);
+  const totalTransactions = searchedTransactionCount ?? (showParts ? partSummary.total : requestSummary.tabCounts[category]);
   const totalPages = Math.max(1, Math.ceil(totalTransactions / USER_FULFILLMENT_PAGE_SIZE));
   const page = Math.min(requestedPage, totalPages);
   const rawTransactions = userId && !showParts ? await getUserFulfillmentTransactions(userId, filters, page) : [];
@@ -148,7 +146,7 @@ export default async function TransactionsPage({
         transactions={items}
         activeTab={activeTab}
         searchQuery={search || ""}
-        summary={{ ...summary, tabCounts: { ...summary.tabCounts, PARTS: partOrderCount } }}
+        summary={{ ...(showParts ? partSummary : requestSummary), tabCounts: { ...requestSummary.tabCounts, PARTS: partSummary.total } }}
       >
         {showParts && (
           <section className="transaction-part-orders" aria-labelledby="part-order-history-title">
@@ -184,6 +182,30 @@ export default async function TransactionsPage({
       />
     </main>
   );
+}
+
+async function getPartOrderTotals(where: Prisma.UserPartOrderWhereInput | null, includeSummary: boolean) {
+  if (!where) return emptyTotals;
+  if (!includeSummary) return { ...emptyTotals, total: await prisma.userPartOrder.count({ where }) };
+
+  const groups = await prisma.userPartOrder.groupBy({
+    by: ["status"],
+    where,
+    _count: { _all: true },
+    _sum: { totalAmountCents: true },
+  });
+
+  let total = 0;
+  let active = 0;
+  let attention = 0;
+  let capturedCents = 0;
+  for (const { status, _count, _sum } of groups) {
+    total += _count._all;
+    if (["CHECKOUT_PENDING", "PAID", "FULFILLED"].includes(status)) active += _count._all;
+    if (["REFUND_PENDING", "DISPUTED"].includes(status)) attention += _count._all;
+    if (["PAID", "FULFILLED", "COMPLETED"].includes(status)) capturedCents += _sum.totalAmountCents ?? 0;
+  }
+  return { total, active, attention, captured: capturedCents / 100 };
 }
 
 function formatPartOrderCents(value: number) {
