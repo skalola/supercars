@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { fitmentFixture } from "@/app/developers/homepage-config";
 import { configurationNames, configurationRecord, revisions, systems } from "./configurations";
 
 function SystemControls({ selected, select }: { selected: number; select: (index: number) => void }) {
@@ -48,7 +49,7 @@ export function ConfigurationExplorer() {
   const baseline = configurationRecord(0, selected);
   return (
     <div className="commerce-board" role="region" aria-label="Vehicle configuration explorer">
-      <div className="commerce-board-label"><span><i /> Same original VIN</span><span>ILLUSTRATIVE · {current.id}</span></div>
+      <div className="commerce-board-label"><span><i /> VIN {fitmentFixture.vehicle.vinLabel}</span><span>ILLUSTRATIVE · {current.id}</span></div>
       <div className="commerce-controls commerce-choice-bar" role="group" aria-label="Configuration revision">
         {configurationNames.map((label, index) => <button key={label} type="button" aria-pressed={revision === index} data-cta={`configuration_${index}`} onClick={() => { change(index); select(index === 2 ? 0 : 1); }}>{label}</button>)}
       </div>
@@ -61,7 +62,7 @@ export function ConfigurationExplorer() {
             <div><dt>Factory record</dt><dd>{baseline.component}</dd></div>
             <div><dt>{current.id} installed record</dt><dd>{record.component}</dd></div>
           </dl>}
-          <dl><div><dt>Revision</dt><dd>{current.changes}</dd></div><div><dt>Maintenance</dt><dd>{current.service}</dd></div><div><dt>Fitment</dt><dd>{record.compatible}</dd></div><div><dt>Repair review</dt><dd>{record.interfaces} · {record.status}</dd></div><div><dt>Evidence</dt><dd>{record.evidence}</dd></div><div><dt>Retained rules</dt><dd>{current.unaffected}</dd></div></dl>
+          <dl><div><dt>Service record</dt><dd>{record.evidence}</dd></div><div><dt>Modification</dt><dd>{current.changes}</dd></div><div><dt>Component relationships</dt><dd>{record.interfaces}</dd></div><div><dt>Fitment</dt><dd>{record.compatible}</dd></div></dl>
         </div>
       </div>
     </div>

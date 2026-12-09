@@ -10,7 +10,7 @@ const footerLinks = [
     ["Developer Portal", "/developers"],
     ["Vehicle configuration", "#product"],
     ["Benchmarks", "#benchmarks"],
-    ["Intelligence in Action", "#integration"],
+    ["Intelligence in Action", "/developers/playground?mode=pilot"],
     ["API console", "/developers/playground?mode=api"],
     ["Workspace", "/developers/console"],
     ["API docs", "/developers/docs"],
@@ -29,7 +29,7 @@ const footerLinks = [
     ["Financial privacy", "/legal/financial-privacy"],
   ]],
   ["Contact", [
-    ["Try SupercarDash", "#integration"],
+    ["Try SupercarDash", "/developers/playground?mode=pilot"],
     ["Email our team", `mailto:${SITE_CONTACT_EMAIL}`],
   ]],
 ] as const;

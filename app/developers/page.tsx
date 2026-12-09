@@ -1,31 +1,21 @@
 import { loginHref } from "@/lib/auth/return-to";
+import Image from "next/image";
 import { Suspense } from "react";
 import { auth } from "@/auth";
-import { FitmentTrace } from "@/components/developers/homepage/FitmentTrace";
-import { enterprisePilotPath, findAgentPilotPlan, freeAssistantHref } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
-import { IntelligencePackages, IntelligencePaths } from "@/components/developers/commerce/IntelligencePackages";
+import { enterprisePilotPath, findAgentPilotPlan } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
+import { IntelligencePackages } from "@/components/developers/commerce/IntelligencePackages";
 import { startEnterpriseWorkspace } from "./plans/start-workspace";
 
-import { ConfigurationExplorer, ComponentGraph, VehicleDrawing } from "@/components/developers/commerce/VehicleDiagrams";
-import { MaintenanceDiagram, RepairDiagram, FitmentDiagram } from "@/components/developers/commerce/IntelligenceDiagrams";
+import { ConfigurationExplorer } from "@/components/developers/commerce/VehicleDiagrams";
 import { ServiceHandoff, VehicleHistory } from "@/components/developers/commerce/LifecycleDiagrams";
-import { GuidedPilot } from "@/components/developers/commerce/GuidedPilot";
-import { pilotVehicles } from "@/components/developers/commerce/pilot-workflow";
+import { JourneyNavigation, PartsWorkbench, ServiceDashboard } from "@/components/developers/commerce/LifecycleWorkbench";
 
 import { EnterpriseSolutions } from "@/components/developers/commerce/EnterpriseSections";
-import { EnterpriseEvidence, EnterpriseTrust } from "@/components/developers/commerce/EnterpriseEvidence";
+import { EnterpriseTrust } from "@/components/developers/commerce/EnterpriseEvidence";
 import { RequestCode } from "@/components/developers/showcase/RequestCode";
 import { ENTERPRISE_API_VERSION } from "@/modules/enterprise/presentation/api-response";
 
 type Search = Promise<{ plan?: string | string[] }>;
-const journey = [
-  ["product", "Know the car"],
-  ["capabilities", "Understand the job"],
-  ["verification", "Find the right parts"],
-  ["ecosystem", "Connect to service"],
-  ["brain", "Keep the history"],
-] as const;
-
 async function SandboxSignup({ searchParams, signedIn }: { searchParams: Search; signedIn: boolean }) {
   const { plan } = await searchParams;
   const selected = findAgentPilotPlan(plan);
@@ -64,92 +54,59 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
             <div className="commerce-lead">
               <p className="home-overline commerce-platform-name">SupercarDash Intelligence</p>
               <h1>Every car. Every part. Every service.</h1>
-              <p className="home-lede">Know the actual vehicle, find the right parts, connect with service shops and keep its history in one place.</p>
+              <p className="home-lede">From vehicle history to the next completed service.</p>
               <div className="home-actions">
-                <a className="home-button home-primary" href="#integration" data-cta="hero_try_supercardash">Try SupercarDash <span aria-hidden="true">↓</span></a>
+                <a className="home-button home-primary" href="/developers/playground?mode=pilot" data-cta="hero_try_supercardash">Try SupercarDash <span aria-hidden="true">↓</span></a>
                 <a className="home-button home-secondary" href="/developers/docs" data-cta="hero_docs">Explore the API <span aria-hidden="true">↗</span></a>
               </div>
-              <a className="enterprise-quiet-link" href="#pricing" data-cta="hero_pricing">Compare plans</a>
             </div>
-            <figure className="commerce-board enterprise-hero-drawing">
-              <div className="commerce-board-label"><span><i /> {pilotVehicles[0].label}</span><span>ILLUSTRATIVE</span></div>
-              <VehicleDrawing selected={1} affected={["Brakes"]} />
+            <figure className="lifecycle-hero" id="integration" aria-label="Illustrative Ferrari 458 service workflow">
+              <div className="lifecycle-hero-photo">
+                <Image src="/images/models/ferrari/458-italia/hero.jpg" alt="Red Ferrari 458 Italia" fill sizes="(max-width: 1023px) 94vw, 55vw" preload />
+              </div>
               <figcaption>
-                <strong>From vehicle to next service</strong>
-                <p className="commerce-note">VIN, service records and installed parts</p>
-                <ol className="commerce-mini-flow lifecycle-loop" aria-label="Vehicle service lifecycle">{["Vehicle", "Maintenance and repair", "Parts", "Service shop", "Vehicle history", "Next service"].map(stage => <li key={stage}>{stage}{stage === "Next service" && <span aria-hidden="true"> ↻</span>}</li>)}</ol>
-                <a href="#product" data-cta="hero_configuration">Compare configurations ↓</a>
+                <a href="#product" data-cta="hero_vehicle"><small>Actual vehicle</small><strong>458 Italia</strong><span>VIN + service · modifications checked</span></a>
+                <a href="#verification" data-cta="hero_parts"><small>Parts basket</small><strong>4 pads · 2 rotors</strong><span>Factory brakes · fitment checked</span></a>
+                <a href="#ecosystem" data-cta="hero_service"><small>Service shop</small><strong>Front brake job</strong><span>Draft quote · review required</span></a>
+                <a href="#brain" data-cta="hero_history"><small>Vehicle history</small><strong>Installation recorded</strong><span>Informs the next service</span></a>
               </figcaption>
+              <span className="lifecycle-hero-badge">Illustrative</span>
             </figure>
           </div>
         </section>
 
-        <nav className="home-container commerce-story-nav" aria-label="Commerce workflow">
-          <ol>{journey.map(([id, short], index) => (
-            <li key={id}><a href={`#${id}`} data-cta={`workflow_${id}`}><span aria-hidden="true">0{index + 1}</span>{short}</a></li>
-          ))}</ol>
-        </nav>
+        <JourneyNavigation />
 
         <div className="commerce-story-content commerce-polish">
-          <section id="integration" className="home-band commerce-section">
-            <div className="home-container home-section">
-              <header className="home-section-heading">
-                <h2>Intelligence in Action</h2>
-                <p>Follow the evidence from installed configuration to a quote your team can review.</p>
-              </header>
-              <GuidedPilot />
-              <div className="home-actions enterprise-entry">
-                <a className="home-button home-primary" href={freeAssistantHref} data-cta="workflow_free_assistant">Try the free assistant</a>
-                <a className="home-button home-secondary" href={signedIn ? "/developers/assistant" : signupHref} data-cta="workflow_workspace">{signedIn ? "Open workspace" : "Create a sandbox account"}</a>
-              </div>
-            </div>
-          </section>
-
           <section id="product" className="commerce-section home-band">
             <div className="home-container home-section">
-              <header className="home-section-heading"><h2>More than a VIN.</h2><p>Understand the vehicle as it exists today.</p></header>
-              <ConfigurationExplorer />
-              <p className="commerce-note">{pilotVehicles[0].label} · Factory identity from VIN · Installed equipment from service and installer records.</p>
-              <details open id="configuration" className="home-disclosure">
-                <summary data-cta="open_configuration_graph">Inspect the component graph</summary><ComponentGraph />
-              </details>
+              <header className="home-section-heading"><h2>More than a VIN.</h2><p>Know the car as it exists today.</p></header>
+              <div id="configuration" className="commerce-primary-visual"><ConfigurationExplorer /></div>
             </div>
           </section>
 
           <section id="capabilities" className="home-container home-section commerce-section">
-            <header className="home-section-heading"><h2>Know what it needs.</h2><p>Connect vehicle history to the right maintenance and repair requirements.</p></header>
-            <div className="commerce-needs">
-              <MaintenanceDiagram />
-              <div className="commerce-board commerce-objective">
-                <div className="commerce-board-label"><span><i /> Technician work order</span><span>ILLUSTRATIVE</span></div>
-                <h3>Replace front pads and rotors</h3>
-                <dl className="enterprise-record">
-                  <div><dt>Required</dt><dd>Front axle pad set, two rotors and cleaner</dd></div>
-                  <div><dt>Check before ordering</dt><dd>Installed brake kit, clips, sensors and fasteners</dd></div>
-                </dl>
-              </div>
-            </div>
+            <header className="home-section-heading"><h2>Know what it needs.</h2><p>Turn vehicle history into the next service.</p></header>
+            <ServiceDashboard />
           </section>
 
           <section id="verification" className="home-band commerce-section">
             <div className="home-container home-section">
               <span id="adaptive" className="home-anchor" />
               <span id="job-basket" className="home-anchor" />
-              <header className="home-section-heading"><h2>Find what actually fits.</h2><p>Match the job to the vehicle’s installed configuration.</p></header>
-              <div className="commerce-board commerce-basket-illustration"><RepairDiagram /></div>
-              <div className="lifecycle-fitment"><FitmentTrace /></div>
-              <details open className="home-disclosure"><summary>Compatibility outcomes</summary><FitmentDiagram /></details>
+              <header className="home-section-heading"><h2>Find what actually fits.</h2><p>The right parts for the actual car.</p></header>
+              <PartsWorkbench />
             </div>
           </section>
 
           <section id="ecosystem" className="home-container home-section commerce-section">
-            <header className="home-section-heading"><h2>From cart to service bay.</h2><p>Bring the parts, quote and service shop together.</p></header>
+            <header className="home-section-heading"><h2>From cart to service bay.</h2><p>Bring the parts, quote and shop together.</p></header>
             <ServiceHandoff />
           </section>
 
           <section id="brain" className="home-band commerce-section">
             <div className="home-container home-section">
-              <header className="home-section-heading"><h2>Every service tells a story.</h2><p>Keep a living record of the vehicle, its parts and the work completed.</p></header>
+              <header className="home-section-heading"><h2>Every service tells a story.</h2><p>One vehicle record that grows with every service.</p></header>
               <VehicleHistory />
             </div>
           </section>
@@ -162,13 +119,9 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
           <section id="benchmarks" className="home-band commerce-section">
             <div className="home-container home-section">
               <span id="enterprise-trust" className="home-anchor" />
+              <span id="model-card" className="home-anchor" />
               <header className="home-section-heading"><h2>Built on evidence. Designed for trust.</h2></header>
-              <EnterpriseEvidence />
               <EnterpriseTrust />
-              <details id="model-card" className="home-disclosure">
-                <summary data-cta="model_card">Model card and oversight</summary>
-                <IntelligencePaths />
-              </details>
             </div>
           </section>
           <section id="api-integration" className="home-container home-section commerce-section">
@@ -183,7 +136,6 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
                   <a className="home-button home-primary" href={signupHref} data-cta="integration_sandbox">Get API access</a>
                   <a className="home-button home-secondary" href="/developers/docs" data-cta="integration_docs">View documentation</a>
                 </div>
-                <a className="enterprise-quiet-link" href="/developers/playground?mode=documents#pilot-demo" data-cta="pilot_document">Test a document in the playground</a>
               </div>
               <RequestCode message="I need four front brake pads for a 2014 Ferrari 458 Italia. OEM only." response={JSON.stringify({
                 requestId: "sample-request",
