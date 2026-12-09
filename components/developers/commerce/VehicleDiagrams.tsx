@@ -56,7 +56,7 @@ export function ConfigurationExplorer() {
         <div className="commerce-inspector" aria-live="polite">
           <span className="home-overline">{current.title}</span>
           <h3>{record.component}</h3>
-          <dl><div><dt>Revision</dt><dd>{current.changes}</dd></div><div><dt>Maintenance</dt><dd>{current.service}</dd></div><div><dt>Fitment</dt><dd>{record.compatible}</dd></div><div><dt>Retained rules</dt><dd>{current.unaffected}</dd></div></dl>
+          <dl><div><dt>Revision</dt><dd>{current.changes}</dd></div><div><dt>Maintenance</dt><dd>{current.service}</dd></div><div><dt>Fitment</dt><dd>{record.compatible}</dd></div><div><dt>Repair review</dt><dd>{record.interfaces} · {record.status}</dd></div><div><dt>Evidence</dt><dd>{record.evidence}</dd></div><div><dt>Retained rules</dt><dd>{current.unaffected}</dd></div></dl>
         </div>
       </div>
     </div>

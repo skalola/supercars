@@ -7,6 +7,15 @@ import {
   type PilotObjective,
 } from "./pilot-workflow";
 
+const workflowSteps = [
+  { id: "identity", short: "Identity", title: "Vehicle identity", subtitle: "Resolve the original vehicle record before checking installed equipment." },
+  ...commerceSteps.map((entry, index) => ({
+    ...entry,
+    short: ["Configuration", "Job", "Fitment", "Basket", "Draft quote", "Review"][index],
+    title: ["Actual configuration", "Confirmed job", "Compatible parts", "Complete basket", "Draft quote", "Reviewed configuration update"][index],
+  })),
+];
+
 export function GuidedPilot() {
   const [vehicleIndex, setVehicle] = useState(0);
   const [objective, setObjective] = useState<PilotObjective>("repair");
@@ -16,7 +25,8 @@ export function GuidedPilot() {
   const [reviewed, setReviewed] = useState(false);
   const pendingFocus = useRef(false);
   const vehicle = pilotVehicles[vehicleIndex];
-  const info = commerceSteps[step];
+  const info = workflowSteps[step];
+  const phase = step - 1;
   const { solution, timing, availability } = buildPilotCase(vehicle, objective, workOrder);
   const repair = objective === "repair";
   const ready = solution.basket?.state === "REVIEWABLE";
@@ -60,11 +70,11 @@ export function GuidedPilot() {
         <span>Illustrative records · sandbox</span>
       </div>
       <ol className="pilot-rail" aria-label="Pilot steps">
-        {commerceSteps.map(({ short, title }, index) => (
+        {workflowSteps.map(({ short }, index) => (
           <li key={short}>
-            <button type="button" aria-label={`${short} · Step ${index + 1}: ${title}`} aria-current={index === step ? "step" : undefined}
-              data-cta={`guided_pilot_step_${short.toLowerCase()}`} onClick={() => go(index)}>
-              <span>{index + 1}</span>{short}
+            <button type="button" aria-current={index === step ? "step" : undefined}
+              data-cta={`guided_pilot_step_${short.toLowerCase().replaceAll(" ", "_")}`} onClick={() => go(index)}>
+              <span aria-hidden="true">{index + 1}</span>{short}
             </button>
           </li>
         ))}
@@ -80,7 +90,12 @@ export function GuidedPilot() {
           }}>{info.title}</h3>
           <p>{info.subtitle}</p>
 
-          {step === 0 && <>
+          {phase === -1 && <dl className="pilot-record">
+            <div><dt>Vehicle</dt><dd>{vehicle.label}</dd></div>
+            <div><dt>Identity record</dt><dd>{vehicle.vehicleId}</dd></div>
+            <div><dt>Evidence boundary</dt><dd>Factory identity does not confirm the parts installed today.</dd></div>
+          </dl>}
+          {phase === 0 && <>
             <VehicleDrawing selected={1} affected={vehicle.requiresWorkOrder && workOrder ? ["Brakes"] : undefined} />
             <dl className="pilot-record" aria-live="polite">
               <div><dt>Vehicle record</dt><dd>{vehicle.vehicleId}</dd></div>
@@ -91,7 +106,7 @@ export function GuidedPilot() {
               onClick={() => { setWorkOrder(!workOrder); resetProgress(); }}>{workOrder ? "Remove work order" : "Read work order"}</button>}
           </>}
 
-          {step === 1 && <>
+          {phase === 1 && <>
             <div className="commerce-controls" role="group" aria-label="Job objective">
               <button type="button" aria-pressed={repair} data-cta="guided_pilot_repair"
                 onClick={() => { setObjective("repair"); resetProgress(); }}>Confirmed brake repair</button>
@@ -104,7 +119,7 @@ export function GuidedPilot() {
             </div>
           </>}
 
-          {step === 2 && <>
+          {phase === 2 && <>
             <div className="pilot-result" aria-live="polite">
               <strong>{solution.requirements.some((item) => item.selected) ? "Catalog supports the selected parts" : "Which brake package is installed?"}</strong>
               <span>{repair && !availability ? "The factory vehicle identity alone leaves fitment open." : "The application matches the selected vehicle and job evidence."}</span>
@@ -121,7 +136,7 @@ export function GuidedPilot() {
             </ul>}
           </>}
 
-          {step === 3 && <ul className="pilot-list">
+          {phase === 3 && <ul className="pilot-list">
             {solution.requirements.map((item) => {
               const inventory = solution.basket?.lines.find((line) => line.component === item.component);
               const status = item.relationship === "OPTIONAL" ? "Review optional hardware"
@@ -131,7 +146,7 @@ export function GuidedPilot() {
             })}
           </ul>}
 
-          {step === 4 && <>
+          {phase === 4 && <>
             <div className="pilot-result">
               <strong>{ready ? "Sample basket ready for review" : "Handoff needs review"}</strong>
               <span>{ready ? "Check recorded stock, then prepare a draft quote or service handoff."
@@ -152,7 +167,7 @@ export function GuidedPilot() {
             </div>}
           </>}
 
-          {step === 5 && <>
+          {phase === 5 && <>
             <div className="pilot-result" aria-live="polite">
               <strong>{recordedOutcome ? "Verified sample outcome" : "Awaiting a completion record"}</strong>
               <span>{recordedOutcome ? `${vehicle.label} · ${repair ? "front brake replacement" : "filter service"} · technician sign-off recorded in the sample.`
@@ -160,7 +175,7 @@ export function GuidedPilot() {
             </div>
             {ready && handoff && !reviewed && <button type="button" className="home-button home-secondary" data-cta="guided_pilot_completion" onClick={() => setReviewed(true)}>Review sample completion record</button>}
             {recordedOutcome && <ol className="commerce-mini-flow" aria-label="Reuse conditions">
-              <li>Completion evidence reviewed</li><li>Sample vehicle history updated</li><li>Reuse when configuration matches</li>
+              <li>Completion evidence reviewed</li><li>Reviewed configuration revision recorded in sample</li><li>Reuse when configuration matches</li>
             </ol>}
           </>}
         </div>
@@ -170,18 +185,18 @@ export function GuidedPilot() {
           <ol>
             <li><span>Vehicle</span><strong>{vehicle.label}</strong></li>
             <li><span>Objective</span><strong>{repair ? "Confirmed front brake repair" : "Scheduled filter service"}</strong></li>
-            <li data-active={step >= 2}><span>Fitment</span><strong>{step < 2 ? "Application check pending" : repair && !availability ? "Needs brake package" : "Matched sample records"}</strong></li>
-            <li data-active={step >= 4}><span>Handoff</span><strong>{handoff === "quote" ? "Draft quote" : handoff === "booking" ? "Service scheduling" : handoff === "stock" ? "Stock confirmation" : "Pending review"}</strong></li>
+            <li data-active={phase >= 2}><span>Fitment</span><strong>{phase < 2 ? "Application check pending" : repair && !availability ? "Needs brake package" : "Matched sample records"}</strong></li>
+            <li data-active={phase >= 4}><span>Handoff</span><strong>{handoff === "quote" ? "Draft quote" : handoff === "booking" ? "Service scheduling" : handoff === "stock" ? "Stock confirmation" : "Pending review"}</strong></li>
           </ol>
         </aside>
       </div>
 
       <div className="pilot-footer">
-        <span>{step + 1} of {commerceSteps.length}</span>
+        <span>{step + 1} of {workflowSteps.length}</span>
         <div className="home-actions">
           <button type="button" className="home-button home-secondary" disabled={step === 0} onClick={() => go(step - 1)}>Back</button>
-          {step < commerceSteps.length - 1
-            ? <button type="button" className="home-button home-primary" data-cta="guided_pilot_next" onClick={() => go(step + 1)}>Next · {commerceSteps[step + 1].short}</button>
+          {step < workflowSteps.length - 1
+            ? <button type="button" className="home-button home-primary" data-cta="guided_pilot_next" onClick={() => go(step + 1)}>Next · {workflowSteps[step + 1].short}</button>
             : <button type="button" className="home-button home-primary" data-cta="guided_pilot_restart" onClick={() => { changeVehicle(vehicleIndex); pendingFocus.current = true; }}>Restart pilot</button>}
         </div>
       </div>

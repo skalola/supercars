@@ -1,4 +1,9 @@
 {
+  "git": {
+    "deploymentEnabled": {
+      "codex/enterprise-developer-refinement": false
+    }
+  },
   "crons": [
     {
       "path": "/api/cron/meet-lifecycle",

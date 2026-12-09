@@ -1,10 +1,7 @@
-import Image from "next/image";
 import { loginHref } from "@/lib/auth/return-to";
 import { Suspense } from "react";
 import { auth } from "@/auth";
 import { FitmentTrace } from "@/components/developers/homepage/FitmentTrace";
-import { UseCases } from "@/components/developers/homepage/UseCases";
-import { Benchmarks } from "@/components/developers/homepage/Benchmarks";
 import { PlaygroundDisclosure } from "@/components/developers/homepage/PlaygroundDisclosure";
 import { contactEmail } from "./homepage-config";
 import { agentPilotPlans, agentTokenRate, enterprisePilotPath, findAgentPilotPlan, freeAssistantHref } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
@@ -12,11 +9,16 @@ import { AgentCheckoutButton, AgentCheckoutSelection } from "@/components/enterp
 import { PlanFeatures } from "@/components/enterprise-billing/PlanFeatures";
 import { startEnterpriseWorkspace } from "./plans/start-workspace";
 
-import { ConfigurationExplorer, ComponentGraph } from "@/components/developers/commerce/VehicleDiagrams";
+import { ConfigurationExplorer, ComponentGraph, VehicleDrawing } from "@/components/developers/commerce/VehicleDiagrams";
 import { MaintenanceDiagram, RepairDiagram, FitmentDiagram, VerificationDiagram } from "@/components/developers/commerce/IntelligenceDiagrams";
 import { KnowledgeLifecycle, CommerceEcosystem } from "@/components/developers/commerce/LifecycleDiagrams";
 import { GuidedPilot } from "@/components/developers/commerce/GuidedPilot";
 import { commerceSteps } from "@/components/developers/commerce/pilot-workflow";
+
+import { EnterpriseSolutions } from "@/components/developers/commerce/EnterpriseSections";
+import { EnterpriseEvidence, EnterpriseTrust } from "@/components/developers/commerce/EnterpriseEvidence";
+import { RequestCode } from "@/components/developers/showcase/RequestCode";
+import { SANDBOX_MAX_REQUESTS_PER_WINDOW } from "@/modules/enterprise/domain/sandbox-policy";
 
 type Search = Promise<{ plan?: string | string[]; sample?: string | string[] }>;
 const supportLink = `mailto:${contactEmail}`;
@@ -25,6 +27,11 @@ function FlowHeading({ index }: { index: number }) {
   return <header className="home-section-heading commerce-flow-heading">
     <span className="home-overline" aria-hidden="true">0{index + 1}</span><h2>{title}</h2><p>{subtitle}</p>
   </header>;
+}
+
+function CapabilityFlow({ values }: { values: readonly [string, string, string, string] }) {
+  return <dl className="enterprise-capability enterprise-record">{["Problem", "Input", "Operation", "Output"].map((label, index) =>
+    <div key={label}><dt>{label}</dt><dd>{values[index]}</dd></div>)}</dl>;
 }
 
 async function SandboxSignup({ searchParams, signedIn }: { searchParams: Search; signedIn: boolean }) {
@@ -66,28 +73,35 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
     <div className="developer-home">
       <main className="commerce-home-layout">
         <section id="overview" className="commerce-hero">
-          <div className="commerce-hero-media" aria-hidden="true">
-            <Image src="/images/garage-home-hero.png" alt="" fill sizes="100vw" preload />
-          </div>
-          <div className="home-container">
+          <div className="home-container enterprise-hero-layout">
             <div className="commerce-lead">
-              <h1>Adaptive automotive intelligence.</h1>
-              <p className="home-lede">Turn vehicle history into maintenance decisions, verified fitment, and parts sales.</p>
+              <h1>Know the vehicle. Verify the part. Complete the job.</h1>
+              <p className="home-lede">Configuration-aware intelligence for automotive parts, maintenance and repair commerce.</p>
               <div className="home-actions">
-                <a className="home-button home-primary" href="#integration" data-cta="hero_guided_pilot">Try the guided pilot <span aria-hidden="true">↓</span></a>
-                <a className="home-button home-secondary" href="/developers/docs" data-cta="hero_docs">View documentation <span aria-hidden="true">↗</span></a>
+                <a className="home-button home-primary" href="#pilot" data-cta="hero_enterprise_pilot">Request enterprise pilot <span aria-hidden="true">↓</span></a>
+                <a className="home-button home-secondary" href="/developers/docs" data-cta="hero_docs">Explore the API <span aria-hidden="true">↗</span></a>
               </div>
             </div>
+            <figure className="commerce-board enterprise-hero-drawing">
+              <div className="commerce-board-label"><span><i /> Vehicle configuration</span><span>ILLUSTRATIVE · R02</span></div>
+              <VehicleDrawing selected={1} affected={["Brakes", "Suspension", "Wheels"]} />
+              <figcaption><span>Installed assembly</span><strong>Front axle · aftermarket brake kit</strong><a href="#product" data-cta="hero_configuration">Inspect configuration ↓</a></figcaption>
+            </figure>
           </div>
         </section>
 
         <nav className="home-container commerce-story-nav" aria-label="Commerce workflow">
-          <ol>{commerceSteps.map(({ id, short, title }, index) => (
-            <li key={id}><a href={`#${id}`} aria-label={`${short}: ${title}`} data-cta={`workflow_${id}`}><span>0{index + 1}</span>{short}</a></li>
+          <ol>{commerceSteps.map(({ id, short }, index) => (
+            <li key={id}><a href={`#${id}`} data-cta={`workflow_${id}`}><span aria-hidden="true">0{index + 1}</span>{short}</a></li>
           ))}</ol>
         </nav>
 
         <div className="commerce-story-content">
+          <section id="use-cases" className="home-container home-section commerce-section">
+            <header className="home-section-heading"><h2>Business solutions</h2></header>
+            <EnterpriseSolutions />
+            <p className="enterprise-scope"><a href="#integration" data-cta="solutions_guided_pilot">Try the guided pilot</a></p>
+          </section>
           <section id={commerceSteps[0].id} className="commerce-section home-band">
             <div className="home-container home-section">
               <FlowHeading index={0} />
@@ -100,7 +114,7 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
 
           <section id={commerceSteps[1].id} className="home-container home-section commerce-section">
             <FlowHeading index={1} />
-            <div className="commerce-needs">
+            <CapabilityFlow values={["Service due is unclear", "Mileage + service history", "Check the applicable interval", "Due work and evidence gaps"]} /><div className="commerce-needs">
               <MaintenanceDiagram />
               <div className="commerce-objective">
                 <span className="home-overline">Confirmed repair</span>
@@ -114,16 +128,15 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
             <div className="home-container home-section">
               <span id="adaptive" className="home-anchor" />
               <FlowHeading index={2} />
-              <VerificationDiagram />
+              <CapabilityFlow values={["Factory data leaves variants open", "Vehicle configuration + catalog", "Check qualifiers and exclusions", "Verified, conditional, or unresolved"]} /><VerificationDiagram />
               <details className="home-disclosure commerce-extra"><summary data-cta="open_work_order">Compare work order and catalog evidence</summary><FitmentTrace /></details>
               <details className="home-disclosure commerce-extra"><summary data-cta="open_fitment_outcomes">Inspect fitment outcomes</summary><FitmentDiagram /></details>
-              <details id="benchmarks" className="home-disclosure commerce-extra"><summary data-cta="open_benchmarks">Benchmark methodology and results</summary><Benchmarks /></details>
             </div>
           </section>
 
           <section id={commerceSteps[3].id} className="home-container home-section commerce-section">
             <FlowHeading index={3} />
-            <div className="commerce-board commerce-basket-illustration">
+            <CapabilityFlow values={["Required lines can be missed", "Confirmed job + fitment", "Expand companion parts and packs", "Complete basket or review list"]} /><div className="commerce-board commerce-basket-illustration">
               <RepairDiagram />
             </div>
           </section>
@@ -132,7 +145,6 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
             <div className="home-container home-section">
               <FlowHeading index={4} />
               <CommerceEcosystem />
-              <details className="home-disclosure commerce-extra" id="use-cases"><summary data-cta="open_use_cases">Explore pilot workflows by team</summary><UseCases /></details>
             </div>
           </section>
 
@@ -163,6 +175,25 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
             </div>
           </section>
 
+          <section id="benchmarks" className="home-container home-section commerce-section">
+            <header className="home-section-heading"><h2>Evidence and performance</h2></header>
+            <EnterpriseEvidence />
+          </section>
+          <section id="enterprise-trust" className="home-band commerce-section">
+            <div className="home-container home-section">
+              <header className="home-section-heading"><h2>Enterprise controls and coverage</h2></header>
+              <EnterpriseTrust />
+            </div>
+          </section>
+          <section id="api-integration" className="home-container home-section commerce-section">
+            <header className="home-section-heading"><h2>Integrate in the sandbox</h2><p>Run a parts enquiry with a scoped test key and an authorized sample revision. Production access depends on the operation and pilot approval.</p></header>
+            <RequestCode message="I need four front brake pads for a 2014 Ferrari 458 Italia. OEM only." />
+            <div className="home-actions">
+              <a className="home-button home-secondary" href="/developers/docs" data-cta="integration_docs">Read the API docs</a>
+              <a className="home-button home-secondary" href={signupHref} data-cta="integration_sandbox">Set up a sandbox</a>
+              <a href="#pilot" data-cta="integration_pilot">Discuss an enterprise pilot</a>
+            </div>
+          </section>
           <section id="pilot" className="home-container commerce-pilot">
             <div><p className="home-overline">Enterprise pilot</p><h2>Validate a workflow on your own cases.</h2><p>Bring representative VINs and records. Agree on the evidence, review time, and success criteria.</p></div>
             <a className="home-button home-secondary" href={supportLink} data-pilot="" data-cta="pilot_section_request">Request a pilot <span aria-hidden="true">↗</span></a>
@@ -171,16 +202,9 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
           <section id="pricing" className="home-band commerce-section">
             <div className="home-container home-section">
               <span id="enterprise-plans" className="home-anchor" />
-              <header className="home-section-heading"><p className="home-overline">API and pricing</p><h2>From parts finding to repair intelligence</h2><p>Start with the free assistant or choose a paid workspace with a monthly base fee and usage-based token billing.</p></header>
+              <header className="home-section-heading"><p className="home-overline">API and pricing</p><h2>From parts finding to repair intelligence</h2><p>Pick a workspace by the decisions your team needs to make. Plans have a monthly base fee and charges for eligible token usage.</p></header>
               <AgentCheckoutSelection>
-                <ol className="commerce-tiers" aria-label="Assistant and workspace plans">
-                  <li>
-                    <h3>Free</h3><p>For drivers and enthusiasts.</p>
-                    <p className="commerce-plan-price"><strong>$0</strong></p>
-                    <p className="commerce-plan-rate">Free consumer assistant</p>
-                    <PlanFeatures items={["Automotive questions and troubleshooting", "Maintenance and repair guidance"]} />
-                    <a className="home-button home-secondary" href={freeAssistantHref} data-cta="pricing_free_assistant">Open free assistant</a>
-                  </li>
+                <ol className="commerce-tiers" aria-label="Professional workspace plans">
                   {agentPilotPlans.map((tier) => (
                     <li key={tier.id}>
                       <h3>{tier.name}</h3><p>{tier.description}</p>
@@ -192,7 +216,11 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
                   ))}
                 </ol>
               </AgentCheckoutSelection>
-              <p className="commerce-pricing-note">Every paid workspace includes catalog uploads, itemized token usage, and API sandbox access.</p>
+              <aside className="enterprise-free">
+                <div><h3>Free</h3><p>Consumer assistant for drivers and enthusiasts.</p></div>
+                <a className="home-button home-secondary" href={freeAssistantHref} data-cta="pricing_free_assistant">Open free assistant</a>
+              </aside>
+              <p className="commerce-pricing-note">The consumer assistant is for personal use. Professional workspaces include catalog uploads and itemized usage. Sandbox credentials allow up to {SANDBOX_MAX_REQUESTS_PER_WINDOW} requests per hour per provisioned operation against approved sample data. Production API permissions and allowances are scoped separately.</p>
               <p className="commerce-pricing-note"><a href="#pilot" data-pilot="api" data-cta="pricing_production_api">Request API access</a> or <a href={signupHref} data-cta="pricing_sandbox">try the API sandbox</a>.</p>
               <Suspense><SandboxSignup searchParams={searchParams} signedIn={signedIn} /></Suspense>
             </div>
