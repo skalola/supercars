@@ -7,7 +7,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/developers");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Know the vehicle. Verify the part. Complete the job.");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Every car. Every part. Every service.");
     await expect(page.locator(".site-header")).toBeHidden();
     const nav = page.getByRole("navigation", { name: "Developer platform" });
     for (const label of ["Sandbox", "API", "Docs", "Pricing"]) {
@@ -23,12 +23,12 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     expect(signInBounds.x).toBeGreaterThanOrEqual(pilotBounds.x + pilotBounds.width);
 
     const hero = page.locator("#overview");
-    await expect(hero.getByText("Configuration-aware intelligence for automotive parts, maintenance and repair commerce.")).toBeVisible();
+    await expect(hero.getByText("Know the actual vehicle, find the right parts, connect with service shops and keep its history in one place.")).toBeVisible();
     await expect(hero.getByRole("img", { name: /Vehicle engineering schematic/ })).toBeVisible();
     await expect(hero.getByRole("link", { name: "Try SupercarDash" })).toHaveAttribute("href", "#integration");
     await expect(hero.getByRole("link", { name: "Explore the API" })).toHaveAttribute("href", "/developers/docs");
-    await expect(page.locator("#benchmarks")).toContainText("Independent grading");
-    await page.getByRole("button", { name: "Automotive technology platforms" }).click();
+    await expect(page.locator("#benchmarks")).toContainText("Historical diagnostic research");
+    await page.getByRole("button", { name: "Automotive platforms" }).click();
     await expect(page.locator("#use-cases dd").getByText("Versioned response with unknowns", { exact: true })).toBeVisible();
 
     const configuration = page.getByRole("region", { name: "Vehicle configuration explorer" });
@@ -43,7 +43,6 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
 
     const graph = page.locator("#configuration");
     await expect(graph).toHaveAttribute("open", "");
-    await expect(page.locator(".commerce-story-content details:not([open])")).toHaveCount(0);
     await graph.locator("summary").click();
     await expect(graph).not.toHaveAttribute("open", "");
     await graph.locator("summary").click();
@@ -58,19 +57,11 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await page.getByRole("button", { name: "Potential candidate" }).click();
     await expect(page.getByText(/An approved application is still needed/)).toBeVisible();
 
-    const verification = page.locator(".commerce-verification");
-    await verification.getByRole("button", { name: "Remove clearance measurement" }).click();
-    await expect(verification.getByText("Clarification required", { exact: true })).toBeVisible();
-    await verification.getByRole("button", { name: "Restore clearance measurement" }).click();
-    await expect(verification.getByText(/203 mm − 198 mm = 5 mm/)).toBeVisible();
-    await page.getByRole("button", { name: "Reusable intelligence", exact: false }).click();
-    await expect(page.getByText("Qualification required", { exact: true })).toBeVisible();
-
-    const story = page.locator(".commerce-story-content > section");
-    const storyHeadings = await story.locator(".commerce-flow-heading > h2").allTextContents();
-    expect(storyHeadings).toEqual([
-      "Beyond the VIN", "Maintenance Intelligence", "Repair Intelligence", "Parts Intelligence", "Adaptive intelligence",
-    ]);
+    await expect(page.getByRole("list", { name: "Vehicle history timeline" })).toContainText("technician sign-off");
+    await expect(page.locator("#ecosystem")).toContainText("Pending shop acceptance and scheduling");
+    for (const heading of [
+      "More than a VIN.", "Know what it needs.", "Find what actually fits.", "From cart to service bay.", "Every service tells a story.",
+    ]) await expect(page.locator(".commerce-story-content").getByRole("heading", { name: heading, level: 2, exact: true })).toBeVisible();
 
     await hero.getByRole("link", { name: "Try SupercarDash" }).click();
     const pilot = page.locator(".guided-pilot");
@@ -186,15 +177,15 @@ test("developer pages share the homepage navigation and its actions", async ({ p
   await expect(activeLink).toHaveText("Pricing");
   await expect(activeLink).toHaveCSS("background-color", "rgb(200, 34, 56)");
   await expect(activeLink).toHaveCSS("color", "rgb(255, 255, 255)");
-  await page.getByRole("navigation", { name: "Commerce workflow" }).getByRole("link", { name: /^Vehicle/ }).click();
+  await page.getByRole("navigation", { name: "Commerce workflow" }).getByRole("link", { name: /^Know the car/ }).click();
   await expect(activeLink).toHaveCount(0);
   await page.goBack();
   await expect(activeLink).toHaveText("Pricing");
 });
 
-test("the six workflow links stay pinned on the left on desktop and fit on mobile", async ({ page }) => {
+test("the five workflow links stay pinned on the left on desktop and fit on mobile", async ({ page }) => {
   const workflow = page.getByRole("navigation", { name: "Commerce workflow" });
-  const sectionIds = ["product", "capabilities", "verification", "job-basket", "ecosystem", "brain"];
+  const sectionIds = ["product", "capabilities", "verification", "ecosystem", "brain"];
   await page.emulateMedia({ reducedMotion: "reduce" });
 
   for (const width of [1440, 1024]) {
@@ -234,7 +225,7 @@ test("the six workflow links stay pinned on the left on desktop and fit on mobil
   expect(await workflow.getByRole("link").evaluateAll(links =>
     links.every(link => link.scrollWidth <= link.clientWidth)
   )).toBe(true);
-  await workflow.getByRole("link", { name: /^Outcome/ }).click();
+  await workflow.getByRole("link", { name: /^Keep the history/ }).click();
   await expect(page).toHaveURL(/#brain$/);
   await expect(page.locator("#brain").getByRole("heading", { level: 2 }).first()).toBeInViewport();
 });

@@ -1,62 +1,55 @@
-"use client";
+import { buildPilotCase, miles, pilotRequirementLabel, pilotVehicles } from "./pilot-workflow";
 
-import { useState } from "react";
+const vehicle = pilotVehicles[0];
 
-const knowledge = [
-  ["Authorized knowledge", "Record source and scope", "Record permission, publication date, and source revision.", "Provenance"],
-  ["Verification", "Review applicability", "Check context, hold conflicts for review, and withdraw superseded or invalid guidance.", "Evidence review"],
-  ["Reasoning", "Resolve the current case", "Apply supported rules and calculations, and ask for any missing evidence.", "Demonstrated checks"],
-  ["Verified outcome", "Record reviewed work", "Add an outcome to vehicle history once completion evidence has been reviewed.", "Evaluation workflow"],
-  ["Reusable intelligence", "Reuse a qualified strategy", "An equivalent case could skip repeated planning. Recheck applicability when the vehicle or source changes.", "Qualification required"],
-] as const;
+export function ServiceHandoff() {
+  const { solution } = buildPilotCase(vehicle, "repair", true);
+  const basket = solution.basket;
+  const total = basket?.total;
+  const subtotal = total && new Intl.NumberFormat("en-US", {
+    style: "currency", currency: total.currency,
+  }).format(total.amountMinor / 100);
 
-export function KnowledgeLifecycle() {
-  const [selected, select] = useState(3);
-  const item = knowledge[selected];
-  return <div className="commerce-board">
-    <div className="commerce-board-label"><span><i /> Knowledge lifecycle</span><span>QUALIFICATION BY STAGE</span></div>
-    <ol className="commerce-graph commerce-knowledge" aria-label="Knowledge lifecycle stages">
-      {knowledge.map(([label], index) => <li key={label}><button type="button" aria-pressed={selected === index} onClick={() => select(index)}><span>0{index + 1}</span><strong>{label}</strong></button></li>)}
-    </ol>
-    <div className="commerce-inspector commerce-knowledge-detail" aria-live="polite">
-      <span className="home-overline">{item[3]}</span><h3>{item[1]}</h3><p>{item[2]}</p>
-      <p className="commerce-note">Automated publication and strategy reuse require qualification.</p>
+  return <div className="commerce-board lifecycle-handoff">
+    <div className="commerce-board-label"><span><i /> {vehicle.label}</span><span>ILLUSTRATIVE · REVIEW ONLY</span></div>
+    <div className="commerce-diagram-split">
+      <div>
+        <h3>Front brake replacement</h3>
+        <ul className="pilot-list">{solution.requirements.filter(item => item.requiredUnits).map(item => {
+          const stock = basket?.lines.find(line => line.component === item.component);
+          return <li key={item.component}><strong>{item.requiredUnits} × {pilotRequirementLabel(item.component)}</strong><span>{stock ? `${stock.packagesNeeded} pack(s) in sample stock` : "Stock check needed"}</span></li>;
+        })}</ul>
+        {subtotal && <p><strong>{subtotal}</strong> sample parts subtotal</p>}
+      </div>
+      <div className="commerce-inspector">
+        <h3>Service shop review</h3>
+        <dl className="enterprise-record">
+          <div><dt>Shop capabilities</dt><dd>Confirm brake kit experience, tools and inspection capability</dd></div>
+          <div><dt>Draft quote</dt><dd>Shop reviews labor, parts availability and the technician’s job scope</dd></div>
+          <div><dt>Appointment</dt><dd>Pending shop acceptance and scheduling</dd></div>
+        </dl>
+        <a className="home-button home-secondary" href="/developers/playground?mode=pilot" data-cta="service_handoff_pilot">Try the quote and service handoff</a>
+      </div>
     </div>
   </div>;
 }
 
-const ecosystem = [
-  ["Vehicle owners", "Vehicle profiles and owner-provided records", 90, 80],
-  ["Repair shops", "Service requirements and workshop pilot workflows", 260, 43],
-  ["Parts retailers", "Parts inquiries and draft quote or cart review", 440, 80],
-  ["Distributors", "Inventory and supplier feed onboarding · pilot scope", 470, 200],
-  ["Dealerships", "Vehicle and service history workflows · pilot scope", 370, 284],
-  ["Aftermarket manufacturers", "Catalog application validation · pilot scope", 158, 284],
-  ["Commerce platforms", "Scoped API integration · partner qualification", 50, 200],
-] as const;
+const history = [
+  ["Factory configuration", "Original VIN", "Factory build identifies the starting brake package. Later installations require their own records."],
+  ["Scheduled maintenance", miles(vehicle.lastService), "The service record and mileage inform the next maintenance check."],
+  ["Brake package confirmed", "Installer inspection", "The work order records the installed carbon-ceramic package. A conversion would need a new revision and supporting evidence."],
+  ["Front brakes serviced", miles(vehicle.mileage), "A reviewed work order ties the replacement pads and rotors to the recorded brake package and records technician sign-off."],
+  ["Next service", "Current vehicle record", "The next parts search starts from the recorded brake package. Changes and gaps call for fresh evidence."],
+];
 
-export function CommerceEcosystem() {
-  const [selected, select] = useState(2);
-  return <div className="commerce-board commerce-ecosystem">
-    <div className="commerce-board-label"><span><i /> Commerce ecosystem</span><span>WORKFLOW MAP</span></div>
-    <div className="commerce-diagram-split">
-      <svg viewBox="0 0 520 325" role="img" aria-label={`SupercarDash relationship with ${ecosystem[selected][0]}`}>
-        <circle className="commerce-datum" cx="260" cy="163" r="112"/>
-        {ecosystem.map(([label, , x, y], index) => <g key={label} className="commerce-ecosystem-node" data-active={selected === index} onClick={() => select(index)} aria-hidden="true">
-          <path d={`M260 163L${x} ${y}`}/><circle cx={x} cy={y} r="17"/><text x={x} y={y + 4} textAnchor="middle">{index + 1}</text>
-        </g>)}
-        <rect x="181" y="139" width="158" height="48" rx="7"/><text x="260" y="168" textAnchor="middle">SupercarDash</text>
-      </svg>
-      <div className="commerce-inspector">
-        <div className="commerce-controls" role="group" aria-label="Ecosystem participants">
-          {ecosystem.map(([label], index) => <button key={label} type="button" aria-pressed={selected === index} onClick={() => select(index)}>{index + 1} · {label}</button>)}
-        </div>
-        <div className="commerce-result" aria-live="polite"><strong>{ecosystem[selected][0]}</strong><span>{ecosystem[selected][1]}</span></div>
-      </div>
-    </div>
-    <ol className="commerce-mini-flow" aria-label="Commerce workflow">
-      {["Vehicle need", "Repair objective", "Compatible parts", "Sourcing", "Service handoff", "Vehicle history"].map((stage) => <li key={stage}>{stage}</li>)}
+export function VehicleHistory() {
+  return <div className="commerce-board">
+    <div className="commerce-board-label"><span><i /> {vehicle.label}</span><span>ILLUSTRATIVE HISTORY</span></div>
+    <ol className="lifecycle-history" aria-label="Vehicle history timeline">
+      {history.map(([title, marker, description]) => <li key={title}>
+        <span>{marker}</span><strong>{title}</strong><p>{description}</p>
+      </li>)}
     </ol>
-    <p className="commerce-note">Partner fulfillment and writeback depend on the integration.</p>
+    <p className="commerce-note">Reviewed events can inform future recommendations. Access and retention depend on record permissions and workspace policy.</p>
   </div>;
 }

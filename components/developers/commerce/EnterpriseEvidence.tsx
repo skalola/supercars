@@ -2,7 +2,7 @@ export function EnterpriseEvidence() {
   return <div className="enterprise-evidence">
     <dl className="enterprise-record enterprise-proof-panels">
       <div><dt>Synthetic controls</dt><dd><strong>2 of 2 withheld</strong> Live enquiries against a synthetic Ferrari catalog withheld recommendations where reviewed applications were missing. Provider-path times were 533 ms and 511 ms.</dd></div>
-      <div><dt>Independent grading</dt><dd><strong>2 of 10 credited</strong> Independent semantic grading of the full adaptive system on a ten-question diagnostic panel. The result measures that diagnostic candidate.</dd></div>
+      <div><dt>Historical diagnostic research</dt><dd><strong>2 of 10 credited</strong> Independent semantic grading of the full adaptive system on a ten-question diagnostic panel. <a href="/developers/docs#orchestration">Technical evaluation documentation</a>.</dd></div>
       <div><dt>Real-world outcomes and coverage</dt><dd><strong>Outcomes unavailable</strong> Customer fitment accuracy, review time, and throughput remain pilot measures. Coverage depends on the approved catalog and its application evidence.</dd></div>
     </dl>
     <div className="enterprise-method"><h3>Evaluation methodology</h3>
