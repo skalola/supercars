@@ -31,9 +31,3 @@ export const useCases = [
     metric: "{{METRIC: time to verified quote}}", cta: "Pilot retail fitment",
   },
 ] as const;
-
-export const pricing = [
-  { id: "sandbox", name: "Sandbox", audience: "Developers exploring the platform", availability: "Get started", features: ["Scoped test keys and example vehicles", "Browser-only fitment and repair-job examples", "Documentation and strict usage limits"] },
-  { id: "commerce", name: "Commerce Intelligence", audience: "Retailers, parts platforms and service businesses", availability: "Request API access", features: ["Pilot scope can include vehicle resolution and fitment", "Evaluate maintenance or parts sourcing with approved inputs", "Production access and metered usage subject to qualification"] },
-  { id: "advanced", name: "Advanced Intelligence", audience: "Professional automotive and enterprise teams", availability: "Contact sales", features: ["Evaluate complex configurations and job requirements", "Review verified knowledge and procedure coverage", "Scope higher usage and enterprise integration"] },
-] as const;

@@ -140,6 +140,7 @@ export function SiteUserAccount({
         {!developer && <ClaimVinButton label="Claim Car" isSignedIn={isSignedIn} variant="menu" onOpen={closeAccount} />}
         {!isAdmin && trackersHref ? <Link href={resolveSharedHref(trackersHref)} className="site-account-link" role="menuitem" onClick={closeAccount}>Trackers</Link> : null}
         <Link href={accountHref("/transactions")} className="site-account-link" role="menuitem" onClick={closeAccount}>Transactions</Link>
+        <Link href="/developers/billing" className="site-account-link" role="menuitem" data-cta="header_usage_billing" onClick={closeAccount}>Usage &amp; billing</Link>
         <form action={() => {
           closeAccount();
           return runSessionMutation(() => logoutAction(Boolean(developer)));

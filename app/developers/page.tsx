@@ -6,8 +6,8 @@ import { FitmentTrace } from "@/components/developers/homepage/FitmentTrace";
 import { UseCases } from "@/components/developers/homepage/UseCases";
 import { Benchmarks } from "@/components/developers/homepage/Benchmarks";
 import { PlaygroundDisclosure } from "@/components/developers/homepage/PlaygroundDisclosure";
-import { contactEmail, pricing } from "./homepage-config";
-import { enterprisePilotPath, findAgentPilotPlan } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
+import { contactEmail } from "./homepage-config";
+import { agentBillingPath, agentPilotPlans, agentPlanDescriptions, agentTokenRate, enterprisePilotPath, findAgentPilotPlan, freeAssistantHref } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
 import { startEnterpriseWorkspace } from "./plans/start-workspace";
 
 import { ConfigurationExplorer, ComponentGraph } from "@/components/developers/commerce/VehicleDiagrams";
@@ -23,6 +23,10 @@ function FlowHeading({ index }: { index: number }) {
   return <header className="home-section-heading commerce-flow-heading">
     <span className="home-overline" aria-hidden="true">0{index + 1}</span><h2>{title}</h2><p>{subtitle}</p>
   </header>;
+}
+
+function PricingFeatures({ items }: { items: string[] }) {
+  return <ul>{items.map((item) => <li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul>;
 }
 
 async function SandboxSignup({ searchParams, signedIn }: { searchParams: Search; signedIn: boolean }) {
@@ -169,19 +173,26 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
           <section id="pricing" className="home-band commerce-section">
             <div className="home-container home-section">
               <span id="enterprise-plans" className="home-anchor" />
-              <header className="home-section-heading"><p className="home-overline">API access and pricing</p><h2>Choose the intelligence your business needs.</h2><p>Sandbox requests are bounded. Paid access, usage and pricing are scoped during qualification.</p></header>
-              <ol className="commerce-tiers" aria-label="Commercial intelligence tiers">
-                {pricing.map((tier) => (
+              <header className="home-section-heading"><p className="home-overline">API and pricing</p><h2>Plans for every volume</h2><p>Start with the free assistant or choose a paid workspace with a monthly base fee and usage-based token billing.</p></header>
+              <ol className="commerce-tiers" aria-label="Assistant and workspace plans">
+                <li>
+                  <h3>Free</h3><p>For drivers and enthusiasts.</p>
+                  <p className="commerce-plan-price"><strong>$0</strong></p>
+                  <p className="commerce-plan-rate">Free consumer assistant</p>
+                  <PricingFeatures items={["Automotive questions and troubleshooting", "Maintenance and repair guidance"]} />
+                  <a className="home-button home-secondary" href={freeAssistantHref} data-cta="pricing_free_assistant">Open free assistant</a>
+                </li>
+                {agentPilotPlans.map((tier) => (
                   <li key={tier.id}>
-                    <span className="home-overline">{tier.id === "sandbox" ? "Test access" : "Planned commercial tier"}</span>
-                    <h3>{tier.name}</h3><p>{tier.audience}</p>
-                    <ul>{tier.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
-                    {tier.id === "sandbox"
-                      ? <a className="home-button home-primary" href={signupHref} data-cta="pricing_sandbox">{tier.availability}</a>
-                      : <a className="home-button home-secondary" href="#pilot" data-pilot="api" data-cta={`pricing_${tier.id}`}>{tier.availability}</a>}
+                    <h3>{tier.name}</h3><p>{agentPlanDescriptions[tier.id]}</p>
+                    <p className="commerce-plan-price"><strong>${tier.monthlyFeeUsd}</strong> / month</p>
+                    <p className="commerce-plan-rate">+ {agentTokenRate(tier)} / 1M tokens</p>
+                    <PricingFeatures items={["Parts and fitment workspace", "Catalog uploads", "Itemized token usage", "API sandbox access"]} />
+                    <a className={`home-button ${tier.id === "better" ? "home-primary" : "home-secondary"}`} href={agentBillingPath(tier)} data-cta={`pricing_${tier.id}`}>Choose {tier.name}</a>
                   </li>
                 ))}
               </ol>
+              <p className="commerce-pricing-note"><a href="#pilot" data-pilot="api" data-cta="pricing_production_api">Request API access</a> or <a href={signupHref} data-cta="pricing_sandbox">try the API sandbox</a>.</p>
               <Suspense><SandboxSignup searchParams={searchParams} signedIn={signedIn} /></Suspense>
             </div>
           </section>

@@ -39,7 +39,7 @@ function appBaseUrl() {
 
 export async function stripeConnectRequest<T>(
   path: string,
-  options: { method?: "GET" | "POST"; body?: URLSearchParams; idempotencyKey?: string; connectedAccountId?: string } = {},
+  options: { method?: "GET" | "POST"; body?: URLSearchParams; idempotencyKey?: string; connectedAccountId?: string; signal?: AbortSignal; apiVersion?: string } = {},
 ) {
   if (options.method === "POST") {
     assertStripeMutationEnvironment({
@@ -54,11 +54,13 @@ export async function stripeConnectRequest<T>(
   if (options.body) headers["content-type"] = "application/x-www-form-urlencoded";
   if (options.idempotencyKey) headers["idempotency-key"] = options.idempotencyKey;
   if (options.connectedAccountId) headers["stripe-account"] = options.connectedAccountId;
+  if (options.apiVersion) headers["stripe-version"] = options.apiVersion;
 
   const response = await fetch(`https://api.stripe.com/v1${path}`, {
     method: options.method || "GET",
     headers,
     body: options.body,
+    signal: options.signal,
     cache: "no-store",
   });
   const text = await response.text();

@@ -290,7 +290,7 @@ test("an existing account can resume a developer deep link without signing in ag
   await expect(page.getByRole("heading", { name: "Service Shop test key" })).toBeVisible();
 
   await page.goto("/developers#pricing");
-  await page.locator("#pricing").getByRole("link", { name: "Get started" }).click();
+  await page.locator("#pricing").getByRole("link", { name: "try the API sandbox" }).click();
   await expect(page.getByRole("button", { name: "Open my pilot workspace" })).toBeVisible();
 
   await page.locator(".home-menu").getByRole("link", { name: "Sandbox", exact: true }).click();
@@ -444,7 +444,7 @@ test("an authenticated retailer resolves a clarification in the same workspace a
   }
 });
 
-test("an enterprise pilot signup returns to the selected plan and opens a workspace", async ({ page }) => {
+test("an enterprise pilot signup opens a workspace with private usage and plan choices", async ({ page }, info) => {
   const db = fixtureDatabase();
   const id = randomUUID();
   const email = `pilot-${id}@supercardash.example`;
@@ -454,11 +454,16 @@ test("an enterprise pilot signup returns to the selected plan and opens a worksp
     await page.goto("/developers");
     await page.getByRole("navigation", { name: "Developer platform" }).getByRole("link", { name: "Pricing" }).click();
     const plans = page.locator("#pricing");
-    await expect(plans.getByRole("heading", { name: "Sandbox", exact: true })).toBeVisible();
-    await expect(plans.getByRole("heading", { name: "Commerce Intelligence", exact: true })).toBeVisible();
-    await expect(plans.getByRole("heading", { name: "Advanced Intelligence", exact: true })).toBeVisible();
-    await expect(plans.getByText(/GPT-OSS|per 1M tokens|USD \/ year/)).toHaveCount(0);
-    await plans.getByRole("link", { name: "Get started" }).click();
+    await expect(plans.getByRole("heading", { name: "Free", exact: true })).toBeVisible();
+    await expect(plans.getByRole("link", { name: "Open free assistant" })).toHaveAttribute("href", "https://supercardash.com/mechanic");
+    for (const name of ["Good", "Better", "Best"]) await expect(plans.getByRole("heading", { name, exact: true })).toBeVisible();
+    await expect(plans.getByText("+ $38.88 / 1M tokens")).toBeVisible();
+    await expect(plans.getByText(/GPT-OSS|USD \/ year/)).toHaveCount(0);
+    await plans.getByRole("link", { name: "Choose Better" }).click();
+    await expect(page.getByRole("heading", { name: "Choose Better" })).toBeVisible();
+    await expect(page.getByRole("main").getByRole("link", { name: "Sign in", exact: true })).toHaveAttribute("href", /returnTo=.*%3Fplan%3Dbetter/);
+    await page.goBack();
+    await plans.getByRole("link", { name: "try the API sandbox" }).click();
     await expect(page).toHaveURL(/\/login\?/);
     await page.getByRole("textbox", { name: "Username", exact: true }).fill("pilot" + id.slice(0, 10));
     await page.getByRole("textbox", { name: "Email", exact: true }).fill(email);
@@ -481,6 +486,30 @@ test("an enterprise pilot signup returns to the selected plan and opens a worksp
 
     const user = await db.user.findUniqueOrThrow({ where: { email }, select: { id: true } });
     expect(await db.enterpriseOrganization.count({ where: { memberships: { some: { userId: user.id } } } })).toBe(1);
+    const organizationId = new URL(page.url()).searchParams.get("organizationId")!;
+    const member = await db.user.findFirstOrThrow({ where: { id: { not: user.id } }, select: { id: true } });
+    await db.enterpriseRecoveryAgentRun.createMany({ data: [
+      { organizationId, idempotencyKey: "billing-usage-owner", inputHash: "fixture", actorUserId: user.id, provider: "GROQ", model: "fixture", status: "COMPLETED", input: {}, completedAt: new Date(), promptTokens: 1100, completionTokens: 134, totalTokens: 1234 },
+      { organizationId, idempotencyKey: "billing-usage-other", inputHash: "fixture", actorUserId: member.id, provider: "GROQ", model: "fixture", status: "COMPLETED", input: {}, completedAt: new Date(), promptTokens: 8000, completionTokens: 888, totalTokens: 8888 },
+    ] });
+    await page.getByRole("button", { name: "Open account menu" }).click();
+    await page.getByRole("menuitem", { name: "Usage & billing" }).click();
+    await expect(page.getByRole("heading", { name: "Usage & billing" })).toBeVisible();
+    await expect(page.getByRole("table", { name: "Daily token usage (UTC)" })).toContainText("1,234");
+    await expect(page.getByText("8,888")).toHaveCount(0);
+    await page.screenshot({ path: info.outputPath("usage-billing-desktop.png"), fullPage: true, animations: "disabled" });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.getByRole("link", { name: "Choose Better" }).click();
+    await expect(page.getByRole("heading", { name: "Subscribe to Better" })).toBeVisible();
+    await expect(page.getByText(/online checkout is currently unavailable/i)).toBeVisible();
+    await expect.poll(async () => {
+      const nav = await page.getByRole("banner").boundingBox();
+      const plansHeading = await page.getByRole("heading", { name: "Compare plans" }).boundingBox();
+      return Boolean(nav && plansHeading && plansHeading.y >= nav.y + nav.height);
+    }).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({ path: info.outputPath("usage-billing-mobile.png"), fullPage: true, animations: "disabled" });
   } finally {
     const user = await db.user.findUnique({ where: { email }, select: { id: true } });
     if (user) {

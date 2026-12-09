@@ -37,6 +37,11 @@ export async function reconcileEnterpriseBillingEvent(event: StripeSubscriptionE
   const object = event.data?.object;
   if (!object?.id || !object.customer) throw new Error("Stripe subscription identity is incomplete.");
 
+  if (object.metadata?.supercarDashAgentBilling === "1") {
+    const { reconcileAgentSubscription } = await import("./agent-billing");
+    return reconcileAgentSubscription({ id: object.id, customer: object.customer, metadata: object.metadata }, event.id, event.created);
+  }
+
   const existing = await prisma.enterpriseBillingSubscription.findUnique({
     where: { providerSubscriptionId: object.id },
     select: { organizationId: true, environment: true, planCode: true, lastProviderEventAt: true },

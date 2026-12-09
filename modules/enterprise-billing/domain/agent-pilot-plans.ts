@@ -29,6 +29,22 @@ export function findAgentPilotPlan(id: unknown) {
   return agentPilotPlans.find((plan) => plan.id === id);
 }
 
+export type AgentPilotPlan = (typeof agentPilotPlans)[number];
+
+export const freeAssistantHref = "https://supercardash.com/mechanic";
+
+export function agentBillingPath(plan?: AgentPilotPlan) {
+  return plan ? `/developers/billing?plan=${plan.id}#plans` : "/developers/billing";
+}
+
+export const agentPlanDescriptions: Record<AgentPilotPlan["id"], string> = {
+  good: "For teams with a steady flow of parts inquiries.",
+  better: "For teams running recurring catalog and fitment workflows.",
+  best: "For teams with high-volume parts and vehicle workflows.",
+};
+
+export const agentTokenRate = (plan: AgentPilotPlan) => `$${(plan.tokenRateCentsPerMillion / 100).toFixed(2)}`;
+
 export function enterprisePilotPath(plan: ReturnType<typeof findAgentPilotPlan>, basePath = "/developers") {
   return plan ? `${basePath}?plan=${plan.id}#enterprise-signup` : `${basePath}#enterprise-plans`;
 }
