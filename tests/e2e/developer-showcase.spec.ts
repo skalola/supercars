@@ -487,7 +487,10 @@ test("an enterprise pilot signup opens a workspace with private usage and plan c
       await expect(card.getByText(/Repair-job intelligence/)).toBeVisible();
       await expect(card.getByRole("button", { name: `Subscribe to ${name}` })).toBeVisible();
     }
-    await expect(plans.getByRole("table", { name: "Compare professional plans" })).toContainText("No plan-specific priority");
+    await expect(plans.getByRole("table", { name: "Compare professional plans" })).toHaveCount(0);
+    await expect(cards.getByText("Lowest monthly fee", { exact: true })).toBeVisible();
+    await expect(cards.getByText("Lower token rate than Good", { exact: true })).toBeVisible();
+    await expect(cards.getByText("Lowest token rate", { exact: true })).toBeVisible();
     await expect(plans.getByText("+ $38.88 / 1M tokens")).toBeVisible();
     await expect(plans.getByText(/GPT-OSS|USD \/ year/)).toHaveCount(0);
     await plans.getByRole("button", { name: "Subscribe to Better" }).click();

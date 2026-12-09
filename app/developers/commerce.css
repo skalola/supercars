@@ -416,24 +416,15 @@
 .intelligence-paths { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); margin-block: .8rem; }
 .commerce-tiers.intelligence-tiers { gap: .85rem; border: 0; margin-block: 1.4rem; }
 .commerce-tiers.intelligence-tiers > li {
-  position: relative; align-items: stretch; gap: .45rem; min-width: 0;
+  align-items: stretch; gap: .45rem; min-width: 0;
   border: 1px solid var(--home-line); border-radius: .65rem; background: var(--home-panel);
-  padding: 1.75rem 1rem 1rem;
+  padding: 1rem;
 }
 .commerce-tiers.intelligence-tiers > li[data-recommended] { border-color: var(--home-accent); }
-.intelligence-tier-label {
-  position: absolute; inset: .48rem .8rem auto; color: var(--home-accent); font-size: .7rem; font-weight: 750;
-}
+.commerce-tiers .intelligence-tier-label { color: var(--home-accent); font-size: .78rem; font-weight: 750; }
 .commerce-tiers.intelligence-tiers :is(h3, p, ul) { margin: 0; }
 .intelligence-tiers .intelligence-tier-audience { min-height: 2.6em; }
 .commerce-tiers.intelligence-tiers .home-button { margin-top: .3rem; justify-content: center; }
-.intelligence-tier-scope { font-size: .83rem; }
-.intelligence-comparison { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .88rem; }
-.intelligence-comparison caption { text-align: start; margin-bottom: .65rem; font-weight: 750; font-size: 1.15rem; }
-.intelligence-comparison th, .intelligence-comparison td { border-bottom: 1px solid var(--home-line); padding: .55rem .36rem; text-align: center; overflow-wrap: anywhere; }
-.intelligence-comparison th:first-child { width: 39%; text-align: start; }
-.intelligence-comparison td[colspan] { text-align: start; color: var(--home-muted); }
-.intelligence-check { color: #a2dfb7; font-weight: 800; }
 @media (min-width: 750px) {
   .commerce-tiers.intelligence-tiers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
