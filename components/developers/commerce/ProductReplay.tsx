@@ -165,6 +165,7 @@ export function EmbeddedAgentReplay() {
         <h3>{scenario === "Retailer" ? "Shop parts by vehicle" : "Plan your next service"}</h3>
         <CategoryLineIcon slug="brakes" />
         <span>{car.label}</span>
+        {step >= 2 && <p className="embedded-agent-update" role="status">{scenario === "Retailer" ? "Basket prepared · four pads and two rotors" : "Service recommendation added · air filter at 35,000 mi"}</p>}
         <ul className="pilot-list" aria-label="Example website inventory">
           {scenario === "Retailer" ? <>
             <li><strong>Front brake pads</strong><span>Application depends on brake package</span></li>

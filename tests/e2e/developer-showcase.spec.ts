@@ -23,11 +23,16 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     expect(signInBounds.x).toBeGreaterThanOrEqual(pilotBounds.x + pilotBounds.width);
 
     const hero = page.locator("#overview");
-    await expect(hero.getByText("From vehicle history to the next completed service.")).toBeVisible();
+    await expect(hero.getByText("One automotive agent that connects vehicle knowledge, parts and service.")).toBeVisible();
     await expect(hero.getByRole("img", { name: "Red Ferrari 458 Italia" })).toBeVisible();
-    await expect(hero.getByRole("link", { name: "Try SupercarDash" })).toHaveAttribute("href", "/developers/playground?mode=pilot");
+    await expect(hero.getByRole("link", { name: "Try the agent" })).toHaveAttribute("href", "/developers/assistant");
     await expect(hero.getByRole("link", { name: "Explore the API" })).toHaveAttribute("href", "/developers/docs");
     await expect(page.locator("#use-cases")).toContainText("Add automotive intelligence to existing products.");
+
+    await hero.getByRole("button", { name: "Play conversation" }).click();
+    await hero.getByRole("button", { name: "Continue conversation" }).click();
+    await expect(hero.getByText("Prepared for review", { exact: true })).toBeVisible();
+    await expect(hero.getByRole("link", { name: /Engine air filter/ })).toHaveAttribute("href", "#capabilities");
 
     const configuration = page.getByRole("region", { name: "Vehicle configuration explorer" });
     await configuration.getByRole("button", { name: "Engine", exact: true }).focus();
@@ -56,10 +61,10 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await page.getByRole("button", { name: "Replay technician sign-off" }).click();
     await expect(page.locator("#brain")).toContainText("technician sign-off");
     for (const heading of [
-      "More than a VIN.", "Know what it needs.", "Find what actually fits.", "From cart to service bay.", "Every service tells a story.",
+      "Know the car beyond the VIN.", "Know what needs attention.", "Find the right parts. Build the complete cart.", "From conversation to service bay.", "Every service becomes part of the car.",
     ]) await expect(page.locator(".commerce-story-content").getByRole("heading", { name: heading, level: 2, exact: true })).toBeVisible();
 
-    await hero.getByRole("link", { name: "Try SupercarDash" }).click();
+    await page.goto("/developers/playground?mode=pilot");
     const pilot = page.locator(".guided-pilot");
     await expect(page).toHaveURL(/\/developers\/playground\?mode=pilot$/);
     const calls: string[] = [];
@@ -123,6 +128,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await api.getByRole("button", { name: "Run example question" }).click();
     await expect(api).toContainText("Which front brake package is on the car?");
     await api.getByRole("button", { name: "Use the sample record" }).click();
+    await expect(api.getByRole("status")).toContainText("Basket prepared");
     await expect(api.getByRole("link", { name: "Review the parts basket" })).toHaveAttribute("href", "#verification");
     await api.getByRole("button", { name: "Service shop", exact: true }).click();
     await expect(api.getByRole("button", { name: "Run example question" })).toBeVisible();
