@@ -22,12 +22,18 @@ export default function AboutPage() {
     <main className={styles.page}>
       <div className={styles.container}>
         <header className={styles.hero}>
-          <div>
+          <div className={styles.heroImage}>
+            <Image
+              src="/images/garage-home-hero.png"
+              alt="Red sports car parked in a garage"
+              fill
+              preload
+              sizes="(max-width: 760px) calc((100vw - 32px) * 1.34), (max-width: 1212px) calc(100vw - 32px), 1180px"
+            />
+          </div>
+          <div className={styles.heroCopy}>
             <h1>About SupercarDash</h1>
             <p className={styles.lede}>We build adaptive automotive intelligence for drivers and the businesses that support them.</p>
-          </div>
-          <div className={styles.heroImage}>
-            <Image src="/images/garage-home-hero.png" alt="Red sports car parked in a garage" fill preload sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1200px) 50vw, 620px" />
           </div>
         </header>
 
