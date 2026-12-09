@@ -43,7 +43,7 @@
   .home-brand-logo img { width: 44px; }
   .home-account { gap: .45rem; }
 }
-@media (max-width: 360px) {
+@media (max-width: 380px) {
   .home-header-inner { width: calc(100% - 1.25rem); column-gap: .4rem; }
   .home-brand { gap: .35rem; }
   .home-wordmark { font-size: .73rem; padding-inline-start: .35rem; }
