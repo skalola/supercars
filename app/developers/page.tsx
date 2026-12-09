@@ -2,7 +2,6 @@ import { loginHref } from "@/lib/auth/return-to";
 import { Suspense } from "react";
 import { auth } from "@/auth";
 import { FitmentTrace } from "@/components/developers/homepage/FitmentTrace";
-import { contactEmail } from "./homepage-config";
 import { enterprisePilotPath, findAgentPilotPlan, freeAssistantHref } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
 import { IntelligencePackages, IntelligencePaths } from "@/components/developers/commerce/IntelligencePackages";
 import { startEnterpriseWorkspace } from "./plans/start-workspace";
@@ -19,7 +18,6 @@ import { RequestCode } from "@/components/developers/showcase/RequestCode";
 import { ENTERPRISE_API_VERSION } from "@/modules/enterprise/presentation/api-response";
 
 type Search = Promise<{ plan?: string | string[] }>;
-const supportLink = `mailto:${contactEmail}`;
 function CapabilityFlow({ values, kind }: { values: readonly [string, string, string, string]; kind: "maintenance" | "repair" | "parts" }) {
   return <dl className="enterprise-capability enterprise-record" data-capability={kind}>{["Problem", "Input", "Operation", "Output"].map((label, index) =>
     <div key={label}><dt>{label}</dt><dd>{values[index]}</dd></div>)}</dl>;
@@ -204,13 +202,6 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
               <span id="enterprise-plans" className="home-anchor" />
               <header className="home-section-heading"><h2>Choose your plan</h2><p>Automotive intelligence for everyone. Built to scale.</p></header>
               <IntelligencePackages />
-              <p className="commerce-pricing-note">Monthly subscriptions and metered usage are billed separately. Production API access is subject to workspace permissions.</p>
-              <nav className="commerce-pricing-links" aria-label="Billing and support">
-                <a href="/developers/billing" data-cta="pricing_billing">Billing details</a>
-                <a href="/developers/billing?view=usage" data-cta="pricing_usage">Usage information</a>
-                <a href="/developers/docs" data-cta="pricing_docs">API documentation</a>
-                <a href={supportLink} data-cta="pricing_support">{contactEmail}</a>
-              </nav>
               <Suspense><SandboxSignup searchParams={searchParams} signedIn={signedIn} /></Suspense>
             </div>
           </section>
