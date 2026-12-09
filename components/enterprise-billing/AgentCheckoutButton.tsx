@@ -36,16 +36,17 @@ export function AgentCheckoutSelection({ children, resumePlan }: {
   </>;
 }
 
-export function AgentCheckoutButton({ plan, className, cta, resume = false }: {
+export function AgentCheckoutButton({ plan, className, cta, resume = false, subscribe = false }: {
   plan: Pick<AgentPilotPlan, "id" | "name">;
   className: string;
   cta: string;
   resume?: boolean;
+  subscribe?: boolean;
 }) {
   const { pending, data } = useFormStatus();
   return <button className={className} type="submit" name={resume ? undefined : "plan"} value={plan.id}
     disabled={pending} aria-haspopup="dialog" data-cta={cta}>
-    {pending && data?.get("plan") === plan.id ? "Opening Stripe…" : resume ? "Continue to checkout" : `Choose ${plan.name}`}
+    {pending && data?.get("plan") === plan.id ? "Opening Stripe…" : resume ? "Continue to checkout" : `${subscribe ? "Subscribe to" : "Choose"} ${plan.name}`}
   </button>;
 }
 

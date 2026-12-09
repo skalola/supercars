@@ -31,7 +31,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await page.getByRole("button", { name: "Automotive technology platforms" }).click();
     await expect(page.locator("#use-cases dd").getByText("Versioned response with unknowns", { exact: true })).toBeVisible();
 
-    const configuration = page.locator("#product");
+    const configuration = page.getByRole("region", { name: "Vehicle configuration explorer" });
     await configuration.getByRole("button", { name: "Engine", exact: true }).focus();
     await page.keyboard.press("Enter");
     await expect(configuration.getByRole("img", { name: /engine highlighted/ })).toBeVisible();
@@ -42,28 +42,27 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(configuration).toContainText("Donor engine assembly");
 
     const graph = page.locator("#configuration");
-    await graph.getByText("Inspect the component graph").click();
+    await expect(graph).toHaveAttribute("open", "");
+    await expect(page.locator(".commerce-story-content details:not([open])")).toHaveCount(0);
+    await graph.locator("summary").click();
+    await expect(graph).not.toHaveAttribute("open", "");
+    await graph.locator("summary").click();
     await graph.getByRole("button", { name: /R03/ }).click();
     await graph.getByRole("button", { name: "Transmission", exact: true }).click();
     await graph.getByRole("button", { name: "Physical interfaces", exact: false }).click();
     await expect(graph.locator(".commerce-inspector")).toContainText("Factory gearbox with adapter");
-    await page.getByText("Inspect maintenance and repair logic").click();
     await page.getByRole("button", { name: "History missing" }).click();
     await expect(page.getByText("Last service mileage needed")).toBeVisible();
-    await page.getByText("Inspect basket and quantity logic").click();
     await page.getByRole("button", { name: "Hardware", exact: true }).click();
     await expect(page.getByText(/Confirm clips/)).toBeVisible();
-    await page.getByText("Inspect fitment outcomes").click();
     await page.getByRole("button", { name: "Potential candidate" }).click();
     await expect(page.getByText(/An approved application is still needed/)).toBeVisible();
 
-    await page.getByText("Inspect clearance and compatibility logic").click();
     const verification = page.locator(".commerce-verification");
     await verification.getByRole("button", { name: "Remove clearance measurement" }).click();
     await expect(verification.getByText("Clarification required", { exact: true })).toBeVisible();
     await verification.getByRole("button", { name: "Restore clearance measurement" }).click();
     await expect(verification.getByText(/203 mm − 198 mm = 5 mm/)).toBeVisible();
-    await page.getByText("Inspect evidence review and reuse").click();
     await page.getByRole("button", { name: "Reusable intelligence", exact: false }).click();
     await expect(page.getByText("Qualification required", { exact: true })).toBeVisible();
 
@@ -132,7 +131,6 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
 
     const access = page.locator("#api-integration").getByRole("link", { name: "Get API access" });
     await expect(page.locator("#integration").getByRole("link", { name: "Try the free assistant" })).toHaveAttribute("href", "https://supercardash.com/mechanic");
-    await page.getByText("Illustrative response envelope").click();
     await expect(page.locator(".enterprise-response")).toContainText("parts.enquiry.execute");
     await access.click();
     await expect(page).toHaveURL(/\/login\?/);
@@ -483,10 +481,16 @@ test("an enterprise pilot signup opens a workspace with private usage and plan c
     const plans = page.locator("#pricing");
     await expect(plans.getByRole("heading", { name: "Free", exact: true })).toBeVisible();
     await expect(plans.getByRole("link", { name: "Start free" })).toHaveAttribute("href", "https://supercardash.com/mechanic");
-    await expect(page.getByText(/Repair scope and job baskets/)).toHaveCount(1);
+    const cards = plans.getByRole("list", { name: "Professional workspace plans" });
+    for (const name of ["Good", "Better", "Best"]) {
+      const card = cards.locator(":scope > li").filter({ has: page.getByRole("heading", { name, exact: true }) });
+      await expect(card.getByText(/Repair-job intelligence/)).toBeVisible();
+      await expect(card.getByRole("button", { name: `Subscribe to ${name}` })).toBeVisible();
+    }
+    await expect(plans.getByRole("table", { name: "Compare professional plans" })).toContainText("No plan-specific priority");
     await expect(plans.getByText("+ $38.88 / 1M tokens")).toBeVisible();
     await expect(plans.getByText(/GPT-OSS|USD \/ year/)).toHaveCount(0);
-    await plans.getByRole("button", { name: "Choose Better" }).click();
+    await plans.getByRole("button", { name: "Subscribe to Better" }).click();
     await expect(plans.getByRole("alert")).toHaveText("Online checkout is currently unavailable.");
     await expect(page).toHaveURL(/\/developers#pricing$/);
     await plans.getByRole("dialog", { name: "Checkout unavailable" }).getByRole("button", { name: "Close" }).click();
@@ -553,7 +557,7 @@ test("an enterprise pilot signup opens a workspace with private usage and plan c
     await expect(page.getByText(/after you start a paid subscription/)).toBeVisible();
     await page.getByRole("link", { name: "View plans" }).click();
     await expect(billingSections.getByRole("link", { name: "Plan", exact: true })).toHaveAttribute("aria-current", "page");
-    await expect(page.getByText(/Repair scope and job baskets/)).toHaveCount(1);
+    await expect(page.getByText(/Repair-job intelligence/)).toHaveCount(1);
     await expect.poll(async () => {
       const nav = await page.getByRole("banner").boundingBox();
       const plansHeading = await page.getByRole("heading", { name: "Compare plans" }).boundingBox();

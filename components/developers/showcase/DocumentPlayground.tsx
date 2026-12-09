@@ -79,7 +79,7 @@ export function DocumentPlayground({ sample }: { sample?: string }) {
           }}>Load sample document</button>
           <button className="run-button" type="submit" data-cta="document_analyze" disabled={!document}>Analyze document</button>
         </div>
-        <details>
+        <details open>
           <summary>Document fields</summary>
           <p>Use the CSV headers below or one field: value per line in a TXT file. Separate TXT records with a blank line.</p>
           <code>{workflow.sample.split("\n")[0]}</code>

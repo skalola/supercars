@@ -9,7 +9,7 @@ const Playground = dynamic(
 );
 
 export function PlaygroundDisclosure({ sample }: { sample?: string }) {
-  const [opened, setOpened] = useState(false);
+  const [opened, setOpened] = useState(true);
 
   useEffect(() => {
     function openFromLocation() {
@@ -22,7 +22,7 @@ export function PlaygroundDisclosure({ sample }: { sample?: string }) {
 
   return (
     <details className="home-disclosure" open={opened} onToggle={(event) => setOpened(event.currentTarget.open)}>
-      <summary data-cta="embedded_playground_toggle">Open the playground</summary>
+      <summary data-cta="embedded_playground_toggle">Document playground</summary>
       {opened && <Playground sample={sample} />}
     </details>
   );
