@@ -502,7 +502,13 @@ test("an enterprise pilot signup opens a workspace with private usage and plan c
     await page.getByRole("link", { name: "Choose Better" }).click();
     await expect(page.getByRole("heading", { name: "Subscribe to Better" })).toBeVisible();
     await expect(page.getByText(/online checkout is currently unavailable/i)).toBeVisible();
+    await expect.poll(async () => {
+      const nav = await page.getByRole("banner").boundingBox();
+      const plansHeading = await page.getByRole("heading", { name: "Compare plans" }).boundingBox();
+      return Boolean(nav && plansHeading && plansHeading.y >= nav.y + nav.height);
+    }).toBe(true);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: info.outputPath("usage-billing-mobile.png"), fullPage: true, animations: "disabled" });
   } finally {
     const user = await db.user.findUnique({ where: { email }, select: { id: true } });

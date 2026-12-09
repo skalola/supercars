@@ -99,7 +99,7 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
           <div><dt>Total tokens</dt><dd>{tokens.format(usage.total)}</dd></div>
           <div><dt>Input</dt><dd>{tokens.format(usage.input)}</dd></div>
           <div><dt>Output</dt><dd>{tokens.format(usage.output)}</dd></div>
-          <div><dt>Sent to Stripe</dt><dd>{tokens.format(usage.billed)}</dd></div>
+          <div><dt>Billable tokens</dt><dd>{tokens.format(usage.billed)}</dd></div>
         </dl>
         {usage.runs.length > 0 ? <div className={styles.usageHistory}>
           <table>
@@ -111,7 +111,7 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
             </tr>)}</tbody>
           </table>
         </div> : <p className={styles.muted}>No tokens recorded for this period.</p>}
-        <p className={styles.muted}>Token usage includes successful personal assistant activity. Paid usage is recorded separately for eligible company-data inquiries in the subscribed workspace.</p>
+        <p className={styles.muted}>Total tokens include successful personal assistant activity. Billable tokens show eligible company-data usage sent to Stripe.</p>
       </section>
       <section className={styles.panel} aria-labelledby="current-plan-heading">
         <h2 id="current-plan-heading">Current plan</h2>
@@ -129,7 +129,7 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
         {!plan && <a className={styles.link} href={freeAssistantHref} data-cta="billing_free_assistant">Open free assistant</a>}
       </section>
     </div>
-    <section id="plans" className={styles.panel} aria-labelledby="plans-heading">
+    <section id="plans" className={`${styles.panel} ${styles.plansSection}`} aria-labelledby="plans-heading">
       <h2 id="plans-heading">Compare plans</h2>
       <p className={styles.muted}>Each plan has a monthly base fee and a per-token usage rate. Upgrades take effect at your next renewal.</p>
       <div className={styles.billingPlans}>
