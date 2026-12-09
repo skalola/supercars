@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { auth } from "@/auth";
+import { loginHref } from "@/lib/auth/return-to";
 import { getDeveloperConsole } from "@/lib/enterprise/developer-console";
 import { enquiryPilotSlug } from "@/lib/enterprise/parts-enquiries";
 import { EnquiryPilotKey } from "@/components/developers/EnquiryPilotKey";
@@ -11,7 +12,7 @@ export default async function DeveloperConsolePage({ searchParams }: { searchPar
   const [session, { workflow }] = await Promise.all([auth(), searchParams]);
   const userId = session?.user?.id;
   const serviceShop = workflow === "service-shop";
-  const signIn = serviceShop ? "https://supercardash.com/login?returnTo=%2Fdevelopers%2Fconsole%3Fworkflow%3Dservice-shop" : "https://supercardash.com/login";
+  const signIn = loginHref(serviceShop ? "/developers/console?workflow=service-shop" : "/developers/console");
   if (!userId) return (
     <main className="developer-main"><section className="developer-heading"><p className="developer-kicker">Developer console</p><h1>Sign in to view your organization.</h1><p>Developer access uses the same secure SupercarDash account and shared subdomain session.</p><a className="developer-primary" href={signIn}>Sign in on SupercarDash</a></section></main>
   );

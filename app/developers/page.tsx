@@ -1,6 +1,5 @@
 import Image from "next/image";
-import { headers } from "next/headers";
-import { isDeveloperHostname } from "@/lib/developer-host";
+import { loginHref } from "@/lib/auth/return-to";
 import { SITE_URL } from "@/lib/seo";
 import { Suspense } from "react";
 import { auth } from "@/auth";
@@ -9,8 +8,8 @@ import { FitmentTrace } from "@/components/developers/homepage/FitmentTrace";
 import { UseCases } from "@/components/developers/homepage/UseCases";
 import { Benchmarks } from "@/components/developers/homepage/Benchmarks";
 import { PlaygroundDisclosure } from "@/components/developers/homepage/PlaygroundDisclosure";
-import { contactEmail, pricing, sandboxLogin } from "./homepage-config";
-import { findAgentPilotPlan } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
+import { contactEmail, pricing } from "./homepage-config";
+import { enterprisePilotPath, findAgentPilotPlan } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
 import { startEnterpriseWorkspace } from "./plans/start-workspace";
 
 import { ConfigurationExplorer, ComponentGraph } from "@/components/developers/commerce/VehicleDiagrams";
@@ -36,25 +35,25 @@ function FlowHeading({ index }: { index: number }) {
   </header>;
 }
 
-async function SandboxSignup({ searchParams, loginOrigin }: { searchParams: Search; loginOrigin: string }) {
+async function SandboxSignup({ searchParams, signedIn }: { searchParams: Search; signedIn: boolean }) {
   const { plan } = await searchParams;
   const selected = findAgentPilotPlan(plan);
   if (!selected) return null;
-  const session = await auth();
+  const returnTo = enterprisePilotPath(selected);
   return (
     <div id="enterprise-signup" className="home-panel home-signup">
       <h3>Set up your sandbox</h3>
       <p>Get an isolated workspace for sample inquiries and parts inquiry test keys.</p>
       <div className="home-actions">
-        {session?.user?.id ? (
+        {signedIn ? (
           <form action={startEnterpriseWorkspace}>
             <input type="hidden" name="plan" value={selected.id} />
             <button className="home-button home-primary" type="submit" data-cta="sandbox_open_workspace">Open my pilot workspace</button>
           </form>
         ) : (
           <>
-            <a className="home-button home-primary" href={sandboxLogin(selected.id, true, loginOrigin)} data-cta="sandbox_register">Create an account</a>
-            <a href={sandboxLogin(selected.id, false, loginOrigin)} data-cta="sandbox_sign_in">Sign in</a>
+            <a className="home-button home-primary" href={loginHref(returnTo, true)} data-cta="sandbox_register">Create an account</a>
+            <a href={loginHref(returnTo)} data-cta="sandbox_sign_in">Sign in</a>
           </>
         )}
       </div>
@@ -68,10 +67,10 @@ async function Playground({ searchParams }: { searchParams: Search }) {
 }
 
 export default async function DeveloperLandingPage({ searchParams }: { searchParams: Search }) {
-  const host = (await headers()).get("host") ?? "";
-  const loginOrigin = isDeveloperHostname(host) ? SITE_URL : "";
-  const signInHref = sandboxLogin("good", false, loginOrigin);
-  const signupHref = sandboxLogin("good", true, loginOrigin);
+  const signedIn = Boolean((await auth())?.user?.id);
+  const workspaceHref = signedIn ? "/developers/console" : loginHref("/developers/console");
+  const sandboxPath = enterprisePilotPath(findAgentPilotPlan("good"));
+  const signupHref = signedIn ? sandboxPath : loginHref(sandboxPath, true);
   return (
     <HomeInteractions>
       <a className="home-skip" href="#developer-content">Skip to content</a>
@@ -91,7 +90,7 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
             <a href="#pricing" data-cta="nav_pricing">Pricing</a>
           </nav>
           <div className="home-account">
-            <a href={signInHref} data-cta="header_sign_in">Sign in</a>
+            <a href={workspaceHref} data-cta={signedIn ? "header_workspace" : "header_sign_in"}>{signedIn ? "Workspace" : "Sign in"}</a>
             <a href="#pilot" className="home-button home-primary" data-pilot="" data-cta="header_pilot">Request pilot</a>
           </div>
         </div>
@@ -215,7 +214,7 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
                 </li>
               ))}
             </ol>
-            <Suspense><SandboxSignup searchParams={searchParams} loginOrigin={loginOrigin} /></Suspense>
+            <Suspense><SandboxSignup searchParams={searchParams} signedIn={signedIn} /></Suspense>
           </div>
         </section>
       </main>
@@ -229,7 +228,7 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
               </div>
             ))}
           </nav>
-          <div className="home-footer-bottom"><span>© {new Date().getFullYear()} Smartware Labs d/b/a SupercarDash</span><a href={signInHref} data-cta="footer_sign_in">Sign in</a></div>
+          <div className="home-footer-bottom"><span>© {new Date().getFullYear()} Smartware Labs d/b/a SupercarDash</span><a href={workspaceHref} data-cta={signedIn ? "footer_workspace" : "footer_sign_in"}>{signedIn ? "Workspace" : "Sign in"}</a></div>
         </div>
       </footer>
     </HomeInteractions>

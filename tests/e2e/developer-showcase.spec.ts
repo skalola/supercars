@@ -116,6 +116,28 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
   });
 }
 
+test("an existing account can resume a developer deep link without signing in again", async ({ page }) => {
+  await page.goto("/login?returnTo=%2Fdevelopers");
+  await page.getByRole("textbox", { name: "Username or email" }).fill(USERS.member.email);
+  await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await expect(page).toHaveURL(/\/developers$/);
+
+  const account = page.locator(".home-account");
+  await expect(account.getByRole("link", { name: "Sign in", exact: true })).toHaveCount(0);
+  await account.getByRole("link", { name: "Workspace", exact: true }).click();
+  await expect(page).toHaveURL(/\/developers\/console$/);
+  await expect(page.getByText("Sign in to view your organization.")).toHaveCount(0);
+
+  await page.goto("/login?returnTo=%2Fdevelopers%2Fconsole%3Fworkflow%3Dservice-shop");
+  await expect(page).toHaveURL(/\/developers\/console\?workflow=service-shop$/);
+  await expect(page.getByRole("heading", { name: "Service Shop test key" })).toBeVisible();
+
+  await page.goto("/developers#pricing");
+  await page.locator("#pricing").getByRole("link", { name: "Get started" }).click();
+  await expect(page.getByRole("button", { name: "Open my pilot workspace" })).toBeVisible();
+});
+
 test("an authenticated retailer resolves a clarification in the same workspace and opens the evidence", async ({
   page,
 }, info) => {

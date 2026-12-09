@@ -2,6 +2,7 @@ import Link from "next/link";
 import examples from "@/examples/parts-pilot/fitment-preview.json";
 import { PlaygroundProfiles } from "@/components/developers/showcase/PlaygroundProfiles";
 import { auth } from "@/auth";
+import { loginHref } from "@/lib/auth/return-to";
 import { listEnquiryWorkspaces } from "@/lib/enterprise/parts-enquiries";
 import { getAiAllowance } from "@/lib/enterprise/recovery-agent-runs";
 import { EnquiryAssistant } from "@/components/developers/EnquiryAssistant";
@@ -38,7 +39,7 @@ export default async function AssistantPage({ searchParams }: { searchParams: Pr
         <p>{sample?.response.summary ?? example.summary}</p>
       </details>
       <div className="developer-actions">
-        {!session?.user && <a className="developer-primary" href={`https://supercardash.com/login?returnTo=${encodeURIComponent(returnPath)}`}>Sign in to run an inquiry</a>}
+        {!session?.user && <a className="developer-primary" href={loginHref(returnPath)}>Sign in to run an inquiry</a>}
         {session?.user?.id && <form action={startPilot}><button className="developer-primary" type="submit">Start demo</button></form>}
         <Link href="/developers/data">Test with company data</Link>
       </div>

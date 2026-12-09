@@ -1,13 +1,21 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { isDeveloperHostname } from "@/lib/developer-host";
+import { getCanonicalDeveloperPath, isDeveloperHostname } from "@/lib/developer-host";
 import { getMakerSlugFromHostname } from "@/lib/maker-sites/config";
 
-export { isDeveloperHostname };
+export { getCanonicalDeveloperPath, isDeveloperHostname };
 
 export function proxy(request: NextRequest) {
   if (isDeveloperHostname(request.headers.get("host") || "")) {
-    if (request.nextUrl.pathname === "/mechanic") return NextResponse.next();
-    const canonicalPath = getCanonicalDeveloperPath(request.nextUrl.pathname);
+    const { pathname } = request.nextUrl;
+    if (pathname === "/mechanic" || pathname === "/api/auth/session") return NextResponse.next();
+    if (pathname === "/login" || pathname.startsWith("/api/auth/")) {
+      const destination = getMainSiteUrl(request);
+      if (pathname === "/login" && !destination.searchParams.has("returnTo")) {
+        destination.searchParams.set("returnTo", "/developers");
+      }
+      return NextResponse.redirect(destination, 307);
+    }
+    const canonicalPath = getCanonicalDeveloperPath(pathname);
     if (canonicalPath !== request.nextUrl.pathname) {
       const destination = request.nextUrl.clone();
       destination.pathname = canonicalPath;
@@ -50,12 +58,6 @@ export const config = {
   ],
 };
 
-export function getCanonicalDeveloperPath(pathname: string) {
-  if (pathname === "/developers" || pathname === "/developers/") return "/";
-  if (pathname.startsWith("/developers/")) return pathname.slice("/developers".length);
-  return pathname;
-}
-
 function isMainSiteRoute(pathname: string) {
   return pathname === "/garage"
     || pathname.startsWith("/garage/")
@@ -66,7 +68,13 @@ function isMainSiteRoute(pathname: string) {
 function getMainSiteUrl(request: NextRequest) {
   const destination = request.nextUrl.clone();
   const requestHost = (request.headers.get("host") || request.nextUrl.host).toLowerCase();
-  const isLocalMakerHost = requestHost.split(":")[0].endsWith(".localhost");
-  destination.hostname = isLocalMakerHost ? "localhost" : "supercardash.com";
+  const isLocalHost = requestHost.split(":")[0].endsWith(".localhost");
+  if (isLocalHost) {
+    destination.hostname = "localhost";
+  } else {
+    destination.protocol = "https:";
+    destination.hostname = "supercardash.com";
+    destination.port = "";
+  }
   return destination;
 }

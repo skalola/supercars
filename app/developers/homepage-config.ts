@@ -1,10 +1,5 @@
-export const developerOrigin = "https://developers.supercardash.com";
+export { DEVELOPER_ORIGIN as developerOrigin } from "@/lib/developer-host";
 export const contactEmail = "support@supercars.market";
-export const sandboxLogin = (plan = "good", register = false, origin = "") =>
-  `${origin}/login?${new URLSearchParams({
-    returnTo: `/developers?plan=${plan}#enterprise-signup`,
-    ...(register ? { mode: "register" } : {}),
-  })}`;
 
 export const fitmentFixture = {
   vehicle: { make: "Ferrari", model: "458 Italia", year: 2014, vinLabel: "ZFF67NFA••••08942" },

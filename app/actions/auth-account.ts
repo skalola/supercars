@@ -4,6 +4,7 @@ import { AuthError } from "next-auth";
 import { Prisma } from "@prisma/client";
 import { signIn, testCredentialsEnabled } from "@/auth";
 import { hashPassword } from "@/lib/auth/password";
+import { postSignInPath, sanitizeReturnTo } from "@/lib/auth/return-to";
 import { prisma } from "@/lib/prisma";
 import {
   enforceActionRateLimit,
@@ -27,7 +28,7 @@ export async function accountSignInAction(
 
   if (!parsed.success) return { error: "Enter your username or email and password." };
 
-  const returnTo = sanitizeReturnTo(String(formData.get("returnTo") || ""));
+  const returnTo = sanitizeReturnTo(formData.get("returnTo"));
   const identifier = parsed.data.identifier.trim().toLowerCase();
   const adminEmail = process.env.ADMIN_TEST_EMAIL?.trim().toLowerCase() || "";
   const testUserEmail = process.env.USER_TEST_EMAIL?.trim().toLowerCase() || "";
@@ -42,7 +43,7 @@ export async function accountSignInAction(
       identifier,
       email: identifier,
       password: parsed.data.password,
-      redirectTo: returnTo || (provider === "admin-test" ? "/admin" : "/garage"),
+      redirectTo: postSignInPath(returnTo, provider === "admin-test" ? "/admin" : "/garage"),
     });
   } catch (error) {
     if (error instanceof AuthError) {
@@ -108,18 +109,12 @@ export async function accountRegistrationAction(
     throw error;
   }
 
-  const returnTo = sanitizeReturnTo(String(formData.get("returnTo") || ""));
+  const returnTo = sanitizeReturnTo(formData.get("returnTo"));
   await signIn("credentials", {
     identifier: email,
     password,
-    redirectTo: returnTo || "/garage",
+    redirectTo: postSignInPath(returnTo),
   });
 
   return {};
-}
-
-function sanitizeReturnTo(value: string) {
-  const trimmed = value.trim();
-  if (!trimmed.startsWith("/") || trimmed.startsWith("//")) return "";
-  return trimmed;
 }

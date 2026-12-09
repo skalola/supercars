@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { NextRequest } from "next/server";
+import { loginHref, postSignInPath, sanitizeReturnTo, signedInDestination } from "../lib/auth/return-to";
+import { proxy } from "../proxy";
 import { getGoogleCredentials, getSharedSessionCookie } from "../lib/auth/session-config";
 
 test("official production keeps its existing shared session cookie contract", () => {
@@ -80,4 +83,33 @@ test("Google runtime accepts the documented legacy pair without changing current
   }), { clientId: "current-id", clientSecret: "current-secret" });
 
   assert.deepEqual(getGoogleCredentials({}), { clientId: undefined, clientSecret: undefined });
+});
+
+test("developer OAuth return stays on the account host until the session is issued", () => {
+  const returnTo = "/developers?plan=good#enterprise-signup";
+  assert.equal(postSignInPath(returnTo), loginHref(returnTo));
+  assert.equal(signedInDestination(returnTo, new Headers({ host: "supercardash.com" })), "https://developers.supercardash.com/?plan=good#enterprise-signup");
+  assert.equal(signedInDestination("/developers/console?workflow=service-shop", new Headers({ host: "127.0.0.1:3000", "x-forwarded-host": "www.supercardash.com" })), "https://developers.supercardash.com/console?workflow=service-shop");
+  assert.equal(signedInDestination(returnTo, new Headers({ host: "preview.vercel.app" })), returnTo);
+  assert.equal(signedInDestination("/garage", new Headers({ host: "supercardash.com" })), "/garage");
+  assert.equal(postSignInPath("/garage"), "/garage");
+});
+
+test("login returns reject external redirects and malformed URL paths", () => {
+  for (const invalid of [["/garage"], "https://example.org/", "//example.org", "/\\example.org", "/%2fexample.org", "/garage/..//example.org"]) {
+    assert.equal(sanitizeReturnTo(invalid), "");
+  }
+  assert.equal(postSignInPath("//example.org"), "/garage");
+  assert.equal(sanitizeReturnTo("/developers/assistant?example=clarify#panel"), "/developers/assistant?example=clarify#panel");
+});
+
+test("developer sessions stay same-origin and interactive sign-in goes to the main host", () => {
+  const developerOrigin = "https://developers.supercardash.com";
+  const request = (path: string) => new NextRequest(developerOrigin + path, { headers: { host: "developers.supercardash.com" } });
+  assert.equal(proxy(request("/api/auth/session")).headers.get("x-middleware-next"), "1");
+  assert.equal(proxy(request("/login")).headers.get("location"), "https://supercardash.com/login?returnTo=%2Fdevelopers");
+  assert.equal(proxy(request(loginHref("/developers/console"))).headers.get("location"), "https://supercardash.com" + loginHref("/developers/console"));
+  assert.equal(proxy(request("/api/auth/signin")).headers.get("location"), "https://supercardash.com/api/auth/signin");
+  const behindProxy = new NextRequest("http://developers.supercardash.com:3053/login", { headers: { host: "developers.supercardash.com" } });
+  assert.equal(proxy(behindProxy).headers.get("location"), "https://supercardash.com/login?returnTo=%2Fdevelopers");
 });

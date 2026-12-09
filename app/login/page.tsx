@@ -1,16 +1,23 @@
 import Link from "next/link";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { auth, signIn } from "@/auth";
 import { accountRegistrationAction, accountSignInAction } from "@/app/actions/auth-account";
 import LoginAccessPanel from "./LoginAccessPanel";
 import { privateMetadata } from "@/lib/seo";
+import { isDeveloperPath } from "@/lib/developer-host";
+import { postSignInPath, sanitizeReturnTo, signedInDestination } from "@/lib/auth/return-to";
 
 export const metadata: Metadata = { ...privateMetadata, title: "Sign In" };
 
 export default async function LoginPage({ searchParams }: { searchParams?: Promise<{ returnTo?: string; mode?: string }> }) {
   const params = await searchParams;
-  const returnTo = sanitizeReturnTo(params?.returnTo || "");
+  const returnTo = sanitizeReturnTo(params?.returnTo);
   const session = await auth();
+  if (session?.user?.id && isDeveloperPath(returnTo)) {
+    redirect(signedInDestination(returnTo, await headers()));
+  }
   const isAdmin = session?.user?.role === "ADMIN";
 
   return (
@@ -33,7 +40,7 @@ export default async function LoginPage({ searchParams }: { searchParams?: Promi
           registrationAction={accountRegistrationAction}
           googleAction={async () => {
             "use server";
-            await signIn("google", { redirectTo: returnTo || "/garage" });
+            await signIn("google", { redirectTo: postSignInPath(returnTo) });
           }}
         />
         <div className="auth-form-stack">
@@ -42,10 +49,4 @@ export default async function LoginPage({ searchParams }: { searchParams?: Promi
       </section>
     </main>
   );
-}
-
-function sanitizeReturnTo(value: string) {
-  const trimmed = value.trim();
-  if (!trimmed.startsWith("/") || trimmed.startsWith("//")) return "";
-  return trimmed;
 }
