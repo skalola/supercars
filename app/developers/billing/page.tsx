@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { auth } from "@/auth";
 import { PartsBillingSummary } from "@/components/enterprise-billing/PartsBillingSummary";
 import { AgentCheckoutButton } from "@/components/enterprise-billing/AgentCheckoutButton";
+import { PlanFeatures } from "@/components/enterprise-billing/PlanFeatures";
 import styles from "@/components/enterprise-billing/PartsBilling.module.css";
 import { getPartsBillingMembership, getPartsBillingReport } from "@/lib/enterprise/parts-billing";
 import { privateMetadata } from "@/lib/seo";
@@ -136,6 +137,7 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
       <div className={styles.billingPlans}>
         {agentPilotPlans.map((tier) => <div key={tier.id} className={styles.billingPlan} data-selected={selected?.id === tier.id ? "true" : undefined}>
           <h3>{tier.name}</h3><p><strong>${tier.monthlyFeeUsd}</strong> / month</p><p>+ {agentTokenRate(tier)} / 1M tokens</p>
+          <PlanFeatures items={tier.features} />
           {plan?.id === tier.id ? <span className={styles.muted}>Current plan</span> : null}
           {!pending ? <AgentCheckoutButton plan={{ id: tier.id, name: tier.name }} className={styles.outline} cta={`billing_select_${tier.id}`} /> : null}
           {active && plan && tier.monthlyFeeUsd > plan.monthlyFeeUsd && !subscription?.cancelAtPeriodEnd ?

@@ -147,10 +147,7 @@
 .commerce-tiers > li { display: flex; flex-direction: column; align-items: start; gap: .65rem; padding: 1.3rem .45rem; }
 .commerce-tiers > li + li { border-top: 1px solid var(--home-line); }
 .commerce-tiers h3 { font-size: 1.42rem; font-weight: 710; }
-.commerce-tiers p, .commerce-tiers ul { color: var(--home-muted); }
-.commerce-tiers ul { margin: 0; padding: 0 0 .5rem; list-style: none; }
-.commerce-tiers ul li { display: flex; gap: .5rem; margin: .34rem 0; }
-.commerce-tiers ul li span { color: #ff8993; font-weight: 750; }
+.commerce-tiers p { color: var(--home-muted); }
 .commerce-plan-price { align-content: end; margin-top: auto; }
 .commerce-plan-price strong { color: #fff; font-size: clamp(1.8rem, 3vw, 2.5rem); }
 .commerce-tiers .commerce-plan-rate { color: #fff; font-size: .9rem; }

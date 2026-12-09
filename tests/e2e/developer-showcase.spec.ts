@@ -449,6 +449,11 @@ test("an enterprise pilot signup opens a workspace with private usage and plan c
   const id = randomUUID();
   const email = `pilot-${id}@supercardash.example`;
   const note = "2020 Honda Civic with factory airbox. I need an engine air filter.";
+  const planFeatures = {
+    Good: [/Parts Finder$/],
+    Better: [/Parts Finder$/, /Maintenance & Service Intelligence$/],
+    Best: [/Parts Finder$/, /Maintenance & Service Intelligence$/, /Repair Intelligence$/],
+  };
 
   try {
     await page.goto("/developers");
@@ -456,7 +461,10 @@ test("an enterprise pilot signup opens a workspace with private usage and plan c
     const plans = page.locator("#pricing");
     await expect(plans.getByRole("heading", { name: "Free", exact: true })).toBeVisible();
     await expect(plans.getByRole("link", { name: "Open free assistant" })).toHaveAttribute("href", "https://supercardash.com/mechanic");
-    for (const name of ["Good", "Better", "Best"]) await expect(plans.getByRole("heading", { name, exact: true })).toBeVisible();
+    for (const [name, features] of Object.entries(planFeatures)) {
+      const card = plans.locator(".commerce-tiers > li").filter({ has: page.getByRole("heading", { name, exact: true }) });
+      await expect(card.getByRole("listitem")).toHaveText(features);
+    }
     await expect(plans.getByText("+ $38.88 / 1M tokens")).toBeVisible();
     await expect(plans.getByText(/GPT-OSS|USD \/ year/)).toHaveCount(0);
     await plans.getByRole("button", { name: "Choose Better" }).click();
@@ -494,6 +502,10 @@ test("an enterprise pilot signup opens a workspace with private usage and plan c
     await page.getByRole("button", { name: "Open account menu" }).click();
     await page.getByRole("menuitem", { name: "Usage & billing" }).click();
     await expect(page.getByRole("heading", { name: "Usage & billing" })).toBeVisible();
+    for (const [name, features] of Object.entries(planFeatures)) {
+      const card = page.locator("#plans").getByRole("heading", { name, exact: true }).locator("..");
+      await expect(card.getByRole("listitem")).toHaveText(features);
+    }
     await expect(page.getByRole("table", { name: "Daily token usage (UTC)" })).toContainText("1,234");
     await expect(page.getByText("8,888")).toHaveCount(0);
     await page.screenshot({ path: info.outputPath("usage-billing-desktop.png"), fullPage: true, animations: "disabled" });
