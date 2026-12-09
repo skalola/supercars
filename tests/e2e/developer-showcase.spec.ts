@@ -59,7 +59,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await page.getByRole("button", { name: "Reusable strategies", exact: false }).click();
     await expect(page.getByText("Qualification required", { exact: true })).toBeVisible();
 
-    const story = page.locator("main > section");
+    const story = page.locator(".commerce-story-content > section");
     const storyHeadings = await story.locator(".commerce-flow-heading > h2").allTextContents();
     expect(storyHeadings).toEqual([
       "Know the actual vehicle", "Know what the vehicle needs", "Know what fits",
@@ -123,6 +123,53 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await page.screenshot({ path: info.outputPath("commerce-homepage.png"), fullPage: true });
   });
 }
+
+test("the six workflow links stay pinned on the left on desktop and fit on mobile", async ({ page }) => {
+  const workflow = page.getByRole("navigation", { name: "Commerce workflow" });
+  const sectionIds = ["product", "capabilities", "verification", "job-basket", "ecosystem", "brain"];
+  await page.emulateMedia({ reducedMotion: "reduce" });
+
+  for (const width of [1440, 1024]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/developers");
+    await expect(workflow).toHaveCSS("position", "sticky");
+    expect(await workflow.getByRole("link").evaluateAll(links => links.map(link => link.getAttribute("href"))))
+      .toEqual(sectionIds.map(id => `#${id}`));
+
+    const header = (await page.locator(".home-header").boundingBox())!;
+    const initialRail = (await workflow.boundingBox())!;
+    expect(initialRail.x).toBe(0);
+    expect(initialRail.y).toBeCloseTo(header.y + header.height, 0);
+
+    for (const id of sectionIds) {
+      await workflow.locator(`a[href="#${id}"]`).click();
+      await expect(page).toHaveURL(new RegExp(`#${id}$`));
+      const section = page.locator(`#${id}`);
+      await expect(section.getByRole("heading", { level: 2 }).first()).toBeInViewport();
+      const rail = (await workflow.boundingBox())!;
+      expect(rail.y).toBeCloseTo(initialRail.y, 0);
+      expect(rail.x + rail.width).toBeLessThanOrEqual((await section.boundingBox())!.x);
+    }
+
+    const footer = page.getByRole("contentinfo");
+    await footer.scrollIntoViewIfNeeded();
+    const footerBounds = (await footer.boundingBox())!;
+    const rail = (await workflow.boundingBox())!;
+    expect(footerBounds.x).toBe(0);
+    expect(footerBounds.width).toBe(width);
+    expect(rail.y + rail.height).toBeLessThanOrEqual(footerBounds.y + 1);
+  }
+
+  await page.setViewportSize({ width: 320, height: 760 });
+  await page.goto("/developers");
+  await expect(workflow).toHaveCSS("position", "static");
+  expect(await workflow.getByRole("link").evaluateAll(links =>
+    links.every(link => link.scrollWidth <= link.clientWidth)
+  )).toBe(true);
+  await workflow.getByRole("link", { name: /^Outcome/ }).click();
+  await expect(page).toHaveURL(/#brain$/);
+  await expect(page.locator("#brain").getByRole("heading", { level: 2 }).first()).toBeInViewport();
+});
 
 test("the developer footer is shared and its links work from inside the portal", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });

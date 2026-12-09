@@ -86,7 +86,7 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
           </div>
         </div>
       </header>
-      <main id="developer-content">
+      <main id="developer-content" className="commerce-home-layout">
         <section id="overview" className="commerce-hero">
           <div className="commerce-hero-media" aria-hidden="true">
             <Image src="/images/garage-home-hero.png" alt="" fill sizes="100vw" preload />
@@ -109,105 +109,107 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
           ))}</ol>
         </nav>
 
-        <section id={commerceSteps[0].id} className="commerce-section home-band">
-          <div className="home-container home-section">
-            <FlowHeading index={0} />
-            <ConfigurationExplorer />
-            <details id="configuration" className="home-disclosure commerce-extra">
-              <summary data-cta="open_configuration_graph">Inspect the component graph</summary><ComponentGraph />
+        <div className="commerce-story-content">
+          <section id={commerceSteps[0].id} className="commerce-section home-band">
+            <div className="home-container home-section">
+              <FlowHeading index={0} />
+              <ConfigurationExplorer />
+              <details id="configuration" className="home-disclosure commerce-extra">
+                <summary data-cta="open_configuration_graph">Inspect the component graph</summary><ComponentGraph />
+              </details>
+            </div>
+          </section>
+
+          <section id={commerceSteps[1].id} className="home-container home-section commerce-section">
+            <FlowHeading index={1} />
+            <div className="commerce-needs">
+              <MaintenanceDiagram />
+              <div className="commerce-objective">
+                <span className="home-overline">Confirmed repair</span>
+                <ol className="commerce-mini-flow" aria-label="Confirmed repair objective"><li>Technician finding</li><li>Front axle confirmed</li><li>Repair scope approved</li></ol>
+                <strong>Replace front pads and rotors</strong>
+              </div>
+            </div>
+          </section>
+
+          <section id={commerceSteps[2].id} className="home-band commerce-section">
+            <div className="home-container home-section">
+              <span id="adaptive" className="home-anchor" />
+              <FlowHeading index={2} />
+              <VerificationDiagram />
+              <details className="home-disclosure commerce-extra"><summary data-cta="open_work_order">Compare work order and catalog evidence</summary><FitmentTrace /></details>
+              <details className="home-disclosure commerce-extra"><summary data-cta="open_fitment_outcomes">Inspect fitment outcomes</summary><FitmentDiagram /></details>
+              <details id="benchmarks" className="home-disclosure commerce-extra"><summary data-cta="open_benchmarks">Benchmark methodology and results</summary><Benchmarks /></details>
+            </div>
+          </section>
+
+          <section id={commerceSteps[3].id} className="home-container home-section commerce-section">
+            <FlowHeading index={3} />
+            <div className="commerce-board commerce-basket-illustration">
+              <RepairDiagram />
+            </div>
+          </section>
+
+          <section id={commerceSteps[4].id} className="home-band commerce-section">
+            <div className="home-container home-section">
+              <FlowHeading index={4} />
+              <CommerceEcosystem />
+              <details className="home-disclosure commerce-extra" id="use-cases"><summary data-cta="open_use_cases">Explore pilot workflows by team</summary><UseCases /></details>
+            </div>
+          </section>
+
+          <section id={commerceSteps[5].id} className="home-container home-section commerce-section">
+            <FlowHeading index={5} />
+            <KnowledgeLifecycle />
+            <details id="model-card" className="home-disclosure commerce-extra">
+              <summary data-cta="model_card">Model card and oversight</summary>
+              <p>Designed for vehicle lookup, maintenance triage and parts decisions using supplied evidence. Coverage depends on the source and configuration. A person reviews unresolved or conflicting findings and approves safety-critical work and final orders.</p>
             </details>
-          </div>
-        </section>
+          </section>
 
-        <section id={commerceSteps[1].id} className="home-container home-section commerce-section">
-          <FlowHeading index={1} />
-          <div className="commerce-needs">
-            <MaintenanceDiagram />
-            <div className="commerce-objective">
-              <span className="home-overline">Confirmed repair</span>
-              <ol className="commerce-mini-flow" aria-label="Confirmed repair objective"><li>Technician finding</li><li>Front axle confirmed</li><li>Repair scope approved</li></ol>
-              <strong>Replace front pads and rotors</strong>
+          <section id="integration" className="home-band commerce-section">
+            <div className="home-container home-section">
+              <header className="home-section-heading">
+                <p className="home-overline">Guided pilot</p><h2>Follow one vehicle from record to outcome.</h2>
+                <p>Choose a vehicle and see how the agent carries each decision forward.</p>
+              </header>
+              <GuidedPilot />
+              <div className="home-actions commerce-extra">
+                <a className="home-button home-secondary" href="/developers/playground?mode=api" data-cta="pilot_api_console">Open the API console</a>
+                <a href="#pilot-demo" data-cta="pilot_document">Try a document sample</a>
+              </div>
+              <div className="commerce-extra" id="playground"><div id="pilot-demo" className="home-playground">
+                <h3>Test a document</h3><p>Open a maintenance list, catalog file, or parts inquiry.</p>
+                <Suspense fallback={<p role="status">Loading the document sample…</p>}><Playground searchParams={searchParams} /></Suspense>
+              </div></div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <section id={commerceSteps[2].id} className="home-band commerce-section">
-          <div className="home-container home-section">
-            <span id="adaptive" className="home-anchor" />
-            <FlowHeading index={2} />
-            <VerificationDiagram />
-            <details className="home-disclosure commerce-extra"><summary data-cta="open_work_order">Compare work order and catalog evidence</summary><FitmentTrace /></details>
-            <details className="home-disclosure commerce-extra"><summary data-cta="open_fitment_outcomes">Inspect fitment outcomes</summary><FitmentDiagram /></details>
-            <details id="benchmarks" className="home-disclosure commerce-extra"><summary data-cta="open_benchmarks">Benchmark methodology and results</summary><Benchmarks /></details>
-          </div>
-        </section>
+          <section id="pilot" className="home-container commerce-pilot">
+            <div><p className="home-overline">Enterprise pilot</p><h2>Validate a workflow on your own cases.</h2><p>Bring representative VINs and records. Agree on the evidence, review time, and success criteria.</p></div>
+            <a className="home-button home-secondary" href={supportLink} data-pilot="" data-cta="pilot_section_request">Request a pilot <span aria-hidden="true">↗</span></a>
+          </section>
 
-        <section id={commerceSteps[3].id} className="home-container home-section commerce-section">
-          <FlowHeading index={3} />
-          <div className="commerce-board commerce-basket-illustration">
-            <RepairDiagram />
-          </div>
-        </section>
-
-        <section id={commerceSteps[4].id} className="home-band commerce-section">
-          <div className="home-container home-section">
-            <FlowHeading index={4} />
-            <CommerceEcosystem />
-            <details className="home-disclosure commerce-extra" id="use-cases"><summary data-cta="open_use_cases">Explore pilot workflows by team</summary><UseCases /></details>
-          </div>
-        </section>
-
-        <section id={commerceSteps[5].id} className="home-container home-section commerce-section">
-          <FlowHeading index={5} />
-          <KnowledgeLifecycle />
-          <details id="model-card" className="home-disclosure commerce-extra">
-            <summary data-cta="model_card">Model card and oversight</summary>
-            <p>Designed for vehicle lookup, maintenance triage and parts decisions using supplied evidence. Coverage depends on the source and configuration. A person reviews unresolved or conflicting findings and approves safety-critical work and final orders.</p>
-          </details>
-        </section>
-
-        <section id="integration" className="home-band commerce-section">
-          <div className="home-container home-section">
-            <header className="home-section-heading">
-              <p className="home-overline">Guided pilot</p><h2>Follow one vehicle from record to outcome.</h2>
-              <p>Choose a vehicle and see how the agent carries each decision forward.</p>
-            </header>
-            <GuidedPilot />
-            <div className="home-actions commerce-extra">
-              <a className="home-button home-secondary" href="/developers/playground?mode=api" data-cta="pilot_api_console">Open the API console</a>
-              <a href="#pilot-demo" data-cta="pilot_document">Try a document sample</a>
+          <section id="pricing" className="home-band commerce-section">
+            <div className="home-container home-section">
+              <span id="enterprise-plans" className="home-anchor" />
+              <header className="home-section-heading"><p className="home-overline">API access and pricing</p><h2>Choose the intelligence your business needs.</h2><p>Sandbox requests are bounded. Paid access, usage and pricing are scoped during qualification.</p></header>
+              <ol className="commerce-tiers" aria-label="Commercial intelligence tiers">
+                {pricing.map((tier) => (
+                  <li key={tier.id}>
+                    <span className="home-overline">{tier.id === "sandbox" ? "Test access" : "Planned commercial tier"}</span>
+                    <h3>{tier.name}</h3><p>{tier.audience}</p>
+                    <ul>{tier.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+                    {tier.id === "sandbox"
+                      ? <a className="home-button home-primary" href={signupHref} data-cta="pricing_sandbox">{tier.availability}</a>
+                      : <a className="home-button home-secondary" href="#pilot" data-pilot="api" data-cta={`pricing_${tier.id}`}>{tier.availability}</a>}
+                  </li>
+                ))}
+              </ol>
+              <Suspense><SandboxSignup searchParams={searchParams} signedIn={signedIn} /></Suspense>
             </div>
-            <div className="commerce-extra" id="playground"><div id="pilot-demo" className="home-playground">
-              <h3>Test a document</h3><p>Open a maintenance list, catalog file, or parts inquiry.</p>
-              <Suspense fallback={<p role="status">Loading the document sample…</p>}><Playground searchParams={searchParams} /></Suspense>
-            </div></div>
-          </div>
-        </section>
-
-        <section id="pilot" className="home-container commerce-pilot">
-          <div><p className="home-overline">Enterprise pilot</p><h2>Validate a workflow on your own cases.</h2><p>Bring representative VINs and records. Agree on the evidence, review time, and success criteria.</p></div>
-          <a className="home-button home-secondary" href={supportLink} data-pilot="" data-cta="pilot_section_request">Request a pilot <span aria-hidden="true">↗</span></a>
-        </section>
-
-        <section id="pricing" className="home-band commerce-section">
-          <div className="home-container home-section">
-            <span id="enterprise-plans" className="home-anchor" />
-            <header className="home-section-heading"><p className="home-overline">API access and pricing</p><h2>Choose the intelligence your business needs.</h2><p>Sandbox requests are bounded. Paid access, usage and pricing are scoped during qualification.</p></header>
-            <ol className="commerce-tiers" aria-label="Commercial intelligence tiers">
-              {pricing.map((tier) => (
-                <li key={tier.id}>
-                  <span className="home-overline">{tier.id === "sandbox" ? "Test access" : "Planned commercial tier"}</span>
-                  <h3>{tier.name}</h3><p>{tier.audience}</p>
-                  <ul>{tier.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
-                  {tier.id === "sandbox"
-                    ? <a className="home-button home-primary" href={signupHref} data-cta="pricing_sandbox">{tier.availability}</a>
-                    : <a className="home-button home-secondary" href="#pilot" data-pilot="api" data-cta={`pricing_${tier.id}`}>{tier.availability}</a>}
-                </li>
-              ))}
-            </ol>
-            <Suspense><SandboxSignup searchParams={searchParams} signedIn={signedIn} /></Suspense>
-          </div>
-        </section>
+          </section>
+        </div>
       </main>
     </div>
   );

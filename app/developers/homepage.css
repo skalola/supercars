@@ -168,9 +168,10 @@
   .home-footer-grid { grid-template-columns: repeat(5,minmax(0,1fr)); }
 }
 @media (min-width: 850px) {
+  .developer-home { --home-header-height: 4.35rem; }
   .developer-home :is([id], .home-anchor) { scroll-margin-top: 5rem; }
   .home-container { width: min(100% - 5rem, 74rem); }
-  .home-header-inner { min-height: 4.35rem; grid-template-columns: auto 1fr auto; column-gap: 1.7rem; }
+  .home-header-inner { min-height: var(--home-header-height); grid-template-columns: auto 1fr auto; column-gap: 1.7rem; }
   .home-menu { grid-column: 2; grid-row: 1; justify-content: center; gap: clamp(.8rem, 2vw, 1.65rem); }
   .home-menu a, .home-account { font-size: .89rem; }
   .home-account { gap: .85rem; }
