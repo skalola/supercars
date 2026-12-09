@@ -585,3 +585,32 @@
   .product-replay-parts li { grid-template-columns: 2.15rem minmax(0, 1fr) minmax(8rem, auto); }
   .product-replay-parts li > span { grid-column: auto; }
 }
+
+.agent-hero, .agent-replay-conversation, .agent-architecture {
+  margin: 0; padding: 1rem; min-width: 0;
+  border: 1px solid var(--home-line); border-radius: .85rem; background: var(--home-panel);
+}
+.agent-hero { padding: clamp(.8rem, 2vw, 1.4rem); background: #101923; }
+.agent-hero-profile { display: flex; gap: .85rem; align-items: center; padding-bottom: 1rem; }
+.agent-hero-profile img { width: 100px; height: 67px; object-fit: cover; border-radius: .45rem; }
+.agent-hero-profile :is(small, strong, span), .hero-agent-outcome :is(small, strong, span) { display: block; }
+.agent-hero-profile :is(small, span), .hero-agent-outcome :is(small, span) { font-size: .8rem; color: var(--home-muted); }
+.agent-replay-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .45rem; }
+.agent-replay-heading span { color: var(--home-muted); font-size: .8rem; }
+.agent-replay-conversation ol { display: grid; gap: .55rem; list-style: none; margin: 1rem 0; padding: 0; }
+.agent-replay-conversation li { width: fit-content; max-width: 96%; padding: .65rem .8rem; background: #233145; border-radius: .7rem .7rem .7rem .15rem; }
+.agent-replay-conversation li[data-speaker=customer] { justify-self: end; background: #3a2530; border-radius: .7rem .7rem .15rem .7rem; }
+.hero-agent-outcome { display: block; margin-top: .7rem; padding: .65rem .85rem; border: 1px solid var(--home-line); border-radius: .55rem; text-decoration: none; }
+.hero-agent-outcome[data-agent-ready=true], .agent-product-scene[data-agent-ready=true] .agent-product-result { outline: 1px solid #9ad7bf; outline-offset: 2px; }
+.agent-product-scene { display: grid; align-items: start; gap: 1rem; }
+.agent-product-result { min-width: 0; border-radius: .7rem; }
+.embedded-agent-update { padding: .6rem; background: #20382f; border-radius: .4rem; }
+.agent-architecture { margin-top: 1rem; }
+.agent-architecture h3 { margin: 0; }
+.agent-architecture ol { display: grid; gap: .75rem; list-style: none; padding: 0; }
+.agent-architecture li { padding: .55rem .75rem; border-inline-start: 2px solid var(--home-accent); }
+.agent-architecture li span { display: block; color: var(--home-muted); font-size: .85rem; }
+@media(min-width: 900px) {
+  .agent-product-scene { grid-template-columns: minmax(0, .68fr) minmax(0, 1.32fr); }
+  .agent-architecture ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

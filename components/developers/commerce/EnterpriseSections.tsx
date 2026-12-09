@@ -1,7 +1,7 @@
 const audiences = [
-  { label: "Parts retailers", benefit: "Help customers find the right parts.", mark: "□" },
+  { label: "Parts retailers", benefit: "Turn conversations into compatible parts baskets.", mark: "□" },
   { label: "Repair shops", benefit: "Receive better-prepared service jobs.", mark: "⚙" },
-  { label: "Dealerships", benefit: "Connect vehicle history with service and parts.", mark: "▥" },
+  { label: "Dealerships", benefit: "Connect vehicle history with service opportunities.", mark: "▥" },
   { label: "Automotive platforms", benefit: "Add automotive intelligence to existing products.", mark: "‹/›" },
 ];
 
