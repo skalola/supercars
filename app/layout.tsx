@@ -6,6 +6,7 @@ import {
   DEFAULT_DESCRIPTION,
   DEFAULT_SOCIAL_IMAGE,
   safeJsonLd,
+  SITE_LOGO_PATH,
   SITE_NAME,
   SITE_URL,
 } from "@/lib/seo";
@@ -71,7 +72,7 @@ export default function RootLayout({
     "@type": "Organization",
     name: SITE_NAME,
     url: SITE_URL,
-    logo: `${SITE_URL}/images/supercar-dash-icon.png`,
+    logo: `${SITE_URL}${SITE_LOGO_PATH}`,
   };
   const websiteJsonLd = {
     "@context": "https://schema.org",

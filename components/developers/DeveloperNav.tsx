@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams, useSelectedLayoutSegment } from "next/navigation";
 import { Suspense, useSyncExternalStore } from "react";
 import { DeveloperAccountNavigation } from "@/components/developers/DeveloperAccountNavigation";
+import { SiteEmblem } from "@/components/site/SiteEmblem";
 import { SITE_URL } from "@/lib/seo";
 
 function subscribeToHashChanges(onChange: () => void) {
@@ -27,7 +27,7 @@ export function DeveloperNav() {
       <div className="home-container home-header-inner">
         <div className="home-brand">
           <a className="home-brand-logo" href={SITE_URL} data-cta="header_main_site" aria-label="SupercarDash main site">
-            <Image src="/images/developer-mark.webp" alt="" width={30} height={30} unoptimized />
+            <SiteEmblem />
           </a>
           <Link href="/developers" className="home-wordmark" data-cta="header_developer_home" aria-current={!segment ? "page" : undefined}>
             SupercarDash <small>Developers</small>

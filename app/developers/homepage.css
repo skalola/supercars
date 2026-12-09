@@ -30,7 +30,7 @@
 .home-header-inner { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; column-gap: .6rem; }
 .home-brand { display: flex; align-items: center; gap: .55rem; min-width: 0; justify-self: start; }
 .home-brand-logo { display: grid; flex: none; place-items: center; min-height: 44px; }
-.home-brand-logo img { border-radius: .36rem; }
+.home-brand-logo img { width: 54px; height: 24px; object-fit: cover; }
 .home-wordmark { min-width: 0; border-inline-start: 1px solid var(--home-line); text-decoration: none; font-size: .79rem; font-weight: 800; line-height: 1.12; padding: .65rem 0 .65rem .55rem; }
 .home-wordmark small { display: block; color: var(--home-muted); font-size: .7rem; font-weight: 600; margin-top: .16rem; }
 .home-menu { grid-column: 1 / -1; grid-row: 2; display: flex; justify-content: space-between; gap: .45rem; padding-block: .12rem; }
@@ -43,7 +43,7 @@
   .home-header-inner { width: calc(100% - 1.25rem); }
   .home-brand { gap: .35rem; }
   .home-wordmark { font-size: .75rem; padding-inline-start: .35rem; }
-  .home-brand-logo img { width: 26px; height: 26px; }
+  .home-brand-logo img { width: 38px; height: 22px; }
   .home-account { gap: .35rem; }
   .home-account .home-button { padding-inline: .45rem; white-space: nowrap; }
 }

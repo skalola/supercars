@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+import { SiteEmblem } from "@/components/site/SiteEmblem";
 
 type SiteBrandProps = {
   makerSite: { hostname: string; displayName: string } | null;
@@ -15,7 +15,7 @@ export function SiteBrand({ makerSite, mainSiteHref = makerSite ? "https://super
         aria-label="SUPERCAR DASH main site"
         onClick={onNavigate}
       >
-        <img src="/images/supercar-dash-wordmark.svg" alt="" aria-hidden="true" />
+        <SiteEmblem />
       </a>
       {makerSite ? (
         <a
