@@ -7,8 +7,8 @@ import { IntelligencePackages } from "@/components/developers/commerce/Intellige
 import { startEnterpriseWorkspace } from "./plans/start-workspace";
 
 import { JourneyNavigation } from "@/components/developers/commerce/LifecycleWorkbench";
-import { BookingReplay, EmbeddedAgentReplay, HistoryReplay, MaintenanceReplay, PartsReplay, ProductReplay, VehicleReplay } from "@/components/developers/commerce/ProductReplay";
-import { AgentPlayback, AgentProductScene, HeroAgentReplay } from "@/components/developers/commerce/AgentConversation";
+import { BookingAgentScene, EmbeddedAgentReplay, HistoryReplay, HomepageHeroReplay, MaintenanceReplay, PartsAgentScene, ProductReplay, VehicleReplay } from "@/components/developers/commerce/ProductReplay";
+import { AgentPlayback, AgentProductScene } from "@/components/developers/commerce/AgentConversation";
 import { EnterpriseSolutions } from "@/components/developers/commerce/EnterpriseSections";
 
 type Search = Promise<{ plan?: string | string[] }>;
@@ -51,7 +51,7 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
             <div className="commerce-lead">
               <p className="home-overline commerce-platform-name">SupercarDash Intelligence</p>
               <h1>Every car. Every part. Every service.</h1>
-              <p className="home-lede">One automotive agent that connects vehicle knowledge, parts and service.</p>
+              <p className="home-lede">One agent. From vehicle knowledge to service fulfillment.</p>
               <div className="home-actions">
                 <a className="home-button home-primary" href="/developers/assistant" data-cta="hero_try_supercardash">Try the agent <span aria-hidden="true">↓</span></a>
                 <a className="home-button home-secondary" href="/developers/docs" data-cta="hero_docs">Explore the API <span aria-hidden="true">↗</span></a>
@@ -62,7 +62,7 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
                 <Image src="/images/models/ferrari/458-italia/hero.jpg" alt="Red Ferrari 458 Italia" width={160} height={100} sizes="100px" />
                 <div><small>Vehicle passport · sample</small><strong>2014 Ferrari 458 Italia</strong><span>34,900 mi · Service history available</span></div>
               </figcaption>
-              <HeroAgentReplay />
+              <HomepageHeroReplay />
             </figure>
           </div>
         </section>
@@ -93,13 +93,13 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
               <span id="adaptive" className="home-anchor" />
               <span id="job-basket" className="home-anchor" />
               <header className="home-section-heading"><h2>Find the right parts. Build the complete cart.</h2><p>The right parts for the actual car.</p></header>
-              <AgentProductScene scene="parts"><PartsReplay /></AgentProductScene>
+              <PartsAgentScene />
             </div>
           </section>
 
           <section id="ecosystem" className="home-container home-section commerce-section">
             <header className="home-section-heading"><h2>From conversation to service bay.</h2><p>Bring the parts, quote and shop together.</p></header>
-            <AgentProductScene scene="booking"><BookingReplay /></AgentProductScene>
+            <BookingAgentScene />
           </section>
 
           <section id="brain" className="home-band commerce-section">
@@ -117,7 +117,7 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
             <span id="model-card" className="home-anchor" />
             <header className="home-section-heading">
               <h2>Your business. Our intelligence.</h2>
-              <p>Bring automotive intelligence into your existing websites, applications and business systems.</p>
+              <p>Bring the SupercarDash Agent into your existing customer experience.</p>
             </header>
             <EmbeddedAgentReplay />
             <div className="agent-architecture" aria-label="Example enterprise integration architecture">

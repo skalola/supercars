@@ -23,16 +23,15 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     expect(signInBounds.x).toBeGreaterThanOrEqual(pilotBounds.x + pilotBounds.width);
 
     const hero = page.locator("#overview");
-    await expect(hero.getByText("One automotive agent that connects vehicle knowledge, parts and service.")).toBeVisible();
+    await expect(hero.getByText("One agent. From vehicle knowledge to service fulfillment.")).toBeVisible();
     await expect(hero.getByRole("img", { name: "Red Ferrari 458 Italia" })).toBeVisible();
     await expect(hero.getByRole("link", { name: "Try the agent" })).toHaveAttribute("href", "/developers/assistant");
     await expect(hero.getByRole("link", { name: "Explore the API" })).toHaveAttribute("href", "/developers/docs");
-    await expect(page.locator("#use-cases")).toContainText("Add automotive intelligence to existing products.");
+    await expect(page.locator("#use-cases")).toContainText("Add intelligence to existing products.");
 
-    await hero.getByRole("button", { name: "Play conversation" }).click();
-    await hero.getByRole("button", { name: "Continue conversation" }).click();
-    await expect(hero.getByText("Prepared for review", { exact: true })).toBeVisible();
-    await expect(hero.getByRole("link", { name: /Engine air filter/ })).toHaveAttribute("href", "#capabilities");
+    await expect(hero.getByText("Draft ready for review", { exact: true })).toBeVisible();
+    await expect(hero.getByRole("button", { name: /conversation/ })).toHaveCount(0);
+    await page.getByRole("button", { name: "Configuration", exact: true }).click();
 
     const configuration = page.getByRole("region", { name: "Vehicle configuration explorer" });
     await configuration.getByRole("button", { name: "Engine", exact: true }).focus();
@@ -53,12 +52,9 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await basket.getByRole("button", { name: "Steel conversion" }).click();
     await expect(basket.getByText("Supplier application required for the conversion.")).toBeVisible();
     await basket.getByRole("button", { name: "Factory brakes" }).click();
-    await basket.getByRole("button", { name: "Add to sample cart" }).click();
     await expect(page.locator("#ecosystem")).toContainText("$958.00");
-    await page.getByRole("button", { name: "Prepare shop review" }).click();
     await expect(page.locator("#ecosystem")).toContainText("No request sent.");
 
-    await page.getByRole("button", { name: "Replay technician sign-off" }).click();
     await expect(page.locator("#brain")).toContainText("technician sign-off");
     for (const heading of [
       "Know the car beyond the VIN.", "Know what needs attention.", "Find the right parts. Build the complete cart.", "From conversation to service bay.", "Every service becomes part of the car.",
@@ -125,13 +121,10 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     const access = page.locator("#api-integration").getByRole("link", { name: "Get API access" });
     await expect(page.getByRole("link", { name: "Get Free", exact: true })).toHaveAttribute("href", "https://supercardash.com/mechanic");
     const api = page.locator("#api-integration");
-    await api.getByRole("button", { name: "Run example question" }).click();
-    await expect(api).toContainText("Which front brake package is on the car?");
-    await api.getByRole("button", { name: "Use the sample record" }).click();
-    await expect(api.getByRole("status")).toContainText("Basket prepared");
+    await expect(api.getByRole("status")).toContainText("Sample basket prepared");
     await expect(api.getByRole("link", { name: "Review the parts basket" })).toHaveAttribute("href", "#verification");
     await api.getByRole("button", { name: "Service shop", exact: true }).click();
-    await expect(api.getByRole("button", { name: "Run example question" })).toBeVisible();
+    await expect(api.getByRole("status")).toContainText("Appointment review prepared");
     await access.click();
     await expect(page).toHaveURL(/\/login\?/);
     expect(new URL(page.url()).searchParams.get("mode")).toBe("register");
@@ -141,6 +134,32 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await page.screenshot({ path: info.outputPath("commerce-homepage.png"), fullPage: true });
   });
 }
+
+test("the agent autoplays in view and updates the sample outcome", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const writes: string[] = [];
+  page.on("request", request => {
+    if (new URL(request.url()).pathname.startsWith("/api/v1/") || !["GET", "HEAD"].includes(request.method())) writes.push(request.url());
+  });
+  await page.goto("/developers");
+  const hero = page.locator('[data-agent-scene="hero"]');
+  const active = page.locator('[data-agent-playing="true"]');
+  await expect(hero.locator(active)).toHaveCount(1);
+  await hero.getByRole("button", { name: "Pause conversation" }).click();
+  await expect(hero.getByRole("button", { name: "Resume conversation" })).toBeVisible();
+  await hero.getByRole("button", { name: "Resume conversation" }).click();
+  await expect(hero.getByText("Draft ready for review")).toBeVisible({ timeout: 12000 });
+  await hero.getByRole("button", { name: "Replay conversation" }).click();
+  await expect(hero.getByText("Draft ready for review")).toHaveCount(0);
+  await page.locator("#brain").scrollIntoViewIfNeeded();
+  await expect(hero.locator(active)).toHaveCount(0);
+  await expect(page.locator("#brain")).toContainText("Configuration record updated");
+  await page.goto("/developers#ecosystem");
+  await expect(page.locator("#ecosystem")).toContainText("No request sent.", { timeout: 10000 });
+  await expect(page.locator("#ecosystem")).toContainText("$958.00");
+  expect(await active.count()).toBeLessThanOrEqual(1);
+  expect(writes).toEqual([]);
+});
 
 test("developer pages share the homepage navigation and its actions", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 760 });
