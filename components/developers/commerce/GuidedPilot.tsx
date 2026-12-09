@@ -21,13 +21,15 @@ export function GuidedPilot() {
   const [objective, setObjective] = useState<PilotObjective>("repair");
   const [step, setStep] = useState(0);
   const [workOrder, setWorkOrder] = useState(false);
+  const [retrofit, setRetrofit] = useState(false);
   const [handoff, setHandoff] = useState<"quote" | "booking" | "stock" | null>(null);
   const [reviewed, setReviewed] = useState(false);
   const pendingFocus = useRef(false);
   const vehicle = pilotVehicles[vehicleIndex];
   const info = workflowSteps[step];
   const phase = step - 1;
-  const { solution, timing, availability } = buildPilotCase(vehicle, objective, workOrder);
+  const { solution, timing, availability } = buildPilotCase(vehicle, objective, workOrder, retrofit);
+  const installed = retrofit ? "Sample steel brake conversion" : vehicle.build;
   const repair = objective === "repair";
   const ready = solution.basket?.state === "REVIEWABLE";
   const total = solution.basket?.total;
@@ -55,6 +57,7 @@ export function GuidedPilot() {
     setVehicle(index);
     setStep(0);
     setWorkOrder(false);
+    setRetrofit(false);
     setObjective("repair");
     resetProgress();
   }
@@ -96,11 +99,16 @@ export function GuidedPilot() {
             <div><dt>Evidence boundary</dt><dd>Factory identity does not confirm the parts installed today.</dd></div>
           </dl>}
           {phase === 0 && <>
-            <VehicleDrawing selected={1} affected={vehicle.requiresWorkOrder && workOrder ? ["Brakes"] : undefined} />
+            {!vehicle.requiresWorkOrder && <div className="commerce-controls" role="group" aria-label="Installed configuration">
+              <button type="button" aria-pressed={!retrofit} onClick={() => { setRetrofit(false); resetProgress(); }}>Factory · R01</button>
+              <button type="button" aria-pressed={retrofit} onClick={() => { setRetrofit(true); resetProgress(); }}>Modified · R02</button>
+            </div>}
+            <VehicleDrawing selected={1} affected={retrofit || (vehicle.requiresWorkOrder && workOrder) ? ["Brakes", "Wheels"] : undefined} />
             <dl className="pilot-record" aria-live="polite">
               <div><dt>Vehicle record</dt><dd>{vehicle.vehicleId}</dd></div>
-              <div><dt>Installed brakes</dt><dd>{availability ? vehicle.build : "Configuration needs confirmation"}</dd></div>
-              <div><dt>Evidence</dt><dd>{availability ? vehicle.brakeRecord : "Installer work order available"}</dd></div>
+              <div><dt>Installed brakes</dt><dd>{availability ? installed : "Configuration needs confirmation"}</dd></div>
+              <div><dt>Revision</dt><dd>{retrofit || vehicle.requiresWorkOrder ? "R02 · modified" : "R01 · factory"}</dd></div>
+              <div><dt>Evidence</dt><dd>{retrofit ? "Illustrative installer record. Catalog approval is missing for this conversion." : availability ? vehicle.brakeRecord : "Installer work order available"}</dd></div>
             </dl>
             {vehicle.requiresWorkOrder && <button type="button" className="home-button home-secondary" data-cta="guided_pilot_work_order"
               onClick={() => { setWorkOrder(!workOrder); resetProgress(); }}>{workOrder ? "Remove work order" : "Read work order"}</button>}
@@ -121,8 +129,8 @@ export function GuidedPilot() {
 
           {phase === 2 && <>
             <div className="pilot-result" aria-live="polite">
-              <strong>{solution.requirements.some((item) => item.selected) ? "Catalog supports the selected parts" : "Which brake package is installed?"}</strong>
-              <span>{repair && !availability ? "The factory vehicle identity alone leaves fitment open." : "The application matches the selected vehicle and job evidence."}</span>
+              <strong>{solution.requirements.some((item) => item.selected) ? "Catalog supports the selected parts" : retrofit && repair ? "No verified parts for this conversion" : "Which brake package is installed?"}</strong>
+              <span>{repair && !availability ? "The factory vehicle identity alone leaves fitment open." : retrofit && repair ? "The installed assembly differs from the factory catalog application." : "Review candidate applications against the selected vehicle and job evidence."}</span>
             </div>
             {repair && vehicle.requiresWorkOrder && <button type="button" className="home-button home-secondary" data-cta="guided_pilot_fitment_evidence"
               onClick={() => { setWorkOrder(!workOrder); resetProgress(); }}>{workOrder ? "Remove installer evidence" : "Use the installer work order"}</button>}
@@ -133,7 +141,7 @@ export function GuidedPilot() {
                   {item.candidates.length ? <ul className="pilot-list">{item.candidates.map(candidate => (
                     <li key={candidate.reference}>
                       <strong>{candidate.reference} {candidate.reference === item.selected ? "· Selected" : ""}</strong>
-                      <span>{candidate.fitment.status.toLowerCase().replaceAll("_", " ")} · {vehicle.model} sample catalog</span>
+                      <span>{candidate.fitment.status.toLowerCase()} · {vehicle.model} sample catalog<br />{candidate.fitment.conditions[0] ? `Requires ${candidate.fitment.conditions[0]}` : candidate.fitment.evidence[0] ?? "No matching application on record"}</span>
                     </li>
                   ))}</ul> : <p>Awaiting an applicable part record</p>}
                 </section>
@@ -156,12 +164,12 @@ export function GuidedPilot() {
               <strong>{ready ? "Sample basket ready for review" : "Handoff needs review"}</strong>
               <span>{ready ? "Check recorded stock, then prepare a draft quote or service handoff."
                 : repair && !availability ? "Confirm the installed brake package before sourcing this basket."
-                  : "At least one required line needs stock confirmation."}</span>
+                  : retrofit && repair ? "Supplier evidence is required for the conversion parts." : "At least one required line needs stock confirmation."}</span>
             </div>
             {ready ? <div className="commerce-controls" role="group" aria-label="Sample handoff">
               {quote && <button type="button" aria-pressed={handoff === "quote"} data-cta="guided_pilot_quote" onClick={() => { setHandoff("quote"); setReviewed(false); }}>Prepare draft quote</button>}
               <button type="button" aria-pressed={handoff === "booking"} data-cta="guided_pilot_booking" onClick={() => { setHandoff("booking"); setReviewed(false); }}>Prepare service handoff</button>
-            </div> : repair && availability && <div className="commerce-controls">
+            </div> : repair && availability && !retrofit && <div className="commerce-controls">
               <button type="button" aria-pressed={handoff === "stock"} data-cta="guided_pilot_stock" onClick={() => setHandoff("stock")}>Prepare stock request</button>
             </div>}
             {handoff && <div className="pilot-handoff" role="status">
@@ -189,9 +197,9 @@ export function GuidedPilot() {
           <span className="home-overline">Evidence carried forward</span>
           <ol>
             <li><span>Vehicle</span><strong>{vehicle.label}</strong></li>
-            <li><span>Configuration</span><strong>{availability ? vehicle.build : "Installer evidence needed"}</strong></li>
+            <li><span>Configuration</span><strong>{availability ? installed : "Installer evidence needed"}</strong></li>
             <li><span>Objective</span><strong>{repair ? "Confirmed front brake repair" : "Scheduled filter service"}</strong></li>
-            <li data-active={phase >= 2}><span>Fitment</span><strong>{phase < 2 ? "Application check pending" : repair && !availability ? "Needs brake package" : "Matched sample records"}</strong></li>
+            <li data-active={phase >= 2}><span>Fitment</span><strong>{phase < 2 ? "Application check pending" : repair && !availability ? "Needs brake package" : retrofit && repair ? "Conversion application needed" : "Matched sample records"}</strong></li>
             <li><span>Quote readiness</span><strong>{quote ? "Parts subtotal available after review" : ready ? "Ready for handoff review" : "Evidence or stock review required"}</strong></li>
             <li data-active={phase >= 4}><span>Handoff</span><strong>{handoff === "quote" ? "Draft quote" : handoff === "booking" ? "Service scheduling" : handoff === "stock" ? "Stock confirmation" : "Pending review"}</strong></li>
           </ol>

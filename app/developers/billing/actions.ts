@@ -76,7 +76,7 @@ export async function openAgentCheckout(form: FormData): Promise<AgentCheckoutRe
     pendingSubscription = account.pending;
     if (!pendingSubscription) {
       if (!canPurchaseAgentPlan(account.workspace?.id)) {
-        return { error: "Your workspace needs company-data approval before checkout. Request a pilot to get started." };
+        return { error: "This workspace needs company-data approval before live checkout. You can use the API sandbox while access is reviewed." };
       }
       clientSecret = await startAgentCheckout({ id: user.id, email: user.email }, plan, returnUrl);
     }

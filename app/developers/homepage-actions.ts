@@ -44,7 +44,7 @@ export async function sendPilotRequest(form: FormData): Promise<{ ok: true } | {
     ].join("\n");
     const html = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const result = await sendBasicEmail({
-      recipientEmail: process.env.DEVELOPER_PILOT_EMAIL || process.env.SUPPORT_EMAIL || contactEmail,
+      recipientEmail: process.env.DEVELOPER_PILOT_EMAIL || process.env.SUPPORT_EMAIL || "support@supercars.market",
       recipientName: "SupercarDash pilot intake",
       subject: "Developer platform pilot request",
       text,

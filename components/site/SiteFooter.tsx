@@ -10,7 +10,7 @@ const footerLinks = [
     ["Developer Portal", "/developers"],
     ["Vehicle configuration", "#product"],
     ["Benchmarks", "#benchmarks"],
-    ["Guided pilot", "#integration"],
+    ["Intelligence in Action", "#integration"],
     ["API console", "/developers/playground?mode=api"],
     ["Workspace", "/developers/console"],
     ["API docs", "/developers/docs"],
@@ -29,7 +29,7 @@ const footerLinks = [
     ["Financial privacy", "/legal/financial-privacy"],
   ]],
   ["Contact", [
-    ["Request a pilot", "#pilot"],
+    ["Try SupercarDash", "#integration"],
     ["Email our team", `mailto:${SITE_CONTACT_EMAIL}`],
   ]],
 ] as const;
@@ -67,7 +67,6 @@ export function SiteFooter({ year, developer = false }: { year: number; develope
                 <a
                   key={label}
                   href={footerHref(href, developer, segment)}
-                  data-pilot={developer && href === "#pilot" ? "" : undefined}
                   data-cta={`footer_${label.toLowerCase().replaceAll(" ", "_")}`}
                 >
                   {label}

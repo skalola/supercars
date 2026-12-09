@@ -3,17 +3,15 @@
 import { useState } from "react";
 
 const knowledge = [
-  ["Authorized sources", "Source intake", "Record publisher, permission, publication date and original revision.", "Provenance"],
-  ["Knowledge extraction", "Structured extraction", "Capture the procedure, fitment constraint or service interval with its applicability.", "Illustrative workflow"],
-  ["Verification", "Check applicability", "Compare against the original context and hold conflicting records for review.", "Evidence review"],
-  ["Publication", "Versioned knowledge", "Record active revisions and withdraw superseded or invalid guidance.", "Revision and withdrawal"],
-  ["Reasoning", "Deterministic first", "Use the available rules and targeted calculations. Ask when a required input is missing.", "Demonstrated checks"],
-  ["Verified experience", "Review the outcome", "Capture an outcome only after qualified review establishes what worked.", "Evaluation workflow"],
-  ["Reusable strategies", "Reuse a qualified strategy", "A verified strategy could skip repeated planning for an equivalent case. Recheck applicability whenever inputs or sources change.", "Qualification required"],
+  ["Authorized knowledge", "Record source and scope", "Record permission, publication date, and source revision.", "Provenance"],
+  ["Verification", "Review applicability", "Check context, hold conflicts for review, and withdraw superseded or invalid guidance.", "Evidence review"],
+  ["Reasoning", "Resolve the current case", "Apply supported rules and calculations, and ask for any missing evidence.", "Demonstrated checks"],
+  ["Verified outcome", "Record reviewed work", "Add an outcome to vehicle history once completion evidence has been reviewed.", "Evaluation workflow"],
+  ["Reusable intelligence", "Reuse a qualified strategy", "An equivalent case could skip repeated planning. Recheck applicability when the vehicle or source changes.", "Qualification required"],
 ] as const;
 
 export function KnowledgeLifecycle() {
-  const [selected, select] = useState(4);
+  const [selected, select] = useState(3);
   const item = knowledge[selected];
   return <div className="commerce-board">
     <div className="commerce-board-label"><span><i /> Knowledge lifecycle</span><span>QUALIFICATION BY STAGE</span></div>
