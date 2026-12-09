@@ -1,8 +1,10 @@
 import Image from "next/image";
 import { loginHref } from "@/lib/auth/return-to";
+import { getSessionNavigationContext } from "@/lib/auth/session-context";
 import { Suspense } from "react";
 import { auth } from "@/auth";
 import { HomeInteractions } from "@/components/developers/homepage/HomeInteractions";
+import { DeveloperAccountNavigation } from "@/components/developers/DeveloperAccountNavigation";
 import { DeveloperAccountLink } from "@/components/developers/homepage/DeveloperAccountLink";
 import { FitmentTrace } from "@/components/developers/homepage/FitmentTrace";
 import { UseCases } from "@/components/developers/homepage/UseCases";
@@ -67,7 +69,8 @@ async function Playground({ searchParams }: { searchParams: Search }) {
 }
 
 export default async function DeveloperLandingPage({ searchParams }: { searchParams: Search }) {
-  const signedIn = Boolean((await auth())?.user?.id);
+  const navigation = getSessionNavigationContext(await auth());
+  const { isSignedIn: signedIn } = navigation;
   const sandboxPath = enterprisePilotPath(findAgentPilotPlan("good"));
   const signupHref = signedIn ? sandboxPath : loginHref(sandboxPath, true);
   return (
@@ -82,15 +85,14 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
             <span>SupercarDash <small>Developers</small></span>
           </a>
           <nav aria-label="Developer platform" className="home-menu">
-            <a href="#product" data-cta="nav_product">Workflow</a>
-            <a href="#integration" data-cta="nav_playground">Guided pilot</a>
+            <a href="/developers/assistant" data-cta="nav_sandbox">Sandbox</a>
             <a href="/developers/playground?mode=api" data-cta="nav_api_console">API</a>
             <a href="/developers/docs" data-cta="nav_docs">Docs</a>
             <a href="#pricing" data-cta="nav_pricing">Pricing</a>
           </nav>
           <div className="home-account">
-            <DeveloperAccountLink signedIn={signedIn} placement="header" />
             <a href="#pilot" className="home-button home-primary" data-pilot="" data-cta="header_pilot">Request pilot</a>
+            <DeveloperAccountNavigation initialNavigation={navigation} returnPath="/developers" />
           </div>
         </div>
       </header>
@@ -227,7 +229,7 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
               </div>
             ))}
           </nav>
-          <div className="home-footer-bottom"><span>© {new Date().getFullYear()} Smartware Labs d/b/a SupercarDash</span><DeveloperAccountLink signedIn={signedIn} placement="footer" /></div>
+          <div className="home-footer-bottom"><span>© {new Date().getFullYear()} Smartware Labs d/b/a SupercarDash</span><DeveloperAccountLink signedIn={signedIn} /></div>
         </div>
       </footer>
     </HomeInteractions>

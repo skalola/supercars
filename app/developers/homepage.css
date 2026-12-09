@@ -31,10 +31,17 @@
 .home-wordmark img { border-radius: .36rem; flex: none; }
 .home-wordmark small { display: block; color: var(--home-muted); font-size: .7rem; font-weight: 600; margin-top: .16rem; }
 .home-menu { grid-column: 1 / -1; grid-row: 2; display: flex; justify-content: space-between; gap: .45rem; padding-block: .12rem; }
-.home-menu a, .home-account > a:not(.home-button) { display: inline-grid; align-items: center; min-height: 42px; text-decoration: none; white-space: nowrap; }
+.home-menu a { display: inline-grid; align-items: center; min-height: 42px; text-decoration: none; white-space: nowrap; }
 .home-menu a, .home-account { font-size: .75rem; font-weight: 650; }
 .home-account { display: flex; align-items: center; gap: .6rem; }
 .home-account .home-button { min-height: 40px; padding: .4rem .65rem; }
+@media (max-width: 360px) {
+  .home-header-inner { width: calc(100% - 1.25rem); }
+  .home-wordmark { gap: .3rem; font-size: .75rem; }
+  .home-wordmark img { width: 26px; height: 26px; }
+  .home-account { gap: .35rem; }
+  .home-account .home-button { padding-inline: .45rem; white-space: nowrap; }
+}
 .home-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1rem; }
 .home-button { min-height: 44px; display: inline-flex; justify-content: center; align-items: center; gap: .55rem; padding: .55rem .93rem; border: 1px solid transparent; border-radius: .48rem; font: inherit; font-weight: 720; text-decoration: none; cursor: pointer; }
 .developer-home .home-primary { background: #c82238; border-color: #eb5966; color: #fff; }

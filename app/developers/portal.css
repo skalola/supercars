@@ -194,6 +194,32 @@
   color: #fff;
 }
 .developer-nav-links a:focus-visible { outline-offset: -2px; }
+.developer-nav {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(.65rem, 2.4vw, 2rem);
+  align-items: center;
+}
+.developer-nav-links { justify-self: center; }
+.developer-user-account { display: flex; align-items: center; justify-content: flex-end; justify-self: end; }
+.developer-user-account[aria-busy="true"] { min-width: 4rem; min-height: 42px; }
+.developer-user-account .site-button {
+  color: #fff;
+  min-height: 42px;
+  font-size: .75rem;
+  padding-inline: .75rem;
+  white-space: nowrap;
+}
+.developer-user-account .site-account-menu:not(.is-open) .site-account-dropdown { visibility: hidden; }
+.developer-user-account .site-account-dropdown a { color: #fff; }
+@media (max-width: 800px) {
+  .developer-nav { grid-template-columns: minmax(0, 1fr) auto; padding-inline: 1rem; }
+  .developer-nav-links { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+  .developer-nav > .developer-user-account { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 360px) {
+  .developer-user-account .site-account-toggle { width: 24px; margin-left: 0; }
+}
 .developer-landing-actions a, .developer-workflow-cta { white-space: nowrap; }
 .developer-workflow-grid .developer-card { display: flex; flex-direction: column; align-items: flex-start; }
 .developer-workflow-grid h3 { margin: 0; }

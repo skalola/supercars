@@ -10,9 +10,17 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Adaptive automotive intelligence.");
     await expect(page.locator(".site-header")).toBeHidden();
     const nav = page.getByRole("navigation", { name: "Developer platform" });
-    for (const label of ["Workflow", "Guided pilot", "API", "Docs", "Pricing"]) {
+    for (const label of ["Sandbox", "API", "Docs", "Pricing"]) {
       await expect(nav.getByRole("link", { name: label, exact: true })).toBeVisible();
     }
+    await expect(nav.getByRole("link", { name: /^(Workflow|Guided pilot)$/ })).toHaveCount(0);
+    await expect(nav.getByRole("link", { name: "Sandbox" })).toHaveAttribute("href", "/developers/assistant");
+    const header = page.locator(".home-header");
+    const signIn = header.getByRole("link", { name: "Sign in", exact: true });
+    await expect(signIn).toHaveAttribute("href", "/login?returnTo=%2Fdevelopers");
+    const signInBounds = (await signIn.boundingBox())!;
+    const pilotBounds = (await header.getByRole("link", { name: "Request pilot" }).boundingBox())!;
+    expect(signInBounds.x).toBeGreaterThanOrEqual(pilotBounds.x + pilotBounds.width);
 
     const hero = page.locator("#overview");
     await expect(hero.getByText("Turn vehicle history into maintenance decisions, verified fitment, and parts sales.")).toBeVisible();
@@ -117,7 +125,11 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
 }
 
 test("an existing account can resume a developer deep link without signing in again", async ({ page }) => {
-  await page.goto("/login?returnTo=%2Fdevelopers");
+  await page.setViewportSize({ width: 320, height: 760 });
+  await page.goto("/developers");
+  await page.locator(".home-account").getByRole("link", { name: "Sign in", exact: true }).click();
+  await expect(page).toHaveURL(/\/login\?returnTo=%2Fdevelopers$/);
+  await expect(page.getByRole("button", { name: "Continue with Google" })).toBeVisible();
   await page.getByRole("textbox", { name: "Username or email" }).fill(USERS.member.email);
   await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
@@ -125,7 +137,15 @@ test("an existing account can resume a developer deep link without signing in ag
 
   const account = page.locator(".home-account");
   await expect(account.getByRole("link", { name: "Sign in", exact: true })).toHaveCount(0);
-  await account.getByRole("link", { name: "Workspace", exact: true }).click();
+  const menuToggle = account.getByRole("button", { name: "Open account menu" });
+  await menuToggle.press("Enter");
+  await expect(account.getByRole("menuitem", { name: "Edit Profile" })).toBeVisible();
+  await expect(account.getByRole("menuitem", { name: "Transactions" })).toHaveAttribute("href", "/transactions");
+  await menuToggle.press("Escape");
+  await expect(account.getByRole("menu", { name: "Account menu" })).toBeHidden();
+  await expect(menuToggle).toBeFocused();
+  await menuToggle.press("Enter");
+  await account.getByRole("menuitem", { name: "Workspace", exact: true }).click();
   await expect(page).toHaveURL(/\/developers\/console$/);
   await expect(page.getByText("Sign in to view your organization.")).toHaveCount(0);
 
@@ -136,6 +156,15 @@ test("an existing account can resume a developer deep link without signing in ag
   await page.goto("/developers#pricing");
   await page.locator("#pricing").getByRole("link", { name: "Get started" }).click();
   await expect(page.getByRole("button", { name: "Open my pilot workspace" })).toBeVisible();
+
+  await page.locator(".home-menu").getByRole("link", { name: "Sandbox", exact: true }).click();
+  await expect(page).toHaveURL(/\/developers\/assistant$/);
+  const sandboxHeader = page.locator(".developer-nav");
+  await expect(sandboxHeader.getByRole("link", { name: "Sandbox", exact: true })).toHaveAttribute("aria-current", "page");
+  await sandboxHeader.getByRole("button", { name: "Open account menu" }).click();
+  await sandboxHeader.getByRole("menuitem", { name: "Log out", exact: true }).click();
+  await expect(sandboxHeader.getByRole("link", { name: "Sign in", exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/\/developers\/assistant$/);
 });
 
 test("an open developer page refreshes its account link when the shared session changes", async ({ page, context }) => {
@@ -156,7 +185,7 @@ test("an open developer page refreshes its account link when the shared session 
 
   await page.bringToFront();
   await page.evaluate(() => window.dispatchEvent(new Event("focus")));
-  await expect(account.getByRole("link", { name: "Workspace", exact: true })).toBeVisible();
+  await expect(account.getByRole("button", { name: "Open account menu" })).toBeVisible();
   await expect(account.getByRole("link", { name: "Sign in", exact: true })).toHaveCount(0);
 });
 

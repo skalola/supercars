@@ -32,7 +32,6 @@ export function SiteHeader({ isSignedIn, isAdmin, userLabel, profileHref, garage
   const [isMobileMakesOpen, setIsMobileMakesOpen] = useState(false);
   const [isMakesOpen, setIsMakesOpen] = useState(false);
   const [isGarageOpen, setIsGarageOpen] = useState(false);
-  const [isAccountOpen, setIsAccountOpen] = useState(false);
   const [makerModels, setMakerModels] = useState<NavigationModel[]>([]);
   const [modelLoadState, setModelLoadState] = useState<"idle" | "loading" | "ready" | "error">("idle");
   const hostname = useSyncExternalStore(subscribeToHostname, getCurrentHostname, () => "");
@@ -42,13 +41,11 @@ export function SiteHeader({ isSignedIn, isAdmin, userLabel, profileHref, garage
   const showAssistant = !makerSite && !developerSite;
   const mainSiteOrigin = makerSite ? getMainSiteOrigin() : null;
   const resolveSharedHref = (href: string) => mainSiteOrigin && href.startsWith("/") ? `${mainSiteOrigin}${href}` : href;
-  const accountRef = useRef<HTMLDivElement | null>(null);
   const makesRef = useRef<HTMLDivElement | null>(null);
   const garageRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     function handlePointerDown(event: PointerEvent) {
-      if (!accountRef.current?.contains(event.target as Node)) setIsAccountOpen(false);
       if (!makesRef.current?.contains(event.target as Node)) setIsMakesOpen(false);
       if (!garageRef.current?.contains(event.target as Node)) setIsGarageOpen(false);
     }
@@ -58,7 +55,6 @@ export function SiteHeader({ isSignedIn, isAdmin, userLabel, profileHref, garage
       setIsMobileMakesOpen(false);
       setIsMakesOpen(false);
       setIsGarageOpen(false);
-      setIsAccountOpen(false);
     }
     document.addEventListener("pointerdown", handlePointerDown);
     document.addEventListener("keydown", handleEscape);
@@ -73,7 +69,6 @@ export function SiteHeader({ isSignedIn, isAdmin, userLabel, profileHref, garage
     setIsMobileMakesOpen(false);
     setIsMakesOpen(false);
     setIsGarageOpen(false);
-    setIsAccountOpen(false);
   };
   const myPartsHref = appendGarageTab(garageHref, "partsForSale");
 
@@ -141,7 +136,6 @@ export function SiteHeader({ isSignedIn, isAdmin, userLabel, profileHref, garage
       <SiteAccountNavigation
         isSignedIn={isSignedIn}
         isAdmin={isAdmin}
-        isOpen={isAccountOpen}
         userLabel={userLabel}
         profileHref={profileHref}
         garageHref={garageHref}
@@ -149,9 +143,7 @@ export function SiteHeader({ isSignedIn, isAdmin, userLabel, profileHref, garage
         profileImageUrl={profileImageUrl}
         secondaryLinks={secondaryNavigationLinks}
         showAssistant={showAssistant}
-        accountRef={accountRef}
         resolveSharedHref={resolveSharedHref}
-        onToggle={() => setIsAccountOpen((open) => !open)}
         onNavigate={closeMenus}
       />
     </header>

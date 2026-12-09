@@ -2,28 +2,32 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useSelectedLayoutSegment } from "next/navigation";
+import { useSearchParams, useSelectedLayoutSegment } from "next/navigation";
+import { Suspense } from "react";
+import { DeveloperAccountNavigation } from "@/components/developers/DeveloperAccountNavigation";
 import { SITE_URL } from "@/lib/seo";
 
 const links = [
-  ["Playground", "assistant", ["assistant", "playground", "workflows"]],
+  ["Sandbox", "assistant", ["assistant", "playground", "workflows"]],
   ["Workspace", "console", ["console", "data", "results", "billing", "pilots", "evaluate", "integrations"]],
   ["API docs", "docs", ["api", "docs"]],
 ] as const;
 
 export function DeveloperNav() {
   const segment = useSelectedLayoutSegment();
+  if (!segment) return null;
+
   return (
-    <nav className="developer-nav" aria-label="Developer platform">
+    <header className="developer-nav">
       <div className="developer-brand">
         <a className="developer-main-site" href={SITE_URL} aria-label="SupercarDash main site">
           <Image src="/images/supercar-dash-icon.png" alt="" width={32} height={32} />
         </a>
-        <Link className="developer-wordmark" href="/developers" aria-current={!segment ? "page" : undefined}>
+        <Link className="developer-wordmark" href="/developers">
           <span>SupercarDash Developers</span>
         </Link>
       </div>
-      <div className="developer-nav-links">
+      <nav className="developer-nav-links" aria-label="Developer platform">
         {links.map(([label, slug, sections]) => (
           <Link
             key={slug}
@@ -35,7 +39,16 @@ export function DeveloperNav() {
             {label}
           </Link>
         ))}
-      </div>
-    </nav>
+      </nav>
+      <Suspense fallback={<div className="developer-user-account" aria-busy="true" />}>
+        <DeveloperPageAccount segment={segment} />
+      </Suspense>
+    </header>
   );
+}
+
+function DeveloperPageAccount({ segment }: { segment: string }) {
+  const search = useSearchParams().toString();
+  const returnPath = `/developers/${segment}${search ? `?${search}` : ""}`;
+  return <DeveloperAccountNavigation returnPath={returnPath} />;
 }
