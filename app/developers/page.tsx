@@ -4,9 +4,8 @@ import { auth } from "@/auth";
 import { FitmentTrace } from "@/components/developers/homepage/FitmentTrace";
 import { PlaygroundDisclosure } from "@/components/developers/homepage/PlaygroundDisclosure";
 import { contactEmail } from "./homepage-config";
-import { agentPilotPlans, agentTokenRate, sharedIntelligenceFeatures, enterprisePilotPath, findAgentPilotPlan, freeAssistantHref } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
-import { AgentCheckoutButton, AgentCheckoutSelection } from "@/components/enterprise-billing/AgentCheckoutButton";
-import { PlanFeatures } from "@/components/enterprise-billing/PlanFeatures";
+import { enterprisePilotPath, findAgentPilotPlan, freeAssistantHref } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
+import { IntelligencePackages, IntelligencePaths } from "@/components/developers/commerce/IntelligencePackages";
 import { startEnterpriseWorkspace } from "./plans/start-workspace";
 
 import { ConfigurationExplorer, ComponentGraph, VehicleDrawing } from "@/components/developers/commerce/VehicleDiagrams";
@@ -115,7 +114,7 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
             <div className="home-container home-section">
               <header className="home-section-heading commerce-flow-heading"><h2>Beyond the VIN</h2><p>One original VIN. Compare the factory build, a modified chassis, and an engine swap.</p></header>
               <ConfigurationExplorer />
-              <details id="configuration" className="home-disclosure commerce-extra">
+              <details open id="configuration" className="home-disclosure commerce-extra">
                 <summary data-cta="open_configuration_graph">Inspect the component graph</summary><ComponentGraph />
               </details>
             </div>
@@ -123,7 +122,7 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
 
           <section id={commerceSteps[1].id} className="home-container home-section commerce-section">
             <header className="home-section-heading commerce-flow-heading"><h2>Maintenance Intelligence</h2><p>Know what the vehicle needs next.</p></header>
-            <CapabilityFlow kind="maintenance" values={["Service due is unclear", "Mileage + service history", "Check the applicable interval", "Due work and evidence gaps"]} /><details className="home-disclosure"><summary>Inspect maintenance and repair logic</summary><div className="commerce-needs">
+            <CapabilityFlow kind="maintenance" values={["Service due is unclear", "Mileage + service history", "Check the applicable interval", "Due work and evidence gaps"]} /><details open className="home-disclosure"><summary>Inspect maintenance and repair logic</summary><div className="commerce-needs">
               <MaintenanceDiagram />
               <div className="commerce-objective">
                 <span className="home-overline">Confirmed repair</span>
@@ -135,7 +134,7 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
 
           <section id={commerceSteps[3].id} className="home-container home-section commerce-section">
             <header className="home-section-heading commerce-flow-heading"><h2>Repair Intelligence</h2><p>Understand the complete job before ordering.</p></header>
-            <CapabilityFlow kind="repair" values={["Required lines can be missed", "Confirmed job + fitment", "Expand companion parts and packs", "Complete basket or review list"]} /><details className="home-disclosure"><summary>Inspect basket and quantity logic</summary><div className="commerce-board commerce-basket-illustration">
+            <CapabilityFlow kind="repair" values={["Required lines can be missed", "Confirmed job + fitment", "Expand companion parts and packs", "Complete basket or review list"]} /><details open className="home-disclosure"><summary>Inspect basket and quantity logic</summary><div className="commerce-board commerce-basket-illustration">
               <RepairDiagram />
             </div></details>
           </section>
@@ -144,16 +143,16 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
             <div className="home-container home-section">
               <span id="adaptive" className="home-anchor" />
               <header className="home-section-heading commerce-flow-heading"><h2>Parts Intelligence</h2><p>Find what fits the installed configuration.</p></header>
-              <CapabilityFlow kind="parts" values={["Factory data leaves variants open", "Vehicle configuration + catalog", "Check qualifiers and exclusions", "Verified, conditional, or unresolved"]} /><details className="home-disclosure"><summary>Inspect clearance and compatibility logic</summary><VerificationDiagram /></details>
-              <details className="home-disclosure commerce-extra"><summary data-cta="open_work_order">Compare work order and catalog evidence</summary><FitmentTrace /></details>
-              <details className="home-disclosure commerce-extra"><summary data-cta="open_fitment_outcomes">Inspect fitment outcomes</summary><FitmentDiagram /></details>
+              <CapabilityFlow kind="parts" values={["Factory data leaves variants open", "Vehicle configuration + catalog", "Check qualifiers and exclusions", "Verified, conditional, or unresolved"]} /><details open className="home-disclosure"><summary>Inspect clearance and compatibility logic</summary><VerificationDiagram /></details>
+              <details open className="home-disclosure commerce-extra"><summary data-cta="open_work_order">Compare work order and catalog evidence</summary><FitmentTrace /></details>
+              <details open className="home-disclosure commerce-extra"><summary data-cta="open_fitment_outcomes">Inspect fitment outcomes</summary><FitmentDiagram /></details>
             </div>
           </section>
 
           <section id={commerceSteps[4].id} className="home-band commerce-section">
             <div className="home-container home-section">
               <header className="home-section-heading"><h2>Commerce handoffs</h2></header>
-              <details className="home-disclosure"><summary>Inspect quote, stock, and booking handoffs</summary><CommerceEcosystem /></details>
+              <details open className="home-disclosure"><summary>Inspect quote, stock, and booking handoffs</summary><CommerceEcosystem /></details>
             </div>
           </section>
 
@@ -168,10 +167,11 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
           </section>
           <section id={commerceSteps[5].id} className="home-container home-section commerce-section">
             <header className="home-section-heading commerce-flow-heading"><h2>Adaptive intelligence</h2><p>Use reviewed outcomes when the next vehicle and evidence match.</p></header>
-            <details className="home-disclosure"><summary>Inspect evidence review and reuse</summary><KnowledgeLifecycle /></details>
-            <details id="model-card" className="home-disclosure commerce-extra">
+            <details open className="home-disclosure"><summary>Inspect evidence review and reuse</summary><KnowledgeLifecycle /></details>
+            <details open id="model-card" className="home-disclosure commerce-extra">
               <summary data-cta="model_card">Model card and oversight</summary>
-              <p>Designed for vehicle lookup, maintenance triage and parts decisions using supplied evidence. Coverage depends on the source and configuration. A person reviews unresolved or conflicting findings and approves safety-critical work and final orders.</p>
+              <IntelligencePaths />
+              <p>Coverage depends on the source and configuration. A person reviews conflicting evidence and approves safety-critical work and final orders.</p>
             </details>
           </section>
 
@@ -192,7 +192,7 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
             </nav>
             <p className="commerce-note">Send a scoped test key as a Bearer token from your server. Reuse the idempotency key only when retrying the same request.</p>
             <RequestCode message="I need four front brake pads for a 2014 Ferrari 458 Italia. OEM only." />
-            <details className="home-disclosure">
+            <details open className="home-disclosure">
               <summary>Illustrative response envelope</summary>
               <p className="commerce-note">Selected fields from the parts enquiry contract.</p>
               <pre className="enterprise-response" tabIndex={0}>{JSON.stringify({
@@ -222,21 +222,8 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
           <section id="pricing" className="home-band commerce-section">
             <div className="home-container home-section">
               <span id="enterprise-plans" className="home-anchor" />
-              <header className="home-section-heading"><p className="home-overline">API and pricing</p><h2>One intelligence platform. Scale with your business.</h2><p>Every professional plan includes the same core intelligence within supported coverage and workspace permissions. Choose the base fee and token rate that fit your usage.</p></header>
-              <PlanFeatures items={sharedIntelligenceFeatures} />
-              <AgentCheckoutSelection>
-                <ol className="commerce-tiers" aria-label="Professional workspace plans">
-                  {agentPilotPlans.map((tier) => (
-                    <li key={tier.id}>
-                      <h3>{tier.name}</h3><p>{tier.description}</p>
-                      <p className="commerce-plan-price"><strong>${tier.monthlyFeeUsd}</strong> / month</p>
-                      <p className="commerce-plan-rate">+ {agentTokenRate(tier)} / 1M tokens</p>
-
-                      <AgentCheckoutButton plan={{ id: tier.id, name: tier.name }} className={`home-button ${tier.id === "better" ? "home-primary" : "home-secondary"}`} cta={`pricing_${tier.id}`} />
-                    </li>
-                  ))}
-                </ol>
-              </AgentCheckoutSelection>
+              <header className="home-section-heading"><p className="home-overline">API and pricing</p><h2>One intelligence platform. Scale with your business.</h2><p>Every professional plan includes the same supported intelligence. Compare monthly fees and metered token rates.</p></header>
+              <IntelligencePackages />
               <aside className="enterprise-free">
                 <div><h3>Free</h3><p>Personal automotive questions and supported guidance. Consumer limits and safety controls apply.</p></div>
                 <a className="home-button home-secondary" href={freeAssistantHref} data-cta="pricing_free_assistant">Start free</a>

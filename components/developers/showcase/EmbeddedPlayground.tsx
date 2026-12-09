@@ -212,11 +212,11 @@ export function EmbeddedPlayground({ sample }: { sample?: string }) {
               {reply.questions?.map((q) => (
                 <p key={q}>{q}</p>
               ))}
-              <details>
+              <details open>
                 <summary>Evidence references</summary>
                 {evidence.join(" · ") || "No source references returned."}
               </details>
-              <details>
+              <details open>
                 <summary>Response JSON</summary>
                 <pre>{JSON.stringify(reply, null, 2)}</pre>
               </details>

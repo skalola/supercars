@@ -1,9 +1,12 @@
 export const sharedIntelligenceFeatures = [
-  "Parts discovery and fitment",
+  "Vehicle configuration intelligence",
+  "Factory and modified vehicles",
   "Maintenance and service intelligence",
-  "Repair scope and job baskets",
-  "Factory and modified configurations",
-  "Evidence-based reasoning and qualified reuse",
+  "Repair-job intelligence",
+  "Parts fitment and compatibility",
+  "Parts and consumables recommendations",
+  "Verified automotive knowledge",
+  "Evidence-backed recommendations",
 ] as const;
 
 export const agentPilotPlans = [
@@ -12,24 +15,21 @@ export const agentPilotPlans = [
     name: "Good",
     monthlyFeeUsd: 149,
     tokenRateCentsPerMillion: 7_737,
-    model: "GPT-OSS 20B",
-    description: "Lowest monthly base.",
+    description: "For individual professionals and developers.",
   },
   {
     id: "better",
     name: "Better",
     monthlyFeeUsd: 279,
     tokenRateCentsPerMillion: 3_888,
-    model: "GPT-OSS 120B",
-    description: "Lower rate for metered tokens.",
+    description: "For repair shops, retailers, and teams.",
   },
   {
     id: "best",
     name: "Best",
     monthlyFeeUsd: 449,
     tokenRateCentsPerMillion: 2_628,
-    model: "GPT-OSS 120B + GPT-OSS 20B verification pass",
-    description: "Lowest rate for metered tokens.",
+    description: "For higher-volume automotive operations.",
   },
 ] as const;
 
