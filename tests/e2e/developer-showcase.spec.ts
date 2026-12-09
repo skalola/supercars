@@ -227,6 +227,7 @@ test("the main site and developer portal share a footer with links to the right 
   const links = footer.getByRole("navigation", { name: "Footer", exact: true });
   await expect(links.getByRole("link", { name: "Vehicle configuration" })).toHaveAttribute("href", "#product");
   await expect(links.getByRole("link", { name: "Email our team" })).toHaveAttribute("href", "mailto:hello@supercardash.com");
+  await expect(links.getByRole("link", { name: "SupercarDash", exact: true })).toHaveAttribute("href", "https://supercardash.com/about");
   const homeLinks = await links.getByRole("link").allTextContents();
 
   for (const route of ["assistant", "console", "docs"]) {
@@ -257,9 +258,19 @@ test("the main site and developer portal share a footer with links to the right 
   await expect(links.getByRole("link", { name: "API console" })).toHaveAttribute("href", "https://developers.supercardash.com/playground?mode=api");
   await expect(links.getByRole("link", { name: "Request a pilot" })).toHaveAttribute("href", "https://developers.supercardash.com/#pilot");
   await expect(links.getByRole("link", { name: "Email our team" })).toHaveAttribute("href", "mailto:hello@supercardash.com");
+  await expect(links.getByRole("link", { name: "SupercarDash", exact: true })).toHaveAttribute("href", "https://supercardash.com/about");
   await links.getByRole("link", { name: "Financial privacy" }).click();
   await expect(page).toHaveURL(/\/legal\/financial-privacy$/);
   await expect(footer).toHaveCount(1);
+
+  await page.goto("/about");
+  const about = page.getByRole("main");
+  await expect(about.getByRole("heading", { name: "About SupercarDash" })).toBeVisible();
+  await expect(about.getByRole("link", { name: "Try the Mechanic Assistant" })).toHaveAttribute("href", "/mechanic");
+  await expect(about.getByRole("link", { name: "Explore the developer platform" })).toHaveAttribute("href", "https://developers.supercardash.com");
+  await expect(about.getByRole("link", { name: "Email our team" })).toHaveAttribute("href", "mailto:hello@supercardash.com");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://supercardash.com/about");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
 test("an existing account can resume a developer deep link without signing in again", async ({ page }) => {
