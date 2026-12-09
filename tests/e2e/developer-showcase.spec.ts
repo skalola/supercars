@@ -7,7 +7,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/developers");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Intelligence for every vehicle. Even the ones that aren’t stock.");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Adaptive automotive intelligence.");
     await expect(page.locator(".site-header")).toBeHidden();
     const nav = page.getByRole("navigation", { name: "Developer platform" });
     for (const label of ["Workflow", "Guided pilot", "API", "Docs", "Pricing"]) {
@@ -15,10 +15,14 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     }
 
     const hero = page.locator("#overview");
-    await hero.getByRole("button", { name: "Engine", exact: true }).focus();
-    await page.keyboard.press("Enter");
-    await expect(hero.getByRole("img")).toHaveAccessibleName(/engine highlighted/);
+    await expect(hero.getByText("Turn vehicle history into maintenance decisions, verified fitment, and parts sales.")).toBeVisible();
+    await expect(hero.locator("img")).toHaveAttribute("src", /garage-home-hero/);
+    await expect(hero.locator(".commerce-board")).toHaveCount(0);
+
     const configuration = page.locator("#product");
+    await configuration.getByRole("button", { name: "Engine", exact: true }).focus();
+    await page.keyboard.press("Enter");
+    await expect(configuration.getByRole("img", { name: /engine highlighted/ })).toBeVisible();
     await configuration.getByRole("button", { name: "Modified vehicle", exact: true }).click();
     await expect(configuration).toContainText("Aftermarket front brake kit");
     await expect(configuration).toContainText("Engine, transmission, and electrical service rules are unchanged");

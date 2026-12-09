@@ -40,22 +40,6 @@ export function VehicleDrawing({ selected, affected = [], select }: { selected: 
   );
 }
 
-export function HeroVehicle() {
-  const [selected, select] = useState(1);
-  const system = systems[selected];
-  return (
-    <figure className="commerce-board commerce-hero-board">
-      <div className="commerce-board-label"><span><i /> Vehicle configuration</span><span>SCHEMATIC / 01</span></div>
-      <VehicleDrawing selected={selected} select={select} />
-      <SystemControls selected={selected} select={select} />
-      <ol className="commerce-mini-flow" aria-label="Vehicle context">
-        {["VIN", "Factory build", "Installed parts", "Modifications", "Compatible parts"].map((label) => <li key={label}>{label}</li>)}
-      </ol>
-      <figcaption aria-live="polite"><strong>{system.name}</strong><span>{system.interfaces}</span></figcaption>
-    </figure>
-  );
-}
-
 export function ConfigurationExplorer() {
   const [revision, change] = useState(0);
   const [selected, select] = useState(1);

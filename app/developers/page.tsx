@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { headers } from "next/headers";
 import { isDeveloperHostname } from "@/lib/developer-host";
 import { SITE_URL } from "@/lib/seo";
@@ -12,7 +13,7 @@ import { contactEmail, pricing, sandboxLogin } from "./homepage-config";
 import { findAgentPilotPlan } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
 import { startEnterpriseWorkspace } from "./plans/start-workspace";
 
-import { HeroVehicle, ConfigurationExplorer, ComponentGraph } from "@/components/developers/commerce/VehicleDiagrams";
+import { ConfigurationExplorer, ComponentGraph } from "@/components/developers/commerce/VehicleDiagrams";
 import { MaintenanceDiagram, RepairDiagram, FitmentDiagram, VerificationDiagram } from "@/components/developers/commerce/IntelligenceDiagrams";
 import { KnowledgeLifecycle, CommerceEcosystem } from "@/components/developers/commerce/LifecycleDiagrams";
 import { GuidedPilot } from "@/components/developers/commerce/GuidedPilot";
@@ -96,17 +97,20 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
         </div>
       </header>
       <main id="developer-content">
-        <section id="overview" className="home-container commerce-hero">
-          <div className="commerce-lead">
-            <p className="home-overline"><span className="home-signal" aria-hidden="true" /> Automotive Commerce Intelligence</p>
-            <h1>Intelligence for every vehicle. <em>Even the ones that aren’t stock.</em></h1>
-            <p className="home-lede">Carry the actual vehicle configuration from the first service decision through fitment, the transaction, and verified history.</p>
-            <div className="home-actions">
-              <a className="home-button home-primary" href="#integration" data-cta="hero_guided_pilot">Try the guided pilot <span aria-hidden="true">↓</span></a>
-              <a className="home-button home-secondary" href="/developers/docs" data-cta="hero_docs">View documentation <span aria-hidden="true">↗</span></a>
+        <section id="overview" className="commerce-hero">
+          <div className="commerce-hero-media" aria-hidden="true">
+            <Image src="/images/garage-home-hero.png" alt="" fill sizes="100vw" preload />
+          </div>
+          <div className="home-container">
+            <div className="commerce-lead">
+              <h1>Adaptive automotive intelligence.</h1>
+              <p className="home-lede">Turn vehicle history into maintenance decisions, verified fitment, and parts sales.</p>
+              <div className="home-actions">
+                <a className="home-button home-primary" href="#integration" data-cta="hero_guided_pilot">Try the guided pilot <span aria-hidden="true">↓</span></a>
+                <a className="home-button home-secondary" href="/developers/docs" data-cta="hero_docs">View documentation <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
           </div>
-          <HeroVehicle />
         </section>
 
         <nav className="home-container commerce-story-nav" aria-label="Commerce workflow">
