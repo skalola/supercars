@@ -393,3 +393,20 @@
 @media (min-width: 760px) {
   .commerce-pilot .pilot-scope { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 }
+
+.enterprise-quiet-link { display: inline-flex; margin-top: .9rem; color: var(--home-muted); }
+.hero-interfaces { display: grid; gap: .75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: .4rem 0; }
+.hero-interfaces dt { color: var(--home-accent); font: 680 .74rem/1.4 ui-monospace, monospace; }
+.hero-interfaces dd { margin: .25rem 0 0; color: var(--home-muted); font-size: .82rem; }
+.enterprise-hero-drawing .commerce-car { filter: drop-shadow(0 0 .45rem #8cb6d738); }
+.enterprise-entry { margin-top: 1rem; }
+.enterprise-api-links a { color: var(--home-accent); margin-inline-end: 1rem; }
+.enterprise-response { max-width: 100%; overflow-x: auto; color: var(--home-text); }
+.enterprise-capability[data-capability="maintenance"] { border-block: 1px solid var(--home-line); }
+.enterprise-capability[data-capability="repair"] { padding: .7rem; background: var(--commerce-sheet); }
+.enterprise-capability[data-capability="parts"] { border-inline-start: 2px solid var(--home-accent); padding-inline-start: .85rem; }
+.enterprise-proof-panels > div { border-top: 2px solid var(--commerce-fine); border-bottom: 0; }
+.enterprise-proof-panels dd strong { display: block; color: var(--home-text); font-size: 1.2rem; margin-bottom: .35rem; }
+@media (min-width: 760px) {
+  .enterprise-proof-panels { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; }
+}

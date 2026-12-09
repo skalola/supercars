@@ -13,7 +13,7 @@ import { currentPartsBillingMonth, partsBillingMonth } from "@/modules/enterpris
 import { loginHref } from "@/lib/auth/return-to";
 import { canPurchaseAgentPlan, formatAgentBillingDate, getAgentBillingAccount, getAgentUsage } from "@/lib/enterprise/agent-billing";
 import { agentCheckoutEnabled } from "@/lib/enterprise/agent-billing-stripe";
-import { agentBillingPath, agentPilotPlans, agentTokenRate, findAgentPilotPlan, freeAssistantHref } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
+import { agentBillingPath, agentPilotPlans, agentTokenRate, sharedIntelligenceFeatures, findAgentPilotPlan, freeAssistantHref } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
 import { changeAgentPlan, manageAgentBilling } from "./actions";
 
 export const metadata = { ...privateMetadata, title: "Usage & billing | SupercarDash Developers" };
@@ -144,13 +144,13 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
               <p className={styles.muted}>Monthly base fee plus token usage. Upgrades take effect at renewal.</p>
             </div>
           </div>
+          <PlanFeatures items={sharedIntelligenceFeatures} />
           <AgentCheckoutSelection>
             <div className={styles.plans}>
               {agentPilotPlans.map((tier) => <article key={tier.id} className={styles.planCard} data-selected={selected?.id === tier.id || undefined}>
                 <h3>{tier.name}</h3>
                 <p className={styles.price}><strong>${tier.monthlyFeeUsd}</strong><span> / month</span></p>
                 <p className={styles.muted}>+ {agentTokenRate(tier)} / 1M tokens</p>
-                <PlanFeatures items={tier.features} />
                 {plan?.id === tier.id && <span className={styles.muted}>Current plan</span>}
                 {!pending && <AgentCheckoutButton plan={{ id: tier.id, name: tier.name }} className={styles.outline} cta={`billing_select_${tier.id}`} />}
                 {active && plan && tier.monthlyFeeUsd > plan.monthlyFeeUsd && !subscription?.cancelAtPeriodEnd &&
@@ -166,7 +166,7 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
               <button className={styles.primary} data-cta="billing_confirm_upgrade">Schedule upgrade</button>
             </form> : <p role="status" className={styles.muted}>
               {agentCheckoutEnabled() ? "Your workspace needs approval for company-data processing before checkout." : "Online checkout is currently unavailable."}{" "}
-              <a className={styles.textLink} href="/developers#pilot" data-cta="billing_request_pilot">Request a pilot</a>
+              <a className={styles.textLink} href="/developers?plan=good#enterprise-signup" data-cta="billing_sandbox">Open the API sandbox</a>
             </p>}
           </div>}
         </section>

@@ -1,5 +1,10 @@
-const partsFinderFeatures = ["Parts Finder"] as const;
-const maintenanceAndServiceFeatures = [...partsFinderFeatures, "Maintenance & Service Intelligence"] as const;
+export const sharedIntelligenceFeatures = [
+  "Parts discovery and fitment",
+  "Maintenance and service intelligence",
+  "Repair scope and job baskets",
+  "Factory and modified configurations",
+  "Evidence-based reasoning and qualified reuse",
+] as const;
 
 export const agentPilotPlans = [
   {
@@ -8,8 +13,7 @@ export const agentPilotPlans = [
     monthlyFeeUsd: 149,
     tokenRateCentsPerMillion: 7_737,
     model: "GPT-OSS 20B",
-    features: partsFinderFeatures,
-    description: "Find compatible parts using vehicle and catalog data.",
+    description: "Lowest monthly base.",
   },
   {
     id: "better",
@@ -17,8 +21,7 @@ export const agentPilotPlans = [
     monthlyFeeUsd: 279,
     tokenRateCentsPerMillion: 3_888,
     model: "GPT-OSS 120B",
-    features: maintenanceAndServiceFeatures,
-    description: "Use vehicle history to plan maintenance and service.",
+    description: "Lower rate for metered tokens.",
   },
   {
     id: "best",
@@ -26,8 +29,7 @@ export const agentPilotPlans = [
     monthlyFeeUsd: 449,
     tokenRateCentsPerMillion: 2_628,
     model: "GPT-OSS 120B + GPT-OSS 20B verification pass",
-    features: [...maintenanceAndServiceFeatures, "Repair Intelligence"],
-    description: "Turn a confirmed repair objective into a job plan and parts list.",
+    description: "Lowest rate for metered tokens.",
   },
 ] as const;
 

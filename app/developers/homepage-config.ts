@@ -1,5 +1,5 @@
 export { DEVELOPER_ORIGIN as developerOrigin } from "@/lib/developer-host";
-export const contactEmail = "support@supercars.market";
+export { SITE_CONTACT_EMAIL as contactEmail } from "@/lib/seo";
 
 export const fitmentFixture = {
   vehicle: { make: "Ferrari", model: "458 Italia", year: 2014, vinLabel: "ZFF67NFA••••08942" },

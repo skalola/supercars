@@ -19,16 +19,16 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     const signIn = header.getByRole("link", { name: "Sign in", exact: true });
     await expect(signIn).toHaveAttribute("href", "/login?returnTo=%2Fdevelopers");
     const signInBounds = (await signIn.boundingBox())!;
-    const pilotBounds = (await header.getByRole("link", { name: "Request pilot" }).boundingBox())!;
+    const pilotBounds = (await header.getByRole("link", { name: "Try now" }).boundingBox())!;
     expect(signInBounds.x).toBeGreaterThanOrEqual(pilotBounds.x + pilotBounds.width);
 
     const hero = page.locator("#overview");
     await expect(hero.getByText("Configuration-aware intelligence for automotive parts, maintenance and repair commerce.")).toBeVisible();
     await expect(hero.getByRole("img", { name: /Vehicle engineering schematic/ })).toBeVisible();
-    await expect(hero.getByRole("link", { name: "Request enterprise pilot" })).toHaveAttribute("href", "#pilot");
+    await expect(hero.getByRole("link", { name: "Try SupercarDash" })).toHaveAttribute("href", "#integration");
     await expect(hero.getByRole("link", { name: "Explore the API" })).toHaveAttribute("href", "/developers/docs");
     await expect(page.locator("#benchmarks")).toContainText("Independent grading");
-    await page.getByRole("button", { name: "Automotive platforms" }).click();
+    await page.getByRole("button", { name: "Automotive technology platforms" }).click();
     await expect(page.locator("#use-cases dd").getByText("Versioned response with unknowns", { exact: true })).toBeVisible();
 
     const configuration = page.locator("#product");
@@ -64,19 +64,18 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await verification.getByRole("button", { name: "Restore clearance measurement" }).click();
     await expect(verification.getByText(/203 mm − 198 mm = 5 mm/)).toBeVisible();
     await page.getByText("Inspect evidence review and reuse").click();
-    await page.getByRole("button", { name: "Reusable strategies", exact: false }).click();
+    await page.getByRole("button", { name: "Reusable intelligence", exact: false }).click();
     await expect(page.getByText("Qualification required", { exact: true })).toBeVisible();
 
     const story = page.locator(".commerce-story-content > section");
     const storyHeadings = await story.locator(".commerce-flow-heading > h2").allTextContents();
     expect(storyHeadings).toEqual([
-      "Same VIN. Different parts.", "Know what the vehicle needs", "Know what fits",
-      "Know everything the job requires", "Enable the transaction", "Learn from the outcome",
+      "Beyond the VIN", "Maintenance Intelligence", "Repair Intelligence", "Parts Intelligence", "Adaptive intelligence",
     ]);
 
-    await page.getByRole("link", { name: "Try the guided pilot" }).click();
+    await hero.getByRole("link", { name: "Try SupercarDash" }).click();
     const pilot = page.locator(".guided-pilot");
-    await expect(page.locator("#use-cases + #integration")).toHaveCount(1);
+    await expect(page.locator(".commerce-story-content > section:first-child#integration")).toHaveCount(1);
     const calls: string[] = [];
     page.on("request", (request) => { if (request.url().includes("/api/v1/")) calls.push(request.url()); });
     await pilot.getByLabel("Sample vehicle").selectOption({ label: "2018 Ferrari 488 GTB" });
@@ -101,6 +100,13 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
 
     await pilot.getByLabel("Sample vehicle").selectOption({ label: "2014 Ferrari 458 Italia" });
     await expect(pilot.getByRole("heading", { name: "Vehicle identity" })).toBeVisible();
+    await pilot.getByRole("button", { name: "Configuration", exact: true }).click();
+    await pilot.getByRole("button", { name: "Modified · R02" }).click();
+    await expect(pilot.getByText("Sample steel brake conversion").first()).toBeVisible();
+    await pilot.getByRole("button", { name: "Fitment", exact: true }).click();
+    await expect(pilot.getByText("No verified parts for this conversion")).toBeVisible();
+    await pilot.getByRole("button", { name: "Configuration", exact: true }).click();
+    await pilot.getByRole("button", { name: "Factory · R01" }).click();
     await pilot.getByRole("button", { name: "Draft quote", exact: true }).click();
     await pilot.getByRole("button", { name: "Prepare draft quote" }).click();
     await expect(pilot.getByText("$958.00 sample parts subtotal · approval required")).toBeVisible();
@@ -124,11 +130,14 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await demo.getByRole("button", { name: "Add to draft cart" }).click();
     await expect(demo.locator(".play-output")).toContainText("Draft cart · DEMO-458-PAD-A");
 
-    const access = page.locator("#pricing").getByRole("link", { name: "Request API access" });
+    const access = page.locator("#api-integration").getByRole("link", { name: "Get API access" });
+    await expect(page.locator("#integration").getByRole("link", { name: "Try the free assistant" })).toHaveAttribute("href", "https://supercardash.com/mechanic");
+    await page.getByText("Illustrative response envelope").click();
+    await expect(page.locator(".enterprise-response")).toContainText("parts.enquiry.execute");
     await access.click();
-    await expect(page.getByRole("dialog").getByRole("combobox", { name: "Use case" })).toHaveValue("api");
-    await page.keyboard.press("Escape");
-    await expect(access).toBeFocused();
+    await expect(page).toHaveURL(/\/login\?/);
+    expect(new URL(page.url()).searchParams.get("mode")).toBe("register");
+    expect(new URL(page.url()).searchParams.get("returnTo")).toContain("#enterprise-signup");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
     await page.goto("/developers");
     await page.screenshot({ path: info.outputPath("commerce-homepage.png"), fullPage: true });
@@ -160,18 +169,16 @@ test("developer pages share the homepage navigation and its actions", async ({ p
     await expect(header.getByRole("link", { name: "SupercarDash Developers", exact: true })).toHaveAttribute("href", "/developers");
     await expect(signIn).toHaveAttribute("href", `/login?${new URLSearchParams({ returnTo: `/developers${path}` })}`);
     const signInBounds = (await signIn.boundingBox())!;
-    const pilotBounds = (await header.getByRole("link", { name: "Request pilot" }).boundingBox())!;
+    const pilotBounds = (await header.getByRole("link", { name: "Try now" }).boundingBox())!;
     expect(signInBounds.x).toBeGreaterThanOrEqual(pilotBounds.x + pilotBounds.width);
     expect(signInBounds.x + signInBounds.width).toBeLessThanOrEqual(320);
   }
 
   await header.getByRole("link", { name: "Skip to content" }).press("Enter");
   await expect(page.locator("#developer-content")).toBeFocused();
-  await header.getByRole("link", { name: "Request pilot" }).click();
-  const dialog = page.getByRole("dialog", { name: "Request a pilot" });
-  await expect(dialog).toBeVisible();
-  await expect(page).toHaveURL(/\/developers\/docs#developer-content$/);
-  await dialog.getByRole("button", { name: "Close pilot request" }).click();
+  await header.getByRole("link", { name: "Try now" }).click();
+  await expect(page).toHaveURL(/\/developers#integration$/);
+  await expect(page.getByRole("heading", { name: "Intelligence in Action" })).toBeInViewport();
   await mainNav.getByRole("link", { name: "Pricing" }).click();
   await expect(page).toHaveURL(/\/developers#pricing$/);
   await expect(page.locator("#pricing").getByRole("heading", { level: 2 })).toBeInViewport();
@@ -250,13 +257,9 @@ test("the main site and developer portal share a footer with links to the right 
     await expect(links.getByRole("link", { name: "Financial privacy" })).toHaveAttribute("href", "https://supercardash.com/legal/financial-privacy");
   }
 
-  const pilotLink = links.getByRole("link", { name: "Request a pilot" });
-  await pilotLink.click();
-  const dialog = page.getByRole("dialog", { name: "Request a pilot" });
-  await expect(dialog).toBeVisible();
-  await expect(page).toHaveURL(/\/developers\/docs$/);
-  await dialog.getByRole("button", { name: "Close pilot request" }).click();
-  await expect(pilotLink).toBeFocused();
+  await links.getByRole("link", { name: "Try SupercarDash" }).click();
+  await expect(page).toHaveURL(/\/developers#integration$/);
+  await expect(page.getByRole("heading", { name: "Intelligence in Action" })).toBeInViewport();
 
   await links.getByRole("link", { name: "Vehicle configuration" }).click();
   await expect(page).toHaveURL(/\/developers#product$/);
@@ -267,7 +270,7 @@ test("the main site and developer portal share a footer with links to the right 
   await expect(links.getByRole("link")).toHaveText(homeLinks);
   await expect(links.getByRole("link", { name: "Vehicle configuration" })).toHaveAttribute("href", "https://developers.supercardash.com/#product");
   await expect(links.getByRole("link", { name: "API console" })).toHaveAttribute("href", "https://developers.supercardash.com/playground?mode=api");
-  await expect(links.getByRole("link", { name: "Request a pilot" })).toHaveAttribute("href", "https://developers.supercardash.com/#pilot");
+  await expect(links.getByRole("link", { name: "Try SupercarDash" })).toHaveAttribute("href", "https://developers.supercardash.com/#integration");
   await expect(links.getByRole("link", { name: "Email our team" })).toHaveAttribute("href", "mailto:hello@supercardash.com");
   await expect(links.getByRole("link", { name: "SupercarDash", exact: true })).toHaveAttribute("href", "https://supercardash.com/about");
   await links.getByRole("link", { name: "Financial privacy" }).click();
@@ -473,22 +476,14 @@ test("an enterprise pilot signup opens a workspace with private usage and plan c
   const id = randomUUID();
   const email = `pilot-${id}@supercardash.example`;
   const note = "2020 Honda Civic with factory airbox. I need an engine air filter.";
-  const planFeatures = {
-    Good: [/Parts Finder$/],
-    Better: [/Parts Finder$/, /Maintenance & Service Intelligence$/],
-    Best: [/Parts Finder$/, /Maintenance & Service Intelligence$/, /Repair Intelligence$/],
-  };
 
   try {
     await page.goto("/developers");
     await page.getByRole("navigation", { name: "Developer platform" }).getByRole("link", { name: "Pricing" }).click();
     const plans = page.locator("#pricing");
     await expect(plans.getByRole("heading", { name: "Free", exact: true })).toBeVisible();
-    await expect(plans.getByRole("link", { name: "Open free assistant" })).toHaveAttribute("href", "https://supercardash.com/mechanic");
-    for (const [name, features] of Object.entries(planFeatures)) {
-      const card = plans.locator(".commerce-tiers > li").filter({ has: page.getByRole("heading", { name, exact: true }) });
-      await expect(card.getByRole("listitem")).toHaveText(features);
-    }
+    await expect(plans.getByRole("link", { name: "Start free" })).toHaveAttribute("href", "https://supercardash.com/mechanic");
+    await expect(page.getByText(/Repair scope and job baskets/)).toHaveCount(1);
     await expect(plans.getByText("+ $38.88 / 1M tokens")).toBeVisible();
     await expect(plans.getByText(/GPT-OSS|USD \/ year/)).toHaveCount(0);
     await plans.getByRole("button", { name: "Choose Better" }).click();
@@ -558,10 +553,7 @@ test("an enterprise pilot signup opens a workspace with private usage and plan c
     await expect(page.getByText(/after you start a paid subscription/)).toBeVisible();
     await page.getByRole("link", { name: "View plans" }).click();
     await expect(billingSections.getByRole("link", { name: "Plan", exact: true })).toHaveAttribute("aria-current", "page");
-    for (const [name, features] of Object.entries(planFeatures)) {
-      const card = page.locator("#plans").getByRole("heading", { name, exact: true }).locator("..");
-      await expect(card.getByRole("listitem")).toHaveText(features);
-    }
+    await expect(page.getByText(/Repair scope and job baskets/)).toHaveCount(1);
     await expect.poll(async () => {
       const nav = await page.getByRole("banner").boundingBox();
       const plansHeading = await page.getByRole("heading", { name: "Compare plans" }).boundingBox();

@@ -36,7 +36,7 @@ export function miles(value: number) {
   return `${frequency.format(value)} mi`;
 }
 
-export function buildPilotCase(vehicle: PilotVehicle, objective: PilotObjective, workOrderAvailable: boolean) {
+export function buildPilotCase(vehicle: PilotVehicle, objective: PilotObjective, workOrderAvailable: boolean, retrofit = false) {
   const availability = !vehicle.requiresWorkOrder || workOrderAvailable;
   const tasks = objective === "repair"
     ? [{ component: "front brake pads", quantity: 4 }, { component: "front brake rotors", quantity: 2 }, { component: "brake cleaner", quantity: 1 }]
@@ -44,7 +44,7 @@ export function buildPilotCase(vehicle: PilotVehicle, objective: PilotObjective,
   const context: SolutionContext = {
     vehicle,
     requests: tasks,
-    configuration: objective === "repair" && availability ? vehicle.configuration : undefined,
+    configuration: objective === "repair" && availability ? retrofit ? "sample steel brake conversion" : vehicle.configuration : undefined,
     preference: "OEM",
   };
   const productReference = `SAMPLE-${vehicle.family}-CLEANER`;
