@@ -40,7 +40,7 @@ export function DeveloperNav() {
           <a href={`${homePrefix}#pricing`} data-cta="nav_pricing" aria-current={!segment && pricingSelected ? "location" : undefined}>Pricing</a>
         </nav>
         <div className="home-account">
-          <a href={`${homePrefix}#integration`} className="home-button home-primary" data-cta="header_try_supercardash">Try now</a>
+          <a href="/developers/playground?mode=pilot" className="home-button home-primary" data-cta="header_try_supercardash">Try now</a>
           <Suspense fallback={<div className="developer-user-account" aria-busy="true" />}>
             <DeveloperPageAccount returnPath={segment ? `/developers/${segment}` : "/developers"} />
           </Suspense>

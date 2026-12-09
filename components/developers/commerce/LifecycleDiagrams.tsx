@@ -10,7 +10,7 @@ export function ServiceHandoff() {
     style: "currency", currency: total.currency,
   }).format(total.amountMinor / 100);
 
-  return <div className="commerce-board lifecycle-handoff">
+  return <div className="commerce-board commerce-primary-visual lifecycle-handoff">
     <div className="commerce-board-label"><span><i /> {vehicle.label}</span><span>ILLUSTRATIVE · REVIEW ONLY</span></div>
     <div className="commerce-diagram-split">
       <div>
@@ -22,10 +22,10 @@ export function ServiceHandoff() {
         {subtotal && <p><strong>{subtotal}</strong> sample parts subtotal</p>}
       </div>
       <div className="commerce-inspector">
-        <h3>Service shop review</h3>
+        <h3>Incoming shop job</h3>
         <dl className="enterprise-record">
-          <div><dt>Shop capabilities</dt><dd>Confirm brake kit experience, tools and inspection capability</dd></div>
-          <div><dt>Draft quote</dt><dd>Shop reviews labor, parts availability and the technician’s job scope</dd></div>
+          <div><dt>Shop capabilities</dt><dd>Brake kit experience and inspection equipment required</dd></div>
+          <div><dt>Draft quote</dt><dd>Parts subtotal ready · labor and availability need review</dd></div>
           <div><dt>Appointment</dt><dd>Pending shop acceptance and scheduling</dd></div>
         </dl>
         <a className="home-button home-secondary" href="/developers/playground?mode=pilot" data-cta="service_handoff_pilot">Try the quote and service handoff</a>
@@ -37,13 +37,13 @@ export function ServiceHandoff() {
 const history = [
   ["Factory configuration", "Original VIN", "Factory build identifies the starting brake package. Later installations require their own records."],
   ["Scheduled maintenance", miles(vehicle.lastService), "The service record and mileage inform the next maintenance check."],
-  ["Brake package confirmed", "Installer inspection", "The work order records the installed carbon-ceramic package. A conversion would need a new revision and supporting evidence."],
-  ["Front brakes serviced", miles(vehicle.mileage), "A reviewed work order ties the replacement pads and rotors to the recorded brake package and records technician sign-off."],
-  ["Next service", "Current vehicle record", "The next parts search starts from the recorded brake package. Changes and gaps call for fresh evidence."],
+  ["Brake package confirmed", "Installer inspection", "Installed carbon-ceramic package confirmed. A conversion needs a new revision."],
+  ["Front brakes serviced", miles(vehicle.mileage), "Replacement pads and rotors linked to configuration · technician sign-off."],
+  ["Next service", "Current vehicle record", "Next parts search starts from the updated record."],
 ];
 
 export function VehicleHistory() {
-  return <div className="commerce-board">
+  return <div className="commerce-board commerce-primary-visual">
     <div className="commerce-board-label"><span><i /> {vehicle.label}</span><span>ILLUSTRATIVE HISTORY</span></div>
     <ol className="lifecycle-history" aria-label="Vehicle history timeline">
       {history.map(([title, marker, description]) => <li key={title}>

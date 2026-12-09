@@ -23,13 +23,12 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     expect(signInBounds.x).toBeGreaterThanOrEqual(pilotBounds.x + pilotBounds.width);
 
     const hero = page.locator("#overview");
-    await expect(hero.getByText("Know the actual vehicle, find the right parts, connect with service shops and keep its history in one place.")).toBeVisible();
-    await expect(hero.getByRole("img", { name: /Vehicle engineering schematic/ })).toBeVisible();
-    await expect(hero.getByRole("link", { name: "Try SupercarDash" })).toHaveAttribute("href", "#integration");
+    await expect(hero.getByText("From vehicle history to the next completed service.")).toBeVisible();
+    await expect(hero.getByRole("img", { name: "Red Ferrari 458 Italia" })).toBeVisible();
+    await expect(hero.getByRole("link", { name: "Try SupercarDash" })).toHaveAttribute("href", "/developers/playground?mode=pilot");
     await expect(hero.getByRole("link", { name: "Explore the API" })).toHaveAttribute("href", "/developers/docs");
-    await expect(page.locator("#benchmarks")).toContainText("Historical diagnostic research");
-    await page.getByRole("button", { name: "Automotive platforms" }).click();
-    await expect(page.locator("#use-cases dd").getByText("Versioned response with unknowns", { exact: true })).toBeVisible();
+    await expect(page.locator("#benchmarks")).toContainText("Real-world fitment outcomes are unavailable");
+    await expect(page.locator("#use-cases")).toContainText("Integrate the vehicle lifecycle.");
 
     const configuration = page.getByRole("region", { name: "Vehicle configuration explorer" });
     await configuration.getByRole("button", { name: "Engine", exact: true }).focus();
@@ -37,25 +36,18 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(configuration.getByRole("img", { name: /engine highlighted/ })).toBeVisible();
     await configuration.getByRole("button", { name: "Modified vehicle", exact: true }).click();
     await expect(configuration).toContainText("Aftermarket front brake kit");
-    await expect(configuration).toContainText("Engine, transmission, and electrical service rules are unchanged");
     await configuration.getByRole("button", { name: "Engine-swapped vehicle" }).click();
     await expect(configuration).toContainText("Donor engine assembly");
 
-    const graph = page.locator("#configuration");
-    await expect(graph).toHaveAttribute("open", "");
-    await graph.locator("summary").click();
-    await expect(graph).not.toHaveAttribute("open", "");
-    await graph.locator("summary").click();
-    await graph.getByRole("button", { name: /R03/ }).click();
-    await graph.getByRole("button", { name: "Transmission", exact: true }).click();
-    await graph.getByRole("button", { name: "Physical interfaces", exact: false }).click();
-    await expect(graph.locator(".commerce-inspector")).toContainText("Factory gearbox with adapter");
     await page.getByRole("button", { name: "History missing" }).click();
     await expect(page.getByText("Last service mileage needed")).toBeVisible();
-    await page.getByRole("button", { name: "Hardware", exact: true }).click();
-    await expect(page.getByText(/Confirm clips/)).toBeVisible();
-    await page.getByRole("button", { name: "Potential candidate" }).click();
-    await expect(page.getByText(/An approved application is still needed/)).toBeVisible();
+    const basket = page.locator("#verification");
+    await basket.getByRole("button", { name: "Configuration unknown" }).click();
+    await expect(basket.getByText("Which brake package is installed?")).toBeVisible();
+    await basket.getByRole("button", { name: "Steel conversion" }).click();
+    await expect(basket.getByText("Supplier application required for the conversion.")).toBeVisible();
+    await basket.getByRole("button", { name: "Factory brakes" }).click();
+    await expect(basket.getByText("Sample basket ready for review")).toBeVisible();
 
     await expect(page.getByRole("list", { name: "Vehicle history timeline" })).toContainText("technician sign-off");
     await expect(page.locator("#ecosystem")).toContainText("Pending shop acceptance and scheduling");
@@ -65,7 +57,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
 
     await hero.getByRole("link", { name: "Try SupercarDash" }).click();
     const pilot = page.locator(".guided-pilot");
-    await expect(page.locator(".commerce-story-content > section:first-child#integration")).toHaveCount(1);
+    await expect(page).toHaveURL(/\/developers\/playground\?mode=pilot$/);
     const calls: string[] = [];
     page.on("request", (request) => { if (request.url().includes("/api/v1/")) calls.push(request.url()); });
     await pilot.getByLabel("Sample vehicle").selectOption({ label: "2018 Ferrari 488 GTB" });
@@ -122,7 +114,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
 
     await page.goto("/developers#api-integration");
     const access = page.locator("#api-integration").getByRole("link", { name: "Get API access" });
-    await expect(page.locator("#integration").getByRole("link", { name: "Try the free assistant" })).toHaveAttribute("href", "https://supercardash.com/mechanic");
+    await expect(page.getByRole("link", { name: "Get Free", exact: true })).toHaveAttribute("href", "https://supercardash.com/mechanic");
     const api = page.locator("#api-integration");
     await api.getByRole("button", { name: "Response", exact: true }).click();
     await expect(api.locator("pre")).toContainText("parts.enquiry.execute");
@@ -169,15 +161,15 @@ test("developer pages share the homepage navigation and its actions", async ({ p
   await header.getByRole("link", { name: "Skip to content" }).press("Enter");
   await expect(page.locator("#developer-content")).toBeFocused();
   await header.getByRole("link", { name: "Try now" }).click();
-  await expect(page).toHaveURL(/\/developers#integration$/);
-  await expect(page.getByRole("heading", { name: "Intelligence in Action" })).toBeInViewport();
+  await expect(page).toHaveURL(/\/developers\/playground\?mode=pilot$/);
+  await expect(page.getByRole("heading", { name: "Follow one vehicle from record to outcome." })).toBeInViewport();
   await mainNav.getByRole("link", { name: "Pricing" }).click();
   await expect(page).toHaveURL(/\/developers#pricing$/);
   await expect(page.locator("#pricing").getByRole("heading", { level: 2 })).toBeInViewport();
   await expect(activeLink).toHaveText("Pricing");
   await expect(activeLink).toHaveCSS("background-color", "rgb(200, 34, 56)");
   await expect(activeLink).toHaveCSS("color", "rgb(255, 255, 255)");
-  await page.getByRole("navigation", { name: "Commerce workflow" }).getByRole("link", { name: /^Know the car/ }).click();
+  await page.getByRole("navigation", { name: "Commerce workflow" }).getByRole("link", { name: "Vehicle", exact: true }).click();
   await expect(activeLink).toHaveCount(0);
   await page.goBack();
   await expect(activeLink).toHaveText("Pricing");
@@ -225,7 +217,7 @@ test("the five workflow links stay pinned on the left on desktop and fit on mobi
   expect(await workflow.getByRole("link").evaluateAll(links =>
     links.every(link => link.scrollWidth <= link.clientWidth)
   )).toBe(true);
-  await workflow.getByRole("link", { name: /^Keep the history/ }).click();
+  await workflow.getByRole("link", { name: "History", exact: true }).click();
   await expect(page).toHaveURL(/#brain$/);
   await expect(page.locator("#brain").getByRole("heading", { level: 2 }).first()).toBeInViewport();
 });
@@ -250,8 +242,8 @@ test("the main site and developer portal share a footer with links to the right 
   }
 
   await links.getByRole("link", { name: "Try SupercarDash" }).click();
-  await expect(page).toHaveURL(/\/developers#integration$/);
-  await expect(page.getByRole("heading", { name: "Intelligence in Action" })).toBeInViewport();
+  await expect(page).toHaveURL(/\/developers\/playground\?mode=pilot$/);
+  await expect(page.getByRole("heading", { name: "Follow one vehicle from record to outcome." })).toBeInViewport();
 
   await links.getByRole("link", { name: "Vehicle configuration" }).click();
   await expect(page).toHaveURL(/\/developers#product$/);
@@ -262,7 +254,7 @@ test("the main site and developer portal share a footer with links to the right 
   await expect(links.getByRole("link")).toHaveText(homeLinks);
   await expect(links.getByRole("link", { name: "Vehicle configuration" })).toHaveAttribute("href", "https://developers.supercardash.com/#product");
   await expect(links.getByRole("link", { name: "API console" })).toHaveAttribute("href", "https://developers.supercardash.com/playground?mode=api");
-  await expect(links.getByRole("link", { name: "Try SupercarDash" })).toHaveAttribute("href", "https://developers.supercardash.com/#integration");
+  await expect(links.getByRole("link", { name: "Try SupercarDash" })).toHaveAttribute("href", "https://developers.supercardash.com/playground?mode=pilot");
   await expect(links.getByRole("link", { name: "Email our team" })).toHaveAttribute("href", "mailto:hello@supercardash.com");
   await expect(links.getByRole("link", { name: "SupercarDash", exact: true })).toHaveAttribute("href", "https://supercardash.com/about");
   await links.getByRole("link", { name: "Financial privacy" }).click();
