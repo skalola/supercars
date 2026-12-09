@@ -461,7 +461,7 @@ test("an enterprise pilot signup opens a workspace with private usage and plan c
     await expect(plans.getByText(/GPT-OSS|USD \/ year/)).toHaveCount(0);
     await plans.getByRole("link", { name: "Choose Better" }).click();
     await expect(page.getByRole("heading", { name: "Choose Better" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Sign in", exact: true }).last()).toHaveAttribute("href", /returnTo=.*%3Fplan%3Dbetter/);
+    await expect(page.getByRole("main").getByRole("link", { name: "Sign in", exact: true })).toHaveAttribute("href", /returnTo=.*%3Fplan%3Dbetter/);
     await page.goBack();
     await plans.getByRole("link", { name: "try the API sandbox" }).click();
     await expect(page).toHaveURL(/\/login\?/);
