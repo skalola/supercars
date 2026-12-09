@@ -639,6 +639,7 @@
 }
 
 .unified-agent-home .commerce-home-layout { display: block; }
+.unified-agent-home .commerce-lead h1 { word-spacing: .035em; }
 .unified-hero-preview { margin-block: 0; }
 .unified-hero-preview .agent-hero-profile img { width: clamp(6rem, 13vw, 12rem); height: clamp(4.5rem, 8vw, 7.5rem); }
 .unified-hero-result p { margin: 0 0 .75rem; padding: .75rem .85rem; border-radius: .7rem; background: #252a36; }
@@ -646,7 +647,7 @@
 .unified-hero-result dt { color: var(--home-muted); font-size: .8rem; }
 .unified-hero-result dd { margin: .2rem 0 0; font-weight: 650; }
 .unified-agent-section { position: relative; }
-.unified-agent-anchor { position: absolute; top: 0; width: 1px; height: 1px; }
+.unified-agent-home .unified-agent-anchor { position: absolute; top: 0; width: 1px; height: 1px; scroll-margin-top: calc(var(--home-header-height, 6.5rem) + .75rem); }
 .unified-agent-shell {
   display: grid; grid-template-columns: minmax(0, 1fr); align-items: start;
   border: 1px solid var(--home-line); border-radius: .9rem; background: #111922;
@@ -678,7 +679,7 @@
   .unified-hero-result dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .unified-agent-shell { grid-template-columns: 10rem minmax(0, 1fr); }
   .unified-agent-nav {
-    position: sticky; top: calc(var(--home-header-height) + .5rem);
+    position: sticky; top: calc(var(--home-header-height, 6.5rem) + .5rem);
     flex-direction: column; border-block-end: 0;
   }
   .unified-agent-main { border-inline-start: 1px solid var(--home-line); }

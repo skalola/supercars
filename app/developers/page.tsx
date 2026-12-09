@@ -62,7 +62,7 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
               <div className="unified-hero-result">
                 <p>“Help me take care of my Ferrari.”</p>
                 <dl><div><dt>Service recommendation</dt><dd>Air filter · 35,000 mi</dd></div><div><dt>Prepared outcome</dt><dd>Brake basket · shop review draft</dd></div></dl>
-                <a href="#integration" className="enterprise-quiet-link" data-cta="hero_workspace">See the agent in action <span aria-hidden="true">↓</span></a>
+                <a href="#integration" className="enterprise-quiet-link" data-cta="hero_workspace">Preview the workspace <span aria-hidden="true">↓</span></a>
               </div>
             </figure>
           </div>
