@@ -47,31 +47,36 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await graph.getByRole("button", { name: "Transmission", exact: true }).click();
     await graph.getByRole("button", { name: "Physical interfaces", exact: false }).click();
     await expect(graph.locator(".commerce-inspector")).toContainText("Factory gearbox with adapter");
+    await page.getByText("Inspect maintenance and repair logic").click();
     await page.getByRole("button", { name: "History missing" }).click();
     await expect(page.getByText("Last service mileage needed")).toBeVisible();
+    await page.getByText("Inspect basket and quantity logic").click();
     await page.getByRole("button", { name: "Hardware", exact: true }).click();
     await expect(page.getByText(/Confirm clips/)).toBeVisible();
     await page.getByText("Inspect fitment outcomes").click();
     await page.getByRole("button", { name: "Potential candidate" }).click();
     await expect(page.getByText(/An approved application is still needed/)).toBeVisible();
 
+    await page.getByText("Inspect clearance and compatibility logic").click();
     const verification = page.locator(".commerce-verification");
     await verification.getByRole("button", { name: "Remove clearance measurement" }).click();
     await expect(verification.getByText("Clarification required", { exact: true })).toBeVisible();
     await verification.getByRole("button", { name: "Restore clearance measurement" }).click();
     await expect(verification.getByText(/203 mm − 198 mm = 5 mm/)).toBeVisible();
+    await page.getByText("Inspect evidence review and reuse").click();
     await page.getByRole("button", { name: "Reusable strategies", exact: false }).click();
     await expect(page.getByText("Qualification required", { exact: true })).toBeVisible();
 
     const story = page.locator(".commerce-story-content > section");
     const storyHeadings = await story.locator(".commerce-flow-heading > h2").allTextContents();
     expect(storyHeadings).toEqual([
-      "Know the actual vehicle", "Know what the vehicle needs", "Know what fits",
+      "Same VIN. Different parts.", "Know what the vehicle needs", "Know what fits",
       "Know everything the job requires", "Enable the transaction", "Learn from the outcome",
     ]);
 
     await page.getByRole("link", { name: "Try the guided pilot" }).click();
     const pilot = page.locator(".guided-pilot");
+    await expect(page.locator("#use-cases + #integration")).toHaveCount(1);
     const calls: string[] = [];
     page.on("request", (request) => { if (request.url().includes("/api/v1/")) calls.push(request.url()); });
     await pilot.getByLabel("Sample vehicle").selectOption({ label: "2018 Ferrari 488 GTB" });
@@ -84,6 +89,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(pilot.getByText("Which brake package is installed?")).toBeVisible();
     await pilot.getByRole("button", { name: "Use the installer work order" }).click();
     await expect(pilot.getByText("Catalog supports the selected parts")).toBeVisible();
+    await expect(pilot.getByRole("region", { name: "Sample part candidates" })).toContainText("Selected");
     await pilot.getByRole("button", { name: "Next · Basket" }).click();
     await expect(pilot.getByText("Stock confirmation needed", { exact: true })).toBeVisible();
     await expect(pilot.getByText(/Brake cleaner · consumable/)).toBeVisible();

@@ -67,7 +67,7 @@ export function GuidedPilot() {
             {pilotVehicles.map(({ label }, index) => <option key={label} value={index}>{label}</option>)}
           </select>
         </label>
-        <span>Illustrative records · sandbox</span>
+        <div className="pilot-workspace-status"><strong>SupercarDash Intelligence</strong><span>Sandbox · illustrative records</span></div>
       </div>
       <ol className="pilot-rail" aria-label="Pilot steps">
         {workflowSteps.map(({ short }, index) => (
@@ -126,14 +126,19 @@ export function GuidedPilot() {
             </div>
             {repair && vehicle.requiresWorkOrder && <button type="button" className="home-button home-secondary" data-cta="guided_pilot_fitment_evidence"
               onClick={() => { setWorkOrder(!workOrder); resetProgress(); }}>{workOrder ? "Remove installer evidence" : "Use the installer work order"}</button>}
-            {solution.requirements.some((item) => item.selected) && <ul className="pilot-list">
-              {solution.requirements.filter(({ relationship }) => relationship !== "OPTIONAL").map((item) => (
-                <li key={item.component}>
-                  <strong>{pilotRequirementLabel(item.component)}</strong>
-                  <span>{item.selected ? item.component === "brake cleaner" ? "Sample job procedure" : `${vehicle.model} catalog application` : "Awaiting evidence"}</span>
-                </li>
+            <div className="pilot-candidates" role="region" aria-label="Sample part candidates">
+              {solution.requirements.filter(({ relationship }) => relationship !== "OPTIONAL").map(item => (
+                <section key={item.component}>
+                  <h4>{pilotRequirementLabel(item.component)}{item.requiredUnits ? ` · ${item.requiredUnits} required` : ""}</h4>
+                  {item.candidates.length ? <ul className="pilot-list">{item.candidates.map(candidate => (
+                    <li key={candidate.reference}>
+                      <strong>{candidate.reference} {candidate.reference === item.selected ? "· Selected" : ""}</strong>
+                      <span>{candidate.fitment.status.toLowerCase().replaceAll("_", " ")} · {vehicle.model} sample catalog</span>
+                    </li>
+                  ))}</ul> : <p>Awaiting an applicable part record</p>}
+                </section>
               ))}
-            </ul>}
+            </div>
           </>}
 
           {phase === 3 && <ul className="pilot-list">
@@ -184,8 +189,10 @@ export function GuidedPilot() {
           <span className="home-overline">Evidence carried forward</span>
           <ol>
             <li><span>Vehicle</span><strong>{vehicle.label}</strong></li>
+            <li><span>Configuration</span><strong>{availability ? vehicle.build : "Installer evidence needed"}</strong></li>
             <li><span>Objective</span><strong>{repair ? "Confirmed front brake repair" : "Scheduled filter service"}</strong></li>
             <li data-active={phase >= 2}><span>Fitment</span><strong>{phase < 2 ? "Application check pending" : repair && !availability ? "Needs brake package" : "Matched sample records"}</strong></li>
+            <li><span>Quote readiness</span><strong>{quote ? "Parts subtotal available after review" : ready ? "Ready for handoff review" : "Evidence or stock review required"}</strong></li>
             <li data-active={phase >= 4}><span>Handoff</span><strong>{handoff === "quote" ? "Draft quote" : handoff === "booking" ? "Service scheduling" : handoff === "stock" ? "Stock confirmation" : "Pending review"}</strong></li>
           </ol>
         </aside>

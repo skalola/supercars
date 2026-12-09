@@ -45,6 +45,7 @@ export function ConfigurationExplorer() {
   const [selected, select] = useState(1);
   const current = revisions[revision];
   const record = configurationRecord(revision, selected);
+  const baseline = configurationRecord(0, selected);
   return (
     <div className="commerce-board">
       <div className="commerce-board-label"><span><i /> Same original VIN</span><span>ILLUSTRATIVE · {current.id}</span></div>
@@ -56,6 +57,10 @@ export function ConfigurationExplorer() {
         <div className="commerce-inspector" aria-live="polite">
           <span className="home-overline">{current.title}</span>
           <h3>{record.component}</h3>
+          {revision > 0 && <dl className="configuration-compare" aria-label="Factory and selected configuration">
+            <div><dt>Factory record</dt><dd>{baseline.component}</dd></div>
+            <div><dt>{current.id} installed record</dt><dd>{record.component}</dd></div>
+          </dl>}
           <dl><div><dt>Revision</dt><dd>{current.changes}</dd></div><div><dt>Maintenance</dt><dd>{current.service}</dd></div><div><dt>Fitment</dt><dd>{record.compatible}</dd></div><div><dt>Repair review</dt><dd>{record.interfaces} · {record.status}</dd></div><div><dt>Evidence</dt><dd>{record.evidence}</dd></div><div><dt>Retained rules</dt><dd>{current.unaffected}</dd></div></dl>
         </div>
       </div>

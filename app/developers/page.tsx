@@ -75,6 +75,7 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
         <section id="overview" className="commerce-hero">
           <div className="home-container enterprise-hero-layout">
             <div className="commerce-lead">
+              <p className="home-overline commerce-platform-name">SupercarDash Intelligence</p>
               <h1>Know the vehicle. Verify the part. Complete the job.</h1>
               <p className="home-lede">Configuration-aware intelligence for automotive parts, maintenance and repair commerce.</p>
               <div className="home-actions">
@@ -96,72 +97,17 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
           ))}</ol>
         </nav>
 
-        <div className="commerce-story-content">
+        <div className="commerce-story-content commerce-polish">
           <section id="use-cases" className="home-container home-section commerce-section">
             <header className="home-section-heading"><h2>Business solutions</h2></header>
             <EnterpriseSolutions />
             <p className="enterprise-scope"><a href="#integration" data-cta="solutions_guided_pilot">Try the guided pilot</a></p>
           </section>
-          <section id={commerceSteps[0].id} className="commerce-section home-band">
-            <div className="home-container home-section">
-              <FlowHeading index={0} />
-              <ConfigurationExplorer />
-              <details id="configuration" className="home-disclosure commerce-extra">
-                <summary data-cta="open_configuration_graph">Inspect the component graph</summary><ComponentGraph />
-              </details>
-            </div>
-          </section>
-
-          <section id={commerceSteps[1].id} className="home-container home-section commerce-section">
-            <FlowHeading index={1} />
-            <CapabilityFlow values={["Service due is unclear", "Mileage + service history", "Check the applicable interval", "Due work and evidence gaps"]} /><div className="commerce-needs">
-              <MaintenanceDiagram />
-              <div className="commerce-objective">
-                <span className="home-overline">Confirmed repair</span>
-                <ol className="commerce-mini-flow" aria-label="Confirmed repair objective"><li>Technician finding</li><li>Front axle confirmed</li><li>Repair scope approved</li></ol>
-                <strong>Replace front pads and rotors</strong>
-              </div>
-            </div>
-          </section>
-
-          <section id={commerceSteps[2].id} className="home-band commerce-section">
-            <div className="home-container home-section">
-              <span id="adaptive" className="home-anchor" />
-              <FlowHeading index={2} />
-              <CapabilityFlow values={["Factory data leaves variants open", "Vehicle configuration + catalog", "Check qualifiers and exclusions", "Verified, conditional, or unresolved"]} /><VerificationDiagram />
-              <details className="home-disclosure commerce-extra"><summary data-cta="open_work_order">Compare work order and catalog evidence</summary><FitmentTrace /></details>
-              <details className="home-disclosure commerce-extra"><summary data-cta="open_fitment_outcomes">Inspect fitment outcomes</summary><FitmentDiagram /></details>
-            </div>
-          </section>
-
-          <section id={commerceSteps[3].id} className="home-container home-section commerce-section">
-            <FlowHeading index={3} />
-            <CapabilityFlow values={["Required lines can be missed", "Confirmed job + fitment", "Expand companion parts and packs", "Complete basket or review list"]} /><div className="commerce-board commerce-basket-illustration">
-              <RepairDiagram />
-            </div>
-          </section>
-
-          <section id={commerceSteps[4].id} className="home-band commerce-section">
-            <div className="home-container home-section">
-              <FlowHeading index={4} />
-              <CommerceEcosystem />
-            </div>
-          </section>
-
-          <section id={commerceSteps[5].id} className="home-container home-section commerce-section">
-            <FlowHeading index={5} />
-            <KnowledgeLifecycle />
-            <details id="model-card" className="home-disclosure commerce-extra">
-              <summary data-cta="model_card">Model card and oversight</summary>
-              <p>Designed for vehicle lookup, maintenance triage and parts decisions using supplied evidence. Coverage depends on the source and configuration. A person reviews unresolved or conflicting findings and approves safety-critical work and final orders.</p>
-            </details>
-          </section>
-
           <section id="integration" className="home-band commerce-section">
             <div className="home-container home-section">
               <header className="home-section-heading">
-                <p className="home-overline">Guided pilot</p><h2>Follow one vehicle from record to outcome.</h2>
-                <p>Choose a vehicle and see how the agent carries each decision forward.</p>
+                <h2>Guided workspace</h2>
+                <p>Follow the evidence from installed configuration to a quote your team can review.</p>
               </header>
               <GuidedPilot />
               <div className="home-actions commerce-extra">
@@ -175,10 +121,65 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
             </div>
           </section>
 
+          <section id={commerceSteps[0].id} className="commerce-section home-band">
+            <div className="home-container home-section">
+              <header className="home-section-heading commerce-flow-heading"><h2>Same VIN. Different parts.</h2><p>Compare a factory build with a modified chassis or an engine swap.</p></header>
+              <ConfigurationExplorer />
+              <details id="configuration" className="home-disclosure commerce-extra">
+                <summary data-cta="open_configuration_graph">Inspect the component graph</summary><ComponentGraph />
+              </details>
+            </div>
+          </section>
+
           <section id="benchmarks" className="home-container home-section commerce-section">
             <header className="home-section-heading"><h2>Evidence and performance</h2></header>
             <EnterpriseEvidence />
           </section>
+          <section id={commerceSteps[1].id} className="home-container home-section commerce-section">
+            <FlowHeading index={1} />
+            <CapabilityFlow values={["Service due is unclear", "Mileage + service history", "Check the applicable interval", "Due work and evidence gaps"]} /><details className="home-disclosure"><summary>Inspect maintenance and repair logic</summary><div className="commerce-needs">
+              <MaintenanceDiagram />
+              <div className="commerce-objective">
+                <span className="home-overline">Confirmed repair</span>
+                <ol className="commerce-mini-flow" aria-label="Confirmed repair objective"><li>Technician finding</li><li>Front axle confirmed</li><li>Repair scope approved</li></ol>
+                <strong>Replace front pads and rotors</strong>
+              </div>
+            </div></details>
+          </section>
+
+          <section id={commerceSteps[2].id} className="home-band commerce-section">
+            <div className="home-container home-section">
+              <span id="adaptive" className="home-anchor" />
+              <FlowHeading index={2} />
+              <CapabilityFlow values={["Factory data leaves variants open", "Vehicle configuration + catalog", "Check qualifiers and exclusions", "Verified, conditional, or unresolved"]} /><details className="home-disclosure"><summary>Inspect clearance and compatibility logic</summary><VerificationDiagram /></details>
+              <details className="home-disclosure commerce-extra"><summary data-cta="open_work_order">Compare work order and catalog evidence</summary><FitmentTrace /></details>
+              <details className="home-disclosure commerce-extra"><summary data-cta="open_fitment_outcomes">Inspect fitment outcomes</summary><FitmentDiagram /></details>
+            </div>
+          </section>
+
+          <section id={commerceSteps[3].id} className="home-container home-section commerce-section">
+            <FlowHeading index={3} />
+            <CapabilityFlow values={["Required lines can be missed", "Confirmed job + fitment", "Expand companion parts and packs", "Complete basket or review list"]} /><details className="home-disclosure"><summary>Inspect basket and quantity logic</summary><div className="commerce-board commerce-basket-illustration">
+              <RepairDiagram />
+            </div></details>
+          </section>
+
+          <section id={commerceSteps[4].id} className="home-band commerce-section">
+            <div className="home-container home-section">
+              <FlowHeading index={4} />
+              <details className="home-disclosure"><summary>Inspect quote, stock, and booking handoffs</summary><CommerceEcosystem /></details>
+            </div>
+          </section>
+
+          <section id={commerceSteps[5].id} className="home-container home-section commerce-section">
+            <FlowHeading index={5} />
+            <details className="home-disclosure"><summary>Inspect evidence review and reuse</summary><KnowledgeLifecycle /></details>
+            <details id="model-card" className="home-disclosure commerce-extra">
+              <summary data-cta="model_card">Model card and oversight</summary>
+              <p>Designed for vehicle lookup, maintenance triage and parts decisions using supplied evidence. Coverage depends on the source and configuration. A person reviews unresolved or conflicting findings and approves safety-critical work and final orders.</p>
+            </details>
+          </section>
+
           <section id="enterprise-trust" className="home-band commerce-section">
             <div className="home-container home-section">
               <header className="home-section-heading"><h2>Enterprise controls and coverage</h2></header>
@@ -195,7 +196,12 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
             </div>
           </section>
           <section id="pilot" className="home-container commerce-pilot">
-            <div><p className="home-overline">Enterprise pilot</p><h2>Validate a workflow on your own cases.</h2><p>Bring representative VINs and records. Agree on the evidence, review time, and success criteria.</p></div>
+            <div><p className="home-overline">Enterprise pilot</p><h2>Evaluate a workflow on your own cases.</h2></div>
+            <dl className="enterprise-record pilot-scope">
+              <div><dt>What you bring</dt><dd>Representative VINs, approved catalog or service records, and a reviewer who knows the workflow.</dd></div>
+              <div><dt>How we evaluate</dt><dd>Agree on scope and expected outcomes. Compare the same held-out cases, including missing and conflicting evidence.</dd></div>
+              <div><dt>What you get</dt><dd>A case-level results review, an evidence and coverage gap list, and a recommendation on integration scope.</dd></div>
+            </dl>
             <a className="home-button home-secondary" href={supportLink} data-pilot="" data-cta="pilot_section_request">Request a pilot <span aria-hidden="true">↗</span></a>
           </section>
 
