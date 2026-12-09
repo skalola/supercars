@@ -1,6 +1,6 @@
 import { AgentCheckoutButton, AgentCheckoutSelection } from "@/components/enterprise-billing/AgentCheckoutButton";
 import { PlanFeatures } from "@/components/enterprise-billing/PlanFeatures";
-import { agentPilotPlans, agentTokenRate, sharedIntelligenceFeatures } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
+import { agentPilotPlans, agentTokenRate, freeAssistantHref } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
 
 export function IntelligencePaths() {
   return <dl className="enterprise-record intelligence-paths">
@@ -9,30 +9,44 @@ export function IntelligencePaths() {
   </dl>;
 }
 
-const planTradeoffs = {
-  good: "Lowest monthly fee",
-  better: "Lower token rate than Good",
-  best: "Lowest token rate",
-} satisfies Record<(typeof agentPilotPlans)[number]["id"], string>;
+const audiences = {
+  good: "For automotive professionals.",
+  better: "For frequent professional use.",
+  best: "For high-volume operations.",
+} as const;
 
 export function IntelligencePackages() {
-  return <>
-    <AgentCheckoutSelection>
-      <ol className="commerce-tiers intelligence-tiers" aria-label="Professional workspace plans">
-        {agentPilotPlans.map((tier) => (
-          <li key={tier.id} data-recommended={tier.id === "better" || undefined}>
-            <p className="intelligence-tier-label">{planTradeoffs[tier.id]}</p>
-            <h3>{tier.name}</h3>
-            <p className="intelligence-tier-audience">{tier.description}</p>
-            <p className="commerce-plan-price"><strong>${tier.monthlyFeeUsd}</strong> / month</p>
-            <p className="commerce-plan-rate">+ {agentTokenRate(tier)} / 1M tokens</p>
-            <AgentCheckoutButton plan={tier} className={`home-button ${tier.id === "better" ? "home-primary" : "home-secondary"}`} cta={`pricing_${tier.id}`} subscribe />
-            <PlanFeatures items={sharedIntelligenceFeatures} />
-          </li>
-        ))}
-      </ol>
-    </AgentCheckoutSelection>
-
-    <p className="commerce-pricing-note">All professional plans include verified checks and assisted reasoning where enabled. Capabilities depend on evidence and workspace permissions.</p>
-  </>;
+  const proRate = agentPilotPlans[0].tokenRateCentsPerMillion;
+  return <AgentCheckoutSelection>
+    <ul className="commerce-tiers intelligence-tiers" aria-label="Intelligence packages">
+      <li>
+        <h3>Free</h3>
+        <p className="intelligence-tier-audience">For everyday automotive needs.</p>
+        <p className="commerce-plan-price"><strong>$0</strong> / month</p>
+        <p className="commerce-plan-rate">Consumer usage limits</p>
+        <a className="home-button home-secondary" href={freeAssistantHref} data-cta="pricing_free_assistant">Get Free</a>
+        <PlanFeatures items={["Automotive assistant", "Maintenance and service guidance", "Repair and parts guidance"]} />
+      </li>
+      {agentPilotPlans.map((tier) => {
+        const savings = Math.round((1 - tier.tokenRateCentsPerMillion / proRate) * 100);
+        return <li key={tier.id}>
+          <h3>{tier.name}</h3>
+          <p className="intelligence-tier-audience">{audiences[tier.id]}</p>
+          <p className="commerce-plan-price"><strong>${tier.monthlyFeeUsd}</strong> / month</p>
+          <p className="commerce-plan-rate">+ {agentTokenRate(tier)} / 1M tokens</p>
+          <AgentCheckoutButton plan={tier} className="home-button home-primary" cta={`pricing_${tier.id}`} label={`Get ${tier.name}`} />
+          <PlanFeatures items={tier.id === "good" ? [
+            "Professional intelligence workspace",
+            "Catalog uploads",
+            "API sandbox access",
+            "Itemized usage tracking",
+          ] : [
+            "Same workspace features as Pro",
+            `${savings}% lower metered rate than Pro`,
+          ]} />
+        </li>;
+      })}
+    </ul>
+    <p className="commerce-pricing-note">All professional plans include our supported vehicle, maintenance, repair and parts intelligence.</p>
+  </AgentCheckoutSelection>;
 }

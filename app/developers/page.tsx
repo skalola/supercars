@@ -2,7 +2,6 @@ import { loginHref } from "@/lib/auth/return-to";
 import { Suspense } from "react";
 import { auth } from "@/auth";
 import { FitmentTrace } from "@/components/developers/homepage/FitmentTrace";
-import { PlaygroundDisclosure } from "@/components/developers/homepage/PlaygroundDisclosure";
 import { contactEmail } from "./homepage-config";
 import { enterprisePilotPath, findAgentPilotPlan, freeAssistantHref } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
 import { IntelligencePackages, IntelligencePaths } from "@/components/developers/commerce/IntelligencePackages";
@@ -18,9 +17,8 @@ import { EnterpriseSolutions } from "@/components/developers/commerce/Enterprise
 import { EnterpriseEvidence, EnterpriseTrust } from "@/components/developers/commerce/EnterpriseEvidence";
 import { RequestCode } from "@/components/developers/showcase/RequestCode";
 import { ENTERPRISE_API_VERSION } from "@/modules/enterprise/presentation/api-response";
-import { SANDBOX_MAX_REQUESTS_PER_WINDOW } from "@/modules/enterprise/domain/sandbox-policy";
 
-type Search = Promise<{ plan?: string | string[]; sample?: string | string[] }>;
+type Search = Promise<{ plan?: string | string[] }>;
 const supportLink = `mailto:${contactEmail}`;
 function CapabilityFlow({ values, kind }: { values: readonly [string, string, string, string]; kind: "maintenance" | "repair" | "parts" }) {
   return <dl className="enterprise-capability enterprise-record" data-capability={kind}>{["Problem", "Input", "Operation", "Output"].map((label, index) =>
@@ -51,11 +49,6 @@ async function SandboxSignup({ searchParams, signedIn }: { searchParams: Search;
       </div>
     </div>
   );
-}
-
-async function Playground({ searchParams }: { searchParams: Search }) {
-  const { sample } = await searchParams;
-  return <PlaygroundDisclosure sample={typeof sample === "string" ? sample : undefined} />;
 }
 
 export default async function DeveloperLandingPage({ searchParams }: { searchParams: Search }) {
@@ -183,19 +176,19 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
           </section>
           <section id="api-integration" className="home-container home-section commerce-section">
             <span id="pilot" className="home-anchor" />
-            <header className="home-section-heading"><h2>Integrate in the sandbox</h2><p>Run a parts enquiry with a scoped test key and an authorized sample revision. Production access is provisioned by operation and workspace.</p></header>
-            <nav className="commerce-controls enterprise-api-links" aria-label="API capabilities">
-              <a href="/developers/docs#authentication">Authentication</a>
-              <a href="/developers/docs#resolution">Vehicle resolution</a>
-              <a href="/developers/docs#fitment">Fitment</a>
-              <a href="/developers/docs#sandbox">Sandbox limits</a>
-            </nav>
-            <p className="commerce-note">Send a scoped test key as a Bearer token from your server. Reuse the idempotency key only when retrying the same request.</p>
-            <RequestCode message="I need four front brake pads for a 2014 Ferrari 458 Italia. OEM only." />
-            <details open className="home-disclosure">
-              <summary>Illustrative response envelope</summary>
-              <p className="commerce-note">Selected fields from the parts enquiry contract.</p>
-              <pre className="enterprise-response" tabIndex={0}>{JSON.stringify({
+            <div className="enterprise-api-feature">
+              <div>
+                <header className="home-section-heading">
+                  <h2>Build with SupercarDash.</h2>
+                  <p>Integrate vehicle, maintenance, repair and parts intelligence into your applications.</p>
+                </header>
+                <div className="home-actions">
+                  <a className="home-button home-primary" href={signupHref} data-cta="integration_sandbox">Get API access</a>
+                  <a className="home-button home-secondary" href="/developers/docs" data-cta="integration_docs">View documentation</a>
+                </div>
+                <a className="enterprise-quiet-link" href="/developers/playground?mode=documents#pilot-demo" data-cta="pilot_document">Test a document in the playground</a>
+              </div>
+              <RequestCode message="I need four front brake pads for a 2014 Ferrari 458 Italia. OEM only." response={JSON.stringify({
                 requestId: "sample-request",
                 apiVersion: ENTERPRISE_API_VERSION,
                 data: { replayed: false },
@@ -203,33 +196,21 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
                 warnings: [],
                 unresolvedAttributes: [],
                 usage: { operation: "parts.enquiry.execute", units: 1, remaining: null, resetsAt: null },
-              }, null, 2)}</pre>
-            </details>
-            <div className="home-actions">
-              <a className="home-button home-secondary" href="/developers/docs" data-cta="integration_docs">Read the API docs</a>
-              <a className="home-button home-secondary" href={signupHref} data-cta="integration_sandbox">Get API access</a>
-              <a href="/developers/billing" data-cta="integration_usage">View usage and billing</a>
+              }, null, 2)} />
             </div>
-              <div className="home-actions commerce-extra">
-                <a className="home-button home-secondary" href="/developers/playground?mode=api" data-cta="pilot_api_console">Open the API console</a>
-                <a href="#pilot-demo" data-cta="pilot_document">Try a document sample</a>
-              </div>
-              <div className="commerce-extra" id="playground"><div id="pilot-demo" className="home-playground">
-                <h3>Test a document</h3><p>Open a maintenance list, catalog file, or parts inquiry.</p>
-                <Suspense fallback={<p role="status">Loading the document sample…</p>}><Playground searchParams={searchParams} /></Suspense>
-              </div></div>
           </section>
           <section id="pricing" className="home-band commerce-section">
             <div className="home-container home-section">
               <span id="enterprise-plans" className="home-anchor" />
-              <header className="home-section-heading"><p className="home-overline">API and pricing</p><h2>One intelligence platform. Scale with your business.</h2><p>Every professional plan includes the same supported intelligence. Compare monthly fees and metered token rates.</p></header>
+              <header className="home-section-heading"><h2>Choose your plan</h2><p>Automotive intelligence for everyone. Built to scale.</p></header>
               <IntelligencePackages />
-              <aside className="enterprise-free">
-                <div><h3>Free</h3><p>Personal automotive questions and supported guidance. Consumer limits and safety controls apply.</p></div>
-                <a className="home-button home-secondary" href={freeAssistantHref} data-cta="pricing_free_assistant">Start free</a>
-              </aside>
-              <p className="commerce-pricing-note">The consumer assistant is for personal use. Professional workspaces include catalog uploads and itemized usage. Sandbox credentials allow up to {SANDBOX_MAX_REQUESTS_PER_WINDOW} requests per hour per provisioned operation against approved sample data. Production API permissions and allowances are scoped separately.</p>
-              <p className="commerce-pricing-note">The monthly fee and metered usage are billed separately. Production checkout requires a workspace approved for company-data processing. <a href={signupHref} data-cta="pricing_sandbox">Try the API sandbox</a> or email <a href={supportLink}>{contactEmail}</a> for custom requirements.</p>
+              <p className="commerce-pricing-note">Monthly subscriptions and metered usage are billed separately. Production API access is subject to workspace permissions.</p>
+              <nav className="commerce-pricing-links" aria-label="Billing and support">
+                <a href="/developers/billing" data-cta="pricing_billing">Billing details</a>
+                <a href="/developers/billing?view=usage" data-cta="pricing_usage">Usage information</a>
+                <a href="/developers/docs" data-cta="pricing_docs">API documentation</a>
+                <a href={supportLink} data-cta="pricing_support">{contactEmail}</a>
+              </nav>
               <Suspense><SandboxSignup searchParams={searchParams} signedIn={signedIn} /></Suspense>
             </div>
           </section>

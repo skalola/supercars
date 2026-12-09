@@ -116,7 +116,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(pilot.getByRole("heading", { name: "Vehicle identity" })).toBeVisible();
     expect(calls).toEqual([]);
 
-    await page.goto("/developers?sample=retailer#pilot-demo");
+    await page.goto("/developers/playground?mode=documents&sample=retailer#pilot-demo");
     const demo = page.locator("#pilot-demo");
     await expect(demo.getByRole("combobox", { name: "Workflow", exact: true })).toHaveValue("2");
     await demo.getByLabel("Drop a document or choose a file", { exact: false }).setInputFiles({
@@ -480,24 +480,22 @@ test("an enterprise pilot signup opens a workspace with private usage and plan c
     await page.getByRole("navigation", { name: "Developer platform" }).getByRole("link", { name: "Pricing" }).click();
     const plans = page.locator("#pricing");
     await expect(plans.getByRole("heading", { name: "Free", exact: true })).toBeVisible();
-    await expect(plans.getByRole("link", { name: "Start free" })).toHaveAttribute("href", "https://supercardash.com/mechanic");
-    const cards = plans.getByRole("list", { name: "Professional workspace plans" });
-    for (const name of ["Good", "Better", "Best"]) {
+    await expect(plans.getByRole("link", { name: "Get Free" })).toHaveAttribute("href", "https://supercardash.com/mechanic");
+    const cards = plans.getByRole("list", { name: "Intelligence packages" });
+    for (const name of ["Pro", "Max", "Scale"]) {
       const card = cards.locator(":scope > li").filter({ has: page.getByRole("heading", { name, exact: true }) });
-      await expect(card.getByText(/Repair-job intelligence/)).toBeVisible();
-      await expect(card.getByRole("button", { name: `Subscribe to ${name}` })).toBeVisible();
+      await expect(card.getByRole("button", { name: `Get ${name}` })).toBeVisible();
     }
     await expect(plans.getByRole("table", { name: "Compare professional plans" })).toHaveCount(0);
-    await expect(cards.getByText("Lowest monthly fee", { exact: true })).toBeVisible();
-    await expect(cards.getByText("Lower token rate than Good", { exact: true })).toBeVisible();
-    await expect(cards.getByText("Lowest token rate", { exact: true })).toBeVisible();
+    await expect(cards.getByText(/50% lower metered rate than Pro/)).toBeVisible();
+    await expect(cards.getByText(/66% lower metered rate than Pro/)).toBeVisible();
     await expect(plans.getByText("+ $38.88 / 1M tokens")).toBeVisible();
     await expect(plans.getByText(/GPT-OSS|USD \/ year/)).toHaveCount(0);
-    await plans.getByRole("button", { name: "Subscribe to Better" }).click();
+    await plans.getByRole("button", { name: "Get Max" }).click();
     await expect(plans.getByRole("alert")).toHaveText("Online checkout is currently unavailable.");
     await expect(page).toHaveURL(/\/developers#pricing$/);
     await plans.getByRole("dialog", { name: "Checkout unavailable" }).getByRole("button", { name: "Close" }).click();
-    await plans.getByRole("link", { name: "try the API sandbox" }).click();
+    await page.getByRole("link", { name: "Get API access" }).click();
     await expect(page).toHaveURL(/\/login\?/);
     await page.getByRole("textbox", { name: "Username", exact: true }).fill("pilot" + id.slice(0, 10));
     await page.getByRole("textbox", { name: "Email", exact: true }).fill(email);
@@ -566,7 +564,7 @@ test("an enterprise pilot signup opens a workspace with private usage and plan c
       const plansHeading = await page.getByRole("heading", { name: "Compare plans" }).boundingBox();
       return Boolean(nav && plansHeading && plansHeading.y >= nav.y + nav.height);
     }).toBe(true);
-    await page.getByRole("button", { name: "Choose Better" }).click();
+    await page.getByRole("button", { name: "Choose Max" }).click();
     await expect(page.locator("#plans").getByRole("alert")).toHaveText("Online checkout is currently unavailable.");
     await expect(page).toHaveURL(/\/developers\/billing\?view=plans$/);
     await page.getByRole("dialog", { name: "Checkout unavailable" }).getByRole("button", { name: "Close" }).click();
