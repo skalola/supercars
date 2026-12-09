@@ -32,12 +32,13 @@ function installation(row) {
 }
 
 /** Build revision one from a trusted, owner-scoped export of the existing records. */
-export function importConfiguration({ vehicle, installedParts = [], modifications = [], serviceRecords = [] }) {
+export function importConfiguration({ vehicle, profile, installedParts = [], modifications = [], serviceRecords = [] }) {
   assert.ok(text(vehicle?.id) && text(vehicle.modelId) && Number.isInteger(vehicle.year), "Missing vehicle identity");
   for (const [label, rows] of Object.entries({ installedParts, modifications, serviceRecords })) {
     assertUnique(rows, label);
     assert.ok(rows.every(row => row.vehicleId === vehicle.id), `Cross-vehicle ${label}`);
   }
+  assert.ok(!profile || profile.vehicleId === vehicle.id, "Cross-vehicle profile");
   const modificationsById = new Map(modifications.map(row => [row.id, row]));
   const linked = new Set(installedParts.map(row => row.legacyModificationId).filter(Boolean));
   const installed = installedParts.filter(row => row.installStatus === "INSTALLED").map(row => {
@@ -76,7 +77,7 @@ export function importConfiguration({ vehicle, installedParts = [], modification
     factory,
     revisions: [{
       number: 1, action: { kind: "IMPORT" }, installed, serviceHistory,
-      operatingConditions: null,
+      operatingConditions: profile ? { mileage: profile.currentMileage ?? null, evidence: source("VEHICLE_PROFILE", profile) } : null,
     }],
   };
 }
@@ -93,32 +94,40 @@ export function reviseConfiguration(journal, { expectedRevision, change }) {
     restoredFrom = journal.revisions.find(revision => revision.number === change.revision);
     assert.ok(restoredFrom && restoredFrom.number < head.number, "Rollback requires an earlier revision");
     installed = restoredFrom.installed;
+  } else if (change.kind === "REMOVE") {
+    assert.ok(installed.some(part => part.id === change.targetId), "Removed installation is not current");
+    assert.ok(isEffectiveDate(change.effectiveAt), "Removal requires an effective date");
+    installed = installed.filter(part => part.id !== change.targetId);
   } else if (change.kind === "DISPUTE") {
     assert.ok(installed.some(part => part.id === change.targetId), "Disputed installation is not current");
     installed = installed.map(part => part.id === change.targetId
       ? { ...part, status: "DISPUTED", evidence: [...part.evidence, { type: "DISPUTE_REVIEW", id: change.evidenceId }] }
       : part);
   } else {
-    assert.ok(change.kind === "REPLACE" || change.kind === "RECORD_INSTALLATION", "Unknown configuration change");
-    const prior = change.kind === "REPLACE" ? installed.find(part => part.id === change.targetId) : undefined;
-    if (change.kind === "REPLACE") {
+    assert.ok(["REPLACE", "MODIFY", "RECORD_INSTALLATION"].includes(change.kind), "Unknown configuration change");
+    const updatesInstallation = change.kind === "REPLACE" || change.kind === "MODIFY";
+    const prior = updatesInstallation ? installed.find(part => part.id === change.targetId) : undefined;
+    if (updatesInstallation) {
       assert.ok(prior, "Replacement needs an explicit current installation");
       assert.ok(currentConfiguration(journal).installed.find(part => part.id === prior.id).status !== "DISPUTED",
         "Resolve disputed evidence before replacement");
       assert.ok(!prior.slot || prior.slot === change.slot, "Replacement must use the same slot");
       assert.ok(!installed.some(part => part.id !== prior.id && part.slot === change.slot), "Replacement slot is disputed or occupied");
     }
-    assert.ok(text(change.id) && text(change.slot) && text(change.effectiveAt), "Missing reviewed installation identity, slot or effective date");
+    assert.ok(text(change.id) && text(change.slot) && isEffectiveDate(change.effectiveAt), "Missing reviewed installation identity, slot or effective date");
     assert.ok(!journal.revisions.some(revision => revision.installed.some(part => part.id === change.id)), "Installation identity has already been used");
-    const { catalogId = null, partNumber = null, oemPartNumber = null, name = null, brand = null } = change.part ?? {};
+    const { catalogId = null, partNumber = null, oemPartNumber = null, name = null, brand = null } = change.part ?? prior?.part ?? {};
+    if (change.kind === "MODIFY") assert.ok(text(change.description), "Modification requires a description");
     assert.ok(text(catalogId) || (text(brand) && (text(partNumber) || text(oemPartNumber))), "Missing resolved part identity");
     installed = [
       ...installed.filter(part => part !== prior),
       {
         id: change.id, slot: change.slot, part: { catalogId, partNumber, oemPartNumber, name, brand },
-        componentTypeId: change.componentTypeId ?? (change.kind === "REPLACE" ? prior.componentTypeId : null) ?? null,
+        componentTypeId: change.componentTypeId ?? (prior?.componentTypeId ?? null) ?? null,
         effectiveAt: change.effectiveAt,
         status: "REVIEWED",
+        unresolvedAttributes: unresolvedAttributes(change.unresolvedAttributes),
+        ...(change.kind === "MODIFY" && { modification: change.description }),
         evidence: [{ type: "INSTALLATION_REVIEW", id: change.evidenceId }],
       },
     ];
@@ -126,8 +135,9 @@ export function reviseConfiguration(journal, { expectedRevision, change }) {
   const action = {
     kind: change.kind,
     evidenceId: change.evidenceId,
-    ...(["REPLACE", "DISPUTE"].includes(change.kind) && { targetId: change.targetId }),
-    ...(["REPLACE", "RECORD_INSTALLATION"].includes(change.kind) && { installationId: change.id }),
+    ...(["REPLACE", "MODIFY", "REMOVE", "DISPUTE"].includes(change.kind) && { targetId: change.targetId }),
+    ...(["REPLACE", "MODIFY", "RECORD_INSTALLATION"].includes(change.kind) && { installationId: change.id }),
+    ...(change.effectiveAt && { effectiveAt: change.effectiveAt }),
     ...(restoredFrom && { restoredFrom: restoredFrom.number }),
   };
   return {
@@ -141,10 +151,12 @@ export function reviseConfiguration(journal, { expectedRevision, change }) {
 }
 
 /** Installed state never inherits factory fields or resolves conflicts by recency. */
-export function currentConfiguration(journal) {
-  const head = journal.revisions.at(-1);
+export function configurationAtRevision(journal, number) {
+  const head = journal.revisions.find(revision => revision.number === number);
+  assert.ok(head, "Configuration revision does not exist");
   const disputes = new Map();
-  for (const { action } of journal.revisions) {
+  for (const { number: revision, action } of journal.revisions) {
+    if (revision > number) break;
     if (action.kind === "DISPUTE") {
       const evidence = disputes.get(action.targetId) ?? [];
       evidence.push({ type: "DISPUTE_REVIEW", id: action.evidenceId });
@@ -172,4 +184,19 @@ export function currentConfiguration(journal) {
     serviceHistory: head.serviceHistory,
     operatingConditions: head.operatingConditions,
   };
+}
+
+export function currentConfiguration(journal) {
+  return configurationAtRevision(journal, journal.revisions.at(-1)?.number);
+}
+
+function isEffectiveDate(value) {
+  if (!text(value) || !/^\d{4}-\d{2}-\d{2}(?:T.*Z)?$/.test(value)) return false;
+  const date = new Date(value);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value.slice(0, 10);
+}
+
+function unresolvedAttributes(values = []) {
+  assert.ok(Array.isArray(values) && values.every(text), "Unresolved attributes must be named");
+  return [...new Set(values)];
 }

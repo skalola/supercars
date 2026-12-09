@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { currentConfiguration, importConfiguration, reviseConfiguration } from "./configuration.mjs";
+import { configurationAtRevision, currentConfiguration, importConfiguration, reviseConfiguration } from "./configuration.mjs";
 
 const records = {
   vehicle: { id: "car", modelId: "coupe", year: 2018, engine: "factory-engine" },
@@ -106,4 +106,25 @@ test("offline command persists revisions and refuses to overwrite an earlier jou
   const result = run("show", path("v2.json"));
   assert.equal(result.status, 0);
   assert.equal(JSON.parse(result.stdout).revision, 2);
+});
+
+test("profile mileage, modification and removal retain distinct historical views", () => {
+  const imported = importConfiguration({ ...records, profile: { id: "profile", vehicleId: "car", currentMileage: 16820 } });
+  const replaced = revise(imported, replacement);
+  const modified = revise(replaced, {
+    kind: "MODIFY", id: "installed:adjusted", targetId: "installed:new", slot: "powertrain.engine",
+    description: "Reviewed configuration adjustment", effectiveAt: "2026-11-02", evidenceId: "adjustment",
+    unresolvedAttributes: ["connector revision"],
+  });
+  const removed = revise(modified, { kind: "REMOVE", targetId: "installed:adjusted", effectiveAt: "2026-11-03", evidenceId: "removal" });
+  assert.equal(configurationAtRevision(removed, 1).operatingConditions.mileage, 16820);
+  const originalPart = configurationAtRevision(removed, 2).installed.find(part => part.slot === "powertrain.engine");
+  assert.equal(originalPart.id, "installed:new");
+  const adjusted = configurationAtRevision(removed, 3).installed.find(part => part.slot === "powertrain.engine");
+  assert.deepEqual(adjusted.unresolvedAttributes, ["connector revision"]);
+  assert.equal(adjusted.part.partNumber, "SWAP-1");
+  assert.equal(currentConfiguration(removed).installed.some(part => part.slot === "powertrain.engine"), false);
+  assert.equal(removed.revisions.at(-1).action.effectiveAt, "2026-11-03");
+  assert.throws(() => configurationAtRevision(removed, 20), /does not exist/);
+  assert.throws(() => revise(modified, { kind: "REMOVE", targetId: adjusted.id, effectiveAt: "2026-02-30", evidenceId: "bad-date" }), /effective date/);
 });
