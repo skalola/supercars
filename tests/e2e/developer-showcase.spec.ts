@@ -129,9 +129,12 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await demo.getByRole("button", { name: "Add to draft cart" }).click();
     await expect(demo.locator(".play-output")).toContainText("Draft cart · DEMO-458-PAD-A");
 
+    await page.goto("/developers#api-integration");
     const access = page.locator("#api-integration").getByRole("link", { name: "Get API access" });
     await expect(page.locator("#integration").getByRole("link", { name: "Try the free assistant" })).toHaveAttribute("href", "https://supercardash.com/mechanic");
-    await expect(page.locator(".enterprise-response")).toContainText("parts.enquiry.execute");
+    const api = page.locator("#api-integration");
+    await api.getByRole("button", { name: "Response", exact: true }).click();
+    await expect(api.locator("pre")).toContainText("parts.enquiry.execute");
     await access.click();
     await expect(page).toHaveURL(/\/login\?/);
     expect(new URL(page.url()).searchParams.get("mode")).toBe("register");
