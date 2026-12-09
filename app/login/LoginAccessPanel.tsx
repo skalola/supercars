@@ -30,14 +30,18 @@ export default function LoginAccessPanel({
     initialState,
   );
   const isRegistering = mode === "register";
-  const enterprisePilot = returnTo.startsWith("/developers?plan=") || returnTo.split(/[?#]/, 1)[0] === "/developers/plans";
+  const destination = returnTo.split(/[?#]/, 1)[0];
+  const checkout = destination === "/developers/checkout";
+  const enterprisePilot = returnTo.startsWith("/developers?plan=") || destination === "/developers/plans";
 
   return (
     <>
       <div className="auth-heading">
         <h1>{isRegistering ? "Create account" : "Sign in"}</h1>
         <p>
-          {enterprisePilot
+          {checkout
+            ? "Use your SupercarDash account to continue to Stripe Checkout."
+            : enterprisePilot
             ? "Use your SupercarDash account to open your enterprise pilot workspace."
             : isRegistering
               ? "Create your SUPERCAR DASH profile and start building your digital garage."

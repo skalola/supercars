@@ -7,7 +7,8 @@ import { UseCases } from "@/components/developers/homepage/UseCases";
 import { Benchmarks } from "@/components/developers/homepage/Benchmarks";
 import { PlaygroundDisclosure } from "@/components/developers/homepage/PlaygroundDisclosure";
 import { contactEmail } from "./homepage-config";
-import { agentBillingPath, agentPilotPlans, agentPlanDescriptions, agentTokenRate, enterprisePilotPath, findAgentPilotPlan, freeAssistantHref } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
+import { agentPilotPlans, agentPlanDescriptions, agentTokenRate, enterprisePilotPath, findAgentPilotPlan, freeAssistantHref } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
+import { AgentCheckoutButton } from "@/components/enterprise-billing/AgentCheckoutButton";
 import { startEnterpriseWorkspace } from "./plans/start-workspace";
 
 import { ConfigurationExplorer, ComponentGraph } from "@/components/developers/commerce/VehicleDiagrams";
@@ -188,7 +189,7 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
                     <p className="commerce-plan-price"><strong>${tier.monthlyFeeUsd}</strong> / month</p>
                     <p className="commerce-plan-rate">+ {agentTokenRate(tier)} / 1M tokens</p>
                     <PricingFeatures items={["Parts and fitment workspace", "Catalog uploads", "Itemized token usage", "API sandbox access"]} />
-                    <a className={`home-button ${tier.id === "better" ? "home-primary" : "home-secondary"}`} href={agentBillingPath(tier)} data-cta={`pricing_${tier.id}`}>Choose {tier.name}</a>
+                    <AgentCheckoutButton plan={{ id: tier.id, name: tier.name }} className={`home-button ${tier.id === "better" ? "home-primary" : "home-secondary"}`} cta={`pricing_${tier.id}`} />
                   </li>
                 ))}
               </ol>

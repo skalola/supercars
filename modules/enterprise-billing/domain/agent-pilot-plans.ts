@@ -37,6 +37,12 @@ export function agentBillingPath(plan?: AgentPilotPlan) {
   return plan ? `/developers/billing?plan=${plan.id}#plans` : "/developers/billing";
 }
 
+export const agentCheckoutIntentCookie = "supercardash-agent-checkout";
+
+export function agentCheckoutPath(plan: AgentPilotPlan) {
+  return `/developers/checkout?plan=${plan.id}`;
+}
+
 export const agentPlanDescriptions: Record<AgentPilotPlan["id"], string> = {
   good: "For teams with a steady flow of parts inquiries.",
   better: "For teams running recurring catalog and fitment workflows.",

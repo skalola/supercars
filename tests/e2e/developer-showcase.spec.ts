@@ -459,10 +459,9 @@ test("an enterprise pilot signup opens a workspace with private usage and plan c
     for (const name of ["Good", "Better", "Best"]) await expect(plans.getByRole("heading", { name, exact: true })).toBeVisible();
     await expect(plans.getByText("+ $38.88 / 1M tokens")).toBeVisible();
     await expect(plans.getByText(/GPT-OSS|USD \/ year/)).toHaveCount(0);
-    await plans.getByRole("link", { name: "Choose Better" }).click();
-    await expect(page.getByRole("heading", { name: "Choose Better" })).toBeVisible();
-    await expect(page.getByRole("main").getByRole("link", { name: "Sign in", exact: true })).toHaveAttribute("href", /returnTo=.*%3Fplan%3Dbetter/);
-    await page.goBack();
+    await plans.getByRole("button", { name: "Choose Better" }).click();
+    await expect(plans.getByRole("alert")).toHaveText("Online checkout is currently unavailable.");
+    await expect(page).toHaveURL(/\/developers#pricing$/);
     await plans.getByRole("link", { name: "try the API sandbox" }).click();
     await expect(page).toHaveURL(/\/login\?/);
     await page.getByRole("textbox", { name: "Username", exact: true }).fill("pilot" + id.slice(0, 10));
@@ -499,14 +498,15 @@ test("an enterprise pilot signup opens a workspace with private usage and plan c
     await expect(page.getByText("8,888")).toHaveCount(0);
     await page.screenshot({ path: info.outputPath("usage-billing-desktop.png"), fullPage: true, animations: "disabled" });
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.getByRole("link", { name: "Choose Better" }).click();
-    await expect(page.getByRole("heading", { name: "Subscribe to Better" })).toBeVisible();
-    await expect(page.getByText(/online checkout is currently unavailable/i)).toBeVisible();
+    await page.getByRole("link", { name: "View plans" }).click();
     await expect.poll(async () => {
       const nav = await page.getByRole("banner").boundingBox();
       const plansHeading = await page.getByRole("heading", { name: "Compare plans" }).boundingBox();
       return Boolean(nav && plansHeading && plansHeading.y >= nav.y + nav.height);
     }).toBe(true);
+    await page.getByRole("button", { name: "Choose Better" }).click();
+    await expect(page.locator("#plans").getByRole("alert")).toHaveText("Online checkout is currently unavailable.");
+    await expect(page).toHaveURL(/\/developers\/billing#plans$/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: info.outputPath("usage-billing-mobile.png"), fullPage: true, animations: "disabled" });

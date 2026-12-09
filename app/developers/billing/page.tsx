@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { auth } from "@/auth";
 import { PartsBillingSummary } from "@/components/enterprise-billing/PartsBillingSummary";
+import { AgentCheckoutButton } from "@/components/enterprise-billing/AgentCheckoutButton";
 import styles from "@/components/enterprise-billing/PartsBilling.module.css";
 import { getPartsBillingMembership, getPartsBillingReport } from "@/lib/enterprise/parts-billing";
 import { privateMetadata } from "@/lib/seo";
@@ -79,7 +80,7 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
   const available = canPurchaseAgentPlan(workspace?.id);
   const notice = typeof filters.status === "string" && Object.hasOwn(notices, filters.status) ? notices[filters.status] : null;
   const maxTokens = Math.max(1, ...usage.runs.map((run) => run.total));
-  const confirmedSelection = selected && (!pending || (active && plan && selected.monthlyFeeUsd > plan.monthlyFeeUsd && !subscription?.cancelAtPeriodEnd));
+  const upgrade = active && plan && selected && selected.monthlyFeeUsd > plan.monthlyFeeUsd && !subscription?.cancelAtPeriodEnd ? selected : null;
   return <main className={styles.workspace}>
     <header className={styles.heading}>
       <h1>Usage &amp; billing</h1>
@@ -135,18 +136,18 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
       <div className={styles.billingPlans}>
         {agentPilotPlans.map((tier) => <div key={tier.id} className={styles.billingPlan} data-selected={selected?.id === tier.id ? "true" : undefined}>
           <h3>{tier.name}</h3><p><strong>${tier.monthlyFeeUsd}</strong> / month</p><p>+ {agentTokenRate(tier)} / 1M tokens</p>
-          {plan?.id === tier.id ? <span className={styles.muted}>Current plan</span> :
-            (!pending || (active && plan && tier.monthlyFeeUsd > plan.monthlyFeeUsd && !subscription?.cancelAtPeriodEnd)) ?
-              <Link className={styles.link} href={agentBillingPath(tier)} data-cta={`billing_select_${tier.id}`}>Choose {tier.name}</Link> : null}
+          {plan?.id === tier.id ? <span className={styles.muted}>Current plan</span> : null}
+          {!pending ? <AgentCheckoutButton plan={{ id: tier.id, name: tier.name }} className={styles.outline} cta={`billing_select_${tier.id}`} /> : null}
+          {active && plan && tier.monthlyFeeUsd > plan.monthlyFeeUsd && !subscription?.cancelAtPeriodEnd ?
+            <Link className={styles.link} href={agentBillingPath(tier)} data-cta={`billing_select_${tier.id}`}>Upgrade to {tier.name}</Link> : null}
         </div>)}
       </div>
-      {confirmedSelection && selected && <div className={styles.checkoutReview}>
-        <h3>{active ? `Upgrade to ${selected.name}` : `Subscribe to ${selected.name}`}</h3>
-        <p>${selected.monthlyFeeUsd}/month + {agentTokenRate(selected)} per million tokens. {active ? "Your existing rates apply through the current period." : "Review the subscription and enter payment details securely in Stripe."}</p>
+      {upgrade && <div className={styles.checkoutReview}>
+        <h3>Upgrade to {upgrade.name}</h3>
+        <p>${upgrade.monthlyFeeUsd}/month + {agentTokenRate(upgrade)} per million tokens. Your existing rates apply through the current period.</p>
         {available ? <form action={changeAgentPlan}>
-          <input type="hidden" name="plan" value={selected.id} />
-          <input type="hidden" name="intent" value={active ? "upgrade" : "checkout"} />
-          <button className={styles.button} data-cta={active ? "billing_confirm_upgrade" : "billing_open_checkout"}>{active ? "Schedule upgrade" : "Continue to Stripe"}</button>
+          <input type="hidden" name="plan" value={upgrade.id} />
+          <button className={styles.button} data-cta="billing_confirm_upgrade">Schedule upgrade</button>
         </form> : <p className={styles.notice}>{agentCheckoutEnabled() ? "Your workspace needs approval for company-data processing before checkout." : "Online checkout is currently unavailable."} <a className={styles.link} href="/developers#pilot" data-cta="billing_request_pilot">Request a pilot</a></p>}
       </div>}
     </section>
