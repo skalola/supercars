@@ -6,18 +6,18 @@ type Beat = { text: string; event: string; customer?: boolean };
 
 const scenes = {
   hero: {
-    question: "Help me plan my next service and find the parts I need.",
+    question: "Help me take care of my Ferrari.",
     beats: [
       { event: "vehicle", text: "I found your 458 Italia and its recorded factory brake setup." },
       { event: "records", text: "The air filter was last serviced at 30,400 mi." },
       { event: "recommendation", text: "Plan the filter at 35,000 mi. The technician confirmed a front brake job." },
       { event: "confirmation", text: "Use the sample brake basket.", customer: true },
       { event: "cart", text: "The pads, rotors and cleaner are in the sample cart." },
-      { event: "draft", text: "A shop review draft is ready. No booking was sent." },
+      { event: "draft", text: "A shop review draft is ready. Signed-off work becomes part of the vehicle record." },
     ],
   },
   vehicle: {
-    question: "What modifications and service records does my car have?",
+    question: "What do you know about my car?",
     beats: [
       { event: "vehicle", text: "The VIN gives me the factory build." },
       { event: "records", text: "The inspection confirms factory carbon-ceramic brakes. A conversion would need a documented installation." },
@@ -30,8 +30,15 @@ const scenes = {
       { event: "recommendation", text: "Plan the filter service at the 35,000 mi sample milestone. Review the confirmed brake job with a shop." },
     ],
   },
+  repair: {
+    question: "What do I need for the confirmed brake repair?",
+    beats: [
+      { event: "records", text: "The technician’s inspection calls for front pads and rotors on the recorded factory package." },
+      { event: "components", text: "The job needs four pads, two rotors and cleaner. Confirm the hardware and shop capability before ordering." },
+    ],
+  },
   parts: {
-    question: "Find everything I need for the brake job.",
+    question: "Find the right parts for this repair and prepare my cart.",
     beats: [
       { event: "pads", text: "The inspection confirms factory carbon-ceramic brakes. The sample catalog supports the front pads." },
       { event: "components", text: "I added the rotors and cleaner to the proposed basket. Check companion hardware." },
@@ -49,7 +56,7 @@ const scenes = {
     beats: [{ event: "hold", text: "The brake application is unresolved. No compatible basket or quote is ready for handoff." }],
   },
   booking: {
-    question: "Find a shop that can perform this service.",
+    question: "Find a nearby shop that can complete this job.",
     beats: [
       { event: "confirmation", text: "Use the confirmed sample basket for the review.", customer: true },
       { event: "cart", text: "I carried the vehicle, front brake job and parts into shop review." },
@@ -117,27 +124,22 @@ export function AgentPlayback({ children }: { children: ReactNode }) {
     return () => media.removeEventListener("change", applyPreference);
   }, []);
 
+  const workspace = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const viewport = new Set<Element>();
-    const observer = new IntersectionObserver(entries => {
-      for (const { target, isIntersecting } of entries) {
-        if (isIntersecting) viewport.add(target);
-        else viewport.delete(target);
-      }
-      refresh();
-    }, { rootMargin: "0px 0px -15% 0px" });
-
+    const node = workspace.current;
+    if (!node) return;
+    let inView = false;
     function refresh() {
-      const order = document.hidden ? [] : [...viewport]
-        .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)
-        .map(node => (node as HTMLElement).dataset.agentScene)
-        .filter((key): key is Scene => sceneKeys.includes(key as Scene));
-      setVisible(order);
+      const scene = node?.querySelector<HTMLElement>("[data-agent-scene]")?.dataset.agentScene as Scene;
+      setVisible(inView && !document.hidden && sceneKeys.includes(scene) ? [scene] : []);
     }
-    const nodes = document.querySelectorAll("[data-agent-scene]");
-    nodes.forEach(node => observer.observe(node));
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      refresh();
+    }, { rootMargin: "0px 0px -12% 0px" });
+    observer.observe(node);
     const changes = new MutationObserver(refresh);
-    nodes.forEach(node => changes.observe(node, { attributes: true, attributeFilter: ["data-agent-scene"] }));
+    changes.observe(node, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-agent-scene"] });
     document.addEventListener("visibilitychange", refresh);
     return () => { observer.disconnect(); changes.disconnect(); document.removeEventListener("visibilitychange", refresh); };
   }, []);
@@ -161,7 +163,7 @@ export function AgentPlayback({ children }: { children: ReactNode }) {
     else setPaused(current => ({ ...current, [scene]: !current[scene] }));
   }
 
-  return <PlaybackContext.Provider value={{ active, positions, paused, reduced, toggle, reset }}>{children}</PlaybackContext.Provider>;
+  return <PlaybackContext.Provider value={{ active, positions, paused, reduced, toggle, reset }}><div ref={workspace} className="unified-agent-playback">{children}</div></PlaybackContext.Provider>;
 }
 
 function position(playback: Playback, scene: Scene) {
@@ -180,7 +182,7 @@ export function useAgentScene(scene?: Scene) {
   };
 }
 
-export function AgentConversation({ scene, embedded = false }: { scene: Scene; embedded?: boolean }) {
+export function AgentConversation({ scene, embedded = false, children }: { scene: Scene; embedded?: boolean; children?: ReactNode }) {
   const playback = useContext(PlaybackContext);
   const { question, beats } = scenes[scene];
   const step = position(playback, scene);
@@ -199,6 +201,7 @@ export function AgentConversation({ scene, embedded = false }: { scene: Scene; e
     {!playback.reduced && <button className="home-button home-secondary" type="button" onClick={() => playback.toggle(scene)}>
       {done ? "Replay conversation" : playback.paused[scene] ? "Resume conversation" : "Pause conversation"}
     </button>}
+    {children && <div className="agent-inline-result" aria-label="Agent product result">{children}</div>}
   </div>;
 }
 
@@ -206,21 +209,20 @@ export function AgentProductScene({ scene, children }: { scene: Scene; children:
   const { step } = useAgentScene(scene);
   return <SceneContext.Provider value={scene}>
     <div className="agent-product-scene" data-agent-scene={scene} data-agent-ready={step >= scenes[scene].beats.length}>
-      <AgentConversation scene={scene} />
-      <div className="agent-product-result">{children}</div>
+      <AgentConversation scene={scene}>{children}</AgentConversation>
     </div>
   </SceneContext.Provider>;
 }
 
-export function HeroAgentReplay({ subtotal }: { subtotal: string }) {
+export function OverviewReplay({ subtotal }: { subtotal: string }) {
   const { hasEvent } = useAgentScene("hero");
-  return <div className="hero-agent-replay" data-agent-scene="hero">
-    <AgentConversation scene="hero" />
+  return <div className="agent-overview-result">
     <ol className="hero-agent-results" aria-label="Sample service outcomes">
       <li data-ready={hasEvent("vehicle")}><strong>Vehicle record</strong><span>458 Italia · factory brakes</span></li>
       <li data-ready={hasEvent("recommendation")}><strong>Next service</strong><span>Air filter · 35,000 mi</span></li>
       <li data-ready={hasEvent("cart")}><strong>Brake basket</strong><span>{hasEvent("cart") ? subtotal + " sample subtotal" : "Parts and quantities"}</span></li>
       <li data-ready={hasEvent("draft")}><strong>Shop handoff</strong><span>{hasEvent("draft") ? "Draft ready for review" : "Review and scheduling"}</span></li>
     </ol>
+    {hasEvent("draft") && <a className="home-button home-secondary" href="#product" data-cta="overview_next_vehicle">Explore the vehicle record</a>}
   </div>;
 }
