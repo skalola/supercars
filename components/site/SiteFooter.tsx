@@ -4,7 +4,7 @@ import { useSelectedLayoutSegment } from "next/navigation";
 import { useNavigationSession } from "@/components/site/use-navigation-session";
 import { loginHref } from "@/lib/auth/return-to";
 import { DEVELOPER_ORIGIN, getCanonicalDeveloperPath, isDeveloperPath } from "@/lib/developer-host";
-import { SITE_URL } from "@/lib/seo";
+import { SITE_CONTACT_EMAIL, SITE_URL } from "@/lib/seo";
 
 const footerLinks = [
   ["Product", [
@@ -17,7 +17,7 @@ const footerLinks = [
     ["API docs", "/developers/docs"],
   ]],
   ["Company", [
-    ["SupercarDash", SITE_URL],
+    ["SupercarDash", `${SITE_URL}/about`],
     ["Use cases", "#use-cases"],
   ]],
   ["Security", [
@@ -31,7 +31,7 @@ const footerLinks = [
   ]],
   ["Contact", [
     ["Request a pilot", "#pilot"],
-    ["Email our team", "mailto:hello@supercardash.com"],
+    ["Email our team", `mailto:${SITE_CONTACT_EMAIL}`],
   ]],
 ] as const;
 

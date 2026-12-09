@@ -10,6 +10,7 @@ const staticRoutes: Array<{
   priority: number;
 }> = [
   { path: "/", changeFrequency: "daily", priority: 1 },
+  { path: "/about", changeFrequency: "monthly", priority: 0.5 },
   { path: "/makes", changeFrequency: "weekly", priority: 0.85 },
   { path: "/meets", changeFrequency: "daily", priority: 0.8 },
   { path: "/clubs", changeFrequency: "daily", priority: 0.75 },
