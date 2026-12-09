@@ -148,8 +148,14 @@
 .commerce-tiers > li + li { border-top: 1px solid var(--home-line); }
 .commerce-tiers h3 { font-size: 1.42rem; font-weight: 710; }
 .commerce-tiers p, .commerce-tiers ul { color: var(--home-muted); }
-.commerce-tiers ul { margin: 0; padding: 0 0 .5rem 1.15rem; }
-.commerce-tiers ul li { margin: .34rem 0; }
+.commerce-tiers ul { margin: 0; padding: 0 0 .5rem; list-style: none; }
+.commerce-tiers ul li { display: flex; gap: .5rem; margin: .34rem 0; }
+.commerce-tiers ul li span { color: #ff8993; font-weight: 750; }
+.commerce-plan-price { align-content: end; margin-top: auto; }
+.commerce-plan-price strong { color: #fff; font-size: clamp(1.8rem, 3vw, 2.5rem); }
+.commerce-tiers .commerce-plan-rate { color: #fff; font-size: .9rem; }
+.commerce-pricing-note { color: var(--home-muted); }
+.commerce-pricing-note a { color: #fff; text-decoration: underline; text-underline-offset: .2em; }
 .commerce-tiers .home-button { margin-top: auto; }
 .commerce-api-workbench { grid-template-columns: minmax(0,1fr); }
 .commerce-api-workbench form > p { padding-block: .33rem; }
@@ -173,9 +179,10 @@
   .commerce-graph > li + li::before { top: 50%; left: -.5rem; width: .5rem; height: 1px; }
   .commerce-knowledge { grid-template-columns: repeat(4,minmax(0,1fr)); }
   .commerce-knowledge > li:nth-child(5)::before { content: none; }
-  .commerce-tiers { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .commerce-tiers { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .commerce-tiers > li { padding: 1.3rem .95rem; }
-  .commerce-tiers > li + li { border-top: 0; border-left: 1px solid var(--home-line); }
+  .commerce-tiers > li:nth-child(even) { border-left: 1px solid var(--home-line); }
+  .commerce-tiers > li:nth-child(2) { border-top: 0; }
 }
 @media (min-width: 800px) {
   .commerce-diagram-split { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); }
@@ -185,6 +192,8 @@
 @media (min-width: 1060px) {
   .commerce-knowledge { grid-template-columns: repeat(7,minmax(0,1fr)); }
   .commerce-knowledge > li:nth-child(5)::before { content: ""; }
+  .commerce-tiers { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .commerce-tiers > li + li { border-top: 0; border-left: 1px solid var(--home-line); }
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {

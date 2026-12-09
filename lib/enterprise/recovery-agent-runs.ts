@@ -11,6 +11,8 @@ import { isCurrentAdmin } from "@/lib/auth/current-user";
 import { aiAllowance, aiDay, aiQuotaBlock, recoveryAiLimits, type AiAllowance } from "@/modules/demand-recovery/domain/recovery-ai-quota";
 import { persistRecoveryCases } from "@/lib/enterprise/recovery-cases";
 import { admittedPartsShadowRate, expireInterruptedPartsRuns, settlePartsShadowUsage } from "./parts-shadow-settlement";
+import { recordAgentMeterEvent, sendAgentMeterEvent } from "./agent-billing-meter";
+import { agentStripeConfig } from "./agent-billing-stripe";
 import { reserveProviderCall } from "./recovery-provider-ledger";
 import { configuredGroqModel, interpretRecoveryRequest, RecoveryAgentProviderError, type ProviderUsage } from "@/lib/enterprise/recovery-agent-provider";
 import { previewPartnerImport } from "@/modules/demand-recovery/domain/partner-import";
@@ -376,16 +378,20 @@ async function reserveRun(input: RecoveryRunInput & { inputHash: string; source:
 }
 
 async function finishRun(run: { id: string; shadowRateVersion: string | null }, input: RecoveryRunInput, data: Prisma.EnterpriseRecoveryAgentRunUncheckedUpdateInput, usageKnown: boolean) {
-  if (!run.shadowRateVersion) return prisma.enterpriseRecoveryAgentRun.update({ where: { id: run.id }, data, select: runSelect });
+  const mayMeter = Boolean(input.turn && usageKnown && data.status === "COMPLETED" && agentStripeConfig());
+  if (!run.shadowRateVersion && !mayMeter) return prisma.enterpriseRecoveryAgentRun.update({ where: { id: run.id }, data, select: runSelect });
   const write = async (tx: Prisma.TransactionClient) => {
     const changed = await tx.enterpriseRecoveryAgentRun.updateMany({
       where: { id: run.id, status: { in: ACTIVE_STATUSES } }, data,
     });
     const saved = await tx.enterpriseRecoveryAgentRun.findUniqueOrThrow({ where: { id: run.id }, select: runSelect });
-    if (changed.count) await settlePartsShadowUsage(tx, saved, input, usageKnown);
-    return saved;
+    if (changed.count && run.shadowRateVersion) await settlePartsShadowUsage(tx, saved, input, usageKnown);
+    const queued = Boolean(changed.count && mayMeter && await recordAgentMeterEvent(tx, saved));
+    return { saved, queued };
   };
-  return prisma.$transaction(write);
+  const { saved, queued } = await prisma.$transaction(write);
+  if (queued) await sendAgentMeterEvent(run.id);
+  return saved;
 }
 
 export function settleUsage(usage: ProviderUsage | undefined, reservation: number) {
@@ -418,10 +424,11 @@ function costUsage(inputTokens: number | null, outputTokens: number | null) {
 function fingerprint(value: unknown) { return crypto.createHash("sha256").update(JSON.stringify(value)).digest("hex"); }
 function optionalNonNegative(raw: string | undefined) { const value = Number(raw); return raw && Number.isFinite(value) && value >= 0 ? value : null; }
 function isRecord(value: unknown): value is Record<string, unknown> { return Boolean(value && typeof value === "object" && !Array.isArray(value)); }
-const runSelect = { id: true, shadowRateVersion: true, actorCredentialId: true, organizationId: true, recoveryCaseId: true, parentRunId: true, conversationId: true, idempotencyKey: true, inputHash: true, status: true, provider: true, model: true, interpretation: true, result: true, promptTokens: true, completionTokens: true, totalTokens: true, reservedTokens: true, providerRequests: true, durationMs: true, providerRateLimit: true, toolCalls: true, estimatedCostMicros: true, retryAt: true, cancelRequestedAt: true, completedAt: true, lastErrorCode: true, createdAt: true, updatedAt: true } as const;
+const runSelect = { id: true, shadowRateVersion: true, actorCredentialId: true, siteAdminRun: true, organizationId: true, recoveryCaseId: true, parentRunId: true, conversationId: true, idempotencyKey: true, inputHash: true, status: true, provider: true, model: true, interpretation: true, result: true, promptTokens: true, completionTokens: true, totalTokens: true, reservedTokens: true, providerRequests: true, durationMs: true, providerRateLimit: true, toolCalls: true, estimatedCostMicros: true, retryAt: true, cancelRequestedAt: true, completedAt: true, lastErrorCode: true, createdAt: true, updatedAt: true } as const;
 
-function publicRun({ shadowRateVersion: _rate, actorCredentialId: _credential, ...run }: Prisma.EnterpriseRecoveryAgentRunGetPayload<{ select: typeof runSelect }>) {
+function publicRun({ shadowRateVersion: _rate, actorCredentialId: _credential, siteAdminRun: _admin, ...run }: Prisma.EnterpriseRecoveryAgentRunGetPayload<{ select: typeof runSelect }>) {
   void _rate;
   void _credential;
+  void _admin;
   return run;
 }

@@ -481,9 +481,12 @@ function requireManufacturer(principal: EnterprisePrincipal, slug: string) {
 }
 
 function requireCompanyProviderApproval(classification: string, organizationId: string) {
-  if (classification !== "CUSTOMER") return;
-  const approved = process.env.RECOVERY_AI_COMPANY_PROVIDER_ORGANIZATIONS?.split(",").map((item) => item.trim()) ?? [];
-  if (process.env.RECOVERY_AI_ALLOW_COMPANY_PROVIDER !== "true" || !approved.includes(organizationId)) {
+  if (classification === "CUSTOMER" && !isCompanyProviderApproved(organizationId)) {
     throw new RecoveryAgentRunError("COMPANY_PROVIDER_NOT_APPROVED", 422);
   }
+}
+
+export function isCompanyProviderApproved(organizationId: string) {
+  const approved = process.env.RECOVERY_AI_COMPANY_PROVIDER_ORGANIZATIONS?.split(",").map((item) => item.trim()) ?? [];
+  return process.env.RECOVERY_AI_ALLOW_COMPANY_PROVIDER === "true" && approved.includes(organizationId);
 }

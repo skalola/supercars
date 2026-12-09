@@ -603,6 +603,7 @@ type StripeWebhookEvent = {
         supercarDashOrganizationId?: string;
         supercarDashEnvironment?: string;
         supercarDashPlanCode?: string;
+        supercarDashAgentBilling?: string;
       };
     };
   };
