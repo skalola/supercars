@@ -8921,7 +8921,7 @@ canvas {
 
 .site-footer-links {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
 }
 
@@ -8967,7 +8967,6 @@ canvas {
 @media (width < 550px) {
   .site-footer-layout { text-align: center; }
   .site-footer-links a { margin-inline: auto; }
-  .site-footer-links > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .site-footer-bottom { flex-direction: column; align-items: center; }
 }
 
