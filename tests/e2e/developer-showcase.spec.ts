@@ -483,6 +483,7 @@ test("an enterprise pilot signup opens a workspace with private usage and plan c
     await plans.getByRole("button", { name: "Choose Better" }).click();
     await expect(plans.getByRole("alert")).toHaveText("Online checkout is currently unavailable.");
     await expect(page).toHaveURL(/\/developers#pricing$/);
+    await plans.getByRole("dialog", { name: "Checkout unavailable" }).getByRole("button", { name: "Close" }).click();
     await plans.getByRole("link", { name: "try the API sandbox" }).click();
     await expect(page).toHaveURL(/\/login\?/);
     await page.getByRole("textbox", { name: "Username", exact: true }).fill("pilot" + id.slice(0, 10));
@@ -558,6 +559,7 @@ test("an enterprise pilot signup opens a workspace with private usage and plan c
     await page.getByRole("button", { name: "Choose Better" }).click();
     await expect(page.locator("#plans").getByRole("alert")).toHaveText("Online checkout is currently unavailable.");
     await expect(page).toHaveURL(/\/developers\/billing\?view=plans$/);
+    await page.getByRole("dialog", { name: "Checkout unavailable" }).getByRole("button", { name: "Close" }).click();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: info.outputPath("usage-billing-mobile.png"), fullPage: true, animations: "disabled" });

@@ -5,7 +5,7 @@ import test from "node:test";
 import { prisma } from "@/lib/prisma";
 import { getAgentBillingAccount, getAgentUsage, openAgentBillingPortal, scheduleAgentUpgrade, startAgentCheckout } from "@/lib/enterprise/agent-billing";
 import { deliverAgentMeterEvent, recordAgentMeterEvent } from "@/lib/enterprise/agent-billing-meter";
-import { agentCheckoutEnabled, type AgentStripeSubscription } from "@/lib/enterprise/agent-billing-stripe";
+import { agentCheckoutEnabled, agentCheckoutPublishableKey, type AgentStripeSubscription } from "@/lib/enterprise/agent-billing-stripe";
 import { reconcileEnterpriseBillingEvent } from "@/lib/enterprise/enterprise-billing-reconciliation";
 import { agentPilotPlans } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
 
@@ -17,7 +17,8 @@ test("Checkout, webhook, eligible metering, account access and renewal upgrade s
   process.env.DATABASE_URL = database;
   Object.assign(process.env, {
     AGENT_BILLING_ENABLED: "true", STRIPE_SECRET_KEY: "sk_test_fixture", AGENT_STRIPE_METER_ID: "mtr_fixture",
-    AGENT_STRIPE_METER_EVENT: "agent_fixture", AGENT_STRIPE_PORTAL_CONFIGURATION_ID: "bpc_fixture", CRON_SECRET: "fixture",
+    STRIPE_PUBLISHABLE_KEY: "pk_live_fixture", AGENT_STRIPE_METER_EVENT: "agent_fixture",
+    AGENT_STRIPE_PORTAL_CONFIGURATION_ID: "bpc_fixture", CRON_SECRET: "fixture",
   });
   const prices = new Map<string, { type: string; cents: number }>(agentPilotPlans.flatMap((plan) => {
     const name = plan.id.toUpperCase();
@@ -28,6 +29,9 @@ test("Checkout, webhook, eligible metering, account access and renewal upgrade s
     return [[base, { type: "licensed", cents: plan.monthlyFeeUsd * 100 }], [usage, { type: "metered", cents: plan.tokenRateCentsPerMillion / 1_000_000 }]] as const;
   }));
   assert.equal(agentCheckoutEnabled(), true);
+  assert.equal(agentCheckoutPublishableKey(), null);
+  process.env.STRIPE_PUBLISHABLE_KEY = "pk_test_fixture";
+  assert.equal(agentCheckoutPublishableKey(), "pk_test_fixture");
   const buyer = await prisma.user.create({ data: { email: `stripe-${randomUUID()}@example.test` }, select: { id: true, email: true } });
   const other = await prisma.user.create({ data: { email: `other-${randomUUID()}@example.test` }, select: { id: true } });
   assert.ok(buyer.email);
@@ -45,8 +49,11 @@ test("Checkout, webhook, eligible metering, account access and renewal upgrade s
   const schedule = { id: "sub_sched_fixture", phases: [{ start_date: start }] };
   let checkoutCount = 0;
   let meterCount = 0;
-  type CheckoutFixture = { id: string; status: string; url: string; subscription: string | null; metadata: { agent_plan: string } };
-  let checkout: CheckoutFixture | null = null;
+  type CheckoutFixture = { id: string; status: string; client_secret: string | null; subscription: string | null; metadata: { agent_plan: string } };
+  let checkout: CheckoutFixture | null = {
+    id: "cs_test_hosted", status: "open", client_secret: null, subscription: null, metadata: { agent_plan: "good" },
+  };
+  let hostedSessionExpired = false;
   let incorrectPrice = false;
   t.mock.method(globalThis, "fetch", async (input: URL | string, init?: RequestInit) => {
     const url = new URL(input);
@@ -65,14 +72,22 @@ test("Checkout, webhook, eligible metering, account access and renewal upgrade s
     });
     if (url.pathname === "/v1/customers") return Response.json({ id: "cus_agent_fixture" });
     if (url.pathname === "/v1/checkout/sessions" && !body) return Response.json({ data: checkout ? [checkout] : [] });
+    if (url.pathname === "/v1/checkout/sessions/cs_test_hosted/expire" && body) {
+      hostedSessionExpired = true;
+      return Response.json({ status: "expired" });
+    }
     if (url.pathname === "/v1/checkout/sessions" && body) {
       checkoutCount++;
       assert.equal(body.get("mode"), "subscription");
+      assert.equal(body.get("ui_mode"), "embedded_page");
+      assert.equal(body.get("redirect_on_completion"), "if_required");
+      assert.equal(body.get("return_url"), "https://developers.supercardash.com/billing?status=checkout-return");
+      assert.equal(body.has("success_url") || body.has("cancel_url"), false);
       assert.equal(body.get("line_items[0][price]"), "price_goodbase");
       assert.equal(body.get("line_items[1][price]"), "price_goodtokens");
       assert.equal(body.has("line_items[1][quantity]"), false);
       assert.equal(body.get("subscription_data[metadata][supercarDashAgentBilling]"), "1");
-      checkout = { id: "cs_test_fixture", status: "open", url: "https://checkout.stripe.com/c/pay/cs_test_fixture", subscription: null, metadata: { agent_plan: "good" } };
+      checkout = { id: "cs_test_fixture", status: "open", client_secret: "cs_test_fixture_secret_stub", subscription: null, metadata: { agent_plan: "good" } };
       return Response.json(checkout);
     }
     if (url.pathname === "/v1/subscriptions/sub_agent_fixture") return Response.json(subscription);
@@ -97,11 +112,13 @@ test("Checkout, webhook, eligible metering, account access and renewal upgrade s
     }
     assert.fail("Unexpected fixture request: " + url.pathname);
   });
-  const back = new URL("https://developers.supercardash.com/billing");
+  const back = new URL("https://developers.supercardash.com/billing?status=checkout-return");
   incorrectPrice = true;
   await assert.rejects(startAgentCheckout(user, good, back), /do not match/);
   incorrectPrice = false;
   const [first, retry] = await Promise.all([startAgentCheckout(user, good, back), startAgentCheckout(user, good, back)]);
+  assert.ok(hostedSessionExpired);
+  assert.equal(first, "cs_test_fixture_secret_stub");
   assert.equal(first, retry);
   assert.equal(checkoutCount, 1);
   const account = await getAgentBillingAccount(user.id);

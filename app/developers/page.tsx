@@ -8,7 +8,7 @@ import { Benchmarks } from "@/components/developers/homepage/Benchmarks";
 import { PlaygroundDisclosure } from "@/components/developers/homepage/PlaygroundDisclosure";
 import { contactEmail } from "./homepage-config";
 import { agentPilotPlans, agentTokenRate, enterprisePilotPath, findAgentPilotPlan, freeAssistantHref } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
-import { AgentCheckoutButton } from "@/components/enterprise-billing/AgentCheckoutButton";
+import { AgentCheckoutButton, AgentCheckoutSelection } from "@/components/enterprise-billing/AgentCheckoutButton";
 import { PlanFeatures } from "@/components/enterprise-billing/PlanFeatures";
 import { startEnterpriseWorkspace } from "./plans/start-workspace";
 
@@ -172,24 +172,26 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
             <div className="home-container home-section">
               <span id="enterprise-plans" className="home-anchor" />
               <header className="home-section-heading"><p className="home-overline">API and pricing</p><h2>From parts finding to repair intelligence</h2><p>Start with the free assistant or choose a paid workspace with a monthly base fee and usage-based token billing.</p></header>
-              <ol className="commerce-tiers" aria-label="Assistant and workspace plans">
-                <li>
-                  <h3>Free</h3><p>For drivers and enthusiasts.</p>
-                  <p className="commerce-plan-price"><strong>$0</strong></p>
-                  <p className="commerce-plan-rate">Free consumer assistant</p>
-                  <PlanFeatures items={["Automotive questions and troubleshooting", "Maintenance and repair guidance"]} />
-                  <a className="home-button home-secondary" href={freeAssistantHref} data-cta="pricing_free_assistant">Open free assistant</a>
-                </li>
-                {agentPilotPlans.map((tier) => (
-                  <li key={tier.id}>
-                    <h3>{tier.name}</h3><p>{tier.description}</p>
-                    <p className="commerce-plan-price"><strong>${tier.monthlyFeeUsd}</strong> / month</p>
-                    <p className="commerce-plan-rate">+ {agentTokenRate(tier)} / 1M tokens</p>
-                    <PlanFeatures items={tier.features} />
-                    <AgentCheckoutButton plan={{ id: tier.id, name: tier.name }} className={`home-button ${tier.id === "better" ? "home-primary" : "home-secondary"}`} cta={`pricing_${tier.id}`} />
+              <AgentCheckoutSelection>
+                <ol className="commerce-tiers" aria-label="Assistant and workspace plans">
+                  <li>
+                    <h3>Free</h3><p>For drivers and enthusiasts.</p>
+                    <p className="commerce-plan-price"><strong>$0</strong></p>
+                    <p className="commerce-plan-rate">Free consumer assistant</p>
+                    <PlanFeatures items={["Automotive questions and troubleshooting", "Maintenance and repair guidance"]} />
+                    <a className="home-button home-secondary" href={freeAssistantHref} data-cta="pricing_free_assistant">Open free assistant</a>
                   </li>
-                ))}
-              </ol>
+                  {agentPilotPlans.map((tier) => (
+                    <li key={tier.id}>
+                      <h3>{tier.name}</h3><p>{tier.description}</p>
+                      <p className="commerce-plan-price"><strong>${tier.monthlyFeeUsd}</strong> / month</p>
+                      <p className="commerce-plan-rate">+ {agentTokenRate(tier)} / 1M tokens</p>
+                      <PlanFeatures items={tier.features} />
+                      <AgentCheckoutButton plan={{ id: tier.id, name: tier.name }} className={`home-button ${tier.id === "better" ? "home-primary" : "home-secondary"}`} cta={`pricing_${tier.id}`} />
+                    </li>
+                  ))}
+                </ol>
+              </AgentCheckoutSelection>
               <p className="commerce-pricing-note">Every paid workspace includes catalog uploads, itemized token usage, and API sandbox access.</p>
               <p className="commerce-pricing-note"><a href="#pilot" data-pilot="api" data-cta="pricing_production_api">Request API access</a> or <a href={signupHref} data-cta="pricing_sandbox">try the API sandbox</a>.</p>
               <Suspense><SandboxSignup searchParams={searchParams} signedIn={signedIn} /></Suspense>

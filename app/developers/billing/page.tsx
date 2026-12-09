@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { auth } from "@/auth";
 import { PartsBillingSummary } from "@/components/enterprise-billing/PartsBillingSummary";
-import { AgentCheckoutButton } from "@/components/enterprise-billing/AgentCheckoutButton";
+import { AgentCheckoutButton, AgentCheckoutSelection } from "@/components/enterprise-billing/AgentCheckoutButton";
 import { PlanFeatures } from "@/components/enterprise-billing/PlanFeatures";
 import reportStyles from "@/components/enterprise-billing/PartsBilling.module.css";
 import { BillingUsage } from "./BillingUsage";
@@ -144,18 +144,20 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
               <p className={styles.muted}>Monthly base fee plus token usage. Upgrades take effect at renewal.</p>
             </div>
           </div>
-          <div className={styles.plans}>
-            {agentPilotPlans.map((tier) => <article key={tier.id} className={styles.planCard} data-selected={selected?.id === tier.id || undefined}>
-              <h3>{tier.name}</h3>
-              <p className={styles.price}><strong>${tier.monthlyFeeUsd}</strong><span> / month</span></p>
-              <p className={styles.muted}>+ {agentTokenRate(tier)} / 1M tokens</p>
-              <PlanFeatures items={tier.features} />
-              {plan?.id === tier.id && <span className={styles.muted}>Current plan</span>}
-              {!pending && <AgentCheckoutButton plan={{ id: tier.id, name: tier.name }} className={styles.outline} cta={`billing_select_${tier.id}`} />}
-              {active && plan && tier.monthlyFeeUsd > plan.monthlyFeeUsd && !subscription?.cancelAtPeriodEnd &&
-                <Link className={styles.outline} href={agentBillingPath(tier)} data-cta={`billing_select_${tier.id}`}>Upgrade to {tier.name}</Link>}
-            </article>)}
-          </div>
+          <AgentCheckoutSelection>
+            <div className={styles.plans}>
+              {agentPilotPlans.map((tier) => <article key={tier.id} className={styles.planCard} data-selected={selected?.id === tier.id || undefined}>
+                <h3>{tier.name}</h3>
+                <p className={styles.price}><strong>${tier.monthlyFeeUsd}</strong><span> / month</span></p>
+                <p className={styles.muted}>+ {agentTokenRate(tier)} / 1M tokens</p>
+                <PlanFeatures items={tier.features} />
+                {plan?.id === tier.id && <span className={styles.muted}>Current plan</span>}
+                {!pending && <AgentCheckoutButton plan={{ id: tier.id, name: tier.name }} className={styles.outline} cta={`billing_select_${tier.id}`} />}
+                {active && plan && tier.monthlyFeeUsd > plan.monthlyFeeUsd && !subscription?.cancelAtPeriodEnd &&
+                  <Link className={styles.outline} href={agentBillingPath(tier)} data-cta={`billing_select_${tier.id}`}>Upgrade to {tier.name}</Link>}
+              </article>)}
+            </div>
+          </AgentCheckoutSelection>
           {upgrade && <div className={styles.upgrade}>
             <h3>Upgrade to {upgrade.name}</h3>
             <p>${upgrade.monthlyFeeUsd}/month + {agentTokenRate(upgrade)} per million tokens. Your existing rates apply through the current period.</p>

@@ -61,7 +61,7 @@ export async function getAgentUsage(userId: string, account: Awaited<ReturnType<
     total: runs.reduce((sum, run) => sum + run.total, 0), billed: metered[0]?.total ?? 0 };
 }
 
-type Checkout = { id: string; status: string; url: string | null; subscription: string | null; metadata?: { agent_plan?: string } };
+type Checkout = { id: string; status: string; client_secret: string | null; subscription: string | null; metadata?: { agent_plan?: string } };
 
 export async function startAgentCheckout(user: { id: string; email: string }, plan: AgentPilotPlan, returnUrl: URL) {
   const config = agentStripeConfig();
@@ -93,16 +93,13 @@ export async function startAgentCheckout(user: { id: string; email: string }, pl
     const previous = sessions.data.find((entry) => entry.metadata?.agent_plan);
     if (previous?.status === "complete" && previous.subscription !== current?.providerSubscriptionId) return null;
     if (previous?.status === "open") {
-      if (previous.metadata?.agent_plan === plan.id && previous.url) return previous.url;
+      if (previous.metadata?.agent_plan === plan.id && previous.client_secret) return previous.client_secret;
       await stripeAgentRequest("/checkout/sessions/" + encodeURIComponent(previous.id) + "/expire", new URLSearchParams());
     }
 
-    const success = new URL(returnUrl);
-    success.search = "?status=checkout-return";
-    const cancel = new URL(returnUrl);
-    cancel.searchParams.set("plan", plan.id);
     const body = new URLSearchParams({
-      customer, mode: "subscription", success_url: success.href, cancel_url: cancel.href,
+      customer, mode: "subscription", ui_mode: "embedded_page", return_url: returnUrl.href,
+      redirect_on_completion: "if_required",
       "line_items[0][price]": prices.base, "line_items[0][quantity]": "1", "line_items[1][price]": prices.usage,
       "metadata[agent_plan]": plan.id, "subscription_data[billing_mode][type]": "flexible",
       [`subscription_data[metadata][${agentBillingMetadata}]`]: "1",
@@ -110,9 +107,9 @@ export async function startAgentCheckout(user: { id: string; email: string }, pl
       "subscription_data[metadata][supercarDashEnvironment]": config.mode,
     });
     const session = await stripeAgentRequest<Checkout>("/checkout/sessions", body,
-      `agent-checkout-${checkoutKey}-${plan.id}-${previous?.id ?? "first"}-${Math.floor(Date.now() / 86_400_000)}`);
-    if (!session.url) throw new Error("Stripe did not return a Checkout URL.");
-    return session.url;
+      `agent-embedded-checkout-${checkoutKey}-${plan.id}-${previous?.id ?? "first"}-${Math.floor(Date.now() / 86_400_000)}`);
+    if (!session.client_secret) throw new Error("Stripe did not return an embedded Checkout session secret.");
+    return session.client_secret;
   }, { timeout: 24_000 });
 }
 
