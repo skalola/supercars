@@ -1,9 +1,9 @@
 import Image from "next/image";
 import { loginHref } from "@/lib/auth/return-to";
-import { SITE_URL } from "@/lib/seo";
 import { Suspense } from "react";
 import { auth } from "@/auth";
 import { HomeInteractions } from "@/components/developers/homepage/HomeInteractions";
+import { DeveloperAccountLink } from "@/components/developers/homepage/DeveloperAccountLink";
 import { FitmentTrace } from "@/components/developers/homepage/FitmentTrace";
 import { UseCases } from "@/components/developers/homepage/UseCases";
 import { Benchmarks } from "@/components/developers/homepage/Benchmarks";
@@ -68,7 +68,6 @@ async function Playground({ searchParams }: { searchParams: Search }) {
 
 export default async function DeveloperLandingPage({ searchParams }: { searchParams: Search }) {
   const signedIn = Boolean((await auth())?.user?.id);
-  const workspaceHref = signedIn ? "/developers/console" : loginHref("/developers/console");
   const sandboxPath = enterprisePilotPath(findAgentPilotPlan("good"));
   const signupHref = signedIn ? sandboxPath : loginHref(sandboxPath, true);
   return (
@@ -90,7 +89,7 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
             <a href="#pricing" data-cta="nav_pricing">Pricing</a>
           </nav>
           <div className="home-account">
-            <a href={workspaceHref} data-cta={signedIn ? "header_workspace" : "header_sign_in"}>{signedIn ? "Workspace" : "Sign in"}</a>
+            <DeveloperAccountLink signedIn={signedIn} placement="header" />
             <a href="#pilot" className="home-button home-primary" data-pilot="" data-cta="header_pilot">Request pilot</a>
           </div>
         </div>
@@ -228,7 +227,7 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
               </div>
             ))}
           </nav>
-          <div className="home-footer-bottom"><span>© {new Date().getFullYear()} Smartware Labs d/b/a SupercarDash</span><a href={workspaceHref} data-cta={signedIn ? "footer_workspace" : "footer_sign_in"}>{signedIn ? "Workspace" : "Sign in"}</a></div>
+          <div className="home-footer-bottom"><span>© {new Date().getFullYear()} Smartware Labs d/b/a SupercarDash</span><DeveloperAccountLink signedIn={signedIn} placement="footer" /></div>
         </div>
       </footer>
     </HomeInteractions>

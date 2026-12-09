@@ -13,10 +13,6 @@ import {
 
 export function SiteHeaderSession() {
   const segment = useSelectedLayoutSegment();
-  return segment === "developers" ? null : <SessionHeader />;
-}
-
-function SessionHeader() {
   const navigation = useNavigationSession();
   const pathname = usePathname();
   const previousPath = useRef(pathname);
@@ -29,7 +25,7 @@ function SessionHeader() {
     let focusTimeout: number | undefined;
     const checkWhenVisible = () => {
       if (document.visibilityState !== "visible") return;
-      // Shared login cookies cross maker subdomains; localStorage signals do not.
+      // Shared login cookies cross subdomains; localStorage signals do not.
       // Merge the paired focus/visibility events, then check the actual cookie
       // even when this origin still has a fresh display hint. No polling.
       window.clearTimeout(focusTimeout);
@@ -38,12 +34,17 @@ function SessionHeader() {
         void refreshNavigationSession({ force: true });
       }, 150);
     };
+    const checkWhenRestored = (event: PageTransitionEvent) => {
+      if (event.persisted) checkWhenVisible();
+    };
     window.addEventListener("focus", checkWhenVisible);
+    window.addEventListener("pageshow", checkWhenRestored);
     document.addEventListener("visibilitychange", checkWhenVisible);
     return () => {
       window.clearTimeout(focusTimeout);
       stopListening();
       window.removeEventListener("focus", checkWhenVisible);
+      window.removeEventListener("pageshow", checkWhenRestored);
       document.removeEventListener("visibilitychange", checkWhenVisible);
     };
   }, []);
@@ -57,5 +58,5 @@ function SessionHeader() {
     void refreshNavigationSession({ force: sessionActionFinished });
   }, [pathname]);
 
-  return <SiteHeader {...(navigation ?? signedOutSessionNavigation)} />;
+  return segment === "developers" ? null : <SiteHeader {...(navigation ?? signedOutSessionNavigation)} />;
 }

@@ -138,6 +138,28 @@ test("an existing account can resume a developer deep link without signing in ag
   await expect(page.getByRole("button", { name: "Open my pilot workspace" })).toBeVisible();
 });
 
+test("an open developer page refreshes its account link when the shared session changes", async ({ page, context }) => {
+  // A different subdomain shares the cookie, but its storage events never arrive here.
+  await page.addInitScript(() => window.addEventListener("storage", (event) => event.stopImmediatePropagation()));
+  const initialCheck = page.waitForResponse((response) => new URL(response.url()).pathname === "/api/account/navigation");
+  await page.goto("/developers");
+  await initialCheck;
+  const account = page.locator(".home-account");
+  await expect(account.getByRole("link", { name: "Sign in", exact: true })).toBeVisible();
+
+  const mainSite = await context.newPage();
+  await mainSite.goto("/login");
+  await mainSite.getByRole("textbox", { name: "Username or email" }).fill(USERS.member.email);
+  await mainSite.getByLabel("Password", { exact: true }).fill(PASSWORD);
+  await mainSite.getByRole("button", { name: "Sign in", exact: true }).click();
+  await expect(mainSite).toHaveURL(/\/garage(?:\/|$)/);
+
+  await page.bringToFront();
+  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await expect(account.getByRole("link", { name: "Workspace", exact: true })).toBeVisible();
+  await expect(account.getByRole("link", { name: "Sign in", exact: true })).toHaveCount(0);
+});
+
 test("an authenticated retailer resolves a clarification in the same workspace and opens the evidence", async ({
   page,
 }, info) => {
