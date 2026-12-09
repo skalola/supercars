@@ -2,7 +2,6 @@
 
 import { useSelectedLayoutSegment } from "next/navigation";
 import { useNavigationSession } from "@/components/site/use-navigation-session";
-import { loginHref } from "@/lib/auth/return-to";
 import { DEVELOPER_ORIGIN, getCanonicalDeveloperPath, isDeveloperPath } from "@/lib/developer-host";
 import { SITE_CONTACT_EMAIL, SITE_URL } from "@/lib/seo";
 
@@ -49,15 +48,8 @@ function footerHref(href: string, developer: boolean, segment: string | null) {
 
 function FooterAccount({ workspaceHref }: { workspaceHref: string }) {
   const session = useNavigationSession();
-  if (!session) return null;
-  return (
-    <a
-      href={session.isSignedIn ? workspaceHref : loginHref(workspacePath)}
-      data-cta={session.isSignedIn ? "footer_workspace" : "footer_sign_in"}
-    >
-      {session.isSignedIn ? "Workspace" : "Sign in"}
-    </a>
-  );
+  if (!session?.isSignedIn) return null;
+  return <a href={workspaceHref} data-cta="footer_workspace">Workspace</a>;
 }
 
 export function SiteFooter({ year, developer = false }: { year: number; developer?: boolean }) {
