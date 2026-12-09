@@ -688,3 +688,37 @@
 @media (prefers-reduced-motion: reduce) {
   .unified-agent-main .agent-replay-conversation ol { height: auto; }
 }
+
+.full-agent-hero { padding: clamp(1.15rem, 3.5vw, 3rem) 0; }
+.full-agent-hero > header { max-width: 74rem; margin-bottom: 1.5rem; }
+.full-agent-hero > header h1 { max-width: none; font-size: clamp(2rem, 4.35vw, 4.4rem); }
+.full-agent-hero > header .home-lede { margin-bottom: 0; }
+.full-agent-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .65rem 1rem; margin-bottom: 1rem; }
+.full-agent-header h2 { margin: 0; font-size: clamp(1.15rem, 2vw, 1.65rem); }
+.full-agent-header label { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; color: var(--home-muted); font-size: .85rem; }
+.full-agent-header select { min-height: 40px; padding: .35rem .5rem; background: #1d2734; color: #fff; border: 1px solid #63758b; border-radius: .4rem; font: inherit; }
+.full-agent-hero .agent-replay-conversation ol { min-height: 5.6rem; height: auto; max-height: 13rem; }
+.full-agent-hero .agent-inline-result { margin-top: .85rem; }
+.agent-vehicle-passport { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+.agent-vehicle-passport img { width: 100%; height: 100%; max-height: 12rem; object-fit: cover; border-radius: .55rem; }
+.agent-next-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.agent-repair-title { display: flex; align-items: center; gap: .65rem; margin: 0; }
+.agent-repair-title svg { width: 2.2rem; stroke: var(--home-accent); fill: none; }
+.agent-cart-lines li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem .75rem; }
+.agent-cart-lines li div { grid-column: 1 / -1; }
+.agent-cart-lines li small { display: block; color: var(--home-muted); }
+@media (min-width: 690px) {
+  .agent-vehicle-passport { grid-template-columns: minmax(0, .34fr) minmax(0, .66fr); }
+  .agent-cart-lines li { grid-template-columns: minmax(0, 1fr) minmax(0, .6fr) auto; }
+  .agent-cart-lines li div { grid-column: auto; }
+}
+@media (min-width: 980px) {
+  .full-agent-hero .unified-agent-shell { grid-template-columns: minmax(9rem, 16%) minmax(0, 1fr); }
+}
+.full-agent-hero .agent-replay-heading > strong { color: #fff; font-size: 1.05rem; }
+@media (max-width: 779px) {
+  .full-agent-hero .unified-agent-nav { scrollbar-color: #76889f #111922; }
+}
+@media (max-width: 689px) {
+  .agent-vehicle-passport img { max-height: 8.5rem; }
+}

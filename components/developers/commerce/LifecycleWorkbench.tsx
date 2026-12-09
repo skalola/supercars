@@ -1,24 +1,23 @@
 "use client";
 
 import { useEffect, useState, type KeyboardEvent, type MouseEvent } from "react";
-import { AgentPlayback, AgentProductScene } from "./AgentConversation";
+import { AgentPlayback, AgentProductScene, businessContexts, type BusinessContext } from "./AgentConversation";
 import {
   BookingAgentScene, EmbeddedAgentReplay, HistoryReplay, MaintenanceReplay, PartsAgentScene,
-  ProductReplay, RepairReplay, VehicleReplay, WorkspaceOverview,
+  ProductReplay, RepairReplay, VehicleReplay,
 } from "./ProductReplay";
 
 const experiences = [
-  { label: "Overview", id: "integration", title: "The complete journey", copy: "Follow one vehicle from service history to a shop review draft." },
-  { label: "Vehicle", id: "product", title: "Know the car beyond the VIN.", copy: "Use the factory record and documented work to establish what’s installed." },
-  { label: "Maintenance", id: "capabilities", title: "Turn vehicle history into service opportunities.", copy: "Review completed work and the next applicable service." },
-  { label: "Repair", id: "repair", title: "Understand the complete repair.", copy: "Turn a technician-confirmed finding into a complete job." },
-  { label: "Parts & Cart", id: "verification", title: "Find the right parts. Build the complete cart.", copy: "Check the installed configuration before preparing a basket." },
-  { label: "Booking", id: "ecosystem", title: "From conversation to service bay.", copy: "Carry the vehicle, parts and job into a shop review draft." },
-  { label: "History", id: "brain", title: "Every service becomes part of the car.", copy: "Use signed-off work to inform the next decision." },
-  { label: "Integration", id: "agent-integration", title: "Your business. Our intelligence.", copy: "See the same agent inside a retailer or service-shop experience." },
+  { label: "Vehicle", id: "product", title: "Know the car beyond the VIN." },
+  { label: "Maintenance", id: "capabilities", title: "Turn vehicle history into service opportunities." },
+  { label: "Repair", id: "repair", title: "Understand the complete repair." },
+  { label: "Parts", id: "verification", title: "Find the right parts. Build the complete cart." },
+  { label: "Booking", id: "ecosystem", title: "From conversation to service bay." },
+  { label: "History", id: "brain", title: "Every service becomes part of the car." },
+  { label: "Integration", id: "agent-integration", title: "Your business. Our intelligence." },
 ] as const;
 
-const aliases: Record<string, string> = { configuration: "product", adaptive: "verification", "job-basket": "verification" };
+const aliases: Record<string, string> = { integration: "product", configuration: "product", adaptive: "verification", "job-basket": "verification" };
 
 function readExperience(hash: string) {
   const id = hash.slice(1);
@@ -27,7 +26,6 @@ function readExperience(hash: string) {
 }
 
 const panels = [
-  <AgentProductScene key="overview" scene="hero"><WorkspaceOverview /></AgentProductScene>,
   <AgentProductScene key="vehicle" scene="vehicle"><VehicleReplay /></AgentProductScene>,
   <AgentProductScene key="maintenance" scene="maintenance"><MaintenanceReplay /></AgentProductScene>,
   <AgentProductScene key="repair" scene="repair"><RepairReplay /></AgentProductScene>,
@@ -39,6 +37,7 @@ const panels = [
 
 export function UnifiedAgentWorkspace() {
   const [selected, setSelected] = useState(0);
+  const [audience, setAudience] = useState<BusinessContext>("Vehicle owner");
   const panel = experiences[selected];
 
   useEffect(() => {
@@ -87,13 +86,9 @@ export function UnifiedAgentWorkspace() {
     document.getElementById("agent-tabpanel")?.focus();
   }
 
-  return <section className="home-container home-section commerce-section unified-agent-section" aria-labelledby="unified-agent-title">
+  return <div className="home-container unified-agent-section" role="region" aria-label="SupercarDash Agent workspace">
     {experiences.map(({ id }) => <span key={id} id={id} className="home-anchor unified-agent-anchor" />)}
     {Object.keys(aliases).map(id => <span key={id} id={id} className="home-anchor unified-agent-anchor" />)}
-    <header className="home-section-heading">
-      <h2 id="unified-agent-title">One agent. The entire automotive journey.</h2>
-      <p>Explore one Ferrari 458 with a shared vehicle record and sample service workflow.</p>
-    </header>
     <div className="unified-agent-shell" onClick={followResult}>
       <div className="unified-agent-nav" role="tablist" aria-label="Agent experiences">
         {experiences.map(({ label }, index) => <button type="button" key={label} id={`agent-tab-${index}`}
@@ -101,9 +96,16 @@ export function UnifiedAgentWorkspace() {
           onClick={() => select(index)} onKeyDown={event => handleKeys(event, index)}>{label}</button>)}
       </div>
       <div className="unified-agent-main" id="agent-tabpanel" role="tabpanel" aria-labelledby={`agent-tab-${selected}`} tabIndex={0}>
-        <div className="unified-agent-header"><h3>{panel.title}</h3><p>{panel.copy}</p></div>
-        <AgentPlayback><ProductReplay>{panels[selected]}</ProductReplay></AgentPlayback>
+        <div className="unified-agent-header full-agent-header">
+          <h2>{panel.title}</h2>
+          <label>Business context
+            <select value={audience} onChange={event => setAudience(event.target.value as BusinessContext)}>
+              {businessContexts.map(context => <option key={context}>{context}</option>)}
+            </select>
+          </label>
+        </div>
+        <AgentPlayback audience={audience}><ProductReplay>{panels[selected]}</ProductReplay></AgentPlayback>
       </div>
     </div>
-  </section>;
+  </div>;
 }

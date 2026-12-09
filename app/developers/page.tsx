@@ -1,5 +1,4 @@
 import { loginHref } from "@/lib/auth/return-to";
-import Image from "next/image";
 import { Suspense } from "react";
 import { auth } from "@/auth";
 import { enterprisePilotPath, findAgentPilotPlan } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
@@ -7,7 +6,6 @@ import { IntelligencePackages } from "@/components/developers/commerce/Intellige
 import { startEnterpriseWorkspace } from "./plans/start-workspace";
 
 import { UnifiedAgentWorkspace } from "@/components/developers/commerce/LifecycleWorkbench";
-import { EnterpriseSolutions } from "@/components/developers/commerce/EnterpriseSections";
 
 type Search = Promise<{ plan?: string | string[] }>;
 async function SandboxSignup({ searchParams, signedIn }: { searchParams: Search; signedIn: boolean }) {
@@ -43,56 +41,31 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
   return (
     <div className="developer-home unified-agent-home">
       <main className="commerce-home-layout">
-        <section id="overview" className="commerce-hero">
-          <div className="home-container enterprise-hero-layout">
-            <div className="commerce-lead">
-              <p className="home-overline commerce-platform-name">SupercarDash Intelligence</p>
-              <h1>Every car. Every part. Every service.</h1>
-              <p className="home-lede">One automotive agent. From vehicle knowledge to service fulfillment.</p>
-              <div className="home-actions">
-                <a className="home-button home-primary" href="/developers/assistant" data-cta="hero_try_supercardash">Try the agent <span aria-hidden="true">↓</span></a>
-                <a className="home-button home-secondary" href="/developers/docs" data-cta="hero_docs">Explore the API <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-            <figure className="agent-hero unified-hero-preview" aria-label="Preview of the SupercarDash Agent workspace">
-              <figcaption className="agent-hero-profile">
-                <Image src="/images/models/ferrari/458-italia/hero.jpg" alt="Red Ferrari 458 Italia" width={160} height={100} sizes="100px" />
-                <div><small>Vehicle passport · sample</small><strong>2014 Ferrari 458 Italia</strong><span>34,900 mi · Service history available</span></div>
-              </figcaption>
-              <div className="unified-hero-result">
-                <p>“Help me take care of my Ferrari.”</p>
-                <dl><div><dt>Service recommendation</dt><dd>Air filter · 35,000 mi</dd></div><div><dt>Prepared outcome</dt><dd>Brake basket · shop review draft</dd></div></dl>
-                <a href="#integration" className="enterprise-quiet-link" data-cta="hero_workspace">Preview the workspace <span aria-hidden="true">↓</span></a>
-              </div>
-            </figure>
-          </div>
+        <section id="overview" className="commerce-hero full-agent-hero">
+          <header className="home-container commerce-lead">
+            <h1>Every car. Every part. Every service.</h1>
+            <p className="home-lede">Automotive intelligence through one conversation.</p>
+          </header>
+          <UnifiedAgentWorkspace />
         </section>
 
-
         <div className="commerce-story-content commerce-polish">
-          <section id="use-cases" className="home-container home-section commerce-section">
-            <header className="home-section-heading"><h2>Business solutions</h2></header>
-            <EnterpriseSolutions />
-          </section>
-
-          <UnifiedAgentWorkspace />
-
           <section id="api-integration" className="home-container home-section commerce-section">
             <span id="pilot" className="home-anchor" />
             <span id="benchmarks" className="home-anchor" />
             <span id="enterprise-trust" className="home-anchor" />
             <span id="model-card" className="home-anchor" />
             <header className="home-section-heading">
-              <h2>Your data. Your customers. Your systems.</h2>
-              <p>Bring SupercarDash intelligence into your existing applications and authorized business environments.</p>
+              <h2>Your business. Our intelligence.</h2>
+              <p>Bring SupercarDash into your existing websites and business systems.</p>
             </header>
             <div className="agent-architecture" aria-label="Example enterprise integration architecture">
               <ol>
-                <li><strong>Your application</strong><span>Website or internal workflow</span></li>
+                <li><strong>Client application</strong><span>Website or internal workflow</span></li>
                 <li><strong>SupercarDash Agent</strong><span>Scoped credentials and organization isolation</span></li>
-                <li><strong>Authorized systems</strong><span>Approved catalog revisions and API operations</span></li>
+                <li><strong>Authorized business data</strong><span>Approved catalog revisions and API operations</span></li>
               </ol>
-              <p className="commerce-note">Example connections through your application include vehicle and service records, inventory and pricing, quotes and bookings. The docs list supported operations and qualification requirements.</p>
+              <p className="commerce-note">Example connections include catalogs, vehicle and service records, inventory, pricing and service workflows.</p>
             </div>
             <div className="home-actions">
               <a className="home-button home-primary" href={signupHref} data-cta="integration_sandbox">Get API access</a>
@@ -102,7 +75,8 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
           <section id="pricing" className="home-band commerce-section">
             <div className="home-container home-section">
               <span id="enterprise-plans" className="home-anchor" />
-              <header className="home-section-heading"><h2>Choose your plan</h2><p>Automotive intelligence for everyone. Built to scale.</p></header>
+              <span id="use-cases" className="home-anchor" />
+              <header className="home-section-heading"><h2>Business Solutions</h2></header>
               <IntelligencePackages />
               <Suspense><SandboxSignup searchParams={searchParams} signedIn={signedIn} /></Suspense>
             </div>

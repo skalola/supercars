@@ -23,15 +23,14 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     expect(signInBounds.x).toBeGreaterThanOrEqual(pilotBounds.x + pilotBounds.width);
 
     const hero = page.locator("#overview");
-    await expect(hero.getByText("One automotive agent. From vehicle knowledge to service fulfillment.")).toBeVisible();
+    await expect(hero.getByText("Automotive intelligence through one conversation.")).toBeVisible();
     await expect(hero.getByRole("img", { name: "Red Ferrari 458 Italia" })).toBeVisible();
-    await expect(hero.getByRole("link", { name: "Try the agent" })).toHaveAttribute("href", "/developers/assistant");
-    await expect(hero.getByRole("link", { name: "Explore the API" })).toHaveAttribute("href", "/developers/docs");
-    await expect(page.locator("#use-cases")).toContainText("Embed automotive intelligence into existing products.");
+    await expect(page.getByRole("heading", { name: "Business Solutions", exact: true })).toBeVisible();
+    await expect(hero.getByRole("tabpanel")).toHaveCount(1);
 
     const workspace = page.getByRole("tabpanel");
     const tabs = page.getByRole("tablist", { name: "Agent experiences" });
-    await expect(workspace.getByText("Draft ready for review", { exact: true })).toBeVisible();
+    await expect(workspace.getByText(/Your VIN identifies the factory vehicle/)).toBeVisible();
     await expect(workspace.getByRole("button", { name: /conversation/ })).toHaveCount(0);
     await tabs.getByRole("tab", { name: "Vehicle" }).click();
     await workspace.getByRole("button", { name: "Configuration", exact: true }).click();
@@ -45,14 +44,26 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await configuration.getByRole("button", { name: "Engine-swapped vehicle" }).click();
     await expect(configuration).toContainText("Donor engine assembly");
 
-    await tabs.getByRole("tab", { name: "Maintenance" }).click();
+    await workspace.getByRole("link", { name: "Check maintenance" }).click();
     await workspace.getByRole("button", { name: "Past service" }).click();
     await expect(workspace).toContainText("Filter replaced");
     await workspace.getByRole("button", { name: "Upcoming service" }).click();
     await expect(workspace).toContainText("Next Recommended Service");
+    const context = workspace.getByRole("combobox", { name: "Business context" });
+    for (const [audience, question] of [
+      ["Parts retailer", "Which upcoming service could drive parts demand?"],
+      ["Repair shop", "What should the service advisor recommend at the next visit?"],
+      ["Dealership", "What service opportunity is supported by this vehicle’s history?"],
+      ["Automotive platform", "What service result could we show in our app?"],
+      ["Vehicle owner", "What service does my car need next?"],
+    ]) {
+      await context.selectOption(audience);
+      await expect(workspace.getByText(question, { exact: true })).toBeVisible();
+    }
+
     await tabs.getByRole("tab", { name: "Repair" }).click();
     await expect(workspace.getByRole("list", { name: "Repair requirements" })).toContainText("4 × Front brake pads");
-    await tabs.getByRole("tab", { name: "Parts & Cart" }).click();
+    await workspace.getByRole("link", { name: "Review parts and fitment" }).click();
     await workspace.getByRole("button", { name: "Configuration unknown" }).click();
     await expect(workspace.getByText("Which brake package is installed?")).toBeVisible();
     await workspace.getByRole("button", { name: "Steel conversion" }).click();
@@ -60,9 +71,11 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await tabs.getByRole("tab", { name: "Booking" }).click();
     await expect(workspace).not.toContainText("$958.00");
     await expect(workspace.getByRole("button", { name: "Prepare shop review" })).toBeDisabled();
-    await tabs.getByRole("tab", { name: "Parts & Cart" }).click();
+    await tabs.getByRole("tab", { name: "Parts" }).click();
     await workspace.getByRole("button", { name: "Factory brakes" }).click();
-    await tabs.getByRole("tab", { name: "Booking" }).click();
+    const cart = workspace.getByRole("list", { name: "Sample cart items" });
+    expect(await cart.locator("li > strong").evaluateAll(lines => lines.reduce((sum, line) => sum + Number(line.textContent?.replace(/[^0-9.]/g, "")), 0))).toBe(958);
+    await workspace.getByRole("link", { name: "Find a service shop" }).click();
     await expect(workspace).toContainText("$958.00");
     await expect(workspace).toContainText("No request sent.");
     await tabs.getByRole("tab", { name: "History" }).click();
@@ -157,9 +170,9 @@ test("the agent autoplays in view and updates the sample outcome", async ({ page
   await workspace.getByRole("button", { name: "Pause conversation" }).click();
   await expect(workspace.getByRole("button", { name: "Resume conversation" })).toBeVisible();
   await workspace.getByRole("button", { name: "Resume conversation" }).click();
-  await expect(workspace.getByText("Draft ready for review")).toBeVisible({ timeout: 12000 });
+  await expect(workspace.getByRole("button", { name: "Replay conversation" })).toBeVisible({ timeout: 12000 });
   await workspace.getByRole("button", { name: "Replay conversation" }).click();
-  await expect(workspace.getByText("Draft ready for review")).toHaveCount(0);
+  await expect(workspace.getByText(/Your VIN identifies the factory vehicle/)).toHaveCount(0);
   await tabs.getByRole("tab", { name: "History" }).click();
   await expect(workspace).toContainText("Configuration record updated");
   await page.goto("/developers?sample=direct#ecosystem");
@@ -217,24 +230,28 @@ test("developer pages share the homepage navigation and its actions", async ({ p
   await expect(activeLink).toHaveText("Pricing");
 });
 
-test("the eight workspace tabs switch one panel and support mobile keyboard navigation", async ({ page }) => {
+test("the seven workspace tabs switch one panel and support mobile keyboard navigation", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const tabs = page.getByRole("tablist", { name: "Agent experiences" });
   const panel = page.getByRole("tabpanel");
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/developers#integration");
   await expect(tabs).toHaveCSS("position", "sticky");
-  await expect(tabs.getByRole("tab")).toHaveText(["Overview", "Vehicle", "Maintenance", "Repair", "Parts & Cart", "Booking", "History", "Integration"]);
-  await tabs.getByRole("tab", { name: "Vehicle" }).click();
-  await expect(page).toHaveURL(/#product$/);
-  await expect(panel.getByRole("heading", { name: "Know the car beyond the VIN." })).toBeVisible();
+  await expect(tabs.getByRole("tab")).toHaveText(["Vehicle", "Maintenance", "Repair", "Parts", "Booking", "History", "Integration"]);
+  const shellWidth = (await page.locator(".unified-agent-shell").boundingBox())!.width;
+  const panelWidth = (await panel.boundingBox())!.width;
+  expect(panelWidth / shellWidth).toBeGreaterThan(.79);
+  expect(panelWidth / shellWidth).toBeLessThan(.86);
+  await tabs.getByRole("tab", { name: "Maintenance" }).click();
+  await expect(page).toHaveURL(/#capabilities$/);
+  await expect(panel.getByRole("heading", { name: "Turn vehicle history into service opportunities." })).toBeVisible();
   await page.goBack();
-  await expect(tabs.getByRole("tab", { name: "Overview" })).toHaveAttribute("aria-selected", "true");
+  await expect(tabs.getByRole("tab", { name: "Vehicle" })).toHaveAttribute("aria-selected", "true");
   await page.setViewportSize({ width: 320, height: 760 });
   await page.goto("/developers#job-basket");
-  await expect(tabs.getByRole("tab", { name: "Parts & Cart" })).toHaveAttribute("aria-selected", "true");
+  await expect(tabs.getByRole("tab", { name: "Parts" })).toHaveAttribute("aria-selected", "true");
   expect(await tabs.getByRole("tab").evaluateAll(buttons => buttons.every(button => button.scrollWidth <= button.clientWidth))).toBe(true);
-  await tabs.getByRole("tab", { name: "Parts & Cart" }).press("End");
+  await tabs.getByRole("tab", { name: "Parts" }).press("End");
   await expect(tabs.getByRole("tab", { name: "Integration" })).toBeFocused();
   await expect(panel.getByRole("heading", { name: "Your business. Our intelligence." })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
