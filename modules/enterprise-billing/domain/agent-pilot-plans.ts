@@ -12,21 +12,21 @@ export const sharedIntelligenceFeatures = [
 export const agentPilotPlans = [
   {
     id: "good",
-    name: "Pro",
+    name: "Good",
     monthlyFeeUsd: 149,
     tokenRateCentsPerMillion: 7_737,
     description: "For individual professionals and developers.",
   },
   {
     id: "better",
-    name: "Max",
+    name: "Better",
     monthlyFeeUsd: 279,
     tokenRateCentsPerMillion: 3_888,
     description: "For repair shops, retailers, and teams.",
   },
   {
     id: "best",
-    name: "Scale",
+    name: "Best",
     monthlyFeeUsd: 449,
     tokenRateCentsPerMillion: 2_628,
     description: "For higher-volume automotive operations.",

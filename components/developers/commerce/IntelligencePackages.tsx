@@ -16,7 +16,7 @@ const audiences = {
 } as const;
 
 export function IntelligencePackages() {
-  const proRate = agentPilotPlans[0].tokenRateCentsPerMillion;
+  const goodRate = agentPilotPlans[0].tokenRateCentsPerMillion;
   return <AgentCheckoutSelection>
     <ul className="commerce-tiers intelligence-tiers" aria-label="Intelligence packages">
       <li>
@@ -28,7 +28,7 @@ export function IntelligencePackages() {
         <PlanFeatures items={["Automotive assistant", "Maintenance and service guidance", "Repair and parts guidance"]} />
       </li>
       {agentPilotPlans.map((tier) => {
-        const savings = Math.round((1 - tier.tokenRateCentsPerMillion / proRate) * 100);
+        const savings = Math.round((1 - tier.tokenRateCentsPerMillion / goodRate) * 100);
         return <li key={tier.id}>
           <h3>{tier.name}</h3>
           <p className="intelligence-tier-audience">{audiences[tier.id]}</p>
@@ -41,12 +41,11 @@ export function IntelligencePackages() {
             "API sandbox access",
             "Itemized usage tracking",
           ] : [
-            "Same workspace features as Pro",
-            `${savings}% lower metered rate than Pro`,
+            "Same workspace features as Good",
+            `${savings}% lower metered rate than Good`,
           ]} />
         </li>;
       })}
     </ul>
-    <p className="commerce-pricing-note">All professional plans include our supported vehicle, maintenance, repair and parts intelligence.</p>
   </AgentCheckoutSelection>;
 }

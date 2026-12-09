@@ -485,16 +485,16 @@ test("an enterprise pilot signup opens a workspace with private usage and plan c
     await expect(plans.getByRole("heading", { name: "Free", exact: true })).toBeVisible();
     await expect(plans.getByRole("link", { name: "Get Free" })).toHaveAttribute("href", "https://supercardash.com/mechanic");
     const cards = plans.getByRole("list", { name: "Intelligence packages" });
-    for (const name of ["Pro", "Max", "Scale"]) {
+    for (const name of ["Good", "Better", "Best"]) {
       const card = cards.locator(":scope > li").filter({ has: page.getByRole("heading", { name, exact: true }) });
       await expect(card.getByRole("button", { name: `Get ${name}` })).toBeVisible();
     }
     await expect(plans.getByRole("table", { name: "Compare professional plans" })).toHaveCount(0);
-    await expect(cards.getByText(/50% lower metered rate than Pro/)).toBeVisible();
-    await expect(cards.getByText(/66% lower metered rate than Pro/)).toBeVisible();
+    await expect(cards.getByText(/50% lower metered rate than Good/)).toBeVisible();
+    await expect(cards.getByText(/66% lower metered rate than Good/)).toBeVisible();
     await expect(plans.getByText("+ $38.88 / 1M tokens")).toBeVisible();
     await expect(plans.getByText(/GPT-OSS|USD \/ year/)).toHaveCount(0);
-    await plans.getByRole("button", { name: "Get Max" }).click();
+    await plans.getByRole("button", { name: "Get Better" }).click();
     await expect(plans.getByRole("alert")).toHaveText("Online checkout is currently unavailable.");
     await expect(page).toHaveURL(/\/developers#pricing$/);
     await plans.getByRole("dialog", { name: "Checkout unavailable" }).getByRole("button", { name: "Close" }).click();
@@ -567,7 +567,7 @@ test("an enterprise pilot signup opens a workspace with private usage and plan c
       const plansHeading = await page.getByRole("heading", { name: "Compare plans" }).boundingBox();
       return Boolean(nav && plansHeading && plansHeading.y >= nav.y + nav.height);
     }).toBe(true);
-    await page.getByRole("button", { name: "Choose Max" }).click();
+    await page.getByRole("button", { name: "Choose Better" }).click();
     await expect(page.locator("#plans").getByRole("alert")).toHaveText("Online checkout is currently unavailable.");
     await expect(page).toHaveURL(/\/developers\/billing\?view=plans$/);
     await page.getByRole("dialog", { name: "Checkout unavailable" }).getByRole("button", { name: "Close" }).click();
