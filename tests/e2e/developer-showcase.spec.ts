@@ -353,7 +353,12 @@ test("the six workspace tabs switch one panel and support mobile keyboard naviga
   await page.setViewportSize({ width: 320, height: 760 });
   await page.goto("/developers#job-basket");
   await expect(tabs.getByRole("tab", { name: "Parts" })).toHaveAttribute("aria-selected", "true");
-  expect(await tabs.getByRole("tab").evaluateAll(buttons => buttons.every(button => button.scrollWidth <= button.clientWidth))).toBe(true);
+  expect(await tabs.getByRole("tab").evaluateAll(buttons => buttons.every(button => {
+    const bounds = button.getBoundingClientRect();
+    const rail = button.parentElement!.getBoundingClientRect();
+    return button.scrollWidth <= button.clientWidth && bounds.height >= 44
+      && bounds.left >= rail.left && bounds.right <= rail.right;
+  }))).toBe(true);
   await tabs.getByRole("tab", { name: "Parts" }).press("End");
   await expect(tabs.getByRole("tab", { name: "History" })).toBeFocused();
   await expect(panel.getByRole("heading", { name: "Every service becomes part of the car." })).toBeVisible();
