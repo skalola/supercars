@@ -54,7 +54,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     const audiences = page.getByRole("group", { name: "Enterprise audiences" });
     for (const [label, outcome] of [
       ["Parts retailers", "Compatible parts cart"],
-      ["Service shops", "Separate technician sign-off"],
+      ["Service shops", "Separate technician sign-off required"],
       ["Dealers & manufacturers", "Evidence gap"],
       ["Automotive platforms", "Embedded agent response"],
     ]) {
@@ -78,18 +78,22 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(workspace).toContainText("I can’t use an unverified basket for the quote.");
     await tabs.getByRole("tab", { name: "Parts" }).click();
     await workspace.getByRole("button", { name: "Factory brakes" }).click();
+    await expect(workspace.getByText("Apex Heritage Parts", { exact: true })).toBeVisible();
+    await expect(workspace.getByText("Cornerline Motorsport Supply", { exact: true })).toBeVisible();
+    await workspace.getByRole("button", { name: "Select Aftermarket example" }).click();
     await workspace.getByRole("button", { name: "Add to cart" }).click();
     const cart = workspace.getByRole("list", { name: "Cart items" });
-    expect(await cart.locator("li > strong").evaluateAll(lines => lines.reduce((sum, line) => sum + Number(line.textContent?.replace(/[^0-9.]/g, "")), 0))).toBe(390);
+    expect(await cart.locator("li > strong").evaluateAll(lines => lines.reduce((sum, line) => sum + Number(line.textContent?.replace(/[^0-9.]/g, "")), 0))).toBe(298);
     await workspace.getByRole("link", { name: "Find a service shop" }).click();
     await expect(workspace).toContainText("SCD-458-BR01");
     await workspace.getByRole("button", { name: "Saturday 9" }).click();
-    const appointmentTimes = workspace.getByLabel("Demo appointment time");
-    await expect(appointmentTimes.getByRole("option")).toHaveText(["9:00 a.m.", "11:30 a.m."]);
-    await appointmentTimes.selectOption("11:30 a.m.");
+    const appointmentTimes = workspace.getByRole("group", { name: "Appointment times, Eastern time" });
+    await expect(appointmentTimes.getByRole("button")).toHaveText(["9:00 a.m.", "11:30 a.m."]);
+    await appointmentTimes.getByRole("button", { name: "11:30 a.m.", exact: true }).click();
+    await expect(workspace.getByRole("combobox")).toHaveCount(0);
     await workspace.getByRole("button", { name: "Book service" }).click();
     await expect(workspace.locator("[data-product=booking]")).toContainText("Saturday, January 9, 2027 · 11:30 a.m. ET");
-    await expect(workspace).toContainText("$390.00 draft parts subtotal");
+    await expect(workspace).toContainText("$298.00 draft parts subtotal");
     await expect(workspace).toContainText("No request sent.");
     await tabs.getByRole("tab", { name: "History" }).click();
     await expect(workspace).toContainText("technician sign-off");

@@ -40,11 +40,11 @@ const scenes = {
     ],
   },
   parts: {
-    question: "Find front brake pads for my Ferrari 458.",
+    question: "Find front brake pads for my Ferrari 458. Show me OEM and aftermarket options.",
     turns: [
       answer("Does it still have the factory carbon-ceramic brakes, or has it been converted?"),
       customer("It still has the factory brakes."),
-      answer("These front pads match the factory carbon-ceramic application in the demonstration catalog.", "parts"),
+      answer("Both options match the recorded factory brake package in the demo catalog. The aftermarket option costs less per pack.", "parts"),
     ],
   },
   fitmentHold: {
@@ -157,21 +157,23 @@ function position(playback: Playback, scene: Scene) {
   return playback.reduced ? scenes[scene].turns.length : playback.positions[scene] ?? 0;
 }
 
+export type AgentEvent = { question: string; reply: string; visual: Visual };
+
 type SceneProps = {
   scene: Scene;
   visuals: ConversationVisuals;
-  followup?: { question: string; reply: string; visual: Visual };
+  events?: readonly AgentEvent[];
 };
 
-function AgentConversation({ scene, visuals, followup }: SceneProps) {
+function AgentConversation({ scene, visuals, events = [] }: SceneProps) {
   const playback = useContext(PlaybackContext);
   const { question, turns } = scenes[scene];
   const step = position(playback, scene);
   const viewport = useRef<HTMLDivElement>(null);
   const touchY = useRef<number>(0);
-  const hasFollowup = Boolean(followup);
+  const eventCount = events.length;
   const previousStep = useRef(step);
-  const previousFollowup = useRef(hasFollowup);
+  const previousFollowup = useRef(eventCount);
   const [following, setFollowing] = useState(true);
 
   function latestMessage(behavior: ScrollBehavior) {
@@ -189,12 +191,12 @@ function AgentConversation({ scene, visuals, followup }: SceneProps) {
   useEffect(() => {
     const advanced = step > previousStep.current;
     previousStep.current = step;
-    const submitted = hasFollowup && !previousFollowup.current;
-    previousFollowup.current = hasFollowup;
+    const submitted = eventCount > previousFollowup.current;
+    previousFollowup.current = eventCount;
     if (!submitted && (!advanced || step === 1 || !following || playback.reduced)) return;
     const frame = window.requestAnimationFrame(() => latestMessage(playback.reduced ? "instant" : "smooth"));
     return () => window.cancelAnimationFrame(frame);
-  }, [step, following, playback.reduced, hasFollowup]);
+  }, [step, following, playback.reduced, eventCount]);
 
   function stopFollowing() {
     if (!following) return;
@@ -205,7 +207,7 @@ function AgentConversation({ scene, visuals, followup }: SceneProps) {
 
   const latestTurn = turns[step - 1];
   const transcript = [customer(question), ...turns.slice(0, step)];
-  if (followup) transcript.push(customer(followup.question), answer(followup.reply, followup.visual));
+  for (const event of events) transcript.push(customer(event.question), answer(event.reply, event.visual));
   return <div className="agent-replay-conversation" data-agent-playing={playback.active === scene}>
     <div className="agent-replay-heading">
       <strong>SupercarDash Agent</strong>
@@ -214,7 +216,7 @@ function AgentConversation({ scene, visuals, followup }: SceneProps) {
         {playback.paused[scene] ? "Resume messages" : "Pause messages"}
       </button>}
     </div>
-    {!playback.reduced && <span className="sr-only" aria-live="polite">{followup?.reply ?? (latestTurn?.speaker === "customer" ? latestTurn.text : latestTurn?.blocks.map(block => block.kind === "product" ? null : block.content))}</span>}
+    {!playback.reduced && <span className="sr-only" aria-live="polite">{events.at(-1)?.reply ?? (latestTurn?.speaker === "customer" ? latestTurn.text : latestTurn?.blocks.map(block => block.kind === "product" ? null : block.content))}</span>}
     <div className="agent-conversation-body">
       <div className="agent-conversation-viewport" ref={viewport} style={{ scrollbarGutter: "stable" }} role="region" aria-label="Scrollable conversation" tabIndex={0}
         onWheel={event => { if (event.deltaY < 0) stopFollowing(); }}
@@ -263,9 +265,9 @@ function AgentConversation({ scene, visuals, followup }: SceneProps) {
   </div>;
 }
 
-export function AgentProductScene({ scene, visuals, followup }: SceneProps) {
+export function AgentProductScene({ scene, visuals, events = [] }: SceneProps) {
   const step = position(useContext(PlaybackContext), scene);
   return <div className="agent-product-scene" data-agent-scene={scene} data-agent-ready={step >= scenes[scene].turns.length}>
-      <AgentConversation key={scene} scene={scene} visuals={visuals} followup={followup} />
+      <AgentConversation key={scene} scene={scene} visuals={visuals} events={events} />
     </div>;
 }
