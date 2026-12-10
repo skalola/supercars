@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { fitmentFixture } from "@/app/developers/homepage-config";
 import { demoPadOffers, PadIllustration } from "./ProductReplay";
 
@@ -13,10 +13,13 @@ const workflows = [
 ] as const;
 
 function ClientPreview({ app, title, children }: { app: string; title: string; children: ReactNode }) {
-  return <div className="enterprise-preview">
-    <div className="enterprise-preview-bar"><strong>{app}</strong><small>Client application</small></div>
-    <div className="enterprise-preview-content"><h3>{title}</h3>{children}</div>
-  </div>;
+  return <section className="enterprise-preview" aria-label={app}>
+    <div className="enterprise-preview-bar"><i aria-hidden="true" /><strong>{app}</strong><small>Client application</small></div>
+    <div className="enterprise-preview-content">
+      <span className="enterprise-arrival" aria-hidden="true">Receiving agent result…</span>
+      <div className="enterprise-in-app-result"><h3>{title}</h3>{children}</div>
+    </div>
+  </section>;
 }
 
 function RetailPreview() {
@@ -80,17 +83,30 @@ const previews = [RetailPreview, ServicePreview, InventoryPreview, PlatformPrevi
 
 function SignalPaths({ service }: { service: boolean }) {
   return <svg className="enterprise-signal-paths" viewBox="0 0 1000 510" preserveAspectRatio="none" aria-hidden="true">
-    <path pathLength={1} d="M220 104H242Q275 104 292 151L341 240" />
-    <path pathLength={1} d="M220 152H259Q280 152 294 192L341 240" />
-    <path pathLength={1} d="M220 200H274Q302 200 341 240" />
-    <path pathLength={1} d="M220 248H264Q295 248 341 240" />
-    <path pathLength={1} className="enterprise-path-output" d="M411 251H530Q555 251 555 274V291H645" />
-    {service && <path className="enterprise-path-feedback" d="M677 413H323Q280 413 280 371V347Q280 314 244 314H151" />}
+    <path pathLength={1} d="M227 106H246Q263 106 263 127V252" />
+    <path pathLength={1} d="M227 154H248Q263 154 263 177V252" />
+    <path pathLength={1} d="M227 202H250Q263 202 263 222V252" />
+    <path pathLength={1} d="M227 250H263V296H296" />
+    <path pathLength={1} className="enterprise-path-output" d="M332 296H350Q365 296 365 274V255H386" />
+    {service && <path className="enterprise-path-feedback" d="M410 429H240Q216 429 216 398V373H155" />}
   </svg>;
 }
 
 export function EnterpriseSolutions() {
   const [selected, setSelected] = useState(0);
+  const scene = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const node = scene.current;
+    if (!node || inView) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setInView(true);
+      observer.disconnect();
+    }, { threshold: 0.2 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [inView, selected]);
   const workflow = workflows[selected];
   const Preview = previews[selected];
 
@@ -100,7 +116,7 @@ export function EnterpriseSolutions() {
       {workflows.map(({ label }, index) => <button key={label} type="button" aria-pressed={index === selected}
         aria-controls="enterprise-integration-flow" onClick={() => setSelected(index)}>{label}</button>)}
     </div>
-    <div id="enterprise-integration-flow" className="enterprise-scene" data-scene={workflow.id} key={workflow.id}
+    <div id="enterprise-integration-flow" className="enterprise-scene embedded-enterprise-scene" ref={scene} data-in-view={inView} data-scene={workflow.id} key={workflow.id}
       role="group" aria-label={`${workflow.label} integration example`}>
       <Image className="enterprise-scene-image" src={`/images/enterprise-workflows/${workflow.id}.webp`}
         fill sizes="(max-width: 760px) 100vw, 1200px" alt="" />

@@ -1149,3 +1149,45 @@
   .reply-offers .reply-offer-select { padding: .4rem; }
   .reply-offer-facts { font-size: .84rem; }
 }
+
+/* Keep one app surface in front of the source-to-result path. */
+.embedded-enterprise-scene .enterprise-scene-result,
+.embedded-enterprise-scene[data-scene] .enterprise-scene-result {
+  right: 3%; width: 59%;
+}
+.embedded-enterprise-scene .enterprise-scene-systems li {
+  background: #101a27aa; border-radius: .2rem; box-shadow: none;
+}
+.embedded-enterprise-scene .enterprise-scene-agent {
+  left: 17%; top: 54%; padding: .54rem; border-color: #ab6976;
+  background: #1b2532eb; box-shadow: 0 6px 26px #0005;
+}
+.embedded-enterprise-scene .enterprise-preview-content { position: relative; }
+.embedded-enterprise-scene .enterprise-preview {
+  border-color: #6c829c; box-shadow: 0 25px 64px #070b13c9;
+}
+.embedded-enterprise-scene .enterprise-preview-bar > i {
+  width: .55rem; height: .55rem; border-radius: 50%; background: #acd9bd; flex: none;
+}
+.enterprise-in-app-result { display: grid; gap: .55rem; }
+.enterprise-arrival {
+  display: none; position: absolute; top: .8rem; left: .9rem; color: #d2e1f2; font-size: .85rem;
+}
+@media (min-width: 761px) {
+  .embedded-enterprise-scene .enterprise-preview-bar small { margin-inline-start: auto; }
+  .embedded-enterprise-scene[data-scene=platform] .enterprise-in-app-result > h3 { text-align: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .embedded-enterprise-scene:not([data-in-view=true]) .enterprise-signal-paths path { animation: none; }
+  .embedded-enterprise-scene[data-in-view=true] .enterprise-in-app-result { animation: client-result-arrives .45s .65s both; }
+  .embedded-enterprise-scene[data-in-view=true] .enterprise-arrival { display: block; animation: client-arrival-status .65s both; }
+  @keyframes client-result-arrives { from { opacity: 0; transform: translateY(.4rem); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes client-arrival-status { 0%, 75% { opacity: 1; } 100% { opacity: 0; } }
+}
+.reply-offers .reply-offer-card { padding: 0; overflow: hidden; }
+.reply-offers .reply-offer-card .reply-offer-select { background: transparent; border: 0; }
+.reply-offers .reply-offer-card .reply-offer-select:focus-visible { outline-offset: -3px; }
+.reply-offer-card-actions { display: grid; gap: .4rem; padding: .15rem .55rem .55rem; }
+.reply-offer-card-actions details p { margin: .25rem 0 0; }
+.reply-offer-card-actions .agent-action[data-action=cart] { width: 100%; background: #eaf0f7; color: #152333; border-color: #eaf0f7; font-weight: 650; }
+.reply-offer-card-actions .agent-action[data-action=cart]:hover { background: #cbdaec; border-color: #cbdaec; }

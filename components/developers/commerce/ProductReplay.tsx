@@ -230,12 +230,12 @@ export function BookingAgentScene() {
 function PartsReplay() {
   const { events, selectedOffer, selectOffer, addCart } = useContext(ReplayContext);
   const cart = events.find(event => event.kind === "cart");
-  const offer = demoPadOffers[selectedOffer];
   return <div className="product-replay">
     <div className="agent-offer-gallery reply-offers" role="group" aria-label="Front pad offers">
       {demoPadOffers.map((option, index) => {
         const selected = selectedOffer === index;
-        return <button key={option.reference} type="button" className="reply-offer-select" aria-label={`Select ${option.classification}`}
+        return <article key={option.reference} className="reply-offer-card" data-selected={selected}>
+          <button type="button" className="reply-offer-select" aria-label={`Select ${option.classification}`}
           aria-pressed={selected} disabled={Boolean(cart)} onClick={() => selectOffer(index)}>
           <PadIllustration alternative={index === 1} />
           <span className="reply-offer-facts">
@@ -244,16 +244,14 @@ function PartsReplay() {
             <small>{option.retailer}</small>
           </span>
           <span className="reply-offer-indicator" aria-hidden="true">{selected ? "✓ Selected" : "Select"}</span>
-        </button>;
+          </button>
+          {selected && <div className="reply-offer-card-actions">
+            <details><summary>Part and fitment details</summary><p>{option.reference} · {formatMoney(option.price, option.currency)} per pack of {option.unitsPerPackage}. Fits the factory carbon-ceramic configuration in the demo catalog.</p></details>
+            {!cart && <AgentAction kind="cart" onClick={addCart}>Add to draft cart</AgentAction>}
+          </div>}
+        </article>;
       })}
     </div>
-    {offer && <div className="reply-action-row">
-      <div className="reply-action-context">
-        <strong>Fits the recorded factory brakes</strong>
-        <details><summary>Part and fitment details</summary><p>{offer.reference} · {formatMoney(offer.price, offer.currency)} per pack of {offer.unitsPerPackage}. Factory carbon-ceramic fitment recorded in the demo catalog.</p></details>
-      </div>
-      {!cart && <AgentAction kind="cart" onClick={addCart}>Add to draft cart</AgentAction>}
-    </div>}
     <small className="reply-demo-note">Illustrative retailer offers and pricing.</small>
   </div>;
 }
