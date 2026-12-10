@@ -285,6 +285,21 @@ test.describe("touch conversation workspace", () => {
   });
 });
 
+test("developer sidebar scrolls independently on short desktop windows", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 530 });
+  await page.goto("/developers/intelligence");
+  const nav = page.getByRole("navigation", { name: "Developer platform" });
+  await nav.getByRole("button", { name: "Show agent demo topics" }).click();
+  const account = page.locator(".agent-rail-account");
+  await expect(account).toBeInViewport();
+  const before = await account.boundingBox();
+  await expect.poll(() => nav.evaluate(element => {
+    element.scrollTop = 100;
+    return element.scrollTop;
+  })).toBeGreaterThan(0);
+  expect(await account.boundingBox()).toEqual(before);
+});
+
 test("developer pages share a slim mobile header and keyboard-accessible links", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 760 });
   const header = page.getByRole("banner");
