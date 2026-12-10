@@ -1465,3 +1465,37 @@
 @media (min-width: 761px) {
   .enterprise-client-site-dock { min-height: 21rem; }
 }
+
+.enterprise-demo-action {
+  width: fit-content; min-height: 44px; padding: .3rem .55rem; border: 1px solid #788ba4;
+  border-radius: .4rem; background: #23364a; color: #fff; font: inherit; font-size: .8rem; cursor: pointer;
+}
+.enterprise-demo-action:hover { background: #344e69; }
+.enterprise-shop-thread { display: grid; gap: .4rem; font-size: .82rem; }
+.developer-home .enterprise-demo-user {
+  justify-self: end; padding: .28rem .5rem; border-radius: .4rem; background: #b9233c; color: white;
+}
+.enterprise-fleet-summary { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .45rem; }
+.enterprise-fleet-summary > div { border-bottom: 1px solid #536985; padding-bottom: .3rem; }
+.enterprise-fleet-summary dt { font-size: .75rem; color: #d5e0ed; }
+.enterprise-fleet-summary dd { font-size: 1.25rem; font-weight: 750; }
+.enterprise-fleet-summary dd small, .enterprise-fleet-vehicles li > span small { display: inline; font-size: .7rem; }
+.enterprise-fleet-tiers { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .25rem; }
+.enterprise-fleet-tiers button {
+  display: grid; justify-items: start; min-height: 52px; padding: .25rem .32rem;
+  border: 1px solid #536985; border-block-start: 2px solid var(--tier-color);
+  border-radius: .4rem; background: #1d3042; color: white; font: inherit; font-size: .7rem; cursor: pointer;
+}
+.enterprise-fleet-tiers button[aria-pressed=true] { background: #344e69; border-color: var(--tier-color); }
+.enterprise-fleet-tiers button[data-tier=red] { --tier-color: #ff8b9a; }
+.enterprise-fleet-tiers button[data-tier=orange] { --tier-color: #ffbc85; }
+.enterprise-fleet-tiers button[data-tier=green] { --tier-color: #a9e6c0; }
+.enterprise-fleet-tiers strong { color: var(--tier-color); }
+.enterprise-fleet-vehicles { list-style: none; padding: 0; margin: 0; }
+.enterprise-fleet-vehicles li {
+  display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: .35rem; align-items: center;
+  padding-block: .23rem; border-bottom: 1px solid #536985; font-size: .77rem;
+}
+.enterprise-platform-handoff { display: grid; gap: .3rem; }
+.enterprise-platform-handoff > div { display: grid; grid-template-columns: minmax(5.5rem, .6fr) 1fr; gap: .35rem; border-bottom: 1px solid #536985; padding-block: .2rem; font-size: .8rem; }
+.enterprise-platform-handoff dt { font-weight: 700; }

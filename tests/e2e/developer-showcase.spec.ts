@@ -90,7 +90,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     for (const [label, outcome] of [
       ["Parts retailers", "Draft cart"],
       ["Service shops", "Separate technician sign-off"],
-      ["Dealers & manufacturers", "Evidence gap"],
+      ["Dealers & manufacturers", "Fleet readiness"],
       ["Automotive platforms", "Powered by SupercarDash"],
     ]) {
       const mobile = width <= 760;
@@ -98,6 +98,23 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
       else await audiences.getByRole("button", { name: label }).click();
       const workflow = page.locator("#enterprise-integration-flow");
       await expect(workflow).toContainText(outcome);
+      if (label === "Dealers & manufacturers") {
+        await expect(workflow).toContainText("Fleet health score");
+        await workflow.getByRole("button", { name: /Review soon/ }).click();
+        await expect(workflow.getByRole("list", { name: "Review soon vehicles" })).toContainText("Ferrari 488 GTB");
+        await workflow.getByRole("button", { name: "Draft service for Ferrari 488 GTB" }).click();
+        await expect(workflow.getByRole("status")).toHaveText("Service draft created");
+        await workflow.getByRole("button", { name: /Ready/ }).click();
+        await expect(workflow.getByRole("list", { name: "Ready vehicles" })).toContainText("Porsche 911 GT3");
+      } else if (label === "Service shops") {
+        await workflow.getByRole("button", { name: "Review report" }).click();
+        await workflow.getByRole("button", { name: "Mark vehicle received" }).click();
+        await expect(workflow).toContainText("Vehicle received");
+      } else if (label === "Automotive platforms") {
+        await expect(workflow.locator(".enterprise-platform-handoff dt")).toHaveText(["VIN", "Service", "Maintenance", "Repair"]);
+        await workflow.getByRole("button", { name: "Send to client systems" }).click();
+        await expect(workflow.getByRole("status")).toContainText("4 sample records");
+      }
       await expect(workflow.locator(".enterprise-scene-image")).toHaveCount(0);
 
       await expect(workflow.getByText("Client application", { exact: true })).toBeVisible();

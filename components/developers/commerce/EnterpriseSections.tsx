@@ -8,9 +8,9 @@ import { demoPadOffers, PadIllustration } from "./ProductReplay";
 
 const workflows = [
   { id: "retailer", request: "Which front pads fit this 458?", label: "Parts retailers" },
-  { id: "service", request: "Prepare the front brake job from this inspection.", label: "Service shops" },
-  { id: "inventory", request: "What needs review before this 458 is listed?", label: "Dealers & manufacturers" },
-  { id: "platform", request: "What’s the next service for this vehicle?", label: "Automotive platforms" },
+  { id: "service", request: "Open the brake report and check in the vehicle.", label: "Service shops" },
+  { id: "inventory", request: "Which vehicles in our fleet need service?", label: "Dealers & manufacturers" },
+  { id: "platform", request: "Send this vehicle’s intelligence to our platform.", label: "Automotive platforms" },
 ] as const;
 
 type IntegrationMode = "embedded" | "connected";
@@ -71,42 +71,94 @@ function RetailPreview(props: PreviewProps) {
 }
 
 function ServicePreview(props: PreviewProps) {
-  return <ClientPreview {...props} app="Shop management" title="Front brake work order">
-    <div className="enterprise-document-preview"><span aria-hidden="true">▤</span>
-      <div><strong>Repair report SCD-458-BR01</strong><small>Technician finding · Pads and rotors</small></div>
+  const [stage, setStage] = useState<"report" | "review" | "received">("report");
+
+  return <ClientPreview {...props} app="Shop management" title="Report to service intake">
+    <div className="enterprise-document-preview">
+      <div><strong>Repair report SCD-458-BR01</strong><small>458 Italia · Technician-confirmed front brake job</small></div>
+      {stage === "report" && <button className="enterprise-demo-action" type="button" onClick={() => setStage("review")}>Review report</button>}
     </div>
-    <dl className="enterprise-preview-facts"><dt>Pads</dt><dd>4</dd><dt>Rotors</dt><dd>2</dd><dt>Other</dt><dd>Cleaner · confirm hardware</dd></dl>
-    <div className="enterprise-preview-status"><span>Appointment draft</span><small>Awaiting shop approval</small></div>
-    <div className="enterprise-completion enterprise-animation-result"><span aria-hidden="true">↳</span>
-      <div><strong>Separate technician sign-off</strong><small>Completion updates the service log and installed parts.</small></div>
-    </div>
+    {stage !== "report" && <div className="enterprise-shop-thread" aria-live="polite">
+      <p className="enterprise-demo-user">Show me the repair report.</p>
+      <p>Four pads and two rotors. Confirm hardware and consumables at intake.</p>
+      {stage === "review" && <button className="enterprise-demo-action" type="button" onClick={() => setStage("received")}>Mark vehicle received</button>}
+      {stage === "received" && <>
+        <p className="enterprise-demo-user">The vehicle is here.</p>
+        <div className="enterprise-preview-status"><strong>Vehicle received</strong><small>Intake logged with report SCD-458-BR01</small></div>
+      </>}
+    </div>}
+    <small className="enterprise-preview-note">Illustrative work order · Separate technician sign-off completes the job</small>
   </ClientPreview>;
 }
+
+const fleet = [
+  { id: "458", name: "Ferrari 458 Italia", readiness: 52, issue: "Front brake work pending" },
+  { id: "f430", name: "Ferrari F430", readiness: 60, issue: "Cooling system inspection due" },
+  { id: "488", name: "Ferrari 488 GTB", readiness: 74, issue: "Air filter service due" },
+  { id: "nsx", name: "Acura NSX", readiness: 83, issue: "Inspection due soon" },
+  { id: "720s", name: "McLaren 720S", readiness: 94, issue: "No open service items" },
+  { id: "gt3", name: "Porsche 911 GT3", readiness: 98, issue: "No open service items" },
+] as const;
+const fleetTiers = [
+  { id: "red", label: "Needs service", min: 0, max: 69 },
+  { id: "orange", label: "Review soon", min: 70, max: 84 },
+  { id: "green", label: "Ready", min: 85, max: 100 },
+] as const;
+type FleetTier = (typeof fleetTiers)[number]["id"];
 
 function InventoryPreview(props: PreviewProps) {
-  return <ClientPreview {...props} app="Used vehicle inventory" title="458 Italia · CPO assessment">
-    <div className="enterprise-inventory-cover">
-      <Image src="/images/models/ferrari/458-italia/hero.jpg" width={420} height={130} alt="Ferrari 458 Italia" sizes="(max-width: 760px) 80vw, 400px" />
-      <span>2014 · 34,900 mi</span>
-    </div>
-    <small className="enterprise-preview-note">{fitmentFixture.vehicle.vinLabel} · 4.5L V8</small>
-    <dl className="enterprise-assessment enterprise-animation-result">
-      <dt data-condition="recorded">Recorded</dt><dd>Factory brakes · filter replaced at 30,400 mi</dd>
-      <dt data-condition="due">Recondition</dt><dd>Air filter due · reconcile brake inspection</dd>
-      <dt data-condition="gap">Evidence gap</dt><dd>Modification history incomplete</dd>
+  const [selectedTier, setSelectedTier] = useState<FleetTier>("red");
+  const [drafts, setDrafts] = useState<readonly string[]>([]);
+  const tier = fleetTiers.find(item => item.id === selectedTier)!;
+  const vehicles = fleet.filter(item => item.readiness >= tier.min && item.readiness <= tier.max);
+  const fleetHealth = Math.round(fleet.reduce((total, vehicle) => total + vehicle.readiness, 0) / fleet.length);
+
+  return <ClientPreview {...props} app="Fleet operations" title="Fleet readiness">
+    <dl className="enterprise-fleet-summary">
+      <div><dt>Total vehicles</dt><dd>{fleet.length}</dd></div>
+      <div><dt>Fleet health score</dt><dd>{fleetHealth}<small> / 100</small></dd></div>
     </dl>
-    <small className="enterprise-preview-note">Certification requires manufacturer approval.</small>
+    <div className="enterprise-fleet-tiers" role="group" aria-label="Readiness tiers">
+      {fleetTiers.map(item => <button key={item.id} type="button" data-tier={item.id}
+        aria-pressed={selectedTier === item.id} onClick={() => setSelectedTier(item.id)}>
+        <strong>{fleet.filter(vehicle => vehicle.readiness >= item.min && vehicle.readiness <= item.max).length}</strong>
+        <span>{item.label}</span><small>{item.min}–{item.max}</small>
+      </button>)}
+    </div>
+    <ul className="enterprise-fleet-vehicles" aria-label={`${tier.label} vehicles`}>
+      {vehicles.map(vehicle => <li key={vehicle.id}>
+        <div><strong>{vehicle.name}</strong><small>{vehicle.issue}</small></div>
+        <span>{vehicle.readiness}<small> / 100</small></span>
+        {tier.id !== "green" && (drafts.includes(vehicle.id)
+          ? <small role="status">Service draft created</small>
+          : <button className="enterprise-demo-action" aria-label={`Draft service for ${vehicle.name}`}
+            type="button" onClick={() => setDrafts(current => [...new Set([...current, vehicle.id])])}>Draft service</button>)}
+      </li>)}
+    </ul>
+    <small className="enterprise-preview-note">Illustrative scores and service drafts · No service request sent</small>
   </ClientPreview>;
 }
 
+const platformHandoff = [
+  ["VIN", fitmentFixture.vehicle.vinLabel, "Vehicle registry"],
+  ["Service", "Front brake intake recorded", "Service history"],
+  ["Maintenance", "Air filter due at 35,000 mi", "Maintenance schedule"],
+  ["Repair", "Front pads and rotors report", "Repair records"],
+] as const;
+
 function PlatformPreview(props: PreviewProps) {
-  return <ClientPreview {...props} app="Vehicle care app" title="Your next service">
-    <div className="enterprise-device-preview enterprise-animation-result">
-      <small>My garage</small><strong>Ferrari 458 Italia</strong>
-      <div><small>Next at 35,000 mi</small><strong>Engine air filter</strong></div>
-      <small>Powered by SupercarDash</small>
-    </div>
-    <div className="enterprise-preview-status"><span>Maintenance result</span><small>Filter replaced at 30,400 mi</small></div>
+  const [sent, setSent] = useState(false);
+
+  return <ClientPreview {...props} app="Connected vehicle platform" title="Send vehicle intelligence">
+    <dl className="enterprise-platform-handoff">
+      {platformHandoff.map(([name, value, destination]) => <div key={name}>
+        <dt>{name}</dt><dd>{value}<small>→ {destination}</small></dd>
+      </div>)}
+    </dl>
+    {sent
+      ? <div className="enterprise-preview-status" role="status"><strong>Received by client systems</strong><small>4 sample records</small></div>
+      : <button className="enterprise-demo-action" type="button" onClick={() => setSent(true)}>Send to client systems</button>}
+    <small className="enterprise-preview-note">Powered by SupercarDash · Simulated handoff</small>
   </ClientPreview>;
 }
 
