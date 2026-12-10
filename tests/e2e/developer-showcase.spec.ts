@@ -84,6 +84,8 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await nav.getByRole("link", { name: "Intelligence", exact: true }).click();
     await expect(page).toHaveURL(/\/developers\/intelligence$/);
     await expect(page.getByRole("heading", { name: "Adaptive Automotive Intelligence", exact: true })).toBeVisible();
+    await expect(page.getByText("How this result was produced", { exact: true })).toHaveCount(0);
+    await expect(page.locator("#use-cases").getByRole("link", { name: /^(Get API access|View documentation)$/ })).toHaveCount(0);
     const audiences = page.getByRole("group", { name: "Enterprise audiences" });
     for (const [label, outcome] of [
       ["Parts retailers", "Draft cart"],
@@ -92,15 +94,12 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
       ["Automotive platforms", "Powered by SupercarDash"],
     ]) {
       const mobile = width <= 760;
-      const trace = page.locator(".enterprise-result-details");
       if (mobile) await page.getByRole("combobox", { name: "Explore a workflow" }).selectOption({ label });
       else await audiences.getByRole("button", { name: label }).click();
-      if ((await trace.getAttribute("open")) === null) await trace.getByText("How this result was produced").click();
       const workflow = page.locator("#enterprise-integration-flow");
       await expect(workflow).toContainText(outcome);
       await expect(workflow.locator(".enterprise-scene-image")).toHaveCount(0);
 
-      await expect(trace.getByText("Authenticated API · Example integration", { exact: true })).toBeVisible();
       await expect(workflow.getByText("Client application", { exact: true })).toBeVisible();
       const stageBounds = (await workflow.boundingBox())!;
       const siteBounds = (await workflow.locator(".enterprise-client-site").boundingBox())!;
@@ -115,9 +114,8 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
         await workflow.getByRole("button", { name: "Open agent" }).click();
         await expect(workflow.getByRole("region", { name: "Embedded SupercarDash Agent" })).toBeVisible();
       }
-      await expect(trace.getByText("From your systems", { exact: true })).toBeVisible();
       await page.getByRole("button", { name: "Connected to your agent" }).click();
-      await expect(page.locator(".developer-heading-description")).toContainText("your existing agent");
+      await expect(page.getByRole("button", { name: "Connected to your agent" })).toHaveAttribute("aria-pressed", "true");
       await expect(workflow.getByText("Client’s agent", { exact: true })).toBeVisible();
       await expect(workflow.getByText("Structured result from SupercarDash", { exact: true })).toBeVisible();
       if (label === "Parts retailers") await workflow.screenshot({ path: info.outputPath("connected-client-agent.png") });
