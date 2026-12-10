@@ -86,7 +86,10 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(workspace.getByText("Apex Heritage Parts", { exact: true })).toBeVisible();
     await expect(workspace.getByText("Cornerline Motorsport Supply", { exact: true })).toBeVisible();
     await workspace.getByRole("button", { name: "Select Aftermarket example" }).click();
-    await workspace.getByRole("button", { name: "Add to draft cart" }).click();
+    const selectedOffer = workspace.locator(".reply-offer-card[data-selected=true]");
+    await expect(selectedOffer).toContainText("Cornerline Motorsport Supply");
+    await expect(workspace.getByRole("button", { name: "Add to draft cart" })).toHaveCount(1);
+    await selectedOffer.getByRole("button", { name: "Add to draft cart" }).click();
     const cart = workspace.getByRole("list", { name: "Cart items" });
     expect(await cart.locator("li > strong").evaluateAll(lines => lines.reduce((sum, line) => sum + Number(line.textContent?.replace(/[^0-9.]/g, "")), 0))).toBe(298);
     await workspace.getByRole("link", { name: "Find a service shop" }).click();
