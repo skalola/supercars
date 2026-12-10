@@ -84,7 +84,7 @@ const PlaybackContext = createContext<Playback>({
 });
 const sceneKeys = Object.keys(scenes) as Scene[];
 
-export function AgentPlayback({ children }: { children: ReactNode }) {
+export function AgentPlayback({ children, onSceneEnd }: { children: ReactNode; onSceneEnd?: () => void }) {
   const [positions, setPositions] = useState<Positions>({});
   const [visible, setVisible] = useState<Scene>();
   const [paused, setPaused] = useState<Playback["paused"]>({});
@@ -142,6 +142,13 @@ export function AgentPlayback({ children }: { children: ReactNode }) {
     }, 780);
     return () => window.clearTimeout(timer);
   }, [active, step]);
+
+  const complete = visible && (reduced || (positions[visible] ?? 0) >= scenes[visible].turns.length);
+  useEffect(() => {
+    if (!visible || !complete || paused[visible] || !onSceneEnd) return;
+    const timer = window.setTimeout(onSceneEnd, 2400);
+    return () => window.clearTimeout(timer);
+  }, [visible, complete, paused, onSceneEnd]);
 
   function toggle(scene: Scene) {
     setPaused(current => ({ ...current, [scene]: !current[scene] }));

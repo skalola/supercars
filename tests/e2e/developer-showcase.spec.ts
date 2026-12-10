@@ -131,11 +131,15 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
       if (label === "Parts retailers") {
         await page.addStyleTag({ content: "nextjs-portal { display: none }" });
         await workflow.screenshot({ path: info.outputPath("embedded-client-site.png") });
-        await workflow.getByRole("button", { name: "Minimize agent" }).click();
-        await expect(workflow.getByRole("region", { name: "Embedded SupercarDash Agent" })).toBeHidden();
-        await workflow.getByRole("button", { name: "Open agent" }).click();
-        await expect(workflow.getByRole("region", { name: "Embedded SupercarDash Agent" })).toBeVisible();
       }
+      const clientSite = workflow.locator(".enterprise-client-site");
+      await workflow.getByRole("button", { name: "Minimize agent" }).click();
+      await expect(workflow.getByRole("region", { name: "Embedded SupercarDash Agent" })).toBeHidden();
+      expect((await clientSite.boundingBox())!.height).toBeCloseTo(siteBounds.height, 0);
+      expect((await clientSite.boundingBox())!.width).toBeCloseTo(siteBounds.width, 0);
+      await workflow.getByRole("button", { name: "Open agent" }).click();
+      await expect(workflow.getByRole("region", { name: "Embedded SupercarDash Agent" })).toBeVisible();
+      expect((await clientSite.boundingBox())!.height).toBeCloseTo(siteBounds.height, 0);
       await page.goto(`/developers/intelligence?mode=connected#${id}`);
       await expect(workflow.getByText("Client’s agent", { exact: true })).toBeVisible();
       await expect(workflow.getByText("Structured result from SupercarDash", { exact: true })).toBeVisible();
@@ -211,6 +215,27 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await page.screenshot({ path: info.outputPath("commerce-homepage.png"), fullPage: true });
   });
 }
+
+test("Agent demo starts a full replay and topic links resume interactive mode", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 860 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/developers/docs");
+  const nav = page.getByRole("navigation", { name: "Developer platform" });
+  await nav.getByRole("link", { name: "Agent demo", exact: true }).click();
+  await expect(page).toHaveURL(/\/developers#play-demo$/);
+  const chat = page.getByRole("region", { name: "SupercarDash Agent workspace" });
+  await expect(chat.getByRole("button", { name: "Stop autoplay" })).toBeVisible();
+  await expect(chat.locator(".chat-workspace-turn")).toHaveCount(6, { timeout: 25000 });
+  const topics = await chat.locator(".chat-workspace-turn").evaluateAll(items => items.map(item => item.getAttribute("aria-label")));
+  expect(topics).toEqual(["Vehicle", "Maintenance", "Repair", "Parts", "Service", "History"]);
+  await expect(chat.getByRole("group", { name: "Front pad offers" })).toBeVisible();
+  await nav.getByRole("link", { name: "Agent demo", exact: true }).click();
+  await expect(chat.locator(".chat-workspace-turn")).toHaveCount(1);
+  await nav.getByRole("link", { name: "Parts intelligence", exact: true }).click();
+  await expect(chat.getByRole("button", { name: "Stop autoplay" })).toHaveCount(0);
+  await expect(chat.getByRole("group", { name: "Front pad offers" })).toHaveCount(0);
+  await expect(chat.getByRole("button", { name: "Factory brakes", exact: true })).toBeVisible();
+});
 
 test("the agent autoplays in view and updates the sample outcome", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });

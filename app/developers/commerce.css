@@ -1398,6 +1398,7 @@
 .enterprise-client-site-page img { width: 55%; height: auto; display: block; border-radius: .35rem; }
 .enterprise-client-site-dock { display: grid; justify-items: end; align-content: end; gap: .35rem; padding: .55rem; min-height: 14rem; }
 .enterprise-client-site-dock .enterprise-preview { width: min(100%, 25rem); box-shadow: 0 5px 18px #111b2d40; }
+.enterprise-client-site-dock .enterprise-preview[inert] { visibility: hidden; }
 .enterprise-client-site-dock .enterprise-preview-bar { padding: .43rem .55rem; gap: .3rem; }
 .enterprise-client-site-dock .enterprise-preview-content { padding: .5rem .55rem; gap: .35rem; }
 .enterprise-client-site-dock .enterprise-in-app-result { gap: .35rem; }
@@ -1413,7 +1414,7 @@
 }
 @media (max-width: 760px) {
   .enterprise-client-site-dock { padding: .42rem; }
-  .enterprise-client-site-dock:has(.enterprise-preview:not([hidden])) .enterprise-preview { width: 100%; }
+  .enterprise-client-site-dock .enterprise-preview { width: 100%; }
 }
 
 /* Match the API console’s heading hierarchy across developer pages. */

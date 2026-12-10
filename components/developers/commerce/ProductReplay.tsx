@@ -101,11 +101,11 @@ const ReplayContext = createContext<ReplayState>({
   addCart() {}, reviewCheckout() {}, confirmCheckout() {}, prepareShop() {},
 });
 
-export function ProductReplay({ children }: { children: ReactNode }) {
+export function ProductReplay({ children, sampleFactoryBrakes = false }: { children: ReactNode; sampleFactoryBrakes?: boolean }) {
   const [configuration, setConfiguration] = useState<Configuration>("factory");
   const [appointmentDay, setAppointmentDay] = useState(0);
   const [appointmentTime, setAppointmentTime] = useState<string>(appointments[0].times[0]);
-  const [confirmedBrakes, setConfirmedBrakes] = useState<Configuration | null>(null);
+  const [confirmedBrakes, setConfirmedBrakes] = useState<Configuration | null>(sampleFactoryBrakes ? "factory" : null);
   const [events, setEvents] = useState<CommerceEvent[]>([]);
   const [selectedOffer, selectOffer] = useState(0);
   function changeConfiguration(next: Configuration) {

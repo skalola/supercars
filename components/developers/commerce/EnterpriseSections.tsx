@@ -14,7 +14,7 @@ function ClientPreview({ app, title, children, mode, request }: PreviewProps & {
   const connected = mode === "connected";
   const [open, setOpen] = useState(true);
   const panelId = useId();
-  const panel = <section id={panelId} hidden={!connected && !open} className="enterprise-preview" data-mode={mode} aria-label={connected ? app : "Embedded SupercarDash Agent"}>
+  const panel = <section id={panelId} inert={!connected && !open} className="enterprise-preview" data-mode={mode} aria-label={connected ? app : "Embedded SupercarDash Agent"}>
     <div className="enterprise-preview-bar">
       <i aria-hidden="true" />
       <strong>{connected ? app : "SupercarDash Agent"}</strong>
