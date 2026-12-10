@@ -321,23 +321,30 @@
 
 .agent-rail-account .developer-user-account { display: block; width: 100%; }
 .agent-rail-account .developer-user-account > .site-button { display: flex; width: 100%; justify-content: center; }
-.agent-rail-account .developer-user-account .site-account-menu {
-  display: grid; grid-template-columns: minmax(0, 1fr) 44px; width: 100%;
-}
+.agent-rail-account .developer-user-account .site-account-menu { display: block; width: 100%; }
 .agent-rail-account .site-account-menu::before,
 .agent-rail-account .site-account-menu::after { content: none; }
-.agent-rail-account .site-profile-button {
-  width: 100%; max-width: none; min-width: 0; justify-content: flex-start;
-  padding: 0 .45rem; border: 1px solid var(--agent-line); border-inline-end: 0;
-  border-radius: .5rem 0 0 .5rem;
+.developer-account-trigger {
+  display: grid; grid-template-columns: 30px minmax(0, 1fr) 12px; align-items: center; gap: .65rem;
+  min-height: 52px; width: 100%; padding: .45rem .85rem; border: 0; background: transparent;
+  color: var(--agent-text); font: inherit; font-size: .9rem; font-weight: 650; text-align: start; cursor: pointer;
 }
-.agent-rail-account .site-profile-name {
-  position: static; display: block; width: auto; max-width: none; clip: auto; clip-path: none;
-  overflow: hidden; text-overflow: ellipsis;
+.developer-account-trigger:is(:hover,[aria-expanded=true]) { background: #272b30; }
+.developer-account-trigger:focus-visible { outline-offset: -3px; }
+.developer-account-trigger :is(.site-profile-icon, .site-profile-avatar) { width: 30px; height: 30px; }
+.developer-account-trigger .site-profile-icon { background: #742236; }
+.developer-account-trigger .site-profile-icon span { bottom: 3px; }
+.developer-account-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.developer-account-chevron {
+  width: 7px; height: 7px; justify-self: center; border: solid var(--agent-muted); border-width: 0 1.5px 1.5px 0;
+  transform: rotate(225deg);
 }
-.agent-rail-account .developer-user-account .site-account-toggle {
-  width: 44px; margin: 0; border: 1px solid var(--agent-line); border-radius: 0 .5rem .5rem 0;
+.developer-account-trigger[aria-expanded=true] .developer-account-chevron { transform: rotate(45deg); }
+.agent-rail-account .site-account-menu.is-open .site-account-dropdown {
+  padding: .35rem; gap: .1rem; border: 1px solid var(--agent-line); border-radius: .65rem .65rem 0 0;
+  background: #202327; box-shadow: 0 -10px 24px #0005;
 }
+.developer-account-divider { border-top: 1px solid var(--agent-line); margin: .22rem .35rem; }
 .agent-frame-developer > .agent-rail { min-height: 0; }
 .agent-frame-developer .agent-rail-panel { min-height: 0; padding: 0; gap: .5rem; overflow: hidden; }
 .agent-frame-developer .agent-panel-brand { flex: none; padding: .85rem .85rem 0; }

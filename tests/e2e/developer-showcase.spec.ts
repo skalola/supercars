@@ -444,6 +444,7 @@ test("an existing account can resume a developer deep link without signing in ag
   await expect(account.getByRole("link", { name: "Sign in", exact: true })).toHaveCount(0);
   const menuToggle = account.getByRole("button", { name: "Open account menu" });
   const closedToggle = (await menuToggle.boundingBox())!;
+  expect(closedToggle.width).toBeCloseTo((await account.boundingBox())!.width, 0);
   await menuToggle.press("Enter");
   await expect(account.getByRole("menuitem", { name: "Edit Profile" })).toBeVisible();
   const openToggle = (await menuToggle.boundingBox())!;
@@ -457,6 +458,9 @@ test("an existing account can resume a developer deep link without signing in ag
   expect(dropdownBounds.width).toBeCloseTo(accountBounds.width, 0);
   expect(dropdownBounds.y + dropdownBounds.height).toBeLessThan(openToggle.y);
   await expect(account.getByRole("menuitem", { name: "Transactions" })).toHaveAttribute("href", "/transactions");
+  await account.getByRole("menuitem", { name: "Workspace", exact: true }).focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(account.getByRole("menuitem", { name: "Usage & billing" })).toBeFocused();
   await menuToggle.press("Escape");
   await expect(account.getByRole("menu", { name: "Account menu" })).toBeHidden();
   await expect(menuToggle).toBeFocused();
