@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { useEffect, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from "react";
 import { AgentPlayback, AgentProductScene } from "./AgentConversation";
 import {
   BookingAgentScene, HistoryReplay, MaintenanceReplay, PartsAgentScene,
@@ -89,7 +89,7 @@ export function UnifiedAgentWorkspace() {
   return <div className="home-container unified-agent-section" role="region" aria-label="SupercarDash Agent workspace">
     {experiences.map(({ id }) => <span key={id} id={id} className="home-anchor unified-agent-anchor" />)}
     {Object.keys(aliases).map(id => <span key={id} id={id} className="home-anchor unified-agent-anchor" />)}
-    <div className="unified-agent-shell" onClick={followResult}>
+    <div className="unified-agent-shell" style={{ visibility: "var(--agent-workspace-visibility, hidden)" as CSSProperties["visibility"] }} onClick={followResult}>
       <div className="unified-agent-nav" role="tablist" aria-label="Agent experiences">
         {experiences.map(({ label }, index) => <button type="button" key={label} id={`agent-tab-${index}`}
           role="tab" aria-controls="agent-tabpanel" aria-selected={selected === index} tabIndex={selected === index ? 0 : -1}

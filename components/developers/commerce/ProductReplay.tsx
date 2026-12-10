@@ -28,7 +28,10 @@ const formatMoney = (minor: number) => new Intl.NumberFormat("en-US", { style: "
 
 const demoSupplier = "SupercarDash demonstration catalog";
 const demoShop = "Example Brake Workshop";
-const sampleSubtotal = sampleTotal ? formatMoney(sampleTotal.amountMinor) : "Pricing pending";
+const padLines = sampleSolution.basket?.lines.filter(line => line.component === "front brake pads") ?? [];
+const padOffer = padLines[0];
+const padSubtotal = padOffer?.linePriceMinor == null ? "Pricing pending" : formatMoney(padOffer.linePriceMinor);
+const repairReportReference = "SCD-458-BR01";
 
 type Configuration = "factory" | "unknown" | "conversion";
 type ReplayState = {
@@ -116,9 +119,11 @@ export function MaintenanceReplay() {
 }
 
 export function RepairReplay() {
-  return <div className="commerce-board product-replay">
-    <div className="commerce-board-label"><span><i /> Technician-confirmed job · {car.model}</span><span>CONFIRMED</span></div>
-    <h3 className="agent-repair-title"><CategoryLineIcon slug="brakes" /> Front pads and rotors</h3>
+  return <article className="commerce-board product-replay agent-repair-report" aria-label="SupercarDash repair report">
+    <div className="commerce-board-label"><span>SupercarDash repair report · {repairReportReference}</span><span>Ready for review</span></div>
+    <h3 className="agent-repair-title"><span aria-hidden="true">▤</span> Front Brake Repair Report</h3>
+    <p>{car.label} · {miles(car.mileage)} · {fitmentFixture.vehicle.vinLabel}</p>
+    <p>Technician finding: replace the front pads and rotors. Confirm the installed brake package before ordering.</p>
     <ul className="pilot-list" aria-label="Repair requirements">
       {sampleSolution.requirements.map(item => <li key={item.component}>
         <strong>{item.requiredUnits ? `${item.requiredUnits} × ` : ""}{pilotRequirementLabel(item.component)}</strong>
@@ -126,8 +131,8 @@ export function RepairReplay() {
       </li>)}
     </ul>
     <p className="commerce-note">Confirm companion hardware with the shop before ordering.</p>
-    <a className="home-button home-secondary" href="#verification">Find parts</a>
-  </div>;
+    <a className="home-button home-primary" href="#ecosystem">Book service</a>
+  </article>;
 }
 
 export function PartsAgentScene() {
@@ -142,7 +147,7 @@ export function BookingAgentScene() {
 
 function SampleCartLines() {
   return <ul className="pilot-list agent-cart-lines" aria-label="Cart items">
-    {sampleSolution.basket?.lines.map(line => <li key={line.reference}>
+    {padLines.map(line => <li key={line.reference}>
       <div><strong>{pilotRequirementLabel(line.component)}</strong><small>{line.reference} · {line.units} required · {demoSupplier}</small></div>
       <span>{line.packagesNeeded} pack{line.packagesNeeded === 1 ? "" : "s"} · {line.packagePriceMinor == null ? "Price pending" : formatMoney(line.packagePriceMinor) + " each"}</span>
       <strong>{line.linePriceMinor == null ? "Pending" : formatMoney(line.linePriceMinor)}</strong>
@@ -157,14 +162,14 @@ export function PartsReplay({ allowCart = false }: { allowCart?: boolean } = {})
     <div className="commerce-board-label"><span><i /> Supplier offer · demonstration pricing</span></div>
     <div className="agent-offer-header">
       <Image src="/images/admin-test/parts/brake-kit-v1.png" alt="Illustrative brake kit" width={112} height={76} />
-      <div><strong>{demoSupplier}</strong><p>{supported ? `${sampleSubtotal} parts subtotal` : "Pricing pending fitment"}</p></div>
+      <div><strong>{demoSupplier}</strong><p>{supported ? `${padSubtotal} parts subtotal` : "Pricing pending fitment"}</p></div>
     </div>
     <div className="commerce-controls" role="group" aria-label="Brake configuration">
       {([["factory", "Factory brakes"], ["unknown", "Configuration unknown"], ["conversion", "Steel conversion"]] as const).map(([value, label]) =>
         <button key={value} type="button" aria-pressed={configuration === value} onClick={() => changeConfiguration(value)}>{label}</button>)}
     </div>
     <ul className="pilot-list product-replay-parts" aria-label="Job parts">
-      {sampleSolution.requirements.map(item => {
+      {sampleSolution.requirements.filter(item => item.component === "front brake pads").map(item => {
         const candidate = item.candidates.find(part => part.reference === item.selected);
         return <li key={item.component}>
           <CategoryLineIcon slug="brakes" />
@@ -179,7 +184,6 @@ export function PartsReplay({ allowCart = false }: { allowCart?: boolean } = {})
     <p className="commerce-note" aria-live="polite">{supported ? "Supplier price and stock require confirmation." : configuration === "unknown" ? "Which brake package is installed?" : "Supplier application required for the conversion."}</p>
     <div className="home-actions">
       {allowCart && supported && !cart && <button className="home-button home-primary" type="button" onClick={addCart}><span aria-hidden="true">＋ </span>Add to cart</button>}
-      <a className="agent-provider-link" href="https://supercardash.com/parts?make=ferrari&model=458-italia" data-cta="demo_public_catalog">Browse live offers <span aria-hidden="true">↗</span></a>
     </div>
     {allowCart && cart && <><p role="status">I’ve added the parts to your draft cart.</p><div data-product="cart"><CartReplay /></div></>}
   </div>;
@@ -188,10 +192,10 @@ export function PartsReplay({ allowCart = false }: { allowCart?: boolean } = {})
 function CartReplay() {
   const { cart, quote, addCart, prepareQuote } = useContext(ReplayContext);
   return <div className="commerce-board product-replay">
-    <h3>Brake service basket</h3>
+    <h3>Front brake pads · draft cart</h3>
     {cart && <SampleCartLines />}
     <div className="product-replay-bar" role="status">
-      <div><strong>{cart ? sampleSubtotal : "Basket needs confirmation"}</strong><small>{quote ? "Draft parts quote · final pricing pending" : "Parts subtotal · labor and tax excluded"}</small></div>
+      <div><strong>{cart ? padSubtotal : "Basket needs confirmation"}</strong><small>{quote ? "Draft parts quote · final pricing pending" : "Parts subtotal · labor and tax excluded"}</small></div>
     </div>
     <div className="agent-next-actions">
       {!cart && <button type="button" className="home-button home-primary" onClick={addCart}>Confirm basket</button>}
@@ -205,11 +209,6 @@ function ShopMatches() {
   const { cart, shopDraft, prepareShop, appointmentTime, setAppointmentTime } = useContext(ReplayContext);
   return <div className="commerce-board product-replay agent-service-preview">
     <section>
-      <h3>Repair report</h3>
-      <p>{car.label} · Replace front pads and rotors</p>
-      <p>4 pads, 2 rotors and brake cleaner. Confirm companion hardware before service.</p>
-    </section>
-    <section>
       <div className="agent-offer-header">
         <Image src="/images/garage-home-hero.png" alt="Illustrative automotive service setting" width={112} height={76} />
         <div><h3>{demoShop}</h3>
@@ -220,9 +219,11 @@ function ShopMatches() {
     </section>
     <section>
       <h3>{shopDraft ? "Booking review" : "Appointment"}</h3>
-      <p>Front pads and rotors · {demoShop} · January 8, 2027</p>
+      <p>{car.label} · Front pads and rotors</p>
+      <p><strong>January 8, 2027</strong> · {demoShop}</p>
+      <p>Repair report attached to draft · {repairReportReference}</p>
       {shopDraft ? <div data-product="booking" className="agent-review-summary">
-        <p>{appointmentTime} ET · {cart ? `${sampleSubtotal} draft parts subtotal. ` : ""}Labor and taxes pending.</p>
+        <p>{appointmentTime} ET · {cart ? `${padSubtotal} draft parts subtotal. ` : ""}Labor and taxes pending.</p>
         <p role="status">Draft prepared for shop review. No request sent.</p>
       </div> : <>
         <label>Demo appointment time <select value={appointmentTime} onChange={event => setAppointmentTime(event.target.value)}>
