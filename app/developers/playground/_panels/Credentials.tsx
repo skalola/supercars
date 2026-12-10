@@ -1,34 +1,31 @@
 import { DeveloperPageHeading } from "@/components/developers/DeveloperPageHeading";
 import Link from "next/link";
 import { auth } from "@/auth";
+import { apiConsoleHref } from "@/lib/developer-console-path";
 import { loginHref } from "@/lib/auth/return-to";
 import { getDeveloperConsole } from "@/lib/enterprise/developer-console";
 import { enquiryPilotSlug } from "@/lib/enterprise/parts-enquiries";
 import { EnquiryPilotKey } from "@/components/developers/EnquiryPilotKey";
 import { SERVICE_SHOP_SANDBOX } from "@/modules/enterprise/domain/workspace-offers";
 
-export const dynamic = "force-dynamic";
-
-export default async function DeveloperConsolePage({ searchParams }: { searchParams: Promise<{ workflow?: string }> }) {
-  const [session, { workflow }] = await Promise.all([auth(), searchParams]);
+export default async function Credentials({ serviceShop }: { serviceShop: boolean }) {
+  const session = await auth();
   const userId = session?.user?.id;
-  const serviceShop = workflow === "service-shop";
-  const signIn = loginHref(serviceShop ? "/developers/console?workflow=service-shop" : "/developers/console");
+  const signIn = loginHref(apiConsoleHref(serviceShop ? "service" : "parts"));
   if (!userId) return (
-    <main className="developer-main"><DeveloperPageHeading eyebrow="Developer console" title="Sign in to view your organization." description="Developer access uses the same secure SupercarDash account and shared subdomain session."><a className="developer-primary" href={signIn}>Sign in on SupercarDash</a></DeveloperPageHeading></main>
+    <><DeveloperPageHeading level={2} title="Sign in to view your organization." description="Developer access uses the same secure SupercarDash account and shared subdomain session."><a className="developer-primary" href={signIn}>Sign in on SupercarDash</a></DeveloperPageHeading></>
   );
   const memberships = await getDeveloperConsole(userId);
   const personalSlug = enquiryPilotSlug(userId);
   const hasPersonalWorkspace = memberships.some(({ organization }) => organization.slug === personalSlug);
   const now = new Date();
   if (memberships.length === 0 && !serviceShop) return (
-    <main className="developer-main"><DeveloperPageHeading eyebrow="Developer console" title="No developer organization is assigned yet." description="Your consumer Garage remains separate. An organization administrator must add this account before keys or usage become visible."><Link href="/developers/docs">Explore the API documentation</Link></DeveloperPageHeading></main>
+    <><DeveloperPageHeading level={2} title="No developer organization is assigned yet." description="Your consumer Garage remains separate. An organization administrator must add this account before keys or usage become visible."><Link href="/developers/docs">Explore the API documentation</Link></DeveloperPageHeading></>
   );
   return (
-    <main className="developer-main">
-      <DeveloperPageHeading eyebrow="Developer console" title="Organizations, credentials, and bounded usage." description="Secret material is never displayed after credential creation." />
+    <>
+      <DeveloperPageHeading level={2} title="Organizations, credentials, and bounded usage." description="Secret material is never displayed after credential creation." />
       {serviceShop && !hasPersonalWorkspace && <EnquiryPilotKey workflow="service" initiallyActive={false} />}
-      <nav className="developer-workflow-nav" aria-label="Organization tools"><Link href="/developers/data">Catalog data</Link><Link href="/developers/results">Results</Link><Link href="/developers/integrations">Integrations</Link><Link href="/developers/api">API tools</Link></nav>
       {memberships.map(({ role, organization }) => (
         <section className="developer-console" key={organization.id}>
           <header><div><p className="developer-kicker">{organization.partnerType}</p><h2>{organization.name}</h2></div><span>{role}</span></header>
@@ -48,10 +45,6 @@ export default async function DeveloperConsolePage({ searchParams }: { searchPar
           </div>
         </section>
       ))}
-      <div className="developer-workflow-nav">
-        <Link href="/developers/console" aria-current={!serviceShop ? "page" : undefined}>Parts test key</Link>
-        <Link href="/developers/console?workflow=service-shop" aria-current={serviceShop ? "page" : undefined}>Service Shop test key</Link>
-      </div>
-    </main>
+    </>
   );
 }

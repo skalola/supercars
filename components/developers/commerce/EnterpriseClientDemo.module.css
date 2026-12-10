@@ -1,0 +1,190 @@
+.clientSelector {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .65rem;
+  margin-block: .15rem .8rem;
+  color: var(--home-muted);
+  font-size: .84rem;
+}
+
+.clientSelector select {
+  max-width: 100%;
+  min-height: 44px;
+  padding-inline: .65rem;
+  border: 1px solid var(--home-control-line);
+  border-radius: .45rem;
+  background: var(--home-control);
+  color: var(--home-text);
+  font: inherit;
+}
+
+.siteNav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .3rem .8rem;
+  padding-block: .15rem .65rem;
+  margin-block-end: .2rem;
+  border-bottom: 1px solid #c3ccd8;
+  color: #40516b;
+}
+
+.siteNav strong {
+  margin-inline-end: auto;
+  color: #182534;
+  font-size: .96rem;
+  letter-spacing: -.02em;
+}
+
+.storeVehicle, .siteStatus {
+  display: grid;
+  gap: .12rem;
+  padding: .6rem .7rem;
+  border-radius: .45rem;
+  background: #e0eae5;
+  color: #25483c;
+}
+
+.storeProducts, .fleetSummary, .fleetTiers {
+  display: grid;
+  gap: .55rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.storeProducts { margin-block: .25rem; }
+.storeProducts article {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #c3ccd8;
+  border-radius: .55rem;
+  background: #fff;
+}
+
+.productImage {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at center, #fdfdfd, #e3e8ed);
+  border-bottom: 1px solid #d1d9e2;
+}
+
+.productImage svg { width: 100%; max-width: 12rem; }
+
+.productDetails {
+  display: grid;
+  align-content: start;
+  gap: .3rem;
+  padding: .6rem;
+}
+
+.productDetails span { color: #435572; }
+.productDetails b { font-size: 1.05rem; }
+
+.productDetails button, .fleetTiers button {
+  min-height: 44px;
+  border: 1px solid #a6b4c3;
+  border-radius: .4rem;
+  background: #fff;
+  color: #24374a;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.productDetails button[aria-pressed="true"] { border-color: #7d3445; background: #f8e9ec; color: #692536; }
+.chatOption {
+  min-width: 0;
+  display: grid;
+  gap: .18rem;
+  padding: .4rem;
+  border: 1px solid #61738b;
+  border-radius: .45rem;
+  background: #202e3e;
+  color: #fff;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.chatOption[aria-pressed="true"] { border-color: #ff9aa9; background: #322633; }
+.chatOption svg { width: 100%; height: 4rem; }
+
+.thread {
+  max-height: 24rem;
+  overflow: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.thread > p:first-child { justify-self: end; }
+.thread:focus-visible { outline: 2px solid var(--home-accent); outline-offset: -2px; }
+
+.tableWrap {
+  border: 1px solid #c3ccd8;
+  border-radius: .5rem;
+  overflow: hidden;
+  background: #fff;
+}
+
+.tableWrap table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.tableWrap :is(th, td) {
+  padding: .55rem .45rem;
+  vertical-align: top;
+  text-align: start;
+  border-bottom: 1px solid #d8e0e8;
+}
+.tableWrap thead { background: #e8edf4; }
+.tableWrap tr:last-child td { border-bottom: 0; }
+.calendar thead th:first-child { width: 23%; }
+.calendar tbody th, .calendar td { height: 3.25rem; }
+.calendar td[data-booked="true"] { background: #edf3fa; }
+.calendar td[data-featured="true"] { background: #e3e5fb; color: #302b68; font-weight: 700; }
+.calendar small { display: block; margin-top: .2rem; }
+
+.fleetSummary > div {
+  padding: .55rem .65rem;
+  border: 1px solid #c3ccd8;
+  border-radius: .45rem;
+  background: #fff;
+}
+.fleetSummary dt { color: #435572; }
+.fleetSummary dd { font-size: 1.45rem; font-weight: 750; line-height: 1.2; }
+.fleetSummary dd small { font-size: .75rem; }
+.fleetTiers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fleetTiers button {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: .1rem;
+  padding: .35rem;
+  border-block-start: 3px solid var(--readiness);
+  text-align: start;
+}
+.fleetTiers button[aria-pressed="true"] { border-color: var(--readiness); background: #edf1f6; }
+.fleetTiers button[data-tier="red"] { --readiness: #a82943; }
+.fleetTiers button[data-tier="orange"] { --readiness: #a04a12; }
+.fleetTiers button[data-tier="green"] { --readiness: #246645; }
+.fleetTiers strong { color: var(--readiness); font-size: 1.13rem; }
+.fleetTable thead th:nth-child(2) { width: 25%; }
+
+@media (max-width: 420px) {
+  .tableWrap :is(th, td) { padding-inline: .35rem; }
+  .productDetails { padding: .45rem; }
+  .fleetTiers { gap: .3rem; }
+}
+
+.siteBody {
+  background: #f2f5f8;
+}
+.siteBody > :first-child {
+  border-inline-end: 0;
+}
+@media (min-width: 761px) {
+  .siteBody {
+    grid-template-columns: minmax(0, 1.35fr) minmax(17rem, 1fr);
+  }
+}

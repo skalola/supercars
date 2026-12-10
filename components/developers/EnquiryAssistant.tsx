@@ -1,5 +1,7 @@
 "use client";
 
+import { apiConsoleHref } from "@/lib/developer-console-path";
+
 import { PlaygroundProfiles } from "./showcase/PlaygroundProfiles";
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import Link from "next/link";
@@ -235,8 +237,8 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
           ))}
         </div>
         <nav className="assistant-links" aria-label="Developer tools">
-          <Link href="/developers">Intelligence overview</Link><Link href="/developers/data">Data</Link><Link href="/developers/results">Results</Link><Link href="/developers/api">API</Link>
-          <Link href="/developers/console">Account & keys</Link><a href="https://supercardash.com/">Consumer site</a>
+          <Link href="/developers">Intelligence overview</Link><Link href={apiConsoleHref("catalog")}>Data</Link><Link href={apiConsoleHref("results")}>Results</Link><Link href={apiConsoleHref("tools")}>API</Link>
+          <Link href={apiConsoleHref("parts")}>Account & keys</Link><a href="https://supercardash.com/">Consumer site</a>
           {usage.admin && <><a href="https://supercardash.com/admin">Site admin</a><a href="https://supercardash.com/admin/ai-usage">AI diagnostics</a></>}
         </nav>
         <details className="developer-muted assistant-allowance"><summary aria-live="polite">
@@ -278,8 +280,8 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
                   ]).map(({ label, prompt }) =>
                   <button key={label} className="assistant-secondary" type="button" onClick={() => { setMessage(prompt); composer.current?.focus(); }}>{label}</button>)}
               </div>}
-              {demo ? <Link href="/developers/data">Test with company data</Link>
-                : !selectedDataset && <Link href="/developers/data">Connect an approved company catalog</Link>}
+              {demo ? <Link href={apiConsoleHref("catalog")}>Test with company data</Link>
+                : !selectedDataset && <Link href={apiConsoleHref("catalog")}>Connect an approved company catalog</Link>}
             </section>}
             {conversation?.turns.map(({ message, result }) => (
               <div className="assistant-turn" key={result.runId}>
@@ -311,7 +313,7 @@ export function EnquiryAssistant({ allowance, organizations, initialOrganization
             ))}
             {submitted && <div className="assistant-turn"><p className="assistant-user-message">{submitted}</p><p className="assistant-answer" role="status">Analyzing inquiry…</p></div>}
             {conversation && last?.executionState === "COMPLETED" && <div className="assistant-quick-replies">
-              <Link href={`/developers/results?${new URLSearchParams({ organizationId, mode: conversation.datasetRevision.classification === "SAMPLE" ? "demo" : "company" })}`}>Review results</Link><Link href="/developers/api#parts-enquiries">Integrate through the API</Link>
+              <Link href={apiConsoleHref("results", { organizationId, dataset: conversation.datasetRevision.classification === "SAMPLE" ? "demo" : "company" })}>Review results</Link><Link href={`${apiConsoleHref("tools")}#parts-enquiries`}>Integrate through the API</Link>
             </div>}
           </div>
         </div>

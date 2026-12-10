@@ -1,28 +1,18 @@
 "use client";
 
 import { useSelectedLayoutSegment } from "next/navigation";
-import { useNavigationSession } from "@/components/site/use-navigation-session";
+import { agentDemoReplayHash } from "@/components/developers/demo-navigation";
 import { DEVELOPER_ORIGIN, getCanonicalDeveloperPath, isDeveloperPath } from "@/lib/developer-host";
 import { SITE_CONTACT_EMAIL, SITE_URL } from "@/lib/seo";
 
 const footerLinks = [
   ["Product", [
-    ["Agent demo", "/developers"],
-    ["Vehicle insight", "#product"],
-    ["Intelligence evaluation", "/developers/docs#orchestration"],
-    ["Guided pilot", "/developers/playground?mode=pilot"],
-    ["API console", "/developers/playground?mode=api"],
-    ["Developer console", "/developers/console"],
-    ["Enterprise API documentation", "/developers/docs"],
-  ]],
-  ["Company", [
-    ["About SupercarDash", `${SITE_URL}/about`],
-    ["Adaptive Automotive Intelligence", "/developers/intelligence"],
+    ["Developers", "/developers"],
+    ["Agent demo", agentDemoReplayHash],
+    ["Adaptive Intelligence", "/developers/intelligence"],
+    ["API Console", "/developers/playground?mode=api"],
+    ["Documentation", "/developers/docs"],
     ["Pricing", "/developers/pricing"],
-  ]],
-  ["Security", [
-    ["Authentication", "/developers/docs#authentication"],
-    ["Fitment evaluation", "/developers/docs#fitment"],
   ]],
   ["Legal", [
     ["Privacy Policy", "/legal/privacy"],
@@ -30,11 +20,10 @@ const footerLinks = [
     ["Financial Privacy Notice", "/legal/financial-privacy"],
   ]],
   ["Contact", [
+    ["About SupercarDash", `${SITE_URL}/about`],
     ["Email our team", `mailto:${SITE_CONTACT_EMAIL}`],
   ]],
 ] as const;
-
-const workspacePath = "/developers/console";
 
 function footerHref(href: string, developer: boolean, segment: string | null) {
   if (href.startsWith("#")) {
@@ -44,12 +33,6 @@ function footerHref(href: string, developer: boolean, segment: string | null) {
   if (!developer && isDeveloperPath(href)) return DEVELOPER_ORIGIN + getCanonicalDeveloperPath(href);
   if (developer && href.startsWith("/legal/")) return SITE_URL + href;
   return href;
-}
-
-function FooterAccount({ workspaceHref }: { workspaceHref: string }) {
-  const session = useNavigationSession();
-  if (!session?.isSignedIn) return null;
-  return <a href={workspaceHref} data-cta="footer_workspace">Developer console</a>;
 }
 
 export function SiteFooter({ year, developer = false }: { year: number; developer?: boolean }) {
@@ -77,7 +60,6 @@ export function SiteFooter({ year, developer = false }: { year: number; develope
         </nav>
         <div className="site-footer-bottom">
           <span>© {Math.max(year, 2027)} Supercar Dash. All rights reserved.</span>
-          <FooterAccount workspaceHref={footerHref(workspacePath, developer, segment)} />
         </div>
       </div>
     </footer>

@@ -139,7 +139,7 @@ test("a signed-in shop can issue, use, and revoke a bounded maintenance-only san
     await expect(page.getByRole("heading", { name: "Follow one vehicle from record to outcome." })).toBeVisible();
     await page.getByRole("navigation", { name: "Playground mode" }).getByRole("link", { name: "API console" }).click();
     const playground = page.locator(".commerce-api-workbench");
-    await playground.getByLabel("API capability").selectOption({ label: "Maintenance recommendation" });
+    await playground.getByLabel("API capability").selectOption({ label: "Maintenance intelligence" });
     await playground.getByLabel("API key", { exact: true }).fill(key);
     const serviceResponse = page.waitForResponse((response) => response.url().endsWith("/api/v1/intelligence/evaluate"));
     await playground.getByRole("button", { name: "Execute request" }).click();

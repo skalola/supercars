@@ -1,3 +1,4 @@
+import { apiConsoleHref } from "@/lib/developer-console-path";
 import Link from "next/link";
 import { evaluateServiceShopDemo, SERVICE_SHOP_CASES } from "@/modules/intelligence-orchestration/application/service-shop-demo";
 
@@ -25,8 +26,8 @@ export async function ServiceShopPreview({ scenario }: { scenario: string | unde
       <p>{recommendation.explanation}</p>
     </div>}
     <div className="developer-workflow-nav">
-      <Link className="developer-primary" href="/developers/console?workflow=service-shop">Get a test key</Link>
-      <Link href="/developers/api#service-shop">Service API guide</Link>
+      <Link className="developer-primary" href={apiConsoleHref("service")}>Get a test key</Link>
+      <Link href={`${apiConsoleHref("tools")}#service-shop`}>Service API guide</Link>
     </div>
   </section>;
 }

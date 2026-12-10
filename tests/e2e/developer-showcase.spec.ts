@@ -93,6 +93,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(page.locator("#use-cases").getByRole("link", { name: /^(Get API access|View documentation)$/ })).toHaveCount(0);
     await expect(page.getByRole("group", { name: "Enterprise audiences" })).toHaveCount(0);
     await expect(page.getByRole("group", { name: "Integration path" })).toHaveCount(0);
+    await expect(page.getByRole("region", { name: "Connected automotive environments" })).toHaveCount(0);
     for (const [label, outcome, id] of [
       ["Parts retailers", "Draft cart", "retailer"],
       ["Service shops", "Separate technician sign-off", "service"],
@@ -101,18 +102,22 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     ]) {
       if (width <= 900) await page.getByRole("button", { name: "Open navigation" }).click();
       await nav.getByRole("link", { name: label, exact: true }).click();
-      await expect(page.getByRole("group", { name: "Choose an industry workflow" }).getByRole("button", { name: label })).toHaveAttribute("aria-pressed", "true");
+      await expect(page.getByLabel("Client example").locator("option:checked")).toHaveText(label);
       const workflow = page.locator("#enterprise-integration-flow");
       const clientHeading = {
         retailer: "Brake parts catalog",
-        service: "Shop intake queue",
+        service: "Appointment calendar",
         inventory: "Fleet inventory dashboard",
         platform: "Vehicle data console",
       }[id];
       await expect(workflow.locator(".enterprise-client-site-page").getByRole("heading", { name: clientHeading })).toBeVisible();
       await expect(workflow.locator(".enterprise-client-site-page img")).toHaveCount(0);
       await expect(workflow).toContainText(outcome);
-      if (label === "Dealers & manufacturers") {
+      if (label === "Parts retailers") {
+        await workflow.getByRole("button", { name: "View aftermarket example in agent" }).click();
+        await workflow.getByRole("button", { name: "Add to draft cart" }).click();
+        await expect(workflow.locator(".enterprise-client-site-page")).toContainText("packs in draft cart");
+      } else if (label === "Dealers & manufacturers") {
         await expect(workflow).toContainText("Fleet health score");
         await workflow.getByRole("button", { name: /Review soon/ }).click();
         await expect(workflow.getByRole("list", { name: "Review soon vehicles" })).toContainText("Ferrari 488 GTB");
@@ -236,7 +241,9 @@ test("Agent demo starts a full replay and topic links resume interactive mode", 
   await nav.getByRole("link", { name: "Agent demo", exact: true }).click();
   await expect(page).toHaveURL(/\/developers#play-demo$/);
   const chat = page.getByRole("region", { name: "SupercarDash Agent workspace" });
-  await expect(chat.getByText("Playing full demo", { exact: true })).toBeVisible();
+  await expect(chat.getByRole("heading", { name: "Every car. Every part. Every service.", exact: true })).toBeVisible();
+  await expect(chat.getByRole("link", { name: "Embed or connect the agent" })).toHaveCount(0);
+  await expect(chat.getByText("Playing full demo", { exact: true })).toHaveCount(0);
   await expect(chat.getByRole("button", { name: "Stop autoplay" })).toHaveCount(0);
   await expect(chat.locator(".chat-workspace-turn")).toHaveCount(6, { timeout: 25000 });
   const topics = await chat.locator(".chat-workspace-turn").evaluateAll(items => items.map(item => item.getAttribute("aria-label")));
@@ -245,7 +252,6 @@ test("Agent demo starts a full replay and topic links resume interactive mode", 
   await nav.getByRole("link", { name: "Agent demo", exact: true }).click();
   await expect(chat.locator(".chat-workspace-turn")).toHaveCount(1);
   await nav.getByRole("link", { name: "Parts intelligence", exact: true }).click();
-  await expect(chat.getByText("Interactive demo", { exact: true })).toBeVisible();
   await expect(chat.getByRole("group", { name: "Front pad offers" })).toHaveCount(0);
   await expect(chat.getByRole("button", { name: "Factory brakes", exact: true })).toBeVisible();
 });
@@ -259,7 +265,7 @@ test("Agent demo restarts from a later topic in the mobile drawer", async ({ pag
   await page.getByRole("link", { name: "Agent demo", exact: true }).click();
   await expect(page.locator(".chat-workspace-turn")).toHaveCount(1);
   await expect(page.locator("[data-current-turn=true]")).toHaveAttribute("aria-label", "Vehicle");
-  await expect(page.getByText("Playing full demo", { exact: true })).toBeVisible();
+  await expect(page.locator(".chat-workspace-turn")).toHaveCount(2, { timeout: 6500 });
 });
 
 test("the agent autoplays in view and updates the sample outcome", async ({ page }) => {
@@ -432,39 +438,39 @@ test("the main site and developer portal share a footer with links to the right 
   await expect(footer).toHaveCount(0);
   await page.goto("/developers/intelligence");
   const links = footer.getByRole("navigation", { name: "Footer", exact: true });
-  await expect(links.getByRole("link", { name: "Vehicle insight" })).toHaveAttribute("href", "/developers#product");
+  await expect(links.getByRole("link", { name: "Agent demo" })).toHaveAttribute("href", "/developers#play-demo");
   await expect(links.getByRole("link", { name: "Email our team" })).toHaveAttribute("href", "mailto:hello@supercardash.com");
   await expect(links.getByRole("link", { name: "About SupercarDash", exact: true })).toHaveAttribute("href", "https://supercardash.com/about");
+  await expect(links.getByRole("heading")).toHaveText(["Product", "Legal", "Contact"]);
   const homeLinks = await links.getByRole("link").allTextContents();
   expect(homeLinks).toEqual([
-    "Agent demo", "Vehicle insight", "Intelligence evaluation", "Guided pilot", "API console", "Developer console",
-    "Enterprise API documentation", "About SupercarDash", "Adaptive Automotive Intelligence", "Pricing",
-    "Authentication", "Fitment evaluation", "Privacy Policy", "Terms of Use", "Financial Privacy Notice", "Email our team",
+    "Developers", "Agent demo", "Adaptive Intelligence", "API Console", "Documentation", "Pricing",
+    "Privacy Policy", "Terms of Use", "Financial Privacy Notice", "About SupercarDash", "Email our team",
   ]);
 
   for (const route of ["assistant", "console", "docs"]) {
     await page.goto(`/developers/${route}`);
     await expect(footer).toHaveCount(1);
     await expect(links.getByRole("link")).toHaveText(homeLinks);
-    await expect(links.getByRole("link", { name: "Vehicle insight" })).toHaveAttribute("href", "/developers#product");
+    await expect(links.getByRole("link", { name: "Agent demo" })).toHaveAttribute("href", "/developers#play-demo");
     await expect(links.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "https://supercardash.com/legal/privacy");
     await expect(links.getByRole("link", { name: "Financial Privacy Notice" })).toHaveAttribute("href", "https://supercardash.com/legal/financial-privacy");
   }
 
-  await links.getByRole("link", { name: "Guided pilot" }).click();
-  await expect(page).toHaveURL(/\/developers\/playground\?mode=pilot$/);
-  await expect(page.getByRole("heading", { name: "Follow one vehicle from record to outcome." })).toBeInViewport();
+  await links.getByRole("link", { name: "API Console" }).click();
+  await expect(page).toHaveURL(/\/developers\/playground\?mode=api$/);
 
-  await links.getByRole("link", { name: "Vehicle insight" }).click();
-  await expect(page).toHaveURL(/\/developers#product$/);
+  await links.getByRole("link", { name: "Agent demo" }).click();
+  await expect(page).toHaveURL(/\/developers#play-demo$/);
   await expect(page.getByRole("region", { name: "Vehicle", exact: true })).toBeVisible();
 
   await page.goto("/");
   await expect(footer).toHaveCount(1);
   await expect(links.getByRole("link")).toHaveText(homeLinks);
-  await expect(links.getByRole("link", { name: "Vehicle insight" })).toHaveAttribute("href", "https://developers.supercardash.com/#product");
-  await expect(links.getByRole("link", { name: "API console" })).toHaveAttribute("href", "https://developers.supercardash.com/playground?mode=api");
-  await expect(links.getByRole("link", { name: "Guided pilot" })).toHaveAttribute("href", "https://developers.supercardash.com/playground?mode=pilot");
+  await expect(links.getByRole("link", { name: "Agent demo" })).toHaveAttribute("href", "https://developers.supercardash.com/#play-demo");
+  await expect(links.getByRole("link", { name: "Developer Console", exact: true })).toHaveCount(0);
+  await expect(links.getByRole("link", { name: "API Console" })).toHaveAttribute("href", "https://developers.supercardash.com/playground?mode=api");
+  await expect(links.getByRole("link", { name: "Developers", exact: true })).toHaveAttribute("href", "https://developers.supercardash.com/");
   await expect(links.getByRole("link", { name: "Email our team" })).toHaveAttribute("href", "mailto:hello@supercardash.com");
   await expect(links.getByRole("link", { name: "About SupercarDash", exact: true })).toHaveAttribute("href", "https://supercardash.com/about");
   await links.getByRole("link", { name: "Financial Privacy Notice" }).click();
@@ -513,20 +519,37 @@ test("an existing account can resume a developer deep link without signing in ag
   expect(dropdownBounds.width).toBeCloseTo(accountBounds.width, 0);
   expect(dropdownBounds.y + dropdownBounds.height).toBeLessThan(openToggle.y);
   await expect(account.getByRole("menuitem", { name: "Transactions" })).toHaveAttribute("href", "/transactions");
-  await account.getByRole("menuitem", { name: "Workspace", exact: true }).focus();
+  await account.getByRole("menuitem", { name: "API keys", exact: true }).focus();
   await page.keyboard.press("ArrowDown");
   await expect(account.getByRole("menuitem", { name: "Usage & billing" })).toBeFocused();
   await menuToggle.press("Escape");
   await expect(account.getByRole("menu", { name: "Account menu" })).toBeHidden();
   await expect(menuToggle).toBeFocused();
   await menuToggle.press("Enter");
-  await account.getByRole("menuitem", { name: "Workspace", exact: true }).click();
-  await expect(page).toHaveURL(/\/developers\/console$/);
+  await account.getByRole("menuitem", { name: "API keys", exact: true }).click();
+  await expect(page).toHaveURL(/\/developers\/playground\?mode=api&tab=parts$/);
   await expect(page.getByText("Sign in to view your organization.")).toHaveCount(0);
 
   await page.goto("/login?returnTo=%2Fdevelopers%2Fconsole%3Fworkflow%3Dservice-shop");
-  await expect(page).toHaveURL(/\/developers\/console\?workflow=service-shop$/);
+  await expect(page).toHaveURL(/\/developers\/playground\?mode=api&tab=service$/);
   await expect(page.getByRole("heading", { name: "Service Shop test key" })).toBeVisible();
+
+  const consoleTabs = page.getByRole("navigation", { name: "Playground mode" });
+  await expect(page.getByRole("heading", { name: "API console", exact: true })).toBeVisible();
+  await expect(consoleTabs.getByRole("link", { name: "Service Shop test key" })).toHaveAttribute("aria-current", "page");
+  for (const [tabLabel, panelTitle] of [
+    ["Catalog data", "Data"],
+    ["Results", "Results"],
+    ["Integrations", /^(Integration center|No developer organization is assigned\.)$/],
+    ["API tools", "API"],
+    ["Parts test key", /^(Organizations, credentials, and bounded usage|No developer organization is assigned yet)\.$/],
+  ]) {
+    await consoleTabs.getByRole("link", { name: tabLabel, exact: true }).click();
+    await expect(consoleTabs.locator('[aria-current="page"]')).toHaveText(tabLabel);
+    const content = page.locator(".developer-console-content").getByRole("heading", { name: panelTitle, exact: true });
+    await expect(content).toBeVisible();
+    expect((await content.boundingBox())!.y).toBeGreaterThan((await consoleTabs.boundingBox())!.y);
+  }
 
   await page.goto("/developers/plans?plan=good");
   await expect(page.getByRole("button", { name: "Open my pilot workspace" })).toBeVisible();
@@ -682,7 +705,7 @@ test("an authenticated retailer resolves a clarification in the same workspace a
     const footer = page.getByRole("contentinfo");
     await footer.scrollIntoViewIfNeeded();
     await expect(footer.getByRole("navigation", { name: "Footer", exact: true })).toBeInViewport();
-    await expect(footer.locator(".site-footer-bottom").getByRole("link", { name: "Workspace" })).toBeVisible();
+    await expect(footer.locator(".site-footer-bottom").getByRole("link")).toHaveCount(0);
   } finally {
     await db.enterpriseOrganization.deleteMany({ where: { memberships: { some: { userId: id } } } });
     await db.user.delete({ where: { id } });

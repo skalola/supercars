@@ -234,6 +234,7 @@
   text-decoration: none; font-size: .86rem; font-weight: 680;
 }
 .pilot-mode a[aria-current] { background: #382933; border-color: #ff9699; }
+.pilot-mode[data-api-console] a[aria-current] { background: var(--dev-accent); border-color: var(--dev-accent); color: #fff; }
 
 .guided-pilot {
   --home-text: #f4f5f3;
@@ -1295,7 +1296,6 @@
   background: #151a21;
 }
 .chat-workspace-heading {
-  display: flex; align-items: end; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap;
   width: min(100% - 2rem, 49rem); margin-inline: auto; padding-block: clamp(.65rem, 2vh, 1.25rem);
   border-bottom: 1px solid var(--home-line);
 }
@@ -1304,9 +1304,6 @@
   text-wrap: balance;
 }
 .chat-workspace-heading p { margin-top: .3rem; color: var(--home-muted); font-size: clamp(.8rem, 1.4vw, .95rem); line-height: 1.4; }
-.chat-workspace-links { display: flex; align-items: center; gap: .45rem 1rem; flex-wrap: wrap; }
-.chat-workspace-links a { font-size: .78rem; color: var(--home-text); }
-.chat-workspace-links span { color: var(--home-muted); font-size: .72rem; }
 .chat-workspace-transcript {
   overflow-y: auto; overscroll-behavior-y: contain; scrollbar-gutter: stable both-edges;
   overflow-anchor: none; min-width: 0;

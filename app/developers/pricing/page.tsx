@@ -43,7 +43,7 @@ export default async function DeveloperPricing({ searchParams }: { searchParams:
       <div className="developer-main">
         <span id="enterprise-plans" className="home-anchor" />
         <DeveloperPageHeading eyebrow="Developer platform" title="Pricing" titleId="pricing-heading"
-          description="Compare plans for the assistant and developer workspace." />
+          description="Compare plans for the assistant and developer API." />
         <IntelligencePackages />
         <Suspense><SandboxSignup searchParams={searchParams} signedIn={signedIn} /></Suspense>
       </div>

@@ -1,3 +1,4 @@
+import { apiConsoleHref } from "@/lib/developer-console-path";
 import { DeveloperPageHeading } from "@/components/developers/DeveloperPageHeading";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -15,10 +16,10 @@ export default async function AssistantPage({ searchParams }: { searchParams: Pr
 
   const memberships = await listEnquiryWorkspaces(userId);
   if (!memberships.length) return <main className="developer-main">
-    <DeveloperPageHeading eyebrow="Developer workspace" title="Set up your inquiry workspace" description="Start with sample data or bring your own catalog." />
+    <DeveloperPageHeading eyebrow="Developer platform" title="Set up your inquiry workspace" description="Start with sample data or bring your own catalog." />
     <div className="developer-actions">
       <form action={startPilot}><button className="developer-primary" type="submit">Start demo</button></form>
-      <Link href="/developers/data">Test with company data</Link>
+      <Link href={apiConsoleHref("catalog")}>Test with company data</Link>
     </div>
   </main>;
 
