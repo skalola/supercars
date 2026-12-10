@@ -224,7 +224,8 @@ test("Agent demo starts a full replay and topic links resume interactive mode", 
   await nav.getByRole("link", { name: "Agent demo", exact: true }).click();
   await expect(page).toHaveURL(/\/developers#play-demo$/);
   const chat = page.getByRole("region", { name: "SupercarDash Agent workspace" });
-  await expect(chat.getByRole("button", { name: "Stop autoplay" })).toBeVisible();
+  await expect(chat.getByText("Playing full demo", { exact: true })).toBeVisible();
+  await expect(chat.getByRole("button", { name: "Stop autoplay" })).toHaveCount(0);
   await expect(chat.locator(".chat-workspace-turn")).toHaveCount(6, { timeout: 25000 });
   const topics = await chat.locator(".chat-workspace-turn").evaluateAll(items => items.map(item => item.getAttribute("aria-label")));
   expect(topics).toEqual(["Vehicle", "Maintenance", "Repair", "Parts", "Service", "History"]);
@@ -232,9 +233,21 @@ test("Agent demo starts a full replay and topic links resume interactive mode", 
   await nav.getByRole("link", { name: "Agent demo", exact: true }).click();
   await expect(chat.locator(".chat-workspace-turn")).toHaveCount(1);
   await nav.getByRole("link", { name: "Parts intelligence", exact: true }).click();
-  await expect(chat.getByRole("button", { name: "Stop autoplay" })).toHaveCount(0);
+  await expect(chat.getByText("Interactive demo", { exact: true })).toBeVisible();
   await expect(chat.getByRole("group", { name: "Front pad offers" })).toHaveCount(0);
   await expect(chat.getByRole("button", { name: "Factory brakes", exact: true })).toBeVisible();
+});
+
+test("Agent demo restarts from a later topic in the mobile drawer", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/developers#play-demo");
+  await expect(page.locator(".chat-workspace-turn")).toHaveCount(2, { timeout: 6500 });
+  await page.getByRole("button", { name: "Open navigation" }).click();
+  await page.getByRole("link", { name: "Agent demo", exact: true }).click();
+  await expect(page.locator(".chat-workspace-turn")).toHaveCount(1);
+  await expect(page.locator("[data-current-turn=true]")).toHaveAttribute("aria-label", "Vehicle");
+  await expect(page.getByText("Playing full demo", { exact: true })).toBeVisible();
 });
 
 test("the agent autoplays in view and updates the sample outcome", async ({ page }) => {

@@ -1,3 +1,6 @@
+export const agentDemoReplayHash = "#play-demo";
+export const agentDemoReplayEvent = "supercardash:replay-agent-demo";
+
 export const agentDemoTopics = [
   { id: "product", label: "Vehicle insight" },
   { id: "capabilities", label: "Maintenance intelligence" },

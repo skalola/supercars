@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
+import { agentDemoReplayEvent, agentDemoReplayHash } from "@/components/developers/demo-navigation";
 import { AgentPlayback, AgentProductScene } from "./AgentConversation";
 import {
   BookingAgentScene, HistoryReplay, MaintenanceReplay, PartsAgentScene,
@@ -50,18 +51,23 @@ export function UnifiedAgentWorkspace() {
   const shouldFocus = useRef(false);
 
   useEffect(() => {
+    function replay() {
+      if (transcript.current) transcript.current.scrollTop = 0;
+      shouldFocus.current = true;
+      setFullDemo(true);
+      setAutoplay(true);
+      setJourney([0]);
+      setRun(current => current + 1);
+    }
+
     function synchronize(event?: HashChangeEvent) {
       const hash = window.location.hash;
-      if (hash === "#play-demo") {
-        shouldFocus.current = true;
-        setFullDemo(true);
-        setAutoplay(true);
-        setJourney([0]);
-        setRun(current => current + 1);
+      if (hash === agentDemoReplayHash) {
+        replay();
         return;
       }
       setAutoplay(false);
-      if (event?.oldURL && new URL(event.oldURL).hash === "#play-demo") {
+      if (event?.oldURL && new URL(event.oldURL).hash === agentDemoReplayHash) {
         setFullDemo(false);
         setRun(current => current + 1);
       }
@@ -76,7 +82,11 @@ export function UnifiedAgentWorkspace() {
     }
     synchronize();
     window.addEventListener("hashchange", synchronize);
-    return () => window.removeEventListener("hashchange", synchronize);
+    window.addEventListener(agentDemoReplayEvent, replay);
+    return () => {
+      window.removeEventListener("hashchange", synchronize);
+      window.removeEventListener(agentDemoReplayEvent, replay);
+    };
   }, []);
 
   useEffect(() => {
@@ -149,7 +159,6 @@ export function UnifiedAgentWorkspace() {
       </ProductReplay></AgentPlayback>
     </div>
     <div className="chat-workspace-actions">
-      {autoplay && <button type="button" className="agent-action" onClick={() => setAutoplay(false)}>Stop autoplay</button>}
       {selected === 0 && <button type="button" className="agent-action" onClick={() => { setAutoplay(false); advance(3); }} data-cta="chat_fitment_sample">See a parts fitment example</button>}
       <button type="button" className="chat-continue" onClick={continueJourney} data-cta={`chat_next_${experiences[selected].label.toLowerCase()}`}>
         {experiences[selected].next}<span aria-hidden="true">{selected === experiences.length - 1 ? "↺" : "↑"}</span>
