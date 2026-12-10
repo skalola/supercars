@@ -188,9 +188,8 @@ export function EnterpriseSolutions() {
     </div>;
 
   return <>
-    <DeveloperPageHeading eyebrow="Developer platform" title="Adaptive Automotive Intelligence" titleId="adaptive-intelligence-heading">
-      {integrationPicker}
-    </DeveloperPageHeading>
+    <DeveloperPageHeading eyebrow="Developer platform" title="Adaptive Automotive Intelligence" titleId="adaptive-intelligence-heading"
+      description="Turn vehicle data into fitment, service, and repair decisions inside the systems your teams already use." />
     <div className="enterprise-integration enterprise-art">
       <div role="group" aria-label="Enterprise audiences" className="enterprise-audience-picker">
         {workflows.map(({ label }, index) => <button key={label} type="button" aria-pressed={index === selected}
@@ -202,6 +201,7 @@ export function EnterpriseSolutions() {
           {workflows.map(({ label, id }, index) => <option key={id} value={index}>{label}</option>)}
         </select>
       </label>
+      {integrationPicker}
       <div id="enterprise-integration-flow" className="enterprise-scene embedded-enterprise-scene" ref={scene} data-in-view={inView} data-scene={workflow.id} key={`${workflow.id}-${mode}`}
         role="group" aria-label={`${workflow.label} integration example`}>
         <div className="enterprise-scene-result"><Preview mode={mode} request={workflow.request} /></div>
