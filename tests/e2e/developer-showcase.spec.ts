@@ -53,10 +53,10 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(workspace.getByRole("combobox", { name: "Business context" })).toHaveCount(0);
     const audiences = page.getByRole("group", { name: "Enterprise audiences" });
     for (const [label, outcome] of [
-      ["Parts retailers", "Shopping carts"],
-      ["Repair shops", "Job quotes"],
-      ["Dealerships", "Service opportunities"],
-      ["Automotive platforms", "Structured responses"],
+      ["Parts retailers", "Compatible parts cart"],
+      ["Repair shops", "Prepared work order"],
+      ["Dealerships", "Next service recommendation"],
+      ["Automotive platforms", "Embedded agent response"],
     ]) {
       await audiences.getByRole("button", { name: label }).click();
       await expect(page.locator("#enterprise-integration-flow")).toContainText(outcome);
@@ -78,7 +78,10 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     const cart = workspace.getByRole("list", { name: "Cart items" });
     expect(await cart.locator("li > strong").evaluateAll(lines => lines.reduce((sum, line) => sum + Number(line.textContent?.replace(/[^0-9.]/g, "")), 0))).toBe(958);
     await workspace.getByRole("link", { name: "Find a service shop" }).click();
+    await expect(workspace.getByText("Repair report", { exact: true })).toBeVisible();
+    await workspace.getByLabel("Demo appointment time").selectOption("2:00 p.m.");
     await workspace.getByRole("button", { name: "Book service" }).click();
+    await expect(workspace.locator("[data-product=booking]")).toContainText("2:00 p.m. ET");
     await expect(workspace).toContainText("$958.00");
     await expect(workspace).toContainText("No request sent.");
     await tabs.getByRole("tab", { name: "History" }).click();
@@ -180,6 +183,7 @@ test("the agent autoplays in view and updates the sample outcome", async ({ page
   await tabs.getByRole("tab", { name: "Vehicle" }).click();
   await expect(thread.locator(":scope > li")).toHaveCount(4);
   await expect(workspace.locator(active)).toHaveCount(0);
+  await expect.poll(() => workspace.getByRole("region", { name: "Scrollable conversation" }).evaluate(node => node.scrollTop)).toBe(0);
   await page.goto("/developers?sample=direct#ecosystem");
   await expect(tabs.getByRole("tab", { name: "Service" })).toHaveAttribute("aria-selected", "true");
   await workspace.getByRole("button", { name: "Book service" }).click();

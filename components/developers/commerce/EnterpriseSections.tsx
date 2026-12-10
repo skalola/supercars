@@ -3,10 +3,10 @@
 import { useState } from "react";
 
 const audiences = [
-  { label: "Parts retailers", benefit: "Turn conversations into compatible parts baskets.", systems: ["Product catalog", "Inventory and pricing", "Commerce platform"], outcomes: ["Vehicle-specific fitment", "Parts recommendations", "Shopping carts"] },
-  { label: "Repair shops", benefit: "Receive better-prepared service jobs.", systems: ["Service records", "Shop management systems", "Parts inventory"], outcomes: ["Repair requirements", "Job quotes", "Service bookings"] },
-  { label: "Dealerships", benefit: "Connect vehicle history with service opportunities.", systems: ["Vehicle records", "Dealer management systems", "Service scheduling"], outcomes: ["Maintenance intelligence", "Service opportunities", "Vehicle history"] },
-  { label: "Automotive platforms", benefit: "Embed automotive intelligence into existing products.", systems: ["Vehicle databases", "Business APIs", "Customer applications"], outcomes: ["Vehicle intelligence", "Structured responses", "Connected workflows"] },
+  { label: "Parts retailers", icon: "◫", input: "Customer parts enquiry", systems: ["Product catalog", "Inventory", "Pricing"], output: "Compatible parts cart", detail: "Vehicle-specific recommendations", value: "Connect parts discovery to purchasing." },
+  { label: "Repair shops", icon: "⚙", input: "Customer service request", systems: ["Service records", "Parts catalog", "Shop scheduling"], output: "Prepared work order", detail: "Parts requirements and job quotes", value: "Connect repair requirements to service fulfillment." },
+  { label: "Dealerships", icon: "◇", input: "Vehicle record", systems: ["Vehicle history", "Dealer systems", "Maintenance records"], output: "Next service recommendation", detail: "Applicable work and service opportunities", value: "Turn vehicle history into service opportunities." },
+  { label: "Automotive platforms", icon: "‹/›", input: "Existing customer application", systems: ["Business APIs", "Vehicle data", "Commerce systems"], output: "Embedded agent response", detail: "Structured responses for your application", value: "Add automotive intelligence to existing products." },
 ];
 
 export function EnterpriseSolutions() {
@@ -14,21 +14,21 @@ export function EnterpriseSolutions() {
   const audience = audiences[selected];
 
   return <div className="enterprise-integration">
-    <h3>Automotive intelligence, built into your business.</h3>
-    <p>Integrate the SupercarDash Agent into your existing applications, connecting automotive intelligence with authorized enterprise data and workflows.</p>
+    <p>Embed vehicle, parts and service intelligence into your existing business.</p>
     <div role="group" aria-label="Enterprise audiences" className="enterprise-audience-picker">
-      {audiences.map(({ label }, index) => <button key={label} type="button" aria-pressed={index === selected}
-        aria-controls="enterprise-integration-flow" onClick={() => setSelected(index)}>{label}</button>)}
+      {audiences.map(({ label, icon }, index) => <button key={label} type="button" aria-pressed={index === selected}
+        aria-controls="enterprise-integration-flow" onClick={() => setSelected(index)}>
+        <span aria-hidden="true">{icon}</span> {label}
+      </button>)}
     </div>
     <div id="enterprise-integration-flow" aria-live="polite">
-      <p>{audience.benefit}</p>
       <ol key={audience.label} className="enterprise-integration-flow" aria-label={`${audience.label} integration example`}>
-        <li><h4>Your application</h4><ul>{audience.systems.map(system => <li key={system}>{system}</li>)}</ul></li>
-        <li className="enterprise-integration-boundary"><span>Authenticated API →</span><h4>SupercarDash Agent</h4><p>Scoped permissions and tenant-isolated workspaces govern access to authorized records and operations.</p><span>→ Structured response</span></li>
-        <li><h4>Back in your application</h4><ul>{audience.outcomes.map(outcome => <li key={outcome}>{outcome}</li>)}</ul></li>
+        <li><small>Your application</small><h3>{audience.input}</h3><ul>{audience.systems.map(system => <li key={system}>{system}</li>)}</ul></li>
+        <li className="enterprise-integration-boundary"><span>Authenticated API</span><h3>SupercarDash Agent</h3><p>Scoped access · organization isolation</p></li>
+        <li><div className="enterprise-example-output"><small>Back in your application</small><h3>{audience.output}</h3><p>{audience.detail}</p></div><p>{audience.value}</p></li>
       </ol>
     </div>
-    <p className="commerce-note">Example integrations. Connect supported operations through the API and use your application to handle quotes, carts, and bookings.</p>
+    <p className="commerce-note">Example workflows using authorized data and supported API operations.</p>
     <div className="home-actions">
       <a className="home-button home-primary" href="/developers/console" data-cta="enterprise_api_access">Get API access</a>
       <a className="home-button home-secondary" href="/developers/docs" data-cta="enterprise_documentation">View documentation</a>
