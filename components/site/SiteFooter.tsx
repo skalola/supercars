@@ -7,30 +7,29 @@ import { SITE_CONTACT_EMAIL, SITE_URL } from "@/lib/seo";
 
 const footerLinks = [
   ["Product", [
-    ["Developer Portal", "/developers"],
-    ["Vehicle configuration", "#product"],
-    ["Evaluation methodology", "/developers/docs#orchestration"],
-    ["Intelligence in Action", "/developers/playground?mode=pilot"],
+    ["Agent demo", "/developers"],
+    ["Vehicle insight", "#product"],
+    ["Intelligence evaluation", "/developers/docs#orchestration"],
+    ["Guided pilot", "/developers/playground?mode=pilot"],
     ["API console", "/developers/playground?mode=api"],
-    ["Workspace", "/developers/console"],
-    ["API docs", "/developers/docs"],
+    ["Developer console", "/developers/console"],
+    ["Enterprise API documentation", "/developers/docs"],
   ]],
   ["Company", [
-    ["SupercarDash", `${SITE_URL}/about`],
-    ["Use cases", "/developers/intelligence"],
+    ["About SupercarDash", `${SITE_URL}/about`],
+    ["Adaptive Automotive Intelligence", "/developers/intelligence"],
     ["Pricing", "/developers/pricing"],
   ]],
   ["Security", [
-    ["API access controls", "/developers/docs#authentication"],
-    ["Fitment coverage", "/developers/docs#fitment"],
+    ["Authentication", "/developers/docs#authentication"],
+    ["Fitment evaluation", "/developers/docs#fitment"],
   ]],
   ["Legal", [
-    ["Privacy policy", "/legal/privacy"],
-    ["Terms of use", "/legal/terms"],
-    ["Financial privacy", "/legal/financial-privacy"],
+    ["Privacy Policy", "/legal/privacy"],
+    ["Terms of Use", "/legal/terms"],
+    ["Financial Privacy Notice", "/legal/financial-privacy"],
   ]],
   ["Contact", [
-    ["Try SupercarDash", "/developers/playground?mode=pilot"],
     ["Email our team", `mailto:${SITE_CONTACT_EMAIL}`],
   ]],
 ] as const;
@@ -50,7 +49,7 @@ function footerHref(href: string, developer: boolean, segment: string | null) {
 function FooterAccount({ workspaceHref }: { workspaceHref: string }) {
   const session = useNavigationSession();
   if (!session?.isSignedIn) return null;
-  return <a href={workspaceHref} data-cta="footer_workspace">Workspace</a>;
+  return <a href={workspaceHref} data-cta="footer_workspace">Developer console</a>;
 }
 
 export function SiteFooter({ year, developer = false }: { year: number; developer?: boolean }) {
