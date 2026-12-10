@@ -920,3 +920,31 @@
   .ecosystem-agent::after { animation: ecosystem-signal 2s .4s both; }
   @keyframes ecosystem-signal { 0% { opacity: .25; } 35% { opacity: 1; } 100% { opacity: .75; } }
 }
+
+.agent-shopping-result { display: grid; grid-template-columns: minmax(3.5rem, 7rem) minmax(0, 1fr); align-items: start; gap: .9rem; }
+.agent-shopping-result img { width: 100%; height: auto; max-height: 7rem; object-fit: cover; border-radius: .42rem; }
+.agent-shopping-result h3, .agent-shopping-result p { margin: 0 0 .35rem; }
+.agent-shopping-result strong { display: block; margin-bottom: .35rem; font-size: 1.18rem; }
+.agent-shopping-result button { margin-top: .35rem; }
+.agent-appointment-days { margin-block: .55rem; }
+.enterprise-workflow { overflow: hidden; border: 1px solid #536479; border-radius: .75rem; background: #131e2a; }
+.enterprise-app-bar { display: flex; align-items: center; gap: .65rem; padding: .55rem .8rem; background: #253549; }
+.enterprise-app-bar small { margin-inline-start: auto; }
+.enterprise-app-bar > span { color: #efadba; font-size: .62rem; white-space: nowrap; }
+.enterprise-workflow-body { display: grid; align-items: center; gap: 1.45rem; padding: clamp(.8rem, 2.2vw, 1.6rem); }
+.enterprise-workflow small { display: block; color: #c5cfdd; }
+.enterprise-client-context ul { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: .7rem 0 0; padding: 0; }
+.enterprise-client-context li { background: #2a3c51; padding: .22rem .4rem; border-radius: .3rem; font-size: .82rem; }
+.enterprise-client-output { min-width: 0; }
+.enterprise-client-output h3 { margin-bottom: .55rem; }
+.enterprise-retail-result, .enterprise-platform-result, .enterprise-inventory-result { display: grid; gap: .5rem; }
+.enterprise-result-line { display: flex; justify-content: space-between; gap: .5rem; border-top: 1px solid #536479; padding-top: .45rem; }
+.enterprise-work-order { margin: 0; padding-inline-start: 1.3rem; }
+.enterprise-work-order li + li { margin-top: .45rem; }
+.enterprise-inventory-result img { width: 100%; height: 6rem; object-fit: cover; border-radius: .35rem; }
+.enterprise-client-output dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .3rem .65rem; margin: 0; font-size: .83rem; }
+.enterprise-client-output dt { color: #f5bec6; }
+.enterprise-client-output dd { margin: 0; }
+@media (min-width: 760px) {
+  .enterprise-workflow-body { grid-template-columns: minmax(0, .85fr) minmax(0, .58fr) minmax(0, 1.4fr); min-height: 21rem; }
+}
