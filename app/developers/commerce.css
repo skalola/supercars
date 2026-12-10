@@ -1191,3 +1191,74 @@
 .reply-offer-card-actions details p { margin: .25rem 0 0; }
 .reply-offer-card-actions .agent-action[data-action=cart] { width: 100%; background: #eaf0f7; color: #152333; border-color: #eaf0f7; font-weight: 650; }
 .reply-offer-card-actions .agent-action[data-action=cart]:hover { background: #cbdaec; border-color: #cbdaec; }
+
+.agent-replay-heading .agent-pause-icon { display: none; }
+
+@media (max-width: 599px) {
+  .full-agent-hero > header h1 { font-size: clamp(1.58rem, 6.6vw, 2.15rem); line-height: 1.13; }
+  .full-agent-hero > header .home-lede { font-size: .9rem; line-height: 1.4; }
+
+  .full-agent-hero .unified-agent-nav {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .15rem; padding: .25rem; overflow: visible; background: #111922;
+  }
+  .full-agent-hero .unified-agent-nav button {
+    min-width: 0; min-height: 44px; padding: .25rem .15rem;
+    text-align: center; font-size: clamp(.76rem, 3.4vw, .88rem);
+  }
+  .full-agent-hero .full-agent-header {
+    block-size: 3rem; grid-template-rows: minmax(0, 1fr); padding: .3rem .7rem;
+  }
+  .full-agent-hero .full-agent-header h2 { font-size: .96rem; }
+  .full-agent-hero .agent-replay-heading {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto 44px; align-items: center;
+    min-height: 44px; padding: 0 .3rem 0 .7rem; column-gap: .35rem;
+  }
+  .full-agent-hero .agent-replay-heading > strong { font-size: clamp(.76rem, 3.25vw, .91rem); }
+  .full-agent-hero .agent-replay-heading > span { font-size: .67rem; }
+  .agent-replay-heading .agent-pause { width: 44px; height: 44px; padding: 0; text-decoration: none; }
+  .agent-replay-heading .agent-pause-label { display: none; }
+  .agent-replay-heading .agent-pause-icon { display: inline; font-size: 1rem; color: #dce7f3; }
+  .full-agent-hero .agent-conversation-viewport { padding-inline: .65rem; }
+  .agent-turn-content > p { font-size: .93rem; line-height: 1.45; }
+  .full-agent-hero .demo-agent-composer { padding: .35rem .55rem max(.35rem, env(safe-area-inset-bottom)); }
+  .demo-agent-placeholder { font-size: .88rem; }
+
+  .reply-offers .agent-action[data-action=cart],
+  .reply-choices .agent-action,
+  .agent-appointment-times .agent-action,
+  .agent-appointment-days .agent-action,
+  .reply-action-row .agent-action { min-height: 44px; }
+  .reply-offers .reply-offer-card .reply-offer-select { gap: .28rem; }
+  .reply-offers .reply-offer-select > svg { height: 3.25rem; }
+  .reply-offers details > summary { padding-block: .35rem; }
+  .agent-service-preview .agent-offer-header { gap: .55rem; align-items: start; }
+  .agent-service-preview .agent-offer-header p { font-size: .84rem; line-height: 1.4; }
+
+  .agent-audiences > .home-section-heading { margin-bottom: .6rem; }
+  .agent-audiences .home-section-heading h2 { font-size: clamp(1.45rem, 6vw, 1.95rem); text-wrap: balance; }
+  .enterprise-art > p { font-size: .9rem; line-height: 1.45; }
+  .enterprise-art > .enterprise-audience-picker {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .3rem; margin: 0; padding: .25rem;
+    background: #17222e; border: 1px solid #3d4b5b; border-radius: .7rem;
+  }
+  .enterprise-art > .enterprise-audience-picker button {
+    min-width: 0; min-height: 44px; padding: .35rem .3rem; font-size: .8rem;
+    line-height: 1.25; border-radius: .45rem; border-color: transparent;
+  }
+  .enterprise-art > .enterprise-audience-picker button[aria-pressed=true] { border-color: #e38191; }
+  .enterprise-art > .enterprise-scene { padding: .5rem; gap: .45rem; }
+  .embedded-enterprise-scene .enterprise-scene-systems li { padding: .35rem; font-size: .73rem; }
+  .enterprise-art .enterprise-scene-agent {
+    justify-self: stretch; padding: .35rem .5rem; gap: .1rem .45rem; border-radius: .45rem;
+  }
+  .enterprise-art .enterprise-scene-agent::after { content: none; }
+  .enterprise-art .enterprise-scene-agent small:last-of-type { font-size: .69rem; }
+  .enterprise-art .enterprise-preview-bar { padding: .52rem .6rem; }
+  .enterprise-art .enterprise-preview-content { padding: .6rem; }
+  .enterprise-art > .home-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
+  .enterprise-art > .home-actions a {
+    width: 100%; min-height: 44px; padding: .4rem .32rem; line-height: 1.25; font-size: .8rem; text-align: center;
+  }
+}

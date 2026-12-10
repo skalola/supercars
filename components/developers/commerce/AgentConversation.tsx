@@ -202,8 +202,9 @@ function AgentConversation({ scene, visuals, events = [] }: SceneProps) {
     <div className="agent-replay-heading">
       <strong>SupercarDash Agent</strong>
       <span>Product demonstration</span>
-      {!playback.reduced && step < turns.length && <button className="agent-pause" type="button" onClick={() => playback.toggle(scene)}>
-        {playback.paused[scene] ? "Resume messages" : "Pause messages"}
+      {!playback.reduced && step < turns.length && <button className="agent-pause" type="button" aria-label={playback.paused[scene] ? "Resume messages" : "Pause messages"} onClick={() => playback.toggle(scene)}>
+        <span className="agent-pause-label">{playback.paused[scene] ? "Resume messages" : "Pause messages"}</span>
+        <span className="agent-pause-icon" aria-hidden="true">{playback.paused[scene] ? "▶" : "Ⅱ"}</span>
       </button>}
     </div>
     {!playback.reduced && <span className="sr-only" aria-live="polite">{events.at(-1)?.reply ?? (latestTurn?.speaker === "customer" ? latestTurn.text : latestTurn?.blocks.map(block => block.kind === "product" ? null : block.content))}</span>}
