@@ -11,16 +11,16 @@ import { CategoryLineIcon } from "@/components/parts/storefront/CategoryLineIcon
 import { getMaintenanceHealth, getMaintenanceSummary } from "@/modules/maintenance/domain/maintenance-health";
 import { projectServiceRecordRows, type ServiceRecordSource } from "@/modules/service-intelligence/presentation/service-records";
 import { buildPilotCase, miles, pilotRequirementLabel, pilotVehicles } from "./pilot-workflow";
-import { AgentConversation, AgentProductScene, useAgentScene } from "./AgentConversation";
+import { AgentProductScene, useAgentScene } from "./AgentConversation";
 import { ConfigurationExplorer } from "./VehicleDiagrams";
 
 const car = pilotVehicles[0];
 const maintenanceRule = { serviceName: "Engine air filter service", intervalMiles: 5000, intervalMonths: null };
 const sampleHistory: ServiceRecordSource[] = [
-  { id: "inspection", serviceDate: "2026-12-05T12:00:00Z", mileage: car.mileage, shopName: "Sample service team", description: "Front axle inspection · pad and rotor replacement confirmed", cost: null },
-  { id: "filter", serviceDate: "2026-07-10T12:00:00Z", mileage: car.lastService, shopName: "Sample service team", description: "[Engine air filter service] Filter replaced", cost: null },
+  { id: "inspection", serviceDate: "2026-12-05T12:00:00Z", mileage: car.mileage, shopName: "Service team", description: "Front axle inspection · pad and rotor replacement confirmed", cost: null },
+  { id: "filter", serviceDate: "2026-07-10T12:00:00Z", mileage: car.lastService, shopName: "Service team", description: "[Engine air filter service] Filter replaced", cost: null },
 ];
-const completion: ServiceRecordSource = { id: "sign-off", serviceDate: "2026-12-06T12:00:00Z", mileage: car.mileage, shopName: "Sample service team", description: "Front pads and rotors replaced · technician sign-off reviewed", cost: null };
+const completion: ServiceRecordSource = { id: "sign-off", serviceDate: "2026-12-06T12:00:00Z", mileage: car.mileage, shopName: "Service team", description: "Front pads and rotors replaced · technician sign-off reviewed", cost: null };
 const sampleSolution = buildPilotCase(car, "repair", true).solution;
 const sampleTotal = sampleSolution.basket?.total;
 const currency = sampleTotal?.currency ?? "USD";
@@ -72,8 +72,8 @@ export function VehiclePassportReplay() {
   return <div className="product-replay">
     <div className="agent-vehicle-passport">
       <Image src="/images/models/ferrari/458-italia/hero.jpg" alt="Red Ferrari 458 Italia" width={360} height={240} sizes="(max-width: 650px) 90vw, 260px" />
-      <PassportCard view={{ title: "Vehicle Passport", status: "Sample record", logoUrl: null, source: null, fields: [
-      { label: "Vehicle", value: car.label }, { label: "Sample VIN", value: fitmentFixture.vehicle.vinLabel },
+      <PassportCard view={{ title: "Vehicle Passport", status: "Vehicle on file", logoUrl: null, source: null, fields: [
+      { label: "Vehicle", value: car.label }, { label: "VIN", value: fitmentFixture.vehicle.vinLabel },
       { label: "Odometer", value: miles(car.mileage) }, { label: "Factory record", value: "Carbon-ceramic front brakes" },
     ] }} />
     </div>
@@ -88,7 +88,7 @@ export function VehicleConfigurationReplay() {
       <button type="button" aria-pressed={!showBuild} onClick={() => setShowBuild(false)}>Configuration</button>
       <button type="button" aria-pressed={showBuild} onClick={() => setShowBuild(true)}>Recorded modifications</button>
     </div>
-    {showBuild ? <BuildSheetPanel rows={[{ id: "factory-brakes", categoryLabel: "Brakes", partLabel: "Factory carbon-ceramic package", detailLabel: "Verified in sample inspection · no conversion recorded", source: "MANUAL" }]} performance={{ stockHorsepowerLabel: "Unavailable", stockTorqueLabel: "Unavailable", currentHorsepowerLabel: "Unavailable", currentTorqueLabel: "Unavailable", horsepowerGainLabel: null, torqueGainLabel: null }} /> : <ConfigurationExplorer initialRevision={configuration === "conversion" ? 1 : 0} onRevisionChange={revision => changeConfiguration(revision === 0 ? "factory" : revision === 1 ? "conversion" : "unknown")} />}
+    {showBuild ? <BuildSheetPanel rows={[{ id: "factory-brakes", categoryLabel: "Brakes", partLabel: "Factory carbon-ceramic package", detailLabel: "Inspection confirmed · no conversion recorded", source: "MANUAL" }]} performance={{ stockHorsepowerLabel: "Unavailable", stockTorqueLabel: "Unavailable", currentHorsepowerLabel: "Unavailable", currentTorqueLabel: "Unavailable", horsepowerGainLabel: null, torqueGainLabel: null }} /> : <ConfigurationExplorer initialRevision={configuration === "conversion" ? 1 : 0} onRevisionChange={revision => changeConfiguration(revision === 0 ? "factory" : revision === 1 ? "conversion" : "unknown")} />}
     <div className="home-actions">
       <a className="home-button home-secondary" href="#brain" data-cta="vehicle_history">View service history</a>
       <a className="home-button home-secondary" href="#capabilities" data-cta="vehicle_maintenance">Check maintenance</a>
@@ -105,15 +105,15 @@ export function MaintenanceReplay() {
       <button type="button" aria-pressed={showHistory} onClick={() => setShowHistory(true)}>Past service</button>
     </div>
     {showHistory ? <ServiceRecordsPanel records={projectServiceRecordRows(sampleHistory)} /> :
-      <MaintenancePanel {...due} serviceName={maintenanceRule.serviceName} description="Sample maintenance schedule · 5,000-mile interval" health={getMaintenanceHealth(car.mileage, [maintenanceRule], sampleHistory)} />}
+      <MaintenancePanel {...due} serviceName={maintenanceRule.serviceName} description="5,000-mile maintenance interval" health={getMaintenanceHealth(car.mileage, [maintenanceRule], sampleHistory)} />}
   </div>;
 }
 
 export function MaintenanceServiceActions() {
   return <div className="product-replay-bar">
-    <div><strong>Engine air filter service</strong><small>Sample interval · shop review required</small></div>
+    <div><strong>Engine air filter service</strong><small>Shop review required</small></div>
     <div className="agent-next-actions">
-      <a className="home-button home-secondary" href="#service-integration" data-cta="maintenance_booking_replay">Review an air filter appointment</a>
+      <a className="home-button home-secondary" href="/developers/workflows?workflow=service-shop" data-cta="maintenance_booking_replay">Review service options</a>
       <a className="home-button home-secondary" href="#repair" data-cta="maintenance_repair_replay">View the brake repair</a>
     </div>
   </div>;
@@ -121,12 +121,12 @@ export function MaintenanceServiceActions() {
 
 export function RepairReplay() {
   return <div className="commerce-board product-replay">
-    <div className="commerce-board-label"><span><i /> Technician-confirmed job · {car.model}</span><span>SAMPLE REPAIR</span></div>
+    <div className="commerce-board-label"><span><i /> Technician-confirmed job · {car.model}</span><span>CONFIRMED</span></div>
     <h3 className="agent-repair-title"><CategoryLineIcon slug="brakes" /> Front pads and rotors</h3>
     <ul className="pilot-list" aria-label="Repair requirements">
       {sampleSolution.requirements.map(item => <li key={item.component}>
         <strong>{item.requiredUnits ? `${item.requiredUnits} × ` : ""}{pilotRequirementLabel(item.component)}</strong>
-        <span>{item.relationship === "OPTIONAL" ? "Confirm hardware with the shop" : "Included in the sample job"}</span>
+        <span>{item.relationship === "OPTIONAL" ? "Confirm hardware with the shop" : "Required for this job"}</span>
       </li>)}
     </ul>
     <p className="commerce-note">Confirm the installed brake package, companion hardware and shop capability before ordering.</p>
@@ -144,7 +144,7 @@ export function BookingAgentScene() {
 }
 
 function SampleCartLines() {
-  return <ul className="pilot-list agent-cart-lines" aria-label="Sample cart items">
+  return <ul className="pilot-list agent-cart-lines" aria-label="Cart items">
     {sampleSolution.basket?.lines.map(line => <li key={line.reference}>
       <div><strong>{pilotRequirementLabel(line.component)}</strong><small>{line.reference} · {line.units} required</small></div>
       <span>{line.packagesNeeded} pack{line.packagesNeeded === 1 ? "" : "s"} · {line.packagePriceMinor == null ? "Price pending" : formatMoney(line.packagePriceMinor) + " each"}</span>
@@ -157,7 +157,7 @@ export function PartsReplay({ continueToCart = false }: { continueToCart?: boole
   const { configuration, changeConfiguration } = useContext(ReplayContext);
   const supported = configuration === "factory";
   return <div className="commerce-board product-replay">
-    <div className="commerce-board-label"><span><i /> Parts catalog · {car.model}</span><span>SANDBOX DATA</span></div>
+    <div className="commerce-board-label"><span><i /> Parts catalog · {car.model}</span></div>
     <div className="commerce-controls" role="group" aria-label="Brake configuration">
       {([["factory", "Factory brakes"], ["unknown", "Configuration unknown"], ["conversion", "Steel conversion"]] as const).map(([value, label]) =>
         <button key={value} type="button" aria-pressed={configuration === value} onClick={() => changeConfiguration(value)}>{label}</button>)}
@@ -169,16 +169,16 @@ export function PartsReplay({ continueToCart = false }: { continueToCart?: boole
           <CategoryLineIcon slug="brakes" />
           <div><strong>{item.requiredUnits ? `${item.requiredUnits} × ` : ""}{pilotRequirementLabel(item.component)}</strong>
             <small>{supported && candidate ? candidate.reference : "Application to confirm"}</small></div>
-          <span>{item.relationship === "OPTIONAL" ? "Optional · confirm if required" : supported && candidate ? "Sample fitment supported" : "Needs evidence"}
-            {supported && candidate?.commerce.packagePriceMinor != null && <small>{formatMoney(candidate.commerce.packagePriceMinor)} / sample pack{candidate.commerce.packagesAvailable !== null && ` · ${candidate.commerce.packagesAvailable} in sample stock`}</small>}
+          <span>{item.relationship === "OPTIONAL" ? "Optional · confirm if required" : supported && candidate ? "Fitment supported" : "Needs evidence"}
+            {supported && candidate?.commerce.packagePriceMinor != null && <small>{formatMoney(candidate.commerce.packagePriceMinor)} / pack{candidate.commerce.packagesAvailable !== null && ` · ${candidate.commerce.packagesAvailable} listed in catalog`}</small>}
           </span>
         </li>;
       })}
     </ul>
-    <p className="commerce-note" aria-live="polite">{supported ? "Factory equipment record and sample catalog agree. Supplier offers and pricing need confirmation." : configuration === "unknown" ? "Which brake package is installed?" : "Supplier application required for the conversion."}</p>
+    <p className="commerce-note" aria-live="polite">{supported ? "Supplier price and stock require confirmation." : configuration === "unknown" ? "Which brake package is installed?" : "Supplier application required for the conversion."}</p>
     <div className="home-actions">
       {continueToCart && <a className="home-button home-secondary" href="#verification" data-cta="repair_view_parts">Open parts and cart</a>}
-      <a className="home-button home-secondary" href="https://supercardash.com/parts?make=ferrari&model=458-italia" data-cta="demo_public_catalog">Browse live offers</a>
+      <a className="agent-provider-link" href="https://supercardash.com/parts?make=ferrari&model=458-italia" data-cta="demo_public_catalog">Browse live offers <span aria-hidden="true">↗</span></a>
     </div>
   </div>;
 }
@@ -192,8 +192,8 @@ function CartReplay() {
       <div><strong>{cart ? sampleSubtotal : "Basket needs confirmation"}</strong><small>{quote ? "Draft parts quote · final pricing pending" : "Parts subtotal · labor and tax excluded"}</small></div>
     </div>
     <div className="agent-next-actions">
-      {!cart && <button type="button" className="home-button home-primary" onClick={addCart}>Confirm sample basket</button>}
-      {cart && !quote && <button type="button" className="home-button home-secondary" onClick={prepareQuote}>Prepare sample quote</button>}
+      {!cart && <button type="button" className="home-button home-primary" onClick={addCart}>Confirm basket</button>}
+      {cart && !quote && <button type="button" className="home-button home-secondary" onClick={prepareQuote}>Prepare quote</button>}
       {cart && <a className="home-button home-secondary" href="#ecosystem" data-cta="cart_find_shop">Find a service shop</a>}
     </div>
   </div>;
@@ -201,13 +201,12 @@ function CartReplay() {
 
 function ShopMatches() {
   return <div className="commerce-board product-replay">
-    <div className="commerce-board-label"><span><i /> Brake specialist</span><span>SAMPLE SHOP</span></div>
+    <div className="commerce-board-label"><span><i /> Brake specialist</span><span>AVAILABILITY PENDING</span></div>
     <dl className="agent-review-facts">
-      <div><dt>Location</dt><dd>New York demo location</dd></div>
+      <div><dt>Location</dt><dd>New York</dd></div>
       <div><dt>Capability</dt><dd>Front axle brake-kit service</dd></div>
       <div><dt>Availability</dt><dd>Shop confirmation required</dd></div>
     </dl>
-    <p className="commerce-note">Distance and live appointment times are unavailable in this sample.</p>
   </div>;
 }
 
@@ -222,7 +221,7 @@ function BookingQuote() {
       <div><dt>Labor and taxes</dt><dd>Pending shop review</dd></div>
       <div><dt>Final total</dt><dd>Pending</dd></div>
     </dl>
-    {!cart && <button type="button" className="home-button home-secondary" onClick={addCart}>Confirm sample basket</button>}
+    {!cart && <button type="button" className="home-button home-secondary" onClick={addCart}>Confirm basket</button>}
   </div>;
 }
 
@@ -230,7 +229,7 @@ function BookingReview() {
   const { cart, shopDraft, prepareShop } = useContext(ReplayContext);
   return <div className="commerce-board product-replay">
     <div className="commerce-board-label"><span><i /> Shop review · {car.model}</span><span>REVIEW ONLY</span></div>
-    <p className="commerce-note" role="status">{shopDraft ? "Draft prepared for shop review. No request sent." : "Confirm the sample basket before preparing a draft."}</p>
+    <p className="commerce-note" role="status">{shopDraft ? "Draft prepared for shop review. No request sent." : "Confirm the basket before preparing a draft."}</p>
     {!shopDraft && <button className="home-button home-secondary" type="button" disabled={!cart} onClick={prepareShop}>Prepare shop review</button>}
     <a className="home-button home-secondary" href="#brain" data-cta="booking_past_records">View past service records</a>
   </div>;
@@ -244,52 +243,5 @@ export function HistoryRecordUpdate() {
   return <div className="product-replay-bar">
     <div><strong>Configuration record updated</strong><small>Front pads and rotors · technician sign-off at {miles(car.mileage)}</small></div>
     <a className="home-button home-secondary" href="#capabilities" data-cta="history_next_service">Check the next service</a>
-  </div>;
-}
-
-const clientScenes = {
-  retailer: "Retailer",
-  embeddedService: "Service shop",
-  embeddedDealer: "Dealership",
-  embeddedPlatform: "Automotive platform",
-} as const;
-
-export type ClientScene = keyof typeof clientScenes;
-
-export function EmbeddedAgentReplay({ scenario, setScenario }: { scenario: ClientScene; setScenario: (scene: ClientScene) => void }) {
-  const { configuration } = useContext(ReplayContext);
-  const scene = configuration !== "factory" && (scenario === "retailer" || scenario === "embeddedPlatform") ? "fitmentHold" : scenario;
-  const visuals = {
-    parts: <PartsReplay />,
-    clientParts: <div className="embedded-agent-store"><PartsReplay /></div>,
-    clientCart: <div className="embedded-agent-update" role="status">
-      <strong>Sample basket prepared · {sampleSubtotal}</strong>
-      <SampleCartLines />
-      <a className="home-button home-secondary" href="#verification" data-cta="embedded_agent_result">Review the parts basket</a>
-    </div>,
-    clientService: <MaintenanceReplay />,
-    clientDraft: <div className="embedded-agent-update" role="status">
-      <strong>Appointment review prepared · not booked</strong>
-      <span>Engine air filter service · {car.label} · time requires shop confirmation</span>
-      <a className="home-button home-secondary" href="#capabilities" data-cta="embedded_agent_result">Review service needs</a>
-    </div>,
-    clientVehicle: <VehiclePassportReplay />,
-    clientResult: <div className="embedded-agent-store">
-      <dl className="agent-review-facts">
-        <div><dt>Vehicle</dt><dd>{car.label}</dd></div>
-        <div><dt>Recorded application</dt><dd>Factory carbon-ceramic front brakes</dd></div>
-        <div><dt>Next action</dt><dd>Review the sample catalog for this configuration</dd></div>
-      </dl>
-      <a href="/developers/docs#fitment" className="home-button home-secondary" data-cta="embedded_api_contract">See the fitment API</a>
-    </div>,
-  };
-  return <div className="embedded-agent-replay" data-agent-scene={scene}>
-    <div className="commerce-board-label"><span><i /> {clientScenes[scenario]}</span><span>CUSTOM API EXAMPLE</span></div>
-    <div className="commerce-controls" role="group" aria-label="Example website">
-      {(Object.keys(clientScenes) as ClientScene[]).map(scene =>
-        <button key={scene} type="button" aria-pressed={scene === scenario} onClick={() => setScenario(scene)}>{clientScenes[scene]}</button>
-      )}
-    </div>
-    <AgentConversation key={scene} scene={scene} embedded visuals={visuals} />
   </div>;
 }

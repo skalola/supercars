@@ -77,8 +77,8 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(workspace).toContainText("I can’t use an unverified basket for the quote.");
     await tabs.getByRole("tab", { name: "Parts" }).click();
     await workspace.getByRole("button", { name: "Factory brakes" }).click();
-    await workspace.getByRole("button", { name: "Confirm sample basket" }).click();
-    const cart = workspace.getByRole("list", { name: "Sample cart items" });
+    await workspace.getByRole("button", { name: "Confirm basket" }).click();
+    const cart = workspace.getByRole("list", { name: "Cart items" });
     expect(await cart.locator("li > strong").evaluateAll(lines => lines.reduce((sum, line) => sum + Number(line.textContent?.replace(/[^0-9.]/g, "")), 0))).toBe(958);
     await workspace.getByRole("link", { name: "Find a service shop" }).click();
     await expect(workspace).toContainText("$958.00");
@@ -145,21 +145,13 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(demo.locator(".play-output")).toContainText("Draft cart · DEMO-458-PAD-A");
 
     await page.goto("/developers#agent-integration");
-    const access = page.locator("#api-integration").getByRole("link", { name: "Get API access" });
+    await expect(page.locator(".agent-replay-conversation")).toHaveCount(1);
+    await expect(page.getByRole("heading", { name: "Your business. Our intelligence." })).toHaveCount(0);
+    await expect(page.locator("#agent-integration")).toBeInViewport();
     await expect(page.getByRole("link", { name: "Get Free", exact: true })).toHaveAttribute("href", "https://supercardash.com/mechanic");
-    const api = page.getByRole("region", { name: "Embedded enterprise agent demonstration" });
-    await expect(api.getByRole("status")).toContainText("Sample basket prepared");
-    await expect(api.getByRole("link", { name: "Review the parts basket" })).toHaveAttribute("href", "#verification");
-    await api.getByRole("button", { name: "Service shop", exact: true }).click();
-    await expect(api.getByRole("status")).toContainText("Appointment review prepared");
-    await api.getByRole("button", { name: "Dealership", exact: true }).click();
-    await expect(api).toContainText("service advisor’s review");
-    await api.getByRole("button", { name: "Automotive platform", exact: true }).click();
-    await expect(api.getByRole("link", { name: "See the fitment API" })).toBeVisible();
-    await access.click();
-    await expect(page).toHaveURL(/\/login\?/);
-    expect(new URL(page.url()).searchParams.get("mode")).toBe("register");
-    expect(new URL(page.url()).searchParams.get("returnTo")).toContain("#enterprise-signup");
+    const developerNav = page.getByRole("navigation", { name: "Developer platform" });
+    await expect(developerNav.getByRole("link", { name: "API", exact: true })).toHaveAttribute("href", "/developers/playground?mode=api");
+    await expect(developerNav.getByRole("link", { name: "Docs", exact: true })).toHaveAttribute("href", "/developers/docs");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
     await page.goto("/developers");
     await page.screenshot({ path: info.outputPath("commerce-homepage.png"), fullPage: true });
@@ -204,7 +196,7 @@ test("the fixed workspace follows playback without shifting surrounding sections
   await page.goto("/developers");
   const panel = page.getByRole("tabpanel");
   const tabs = page.getByRole("tablist", { name: "Agent experiences" });
-  const composer = panel.getByLabel("Demo input composer");
+  const composer = panel.locator(".demo-agent-composer");
   const viewport = panel.getByRole("region", { name: "Scrollable conversation" });
 
   const dimensions = () => page.evaluate(() => {
@@ -213,7 +205,7 @@ test("the fixed workspace follows playback without shifting surrounding sections
       return [y + window.scrollY, height, width].map(Math.round);
     };
     return [rect(".unified-agent-shell"), rect(".unified-agent-nav"), rect(".full-agent-header"),
-      rect(".demo-agent-composer"), rect("#use-cases"), rect("#api-integration"), rect("#pricing")];
+      rect(".demo-agent-composer"), rect("#use-cases"), rect("#pricing")];
   });
   await expect(composer).toBeInViewport();
   const initial = await dimensions();
@@ -235,7 +227,36 @@ test("the fixed workspace follows playback without shifting surrounding sections
   await expect.poll(() => viewport.evaluate(node => node.scrollTop)).toBeLessThan(120);
   await panel.getByRole("button", { name: "Jump to latest" }).click();
   await expect.poll(() => viewport.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
-  await expect(composer.getByRole("link", { name: "Open the live assistant" })).toHaveAttribute("href", "/developers/assistant");
+  await expect(composer.locator("input, textarea, button, a, [contenteditable]")).toHaveCount(0);
+  await expect(composer).toHaveAttribute("aria-hidden", "true");
+});
+
+test.describe("touch conversation workspace", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+
+  test("both speakers align left and tapping the composer cannot activate a keyboard", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/developers");
+    const panel = page.getByRole("tabpanel");
+    const thread = panel.getByRole("list", { name: "Agent conversation" });
+    const customer = thread.locator(":scope > li[data-speaker=customer]").first();
+    const agent = thread.locator(":scope > li[data-speaker=assistant]").first();
+    await expect(agent.locator("[data-product=passport]")).toBeVisible();
+    const customerBox = (await customer.boundingBox())!;
+    const agentBox = (await agent.boundingBox())!;
+    expect(Math.abs(customerBox.x - agentBox.x)).toBeLessThan(1);
+    await expect(panel.getByText("Product demonstration", { exact: true })).toHaveCount(1);
+    await expect(panel.getByRole("textbox")).toHaveCount(0);
+    const composer = panel.locator(".demo-agent-composer");
+    await expect(composer).toBeInViewport();
+    await expect(composer).toHaveAttribute("aria-hidden", "true");
+    const box = (await composer.boundingBox())!;
+    const before = await page.evaluate(() => window.visualViewport?.height);
+    await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+    expect(await page.evaluate(() => document.activeElement?.matches("input, textarea, [contenteditable]"))).toBe(false);
+    expect(await page.evaluate(() => window.visualViewport?.height)).toBe(before);
+    await expect(page.getByRole("navigation", { name: "Developer platform" }).getByRole("link", { name: "Sandbox" })).toHaveAttribute("href", "/developers/assistant");
+  });
 });
 
 test("developer pages share the homepage navigation and its actions", async ({ page }) => {
@@ -572,7 +593,8 @@ test("an enterprise pilot signup opens a workspace with private usage and plan c
     await expect(plans.getByRole("alert")).toHaveText("Online checkout is currently unavailable.");
     await expect(page).toHaveURL(/\/developers#pricing$/);
     await plans.getByRole("dialog", { name: "Checkout unavailable" }).getByRole("button", { name: "Close" }).click();
-    await page.getByRole("link", { name: "Get API access" }).click();
+    await page.goto("/developers?plan=good#enterprise-signup");
+    await page.getByRole("link", { name: "Create an account", exact: true }).click();
     await expect(page).toHaveURL(/\/login\?/);
     await page.getByRole("textbox", { name: "Username", exact: true }).fill("pilot" + id.slice(0, 10));
     await page.getByRole("textbox", { name: "Email", exact: true }).fill(email);

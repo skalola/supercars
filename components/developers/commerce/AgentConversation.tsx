@@ -1,11 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
 type DemoEvent = "cart" | "quote" | "draft" | "signed";
 type Visual = "passport" | "configuration" | "maintenance" | "serviceActions" | "repair" | "parts" | "cart" |
-  "shops" | "quote" | "booking" | "history" | "recordUpdate" | "clientParts" | "clientCart" |
-  "clientService" | "clientDraft" | "clientVehicle" | "clientResult";
+  "shops" | "quote" | "booking" | "history" | "recordUpdate";
 export type ConversationVisuals = Partial<Record<Visual, ReactNode>>;
 
 type Turn =
@@ -29,9 +29,9 @@ const scenes = {
   maintenance: {
     question: "What service does my car need next?",
     turns: [
-      answer("The air filter was serviced at 30,400 mi. This sample schedule puts its next service at 35,000 mi.", "maintenance"),
+      answer("The air filter was replaced at 30,400 mi. On this schedule, it’s next due at 35,000 mi.", "maintenance"),
       customer("Can you help me get that done?"),
-      answer("Yes. You can take the filter service to a shop for review. The front brake job is a separate technician finding.", "serviceActions"),
+      answer("A shop can review the filter service. If you’re also planning the brake repair, I have the technician’s findings for that separately.", "serviceActions"),
     ],
   },
   repair: {
@@ -39,7 +39,7 @@ const scenes = {
     turns: [
       answer("For the confirmed brake job, plan on cleaner as well. The shop should check the hardware before you order.", "repair"),
       customer("Can you find the parts for me?"),
-      answer("Here’s what the sample catalog can establish from the recorded brake package.", "parts"),
+      answer("I’ll use the installed brake package to check fitment. The shop should confirm any clips or sensors before you order.", "parts"),
     ],
   },
   parts: {
@@ -47,11 +47,11 @@ const scenes = {
     turns: [
       answer("Does it still have the factory carbon-ceramic brakes, or has it been converted?"),
       customer("It still has the factory brakes."),
-      answer("The inspection and sample catalog agree on the pads and rotors. I’ve included the cleaner the job calls for.", "parts"),
+      answer("The recorded carbon-ceramic setup matches these pads and rotors. I’ve included the cleaner called out for the job.", "parts"),
       customer("Add everything I need for the job to my cart."),
-      answer("Here’s the sample basket. The shop still needs to confirm the companion hardware and final charges.", "cart", "cart", "quote"),
+      answer("I’ve put the required parts in your draft cart. Hardware and final charges still need confirmation.", "cart", "cart", "quote"),
       customer("Can you find a shop to install these?"),
-      answer("This sample New York shop matches the brake-kit capability the job requires. Availability needs its review.", "shops"),
+      answer("This brake specialist has the capability the job needs. I don’t have confirmed availability.", "shops"),
     ],
   },
   fitmentHold: {
@@ -73,7 +73,7 @@ const scenes = {
   booking: {
     question: "Find a nearby shop that can complete this brake service.",
     turns: [
-      answer("This sample New York shop matches the brake capability the job needs. It hasn’t confirmed availability.", "shops"),
+      answer("This brake specialist can review the job. I don’t have a confirmed appointment time.", "shops"),
       customer("Let’s use that shop and the brake basket. What will it cost?"),
       answer("I can show the parts subtotal. The shop still needs to confirm labor, taxes and the final total.", "quote", "cart"),
       customer("Prepare the booking for review."),
@@ -83,43 +83,9 @@ const scenes = {
   history: {
     question: "Show me the work completed on my car.",
     turns: [
-      answer("Here are the maintenance and brake records on file. The replacement is backed by a separate sample technician sign-off.", "history"),
+      answer("The service records show the filter replacement and signed-off brake work.", "history"),
       customer("Will you remember these parts next time I need service?"),
       answer("I can use the authorized installation record to check future maintenance and fitment for this car.", "recordUpdate", "signed"),
-    ],
-  },
-  retailer: {
-    question: "Can you find front brakes for my 2014 Ferrari 458 Italia?",
-    turns: [
-      answer("Which brake package is installed?"),
-      customer("The installer record shows factory carbon-ceramic brakes."),
-      answer("The sample catalog supports these parts for that package.", "clientParts"),
-      customer("Add those parts to my sample cart."),
-      answer("Your cart is ready to review.", "clientCart"),
-    ],
-  },
-  embeddedService: {
-    question: "Can your shop help with my air filter service?",
-    turns: [
-      answer("The sample schedule puts the next filter service at 35,000 mi.", "clientService"),
-      customer("Can you prepare an appointment for review?"),
-      answer("I’ve prepared the draft. The shop still needs to confirm a time.", "clientDraft"),
-    ],
-  },
-  embeddedDealer: {
-    question: "What would you recommend for my next visit?",
-    turns: [
-      answer("The recorded mileage and sample service schedule point to the engine air filter.", "clientService"),
-      customer("Can you add that to my service advisor’s review?"),
-      answer("The service item is ready for review. No appointment has been confirmed.", "clientDraft"),
-    ],
-  },
-  embeddedPlatform: {
-    question: "Can this app check which brake setup my Ferrari uses?",
-    turns: [
-      answer("The authorized inspection records factory carbon-ceramic brakes.", "clientVehicle"),
-      customer("What can the app use from that result?"),
-      answer("Your app can show the vehicle context and use it to review parts through a scoped API integration.", "clientResult"),
     ],
   },
 } satisfies Record<string, { question: string; turns: Turn[] }>;
@@ -128,47 +94,39 @@ type Scene = keyof typeof scenes;
 export const businessContexts = ["Vehicle owner", "Parts retailer", "Repair shop", "Dealership", "Automotive platform"] as const;
 export type BusinessContext = (typeof businessContexts)[number];
 
-const profiles: Record<Exclude<BusinessContext, "Vehicle owner">, { outcome: string; questions: Partial<Record<Scene, string>> }> = {
-  "Parts retailer": { outcome: "Prepare a customer basket", questions: {
+const profiles: Record<Exclude<BusinessContext, "Vehicle owner">, Partial<Record<Scene, string>>> = {
+  "Parts retailer": {
     vehicle: "What vehicle details should the parts counter verify?",
     maintenance: "Which upcoming service could drive parts demand?",
     repair: "What should we include in the customer’s brake-job kit?",
     parts: "Build a compatible brake basket for this customer.",
     booking: "Which shop can review this customer’s parts basket?",
     history: "Which past replacements affect what we should recommend?",
-    retailer: "How would a customer find compatible brakes in our storefront?",
-    embeddedService: "Could our storefront refer this customer for service?",
-  } },
-  "Repair shop": { outcome: "Prepare a job for the service bay", questions: {
+  },
+  "Repair shop": {
     vehicle: "What configuration is the car coming into our shop with?",
     maintenance: "What should the service advisor recommend at the next visit?",
     repair: "What does the technician need on the brake work order?",
     parts: "Which parts and consumables should we stage for the brake job?",
     booking: "What information should a service bay receive for this job?",
     history: "What signed-off work should our technician review first?",
-    retailer: "How could our customer verify parts before arriving?",
-    embeddedService: "How could our website prepare a service appointment for review?",
-  } },
-  Dealership: { outcome: "Identify a service opportunity", questions: {
+  },
+  Dealership: {
     vehicle: "What would a service advisor see in this vehicle’s record?",
     maintenance: "What service opportunity is supported by this vehicle’s history?",
     repair: "What should the advisor include in the confirmed repair estimate?",
     parts: "What parts should our service and parts teams line up?",
     booking: "Can we turn the brake estimate into a service review?",
     history: "What completed work should carry into the next visit?",
-    retailer: "How would our parts site handle this vehicle’s fitment?",
-    embeddedService: "Can our dealership website prepare the next service for review?",
-  } },
-  "Automotive platform": { outcome: "Return an actionable result in your app", questions: {
+  },
+  "Automotive platform": {
     vehicle: "What vehicle context could our application display?",
     maintenance: "What service result could we show in our app?",
     repair: "Can our application present the reviewed repair requirements?",
     parts: "What compatible basket could our storefront surface?",
     booking: "What could our app pass to a shop for review?",
     history: "Which authorized records could our app show to explain the next recommendation?",
-    retailer: "How would the agent update a parts cart inside our website?",
-    embeddedService: "How would the agent prepare service in our customer portal?",
-  } },
+  },
 };
 
 type Positions = Partial<Record<Scene, number>>;
@@ -261,7 +219,7 @@ export function useAgentScene(scene?: Scene) {
   };
 }
 
-export function AgentConversation({ scene, embedded = false, visuals }: { scene: Scene; embedded?: boolean; visuals: ConversationVisuals }) {
+function AgentConversation({ scene, visuals }: { scene: Scene; visuals: ConversationVisuals }) {
   const playback = useContext(PlaybackContext);
   const { question, turns } = scenes[scene];
   const profile = playback.audience === "Vehicle owner" ? undefined : profiles[playback.audience];
@@ -297,8 +255,8 @@ export function AgentConversation({ scene, embedded = false, visuals }: { scene:
 
   return <div className="agent-replay-conversation" data-agent-playing={playback.active === scene}>
     <div className="agent-replay-heading">
-      <strong>{embedded ? "Powered by SupercarDash" : "SupercarDash Agent"}</strong>
-      <span>Sample data{profile && ` · ${profile.outcome}`}</span>
+      <strong>SupercarDash Agent</strong>
+      <span>Product demonstration</span>
       {!playback.reduced && step < turns.length && <button className="agent-pause" type="button" onClick={() => playback.toggle(scene)}>
         {playback.paused[scene] ? "Resume messages" : "Pause messages"}
       </button>}
@@ -325,12 +283,19 @@ export function AgentConversation({ scene, embedded = false, visuals }: { scene:
           if (!following && view.scrollHeight - view.clientHeight - view.scrollTop < 24) setFollowing(true);
         }}>
         <ol className="agent-transcript" aria-label="Agent conversation">
-          <li data-speaker="customer"><p>{profile?.questions[scene] ?? question}</p></li>
-          {turns.slice(0, step).map((turn, index) => <li key={`${scene}-${index}`} data-speaker={turn.speaker}>
-            <p>{turn.text}</p>
-            {turn.speaker === "assistant" && turn.visual && visuals[turn.visual] &&
-              <div className="agent-message-product" data-product={turn.visual}>{visuals[turn.visual]}</div>}
-          </li>)}
+          {[customer(profile?.[scene] ?? question), ...turns.slice(0, step)].map((turn, index) => (
+            <li key={`${scene}-${index}`} data-speaker={turn.speaker}>
+              <span className="agent-identity-mark" aria-hidden="true">
+                {turn.speaker === "customer" ? "Y" : <Image src="/images/developer-mark.webp" alt="" width={22} height={22} />}
+              </span>
+              <div className="agent-turn-content">
+                <span className="sr-only">{turn.speaker === "customer" ? "You" : "SupercarDash Agent"}</span>
+                <p>{turn.text}</p>
+                {turn.speaker === "assistant" && turn.visual && visuals[turn.visual] &&
+                  <div className="agent-message-product" data-product={turn.visual}>{visuals[turn.visual]}</div>}
+              </div>
+            </li>
+          ))}
         </ol>
       </div>
       {!following && <button className="agent-jump-latest" type="button" onClick={() => {

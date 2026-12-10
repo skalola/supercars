@@ -3,8 +3,8 @@
 import { useEffect, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { AgentPlayback, AgentProductScene, businessContexts, type BusinessContext } from "./AgentConversation";
 import {
-  BookingAgentScene, EmbeddedAgentReplay, HistoryReplay, MaintenanceReplay, PartsAgentScene,
-  ProductReplay, RepairReplay, VehiclePassportReplay, VehicleConfigurationReplay, MaintenanceServiceActions, PartsReplay, HistoryRecordUpdate, type ClientScene,
+  BookingAgentScene, HistoryReplay, MaintenanceReplay, PartsAgentScene,
+  ProductReplay, RepairReplay, VehiclePassportReplay, VehicleConfigurationReplay, MaintenanceServiceActions, PartsReplay, HistoryRecordUpdate,
 } from "./ProductReplay";
 
 const experiences = [
@@ -16,7 +16,7 @@ const experiences = [
   { label: "History", id: "brain", title: "Every service becomes part of the car." },
 ] as const;
 
-const aliases: Record<string, string> = { integration: "product", configuration: "product", adaptive: "verification", "job-basket": "verification" };
+const aliases: Record<string, string> = { integration: "product", configuration: "product", "service-integration": "capabilities", adaptive: "verification", "job-basket": "verification" };
 
 function readExperience(hash: string) {
   const id = hash.slice(1);
@@ -106,34 +106,13 @@ export function UnifiedAgentWorkspace() {
           </label>
         </div>
         <AgentPlayback audience={audience}><ProductReplay>{panels[selected]}</ProductReplay></AgentPlayback>
-        <div className="demo-agent-composer" role="group" aria-label="Demo input composer">
+        <div className="demo-agent-composer" aria-hidden="true">
           <div className="demo-agent-input">
-            <input readOnly tabIndex={-1} placeholder="Ask about your vehicle…" aria-label="Preview input" aria-describedby="demo-composer-note" />
-            <a href="/developers/assistant" className="demo-agent-send" aria-label="Open the live assistant" data-cta="workspace_live_assistant"><span aria-hidden="true">↑</span></a>
+            <span className="demo-agent-placeholder">Ask anything about your vehicle</span>
+            <span className="demo-agent-send">↑</span>
           </div>
-          <p id="demo-composer-note">Guided demo. <a href="/developers/assistant" data-cta="workspace_live_assistant_note">Ask your own question in the assistant.</a></p>
         </div>
       </div>
     </div>
-  </div>;
-}
-
-
-export function EnterpriseAgentWorkspace() {
-  const [scenario, setScenario] = useState<ClientScene>("retailer");
-
-  useEffect(() => {
-    function synchronize() {
-      if (window.location.hash === "#service-integration") setScenario("embeddedService");
-    }
-    synchronize();
-    window.addEventListener("hashchange", synchronize);
-    return () => window.removeEventListener("hashchange", synchronize);
-  }, []);
-
-  return <div className="enterprise-agent-workspace" role="region" aria-label="Embedded enterprise agent demonstration">
-    <AgentPlayback audience="Vehicle owner">
-      <ProductReplay><EmbeddedAgentReplay scenario={scenario} setScenario={setScenario} /></ProductReplay>
-    </AgentPlayback>
   </div>;
 }
