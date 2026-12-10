@@ -34,9 +34,9 @@ const scenes = {
     ],
   },
   repair: {
-    question: "My technician says I need front pads and rotors. What else do I need?",
+    question: "My technician says I need front brake pads and rotors. Can you prepare a repair report?",
     turns: [
-      answer("For the confirmed brake job, plan on cleaner as well. The shop should check the hardware before you order.", "repair"),
+      answer("I’ve prepared the report from the technician’s findings. It’s ready to share with a service shop.", "repair"),
     ],
   },
   parts: {
@@ -44,7 +44,7 @@ const scenes = {
     turns: [
       answer("Does it still have the factory carbon-ceramic brakes, or has it been converted?"),
       customer("It still has the factory brakes."),
-      answer("The recorded carbon-ceramic setup matches these pads and rotors. I’ve included the cleaner called out for the job.", "parts"),
+      answer("These front pads match the factory carbon-ceramic application in the demonstration catalog.", "parts"),
     ],
   },
   fitmentHold: {
@@ -64,9 +64,9 @@ const scenes = {
     ],
   },
   booking: {
-    question: "Find a shop that can complete my front brake repair.",
+    question: "Book a service appointment for my front brake repair.",
     turns: [
-      answer("I’ve prepared the repair details and an example appointment for review.", "shops"),
+      answer("I found an example appointment. The repair report can go with the request.", "shops"),
     ],
   },
   history: {
