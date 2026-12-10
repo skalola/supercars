@@ -53,18 +53,17 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(workspace.getByRole("combobox", { name: "Business context" })).toHaveCount(0);
     const audiences = page.getByRole("group", { name: "Enterprise audiences" });
     for (const [label, outcome] of [
-      ["Parts retailers", "Compatible parts cart"],
-      ["Service shops", "Separate technician sign-off required"],
+      ["Parts retailers", "Draft cart"],
+      ["Service shops", "Separate technician sign-off"],
       ["Dealers & manufacturers", "Evidence gap"],
-      ["Automotive platforms", "Embedded service recommendation"],
+      ["Automotive platforms", "Powered by SupercarDash"],
     ]) {
       await audiences.getByRole("button", { name: label }).click();
       const workflow = page.locator("#enterprise-integration-flow");
       await expect(workflow).toContainText(outcome);
-      const evidence = workflow.getByRole("group", { name: "Evidence sources" });
-      await evidence.getByRole("button").nth(1).click();
-      await expect(evidence.getByRole("button").nth(1)).toHaveAttribute("aria-pressed", "true");
-      await expect(workflow.locator("[data-highlighted=true]")).toHaveCount(1);
+      await expect(workflow.getByText("Connected systems", { exact: true })).toBeVisible();
+      await expect(workflow.getByText("Authenticated API", { exact: true })).toBeVisible();
+      await expect(workflow.getByText("Client application", { exact: true })).toBeVisible();
     }
 
     await tabs.getByRole("tab", { name: "Parts" }).click();
