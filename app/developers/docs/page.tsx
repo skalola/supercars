@@ -1,3 +1,4 @@
+import { DeveloperPageHeading } from "@/components/developers/DeveloperPageHeading";
 import Link from "next/link";
 import { SANDBOX_PART_ID, SANDBOX_VEHICLE_FIXTURES } from "@/modules/enterprise/domain/sandbox-policy";
 
@@ -8,10 +9,9 @@ export default function DeveloperDocsPage() {
   -H "X-Request-Id: your-request-id" \\
   -d '{"mode":"VIN","vin":"${SANDBOX_VEHICLE_FIXTURES[0].vin}"}'`;
   return (
-    <main className="developer-main developer-docs">
-      <aside className="developer-panel"><p className="developer-kicker">API v1</p><a href="#authentication">Authentication</a><a href="#resolution">Vehicle resolution</a><a href="#fitment">Fitment evaluation</a><a href="#orchestration">Intelligence evaluation</a><a href="#batch">Bounded batches</a><a href="#sandbox">Sandbox limits</a><a href="#errors">Errors and quotas</a></aside>
+    <main className="developer-main">
+      <DeveloperPageHeading eyebrow="Developer reference" title="Enterprise API documentation" description="Read authentication requirements, request contracts, and test-key limits." />
       <article className="developer-panel developer-prose">
-        <h1>Enterprise API documentation</h1>
         <p>All authenticated responses use the same versioned envelope: request ID, data or structured error, evidence, warnings, unresolved attributes, and usage.</p>
         <h2 id="authentication">Authentication</h2>
         <p>Send a reveal-once key as <code>Bearer scd_test.keyId.secret</code> or <code>Bearer scd_live.keyId.secret</code>. Keys are scoped by organization, environment, operation, and manufacturer.</p>

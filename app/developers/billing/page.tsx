@@ -1,3 +1,4 @@
+import { DeveloperPageHeading } from "@/components/developers/DeveloperPageHeading";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { auth } from "@/auth";
@@ -30,11 +31,10 @@ async function PartsBillingReport({ userId, filters }: { userId: string; filters
   const exportQuery = new URLSearchParams({ organizationId, month: month ?? "" });
   return (
     <main className={reportStyles.workspace}>
-      <header className={reportStyles.heading}>
+      <DeveloperPageHeading eyebrow="Developer billing" title="Parts Inquiries billing"
+        description={`${membership.organization.name} · Shadow billing · No charges collected`}>
         <Link className={reportStyles.link} href="/developers/console">Developer console</Link>
-        <h1>Parts Inquiries billing</h1>
-        <p>{membership.organization.name} · Shadow billing · No charges collected</p>
-      </header>
+      </DeveloperPageHeading>
       <div className={reportStyles.filters}>
         <form className={reportStyles.filters}>
           <input type="hidden" name="organizationId" value={organizationId} />
@@ -85,10 +85,7 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
       : selected ? agentBillingPath(selected) : viewHref(view, month);
     return <main className={styles.dashboard}>
       <div className={styles.content}>
-        <header className={styles.heading}>
-          <h1>Usage &amp; billing</h1>
-          <p className={styles.muted}>Sign in to view your token usage and manage your plan.</p>
-        </header>
+<DeveloperPageHeading eyebrow="Developer workspace" title="Usage &amp; billing" description="Sign in to view your token usage and manage your plan." />
         <div className={styles.actions}>
           <Link className={styles.primary} href={loginHref(returnTo)} data-cta="billing_sign_in">Sign in</Link>
           <Link className={styles.outline} href={loginHref(returnTo, true)} data-cta="billing_register">Create an account</Link>
@@ -106,7 +103,7 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
 
   return <main className={styles.dashboard}>
     <div className={styles.content}>
-      <header className={styles.heading}><h1>Usage &amp; billing</h1></header>
+      <DeveloperPageHeading eyebrow="Developer workspace" title="Usage &amp; billing" description="Review token usage, manage your plan, and view invoices." />
       <nav className={styles.navigation} aria-label="Billing sections">
         {views.map(({ id, name }) => <Link
           key={id}

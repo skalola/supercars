@@ -1,3 +1,4 @@
+import { DeveloperPageHeading } from "@/components/developers/DeveloperPageHeading";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
@@ -15,7 +16,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
   if (!(await auth())?.user?.id) redirect(loginHref(agentCheckoutPath(plan)));
 
   return <main className={styles.workspace}>
-    <h1>Workspace Checkout</h1>
+    <DeveloperPageHeading eyebrow="Developer billing" title="Workspace Checkout" description="Review your selected plan and complete payment." />
     <AgentCheckoutSelection resumePlan={plan.id}>
       <AgentCheckoutButton plan={{ id: plan.id, name: plan.name }} className={styles.button} cta="billing_resume_checkout" resume />
     </AgentCheckoutSelection>

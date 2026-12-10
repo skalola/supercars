@@ -1,3 +1,4 @@
+import { DeveloperPageHeading } from "@/components/developers/DeveloperPageHeading";
 import Link from "next/link";
 import { auth } from "@/auth";
 import { getIntegrationConsole } from "@/lib/enterprise/integration-console";
@@ -9,12 +10,12 @@ export const dynamic = "force-dynamic";
 
 export default async function IntegrationCenterPage() {
   const session = await auth();
-  if (!session?.user?.id) return <main className="developer-main"><section className="developer-heading"><p className="developer-kicker">Integration center</p><h1>Sign in to inspect integrations.</h1><a className="developer-primary" href="https://supercardash.com/login">Sign in on SupercarDash</a></section></main>;
+  if (!session?.user?.id) return <main className="developer-main"><DeveloperPageHeading eyebrow="Integration center" title="Sign in to inspect integrations." description="Sign in with your SupercarDash account to continue."><a className="developer-primary" href="https://supercardash.com/login">Sign in on SupercarDash</a></DeveloperPageHeading></main>;
   const memberships = await getIntegrationConsole(session.user.id);
-  if (!memberships.length) return <main className="developer-main"><section className="developer-heading"><p className="developer-kicker">Integration center</p><h1>No developer organization is assigned.</h1><p>Integration adapters are administrator-configured and stay disabled until validated.</p><Link href="/developers/docs">Read the integration contract</Link></section></main>;
+  if (!memberships.length) return <main className="developer-main"><DeveloperPageHeading eyebrow="Integration center" title="No developer organization is assigned." description="Integration adapters are administrator-configured and stay disabled until validated."><Link href="/developers/docs">Read the integration contract</Link></DeveloperPageHeading></main>;
   return (
     <main className="developer-main">
-      <section className="developer-heading"><h1>Integration center</h1><p>Test parts enquiries, validate partner data, and review pilot activity.</p></section>
+      <DeveloperPageHeading eyebrow="Developer workspace" title="Integration center" description="Test parts enquiries, validate partner data, and review pilot activity." />
       {memberships.map(({ role, organization }) => <section className="developer-console" key={organization.id}>
         <header><div><p className="developer-kicker">{role}</p><h2>{organization.name}</h2></div><span>{organization.integrationAdapters.length} adapters</span></header>
         <div className="developer-card-grid developer-integration-grid">
