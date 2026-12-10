@@ -10,59 +10,18 @@ test.beforeEach(async ({ context, baseURL }) => {
     ? route.continue() : route.abort());
 });
 
-test("the developer workflows fit mobile and show both service outcomes without a credential", async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 740 });
+test("retired workflow links resolve to the relevant live developer experience", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/developers/workflows");
-  await expect(page.getByRole("heading", { name: "Parts Maker sandbox" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Catalog setup" })).toHaveAttribute("href", "/developers/data");
-  await page.getByRole("link", { name: "Service Shop", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Synthetic inspection due" })).toBeVisible();
-  await page.getByRole("link", { name: /Acura NSX.*Missing service history/ }).click();
-  await expect(page.getByRole("heading", { name: "Service history needed" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Manufacturer Enterprise" })).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
-});
-
-test("the Service Shop repair preview withholds products until the sample repair is documented", async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 740 });
-  await page.goto("/developers/workflows?workflow=service-shop");
-  await page.getByRole("link", { name: "Repair fitment", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Diagnostic finding needed" })).toBeVisible();
-  const parts = page.getByRole("list", { name: "Sample part fitment" });
-  await expect(parts).toHaveCount(0);
-  await page.getByRole("link", { name: "Repair documented" }).click();
-  await expect(page.getByRole("heading", { name: "Catalyst replacement documented" })).toBeVisible();
-  await expect(parts.getByRole("listitem")).toHaveText([
-    /DEMO-CAT-A.*Compatible/i, /DEMO-CAT-B.*Conditional fitment.*Confirm vehicle trim/i,
-    /DEMO-CAT-C.*Fitment unverified/i, /DEMO-CAT-D.*Incompatible/i,
-  ]);
-  const trim = page.getByRole("navigation", { name: "Sample vehicle trim" });
-  await trim.getByRole("link", { name: "Touring", exact: true }).click();
-  await expect(parts.getByRole("listitem").nth(1)).toContainText("Compatible");
-  await trim.getByRole("link", { name: "Base", exact: true }).click();
-  await expect(parts.getByRole("listitem").nth(1)).toContainText("Incompatible");
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
-  await page.getByRole("link", { name: "Code only" }).click();
-  await expect(parts).toHaveCount(0);
-  await page.getByRole("link", { name: "Service history", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Synthetic inspection due" })).toBeVisible();
-});
-
-test("the Service Shop diagnostic preview advances only on a qualified result", async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 740 });
-  await page.goto("/developers/workflows?workflow=service-shop");
-  await page.getByRole("link", { name: "Diagnostic checks", exact: true }).click();
-  const diagnostic = page.getByRole("region", { name: "Diagnostic check sandbox" });
-  await expect(diagnostic).toContainText("Compare supply and ground voltage drops");
-  await diagnostic.getByRole("link", { name: "Partial result" }).click();
-  await expect(diagnostic).toContainText("The ground-side reading is missing");
-  await expect(diagnostic).toContainText("Compare supply and ground voltage drops");
-  await diagnostic.getByRole("link", { name: "Qualified result" }).click();
-  await expect(diagnostic).toContainText("Compare the loaded battery terminal voltage");
-  await expect(diagnostic.getByRole("list", { name: "Check references" }).getByRole("link")).toHaveCount(2);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
-  await diagnostic.getByRole("link", { name: "Symptom only" }).click();
-  await expect(diagnostic).toContainText("Compare supply and ground voltage drops");
+  await expect(page).toHaveURL(/\/developers\/assistant$/);
+  await page.goto("/developers/workflows?workflow=service-shop&preview=repair");
+  await expect(page).toHaveURL(/\/developers#ecosystem$/);
+  const tabs = page.getByRole("tablist", { name: "Agent experiences" });
+  await expect(tabs.getByRole("tab", { name: "Service", exact: true })).toHaveAttribute("aria-selected", "true");
+  await tabs.getByRole("tab", { name: "Maintenance", exact: true }).click();
+  const maintenance = page.getByRole("tabpanel");
+  await expect(maintenance).toContainText("Next Recommended Service");
+  await expect(maintenance.getByRole("link", { name: "Review service options" })).toHaveCount(0);
 });
 
 test("mechanic provider evaluation enforces admin, workspace, and idempotency boundaries", async ({ page, baseURL }) => {

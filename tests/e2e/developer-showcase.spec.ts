@@ -64,6 +64,11 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
       await expect(workflow.getByText("Connected systems", { exact: true })).toBeVisible();
       await expect(workflow.getByText("Authenticated API", { exact: true })).toBeVisible();
       await expect(workflow.getByText("Client application", { exact: true })).toBeVisible();
+      const steps = page.getByRole("group", { name: "Workflow stages" });
+      await steps.getByRole("button").first().click();
+      await expect(workflow).toHaveAttribute("data-step", "0");
+      await steps.getByRole("button").last().click();
+      await expect(workflow).toHaveAttribute("data-step", "2");
     }
 
     await tabs.getByRole("tab", { name: "Parts" }).click();

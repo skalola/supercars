@@ -168,7 +168,6 @@ export function MaintenanceReplay() {
     </div>
     {showHistory ? <ServiceRecordsPanel records={projectServiceRecordRows(sampleHistory)} /> :
       <MaintenancePanel {...due} serviceName={maintenanceRule.serviceName} description="5,000-mile maintenance interval" health={getMaintenanceHealth(car.mileage, [maintenanceRule], sampleHistory)} />}
-    <a className="agent-action" data-action="suggestion" href="/developers/workflows?workflow=service-shop">Review service options</a>
   </div>;
 }
 
