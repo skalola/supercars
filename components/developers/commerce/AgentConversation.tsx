@@ -40,7 +40,7 @@ const scenes = {
     ],
   },
   parts: {
-    question: "Find the right parts for my front brake repair.",
+    question: "Find front brake pads for my Ferrari 458.",
     turns: [
       answer("Does it still have the factory carbon-ceramic brakes, or has it been converted?"),
       customer("It still has the factory brakes."),
@@ -64,9 +64,9 @@ const scenes = {
     ],
   },
   booking: {
-    question: "Find a nearby shop that can complete this brake service.",
+    question: "Find a shop that can complete my front brake repair.",
     turns: [
-      answer("This brake specialist can review the job. I don’t have a confirmed appointment time.", "shops"),
+      answer("I’ve prepared the repair details and an example appointment for review.", "shops"),
     ],
   },
   history: {
@@ -163,6 +163,7 @@ function AgentConversation({ scene, visuals }: { scene: Scene; visuals: Conversa
   const step = position(playback, scene);
   const viewport = useRef<HTMLDivElement>(null);
   const touchY = useRef<number>(0);
+  const previousStep = useRef(step);
   const [following, setFollowing] = useState(true);
 
   function latestMessage(behavior: ScrollBehavior) {
@@ -178,7 +179,9 @@ function AgentConversation({ scene, visuals }: { scene: Scene; visuals: Conversa
   }
 
   useEffect(() => {
-    if (!step || !following || playback.reduced) return;
+    const advanced = step > previousStep.current;
+    previousStep.current = step;
+    if (!advanced || step === 1 || !following || playback.reduced) return;
     const frame = window.requestAnimationFrame(() => latestMessage("smooth"));
     return () => window.cancelAnimationFrame(frame);
   }, [step, following, playback.reduced]);
@@ -201,7 +204,7 @@ function AgentConversation({ scene, visuals }: { scene: Scene; visuals: Conversa
     </div>
     {!playback.reduced && <span className="sr-only" aria-live="polite">{latestTurn?.speaker === "customer" ? latestTurn.text : latestTurn?.blocks.map(block => block.kind === "product" ? null : block.content)}</span>}
     <div className="agent-conversation-body">
-      <div className="agent-conversation-viewport" ref={viewport} role="region" aria-label="Scrollable conversation" tabIndex={0}
+      <div className="agent-conversation-viewport" ref={viewport} style={{ scrollbarGutter: "stable" }} role="region" aria-label="Scrollable conversation" tabIndex={0}
         onWheel={event => { if (event.deltaY < 0) stopFollowing(); }}
         onTouchStart={event => { touchY.current = event.touches[0]?.clientY ?? 0; }}
         onTouchMove={event => {
