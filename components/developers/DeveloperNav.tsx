@@ -38,7 +38,7 @@ function DocumentationNavigation({ active }: { active: boolean }) {
       </button>
     </div>
     <ul id="developer-doc-sections" className="developer-doc-subnav" hidden={!expanded}>
-      {documentationSections.map(([id, title]) => <li key={id}><Link href={`/developers/docs#${id}`}>{title}</Link></li>)}
+      {documentationSections.map(([id, title]) => <li key={id}><a href={active ? `#${id}` : `/developers/docs#${id}`}>{title}</a></li>)}
     </ul>
   </div>;
 }
