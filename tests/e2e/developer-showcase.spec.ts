@@ -72,7 +72,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(workspace.getByText("Which brake package is installed?")).toBeVisible();
     await workspace.getByRole("button", { name: "Steel conversion" }).click();
     await expect(workspace.getByText("Supplier application required for the conversion.")).toBeVisible();
-    await tabs.getByRole("tab", { name: "Booking" }).click();
+    await tabs.getByRole("tab", { name: "Service" }).click();
     await expect(workspace).not.toContainText("$958.00");
     await expect(workspace).toContainText("I can’t use an unverified basket for the quote.");
     await tabs.getByRole("tab", { name: "Parts" }).click();
@@ -184,7 +184,7 @@ test("the agent autoplays in view and updates the sample outcome", async ({ page
   await expect(thread.locator(":scope > li")).toHaveCount(4);
   await expect(workspace.locator(active)).toHaveCount(0);
   await page.goto("/developers?sample=direct#ecosystem");
-  await expect(tabs.getByRole("tab", { name: "Booking" })).toHaveAttribute("aria-selected", "true");
+  await expect(tabs.getByRole("tab", { name: "Service" })).toHaveAttribute("aria-selected", "true");
   await expect(workspace).toContainText("No request sent.", { timeout: 10000 });
   await expect(workspace).toContainText("$958.00");
   expect(await active.count()).toBeLessThanOrEqual(1);
@@ -234,7 +234,7 @@ test("the fixed workspace follows playback without shifting surrounding sections
 test.describe("touch conversation workspace", () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
 
-  test("both speakers align left and tapping the composer cannot activate a keyboard", async ({ page }) => {
+  test("the customer aligns right and tapping the composer cannot activate a keyboard", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/developers");
     const panel = page.getByRole("tabpanel");
@@ -244,7 +244,8 @@ test.describe("touch conversation workspace", () => {
     await expect(agent.locator("[data-product=passport]")).toBeVisible();
     const customerBox = (await customer.boundingBox())!;
     const agentBox = (await agent.boundingBox())!;
-    expect(Math.abs(customerBox.x - agentBox.x)).toBeLessThan(1);
+    expect(customerBox.x).toBeGreaterThan(agentBox.x);
+    expect(Math.abs(customerBox.x + customerBox.width - agentBox.x - agentBox.width)).toBeLessThan(1);
     await expect(panel.getByText("Product demonstration", { exact: true })).toHaveCount(1);
     await expect(panel.getByRole("textbox")).toHaveCount(0);
     const composer = panel.locator(".demo-agent-composer");
@@ -313,7 +314,7 @@ test("the six workspace tabs switch one panel and support mobile keyboard naviga
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/developers#integration");
   await expect(tabs).toHaveCSS("position", "static");
-  await expect(tabs.getByRole("tab")).toHaveText(["Vehicle", "Maintenance", "Repair", "Parts", "Booking", "History"]);
+  await expect(tabs.getByRole("tab")).toHaveText(["Vehicle", "Maintenance", "Repair", "Parts", "Service", "History"]);
   const shellWidth = (await page.locator(".unified-agent-shell").boundingBox())!.width;
   const panelWidth = (await panel.boundingBox())!.width;
   expect(panelWidth / shellWidth).toBeGreaterThan(.79);

@@ -696,20 +696,15 @@
   min-height: 9rem;
   overflow-anchor: none;
 }
-.agent-transcript > li { display: grid; grid-template-columns: 1.55rem minmax(0, 1fr); gap: .75rem; min-width: 0; }
-.agent-turn-content { min-width: 0; }
-.agent-turn-content > p { margin: 0; }
-.agent-transcript > li[data-speaker=customer] { justify-self: start; max-width: min(100%, 38rem); }
+.agent-transcript > li { min-width: 0; }
+.agent-turn-content { min-width: 0; overflow-wrap: anywhere; }
+.agent-turn-content > :is(p, h3) { margin: 0; }
+.agent-turn-content > * + :is(p, h3) { margin-top: .65rem; }
+.agent-transcript > li[data-speaker=customer] { justify-self: end; max-width: min(85%, 38rem); }
 .agent-transcript > li[data-speaker=customer] .agent-turn-content > p {
-  padding: .5rem .7rem; border-radius: .65rem; background: #1c2835;
+  padding: .55rem .8rem; border-radius: 1rem; background: #25303a;
 }
 .agent-transcript > li[data-speaker=assistant] { width: 100%; }
-.agent-transcript > li[data-speaker=assistant] .agent-turn-content { padding-top: .13rem; }
-.agent-identity-mark {
-  display: grid; place-items: center; width: 1.55rem; height: 1.55rem;
-  border-radius: 50%; background: #202d3c; color: #d6e0eb; font-size: .7rem; font-weight: 700;
-}
-.agent-identity-mark img { width: 1.3rem; height: 1.3rem; object-fit: contain; }
 .agent-message-product { width: 100%; min-width: 0; margin-top: .65rem; }
 .agent-message-product .commerce-board { max-width: none; }
 .agent-pause {
@@ -815,11 +810,6 @@
   }
   @keyframes agent-activity { from { opacity: .4; } to { opacity: 1; } }
 }
-@media (max-width: 599px) {
-  .agent-transcript > li { grid-template-columns: 1.35rem minmax(0, 1fr); gap: .45rem; }
-  .agent-identity-mark { width: 1.35rem; height: 1.35rem; }
-  .agent-identity-mark img { width: 1.12rem; height: 1.12rem; }
-}
 .agent-message-product .commerce-board { padding: clamp(.6rem, 1.3vw, .9rem); }
 .agent-message-product .agent-vehicle-passport img { max-height: 8rem; }
 .agent-message-product .pilot-list { gap: .25rem; }
@@ -852,3 +842,11 @@
 
 .commerce-polish .agent-audiences { padding-block: clamp(1.4rem, 2.4vw, 2.15rem); }
 .agent-audiences .home-section-heading h2 { font-size: clamp(1.6rem, 3vw, 2.6rem); }
+
+.agent-message-product .product-replay-parts li,
+.agent-message-product .agent-cart-lines li {
+  border: 0;
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 0;
+  background: transparent;
+}
