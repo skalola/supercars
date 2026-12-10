@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState, type KeyboardEvent, type MouseEvent } from "react";
-import { AgentPlayback, AgentProductScene, businessContexts, type BusinessContext } from "./AgentConversation";
+import { AgentPlayback, AgentProductScene } from "./AgentConversation";
 import {
   BookingAgentScene, HistoryReplay, MaintenanceReplay, PartsAgentScene,
-  ProductReplay, RepairReplay, VehiclePassportReplay, VehicleConfigurationReplay, MaintenanceServiceActions, PartsReplay, HistoryRecordUpdate,
+  ProductReplay, RepairReplay, VehiclePassportReplay, VehicleConfigurationReplay, HistoryRecordUpdate,
 } from "./ProductReplay";
 
 const experiences = [
@@ -26,8 +26,8 @@ function readExperience(hash: string) {
 
 const panels = [
   <AgentProductScene key="vehicle" scene="vehicle" visuals={{ passport: <VehiclePassportReplay />, configuration: <VehicleConfigurationReplay /> }} />,
-  <AgentProductScene key="maintenance" scene="maintenance" visuals={{ maintenance: <MaintenanceReplay />, serviceActions: <MaintenanceServiceActions /> }} />,
-  <AgentProductScene key="repair" scene="repair" visuals={{ repair: <RepairReplay />, parts: <PartsReplay continueToCart /> }} />,
+  <AgentProductScene key="maintenance" scene="maintenance" visuals={{ maintenance: <MaintenanceReplay /> }} />,
+  <AgentProductScene key="repair" scene="repair" visuals={{ repair: <RepairReplay /> }} />,
   <PartsAgentScene key="parts" />,
   <BookingAgentScene key="booking" />,
   <AgentProductScene key="history" scene="history" visuals={{ history: <HistoryReplay />, recordUpdate: <HistoryRecordUpdate /> }} />,
@@ -35,7 +35,6 @@ const panels = [
 
 export function UnifiedAgentWorkspace() {
   const [selected, setSelected] = useState(0);
-  const [audience, setAudience] = useState<BusinessContext>("Vehicle owner");
   const panel = experiences[selected];
 
   useEffect(() => {
@@ -99,13 +98,8 @@ export function UnifiedAgentWorkspace() {
       <div className="unified-agent-main" id="agent-tabpanel" role="tabpanel" aria-labelledby={`agent-tab-${selected}`} tabIndex={0}>
         <div className="unified-agent-header full-agent-header">
           <h2 title={panel.title}>{panel.title}</h2>
-          <label>Business context
-            <select value={audience} onChange={event => setAudience(event.target.value as BusinessContext)}>
-              {businessContexts.map(context => <option key={context}>{context}</option>)}
-            </select>
-          </label>
         </div>
-        <AgentPlayback audience={audience}><ProductReplay>{panels[selected]}</ProductReplay></AgentPlayback>
+        <AgentPlayback><ProductReplay>{panels[selected]}</ProductReplay></AgentPlayback>
         <div className="demo-agent-composer" aria-hidden="true">
           <div className="demo-agent-input">
             <span className="demo-agent-placeholder">Ask anything about your vehicle</span>

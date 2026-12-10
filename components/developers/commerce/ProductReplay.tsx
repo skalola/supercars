@@ -11,7 +11,7 @@ import { CategoryLineIcon } from "@/components/parts/storefront/CategoryLineIcon
 import { getMaintenanceHealth, getMaintenanceSummary } from "@/modules/maintenance/domain/maintenance-health";
 import { projectServiceRecordRows, type ServiceRecordSource } from "@/modules/service-intelligence/presentation/service-records";
 import { buildPilotCase, miles, pilotRequirementLabel, pilotVehicles } from "./pilot-workflow";
-import { AgentProductScene, useAgentScene } from "./AgentConversation";
+import { AgentProductScene } from "./AgentConversation";
 import { ConfigurationExplorer } from "./VehicleDiagrams";
 
 const car = pilotVehicles[0];
@@ -47,9 +47,6 @@ const ReplayContext = createContext<ReplayState>({
 export function ProductReplay({ children }: { children: ReactNode }) {
   const [configuration, setConfiguration] = useState<Configuration>("factory");
   const [manual, setManual] = useState({ cart: false, quote: false, shop: false });
-  const [configurationChanged, setConfigurationChanged] = useState(false);
-  const parts = useAgentScene("parts");
-  const booking = useAgentScene("booking");
   const supported = configuration === "factory";
   return <ReplayContext.Provider value={{
     configuration,
@@ -57,11 +54,10 @@ export function ProductReplay({ children }: { children: ReactNode }) {
       if (next === configuration) return;
       setConfiguration(next);
       setManual({ cart: false, quote: false, shop: false });
-      setConfigurationChanged(true);
     },
-    cart: supported && (manual.cart || (!configurationChanged && (parts.hasEvent("cart") || booking.hasEvent("cart")))),
-    quote: supported && (manual.quote || (!configurationChanged && parts.hasEvent("quote"))),
-    shopDraft: supported && (manual.shop || (!configurationChanged && booking.hasEvent("draft"))),
+    cart: supported && manual.cart,
+    quote: supported && manual.quote,
+    shopDraft: supported && manual.shop,
     addCart: () => setManual(current => ({ ...current, cart: true })),
     prepareQuote: () => setManual(current => ({ ...current, cart: true, quote: true })),
     prepareShop: () => setManual(current => ({ ...current, shop: true })),
@@ -106,16 +102,7 @@ export function MaintenanceReplay() {
     </div>
     {showHistory ? <ServiceRecordsPanel records={projectServiceRecordRows(sampleHistory)} /> :
       <MaintenancePanel {...due} serviceName={maintenanceRule.serviceName} description="5,000-mile maintenance interval" health={getMaintenanceHealth(car.mileage, [maintenanceRule], sampleHistory)} />}
-  </div>;
-}
-
-export function MaintenanceServiceActions() {
-  return <div className="product-replay-bar">
-    <div><strong>Engine air filter service</strong><small>Shop review required</small></div>
-    <div className="agent-next-actions">
-      <a className="home-button home-secondary" href="/developers/workflows?workflow=service-shop" data-cta="maintenance_booking_replay">Review service options</a>
-      <a className="home-button home-secondary" href="#repair" data-cta="maintenance_repair_replay">View the brake repair</a>
-    </div>
+    <a className="home-button home-secondary" href="/developers/workflows?workflow=service-shop">Review service options</a>
   </div>;
 }
 
@@ -129,18 +116,19 @@ export function RepairReplay() {
         <span>{item.relationship === "OPTIONAL" ? "Confirm hardware with the shop" : "Required for this job"}</span>
       </li>)}
     </ul>
-    <p className="commerce-note">Confirm the installed brake package, companion hardware and shop capability before ordering.</p>
+    <p className="commerce-note">Confirm companion hardware with the shop before ordering.</p>
+    <a className="home-button home-secondary" href="#verification">Find parts</a>
   </div>;
 }
 
 export function PartsAgentScene() {
   const { configuration } = useContext(ReplayContext);
-  return <AgentProductScene scene={configuration === "factory" ? "parts" : "fitmentHold"} visuals={{ parts: <PartsReplay />, cart: <CartReplay />, shops: <ShopMatches /> }} />;
+  return <AgentProductScene scene={configuration === "factory" ? "parts" : "fitmentHold"} visuals={{ parts: <PartsReplay allowCart /> }} />;
 }
 
 export function BookingAgentScene() {
   const { configuration } = useContext(ReplayContext);
-  return <AgentProductScene scene={configuration === "factory" ? "booking" : "bookingHold"} visuals={{ parts: <PartsReplay />, shops: <ShopMatches />, quote: <BookingQuote />, booking: <BookingReview /> }} />;
+  return <AgentProductScene scene={configuration === "factory" ? "booking" : "bookingHold"} visuals={{ parts: <PartsReplay />, shops: <ShopMatches /> }} />;
 }
 
 function SampleCartLines() {
@@ -153,8 +141,8 @@ function SampleCartLines() {
   </ul>;
 }
 
-export function PartsReplay({ continueToCart = false }: { continueToCart?: boolean } = {}) {
-  const { configuration, changeConfiguration } = useContext(ReplayContext);
+export function PartsReplay({ allowCart = false }: { allowCart?: boolean } = {}) {
+  const { configuration, changeConfiguration, cart, addCart } = useContext(ReplayContext);
   const supported = configuration === "factory";
   return <div className="commerce-board product-replay">
     <div className="commerce-board-label"><span><i /> Parts catalog · {car.model}</span></div>
@@ -177,9 +165,10 @@ export function PartsReplay({ continueToCart = false }: { continueToCart?: boole
     </ul>
     <p className="commerce-note" aria-live="polite">{supported ? "Supplier price and stock require confirmation." : configuration === "unknown" ? "Which brake package is installed?" : "Supplier application required for the conversion."}</p>
     <div className="home-actions">
-      {continueToCart && <a className="home-button home-secondary" href="#verification" data-cta="repair_view_parts">Open parts and cart</a>}
+      {allowCart && supported && !cart && <button className="home-button home-primary" type="button" onClick={addCart}>Add to cart</button>}
       <a className="agent-provider-link" href="https://supercardash.com/parts?make=ferrari&model=458-italia" data-cta="demo_public_catalog">Browse live offers <span aria-hidden="true">↗</span></a>
     </div>
+    {allowCart && cart && <><p role="status">I’ve added the parts to your draft cart.</p><div data-product="cart"><CartReplay /></div></>}
   </div>;
 }
 
@@ -200,6 +189,7 @@ function CartReplay() {
 }
 
 function ShopMatches() {
+  const { cart, shopDraft, prepareShop } = useContext(ReplayContext);
   return <div className="commerce-board product-replay">
     <div className="commerce-board-label"><span><i /> Brake specialist</span><span>AVAILABILITY PENDING</span></div>
     <dl className="agent-review-facts">
@@ -207,31 +197,12 @@ function ShopMatches() {
       <div><dt>Capability</dt><dd>Front axle brake-kit service</dd></div>
       <div><dt>Availability</dt><dd>Shop confirmation required</dd></div>
     </dl>
-  </div>;
-}
-
-function BookingQuote() {
-  const { cart, addCart } = useContext(ReplayContext);
-  return <div className="commerce-board product-replay">
-    <div className="commerce-board-label"><span><i /> Estimate · {car.model}</span><span>DRAFT</span></div>
-    <p>Front axle pads and rotors</p>
-    {cart && <SampleCartLines />}
-    <dl className="agent-review-facts">
-      <div><dt>Parts subtotal</dt><dd>{cart ? sampleSubtotal : "Basket needs confirmation"}</dd></div>
-      <div><dt>Labor and taxes</dt><dd>Pending shop review</dd></div>
-      <div><dt>Final total</dt><dd>Pending</dd></div>
-    </dl>
-    {!cart && <button type="button" className="home-button home-secondary" onClick={addCart}>Confirm basket</button>}
-  </div>;
-}
-
-function BookingReview() {
-  const { cart, shopDraft, prepareShop } = useContext(ReplayContext);
-  return <div className="commerce-board product-replay">
-    <div className="commerce-board-label"><span><i /> Shop review · {car.model}</span><span>REVIEW ONLY</span></div>
-    <p className="commerce-note" role="status">{shopDraft ? "Draft prepared for shop review. No request sent." : "Confirm the basket before preparing a draft."}</p>
-    {!shopDraft && <button className="home-button home-secondary" type="button" disabled={!cart} onClick={prepareShop}>Prepare shop review</button>}
-    <a className="home-button home-secondary" href="#brain" data-cta="booking_past_records">View past service records</a>
+    {!shopDraft && <button className="home-button home-primary" type="button" onClick={prepareShop}>Book service</button>}
+    {shopDraft && <div data-product="booking" className="agent-review-summary">
+      <h3>Booking review</h3>
+      <p role="status">Draft prepared for shop review. No request sent.</p>
+      <p>{cart ? `Parts subtotal: ${sampleSubtotal}. ` : ""}Labor, taxes and appointment availability require shop confirmation.</p>
+    </div>}
   </div>;
 }
 

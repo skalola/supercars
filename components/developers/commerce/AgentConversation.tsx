@@ -2,7 +2,6 @@
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
-type DemoEvent = "cart" | "quote" | "draft" | "signed";
 type Visual = "passport" | "configuration" | "maintenance" | "serviceActions" | "repair" | "parts" | "cart" |
   "shops" | "quote" | "booking" | "history" | "recordUpdate";
 export type ConversationVisuals = Partial<Record<Visual, ReactNode>>;
@@ -11,12 +10,12 @@ type ResponseBlock = { kind: "paragraph" | "heading"; content: ReactNode } | { k
 
 type Turn =
   | { speaker: "customer"; text: string }
-  | { speaker: "assistant"; blocks: ResponseBlock[]; events: DemoEvent[] };
+  | { speaker: "assistant"; blocks: ResponseBlock[] };
 
 function customer(text: string): Turn { return { speaker: "customer", text }; }
-function answer(content: ReactNode | ResponseBlock[], visual?: Visual, ...events: DemoEvent[]): Turn {
+function answer(content: ReactNode | ResponseBlock[], visual?: Visual): Turn {
   const blocks: ResponseBlock[] = Array.isArray(content) ? content : [{ kind: "paragraph", content }];
-  return { speaker: "assistant", blocks: visual ? [...blocks, { kind: "product", visual }] : blocks, events };
+  return { speaker: "assistant", blocks: visual ? [...blocks, { kind: "product", visual }] : blocks };
 }
 
 const scenes = {
@@ -29,31 +28,23 @@ const scenes = {
     ],
   },
   maintenance: {
-    question: "What service does my car need next?",
+    question: "What maintenance does my car need next?",
     turns: [
       answer("The air filter was replaced at 30,400 mi. On this schedule, it’s next due at 35,000 mi.", "maintenance"),
-      customer("Can you help me get that done?"),
-      answer("A shop can review the filter service. If you’re also planning the brake repair, I have the technician’s findings for that separately.", "serviceActions"),
     ],
   },
   repair: {
     question: "My technician says I need front pads and rotors. What else do I need?",
     turns: [
       answer("For the confirmed brake job, plan on cleaner as well. The shop should check the hardware before you order.", "repair"),
-      customer("Can you find the parts for me?"),
-      answer("I’ll use the installed brake package to check fitment. The shop should confirm any clips or sensors before you order.", "parts"),
     ],
   },
   parts: {
-    question: "I need front brake pads for my Ferrari 458.",
+    question: "Find the right parts for my front brake repair.",
     turns: [
       answer("Does it still have the factory carbon-ceramic brakes, or has it been converted?"),
       customer("It still has the factory brakes."),
       answer("The recorded carbon-ceramic setup matches these pads and rotors. I’ve included the cleaner called out for the job.", "parts"),
-      customer("Add everything I need for the job to my cart."),
-      answer("I’ve put the required parts in your draft cart. Hardware and final charges still need confirmation.", "cart", "cart", "quote"),
-      customer("Can you find a shop to install these?"),
-      answer("This brake specialist has the capability the job needs. I don’t have confirmed availability.", "shops"),
     ],
   },
   fitmentHold: {
@@ -76,64 +67,21 @@ const scenes = {
     question: "Find a nearby shop that can complete this brake service.",
     turns: [
       answer("This brake specialist can review the job. I don’t have a confirmed appointment time.", "shops"),
-      customer("Let’s use that shop and the brake basket. What will it cost?"),
-      answer("I can show the parts subtotal. The shop still needs to confirm labor, taxes and the final total.", "quote", "cart"),
-      customer("Prepare the booking for review."),
-      answer("The review draft is ready. The shop will need to confirm availability before this can become an appointment.", "booking", "draft"),
     ],
   },
   history: {
-    question: "Show me the work completed on my car.",
+    question: "Show me my vehicle’s maintenance history.",
     turns: [
       answer("The service records show the filter replacement and signed-off brake work.", "history"),
       customer("Will you remember these parts next time I need service?"),
-      answer("I can use the authorized installation record to check future maintenance and fitment for this car.", "recordUpdate", "signed"),
+      answer("I can use the authorized installation record to check future maintenance and fitment for this car.", "recordUpdate"),
     ],
   },
 } satisfies Record<string, { question: string; turns: Turn[] }>;
 
 type Scene = keyof typeof scenes;
-export const businessContexts = ["Vehicle owner", "Parts retailer", "Repair shop", "Dealership", "Automotive platform"] as const;
-export type BusinessContext = (typeof businessContexts)[number];
-
-const profiles: Record<Exclude<BusinessContext, "Vehicle owner">, Partial<Record<Scene, string>>> = {
-  "Parts retailer": {
-    vehicle: "What vehicle details should the parts counter verify?",
-    maintenance: "Which upcoming service could drive parts demand?",
-    repair: "What should we include in the customer’s brake-job kit?",
-    parts: "Build a compatible brake basket for this customer.",
-    booking: "Which shop can review this customer’s parts basket?",
-    history: "Which past replacements affect what we should recommend?",
-  },
-  "Repair shop": {
-    vehicle: "What configuration is the car coming into our shop with?",
-    maintenance: "What should the service advisor recommend at the next visit?",
-    repair: "What does the technician need on the brake work order?",
-    parts: "Which parts and consumables should we stage for the brake job?",
-    booking: "What information should a service bay receive for this job?",
-    history: "What signed-off work should our technician review first?",
-  },
-  Dealership: {
-    vehicle: "What would a service advisor see in this vehicle’s record?",
-    maintenance: "What service opportunity is supported by this vehicle’s history?",
-    repair: "What should the advisor include in the confirmed repair estimate?",
-    parts: "What parts should our service and parts teams line up?",
-    booking: "Can we turn the brake estimate into a service review?",
-    history: "What completed work should carry into the next visit?",
-  },
-  "Automotive platform": {
-    vehicle: "What vehicle context could our application display?",
-    maintenance: "What service result could we show in our app?",
-    repair: "Can our application present the reviewed repair requirements?",
-    parts: "What compatible basket could our storefront surface?",
-    booking: "What could our app pass to a shop for review?",
-    history: "Which authorized records could our app show to explain the next recommendation?",
-  },
-};
-
 type Positions = Partial<Record<Scene, number>>;
 type Playback = {
-  audience: BusinessContext;
   positions: Positions;
   active?: Scene;
   paused: Partial<Record<Scene, boolean>>;
@@ -142,12 +90,11 @@ type Playback = {
 };
 
 const PlaybackContext = createContext<Playback>({
-  audience: "Vehicle owner", positions: {}, paused: {}, reduced: false, toggle() {},
+  positions: {}, paused: {}, reduced: false, toggle() {},
 });
-const SceneContext = createContext<Scene | undefined>(undefined);
 const sceneKeys = Object.keys(scenes) as Scene[];
 
-export function AgentPlayback({ children, audience }: { children: ReactNode; audience: BusinessContext }) {
+export function AgentPlayback({ children }: { children: ReactNode }) {
   const [positions, setPositions] = useState<Positions>({});
   const [visible, setVisible] = useState<Scene>();
   const [paused, setPaused] = useState<Playback["paused"]>({});
@@ -203,28 +150,16 @@ export function AgentPlayback({ children, audience }: { children: ReactNode; aud
     setPaused(current => ({ ...current, [scene]: !current[scene] }));
   }
 
-  return <PlaybackContext.Provider value={{ active, positions, paused, reduced, toggle, audience }}><div ref={workspace} className="unified-agent-playback">{children}</div></PlaybackContext.Provider>;
+  return <PlaybackContext.Provider value={{ active, positions, paused, reduced, toggle }}><div ref={workspace} className="unified-agent-playback">{children}</div></PlaybackContext.Provider>;
 }
 
 function position(playback: Playback, scene: Scene) {
   return playback.reduced ? scenes[scene].turns.length : playback.positions[scene] ?? 0;
 }
 
-export function useAgentScene(scene?: Scene) {
-  const playback = useContext(PlaybackContext);
-  const section = useContext(SceneContext);
-  const key = scene ?? section ?? "vehicle";
-  const step = position(playback, key);
-  return {
-    step,
-    hasEvent: (event: DemoEvent) => scenes[key].turns.slice(0, playback.positions[key] ?? 0).some(turn => turn.speaker === "assistant" && turn.events.includes(event)),
-  };
-}
-
 function AgentConversation({ scene, visuals }: { scene: Scene; visuals: ConversationVisuals }) {
   const playback = useContext(PlaybackContext);
   const { question, turns } = scenes[scene];
-  const profile = playback.audience === "Vehicle owner" ? undefined : profiles[playback.audience];
   const step = position(playback, scene);
   const viewport = useRef<HTMLDivElement>(null);
   const touchY = useRef<number>(0);
@@ -286,7 +221,7 @@ function AgentConversation({ scene, visuals }: { scene: Scene; visuals: Conversa
           if (!following && view.scrollHeight - view.clientHeight - view.scrollTop < 24) setFollowing(true);
         }}>
         <ol className="agent-transcript" aria-label="Agent conversation">
-          {[customer(profile?.[scene] ?? question), ...turns.slice(0, step)].map((turn, index) => (
+          {[customer(question), ...turns.slice(0, step)].map((turn, index) => (
             <li key={`${scene}-${index}`} data-speaker={turn.speaker}>
               <div className="agent-turn-content">
                 <span className="sr-only">{turn.speaker === "customer" ? "You" : "SupercarDash Agent"}</span>
@@ -311,10 +246,8 @@ function AgentConversation({ scene, visuals }: { scene: Scene; visuals: Conversa
 }
 
 export function AgentProductScene({ scene, visuals }: { scene: Scene; visuals: ConversationVisuals }) {
-  const { step } = useAgentScene(scene);
-  return <SceneContext.Provider value={scene}>
-    <div className="agent-product-scene" data-agent-scene={scene} data-agent-ready={step >= scenes[scene].turns.length}>
+  const step = position(useContext(PlaybackContext), scene);
+  return <div className="agent-product-scene" data-agent-scene={scene} data-agent-ready={step >= scenes[scene].turns.length}>
       <AgentConversation key={scene} scene={scene} visuals={visuals} />
-    </div>
-  </SceneContext.Provider>;
+    </div>;
 }
