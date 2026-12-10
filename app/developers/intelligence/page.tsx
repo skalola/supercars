@@ -1,4 +1,3 @@
-import { DeveloperPageHeading } from "@/components/developers/DeveloperPageHeading";
 import type { Metadata } from "next";
 import { EnterpriseSolutions } from "@/components/developers/commerce/EnterpriseSections";
 
@@ -11,8 +10,6 @@ export default function DeveloperIntelligence() {
       {["api-integration", "agent-integration", "pilot", "benchmarks", "enterprise-trust", "model-card"].map(id => (
         <span key={id} id={id} className="home-anchor" />
       ))}
-      <DeveloperPageHeading eyebrow="Developer platform" title="Adaptive Automotive Intelligence" titleId="adaptive-intelligence-heading"
-        description="Embed a standalone SupercarDash agent in your app, or connect the agent you already use." />
       <EnterpriseSolutions />
     </section>
   </main>;

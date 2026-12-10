@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { DeveloperPageHeading } from "@/components/developers/DeveloperPageHeading";
 import { fitmentFixture } from "@/app/developers/homepage-config";
 import { demoPadOffers, PadIllustration } from "./ProductReplay";
 
@@ -134,7 +135,14 @@ export function EnterpriseSolutions() {
       <button type="button" aria-pressed={mode === "connected"} aria-controls="enterprise-integration-flow" onClick={() => setMode("connected")}>Connected to your agent</button>
     </div>;
 
-  return <div className="enterprise-integration enterprise-art">
+  return <>
+    <DeveloperPageHeading eyebrow="Developer platform" title="Adaptive Automotive Intelligence" titleId="adaptive-intelligence-heading"
+      description={mode === "embedded"
+        ? "A standalone SupercarDash agent embedded in your app."
+        : "Structured results delivered directly to your existing agent."}>
+      {integrationPicker}
+    </DeveloperPageHeading>
+    <div className="enterprise-integration enterprise-art">
     <div role="group" aria-label="Enterprise audiences" className="enterprise-audience-picker">
       {workflows.map(({ label }, index) => <button key={label} type="button" aria-pressed={index === selected}
         aria-controls="enterprise-integration-flow" onClick={() => setSelected(index)}>{label}</button>)}
@@ -145,35 +153,23 @@ export function EnterpriseSolutions() {
         {workflows.map(({ label, id }, index) => <option key={id} value={index}>{label}</option>)}
       </select>
     </label>
-    <div className="enterprise-desktop-mode">{integrationPicker}</div>
     <div id="enterprise-integration-flow" className="enterprise-scene embedded-enterprise-scene" ref={scene} data-in-view={inView} data-scene={workflow.id} key={`${workflow.id}-${mode}`}
       role="group" aria-label={`${workflow.label} integration example`}>
-      <div className="enterprise-scene-systems">
-        <small>{mode === "connected" ? "Context from your agent" : "From your systems"}</small>
-        <ul>{workflow.systems.map(name => <li key={name}><span aria-hidden="true" />{name}</li>)}</ul>
-      </div>
-      <div className="enterprise-scene-agent">
-        <Image src="/images/developer-mark.webp" width={42} height={42} alt="" />
-        <strong>SupercarDash Agent</strong>
-        <small>{workflow.operation}</small>
-        <small>Authenticated API · Example integration</small>
-      </div>
       <div className="enterprise-scene-result"><Preview mode={mode} request={workflow.request} /></div>
-      {workflow.id === "service" && <div className="enterprise-scene-feedback enterprise-animation-result">↶ Authorized completion → Vehicle record</div>}
     </div>
-    <details className="enterprise-mobile-details">
+    <details className="enterprise-result-details">
       <summary>How this result was produced</summary>
-      <div className="enterprise-mobile-trace">
+      <div className="enterprise-result-trace">
         <p><strong>Request</strong><br />{workflow.request}</p>
         <p><strong>{mode === "connected" ? "Context from your agent" : "From your systems"}</strong><br />{workflow.systems.join(" · ")}</p>
         <p><strong>SupercarDash Agent</strong><br />{workflow.operation}<br /><small>Authenticated API · Example integration</small></p>
         {workflow.id === "service" && <p>Authorized completion can update the vehicle record.</p>}
-        {integrationPicker}
       </div>
     </details>
     <div className="home-actions">
       <a className="home-button home-primary" href="/developers/console" data-cta="enterprise_api_access">Get API access</a>
       <a className="home-button home-secondary" href="/developers/docs" data-cta="enterprise_documentation">View documentation</a>
     </div>
-  </div>;
+    </div>
+  </>;
 }
