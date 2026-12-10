@@ -31,9 +31,12 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
 
     const workspace = page.getByRole("tabpanel");
     const tabs = page.getByRole("tablist", { name: "Agent experiences" });
+    const chooseScenario = (label: string) => width <= 599
+      ? page.getByRole("combobox", { name: "Choose scenario" }).selectOption({ label })
+      : tabs.getByRole("tab", { name: label, exact: true }).click();
     await expect(workspace.getByText(/I found the factory record/)).toBeVisible();
     await expect(workspace.getByRole("button", { name: /conversation/ })).toHaveCount(0);
-    await tabs.getByRole("tab", { name: "Vehicle" }).click();
+    await chooseScenario("Vehicle");
     await workspace.getByRole("button", { name: "Configuration", exact: true }).click();
 
     const configuration = page.getByRole("region", { name: "Vehicle configuration explorer" });
@@ -65,23 +68,28 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
       await expect(workflow.getByText("Authenticated API · Example integration", { exact: true })).toBeVisible();
       await expect(workflow.getByText("Client application", { exact: true })).toBeVisible();
       await expect(workflow.getByText("From your systems", { exact: true })).toBeVisible();
+      await page.getByRole("button", { name: "Connected to your agent" }).click();
+      await expect(workflow.getByText("Client’s agent", { exact: true })).toBeVisible();
+      await expect(workflow.getByText("Structured result from SupercarDash", { exact: true })).toBeVisible();
+      await expect(workflow).toContainText(outcome);
+      await page.getByRole("button", { name: "Embedded in your app" }).click();
     }
 
-    await tabs.getByRole("tab", { name: "Parts" }).click();
+    await chooseScenario("Parts");
     await workspace.getByRole("button", { name: "Factory brakes" }).click();
-    await tabs.getByRole("tab", { name: "Repair" }).click();
+    await chooseScenario("Repair");
     await expect(workspace.getByRole("list", { name: "Repair requirements" })).toContainText("4 × Front brake pads");
     await workspace.getByRole("link", { name: "Book service" }).click();
     await expect(workspace).toContainText("SCD-458-BR01");
-    await tabs.getByRole("tab", { name: "Parts" }).click();
+    await chooseScenario("Parts");
     await workspace.getByRole("button", { name: "Configuration unknown" }).click();
     await expect(workspace.getByText("Check the build record or ask the shop to identify the installed brake package before ordering.", { exact: true })).toBeVisible();
     await workspace.getByRole("button", { name: "Steel conversion" }).click();
     await expect(workspace.getByText("Supplier application required for the conversion.")).toBeVisible();
-    await tabs.getByRole("tab", { name: "Service" }).click();
+    await chooseScenario("Service");
     await expect(workspace).not.toContainText("$958.00");
     await expect(workspace).toContainText("I can’t use an unverified basket for the quote.");
-    await tabs.getByRole("tab", { name: "Parts" }).click();
+    await chooseScenario("Parts");
     await workspace.getByRole("button", { name: "Factory brakes" }).click();
     await expect(workspace.getByText("Apex Heritage Parts", { exact: true })).toBeVisible();
     await expect(workspace.getByText("Cornerline Motorsport Supply", { exact: true })).toBeVisible();
@@ -103,7 +111,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(workspace.locator("[data-product=booking]")).toContainText("Saturday, January 9, 2027 · 11:30 a.m. ET");
     await expect(workspace).toContainText("$298.00 draft parts subtotal");
     await expect(workspace).toContainText("No request sent.");
-    await tabs.getByRole("tab", { name: "History" }).click();
+    await chooseScenario("History");
     await expect(workspace).toContainText("technician sign-off");
 
     await page.goto("/developers/playground?mode=pilot");
@@ -352,15 +360,17 @@ test("the six workspace tabs switch one panel and support mobile keyboard naviga
   await expect(tabs.getByRole("tab", { name: "Vehicle" })).toHaveAttribute("aria-selected", "true");
   await page.setViewportSize({ width: 320, height: 760 });
   await page.goto("/developers#job-basket");
-  await expect(tabs.getByRole("tab", { name: "Parts" })).toHaveAttribute("aria-selected", "true");
-  expect(await tabs.getByRole("tab").evaluateAll(buttons => buttons.every(button => {
-    const bounds = button.getBoundingClientRect();
-    const rail = button.parentElement!.getBoundingClientRect();
-    return button.scrollWidth <= button.clientWidth && bounds.height >= 44
-      && bounds.left >= rail.left && bounds.right <= rail.right;
-  }))).toBe(true);
-  await tabs.getByRole("tab", { name: "Parts" }).press("End");
-  await expect(tabs.getByRole("tab", { name: "History" })).toBeFocused();
+  const selector = page.getByRole("combobox", { name: "Choose scenario" });
+  await expect(selector.locator("option:checked")).toHaveText("Parts");
+  await expect(selector.getByRole("option")).toHaveText(["Vehicle", "Maintenance", "Repair", "Parts", "Service", "History"]);
+  const composerBox = (await panel.locator(".demo-agent-composer").boundingBox())!;
+  const workspaceBox = (await page.locator(".unified-agent-shell").boundingBox())!;
+  expect(Math.abs(composerBox.y + composerBox.height - workspaceBox.y - workspaceBox.height)).toBeLessThanOrEqual(1);
+  await expect(tabs).toHaveCount(0);
+  await selector.focus();
+  await expect(selector).toBeFocused();
+  await selector.selectOption({ label: "History" });
+  await expect(page).toHaveURL(/#brain$/);
   await expect(panel.getByRole("heading", { name: "Every service becomes part of the car." })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await expect(panel.getByRole("list", { name: "Agent conversation" })).toHaveCount(1);
@@ -391,7 +401,7 @@ test("the main site and developer portal share a footer with links to the right 
 
   await links.getByRole("link", { name: "Vehicle configuration" }).click();
   await expect(page).toHaveURL(/\/developers#product$/);
-  await expect(page.getByRole("tab", { name: "Vehicle" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("combobox", { name: "Choose scenario" }).locator("option:checked")).toHaveText("Vehicle");
 
   await page.goto("/");
   await expect(footer).toHaveCount(1);

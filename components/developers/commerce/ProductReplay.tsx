@@ -246,7 +246,7 @@ function PartsReplay() {
           <span className="reply-offer-indicator" aria-hidden="true">{selected ? "✓ Selected" : "Select"}</span>
           </button>
           {selected && <div className="reply-offer-card-actions">
-            <details><summary>Part and fitment details</summary><p>{option.reference} · {formatMoney(option.price, option.currency)} per pack of {option.unitsPerPackage}. Fits the factory carbon-ceramic configuration in the demo catalog.</p></details>
+            <details><summary>Why this fits</summary><p>{option.reference} · {formatMoney(option.price, option.currency)} per pack of {option.unitsPerPackage}. Fits the factory carbon-ceramic configuration in the demo catalog.</p></details>
             {!cart && <AgentAction kind="cart" onClick={addCart}>Add to draft cart</AgentAction>}
           </div>}
         </article>;
