@@ -16,9 +16,9 @@ test("retired workflow links resolve to the relevant live developer experience",
   await expect(page).toHaveURL(/\/developers\/assistant$/);
   await page.goto("/developers/workflows?workflow=service-shop&preview=repair");
   await expect(page).toHaveURL(/\/developers#ecosystem$/);
-  const tabs = page.getByRole("tablist", { name: "Agent experiences" });
-  await expect(tabs.getByRole("tab", { name: "Service", exact: true })).toHaveAttribute("aria-selected", "true");
-  await tabs.getByRole("tab", { name: "Maintenance", exact: true }).click();
+  const selector = page.getByRole("combobox", { name: "Choose scenario" });
+  await expect(selector.locator("option:checked")).toHaveText("Service");
+  await selector.selectOption({ label: "Maintenance" });
   const maintenance = page.getByRole("tabpanel");
   await expect(maintenance).toContainText("Next Recommended Service");
   await expect(maintenance.getByRole("link", { name: "Review service options" })).toHaveCount(0);

@@ -90,6 +90,12 @@ export function UnifiedAgentWorkspace() {
     {experiences.map(({ id }) => <span key={id} id={id} className="home-anchor unified-agent-anchor" />)}
     {Object.keys(aliases).map(id => <span key={id} id={id} className="home-anchor unified-agent-anchor" />)}
     <div className="unified-agent-shell" style={{ visibility: "var(--agent-workspace-visibility, hidden)" as CSSProperties["visibility"] }} onClick={followResult}>
+      <div className="mobile-agent-controls">
+        <select aria-label="Choose scenario" value={selected} onChange={event => select(Number(event.target.value))}>
+          {experiences.map(({ label }, index) => <option key={label} value={index}>{label}</option>)}
+        </select>
+        <span>Product demonstration</span>
+      </div>
       <div className="unified-agent-nav" role="tablist" aria-label="Agent experiences">
         {experiences.map(({ label }, index) => <button type="button" key={label} id={`agent-tab-${index}`}
           role="tab" aria-controls="agent-tabpanel" aria-selected={selected === index} tabIndex={selected === index ? 0 : -1}

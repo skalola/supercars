@@ -6,25 +6,33 @@ import { fitmentFixture } from "@/app/developers/homepage-config";
 import { demoPadOffers, PadIllustration } from "./ProductReplay";
 
 const workflows = [
-  { id: "retailer", operation: "Resolve fitment", label: "Parts retailers", systems: ["Vehicle record", "Catalog / PIM", "Fitment database", "Inventory & pricing"] },
-  { id: "service", operation: "Prepare repair work order", label: "Service shops", systems: ["Technician inspection", "Parts catalog", "Work orders & scheduling", "Service records"] },
-  { id: "inventory", operation: "Assess inspection evidence", label: "Dealers & manufacturers", systems: ["VIN & OEM specs", "Dealer inventory", "Maintenance & repairs", "Inspection & reconditioning"] },
-  { id: "platform", operation: "Evaluate next service", label: "Automotive platforms", systems: ["Vehicle database", "Business APIs", "Parts catalog", "Service & commerce"] },
+  { id: "retailer", operation: "Resolve fitment", request: "Which front pads fit this 458?", label: "Parts retailers", systems: ["Vehicle record", "Catalog / PIM", "Fitment database", "Inventory & pricing"] },
+  { id: "service", operation: "Prepare repair work order", request: "Prepare the front brake job from this inspection.", label: "Service shops", systems: ["Technician inspection", "Parts catalog", "Work orders & scheduling", "Service records"] },
+  { id: "inventory", operation: "Assess inspection evidence", request: "What needs review before this 458 is listed?", label: "Dealers & manufacturers", systems: ["VIN & OEM specs", "Dealer inventory", "Maintenance & repairs", "Inspection & reconditioning"] },
+  { id: "platform", operation: "Evaluate next service", request: "What’s the next service for this vehicle?", label: "Automotive platforms", systems: ["Vehicle database", "Business APIs", "Parts catalog", "Service & commerce"] },
 ] as const;
 
-function ClientPreview({ app, title, children }: { app: string; title: string; children: ReactNode }) {
-  return <section className="enterprise-preview" aria-label={app}>
-    <div className="enterprise-preview-bar"><i aria-hidden="true" /><strong>{app}</strong><small>Client application</small></div>
+type IntegrationMode = "embedded" | "connected";
+type PreviewProps = { mode: IntegrationMode; request: string };
+
+function ClientPreview({ app, title, children, mode, request }: PreviewProps & { app: string; title: string; children: ReactNode }) {
+  const connected = mode === "connected";
+  return <section className="enterprise-preview" data-mode={mode} aria-label={app}>
+    <div className="enterprise-preview-bar"><i aria-hidden="true" /><strong>{app}</strong><small>{connected ? "Client’s agent" : "Client application"}</small></div>
     <div className="enterprise-preview-content">
+      <p className="enterprise-client-request">{request}</p>
       <span className="enterprise-arrival" aria-hidden="true">Receiving agent result…</span>
-      <div className="enterprise-in-app-result"><h3>{title}</h3>{children}</div>
+      <div className="enterprise-in-app-result">
+        {connected && <small className="enterprise-result-source">Structured result from SupercarDash</small>}
+        <h3>{title}</h3>{children}
+      </div>
     </div>
   </section>;
 }
 
-function RetailPreview() {
+function RetailPreview(props: PreviewProps) {
   const offer = demoPadOffers[0];
-  return <ClientPreview app="Retail storefront" title="Front brake pads for your 458">
+  return <ClientPreview {...props} app="Retail storefront" title="Front brake pads for your 458">
     <p className="enterprise-preview-note">VIN resolved · Factory carbon-ceramic configuration</p>
     <div className="enterprise-catalog-preview">{demoPadOffers.map((item, index) => <div key={item.reference}>
       <PadIllustration alternative={index === 1} />
@@ -39,8 +47,8 @@ function RetailPreview() {
   </ClientPreview>;
 }
 
-function ServicePreview() {
-  return <ClientPreview app="Shop management" title="Front brake work order">
+function ServicePreview(props: PreviewProps) {
+  return <ClientPreview {...props} app="Shop management" title="Front brake work order">
     <div className="enterprise-document-preview"><span aria-hidden="true">▤</span>
       <div><strong>Repair report SCD-458-BR01</strong><small>Technician finding · Pads and rotors</small></div>
     </div>
@@ -52,8 +60,8 @@ function ServicePreview() {
   </ClientPreview>;
 }
 
-function InventoryPreview() {
-  return <ClientPreview app="Used vehicle inventory" title="458 Italia · CPO assessment">
+function InventoryPreview(props: PreviewProps) {
+  return <ClientPreview {...props} app="Used vehicle inventory" title="458 Italia · CPO assessment">
     <div className="enterprise-inventory-cover">
       <Image src="/images/models/ferrari/458-italia/hero.jpg" width={420} height={130} alt="Ferrari 458 Italia" sizes="(max-width: 760px) 80vw, 400px" />
       <span>2014 · 34,900 mi</span>
@@ -68,8 +76,8 @@ function InventoryPreview() {
   </ClientPreview>;
 }
 
-function PlatformPreview() {
-  return <ClientPreview app="Vehicle care app" title="Your next service">
+function PlatformPreview(props: PreviewProps) {
+  return <ClientPreview {...props} app="Vehicle care app" title="Your next service">
     <div className="enterprise-device-preview enterprise-animation-result">
       <small>My garage</small><strong>Ferrari 458 Italia</strong>
       <div><small>Next at 35,000 mi</small><strong>Engine air filter</strong></div>
@@ -94,6 +102,7 @@ function SignalPaths({ service }: { service: boolean }) {
 
 export function EnterpriseSolutions() {
   const [selected, setSelected] = useState(0);
+  const [mode, setMode] = useState<IntegrationMode>("embedded");
   const scene = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   useEffect(() => {
@@ -106,7 +115,7 @@ export function EnterpriseSolutions() {
     }, { threshold: 0.2 });
     observer.observe(node);
     return () => observer.disconnect();
-  }, [inView, selected]);
+  }, [inView, selected, mode]);
   const workflow = workflows[selected];
   const Preview = previews[selected];
 
@@ -116,13 +125,17 @@ export function EnterpriseSolutions() {
       {workflows.map(({ label }, index) => <button key={label} type="button" aria-pressed={index === selected}
         aria-controls="enterprise-integration-flow" onClick={() => setSelected(index)}>{label}</button>)}
     </div>
-    <div id="enterprise-integration-flow" className="enterprise-scene embedded-enterprise-scene" ref={scene} data-in-view={inView} data-scene={workflow.id} key={workflow.id}
+    <div role="group" aria-label="Integration path" className="enterprise-mode-picker">
+      <button type="button" aria-pressed={mode === "embedded"} aria-controls="enterprise-integration-flow" onClick={() => setMode("embedded")}>Embedded in your app</button>
+      <button type="button" aria-pressed={mode === "connected"} aria-controls="enterprise-integration-flow" onClick={() => setMode("connected")}>Connected to your agent</button>
+    </div>
+    <div id="enterprise-integration-flow" className="enterprise-scene embedded-enterprise-scene" ref={scene} data-in-view={inView} data-scene={workflow.id} key={`${workflow.id}-${mode}`}
       role="group" aria-label={`${workflow.label} integration example`}>
       <Image className="enterprise-scene-image" src={`/images/enterprise-workflows/${workflow.id}.webp`}
         fill sizes="(max-width: 760px) 100vw, 1200px" alt="" />
       <SignalPaths service={workflow.id === "service"} />
       <div className="enterprise-scene-systems">
-        <small>From your systems</small>
+        <small>{mode === "connected" ? "Context from your agent" : "From your systems"}</small>
         <ul>{workflow.systems.map(name => <li key={name}><span aria-hidden="true" />{name}</li>)}</ul>
       </div>
       <div className="enterprise-scene-agent">
@@ -131,7 +144,7 @@ export function EnterpriseSolutions() {
         <small>{workflow.operation}</small>
         <small>Authenticated API · Example integration</small>
       </div>
-      <div className="enterprise-scene-result"><Preview /></div>
+      <div className="enterprise-scene-result"><Preview mode={mode} request={workflow.request} /></div>
       {workflow.id === "service" && <div className="enterprise-scene-feedback enterprise-animation-result">↶ Authorized completion → Vehicle record</div>}
     </div>
     <div className="home-actions">
