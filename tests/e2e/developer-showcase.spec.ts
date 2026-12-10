@@ -86,7 +86,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await workspace.getByLabel("Demo appointment time").selectOption("2:00 p.m.");
     await workspace.getByRole("button", { name: "Book service" }).click();
     await expect(workspace.locator("[data-product=booking]")).toContainText("2:00 p.m. ET");
-    await expect(workspace).toContainText("Pads in draft cart:");
+    await expect(workspace).toContainText("$390.00 draft parts subtotal");
     await expect(workspace).toContainText("No request sent.");
     await tabs.getByRole("tab", { name: "History" }).click();
     await expect(workspace).toContainText("technician sign-off");
