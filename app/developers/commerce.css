@@ -1112,37 +1112,40 @@
   .enterprise-scene-systems li:nth-child(4) { top: 48.63%; }
 }
 
-.enterprise-story-steps {
-  display: flex; align-items: stretch; justify-content: center;
-  width: fit-content; max-width: 100%; margin: .3rem auto 0;
-  border-bottom: 1px solid #52647a;
-}
-.enterprise-story-steps button {
-  position: relative; padding: .55rem clamp(.35rem, 2.5vw, 1.5rem); border: 0;
-  background: transparent; color: #c4d1df; font: inherit; font-size: .9rem; cursor: pointer;
-}
-.enterprise-story-steps button[aria-pressed=true] { color: #fff; }
-.enterprise-story-steps button[aria-pressed=true]::after {
-  content: ""; position: absolute; inset: auto .2rem -1px; height: 2px; background: #ed8b9e;
-}
-.enterprise-story-steps button:focus-visible { outline: 2px solid #c5dcff; outline-offset: -2px; }
-.enterprise-step-detail { min-height: 2.8em; color: #d8e3ef; margin: 0 auto; max-width: 60ch; }
-.enterprise-scene[data-step="0"] .enterprise-scene-systems li { box-shadow: inset 3px 0 #f2a8b6; }
-.enterprise-scene[data-step="1"] .enterprise-scene-agent { box-shadow: 0 0 0 2px #ec8799, 0 0 44px #b6334a80; }
-.enterprise-scene[data-step="2"] .enterprise-preview { border-color: #e597a5; }
-.enterprise-scene[data-step="0"] .enterprise-signal-paths path:not(.enterprise-path-output, .enterprise-path-feedback),
-.enterprise-scene[data-step="1"] .enterprise-signal-paths path:not(.enterprise-path-feedback),
-.enterprise-scene[data-step="2"] .enterprise-signal-paths .enterprise-path-output { stroke: #ffd0d8; opacity: 1; }
-@media (max-width: 560px) {
-  .enterprise-story-steps { width: 100%; }
-  .enterprise-story-steps button { flex: 1; font-size: .78rem; }
-  .enterprise-step-detail { min-height: 3.8em; }
-}
 
-.enterprise-preview [data-story-beat] { outline: 1px solid transparent; outline-offset: 2px; border-radius: .35rem; }
-.enterprise-scene[data-step="0"] [data-story-beat="0"],
-.enterprise-scene[data-step="1"] [data-story-beat="1"],
-.enterprise-scene[data-step="2"] [data-story-beat="2"] { outline-color: #ed8b9e; }
-@media (prefers-reduced-motion: no-preference) {
-  .enterprise-preview [data-story-beat] { transition: outline-color .24s ease; }
+.enterprise-art .home-actions { margin-top: .25rem; }
+.enterprise-art .enterprise-scene::before { background: linear-gradient(90deg, #0a111c80, #0a111c14 44%, #0a111cbe); }
+.enterprise-art .enterprise-scene-result { width: 43%; }
+.enterprise-art .enterprise-preview-bar { justify-content: space-between; padding: .63rem .9rem; background: #263950; }
+.enterprise-art .enterprise-preview-content { gap: .55rem; padding: .8rem .9rem; }
+.enterprise-art .enterprise-preview-status { background: #314864; }
+.enterprise-art .enterprise-scene-agent { background: #211f2bfa; }
+.reply-offers .reply-offer-select {
+  position: relative; align-content: start; min-width: 0; padding: .55rem;
+  border: 1px solid #4b5c70; border-radius: .75rem; background: #18232f;
+}
+.reply-offers .reply-offer-select[aria-pressed=true] { border-color: #e19aa8; background: #25303e; }
+.reply-offers .reply-offer-select > svg { display: block; width: 100%; background: #2b3c50; border-radius: .45rem; }
+.reply-offers .reply-offer-facts { display: grid; gap: .17rem; font-weight: 400; overflow-wrap: anywhere; }
+.reply-offer-facts > span { font-weight: 700; }
+.reply-offer-facts small { color: #d1dce8; font-weight: 400; }
+.reply-offer-indicator { justify-self: start; }
+.reply-action-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem; align-items: center;
+  padding: .7rem 0 .45rem; border-top: 1px solid #3c4b5d;
+}
+.reply-action-context { display: grid; gap: .18rem; min-width: 0; font-size: .86rem; }
+.reply-action-context details { font-size: .78rem; color: #cbd6e3; }
+.reply-action-context summary { cursor: pointer; }
+.reply-action-context p { margin: .2rem 0 0; }
+.reply-demo-note, .reply-action-context small { color: #cbd6e3; }
+.reply-action-row .agent-action[data-action] { color: #152333; background: #eaf0f7; border-color: #eaf0f7; font-weight: 650; }
+.reply-action-row .agent-action[data-action]:hover { background: #cbdaec; border-color: #cbdaec; }
+.agent-appointment-days [aria-pressed=true], .agent-appointment-times [aria-pressed=true] { border-color: #a6c8eb; background: #31475e; }
+@media (max-width: 760px) {
+  .enterprise-art .enterprise-scene::before { background: linear-gradient(180deg, #0a111c50, #0a111cec 53%); }
+}
+@media (max-width: 560px) {
+  .reply-offers .reply-offer-select { padding: .4rem; }
+  .reply-offer-facts { font-size: .84rem; }
 }
