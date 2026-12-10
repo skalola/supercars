@@ -62,6 +62,8 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
       await expect(page.locator("#enterprise-integration-flow")).toContainText(outcome);
     }
 
+    await tabs.getByRole("tab", { name: "Parts" }).click();
+    await workspace.getByRole("button", { name: "Factory brakes" }).click();
     await tabs.getByRole("tab", { name: "Repair" }).click();
     await expect(workspace.getByRole("list", { name: "Repair requirements" })).toContainText("4 × Front brake pads");
     await workspace.getByRole("link", { name: "Book service" }).click();
@@ -78,7 +80,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await workspace.getByRole("button", { name: "Factory brakes" }).click();
     await workspace.getByRole("button", { name: "Add to cart" }).click();
     const cart = workspace.getByRole("list", { name: "Cart items" });
-    expect(await cart.locator("li > strong").evaluateAll(lines => lines.reduce((sum, line) => sum + Number(line.textContent?.replace(/[^0-9.]/g, "")), 0))).toBeGreaterThan(0);
+    expect(await cart.locator("li > strong").evaluateAll(lines => lines.reduce((sum, line) => sum + Number(line.textContent?.replace(/[^0-9.]/g, "")), 0))).toBe(390);
     await workspace.getByRole("link", { name: "Find a service shop" }).click();
     await expect(workspace).toContainText("SCD-458-BR01");
     await workspace.getByLabel("Demo appointment time").selectOption("2:00 p.m.");
