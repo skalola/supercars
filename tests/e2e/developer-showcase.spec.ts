@@ -275,7 +275,7 @@ test("developer pages share the homepage navigation and its actions", async ({ p
   await expect(page.getByRole("heading", { name: "Follow one vehicle from record to outcome." })).toBeInViewport();
   await mainNav.getByRole("link", { name: "Pricing" }).click();
   await expect(page).toHaveURL(/\/developers#pricing$/);
-  await expect(page.locator("#pricing").getByRole("heading", { level: 2 })).toBeInViewport();
+  await expect(page.locator("#pricing").getByRole("heading", { name: "Free", exact: true })).toBeInViewport();
   await expect(activeLink).toHaveText("Pricing");
   await expect(activeLink).toHaveCSS("background-color", "rgb(200, 34, 56)");
   await expect(activeLink).toHaveCSS("color", "rgb(255, 255, 255)");
