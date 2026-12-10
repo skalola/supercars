@@ -91,16 +91,16 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(intelligenceHeading.getByRole("group", { name: "Integration path" })).toHaveCount(0);
     await expect(page.getByText("How this result was produced", { exact: true })).toHaveCount(0);
     await expect(page.locator("#use-cases").getByRole("link", { name: /^(Get API access|View documentation)$/ })).toHaveCount(0);
-    const audiences = page.getByRole("group", { name: "Enterprise audiences" });
-    for (const [label, outcome] of [
-      ["Parts retailers", "Draft cart"],
-      ["Service shops", "Separate technician sign-off"],
-      ["Dealers & manufacturers", "Fleet readiness"],
-      ["Automotive platforms", "Powered by SupercarDash"],
+    await expect(page.getByRole("group", { name: "Enterprise audiences" })).toHaveCount(0);
+    await expect(page.getByRole("group", { name: "Integration path" })).toHaveCount(0);
+    for (const [label, outcome, id] of [
+      ["Parts retailers", "Draft cart", "retailer"],
+      ["Service shops", "Separate technician sign-off", "service"],
+      ["Dealers & manufacturers", "Fleet readiness", "inventory"],
+      ["Automotive platforms", "Powered by SupercarDash", "platform"],
     ]) {
-      const mobile = width <= 760;
-      if (mobile) await page.getByRole("combobox", { name: "Explore a workflow" }).selectOption({ label });
-      else await audiences.getByRole("button", { name: label }).click();
+      if (width <= 900) await page.getByRole("button", { name: "Open navigation" }).click();
+      await nav.getByRole("link", { name: label, exact: true }).click();
       const workflow = page.locator("#enterprise-integration-flow");
       await expect(workflow).toContainText(outcome);
       if (label === "Dealers & manufacturers") {
@@ -136,13 +136,12 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
         await workflow.getByRole("button", { name: "Open agent" }).click();
         await expect(workflow.getByRole("region", { name: "Embedded SupercarDash Agent" })).toBeVisible();
       }
-      await page.getByRole("button", { name: "Connected to your agent" }).click();
-      await expect(page.getByRole("button", { name: "Connected to your agent" })).toHaveAttribute("aria-pressed", "true");
+      await page.goto(`/developers/intelligence?mode=connected#${id}`);
       await expect(workflow.getByText("Client’s agent", { exact: true })).toBeVisible();
       await expect(workflow.getByText("Structured result from SupercarDash", { exact: true })).toBeVisible();
       if (label === "Parts retailers") await workflow.screenshot({ path: info.outputPath("connected-client-agent.png") });
       await expect(workflow).toContainText(outcome);
-      await page.getByRole("button", { name: "Embedded in your app" }).click();
+      await page.goto("/developers/intelligence");
     }
 
     await page.goto("/developers/playground?mode=pilot");
@@ -435,6 +434,9 @@ test("an existing account can resume a developer deep link without signing in ag
   const openToggle = (await menuToggle.boundingBox())!;
   expect(openToggle.y).toBeCloseTo(closedToggle.y, 0);
   const accountBounds = (await account.boundingBox())!;
+  const sidebarBounds = (await page.locator("#developer-menu-panel").boundingBox())!;
+  expect(accountBounds.x).toBeCloseTo(sidebarBounds.x, 0);
+  expect(accountBounds.width).toBeCloseTo(sidebarBounds.width - 1, 0);
   const dropdownBounds = (await account.getByRole("menu", { name: "Account menu" }).boundingBox())!;
   expect(dropdownBounds.x).toBeCloseTo(accountBounds.x, 0);
   expect(dropdownBounds.width).toBeCloseTo(accountBounds.width, 0);

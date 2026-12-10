@@ -158,9 +158,8 @@ function PlatformPreview(props: PreviewProps) {
 
 const previews = [RetailPreview, ServicePreview, InventoryPreview, PlatformPreview];
 
-export function EnterpriseSolutions() {
+export function EnterpriseSolutions({ mode }: { mode: IntegrationMode }) {
   const [selected, setSelected] = useState(0);
-  const [mode, setMode] = useState<IntegrationMode>("embedded");
   useEffect(() => {
     function synchronizeClient() {
       const index = workflows.findIndex(item => item.id === window.location.hash.slice(1));
@@ -185,26 +184,10 @@ export function EnterpriseSolutions() {
   }, [inView, selected, mode]);
   const workflow = workflows[selected];
   const Preview = previews[selected];
-  const integrationPicker = <div role="group" aria-label="Integration path" className="enterprise-mode-picker">
-      <button type="button" aria-pressed={mode === "embedded"} aria-controls="enterprise-integration-flow" onClick={() => setMode("embedded")}>Embedded in your app</button>
-      <button type="button" aria-pressed={mode === "connected"} aria-controls="enterprise-integration-flow" onClick={() => setMode("connected")}>Connected to your agent</button>
-    </div>;
-
   return <>
     <DeveloperPageHeading eyebrow="Developer platform" title="Adaptive Automotive Intelligence" titleId="adaptive-intelligence-heading"
       description="Turn vehicle data into fitment, service, and repair decisions inside the systems your teams already use." />
     <div className="enterprise-integration enterprise-art">
-      <div role="group" aria-label="Enterprise audiences" className="enterprise-audience-picker">
-        {workflows.map(({ label }, index) => <button key={label} type="button" aria-pressed={index === selected}
-          aria-controls="enterprise-integration-flow" onClick={() => setSelected(index)}>{label}</button>)}
-      </div>
-      <label className="enterprise-mobile-chooser">
-        <span>Explore a workflow</span>
-        <select value={selected} aria-controls="enterprise-integration-flow" onChange={event => setSelected(Number(event.target.value))}>
-          {workflows.map(({ label, id }, index) => <option key={id} value={index}>{label}</option>)}
-        </select>
-      </label>
-      {integrationPicker}
       <div id="enterprise-integration-flow" className="enterprise-scene embedded-enterprise-scene" ref={scene} data-in-view={inView} data-scene={workflow.id} key={`${workflow.id}-${mode}`}
         role="group" aria-label={`${workflow.label} integration example`}>
         <div className="enterprise-scene-result"><Preview mode={mode} request={workflow.request} /></div>
