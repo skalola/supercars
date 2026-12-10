@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
-type Visual = "brakeChoice" | "passport" | "configuration" | "maintenance" | "serviceActions" | "repair" | "parts" | "cart" |
+type Visual = "brakeChoice" | "passport" | "configuration" | "maintenance" | "serviceActions" | "repair" | "parts" | "cart" | "checkout" | "receipt" |
   "shops" | "quote" | "booking" | "history" | "recordUpdate";
 export type ConversationVisuals = Partial<Record<Visual, ReactNode>>;
 

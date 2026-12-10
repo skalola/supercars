@@ -1378,3 +1378,10 @@
   .chat-workspace .reply-offer-select img { max-height: 3.4rem; object-fit: contain; }
   .chat-workspace .reply-offer-card-actions .home-button { min-height: 44px; }
 }
+
+.agent-checkout { display: grid; gap: .65rem; }
+.agent-checkout .agent-action { justify-self: start; min-height: 44px; }
+.agent-checkout-totals { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .35rem .65rem; }
+.agent-checkout-totals dd { text-align: end; }
+.agent-fulfillment { min-width: 0; margin: 0; padding: .35rem .65rem; border: 1px solid var(--home-line); border-radius: .45rem; }
+.agent-fulfillment label { display: flex; align-items: center; gap: .45rem; min-height: 44px; cursor: pointer; }

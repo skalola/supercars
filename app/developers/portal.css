@@ -301,3 +301,10 @@
 .assistant-note-input input { max-width: 100%; }
 .assistant-note-status { color: var(--dev-muted); font-size: 0.8rem; margin: 0.3rem 0 0; }
 .assistant-note-status:empty { display: none; }
+
+.developer-sandbox-workspace {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 100%;
+}
+.developer-sandbox-workspace > .pilot-mode { margin: 0; padding: .65rem 1rem; border-bottom: 1px solid var(--home-line); }
