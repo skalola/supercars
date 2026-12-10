@@ -13,7 +13,7 @@ test.beforeEach(async ({ context, baseURL }) => {
 test("retired workflow links resolve to the relevant live developer experience", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/developers/workflows");
-  await expect(page).toHaveURL(/\/developers\/assistant$/);
+  await expect(page).toHaveURL(/\/developers\/playground\?mode=api$/);
   await page.goto("/developers/workflows?workflow=service-shop&preview=repair");
   await expect(page).toHaveURL(/\/developers#ecosystem$/);
   const workspace = page.getByRole("region", { name: "SupercarDash Agent workspace" });

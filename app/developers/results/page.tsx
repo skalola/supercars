@@ -1,3 +1,4 @@
+import { DeveloperPageHeading } from "@/components/developers/DeveloperPageHeading";
 import Link from "next/link";
 import { auth } from "@/auth";
 import { listEnquiryReviews, listEnquiryReviewWorkspaces } from "@/lib/enterprise/enquiry-reviews";
@@ -15,7 +16,7 @@ export default async function ResultsPage({ searchParams }: { searchParams: Prom
   const correct = reviewed.filter((run) => run.assessment?.rating === "CORRECT");
   const correctResolutions = correct.filter((run) => run.decisionState === "READY_FOR_APPROVAL").length;
   return <main className="developer-main">
-    <section className="developer-heading"><h1>Results</h1><p>Review inquiry decisions and evaluate a pilot.</p></section>
+    <DeveloperPageHeading eyebrow="Developer workspace" title="Results" description="Review inquiry decisions and evaluate a pilot." />
     {org && <section className="developer-console">
       <h2>{org.name}</h2>
       <nav className="developer-actions" aria-label="Results dataset">

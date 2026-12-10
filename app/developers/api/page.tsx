@@ -1,3 +1,4 @@
+import { DeveloperPageHeading } from "@/components/developers/DeveloperPageHeading";
 import Link from "next/link";
 
 const tools = [
@@ -9,7 +10,7 @@ const tools = [
 
 export default function ApiPage() {
   return <main className="developer-main">
-    <section className="developer-heading"><h1>API</h1></section>
+    <DeveloperPageHeading eyebrow="Developer platform" title="API" description="Explore parts inquiries, service integrations, and organization usage." />
     <section id="parts-enquiries" className="developer-card">
       <h2>Parts inquiries</h2>
       <p>Submit an inquiry using <code>POST /api/v1/parts/enquiries</code>. Include an authorized dataset revision, the inquiry message, and an optional vehicle. Use a new idempotency key for each new inquiry.</p>

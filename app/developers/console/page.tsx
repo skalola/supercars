@@ -1,3 +1,4 @@
+import { DeveloperPageHeading } from "@/components/developers/DeveloperPageHeading";
 import Link from "next/link";
 import { auth } from "@/auth";
 import { loginHref } from "@/lib/auth/return-to";
@@ -14,18 +15,18 @@ export default async function DeveloperConsolePage({ searchParams }: { searchPar
   const serviceShop = workflow === "service-shop";
   const signIn = loginHref(serviceShop ? "/developers/console?workflow=service-shop" : "/developers/console");
   if (!userId) return (
-    <main className="developer-main"><section className="developer-heading"><p className="developer-kicker">Developer console</p><h1>Sign in to view your organization.</h1><p>Developer access uses the same secure SupercarDash account and shared subdomain session.</p><a className="developer-primary" href={signIn}>Sign in on SupercarDash</a></section></main>
+    <main className="developer-main"><DeveloperPageHeading eyebrow="Developer console" title="Sign in to view your organization." description="Developer access uses the same secure SupercarDash account and shared subdomain session."><a className="developer-primary" href={signIn}>Sign in on SupercarDash</a></DeveloperPageHeading></main>
   );
   const memberships = await getDeveloperConsole(userId);
   const personalSlug = enquiryPilotSlug(userId);
   const hasPersonalWorkspace = memberships.some(({ organization }) => organization.slug === personalSlug);
   const now = new Date();
   if (memberships.length === 0 && !serviceShop) return (
-    <main className="developer-main"><section className="developer-heading"><p className="developer-kicker">Developer console</p><h1>No developer organization is assigned yet.</h1><p>Your consumer Garage remains separate. An organization administrator must add this account before keys or usage become visible.</p><Link href="/developers/docs">Explore the API documentation</Link></section></main>
+    <main className="developer-main"><DeveloperPageHeading eyebrow="Developer console" title="No developer organization is assigned yet." description="Your consumer Garage remains separate. An organization administrator must add this account before keys or usage become visible."><Link href="/developers/docs">Explore the API documentation</Link></DeveloperPageHeading></main>
   );
   return (
     <main className="developer-main">
-      <section className="developer-heading"><p className="developer-kicker">Developer console</p><h1>Organizations, credentials, and bounded usage.</h1><p>Secret material is never displayed after credential creation.</p></section>
+      <DeveloperPageHeading eyebrow="Developer console" title="Organizations, credentials, and bounded usage." description="Secret material is never displayed after credential creation." />
       {serviceShop && !hasPersonalWorkspace && <EnquiryPilotKey workflow="service" initiallyActive={false} />}
       <nav className="developer-workflow-nav" aria-label="Organization tools"><Link href="/developers/data">Catalog data</Link><Link href="/developers/results">Results</Link><Link href="/developers/integrations">Integrations</Link><Link href="/developers/api">API tools</Link></nav>
       {memberships.map(({ role, organization }) => (

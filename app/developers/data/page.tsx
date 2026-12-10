@@ -1,3 +1,4 @@
+import { DeveloperPageHeading } from "@/components/developers/DeveloperPageHeading";
 import Link from "next/link";
 import { auth } from "@/auth";
 import { enquiryPilotSlug, listEnquiryWorkspaces } from "@/lib/enterprise/parts-enquiries";
@@ -15,7 +16,7 @@ export default async function DataPage({ searchParams }: { searchParams: Promise
       <nav className="assistant-links" aria-label="Workspace tools"><Link href="/developers/results">Results</Link><Link href="/developers/api">API</Link><Link href="/developers/console">Account & keys</Link></nav>
     </aside>}
     <div className={memberships.length ? "developer-setup-content" : undefined}>
-    <section className="developer-heading"><h1>Data</h1><p>Review dataset revisions available to the SupercarDash AI.</p></section>
+    <DeveloperPageHeading eyebrow="Developer workspace" title="Data" description="Review dataset revisions available to the SupercarDash AI." />
     <section className="developer-card" aria-labelledby="retailer-onboarding">
       <h2 id="retailer-onboarding">Retailer onboarding</h2>
       <ol>

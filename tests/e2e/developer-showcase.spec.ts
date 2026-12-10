@@ -11,7 +11,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(page.locator(".site-header")).toBeHidden();
     const nav = page.getByRole("navigation", { name: "Developer platform" });
     if (width <= 900) await page.getByRole("button", { name: "Open navigation" }).click();
-    for (const label of ["Agent demo", "Intelligence", "API console", "Documentation", "Pricing", "Guided pilot"]) {
+    for (const label of ["Agent demo", "Intelligence", "API console", "Documentation", "Pricing"]) {
       await expect(nav.getByRole("link", { name: label, exact: true })).toBeVisible();
     }
     await expect(nav.getByRole("link", { name: "Workflow", exact: true })).toHaveCount(0);
@@ -90,16 +90,34 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
       ["Dealers & manufacturers", "Evidence gap"],
       ["Automotive platforms", "Powered by SupercarDash"],
     ]) {
-      await audiences.getByRole("button", { name: label }).click();
+      const mobile = width <= 760;
+      const trace = page.locator(".enterprise-mobile-details");
+      if (mobile) {
+        await page.getByRole("combobox", { name: "Explore a workflow" }).selectOption({ label });
+        if ((await trace.getAttribute("open")) === null) await trace.getByText("How this result was produced").click();
+      } else await audiences.getByRole("button", { name: label }).click();
       const workflow = page.locator("#enterprise-integration-flow");
       await expect(workflow).toContainText(outcome);
 
-      await expect(workflow.getByText("Authenticated API · Example integration", { exact: true })).toBeVisible();
+      await expect((mobile ? trace : workflow).getByText("Authenticated API · Example integration", { exact: true })).toBeVisible();
       await expect(workflow.getByText("Client application", { exact: true })).toBeVisible();
-      await expect(workflow.getByText("From your systems", { exact: true })).toBeVisible();
+      const stageBounds = (await workflow.boundingBox())!;
+      const siteBounds = (await workflow.locator(".enterprise-client-site").boundingBox())!;
+      expect(siteBounds.y).toBeGreaterThanOrEqual(stageBounds.y - 1);
+      expect(siteBounds.y + siteBounds.height).toBeLessThanOrEqual(stageBounds.y + stageBounds.height + 1);
+      if (label === "Parts retailers") {
+        await page.addStyleTag({ content: "nextjs-portal { display: none }" });
+        await workflow.screenshot({ path: info.outputPath("embedded-client-site.png") });
+        await workflow.getByRole("button", { name: "Minimize agent" }).click();
+        await expect(workflow.getByRole("region", { name: "Embedded SupercarDash Agent" })).toBeHidden();
+        await workflow.getByRole("button", { name: "Open agent" }).click();
+        await expect(workflow.getByRole("region", { name: "Embedded SupercarDash Agent" })).toBeVisible();
+      }
+      await expect((mobile ? trace : workflow).getByText("From your systems", { exact: true })).toBeVisible();
       await page.getByRole("button", { name: "Connected to your agent" }).click();
       await expect(workflow.getByText("Client’s agent", { exact: true })).toBeVisible();
       await expect(workflow.getByText("Structured result from SupercarDash", { exact: true })).toBeVisible();
+      if (label === "Parts retailers") await workflow.screenshot({ path: info.outputPath("connected-client-agent.png") });
       await expect(workflow).toContainText(outcome);
       await page.getByRole("button", { name: "Embedded in your app" }).click();
     }
@@ -253,7 +271,7 @@ test("developer pages share a slim mobile header and keyboard-accessible links",
   const activeLink = mainNav.locator("a[aria-current]");
 
   for (const [path, selected] of [
-    ["", "Agent demo"], ["/assistant", "API console"], ["/playground?mode=api", "API console"], ["/docs", "Documentation"],
+    ["", "Agent demo"], ["/playground?mode=api", "API console"], ["/docs", "Documentation"],
     ["/intelligence", "Intelligence"], ["/pricing", "Pricing"],
   ] as const) {
     await page.goto(`/developers${path}`);
@@ -262,7 +280,19 @@ test("developer pages share a slim mobile header and keyboard-accessible links",
     expect((await header.boundingBox())!.height).toBeLessThan(64);
     await toggle.press("Enter");
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
-    await expect(mainNav.getByRole("link")).toHaveText(["Agent demo", "Intelligence", "API console", "Documentation", "Pricing", "Guided pilot"]);
+    await expect(mainNav.locator(":scope > a, :scope > .developer-doc-nav > div > a")).toHaveText(["Agent demo", "Intelligence", "API console", "Documentation", "Pricing"]);
+    if (selected === "Documentation") {
+      const list = mainNav.locator("#developer-doc-sections");
+      await expect(list.getByRole("link", { name: "Fitment evaluation" })).toBeVisible();
+      await mainNav.getByRole("button", { name: "Hide documentation sections" }).press("Enter");
+      await expect(list).toBeHidden();
+      await mainNav.getByRole("button", { name: "Show documentation sections" }).press("Enter");
+      await list.getByRole("link", { name: "Fitment evaluation" }).click();
+      await expect(page).toHaveURL(/#fitment$/);
+      await expect(page.getByRole("heading", { name: "Fitment evaluation" })).toBeInViewport();
+      await expect(mainNav).toBeHidden();
+      await toggle.click();
+    }
     if (selected) {
       await expect(activeLink).toHaveText(selected);
       await expect(activeLink).toHaveCSS("background-color", "rgb(116, 34, 54)");
@@ -366,6 +396,10 @@ test("an existing account can resume a developer deep link without signing in ag
   const menuToggle = account.getByRole("button", { name: "Open account menu" });
   await menuToggle.press("Enter");
   await expect(account.getByRole("menuitem", { name: "Edit Profile" })).toBeVisible();
+  const accountBounds = (await account.boundingBox())!;
+  const dropdownBounds = (await account.getByRole("menu", { name: "Account menu" }).boundingBox())!;
+  expect(dropdownBounds.x).toBeCloseTo(accountBounds.x, 0);
+  expect(dropdownBounds.width).toBeCloseTo(accountBounds.width, 0);
   await expect(account.getByRole("menuitem", { name: "Transactions" })).toHaveAttribute("href", "/transactions");
   await menuToggle.press("Escape");
   await expect(account.getByRole("menu", { name: "Account menu" })).toBeHidden();
@@ -385,18 +419,19 @@ test("an existing account can resume a developer deep link without signing in ag
   await developerMenu.click();
   await page.locator(".agent-rail-links").getByRole("link", { name: "API console", exact: true }).click();
   const tabs = page.getByRole("navigation", { name: "Playground mode" });
-  await tabs.getByRole("link", { name: "Sandbox", exact: true }).click();
+  await expect(tabs.getByRole("link", { name: "Sandbox", exact: true })).toHaveCount(0);
+  await page.goto("/developers/assistant");
   await expect(page).toHaveURL(/\/developers\/assistant$/);
   const sandboxHeader = page.locator(".agent-rail");
   await developerMenu.click();
-  await expect(tabs.getByRole("link", { name: "Sandbox", exact: true })).toHaveAttribute("aria-current", "page");
   await sandboxHeader.getByRole("button", { name: "Open account menu" }).click();
   await sandboxHeader.getByRole("menuitem", { name: "Log out", exact: true }).click();
   const signedOutLink = sandboxHeader.getByRole("link", { name: "Sign in", exact: true, includeHidden: true });
   await expect(signedOutLink).toHaveCount(1);
   if (await developerMenu.getAttribute("aria-expanded") === "false") await developerMenu.click();
   await expect(signedOutLink).toBeVisible();
-  await expect(page).toHaveURL(/\/developers\/assistant$/);
+  await page.reload();
+  await expect(page).toHaveURL(/\/developers\/playground\?mode=api$/);
 });
 
 test("an open developer page refreshes its account link when the shared session changes", async ({ page, context }) => {

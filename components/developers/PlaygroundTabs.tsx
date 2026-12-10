@@ -4,7 +4,6 @@ const tabs = [
   { id: "pilot", label: "Guided pilot", href: "/developers/playground?mode=pilot" },
   { id: "api", label: "API console", href: "/developers/playground?mode=api" },
   { id: "documents", label: "Documents", href: "/developers/playground?mode=documents" },
-  { id: "sandbox", label: "Sandbox", href: "/developers/assistant" },
 ] as const;
 
 export function PlaygroundTabs({ active, partner }: { active: (typeof tabs)[number]["id"]; partner?: string }) {

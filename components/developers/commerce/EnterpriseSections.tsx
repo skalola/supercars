@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { fitmentFixture } from "@/app/developers/homepage-config";
 import { demoPadOffers, PadIllustration } from "./ProductReplay";
 
@@ -17,8 +17,14 @@ type PreviewProps = { mode: IntegrationMode; request: string };
 
 function ClientPreview({ app, title, children, mode, request }: PreviewProps & { app: string; title: string; children: ReactNode }) {
   const connected = mode === "connected";
-  return <section className="enterprise-preview" data-mode={mode} aria-label={app}>
-    <div className="enterprise-preview-bar"><i aria-hidden="true" /><strong>{app}</strong><small>{connected ? "Client’s agent" : "Client application"}</small></div>
+  const [open, setOpen] = useState(true);
+  const panelId = useId();
+  const panel = <section id={panelId} hidden={!connected && !open} className="enterprise-preview" data-mode={mode} aria-label={connected ? app : "Embedded SupercarDash Agent"}>
+    <div className="enterprise-preview-bar">
+      <i aria-hidden="true" />
+      <strong>{connected ? app : "SupercarDash Agent"}</strong>
+      <small>{connected ? "Client’s agent" : "Standalone agent"}</small>
+    </div>
     <div className="enterprise-preview-content">
       <p className="enterprise-client-request">{request}</p>
       <span className="enterprise-arrival" aria-hidden="true">Receiving agent result…</span>
@@ -28,6 +34,22 @@ function ClientPreview({ app, title, children, mode, request }: PreviewProps & {
       </div>
     </div>
   </section>;
+
+  if (connected) return panel;
+  return <div className="enterprise-client-site">
+    <div className="enterprise-client-site-bar"><strong>{app}</strong><small>Client application</small></div>
+    <div className="enterprise-client-site-page">
+      <strong>458 Italia</strong>
+      <Image src="/images/models/ferrari/458-italia/hero.jpg" alt="Sample Ferrari 458 Italia" width={420} height={260}
+        sizes="(max-width: 760px) 80vw, 340px" />
+    </div>
+    <div className="enterprise-client-site-dock">
+      {panel}
+      <button className="enterprise-client-site-launcher" type="button" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen(value => !value)}>
+        <span aria-hidden="true">{open ? "−" : "+"}</span> {open ? "Minimize agent" : "Open agent"}
+      </button>
+    </div>
+  </div>;
 }
 
 function RetailPreview(props: PreviewProps) {
@@ -118,17 +140,23 @@ export function EnterpriseSolutions() {
   }, [inView, selected, mode]);
   const workflow = workflows[selected];
   const Preview = previews[selected];
+  const integrationPicker = <div role="group" aria-label="Integration path" className="enterprise-mode-picker">
+      <button type="button" aria-pressed={mode === "embedded"} aria-controls="enterprise-integration-flow" onClick={() => setMode("embedded")}>Embedded in your app</button>
+      <button type="button" aria-pressed={mode === "connected"} aria-controls="enterprise-integration-flow" onClick={() => setMode("connected")}>Connected to your agent</button>
+    </div>;
 
   return <div className="enterprise-integration enterprise-art">
-    <p>Automotive intelligence embedded into your existing systems and customer experiences.</p>
     <div role="group" aria-label="Enterprise audiences" className="enterprise-audience-picker">
       {workflows.map(({ label }, index) => <button key={label} type="button" aria-pressed={index === selected}
         aria-controls="enterprise-integration-flow" onClick={() => setSelected(index)}>{label}</button>)}
     </div>
-    <div role="group" aria-label="Integration path" className="enterprise-mode-picker">
-      <button type="button" aria-pressed={mode === "embedded"} aria-controls="enterprise-integration-flow" onClick={() => setMode("embedded")}>Embedded in your app</button>
-      <button type="button" aria-pressed={mode === "connected"} aria-controls="enterprise-integration-flow" onClick={() => setMode("connected")}>Connected to your agent</button>
-    </div>
+    <label className="enterprise-mobile-chooser">
+      <span>Explore a workflow</span>
+      <select value={selected} aria-controls="enterprise-integration-flow" onChange={event => setSelected(Number(event.target.value))}>
+        {workflows.map(({ label, id }, index) => <option key={id} value={index}>{label}</option>)}
+      </select>
+    </label>
+    <div className="enterprise-desktop-mode">{integrationPicker}</div>
     <div id="enterprise-integration-flow" className="enterprise-scene embedded-enterprise-scene" ref={scene} data-in-view={inView} data-scene={workflow.id} key={`${workflow.id}-${mode}`}
       role="group" aria-label={`${workflow.label} integration example`}>
       <Image className="enterprise-scene-image" src={`/images/enterprise-workflows/${workflow.id}.webp`}
@@ -147,6 +175,16 @@ export function EnterpriseSolutions() {
       <div className="enterprise-scene-result"><Preview mode={mode} request={workflow.request} /></div>
       {workflow.id === "service" && <div className="enterprise-scene-feedback enterprise-animation-result">↶ Authorized completion → Vehicle record</div>}
     </div>
+    <details className="enterprise-mobile-details">
+      <summary>How this result was produced</summary>
+      <div className="enterprise-mobile-trace">
+        <p><strong>Request</strong><br />{workflow.request}</p>
+        <p><strong>{mode === "connected" ? "Context from your agent" : "From your systems"}</strong><br />{workflow.systems.join(" · ")}</p>
+        <p><strong>SupercarDash Agent</strong><br />{workflow.operation}<br /><small>Authenticated API · Example integration</small></p>
+        {workflow.id === "service" && <p>Authorized completion can update the vehicle record.</p>}
+        {integrationPicker}
+      </div>
+    </details>
     <div className="home-actions">
       <a className="home-button home-primary" href="/developers/console" data-cta="enterprise_api_access">Get API access</a>
       <a className="home-button home-secondary" href="/developers/docs" data-cta="enterprise_documentation">View documentation</a>

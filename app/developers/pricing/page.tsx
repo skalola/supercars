@@ -1,3 +1,4 @@
+import { DeveloperPageHeading } from "@/components/developers/DeveloperPageHeading";
 import type { Metadata } from "next";
 import { loginHref } from "@/lib/auth/return-to";
 import { Suspense } from "react";
@@ -39,9 +40,10 @@ export default async function DeveloperPricing({ searchParams }: { searchParams:
   const signedIn = Boolean((await auth())?.user?.id);
   return <main className="developer-home unified-agent-home">
     <section id="pricing" className="home-band commerce-section" aria-labelledby="pricing-heading">
-      <div className="home-container home-section">
+      <div className="developer-main">
         <span id="enterprise-plans" className="home-anchor" />
-        <header className="home-section-heading"><h1 id="pricing-heading">Pricing</h1></header>
+        <DeveloperPageHeading eyebrow="Developer platform" title="Pricing" titleId="pricing-heading"
+          description="Compare plans for the assistant and developer workspace." />
         <IntelligencePackages />
         <Suspense><SandboxSignup searchParams={searchParams} signedIn={signedIn} /></Suspense>
       </div>

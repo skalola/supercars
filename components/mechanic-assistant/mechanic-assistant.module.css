@@ -17,7 +17,7 @@
 .checkpointActions { margin-block-start: .65rem; justify-content: center; }
 .thread { display: grid; gap: 1.5rem; }
 .turn { display: grid; gap: .85rem; scroll-margin-block: 90px 130px; }
-.message { width: fit-content; max-width: 88%; margin-inline-start: auto; border-radius: 1.15rem 1.15rem .35rem 1.15rem; padding: .7rem .9rem; background: #292930; white-space: pre-wrap; overflow-wrap: anywhere; }
+.message { width: fit-content; max-width: 88%; margin-inline-start: auto; border-radius: 1.15rem 1.15rem .35rem 1.15rem; padding: .7rem .9rem; background: #b9233c; color: #fff; white-space: pre-wrap; overflow-wrap: anywhere; }
 .assessment { min-width: 0; display: grid; gap: .65rem; padding: .2rem 0 .35rem; overflow-wrap: anywhere; }
 .assessment[data-urgency="IMMEDIATE"] { border-inline-start: 3px solid #ff535f; padding-inline-start: .8rem; }
 .assessment h2, .answerLabel, .question { font-weight: 700; }
