@@ -11,7 +11,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(page.locator(".site-header")).toBeHidden();
     const nav = page.getByRole("navigation", { name: "Developer platform" });
     if (width <= 900) await page.getByRole("button", { name: "Open navigation" }).click();
-    for (const label of ["Agent demo", "Intelligence", "API console", "Documentation", "Pricing"]) {
+    for (const label of ["Agent demo", "Adaptive Intelligence", "API console", "Documentation", "Pricing"]) {
       await expect(nav.getByRole("link", { name: label, exact: true })).toBeVisible();
     }
     await expect(nav.getByRole("link", { name: "Workflow", exact: true })).toHaveCount(0);
@@ -81,7 +81,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(workspace).toContainText("technician sign-off");
 
     if (width <= 900) await page.getByRole("button", { name: "Open navigation" }).click();
-    await nav.getByRole("link", { name: "Intelligence", exact: true }).click();
+    await nav.getByRole("link", { name: "Adaptive Intelligence", exact: true }).click();
     await expect(page).toHaveURL(/\/developers\/intelligence$/);
     await expect(page.getByRole("heading", { name: "Adaptive Automotive Intelligence", exact: true })).toBeVisible();
     const intelligenceHeading = page.locator("#use-cases .developer-heading");
@@ -295,7 +295,7 @@ test("developer pages share a slim mobile header and keyboard-accessible links",
 
   for (const [path, selected] of [
     ["", "Agent demo"], ["/playground?mode=api", "API console"], ["/docs", "Documentation"],
-    ["/intelligence", "Intelligence"], ["/pricing", "Pricing"],
+    ["/intelligence", "Adaptive Intelligence"], ["/pricing", "Pricing"],
   ] as const) {
     await page.goto(`/developers${path}`);
     await expect(header).toHaveCount(1);
@@ -303,7 +303,19 @@ test("developer pages share a slim mobile header and keyboard-accessible links",
     expect((await header.boundingBox())!.height).toBeLessThan(64);
     await toggle.press("Enter");
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
-    await expect(mainNav.locator(":scope > a, :scope > .developer-doc-nav > div > a")).toHaveText(["Agent demo", "Intelligence", "API console", "Documentation", "Pricing"]);
+    await expect(mainNav.locator(":scope > a, :scope > .developer-doc-nav > div > a")).toHaveText(["Agent demo", "Adaptive Intelligence", "API console", "Documentation", "Pricing"]);
+    if (selected === "Agent demo") {
+      await mainNav.getByRole("link", { name: "Maintenance intelligence", exact: true }).click();
+      await expect(page).toHaveURL(/#capabilities$/);
+      await expect(page.locator("[data-current-turn=true]")).toHaveAttribute("aria-label", "Maintenance");
+      await toggle.click();
+    }
+    if (selected === "Adaptive Intelligence") {
+      await mainNav.getByRole("link", { name: "Dealers & manufacturers", exact: true }).click();
+      await expect(page).toHaveURL(/#inventory$/);
+      await expect(page.getByRole("heading", { name: "Fleet readiness" })).toBeVisible();
+      await toggle.click();
+    }
     if (selected === "Documentation") {
       const list = mainNav.locator("#developer-doc-sections");
       await expect(list.getByRole("link", { name: "Fitment evaluation" })).toBeVisible();

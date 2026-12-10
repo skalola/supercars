@@ -4,41 +4,44 @@ import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams, useSelectedLayoutSegment } from "next/navigation";
 import { Suspense, useState } from "react";
+import { adaptiveDemoClients, agentDemoTopics } from "./demo-navigation";
 import { DeveloperAccountNavigation } from "@/components/developers/DeveloperAccountNavigation";
 import { WorkspaceRail } from "@/components/agent-workspace/WorkspaceRail";
 import { SiteEmblem } from "@/components/site/SiteEmblem";
 import { SITE_URL } from "@/lib/seo";
 
-const links = [
-  { name: "Intelligence", href: "/developers/intelligence", active: ["intelligence"], cta: "nav_intelligence" },
-  { name: "API console", href: "/developers/playground?mode=api", active: ["api", "playground", "assistant"], cta: "nav_api_console" },
-  { name: "Documentation", href: "/developers/docs", active: ["docs"], cta: "nav_docs" },
-  { name: "Pricing", href: "/developers/pricing", active: ["pricing"], cta: "nav_pricing" },
-];
-
 const documentationSections = [
-  ["authentication", "Authentication"],
-  ["resolution", "Vehicle resolution"],
-  ["fitment", "Fitment evaluation"],
-  ["orchestration", "Intelligence evaluation"],
-  ["batch", "Bounded batches"],
-  ["sandbox", "Sandbox limits"],
-  ["errors", "Errors and quotas"],
+  { id: "authentication", label: "Authentication" },
+  { id: "resolution", label: "Vehicle resolution" },
+  { id: "fitment", label: "Fitment evaluation" },
+  { id: "orchestration", label: "Intelligence evaluation" },
+  { id: "batch", label: "Bounded batches" },
+  { id: "sandbox", label: "Sandbox limits" },
+  { id: "errors", label: "Errors and quotas" },
 ] as const;
 
-function DocumentationNavigation({ active }: { active: boolean }) {
+function DeveloperNavGroup({ id, name, listLabel, href, cta, active, items }: {
+  id: string; name: string; listLabel: string; href: string; cta: string; active: boolean;
+  items: readonly { id: string; label: string }[];
+}) {
   const [expanded, setExpanded] = useState(active);
 
   return <div className="developer-doc-nav">
     <div className="developer-doc-nav-row">
-      <Link href="/developers/docs" data-cta="nav_docs" aria-current={active ? "page" : undefined}>Documentation</Link>
-      <button type="button" aria-label={expanded ? "Hide documentation sections" : "Show documentation sections"}
-        aria-expanded={expanded} aria-controls="developer-doc-sections" onClick={() => setExpanded(value => !value)}>
+      <Link href={href} data-cta={cta} aria-current={active ? "page" : undefined}>{name}</Link>
+      <button type="button" aria-label={`${expanded ? "Hide" : "Show"} ${listLabel}`}
+        aria-expanded={expanded} aria-controls={id} onClick={() => setExpanded(value => !value)}>
         <span aria-hidden="true">{expanded ? "⌃" : "⌄"}</span>
       </button>
     </div>
-    <ul id="developer-doc-sections" className="developer-doc-subnav" hidden={!expanded}>
-      {documentationSections.map(([id, title]) => <li key={id}><a href={active ? `#${id}` : `/developers/docs#${id}`}>{title}</a></li>)}
+    <ul id={id} className="developer-doc-subnav" hidden={!expanded}>
+      {items.map(item => {
+        const fragment = `#${item.id}`;
+        return <li key={item.id}><a href={active ? fragment : `${href}${fragment}`} onClick={event => {
+          if (!active || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || window.location.hash !== fragment) return;
+          window.dispatchEvent(new HashChangeEvent("hashchange"));
+        }}>{item.label}</a></li>;
+      })}
     </ul>
   </div>;
 }
@@ -58,11 +61,16 @@ export function DeveloperNav() {
   return <WorkspaceRail id="developer-menu-panel" title="SupercarDash Agent" brand={<DeveloperRailBrand />}>
     <a className="home-skip" href="#developer-content">Skip to content</a>
     <nav className="agent-rail-links" aria-label="Developer platform">
-      <Link href="/developers" className="agent-rail-new" data-cta="header_developer_home" aria-current={!segment ? "page" : undefined}>Agent demo</Link>
-      {links.map(link => link.cta === "nav_docs"
-        ? <DocumentationNavigation key={`docs-${segment === "docs"}`} active={segment === "docs"} />
-        : <Link key={link.href} href={link.href} data-cta={link.cta}
-        aria-current={segment && link.active.includes(segment) ? "page" : undefined}>{link.name}</Link>)}
+      <DeveloperNavGroup key={`agent-${!segment}`} id="developer-agent-topics" name="Agent demo" listLabel="agent demo topics"
+        href="/developers" cta="header_developer_home" active={!segment} items={agentDemoTopics} />
+      <DeveloperNavGroup key={`intelligence-${segment === "intelligence"}`} id="developer-intelligence-clients" name="Adaptive Intelligence"
+        listLabel="adaptive intelligence client types" href="/developers/intelligence" cta="nav_intelligence"
+        active={segment === "intelligence"} items={adaptiveDemoClients} />
+      <Link href="/developers/playground?mode=api" data-cta="nav_api_console"
+        aria-current={segment && ["api", "playground", "assistant"].includes(segment) ? "page" : undefined}>API console</Link>
+      <DeveloperNavGroup key={`docs-${segment === "docs"}`} id="developer-doc-sections" name="Documentation"
+        listLabel="documentation sections" href="/developers/docs" cta="nav_docs" active={segment === "docs"} items={documentationSections} />
+      <Link href="/developers/pricing" data-cta="nav_pricing" aria-current={segment === "pricing" ? "page" : undefined}>Pricing</Link>
     </nav>
     <div className="agent-rail-account">
       <Suspense fallback={<div className="developer-user-account" aria-busy="true" />}>

@@ -4,14 +4,8 @@ import Image from "next/image";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { DeveloperPageHeading } from "@/components/developers/DeveloperPageHeading";
 import { fitmentFixture } from "@/app/developers/homepage-config";
+import { adaptiveDemoClients as workflows } from "@/components/developers/demo-navigation";
 import { demoPadOffers, PadIllustration } from "./ProductReplay";
-
-const workflows = [
-  { id: "retailer", request: "Which front pads fit this 458?", label: "Parts retailers" },
-  { id: "service", request: "Open the brake report and check in the vehicle.", label: "Service shops" },
-  { id: "inventory", request: "Which vehicles in our fleet need service?", label: "Dealers & manufacturers" },
-  { id: "platform", request: "Send this vehicle’s intelligence to our platform.", label: "Automotive platforms" },
-] as const;
 
 type IntegrationMode = "embedded" | "connected";
 type PreviewProps = { mode: IntegrationMode; request: string };
@@ -167,6 +161,15 @@ const previews = [RetailPreview, ServicePreview, InventoryPreview, PlatformPrevi
 export function EnterpriseSolutions() {
   const [selected, setSelected] = useState(0);
   const [mode, setMode] = useState<IntegrationMode>("embedded");
+  useEffect(() => {
+    function synchronizeClient() {
+      const index = workflows.findIndex(item => item.id === window.location.hash.slice(1));
+      setSelected(Math.max(0, index));
+    }
+    synchronizeClient();
+    window.addEventListener("hashchange", synchronizeClient);
+    return () => window.removeEventListener("hashchange", synchronizeClient);
+  }, []);
   const scene = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   useEffect(() => {
