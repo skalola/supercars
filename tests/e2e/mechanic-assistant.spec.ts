@@ -12,9 +12,11 @@ test("opens the free assistant from the homepage and completes a guided guest co
   await page.setViewportSize({ width: 320, height: 740 });
   await page.goto("/");
   const header = page.getByRole("banner");
-  await header.getByRole("link", { name: "Mechanic Assistant", exact: true }).click();
+  await page.getByRole("link", { name: "Ask the Mechanic Assistant", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Mechanic Assistant" })).toBeVisible();
+  await header.getByRole("button", { name: "Open navigation" }).click();
   await expect(header.getByRole("link", { name: "Mechanic Assistant", exact: true })).toHaveAttribute("aria-current", "page");
+  await header.getByRole("button", { name: "Open navigation" }).press("Escape");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
 
   await page.getByRole("button", { name: "Add vehicle" }).click();

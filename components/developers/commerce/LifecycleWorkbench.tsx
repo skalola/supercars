@@ -109,6 +109,7 @@ export function UnifiedAgentWorkspace() {
     <div className="chat-workspace-heading">
       <strong>SupercarDash Agent</strong>
       <span>Interactive demo</span>
+      <a className="agent-action" href="/developers/playground?mode=pilot" data-cta="workspace_guided_pilot">Guided pilot</a>
     </div>
     <div className="chat-workspace-transcript" role="region" aria-label="Scrollable conversation" tabIndex={0} ref={transcript} onClick={followResult}>
       <AgentPlayback key={run}><ProductReplay>
@@ -122,6 +123,7 @@ export function UnifiedAgentWorkspace() {
       </ProductReplay></AgentPlayback>
     </div>
     <div className="chat-workspace-actions">
+      {selected === 0 && <button type="button" className="agent-action" onClick={() => advance(3)} data-cta="chat_fitment_sample">See a parts fitment example</button>}
       <button type="button" className="chat-continue" onClick={continueJourney} data-cta={`chat_next_${experiences[selected].label.toLowerCase()}`}>
         {experiences[selected].next}<span aria-hidden="true">{selected === experiences.length - 1 ? "↺" : "↑"}</span>
       </button>

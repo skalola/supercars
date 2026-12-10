@@ -24,8 +24,8 @@ import styles from "./mechanic-assistant.module.css";
 
 type Turn = DiagnosticInvestigation & { id: number; investigationId: number; message: string; ownerId: string | null; lookingUp: boolean; checkpointScope: string | null; reasoning?: "PENDING" | "FALLBACK" };
 
-export function MechanicConversation({ initialVehicle, lockedMake, reasoningEnabled = false }: {
-  initialVehicle: AssistantVehicle | null; lockedMake?: AssistantMakeOption; reasoningEnabled?: boolean;
+export function MechanicConversation({ initialVehicle, lockedMake, reasoningEnabled = false, fullHeight = false }: {
+  initialVehicle: AssistantVehicle | null; lockedMake?: AssistantMakeOption; reasoningEnabled?: boolean; fullHeight?: boolean;
 }) {
   const session = useNavigationSession();
   const [selection, setSelection] = useState<{ vehicle: AssistantVehicle | null; ownerId: string | null }>({ vehicle: initialVehicle, ownerId: null });
@@ -212,7 +212,8 @@ export function MechanicConversation({ initialVehicle, lockedMake, reasoningEnab
   const label = previous ? "Message the Mechanic Assistant" : "What’s happening with your car?";
 
   return (
-    <div className={styles.workspace} data-started={visibleTurns.length > 0}>
+    <div className={styles.workspace} data-started={visibleTurns.length > 0} data-full-height={fullHeight}>
+      <div className={fullHeight ? styles.workspaceScroll : undefined}>
       {previous ? <>
         <div className={styles.threadActions}>
           {canSave && <button type="button" className={styles.secondary} onClick={saveCheckpoint}>Save in this tab</button>}
@@ -228,7 +229,9 @@ export function MechanicConversation({ initialVehicle, lockedMake, reasoningEnab
               {turn.lookingUp ? <p role="status">Looking up the diagnostic code…</p> : <MechanicAssessment guidance={guidance}>
                 {turn.reasoning === "PENDING" && <p role="status">Reviewing the symptoms…</p>}
                 {turn.reasoning === "FALLBACK" && <p role="status">AI reasoning is temporarily unavailable. The guidance above is available now.</p>}
-                {index === visibleTurns.length - 1 && guidance.showParts && <MechanicPartsLink vehicle={vehicle} makeSlug={lockedMake?.slug} />}
+                {index === visibleTurns.length - 1 && guidance.showParts && (fullHeight
+                  ? <div className={styles.partsAction}><strong>Parts catalog</strong><MechanicPartsLink vehicle={vehicle} /></div>
+                  : <MechanicPartsLink vehicle={vehicle} makeSlug={lockedMake?.slug} />)}
               </MechanicAssessment>}
             </div>;
           })}
@@ -253,6 +256,7 @@ export function MechanicConversation({ initialVehicle, lockedMake, reasoningEnab
         </div>}
       </div>}
       {checkpointStatus && <p role="status">{checkpointStatus}</p>}
+      </div>
       <form className={styles.composer} onSubmit={submit}>
         <textarea
           ref={input}
