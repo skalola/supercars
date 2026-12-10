@@ -312,7 +312,7 @@
 .developer-rail-emblem { display: grid; place-items: center; flex: none; width: 44px; min-height: 44px; }
 .developer-rail-emblem img { width: 43px; height: 24px; object-fit: cover; }
 .developer-rail-wordmark {
-  display: grid; justify-items: start; align-content: center; gap: .12rem; min-height: 44px;
+  display: grid; justify-items: center; align-content: center; gap: .12rem; min-height: 44px;
   min-width: 0; padding-inline-start: .55rem; border-inline-start: 1px solid var(--agent-line); line-height: 1;
 }
 .developer-rail-wordmark img { display: block; width: min(100%, 9.25rem); height: auto; }

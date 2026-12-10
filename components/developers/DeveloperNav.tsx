@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams, useSelectedLayoutSegment } from "next/navigation";
 import { Suspense, useState } from "react";
-import { adaptiveDemoClients, agentDemoTopics } from "./demo-navigation";
+import { adaptiveDemoClients, agentDemoReplayEvent, agentDemoReplayHash, agentDemoTopics } from "./demo-navigation";
 import { DeveloperAccountNavigation } from "@/components/developers/DeveloperAccountNavigation";
 import { WorkspaceRail } from "@/components/agent-workspace/WorkspaceRail";
 import { SiteEmblem } from "@/components/site/SiteEmblem";
@@ -30,9 +30,10 @@ function DeveloperNavGroup({ id, name, listLabel, href, cta, active, items, play
     <div className="developer-doc-nav-row">
       {playFragment ? <a href={active ? playFragment : `${href}${playFragment}`} data-cta={cta}
         aria-current={active ? "page" : undefined} onClick={event => {
-          if (active && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && window.location.hash === playFragment) {
-            window.dispatchEvent(new HashChangeEvent("hashchange"));
-          }
+          if (!active || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+          event.preventDefault();
+          if (window.location.hash !== playFragment) window.history.pushState(null, "", playFragment);
+          window.dispatchEvent(new Event(agentDemoReplayEvent));
         }}>{name}</a> : <Link href={href} data-cta={cta} aria-current={active ? "page" : undefined}>{name}</Link>}
       <button type="button" aria-label={`${expanded ? "Hide" : "Show"} ${listLabel}`}
         aria-expanded={expanded} aria-controls={id} onClick={() => setExpanded(value => !value)}>
@@ -67,7 +68,7 @@ export function DeveloperNav() {
     <a className="home-skip" href="#developer-content">Skip to content</a>
     <nav className="agent-rail-links" aria-label="Developer platform">
       <DeveloperNavGroup key={`agent-${!segment}`} id="developer-agent-topics" name="Agent demo" listLabel="agent demo topics"
-        href="/developers" cta="header_developer_home" active={!segment} items={agentDemoTopics} playFragment="#play-demo" />
+        href="/developers" cta="header_developer_home" active={!segment} items={agentDemoTopics} playFragment={agentDemoReplayHash} />
       <DeveloperNavGroup key={`intelligence-${segment === "intelligence"}`} id="developer-intelligence-clients" name="Adaptive Intelligence"
         listLabel="adaptive intelligence client types" href="/developers/intelligence" cta="nav_intelligence"
         active={segment === "intelligence"} items={adaptiveDemoClients} />
