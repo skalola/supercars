@@ -1100,3 +1100,14 @@
 }
 
 @media (max-width: 760px) { .enterprise-scene-agent img { grid-row: span 3; } }
+
+@media (min-width: 761px) {
+  .enterprise-scene-systems { inset: 0 auto 0 3%; }
+  .enterprise-scene-systems > small { position: absolute; top: 10.5%; }
+  .enterprise-scene-systems ul { position: absolute; inset: 0; display: block; margin: 0; }
+  .enterprise-scene-systems li { position: absolute; inset-inline: 0; transform: translateY(-50%); }
+  .enterprise-scene-systems li:nth-child(1) { top: 20.39%; }
+  .enterprise-scene-systems li:nth-child(2) { top: 29.8%; }
+  .enterprise-scene-systems li:nth-child(3) { top: 39.22%; }
+  .enterprise-scene-systems li:nth-child(4) { top: 48.63%; }
+}
