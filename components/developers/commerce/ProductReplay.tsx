@@ -230,26 +230,31 @@ export function BookingAgentScene() {
 function PartsReplay() {
   const { events, selectedOffer, selectOffer, addCart } = useContext(ReplayContext);
   const cart = events.find(event => event.kind === "cart");
+  const offer = demoPadOffers[selectedOffer];
   return <div className="product-replay">
     <div className="agent-offer-gallery reply-offers" role="group" aria-label="Front pad offers">
-      {demoPadOffers.map((offer, index) => {
+      {demoPadOffers.map((option, index) => {
         const selected = selectedOffer === index;
-        return <article key={offer.reference} data-selected={selected}>
-          <button type="button" className="reply-offer-select" aria-label={`Select ${offer.classification}`} aria-pressed={selected}
-            disabled={Boolean(cart)} onClick={() => selectOffer(index)}>
-            <PadIllustration alternative={index === 1} />
-            <strong>{offer.classification} front pads</strong>
-            <span>{formatMoney(offer.total, offer.currency)} <small>· {offer.packages} packs</small></span>
-            <small>{offer.retailer}</small>
-            <small>Fits recorded factory brakes</small>
-            <span className="reply-offer-indicator" aria-hidden="true">{selected ? "✓ Selected" : "Select offer"}</span>
-          </button>
-          <details><summary>Part and fitment details</summary><small>{offer.reference} · {formatMoney(offer.price, offer.currency)} per pack of {offer.unitsPerPackage}. Factory carbon-ceramic fitment recorded in the demo catalog.</small></details>
-          {selected && !cart && <AgentAction kind="cart" onClick={addCart}>Add to draft cart</AgentAction>}
-        </article>;
+        return <button key={option.reference} type="button" className="reply-offer-select" aria-label={`Select ${option.classification}`}
+          aria-pressed={selected} disabled={Boolean(cart)} onClick={() => selectOffer(index)}>
+          <PadIllustration alternative={index === 1} />
+          <span className="reply-offer-facts">
+            <strong>{option.classification} front pads</strong>
+            <span>{formatMoney(option.total, option.currency)} <small>· {option.packages} packs</small></span>
+            <small>{option.retailer}</small>
+          </span>
+          <span className="reply-offer-indicator" aria-hidden="true">{selected ? "✓ Selected" : "Select"}</span>
+        </button>;
       })}
     </div>
-    <p className="commerce-note">Illustrative parts, retailer offers and pricing.</p>
+    {offer && <div className="reply-action-row">
+      <div className="reply-action-context">
+        <strong>Fits the recorded factory brakes</strong>
+        <details><summary>Part and fitment details</summary><p>{offer.reference} · {formatMoney(offer.price, offer.currency)} per pack of {offer.unitsPerPackage}. Factory carbon-ceramic fitment recorded in the demo catalog.</p></details>
+      </div>
+      {!cart && <AgentAction kind="cart" onClick={addCart}>Add to draft cart</AgentAction>}
+    </div>}
+    <small className="reply-demo-note">Illustrative retailer offers and pricing.</small>
   </div>;
 }
 
@@ -270,7 +275,7 @@ function ShopMatches() {
   const { events, prepareShop, appointmentDay, chooseAppointmentDay, appointmentTime, setAppointmentTime } = useContext(ReplayContext);
   const choice = appointments[appointmentDay];
   const shopDraft = events.some(event => event.kind === "booking");
-  return <div className="commerce-board product-replay agent-service-preview">
+  return <div className="product-replay agent-service-preview">
     <section className="agent-offer-header">
       <Image src="/images/garage-home-hero.png" alt="Illustrative automotive service setting" width={112} height={76} />
       <div><h3>{demoShop}</h3><p>{demoAddress} · Fictional location</p><p>Front axle brake-kit service · Report {repairReportReference}</p></div>
@@ -284,9 +289,13 @@ function ShopMatches() {
       <div className="agent-appointment-times" role="group" aria-label="Appointment times, Eastern time">
         {choice.times.map(time => <AgentAction key={time} kind="time" disabled={shopDraft} aria-pressed={time === appointmentTime} onClick={() => setAppointmentTime(time)}>{time}</AgentAction>)}
       </div>
-      <p>{choice.day}, January {choice.date} · {appointmentTime} ET · Front pads and rotors</p>
-      <p className="commerce-note">Hypothetical availability. Labor and taxes pending shop review.</p>
-      {!shopDraft && <AgentAction kind="confirm" onClick={prepareShop}>Review appointment</AgentAction>}
+      <div className="reply-action-row">
+        <div className="reply-action-context">
+          <strong>{choice.day}, January {choice.date} · {appointmentTime} ET</strong>
+          <small>Front pads and rotors · Illustrative availability</small>
+        </div>
+        {!shopDraft && <AgentAction kind="confirm" onClick={prepareShop}>Review appointment</AgentAction>}
+      </div>
     </section>
   </div>;
 }

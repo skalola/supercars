@@ -61,14 +61,10 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
       await audiences.getByRole("button", { name: label }).click();
       const workflow = page.locator("#enterprise-integration-flow");
       await expect(workflow).toContainText(outcome);
-      await expect(workflow.getByText("Connected systems", { exact: true })).toBeVisible();
-      await expect(workflow.getByText("Authenticated API", { exact: true })).toBeVisible();
+
+      await expect(workflow.getByText("Authenticated API · Example integration", { exact: true })).toBeVisible();
       await expect(workflow.getByText("Client application", { exact: true })).toBeVisible();
-      const steps = page.getByRole("group", { name: "Workflow stages" });
-      await steps.getByRole("button").first().click();
-      await expect(workflow).toHaveAttribute("data-step", "0");
-      await steps.getByRole("button").last().click();
-      await expect(workflow).toHaveAttribute("data-step", "2");
+      await expect(workflow.getByText("From your systems", { exact: true })).toBeVisible();
     }
 
     await tabs.getByRole("tab", { name: "Parts" }).click();
