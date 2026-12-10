@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { getAccountMenuAdminUserId, logoutAction } from "@/app/actions/auth-session";
 import { ClaimVinButton } from "@/components/garage/ClaimVinButton";
 import { runSessionMutation } from "@/components/site/navigation-session-cache";
@@ -52,6 +52,7 @@ export function SiteUserAccount({
   userId, isSignedIn, isAdmin, userLabel, profileHref, garageHref, trackersHref, profileImageUrl, resolveSharedHref, onNavigate, developer,
 }: SiteUserAccountProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const menuId = useId();
   const [verifiedAdminId, setVerifiedAdminId] = useState<string | null>(null);
   const accountRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -103,6 +104,18 @@ export function SiteUserAccount({
     return developer ? resolveSharedHref(href) : href;
   }
 
+  function toggleAccountMenu() {
+    if (isOpen) closeMenu();
+    else {
+      setIsOpen(true);
+      verifyAdminAccess();
+    }
+  }
+
+  const avatar = profileImageUrl
+    ? <img className="site-profile-avatar" src={profileImageUrl} alt="" referrerPolicy="no-referrer" />
+    : <span className="site-profile-icon" aria-hidden="true"><span /></span>;
+
   return isSignedIn ? (
     <div
       ref={accountRef}
@@ -114,33 +127,46 @@ export function SiteUserAccount({
         if (!isDeveloperAccount && !event.currentTarget.contains(event.relatedTarget)) verifyAdminAccess();
       }}
     >
-      <Link href={developer || profileHref.startsWith("/garage") ? resolveSharedHref(profileHref) : profileHref}
-        className="site-profile-button" aria-label={userLabel} onClick={closeAccount}>
-        {profileImageUrl ? (
-          <img className="site-profile-avatar" src={profileImageUrl} alt="" referrerPolicy="no-referrer" />
-        ) : (
-          <span className="site-profile-icon" aria-hidden="true"><span /></span>
-        )}
-        <span className="site-profile-name">{userLabel}</span>
-      </Link>
-      <button ref={toggleRef} type="button" className="site-account-toggle" aria-label="Open account menu" aria-haspopup="menu" aria-expanded={isOpen} onClick={() => {
-        if (isOpen) closeMenu();
-        else {
-          setIsOpen(true);
-          verifyAdminAccess();
-        }
-      }}>
-        <span aria-hidden="true" />
-      </button>
-      <div className="site-account-dropdown" role="menu" aria-label="Account menu">
-        {developer && <Link href={developer.workspaceHref} className="site-account-link" role="menuitem" data-cta="header_workspace" onClick={closeAccount}>Workspace</Link>}
+      {developer ? (
+        <button ref={toggleRef} type="button" className="developer-account-trigger" aria-label="Open account menu"
+          aria-haspopup="menu" aria-expanded={isOpen} aria-controls={menuId} onClick={toggleAccountMenu}>
+          {avatar}
+          <span className="developer-account-name">{userLabel}</span>
+          <span className="developer-account-chevron" aria-hidden="true" />
+        </button>
+      ) : <>
+        <Link href={profileHref.startsWith("/garage") ? resolveSharedHref(profileHref) : profileHref}
+          className="site-profile-button" aria-label={userLabel} onClick={closeAccount}>
+          {avatar}
+          <span className="site-profile-name">{userLabel}</span>
+        </Link>
+        <button ref={toggleRef} type="button" className="site-account-toggle" aria-label="Open account menu"
+          aria-haspopup="menu" aria-expanded={isOpen} aria-controls={menuId} onClick={toggleAccountMenu}>
+          <span aria-hidden="true" />
+        </button>
+      </>}
+      <div id={menuId} className="site-account-dropdown" role="menu" aria-label="Account menu" onKeyDown={developer ? event => {
+        if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+        const items = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('[role="menuitem"]'));
+        const current = items.indexOf(document.activeElement as HTMLElement);
+        const position = event.key === "Home" ? 0 : event.key === "End" ? items.length - 1
+          : (current + (event.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+        event.preventDefault();
+        items[position]?.focus();
+      } : undefined}>
+        {developer && <>
+          <Link href={developer.workspaceHref} className="site-account-link" role="menuitem" data-cta="header_workspace" onClick={closeAccount}>Workspace</Link>
+          <Link href="/developers/billing" className="site-account-link" role="menuitem" data-cta="header_usage_billing" onClick={closeAccount}>Usage &amp; billing</Link>
+          <div className="developer-account-divider" role="separator" />
+        </>}
         <Link href={accountHref("/profile/edit")} className="site-account-link" role="menuitem" onClick={closeAccount}>Edit Profile</Link>
         {userId && verifiedAdminId === userId ? <Link href={accountHref("/admin")} prefetch={false} className="site-account-link" role="menuitem" onClick={closeAccount}>Admin Portal</Link> : null}
         <Link href={resolveSharedHref(garageHref)} className="site-account-link" role="menuitem" onClick={closeAccount}>My Garage</Link>
         {!developer && <ClaimVinButton label="Claim Car" isSignedIn={isSignedIn} variant="menu" onOpen={closeAccount} />}
         {!isAdmin && trackersHref ? <Link href={resolveSharedHref(trackersHref)} className="site-account-link" role="menuitem" onClick={closeAccount}>Trackers</Link> : null}
         <Link href={accountHref("/transactions")} className="site-account-link" role="menuitem" onClick={closeAccount}>Transactions</Link>
-        <Link href="/developers/billing" className="site-account-link" role="menuitem" data-cta="header_usage_billing" onClick={closeAccount}>Usage &amp; billing</Link>
+        {!developer && <Link href="/developers/billing" className="site-account-link" role="menuitem" data-cta="header_usage_billing" onClick={closeAccount}>Usage &amp; billing</Link>}
+        {developer && <div className="developer-account-divider" role="separator" />}
         <form action={() => {
           closeAccount();
           return runSessionMutation(() => logoutAction(Boolean(developer)));
