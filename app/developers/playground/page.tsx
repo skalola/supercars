@@ -20,7 +20,7 @@ export default async function PlaygroundPage({ searchParams }: { searchParams: P
           <a href="?mode=documents" aria-current={documents ? "page" : undefined}>Documents</a>
         </nav>
       </section>
-      {documents ? <section id="pilot-demo"><PlaygroundDisclosure sample={sample} /></section> : apiMode ? <IntelligencePlayground partner={partner} /> : <GuidedPilot />}
+      {documents ? <section id="pilot-demo"><PlaygroundDisclosure sample={sample} /></section> : apiMode ? <IntelligencePlayground key={sample} partner={partner} sample={sample} /> : <GuidedPilot />}
     </main>
   );
 }

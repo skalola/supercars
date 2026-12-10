@@ -54,3 +54,15 @@ ul.checks { list-style: disc; }
 
 .homeCta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .55rem .9rem; color: #fff; background: #bf1422; border-radius: 7px; font-weight: 750; }
 .homeCta:focus-visible, .homeCta:hover { outline: 2px solid #fff; outline-offset: 3px; }
+
+:global(.mechanic-agent-workspace) { height: 100%; min-height: 0; }
+.workspace[data-full-height=true] { height: 100%; min-height: 0; grid-template-rows: minmax(0,1fr) auto; gap: 0; }
+.workspaceScroll { overflow: auto; overscroll-behavior: contain; padding: 1rem max(1rem, calc((100% - 51rem) / 2)); }
+.workspace[data-full-height=true] .composer {
+  position: static; width: min(100% - 2rem,51rem); margin: .45rem auto max(.7rem,env(safe-area-inset-bottom));
+}
+.workspace[data-full-height=true] .threadActions { margin-bottom: .9rem; }
+.partsAction {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .55rem;
+  border: 1px solid var(--agent-line); background: #1d2024; border-radius: .7rem; padding: .7rem;
+}

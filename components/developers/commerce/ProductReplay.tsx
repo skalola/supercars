@@ -253,6 +253,7 @@ function PartsReplay() {
       })}
     </div>
     <small className="reply-demo-note">Illustrative retailer offers and pricing.</small>
+    <a className="agent-action" href="/developers/playground?mode=api&amp;sample=fitment" data-cta="fitment_api_example">Try a fitment example in the API console</a>
   </div>;
 }
 

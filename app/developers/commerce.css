@@ -1357,3 +1357,24 @@
   display: grid; place-items: center; flex: none; width: 2.15rem; height: 2.15rem;
   border-radius: 50%; background: #c82238; color: white; font-size: 1.25rem;
 }
+
+.agent-frame-developer .chat-workspace, .agent-frame-developer .chat-workspace-actions { background: var(--agent-main); }
+.agent-frame-developer .chat-workspace-heading { justify-content: start; }
+.agent-frame-developer .chat-workspace-heading > a { margin-inline-start: auto; }
+.agent-frame-developer .chat-workspace-actions > .agent-action {
+  display: flex; justify-content: center; min-height: 44px; margin: 0 auto .3rem; color: #ffc1c9;
+}
+.chat-workspace .reply-offer-gallery {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); overflow: visible; gap: .55rem;
+}
+.chat-workspace .reply-offer-card { min-width: 0; }
+.chat-workspace .reply-offer-card-actions { align-items: start; }
+.chat-workspace .reply-offer-indicator { font-size: .72rem; }
+@media(max-width: 900px) {
+  .agent-frame-developer .chat-workspace-heading > strong { display: none; }
+}
+@media(max-width: 520px) {
+  .chat-workspace .reply-offer-select { display: grid; gap: .3rem; }
+  .chat-workspace .reply-offer-select img { max-height: 3.4rem; object-fit: contain; }
+  .chat-workspace .reply-offer-card-actions .home-button { min-height: 44px; }
+}

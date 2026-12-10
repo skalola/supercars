@@ -24,13 +24,13 @@ export const metadata: Metadata = {
 export default function DeveloperLayout({ children }: { children: ReactNode }) {
   return (
     <DeveloperInteractions>
-      <div className="developer-layout-content">
+      <div className="agent-frame agent-frame-developer">
         <DeveloperNav />
-        <div id="developer-content" className="developer-page-content" tabIndex={-1}>
+        <div id="developer-content" className="developer-page-content agent-frame-content" tabIndex={-1}>
           {children}
+          <SiteFooter year={new Date().getFullYear()} developer />
         </div>
       </div>
-      <SiteFooter year={new Date().getFullYear()} developer />
     </DeveloperInteractions>
   );
 }

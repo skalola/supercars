@@ -12,12 +12,13 @@ type Data = Partial<VehicleResolution> & Partial<IntelligenceEvaluation> & { sum
 type Reply = { requestId?: string; apiVersion?: string; data?: Data; evidence?: unknown[]; warnings?: string[]; unresolvedAttributes?: string[]; usage?: EnterpriseUsage; error?: { code: string; message: string } };
 const format = (value: unknown) => JSON.stringify(value, null, 2);
 
-export function IntelligencePlayground({ partner }: { partner?: string }) {
+export function IntelligencePlayground({ partner, sample }: { partner?: string; sample?: string }) {
+  const initial = sample === "fitment" ? apiCapabilities.findIndex(item => item.id === "fitment") : 0;
   const experience = getPartnerExperience(partner ?? "parts-retailers");
-  const [selected, select] = useState(0);
+  const [selected, select] = useState(initial);
   const [apiKey, setApiKey] = useState("");
   const [vin, setVin] = useState<string>(SANDBOX_VEHICLE_FIXTURES[0].vin);
-  const [input, setInput] = useState(() => format(exampleInput("resolve", SANDBOX_VEHICLE_FIXTURES[0].vin)));
+  const [input, setInput] = useState(() => format(exampleInput(apiCapabilities[initial].id, SANDBOX_VEHICLE_FIXTURES[0].vin)));
   const [result, setResult] = useState<Reply>();
   const [sandboxResult, setSandboxResult] = useState<(typeof illustrativeResults)[keyof typeof illustrativeResults]>();
   const [busy, setBusy] = useState(false);
@@ -129,10 +130,21 @@ export function IntelligencePlayground({ partner }: { partner?: string }) {
         {sandboxResult && <h3>{sandboxResult.finding}</h3>}
         {result?.requestId && <p className="developer-muted">Request {result.requestId} · API {result.apiVersion}</p>}
         {result?.usage && <p className="developer-muted">{result.usage.units} usage units · {result.usage.remaining ?? "Unspecified"} remaining</p>}
+        {sample === "fitment" && capability.id === "fitment" && !output && !busy && !error && <>
+          <h3>Fitment sandbox example</h3>
+          <p>This request uses a supported sandbox vehicle and a synthetic catalog part. A live response includes the decision, evidence, and any missing attributes.</p>
+          <p>Expected sandbox response excerpt</p>
+          <pre tabIndex={0}>{format({ data: { fitment: {
+            status: "VERIFIED_COMPATIBLE",
+            part: { partNumber: "SCD-DEMO-001" },
+            evidence: [{ source: "SupercarDash synthetic benchmark fixture" }],
+          } } })}</pre>
+          <p>Use a key with <code>fitment:evaluate</code> to execute the preloaded request.</p>
+        </>}
         {output ? <>
           <button type="button" onClick={() => void copy("Response", format(output))}>Copy response</button>
           <pre tabIndex={0}>{format(output)}</pre>
-        </> : !busy && !error && <p>Choose an example and execute it to inspect the result.</p>}
+        </> : !busy && !error && !(sample === "fitment" && capability.id === "fitment") && <p>Choose an example and execute it to inspect the result.</p>}
         <nav className="commerce-workbench-actions" aria-label="API credentials">
           <a href="/developers/console">Parts inquiry keys</a><a href="/developers/console?workflow=service-shop">Service test keys</a><a href="/developers/docs">Reference docs</a>
         </nav>
