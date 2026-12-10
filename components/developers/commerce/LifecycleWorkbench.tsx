@@ -109,7 +109,6 @@ export function UnifiedAgentWorkspace() {
     <div className="chat-workspace-heading">
       <strong>SupercarDash Agent</strong>
       <span>Interactive demo</span>
-      <a className="agent-action" href="/developers/playground?mode=pilot" data-cta="workspace_guided_pilot">Guided pilot</a>
     </div>
     <div className="chat-workspace-transcript" role="region" aria-label="Scrollable conversation" tabIndex={0} ref={transcript} onClick={followResult}>
       <AgentPlayback key={run}><ProductReplay>

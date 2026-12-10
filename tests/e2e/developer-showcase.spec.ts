@@ -23,6 +23,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
 
     if (width <= 900) await page.getByRole("button", { name: "Open navigation" }).press("Escape");
     const workspace = page.getByRole("region", { name: "SupercarDash Agent workspace" });
+    await expect(workspace.getByRole("link", { name: "Guided pilot", exact: true })).toHaveCount(0);
     await expect(workspace.getByText(/I found the factory record/)).toBeVisible();
     await expect(workspace.getByRole("img", { name: "Red Ferrari 458 Italia" })).toBeVisible();
     await expect(page.getByRole("tablist", { name: "Agent experiences" })).toHaveCount(0);
@@ -98,6 +99,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
       } else await audiences.getByRole("button", { name: label }).click();
       const workflow = page.locator("#enterprise-integration-flow");
       await expect(workflow).toContainText(outcome);
+      await expect(workflow.locator(".enterprise-scene-image")).toHaveCount(0);
 
       await expect((mobile ? trace : workflow).getByText("Authenticated API · Example integration", { exact: true })).toBeVisible();
       await expect(workflow.getByText("Client application", { exact: true })).toBeVisible();
@@ -394,12 +396,16 @@ test("an existing account can resume a developer deep link without signing in ag
   const account = page.locator(".agent-rail-account");
   await expect(account.getByRole("link", { name: "Sign in", exact: true })).toHaveCount(0);
   const menuToggle = account.getByRole("button", { name: "Open account menu" });
+  const closedToggle = (await menuToggle.boundingBox())!;
   await menuToggle.press("Enter");
   await expect(account.getByRole("menuitem", { name: "Edit Profile" })).toBeVisible();
+  const openToggle = (await menuToggle.boundingBox())!;
+  expect(openToggle.y).toBeCloseTo(closedToggle.y, 0);
   const accountBounds = (await account.boundingBox())!;
   const dropdownBounds = (await account.getByRole("menu", { name: "Account menu" }).boundingBox())!;
   expect(dropdownBounds.x).toBeCloseTo(accountBounds.x, 0);
   expect(dropdownBounds.width).toBeCloseTo(accountBounds.width, 0);
+  expect(dropdownBounds.y + dropdownBounds.height).toBeLessThan(openToggle.y);
   await expect(account.getByRole("menuitem", { name: "Transactions" })).toHaveAttribute("href", "/transactions");
   await menuToggle.press("Escape");
   await expect(account.getByRole("menu", { name: "Account menu" })).toBeHidden();
