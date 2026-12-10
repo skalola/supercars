@@ -222,8 +222,11 @@ function AgentConversation({ scene, visuals }: { scene: Scene; visuals: Conversa
         }}>
         <ol className="agent-transcript" aria-label="Agent conversation">
           {[customer(question), ...turns.slice(0, step)].map((turn, index) => (
-            <li key={`${scene}-${index}`} data-speaker={turn.speaker}>
-              <div className="agent-turn-content">
+            <li key={`${scene}-${index}`} data-speaker={turn.speaker}
+              style={{ display: "flex", width: "100%", minWidth: 0, justifyContent: turn.speaker === "customer" ? "flex-end" : undefined }}>
+              <div className="agent-turn-content" style={turn.speaker === "customer"
+                ? { minWidth: 0, maxWidth: "min(85%, 38rem)" }
+                : { minWidth: 0, width: "100%" }}>
                 <span className="sr-only">{turn.speaker === "customer" ? "You" : "SupercarDash Agent"}</span>
                 {turn.speaker === "customer" ? <p>{turn.text}</p> : turn.blocks.map((block, index) => {
                   if (block.kind === "product") {
