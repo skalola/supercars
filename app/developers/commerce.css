@@ -1111,3 +1111,38 @@
   .enterprise-scene-systems li:nth-child(3) { top: 39.22%; }
   .enterprise-scene-systems li:nth-child(4) { top: 48.63%; }
 }
+
+.enterprise-story-steps {
+  display: flex; align-items: stretch; justify-content: center;
+  width: fit-content; max-width: 100%; margin: .3rem auto 0;
+  border-bottom: 1px solid #52647a;
+}
+.enterprise-story-steps button {
+  position: relative; padding: .55rem clamp(.35rem, 2.5vw, 1.5rem); border: 0;
+  background: transparent; color: #c4d1df; font: inherit; font-size: .9rem; cursor: pointer;
+}
+.enterprise-story-steps button[aria-pressed=true] { color: #fff; }
+.enterprise-story-steps button[aria-pressed=true]::after {
+  content: ""; position: absolute; inset: auto .2rem -1px; height: 2px; background: #ed8b9e;
+}
+.enterprise-story-steps button:focus-visible { outline: 2px solid #c5dcff; outline-offset: -2px; }
+.enterprise-step-detail { min-height: 2.8em; color: #d8e3ef; margin: 0 auto; max-width: 60ch; }
+.enterprise-scene[data-step="0"] .enterprise-scene-systems li { box-shadow: inset 3px 0 #f2a8b6; }
+.enterprise-scene[data-step="1"] .enterprise-scene-agent { box-shadow: 0 0 0 2px #ec8799, 0 0 44px #b6334a80; }
+.enterprise-scene[data-step="2"] .enterprise-preview { border-color: #e597a5; }
+.enterprise-scene[data-step="0"] .enterprise-signal-paths path:not(.enterprise-path-output, .enterprise-path-feedback),
+.enterprise-scene[data-step="1"] .enterprise-signal-paths path:not(.enterprise-path-feedback),
+.enterprise-scene[data-step="2"] .enterprise-signal-paths .enterprise-path-output { stroke: #ffd0d8; opacity: 1; }
+@media (max-width: 560px) {
+  .enterprise-story-steps { width: 100%; }
+  .enterprise-story-steps button { flex: 1; font-size: .78rem; }
+  .enterprise-step-detail { min-height: 3.8em; }
+}
+
+.enterprise-preview [data-story-beat] { outline: 1px solid transparent; outline-offset: 2px; border-radius: .35rem; }
+.enterprise-scene[data-step="0"] [data-story-beat="0"],
+.enterprise-scene[data-step="1"] [data-story-beat="1"],
+.enterprise-scene[data-step="2"] [data-story-beat="2"] { outline-color: #ed8b9e; }
+@media (prefers-reduced-motion: no-preference) {
+  .enterprise-preview [data-story-beat] { transition: outline-color .24s ease; }
+}

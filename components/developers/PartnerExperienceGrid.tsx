@@ -17,7 +17,7 @@ const applications = [
     "Service networks",
     "Measurements → diagnostic check → conditional repair",
     "Try a shop case",
-    "/developers/workflows?workflow=service-shop&preview=diagnosis",
+    "/developers#ecosystem",
   ],
   [
     "Software platforms",

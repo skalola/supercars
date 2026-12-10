@@ -50,7 +50,7 @@ Content-Type: application/json
         <p>Render <code>data.recommendations</code> with its evidence and check <code>data.disposition</code>. When the result is <code>ABSTAIN</code>, keep any missing attributes visible and ask for the required service record.</p>
         <p>Sandbox intervals are synthetic. Production schedules must pass source rights and coverage checks. Mechanic diagnosis remains gated.</p>
       </details>
-      <div className="developer-workflow-nav"><Link href="/developers/workflows?workflow=service-shop">Preview Service Shop</Link><Link href="/developers/console?workflow=service-shop">Get a test key</Link></div>
+      <div className="developer-workflow-nav"><Link href="/developers#ecosystem">See the Service demo</Link><Link href="/developers/console?workflow=service-shop">Get a test key</Link></div>
     </section>
     <section className="developer-section" id="parts-usage">
       <h2>Parts Inquiries usage</h2>

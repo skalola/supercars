@@ -6,8 +6,8 @@ export function PlaygroundProfiles() {
       <summary>Other agent profiles</summary>
       <nav aria-label="Agent profiles">
         <Link href="/mechanic">Consumer mechanic</Link>
-        <Link href="/developers/workflows">Parts manufacturer sandbox</Link>
-        <Link href="/developers/workflows?workflow=service-shop">Service shop sandbox</Link>
+        <Link href="/developers/data">Parts catalog setup</Link>
+        <Link href="/developers#ecosystem">Service demonstration</Link>
         <Link href="/developers/pilots">Vehicle manufacturer pilot evaluation</Link>
       </nav>
     </details>

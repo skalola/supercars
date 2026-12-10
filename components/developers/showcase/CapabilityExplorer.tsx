@@ -31,8 +31,8 @@ export function DiagnosticCases({
           </details>
         )}
       </div>
-      <Link href="/developers/workflows?workflow=service-shop&preview=repair">
-        Explore conditional repair →
+      <Link href="/developers/playground?mode=pilot">
+        Explore the repair sandbox →
       </Link>
       <a href="/mechanic">Ask the consumer mechanic →</a>
     </div>
