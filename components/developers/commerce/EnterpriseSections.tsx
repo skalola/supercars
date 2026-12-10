@@ -7,10 +7,10 @@ import { fitmentFixture } from "@/app/developers/homepage-config";
 import { demoPadOffers, PadIllustration } from "./ProductReplay";
 
 const workflows = [
-  { id: "retailer", operation: "Resolve fitment", request: "Which front pads fit this 458?", label: "Parts retailers", systems: ["Vehicle record", "Catalog / PIM", "Fitment database", "Inventory & pricing"] },
-  { id: "service", operation: "Prepare repair work order", request: "Prepare the front brake job from this inspection.", label: "Service shops", systems: ["Technician inspection", "Parts catalog", "Work orders & scheduling", "Service records"] },
-  { id: "inventory", operation: "Assess inspection evidence", request: "What needs review before this 458 is listed?", label: "Dealers & manufacturers", systems: ["VIN & OEM specs", "Dealer inventory", "Maintenance & repairs", "Inspection & reconditioning"] },
-  { id: "platform", operation: "Evaluate next service", request: "What’s the next service for this vehicle?", label: "Automotive platforms", systems: ["Vehicle database", "Business APIs", "Parts catalog", "Service & commerce"] },
+  { id: "retailer", request: "Which front pads fit this 458?", label: "Parts retailers" },
+  { id: "service", request: "Prepare the front brake job from this inspection.", label: "Service shops" },
+  { id: "inventory", request: "What needs review before this 458 is listed?", label: "Dealers & manufacturers" },
+  { id: "platform", request: "What’s the next service for this vehicle?", label: "Automotive platforms" },
 ] as const;
 
 type IntegrationMode = "embedded" | "connected";
@@ -136,40 +136,24 @@ export function EnterpriseSolutions() {
     </div>;
 
   return <>
-    <DeveloperPageHeading eyebrow="Developer platform" title="Adaptive Automotive Intelligence" titleId="adaptive-intelligence-heading"
-      description={mode === "embedded"
-        ? "A standalone SupercarDash agent embedded in your app."
-        : "Structured results delivered directly to your existing agent."}>
+    <DeveloperPageHeading eyebrow="Developer platform" title="Adaptive Automotive Intelligence" titleId="adaptive-intelligence-heading">
       {integrationPicker}
     </DeveloperPageHeading>
     <div className="enterprise-integration enterprise-art">
-    <div role="group" aria-label="Enterprise audiences" className="enterprise-audience-picker">
-      {workflows.map(({ label }, index) => <button key={label} type="button" aria-pressed={index === selected}
-        aria-controls="enterprise-integration-flow" onClick={() => setSelected(index)}>{label}</button>)}
-    </div>
-    <label className="enterprise-mobile-chooser">
-      <span>Explore a workflow</span>
-      <select value={selected} aria-controls="enterprise-integration-flow" onChange={event => setSelected(Number(event.target.value))}>
-        {workflows.map(({ label, id }, index) => <option key={id} value={index}>{label}</option>)}
-      </select>
-    </label>
-    <div id="enterprise-integration-flow" className="enterprise-scene embedded-enterprise-scene" ref={scene} data-in-view={inView} data-scene={workflow.id} key={`${workflow.id}-${mode}`}
-      role="group" aria-label={`${workflow.label} integration example`}>
-      <div className="enterprise-scene-result"><Preview mode={mode} request={workflow.request} /></div>
-    </div>
-    <details className="enterprise-result-details">
-      <summary>How this result was produced</summary>
-      <div className="enterprise-result-trace">
-        <p><strong>Request</strong><br />{workflow.request}</p>
-        <p><strong>{mode === "connected" ? "Context from your agent" : "From your systems"}</strong><br />{workflow.systems.join(" · ")}</p>
-        <p><strong>SupercarDash Agent</strong><br />{workflow.operation}<br /><small>Authenticated API · Example integration</small></p>
-        {workflow.id === "service" && <p>Authorized completion can update the vehicle record.</p>}
+      <div role="group" aria-label="Enterprise audiences" className="enterprise-audience-picker">
+        {workflows.map(({ label }, index) => <button key={label} type="button" aria-pressed={index === selected}
+          aria-controls="enterprise-integration-flow" onClick={() => setSelected(index)}>{label}</button>)}
       </div>
-    </details>
-    <div className="home-actions">
-      <a className="home-button home-primary" href="/developers/console" data-cta="enterprise_api_access">Get API access</a>
-      <a className="home-button home-secondary" href="/developers/docs" data-cta="enterprise_documentation">View documentation</a>
-    </div>
+      <label className="enterprise-mobile-chooser">
+        <span>Explore a workflow</span>
+        <select value={selected} aria-controls="enterprise-integration-flow" onChange={event => setSelected(Number(event.target.value))}>
+          {workflows.map(({ label, id }, index) => <option key={id} value={index}>{label}</option>)}
+        </select>
+      </label>
+      <div id="enterprise-integration-flow" className="enterprise-scene embedded-enterprise-scene" ref={scene} data-in-view={inView} data-scene={workflow.id} key={`${workflow.id}-${mode}`}
+        role="group" aria-label={`${workflow.label} integration example`}>
+        <div className="enterprise-scene-result"><Preview mode={mode} request={workflow.request} /></div>
+      </div>
     </div>
   </>;
 }
