@@ -266,6 +266,35 @@ export function AgentConversation({ scene, embedded = false, visuals }: { scene:
   const { question, turns } = scenes[scene];
   const profile = playback.audience === "Vehicle owner" ? undefined : profiles[playback.audience];
   const step = position(playback, scene);
+  const viewport = useRef<HTMLDivElement>(null);
+  const touchY = useRef<number>(0);
+  const [following, setFollowing] = useState(true);
+
+  function latestMessage(behavior: ScrollBehavior) {
+    const view = viewport.current;
+    const message = view?.querySelector(".agent-transcript > li:last-child");
+    if (!view || !message) return;
+    const viewBounds = view.getBoundingClientRect();
+    const messageBounds = message.getBoundingClientRect();
+    const offset = messageBounds.height > view.clientHeight - 24
+      ? messageBounds.top - viewBounds.top - 10
+      : messageBounds.bottom - viewBounds.bottom + 12;
+    view.scrollTo({ top: Math.max(0, view.scrollTop + offset), behavior });
+  }
+
+  useEffect(() => {
+    if (!step || !following || playback.reduced) return;
+    const frame = window.requestAnimationFrame(() => latestMessage("smooth"));
+    return () => window.cancelAnimationFrame(frame);
+  }, [step, following, playback.reduced]);
+
+  function stopFollowing() {
+    if (!following) return;
+    const view = viewport.current;
+    view?.scrollTo({ top: view.scrollTop, behavior: "instant" });
+    setFollowing(false);
+  }
+
   return <div className="agent-replay-conversation" data-agent-playing={playback.active === scene}>
     <div className="agent-replay-heading">
       <strong>{embedded ? "Powered by SupercarDash" : "SupercarDash Agent"}</strong>
@@ -275,14 +304,40 @@ export function AgentConversation({ scene, embedded = false, visuals }: { scene:
       </button>}
     </div>
     {!playback.reduced && <span className="sr-only" aria-live="polite">{step > 0 ? turns[step - 1]?.text : ""}</span>}
-    <ol className="agent-transcript" aria-label="Agent conversation">
-      <li data-speaker="customer"><p>{profile?.questions[scene] ?? question}</p></li>
-      {turns.slice(0, step).map((turn, index) => <li key={`${scene}-${index}`} data-speaker={turn.speaker}>
-        <p>{turn.text}</p>
-        {turn.speaker === "assistant" && turn.visual && visuals[turn.visual] &&
-          <div className="agent-message-product" data-product={turn.visual}>{visuals[turn.visual]}</div>}
-      </li>)}
-    </ol>
+    <div className="agent-conversation-body">
+      <div className="agent-conversation-viewport" ref={viewport} role="region" aria-label="Scrollable conversation" tabIndex={0}
+        onWheel={event => { if (event.deltaY < 0) stopFollowing(); }}
+        onTouchStart={event => { touchY.current = event.touches[0]?.clientY ?? 0; }}
+        onTouchMove={event => {
+          const y = event.touches[0]?.clientY ?? 0;
+          if (y > touchY.current + 5) stopFollowing();
+          touchY.current = y;
+        }}
+        onPointerDown={event => {
+          const view = event.currentTarget;
+          if (event.target === view && event.clientX - view.getBoundingClientRect().left >= view.clientWidth) stopFollowing();
+        }}
+        onKeyDown={event => {
+          if (event.target === event.currentTarget && ["ArrowUp", "PageUp", "Home"].includes(event.key)) stopFollowing();
+        }}
+        onScroll={event => {
+          const view = event.currentTarget;
+          if (!following && view.scrollHeight - view.clientHeight - view.scrollTop < 24) setFollowing(true);
+        }}>
+        <ol className="agent-transcript" aria-label="Agent conversation">
+          <li data-speaker="customer"><p>{profile?.questions[scene] ?? question}</p></li>
+          {turns.slice(0, step).map((turn, index) => <li key={`${scene}-${index}`} data-speaker={turn.speaker}>
+            <p>{turn.text}</p>
+            {turn.speaker === "assistant" && turn.visual && visuals[turn.visual] &&
+              <div className="agent-message-product" data-product={turn.visual}>{visuals[turn.visual]}</div>}
+          </li>)}
+        </ol>
+      </div>
+      {!following && <button className="agent-jump-latest" type="button" onClick={() => {
+        setFollowing(true);
+        latestMessage(playback.reduced ? "instant" : "smooth");
+      }}>Jump to latest</button>}
+    </div>
   </div>;
 }
 
@@ -290,7 +345,7 @@ export function AgentProductScene({ scene, visuals }: { scene: Scene; visuals: C
   const { step } = useAgentScene(scene);
   return <SceneContext.Provider value={scene}>
     <div className="agent-product-scene" data-agent-scene={scene} data-agent-ready={step >= scenes[scene].turns.length}>
-      <AgentConversation scene={scene} visuals={visuals} />
+      <AgentConversation key={scene} scene={scene} visuals={visuals} />
     </div>
   </SceneContext.Provider>;
 }

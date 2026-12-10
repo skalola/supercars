@@ -290,6 +290,6 @@ export function EmbeddedAgentReplay({ scenario, setScenario }: { scenario: Clien
         <button key={scene} type="button" aria-pressed={scene === scenario} onClick={() => setScenario(scene)}>{clientScenes[scene]}</button>
       )}
     </div>
-    <AgentConversation scene={scene} embedded visuals={visuals} />
+    <AgentConversation key={scene} scene={scene} embedded visuals={visuals} />
   </div>;
 }

@@ -25,8 +25,9 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     const hero = page.locator("#overview");
     await expect(hero.getByText("Automotive intelligence through one conversation.")).toBeVisible();
     await expect(hero.getByRole("img", { name: "Red Ferrari 458 Italia" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Business Solutions", exact: true })).toBeVisible();
-    const audiences = page.locator("#pricing .lifecycle-audiences");
+    await expect(page.getByRole("heading", { name: "Adaptive Automotive Intelligence", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Business Solutions", exact: true })).toHaveCount(0);
+    const audiences = page.locator("#use-cases .lifecycle-audiences");
     await expect(audiences.getByRole("listitem")).toHaveCount(4);
     await expect(audiences).toContainText("Embed automotive intelligence into existing products.");
     await expect(hero.getByRole("tabpanel")).toHaveCount(1);
@@ -146,7 +147,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await page.goto("/developers#agent-integration");
     const access = page.locator("#api-integration").getByRole("link", { name: "Get API access" });
     await expect(page.getByRole("link", { name: "Get Free", exact: true })).toHaveAttribute("href", "https://supercardash.com/mechanic");
-    const api = page.getByRole("tabpanel");
+    const api = page.getByRole("region", { name: "Embedded enterprise agent demonstration" });
     await expect(api.getByRole("status")).toContainText("Sample basket prepared");
     await expect(api.getByRole("link", { name: "Review the parts basket" })).toHaveAttribute("href", "#verification");
     await api.getByRole("button", { name: "Service shop", exact: true }).click();
@@ -198,6 +199,45 @@ test("the agent autoplays in view and updates the sample outcome", async ({ page
   expect(writes).toEqual([]);
 });
 
+test("the fixed workspace follows playback without shifting surrounding sections", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/developers");
+  const panel = page.getByRole("tabpanel");
+  const tabs = page.getByRole("tablist", { name: "Agent experiences" });
+  const composer = panel.getByLabel("Demo input composer");
+  const viewport = panel.getByRole("region", { name: "Scrollable conversation" });
+
+  const dimensions = () => page.evaluate(() => {
+    const rect = (selector: string) => {
+      const { y, height, width } = document.querySelector(selector)!.getBoundingClientRect();
+      return [y + window.scrollY, height, width].map(Math.round);
+    };
+    return [rect(".unified-agent-shell"), rect(".unified-agent-nav"), rect(".full-agent-header"),
+      rect(".demo-agent-composer"), rect("#use-cases"), rect("#api-integration"), rect("#pricing")];
+  });
+  await expect(composer).toBeInViewport();
+  const initial = await dimensions();
+  await expect(panel).toContainText("Has anything been changed from the factory setup?");
+  expect(await dimensions()).toEqual(initial);
+
+  await tabs.getByRole("tab", { name: "Parts" }).click();
+  const startingScroll = await page.evaluate(() => window.scrollY);
+  await expect(panel.locator("[data-product=cart]")).toHaveCount(1);
+  expect(await dimensions()).toEqual(initial);
+  await expect.poll(() => viewport.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
+  await expect(panel.locator("[data-product=shops]")).toHaveCount(1);
+  expect(await dimensions()).toEqual(initial);
+  expect(await page.evaluate(() => window.scrollY)).toBe(startingScroll);
+
+  await viewport.hover();
+  await page.mouse.wheel(0, -1700);
+  await expect(panel.getByRole("button", { name: "Jump to latest" })).toBeVisible();
+  await expect.poll(() => viewport.evaluate(node => node.scrollTop)).toBeLessThan(120);
+  await panel.getByRole("button", { name: "Jump to latest" }).click();
+  await expect.poll(() => viewport.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
+  await expect(composer.getByRole("link", { name: "Open the live assistant" })).toHaveAttribute("href", "/developers/assistant");
+});
+
 test("developer pages share the homepage navigation and its actions", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 760 });
   const header = page.getByRole("banner");
@@ -245,14 +285,14 @@ test("developer pages share the homepage navigation and its actions", async ({ p
   await expect(activeLink).toHaveText("Pricing");
 });
 
-test("the seven workspace tabs switch one panel and support mobile keyboard navigation", async ({ page }) => {
+test("the six workspace tabs switch one panel and support mobile keyboard navigation", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const tabs = page.getByRole("tablist", { name: "Agent experiences" });
   const panel = page.getByRole("tabpanel");
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/developers#integration");
-  await expect(tabs).toHaveCSS("position", "sticky");
-  await expect(tabs.getByRole("tab")).toHaveText(["Vehicle", "Maintenance", "Repair", "Parts", "Booking", "History", "Integration"]);
+  await expect(tabs).toHaveCSS("position", "static");
+  await expect(tabs.getByRole("tab")).toHaveText(["Vehicle", "Maintenance", "Repair", "Parts", "Booking", "History"]);
   const shellWidth = (await page.locator(".unified-agent-shell").boundingBox())!.width;
   const panelWidth = (await panel.boundingBox())!.width;
   expect(panelWidth / shellWidth).toBeGreaterThan(.79);
@@ -267,10 +307,10 @@ test("the seven workspace tabs switch one panel and support mobile keyboard navi
   await expect(tabs.getByRole("tab", { name: "Parts" })).toHaveAttribute("aria-selected", "true");
   expect(await tabs.getByRole("tab").evaluateAll(buttons => buttons.every(button => button.scrollWidth <= button.clientWidth))).toBe(true);
   await tabs.getByRole("tab", { name: "Parts" }).press("End");
-  await expect(tabs.getByRole("tab", { name: "Integration" })).toBeFocused();
-  await expect(panel.getByRole("heading", { name: "The agent on your website." })).toBeVisible();
+  await expect(tabs.getByRole("tab", { name: "History" })).toBeFocused();
+  await expect(panel.getByRole("heading", { name: "Every service becomes part of the car." })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
-  await expect(page.getByRole("list", { name: "Agent conversation" })).toHaveCount(1);
+  await expect(panel.getByRole("list", { name: "Agent conversation" })).toHaveCount(1);
 });
 
 test("the main site and developer portal share a footer with links to the right host", async ({ page }) => {
