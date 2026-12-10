@@ -10,7 +10,8 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Every car. Every part. Every service.");
     await expect(page.locator(".site-header")).toBeHidden();
     const nav = page.getByRole("navigation", { name: "Developer platform" });
-    for (const label of ["Sandbox", "API", "Docs", "Pricing"]) {
+    if (width <= 1023) await page.getByRole("button", { name: "Developer menu" }).click();
+    for (const label of ["Intelligence", "Sandbox", "API", "Docs", "Pricing"]) {
       await expect(nav.getByRole("link", { name: label, exact: true })).toBeVisible();
     }
     await expect(nav.getByRole("link", { name: /^(Workflow|Guided pilot)$/ })).toHaveCount(0);
@@ -22,21 +23,11 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     const pilotBounds = (await header.getByRole("link", { name: "Try now" }).boundingBox())!;
     expect(signInBounds.x).toBeGreaterThanOrEqual(pilotBounds.x + pilotBounds.width);
 
-    const hero = page.locator("#overview");
-    await expect(hero.getByText("Automotive intelligence through one conversation.")).toBeVisible();
-    await expect(hero.getByRole("img", { name: "Red Ferrari 458 Italia" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Adaptive Automotive Intelligence", exact: true })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Business Solutions", exact: true })).toHaveCount(0);
-    await expect(hero.getByRole("tabpanel")).toHaveCount(1);
-
-    const workspace = page.getByRole("tabpanel");
-    const tabs = page.getByRole("tablist", { name: "Agent experiences" });
-    const chooseScenario = (label: string) => width <= 599
-      ? page.getByRole("combobox", { name: "Choose scenario" }).selectOption({ label })
-      : tabs.getByRole("tab", { name: label, exact: true }).click();
+    if (width <= 1023) await page.getByRole("button", { name: "Developer menu" }).press("Escape");
+    const workspace = page.getByRole("region", { name: "SupercarDash Agent workspace" });
     await expect(workspace.getByText(/I found the factory record/)).toBeVisible();
-    await expect(workspace.getByRole("button", { name: /conversation/ })).toHaveCount(0);
-    await chooseScenario("Vehicle");
+    await expect(workspace.getByRole("img", { name: "Red Ferrari 458 Italia" })).toBeVisible();
+    await expect(page.getByRole("tablist", { name: "Agent experiences" })).toHaveCount(0);
     await workspace.getByRole("button", { name: "Configuration", exact: true }).click();
 
     const configuration = page.getByRole("region", { name: "Vehicle configuration explorer" });
@@ -48,12 +39,40 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await configuration.getByRole("button", { name: "Engine-swapped vehicle" }).click();
     await expect(configuration).toContainText("Donor engine assembly");
 
-    await workspace.getByRole("link", { name: "Check maintenance" }).click();
+    await configuration.getByRole("button", { name: "Factory vehicle", exact: true }).click();
+    await workspace.getByRole("button", { name: "What maintenance is due?" }).click();
     await workspace.getByRole("button", { name: "Past service" }).click();
     await expect(workspace).toContainText("Filter replaced");
     await workspace.getByRole("button", { name: "Upcoming service" }).click();
     await expect(workspace).toContainText("Next Recommended Service");
-    await expect(workspace.getByRole("combobox", { name: "Business context" })).toHaveCount(0);
+    await workspace.getByRole("button", { name: "Build the brake repair report" }).click();
+    await expect(workspace.getByRole("list", { name: "Repair requirements" })).toContainText("4 × Front brake pads");
+    await workspace.getByRole("button", { name: "Find compatible parts" }).click();
+    await workspace.getByRole("button", { name: "Configuration unknown" }).click();
+    await expect(workspace).toContainText("Check the build record or ask the shop to identify the installed brake package before ordering.");
+    await workspace.getByRole("button", { name: "Steel conversion" }).click();
+    await expect(workspace).toContainText("Supplier application required for the conversion.");
+    await workspace.getByRole("button", { name: "Factory brakes" }).click();
+    await workspace.getByRole("button", { name: "Select Aftermarket example" }).click();
+    const selectedOffer = workspace.locator(".reply-offer-card[data-selected=true]");
+    await expect(selectedOffer).toContainText("Cornerline Motorsport Supply");
+    await selectedOffer.getByRole("button", { name: "Add to draft cart" }).click();
+    await expect(workspace.getByRole("list", { name: "Cart items" })).toContainText("$298.00");
+    await workspace.getByRole("link", { name: "Find a service shop" }).click();
+    await workspace.getByRole("button", { name: "Saturday 9" }).click();
+    const appointmentTimes = workspace.getByRole("group", { name: "Appointment times, Eastern time" });
+    await appointmentTimes.getByRole("button", { name: "11:30 a.m.", exact: true }).click();
+    await workspace.getByRole("button", { name: "Review appointment" }).click();
+    await expect(workspace.locator("[data-product=booking]")).toContainText("Saturday, January 9, 2027 · 11:30 a.m. ET");
+    await expect(workspace).toContainText("No request sent.");
+    await workspace.getByRole("button", { name: "Show the vehicle history" }).click();
+    await expect(workspace.locator(".chat-workspace-turn")).toHaveCount(6);
+    await expect(workspace).toContainText("technician sign-off");
+
+    if (width <= 1023) await page.getByRole("button", { name: "Developer menu" }).click();
+    await nav.getByRole("link", { name: "Intelligence", exact: true }).click();
+    await expect(page).toHaveURL(/\/developers\/intelligence$/);
+    await expect(page.getByRole("heading", { name: "Adaptive Automotive Intelligence", exact: true })).toBeVisible();
     const audiences = page.getByRole("group", { name: "Enterprise audiences" });
     for (const [label, outcome] of [
       ["Parts retailers", "Draft cart"],
@@ -74,45 +93,6 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
       await expect(workflow).toContainText(outcome);
       await page.getByRole("button", { name: "Embedded in your app" }).click();
     }
-
-    await chooseScenario("Parts");
-    await workspace.getByRole("button", { name: "Factory brakes" }).click();
-    await chooseScenario("Repair");
-    await expect(workspace.getByRole("list", { name: "Repair requirements" })).toContainText("4 × Front brake pads");
-    await workspace.getByRole("link", { name: "Book service" }).click();
-    await expect(workspace).toContainText("SCD-458-BR01");
-    await chooseScenario("Parts");
-    await workspace.getByRole("button", { name: "Configuration unknown" }).click();
-    await expect(workspace.getByText("Check the build record or ask the shop to identify the installed brake package before ordering.", { exact: true })).toBeVisible();
-    await workspace.getByRole("button", { name: "Steel conversion" }).click();
-    await expect(workspace.getByText("Supplier application required for the conversion.")).toBeVisible();
-    await chooseScenario("Service");
-    await expect(workspace).not.toContainText("$958.00");
-    await expect(workspace).toContainText("I can’t use an unverified basket for the quote.");
-    await chooseScenario("Parts");
-    await workspace.getByRole("button", { name: "Factory brakes" }).click();
-    await expect(workspace.getByText("Apex Heritage Parts", { exact: true })).toBeVisible();
-    await expect(workspace.getByText("Cornerline Motorsport Supply", { exact: true })).toBeVisible();
-    await workspace.getByRole("button", { name: "Select Aftermarket example" }).click();
-    const selectedOffer = workspace.locator(".reply-offer-card[data-selected=true]");
-    await expect(selectedOffer).toContainText("Cornerline Motorsport Supply");
-    await expect(workspace.getByRole("button", { name: "Add to draft cart" })).toHaveCount(1);
-    await selectedOffer.getByRole("button", { name: "Add to draft cart" }).click();
-    const cart = workspace.getByRole("list", { name: "Cart items" });
-    expect(await cart.locator("li > strong").evaluateAll(lines => lines.reduce((sum, line) => sum + Number(line.textContent?.replace(/[^0-9.]/g, "")), 0))).toBe(298);
-    await workspace.getByRole("link", { name: "Find a service shop" }).click();
-    await expect(workspace).toContainText("SCD-458-BR01");
-    await workspace.getByRole("button", { name: "Saturday 9" }).click();
-    const appointmentTimes = workspace.getByRole("group", { name: "Appointment times, Eastern time" });
-    await expect(appointmentTimes.getByRole("button")).toHaveText(["9:00 a.m.", "11:30 a.m."]);
-    await appointmentTimes.getByRole("button", { name: "11:30 a.m.", exact: true }).click();
-    await expect(workspace.getByRole("combobox")).toHaveCount(0);
-    await workspace.getByRole("button", { name: "Review appointment" }).click();
-    await expect(workspace.locator("[data-product=booking]")).toContainText("Saturday, January 9, 2027 · 11:30 a.m. ET");
-    await expect(workspace).toContainText("$298.00 draft parts subtotal");
-    await expect(workspace).toContainText("No request sent.");
-    await chooseScenario("History");
-    await expect(workspace).toContainText("technician sign-off");
 
     await page.goto("/developers/playground?mode=pilot");
     const pilot = page.locator(".guided-pilot");
@@ -172,14 +152,11 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(demo.locator(".play-output")).toContainText("Draft cart · DEMO-458-PAD-A");
 
     await page.goto("/developers#agent-integration");
-    await expect(page.locator(".agent-replay-conversation")).toHaveCount(1);
-    await expect(page.getByRole("heading", { name: "Your business. Our intelligence." })).toHaveCount(0);
-    await expect(page.locator("#agent-integration")).toBeInViewport();
+    await expect(page).toHaveURL(/\/developers\/intelligence#agent-integration$/);
+    await expect(page.locator("#enterprise-integration-flow")).toBeVisible();
+    await page.goto("/developers#pricing");
+    await expect(page).toHaveURL(/\/developers\/pricing#pricing$/);
     await expect(page.getByRole("link", { name: "Get Free", exact: true })).toHaveAttribute("href", "https://supercardash.com/mechanic");
-    const developerNav = page.getByRole("navigation", { name: "Developer platform" });
-    await expect(developerNav.getByRole("link", { name: "API", exact: true })).toHaveAttribute("href", "/developers/playground?mode=api");
-    await expect(developerNav.getByRole("link", { name: "Docs", exact: true })).toHaveAttribute("href", "/developers/docs");
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
     await page.goto("/developers");
     await page.screenshot({ path: info.outputPath("commerce-homepage.png"), fullPage: true });
   });
@@ -192,13 +169,12 @@ test("the agent autoplays in view and updates the sample outcome", async ({ page
     if (new URL(request.url()).pathname.startsWith("/api/v1/") || !["GET", "HEAD"].includes(request.method())) writes.push(request.url());
   });
   await page.goto("/developers#integration");
-  const tabs = page.getByRole("tablist", { name: "Agent experiences" });
-  const workspace = page.getByRole("tabpanel");
+  const workspace = page.getByRole("region", { name: "SupercarDash Agent workspace" });
   const active = page.locator('[data-agent-playing="true"]');
   const firstPrompt = workspace.locator('[data-speaker="customer"] .agent-turn-content').first();
   const promptRight = () => firstPrompt.evaluate(node => node.getBoundingClientRect().right);
   const openingRight = await promptRight();
-  expect(await workspace.getByRole("region", { name: "Scrollable conversation" }).evaluate(node => node.scrollTop)).toBe(0);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
   await expect(workspace.locator(active)).toHaveCount(1);
   await workspace.getByRole("button", { name: "Pause messages" }).click();
   await expect(workspace.getByRole("button", { name: "Resume messages" })).toBeVisible();
@@ -210,69 +186,40 @@ test("the agent autoplays in view and updates the sample outcome", async ({ page
   await expect(thread.locator(":scope > li").nth(2)).toContainText("Has anything been changed");
   await expect(thread.locator(":scope > li[data-speaker=assistant] [data-product=configuration]")).toHaveCount(1);
   await expect(workspace.getByRole("button", { name: /Replay conversation|Play conversation|Pause messages/ })).toHaveCount(0);
-  await tabs.getByRole("tab", { name: "History" }).click();
+  await workspace.getByRole("link", { name: "View service history" }).click();
   await expect(workspace).toContainText("Configuration record updated");
-  await tabs.getByRole("tab", { name: "Vehicle" }).click();
-  await expect(thread.locator(":scope > li")).toHaveCount(4);
-  await expect(workspace.locator(active)).toHaveCount(0);
-  await expect.poll(() => workspace.getByRole("region", { name: "Scrollable conversation" }).evaluate(node => node.scrollTop)).toBe(0);
+  await expect(thread).toHaveCount(2);
   await page.goto("/developers?sample=direct#ecosystem");
-  await expect(tabs.getByRole("tab", { name: "Service" })).toHaveAttribute("aria-selected", "true");
+  await expect(workspace.getByRole("region", { name: "Service", exact: true })).toBeVisible();
   await workspace.getByRole("button", { name: "Review appointment" }).click();
   await expect(workspace).toContainText("No request sent.");
   expect(await active.count()).toBeLessThanOrEqual(1);
   expect(writes).toEqual([]);
 });
 
-test("the fixed workspace follows playback without shifting surrounding sections", async ({ page }) => {
+test("the fixed workspace follows playback without scrolling the landing page", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/developers");
-  const panel = page.getByRole("tabpanel");
-  const tabs = page.getByRole("tablist", { name: "Agent experiences" });
-  const composer = panel.locator(".demo-agent-composer");
-  const viewport = panel.getByRole("region", { name: "Scrollable conversation" });
-
-  const dimensions = () => page.evaluate(() => {
-    const rect = (selector: string) => {
-      const { y, height, width } = document.querySelector(selector)!.getBoundingClientRect();
-      return [y + window.scrollY, height, width].map(Math.round);
-    };
-    return [rect(".unified-agent-shell"), rect(".unified-agent-nav"), rect(".full-agent-header"),
-      rect(".demo-agent-composer"), rect("#use-cases"), rect("#pricing")];
-  });
-  await expect(composer).toBeInViewport();
-  const initial = await dimensions();
-  await expect(panel).toContainText("Has anything been changed from the factory setup?");
-  expect(await dimensions()).toEqual(initial);
-
-  await tabs.getByRole("tab", { name: "Parts" }).click();
-  const startingScroll = await page.evaluate(() => window.scrollY);
-  await panel.getByRole("button", { name: "Factory brakes" }).click();
-  await panel.getByRole("button", { name: "Add to draft cart" }).click();
-  await expect(panel.locator("[data-product=cart]")).toHaveCount(1);
-  expect(await dimensions()).toEqual(initial);
+  await page.goto("/developers#verification");
+  const workspace = page.getByRole("region", { name: "SupercarDash Agent workspace" });
+  const next = workspace.getByRole("button", { name: "Find a service appointment" });
+  const viewport = workspace.getByRole("region", { name: "Scrollable conversation" });
+  const before = await next.boundingBox();
+  await workspace.getByRole("button", { name: "Factory brakes" }).click();
+  await workspace.getByRole("button", { name: "Add to draft cart" }).click();
+  await expect(workspace.locator("[data-product=cart]")).toHaveCount(1);
   await expect.poll(() => viewport.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
-  expect(await dimensions()).toEqual(initial);
-  expect(await page.evaluate(() => window.scrollY)).toBe(startingScroll);
-
-  await viewport.hover();
-  await page.mouse.wheel(0, -1700);
-  await expect(panel.getByRole("button", { name: "Jump to latest" })).toBeVisible();
-  await expect.poll(() => viewport.evaluate(node => node.scrollTop)).toBeLessThan(120);
-  await panel.getByRole("button", { name: "Jump to latest" }).click();
-  await expect.poll(() => viewport.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
-  await expect(composer.locator("input, textarea, button, a, [contenteditable]")).toHaveCount(0);
-  await expect(composer).toHaveAttribute("aria-hidden", "true");
+  expect(await next.boundingBox()).toEqual(before);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(900);
 });
 
 test.describe("touch conversation workspace", () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
 
-  test("the customer aligns right and tapping the composer cannot activate a keyboard", async ({ page }) => {
+  test("the customer aligns right and the action advances without opening a keyboard", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/developers");
-    const panel = page.getByRole("tabpanel");
-    const thread = panel.getByRole("list", { name: "Agent conversation" });
+    const workspace = page.getByRole("region", { name: "SupercarDash Agent workspace" });
+    const thread = workspace.getByRole("list", { name: "Agent conversation" });
     const customer = thread.locator(":scope > li[data-speaker=customer]").first();
     const agent = thread.locator(":scope > li[data-speaker=assistant]").first();
     await expect(agent.locator("[data-product=passport]")).toBeVisible();
@@ -280,34 +227,32 @@ test.describe("touch conversation workspace", () => {
     const agentBox = (await agent.boundingBox())!;
     expect(customerBox.x).toBeGreaterThan(agentBox.x);
     expect(Math.abs(customerBox.x + customerBox.width - agentBox.x - agentBox.width)).toBeLessThan(1);
-    await expect(panel.getByText("Product demonstration", { exact: true })).toHaveCount(1);
-    await expect(panel.getByRole("textbox")).toHaveCount(0);
-    const composer = panel.locator(".demo-agent-composer");
-    await expect(composer).toBeInViewport();
-    await expect(composer).toHaveAttribute("aria-hidden", "true");
-    const box = (await composer.boundingBox())!;
     const before = await page.evaluate(() => window.visualViewport?.height);
-    await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+    await workspace.getByRole("button", { name: "What maintenance is due?" }).tap();
+    await expect(workspace.getByText("Next Recommended Service")).toBeVisible();
     expect(await page.evaluate(() => document.activeElement?.matches("input, textarea, [contenteditable]"))).toBe(false);
     expect(await page.evaluate(() => window.visualViewport?.height)).toBe(before);
-    await expect(page.getByRole("navigation", { name: "Developer platform" }).getByRole("link", { name: "Sandbox" })).toHaveAttribute("href", "/developers/assistant");
   });
 });
 
-test("developer pages share the homepage navigation and its actions", async ({ page }) => {
+test("developer pages share a slim mobile header and keyboard-accessible links", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 760 });
   const header = page.getByRole("banner");
+  const toggle = header.getByRole("button", { name: "Developer menu" });
   const mainNav = header.getByRole("navigation", { name: "Developer platform" });
   const activeLink = mainNav.locator("a[aria-current]");
-  const signIn = header.getByRole("link", { name: "Sign in", exact: true });
 
   for (const [path, selected] of [
-    ["", null], ["/assistant", "Sandbox"], ["/playground?mode=api", "API"], ["/console", null], ["/docs", "Docs"],
+    ["", null], ["/assistant", "Sandbox"], ["/playground?mode=api", "API"], ["/docs", "Docs"],
+    ["/intelligence", "Intelligence"], ["/pricing", "Pricing"],
   ] as const) {
     await page.goto(`/developers${path}`);
     await expect(header).toHaveCount(1);
-    await expect(header).toHaveCSS("position", "sticky");
-    await expect(mainNav.getByRole("link")).toHaveText(["Sandbox", "API", "Docs", "Pricing"]);
+    await expect(mainNav).toBeHidden();
+    expect((await header.boundingBox())!.height).toBeLessThan(64);
+    await toggle.press("Enter");
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await expect(mainNav.getByRole("link")).toHaveText(["Intelligence", "Sandbox", "API", "Docs", "Pricing"]);
     if (selected) {
       await expect(activeLink).toHaveText(selected);
       await expect(activeLink).toHaveCSS("background-color", "rgb(200, 34, 56)");
@@ -315,73 +260,39 @@ test("developer pages share the homepage navigation and its actions", async ({ p
     } else {
       await expect(activeLink).toHaveCount(0);
     }
-    await expect(header.getByRole("link", { name: "SupercarDash main site" })).toHaveAttribute("href", "https://supercardash.com");
-    await expect(header.getByRole("link", { name: "SupercarDash Developers", exact: true })).toHaveAttribute("href", "/developers");
-    await expect(signIn).toHaveAttribute("href", `/login?${new URLSearchParams({ returnTo: `/developers${path}` })}`);
-    const signInBounds = (await signIn.boundingBox())!;
-    const pilotBounds = (await header.getByRole("link", { name: "Try now" }).boundingBox())!;
-    expect(signInBounds.x).toBeGreaterThanOrEqual(pilotBounds.x + pilotBounds.width);
-    expect(signInBounds.x + signInBounds.width).toBeLessThanOrEqual(320);
+    await expect(header.getByRole("link", { name: "Sign in", exact: true })).toHaveAttribute("href", `/login?${new URLSearchParams({ returnTo: `/developers${path}` })}`);
+    await mainNav.getByRole("link", { name: "Docs" }).press("Escape");
+    await expect(toggle).toBeFocused();
+    await expect(mainNav).toBeHidden();
   }
-
   await header.getByRole("link", { name: "Skip to content" }).press("Enter");
   await expect(page.locator("#developer-content")).toBeFocused();
-  await header.getByRole("link", { name: "Try now" }).click();
-  await expect(page).toHaveURL(/\/developers\/playground\?mode=pilot$/);
-  await expect(page.getByRole("heading", { name: "Follow one vehicle from record to outcome." })).toBeInViewport();
-  await mainNav.getByRole("link", { name: "Pricing" }).click();
-  await expect(page).toHaveURL(/\/developers#pricing$/);
-  await expect(page.locator("#pricing").getByRole("heading", { name: "Free", exact: true })).toBeInViewport();
-  await expect(activeLink).toHaveText("Pricing");
-  await expect(activeLink).toHaveCSS("background-color", "rgb(200, 34, 56)");
-  await expect(activeLink).toHaveCSS("color", "rgb(255, 255, 255)");
-  await page.getByRole("contentinfo").getByRole("link", { name: "Vehicle configuration" }).click();
-  await expect(activeLink).toHaveCount(0);
-  await page.goBack();
-  await expect(activeLink).toHaveText("Pricing");
 });
 
-test("the six workspace tabs switch one panel and support mobile keyboard navigation", async ({ page }) => {
+test("chat steps accumulate in one transcript and restart by keyboard", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  const tabs = page.getByRole("tablist", { name: "Agent experiences" });
-  const panel = page.getByRole("tabpanel");
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/developers#integration");
-  await expect(tabs).toHaveCSS("position", "static");
-  await expect(tabs.getByRole("tab")).toHaveText(["Vehicle", "Maintenance", "Repair", "Parts", "Service", "History"]);
-  const shellWidth = (await page.locator(".unified-agent-shell").boundingBox())!.width;
-  const panelWidth = (await panel.boundingBox())!.width;
-  expect(panelWidth / shellWidth).toBeGreaterThan(.79);
-  expect(panelWidth / shellWidth).toBeLessThan(.86);
-  await tabs.getByRole("tab", { name: "Maintenance" }).click();
-  await expect(page).toHaveURL(/#capabilities$/);
-  await expect(panel.getByRole("heading", { name: "Turn vehicle history into service opportunities." })).toBeVisible();
-  await page.goBack();
-  await expect(tabs.getByRole("tab", { name: "Vehicle" })).toHaveAttribute("aria-selected", "true");
   await page.setViewportSize({ width: 320, height: 760 });
   await page.goto("/developers#job-basket");
-  const selector = page.getByRole("combobox", { name: "Choose scenario" });
-  await expect(selector.locator("option:checked")).toHaveText("Parts");
-  await expect(selector.getByRole("option")).toHaveText(["Vehicle", "Maintenance", "Repair", "Parts", "Service", "History"]);
-  const composerBox = (await panel.locator(".demo-agent-composer").boundingBox())!;
-  const workspaceBox = (await page.locator(".unified-agent-shell").boundingBox())!;
-  expect(Math.abs(composerBox.y + composerBox.height - workspaceBox.y - workspaceBox.height)).toBeLessThanOrEqual(1);
-  await expect(tabs).toHaveCount(0);
-  await selector.focus();
-  await expect(selector).toBeFocused();
-  await selector.selectOption({ label: "History" });
-  await expect(page).toHaveURL(/#brain$/);
-  await expect(panel.getByRole("heading", { name: "Every service becomes part of the car." })).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
-  await expect(panel.getByRole("list", { name: "Agent conversation" })).toHaveCount(1);
+  const workspace = page.getByRole("region", { name: "SupercarDash Agent workspace" });
+  await expect(workspace.locator('[data-current-turn="true"]')).toHaveAttribute("aria-label", "Parts");
+  await workspace.getByRole("button", { name: "Find a service appointment" }).press("Enter");
+  await expect(workspace.locator('[data-current-turn="true"]')).toBeFocused();
+  await expect(workspace.getByRole("list", { name: "Agent conversation" })).toHaveCount(2);
+  await workspace.getByRole("button", { name: "Show the vehicle history" }).press("Enter");
+  await workspace.getByRole("button", { name: "Start over" }).press("Enter");
+  await expect(workspace.getByRole("list", { name: "Agent conversation" })).toHaveCount(1);
+  await expect(workspace).toContainText("What do you know about my Ferrari?");
+  expect(await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight])).toEqual([320, 760]);
 });
 
 test("the main site and developer portal share a footer with links to the right host", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/developers");
   const footer = page.getByRole("contentinfo");
+  await expect(footer).toHaveCount(0);
+  await page.goto("/developers/intelligence");
   const links = footer.getByRole("navigation", { name: "Footer", exact: true });
-  await expect(links.getByRole("link", { name: "Vehicle configuration" })).toHaveAttribute("href", "#product");
+  await expect(links.getByRole("link", { name: "Vehicle configuration" })).toHaveAttribute("href", "/developers#product");
   await expect(links.getByRole("link", { name: "Email our team" })).toHaveAttribute("href", "mailto:hello@supercardash.com");
   await expect(links.getByRole("link", { name: "SupercarDash", exact: true })).toHaveAttribute("href", "https://supercardash.com/about");
   const homeLinks = await links.getByRole("link").allTextContents();
@@ -401,7 +312,7 @@ test("the main site and developer portal share a footer with links to the right 
 
   await links.getByRole("link", { name: "Vehicle configuration" }).click();
   await expect(page).toHaveURL(/\/developers#product$/);
-  await expect(page.getByRole("combobox", { name: "Choose scenario" }).locator("option:checked")).toHaveText("Vehicle");
+  await expect(page.getByRole("region", { name: "Vehicle", exact: true })).toBeVisible();
 
   await page.goto("/");
   await expect(footer).toHaveCount(1);
@@ -428,6 +339,8 @@ test("the main site and developer portal share a footer with links to the right 
 test("an existing account can resume a developer deep link without signing in again", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 760 });
   await page.goto("/developers");
+  const developerMenu = page.getByRole("button", { name: "Developer menu" });
+  await developerMenu.click();
   await page.locator(".home-account").getByRole("link", { name: "Sign in", exact: true }).click();
   await expect(page).toHaveURL(/\/login\?returnTo=%2Fdevelopers$/);
   await expect(page.getByRole("button", { name: "Continue with Google" })).toBeVisible();
@@ -436,6 +349,7 @@ test("an existing account can resume a developer deep link without signing in ag
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await expect(page).toHaveURL(/\/developers$/);
 
+  await developerMenu.click();
   const account = page.locator(".home-account");
   await expect(account.getByRole("link", { name: "Sign in", exact: true })).toHaveCount(0);
   const menuToggle = account.getByRole("button", { name: "Open account menu" });
@@ -454,17 +368,21 @@ test("an existing account can resume a developer deep link without signing in ag
   await expect(page).toHaveURL(/\/developers\/console\?workflow=service-shop$/);
   await expect(page.getByRole("heading", { name: "Service Shop test key" })).toBeVisible();
 
-  await page.goto("/developers#pricing");
-  await page.locator("#pricing").getByRole("link", { name: "try the API sandbox" }).click();
+  await page.goto("/developers/plans?plan=good");
   await expect(page.getByRole("button", { name: "Open my pilot workspace" })).toBeVisible();
 
+  await developerMenu.click();
   await page.locator(".home-menu").getByRole("link", { name: "Sandbox", exact: true }).click();
   await expect(page).toHaveURL(/\/developers\/assistant$/);
   const sandboxHeader = page.locator(".home-header");
+  await developerMenu.click();
   await expect(sandboxHeader.getByRole("link", { name: "Sandbox", exact: true })).toHaveAttribute("aria-current", "page");
   await sandboxHeader.getByRole("button", { name: "Open account menu" }).click();
   await sandboxHeader.getByRole("menuitem", { name: "Log out", exact: true }).click();
-  await expect(sandboxHeader.getByRole("link", { name: "Sign in", exact: true })).toBeVisible();
+  const signedOutLink = sandboxHeader.getByRole("link", { name: "Sign in", exact: true, includeHidden: true });
+  await expect(signedOutLink).toHaveCount(1);
+  if (await developerMenu.getAttribute("aria-expanded") === "false") await developerMenu.click();
+  await expect(signedOutLink).toBeVisible();
   await expect(page).toHaveURL(/\/developers\/assistant$/);
 });
 
@@ -633,7 +551,7 @@ test("an enterprise pilot signup opens a workspace with private usage and plan c
     await expect(plans.getByText(/GPT-OSS|USD \/ year/)).toHaveCount(0);
     await plans.getByRole("button", { name: "Get Better" }).click();
     await expect(plans.getByRole("alert")).toHaveText("Online checkout is currently unavailable.");
-    await expect(page).toHaveURL(/\/developers#pricing$/);
+    await expect(page).toHaveURL(/\/developers\/pricing$/);
     await plans.getByRole("dialog", { name: "Checkout unavailable" }).getByRole("button", { name: "Close" }).click();
     await page.goto("/developers?plan=good#enterprise-signup");
     await page.getByRole("link", { name: "Create an account", exact: true }).click();

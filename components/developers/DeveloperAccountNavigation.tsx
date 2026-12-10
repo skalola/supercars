@@ -15,7 +15,7 @@ function getAccountOrigin() {
   return isDeveloperHostname(hostname) ? SITE_URL : "";
 }
 
-export function DeveloperAccountNavigation({ returnPath }: { returnPath: string }) {
+export function DeveloperAccountNavigation({ returnPath, onNavigate }: { returnPath: string; onNavigate?: () => void }) {
   const session = useNavigationSession();
   const origin = useSyncExternalStore(subscribeToLocation, getAccountOrigin, () => SITE_URL);
   const resolveSharedHref = (path: string) => origin + path;
@@ -27,6 +27,7 @@ export function DeveloperAccountNavigation({ returnPath }: { returnPath: string 
           key={session.userId ?? "signed-out"}
           {...session}
           resolveSharedHref={resolveSharedHref}
+          onNavigate={onNavigate}
           developer={{
             signInHref: resolveSharedHref(loginHref(returnPath)),
             workspaceHref: "/developers/console",

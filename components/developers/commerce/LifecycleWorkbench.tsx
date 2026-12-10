@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { AgentPlayback, AgentProductScene } from "./AgentConversation";
 import {
   BookingAgentScene, HistoryReplay, MaintenanceReplay, PartsAgentScene,
@@ -8,21 +8,27 @@ import {
 } from "./ProductReplay";
 
 const experiences = [
-  { label: "Vehicle", id: "product", title: "Know the car beyond the VIN." },
-  { label: "Maintenance", id: "capabilities", title: "Turn vehicle history into service opportunities." },
-  { label: "Repair", id: "repair", title: "Understand the complete repair." },
-  { label: "Parts", id: "verification", title: "Find the right parts. Build the complete cart." },
-  { label: "Service", id: "ecosystem", title: "From conversation to service bay." },
-  { label: "History", id: "brain", title: "Every service becomes part of the car." },
+  { id: "product", label: "Vehicle", next: "What maintenance is due?" },
+  { id: "capabilities", label: "Maintenance", next: "Build the brake repair report" },
+  { id: "repair", label: "Repair", next: "Find compatible parts" },
+  { id: "verification", label: "Parts", next: "Find a service appointment" },
+  { id: "ecosystem", label: "Service", next: "Show the vehicle history" },
+  { id: "brain", label: "History", next: "Start over" },
 ] as const;
 
 const aliases: Record<string, string> = { integration: "product", configuration: "product", "service-integration": "capabilities", adaptive: "verification", "job-basket": "verification" };
 
 function readExperience(hash: string) {
   const id = hash.slice(1);
-  const index = experiences.findIndex(item => item.id === (aliases[id] ?? id));
-  return index < 0 ? 0 : index;
+  return experiences.findIndex(item => item.id === (aliases[id] ?? id));
 }
+
+const movedPages: Record<string, string> = {
+  pricing: "pricing", "enterprise-plans": "pricing", "enterprise-signup": "pricing",
+  "use-cases": "intelligence", "adaptive-intelligence": "intelligence", "api-integration": "intelligence",
+  "agent-integration": "intelligence", pilot: "intelligence", benchmarks: "intelligence",
+  "enterprise-trust": "intelligence", "model-card": "intelligence",
+};
 
 const panels = [
   <AgentProductScene key="vehicle" scene="vehicle" visuals={{ passport: <VehiclePassportReplay />, configuration: <VehicleConfigurationReplay /> }} />,
@@ -34,85 +40,91 @@ const panels = [
 ];
 
 export function UnifiedAgentWorkspace() {
-  const [selected, setSelected] = useState(0);
-  const panel = experiences[selected];
+  const [journey, setJourney] = useState([0]);
+  const [run, setRun] = useState(0);
+  const selected = journey.at(-1) ?? 0;
+  const transcript = useRef<HTMLDivElement>(null);
+  const latest = useRef<HTMLElement>(null);
+  const shouldFocus = useRef(false);
 
   useEffect(() => {
     function synchronize() {
       const hash = window.location.hash;
-      setSelected(readExperience(hash));
+      const movedPage = movedPages[hash.slice(1)];
+      if (movedPage) {
+        const base = window.location.pathname.startsWith("/developers") ? "/developers" : "";
+        window.location.replace(`${base}/${movedPage}${hash}`);
+        return;
+      }
+      const index = Math.max(0, readExperience(hash));
+      setJourney(current => current.at(-1) === index ? current : [index]);
     }
     synchronize();
     window.addEventListener("hashchange", synchronize);
-    window.addEventListener("popstate", synchronize);
-    return () => {
-      window.removeEventListener("hashchange", synchronize);
-      window.removeEventListener("popstate", synchronize);
-    };
+    return () => window.removeEventListener("hashchange", synchronize);
   }, []);
 
   useEffect(() => {
-    const button = document.getElementById(`agent-tab-${selected}`);
-    const rail = button?.parentElement;
-    if (!button || !rail || rail.scrollWidth <= rail.clientWidth) return;
-    const tabBounds = button.getBoundingClientRect();
-    const railBounds = rail.getBoundingClientRect();
-    if (tabBounds.right > railBounds.right) rail.scrollLeft += tabBounds.right - railBounds.right + 8;
-    else if (tabBounds.left < railBounds.left) rail.scrollLeft -= railBounds.left - tabBounds.left + 8;
-  }, [selected]);
+    const view = transcript.current;
+    const entry = latest.current;
+    if (!view || !entry) return;
+    view.scrollTop += entry.getBoundingClientRect().top - view.getBoundingClientRect().top;
+    if (shouldFocus.current) {
+      entry.focus({ preventScroll: true });
+      shouldFocus.current = false;
+    }
+  }, [journey, run]);
 
-  function select(index: number, hash = `#${experiences[index].id}`) {
+  function advance(index: number) {
     if (index === selected) return;
-    window.history.pushState(null, "", hash);
-    setSelected(index);
+    shouldFocus.current = true;
+    setJourney(current => {
+      const existing = current.indexOf(index);
+      return existing >= 0 ? current.slice(0, existing + 1) : [...current, index];
+    });
   }
 
-  function handleKeys(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-    const keys = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"];
-    if (!keys.includes(event.key)) return;
-    event.preventDefault();
-    const next = event.key === "Home" ? 0 : event.key === "End" ? experiences.length - 1
-      : (index + (event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 1) + experiences.length) % experiences.length;
-    select(next);
-    document.getElementById(`agent-tab-${next}`)?.focus({ preventScroll: true });
+  function continueJourney() {
+    if (selected < experiences.length - 1) {
+      advance(selected + 1);
+      return;
+    }
+    window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    shouldFocus.current = true;
+    setJourney([0]);
+    setRun(current => current + 1);
   }
 
-  function followResult(event: MouseEvent<HTMLElement>) {
+  function followResult(event: MouseEvent<HTMLDivElement>) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     const href = (event.target as HTMLElement).closest("a")?.getAttribute("href");
-    if (!href?.startsWith("#") || (!experiences.some(item => `#${item.id}` === href) && !Object.hasOwn(aliases, href.slice(1)))) return;
+    if (!href?.startsWith("#")) return;
+    const index = readExperience(href);
+    if (index < 0) return;
     event.preventDefault();
-    select(readExperience(href), href);
-    document.getElementById("agent-tabpanel")?.focus({ preventScroll: true });
+    advance(index);
   }
 
-  return <div className="home-container unified-agent-section" role="region" aria-label="SupercarDash Agent workspace">
-    {experiences.map(({ id }) => <span key={id} id={id} className="home-anchor unified-agent-anchor" />)}
-    {Object.keys(aliases).map(id => <span key={id} id={id} className="home-anchor unified-agent-anchor" />)}
-    <div className="unified-agent-shell" style={{ visibility: "var(--agent-workspace-visibility, hidden)" as CSSProperties["visibility"] }} onClick={followResult}>
-      <div className="mobile-agent-controls">
-        <select aria-label="Choose scenario" value={selected} onChange={event => select(Number(event.target.value))}>
-          {experiences.map(({ label }, index) => <option key={label} value={index}>{label}</option>)}
-        </select>
-        <span>Product demonstration</span>
-      </div>
-      <div className="unified-agent-nav" role="tablist" aria-label="Agent experiences">
-        {experiences.map(({ label }, index) => <button type="button" key={label} id={`agent-tab-${index}`}
-          role="tab" aria-controls="agent-tabpanel" aria-selected={selected === index} tabIndex={selected === index ? 0 : -1}
-          onClick={() => select(index)} onKeyDown={event => handleKeys(event, index)}>{label}</button>)}
-      </div>
-      <div className="unified-agent-main" id="agent-tabpanel" role="tabpanel" aria-labelledby={`agent-tab-${selected}`} tabIndex={0}>
-        <div className="unified-agent-header full-agent-header">
-          <h2 title={panel.title}>{panel.title}</h2>
-        </div>
-        <AgentPlayback><ProductReplay>{panels[selected]}</ProductReplay></AgentPlayback>
-        <div className="demo-agent-composer" aria-hidden="true">
-          <div className="demo-agent-input">
-            <span className="demo-agent-placeholder">Ask anything about your vehicle</span>
-            <span className="demo-agent-send">↑</span>
-          </div>
-        </div>
-      </div>
+  return <div className="chat-workspace" role="region" aria-label="SupercarDash Agent workspace">
+    <div className="chat-workspace-heading">
+      <strong>SupercarDash Agent</strong>
+      <span>Interactive demo</span>
+    </div>
+    <div className="chat-workspace-transcript" role="region" aria-label="Scrollable conversation" tabIndex={0} ref={transcript} onClick={followResult}>
+      <AgentPlayback key={run}><ProductReplay>
+        {journey.map((index, position) => {
+          const active = position === journey.length - 1;
+          return <section key={index} className="chat-workspace-turn" data-current-turn={active}
+            ref={active ? latest : undefined} tabIndex={-1} aria-label={experiences[index].label}>
+            {panels[index]}
+          </section>;
+        })}
+      </ProductReplay></AgentPlayback>
+    </div>
+    <div className="chat-workspace-actions">
+      <button type="button" className="chat-continue" onClick={continueJourney} data-cta={`chat_next_${experiences[selected].label.toLowerCase()}`}>
+        {experiences[selected].next}<span aria-hidden="true">{selected === experiences.length - 1 ? "↺" : "↑"}</span>
+      </button>
     </div>
   </div>;
 }

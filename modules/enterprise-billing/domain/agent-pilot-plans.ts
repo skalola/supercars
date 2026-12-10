@@ -53,6 +53,6 @@ export function agentCheckoutPath(plan: AgentPilotPlan) {
 
 export const agentTokenRate = (plan: AgentPilotPlan) => `$${(plan.tokenRateCentsPerMillion / 100).toFixed(2)}`;
 
-export function enterprisePilotPath(plan: ReturnType<typeof findAgentPilotPlan>, basePath = "/developers") {
+export function enterprisePilotPath(plan: ReturnType<typeof findAgentPilotPlan>, basePath = "/developers/pricing") {
   return plan ? `${basePath}?plan=${plan.id}#enterprise-signup` : `${basePath}#enterprise-plans`;
 }

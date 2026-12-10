@@ -184,7 +184,7 @@ export function RepairReplay() {
       </li>)}
     </ul>
     <p className="commerce-note">Confirm companion hardware with the shop before ordering.</p>
-    <a className="agent-action" data-action="document" href="#ecosystem">Book service</a>
+    <a className="agent-action" data-action="document" href="#verification">Find compatible parts</a>
   </article>;
 }
 

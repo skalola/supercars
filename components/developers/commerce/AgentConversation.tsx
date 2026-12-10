@@ -107,8 +107,15 @@ export function AgentPlayback({ children }: { children: ReactNode }) {
     const node = workspace.current;
     if (!node) return;
     let inView = false;
+    let previous: Scene | undefined;
     function refresh() {
-      const scene = node?.querySelector<HTMLElement>("[data-agent-scene]")?.dataset.agentScene as Scene;
+      const scene = node?.querySelector<HTMLElement>('[data-current-turn="true"] [data-agent-scene]')?.dataset.agentScene as Scene;
+      if (previous && previous !== scene) {
+        const completed = previous;
+        const length = scenes[completed].turns.length;
+        setPositions(current => current[completed] === length ? current : { ...current, [completed]: length });
+      }
+      previous = scene;
       const eligible = inView && !document.hidden && sceneKeys.includes(scene);
       setVisible(eligible ? scene : undefined);
       if (eligible && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -120,9 +127,9 @@ export function AgentPlayback({ children }: { children: ReactNode }) {
       inView = entry.isIntersecting;
       refresh();
     });
-    observer.observe(node);
+    observer.observe(node.closest(".chat-workspace-transcript") ?? node);
     const changes = new MutationObserver(refresh);
-    changes.observe(node, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-agent-scene"] });
+    changes.observe(node, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-agent-scene", "data-current-turn"] });
     document.addEventListener("visibilitychange", refresh);
     return () => { observer.disconnect(); changes.disconnect(); document.removeEventListener("visibilitychange", refresh); };
   }, []);
@@ -167,8 +174,9 @@ function AgentConversation({ scene, visuals, events = [] }: SceneProps) {
   const [following, setFollowing] = useState(true);
 
   function latestMessage(behavior: ScrollBehavior) {
-    const view = viewport.current;
-    const message = view?.querySelector(".agent-transcript > li:last-child");
+    const thread = viewport.current;
+    const view = thread?.closest<HTMLElement>(".chat-workspace-transcript");
+    const message = thread?.querySelector(".agent-transcript > li:last-child");
     if (!view || !message) return;
     const viewBounds = view.getBoundingClientRect();
     const messageBounds = message.getBoundingClientRect();
@@ -183,17 +191,46 @@ function AgentConversation({ scene, visuals, events = [] }: SceneProps) {
     previousStep.current = step;
     const submitted = eventCount > previousFollowup.current;
     previousFollowup.current = eventCount;
+    if (viewport.current?.closest('[data-current-turn="false"]')) return;
     if (!submitted && (!advanced || step === 1 || !following || playback.reduced)) return;
     const frame = window.requestAnimationFrame(() => latestMessage(playback.reduced ? "instant" : "smooth"));
     return () => window.cancelAnimationFrame(frame);
   }, [step, following, playback.reduced, eventCount]);
 
-  function stopFollowing() {
-    if (!following) return;
-    const view = viewport.current;
-    view?.scrollTo({ top: view.scrollTop, behavior: "instant" });
-    setFollowing(false);
-  }
+  useEffect(() => {
+    const thread = viewport.current;
+    const view = thread?.closest<HTMLElement>(".chat-workspace-transcript");
+    if (!thread || !view) return;
+    const isCurrent = () => Boolean(thread.closest('[data-current-turn="true"]'));
+    const stop = () => {
+      if (!following || !isCurrent()) return;
+      view.scrollTo({ top: view.scrollTop, behavior: "instant" });
+      setFollowing(false);
+    };
+    const onWheel = (event: WheelEvent) => { if (event.deltaY < 0) stop(); };
+    const onTouchStart = (event: TouchEvent) => { touchY.current = event.touches[0]?.clientY ?? 0; };
+    const onTouchMove = (event: TouchEvent) => {
+      if ((event.touches[0]?.clientY ?? 0) > touchY.current + 5) stop();
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.target === view && ["ArrowUp", "PageUp", "Home"].includes(event.key)) stop();
+    };
+    const onScroll = () => {
+      if (!following && isCurrent() && view.scrollHeight - view.clientHeight - view.scrollTop < 24) setFollowing(true);
+    };
+    view.addEventListener("wheel", onWheel, { passive: true });
+    view.addEventListener("touchstart", onTouchStart, { passive: true });
+    view.addEventListener("touchmove", onTouchMove, { passive: true });
+    view.addEventListener("keydown", onKeyDown);
+    view.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      view.removeEventListener("wheel", onWheel);
+      view.removeEventListener("touchstart", onTouchStart);
+      view.removeEventListener("touchmove", onTouchMove);
+      view.removeEventListener("keydown", onKeyDown);
+      view.removeEventListener("scroll", onScroll);
+    };
+  }, [following]);
 
   const latestTurn = turns[step - 1];
   const transcript = [customer(question), ...turns.slice(0, step)];
@@ -209,25 +246,7 @@ function AgentConversation({ scene, visuals, events = [] }: SceneProps) {
     </div>
     {!playback.reduced && <span className="sr-only" aria-live="polite">{events.at(-1)?.reply ?? (latestTurn?.speaker === "customer" ? latestTurn.text : latestTurn?.blocks.map(block => block.kind === "product" ? null : block.content))}</span>}
     <div className="agent-conversation-body">
-      <div className="agent-conversation-viewport" ref={viewport} style={{ scrollbarGutter: "stable" }} role="region" aria-label="Scrollable conversation" tabIndex={0}
-        onWheel={event => { if (event.deltaY < 0) stopFollowing(); }}
-        onTouchStart={event => { touchY.current = event.touches[0]?.clientY ?? 0; }}
-        onTouchMove={event => {
-          const y = event.touches[0]?.clientY ?? 0;
-          if (y > touchY.current + 5) stopFollowing();
-          touchY.current = y;
-        }}
-        onPointerDown={event => {
-          const view = event.currentTarget;
-          if (event.target === view && event.clientX - view.getBoundingClientRect().left >= view.clientWidth) stopFollowing();
-        }}
-        onKeyDown={event => {
-          if (event.target === event.currentTarget && ["ArrowUp", "PageUp", "Home"].includes(event.key)) stopFollowing();
-        }}
-        onScroll={event => {
-          const view = event.currentTarget;
-          if (!following && view.scrollHeight - view.clientHeight - view.scrollTop < 24) setFollowing(true);
-        }}>
+      <div className="agent-conversation-viewport" ref={viewport}>
         <ol className="agent-transcript" aria-label="Agent conversation">
           {transcript.map((turn, index) => (
             <li key={`${scene}-${index}`} data-speaker={turn.speaker}
