@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { DeveloperPageHeading } from "@/components/developers/DeveloperPageHeading";
 import { fitmentFixture } from "@/app/developers/homepage-config";
@@ -10,7 +9,9 @@ import { demoPadOffers, PadIllustration } from "./ProductReplay";
 type IntegrationMode = "embedded" | "connected";
 type PreviewProps = { mode: IntegrationMode; request: string };
 
-function ClientPreview({ app, title, children, mode, request }: PreviewProps & { app: string; title: string; children: ReactNode }) {
+function ClientPreview({ app, title, site, children, mode, request }: PreviewProps & {
+  app: string; title: string; site: ReactNode; children: ReactNode;
+}) {
   const connected = mode === "connected";
   const [open, setOpen] = useState(true);
   const panelId = useId();
@@ -33,23 +34,32 @@ function ClientPreview({ app, title, children, mode, request }: PreviewProps & {
   if (connected) return panel;
   return <div className="enterprise-client-site">
     <div className="enterprise-client-site-bar"><strong>{app}</strong><small>Client application</small></div>
-    <div className="enterprise-client-site-page">
-      <strong>458 Italia</strong>
-      <Image src="/images/models/ferrari/458-italia/hero.jpg" alt="Sample Ferrari 458 Italia" width={420} height={260}
-        sizes="(max-width: 760px) 80vw, 340px" />
-    </div>
-    <div className="enterprise-client-site-dock">
-      {panel}
-      <button className="enterprise-client-site-launcher" type="button" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen(value => !value)}>
-        <span aria-hidden="true">{open ? "−" : "+"}</span> {open ? "Minimize agent" : "Open agent"}
-      </button>
+    <div className="enterprise-client-site-body">
+      <div className="enterprise-client-site-page">{site}</div>
+      <div className="enterprise-client-site-dock">
+        {panel}
+        <button className="enterprise-client-site-launcher" type="button" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen(value => !value)}>
+          <span aria-hidden="true">{open ? "−" : "+"}</span> {open ? "Minimize agent" : "Open agent"}
+        </button>
+      </div>
     </div>
   </div>;
 }
 
 function RetailPreview(props: PreviewProps) {
   const offer = demoPadOffers[0];
-  return <ClientPreview {...props} app="Retail storefront" title="Front brake pads for your 458">
+  return <ClientPreview {...props} app="Retail storefront" title="Front brake pads for your 458" site={<>
+    <p className="client-demo-path">Catalog / Brakes / Pads</p>
+    <h3>Brake parts catalog</h3>
+    <p className="client-demo-context">2014 Ferrari 458 Italia · Factory brakes</p>
+    <div className="client-demo-catalog">
+      {demoPadOffers.map((item, index) => <div key={item.reference}>
+        <PadIllustration alternative={index === 1} />
+        <strong>{item.classification}</strong>
+        <span>${(item.price / 100).toFixed(2)} / pack</span>
+      </div>)}
+    </div>
+  </>}>
     <p className="enterprise-preview-note">VIN resolved · Factory carbon-ceramic configuration</p>
     <div className="enterprise-catalog-preview">{demoPadOffers.map((item, index) => <div key={item.reference}>
       <PadIllustration alternative={index === 1} />
@@ -67,7 +77,15 @@ function RetailPreview(props: PreviewProps) {
 function ServicePreview(props: PreviewProps) {
   const [stage, setStage] = useState<"report" | "review" | "received">("report");
 
-  return <ClientPreview {...props} app="Shop management" title="Report to service intake">
+  return <ClientPreview {...props} app="Shop management" title="Report to service intake" site={<>
+    <p className="client-demo-path">Service desk / Today</p>
+    <h3>Shop intake queue</h3>
+    <dl className="client-demo-records">
+      <div><dt>458 Italia</dt><dd>{stage === "received" ? "Checked in" : "Awaiting arrival"}</dd></div>
+      <div><dt>Work order</dt><dd>SCD-458-BR01</dd></div>
+      <div><dt>Job</dt><dd>Front brakes</dd></div>
+    </dl>
+  </>}>
     <div className="enterprise-document-preview">
       <div><strong>Repair report SCD-458-BR01</strong><small>458 Italia · Technician-confirmed front brake job</small></div>
       {stage === "report" && <button className="enterprise-demo-action" type="button" onClick={() => setStage("review")}>Review report</button>}
@@ -107,7 +125,14 @@ function InventoryPreview(props: PreviewProps) {
   const vehicles = fleet.filter(item => item.readiness >= tier.min && item.readiness <= tier.max);
   const fleetHealth = Math.round(fleet.reduce((total, vehicle) => total + vehicle.readiness, 0) / fleet.length);
 
-  return <ClientPreview {...props} app="Fleet operations" title="Fleet readiness">
+  return <ClientPreview {...props} app="Fleet operations" title="Fleet readiness" site={<>
+    <p className="client-demo-path">Fleet / Inventory</p>
+    <h3>Fleet inventory dashboard</h3>
+    <p className="client-demo-context">{fleet.length} vehicles · {fleetHealth}/100 health score</p>
+    <dl className="client-demo-records">
+      {vehicles.map(vehicle => <div key={vehicle.id}><dt>{vehicle.name}</dt><dd>{drafts.includes(vehicle.id) ? "Service draft" : `${vehicle.readiness}/100`}</dd></div>)}
+    </dl>
+  </>}>
     <dl className="enterprise-fleet-summary">
       <div><dt>Total vehicles</dt><dd>{fleet.length}</dd></div>
       <div><dt>Fleet health score</dt><dd>{fleetHealth}<small> / 100</small></dd></div>
@@ -143,7 +168,14 @@ const platformHandoff = [
 function PlatformPreview(props: PreviewProps) {
   const [sent, setSent] = useState(false);
 
-  return <ClientPreview {...props} app="Connected vehicle platform" title="Send vehicle intelligence">
+  return <ClientPreview {...props} app="Connected vehicle platform" title="Send vehicle intelligence" site={<>
+    <p className="client-demo-path">Vehicle data / Integrations</p>
+    <h3>Vehicle data console</h3>
+    <p className="client-demo-context">{sent ? "4 records received" : "Awaiting SupercarDash handoff"}</p>
+    <dl className="client-demo-records">
+      {platformHandoff.map(([name, , destination]) => <div key={name}><dt>{destination}</dt><dd>{sent ? "Synced" : "Ready"}</dd></div>)}
+    </dl>
+  </>}>
     <dl className="enterprise-platform-handoff">
       {platformHandoff.map(([name, value, destination]) => <div key={name}>
         <dt>{name}</dt><dd>{value}<small>→ {destination}</small></dd>

@@ -102,6 +102,14 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
       if (width <= 900) await page.getByRole("button", { name: "Open navigation" }).click();
       await nav.getByRole("link", { name: label, exact: true }).click();
       const workflow = page.locator("#enterprise-integration-flow");
+      const clientHeading = {
+        retailer: "Brake parts catalog",
+        service: "Shop intake queue",
+        inventory: "Fleet inventory dashboard",
+        platform: "Vehicle data console",
+      }[id];
+      await expect(workflow.locator(".enterprise-client-site-page").getByRole("heading", { name: clientHeading })).toBeVisible();
+      await expect(workflow.locator(".enterprise-client-site-page img")).toHaveCount(0);
       await expect(workflow).toContainText(outcome);
       if (label === "Dealers & manufacturers") {
         await expect(workflow).toContainText("Fleet health score");
@@ -109,16 +117,19 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
         await expect(workflow.getByRole("list", { name: "Review soon vehicles" })).toContainText("Ferrari 488 GTB");
         await workflow.getByRole("button", { name: "Draft service for Ferrari 488 GTB" }).click();
         await expect(workflow.getByRole("status")).toHaveText("Service draft created");
+        await expect(workflow.locator(".enterprise-client-site-page")).toContainText("Service draft");
         await workflow.getByRole("button", { name: /Ready/ }).click();
         await expect(workflow.getByRole("list", { name: "Ready vehicles" })).toContainText("Porsche 911 GT3");
       } else if (label === "Service shops") {
         await workflow.getByRole("button", { name: "Review report" }).click();
         await workflow.getByRole("button", { name: "Mark vehicle received" }).click();
         await expect(workflow).toContainText("Vehicle received");
+        await expect(workflow.locator(".enterprise-client-site-page")).toContainText("Checked in");
       } else if (label === "Automotive platforms") {
         await expect(workflow.locator(".enterprise-platform-handoff dt")).toHaveText(["VIN", "Service", "Maintenance", "Repair"]);
         await workflow.getByRole("button", { name: "Send to client systems" }).click();
         await expect(workflow.getByRole("status")).toContainText("4 sample records");
+        await expect(workflow.locator(".enterprise-client-site-page")).toContainText("4 records received");
       }
       await expect(workflow.locator(".enterprise-scene-image")).toHaveCount(0);
 
@@ -420,37 +431,42 @@ test("the main site and developer portal share a footer with links to the right 
   await expect(footer).toHaveCount(0);
   await page.goto("/developers/intelligence");
   const links = footer.getByRole("navigation", { name: "Footer", exact: true });
-  await expect(links.getByRole("link", { name: "Vehicle configuration" })).toHaveAttribute("href", "/developers#product");
+  await expect(links.getByRole("link", { name: "Vehicle insight" })).toHaveAttribute("href", "/developers#product");
   await expect(links.getByRole("link", { name: "Email our team" })).toHaveAttribute("href", "mailto:hello@supercardash.com");
-  await expect(links.getByRole("link", { name: "SupercarDash", exact: true })).toHaveAttribute("href", "https://supercardash.com/about");
+  await expect(links.getByRole("link", { name: "About SupercarDash", exact: true })).toHaveAttribute("href", "https://supercardash.com/about");
   const homeLinks = await links.getByRole("link").allTextContents();
+  expect(homeLinks).toEqual([
+    "Agent demo", "Vehicle insight", "Intelligence evaluation", "Guided pilot", "API console", "Developer console",
+    "Enterprise API documentation", "About SupercarDash", "Adaptive Automotive Intelligence", "Pricing",
+    "Authentication", "Fitment evaluation", "Privacy Policy", "Terms of Use", "Financial Privacy Notice", "Email our team",
+  ]);
 
   for (const route of ["assistant", "console", "docs"]) {
     await page.goto(`/developers/${route}`);
     await expect(footer).toHaveCount(1);
     await expect(links.getByRole("link")).toHaveText(homeLinks);
-    await expect(links.getByRole("link", { name: "Vehicle configuration" })).toHaveAttribute("href", "/developers#product");
-    await expect(links.getByRole("link", { name: "Privacy policy" })).toHaveAttribute("href", "https://supercardash.com/legal/privacy");
-    await expect(links.getByRole("link", { name: "Financial privacy" })).toHaveAttribute("href", "https://supercardash.com/legal/financial-privacy");
+    await expect(links.getByRole("link", { name: "Vehicle insight" })).toHaveAttribute("href", "/developers#product");
+    await expect(links.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "https://supercardash.com/legal/privacy");
+    await expect(links.getByRole("link", { name: "Financial Privacy Notice" })).toHaveAttribute("href", "https://supercardash.com/legal/financial-privacy");
   }
 
-  await links.getByRole("link", { name: "Try SupercarDash" }).click();
+  await links.getByRole("link", { name: "Guided pilot" }).click();
   await expect(page).toHaveURL(/\/developers\/playground\?mode=pilot$/);
   await expect(page.getByRole("heading", { name: "Follow one vehicle from record to outcome." })).toBeInViewport();
 
-  await links.getByRole("link", { name: "Vehicle configuration" }).click();
+  await links.getByRole("link", { name: "Vehicle insight" }).click();
   await expect(page).toHaveURL(/\/developers#product$/);
   await expect(page.getByRole("region", { name: "Vehicle", exact: true })).toBeVisible();
 
   await page.goto("/");
   await expect(footer).toHaveCount(1);
   await expect(links.getByRole("link")).toHaveText(homeLinks);
-  await expect(links.getByRole("link", { name: "Vehicle configuration" })).toHaveAttribute("href", "https://developers.supercardash.com/#product");
+  await expect(links.getByRole("link", { name: "Vehicle insight" })).toHaveAttribute("href", "https://developers.supercardash.com/#product");
   await expect(links.getByRole("link", { name: "API console" })).toHaveAttribute("href", "https://developers.supercardash.com/playground?mode=api");
-  await expect(links.getByRole("link", { name: "Try SupercarDash" })).toHaveAttribute("href", "https://developers.supercardash.com/playground?mode=pilot");
+  await expect(links.getByRole("link", { name: "Guided pilot" })).toHaveAttribute("href", "https://developers.supercardash.com/playground?mode=pilot");
   await expect(links.getByRole("link", { name: "Email our team" })).toHaveAttribute("href", "mailto:hello@supercardash.com");
-  await expect(links.getByRole("link", { name: "SupercarDash", exact: true })).toHaveAttribute("href", "https://supercardash.com/about");
-  await links.getByRole("link", { name: "Financial privacy" }).click();
+  await expect(links.getByRole("link", { name: "About SupercarDash", exact: true })).toHaveAttribute("href", "https://supercardash.com/about");
+  await links.getByRole("link", { name: "Financial Privacy Notice" }).click();
   await expect(page).toHaveURL(/\/legal\/financial-privacy$/);
   await expect(footer).toHaveCount(1);
 
