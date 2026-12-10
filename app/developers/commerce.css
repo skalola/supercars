@@ -233,8 +233,7 @@
   padding: .55rem .85rem; border: 1px solid #636d7a; border-radius: .42rem; background: #1a242e; color: #f4f5f3;
   text-decoration: none; font-size: .86rem; font-weight: 680;
 }
-.pilot-mode a[aria-current] { background: #382933; border-color: #ff9699; }
-.pilot-mode[data-api-console] a[aria-current] { background: var(--dev-accent); border-color: var(--dev-accent); color: #fff; }
+.pilot-mode a[aria-current] { background: var(--dev-accent); border-color: var(--dev-accent); color: #fff; }
 
 .guided-pilot {
   --home-text: #f4f5f3;

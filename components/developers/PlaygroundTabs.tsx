@@ -8,11 +8,11 @@ const tabs = [
 ] as const;
 
 export function PlaygroundTabs({ active, partner, consoleTab }: { active: (typeof tabs)[number]["id"]; partner?: string; consoleTab?: ApiConsoleTab }) {
-  return <nav className="pilot-mode" data-api-console={active === "api" || undefined} aria-label="Playground mode">
+  return <nav className="pilot-mode" aria-label="Playground mode">
     {tabs.map(({ id, label, href }) => <Link key={id}
       href={partner && (id === "pilot" || id === "api") ? `${href}&${new URLSearchParams({ partner })}` : href}
       aria-current={id === active && !consoleTab ? "page" : undefined}>{label}</Link>)}
-    {active === "api" && apiConsoleTabs.map(({ id, label }) => <Link key={id} href={apiConsoleHref(id)}
+    {apiConsoleTabs.map(({ id, label }) => <Link key={id} href={apiConsoleHref(id)}
       aria-current={id === consoleTab ? "page" : undefined}>{label}</Link>)}
   </nav>;
 }
