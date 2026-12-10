@@ -8,8 +8,7 @@ import { WorkspaceRail } from "@/components/agent-workspace/WorkspaceRail";
 
 const links = [
   { name: "Intelligence", href: "/developers/intelligence", active: ["intelligence"], cta: "nav_intelligence" },
-  { name: "Sandbox", href: "/developers/assistant", active: ["assistant"], cta: "nav_sandbox" },
-  { name: "API console", href: "/developers/playground?mode=api", active: ["api", "playground"], cta: "nav_api_console" },
+  { name: "API console", href: "/developers/playground?mode=api", active: ["api", "playground", "assistant"], cta: "nav_api_console" },
   { name: "Documentation", href: "/developers/docs", active: ["docs"], cta: "nav_docs" },
   { name: "Pricing", href: "/developers/pricing", active: ["pricing"], cta: "nav_pricing" },
 ];

@@ -1,3 +1,4 @@
+import { PlaygroundTabs } from "@/components/developers/PlaygroundTabs";
 import Link from "next/link";
 import examples from "@/examples/parts-pilot/fitment-preview.json";
 import { PlaygroundProfiles } from "@/components/developers/showcase/PlaygroundProfiles";
@@ -20,7 +21,10 @@ export default async function AssistantPage({ searchParams }: { searchParams: Pr
     const organizations = memberships.map(({ organization }) => organization);
     const selected = organizations.find(({ id }) => id === query.organizationId) ?? organizations.find(({ auditEvents }) => auditEvents.length > 0);
     const revision = selected?.enquiryDatasetRevisions.find(({ id }) => id === query.datasetRevisionId);
-    return <EnquiryAssistant sampleDraft={sample?.message} allowance={allowance} organizations={organizations} initialOrganizationId={selected?.id} initialDatasetId={revision?.id} />;
+    return <div className="developer-sandbox-workspace">
+      <PlaygroundTabs active="sandbox" />
+      <EnquiryAssistant sampleDraft={sample?.message} allowance={allowance} organizations={organizations} initialOrganizationId={selected?.id} initialDatasetId={revision?.id} />
+    </div>;
   }
   const now = new Date();
   const example = inspectPartsDataset({
@@ -32,6 +36,7 @@ export default async function AssistantPage({ searchParams }: { searchParams: Pr
         <p className="developer-kicker">Enterprise playground · Parts retailer</p>
         <h1>Try a parts inquiry</h1>
         <p>Ask about a part, check stock, or add an equipment detail to a fitment inquiry. Sign in to keep the conversation in your workspace.</p>
+        <PlaygroundTabs active="sandbox" />
       </section>
       <details className="developer-card" open>
         <summary>{sample?.message ?? automotiveDemoPrompts[4]}</summary>

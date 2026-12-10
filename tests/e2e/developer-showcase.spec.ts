@@ -11,11 +11,11 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(page.locator(".site-header")).toBeHidden();
     const nav = page.getByRole("navigation", { name: "Developer platform" });
     if (width <= 900) await page.getByRole("button", { name: "Open navigation" }).click();
-    for (const label of ["Agent demo", "Intelligence", "Sandbox", "API console", "Documentation", "Pricing", "Guided pilot"]) {
+    for (const label of ["Agent demo", "Intelligence", "API console", "Documentation", "Pricing", "Guided pilot"]) {
       await expect(nav.getByRole("link", { name: label, exact: true })).toBeVisible();
     }
     await expect(nav.getByRole("link", { name: "Workflow", exact: true })).toHaveCount(0);
-    await expect(nav.getByRole("link", { name: "Sandbox" })).toHaveAttribute("href", "/developers/assistant");
+    await expect(nav.getByRole("link", { name: "Sandbox", exact: true })).toHaveCount(0);
     const header = page.locator(".agent-rail");
     const signIn = header.getByRole("link", { name: "Sign in", exact: true });
     await expect(signIn).toHaveAttribute("href", "/login?returnTo=%2Fdevelopers");
@@ -56,6 +56,18 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(selectedOffer).toContainText("Cornerline Motorsport Supply");
     await selectedOffer.getByRole("button", { name: "Add to draft cart" }).click();
     await expect(workspace.getByRole("list", { name: "Cart items" })).toContainText("$298.00");
+    await workspace.getByRole("button", { name: "Review checkout" }).click();
+    const checkout = workspace.getByRole("region", { name: "Review demo checkout" });
+    await expect(checkout).toContainText("$298.00");
+    await checkout.getByRole("radio", { name: /Standard delivery/ }).check();
+    await expect(checkout).toContainText("$310.00");
+    await checkout.getByRole("button", { name: "Confirm demo order" }).click();
+    const receipt = workspace.getByRole("region", { name: "Demo order confirmation" });
+    await expect(receipt).toContainText("2 packs");
+    await expect(receipt).toContainText("Standard delivery");
+    await expect(receipt).toContainText("$310.00");
+    await expect(workspace).toContainText("No payment was taken and no order was sent.");
+    await expect(checkout.getByRole("button", { name: "Confirm demo order" })).toHaveCount(0);
     await workspace.getByRole("link", { name: "Find a service shop" }).click();
     await workspace.getByRole("button", { name: "Saturday 9" }).click();
     const appointmentTimes = workspace.getByRole("group", { name: "Appointment times, Eastern time" });
@@ -241,7 +253,7 @@ test("developer pages share a slim mobile header and keyboard-accessible links",
   const activeLink = mainNav.locator("a[aria-current]");
 
   for (const [path, selected] of [
-    ["", "Agent demo"], ["/assistant", "Sandbox"], ["/playground?mode=api", "API console"], ["/docs", "Documentation"],
+    ["", "Agent demo"], ["/assistant", "API console"], ["/playground?mode=api", "API console"], ["/docs", "Documentation"],
     ["/intelligence", "Intelligence"], ["/pricing", "Pricing"],
   ] as const) {
     await page.goto(`/developers${path}`);
@@ -250,7 +262,7 @@ test("developer pages share a slim mobile header and keyboard-accessible links",
     expect((await header.boundingBox())!.height).toBeLessThan(64);
     await toggle.press("Enter");
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
-    await expect(mainNav.getByRole("link")).toHaveText(["Agent demo", "Intelligence", "Sandbox", "API console", "Documentation", "Pricing", "Guided pilot"]);
+    await expect(mainNav.getByRole("link")).toHaveText(["Agent demo", "Intelligence", "API console", "Documentation", "Pricing", "Guided pilot"]);
     if (selected) {
       await expect(activeLink).toHaveText(selected);
       await expect(activeLink).toHaveCSS("background-color", "rgb(116, 34, 54)");
@@ -371,11 +383,13 @@ test("an existing account can resume a developer deep link without signing in ag
   await expect(page.getByRole("button", { name: "Open my pilot workspace" })).toBeVisible();
 
   await developerMenu.click();
-  await page.locator(".agent-rail-links").getByRole("link", { name: "Sandbox", exact: true }).click();
+  await page.locator(".agent-rail-links").getByRole("link", { name: "API console", exact: true }).click();
+  const tabs = page.getByRole("navigation", { name: "Playground mode" });
+  await tabs.getByRole("link", { name: "Sandbox", exact: true }).click();
   await expect(page).toHaveURL(/\/developers\/assistant$/);
   const sandboxHeader = page.locator(".agent-rail");
   await developerMenu.click();
-  await expect(sandboxHeader.getByRole("link", { name: "Sandbox", exact: true })).toHaveAttribute("aria-current", "page");
+  await expect(tabs.getByRole("link", { name: "Sandbox", exact: true })).toHaveAttribute("aria-current", "page");
   await sandboxHeader.getByRole("button", { name: "Open account menu" }).click();
   await sandboxHeader.getByRole("menuitem", { name: "Log out", exact: true }).click();
   const signedOutLink = sandboxHeader.getByRole("link", { name: "Sign in", exact: true, includeHidden: true });

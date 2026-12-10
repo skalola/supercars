@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { fitmentFixture } from "@/app/developers/homepage-config";
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { BuildSheetPanel } from "@/components/vehicle-workspace/BuildSheetPanel";
 import { MaintenancePanel } from "@/components/vehicle-workspace/MaintenancePanel";
 import { PassportCard } from "@/components/vehicle-workspace/PassportCard";
@@ -41,7 +41,16 @@ export const demoPadOffers = retailerFixtures.flatMap(fixture => {
 });
 
 type PadOffer = (typeof demoPadOffers)[number];
-type CommerceEvent = { kind: "cart"; offer: PadOffer } | { kind: "booking"; day: number; time: string; offer?: PadOffer };
+const fulfillmentOptions = {
+  pickup: { name: "Store pickup", fee: 0 },
+  delivery: { name: "Standard delivery", fee: 1200 },
+} as const;
+type Fulfillment = keyof typeof fulfillmentOptions;
+type CommerceEvent =
+  | { kind: "cart"; offer: PadOffer }
+  | { kind: "checkout" }
+  | { kind: "receipt"; fulfillment: Fulfillment }
+  | { kind: "booking"; day: number; time: string; offer?: PadOffer };
 
 export function PadIllustration({ alternative = false }: { alternative?: boolean }) {
   const plate = alternative ? "#b64442" : "#708095";
@@ -82,12 +91,14 @@ type ReplayState = {
   appointmentTime: string;
   setAppointmentTime: (time: string) => void;
   addCart: () => void;
+  reviewCheckout: () => void;
+  confirmCheckout: (fulfillment: Fulfillment) => void;
   prepareShop: () => void;
 };
 const ReplayContext = createContext<ReplayState>({
   configuration: "factory", changeConfiguration() {}, confirmedBrakes: null, confirmBrakes() {}, events: [], selectedOffer: 0, selectOffer() {},
   appointmentDay: 0, chooseAppointmentDay() {}, appointmentTime: appointments[0].times[0], setAppointmentTime() {},
-  addCart() {}, prepareShop() {},
+  addCart() {}, reviewCheckout() {}, confirmCheckout() {}, prepareShop() {},
 });
 
 export function ProductReplay({ children }: { children: ReactNode }) {
@@ -120,6 +131,14 @@ export function ProductReplay({ children }: { children: ReactNode }) {
       const offer = demoPadOffers[selectedOffer];
       if (configuration !== "factory" || !offer) return;
       setEvents(current => current.some(event => event.kind === "cart") ? current : [...current, { kind: "cart", offer }]);
+    },
+    reviewCheckout() {
+      setEvents(current => current.some(event => event.kind === "cart") && !current.some(event => event.kind === "checkout")
+        ? [...current, { kind: "checkout" }] : current);
+    },
+    confirmCheckout(fulfillment) {
+      setEvents(current => current.some(event => event.kind === "checkout") && !current.some(event => event.kind === "receipt")
+        ? [...current, { kind: "receipt", fulfillment }] : current);
     },
     prepareShop() {
       if (configuration !== "factory") return;
@@ -205,14 +224,30 @@ function BrakeChoices() {
 export function PartsAgentScene() {
   const { confirmedBrakes, events } = useContext(ReplayContext);
   const cart = events.find(event => event.kind === "cart");
+  const checkout = events.some(event => event.kind === "checkout");
+  const receipt = events.find(event => event.kind === "receipt");
   const choice = brakeChoices.find(item => item.value === confirmedBrakes);
   const replies: AgentEvent[] = choice ? [{ question: choice.answer, reply: choice.reply, visual: "parts" }] : [];
   if (cart) replies.push({
     question: `Add the ${cart.offer.classification.toLowerCase()} to my cart.`,
     reply: "I’ve added the selected pads to your draft cart.", visual: "cart",
   });
+  if (checkout) replies.push({
+    question: "Review my checkout.",
+    reply: "Review the parts, choose how to receive them, and confirm the sample order here.", visual: "checkout",
+  });
+  if (receipt) replies.push({
+    question: "Confirm the demo order.",
+    reply: "Demo order confirmed. No payment was taken and no order was sent.", visual: "receipt",
+  });
   return <AgentProductScene scene="parts"
-    visuals={{ brakeChoice: <BrakeChoices />, parts: confirmedBrakes === "factory" && <PartsReplay />, cart: cart && <CartReplay offer={cart.offer} /> }}
+    visuals={{
+      brakeChoice: <BrakeChoices />,
+      parts: confirmedBrakes === "factory" && <PartsReplay />,
+      cart: cart && <CartReplay offer={cart.offer} />,
+      checkout: cart && checkout && <CheckoutReplay offer={cart.offer} receipt={receipt} />,
+      receipt: cart && receipt && <ReceiptReplay offer={cart.offer} fulfillment={receipt.fulfillment} />,
+    }}
     events={replies} />;
 }
 
@@ -258,6 +293,7 @@ function PartsReplay() {
 }
 
 function CartReplay({ offer }: { offer: PadOffer }) {
+  const { events, reviewCheckout } = useContext(ReplayContext);
   return <div className="commerce-board product-replay">
     <h3>Front brake pads · draft cart</h3>
     <ul className="pilot-list agent-cart-lines" aria-label="Cart items"><li>
@@ -266,8 +302,52 @@ function CartReplay({ offer }: { offer: PadOffer }) {
       <strong>{formatMoney(offer.total, offer.currency)}</strong>
     </li></ul>
     <p><strong>Subtotal {formatMoney(offer.total, offer.currency)}</strong></p>
-    <a className="agent-action" data-action="suggestion" href="#ecosystem" data-cta="cart_find_shop">Find a service shop</a>
+    <div className="reply-choices">
+      {!events.some(event => event.kind === "checkout") && <AgentAction kind="cart" onClick={reviewCheckout}>Review checkout</AgentAction>}
+      {!events.some(event => event.kind === "receipt") && <a className="agent-action" data-action="suggestion" href="#ecosystem" data-cta="cart_find_shop">Find a service shop</a>}
+    </div>
   </div>;
+}
+
+function CheckoutReplay({ offer, receipt }: { offer: PadOffer; receipt?: Extract<CommerceEvent, { kind: "receipt" }> }) {
+  const [fulfillment, setFulfillment] = useState<Fulfillment>("pickup");
+  const { confirmCheckout } = useContext(ReplayContext);
+  const title = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { title.current?.focus({ preventScroll: true }); }, []);
+  const option = fulfillmentOptions[receipt?.fulfillment ?? fulfillment];
+
+  return <section className="commerce-board product-replay agent-checkout" aria-labelledby="demo-checkout-title">
+    <h3 id="demo-checkout-title" ref={title} tabIndex={-1}>Review demo checkout</h3>
+    <p>{offer.retailer} · {offer.packages} packs of {offer.classification.toLowerCase()} front pads</p>
+    {!receipt && <fieldset className="agent-fulfillment">
+      <legend>Fulfillment</legend>
+      {(Object.keys(fulfillmentOptions) as Fulfillment[]).map(method => <label key={method}>
+        <input type="radio" name="demo-fulfillment" checked={fulfillment === method} onChange={() => setFulfillment(method)} />
+        {fulfillmentOptions[method].name} · {formatMoney(fulfillmentOptions[method].fee, offer.currency)}
+      </label>)}
+    </fieldset>}
+    <dl className="agent-checkout-totals">
+      <dt>Parts subtotal</dt><dd>{formatMoney(offer.total, offer.currency)}</dd>
+      <dt>{option.name}</dt><dd>{formatMoney(option.fee, offer.currency)}</dd>
+      <dt><strong>Demo total</strong></dt><dd><strong>{formatMoney(offer.total + option.fee, offer.currency)}</strong></dd>
+    </dl>
+    {!receipt && <>
+      <small>Simulated checkout. Taxes are excluded. No payment details needed.</small>
+      <AgentAction kind="cart" onClick={() => confirmCheckout(fulfillment)}>Confirm demo order</AgentAction>
+    </>}
+  </section>;
+}
+
+function ReceiptReplay({ offer, fulfillment }: { offer: PadOffer; fulfillment: Fulfillment }) {
+  const option = fulfillmentOptions[fulfillment];
+  const title = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { title.current?.focus({ preventScroll: true }); }, []);
+  return <section className="commerce-board product-replay agent-checkout" aria-labelledby="demo-receipt-title">
+    <h3 ref={title} tabIndex={-1} id="demo-receipt-title">Demo order confirmation</h3>
+    <p>{offer.packages} packs · {offer.retailer} · {option.name}</p>
+    <p><strong>{formatMoney(offer.total + option.fee, offer.currency)}</strong> demo total</p>
+    <a className="agent-action" data-action="suggestion" href="#ecosystem">Find a service shop</a>
+  </section>;
 }
 
 function ShopMatches() {
