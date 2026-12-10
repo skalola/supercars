@@ -111,17 +111,6 @@ function PlatformPreview(props: PreviewProps) {
 
 const previews = [RetailPreview, ServicePreview, InventoryPreview, PlatformPreview];
 
-function SignalPaths({ service }: { service: boolean }) {
-  return <svg className="enterprise-signal-paths" viewBox="0 0 1000 510" preserveAspectRatio="none" aria-hidden="true">
-    <path pathLength={1} d="M227 106H246Q263 106 263 127V252" />
-    <path pathLength={1} d="M227 154H248Q263 154 263 177V252" />
-    <path pathLength={1} d="M227 202H250Q263 202 263 222V252" />
-    <path pathLength={1} d="M227 250H263V296H296" />
-    <path pathLength={1} className="enterprise-path-output" d="M332 296H350Q365 296 365 274V255H386" />
-    {service && <path className="enterprise-path-feedback" d="M410 429H240Q216 429 216 398V373H155" />}
-  </svg>;
-}
-
 export function EnterpriseSolutions() {
   const [selected, setSelected] = useState(0);
   const [mode, setMode] = useState<IntegrationMode>("embedded");
@@ -159,9 +148,6 @@ export function EnterpriseSolutions() {
     <div className="enterprise-desktop-mode">{integrationPicker}</div>
     <div id="enterprise-integration-flow" className="enterprise-scene embedded-enterprise-scene" ref={scene} data-in-view={inView} data-scene={workflow.id} key={`${workflow.id}-${mode}`}
       role="group" aria-label={`${workflow.label} integration example`}>
-      <Image className="enterprise-scene-image" src={`/images/enterprise-workflows/${workflow.id}.webp`}
-        fill sizes="(max-width: 760px) 100vw, 1200px" alt="" />
-      <SignalPaths service={workflow.id === "service"} />
       <div className="enterprise-scene-systems">
         <small>{mode === "connected" ? "Context from your agent" : "From your systems"}</small>
         <ul>{workflow.systems.map(name => <li key={name}><span aria-hidden="true" />{name}</li>)}</ul>
