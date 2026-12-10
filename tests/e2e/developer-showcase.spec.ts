@@ -56,10 +56,15 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
       ["Parts retailers", "Compatible parts cart"],
       ["Service shops", "Separate technician sign-off required"],
       ["Dealers & manufacturers", "Evidence gap"],
-      ["Automotive platforms", "Embedded agent response"],
+      ["Automotive platforms", "Embedded service recommendation"],
     ]) {
       await audiences.getByRole("button", { name: label }).click();
-      await expect(page.locator("#enterprise-integration-flow")).toContainText(outcome);
+      const workflow = page.locator("#enterprise-integration-flow");
+      await expect(workflow).toContainText(outcome);
+      const evidence = workflow.getByRole("group", { name: "Evidence sources" });
+      await evidence.getByRole("button").nth(1).click();
+      await expect(evidence.getByRole("button").nth(1)).toHaveAttribute("aria-pressed", "true");
+      await expect(workflow.locator("[data-highlighted=true]")).toHaveCount(1);
     }
 
     await tabs.getByRole("tab", { name: "Parts" }).click();
@@ -70,7 +75,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(workspace).toContainText("SCD-458-BR01");
     await tabs.getByRole("tab", { name: "Parts" }).click();
     await workspace.getByRole("button", { name: "Configuration unknown" }).click();
-    await expect(workspace.getByText("Which brake package is installed?")).toBeVisible();
+    await expect(workspace.getByText("Check the build record or ask the shop to identify the installed brake package before ordering.", { exact: true })).toBeVisible();
     await workspace.getByRole("button", { name: "Steel conversion" }).click();
     await expect(workspace.getByText("Supplier application required for the conversion.")).toBeVisible();
     await tabs.getByRole("tab", { name: "Service" }).click();
@@ -81,7 +86,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(workspace.getByText("Apex Heritage Parts", { exact: true })).toBeVisible();
     await expect(workspace.getByText("Cornerline Motorsport Supply", { exact: true })).toBeVisible();
     await workspace.getByRole("button", { name: "Select Aftermarket example" }).click();
-    await workspace.getByRole("button", { name: "Add to cart" }).click();
+    await workspace.getByRole("button", { name: "Add to draft cart" }).click();
     const cart = workspace.getByRole("list", { name: "Cart items" });
     expect(await cart.locator("li > strong").evaluateAll(lines => lines.reduce((sum, line) => sum + Number(line.textContent?.replace(/[^0-9.]/g, "")), 0))).toBe(298);
     await workspace.getByRole("link", { name: "Find a service shop" }).click();
@@ -91,7 +96,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(appointmentTimes.getByRole("button")).toHaveText(["9:00 a.m.", "11:30 a.m."]);
     await appointmentTimes.getByRole("button", { name: "11:30 a.m.", exact: true }).click();
     await expect(workspace.getByRole("combobox")).toHaveCount(0);
-    await workspace.getByRole("button", { name: "Book service" }).click();
+    await workspace.getByRole("button", { name: "Review appointment" }).click();
     await expect(workspace.locator("[data-product=booking]")).toContainText("Saturday, January 9, 2027 · 11:30 a.m. ET");
     await expect(workspace).toContainText("$298.00 draft parts subtotal");
     await expect(workspace).toContainText("No request sent.");
@@ -202,7 +207,7 @@ test("the agent autoplays in view and updates the sample outcome", async ({ page
   await expect.poll(() => workspace.getByRole("region", { name: "Scrollable conversation" }).evaluate(node => node.scrollTop)).toBe(0);
   await page.goto("/developers?sample=direct#ecosystem");
   await expect(tabs.getByRole("tab", { name: "Service" })).toHaveAttribute("aria-selected", "true");
-  await workspace.getByRole("button", { name: "Book service" }).click();
+  await workspace.getByRole("button", { name: "Review appointment" }).click();
   await expect(workspace).toContainText("No request sent.");
   expect(await active.count()).toBeLessThanOrEqual(1);
   expect(writes).toEqual([]);
@@ -231,7 +236,8 @@ test("the fixed workspace follows playback without shifting surrounding sections
 
   await tabs.getByRole("tab", { name: "Parts" }).click();
   const startingScroll = await page.evaluate(() => window.scrollY);
-  await panel.getByRole("button", { name: "Add to cart" }).click();
+  await panel.getByRole("button", { name: "Factory brakes" }).click();
+  await panel.getByRole("button", { name: "Add to draft cart" }).click();
   await expect(panel.locator("[data-product=cart]")).toHaveCount(1);
   expect(await dimensions()).toEqual(initial);
   await expect.poll(() => viewport.evaluate(node => node.scrollTop)).toBeGreaterThan(0);

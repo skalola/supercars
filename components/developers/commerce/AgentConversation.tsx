@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
-type Visual = "passport" | "configuration" | "maintenance" | "serviceActions" | "repair" | "parts" | "cart" |
+type Visual = "brakeChoice" | "passport" | "configuration" | "maintenance" | "serviceActions" | "repair" | "parts" | "cart" |
   "shops" | "quote" | "booking" | "history" | "recordUpdate";
 export type ConversationVisuals = Partial<Record<Visual, ReactNode>>;
 
@@ -42,17 +42,7 @@ const scenes = {
   parts: {
     question: "Find front brake pads for my Ferrari 458. Show me OEM and aftermarket options.",
     turns: [
-      answer("Does it still have the factory carbon-ceramic brakes, or has it been converted?"),
-      customer("It still has the factory brakes."),
-      answer("Both options match the recorded factory brake package in the demo catalog. The aftermarket option costs less per pack.", "parts"),
-    ],
-  },
-  fitmentHold: {
-    question: "Can you prepare parts for this brake setup?",
-    turns: [
-      answer("Does the car still have its factory carbon-ceramic brakes, or has it been converted?"),
-      customer("I’m not sure which application the installed parts use."),
-      answer("I’ll hold the basket until there’s evidence for the installed setup.", "parts"),
+      answer("Which brake package is installed?", "brakeChoice"),
     ],
   },
   bookingHold: {
