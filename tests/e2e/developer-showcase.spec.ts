@@ -84,6 +84,11 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await nav.getByRole("link", { name: "Intelligence", exact: true }).click();
     await expect(page).toHaveURL(/\/developers\/intelligence$/);
     await expect(page.getByRole("heading", { name: "Adaptive Automotive Intelligence", exact: true })).toBeVisible();
+    const intelligenceHeading = page.locator("#use-cases .developer-heading");
+    await expect(intelligenceHeading.locator(".developer-heading-description")).toHaveText(
+      "Turn vehicle data into fitment, service, and repair decisions inside the systems your teams already use.",
+    );
+    await expect(intelligenceHeading.getByRole("group", { name: "Integration path" })).toHaveCount(0);
     await expect(page.getByText("How this result was produced", { exact: true })).toHaveCount(0);
     await expect(page.locator("#use-cases").getByRole("link", { name: /^(Get API access|View documentation)$/ })).toHaveCount(0);
     const audiences = page.getByRole("group", { name: "Enterprise audiences" });
