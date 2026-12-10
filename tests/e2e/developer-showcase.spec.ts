@@ -401,7 +401,7 @@ test("the main site and developer portal share a footer with links to the right 
 
   await links.getByRole("link", { name: "Vehicle configuration" }).click();
   await expect(page).toHaveURL(/\/developers#product$/);
-  await expect(page.getByRole("tab", { name: "Vehicle" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("combobox", { name: "Choose scenario" }).locator("option:checked")).toHaveText("Vehicle");
 
   await page.goto("/");
   await expect(footer).toHaveCount(1);
