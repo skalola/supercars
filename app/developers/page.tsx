@@ -6,7 +6,7 @@ import { IntelligencePackages } from "@/components/developers/commerce/Intellige
 import { startEnterpriseWorkspace } from "./plans/start-workspace";
 
 import { EnterpriseSolutions } from "@/components/developers/commerce/EnterpriseSections";
-import { UnifiedAgentWorkspace } from "@/components/developers/commerce/LifecycleWorkbench";
+import { EnterpriseAgentWorkspace, UnifiedAgentWorkspace } from "@/components/developers/commerce/LifecycleWorkbench";
 
 type Search = Promise<{ plan?: string | string[] }>;
 async function SandboxSignup({ searchParams, signedIn }: { searchParams: Search; signedIn: boolean }) {
@@ -51,7 +51,14 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
         </section>
 
         <div className="commerce-story-content commerce-polish">
+          <section id="use-cases" className="home-container home-section commerce-section agent-audiences" aria-labelledby="adaptive-intelligence-heading">
+            <span id="adaptive-intelligence" className="home-anchor" />
+            <header className="home-section-heading"><h2 id="adaptive-intelligence-heading">Adaptive Automotive Intelligence</h2></header>
+            <EnterpriseSolutions />
+          </section>
           <section id="api-integration" className="home-container home-section commerce-section">
+            <span id="agent-integration" className="home-anchor" />
+            <span id="service-integration" className="home-anchor" />
             <span id="pilot" className="home-anchor" />
             <span id="benchmarks" className="home-anchor" />
             <span id="enterprise-trust" className="home-anchor" />
@@ -60,6 +67,7 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
               <h2>Your business. Our intelligence.</h2>
               <p>Bring SupercarDash into your existing websites and business systems.</p>
             </header>
+            <EnterpriseAgentWorkspace />
             <div className="agent-architecture" aria-label="Example enterprise integration architecture">
               <ol>
                 <li><strong>Client application</strong><span>Website or internal workflow</span></li>
@@ -73,12 +81,9 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
               <a className="home-button home-secondary" href="/developers/docs" data-cta="integration_docs">View documentation</a>
             </div>
           </section>
-          <section id="pricing" className="home-band commerce-section">
+          <section id="pricing" className="home-band commerce-section" aria-label="Subscription packages">
             <div className="home-container home-section">
               <span id="enterprise-plans" className="home-anchor" />
-              <span id="use-cases" className="home-anchor" />
-              <header className="home-section-heading"><h2>Business Solutions</h2></header>
-              <EnterpriseSolutions />
               <IntelligencePackages />
               <Suspense><SandboxSignup searchParams={searchParams} signedIn={signedIn} /></Suspense>
             </div>
