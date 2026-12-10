@@ -16,12 +16,11 @@ test("retired workflow links resolve to the relevant live developer experience",
   await expect(page).toHaveURL(/\/developers\/assistant$/);
   await page.goto("/developers/workflows?workflow=service-shop&preview=repair");
   await expect(page).toHaveURL(/\/developers#ecosystem$/);
-  const selector = page.getByRole("combobox", { name: "Choose scenario" });
-  await expect(selector.locator("option:checked")).toHaveText("Service");
-  await selector.selectOption({ label: "Maintenance" });
-  const maintenance = page.getByRole("tabpanel");
-  await expect(maintenance).toContainText("Next Recommended Service");
-  await expect(maintenance.getByRole("link", { name: "Review service options" })).toHaveCount(0);
+  const workspace = page.getByRole("region", { name: "SupercarDash Agent workspace" });
+  await expect(workspace.locator('[data-current-turn="true"]')).toHaveAttribute("aria-label", "Service");
+  await page.goto("/developers#capabilities");
+  await expect(workspace).toContainText("Next Recommended Service");
+  await expect(workspace.getByRole("link", { name: "Review service options" })).toHaveCount(0);
 });
 
 test("mechanic provider evaluation enforces admin, workspace, and idempotency boundaries", async ({ page, baseURL }) => {

@@ -204,3 +204,32 @@
   .home-hero .home-actions { gap: .5rem; }
   .home-hero .home-actions .home-button { font-size: .83rem; padding-inline: .65rem; gap: .35rem; }
 }
+
+.developer-topbar .home-header-inner { min-height: 3.5rem; }
+.developer-menu-toggle { display: none; }
+.developer-menu-panel { display: contents; }
+@media (max-width: 1023px) {
+  .developer-topbar .home-header-inner { grid-template-columns: minmax(0, 1fr) auto; }
+  .developer-menu-toggle {
+    display: grid; place-items: center; min-width: 44px; min-height: 44px;
+    border: 0; border-radius: .4rem; background: transparent; color: inherit; cursor: pointer;
+  }
+  .developer-menu-toggle:focus-visible { outline: 2px solid var(--home-accent); }
+  .developer-menu-panel {
+    display: none; position: absolute; z-index: 1; inset: 100% 0 auto auto;
+    width: min(100%, 21rem); max-height: calc(100dvh - 3.5rem); overflow: auto;
+    padding: .65rem; border: 1px solid var(--home-line); background: #101217;
+  }
+  .developer-menu-panel[data-open=true] { display: block; }
+  .developer-menu-panel .home-menu { display: grid; gap: .2rem; }
+  .developer-menu-panel .home-menu a { min-height: 44px; font-size: .9rem; }
+  .developer-menu-panel .home-account { justify-content: space-between; border-top: 1px solid var(--home-line); padding: .65rem .25rem .15rem; }
+  .developer-menu-panel .home-account:has(.site-account-menu.is-open) { flex-wrap: wrap; }
+  .developer-menu-panel .developer-user-account:has(.site-account-menu.is-open) { flex: 1 1 100%; }
+  .developer-menu-panel .site-account-menu.is-open { flex-wrap: wrap; }
+  .developer-menu-panel .site-account-menu .site-account-dropdown { display: none; }
+  .developer-menu-panel .site-account-menu.is-open .site-account-dropdown {
+    position: static; display: grid; flex: 1 1 100%; margin-top: .35rem;
+  }
+
+}

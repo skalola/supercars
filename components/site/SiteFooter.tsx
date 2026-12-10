@@ -17,7 +17,8 @@ const footerLinks = [
   ]],
   ["Company", [
     ["SupercarDash", `${SITE_URL}/about`],
-    ["Use cases", "#use-cases"],
+    ["Use cases", "/developers/intelligence"],
+    ["Pricing", "/developers/pricing"],
   ]],
   ["Security", [
     ["API access controls", "/developers/docs#authentication"],
@@ -54,7 +55,7 @@ function FooterAccount({ workspaceHref }: { workspaceHref: string }) {
 
 export function SiteFooter({ year, developer = false }: { year: number; developer?: boolean }) {
   const segment = useSelectedLayoutSegment();
-  if (!developer && segment === "developers") return null;
+  if (developer ? !segment : segment === "developers") return null;
 
   return (
     <footer className="site-footer">

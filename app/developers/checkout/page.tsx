@@ -11,7 +11,7 @@ export const metadata = { ...privateMetadata, title: "Workspace Checkout" };
 
 export default async function CheckoutPage({ searchParams }: { searchParams: Promise<{ plan?: string | string[] }> }) {
   const plan = findAgentPilotPlan((await searchParams).plan);
-  if (!plan || (await cookies()).get(agentCheckoutIntentCookie)?.value !== plan.id) redirect("/developers#pricing");
+  if (!plan || (await cookies()).get(agentCheckoutIntentCookie)?.value !== plan.id) redirect("/developers/pricing");
   if (!(await auth())?.user?.id) redirect(loginHref(agentCheckoutPath(plan)));
 
   return <main className={styles.workspace}>
