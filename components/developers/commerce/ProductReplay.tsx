@@ -192,7 +192,7 @@ export function RepairReplay() {
 const brakeChoices = [
   { value: "factory", label: "Factory brakes", answer: "It still has the factory carbon-ceramic brakes.", reply: "Both offers match the recorded factory brake package. Compare the total for four pads." },
   { value: "conversion", label: "Steel conversion", answer: "The car was converted to steel brakes.", reply: "Supplier application required for the conversion." },
-  { value: "unknown", label: "Configuration unknown", answer: "I’m not sure which brakes are installed.", reply: "Which brake package is installed? Check the build record or ask the shop before ordering." },
+  { value: "unknown", label: "Configuration unknown", answer: "I’m not sure which brakes are installed.", reply: "Check the build record or ask the shop to identify the installed brake package before ordering." },
 ] as const;
 
 function BrakeChoices() {
