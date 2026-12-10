@@ -557,6 +557,16 @@ test("an existing account can resume a developer deep link without signing in ag
   await developerMenu.click();
   await page.locator(".agent-rail-links").getByRole("link", { name: "API console", exact: true }).click();
   const tabs = page.getByRole("navigation", { name: "Playground mode" });
+  const playgroundLinks = [
+    "Guided pilot", "API console", "Documents", "Parts test key", "Service Shop test key",
+    "Catalog data", "Results", "Integrations", "API tools",
+  ];
+  await expect(tabs.getByRole("link")).toHaveText(playgroundLinks);
+  for (const label of ["Documents", "Guided pilot", "API console"]) {
+    await tabs.getByRole("link", { name: label, exact: true }).click();
+    await expect(tabs.locator('[aria-current="page"]')).toHaveText(label);
+    await expect(tabs.getByRole("link")).toHaveText(playgroundLinks);
+  }
   await expect(tabs.getByRole("link", { name: "Sandbox", exact: true })).toHaveCount(0);
   await page.goto("/developers/assistant");
   await expect(page).toHaveURL(/\/developers\/assistant$/);
