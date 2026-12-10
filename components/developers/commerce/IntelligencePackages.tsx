@@ -10,9 +10,9 @@ export function IntelligencePaths() {
 }
 
 const audiences = {
-  good: "For automotive professionals.",
-  better: "For frequent professional use.",
-  best: "For high-volume operations.",
+  good: "For individual professionals.",
+  better: "For shops and parts teams.",
+  best: "For higher-volume operations.",
 } as const;
 
 export function IntelligencePackages() {
@@ -35,14 +35,11 @@ export function IntelligencePackages() {
           <p className="commerce-plan-price"><strong>${tier.monthlyFeeUsd}</strong> / month</p>
           <p className="commerce-plan-rate">+ {agentTokenRate(tier)} / 1M tokens</p>
           <AgentCheckoutButton plan={tier} className="home-button home-primary" cta={`pricing_${tier.id}`} label={`Get ${tier.name}`} />
-          <PlanFeatures items={tier.id === "good" ? [
-            "Professional intelligence workspace",
-            "Catalog uploads",
-            "API sandbox access",
+          <PlanFeatures items={[
+            "Vehicle, maintenance, service, repair and parts intelligence",
+            "Catalog uploads and API sandbox",
             "Itemized usage tracking",
-          ] : [
-            "Same workspace features as Good",
-            `${savings}% lower metered rate than Good`,
+            ...(tier.id === "good" ? [] : [`${savings}% lower token rate than Good`]),
           ]} />
         </li>;
       })}

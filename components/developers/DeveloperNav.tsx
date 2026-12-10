@@ -54,11 +54,11 @@ function DeveloperNavGroup({ id, name, listLabel, href, cta, active, items, play
 
 function DeveloperRailBrand() {
   return <div className="developer-rail-brand">
-    <a className="developer-rail-emblem" href={SITE_URL} aria-label="SupercarDash main site" data-cta="header_main_site"><SiteEmblem /></a>
     <Link href="/developers" className="developer-rail-wordmark" aria-label="SupercarDash Developers home" data-cta="header_developer_home">
       <Image src="/images/supercar-dash-wordmark.svg" alt="" width={360} height={78} loading="eager" unoptimized />
       <span>Developers</span>
     </Link>
+    <a className="developer-rail-emblem" href={SITE_URL} aria-label="SupercarDash main site" data-cta="header_main_site"><SiteEmblem /></a>
   </div>;
 }
 

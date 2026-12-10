@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { agentDemoReplayEvent, agentDemoReplayHash } from "@/components/developers/demo-navigation";
 import { AgentPlayback, AgentProductScene } from "./AgentConversation";
@@ -144,8 +145,14 @@ export function UnifiedAgentWorkspace() {
 
   return <div className="chat-workspace" role="region" aria-label="SupercarDash Agent workspace">
     <div className="chat-workspace-heading">
-      <strong>SupercarDash Agent</strong>
-      <span>{autoplay ? "Playing full demo" : "Interactive demo"}</span>
+      <div>
+        <h1 id="agent-home-title">Every car. Every part. Every service.</h1>
+        <p>Automotive intelligence for your customers, vehicles and business.</p>
+      </div>
+      <div className="chat-workspace-links">
+        <Link href="/developers/intelligence" data-cta="agent_home_integration">Embed or connect the agent</Link>
+        <span>{autoplay ? "Playing full demo" : "Interactive demo"}</span>
+      </div>
     </div>
     <div className="chat-workspace-transcript" role="region" aria-label="Scrollable conversation" tabIndex={0} ref={transcript} onClick={followResult}>
       <AgentPlayback key={run} onSceneEnd={autoplay ? advanceDemo : undefined}><ProductReplay sampleFactoryBrakes={fullDemo}>

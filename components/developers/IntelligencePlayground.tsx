@@ -6,7 +6,7 @@ import type { VehicleResolution } from "@/modules/vehicle-resolution/domain/cont
 import type { IntelligenceEvaluation } from "@/modules/intelligence-orchestration/domain/contracts";
 import { getPartnerExperience } from "@/modules/enterprise/domain/partner-experiences";
 import { SANDBOX_VEHICLE_FIXTURES } from "@/modules/enterprise/domain/sandbox-policy";
-import { apiCapabilities, exampleInput, illustrativeResults } from "./commerce/playground-examples";
+import { apiCapabilities, exampleInput, exampleResponse, illustrativeResults } from "./commerce/playground-examples";
 
 type Data = Partial<VehicleResolution> & Partial<IntelligenceEvaluation> & { summary?: string; decisionState?: string; executionState?: string; questions?: string[]; evidenceReferences?: string[] };
 type Reply = { requestId?: string; apiVersion?: string; data?: Data; evidence?: unknown[]; warnings?: string[]; unresolvedAttributes?: string[]; usage?: EnterpriseUsage; error?: { code: string; message: string } };
@@ -28,12 +28,19 @@ export function IntelligencePlayground({ partner, sample }: { partner?: string; 
   const capability = apiCapabilities[selected];
   const fetching = useRef(false);
   const output = result ?? sandboxResult;
+  const preview = exampleResponse(capability.id, vin);
 
   function reset() {
     setResult(undefined);
     setSandboxResult(undefined);
     setError("");
     setCopied("");
+  }
+
+  function selectCapability(index: number) {
+    select(index);
+    setInput(format(exampleInput(apiCapabilities[index].id, vin)));
+    reset();
   }
 
   async function copy(label: string, value: string) {
@@ -80,14 +87,17 @@ export function IntelligencePlayground({ partner, sample }: { partner?: string; 
   const status = result?.data?.fitment?.status ?? result?.data?.decisionState ?? result?.data?.status ?? result?.data?.disposition ?? result?.data?.executionState;
 
   return (
-    <div className="developer-playground commerce-api-workbench">
+    <div>
+      <nav aria-label="Quickstart examples" className="commerce-workbench-actions">
+        {apiCapabilities.filter(({ id }) => ["resolve", "maintenance", "fitment", "service"].includes(id)).map(({ label, id }) => (
+          <button key={id} type="button" className={capability.id === id ? "home-button home-primary" : "home-button home-secondary"} aria-pressed={capability.id === id} disabled={busy} onClick={() => selectCapability(apiCapabilities.findIndex((item) => item.id === id))}>{label}</button>
+        ))}
+      </nav>
+      <div className="developer-playground commerce-api-workbench">
       <form className="developer-panel" onSubmit={submit}>
         <p className="developer-kicker">{partner ? experience.name : "Request"}</p>
         <label>API capability
-          <select value={selected} disabled={busy} onChange={(event) => {
-            const index = Number(event.target.value);
-            select(index); setInput(format(exampleInput(apiCapabilities[index].id, vin))); reset();
-          }}>
+          <select value={selected} disabled={busy} onChange={(event) => selectCapability(Number(event.target.value))}>
             {apiCapabilities.map(({ label, id }, index) => <option key={id} value={index}>{label}</option>)}
           </select>
         </label>
@@ -130,25 +140,20 @@ export function IntelligencePlayground({ partner, sample }: { partner?: string; 
         {sandboxResult && <h3>{sandboxResult.finding}</h3>}
         {result?.requestId && <p className="developer-muted">Request {result.requestId} · API {result.apiVersion}</p>}
         {result?.usage && <p className="developer-muted">{result.usage.units} usage units · {result.usage.remaining ?? "Unspecified"} remaining</p>}
-        {sample === "fitment" && capability.id === "fitment" && !output && !busy && !error && <>
-          <h3>Fitment sandbox example</h3>
-          <p>This request uses a supported sandbox vehicle and a synthetic catalog part. A live response includes the decision, evidence, and any missing attributes.</p>
-          <p>Expected sandbox response excerpt</p>
-          <pre tabIndex={0}>{format({ data: { fitment: {
-            status: "VERIFIED_COMPATIBLE",
-            part: { partNumber: "SCD-DEMO-001" },
-            evidence: [{ source: "SupercarDash synthetic benchmark fixture" }],
-          } } })}</pre>
-          <p>Use a key with <code>fitment:evaluate</code> to execute the preloaded request.</p>
+        {!output && !busy && !error && preview && <>
+          <h3>{capability.endpoint ? "Expected sandbox response excerpt" : "Illustrative workflow output"}</h3>
+          <p className="developer-muted">{capability.endpoint ? "Sample output uses a documented fixture. Authenticated responses depend on permissions, coverage, and qualification." : "Local example only. This scenario does not call the API."}</p>
+          <pre tabIndex={0}>{format(preview)}</pre>
         </>}
         {output ? <>
           <button type="button" onClick={() => void copy("Response", format(output))}>Copy response</button>
           <pre tabIndex={0}>{format(output)}</pre>
-        </> : !busy && !error && !(sample === "fitment" && capability.id === "fitment") && <p>Choose an example and execute it to inspect the result.</p>}
+        </> : !busy && !error && !preview && <p>Choose an example and execute it to inspect the result.</p>}
         <nav className="commerce-workbench-actions" aria-label="API credentials">
-          <a href="/developers/console">Parts inquiry keys</a><a href="/developers/console?workflow=service-shop">Service test keys</a><a href="/developers/docs">Reference docs</a>
+          <a href="/developers/console" data-cta="quickstart_api_access">Get API access</a><a href="/developers/console?workflow=service-shop">Service test keys</a><a href="/developers/docs" data-cta="quickstart_docs">View documentation</a>
         </nav>
       </section>
+      </div>
     </div>
   );
 }

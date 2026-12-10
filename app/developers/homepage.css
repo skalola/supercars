@@ -6,6 +6,12 @@
   --home-muted: #b4bec8;
   --home-accent: #ff9699;
   --home-green: #9ce7bc;
+  --home-user-message: #b9233c;
+  --home-control: #242a33;
+  --home-control-hover: #303845;
+  --home-control-line: #626e7d;
+  --home-content-radius: .75rem;
+  --home-action-radius: 2rem;
 }
 
 .developer-home {
