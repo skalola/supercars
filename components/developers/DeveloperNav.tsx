@@ -20,15 +20,20 @@ const documentationSections = [
   { id: "errors", label: "Errors and quotas" },
 ] as const;
 
-function DeveloperNavGroup({ id, name, listLabel, href, cta, active, items }: {
+function DeveloperNavGroup({ id, name, listLabel, href, cta, active, items, playFragment }: {
   id: string; name: string; listLabel: string; href: string; cta: string; active: boolean;
-  items: readonly { id: string; label: string }[];
+  items: readonly { id: string; label: string }[]; playFragment?: string;
 }) {
   const [expanded, setExpanded] = useState(active);
 
   return <div className="developer-doc-nav">
     <div className="developer-doc-nav-row">
-      <Link href={href} data-cta={cta} aria-current={active ? "page" : undefined}>{name}</Link>
+      {playFragment ? <a href={active ? playFragment : `${href}${playFragment}`} data-cta={cta}
+        aria-current={active ? "page" : undefined} onClick={event => {
+          if (active && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && window.location.hash === playFragment) {
+            window.dispatchEvent(new HashChangeEvent("hashchange"));
+          }
+        }}>{name}</a> : <Link href={href} data-cta={cta} aria-current={active ? "page" : undefined}>{name}</Link>}
       <button type="button" aria-label={`${expanded ? "Hide" : "Show"} ${listLabel}`}
         aria-expanded={expanded} aria-controls={id} onClick={() => setExpanded(value => !value)}>
         <span aria-hidden="true">{expanded ? "⌃" : "⌄"}</span>
@@ -62,7 +67,7 @@ export function DeveloperNav() {
     <a className="home-skip" href="#developer-content">Skip to content</a>
     <nav className="agent-rail-links" aria-label="Developer platform">
       <DeveloperNavGroup key={`agent-${!segment}`} id="developer-agent-topics" name="Agent demo" listLabel="agent demo topics"
-        href="/developers" cta="header_developer_home" active={!segment} items={agentDemoTopics} />
+        href="/developers" cta="header_developer_home" active={!segment} items={agentDemoTopics} playFragment="#play-demo" />
       <DeveloperNavGroup key={`intelligence-${segment === "intelligence"}`} id="developer-intelligence-clients" name="Adaptive Intelligence"
         listLabel="adaptive intelligence client types" href="/developers/intelligence" cta="nav_intelligence"
         active={segment === "intelligence"} items={adaptiveDemoClients} />
