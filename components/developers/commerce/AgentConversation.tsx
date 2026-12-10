@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
 type DemoEvent = "cart" | "quote" | "draft" | "signed";
@@ -8,20 +7,23 @@ type Visual = "passport" | "configuration" | "maintenance" | "serviceActions" | 
   "shops" | "quote" | "booking" | "history" | "recordUpdate";
 export type ConversationVisuals = Partial<Record<Visual, ReactNode>>;
 
+type ResponseBlock = { kind: "paragraph" | "heading"; content: ReactNode } | { kind: "product"; visual: Visual };
+
 type Turn =
   | { speaker: "customer"; text: string }
-  | { speaker: "assistant"; text: string; visual?: Visual; events: DemoEvent[] };
+  | { speaker: "assistant"; blocks: ResponseBlock[]; events: DemoEvent[] };
 
 function customer(text: string): Turn { return { speaker: "customer", text }; }
-function answer(text: string, visual?: Visual, ...events: DemoEvent[]): Turn {
-  return { speaker: "assistant", text, visual, events };
+function answer(content: ReactNode | ResponseBlock[], visual?: Visual, ...events: DemoEvent[]): Turn {
+  const blocks: ResponseBlock[] = Array.isArray(content) ? content : [{ kind: "paragraph", content }];
+  return { speaker: "assistant", blocks: visual ? [...blocks, { kind: "product", visual }] : blocks, events };
 }
 
 const scenes = {
   vehicle: {
     question: "What do you know about my Ferrari?",
     turns: [
-      answer("I found the factory record for your 458 Italia. Here’s what’s recorded for this car.", "passport"),
+      answer([{ kind: "paragraph", content: <>I found the factory record for your <strong>458 Italia</strong>.</> }, { kind: "product", visual: "passport" }, { kind: "paragraph", content: "The record lists carbon-ceramic front brakes." }]),
       customer("Has anything been changed from the factory setup?"),
       answer("The original inspection records factory carbon-ceramic brakes. I don’t see a conversion in that record.", "configuration"),
     ],
@@ -253,6 +255,7 @@ function AgentConversation({ scene, visuals }: { scene: Scene; visuals: Conversa
     setFollowing(false);
   }
 
+  const latestTurn = turns[step - 1];
   return <div className="agent-replay-conversation" data-agent-playing={playback.active === scene}>
     <div className="agent-replay-heading">
       <strong>SupercarDash Agent</strong>
@@ -261,7 +264,7 @@ function AgentConversation({ scene, visuals }: { scene: Scene; visuals: Conversa
         {playback.paused[scene] ? "Resume messages" : "Pause messages"}
       </button>}
     </div>
-    {!playback.reduced && <span className="sr-only" aria-live="polite">{step > 0 ? turns[step - 1]?.text : ""}</span>}
+    {!playback.reduced && <span className="sr-only" aria-live="polite">{latestTurn?.speaker === "customer" ? latestTurn.text : latestTurn?.blocks.map(block => block.kind === "product" ? null : block.content)}</span>}
     <div className="agent-conversation-body">
       <div className="agent-conversation-viewport" ref={viewport} role="region" aria-label="Scrollable conversation" tabIndex={0}
         onWheel={event => { if (event.deltaY < 0) stopFollowing(); }}
@@ -285,14 +288,15 @@ function AgentConversation({ scene, visuals }: { scene: Scene; visuals: Conversa
         <ol className="agent-transcript" aria-label="Agent conversation">
           {[customer(profile?.[scene] ?? question), ...turns.slice(0, step)].map((turn, index) => (
             <li key={`${scene}-${index}`} data-speaker={turn.speaker}>
-              <span className="agent-identity-mark" aria-hidden="true">
-                {turn.speaker === "customer" ? "Y" : <Image src="/images/developer-mark.webp" alt="" width={22} height={22} />}
-              </span>
               <div className="agent-turn-content">
                 <span className="sr-only">{turn.speaker === "customer" ? "You" : "SupercarDash Agent"}</span>
-                <p>{turn.text}</p>
-                {turn.speaker === "assistant" && turn.visual && visuals[turn.visual] &&
-                  <div className="agent-message-product" data-product={turn.visual}>{visuals[turn.visual]}</div>}
+                {turn.speaker === "customer" ? <p>{turn.text}</p> : turn.blocks.map((block, index) => {
+                  if (block.kind === "product") {
+                    const product = visuals[block.visual];
+                    return product && <div key={index} className="agent-message-product" data-product={block.visual}>{product}</div>;
+                  }
+                  return block.kind === "heading" ? <h3 key={index}>{block.content}</h3> : <p key={index}>{block.content}</p>;
+                })}
               </div>
             </li>
           ))}

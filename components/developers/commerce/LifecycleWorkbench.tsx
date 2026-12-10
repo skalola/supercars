@@ -12,7 +12,7 @@ const experiences = [
   { label: "Maintenance", id: "capabilities", title: "Turn vehicle history into service opportunities." },
   { label: "Repair", id: "repair", title: "Understand the complete repair." },
   { label: "Parts", id: "verification", title: "Find the right parts. Build the complete cart." },
-  { label: "Booking", id: "ecosystem", title: "From conversation to service bay." },
+  { label: "Service", id: "ecosystem", title: "From conversation to service bay." },
   { label: "History", id: "brain", title: "Every service becomes part of the car." },
 ] as const;
 
