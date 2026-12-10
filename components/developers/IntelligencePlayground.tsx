@@ -1,5 +1,7 @@
 "use client";
 
+import { apiConsoleHref } from "@/lib/developer-console-path";
+
 import { useRef, useState, type FormEvent } from "react";
 import type { EnterpriseUsage } from "@/modules/enterprise/presentation/api-response";
 import type { VehicleResolution } from "@/modules/vehicle-resolution/domain/contracts";
@@ -88,11 +90,6 @@ export function IntelligencePlayground({ partner, sample }: { partner?: string; 
 
   return (
     <div>
-      <nav aria-label="Quickstart examples" className="commerce-workbench-actions">
-        {apiCapabilities.filter(({ id }) => ["resolve", "maintenance", "fitment", "service"].includes(id)).map(({ label, id }) => (
-          <button key={id} type="button" className={capability.id === id ? "home-button home-primary" : "home-button home-secondary"} aria-pressed={capability.id === id} disabled={busy} onClick={() => selectCapability(apiCapabilities.findIndex((item) => item.id === id))}>{label}</button>
-        ))}
-      </nav>
       <div className="developer-playground commerce-api-workbench">
       <form className="developer-panel" onSubmit={submit}>
         <p className="developer-kicker">{partner ? experience.name : "Request"}</p>
@@ -150,7 +147,7 @@ export function IntelligencePlayground({ partner, sample }: { partner?: string; 
           <pre tabIndex={0}>{format(output)}</pre>
         </> : !busy && !error && !preview && <p>Choose an example and execute it to inspect the result.</p>}
         <nav className="commerce-workbench-actions" aria-label="API credentials">
-          <a href="/developers/console" data-cta="quickstart_api_access">Get API access</a><a href="/developers/console?workflow=service-shop">Service test keys</a><a href="/developers/docs" data-cta="quickstart_docs">View documentation</a>
+          <a href={apiConsoleHref("parts")} data-cta="quickstart_api_access">Get API access</a><a href={apiConsoleHref("service")}>Service test keys</a><a href="/developers/docs" data-cta="quickstart_docs">View documentation</a>
         </nav>
       </section>
       </div>

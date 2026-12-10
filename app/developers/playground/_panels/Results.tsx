@@ -1,11 +1,12 @@
+import { apiConsoleHref } from "@/lib/developer-console-path";
 import { DeveloperPageHeading } from "@/components/developers/DeveloperPageHeading";
 import Link from "next/link";
 import { auth } from "@/auth";
 import { listEnquiryReviews, listEnquiryReviewWorkspaces } from "@/lib/enterprise/enquiry-reviews";
 import { submitEnquiryAssessment } from "./assess";
 
-export default async function ResultsPage({ searchParams }: { searchParams: Promise<{ organizationId?: string; review?: string; mode?: string }> }) {
-  const { organizationId, review, mode: requestedMode } = await searchParams;
+export default async function ResultsPage({ searchParams }: { searchParams: Promise<{ organizationId?: string; review?: string; dataset?: string }> }) {
+  const { organizationId, review, dataset: requestedMode } = await searchParams;
   const session = await auth();
   const memberships = session?.user?.id ? await listEnquiryReviewWorkspaces(session.user.id) : [];
   const org = memberships.find(({ organization }) => organization.id === organizationId)?.organization ?? memberships[0]?.organization;
@@ -15,13 +16,13 @@ export default async function ResultsPage({ searchParams }: { searchParams: Prom
   const reviewed = completed.filter((run) => run.assessment);
   const correct = reviewed.filter((run) => run.assessment?.rating === "CORRECT");
   const correctResolutions = correct.filter((run) => run.decisionState === "READY_FOR_APPROVAL").length;
-  return <main className="developer-main">
-    <DeveloperPageHeading eyebrow="Developer workspace" title="Results" description="Review inquiry decisions and evaluate a pilot." />
+  return <>
+    <DeveloperPageHeading level={2} title="Results" description="Review inquiry decisions and evaluate a pilot." />
     {org && <section className="developer-console">
       <h2>{org.name}</h2>
       <nav className="developer-actions" aria-label="Results dataset">
         {(["company", "demo"] as const).map((source) => <Link key={source} aria-current={mode === source ? "page" : undefined}
-          href={`/developers/results?${new URLSearchParams({ organizationId: org.id, mode: source })}`}>{source === "company" ? "Company results" : "Demo results"}</Link>)}
+          href={apiConsoleHref("results", { organizationId: org.id, dataset: source })}>{source === "company" ? "Company results" : "Demo results"}</Link>)}
       </nav>
       {memberships.length > 1 && <form className="developer-panel" method="get">
         <input type="hidden" name="mode" value={mode} />
@@ -65,7 +66,7 @@ export default async function ResultsPage({ searchParams }: { searchParams: Prom
       <article className="developer-card"><h2>Evaluation</h2><Link href="/developers/evaluate">Compare API results</Link></article>
       <article className="developer-card"><h2>Pilots</h2><Link href="/developers/pilots">Open pilot tools</Link></article>
     </div>
-  </main>;
+  </>;
 }
 
 function label(value: string) {

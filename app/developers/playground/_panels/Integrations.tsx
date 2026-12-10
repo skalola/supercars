@@ -6,16 +6,14 @@ import { PartnerImportPreview } from "@/components/developers/PartnerImportPrevi
 import { RecoveryPilotProtocol } from "@/components/developers/RecoveryPilotProtocol";
 import { canApproveRecoveryCase } from "@/modules/demand-recovery/domain/recovery-approval-policy";
 
-export const dynamic = "force-dynamic";
-
 export default async function IntegrationCenterPage() {
   const session = await auth();
-  if (!session?.user?.id) return <main className="developer-main"><DeveloperPageHeading eyebrow="Integration center" title="Sign in to inspect integrations." description="Sign in with your SupercarDash account to continue."><a className="developer-primary" href="https://supercardash.com/login">Sign in on SupercarDash</a></DeveloperPageHeading></main>;
+  if (!session?.user?.id) return <><DeveloperPageHeading level={2} title="Sign in to inspect integrations." description="Sign in with your SupercarDash account to continue."><a className="developer-primary" href="https://supercardash.com/login">Sign in on SupercarDash</a></DeveloperPageHeading></>;
   const memberships = await getIntegrationConsole(session.user.id);
-  if (!memberships.length) return <main className="developer-main"><DeveloperPageHeading eyebrow="Integration center" title="No developer organization is assigned." description="Integration adapters are administrator-configured and stay disabled until validated."><Link href="/developers/docs">Read the integration contract</Link></DeveloperPageHeading></main>;
+  if (!memberships.length) return <><DeveloperPageHeading level={2} title="No developer organization is assigned." description="Integration adapters are administrator-configured and stay disabled until validated."><Link href="/developers/docs">Read the integration contract</Link></DeveloperPageHeading></>;
   return (
-    <main className="developer-main">
-      <DeveloperPageHeading eyebrow="Developer workspace" title="Integration center" description="Test parts enquiries, validate partner data, and review pilot activity." />
+    <>
+      <DeveloperPageHeading level={2} title="Integration center" description="Test parts enquiries, validate partner data, and review pilot activity." />
       {memberships.map(({ role, organization }) => <section className="developer-console" key={organization.id}>
         <header><div><p className="developer-kicker">{role}</p><h2>{organization.name}</h2></div><span>{organization.integrationAdapters.length} adapters</span></header>
         <div className="developer-card-grid developer-integration-grid">
@@ -25,6 +23,6 @@ export default async function IntegrationCenterPage() {
           <article className="developer-card"><h3>Recent bounded runs</h3>{organization.batchRuns.length ? organization.batchRuns.map((run) => <div className="developer-row" key={run.id}><span><strong>{run.workflow}</strong><small>{run.processedCount}/{run.inputCount} processed · {run.failedCount} failed</small></span><em>{run.status}</em></div>) : <p className="developer-muted">No batch runs recorded.</p>}</article>
         </div>
       </section>)}
-    </main>
+    </>
   );
 }

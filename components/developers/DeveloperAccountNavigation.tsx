@@ -1,5 +1,7 @@
 "use client";
 
+import { apiConsoleHref } from "@/lib/developer-console-path";
+
 import { useSyncExternalStore } from "react";
 import { SiteUserAccount } from "@/components/site/SiteAccountNavigation";
 import { useNavigationSession } from "@/components/site/use-navigation-session";
@@ -30,7 +32,7 @@ export function DeveloperAccountNavigation({ returnPath, onNavigate }: { returnP
           onNavigate={onNavigate}
           developer={{
             signInHref: resolveSharedHref(loginHref(returnPath)),
-            workspaceHref: "/developers/console",
+            consoleHref: apiConsoleHref("parts"),
           }}
         />
       )}

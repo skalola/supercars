@@ -1,3 +1,4 @@
+import { apiConsoleHref } from "@/lib/developer-console-path";
 import { DeveloperPageHeading } from "@/components/developers/DeveloperPageHeading";
 import Link from "next/link";
 import { auth } from "@/auth";
@@ -9,24 +10,18 @@ export default async function DataPage({ searchParams }: { searchParams: Promise
   const session = await auth();
   const memberships = session?.user?.id ? await listEnquiryWorkspaces(session.user.id) : [];
   const query = await searchParams;
-  return <main className={memberships.length ? "developer-assistant developer-setup" : "developer-main"}>
-    {memberships.length > 0 && <aside aria-label="Setup navigation" className="assistant-sidebar">
-      <Link className="assistant-brand" href="/developers">SupercarDash</Link>
-      <Link className="assistant-new" href="/developers/assistant">Return to Assistant</Link>
-      <nav className="assistant-links" aria-label="Workspace tools"><Link href="/developers/results">Results</Link><Link href="/developers/api">API</Link><Link href="/developers/console">Account & keys</Link></nav>
-    </aside>}
-    <div className={memberships.length ? "developer-setup-content" : undefined}>
-    <DeveloperPageHeading eyebrow="Developer workspace" title="Data" description="Review dataset revisions available to the SupercarDash AI." />
+  return <>
+    <DeveloperPageHeading level={2} title="Data" description="Review dataset revisions available to the SupercarDash AI." />
     <section className="developer-card" aria-labelledby="retailer-onboarding">
       <h2 id="retailer-onboarding">Retailer onboarding</h2>
       <ol>
-        <li>Rehearse with the Ferrari demo and a scoped <Link href="/developers/console">sandbox key</Link>.</li>
+        <li>Rehearse with the Ferrari demo and a scoped <Link href={apiConsoleHref("parts")}>sandbox key</Link>.</li>
         <li>When your company is ready, confirm rights to process and return catalog facts. Import only authorized application and inventory records.</li>
         <li>Review the preview for vehicle coverage, exclusions, and stock gaps. Save a revision, then ask a workspace administrator to approve activation.</li>
       </ol>
       <div className="developer-actions">
         <Link href="/developers/assistant">Open demo</Link>
-        <Link href="/developers/api#parts-enquiries">Integration guide</Link>
+        <Link href={`${apiConsoleHref("tools")}#parts-enquiries`}>Integration guide</Link>
         <a href="/samples/retailer-pilot-applications.csv" download>Sample application CSV</a>
         <a href="/samples/retailer-pilot-inventory.csv" download>Sample inventory CSV</a>
       </div>
@@ -43,7 +38,6 @@ export default async function DataPage({ searchParams }: { searchParams: Promise
       </li>)}</ul> : <p>No saved revisions.</p>}
       <DatasetIntake organizationId={organization.id} />
     </section>)}
-    <div className="developer-actions"><Link href="/developers/assistant">Open Assistant</Link><Link href="/developers/integrations">Validate partner data</Link></div>
-    </div>
-  </main>;
+    <div className="developer-actions"><Link href="/developers/assistant">Open Assistant</Link><Link href={apiConsoleHref("integrations")}>Validate partner data</Link></div>
+  </>;
 }

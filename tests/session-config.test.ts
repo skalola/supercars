@@ -107,6 +107,11 @@ test("developer sessions stay same-origin and interactive sign-in goes to the ma
   const developerOrigin = "https://developers.supercardash.com";
   const request = (path: string) => new NextRequest(developerOrigin + path, { headers: { host: "developers.supercardash.com" } });
   assert.equal(proxy(request("/api/auth/session")).headers.get("x-middleware-next"), "1");
+  assert.equal(proxy(request("/console?workflow=service-shop")).headers.get("location"), developerOrigin + "/playground?mode=api&tab=service");
+  assert.equal(proxy(request("/results?organizationId=example&mode=demo")).headers.get("location"), developerOrigin + "/playground?organizationId=example&mode=api&dataset=demo&tab=results");
+  const mainConsole = new NextRequest("https://supercardash.com/developers/console");
+  assert.equal(proxy(mainConsole).headers.get("location"), "https://supercardash.com/developers/playground?mode=api&tab=parts");
+
   assert.equal(proxy(request("/login")).headers.get("location"), "https://supercardash.com/login?returnTo=%2Fdevelopers");
   assert.equal(proxy(request(loginHref("/developers/console"))).headers.get("location"), "https://supercardash.com" + loginHref("/developers/console"));
   assert.equal(proxy(request("/api/auth/signin")).headers.get("location"), "https://supercardash.com/api/auth/signin");

@@ -1,3 +1,4 @@
+import { apiConsoleHref } from "@/lib/developer-console-path";
 import Link from "next/link";
 
 const applications = [
@@ -11,7 +12,7 @@ const applications = [
     "Parts manufacturers",
     "Supplier catalog → application evidence → fitment",
     "Evaluate a catalog",
-    "/developers/data",
+    apiConsoleHref("catalog"),
   ],
   [
     "Service networks",
@@ -23,7 +24,7 @@ const applications = [
     "Software platforms",
     "Server request → structured result → embedded experience",
     "Explore embedding",
-    "/developers/api#parts-enquiries",
+    `${apiConsoleHref("tools")}#parts-enquiries`,
   ],
   [
     "Vehicle manufacturers",

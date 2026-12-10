@@ -1,3 +1,4 @@
+import { apiConsoleHref } from "@/lib/developer-console-path";
 import { DeveloperPageHeading } from "@/components/developers/DeveloperPageHeading";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -33,7 +34,7 @@ async function PartsBillingReport({ userId, filters }: { userId: string; filters
     <main className={reportStyles.workspace}>
       <DeveloperPageHeading eyebrow="Developer billing" title="Parts Inquiries billing"
         description={`${membership.organization.name} · Shadow billing · No charges collected`}>
-        <Link className={reportStyles.link} href="/developers/console">Developer console</Link>
+        <Link className={reportStyles.link} href={apiConsoleHref("parts")}>API keys</Link>
       </DeveloperPageHeading>
       <div className={reportStyles.filters}>
         <form className={reportStyles.filters}>
@@ -85,7 +86,7 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
       : selected ? agentBillingPath(selected) : viewHref(view, month);
     return <main className={styles.dashboard}>
       <div className={styles.content}>
-<DeveloperPageHeading eyebrow="Developer workspace" title="Usage &amp; billing" description="Sign in to view your token usage and manage your plan." />
+<DeveloperPageHeading eyebrow="Developer console" title="Usage &amp; billing" description="Sign in to view your token usage and manage your plan." />
         <div className={styles.actions}>
           <Link className={styles.primary} href={loginHref(returnTo)} data-cta="billing_sign_in">Sign in</Link>
           <Link className={styles.outline} href={loginHref(returnTo, true)} data-cta="billing_register">Create an account</Link>
@@ -103,7 +104,7 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
 
   return <main className={styles.dashboard}>
     <div className={styles.content}>
-      <DeveloperPageHeading eyebrow="Developer workspace" title="Usage &amp; billing" description="Review token usage, manage your plan, and view invoices." />
+      <DeveloperPageHeading eyebrow="Developer console" title="Usage &amp; billing" description="Review token usage, manage your plan, and view invoices." />
       <nav className={styles.navigation} aria-label="Billing sections">
         {views.map(({ id, name }) => <Link
           key={id}
@@ -130,7 +131,7 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
             </> : <p className={styles.muted}>Consumer assistant and API sandbox access.</p>}
           </div>
           <div className={styles.actions}>
-            {workspace && <Link className={styles.outline} href={`/developers/assistant?organizationId=${encodeURIComponent(workspace.id)}`} data-cta="billing_open_workspace">Open workspace</Link>}
+            {workspace && <Link className={styles.outline} href={apiConsoleHref("parts")} data-cta="billing_open_console">Open API keys</Link>}
             {!plan && <a className={styles.textLink} href={freeAssistantHref} data-cta="billing_free_assistant">Open free assistant</a>}
           </div>
         </section>

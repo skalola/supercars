@@ -19,7 +19,7 @@ type SiteUserAccountProps = {
   profileImageUrl?: string | null;
   resolveSharedHref: (href: string) => string;
   onNavigate?: () => void;
-  developer?: { signInHref: string; workspaceHref: string };
+  developer?: { signInHref: string; consoleHref: string };
 };
 
 export function SiteAccountNavigation({
@@ -155,7 +155,7 @@ export function SiteUserAccount({
         items[position]?.focus();
       } : undefined}>
         {developer && <>
-          <Link href={developer.workspaceHref} className="site-account-link" role="menuitem" data-cta="header_workspace" onClick={closeAccount}>Workspace</Link>
+          <Link href={developer.consoleHref} className="site-account-link" role="menuitem" data-cta="header_developer_console" onClick={closeAccount}>API keys</Link>
           <Link href="/developers/billing" className="site-account-link" role="menuitem" data-cta="header_usage_billing" onClick={closeAccount}>Usage &amp; billing</Link>
           <div className="developer-account-divider" role="separator" />
         </>}

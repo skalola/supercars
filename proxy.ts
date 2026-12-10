@@ -1,12 +1,29 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getCanonicalDeveloperPath, isDeveloperHostname } from "@/lib/developer-host";
+import type { ApiConsoleTab } from "@/lib/developer-console-path";
 import { getMakerSlugFromHostname } from "@/lib/maker-sites/config";
 
 export { getCanonicalDeveloperPath, isDeveloperHostname };
 
 export function proxy(request: NextRequest) {
-  if (isDeveloperHostname(request.headers.get("host") || "")) {
-    const { pathname } = request.nextUrl;
+  const developerHost = isDeveloperHostname(request.headers.get("host") || "");
+  const pathname = request.nextUrl.pathname;
+  const legacyTab = developerHost || pathname.startsWith("/developers/")
+    ? legacyConsoleTab(getCanonicalDeveloperPath(pathname), request.nextUrl.searchParams.get("workflow"))
+    : undefined;
+  if (legacyTab) {
+    const destination = request.nextUrl.clone();
+    destination.pathname = developerHost ? "/playground" : "/developers/playground";
+    const params = destination.searchParams;
+    const dataset = legacyTab === "results" ? params.get("mode") : null;
+    if (dataset) params.set("dataset", dataset);
+    params.delete("workflow");
+    params.set("mode", "api");
+    params.set("tab", legacyTab);
+    return NextResponse.redirect(destination, 308);
+  }
+
+  if (developerHost) {
     if (pathname === "/mechanic" || pathname === "/api/auth/session") return NextResponse.next();
     if (pathname === "/login" || pathname.startsWith("/api/auth/")) {
       const destination = getMainSiteUrl(request);
@@ -57,6 +74,16 @@ export const config = {
     "/models/:path*", "/mechanic", "/garage/:path*", "/login", "/api/auth/:path*",
   ],
 };
+
+function legacyConsoleTab(pathname: string, workflow: string | null): ApiConsoleTab | undefined {
+  switch (pathname) {
+    case "/console": return workflow === "service-shop" ? "service" : "parts";
+    case "/data": return "catalog";
+    case "/results": return "results";
+    case "/integrations": return "integrations";
+    case "/api": return "tools";
+  }
+}
 
 function isMainSiteRoute(pathname: string) {
   return pathname === "/garage"

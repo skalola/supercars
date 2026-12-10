@@ -8972,7 +8972,7 @@ canvas {
 
 @media (min-width: 550px) {
   .site-footer-layout { width: min(100% - 3rem, 74rem); }
-  .site-footer-links { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .site-footer-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (min-width: 850px) {
