@@ -86,7 +86,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(page.getByRole("heading", { name: "Adaptive Automotive Intelligence", exact: true })).toBeVisible();
     const intelligenceHeading = page.locator("#use-cases .developer-heading");
     await expect(intelligenceHeading.locator(".developer-heading-description")).toHaveText(
-      "Turn vehicle data into fitment, service, and repair decisions inside the systems your teams already use.",
+      "Embed the SupercarDash agent in your app or connect it to your own agent for fitment, maintenance, and repair decisions.",
     );
     await expect(intelligenceHeading.getByRole("group", { name: "Integration path" })).toHaveCount(0);
     await expect(page.getByText("How this result was produced", { exact: true })).toHaveCount(0);
@@ -101,6 +101,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     ]) {
       if (width <= 900) await page.getByRole("button", { name: "Open navigation" }).click();
       await nav.getByRole("link", { name: label, exact: true }).click();
+      await expect(page.getByRole("group", { name: "Choose an industry workflow" }).getByRole("button", { name: label })).toHaveAttribute("aria-pressed", "true");
       const workflow = page.locator("#enterprise-integration-flow");
       const clientHeading = {
         retailer: "Brake parts catalog",

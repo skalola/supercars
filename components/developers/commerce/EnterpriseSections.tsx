@@ -5,6 +5,7 @@ import { DeveloperPageHeading } from "@/components/developers/DeveloperPageHeadi
 import { fitmentFixture } from "@/app/developers/homepage-config";
 import { adaptiveDemoClients as workflows } from "@/components/developers/demo-navigation";
 import { demoPadOffers, PadIllustration } from "./ProductReplay";
+import ecosystem from "./EnterpriseEcosystem.module.css";
 
 type IntegrationMode = "embedded" | "connected";
 type PreviewProps = { mode: IntegrationMode; request: string };
@@ -190,6 +191,29 @@ function PlatformPreview(props: PreviewProps) {
 
 const previews = [RetailPreview, ServicePreview, InventoryPreview, PlatformPreview];
 
+const environments = {
+  retailer: {
+    systems: "Parts catalog · Vehicle configuration · Storefront",
+    outcome: "Move from verified fitment to a draft cart.",
+    position: "50% 45%",
+  },
+  service: {
+    systems: "Work order · Inspection report · Service desk",
+    outcome: "Review the repair report and check in the vehicle.",
+    position: "47% 45%",
+  },
+  inventory: {
+    systems: "Fleet records · Readiness dashboard · Service scheduling",
+    outcome: "Prioritize vehicles for service and prepare a draft.",
+    position: "50% 46%",
+  },
+  platform: {
+    systems: "Vehicle registry · Maintenance schedule · Service and repair records",
+    outcome: "Send VIN, maintenance, service, and repair records to your platform.",
+    position: "49% 42%",
+  },
+} as const;
+
 export function EnterpriseSolutions({ mode }: { mode: IntegrationMode }) {
   const [selected, setSelected] = useState(0);
   useEffect(() => {
@@ -216,9 +240,39 @@ export function EnterpriseSolutions({ mode }: { mode: IntegrationMode }) {
   }, [inView, selected, mode]);
   const workflow = workflows[selected];
   const Preview = previews[selected];
+  const environment = environments[workflow.id];
+
+  function selectClient(index: number) {
+    if (index === selected) return;
+    window.history.pushState(null, "", `#${workflows[index].id}`);
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+  }
   return <>
     <DeveloperPageHeading eyebrow="Developer platform" title="Adaptive Automotive Intelligence" titleId="adaptive-intelligence-heading"
-      description="Turn vehicle data into fitment, service, and repair decisions inside the systems your teams already use." />
+      description="Embed the SupercarDash agent in your app or connect it to your own agent for fitment, maintenance, and repair decisions." />
+    <section className={ecosystem.map} aria-label="Connected automotive environments">
+      <div className={ecosystem.scenes} role="group" aria-label="Choose an industry workflow">
+        {workflows.map((item, index) => <button key={item.id} type="button" className={ecosystem.environment}
+          aria-pressed={index === selected} aria-controls="enterprise-integration-flow" onClick={() => selectClient(index)}>
+          <span className={ecosystem.image} aria-hidden="true" style={{
+            backgroundImage: `url(/images/enterprise-workflows/${item.id}.webp)`,
+            backgroundPosition: environments[item.id].position,
+          }} />
+          <span className={ecosystem.label}>{item.label}</span>
+          <span className={ecosystem.terminal} aria-hidden="true" />
+        </button>)}
+      </div>
+      <div className={ecosystem.connection} aria-hidden="true">
+        <div className={ecosystem.routes}>
+          {workflows.map((item, index) => <span key={item.id} data-active={index === selected} />)}
+        </div>
+        <span className={ecosystem.hub}>SupercarDash Intelligence</span>
+      </div>
+      <div className={ecosystem.outcome} aria-live="polite" aria-atomic="true">
+        <div><p>{workflow.label}</p><h2>{environment.outcome}</h2></div>
+        <span>{environment.systems}</span>
+      </div>
+    </section>
     <div className="enterprise-integration enterprise-art">
       <div id="enterprise-integration-flow" className="enterprise-scene embedded-enterprise-scene" ref={scene} data-in-view={inView} data-scene={workflow.id} key={`${workflow.id}-${mode}`}
         role="group" aria-label={`${workflow.label} integration example`}>

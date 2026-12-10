@@ -8,7 +8,6 @@ export default async function DeveloperLandingPage({ searchParams }: { searchPar
 
   return <main className="developer-home unified-agent-home chat-landing" aria-labelledby="agent-home-title">
     <section id="overview" className="full-agent-hero">
-      <h1 id="agent-home-title" className="sr-only">Every car. Every part. Every service.</h1>
       <UnifiedAgentWorkspace />
     </section>
   </main>;
