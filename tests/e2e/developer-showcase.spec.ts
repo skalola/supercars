@@ -115,7 +115,7 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(pilot.getByText("Filter service due · 800 mi past interval")).toBeVisible();
     await pilot.getByRole("button", { name: "Confirmed brake repair" }).click();
     await pilot.getByRole("button", { name: "Next · Fitment" }).click();
-    await expect(pilot.getByText("Check the build record or ask the shop to identify the installed brake package before ordering.", { exact: true })).toBeVisible();
+    await expect(pilot.getByText("Which brake package is installed?")).toBeVisible();
     await pilot.getByRole("button", { name: "Use the installer work order" }).click();
     await expect(pilot.getByText("Catalog supports the selected parts")).toBeVisible();
     await expect(pilot.getByRole("region", { name: "Sample part candidates" })).toContainText("Selected");
