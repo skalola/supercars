@@ -49,7 +49,7 @@ export function ConfigurationExplorer({ initialRevision = 0, onRevisionChange }:
   const baseline = configurationRecord(0, selected);
   return (
     <div className="commerce-board" role="region" aria-label="Vehicle configuration explorer">
-      <div className="commerce-board-label"><span><i /> VIN {fitmentFixture.vehicle.vinLabel}</span><span>ILLUSTRATIVE · {current.id}</span></div>
+      <div className="commerce-board-label"><span><i /> VIN {fitmentFixture.vehicle.vinLabel}</span><span>REVISION {current.id}</span></div>
       <div className="commerce-controls commerce-choice-bar" role="group" aria-label="Configuration revision">
         {configurationNames.map((label, index) => <button key={label} type="button" aria-pressed={revision === index} data-cta={`configuration_${index}`} onClick={() => { change(index); select(index === 2 ? 0 : 1); onRevisionChange?.(index); }}>{label}</button>)}
       </div>
