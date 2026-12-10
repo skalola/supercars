@@ -694,16 +694,12 @@
   min-height: 9rem;
   overflow-anchor: none;
 }
-.agent-transcript > li { display: flex; width: 100%; min-width: 0; }
 .agent-turn-content { min-width: 0; overflow-wrap: anywhere; }
 .agent-turn-content > :is(p, h3) { margin: 0; }
 .agent-turn-content > * + :is(p, h3) { margin-top: .65rem; }
-.agent-transcript > li[data-speaker=customer] { justify-content: flex-end; }
-.agent-transcript > li[data-speaker=customer] .agent-turn-content { max-width: min(85%, 38rem); }
 .agent-transcript > li[data-speaker=customer] .agent-turn-content > p {
   padding: .55rem .8rem; border-radius: 1rem; background: #25303a;
 }
-.agent-transcript > li[data-speaker=assistant] .agent-turn-content { width: 100%; }
 .agent-message-product { width: 100%; min-width: 0; margin-top: .65rem; }
 .agent-message-product .commerce-board { max-width: none; }
 .agent-pause {
