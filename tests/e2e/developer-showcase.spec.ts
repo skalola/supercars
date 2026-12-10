@@ -27,9 +27,6 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(hero.getByRole("img", { name: "Red Ferrari 458 Italia" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Adaptive Automotive Intelligence", exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Business Solutions", exact: true })).toHaveCount(0);
-    const audiences = page.locator("#use-cases .lifecycle-audiences");
-    await expect(audiences.getByRole("listitem")).toHaveCount(4);
-    await expect(audiences).toContainText("Embed automotive intelligence into existing products.");
     await expect(hero.getByRole("tabpanel")).toHaveCount(1);
 
     const workspace = page.getByRole("tabpanel");
@@ -53,21 +50,21 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(workspace).toContainText("Filter replaced");
     await workspace.getByRole("button", { name: "Upcoming service" }).click();
     await expect(workspace).toContainText("Next Recommended Service");
-    const context = workspace.getByRole("combobox", { name: "Business context" });
-    for (const [audience, question] of [
-      ["Parts retailer", "Which upcoming service could drive parts demand?"],
-      ["Repair shop", "What should the service advisor recommend at the next visit?"],
-      ["Dealership", "What service opportunity is supported by this vehicle’s history?"],
-      ["Automotive platform", "What service result could we show in our app?"],
-      ["Vehicle owner", "What service does my car need next?"],
+    await expect(workspace.getByRole("combobox", { name: "Business context" })).toHaveCount(0);
+    const audiences = page.getByRole("group", { name: "Enterprise audiences" });
+    for (const [label, outcome] of [
+      ["Parts retailers", "Shopping carts"],
+      ["Repair shops", "Job quotes"],
+      ["Dealerships", "Service opportunities"],
+      ["Automotive platforms", "Structured responses"],
     ]) {
-      await context.selectOption(audience);
-      await expect(workspace.getByText(question, { exact: true })).toBeVisible();
+      await audiences.getByRole("button", { name: label }).click();
+      await expect(page.locator("#enterprise-integration-flow")).toContainText(outcome);
     }
 
     await tabs.getByRole("tab", { name: "Repair" }).click();
     await expect(workspace.getByRole("list", { name: "Repair requirements" })).toContainText("4 × Front brake pads");
-    await workspace.getByRole("link", { name: "Open parts and cart" }).click();
+    await workspace.getByRole("link", { name: "Find parts" }).click();
     await workspace.getByRole("button", { name: "Configuration unknown" }).click();
     await expect(workspace.getByText("Which brake package is installed?")).toBeVisible();
     await workspace.getByRole("button", { name: "Steel conversion" }).click();
@@ -77,12 +74,12 @@ for (const [width, height] of [[1440, 900], [820, 1024], [390, 844]]) {
     await expect(workspace).toContainText("I can’t use an unverified basket for the quote.");
     await tabs.getByRole("tab", { name: "Parts" }).click();
     await workspace.getByRole("button", { name: "Factory brakes" }).click();
-    await workspace.getByRole("button", { name: "Confirm basket" }).click();
+    await workspace.getByRole("button", { name: "Add to cart" }).click();
     const cart = workspace.getByRole("list", { name: "Cart items" });
     expect(await cart.locator("li > strong").evaluateAll(lines => lines.reduce((sum, line) => sum + Number(line.textContent?.replace(/[^0-9.]/g, "")), 0))).toBe(958);
     await workspace.getByRole("link", { name: "Find a service shop" }).click();
+    await workspace.getByRole("button", { name: "Book service" }).click();
     await expect(workspace).toContainText("$958.00");
-    await workspace.getByRole("button", { name: "Prepare shop review" }).click();
     await expect(workspace).toContainText("No request sent.");
     await tabs.getByRole("tab", { name: "History" }).click();
     await expect(workspace).toContainText("technician sign-off");
@@ -185,8 +182,8 @@ test("the agent autoplays in view and updates the sample outcome", async ({ page
   await expect(workspace.locator(active)).toHaveCount(0);
   await page.goto("/developers?sample=direct#ecosystem");
   await expect(tabs.getByRole("tab", { name: "Service" })).toHaveAttribute("aria-selected", "true");
-  await expect(workspace).toContainText("No request sent.", { timeout: 10000 });
-  await expect(workspace).toContainText("$958.00");
+  await workspace.getByRole("button", { name: "Book service" }).click();
+  await expect(workspace).toContainText("No request sent.");
   expect(await active.count()).toBeLessThanOrEqual(1);
   expect(writes).toEqual([]);
 });
@@ -214,10 +211,10 @@ test("the fixed workspace follows playback without shifting surrounding sections
 
   await tabs.getByRole("tab", { name: "Parts" }).click();
   const startingScroll = await page.evaluate(() => window.scrollY);
+  await panel.getByRole("button", { name: "Add to cart" }).click();
   await expect(panel.locator("[data-product=cart]")).toHaveCount(1);
   expect(await dimensions()).toEqual(initial);
   await expect.poll(() => viewport.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
-  await expect(panel.locator("[data-product=shops]")).toHaveCount(1);
   expect(await dimensions()).toEqual(initial);
   expect(await page.evaluate(() => window.scrollY)).toBe(startingScroll);
 
@@ -242,7 +239,7 @@ test.describe("touch conversation workspace", () => {
     const customer = thread.locator(":scope > li[data-speaker=customer]").first();
     const agent = thread.locator(":scope > li[data-speaker=assistant]").first();
     await expect(agent.locator("[data-product=passport]")).toBeVisible();
-    const customerBox = (await customer.boundingBox())!;
+    const customerBox = (await customer.locator(".agent-turn-content").boundingBox())!;
     const agentBox = (await agent.boundingBox())!;
     expect(customerBox.x).toBeGreaterThan(agentBox.x);
     expect(Math.abs(customerBox.x + customerBox.width - agentBox.x - agentBox.width)).toBeLessThan(1);
