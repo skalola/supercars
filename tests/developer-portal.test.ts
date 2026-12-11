@@ -22,6 +22,8 @@ test("developer subdomain URLs remove the redundant developers prefix", () => {
   assert.equal(getCanonicalDeveloperPath("/developers"), "/");
   assert.equal(getCanonicalDeveloperPath("/developers/"), "/");
   assert.equal(getCanonicalDeveloperPath("/developers/docs"), "/docs");
+  assert.equal(getCanonicalDeveloperPath("/developers/setup"), "/setup");
+  assert.match(readFileSync(resolve("proxy.ts"), "utf8"), /matcher: \[.*?"\/setup"/s);
   assert.equal(getCanonicalDeveloperPath("/playground"), "/playground");
 });
 
@@ -59,4 +61,22 @@ test("playground calls the actual commercial endpoint without persisting the key
   const source = readFileSync(resolve("components/developers/IntelligencePlayground.tsx"), "utf8");
   assert.match(source, /fetch\("\/api\/v1\/vehicles\/resolve"/);
   assert.doesNotMatch(source, /localStorage|sessionStorage|document\.cookie/);
+});
+
+test("pricing signup enters organization setup with an allowlisted client guide", async () => {
+  const { findSetupProfile, workspaceSetupPath, workspaceSetupProfiles } =
+    await import("../modules/enterprise/domain/workspace-setup");
+  assert.equal(Object.keys(workspaceSetupProfiles).length, 4);
+  assert.equal(findSetupProfile("service-platforms"), "service-platforms");
+  assert.equal(findSetupProfile("constructor"), undefined);
+  assert.equal(findSetupProfile(["parts-retailers"]), undefined);
+  const path = workspaceSetupPath("org&other=value", "service-platforms");
+  assert.equal(path, "/developers/setup?organizationId=org%26other%3Dvalue&partner=service-platforms");
+  const pricing = readFileSync(resolve("app/developers/EnterprisePlans.tsx"), "utf8");
+  assert.match(pricing, /returnTo: selected \? `\/developers\/setup\?plan=/);
+  const signup = readFileSync(resolve("app/developers/plans/start-workspace.ts"), "utf8");
+  assert.match(signup, /redirect\(workspaceSetupPath\(workspace\.id, findSetupProfile\(formData\.get\("partner"\)\)\)\)/);
+  const page = readFileSync(resolve("app/developers/setup/page.tsx"), "utf8");
+  assert.match(page, /where: \{ userId, organizationId: query\.organizationId, status: "ACTIVE", organization: \{ status: "ACTIVE" \} \}/);
+  assert.match(page, /if \(!member\) notFound\(\)/);
 });

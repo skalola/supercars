@@ -7,7 +7,7 @@ import { SITE_URL } from "@/lib/seo";
 
 const links = [
   ["Playground", "assistant", ["assistant", "playground", "workflows"]],
-  ["Workspace", "console", ["console", "data", "results", "billing", "pilots", "evaluate", "integrations"]],
+  ["Workspace", "console", ["console", "data", "results", "billing", "pilots", "evaluate", "integrations", "setup"]],
   ["API docs", "docs", ["api", "docs"]],
 ] as const;
 

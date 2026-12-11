@@ -322,3 +322,19 @@
 .assistant-note-input input { max-width: 100%; }
 .assistant-note-status { color: var(--dev-muted); font-size: 0.8rem; margin: 0.3rem 0 0; }
 .assistant-note-status:empty { display: none; }
+
+.workspace-setup-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+}
+.workspace-setup-form select {
+  max-width: 100%;
+  min-height: 44px;
+  padding: .55rem .75rem;
+  border: 1px solid var(--dev-line);
+  border-radius: var(--radius-sm);
+  background: var(--dev-panel);
+  color: var(--dev-text);
+}

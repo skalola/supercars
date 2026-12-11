@@ -221,12 +221,39 @@ test("an enterprise pilot signup returns to the selected plan and opens a worksp
     await page.getByRole("link", { name: "Create an account" }).click();
     await page.getByRole("textbox", { name: "Username", exact: true }).fill("pilot" + id.slice(0, 10));
     await page.getByRole("textbox", { name: "Email", exact: true }).fill(email);
-    await page.getByLabel("Password (10+ characters)", { exact: true }).fill(PASSWORD);
+    await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
     await page.getByLabel("Confirm password", { exact: true }).fill(PASSWORD);
     await page.getByRole("button", { name: "Create account", exact: true }).click();
 
-    await expect(page.getByRole("heading", { name: "Better pilot signup" })).toBeVisible();
-    await page.getByRole("button", { name: "Open my pilot workspace" }).click();
+    await expect(page).toHaveURL(/\/developers\/setup\?plan=better$/);
+    await expect(page.getByRole("heading", { name: "Set up your workspace" })).toBeVisible();
+    await page.getByLabel("What type of client are you setting up?").selectOption("parts-retailers");
+    await page.getByRole("button", { name: "Set up my workspace" }).click();
+    await expect(page).toHaveURL(/\/developers\/setup\?organizationId=/);
+    await expect(page.getByRole("heading", { name: "Embed SupercarDash" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Connect your agent" })).toBeVisible();
+    const workspaceUrl = page.url();
+    for (const [label, scope] of [
+      ["Dealers & vehicle manufacturers", "vehicle:resolve"],
+      ["Parts suppliers", "fitment:evaluate"],
+      ["Repair shops", "maintenance:read"],
+      ["Parts retailers", "parts:enquiry:execute"],
+    ]) {
+      await page.getByRole("navigation", { name: "Setup guides" }).getByRole("link", { name: label, exact: true }).click();
+      await expect(page.getByRole("region", { name: "Connect your agent" })).toContainText(scope);
+    }
+    const anonymous = await page.context().browser()!.newContext();
+    try {
+      const guest = await anonymous.newPage();
+      await guest.goto(workspaceUrl);
+      await expect(guest.getByRole("heading", { name: "Sign in to set up your workspace" })).toBeVisible();
+      await expect(guest.getByRole("heading", { name: "Parts pilot test key" })).toHaveCount(0);
+    } finally {
+      await anonymous.close();
+    }
+    const foreign = await page.request.get("/developers/setup?organizationId=e2e-unassigned-workspace");
+    expect(foreign.status()).toBe(404);
+    await page.getByRole("link", { name: "Open sample workspace" }).click();
     await expect(page).toHaveURL(/\/developers\/assistant\?organizationId=/);
     const composer = page.getByRole("textbox", { name: "Ask about a part" });
     await expect(composer).toBeVisible();

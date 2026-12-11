@@ -8,7 +8,7 @@ import {
   enterprisePilotPath,
   findAgentPilotPlan,
 } from "@/modules/enterprise-billing/domain/agent-pilot-plans";
-import { startEnterpriseWorkspace } from "./plans/start-workspace";
+import { WorkspaceSetupForm } from "./setup/WorkspaceSetupForm";
 
 export async function EnterprisePlans({ plan }: { plan?: string | string[] }) {
   const selected = findAgentPilotPlan(plan);
@@ -16,7 +16,7 @@ export async function EnterprisePlans({ plan }: { plan?: string | string[] }) {
   const developerHost = isDeveloperHostname(requestHeaders.get("host") ?? "");
   const session = selected ? await auth() : null;
   const loginOrigin = developerHost ? SITE_URL : "";
-  const loginPath = `${loginOrigin}/login?${new URLSearchParams({ returnTo: enterprisePilotPath(selected) })}`;
+  const loginPath = `${loginOrigin}/login?${new URLSearchParams({ returnTo: selected ? `/developers/setup?plan=${selected.id}` : enterprisePilotPath(selected) })}`;
 
   return (
     <section id="enterprise-plans" className="agent-plans" aria-labelledby="enterprise-plans-title">
@@ -57,10 +57,7 @@ export async function EnterprisePlans({ plan }: { plan?: string | string[] }) {
           <h3>{selected.name} pilot signup</h3>
           <div className="developer-actions">
             {session?.user?.id ? (
-              <form action={startEnterpriseWorkspace}>
-                <input type="hidden" name="plan" value={selected.id} />
-                <button className="developer-primary" type="submit">Open my pilot workspace</button>
-              </form>
+              <WorkspaceSetupForm plan={selected.id} />
             ) : (
               <>
                 <a className="developer-primary" href={`${loginPath}&mode=register`}>Create an account</a>

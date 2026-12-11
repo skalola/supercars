@@ -5,6 +5,8 @@ import { enquiryPilotSlug } from "@/lib/enterprise/parts-enquiries";
 import { EnquiryPilotKey } from "@/components/developers/EnquiryPilotKey";
 import { SERVICE_SHOP_SANDBOX } from "@/modules/enterprise/domain/workspace-offers";
 
+import { workspaceSetupPath } from "@/modules/enterprise/domain/workspace-setup";
+
 export const dynamic = "force-dynamic";
 
 export default async function DeveloperConsolePage({ searchParams }: { searchParams: Promise<{ workflow?: string }> }) {
@@ -37,7 +39,7 @@ export default async function DeveloperConsolePage({ searchParams }: { searchPar
               credential.name === (serviceShop ? SERVICE_SHOP_SANDBOX.credentialName : "Parts pilot test key") &&
               credential.environment === "test" && credential.status === "ACTIVE" && Boolean(credential.expiresAt && credential.expiresAt > now))}
           />}
-          <div className="developer-actions"><Link href={`/developers/billing?${new URLSearchParams({ organizationId: organization.id })}`}>Parts Inquiries usage and billing</Link></div>
+          <div className="developer-actions"><Link href={workspaceSetupPath(organization.id, serviceShop ? "service-platforms" : undefined)}>Set up workspace</Link><Link href={`/developers/billing?${new URLSearchParams({ organizationId: organization.id })}`}>Parts Inquiries usage and billing</Link></div>
           <div className="developer-card-grid">
             <article className="developer-card"><h3>Credentials</h3>{organization.credentials.length ? organization.credentials.map((credential) => <div className="developer-row" key={credential.id}><span><strong>{credential.name}</strong><small>{credential.environment} · …{credential.keyId.slice(-4)}</small></span><em>{credential.status}</em></div>) : <p className="developer-muted">No credentials provisioned.</p>}</article>
             <article className="developer-card"><h3>Entitlements & quotas</h3>{organization.entitlements.map((entitlement) => { const quota = organization.quotaPolicies.find((item) => item.operation === entitlement.operation && item.environment === entitlement.environment); return <div className="developer-row" key={`${entitlement.environment}:${entitlement.operation}`}><span><strong>{entitlement.operation}</strong><small>{entitlement.environment}</small></span><em>{quota ? `${quota.requestLimit} / ${quota.windowSeconds}s` : "No quota"}</em></div>; })}</article>
