@@ -13,18 +13,29 @@ const actuatorSource = {
   label: "U.S. DOE Fundamentals Handbook, Instrumentation and Control, DOE-HDBK-1013/2-92, Rev. 0, Valve Actuators p. 57",
   href: "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1013-92-VOL2.pdf#page=165",
 };
+const flowSource = {
+  label: "U.S. DOE Fundamentals Handbook, Fluid Flow, DOE-HDBK-1012/3-92, Rev. 0, Head Loss p. 31",
+  href: "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1012-92_VOL3.pdf#page=53",
+};
 const energySource = {
   label: "U.S. OSHA, Control of hazardous energy, 29 CFR 1910.147(d)(5)–(6)",
   href: "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
 };
 
-const hydraulic = /\b(?:hydraulic|caliper|brake (?:hose|circuit|wheel cylinder)|master cylinder|slave cylinder)\b/i;
+const hydraulic = /\b(?:hydraulic|fluid[- ]powered|fluid power|oil[- ]powered|caliper|brake (?:hose|circuit|wheel cylinder)|master cylinder|slave cylinder|(?:rod|cap) end|pressure taps? (?:on|at) (?:the )?(?:oil|fluid))\b/i;
 const pressure = /\b(?:pressure|psi|kpa|mpa|bar)\b/i;
-const response = /\b(?:travel|movement|motion|moves?|moved|stroke|slides?|drag\w*|bind\w*|binding|resistance|released?|retract\w*|extends?|extended|freely|stuck|stationary|position)\b/i;
-const comparison = /\b(?:differential pressure|pressure (?:drop|difference)|pressure (?:across|differed)|both (?:ports|chambers|sides)|upstream|downstream|opposing (?:faces|chambers)|pressure (?:at|in|on)\b)/i;
+const response = /\b(?:travel|movement|motion|moves?|moved|stroke|slides?|drag\w*|bind\w*|binding|resistance|released?|retract\w*|extends?|extended|freely|stuck|stationary|still|stall\w*|bound|position|force|loads?|effort|pushing|hard to (?:move|turn)|held back)\b/i;
+const comparison = /\b(?:differential pressure|pressure (?:drop|difference|readings?)|pressure (?:across|differed)|(?:both|two) (?:ports|chambers|sides|faces)|upstream|downstream|opposing (?:faces|chambers)|pressure (?:at|in|on)\b|pressure taps?|gauges?|pressure (?:at|under) load|effective areas?)/i;
 const release = /\b(?:residual pressure|trapped pressure|retained pressure|pressure (?:remained|stayed|persisted|did not (?:fall|decay|return)|relief|release)|after (?:the )?(?:(?:brake )?pedal|command|lever) (?:was )?released|after (?:pedal|command|pressure) release|after (?:the )?release (?:command|test))\b/i;
-const objective = /\b(?:distinguish|differentiat\w*|separate|isolate|proves?|confirm\w*|establish\w*|mean\w*|tell|shows?|verify|indicate\w*|explain\w*|what (?:would|does|did) (?:the|that|this|it))\b/i;
-const procedure = /\b(?:can i|should i|how (?:do|can|should) (?:i|we|you)|is it safe|(?:safe|okay) to|drive (?:it|home|there)|which part (?:should|do)|bypass)\b/i;
+const objective = /\b(?:distinguish|differentiat\w*|separate|isolate|proves?|confirm\w*|establish\w*|mean\w*|tell|shows?|verify|indicate\w*|explain\w*|what (?:would|does|did) (?:the|that|this|it)|(?:which|what) (?:additional |further |pressure |two |shop )*(?:evidence|observations?|checks?|readings?|measurements?|tests?|information)|(?:what|where) (?:should|would|could) (?:the )?(?:shop|tech(?:nician)?|mechanic|we) (?:measure|check|compare|observe|look))\b/i;
+const procedure = /\b(?:is it safe|(?:safe|okay) to|drive (?:it|home|there)|which part (?:should|do)|bypass|(?:open|loosen|disconnect|crack|unscrew|pierce) (?:the |a )?(?:hose|fitting|bleeder|line|port)|step by step)\b/i;
+const numericObjective = /\b(?:calculate|compute|numerical|how (?:many|much))\b/i;
+const bracketing = /\b(?:upstream|downstream|pressure taps?|bracket\w*|(?:before|after) (?:the |a )?(?:hydraulic )?(?:hose|valve|line|filter|fitting)|(?:inlet|outlet) (?:gauge|pressure)|restriction|restricted|pressure drop|across (?:the |a )?(?:hose|valve|line|filter|fitting))\b/i;
+const specimen = /\b(?:actuator|ram|cylinder|valve|caliper)\s+(?:#\s*)?([a-z]|[1-9]\d?)\b/g;
+const mismatched = /\b(?:different|other|another|opposite|separate) (?:component|actuator|cylinder|corner|wheel|test|event|cycle|run|stroke)/i;
+const eventLabel = /\b(earlier|later|first|second|third) (?:test|event|cycle|run|stroke)\b/g;
+const unknownReading = /\b(?:no (?:independent |local )?(?:pressure )?(?:reading|measurement)|(?:pressure|travel|load) (?:was |is )?not (?:measured|recorded|known))\b/i;
+
 const disputed = /\b(?:not measured|not observed|never measured|no (?:reading|measurement|gauge)|unverified|simulated|expected|assumed|could be|might be|supposed|hypothetical)\b/i;
 const linked = /\b(?:same (?:test|event|cycle|capture|component|actuator|caliper|corner)|simultaneous(?:ly)?|at the same time|while)\b/i;
 const changed = /\b(?:later|different (?:test|event|cycle|corner)|(?:other|opposite|another) (?:wheel|caliper|actuator|cylinder|corner)|separate (?:test|event|cycle)|another (?:test|event|cycle)|after a (?:delay|repair)|replac\w*|lubricat\w*|adjust\w*|cleaned)\b/i;
@@ -47,21 +58,33 @@ export function hydraulicDiagnosticComparison(turns: readonly string[]):
   const statements = parsed.flatMap(({ stem }) => workshopReport(stem));
   const question = statements.at(-1);
   if (question?.role !== "question" || !objective.test(question.text) || procedure.test(question.text) ||
+      numericObjective.test(question.text) ||
       physicalActionSafety(turns)?.urgency === "IMMEDIATE") return;
-  const observations = statements.slice(0, -1);
-  // A prior question or an unconfirmed action cannot be used as evidence for this comparison.
-  if (!observations.length || observations.some(item => item.role !== "observation")) return;
+  const preceding = statements.slice(0, -1);
+  const current = preceding.slice(preceding.findLastIndex(item => item.role === "question") + 1);
+  // Missing measurements may be reported explicitly. A plan or hypothetical is never an observation.
+  if (current.some(item => item.role !== "observation" && !(
+    item.role === "unconfirmed" && unknownReading.test(item.text) &&
+    !/\b(?:if|suppose|assuming|might|would|hypothetical|plan)\b/i.test(item.text)
+  ))) return;
+  const observations = current.filter(item => item.role === "observation");
+  if (!observations.length) return;
   const report = observations.map(item => item.text).join(". ");
   const inquiry = report + " " + question.text;
-  if (!hydraulic.test(inquiry) || !pressure.test(report) || !response.test(inquiry)) return;
+  if (!hydraulic.test(inquiry) || !pressure.test(inquiry) || !response.test(inquiry) ||
+      (!pressure.test(report) && !response.test(report))) return;
+
+  const specimenIds = new Set([...report.matchAll(specimen)].map(match => match[1]));
+  const events = new Set([...report.matchAll(eventLabel)].map(match => match[1]));
+  const crossScope = locations(inquiry.toLowerCase()).size > 1 || specimenIds.size > 1 ||
+    events.size > 1 || mismatched.test(report);
 
   if (release.test(inquiry)) {
     const checks = [
       "Have a qualified technician use the applicable service procedure to compare local actuator pressure and mechanical resistance on the same component during the same release event.",
       "Verify the design’s released-pressure criterion and isolate stored energy and moving loads before any separate mechanical inspection.",
     ];
-    const place = locations(inquiry.toLowerCase());
-    const matchedRelief = place.size <= 1 && observations.find(({ text }) => linked.test(text) && verifiedLow.test(text) &&
+    const matchedRelief = !crossScope && observations.find(({ text }) => linked.test(text) && verifiedLow.test(text) &&
       !disputed.test(text) && !changed.test(inquiry) &&
       /\b(?:caliper|wheel cylinder|both (?:actuator |cylinder )?(?:ports|chambers)|single-acting (?:actuator|cylinder))\b/i.test(text));
     if (matchedRelief && persistedDrag.test(matchedRelief.text) && !reducedDrag.test(inquiry))
@@ -78,19 +101,32 @@ export function hydraulicDiagnosticComparison(turns: readonly string[]):
       };
     return {
       title: "Separate retained pressure from mechanical resistance",
-      detail: "Compare pressure and resistance at the affected mechanism during the same release event. If resistance eases when verified local pressure falls and the comparison changes only that condition, retained hydraulic force may contribute. If resistance remains at the verified released pressure, investigate mechanical resistance. The present report does not identify a failed part.",
+      detail: (crossScope ? "The reported evidence identifies different components or comparison events. Bind the observations to the same mechanism and release event before drawing a causal inference. " : "") +
+        "Compare pressure and resistance at the affected mechanism during the same release event. If resistance eases when verified local pressure falls and the comparison changes only that condition, retained hydraulic force may contribute. If resistance remains at the verified released pressure, investigate mechanical resistance. The present report does not identify a failed part.",
       nextChecks: checks, sources: [actuatorSource, energySource],
     };
   }
 
-  if (!comparison.test(inquiry)) return;
+  if (!comparison.test(inquiry) && !/\b(?:load|force|resistance|binding|stuck)\b/i.test(inquiry)) return;
+  const aboutFlowPath = bracketing.test(inquiry);
+  const detail = (crossScope
+    ? "The reports do not provide a matched pressure-and-response comparison on one component in one event. "
+    : "") +
+    "Hydraulic push is pressure times effective area. For opposing chambers, compare the two opposing pressure-area forces. " +
+    "The available force must be compared with the resisting load and other mechanical resistance, including friction. Pressure alone cannot establish actual travel. " +
+    (aboutFlowPath
+      ? "Pressure taps bracketing the same hose, valve, or restriction describe the pressure drop over that section at the measured flow. They do not directly measure the force at the downstream mechanism."
+      : "");
+  const checks = [
+    "Have a qualified technician verify the actuator pressure locations, common pressure reference, effective areas, and resisting load using the applicable service procedure.",
+    "Independently observe actual travel or position of the driven mechanism on the same component during the same commanded event and load.",
+  ];
+  if (aboutFlowPath) checks.unshift(
+    "Have the technician compare readings from approved pressure taps immediately upstream and downstream of the same suspect component during one matched flow and load condition.",
+  );
   return {
     title: "Verify the mechanical response independently of pressure",
-    detail: "A pressure difference describes the hydraulic condition between the measured points. Across opposing actuator faces, hydraulic force depends on each face’s pressure and effective area. Motion also depends on load and mechanical resistance. A pressure drop across another part of the circuit does not establish the net force at the actuator or show that the driven mechanism moved.",
-    nextChecks: [
-      "Have a qualified technician verify the pressure locations, common reference, and effective areas where applicable, using the equipment’s service procedure.",
-      "Independently observe actual travel or position of the driven mechanism on the same component during the same commanded event and load.",
-    ],
-    sources: [forceSource, actuatorSource],
+    detail: detail.trim(), nextChecks: checks,
+    sources: [forceSource, actuatorSource, ...(aboutFlowPath ? [flowSource] : [])],
   };
 }

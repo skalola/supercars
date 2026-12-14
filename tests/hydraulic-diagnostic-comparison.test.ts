@@ -13,7 +13,7 @@ test("distinguishes pressure location and force from actual mechanical travel ac
     assert.match(finding.detail, /effective area/);
     assert.match(finding.detail, /mechanical resistance/);
     assert.match(finding.nextChecks.join(" "), /same commanded event and load/);
-    assert.equal(finding.sources.length, 2);
+    assert.ok(finding.sources.length >= 2);
     assert.ok(finding.sources.every(row => row.href.startsWith("https://www.energy.gov/")));
   }
 });
@@ -58,4 +58,37 @@ test("declines unsupported observations, unrelated objectives, and immediate los
     "An electrical motor has voltage at the connector. Does this verify rotor motion?",
     "Pressure was measured upstream and downstream of a hydraulic actuator. What is the numerical pressure difference?",
   ]) assert.equal(hydraulicDiagnosticComparison([report]), undefined, report);
+});
+
+
+test("accepts diagnostic evidence requests without the literal pressure-drop or motion wording", () => {
+  for (const [report, question] of [
+    ["A fluid-powered ram stalls against a loaded carriage.", "What evidence should the shop collect to compare available pressure and opposing force?"],
+    ["The cap end of a lift cylinder shows pressure and the supported load stays put.", "Which measurements would help the technician distinguish inadequate force from binding?"],
+    ["The hydraulic lift will not extend under load.", "Where should the technician measure pressure to separate a circuit restriction from resistance at the ram?"],
+  ]) {
+    const finding = hydraulicDiagnosticComparison([report, question]);
+    assert.ok(finding, question);
+    assert.match(finding.detail, /pressure times effective area/);
+    assert.match(finding.nextChecks.join(" "), /resisting load/);
+  }
+});
+
+test("requests bracketing taps and preserves different component or event as a gap", () => {
+  const miss = hydraulicDiagnosticComparison([
+    "The gauge before the hydraulic valve was read during the first run. Motion was measured at actuator B during the second run. Which evidence should the shop collect to compare pressure and travel?",
+  ]);
+  assert.ok(miss);
+  assert.match(miss.detail, /do not provide a matched/);
+  assert.match(miss.nextChecks.join(" "), /immediately upstream and downstream.*same suspect component/);
+  const mismatch = hydraulicDiagnosticComparison([
+    "Pressure at hydraulic cylinder A was measured. Cylinder B did not move. What evidence would separate poor drive force from binding?",
+  ]);
+  assert.match(mismatch?.detail ?? "", /do not provide a matched/);
+  const same = hydraulicDiagnosticComparison([
+    "In the first run the hydraulic shop gauges bracketed the hose while the actuator remained still in that same run. Which measurements show whether pressure was lost across the hose or the mechanism bound?",
+  ]);
+  assert.ok(same);
+  assert.doesNotMatch(same.detail, /do not provide a matched/);
+  assert.match(same.nextChecks.join(" "), /same suspect component/);
 });
