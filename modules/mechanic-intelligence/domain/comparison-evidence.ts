@@ -1,3 +1,5 @@
+import { unobservedWindow } from "./trace-window";
+import { ceasedEvent, orderedLog, repeatedOutcome } from "./comparison-record";
 import { operatingConditions } from "./physics/operating-conditions";
 
 const uncertain = /\b(?:suppose|possibly|perhaps|hypothetical|might|could|never|if|planned|proposed|suspect|probably|uncertain|unsure)\b/i;
@@ -6,7 +8,7 @@ const change = /\b(?:chang(?:ed|ing)|replac(?:ed|ing)|adjust(?:ed|ing)|clean(?:e
 const improved = /\b(?:disappeared|cleared|stopped|resolved|ceased|vanished|gone|improved|eliminated|went away|no longer|did not (?:return|recur)|no (?:longer|recurrence|symptom)|back to normal|returned to normal|now normal|absent|quiet|silent|smooth(?:ly)?|fixed)\b/i;
 
 const missingObservation = /\b(?:no (?:symptom )?(?:results?|outcomes?|observations?|readings?) (?:were |was )?(?:taken|recorded|captured|available)|(?:results?|outcomes?|observations?|readings?) (?:is|was|were|are) (?:missing|unrecorded|not recorded|unknown)|(?:did not|didn't|never) (?:log|record|document|capture|observe) (?:a |the |any )?(?:post[- ](?:change|repair|service) )?(?:retests?|repeats?|results?|outcomes?|observations?|readings?))\b/i;
-const explicitAbsence = /\b(?:absent|gone|disappeared|vanished|did not (?:return|recur)|no (?:further |repeat )?(?:symptom|noise|sound|vibration|recurrence)|no longer (?:produced?|reproduced?|showed?|observed|heard)|(?:stayed|was|remained|ran) (?:quiet|silent)|(?:repeat|retest|check|run|operation|response|travel|motion) (?:was|remained|returned to) normal)\b/i;
+const explicitAbsence = /\b(?:no longer (?:present|audible|visible|detectable|there|apparent|evident)|(?:could|can) no longer (?:be )?(?:hear|heard|see|seen|detect|detected)|absent|gone|disappeared|vanished|did not (?:return|recur)|no (?:further |repeat )?(?:symptom|noise|sound|vibration|recurrence)|no longer (?:produced?|reproduced?|showed?|observed|heard)|(?:stayed|was|remained|ran) (?:quiet|silent)|(?:repeat|retest|check|run|operation|response|travel|motion) (?:was|remained|returned to) normal)\b/i;
 const missingIntermediate = /\b(?:without (?:running|testing|repeating|measuring|recording|checking)[^.;]{0,35}\bbetween|no (?:run|test|repeat|reading|measurement|observation)s? (?:was |were )?(?:(?:taken|recorded|performed|made) )?between)\b/i;
 const mixedRuns = /\b(?:some|several|certain) (?:repetitions|repeats|runs|checks|trials|cycles)\b[^.;]*\b(?:others|other (?:repetitions|repeats|runs|checks|trials|cycles))\b/i;
 const explicitPresence = /\b(?:persisted|remained (?:present|audible)|still (?:present|audible|occurring|bound|binds?|stuck|sticks?|jammed|jams?|rattled|rattles?|vibrated|vibrates?|hesitated|hesitates?)|continued|(?:symptom|sound|noise|vibration|fault|hesitation|shudder) (?:was |remained |stayed )?unchanged|recurred|returned|(?:was|is) (?:present|audible))\b/i;
@@ -81,7 +83,9 @@ export function coupledChangeComparison(turns: readonly string[]) {
   }
   const packet = splitEvidence(turns);
   if (!packet || !attribution.test(packet.objective)) return;
-  const { facts } = packet;
+  const timeline = orderedLog(packet.facts);
+  if (!timeline) return;
+  const {facts} = timeline;
   // Intransitive motion describes a response. It does not constitute
   // a person relocating a component between observations.
   const reportedActions = [...facts.matchAll(change)].filter(action =>
@@ -106,9 +110,12 @@ export function coupledChangeComparison(turns: readonly string[]) {
   };
   const assertedActions = facts.split(/(?<=[.;])\s+/).filter(clause => !missingObservation.test(clause));
   if (!actions.length || /\b(?:not performed|was not|were not|has not|have not)\b/i.test(assertedActions.join(" "))) return;
-  const afterAction = actions.map((action, index) => interventionOutcome(
-    facts.slice(action.index! + action[0].length, actions[index + 1]?.index ?? facts.length),
-  ));
+  const windows = actions.map((action,index) => facts.slice(action.index! + action[0].length, actions[index+1]?.index ?? facts.length));
+  const baseline = facts.slice(0, actions[0].index);
+  const afterAction = windows.map(window => {
+    const state = interventionOutcome(window);
+    return state === "IMPROVED" && ceasedEvent(baseline, window) ? "ABSENT" : state;
+  });
   if (actions.length > 1 && afterAction.includes("CONFLICT")) {
     return {
       title: "Resolve the conflicting retest records",
@@ -124,7 +131,6 @@ export function coupledChangeComparison(turns: readonly string[]) {
     detail: "A completed intervention does not establish that the symptom changed or identify which item was responsible. Even an improvement after a combined change would not isolate either item without a separate comparison.",
     nextChecks: ["Obtain the original and post-change symptom observations at each affected location under matching operating conditions."],
   };
-  const baseline = facts.slice(0, actions[0].index);
   const finalRetest = facts.slice(actions.at(-1)!.index);
   const beforeConditions = operatingConditions(baseline);
   const afterConditions = operatingConditions(finalRetest);
@@ -148,19 +154,35 @@ export function coupledChangeComparison(turns: readonly string[]) {
   if (actions.length === 2) {
     const between = facts.slice(actions[0].index! + actions[0][0].length, actions[1].index);
     const absentOnRetest = afterAction[1] === "ABSENT";
-    const repeatedTrial = /\b(?:ran|tried|checked|tested|operated|cycled|drove|exercised) (?:[\w-]+ ){0,5}again\b|\brepeated (?:the |that )?(?:test|trial|cycle|run|check)\b/i;
-    const earlierRetest = repeatedTrial.test(between) || /\b(?:(?:test|check|trial|run|retest) (?:immediately )?(?:after|following)|before (?:any|the next|another|touching|the second)|(?:first|initial|earlier|next) (?:repeat|retest|check|run))\b/i.test(between);
-    const laterAction = /\b(?:later|then|afterwards?|subsequently|next step|after (?:that|the (?:first|initial) (?:repeat|retest|check|run)))\b/i.test(
+    const repeatedTrial = /\b(?:during|on|in) (?:the |a )?(?:retest|repeat (?:test|trial|run|check))\b|\b(?:ran|tried|checked|tested|operated|cycled|drove|exercised) (?:[\w-]+ ){0,5}again\b|\brepeated (?:the |that )?(?:test|trial|cycle|run|check)\b/i;
+    const intermediate = repeatedOutcome(baseline, between);
+    const earlierRetest = intermediate === "ABSENT" || repeatedTrial.test(between) || /\b(?:(?:test|check|trial|run|retest) (?:immediately )?(?:after|following)|before (?:any|the next|another|touching|the second)|(?:first|initial|earlier|next) (?:repeat|retest|check|run))\b/i.test(between);
+    const laterAction = timeline.ordered || /\b(?:prior to|ahead of|before) (?:the )?(?:[\w-]+ ){0,4}(?:was |were )?$/i.test(between) || /\b(?:later|then|afterwards?|subsequently|next step|after (?:that|the (?:first|initial) (?:repeat|retest|check|run)))\b/i.test(
       between + " " + finalRetest.split(/[.;]/)[0],
     );
-    if (afterAction[0] === "ABSENT" && earlierRetest && laterAction) {
+    if (afterAction[0] === "IMPROVED" && laterAction && intermediate !== "PRESENT" &&
+        !/\b(?:not|never|other|another|different|partly expected|unrelated|ambient|temperature|voltage|power supply|normal load|normal speed)\b/i.test(between) &&
+        /\b(?:improved|resolved|went away|quiet|silent|smooth(?:ly)?|eliminated|no longer|ceased|disappeared|cleared|back to normal)\b/i.test(between)) return {
+      title:"The improvement was observed before the later work",
+      detail:"The second intervention cannot explain an improvement already recorded. This timing does not establish that the first change was the sole cause, that the symptom was completely absent, or that the later work had no separate effect.",
+      nextChecks:["Compare the original symptom under matching conditions immediately before and after each intervention. Keep improvement distinct from confirmed resolution."],
+    };
+    const verifiedOutcome = afterAction[0] === "ABSENT" && intermediate !== "PRESENT";
+    if (verifiedOutcome && laterAction && !earlierRetest && !/\b(?:other|different|another|without|new symptom)\b/i.test(between)) {
+      return {
+        title: "The reported absence precedes the second change",
+        detail: "The later work cannot account for an outcome already recorded before it. Timing alone does not prove the first change caused the result, that the symptom was tested under the original conditions, or that the improvement lasted.",
+        nextChecks: ["Verify the original symptom and operating point for the intermediate observation. Compare separate matched outcomes for each change before assigning credit."],
+      };
+    }
+    if (verifiedOutcome && earlierRetest && laterAction) {
       return {
         title: "The later intervention cannot explain the earlier absence",
         detail: "The symptom was already absent in the first retest, before the second intervention. That rules out the later intervention as the cause of the earlier disappearance. The record alone does not establish the first intervention as the sole cause or measure the later change's independent effect.",
         nextChecks: ["If needed, compare the logged retest conditions and independently recorded effects without undoing completed work."],
       };
     }
-    const firstStillPresent = afterAction[0] === "PRESENT" ||
+    const firstStillPresent = intermediate === "PRESENT" || afterAction[0] === "PRESENT" ||
       /\bstill (?:rattled|buzzed|clicked|shuddered|hesitated|leaked|vibrated|occurred|persisted|recurred|squeaked|whined|made [^.;]+?)\s+after\b[^.;]*$/i.test(facts.slice(0, actions[0].index));
     if (!afterAction.includes("UNRESOLVED") && firstStillPresent &&
         (absentOnRetest || afterAction[1] === "IMPROVED") && !/\b(?:reversed|undid|restored|reverted|unrelated|different symptom)\b/i.test(facts)) {
@@ -199,7 +221,22 @@ export function coupledChangeComparison(turns: readonly string[]) {
   if (reportedActions.some(action => inIntervention(action) && !actions.includes(action))) return;
   // Separate sentences can document one intervention window. Do not merge
   // stages if an outcome was observed between them or the scope changed.
-  const sameWindow = actions.length > 1 && afterAction.slice(0,-1).every(state => state === "MISSING") &&
+  // Absence of an intermediate record does not prove there was no
+  // intermediate test. Hold individual attribution across a series.
+  const endOnly = actions.length > 1 && actions.length <= 4 &&
+    actions.every(a => !/^(?:moved|exchanged|transferred|swapped|interchanged|rotated|changed)$/i.test(a[0])) &&
+    windows.slice(0,-1).every((w,i) => afterAction[i] === "MISSING" &&
+      !repeatedOutcome(baseline,w) && !/\b(?:repeat\w*|between|test\w*|separate\w*|run|ran|still|check\w*|before|after|returned|again|unchanged|same symptom)\b/i.test(w)) &&
+    !/\b(?:different|not|without|other|instead|reversed|undone|unrelated|separately|another|previous|reverted|declined|cancelled|individually)\b/i.test(facts) &&
+    (finalOutcome === "ABSENT" || finalOutcome === "IMPROVED") &&
+    /\b(?:retest|repeat|run|check|trial|cycle|again|afterward\w*)\b/i.test(finalRetest);
+  if (endOnly && !coordinated && !unmatched && !missingIntermediate.test(facts)) return {
+    title: "The final observation cannot separate the changes",
+    detail: "The record describes " + actions.length + " interventions before the reported improvement. It does not establish the symptom state after each individual change. The final result alone cannot identify a sole cause or rule out an interaction.",
+    nextChecks: ["Compare documented outcomes immediately before and after each change under the original operating conditions. Keep individual effects unresolved if those records are unavailable."],
+  };
+  const sameWindow = actions.length > 1 && afterAction.slice(0,-1).every((state,i) =>
+    state === "MISSING" && !repeatedOutcome(baseline, windows[i])) &&
     (missingIntermediate.test(facts) || /\b(?:before (?:any|the next) (?:check|test|run|observation)|both (?:changes|operations|jobs|steps) (?:were )?(?:complete|done|made)|(?:all|both) (?:in|during) (?:one|the same) (?:visit|session|pass))\b/i.test(facts)) &&
     !/\b(?:different (?:vehicle|complaint|job)|reversed|reverted|undone|unrelated|cancelled)\b/i.test(facts);
   if (!sameWindow && (!coordinated || (!simultaneous && !separateActions && !missingIntermediate.test(facts)))) return;
@@ -264,19 +301,35 @@ export function traceOriginComparison(turns: readonly string[]) {
   // Distinguish first observation from the first place material was
   // found after the run. A final inspection cannot establish the onset.
   const retrospective = /\b(?:only (?:after|once)|after (?:the )?(?:run|test|cycle) (?:ended|finished|was over)|by the time|already (?:wet|present)|found afterward|after the fact|no (?:earlier|prior) (?:image|frame|view|record)|missed the (?:start|onset))\b/i.test(packet.facts);
-  const clauses = packet.facts.split(/[.;,]|\b(?:but|while|whereas|and|then)\b/i).map(value => value.trim()).filter(Boolean);
+  // Preserve fronted location phrases with their predicate. A comma
+  // between two independent reports remains a hard channel boundary.
+  const scoped = packet.facts.replace(/(^|[.;]\s*)((?:at|near|above|below|around|along|under|from|on) (?:the |a |an )?[\w-]+(?: [\w-]+){0,4}),\s+(?!(?:at|near|from|on)\b)/gi,"$1$2 ");
+  const clauses = scoped.split(/[.;,]|\b(?:but|while|whereas|and|then)\b/i).map(value => value.trim()).filter(Boolean);
   // Missing visibility is a property of the observation, never a dry control.
   const visible = clauses.filter(c => !observationGap.test(c));
-  // A shape inherits the observed medium only from an explicit trace context.
-  const hasTrace = (c: string) => trace.test(c) || (trace.test(packet.facts) &&
+  // Bind onset and control as separate channel observations. Allow the
+  // description of the trace to occur once for both clauses.
+  const onset = (c:string) => emergence.test(c) ||
+    /\b(?:initial|new|fresh|earliest)\b.+\b(?:showed|visible|noticed|seen|detected|observed|found)\b/i.test(c);
+  const contrasted = (c:string) => /\b(?:dry|clear|clean|unstained|no trace|nothing)\b/i.test(c) &&
+    /\b(?:still|stayed|remained|kept|throughout|continued|entire|during|at that|same|unchanged)\b/i.test(c) &&
+    !/\b(?:not|never|no longer|neither|initially|until|later|before|after|obstructed|hidden)\b/i.test(c);
+  // An observed shape can localize a visible change but cannot identify
+  // its composition. A question alone supplies no observed trace.
+  const observedShape = (c:string) => /\b(?:watch\w*|saw|observ\w*|witness\w*|noticed|recorded|film\w*)\b/i.test(c) &&
+    /\b(?:form(?:ing|ed)?|appear(?:ing|ed)?|emerg(?:e|ing|ed)|develop(?:ing|ed)?)\b/i.test(c);
+  const hasTrace = (c: string) => trace.test(c) || ((trace.test(packet.facts) || observedShape(c)) &&
     /\b(?:fresh|new|visible) (?:line|patch|streak|spot|trail|film|ring|pool)\b/i.test(c));
-  const observingTrace = visible.some(c => hasTrace(c) && emergence.test(c));
-  const negatives = visible.filter(c => isClearSite(c, observingTrace));
-  const positives = visible.filter(c => hasTrace(c) && emergence.test(c) &&
+  const observingTrace = visible.some(c => hasTrace(c) && onset(c));
+  const negatives = visible.filter(c =>
+    !/\b(?:initially|at (?:the )?(?:outset|start|baseline)|began|started|prior to|before|until|earlier|previously|pre[- ]?test|already|later|subsequently|afterward\w*)\b/i.test(c) &&
+    (isClearSite(c, observingTrace) || (observingTrace && contrasted(c))));
+  const positives = visible.filter(c => hasTrace(c) && onset(c) && !negatives.includes(c) &&
     !isClearSite(c, observingTrace) && !/\b(?:not|no|without|neither|didn't|before cleaning|nobody)\b/i.test(c));
   // Rank only explicit onset observations. A later deposit does not compete
   // with the first appearance, and a viewing window is not an entry site.
   const located = positives.filter(c => (siteMarker.test(c) ||
+    /\b(?:first|earliest)\b/i.test(c) && /\b(?:showed|developed|produced|emitted|released|began|displayed|exhibited)\b/i.test(c) ||
     /\b(?:turned|became|was|showed|developed|began|started)\b[^.;]+\b(?:wet|damp|leaking|seeping|stain|droplets?|bubbles?|dye|tracer)\b/i.test(c)) &&
     !/\b(?:later|eventually|subsequently|afterwards?|minutes? after|spread to|ran down)\b/i.test(c));
   const places = located.filter(c => !/\b(?:seen|observed|viewed|visible|appeared?) through\b/i.test(c));
@@ -294,7 +347,11 @@ export function traceOriginComparison(turns: readonly string[]) {
     detail: "Both sites show a trace when observed. Neither is established as first. Material could have spread during the gap, so this does not establish simultaneous onset or two failed parts.",
     nextChecks: ["Compare continuous, synchronized observations of both sites from a clear baseline through first appearance at higher time resolution under the same conditions."],
   };
-  if (asksOrigin && tied && multiple && trace.test(packet.facts) && !negatives.length &&
+  // Simultaneity can scope two observations in separate clauses. Do not
+  // require a plural noun and the trace to be in the same clause.
+  const deniedOnset = clauses.some(c => trace.test(c) &&
+    /\b(?:neither|never|not seen|not observed|not present|absent|no (?:visible |new |fresh )?(?:trace|dye|oil|fluid|smoke|moisture|leak|drops?|bubbles?|water))\b/i.test(c));
+  if (asksOrigin && tied && multiple && trace.test(packet.facts) && !deniedOnset && !negatives.length &&
       !/\b(?:not simultaneous|not at the same|different (?:times|frames|runs)|before the other)\b/i.test(packet.facts)) return {
     title: "The observed timing cannot distinguish the first source",
     detail: "The candidate sites are tied at the available time resolution. Neither can be ranked first. A shared path or spread between sites remains possible, and simultaneous detection does not prove simultaneous onset or two defects.",
@@ -323,11 +380,13 @@ export function traceOriginComparison(turns: readonly string[]) {
     detail: "Seeing a trace at one site cannot establish its origin while competing sites lack a simultaneous observation. The entry path and failure mechanism remain unresolved.",
     nextChecks: ["Compare all candidate paths from a dry baseline in the same time window, including the upstream areas."],
   };
-  if (places.length !== 1 || !negatives.length) return;
+  if (places.length !== 1 || !negatives.length) return unobservedWindow(packet.facts, packet.objective);
   // A dry observation made earlier or in another run is not a control for
   // the reported onset. Do not combine reports across these boundaries.
   if (/\b(?:different (?:run|cycle|test|vehicle)|previous (?:run|day)|earlier (?:test|run)|yesterday|before (?:testing|the test|startup)|later inspection)\b/i.test(packet.facts)) return;
-  const first = places[0].split(siteMarker).at(-1)?.trim().replace(/^(?:the|an?) /i, "");
+  const fronted = /^(?:at|near|above|below|around|along|under|from|on) (?:the |an? )?([\w-]+(?: [\w-]+){0,4}?) (?:(?:the |an? )?[\w-]+ )?(?:watch\w*|saw|observ\w*|witness\w*|noticed|recorded|film\w*)\b/i.exec(places[0]);
+  const first = fronted?.[1] ?? (siteMarker.test(places[0]) ? places[0].split(siteMarker).at(-1) : places[0].split(/\b(?:showed|developed|produced|emitted|released|began|displayed|exhibited)\b/i)[0])
+    ?.trim().replace(/^(?:the|an?) /i, "").replace(/ (?:first|earliest)$/i, "");
   if (first && negatives.some(c => c.toLowerCase().includes(first.toLowerCase()))) return {
     title: "Reconcile the observations at the same location",
     detail: "The reported emergence site also appears in the clear-area evidence. Establish the exact sites and timing before localizing the source.",

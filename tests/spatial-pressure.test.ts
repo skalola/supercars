@@ -214,3 +214,97 @@ test("a stopped-flow capture and restarted-flow capture with no zero log do not 
   assert.match(result?.detail ?? "", /flow states.*common gauge zero/);
   assert.match(result?.nextChecks.join(" ") ?? "", /simultaneous.*same applied load, flow or command/);
 });
+
+test("signed gradient agrees with an independent unit oracle in either narrative order", () => {
+  const oracle: Record<string, number> = { Pa: 1, kPa: 1000, bar: 100000, psi: 6894.757293168 };
+  const question = "What signed pressure difference was recorded across the test section?";
+  const setup = "Two static pressure taps directly bracketed a perforated insert during the same steady airflow. The gauges share a common reference.";
+  for (const [up, upstreamUnit, down, downstreamUnit] of [
+    [1.1, "kPa", 790, "Pa"], [2.3, "psi", 16000, "Pa"], [0.31, "bar", 41, "kPa"], [2, "bar", 200, "kPa"],
+  ] as const) {
+    const expected = up * oracle[upstreamUnit] - down * oracle[downstreamUnit];
+    const readings = [`The upstream tap read ${up} ${upstreamUnit}.`, `The downstream tap read ${down} ${downstreamUnit}.`];
+    for (const narration of [readings, [...readings].reverse()]) {
+      const result = spatialPressure([setup, ...narration, question]);
+      const reported = /(?:readings differ by|upstream minus downstream is) ([+-]?\d+(?:\.\d+)?) (Pa|kPa)/i.exec(result?.detail ?? "");
+      assert.ok(reported);
+      assert.ok(Math.abs(Number(reported[1]) * oracle[reported[2]] - expected) < 0.001);
+      if (expected < 0) assert.match(result!.detail, /pressure rise/);
+    }
+  }
+});
+
+test("a missing pressure endpoint names the invalid evidence in the comparison", () => {
+  const setup = "The two taps directly bracketed a baffle during the same steady airflow on a common reference.";
+  const query = "What signed pressure difference can the record establish?";
+  for (const [records, expected] of [
+    ["The upstream tap read 3.6 kPa. The downstream gauge plate gives its maximum rating of 8 kPa.", /downstream rating.*measured downstream pressure is missing/],
+    ["The upstream tap read 3.6 kPa. The downstream sensor logged temperature of 41 °C.", /downstream record reports temperature.*measured downstream pressure is missing/],
+    ["The upstream tap logged 3.6 kPa and the upstream tap logged 3.8 kPa. No downstream pressure reading was retained.", /multiple upstream pressure readings.*measured downstream pressure is missing/],
+  ] as const) {
+    const result = spatialPressure([setup, records, query]);
+    assert.match(result?.detail ?? "", expected);
+    assert.doesNotMatch(result?.detail ?? "", /difference is [+-]?\d|readings differ by/);
+  }
+});
+
+test("same-state phrasing and role order are independent of the steady-airflow phrase", () => {
+  const placement = "Two pressure taps directly bracketed the perforated insert. They use a common reference.";
+  const query = "What signed pressure difference was measured?";
+  const readings = "Downstream pressure: 0.29 bar. The upstream pressure was 36 kPa.";
+  for (const condition of [
+    "Flow was held fixed for both measurements.",
+    "Both measurements used a fixed flow.",
+    "The readings were obtained in one acquisition.",
+  ]) {
+    assert.match(spatialPressure([placement, condition, readings, query])?.detail ?? "", /7000 Pa/);
+  }
+  assert.doesNotMatch(spatialPressure([
+    placement, "Flow was held fixed for both measurements, but they occurred in separate tests.", readings, query,
+  ])?.detail ?? "", /7000 Pa/);
+});
+
+test("two downstream records require the missing upstream observation", () => {
+  const result = spatialPressure([
+    "Directly bracketed pressure taps were read on a common reference. The downstream tap read 340 Pa and the downstream tap logged 310 Pa.",
+    "What signed pressure difference can we establish?",
+  ]);
+  assert.match(result?.detail ?? "", /multiple downstream pressure readings/);
+  assert.match(result?.nextChecks.join(" ") ?? "", /obtain an observed upstream pressure/i);
+});
+
+test("a signed pressure objective can request units independently of the input representation", () => {
+  const setup = "Common-reference static taps directly bracket the sleeve. Both were read simultaneously under steady flow.";
+  const readings = "The upstream tap read 900 Pa. The downstream tap read 1.8 kPa.";
+  const ask = "Calculate the signed pressure difference in kPa across this section?";
+  const result = spatialPressure([setup,readings,ask]);
+  assert.match(result?.detail ?? "", /-0\.9 kPa/);
+  assert.doesNotMatch(spatialPressure([setup,readings,"What is the downstream minus upstream difference?"])?.detail ?? "",/-0\.9 kPa/);
+  assert.doesNotMatch(spatialPressure([setup,readings.replace("1.8 kPa","1.8 kW"),ask])?.detail ?? "",/-0\.9 kPa/);
+});
+
+test("a single endpoint owns a reported value across a variable predicate", () => {
+  const setup = "The two sensors bracket the duct section. All readings were simultaneous with a common reference.";
+  const upstream = "The inlet sensor recorded a value of 0.65 kPa.";
+  const downstream = "The outlet sensor registered 490 Pa.";
+  const ask = "What pressure drop is supported?";
+  for (const inputs of [[upstream,downstream],[downstream,upstream]]) {
+    assert.match(spatialPressure([setup,...inputs,ask])?.detail ?? "", /160 Pa/);
+  }
+  const invalid = spatialPressure([setup,upstream,"The outlet gauge rating is 490 Pa.",ask]);
+  assert.match(invalid?.detail ?? "",/downstream rating/);
+  assert.doesNotMatch(invalid?.detail ?? "",/160 Pa/);
+  for (const control of ["The outlet sensor did not record 490 Pa.", "The outlet sensor measured a change of 490 Pa.", "The outlet target was 490 Pa."]) {
+    assert.doesNotMatch(spatialPressure([setup,upstream,control,ask])?.detail ?? "", /160 Pa/);
+  }
+});
+
+test("station identity comes only from placement, never from reporting order", () => {
+  const setup = "Port X3 is immediately downstream of the diffuser. Port P-9 sits directly upstream of the diffuser.";
+  const data = "X3: 155 Pa. 0.39 kPa at P-9. Both used the same reference and were measured simultaneously.";
+  const ask = "What is the pressure difference?";
+  const compare = (placement:string) => spatialPressure([placement,data,ask])?.detail ?? "";
+  assert.match(compare(setup), /235 Pa/);
+  assert.match(compare(setup.replace("downstream","upstream").replace("directly upstream","directly downstream")), /-235 Pa/);
+  assert.doesNotMatch(compare(setup.replace("the diffuser","the inlet box")), /235 Pa/);
+});

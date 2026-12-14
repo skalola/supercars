@@ -79,3 +79,54 @@ test("a named drive separated from its linkage supplies passive evidence only wh
     assert.equal(mechanicalResistance([facts.replace("with the " + noun + " removed", "with the drive coupled"), ask]), undefined);
   }
 });
+
+test("categorical off-load and attached-load records do not establish comparable physical response", () => {
+  const result = mechanicalResistance([
+    "The drive was checked on a bench without payload. The actuator is reported to hesitate with the payload attached on the vehicle.",
+    "Can the bench check establish whether the installed actuator is faulty?",
+  ]);
+  assert.match(result?.title ?? "", /does not establish the loaded response/);
+  assert.match(result?.nextChecks.join(" ") ?? "", /installed load.*same command.*independently documented movement/);
+});
+
+test("moving a nominal rating before the manual record does not change the passive finding", () => {
+  const rating = "The motor label gives a nominal rating of 12 N·m";
+  const passive = "manual input took 4 N·m through most travel and 16 N·m in the same region on repeated checks";
+  const question = "What does this localize and does the rating prove a drive fault?";
+  for (const evidence of [rating + ", " + passive + ".", passive + ". " + rating + "."]) {
+    const result = mechanicalResistance(["The motor was disconnected on the fixture.", evidence, question]);
+    assert.match(result?.detail ?? "", /localizes resistance.*rating is not a measurement/);
+  }
+});
+
+test("the detached drive may be the subject, object, or source of separation", () => {
+  const hand = "Repeated manual input was 7 N·m through most of travel and 16 N·m in the same region.";
+  const ask = "What mechanical path is resisting, and does this prove the motor failed?";
+  for (const detached of [
+    "The actuator was disconnected.",
+    "The technician removed the actuator from the test linkage.",
+    "The linkage was uncoupled from the drive.",
+    "The linkage was checked without the motor attached.",
+  ]) assert.match(mechanicalResistance([detached, hand, ask])?.detail ?? "", /localizes resistance/);
+  assert.equal(mechanicalResistance(["The mechanic did not remove the actuator from the test linkage.", hand, ask]), undefined);
+});
+
+test("a rated drive must be the same drive uncoupled during the repeated passive check", () => {
+  for (const drive of ["screw cartridge", "linear slide drive"]) {
+    const rating = "The " + drive + " carries a nominal thrust.";
+    const response = "With the " + drive + " detached from the hatch mechanism, the technician repeatedly needed more hand effort near the same end of guide travel.";
+    const ask = "Which mechanical path is resisting, and does the rating establish a failure?";
+    for (const evidence of [[rating, response], [response, rating]]) {
+      assert.match(mechanicalResistance([...evidence, ask])?.detail ?? "", /localizes resistance.*rating is not a measurement/);
+    }
+    assert.equal(mechanicalResistance([rating, response.replace(drive, "position indicator"), ask]), undefined);
+  }
+});
+
+test("an explicitly unmeasured effort claim does not establish passive resistance", () => {
+  const result = mechanicalResistance([
+    "The motor was disconnected in repeated checks. Manual input was not measured. The guide label lists 7 N·m through most travel and 14 N·m in one region.",
+    "Which mechanical path is resisting and does this prove motor failure?",
+  ]);
+  assert.equal(result, undefined);
+});

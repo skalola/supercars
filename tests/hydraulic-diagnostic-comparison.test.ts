@@ -137,3 +137,11 @@ test("a plugged supply port cannot substitute for a local pressure comparison du
   assert.match(result?.detail ?? "", /blocked circuit state.*does not establish pressure at the actuator/);
   assert.match(result?.nextChecks.join(" ") ?? "", /same loaded command.*opposing load/);
 });
+
+test("a denied blocked outlet is not admitted as a deadhead observation", () => {
+  const result = hydraulicDiagnosticComparison([
+    "Hydraulic supply pressure was recorded. The test team did not deadhead the valve. The actuator then did not move under load.",
+    "Does that establish binding or inadequate delivered force?",
+  ]);
+  assert.doesNotMatch(result?.detail ?? "", /blocked circuit state/);
+});

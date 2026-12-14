@@ -1,10 +1,11 @@
 import { comparableActuationEvidence } from "./physics/actuation-evidence";
 
-const stationary = /\b(?:did(?: not|n't|n’t) (?:move|shift|turn|spin|rotate|open|close)|never (?:moved|shifted|turned|spun|rotated|opened|closed|left (?:its |the )?(?:starting |initial )?position)|(?:stayed|remained) (?:still|stationary|unmoved|retracted|extended|open|closed|shut|aligned (?:with|to) (?:its |the )?(?:starting|initial) (?:mark|line))|was stationary|was not (?:moving|spinning|rotating))\b/;
-const moving = /\b(?:moved|moves? to|turned|spun|rotated|opened|closed|(?:full|complete) lift|complete(?:d|s)? (?:its |the )?(?:normal |full )?(?:travel|stroke))\b/;
-const uncertain = /\b(?:might|could have|may have|assumed|seemed|appeared|expected|whether)\b/;
-const heldFeedback = /\b(?:fixed|unchanged|flat|stationary|constant|stayed at|continues? to report|still reports?)\b/;
-const noFeedbackChange = /\b(?:(?:did not|didn't) (?:change|rise|fall|increase|decrease|vary)|(?:never|has not|had not) (?:changed|risen|fallen|increased|decreased|varied))\b/;
+const stationary = /\b(?:did(?: not|n't|n’t) (?:move|budge|shift|turn|spin|rotate|open|close)|never (?:moved|budged|shifted|turned|spun|rotated|opened|closed|left (?:its |the )?(?:starting |initial )?position)|(?:stayed|remained) (?:still|stationary|unmoved|retracted|extended|open|closed|shut|aligned (?:with|to) (?:its |the )?(?:starting|initial) (?:mark|line))|was stationary|was not (?:moving|spinning|rotating))\b/;
+const moving = /\b(?:moved|moves? to|turned|spun|rotated|opened|closed|(?:full|complete) lift|complete(?:d|s)? (?:its |the )?(?:normal |full )?(?:travel|stroke)|(?:reached|went to) (?:the |its )?(?:physical )?(?:stop|end of travel))\b/;
+const negatedMotion = /\b(?:not|never|couldn't|couldn’t|impossible to) (?:actually |have |have actually )?(?:moved|turned|spun|rotated|opened|closed|reached|went to|complete(?:d|s)?|(?:full|complete) lift)\b/g;
+const uncertain = /\b(?:might|could have|may have|assumed|seemed|appeared|expected|whether)\b|^\s*(?:if|assuming|suppose)\b/;
+const heldFeedback = /\b(?:fixed|unchanged|flat|stationary|constant|(?:stayed|remained) at|continues? to report|still reports?)\b/;
+const noFeedbackChange = /\b(?:(?:did not|didn't|didn’t) (?:change|rise|fall|increase|decrease|vary|advance|jump|go to)|(?:never|has not|had not) (?:changed|risen|fallen|increased|decreased|varied|advanced|jumped|went to))\b/;
 const changingFeedback = /\b(?:changed|rose|fell|climb(?:ed|s)?|increased|decreased|varied|tracked|advanced|jumped|went to)\b/;
 const readingPair = /\bfrom\s+(-?\d+(?:\.\d+)?)\s*(rpm|mm|deg(?:rees?)?|°|%)\s+to\s+(-?\d+(?:\.\d+)?)\s*(rpm|mm|deg(?:rees?)?|°|%)(?![\w%°])/g;
 
@@ -37,7 +38,7 @@ export function commandEvidenceComparison(turns: readonly string[]) {
   if (!positionObjective && !/\b(?:feedback|sensor|fault|fail(?:ed|ure)?|defective|mismatch|contradict\w*|disagree\w*|cause|at fault|working|response)\b/.test(evidence.question)) return;
   const motion = evidence.motion.filter(text => !uncertain.test(text) && !/\b(?:did not|never) (?:see|observe|show|record)\b/.test(text));
   const feedback = evidence.feedback.filter(text => !uncertain.test(text) &&
-    !/\b(?:setpoint|desired (?:state|position|speed)|command status|reported target)\b/.test(text));
+    !/\b(?:setpoint|desired (?:state|position|speed|angle|travel)|command status|reported target)\b/.test(text));
   const requested = uniquePercentage(evidence.request);
   const actual = motion.length === 1 ? uniquePercentage(motion[0]) : undefined;
   const indicated = feedback.length === 1 ? uniquePercentage(feedback[0]) : undefined;
@@ -48,7 +49,8 @@ export function commandEvidenceComparison(turns: readonly string[]) {
     detail: `The command requested ${requested}%. The independent physical indication and reported feedback both show ${actual}%. That agreement does not establish a position-sensor fault. The mechanism did not reach the requested position in the observed test.`,
     nextChecks: ["Have a qualified technician verify the applicable drive, travel limits and load during the same documented test before attributing the discrepancy."],
   };
-  const moved = motion.some(text => moving.test(text.replace(stationary, "")) || pairedReadingChanged(text) === true);
+  const moved = motion.some(text => moving.test(text.replace(stationary, "").replace(negatedMotion, "")) ||
+    !/\b(?:not|never|no)\b/.test(text) && pairedReadingChanged(text) === true);
   const stayedStill = motion.some(text => stationary.test(text));
   const heldThroughEvent = feedback.some(text => heldFeedback.test(text) || noFeedbackChange.test(text));
   const signalHeld = heldThroughEvent || feedback.some(text => pairedReadingChanged(text) === false);

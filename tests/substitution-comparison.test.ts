@@ -325,3 +325,50 @@ test("an unlabeled completed swap cannot overcome changed operating conditions",
   assert.match(result?.detail ?? "", /changed conditions: temperature, voltage/i);
   assert.doesNotMatch(result?.title ?? "", /followed|stayed/);
 });
+
+test("relative endpoint names and explicitly time-stamped report order preserve a substitution finding", () => {
+  const before = "Before the exchange, a pulse was present on socket D at 12 V.";
+  const exchange = "The technician moved the pickup from socket D to socket F.";
+  const survived = "At the same 12 V the recipient socket recorded the pulse.";
+  const absent = "The original socket recorded none.";
+  const objective = "Does that evidence identify what the symptom followed?";
+  const expected = substitutionComparison([before, exchange, survived, absent, objective]);
+  assert.match(expected?.title ?? "", /followed the moved component/);
+  for (const report of [
+    [exchange, before, absent, survived, objective],
+    [before, exchange, absent, survived, objective],
+    [before, exchange, survived.replace("recipient socket", "socket F"), absent.replace("original socket", "socket D"), objective],
+  ]) assert.deepEqual(substitutionComparison(report), expected);
+  assert.doesNotMatch(substitutionComparison([exchange, before, survived, absent.replace("recorded none", "was not observed"), objective])?.title ?? "", /followed/);
+  assert.doesNotMatch(substitutionComparison([exchange, before, survived, absent.replace("original socket", "original pickup"), objective])?.title ?? "", /followed/);
+});
+
+test("an unfamiliar observation phrase transfers only with same-phenomenon and two-site evidence", () => {
+  const before = "At 16 V, we saw a narrow rebound notch at socket C.";
+  const exchange = "The shop moved its transducer to socket H.";
+  const after = "At 16 V, the same narrow rebound notch was present at the recipient socket, while the original socket showed no narrow rebound notch.";
+  const ask = "Does that support attributing the observation to the transducer?";
+  assert.match(substitutionComparison([before, exchange, after, ask])?.title ?? "", /followed the moved component/);
+  assert.doesNotMatch(substitutionComparison([before, exchange, after.replace("the same narrow rebound notch", "a trailing rebound notch"), ask])?.title ?? "", /followed/);
+  assert.doesNotMatch(substitutionComparison([before, exchange, after.replace("showed no narrow rebound notch", "had no reading for a narrow rebound notch"), ask])?.title ?? "", /followed/);
+});
+
+test("a passive reciprocal intervention remains attached to its subject before a changed-condition retest", () => {
+  const before = "On the warmed fixture the detector showed an interruption. The removable cartridges were subsequently interchanged.";
+  const retest = "The log records an interruption after the intervention. The repeat ran in a colder environment with less supply voltage.";
+  const result = substitutionComparison([before, retest, "Does this identify a faulty cartridge?"]);
+  assert.match(result?.detail ?? "", /changed conditions: temperature, voltage/i);
+  assert.doesNotMatch(result?.title ?? "", /followed|stayed/);
+  assert.doesNotMatch(substitutionComparison([before.replace("were subsequently interchanged", "were not interchanged"), retest,
+    "Does this identify a faulty cartridge?"])?.detail ?? "", /changed conditions:/);
+});
+
+test("negated and planned passive transfers cannot link otherwise matching sites", () => {
+  for (const action of ["were never swapped", "were not actually exchanged", "were scheduled to be swapped", "would be interchanged"]) {
+    const result = substitutionComparison([
+      `The noise was at channel 1 at 14 V. The modules ${action} between channels 1 and 2.`,
+      "At 14 V the noise moved to channel 2. What does that show?",
+    ]);
+    assert.doesNotMatch(result?.title ?? "", /stayed|followed/);
+  }
+});

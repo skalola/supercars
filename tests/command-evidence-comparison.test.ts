@@ -211,3 +211,65 @@ test("delivered command with neither actual angle nor video cannot verify moveme
   const result = commandEvidenceComparison([report, "How can we tell whether the panel moved?"]);
   assert.match(result?.detail ?? "", /confirmed delivery does not measure actual travel/i);
 });
+
+test("the same run identifier binds independently ordered witness and scanner records across turns", () => {
+  const command = "In run 17 the controller requested the leveling actuator to extend.";
+  const witness = "In run 17 a fixed camera showed the leveling actuator never moved.";
+  const display = "In run 17 the scanner showed the leveling actuator feedback climbed from 20% to 60%.";
+  const objective = "Do the observations establish actual movement or a failed sensor?";
+  const expected = commandEvidenceComparison([command, witness, display, objective]);
+  assert.match(expected?.detail ?? "", /mechanism stays still/);
+  assert.deepEqual(commandEvidenceComparison([display, command, witness, objective]), expected);
+  assert.deepEqual(commandEvidenceComparison([witness, display, command, objective]), expected);
+  assert.doesNotMatch(commandEvidenceComparison([display, command, witness.replace("run 17", "run 18"), objective])?.detail ?? "", /mechanism stays still/);
+  assert.doesNotMatch(commandEvidenceComparison([display, command, witness.replace("run 17", "run 17 and run 18"), objective])?.detail ?? "", /mechanism stays still/);
+});
+
+test("ordinary event references bind unfamiliar mechanisms without a model or run identifier", () => {
+  const command = "I requested the load gate to release.";
+  const motion = "In response to that request, the video shows the tang reached its physical stop.";
+  const indicated = "Throughout that command the reported position remained at its starting value.";
+  const ask = "What does this disagreement tell us about a failed sensor?";
+  const expected = commandEvidenceComparison([command, motion, indicated, ask]);
+  assert.match(expected?.detail ?? "", /shows movement.*reported feedback stays fixed/);
+  assert.deepEqual(commandEvidenceComparison([command, indicated, motion, ask]), expected);
+  assert.doesNotMatch(commandEvidenceComparison([command, motion.replace("that request", "a separate test"), indicated, ask])?.detail ?? "", /shows movement/);
+});
+
+test("a target display and plain-language gap do not establish movement", () => {
+  const command = "We requested the guide tongue to close. Its screen showed a desired angle of 35 degrees.";
+  const absent = "During that attempt, actual travel was not recorded. There is no independent motion measurement for that attempt.";
+  const ask = "Can we tell whether it moved?";
+  assert.match(commandEvidenceComparison([command, absent, ask])?.detail ?? "", /without an independent observation.*true position/i);
+  assert.equal(commandEvidenceComparison([command, absent.replaceAll("that attempt", "another test"), ask]), undefined);
+});
+
+test("a readout before a relative request clause remains a separate channel from a physical witness", () => {
+  const record = "The readout went to extended on the same request which directed the indexing shoe to extend. The physical witness mark showed it remained retracted throughout the request.";
+  const ask = "Does this establish the sensor is faulty?";
+  assert.match(commandEvidenceComparison([record, ask])?.detail ?? "", /stayed retracted.*display went to extended/);
+  assert.doesNotMatch(commandEvidenceComparison([record.replace("the same request", "an earlier request"), ask])?.detail ?? "", /stayed retracted.*display went to extended/);
+});
+
+test("negated end travel or a prior-event witness cannot establish movement against fixed feedback", () => {
+  const command = "We requested the guide to open.";
+  const indicated = "During that request the reported position remained at its starting value.";
+  const ask = "Does the disagreement establish a bad sensor?";
+  for (const witness of [
+    "During that request the video shows it has not reached its physical stop.",
+    "During that request the video shows it never went to its physical stop.",
+    "During that request the video shows it could not have reached its physical stop.",
+    "During that request the video shows it would be impossible to have reached its physical stop.",
+    "During that request the video from the earlier run shows it reached its physical stop.",
+  ]) assert.doesNotMatch(commandEvidenceComparison([command, indicated, witness, ask])?.detail ?? "", /shows movement/i);
+});
+
+test("negated feedback advance cannot become a changing indication", () => {
+  const result = commandEvidenceComparison([
+    "The lab commanded the leveling actuator to extend.",
+    "During that command a fixed camera showed the leveling actuator never moved.",
+    "During that command the leveling actuator feedback never advanced.",
+    "Do those reports establish an actuator fault?",
+  ]);
+  assert.match(result?.title ?? "", /both stayed unchanged/);
+});

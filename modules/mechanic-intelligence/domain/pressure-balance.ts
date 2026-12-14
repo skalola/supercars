@@ -1,20 +1,10 @@
+import type { Reading } from "./engineering-units";
 import { calculateEngineering } from "./engineering-tools";
-import { canonicalUnit, type Reading } from "./engineering-units";
+import { bindPhysicalMeasurements } from "./physical-measurement-binding";
 
-const pressure = String.raw`MPa|kPa|Pa|bar|psi`;
-const area = String.raw`(?:mm|cm|m)(?:²|\^?2)`;
-const force = String.raw`kN|N|lbf`;
-const connector = String.raw`\s*(?:[:=]|(?:is|was|measured|reads?|at)\b)?\s*`;
-const rated = /\b(?:rated|rating|maximum|nominal|design|specified|target|estimated|hypothetical|assumed|would|could|not measured|not recorded|unmeasured)\b/i;
-
-/** Extract a single role-labelled quantity without borrowing a neighbouring operand. */
-function reading(clauses: readonly string[], role: string, unit: string): Reading | undefined {
-  const pattern = new RegExp(String.raw`\b(?:${role})${connector}([+-]?(?:\d+(?:\.\d+)?|\.\d+))\s*(${unit})(?![\w²^·/])`, "gi");
-  const matches = clauses.flatMap(clause => rated.test(clause) ? [] : [...clause.matchAll(pattern)]);
-  if (matches.length !== 1) return;
-  const normalized = canonicalUnit(matches[0][2].replace("^", ""));
-  const value = Number(matches[0][1]);
-  if (normalized && Number.isFinite(value)) return { unit: normalized, value };
+function observedReading(clauses: readonly string[], role: string, dimension: "pressure" | "area" | "force") {
+  const observed = bindPhysicalMeasurements(clauses, role, dimension).filter(reading => reading.kind === "OBSERVED");
+  return observed.length === 1 ? observed[0] : undefined;
 }
 
 export function pressureBalance(turns: readonly string[]): { title: string; detail: string; nextChecks: string[] } | undefined {
@@ -28,27 +18,30 @@ export function pressureBalance(turns: readonly string[]): { title: string; deta
       !/\b(?:load|spring|resistance|overcome|shortfall|margin)\b/i.test(question) ||
       /\b(?:safe to|how (?:do|can|should) (?:i|we) (?:apply|pressuri[sz]e|test|repair)|bypass)\b/i.test(question)) return;
 
-  const effectiveArea = reading(clauses, String.raw`effective (?:piston |actuator )?area`, area);
-  const resistingLoad = reading(clauses, String.raw`(?:(?:actual|measured) )?(?:opposing|resisting) (?:(?:spring|mechanical) )?(?:load|force)`, force);
-  const differential = reading(clauses, String.raw`(?:(?:actual|measured) )?(?:differential pressure|pressure (?:difference|differential) across (?:the )?piston)`, pressure);
-  const working = reading(clauses, String.raw`(?:(?:actual|measured) )?(?:apply|working|drive|active|cap[- ]end|chamber|piston)[ -]pressure(?: \(gauge\)| \(absolute\)| gauge| absolute)?`, pressure);
-  const opposing = reading(clauses, String.raw`(?:(?:actual|measured) )?(?:return|opposing|rod[- ]end|back)[ -]pressure(?: \(gauge\)| \(absolute\)| gauge| absolute)?`, pressure);
+  const effectiveArea = observedReading(clauses, String.raw`effective (?:piston |actuator )?area`, "area");
+  const resistingLoad = observedReading(clauses, String.raw`(?:(?:actual|measured) )?(?:opposing|resisting) (?:(?:spring|mechanical) )?(?:load|force)|(?:spring|external) (?:opposing |resisting )?(?:load|force)`, "force");
+  const differential = observedReading(clauses, String.raw`(?:(?:actual|measured) )?(?:differential pressure|pressure (?:difference|differential) across (?:the )?piston)`, "pressure");
+  const working = observedReading(clauses, String.raw`(?:(?:actual|measured) )?(?:apply|working|drive|active|cap[- ]end|chamber|piston)[ -]pressure`, "pressure");
+  const opposing = observedReading(clauses, String.raw`(?:(?:actual|measured) )?(?:return|opposing|rod[- ]end|back)[ -]pressure`, "pressure");
   const returnVented = clauses.some(clause =>
     /\b(?:return|opposing (?:face|side|chamber)) (?:is |was )?(?:open|vented) to (?:the )?atmosphere\b/i.test(clause) &&
-    !/\b(?:before|formerly|only when|if|may|might|should|disputed|believed)\b/i.test(clause));
-  const commonReference = /\b(?:both pressures (?:are|were) (?:gauge|absolute)|same pressure reference|common pressure reference)\b/i.test(evidence);
-  const workingGauge = /\b(?:apply|working|drive|active|cap[- ]end|chamber|piston)[ -]pressure\s*(?:\(gauge\)|gauge|(?:is |was )?[+-]?(?:\d+(?:\.\d+)?|\.\d+)\s*(?:MPa|kPa|Pa|bar|psi) gauge)\b/i.test(evidence);
+    !/\b(?:before|formerly|only when|if|may|might|should|disputed|believed|not|never|no)\b/i.test(clause));
+  const commonReference = !/\b(?:no common|not (?:a |the )?same|not (?:a )?common|different) pressure reference\b/i.test(evidence) && /\b(?:both pressures (?:are|were) (?:gauge|absolute)|same pressure reference|common pressure reference)\b/i.test(evidence);
+  const workingGauge = working?.reference === "gauge";
+  const incompatibleReferences = working?.reference && opposing?.reference && working.reference !== opposing.reference;
   const equalAreas = /\b(?:equal effective areas|same effective area on both (?:faces|sides))\b/i.test(evidence);
-  const singleEvent = /\b(?:while (?:applying|commanded|actuated|loaded)|at (?:the )?same (?:operating point|load|time)|simultaneous(?:ly)?|during (?:the )?same (?:application|stroke|hold|event)|under (?:the )?same load)\b/i.test(evidence);
+  const unmatchedEvent = /\b(?:different|separate|successive|unmatched) (?:commanded )?(?:events?|strokes?|runs?|tests?|holds?|loads?|operating points?)\b|\b(?:not|never) (?:recorded |measured )?(?:simultaneous\w*|at the same (?:time|load|operating point)|during the same (?:run|stroke|event))\b/i.test(evidence);
+  const singleEvent = !unmatchedEvent && /\b(?:while (?:applying|commanded|actuated|loaded)|at (?:the )?same (?:operating point|load|time)|simultaneous(?:ly)?|during (?:the )?same (?:application|stroke|hold|event)|under (?:the )?same load)\b/i.test(evidence);
 
-  let appliedDifferential = differential;
-  if (!differential && working && opposing && commonReference && equalAreas && !returnVented) {
+  let appliedDifferential: Reading | undefined = differential;
+  if (!differential && working && opposing && (commonReference || (working.reference && working.reference === opposing.reference)) && !incompatibleReferences && equalAreas && !returnVented) {
     const difference = calculateEngineering("difference", [working, opposing], "Pa");
     if (difference.ok) appliedDifferential = difference;
   } else if (!differential && working && !opposing && workingGauge && returnVented) {
     appliedDifferential = working;
   }
-  if (differential && (working || opposing)) appliedDifferential = undefined;
+  const sharedOperand = working && opposing && working.origin === opposing.origin;
+  if ((differential && (working || opposing)) || sharedOperand) appliedDifferential = undefined;
 
   const forceResult = appliedDifferential && effectiveArea && appliedDifferential.value >= 0 &&
     calculateEngineering("hydraulic_force", [appliedDifferential, effectiveArea], "N");

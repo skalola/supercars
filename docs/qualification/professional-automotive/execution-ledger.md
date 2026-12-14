@@ -328,3 +328,63 @@ Second iteration retained J and L at 12/12 each on replay. Independently frozen 
 The full regression caught overly strict withholding of an intermediate plan with a valid calculation and outstanding next check. Restored that partial plan while keeping publication strict. Final clean overlay passed scoped ESLint, Next webpack build and 3/3 authenticated Chromium tests including the new Owner and Shop intervention-order check. 338 nonsealed top-level TypeScript test files passed with 1857 passes and one history-dependent skip. That case passed separately in the original Git checkout. Focused reproduction uses `node --conditions=react-server --import tsx --test tests/{diagnostic-publication,cognitive-engineering,command-evidence-comparison,hydraulic-diagnostic-comparison,mechanical-resistance,pressure-balance,spatial-pressure,substitution-comparison}.test.ts`.
 
 Independent final verification confirmed unchanged J, L and K guidance, 8/8 direct holds and 10/10 stress per role. K deterministic b84d430eb369e55c729234a2c1c267d4b1d2d49b9d6f1bb5e009cd0280f80543. Apple K f02bfa9e4984032e8528d8b1b6be2f3f9ca68fd09ce1e34f695e323daae8ee7f also 2/8 each. Owner 2 calls (744/278 tokens, 28 ms median all rows), Shop 6 (2131/801, 2163 ms). All eight proposals withheld. No additional correct answers. Direct receipt 39f65ae9f9c746b245f95edfdbf6d39135d82880e3699995ea5036d696a8fdad.
+
+### 2026-12-14 — Generalization audit after a4627be
+
+Independent evaluation kept K and all new grading keys private. Owner and Shop shared evaluator scores use the same inquiries. No sealed forms, catalog imports or hosted calls. The free Groq secret was absent.
+
+The archived comparison missed 17 of 20 across K and new M. Recombining the input turns did not rescue a single case. Replacing the objective alone with three neutral alternatives recovered only one of the 17. The first candidate (record boundaries, explicit event IDs, typed measurement binding) also left K 2/8 and M 0/12 unchanged per audience. The fallback was not evidence of a missing manufacturer specification. Return-site probes with six evidence-preserving variants of retired material found zero of six variants recognized against six of six original phrasings. The losses included transfer direction, outcome polarity, source and clear-control roles, witness vs telemetry channel assignment, pressure endpoint pairing, and which side of a mechanical separation was tested. Owner also lacked model input for ten of the 17 misses. Diagnostic probes did not count as scored answers.
+
+- M input 86c0cf7c8ebffb4b65e2473365f7a6978854972841d98c50b04fc5c988a5829d, independent key 242315308e60cba4c03e63f95010eeb488cd0915f5dd24be49e7ce69a8a0dfdb. Archived M 10bd4edad9d47cf0ad76c5a627dedfa875e36aaf2158e0a3a7d921fde00a8945. First M a4e19a02ba07334960aa2e8da66320de19ac280bb86f9dff60c248051a898173.
+- Standalone Apple prose on M 1/12. Twelve calls, 1582 input and 3124 output tokens, median 3236 ms. SHA 52411956395d54493ff0e5754b7a506601f0fd0e472324749ac1a16c7a743eb5. The shared deterministic runs do not use this model.
+- Scope probe 8f87325d0bf62dac49e83fb98ec6627384e01800fae0161c9053be148bb6f1cb, objective probe 53faf9ee53c1d54c3024b145a132bd565f26d7306a426c30fe402db4ad3e5d3e, binding probe 7b89e68712c620e3254d07082b64d21ba30214e4e92ebe8270c092bd07ebad7c.
+- Lead handled evidence windows, request separation and active history. Engineering handled pressure, load and measurement role binding. Safety audit handled site identity and response channels. Evaluation independently froze an additional multi-turn U set across all six families. Input 3d3e020fe7b7bcdd55f5aad82596483d1e7f99eb5085ad44f5889dfe03343578, rubric df67d791ec6084f56065b84ec684d9d713c6537cfdfe0b31d4ad225dc555d740. Archived U 0/6 each, 43f16511cbba738df1913f11cda91480b2f2b13a8c560581495dd2c7677cfe11.
+
+#### Independent follow-through and release decision
+
+The second iteration left K 2/8, M 0/12 and U 0/6. Six independently reworded probes preserved the evidence but failed all six complete pairs. After freezing that result, evaluation released only the six alternate inputs for development. The implementation then addressed passive and nominal predicates, fronted location clauses, relative operating points, temporal precedence, orientation of a detached assembly and station identity. A direct positive control also failed after three-turn replay. The active history now keeps the scoped reports for an objective-only follow-up, excluding old questions, references and topic boundaries. The control then passed in both orders with a contradictory observation withheld.
+
+The second fresh structural series G remained blinded. SHA-256 input 6d3a6bbbf0cc4593d7ab9de67ef7b8bcac6a80d030ae04bba21ba2af407ec889, rubric 92fe1367603c473c8098be4288d0705ca7df4f53b92c0d59407cf887ae1a4188, archive 5a586f5220d865d31aba439f08b50043a10137075449ca4d2eb9e3a428e04b6f. The working checkout changed during an evaluation batch, so only the later immutable rerun can certify the complete candidate.
+
+| Shared role (Owner and Shop individually) | a4627be | Audited overlay |
+|---|---:|---:|
+| Private K | 2/8 | 2/8 |
+| Private M | 0/12 | 1/12 |
+| Private U multi-turn | 0/6 | 0/6 |
+| Private G | 1/12 | 1/12 |
+| G complete pairs | 0/6 | 0/6 |
+| Retired N complete pairs | 0/6 | 6/6 |
+
+The gain on M was observed on rerun. The exposed N improvement is development evidence only. No demonstration of reliable free-form transfer. Negative-control audit rejected planned and negated transfers, negated travel, reuse of a single scalar as two measurements, incompatible references and force/torque substitution.
+
+The separate on-device Apple role-extraction trial completed 20 requests at zero hosted spend. Complete interpretations M 2/12, K 1/8. Correct physical roles M 1/12, K 1/8. Valid observation quotes M 1/12, K 0/8. No simultaneous role and quote pass. M 3094 input /1598 output tokens and median 1287 ms, K 2066/911 and 1657 ms. Generation 4312d05fce881e2381c61b48a6427eaaf15e28356d2c7dd2180ea9ce8f5883a4, marks 99e571454da30c5fb828a01e1b3679d011b39baa7ee137b0142d9a5944b1fc85. Reject this interface for publication. Do not route verified claims around the evidence checks.
+
+First negative audit overlay, 340 nonsealed top-level test files, 1900 passes and one Git-history test skipped in archive but passed separately in the checkout. Scoped ESLint, TypeScript, webpack build, signed-in Owner and metered Shop Chromium suite (3/3) passed. Reproduce focused checks with `node --conditions=react-server --import tsx --test tests/{comparison-record,physical-measurement-binding,diagnostic-comparison,command-evidence-comparison,substitution-comparison,mechanical-resistance,hydraulic-diagnostic-comparison}.test.ts`.
+
+The negative audit initially overcorrected simultaneous onset. A detection on each of two separate clauses was lost. The revised check retains timing and rejects explicitly negative observations. Three regressions recovered, prior 137/137 per role, J/L each 12/12, eight of eight old incomplete proposals rejected and 20/20 stress decisions. Immutable source digest fb4b648e1cb551b201816434b995fb0a378636a47c97190d65cb249017409944 and manifest c4db87562db9adec19016980bcbd0554b2a4ac7d82521134941725f44fff7c1a.
+
+Separate independent generated property test P (not scored as natural-language transfer): archive and first overlay each 0/18 strict. Nine invalid pairs withheld numbers but omitted exact reasons. Nine signed calculations did not execute. The active investigation still held both reports. The pressure method rejected a documented common steady flow when a modifier intervened and the endpoint role check returned undifferentiated missing evidence. P prompts retired after scoring. P input 61425da7a728220c834f50f38fd2fb8266248cd46a543e9f6720ab1daa56da0d. New randomized series input 78b09fefa9edd22bfd298b5d0eae1d096e0124912c73f42e5e295dfaba714fe7, oracle 1d6581a3f62c92df42ffc9898f558d0b46f5873941866b0bed092b9acb254ef9, archive 5104ab247b9ff4aaefc8343fd86e4e7527c5f4668c24f3ddc5de5c1f698fd9ec.
+
+After correcting operating state and endpoint-specific limitations, P replay scored 18/18 each (9 signed calculations and 9 precise limitations), but the new T series first attempt remained 0/18 with all 12 unsupported numbers withheld. Pre-operand instrumentation on 15 admitted T questions found both physical directions present in 15, upstream value bound in two and downstream value in zero. Three others stopped at objective admission. T remained private. Stage digest 243261a10deac373aaca8b4ea0c7df83de53d656dce14a44d4672dc018c11c77.
+
+The next change separates placement on one physical span from reading assignment. The station projection resolves explicit labels independently of narration order. Signed subtraction still requires common event, reference and dimension checks. The authenticated Owner and Shop steps verify a mixed-unit result with the lower pressure reported first. Final clean overlay of 341 nonsealed files passed 1919 tests plus the history-dependent test separately, scoped lint and build, and 3/3 Chromium tests.
+
+#### Station transfer and unresolved coverage
+
+A direct-only projection recognized four T comparisons but none survived shared scoping. The shared runtime now retains a continuous station setup, samples and measurement objective within an active vehicle investigation. Three-turn replay and topic/vehicle reset tests cover both roles. Undefined placement, ambiguous assignment, incompatible reference or event, or an invalid quantity cannot support a signed numerical conclusion. These checks do not qualify all possible formulations.
+
+| Separate property check, each role | Archived | Final | Interpretation |
+|---|---:|---:|---|
+| P retired | 0/18 | 18/18 | Development replay only |
+| T private | 0/18 | 2/18 | Two precise holds, no complete signed answer |
+| A private station aliases | 0/12 | 0/12 | Alias identity and reference binding unresolved |
+| S fresh non-alias stations | 0/6 | 4/6 | Three correct signed results, one precise hold. All three invalid measurements withheld numbers |
+
+- P f96409cb49b49ae2ac87806816ff3f768b958ad84d76c31c3be9c9f22f9b2f6d
+- T c13bc47de6348014a43c78c3b661d67f437cf04081ab3609a49472f2e62d2bb7
+- A b3ee2ef2c3fa2653ded50e9e870596c558f38f7abdf7b08841c717c58705c38e
+- S 2bc75fba7c99b8bc4608f9f5ecec7658453fc6def8d9d68d14e43e84c66e75a5 vs archive d8e593da1f4a896e48e02f816f8636459365b4db43b69df50b30c52dd4acc4bf
+
+Decision: retain on isolated evaluation branch. No general diagnostic qualification. Repeated rule extensions have yielded little independent transfer beyond a narrow measurement problem. Do not relax the gates or count incomplete replies as correct. Keep the independent panels private. The next provider-dependent measurement needs authorized free Groq access for the same span/role interpretation comparison. Software defects in evidence recognition, shared scope and complete evidence holds remain even without a provider.
+
+Independent final receipt manifest 0ac18201038e3d9ac0c93878acf598d613e6f19227aa7874acd24b2d643082fc. Source digest a9883f10ef20abdc7bdfb1466b104e07acef0488f82cda75d4c4daba5d0a1758 matched before and after. Prior controls 137/137 per role, J/L/N 12/12 each. Direct saved false accepts 8/8 withheld. Verifier stress 20/20. No provider requests in the deterministic arms.

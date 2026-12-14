@@ -1,4 +1,5 @@
 import { readInquiryMessage } from "./inquiry-context";
+import { projectPhysicalContext } from "./physical-measurement-binding";
 import { physicalActionSafety } from "./physical-action-safety";
 import { workshopReport } from "./workshop-report";
 
@@ -80,7 +81,9 @@ export function hydraulicDiagnosticComparison(turns: readonly string[]):
   const crossScope = locations(inquiry.toLowerCase()).size > 1 || specimenIds.size > 1 ||
     events.size > 1 || mismatched.test(report);
 
-  const isolatedSupply = /\b(?:deadhead\w*|blocked[- ]outlet|outlet (?:was |is )?capped|capped (?:test|bench) (?:block|stand|fixture)|plug (?:blanking|blocking|sealing) (?:its |the )?(?:hydraulic )?outlet|(?:blanked|plugged|sealed) (?:hydraulic )?outlet|(?:supply|outlet)[ -]port (?:was |is )?(?:plugged|blocked|blanked|sealed)|closed (?:direction |control )?valve)\b/i.test(report) &&
+  const blockedOutlet = /\b(?:deadhead\w*|blocked[- ]outlet|outlet (?:was |is )?capped|capped (?:test|bench) (?:block|stand|fixture)|plug (?:blanking|blocking|sealing) (?:its |the )?(?:hydraulic )?outlet|(?:blanked|plugged|sealed) (?:hydraulic )?outlet|(?:supply|outlet)[ -]port (?:was |is )?(?:plugged|blocked|blanked|sealed)|closed (?:direction |control )?valve)\b/i;
+  const isolatedSupply = observations.some(({ text }) =>
+    blockedOutlet.test(text) && !/\b(?:not|never|would|could|hypothetical|expected|assumed)\b/i.test(text)) &&
     /\b(?:upstream|supply|inlet pressure|pressure (?:recorded |measured |listed )?with (?:an? |the )?(?:(?:supply|outlet) )?port (?:sealed|plugged|blanked|blocked))\b/i.test(report);
   if (isolatedSupply && /\b(?:force|bind\w*|stall\w*|availability|available|pressure)\b/i.test(question)) return {
     title: "Deadheaded upstream pressure does not establish loaded actuator force",
@@ -92,8 +95,9 @@ export function hydraulicDiagnosticComparison(turns: readonly string[]):
     sources: [forceSource, actuatorSource],
   };
 
+  const states = projectPhysicalContext(observations.map(item => item.text));
   const remotePressure = /\b(?:supply (?:line |manifold )?pressure|upstream (?:reading|pressure|gauge)|pressure at the (?:supply|pump))\b/i.test(report);
-  const loadedResponse = /\b(?:under load|loaded (?:command|stroke|test)|commanded (?:stroke|lift|motion|extension))\b/i.test(report) &&
+  const loadedResponse = (states.some(state => state.loaded) || /\b(?:under load|loaded (?:command|stroke|test)|commanded (?:stroke|lift|motion|extension))\b/i.test(report)) &&
     /\b(?:did not move|no (?:movement|motion|travel)|stall\w*|stayed (?:still|stationary))\b/i.test(report);
   const localPressureMissing = /\b(?:no (?:pressure readings? at (?:the )?(?:cylinder|actuator|chamber|ports?)|(?:local|cylinder[- ]port|actuator[- ]port|chamber) pressure (?:readings?|measurements?))|(?:local|cylinder[- ]port|actuator[- ]port|chamber) pressure (?:was |is )?not (?:measured|recorded))\b/i.test(report);
   if (remotePressure && loadedResponse && localPressureMissing &&

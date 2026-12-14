@@ -47,9 +47,11 @@ export function changedConditionAxes(before: string, retest: string) {
   const repeated = conditions(retest);
   const numericOrCategorical = Object.keys(original ?? {}).filter(axis =>
     repeated?.[axis] && original?.[axis] !== repeated[axis]);
-  const relative = new RegExp("\\b(?:different|changed|higher|lower|heavier|lighter) (?:recorded |actual |commanded |fluid |supply )?(" +
+  const relative = new RegExp("\\b(?:different|changed|higher|lower|heavier|lighter|greater|less|more) (?:recorded |actual |commanded |fluid |supply )?(" +
     conditionAxes + ")\\b", "gi");
-  return [...new Set([...numericOrCategorical, ...[...retest.matchAll(relative)].map(match => match[1].toLowerCase())])];
+  const temperatureRelative = /\b(?:colder|cooler|warmer|hotter) (?:test |bench |ambient |fluid |oil |coolant )?(?:temperature|fixture|assembly|environment|conditions?|run)\b/i.test(retest);
+  return [...new Set([...numericOrCategorical, ...(temperatureRelative ? ["temperature"] : []),
+    ...[...retest.matchAll(relative)].map(match => match[1].toLowerCase())])];
 }
 
 export function hasMatchedNamedAxes(before: string, after: string) {

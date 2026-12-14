@@ -4,7 +4,8 @@ const endpoint = "(?:\\d{1,2}|[A-Z])";
 const sitePattern = "(?:" + numberedSite.split("|").map(name => name + " #?" + endpoint).join("|") + "|" + sideSite + ")";
 export const location = new RegExp("\\b" + sitePattern + "\\b", "gi");
 export const exclusiveLocation = new RegExp("\\b(?:at|on|from) (?:the )?" + sitePattern + "\\s+only[.! ]*$", "i");
-export const exchange = /\b(?:swapped|exchanged|interchanged|switched|traded|moved|after (?:swapping|exchanging|interchanging|moving))\b/i;
+export const reciprocalExchange = /\b(?:changed|traded|switched|swapped) (?:places|(?:their )?(?:positions|stations|ports|channels|locations))\b|\b(?:put|installed|fitted) each (?:[\w-]+ ){0,3}(?:where the other (?:was|had been)|in the other(?:'s|’s) (?:place|position|slot))\b/i;
+export const exchange = new RegExp(reciprocalExchange.source + "|\\b(?:swapped|exchanged|interchanged|switched|traded|moved|after (?:swapping|exchanging|interchanging|moving))\\b", "i");
 const spokenOrdinal: Readonly<Record<string, number>> = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10 };
 const ordinalRole = new RegExp("\\b(" + Object.keys(spokenOrdinal).join("|") + "|\\d{1,2}(?:st|nd|rd|th)) (?:(?!(?:at|on|in|with|to|from|that|showed|recorded|had)\\b)[a-z-]+ ){0,3}?(" + numberedSite + ")\\b(?! [-#]?\\d)", "gi");
 
@@ -82,4 +83,15 @@ export function normalizeSiteAbbreviations(text: string) {
   const names: Readonly<Record<string, string>> = { ch: "channel", pos: "position", stn: "station" };
   return text.replace(/\b(ch|pos|stn)\.?\s+([a-z]|\d{1,2})\b/gi, (phrase, role: string, label: string) =>
     validLabel(label) ? names[role.toLowerCase()] + " " + label : phrase);
+}
+
+export function sitesWithExchangeRoles(
+  text: string,
+  explicit: string[],
+  original: string,
+  destination: string,
+) {
+  const atOriginal = /\b(?:original|old|source|same) (?:site|side|location|position|station|channel|port|socket)\b/i.test(text);
+  const atDestination = /\b(?:(?:new|opposite|other|recipient|destination) (?:site|side|location|position|station|channel|port|socket)|(?:at|on|in) (?:the )?destination)\b/i.test(text);
+  return [...new Set([...explicit, ...(atOriginal ? [original] : []), ...(atDestination ? [destination] : [])])];
 }

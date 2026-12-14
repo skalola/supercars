@@ -42,10 +42,11 @@ const components = (text: string): Component[] => [...text.matchAll(componentPat
 const requested = /\b(?:commanded|requested|commands|requests|command (?:stepped|changed|switched|rose|fell))\b|\b(?:scanner|scan[- ]tool|controller|display|pid)\b[^.!?;]*\b(?:command|setpoint|desired (?:state|position|speed))\b/;
 const reportedActuationEvent = /\b(?:was|were) (?:run|exercised|cycled|actuated) (?:on|in|during|under)\b[^.;!?]{0,65}\b(?:bench|fixture|test|rig)\b/;
 const reportedTarget = /\b(?:desired|requested|target) (?:position|angle|travel|speed)\b/;
-const reportedRequestEvent = /\b(?:during|on) (?:a|one|the|that|this) (?:[a-z-]+ )?command to\b|\b(?:instruction|request|command) (?:was )?(?:changed|stepped|switched|set) to \d+(?:\.\d+)?\s*(?:percent|%|degrees?|mm)(?=\s|[,.;!?]|$)/;
+const requestRelativeClause = /\b(?:command|request|instruction) (?:that|which) (?:told|asked|directed|instructed)\b[^.;!?]{0,75}\bto\b/;
+const reportedRequestEvent = /\b(?:during|on) (?:a|one|the|that|this) (?:[a-z-]+ )?command to\b|\b(?:instruction|request|command) (?:was )?(?:changed|stepped|switched|set) to \d+(?:\.\d+)?\s*(?:percent|%|degrees?|mm)(?=\s|[,.;!?]|$)|\b(?:sent|issued|gave) (?:an? |the )?(?:command|request) to\b/;
 const unobserved = /\b(?:not (?:command(?:ed)?|request(?:ed)?|measured|checked|recorded|logged|observed|tested|captured|known)|never (?:command(?:ed)?|request(?:ed)?|measured|checked|recorded|logged|observed)|no (?:command|measurement|reading|record|test|independent observation)|wasn't (?:measured|logged|recorded)|unmeasured|unverified|unknown)\b/;
-const feedback = /\b(?:scanner|scan[- ]tool|scan readout|display|screen|handset|readout|pid|setpoint|(?:feedback|position) (?:channel|trace|telemetry|readout)|command status|reported target)\b/;
-const witness = /\b(?:witness marks?|(?:reference|paint|alignment) (?:marks?|line) in (?:the )?(?:video|footage|recording)|mechanical pointer|physical indicator|travel indicator|position marker|(?:fixed|external|side|high[- ]speed) camera|(?:technician|operator|observer) (?:saw|watched)|(?:mechanical |external |calibrated )?(?:scale|ruler) (?:next to|by|beside|against))\b/;
+const feedback = /\b(?:scanner|scan[- ]tool|scan readout|display|screen|handset|readout|readback|pid|setpoint|feedback|position (?:channel|trace|telemetry|readout)|(?:reported|indicated|logged) (?:position|travel|angle)|command status|reported target)\b/;
+const witness = /\b(?:witness marks?|(?:reference|paint|alignment) (?:marks?|line) in (?:the )?(?:video|footage|recording)|(?:video|footage|camera) (?:shows?|showed|captures?|captured)|mechanical pointer|physical indicator|travel indicator|position marker|(?:fixed|external|side|high[- ]speed) camera|(?:i|we|technician|operator|observer) (?:saw|watched|could see)|(?:mechanical |external |calibrated )?(?:scale|ruler) (?:next to|by|beside|against))\b/;
 const independent = /\b(?:independent (?:measurement|observation|gauge|instrument|video|camera)|physically (?:measured|observed)|directly (?:measured|observed|visible)|external (?:gauge|meter|camera))\b/;
 const observed = /\b(?:measured|observed|recorded|read|checked|confirmed|showed|watched|saw)\b/;
 const physical = /\b(?:(?:did|does) not )?(?:spun|spin|rotated|rotate|turned|turn|ran|run|moved|move|opened|open|closed|close)\b|\b(?:stayed|remained) (?:still|stationary|closed|open)\b/;
@@ -56,9 +57,16 @@ const effect = /\b(?:deliver(?:ed|y|s)?|flow|airflow|pressure|pumping)\b/;
 const separateEpisode = /\b(?:later|yesterday|separate clock|different clock|after that)\b/;
 const episode = /\b(?:during |in |on )?(first|second|third|previous|initial|repeat|another|different|separate) (?:run|test|sweep|cycle|event)\b/;
 const simultaneous = /\b(?:same (?:run|test|event|sweep|cycle|capture|step|clock)|simultaneous(?:ly)?|synchroni[sz]ed|while (?:it was |being )?commanded|during (?:the |that )?command|(?:for|throughout) (?:the |that )?(?:full|entire|same) command|throughout (?:that(?: same)?|the same) (?:stroke|travel|movement|lift|sweep)|at the same time|time[- ]aligned)\b/;
-const markerRemains = /\b(?:remains?|stays?|stayed|remained|held|reads?|points?|never left|never shifted|(?:full|complete) lift|complete(?:d|s)? (?:its )?(?:normal |full )?stroke)\b/;
+const relativeToCommand = /\b(?:during|throughout|after|for|in response to|with) (?:that|this|the same|the) (?:single |initial )?(?:command|request|attempt|operation)\b/;
+const markerRemains = /\b(?:remains?|stays?|stayed|remained|held|reads?|points?|never left|never shifted|(?:did(?: not|n't|n’t)|never) (?:budge|budged)|(?:full|complete) lift|complete(?:d|s)? (?:its )?(?:normal |full )?stroke|(?:reached|went to) (?:the |its )?(?:physical )?(?:stop|end of travel))\b/;
 const measuredPositionAbsent = /\b(?:measured|actual)[- ](?:position|travel|angle|movement)\b[^.;!?]{0,35}\b(?:blank|empty|missing|unrecorded|not (?:recorded|logged|captured|measured)|wasn't (?:recorded|logged|captured))\b|\b(?:no|neither) (?:measured|actual) (?:[a-z-]+ ){0,2}(?:angle|position|travel|motion|movement)\b/;
 const physicalWitnessAbsent = /\b(?:(?:no one|nobody) (?:watched|observed|checked|saw)|no (?:visual|video|camera|independent|physical) (?:record|evidence|observation|log|footage)|(?:no|without) (?:a )?(?:physical|independent) (?:travel|position|motion|movement) (?:record|reading|measurement)|nor (?:an? )?(?:independent |physical )?(?:visual|video|camera) (?:observation|record|evidence))\b/;
+
+function recordedEvent(text: string) {
+  const labels = [...new Set([...text.matchAll(/\b(run|test|capture|cycle|step)\s+(?:id\s+)?(?:#\s*)?(\d+[a-z]?|[a-z]\d+)(?![\w.%]|\s+(?:v|mv|rpm|mph|kph|hz|khz|mm|degrees|percent|seconds?)\b)/g)]
+    .map(match => match[1] + ":" + match[2]))];
+  return labels.length === 1 ? labels[0] : labels.length ? "separate" : undefined;
+}
 
 function snippets(turns: readonly string[]) {
   const reports: ScopedStatement[] = [];
@@ -76,7 +84,7 @@ function snippets(turns: readonly string[]) {
 
 function observations(turns: readonly string[], reports: ScopedStatement[], linkSameTurn = false) {
   const typed = workshopObservations(turns).facts;
-  const comparisonRequest = (text: string) => linkSameTurn && (reportedActuationEvent.test(text) || reportedRequestEvent.test(text) ||
+  const comparisonRequest = (text: string) => linkSameTurn && (reportedActuationEvent.test(text) || reportedRequestEvent.test(text) || requestRelativeClause.test(text) ||
     reportedTarget.test(text) && /\b(?:controller|command|request|test (?:log|sheet))\b/.test(text));
   const commandReports = linkSameTurn
     ? reports.filter(report => (requested.test(report.text) || comparisonRequest(report.text)) && !unobserved.test(report.text)) : [];
@@ -85,8 +93,8 @@ function observations(turns: readonly string[], reports: ScopedStatement[], link
   const anonymous: Component = { id: "commanded mechanism", profile: profiles[4] };
   return reports.flatMap(({text, source}) => {
     if (unobserved.test(text) || /\b(?:expected|hypothetical|assumed|supposed to|intended to)\b/.test(text)) return [];
-    const localNames = linkSameTurn
-      ? reports.filter(report => report.source.turn === source.turn).flatMap(report => components(report.text)) : [];
+    const localReports = linkSameTurn ? reports.filter(report => report.source.turn === source.turn) : [];
+    const localNames = localReports.flatMap(report => components(report.text));
     const canonical = (component: Component) => {
       if (component.id !== component.profile.name) return component;
       const specific = new Map(localNames.filter(other => other.profile === component.profile && other.id !== component.id)
@@ -97,7 +105,17 @@ function observations(turns: readonly string[], reports: ScopedStatement[], link
     // A physical witness or scanner report can omit the component name in
     // the same report turn. Bind it only when that turn names a single target.
     const roleMentioned = witness.test(text) || feedback.test(text);
-    const linkedToOnlyCommand = commandReports.length === 1 && (commandReports[0].source.turn === source.turn || simultaneous.test(text));
+    const linkedReport = roleMentioned && localReports.find(report => report.source.start !== source.start &&
+      (relativeToCommand.test(report.text) || simultaneous.test(report.text)) &&
+      Math.abs(report.source.start - source.start) <= 240 &&
+      (witness.test(text) && feedback.test(report.text) || feedback.test(text) && witness.test(report.text)) &&
+      /\b(?:but|whereas|yet|while)\b/i.test(turns[source.turn].slice(
+        Math.min(source.end, report.source.end), Math.max(source.start, report.source.start),
+      )));
+    const eventId = linkSameTurn ? recordedEvent(text) : undefined;
+    const linkedToOnlyCommand = commandReports.length === 1 &&
+      (commandReports[0].source.turn === source.turn || simultaneous.test(text) || relativeToCommand.test(text) || Boolean(linkedReport) ||
+        Boolean(eventId && eventId !== "separate" && eventId === recordedEvent(commandReports[0].text)));
     const feedbackTarget = /\b([a-z-]+) position channel\b/.exec(text)?.[1];
     const anonymousTargetMatches = !feedbackTarget || feedbackTarget === "the" || feedbackTarget === "its" ||
       Boolean(commandReports[0]?.text.split(/[^a-z-]+/).includes(feedbackTarget));
@@ -113,10 +131,11 @@ function observations(turns: readonly string[], reports: ScopedStatement[], link
     const explicitRequest = comparisonRequest(mainClause) ||
       (typedFact?.test === "command" ? typedFact.status === "observed" : requested.test(mainClause));
     const conditions = operatingConditions(text.replace(/\b(?:(?:did|does) not|never) (?=(?:move|spin|run|turn|rotate|open|close)\b)/g, ""));
-    const scope = {component: component.id, source, conditions, event:episode.exec(text)?.[1] ?? (separateEpisode.test(text) ? "separate" : undefined),
-      concurrent:simultaneous.test(text) || linkSameTurn && (localNames.length > 0 || linkedToOnlyCommand) &&
+    const scope = {component: component.id, source, conditions,
+      event: eventId ?? episode.exec(text)?.[1] ?? (separateEpisode.test(text) ? "separate" : undefined),
+      concurrent:simultaneous.test(text) || linkSameTurn && (relativeToCommand.test(text) || Boolean(linkedReport) || (localNames.length > 0 || linkedToOnlyCommand) &&
         (contextual.length > 0 || /\b(?:same|this|that) (?:valve|actuator|motor|component)\b/.test(text)) &&
-        /\b(?:still|remains?|continues?|stays?|stayed|never left|through (?:the |a )?hold|also|moves? to|went to|complete(?:d|s)? (?:its )?(?:normal |full )?stroke|during (?:the|that) (?:test|lift|run)|shows? \d+(?:\.\d+)? (?:percent|%) (?:travel|position))\b/.test(text)};
+        /\b(?:still|remains?|remained|continues?|stays?|stayed|never left|through (?:the |a )?hold|also|moves? to|went to|complete(?:d|s)? (?:its )?(?:normal |full )?stroke|during (?:the|that) (?:test|lift|run)|shows? \d+(?:\.\d+)? (?:percent|%) (?:travel|position))\b/.test(text))};
     const evidence: Observation[] = [];
     const reportedDrive = drive.test(text) && inputLocation.test(text) && observed.test(text) &&
       (!feedback.test(text) || independent.test(text));
@@ -128,7 +147,12 @@ function observations(turns: readonly string[], reports: ScopedStatement[], link
       (component.profile.name !== "pump" || effect.test(text)) &&
       (!reportedDrive || /\b(?:outlet|delivered|flow|actual travel|rotation)\b/.test(text));
     if (explicitRequest) evidence.push({...scope, kind:"request"});
-    if (linkSameTurn && explicitRequest && /\b(?:reported target|scan readout)\b/.test(text)) evidence.push({...scope, kind:"feedback"});
+    if (linkSameTurn && explicitRequest &&
+        (/\b(?:reported target|scan readout)\b/.test(text) ||
+          feedback.test(text) && requestRelativeClause.test(text) &&
+          /\b(?:went to|changed to|stayed at|showed|reported)\b/.test(text.split(requestRelativeClause)[0]) &&
+          !/\b(?:earlier|previous|prior|later|different|separate) (?:command|request|instruction)\b/.test(text)))
+      evidence.push({...scope, kind:"feedback"});
     if (reportedDrive) evidence.push({...scope, kind:"drive"});
     const delivered = directlySeen && effect.test(text) && !reportedDrive;
     if (moved) evidence.push({...scope, kind:"motion"});
@@ -181,7 +205,9 @@ export function comparableActuationEvidence(turns: readonly string[]) {
       ? { ...item, event: undefined, concurrent: true } : item;
     return sameEpisode(command, placement) === "matched";
   });
-  const sameEventReports = reports.filter(report => (report.source.turn === command.source.turn || simultaneous.test(report.text)) &&
+  const sameEventReports = reports.filter(report => (report.source.turn === command.source.turn || simultaneous.test(report.text) || relativeToCommand.test(report.text) ||
+      Boolean(command.event && command.event !== "separate" && command.event === recordedEvent(report.text))) &&
+    (!recordedEvent(report.text) || recordedEvent(report.text) === command.event) &&
     !/\b(?:different|another|separate|unrelated) (?:run|test|fixture|assembly|vehicle|system|unit)\b/.test(report.text));
   return {
     question,

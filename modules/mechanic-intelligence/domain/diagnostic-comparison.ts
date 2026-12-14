@@ -1,3 +1,5 @@
+import { comparisonObligation } from "./comparison-obligations";
+import { comparisonRecord } from "./comparison-record";
 import { retestEvidence } from "./retest-evidence";
 import { mechanicalResistance } from "./mechanical-resistance";
 import { pressureBalance } from "./pressure-balance";
@@ -25,7 +27,12 @@ const comparisons = {
 /** Only a single applicable comparison can supply a bounded diagnostic finding. */
 export function diagnosticComparison(turns: readonly string[]): ConsumerGuidance | undefined {
   if (!turns.length || turns.length > 8 || turns.join(" ").length > 1800 ||
-      !turns.at(-1)?.includes("?") || /\b(?:part number|safe to|can I drive|how (?:do|can) I (?:repair|replace|remove)|new topic)\b/i.test(turns.join(" "))) return;
+      /\b(?:part number|safe to|can I drive|how (?:do|can) I (?:repair|replace|remove)|new topic)\b/i.test(turns.join(" "))) return;
+  const record = comparisonRecord(turns);
+  if (!record && !turns.at(-1)?.includes("?")) return;
+  if (record && (!turns.at(-1)?.trim().endsWith("?") || turns.some(t => /[\r\n]/.test(t)))) {
+    turns = [record.reports.join(" "), record.requests.join(" ")];
+  }
   // A torque label is evidence about a rating, never authority to issue
   // a fastener specification. Only the passive-resistance comparison may
   // use this context, and no question may request a torque value.
@@ -55,5 +62,7 @@ export function diagnosticComparison(turns: readonly string[]): ConsumerGuidance
     if (guidance) return;
     guidance = { urgency: "UNDETERMINED", sources: [], ...finding, diagnosticComparison: method };
   }
-  return guidance;
+  if (guidance || torqueContext) return guidance;
+  const limitation = comparisonObligation(turns);
+  if (limitation) return {urgency:"UNDETERMINED", sources:[], ...limitation, diagnosticComparison:"EVIDENCE_LIMITATION"};
 }
