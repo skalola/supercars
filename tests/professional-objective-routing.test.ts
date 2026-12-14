@@ -43,3 +43,13 @@ test("a retest at a different road speed cannot demonstrate a matched outcome", 
   assert.match(changed.detail, /48 mph/);
   assert.equal(repairVerification([report[0], report[1].replace("30", "48"), objective])?.status, "VALIDATED");
 });
+
+test("viscosity grade requests bind both temperature and direction", () => {
+  assert.deepEqual(fluidStandardObjective("Maximum viscosity for DOT-4 at minus 40 °C?"),
+    { grade: "DOT 4", metric: "KINEMATIC_VISCOSITY_MAX" });
+  for (const text of ["Minimum viscosity for DOT 4 at -40 °C?", "Maximum viscosity for DOT 3 at 100 °C?",
+    "Minimum viscosity for DOT 5?", "Maximum viscosity for DOT 5.1 at -40 °C?",
+    "Maximum viscosity for DOT 3 at -40 °C and is it right for my car?"]) {
+    assert.equal(fluidStandardObjective(text), undefined);
+  }
+});

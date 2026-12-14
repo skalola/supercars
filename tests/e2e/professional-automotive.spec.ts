@@ -79,7 +79,7 @@ test("metered shop engineering returns both verified results of one bound circui
 });
 
 const brakeFluidXml = process.env.E2E_BRAKE_FLUID_XML;
-test("authorized Shop retrieves six grade requirements and withholds withdrawn editions", async ({ request }) => {
+test("authorized Shop retrieves twelve grade requirements and withholds withdrawn editions", async ({ request }) => {
   test.skip(!brakeFluidXml, "Set E2E_BRAKE_FLUID_XML to the exact GovInfo XML edition");
   const document = await readFile(brakeFluidXml!);
   const db = fixtureDatabase();
@@ -100,7 +100,7 @@ test("authorized Shop retrieves six grade requirements and withholds withdrawn e
   let published = false;
   try {
     await store.initialize();
-    const headers = await shopCredential(db, tenantId, 13);
+    const headers = await shopCredential(db, tenantId, 25);
     const otherHeaders = await shopCredential(db, otherTenantId, 1);
     const query = (grade: string, metric: string) => `What is the federal minimum ${metric} for ${grade} brake fluid?`;
     const invoke = async (inquiry: string, authorization = headers) => {
@@ -118,7 +118,7 @@ test("authorized Shop retrieves six grade requirements and withholds withdrawn e
     expect(await invoke(query("DOT 3", "ERBP"))).toMatchObject(withheld);
     const publication = await store.publish(document, context);
     published = publication.status === "PUBLISHED";
-    expect(publication).toEqual({ status: "PUBLISHED", count: 6 });
+    expect(publication).toEqual({ status: "PUBLISHED", count: 12 });
     for (const [grade, metric, celsius, fahrenheit, clause, method] of grades) {
       expect(await invoke(query(grade, metric))).toMatchObject({
         data: {
@@ -134,9 +134,23 @@ test("authorized Shop retrieves six grade requirements and withholds withdrawn e
         usage: { operation, units: 1 },
       });
     }
+    const viscosityQueries = [];
+    for (const [grade, limit] of [["DOT 3", 1500], ["DOT 4", 1800], ["DOT 5", 900]] as const) {
+      for (const [bound, temperature, value] of [["minimum", 100, 1.5], ["maximum", -40, limit]] as const) {
+        const inquiry = "What is the federal " + bound + " kinematic viscosity for " + grade + " at " + temperature + " °C?";
+        viscosityQueries.push(inquiry);
+        expect(await invoke(inquiry)).toMatchObject({
+          data: { providerRequests: 0, result: { disposition: "ANSWERED",
+            answer: grade + " " + bound + " kinematic viscosity at " + temperature + " °C is " + value + " mm²/s.",
+            explanation: expect.stringContaining("S6.3"), sources: [{ label: expect.stringContaining("S5.1.3"), href: source }] } },
+          usage: { operation, units: 1 },
+        });
+      }
+    }
     expect(await invoke(query("DOT 3", "ERBP"), otherHeaders)).toMatchObject(withheld);
     expect(await store.withdraw(revision, context)).toBe(true);
     published = false;
+    for (const inquiry of viscosityQueries) expect(await invoke(inquiry)).toMatchObject(withheld);
     for (const [grade, metric] of grades) {
       expect(await invoke(query(grade, metric))).toMatchObject(withheld);
     }

@@ -9,7 +9,8 @@ const edition = Object.freeze({
   url: "https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol6/xml/CFR-2025-title49-vol6-sec571-116.xml",
   corroboration: "https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol6/pdf/CFR-2025-title49-vol6-sec571-116.pdf#page=2",
   documentSha256: "129f433ad5ad1663a92efa258c4f5255a605b1a32760fcbc34034553ce6748d7",
-  requirementsSha256: "b78e37e6a103934240f588e83c216f73f2e0203e7dd5e87a1b0cef4f5e04b5d8",
+  boilingRequirementsSha256: "b78e37e6a103934240f588e83c216f73f2e0203e7dd5e87a1b0cef4f5e04b5d8",
+  requirementsSha256: "3d5eb2f29e99ee41f9b2cca83352a0bf3a5639bc2c55326bec7e11f06fef7578",
   rights: "US-GOV-PUBLIC-DOMAIN",
   rightsReference: "https://www.govinfo.gov/about/policies",
 });
@@ -17,8 +18,10 @@ const edition = Object.freeze({
 const sha256 = (value: string | Uint8Array) => createHash("sha256").update(value).digest("hex");
 const grades = ["DOT 3", "DOT 4", "DOT 5"] as const;
 type Grade = typeof grades[number];
-type Metric = "ERBP" | "WET_ERBP";
-type BrakeFluidQuery = { grade: Grade; metric: Metric };
+type BoilingMetric = "ERBP" | "WET_ERBP";
+type ViscosityMetric = "KINEMATIC_VISCOSITY_MIN" | "KINEMATIC_VISCOSITY_MAX";
+type Metric = BoilingMetric | ViscosityMetric;
+type BrakeFluidQuery<M extends Metric> = { grade: Grade; metric: M };
 type TenantContext = { use: "TENANT_AUTHORIZED"; tenantId: string };
 
 // Independent transcription from the official annual PDF. The XML supplies the
@@ -35,7 +38,7 @@ export function verifyBrakeFluidStandard(document: Uint8Array) {
   if (!xml.includes("<CFRTITLE>49</CFRTITLE>") || !xml.includes("<DATE>" + edition.revision + "</DATE>") ||
       !/<SECTNO>§\s*571\.116<\/SECTNO>/.test(xml)) throw Error("Unexpected federal section or revision");
   const paragraphs = [...xml.matchAll(/<P>([\s\S]*?)<\/P>/g)].map(match => match[1]);
-  return sections.flatMap(({ metric, clause, method, pdfCelsius }) => {
+  const boiling = sections.flatMap(({ metric, clause, method, pdfCelsius }) => {
     const positions = paragraphs.flatMap((row, index) => row.trimStart().startsWith(clause + "\u2003") ? [index] : []);
     if (positions.length !== 1) throw Error("Missing or duplicated requirement section");
     const position = positions[0];
@@ -61,9 +64,56 @@ export function verifyBrakeFluidStandard(document: Uint8Array) {
       };
     });
   });
+  const viscosity = verifyViscosityParagraphs(paragraphs);
+  return [...boiling, ...viscosity];
+}
+
+function verifyViscosityParagraphs(paragraphs: string[]) {
+  const clause = "S5.1.3";
+  const testMethod = "S6.3";
+  const pdfMaxima = [1500, 1800, 900];
+  const positions = paragraphs.flatMap((text, index) => text.trimStart().startsWith(clause + ".") ? [index] : []);
+  if (positions.length !== 1) throw Error("Missing or duplicated viscosity requirement");
+  const position = positions[0];
+  const heading = paragraphs[position];
+  const readable = (text: string) => text.replace(/\s*<SU>2<\/SU>\s*/g, "²")
+    .replace(/<E T="03">|<\/E>/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  const minimum = /^S5\.1\.3\. Kinematic viscosities\. When brake fluid is tested according to S6\.3, .* shall be neither less than (\d+\.\d+) (mm²\/s) at (\d+) °C\. \((\d+) °F\.\) nor more than the following maximum value for the grade indicated:$/.exec(readable(heading));
+  if (!minimum || Number(minimum[1]) !== 1.5 || Number(minimum[3]) !== 100 || Number(minimum[4]) !== 212)
+    throw Error("Viscosity minimum does not match the federal PDF witness");
+  const format = /^\(([abc])\) (DOT [345]): (\d{1,3}(?:,\d{3})?) (mm²\/s) at minus (\d+) °C\. \(minus (\d+) °F\.\)\.$/;
+  return grades.flatMap((grade, index) => {
+    const paragraph = paragraphs[position + index + 1] ?? "";
+    const maximum = format.exec(readable(paragraph));
+    if (!maximum || maximum[1] !== "abc"[index] || maximum[2] !== grade ||
+        Number(maximum[3].replace(",", "")) !== pdfMaxima[index] ||
+        Number(maximum[5]) !== 40 || Number(maximum[6]) !== 40 ||
+        Math.round(-Number(maximum[5]) * 9 / 5 + 32) !== -Number(maximum[6]) ||
+        Math.round(Number(minimum[3]) * 9 / 5 + 32) !== Number(minimum[4]))
+      throw Error("Viscosity maximum failed clause, unit or federal PDF verification");
+    const base = { grade, testMethod, unit: "mm²/s" as const, scope: "US_FEDERAL_GRADE_REQUIREMENT" as const };
+    return [
+      { ...base, metric: "KINEMATIC_VISCOSITY_MIN" as const, bound: "MINIMUM" as const,
+        value: Number(minimum[1]), temperatureCelsius: 100, temperatureFahrenheit: 212,
+        clause, evidenceSha256: sha256(heading) },
+      { ...base, metric: "KINEMATIC_VISCOSITY_MAX" as const, bound: "MAXIMUM" as const,
+        value: Number(maximum[3].replace(",", "")), temperatureCelsius: -40, temperatureFahrenheit: -40,
+        clause: clause + "(" + maximum[1] + ")", evidenceSha256: sha256(paragraph) },
+    ];
+  });
 }
 
 type Requirement = ReturnType<typeof verifyBrakeFluidStandard>[number];
+type ResultFor<M extends Metric> = M extends BoilingMetric
+  ? Extract<Requirement, { metric: BoilingMetric }>
+  : Extract<Requirement, { metric: M }>;
+
+function requirementsHash(rows: Requirement[]) {
+  return sha256(JSON.stringify(rows.map(entry => Object.entries(entry).sort())));
+}
+
 const authorized = (context: TenantContext) =>
   context?.use === "TENANT_AUTHORIZED" && typeof context.tenantId === "string" &&
   !!context.tenantId.trim() && context.tenantId === context.tenantId.trim();
@@ -110,7 +160,10 @@ export function createDisposableBrakeFluidStore(db: Pick<PrismaClient, "$transac
       let verified: Requirement[];
       try { verified = verifyBrakeFluidStandard(document); }
       catch { return { status: "QUARANTINED" as const }; }
+      if (requirementsHash(verified) !== edition.requirementsSha256) return { status: "QUARANTINED" as const };
       const requirements = JSON.stringify(verified);
+      const boiling = verified.filter(row => row.metric === "ERBP" || row.metric === "WET_ERBP");
+      if (requirementsHash(boiling) !== edition.boilingRequirementsSha256) return { status: "QUARANTINED" as const };
       return isolated(async tx => {
         const inserted = await tx.$executeRaw`
           INSERT INTO isolated_brake_fluid_standard (tenant_id, revision, document_sha256, requirements)
@@ -118,6 +171,13 @@ export function createDisposableBrakeFluidStore(db: Pick<PrismaClient, "$transac
           ON CONFLICT DO NOTHING
         `;
         if (inserted === 1) return { status: "PUBLISHED" as const, count: verified.length };
+        // Expand only the exact active boiling-only snapshot previously verified for this edition.
+        const expanded = await tx.$executeRaw`
+          UPDATE isolated_brake_fluid_standard SET requirements = ${requirements}::jsonb
+          WHERE tenant_id = ${tenantId} AND revision = ${edition.revision} AND withdrawn_at IS NULL
+            AND document_sha256 = ${edition.documentSha256} AND requirements = ${JSON.stringify(boiling)}::jsonb
+        `;
+        if (expanded === 1) return { status: "PUBLISHED" as const, count: verified.length };
         const [row] = await tx.$queryRaw<{ same: boolean }[]>`
           SELECT document_sha256 = ${edition.documentSha256} AND requirements = ${requirements}::jsonb
             AND withdrawn_at IS NULL AS same
@@ -127,9 +187,10 @@ export function createDisposableBrakeFluidStore(db: Pick<PrismaClient, "$transac
       });
     },
 
-    read: async (request: BrakeFluidQuery, context: TenantContext) => {
+    read: async <M extends Metric>(request: BrakeFluidQuery<M>, context: TenantContext) => {
       if (!authorized(context) || !grades.includes(request.grade) ||
-          !sections.some(({ metric }) => metric === request.metric)) return null;
+          (!sections.some(({ metric }) => metric === request.metric) &&
+            request.metric !== "KINEMATIC_VISCOSITY_MIN" && request.metric !== "KINEMATIC_VISCOSITY_MAX")) return null;
       const { tenantId } = context;
       const { grade, metric } = request;
       return isolated(async tx => {
@@ -139,11 +200,10 @@ export function createDisposableBrakeFluidStore(db: Pick<PrismaClient, "$transac
             AND document_sha256 = ${edition.documentSha256} AND withdrawn_at IS NULL
         `;
         // PostgreSQL JSONB may reorder object keys. Pin the verified rows independently of the stored document hash.
-        if (!Array.isArray(row?.requirements) || row.requirements.length !== 6 ||
-            row.requirements.some(entry => !entry || typeof entry !== "object")) return null;
-        const canonical = row.requirements.map(entry => Object.entries(entry).sort());
-        if (sha256(JSON.stringify(canonical)) !== edition.requirementsSha256) return null;
-        const requirement = row.requirements.find(value => value.grade === grade && value.metric === metric);
+        if (!Array.isArray(row?.requirements) || row.requirements.some(entry => !entry || typeof entry !== "object")) return null;
+        const hash = requirementsHash(row.requirements);
+        if (hash !== edition.requirementsSha256 && hash !== edition.boilingRequirementsSha256) return null;
+        const requirement = row.requirements.find((value): value is ResultFor<M> => value.grade === grade && value.metric === metric);
         return requirement ? { ...requirement, source: edition } : null;
       });
     },
@@ -162,7 +222,7 @@ export function createDisposableBrakeFluidStore(db: Pick<PrismaClient, "$transac
   };
 }
 
-export async function readTenantFluidStandard(request: BrakeFluidQuery, tenantId: string) {
+export async function readTenantFluidStandard<M extends Metric>(request: BrakeFluidQuery<M>, tenantId: string) {
   const { prisma } = await import("@/lib/prisma");
   return createDisposableBrakeFluidStore(prisma).read(request, { use: "TENANT_AUTHORIZED", tenantId });
 }
