@@ -131,3 +131,126 @@ test("simultaneous readings are observations, not additional changes", () => {
     "We adjusted the mounting at the same time. At 33 mph we heard the chirp at the front right while the front left stayed quiet. What does this indicate?"]);
   assert.match(confounded?.title ?? "", /does not isolate/);
 });
+
+test("explicitly matched pressure and temperature keep a hydraulic location comparison scoped", () => {
+  const initial = "At the same regulated pressure and oil temperature, channel 2 recorded a bypass-flow pulse. The technician moved the sensor from channel 2 to channel 4.";
+  const ending = "The original pulse showed on channel 2 and channel 4 showed no pulse at that pressure and temperature. What does that support?";
+  assert.match(substitutionComparison([initial, ending])?.title ?? "", /stayed at the original location/);
+  assert.match(substitutionComparison([initial, ending.replace("at that pressure and temperature", "at a higher regulated pressure")])?.title ?? "", /conditions/);
+  assert.match(substitutionComparison([initial, ending.replace("The original pulse", "A control-voltage pulse")])?.title ?? "", /inconclusive/);
+  assert.match(substitutionComparison([initial, ending.replace("channel 4 showed no pulse", "channel 4 showed no control-voltage pulse")])?.title ?? "", /inconclusive/);
+});
+
+test("an attested exchange with anonymous endpoints asks for both roles and missing retest conditions", () => {
+  const result = substitutionComparison([
+    "The motor hesitated at the baseline temperature. We exchanged drive modules between positions.",
+    "The retest log recorded hesitation, with no recorded site. The ambient temperature was not recorded. What does that establish?",
+  ]);
+  assert.match(result?.title ?? "", /inconclusive/);
+  assert.match(result?.nextChecks[0] ?? "", /source and destination/);
+  assert.match(result?.nextChecks[0] ?? "", /record temperature/i);
+});
+
+test("missing position telemetry can follow a transferred module at a matched electrical operating point", () => {
+  const baseline = "At 12 volts and the same load on both ports, channel 3 stopped reporting position. The shop moved the sensor from channel 3 to channel 5.";
+  const retest = "At the same 12000 mV and load, channel 5 had the dropout and channel 3 did not. Does that point to the moved sensor?";
+  assert.match(substitutionComparison([baseline, retest])?.title ?? "", /followed the moved component/);
+  assert.match(substitutionComparison([baseline, retest.replace("12000 mV", "14000 mV")])?.title ?? "", /conditions/);
+  assert.match(substitutionComparison([baseline, retest.replace("had the dropout", "lost its pressure report")])?.title ?? "", /inconclusive/);
+});
+
+test("matching anonymous position labels cannot bridge different vehicle records", () => {
+  const result = substitutionComparison([
+    "At steady output the fan made a buzz. The work order records a swap of the two relay positions.",
+    "The follow-up sheet is from a different truck. Can the forms together identify the cause?",
+  ]);
+  assert.match(result?.title ?? "", /does not link/);
+  assert.match(result?.nextChecks[0] ?? "", /same vehicle or test assembly/);
+});
+
+test("positive reports at both sites preclude exclusive transfer even without matching retest load", () => {
+  const result = substitutionComparison([
+    "The signal dropout was at channel 1 at 24 volts under load. We swapped encoders between channels 1 and 4.",
+    "The log shows the dropout at channel 1 and at channel 4. Does that point to the encoder?",
+  ]);
+  assert.match(result?.detail ?? "", /both locations/);
+  assert.match(result?.title ?? "", /inconclusive/);
+});
+
+test("typed short names and bare exchange endpoints bind only to a unique numbered role", () => {
+  const baseline = "The bench report showed a frequency trace discontinuity on test port 19 at 8 V.";
+  const exchange = "The technician interchanged the modules from 19 to 21.";
+  const retest = "At 8 V port 19 still showed the frequency trace discontinuity and port 21 did not show it. Which location does the evidence favor?";
+  assert.match(substitutionComparison([baseline, exchange, retest])?.title ?? "", /stayed at the original location/);
+  assert.equal(substitutionComparison([baseline, "A sensor port 11 was logged as unrelated.", exchange, retest]), undefined);
+  assert.doesNotMatch(substitutionComparison([baseline, exchange.replace("21.", "21 volts."), retest])?.title ?? "", /stayed at the original location/);
+});
+
+test("cross-record pronouns inherit only an unambiguous observation, and both sites positive stay inconclusive", () => {
+  const baseline = "The torque bench showed a double edge on the right at idle.";
+  const exchange = "The lab exchanged the left and right pickups.";
+  const primary = "At idle the recorder showed the double edge on the left.";
+  const question = "Can the records identify a location?";
+  const conflict = substitutionComparison([baseline, exchange, primary, "The second recorder logged it on the right.", question]);
+  assert.match(conflict?.detail ?? "", /both locations|conflict/);
+  const exclusive = substitutionComparison([baseline, exchange, primary, "The second recorder did not observe it on the right.", question]);
+  assert.match(exclusive?.title ?? "", /followed the moved component/);
+  const ambiguous = substitutionComparison([baseline, exchange, primary, "A separate record showed a noise on the right.",
+    "The second recorder logged it on the right.", question]);
+  assert.match(ambiguous?.title ?? "", /inconclusive/);
+  assert.doesNotMatch(ambiguous?.detail ?? "", /both locations/);
+});
+
+test("repeated bench settings preserve paired-site findings across percentage and frequency units", () => {
+  const setup = "At the same duty cycle and frequency, the lab recorded interruptions on channel 12 at 0.5 kHz and 40% duty cycle. We swapped modules at channels 12 and 14.";
+  const retest = "At the same duty cycle and frequency, channel 14 recorded interruptions at 500 Hz with duty cycle 40% and channel 12 stayed clear. What does that suggest?";
+  assert.match(substitutionComparison([setup, retest])?.title ?? "", /followed the moved component/);
+  assert.match(substitutionComparison([setup, retest.replace("500 Hz", "600 Hz")])?.detail ?? "", /changed conditions: frequency/i);
+  assert.match(substitutionComparison([setup, retest.replace("duty cycle 40%", "duty cycle 45%")])?.detail ?? "", /changed conditions: duty cycle/i);
+});
+
+test("unlocated observations need both stop records even if the setting was repeated", () => {
+  const result = substitutionComparison([
+    "The test stand produced a sudden squeak at one stop. The shop swapped both dampers.",
+    "At the original setting the replay contains the squeak, but the log does not identify which stop or what happened at the other stop. Can this identify a damper?",
+  ]);
+  assert.match(result?.title ?? "", /inconclusive/);
+  assert.match(result?.detail ?? "", /other site/);
+});
+
+test("a reported zero at the second site cannot hide changed temperature and speed", () => {
+  const result = substitutionComparison([
+    "The hot drive module logged interruptions at channel 2 at 1,500 rpm. We swapped boards between channels 2 and 3.",
+    "The cold repeat at 1,000 rpm recorded interruptions at channel 2 and channel 3 recorded none. Can we isolate the board?",
+  ]);
+  assert.match(result?.title ?? "", /conditions/);
+  assert.match(result?.detail ?? "", /changed conditions: rpm, temperature/i);
+});
+
+test("ordinal endpoints and explicitly repeated electrical settings bind an interruption and full-run control", () => {
+  const setup = "The fourth bench channel quit late in the run at quarter command and 9 V. The shop swapped drivers at channels 4 and 7.";
+  const repeat = "At the same command and input voltage, channel 4 operated throughout the full cycle and channel 7 cut out. What does the exchange show?";
+  assert.match(substitutionComparison([setup, repeat])?.title ?? "", /followed the moved component/);
+  assert.match(substitutionComparison([setup, repeat.replace("same command and input voltage", "50% command and 9 V")])?.detail ?? "", /changed conditions: command/i);
+  assert.doesNotMatch(substitutionComparison([setup, repeat.replace("operated throughout the full cycle", "operated briefly")])?.title ?? "",
+    /followed the moved component/);
+});
+
+test("oscillation and a steady measurement distinguish variation from an instrumentation exchange", () => {
+  const result = substitutionComparison([
+    "The reading on socket 6 jumped up and down at idle. The shop moved the pickup from socket 6 to socket 8.",
+    "At the same idle, the oscillation stayed on socket 6. Socket 8 recorded a steady reading. Does that point at the pickup?",
+  ]);
+  assert.match(result?.title ?? "", /stayed at the original location/);
+  assert.match(result?.detail ?? "", /does not certify/);
+});
+
+test("unlabeled reciprocal exchange preserves conflicting same-run testimony without assigning sites", () => {
+  const setup = "The enclosure buzzed near the right opening. We switched both removable inserts.";
+  const retest = "One report for that same run says the buzz stayed right. Another says it shifted left while the right was quiet.";
+  const result = substitutionComparison([setup, retest, "Can those notes locate the buzz?"]);
+  assert.match(result?.detail ?? "", /different sites in the same retest/);
+  const unlabeled = substitutionComparison([setup,
+    "There is a buzz in the new clip, but neither opening is labeled. Can we say it followed an insert?"]);
+  assert.match(unlabeled?.detail ?? "", /other site/);
+});

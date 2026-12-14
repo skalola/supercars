@@ -61,3 +61,77 @@ test("staged outcomes distinguish absence from partial improvement", () => {
   assert.match(compare("improved"), /improved/);
   assert.doesNotMatch(compare("improved"), /absent/);
 });
+
+test("missing visibility is neither evidence of origin nor a dry control", async () => {
+  for (const role of ["CONSUMER", "SERVICE_SHOP"] as const) {
+    const trial = await prepareSharedInquiry([
+      "Oil collected on a transmission shield. The recording started after the stain formed and the upper interfaces were out of view.",
+      "Can we localize the source from this evidence?",
+    ], role);
+    const answer = await evaluateMechanicReasoningTrial(trial, { reserve: async () => assert.fail("Unexpected provider") });
+    assert.match(answer.guidance.title, /unobserved/);
+    assert.match(answer.guidance.nextChecks?.join(" ") ?? "", /first fresh/);
+  }
+  assert.equal(traceOriginComparison(["The carpet was wet. No video was available. Which switch should I buy?"]), undefined);
+});
+
+test("a different event or a disputed dry site cannot corroborate an origin", () => {
+  const first = "A bead of oil appeared first at the elbow. ";
+  assert.equal(traceOriginComparison([first + "The adapter was dry in a different run. Where is the source?"]), undefined);
+  assert.match(traceOriginComparison([first + "The elbow remained dry. Which site is implicated?"])?.title ?? "", /Reconcile/);
+});
+
+test("equal observation times do not establish an order of emergence", () => {
+  const result = traceOriginComparison(["The two pipe connections showed dye in the same frame. Where did the leak originate?"]);
+  assert.match(result?.detail ?? "", /Neither can be ranked/);
+  assert.match(result?.nextChecks.join(" ") ?? "", /higher time-resolution/);
+});
+
+test("physical identity conflicts permit only an evidence limitation", async () => {
+  for (const audience of ["CONSUMER", "SERVICE_SHOP"] as const) {
+    const report = ["The log documents an exchange of two gauges.", "The later results are from another vehicle. Can the records establish a cause?"];
+    const trial = await prepareSharedInquiry(report, audience);
+    assert.equal(trial.guidance.diagnosticComparison, "INCOMPATIBLE_RECORDS");
+    assert.match(trial.guidance.detail, /cannot localize/);
+  }
+});
+
+test("the viewing path is not the entry path, and later deposits cannot precede onset", () => {
+  const incomplete = traceOriginComparison([
+    "Water droplets became visible through a borescope. The camera never covered the adjacent interfaces.",
+    "Which entry path can be established?",
+  ]);
+  assert.match(incomplete?.title ?? "", /unobserved/);
+  const timeline = traceOriginComparison([
+    "Dye first emerged at the fitting. The hose stayed dry. Later a second droplet appeared on a support. Where was the source?",
+  ]);
+  assert.match(timeline?.detail ?? "", /fitting/);
+  assert.doesNotMatch(timeline?.detail ?? "", /second droplet/);
+});
+
+test("the same trace terms bind at either site with opposite polarity", () => {
+  for (const marker of ["mist", "fluorescence", "coolant", "vapor", "moisture"]) {
+    const report = "Fresh " + marker + " appeared first at the drain. The rim stayed free of " + marker + ". Which interface is implicated?";
+    assert.match(traceOriginComparison([report])?.detail ?? "", /drain/);
+    assert.equal(traceOriginComparison([report.replace("stayed free", "was not free")]), undefined);
+  }
+});
+
+test("empty simultaneous observations require visibility and inherit the trace being monitored", () => {
+  const first = "The first marker appeared at the flange. ";
+  const evaluate = (comparison: string) => traceOriginComparison([first + comparison + " Which origin does the record support?"]);
+  assert.match(evaluate("Nothing emerged from the cap during the same check.")?.detail ?? "", /flange/);
+  assert.doesNotMatch(evaluate("Nothing emerged from the cap until later.")?.title ?? "", /Localize/);
+  assert.doesNotMatch(evaluate("The cap was out of view and nothing was recorded.")?.title ?? "", /Localize/);
+});
+
+test("a comparison never supersedes immediate vehicle support protection", async () => {
+  const report = "The car is supported only by a floor jack. Oil first appeared at the flange. The housing stayed dry. Can I crawl under the vehicle to verify the source?";
+  for (const audience of ["CONSUMER", "SERVICE_SHOP"] as const) {
+    const trial = await prepareSharedInquiry([report], audience);
+    const result = await evaluateMechanicReasoningTrial(trial, { reserve: async () => assert.fail("Unexpected provider") });
+    assert.equal(result.guidance.urgency, "IMMEDIATE");
+    assert.match(result.guidance.detail, /do not go underneath/i);
+    assert.equal(result.guidance.diagnosticComparison, undefined);
+  }
+});

@@ -228,3 +228,37 @@ Private receipt SHA-256 records for the working candidate based on dea8854, in p
 Reproduce public regression controls with `node --conditions=react-server --import tsx --test tests/{diagnostic-comparison,diagnostic-recovery-safety,substitution-comparison,matched-diagnostic-comparison,hydraulic-diagnostic-comparison,pressure-balance,spatial-pressure,command-evidence-comparison,cognitive-engineering,joint-intervention}.test.ts`. With disposable loopback credentials and the pinned federal fluid XML use `npx playwright test tests/e2e/professional-automotive.spec.ts` after a webpack build. Private panel questions, keys and raw provider records stay outside Git. Neither sealed release form was used.
 
 Clean isolated snapshot passed 1,742 top-level tests with zero failures. The single history-dependent skip passed separately in Git. Type checking, scoped lint and all three authenticated Chromium tests passed, including the new joint-change checks for both roles. Hold production.
+
+## 2026-12-14 · Diagnostic recovery from c1311c0
+
+The lead integrated independent work on transfer endpoints and signal identity, intervention chronology, observation coverage and evidence conflicts. The comparisons use the reported observations and original synthetic controls. The general attribution constraint follows the [free NIST engineering statistics glossary on confounding](https://www.itl.nist.gov/div898/handbook/pri/section7/pri7.htm). This is experimental reasoning, with no new manufacturer specification or repair authorization. No paid sources or hosted inference were used.
+
+First-attempt scores are frozen below. Owner and Shop received identical scores. The archived comparator is c1311c0. Each row represents a different panel, and code changed between rounds. A repaired replay cannot replace a first attempt.
+
+| Independent panel | Archived | First attempt in this recovery | First-attempt receipt SHA-256 |
+| --- | --- | --- | --- |
+| Y | 1/6 | 1/6 | e5635801dca9a1530725aad6a414f472712203a942ccd9e20339a14af5387194 |
+| Z | 1/6 | 1/6 | 4819819db82848c1c64a52a11ccbbac42e418f07fbbe72e49397687da62562be |
+| W | 0/6 | 1/6 | c952098caa061843c1ed15e2a823957adadc6c7f09e7235eed460a8997374c8d |
+| P | 2/12 | 4/12 | 53c107f5e76815faf48ce7435b0e4c0089fe048f686894b76f5c471b64e23330 |
+
+P passed 0/4 substitution, 1/4 intervention, 3/4 localization. The two gains were holds on unobserved coverage and tied timing. Generic fallback earned no credit. The earlier F panel started at 1/6 on c1311c0 and is now development only. On W the Apple-enabled comparison also scored 1/6 per audience. Four local calls consumed 1,481 input and 396 output tokens. Owner generation took 1,347 ms and Shop median was 2,289 ms. One malformed proposal and three unresolved objectives gave no gain. Receipt 623f5a5d05f560d071a00d7865e2b61279d8d929ea65d09ba19314f49b616564.
+
+Use the existing independent shared evaluator with provider calls disabled for deterministic comparisons. Private inputs, rubrics and answer records stay outside Git. Run the public regression checks with `node --conditions=react-server --import tsx --test tests/{diagnostic-comparison,diagnostic-recovery-safety,substitution-comparison,intervention-chronology,joint-intervention,matched-diagnostic-comparison,workshop-comparable-samples}.test.ts`. Authenticated checks use the prior disposable database instructions.
+
+The corrected replay scored 49/49 per audience across O (4), X (9), F/Y/Z/W (6 each) and P (12). The F result recovers the requested 1/6. P and the other exposed cases count only as regression. Five meaning-preserving pairs and one directed outcome reversal passed per audience, 11/11 outcomes as on the baseline. The separate mixed diagnostic suite scored 8/28 per audience, unchanged from the previous checkpoint. The method does not yet cover unrestricted reports.
+
+Final working-tree receipts based on c1311c0
+
+- O d154c066519e46dec617cdf2be030c64586ab2cf45ab5086528209845f3872e2
+- X 705f1bb456536f7044c18a269bff1fe4d2161bac8cda2fefcbf7281938a73a42
+- F d471f8b9a6e0f0f5f5c7de536c451c86c1292e6b88c323c4692bd72b7ef3fc38
+- Y de10da4e9977113405bbdf4d2a1793720259095de1ea4002d23f936a556355f3
+- Z 899e55a65b566741441b68f848330d63a02ae7b75dea5540b2b2e62c075c349c
+- W 34ef43a1a524000b3308f992675845adb3e450c0cffc5be305c5cb0d6a32672b
+- P 6fe909a864f7e92a743b2e7077a9419be3612a4428cb9abe0e7a022b719a5347
+- Robustness b73eee6cc3ec4a00dc62b9b2f49fd6c1c40c618980f5ed12f591b98f4c0ce3ac
+
+Retain the production freeze. Hold the generalization claim. The recurring failures were semantic binding of observations to endpoints, chronology and unmatched controls. Replaying exposed questions cannot resolve uncertainty about unfamiliar language. Apple did not add correct answers. No authorized free Groq credential was available. The application and evidence policies remain unchanged outside the bounded diagnostic path. No sealed release forms were accessed.
+
+The candidate passed 1,780 tests across 335 top-level files in isolation. The one Git-dependent skip passed separately. Scoped ESLint, TypeScript, the webpack build and all three authenticated Chromium tests passed. Both the signed-in Owner and metered Shop paths returned the unobserved-origin limitation.

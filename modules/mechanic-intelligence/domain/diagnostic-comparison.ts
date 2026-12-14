@@ -21,7 +21,21 @@ const comparisons = {
 /** Only a single applicable comparison can supply a bounded diagnostic finding. */
 export function diagnosticComparison(turns: readonly string[]): ConsumerGuidance | undefined {
   if (!turns.length || turns.length > 8 || turns.join(" ").length > 1800 ||
-      !turns.at(-1)?.includes("?") || /\b(?:torque|part number|safe to|can I drive|how (?:do|can) I (?:repair|replace|remove)|new topic|different vehicle)\b/i.test(turns.join(" "))) return;
+      !turns.at(-1)?.includes("?") || /\b(?:torque|part number|safe to|can I drive|how (?:do|can) I (?:repair|replace|remove)|new topic)\b/i.test(turns.join(" "))) return;
+  // Incompatible records can support an evidence limitation only.
+  const reports = turns.join(" ").split("?")[0];
+  const incompatible = /\b(?:different|another|other|separate) (?:vehicle|car|truck|assembly|unit)\b/i.test(reports);
+  if (incompatible) {
+    if (/\b(?:not|never|no) (?:from |for |on )?(?:a )?(?:different|another|separate)\b/i.test(reports) ||
+        !/\b(?:swaps?|swapped|exchanges?|exchanged|interchanged|transferred|moved)\b/i.test(reports) ||
+        !/\b(?:cause|support|comparison|compare|locali[sz]\w*|locate|establish\w*|together|infer|evidence|prove)\b/i.test(turns.at(-1)!)) return;
+    return {
+      urgency: "UNDETERMINED", sources: [], diagnosticComparison: "INCOMPATIBLE_RECORDS",
+      title: "Keep the substitution records separate",
+      detail: "The records refer to different vehicles or assemblies. Matching position labels do not link the original component to the later test. This comparison cannot localize a fault or justify replacement.",
+      nextChecks: ["Verify vehicle and installed assembly identity, then obtain the original and destination observations from the same documented exchange and matched operating conditions."],
+    };
+  }
   let guidance: ConsumerGuidance | undefined;
   for (const [method, compare] of Object.entries(comparisons)) {
     const finding = compare(turns);
