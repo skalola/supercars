@@ -100,6 +100,7 @@ function access(context: KnowledgeContext) {
   const tenant = context.channel === "B2B_API" ? context.tenant ?? null : null;
   return Prisma.sql`a.status='PUBLISHED' AND a.author NOT LIKE 'policy:objective-conversion-%' AND a.author <> 'policy:loaded-path-v1' AND a.affirmed AND s.active
     AND a.scope IN (${Prisma.join(scopes)}) AND (s."organizationId" IS NULL OR s."organizationId"=${tenant})
+    AND NOT (s."approvedUses" @> ARRAY['NONCOMMERCIAL_EVALUATION']::text[])
     AND a.uses @> ARRAY[${Prisma.join(grants)}]::text[] AND s."approvedUses" @> ARRAY[${Prisma.join(grants)}]::text[]
     AND NOT EXISTS (SELECT 1 FROM "MechanicAssertion" n JOIN "MechanicKnowledgeSource" ns ON ns.id=n."sourceId"
       WHERE n.status='PUBLISHED' AND NOT n.affirmed AND ns.active AND n.subject=a.subject AND n.predicate=a.predicate AND n.object=a.object

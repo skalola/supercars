@@ -90,6 +90,13 @@ test("published graph retrieves applicable workshop principles and rejects compe
     assert.equal(await matches({ ...shop, tenant: randomUUID(), variantId: id }), false);
     assert.equal(await matches({ ...consumer, tenant: id, variantId: id }), false);
     assert.equal(await matches(applicable, [query, "How does the alternator rotor create a magnetic field?"]), false);
+    // A conflicting imported rights row cannot reach provider context.
+    await prisma.mechanicKnowledgeSource.update({ where: { id: source.id },
+      data: { approvedUses: { push: "NONCOMMERCIAL_EVALUATION" } } });
+    assert.equal(await matches(applicable), false);
+    await prisma.mechanicKnowledgeSource.update({ where: { id: source.id },
+      data: { approvedUses: [...source.approvedUses] } });
+    assert.equal(await matches(applicable), true);
     await revokeGraphSource(source.id);
     assert.equal(await matches(applicable), false);
     receipts.push({ scope, body: "Scoped source returned only for its authorized tenant and variant before withdrawal." });

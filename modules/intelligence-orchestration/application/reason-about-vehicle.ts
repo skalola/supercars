@@ -58,6 +58,9 @@ export function prepareVehicleReasoning(observations: readonly string[], context
   const investigation = replayMechanicConversation(observations, {});
   if (!investigation) throw new Error("A diagnostic observation is required.");
   const { guidance } = investigation;
+  // Keep the active investigation's reports for local safety checks. The provider
+  // window below is separately scoped and redacted. Reference passages are not reports.
+  const safetyObservations = investigation.state.reports.map(({ text }) => text);
   const detail = investigation.observations.join(" ");
   const suppliedObservation = /\b(?:my|our|vehicle|car|truck|engine|brakes?|steering|pedal|transmission|wheels?|tires?|bonnet|hood|battery|dashboard|gear|accelerat\w*|driv\w*)\b/i.test(detail);
   const urgentAtAnyTurn = observations.some((observation) => advanceDiagnosticInvestigation(observation, {}).guidance.urgency === "IMMEDIATE");
@@ -67,12 +70,12 @@ export function prepareVehicleReasoning(observations: readonly string[], context
   const explanation = generalExplanationKind(investigation.observations);
   const useTools = cognitive && !urgentAtAnyTurn && capabilityAllowed(context, "ASSESS_SYMPTOM") &&
     cognitiveEligible(investigation.observations, guidance, audience, explanation === "THEORY" || (!awaitingOwner && needsReasoning(guidance) && explanation === "HYPOTHESIS"));
-  if (!eligible && !useTools) return { guidance, input: null };
+  if (!eligible && !useTools) return { guidance, input: null, safetyObservations };
   const relevant = useTools ? investigation.observations : inquiryWindow(investigation.observations);
   const bounded = relevant.map((text) => redactObservation(text).slice(0, useTools ? 1000 : 360));
   const evidence = selectEngineeringReasoningEvidence(approvals, bounded, now);
   const input: MechanicReasoningInput = { ...(useTools ? { cognitive: audience } : {}), ...(context.profile.audience === "CONSUMER" ? { symptomFirst: true as const } : {}), observations: bounded, systems: choices, ...(evidence.length ? { engineeringEvidence: evidence } : {}) };
-  return { guidance, input };
+  return { guidance, input, safetyObservations };
 }
 
 const changedPowertrain = /\b(?:(?:engine|motor|gearbox|transmission|powertrain) (?:was |has been |is )?(?:swap\w*|converted|replaced)|(?:swapped|converted|replaced) (?:the |my )?(?:engine|motor|gearbox|transmission|powertrain)|(?:manual|automatic|engine|transmission|gearbox) swap)\b/i;

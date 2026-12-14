@@ -116,7 +116,7 @@ export async function executableRegistry(channel:"CONSUMER_DISPLAY"|"B2B_API", t
   countQuery?.();
   const rows = await prisma.mechanicAssertion.findMany({
     where:{status:"PUBLISHED",scope:"general",affirmed:true,author:{in:[policy,physicalSourcePolicy]},predicate:"PRODUCES",uses:{hasEvery:uses},
-      source:{active:true,organizationId:null,approvedUses:{hasEvery:uses},OR:[
+      source:{active:true,organizationId:null,approvedUses:{hasEvery:uses},NOT:{approvedUses:{has:"NONCOMMERCIAL_EVALUATION"}},OR:[
         {url:electricitySource,rightsReference:electricityRights,license:"US-GOV-PUBLIC-DOMAIN"},
         ...physicalSources.map(source=>({code:source.code,url:source.url,rightsReference:source.rightsReference,license:source.license})),
       ]}},

@@ -56,9 +56,12 @@ function comparisonFallback(observations: readonly string[]) {
 export async function evaluateMechanicReasoningTrial(trial: ReturnType<typeof prepareMechanicReasoningTrial>, execution: ProviderReservation,
   controlledComparison = false, retrieval?: { configuration?: FactoryDiagnosticConfiguration }, tenant?: string) {
   const observations = trial.input?.observations ?? [];
-  const before = physicalActionSafety(observations);
+  const safetyObservations = trial.safetyObservations;
+  const before = physicalActionSafety(safetyObservations);
   if (before) return {
-    guidance:before, decision:"REASONED" as const, usage:undefined, issue:undefined, retryAt:undefined,
+    guidance:trial.guidance.urgency === "IMMEDIATE" ? trial.guidance : before,
+    decision:trial.input ? "REASONED" as const : "DETERMINISTIC" as const,
+    usage:undefined, issue:undefined, retryAt:undefined,
     trace:{mode:"SAFETY_INTERVENTION",stage:"ADMISSION",status:"ACTION_BLOCKED"},
   };
   const result = await evaluateGuardedMechanicReasoningTrial(trial, execution, controlledComparison, retrieval, tenant);
@@ -71,11 +74,11 @@ export async function evaluateMechanicReasoningTrial(trial: ReturnType<typeof pr
     const mismatch = !perGoal && incompatiblePublishedQuantity(observations,trace.calculations);
     if(mismatch) {
       const guidance: ConsumerGuidance = {urgency:result.guidance.urgency,title:"The requested "+mismatch.target+" is undetermined",detail:mismatch.detail,sources:[]};
-      return publishReasoningResult(observations, {...result,decision:"REASONED" as const,guidance,
+      return publishReasoningResult(safetyObservations, {...result,decision:"REASONED" as const,guidance,
         trace:{...trace,reason:"REQUESTED_RESULT_WITHHELD",status:"MISSING_EVIDENCE",intermediates:trace.calculations,calculations:[],target:mismatch.target}});
     }
   }
-  return publishReasoningResult(observations, result);
+  return publishReasoningResult(safetyObservations, result);
 }
 
 function publishReasoningResult<T extends {guidance: ConsumerGuidance}>(observations: readonly string[], result: T) {

@@ -54,6 +54,15 @@ type PreparedMechanicRun =
   | { mode: "REASONING"; trial: ReturnType<typeof prepareMechanicReasoningTrial>; retrieval?: { configuration?: FactoryDiagnosticConfiguration } }
   | { mode: "ORDER"; trial: ReturnType<typeof prepareMechanicProviderTrial> };
 
+function extraSafetyFingerprintParts(trial: ReturnType<typeof prepareMechanicReasoningTrial>) {
+  const providerWindow = trial.input?.observations;
+  if (providerWindow?.length === trial.safetyObservations.length &&
+      providerWindow.every((report, index) => report === trial.safetyObservations[index])) return [];
+  // Keep existing fingerprints for unchanged inputs. If the provider window hid
+  // safety context, refuse replays keyed to that incomplete context.
+  return [trial.safetyObservations];
+}
+
 export async function runMechanicProviderEvaluation(input: { organizationId: string; actorUserId: string; idempotencyKey: string; message: string; mode?: "REASONING"; observations?: readonly string[]; evidenceArm?: MechanicEvidenceArm }) {
   const observations = [input.message, ...(input.observations ?? [])];
   const evidenceArm = input.mode === "REASONING" ? input.evidenceArm : undefined;
@@ -101,7 +110,7 @@ export async function runConsumerMechanicReasoning(input: MechanicRunAdmission, 
   const source = { version: `consumer-mechanic-reasoning-v5:${cognitiveRevision}:${DIAGNOSTIC_RETRIEVAL_REVISION}`, records: [] };
   return runMeteredMechanic({ ...input, source, model,
     idempotencyKey: `consumer-mechanic:${fingerprint([input.actorUserId, input.idempotencyKey])}`,
-    inputHash: fingerprint([source.version, model, trial.input, configuration ?? null]),
+    inputHash: fingerprint([source.version, model, trial.input, configuration ?? null, ...extraSafetyFingerprintParts(trial)]),
   }, { mode: "REASONING", trial, retrieval: { configuration } });
 }
 
@@ -116,7 +125,7 @@ export async function runAdaptiveProviderPilot(admission: MechanicRunAdmission, 
   const model = configuredGroqModel();
   return runMeteredMechanic({ ...admission, model, source, adminEvaluation: true,
     idempotencyKey: "adaptive-pilot:" + fingerprint([admission.actorUserId, admission.idempotencyKey]),
-    inputHash: fingerprint([source, audience, model, trial.input]) },
+    inputHash: fingerprint([source, audience, model, trial.input, ...extraSafetyFingerprintParts(trial)]) },
     { mode: "REASONING", trial });
 }
 
@@ -130,7 +139,8 @@ export async function runShopEngineeringInquiry(principal: import("@/modules/ent
   const model=configuredGroqModel();
   const source={version:"shop-cognitive-v1",records:[]};
   return runMeteredMechanic({ organizationId:principal.tenantId, actorUserId:null, credential:{id:principal.id,environment:principal.environment},
-    idempotencyKey:"shop-cognitive:"+fingerprint([principal.id,requestKey]), source,model,inputHash:fingerprint([source.version,trial.input,model,modelId]) },
+    idempotencyKey:"shop-cognitive:"+fingerprint([principal.id,requestKey]), source,model,
+    inputHash:fingerprint([source.version,trial.input,model,modelId,...extraSafetyFingerprintParts(trial)]) },
     {mode:"REASONING",trial});
 }
 
