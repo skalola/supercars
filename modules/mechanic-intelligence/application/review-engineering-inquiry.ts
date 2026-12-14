@@ -64,7 +64,7 @@ export function prepareEngineeringConversation(input: Inquiry, vehicle?: Configu
   const electricalPath = current?.electricalPathFinding && !active.some(message => readInquiryMessage(message).choices)
     ? current : undefined;
   const pairedInquiry = continuedWorkshopComparison(turns.at(-2), turns.at(-1)!);
-  return { turns, replay, active, urgent, pairedInquiry, electricalPath };
+  return { turns, replay, active, urgent, pairedInquiry, electricalPath, comparison: current?.diagnosticComparison ? current : undefined };
 }
 
 function evaluateInquiry({ inquiry, followUp }: { inquiry: string; followUp?: string }, vehicle?: ConfigurationVehicle) {
@@ -100,6 +100,11 @@ function composeEngineeringInquiry(input: Inquiry, vehicle?: ConfigurationVehicl
   const { turns, replay, urgent } = conversation;
   if (urgent) return {mode:input.mode, providerRequests:0, result:{disposition:"ANSWERED" as const,
     answer:urgent.title, explanation:urgent.detail, sources:urgent.sources}};
+  const comparisonResult = conversation.comparison;
+  if (comparisonResult && !input.reference) return { mode: input.mode, providerRequests: 0, result: {
+    disposition: "ANSWERED" as const, answer: comparisonResult.title, explanation: comparisonResult.detail,
+    nextChecks: comparisonResult.nextChecks, sources: comparisonResult.sources,
+  } };
   const conflict = simultaneousReadingConflict(turns.at(-1)!);
   if (conflict) return { mode: input.mode, providerRequests: 0, result: {
     disposition: "ABSTAIN" as const, answer: null, explanation: conflict.detail, sources: conflict.sources,

@@ -1,3 +1,4 @@
+import { diagnosticComparison } from "./diagnostic-comparison";
 import { recallEngineeringObservation } from "./recall-engineering-observation";
 import { informationalObjective } from "./informational-objective";
 import { physicalActionSafety, publishSafeGuidance } from "./physical-action-safety";
@@ -72,6 +73,7 @@ const coolingSource = { label: "Honda owner’s manual example for overheating",
 export type ConsumerGuidance = {
   urgency: "IMMEDIATE" | "UNDETERMINED";
   informationalObjective?: true;
+  diagnosticComparison?: string;
   title: string;
   examChoice?: ExamChoice;
   equivalentAnswers?: readonly string[];
@@ -120,7 +122,10 @@ export function getConsumerGuidance(rawSymptom: string, rawFollowUp?: string, ve
   const referenced = update && latest?.references.length ? referencedMeasurement(latest.references, latest.stem)
     : referencedMeasurement(initial.references, initial.stem, update?.stem);
   const { serviceDecision, ...guidance } = evaluateConsumerGuidance(initial.stem, update?.stem, vehicle, codeCatalog, turns.map(turn => turn.stem), referenced);
-  const safe = publishSafeGuidance(turns.map(turn => turn.stem), guidance);
+  const reports = turns.map(turn => turn.stem);
+  const comparison = guidance.urgency !== "IMMEDIATE" && !guidance.electricalPathFinding && !guidance.testComparisonStatus &&
+    !turns.some(turn => turn.choices || turn.references.length) ? diagnosticComparison(reports) : undefined;
+  const safe = publishSafeGuidance(reports, comparison ?? guidance);
   if (safe !== guidance || update || !initial.choices || turns.length !== 1 || guidance.question || guidance.urgency === "IMMEDIATE") return safe;
   const choice = chooseExamAnswer(initial.stem, initial.choices, guidance.title, guidance.equivalentAnswers, serviceDecision);
   return choice ? { ...guidance, examChoice: choice, title: choice + ") " + initial.choices[choiceLabels.indexOf(choice)] } : guidance;

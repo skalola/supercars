@@ -196,3 +196,13 @@ test("a calculation alone leaves an explicit request for the next check open", a
   assert.match(guidance.title, /20 W/);
   assert.ok(guidance.question);
 });
+
+test("a held command during a transfer cannot validate an unrelated feedback hypothesis", () => {
+  const plan = { ...base, calculation: "none", method: "command_feedback", prediction: "none" };
+  const observations = [
+    "Both channels had equal commanded speed. The shop exchanged the left and right probes.",
+    "The disturbance remained on the right. Which location does this implicate?",
+  ];
+  for (const audience of ["OWNER", "SHOP"] as const)
+    assert.equal(applyCognitiveSelection(observations, plan, [], audience), null);
+});

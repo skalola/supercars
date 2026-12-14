@@ -98,6 +98,11 @@ async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof pr
   controlledComparison = false, retrieval?: { configuration?: FactoryDiagnosticConfiguration }, tenant?: string) {
   const { guidance, input } = trial;
   const adaptiveDecisions: {family:"CONTROL" | "OBJECTIVE"; decision:string}[] = [];
+  if (guidance.diagnosticComparison && !controlledComparison) return {
+    guidance, decision: "REASONED" as const, usage: undefined, issue: undefined, retryAt: undefined,
+    trace: { mode: "VERIFIED_INTERPRETATION" as const, status: "HYPOTHESIS" as const,
+      reason: "BOUNDED_DIAGNOSTIC_COMPARISON", method: guidance.diagnosticComparison, calculations: [] },
+  };
   if (guidance.informationalObjective) return {guidance, decision:"REASONED" as const, usage:undefined, issue:undefined, retryAt:undefined, trace:{mode:"VERIFIED_INTERPRETATION" as const,status:"VALIDATED" as const,reason:"INFORMATIONAL_OBJECTIVE",calculations:[]}};
   if (!input) return { guidance, decision: "DETERMINISTIC" as const, usage: undefined, issue: undefined, retryAt: undefined };
   try {

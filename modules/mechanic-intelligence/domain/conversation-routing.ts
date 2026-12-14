@@ -1,3 +1,4 @@
+import { diagnosticComparison } from "./diagnostic-comparison";
 import { referencesEngineeringHistory } from "./engineering-perception";
 import { readInquiryMessage } from "./inquiry-context";
 import { matchElectricPropulsion } from "./electric-propulsion-guidance";
@@ -77,10 +78,27 @@ export function resolveConversationVehicle(message: string, selected: Diagnostic
 }
 
 /** Select facts from one investigation. History is chronological and never becomes a combined prompt. */
+export function followsDiagnosticComparison(previous: DiagnosticInvestigation, submitted: string) {
+  const inquiry = readInquiryMessage(submitted);
+  const message = inquiry.stem;
+  // An objective-only follow-up may refer to a completed comparison whose
+  // observations were supplied in the preceding message. Never revive a
+  // previous question, an explicit topic change or a referenced document.
+  const prior = previous.observations.at(-1);
+  return prior && !previous.guidance.showParts &&
+    !prior.includes("?") && !previous.state.reports.at(-1)?.submitted &&
+    !inquiry.choices && !inquiry.references.length && message === submitted &&
+    !/\b(?:other vehicle|another vehicle|unrelated|new case|separate issue)\b/i.test(message) &&
+    /^[^.!?]+\?$/i.test(message.trim()) &&
+    /\b(?:it|this|that|those|these|result|outcome|observations?|evidence|comparison|change|symptom|retest)\b/i.test(message) &&
+    Boolean(diagnosticComparison([prior, message]));
+}
+
 export function selectConversationInvestigation<T extends DiagnosticInvestigation>(
   message: string, identity: DiagnosticVehicleIdentity, history: readonly T[],
 ): T | undefined {
   const active = history.at(-1);
+  const submitted = message;
   if (!active || !sameVehicle(identity, active.state.vehicle)) return undefined;
   message = readInquiryMessage(message).stem;
   const codes = extractDiagnosticCodes(message);
@@ -101,6 +119,7 @@ export function selectConversationInvestigation<T extends DiagnosticInvestigatio
   if (check && reportsVehicleCheck(check, message)) return active;
   const currentSubject = subjectOf(active.observations[0]);
   if (latestSubject && latestSubject !== currentSubject && !codes.length) return undefined;
+  if (!codes.length && followsDiagnosticComparison(active, submitted)) return active;
   const isolated = getConsumerGuidance(message, undefined, identity);
   if (active.guidance.urgency !== "IMMEDIATE" && (isolated.showParts || (!codes.length && educationQuestion.test(message.trim())))) return undefined;
   if (!codes.length && !latestSubject && active.guidance.topic === "DIAGNOSTIC_CODE" && standaloneReport.test(message)) return undefined;

@@ -111,6 +111,40 @@ function sameEpisode(command: Observation, other: Observation) {
   return "unconfirmed test pairing";
 }
 
+export function comparableActuationEvidence(turns: readonly string[]) {
+  const latest = turns.at(-1);
+  if (!latest || turns.length > 8 || turns.join(" ").length > 2800) return;
+  const { reports, questions } = snippets(turns);
+  const question = questions.filter(item => item.source.turn === turns.length - 1)
+    .map(item => item.text).join(" ");
+  if (!question || /\b(?:safe|drive home|drive it|tow|smoke|fire|injur\w*|high[- ]voltage|procedure|jumper|bypass|replace)\b/i.test(latest)) return;
+  const evidence = observations(turns, reports);
+  const commands = evidence.filter(item => item.kind === "request");
+  if (commands.length !== 1) return;
+  const [command] = commands;
+  const named = components(question);
+  const reportedComponents = reports.flatMap(report => components(report.text));
+  const target = reportedComponents.find(component => component.id === command.component);
+  if (named.some(item => item.id !== command.component &&
+      (item.id !== item.profile.name || item.profile !== target?.profile || reportedComponents.some(component =>
+        component.profile === item.profile && component.id !== command.component)))) return;
+  const textAt = (item: Observation) => reports.find(({ source }) => source.turn === item.source.turn &&
+    source.start === item.source.start)?.text ?? "";
+  const paired = evidence.filter(item => {
+    if (item.kind === "request") return false;
+    const linkedToRequest = /\b(?:immediately |just )?after (?:that|this|the) (?:same )?(?:command|request)\b/.test(textAt(item));
+    const placement = linkedToRequest && !command.event && (!item.event || item.event === "separate")
+      ? { ...item, event: undefined, concurrent: true } : item;
+    return sameEpisode(command, placement) === "matched";
+  });
+  return {
+    question,
+    component: command.component,
+    motion: paired.filter(item => item.kind === "motion").map(textAt),
+    feedback: paired.filter(item => item.kind === "feedback").map(textAt),
+  };
+}
+
 export function actuationEvidenceGap(turns: readonly string[]) {
   const latest = turns.at(-1);
   const report = turns.join(" ");

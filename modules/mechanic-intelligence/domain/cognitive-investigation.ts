@@ -41,7 +41,14 @@ function eligibleMethods(turns: readonly string[], readings: ReturnType<typeof p
   const matches: Record<keyof typeof cognitiveSkills, boolean> = {
     shared_dependency: branches.some(b => b.method === "shared_dependency"),
     loaded_supply: readings.some(q => calculateEngineering("convert", [q], "V").ok),
-    command_feedback: /command|request|feedback/i.test(text),
+    // A commanded setpoint can be a controlled variable in a completely
+    // different experiment. Require an actual response channel or objective.
+    command_feedback: /\b(?:commands?|commanded|requests?|requested|feedback)\b/i.test(text) &&
+      /\b(?:feedback|position|response|motion|movement|moves?|moved|travel|rotat\w*|actuat\w*|opens?|closes?|physical response)\b/i.test(
+        text.replace(/\b(?:moved|exchanged|swapped|transferred)\b[^.!?]*\b(?:to|between|with)\b[^.!?]*/gi, ""),
+      ) &&
+      (!/\b(?:swapp?\w*|exchang\w*|interchang\w*|transferred|moved .{0,60} from .{0,40} to)\b/i.test(text) ||
+        /\b(?:feedback|command|physical response|movement)\b/i.test(turns.at(-1)?.split(/[.!]/).at(-1) ?? "")),
     identify_layout: /\b(?:layouts?|diagrams?|configurations?|variants?|equipment options?|build codes?)\b/i.test(text) &&
       /\b(?:identify|determine|verify|which|unknown|uncertain|distinguish|confirm|different)\b/i.test(text),
     release_travel: /clutch/i.test(text) && /disengag|release|pedal|dragging/i.test(text),

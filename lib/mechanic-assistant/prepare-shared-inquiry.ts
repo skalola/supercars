@@ -1,4 +1,7 @@
 import "server-only";
+import { confinedExhaustHazard } from "@/modules/mechanic-intelligence/domain/vehicle-urgent-guidance";
+import { withoutTopicMarker } from "@/modules/mechanic-intelligence/domain/conversation-routing";
+import { readInquiryMessage } from "@/modules/mechanic-intelligence/domain/inquiry-context";
 import { scopeSinglePathControlThread } from "@/modules/mechanic-intelligence/domain/control-investigation-strategy";
 import { advanceDiagnosticInvestigation } from "@/modules/mechanic-intelligence/domain/diagnostic-investigation";
 import { retrieveObjectiveEvidence } from "@/modules/mechanic-intelligence/infrastructure/knowledge/objective-evidence";
@@ -24,6 +27,12 @@ export async function prepareSharedInquiry(
     observations, { profile, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] }, [], new Date(), true,
   );
   const original = prepare(turns);
+  // A terse exposure report can span several turns before topic routing recognizes the hazard.
+  const boundary = turns.findLastIndex(turn => withoutTopicMarker(turn) !== turn);
+  const activeReports = turns.slice(Math.max(boundary, 0)).map(turn => readInquiryMessage(withoutTopicMarker(turn)).stem);
+  const exposure = confinedExhaustHazard(activeReports);
+  if (exposure && original.guidance.urgency !== "IMMEDIATE")
+    return { ...original, guidance: exposure, safetyObservations: activeReports };
   const scoped = process.env.MECHANIC_PROCEDURAL_REUSE === "1" ? scopeSinglePathControlThread(turns) : undefined;
   const trial = scoped && original.guidance.urgency !== "IMMEDIATE" &&
     !turns.some(turn => advanceDiagnosticInvestigation(turn, {}).guidance.urgency === "IMMEDIATE")

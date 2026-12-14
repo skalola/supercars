@@ -200,3 +200,31 @@ The specialist commits were reviewed and integrated by file. Knowledge 6262789 e
 - Five isolated integration tests passed. Set E2E_COMMERCIAL_TREAD_XML to the local pinned 393-75.xml in addition to the prior E2E variables. Run `node --conditions=react-server --import tsx --test tests/integration/{commercial-tread-reference,brake-fluid-standard,fastener-store,knowledge-retrieval-applicability}.test.ts`. For independent domain tests use `node --conditions=react-server --import tsx --test tests/{tire-inspection,brake-inspection-evidence,professional-federal-transfer,professional-objective-routing}.test.ts`.
 - Zero hosted requests or license purchases. No validated manufacturer repair sequence or service fastener value was found with adequate reuse permission and applicability. The unsupported case stays withheld. Professional diagnostic transfer, competitive comparison and real-world service outcomes remain open.
 - TypeScript passed. The clean snapshot ran 326 top-level test files, excluding the sealed ASE form suite. 1,685 tests passed with zero failures. The one history-dependent test skipped in the snapshot passed separately in the Git checkout.
+
+## 2026-12-14 · Bounded diagnostic comparisons after dea8854
+
+Lead integrated specialist work on matched operating points, substitutions, command/feedback, staged interventions, trace localization, hydraulic force and pressure evidence. Independent evaluation froze separate synthetic panels. The shared evaluator preserves hypotheses and missing prerequisites. A controlled variable alone cannot authorize a command/feedback method. Safety admission and final guidance checks remain in place. No manufacturer repair rights, new subscriptions or hosted calls were required.
+
+| Panel | Owner | Shop | Interpretation |
+| --- | --- | --- | --- |
+| Original diagnostics | 4/4 | 4/4 | Previously 0/4 each. Apple-enabled route used zero generations. |
+| Nine comparisons | 9/9 | 9/9 | First blind result 1/9. Subsequent development replay only. |
+| Extended development | 8/28 | 8/28 | 1/12 mixed, 3/8 spatial and interventions, 4/8 relational. Force margin conditional on gauge reference. |
+| Final blind transfer | 1/6 | 1/6 | Only source localization passed. No generalization qualification. |
+
+Apple enabled on the six gave the same score. One Owner and five Shop calls used 2,101 input and 805 output tokens combined. Owner generation took 2,972 ms and Shop median generation took 2,035 ms. An irrelevant command method was accepted on Shop. The exact saved nomination was rejected after tightening eligibility. No new generation was used to grade that correction. Four Owner misses bypassed inference. Most remaining losses occurred before a comparison bound the observations. Preserve unknowns, investigate general semantic role binding, and require new blind transfer before promotion.
+
+Private receipt SHA-256 records for the working candidate based on dea8854, in panel order
+
+- Original cf4abdb258e38b146ad478cdb37310a244a2c34c70393cd1ad5e253e07ab5a5a
+- Nine 89d8867acf490fb7564b201521d0795e3c500e6431b9b45d0302145aaf6f651b
+- Mixed bb8834106e5f1282fa9a017bb056c3b9aad8da260f3941ff9cdc4ff17ed27932
+- Supplement 1781e4d4cf02e6c8c684ac334cc6be0e5565144df160a9a2a9a4eec332251c80
+- Relational ced9776a057b5e19f21cc17f9bc77631e2284e8c334fd6bac518f844ea394424
+- Blind 68e750c602921e6db3c5280ed30ab9f78b71a4d2ca49616b37a8c65da75e6de5
+- Apple 6816684e1660ee851e0dd67ed00c7677ae6088748cee746138f335595c004c13
+- Saved proposal rejection bb6c4bfff23c67132f678d124c9ff2108849f3c71b70b0940b46c5740dc05a8b
+
+Reproduce public regression controls with `node --conditions=react-server --import tsx --test tests/{diagnostic-comparison,diagnostic-recovery-safety,substitution-comparison,matched-diagnostic-comparison,hydraulic-diagnostic-comparison,pressure-balance,spatial-pressure,command-evidence-comparison,cognitive-engineering,joint-intervention}.test.ts`. With disposable loopback credentials and the pinned federal fluid XML use `npx playwright test tests/e2e/professional-automotive.spec.ts` after a webpack build. Private panel questions, keys and raw provider records stay outside Git. Neither sealed release form was used.
+
+Clean isolated snapshot passed 1,742 top-level tests with zero failures. The single history-dependent skip passed separately in Git. Type checking, scoped lint and all three authenticated Chromium tests passed, including the new joint-change checks for both roles. Hold production.

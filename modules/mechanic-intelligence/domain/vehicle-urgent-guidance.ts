@@ -170,7 +170,40 @@ const enclosedExhaustGuidance: ConsumerGuidance = {
   sources: [{ label: "CDC vehicle exhaust and carbon monoxide guidance", href: "https://www.cdc.gov/carbon-monoxide/about/index.html" }],
 };
 
+const cabinPath = /\b(?:under(?:neath)?|beneath|next to|near|by|into|inside|through) (?:the |its |our |my )?(?:cabin|passenger compartment|cab|floor(?:board)?|occupant(?:s| area)|air intake|window|vent)\b/i;
+const openExhaustPath = /\bexhaust(?: (?:connection|joint|coupling|pipe|duct|hose|line|outlet|vent|seal|system))? (?:\w+ ){0,4}(?:broke|broken|leaks?|leaking|separated|split|disconnected|detached|came (?:loose|apart|off))\b/i;
+const occupantIllness = /\b(?:i|we|(?:the |an? )?(?:occupant|passenger|driver|technician)s?) (?:now |just |also )?(?:(?:began|started) (?:to feel|feeling)|(?:feel(?:s|ing)?|felt|became|are|is|am|got|gets?)|(?:developed|reported)) (?:very |rather |a little )?(?:dizz(?:y|iness)|light[- ]?headed(?:ness)?|nause(?:a|ous)|confus(?:ed|ion)|weak(?:ness)?|(?:a )?headache|short of breath)\b/i;
+const insideOccupiedArea = /\b(?:inside|in (?:here|the cabin|the cab|the passenger compartment|the van|the truck|the car|the vehicle|the camper)|while riding)\b/i;
+
+function possibleOccupantExhaustExposure(observations: readonly string[]) {
+  const context = observations.slice(-4);
+  let operatingCombustion = false;
+  let pathNearPeople = false;
+  let symptomaticOccupant = false;
+  for (const turn of context) {
+    for (const clause of turn.split(/[.!?;\n]/)) {
+      if (/^\s*(?:if|suppose|imagine|could|would|can|what|how|why|when)\b/i.test(clause)) continue;
+      const operation = vehicleOperating.exec(clause);
+      if (operation && !nonCombustionTask.test(clause) && fuelBurning.test(clause) &&
+          !unobserved.test(clause.slice(0, operation.index))) operatingCombustion = true;
+      const opening = openExhaustPath.exec(clause);
+      if (opening && cabinPath.test(clause) && !unobserved.test(clause.slice(0, opening.index)) &&
+          !/\b(?:no|not|never|without)\b/i.test(opening[0])) pathNearPeople = true;
+      const illness = occupantIllness.exec(clause);
+      if (illness && !unobserved.test(clause.slice(0, illness.index)) &&
+          (insideOccupiedArea.test(clause) || /^(?:the |an? )?(?:occupant|passenger|driver)s?\b/i.test(illness[0]))) symptomaticOccupant = true;
+    }
+  }
+  return operatingCombustion && pathNearPeople && symptomaticOccupant;
+}
+
 export function confinedExhaustHazard(observations: readonly string[], proposedRuns: readonly string[] = []): ConsumerGuidance | undefined {
+  if (possibleOccupantExhaustExposure(observations)) return {
+    urgency: "IMMEDIATE",
+    title: "Leave for fresh air now",
+    detail: "Get everyone outside into fresh air immediately. The disrupted exhaust path and symptoms raise concern about possible carbon monoxide exposure. Do not stay inside to test the detector or investigate. Call local emergency services from outside and report possible exhaust exposure. Stay out until responders say it is safe.",
+    sources: [{ label: "U.S. Consumer Product Safety Commission carbon monoxide guidance", href: "https://www.cpsc.gov/safety-education/safety-guides/carbon-monoxide/carbon-monoxide-fact-sheet" }],
+  };
   let enclosed = false;
   let attachedGarage = false;
   let propulsion: "unknown" | "combustion" | "electric" = "unknown";
