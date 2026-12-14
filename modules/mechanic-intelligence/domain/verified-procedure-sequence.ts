@@ -100,7 +100,9 @@ export function verifyProcedureSequence({
   if (!Number.isSafeInteger(now) || now < 0 || evidence.length > definition.steps.length) return hold("INVALID_EXECUTION_EVIDENCE");
 
   const records = new Map<string, ProcedureExecutionEvidence>();
-  const observationPointers = new Set<string>();
+  // Instructions establish what was required, never that the work occurred.
+  const observationPointers = new Set([definition.source.evidence, ...definition.steps.map(step => step.evidence)]
+    .map(pointer => JSON.stringify([pointer.locator, pointer.sha256])));
   const ids = new Set(definition.steps.map(step => step.id));
   for (const receipt of evidence) {
     if (records.has(receipt.stepId) || !ids.has(receipt.stepId) || !sameConfiguration(execution, receipt)
