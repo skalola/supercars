@@ -1,3 +1,5 @@
+import { describeProblem } from "../domain/physics/problem";
+import { networkRequest } from "../domain/physics/network-request";
 import { simultaneousReadingConflict } from "../domain/simultaneous-reading-conflict";
 import { physicalActionSafety } from "../domain/physical-action-safety";
 import { continuedWorkshopComparison } from "../domain/workshop-comparison-pair";
@@ -114,6 +116,21 @@ function composeEngineeringInquiry(input: Inquiry, vehicle?: ConfigurationVehicl
   const protection = !initial.choices && !references.length && fuseProtectionGuidance(update?.stem ?? initial.stem, initial.stem);
   if (protection) return { mode: input.mode, providerRequests: 0, result: { disposition: "ANSWERED" as const,
     answer: protection.title, explanation: protection.detail, sources: protection.sources } };
+  // Explicit multi-objective circuit reports already have independently solved
+  // typed results. This path needs neither a provider key nor a prose nomination.
+  if (!initial.choices && !references.length) {
+    const network = networkRequest(describeProblem(scoped.map(turn => turn.stem)));
+    if (network && "objectiveKind" in network.request && network.request.objectiveKind === "BOUND_CIRCUIT_PAIR") {
+      return {
+        mode: input.mode, providerRequests: 0,
+        result: network.status === "VALIDATED"
+          ? { disposition: "ANSWERED" as const, answer: network.title, explanation: network.detail }
+          : { disposition: "ABSTAIN" as const, answer: null, explanation: network.detail },
+        trace: { mode: "VERIFIED_INTERPRETATION", status: network.status,
+          request: network.request, calculations: network.calculations },
+      };
+    }
+  }
   const referenced = referencedMeasurement(references, source.stem, source === initial ? update?.stem : undefined);
   const evaluated = roadNoiseComparison(scoped.map(t => t.stem))
     ?? (replay?.guidance.topic === "MEASUREMENT" ? replay.guidance : undefined)

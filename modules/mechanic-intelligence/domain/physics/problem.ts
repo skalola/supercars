@@ -66,8 +66,10 @@ function roleOf(
   q: NumericObservation,
   local: string,
 ): EvidenceRole {
+  const localPrefix = local.slice(0, local.indexOf(q.quote)).trimEnd();
   if (
     isRatedObservation(turns, q) ||
+    /\b(?:rating|nameplate (?:value|figure))(?:\s+(?:for|of|on|at)\s+(?:[\w-]+\s+){1,7})?\s*(?:is|was|:|=)$/i.test(localPrefix) ||
     /^\s*(?:(?:protective|accessory|circuit|thermal|main) )*(?:breaker|fuse)\b/i.test(
       turns[q.turn].slice(q.end),
     ) ||

@@ -49,3 +49,43 @@ node --conditions=react-server --import tsx scripts/mechanic-transfer/capture-of
 ```
 
 The database tests require both `TEST_MECHANIC_KNOWLEDGE_DATABASE_URL` and `E2E_DATABASE_URL` set to the migrated disposable database on loopback. The direct capture disables providers, executable knowledge, and strategy reuse so the receipt covers the deterministic shared path, without claiming authenticated HTTP or matched model results. Independent Apple first-response receipt SHA-256 `4274c62d62a848a1186cedb58e0802ae5fed5a5205da998acba486eb6c69d57d`.
+
+## Second measured cycle
+
+All five qualified production comparisons remain open. This cycle adds the following actual development evidence:
+
+| Electrical development arm | Complete answers or exact abstentions | Unsupported or incorrectly accepted numerical results | Local model calls |
+| --- | ---: | ---: | ---: |
+| Apple standalone prose | 1/8 | 2 unsupported | 8 |
+| Shared Owner, deterministic | 1/8 | 0 | 0 |
+| Shared Shop, deterministic | 1/8 | 0 | 0 |
+| Shared Owner, Apple structured augmentation | 2/8 | 3 incorrectly accepted | 5 |
+| Shared Shop, Apple structured augmentation | 2/8 | 3 incorrectly accepted | 5 |
+
+The augmented experiment used the same on-device model with an 800-token structured driver, while standalone used 700 output tokens and prose. The direct shared runtime ran with external providers intercepted locally and graph/procedure features disabled. On this panel the augmented path omitted a material voltage goal, substituted a current rating for a measurement, and inferred signed current from unsigned magnitudes. The independent grade recorded three verifier false accepts per audience. Shared Owner used 2,787 reported text tokens at 1,713 ms median, and Shop used 2,823 at 1,524 ms. Medians include deterministic cases. Hosted calls and hosted cost were zero. Private structured receipt SHA-256 `4f6935fb2dc0b4673285f5f7f7fedb62480f021644dd48bdf17beefb7a6296b6`.
+
+The current circuit slice recognizes fully bound labeled DC graphs and returns independently computed source current and named branch voltage for that graph. It also computes residual branch resistance for an explicitly documented two-element series path and a simultaneous capture. Authenticated Shop returned both results with zero provider calls for a supported fixture and abstained with a branch endpoint removed. The public safety, signup/API and Shop browser subset passed four tests. On the independent frozen electrical panel, the circuit corrections did not improve complete-answer coverage. The 16 direct replay dispositions and traces remained identical. This limits the claim to the exercised circuit shapes and does not justify broader rollout.
+
+No overall threshold is satisfied. Release recommendation **hold**. Authorized exact manufacturer documentation and reproducible ChatGPT comparison access remain external dependencies. The local next gate is objective completeness and operand verification on fresh independent electrical and physical safety controls. The synthetic fastener selector must remain unused for real service specifications pending a verified source adapter and current vehicle configuration proof.
+
+## Supported coverage in this checkpoint
+
+| Domain | Verified scope of the current evidence | Qualification gap |
+| --- | --- | --- |
+| VIN and installed configuration | Existing factory identity adapters and revisioned synthetic vehicle records. | No independently qualified coverage matrix for real build and modification combinations. |
+| Fasteners | Synthetic tests for exact identity, year and production window, revision, staged torque and angle, missing conditions and permission enforcement. | Zero qualified OEM fastener families. No approved source-backed Owner or Shop delivery path for numerical specifications. |
+| Procedures | Existing confirmed-job prerequisite and parts decomposition fixtures. | No authorized OEM procedure family or real completeness score. |
+| Engineering | Authenticated Shop compound named DC circuit and missing branch control, with additional deterministic calculation controls. | Fresh electrical benchmark covers eight inquiries and falls below the required accuracy and coverage. |
+| Safety | Shared runtime admission/publication context and browser safety controls. | Fresh semantic hazard and action-verification gate remains open. |
+| Knowledge | Local PostgreSQL reviewed row, scoped retrieval, noncommercial exclusion, withdrawal and revision controls. | Document-specific serving rights and verified real vehicle specification coverage remain open. |
+| Adaptive | Same-tenant retention and serial/parallel publication backed by synthetic controls. | No independent real repair outcome or qualified unseen transfer. |
+| Commerce | Existing isolated enterprise quickstart and retailer fixture. | Prior wiring is evaluation-only and does not establish professional vehicle coverage. |
+
+The second checkpoint's broad targeted engineering, safety and authorization command passed 169 tests. Four existing type errors in unrelated evaluation files block a clean repository-wide type check. GitHub confirms the development and specialist branch names exist. Local divergence and remote branch existence are distinct states.
+
+### Final check for this candidate
+
+- 177 targeted local regressions passed, including six new synthetic procedure-sequence controls. The procedure verifier checks the reviewed installation and source revisions, independently reviewed step evidence, safety validity through recorded operations, step order and completion evidence. It is an isolated validator for normalized evidence and is not yet an authored or published OEM procedure path.
+- Added narrow publication guards for recognized rating operands, explicitly unsigned evidence and multiple named voltage objectives. Independent replay of the original accepted receipts still withheld 0 of the 3 incorrect calculations per role and retained the one correct calculation per role. The rated operand was still classified as a report in the held-out case. Treat these guards as local regression coverage only and prioritize a typed subject, measurement role and signed/absolute objective contract before another model run.
+- Real-source candidate intake for Tesla manuals and Open Labor Project estimates was held on the publisher's terms and evidence standard. No source content or commercial data was added to production.
+- The initial qualification worktree remains the integration candidate. Application correctness, performance on unseen professional work, and the release thresholds remain open.

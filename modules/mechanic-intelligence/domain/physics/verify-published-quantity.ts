@@ -5,6 +5,80 @@ import { projectedQuantityDecision } from "../projected-quantity-decision";
 import { units } from "../engineering-units";
 import { describeProblem } from "./problem";
 
+const electricalDimensions = new Set(["voltage", "current", "resistance", "power"]);
+const ratingObjective = /\b(?:calculate|find|report|determine)\s+(?:the )?(?:maximum|nominal|rated|nameplate)\b/i;
+const unsignedEvidence = /\b(?:unsigned|magnitudes?\s+only|only\s+(?:(?:the|absolute|recorded)\s+)*magnitudes?|(?:polarity|signs?)\s+(?:(?:was|were|is|are)\s+)?(?:unknown|not\s+(?:recorded|reported|known|captured)))\b/i;
+const voltageObjective = "\\b(?:voltage(?: drops?)?|potential differences?)\\b";
+const namedBranch = "R[0-9]+";
+const nodeLabel = "(?:[A-Z][A-Z0-9_]{0,7}|[0-9]{1,2})";
+const roleLabel = "(?:(?:node|terminal|pin|point)\\s+)?";
+const directedPair = `(?:from ${roleLabel}(${nodeLabel}) to ${roleLabel}(${nodeLabel})|between ${roleLabel}(${nodeLabel}) and ${roleLabel}(${nodeLabel}))`;
+
+function missingVoltageObjectives(problem: ReturnType<typeof describeProblem>, calculations: readonly unknown[]) {
+  if (!problem.explicitRequest || !new RegExp(voltageObjective, "i").test(problem.ask)) return;
+  if (/\b(?:combined|aggregate)\b|\btotal (?:voltage(?: drop)?|potential difference)\b/i.test(problem.ask) &&
+      !/\b(?:each|separately|respectively|individual|individuals)\b/i.test(problem.ask)) return;
+  const requested = new Map<string, string>();
+  const branchLists = new RegExp(`${voltageObjective}\\s+across\\s+(?:the )?(?:resistors? )?(${namedBranch}(?:(?:,\\s*(?:and\\s+)?|\\s+and\\s+)(?:resistor )?${namedBranch})*)`, "gi");
+  for (const [, list] of problem.ask.matchAll(branchLists)) {
+    for (const id of list.toUpperCase().match(new RegExp(namedBranch, "g")) ?? []) {
+      requested.set(`branch:${id}`, `across ${id}`);
+    }
+  }
+  // An endpoint qualifier on one branch, such as "across R2 from A to B",
+  // describes the same output and must not be counted a second time.
+  for (const [, from, to, first, second] of problem.ask.matchAll(new RegExp(
+    `(?:${voltageObjective}\\s+|,\\s*|\\band\\s+)${directedPair}`, "gi",
+  ))) {
+    if (from && to && from.toUpperCase() !== to.toUpperCase()) {
+      requested.set(`directed:${from.toUpperCase()}:${to.toUpperCase()}`, `from ${from} to ${to}`);
+    } else if (first && second && first.toUpperCase() !== second.toUpperCase()) {
+      const [a, b] = [first.toUpperCase(), second.toUpperCase()].sort();
+      requested.set(`between:${a}:${b}`, `between ${first} and ${second}`);
+    }
+  }
+  const multipleDrops = /\b(?:both|each|all|the two) (?:the )?(?:voltage )?drops\b|\b(?:voltage drops|potential differences)\b/i.test(problem.ask);
+  if (requested.size < 2) return multipleDrops ? {
+    target: "voltage drops", detail: "Identify each requested branch or pair of terminals before reporting multiple voltage drops.",
+  } : undefined;
+
+  const proved = new Set<string>();
+  for (const row of calculations) {
+    if (!row || typeof row !== "object" || !("unit" in row) || typeof row.unit !== "string" || units[row.unit] !== "voltage" ||
+        !("value" in row) || typeof row.value !== "number" || !Number.isFinite(row.value) ||
+        !("voltageTarget" in row) || !row.voltageTarget || typeof row.voltageTarget !== "object") continue;
+    const target = row.voltageTarget;
+    if ("branch" in target && typeof target.branch === "string") proved.add(`branch:${target.branch.toUpperCase()}`);
+    else if ("from" in target && "to" in target && typeof target.from === "string" && typeof target.to === "string") {
+      const [from, to] = [target.from.toUpperCase(), target.to.toUpperCase()];
+      if ("basis" in target && target.basis === "SIGNED") proved.add(`directed:${from}:${to}`);
+      if ("basis" in target && target.basis === "MAGNITUDE") proved.add(`between:${[from, to].sort().join(":")}`);
+    }
+  }
+  const missing = [...requested].filter(([key]) => !proved.has(key)).map(([, label]) => label);
+  if (missing.length) return {
+    target: "voltage drops", detail: `The available calculations do not establish the voltage ${missing.join(" and ")}. Verify each named branch or pair of terminals separately.`,
+  };
+}
+
+function invalidElectricalEvidence(problem: ReturnType<typeof describeProblem>, references: readonly unknown[], dimension: string) {
+  if (!electricalDimensions.has(dimension)) return;
+  const used = problem.observations.filter(observation => references.includes(observation.id));
+  const invalid = used.find(observation => ["RATING", "UNKNOWN"].includes(observation.role) &&
+    electricalDimensions.has(observation.dimension));
+  if (invalid && !ratingObjective.test(problem.ask)) return {
+    target: problem.target ?? "operating result",
+    detail: `The supplied ${invalid.quote} does not establish operating ${invalid.dimension}. Obtain actual ${invalid.dimension} for the same component and operating point before calculating the result.`,
+  };
+  if (problem.explicitRequest && /\bsigned\b/i.test(problem.ask) &&
+      used.some(observation => observation.dimension === dimension && unsignedEvidence.test(observation.sentence))) {
+    return {
+      target: problem.target ?? dimension,
+      detail: "Magnitudes alone cannot establish a signed result. Obtain readings with their polarity and the orientation or common reference for each measurement.",
+    };
+  }
+}
+
 export function measuredMeanGap(p: ReturnType<typeof describeProblem>) {
   if (!p.explicitRequest || p.unresolved.length ||
       !/\b(?:(?:measured|recorded|observed|actual|time[- ]weighted) (?:mean|average)|(?:mean|average) (?:was |is )?(?:measured|recorded|observed))\b/i.test(p.ask)) return;
@@ -71,13 +145,16 @@ export function incompatiblePublishedQuantity(
     return;
   }
   const p = describeProblem(turns);
+  const missingVoltages = missingVoltageObjectives(p, calculations);
+  if (missingVoltages) return { ...missingVoltages, returned: units[terminal.unit] };
   const workGap = linearWorkEvidenceGap(p);
   if (workGap) return {target: "linear work", returned: units[terminal.unit], detail: workGap.detail};
   if (p.explicitRequest && p.target === "energy" && /\bwork\b/i.test(p.ask) &&
       (units[terminal.unit] === "torque" || ("op" in terminal && terminal.op === "torque")))
     return {target: "work", returned: "torque", detail: "Establish work from force along the displacement or torque over angular displacement, as applicable. A torque value alone does not establish transferred energy."};
   if ("args" in terminal && Array.isArray(terminal.args)) {
-    const incompatible = incompatibleObjectiveOperands(p, terminal.args) ?? incompatibleOperatingOperands(p, terminal.args);
+    const incompatible = incompatibleObjectiveOperands(p, terminal.args) ?? incompatibleOperatingOperands(p, terminal.args) ??
+      invalidElectricalEvidence(p, terminal.args, units[terminal.unit]);
     if (incompatible) return {...incompatible, returned: units[terminal.unit]};
   }
   // A correct intermediate value cannot satisfy a request for multiple
@@ -106,17 +183,6 @@ export function incompatiblePublishedQuantity(
   }
   const statisticGap = measuredMeanGap(p);
   if (statisticGap) return statisticGap;
-  // Provider nominations and learned calculations must meet the same
-  // operand eligibility rules as the physical planner.
-  if ("args" in terminal && Array.isArray(terminal.args) && "op" in terminal &&
-      ["power","current","resistance","voltage"].includes(String(terminal.op))) {
-    const ids = terminal.args;
-    const invalid = p.observations.find(q => ids.includes(q.id) && ["RATING","UNKNOWN"].includes(q.role));
-    const explicitlyRated = /\b(?:calculate|find|report|determine)\s+(?:the )?(?:maximum|nominal|rated|nameplate)\b/i.test(p.ask);
-    if (invalid && !explicitlyRated)
-      return {target:p.target ?? "operating result", returned:units[terminal.unit],
-        detail:`The supplied ${invalid.quote} does not establish operating ${invalid.dimension}. Obtain actual ${invalid.dimension} for the same component and operating point before calculating the result.`};
-  }
   if (
     !p.explicitRequest ||
     !p.target ||

@@ -17,19 +17,94 @@ const shorthand = new RegExp(
   "\\b" + label + "\\s*(?:[-–→]|to)\\s*" + label + "\\b",
 );
 const endpoints = (s: string) => pair.exec(s) ?? shorthand.exec(s);
+
+// Admit only one boundary current and one named branch voltage on a common
+// graph. Both may use one physical solve, but each retains its own result.
+const sourceCurrent = "(?:the )?(?:total|source|supply) current";
+const branchVoltage = "(?:the )?(?:voltage(?: drop)?|potential difference) across (?:the )?R[0-9]+";
+const pairedGoal = new RegExp(
+  "^(?:what is|what are|calculate|determine|find|compute) (?:" +
+    sourceCurrent + ",? and " + branchVoltage + "|" + branchVoltage + ",? and " + sourceCurrent + ")[?.]?$", "i",
+);
+// KVL determines one unmeasured drop only when the same capture covers the
+// complete single path and the other individually identified passive drop.
+const remainingResistanceGoal = /^(?:what is|calculate|compute|find|determine) (?:the )?(?:effective )?resistance of (?:resistor )?(R[0-9]+)[?.]?$/i;
+const twoElementSeries = /\b(R[0-9]+) and (R[0-9]+) (?:are|were) the only (?:resistors|loads|elements) in (?:the |a )?(?:DC )?series (?:circuit|path|loop)\b/i;
+
+function inferredSeriesResistance(p: PhysicsProblem) {
+  const goal = remainingResistanceGoal.exec(p.ask.trim());
+  if (p.turns.length !== 1 || !goal) return;
+  const report = p.turns[0].slice(0, p.turns[0].lastIndexOf(p.ask));
+  const topology = twoElementSeries.exec(report);
+  if (!topology) return;
+  const wanted = goal[1].toUpperCase();
+  const branches = [topology[1].toUpperCase(), topology[2].toUpperCase()];
+  const missing = (detail: string) => ({
+    title: "The series resistance is undetermined", detail, status: "MISSING_EVIDENCE" as const, calculations: [],
+    request: { target: "resistance", classification: "UNDERDETERMINED",
+      unresolvedDependency: { kind: "SERIES_RESIDUAL_PREREQUISITE", detail } },
+  });
+  if (new Set(branches).size !== 2 || !branches.includes(wanted)
+      || /\b(?:parallel|shunt|bypass|additional|unconfirmed|unknown connection|might|possibly|estimated|open circuit)\b/i.test(report)) {
+    return missing("Confirm that the requested resistor is one of exactly two elements on the unbranched DC path.");
+  }
+  const other = branches.find(branch => branch !== wanted)!;
+  const voltage = p.active.filter(q => q.dimension === "voltage");
+  const current = p.active.filter(q => q.dimension === "current");
+  if (p.active.length !== 3 || voltage.length !== 2 || current.length !== 1 ||
+      p.active.some(q => !["REPORTED", "MEASUREMENT"].includes(q.role)) || p.groups.some(group => group.shape !== "SCALAR")) {
+    return missing("Identify one applied DC voltage, one measured drop across the other resistor, and one measured series-path current.");
+  }
+  const supply = voltage.find(q => /\b(?:(?:applied|total|source|supply) (?:DC )?voltage|voltage across (?:both resistors|the (?:series )?(?:circuit|path)))\b/i.test(q.fragment));
+  const knownDrop = voltage.find(q => new RegExp("\\b(?:voltage drop|drop|voltage) across (?:resistor )?" + other + "\\b", "i").test(q.fragment));
+  const pathCurrent = current[0];
+  if (!p.active.every(q => q.sentence === pathCurrent.sentence) ||
+      !/\b(?:simultaneously|same (?:capture|operating point|sample))\b/i.test(pathCurrent.sentence)
+      || /\b(?:later|earlier|after changing|before changing|different (?:capture|operating point|condition))\b/i.test(report)) {
+    return missing("Provide the applied voltage, other resistor drop and series current together from one operating point.");
+  }
+  if (!supply || !knownDrop || supply === knownDrop ||
+      !/\b(?:series|path|loop|circuit|total|source|supply) current\b|\bcurrent through (?:both resistors|the (?:series )?(?:path|loop))\b/i.test(pathCurrent.fragment)) {
+    return missing("Label the applied voltage across both resistors, the drop across the other resistor, and the current through the shared series path.");
+  }
+  const volts = supply.normalized.value, otherVolts = knownDrop.normalized.value, amps = pathCurrent.normalized.value;
+  if (!Number.isFinite(volts) || !Number.isFinite(otherVolts) || !Number.isFinite(amps)
+      || volts <= otherVolts || otherVolts < 0 || amps <= 0) {
+    return missing("Confirm compatible voltage-drop polarity and a positive path current. The reported values do not establish a positive residual resistance.");
+  }
+  const value = (volts - otherVolts) / amps;
+  if (!Number.isFinite(value) || value <= 0) return missing("Confirm the measurement units and magnitudes.");
+  const title = `${wanted}: ${Number(value.toPrecision(9))} ohm`;
+  return {
+    title, detail: `Subtract the ${other} drop from the applied voltage, then divide by the same series-path current. ${title} at the reported operating point.`,
+    status: "VALIDATED" as const,
+    calculations: [{ op: "series_residual_resistance", args: [supply.id, knownDrop.id, pathCurrent.id],
+      value, unit: "ohm", formula: "(V_applied − V_other) / I_series", assumption: "Exactly two passive series elements observed at one operating point." }],
+    request: { target: "resistance", classification: "UNIQUELY_SOLVABLE", branch: wanted,
+      appliedVoltage: supply.id, otherBranchDrop: knownDrop.id, pathCurrent: pathCurrent.id },
+  };
+}
+
 export function networkRequest(p: PhysicsProblem) {
+  const seriesResidual = inferredSeriesResistance(p);
+  if (seriesResidual) return seriesResidual;
+  const compound = pairedGoal.test(p.ask.trim());
+  const target = compound ? "voltage" : p.target;
   const resistors = p.active.filter((q) => q.dimension === "resistance");
   const text = p.turns.join(" ");
-  const aggregate = p.target === "resistance" &&
+  const aggregate = target === "resistance" &&
     /\b(?:equivalent|combined|effective|net|total|input|end.to.end|outside terminals)\b/i.test(p.ask);
-  const topologyEvidence = /\b(?:network|resistors?|branch(?:es)?|resistive|resistance across|circuits?|elements?|loop|terminals?|wiring|heaters?|filaments?|jumper)\b/i.test(text);
-  if (!topologyEvidence || !["resistance", "power", "current", "voltage"].includes(p.target ?? "")) return;
-  if (!aggregate && (!resistors.length || !/\b(?:network|resistors?|branches|equivalent resistance|resistive|resistance across)\b/i.test(text) ||
-    !/\b(?:equivalent|network|total|terminals?|nodes?|branches|branch|posts|supply|input resistance|end.to.end|across|between)\b/i.test(p.ask))) return;
+  const namedTopology = resistors.some(q => /\bR\d+\b/.test(q.sentence) && endpoints(q.sentence));
+  const describedNetwork = /\b(?:network|resistors?|branches|equivalent resistance|resistive|resistance across)\b/i.test(text);
+  const topologyEvidence = namedTopology || /\b(?:network|resistors?|branch(?:es)?|resistive|resistance across|circuits?|elements?|loop|terminals?|wiring|heaters?|filaments?|jumper)\b/i.test(text);
+  if (!topologyEvidence || !["resistance", "power", "current", "voltage"].includes(target ?? "")) return;
+  if (!aggregate && (!resistors.length ||
+    (!namedTopology && !describedNetwork) ||
+    !/\b(?:equivalent|network|total|terminals?|nodes?|branches|branch|posts|supply|input resistance|end.to.end|across|between|R\d+)\b/i.test(p.ask))) return;
   // A question about one resistor carrying its own measured current is
   // a branch calculation. Its external node names are immaterial to V = IR.
   const branchCurrent = p.active.find(q => q.dimension === "current");
-  if (p.target === "voltage" && resistors.length === 1 && branchCurrent &&
+  if (target === "voltage" && resistors.length === 1 && branchCurrent &&
       branchCurrent.sentence === resistors[0].sentence &&
       /\bresistor (?:carries|conducts|draws)\b/i.test(branchCurrent.sentence) &&
       !/\b(?:branches|network|total|series|parallel|other|another|supply)\b/i.test(text)) return;
@@ -39,7 +114,8 @@ export function networkRequest(p: PhysicsProblem) {
     status: "MISSING_EVIDENCE" as const,
     calculations: [],
     request: {
-      target: p.target,
+      target,
+      ...(compound && { objectiveKind: "BOUND_CIRCUIT_PAIR" }),
       classification: "UNDERDETERMINED",
       unresolvedDependency: {kind: "NETWORK_PREREQUISITE", detail: reason},
       observationIds: resistors.map((q) => q.id),
@@ -106,7 +182,7 @@ export function networkRequest(p: PhysicsProblem) {
   const terminals = endpoints(p.ask);
   let positive = terminals?.[1],
     reference = terminals?.[2];
-  const comparingModels = p.target === "voltage" && /\b(?:distinguish|differentiate|discriminate)\b/i.test(p.ask);
+  const comparingModels = target === "voltage" && /\b(?:distinguish|differentiate|discriminate)\b/i.test(p.ask);
   // Only bind a measured range with explicit polarity and matching supply.
   const observedRanges = comparingModels ? p.groups.filter(group =>
     group.dimension === "voltage" && group.interval.low < group.interval.high &&
@@ -181,7 +257,7 @@ export function networkRequest(p: PhysicsProblem) {
     return missing(
       "The description supplies only some branch endpoints. Identify both endpoints of each remaining resistor.",
     );
-  const driven = p.target !== "resistance";
+  const driven = target !== "resistance";
   if (driven && explicitGraph) {
     if (!sourceNodes)
       return missing(
@@ -207,6 +283,11 @@ export function networkRequest(p: PhysicsProblem) {
     return missing(
       "Specify the applied DC voltage and polarity at the network boundary. A one-volt test excitation determines only equivalent resistance.",
     );
+  if (driven && namedTopology && !describedNetwork &&
+      (!["MEASUREMENT", "REPORTED"].includes(source[0].role) ||
+        !/\b(?:source|supply|battery)\b/i.test(source[0].sentence))) {
+    return missing("Identify the applied source voltage, rather than a rating, limit or another node measurement.");
+  }
   if (comparingModels) {
     const alternatives = namedBranchAlternatives(p.ask);
     if (!explicitGraph || !alternatives) return missing("Identify the reference, branch labels and the resistance change in each proposed model.");
@@ -263,15 +344,26 @@ export function networkRequest(p: PhysicsProblem) {
     volts: driven ? source[0].normalized.value : undefined,
   });
   if (!solved.ok) return missing(solved.reason);
-  const branchId = p.ask.match(/\bR\d+\b/)?.[0];
+  const askedBranches = new Set(p.ask.match(/\bR\d+\b/g) ?? []);
+  if (askedBranches.size > 1) return missing("Identify one requested branch or an explicit total.");
+  const [branchId] = askedBranches;
   const branch = solved.driven?.branches.find((b) => b.id === branchId);
   if (branchId && !branch)
     return missing("Identify the requested branch by its labeled endpoints.");
   const node = p.ask.match(/\bnode\s+([A-Z][A-Z0-9_]{0,7})\b/)?.[1];
+  const voltageBranch = target === "voltage" && explicitGraph && branch
+    && /\b(?:voltage(?: drop)?|potential difference) across (?:the )?R\d+\b/i.test(p.ask)
+    ? graph.find(edge => edge.id === branch.id) : undefined;
+  if (voltageBranch && terminals && !(
+    terminals[1] === voltageBranch.from && terminals[2] === voltageBranch.to ||
+    terminals[2] === voltageBranch.from && terminals[1] === voltageBranch.to))
+    return missing("The requested measurement terminals do not match the named branch.");
+  if (voltageBranch && !["MEASUREMENT", "REPORTED"].includes(source[0].role))
+    return missing("Supply the applied DC voltage under the reported condition, rather than a rating or limit.");
   if (
     driven &&
-    p.target === "voltage" &&
-    (!node || !Object.hasOwn(solved.driven!.nodes, node))
+    target === "voltage" &&
+    !voltageBranch && (!node || !Object.hasOwn(solved.driven!.nodes, node))
   )
     return missing(
       "Identify the node whose voltage is requested relative to the reference node.",
@@ -279,24 +371,29 @@ export function networkRequest(p: PhysicsProblem) {
   if (driven && !branch && /\bbranch\b/i.test(p.ask))
     return missing("Identify the requested branch.");
   const unit =
-    p.target === "resistance"
+    target === "resistance"
       ? "ohm"
-      : p.target === "current"
+      : target === "current"
         ? "A"
-        : p.target === "power"
+        : target === "power"
           ? "W"
           : "V";
   const value =
-    p.target === "resistance"
+    target === "resistance"
       ? solved.ohms
-      : p.target === "current"
+      : target === "current"
         ? (branch?.amps ?? solved.driven!.supplyAmps)
-        : p.target === "power"
+        : target === "power"
           ? (branch?.watts ?? solved.driven!.watts)
-          : solved.driven!.nodes[node!];
-  const displayUnit = p.targetUnit ?? unit;
+          : voltageBranch
+            ? terminals
+              ? solved.driven!.nodes[terminals[1]] - solved.driven!.nodes[terminals[2]]
+              : Math.abs(solved.driven!.nodes[voltageBranch.from] - solved.driven!.nodes[voltageBranch.to])
+            : solved.driven!.nodes[node!];
+  if (compound && !voltageBranch) return missing("Identify the named resistor and source terminals on the same DC graph.");
+  const displayUnit = compound ? unit : p.targetUnit ?? unit;
   const displayed = convertPhysicalUnit(value, unit, displayUnit);
-  const title = `${p.target === "resistance" ? "Equivalent resistance" : (branchId ?? node ?? "Network input")}: ${Number(displayed.toPrecision(9))} ${displayUnit}`;
+  const title = `${target === "resistance" ? "Equivalent resistance" : (branchId ?? node ?? "Network input")}: ${Number(displayed.toPrecision(9))} ${displayUnit}`;
   const nodes = new Set(graph.flatMap((e) => [e.from, e.to]));
   const endDegree = (node: string) =>
     graph.filter((e) => e.from === node || e.to === node).length;
@@ -312,17 +409,27 @@ export function networkRequest(p: PhysicsProblem) {
       ? "The single unbranched path carries the same current through each resistor, so their resistances add."
       : "Currents through the connected branches balance at each internal node.";
   const branchAmps = solved.driven?.branches.map(b => b.amps);
-  const equalBranchCurrent = parallel && p.target === "current" && branchAmps?.length
+  const equalBranchCurrent = parallel && target === "current" && branchAmps?.length
     && branchAmps.every(amps => amps === branchAmps[0])
     ? ` Each of the ${graph.length} branches carries ${Number(branchAmps[0].toPrecision(9))} A.`
     : "";
-  const detail = `${evidence}${equalBranchCurrent} Between ${positive} and ${reference}, solving the branch conductance equations gives ${title}. Node currents and power balance agree within the numerical tolerance. This assumes ideal linear DC resistors.`;
+  const supplyCurrent = compound ? solved.driven?.supplyAmps : undefined;
+  const supplyTitle = supplyCurrent === undefined ? undefined : `Source current: ${Number(supplyCurrent.toPrecision(9))} A`;
+  const branchPolarity = voltageBranch
+    ? terminals ? ` The requested polarity is ${terminals[1]} relative to ${terminals[2]}.`
+      : " The voltage is the drop magnitude across the named resistor."
+    : "";
+  const detail = `${evidence}${equalBranchCurrent} Between ${positive} and ${reference}, solving the branch conductance equations gives ${title}. Node currents and power balance agree within the numerical tolerance. This assumes ideal linear DC resistors.${branchPolarity}`;
   return {
-    title,
-    detail,
+    title: supplyTitle ? `${supplyTitle} · ${title}` : title,
+    detail: supplyTitle ? `${detail} ${supplyTitle}.` : detail,
     status: "VALIDATED" as const,
     request: {
-      target: p.target,
+      target,
+      ...(compound && { objectiveKind: "BOUND_CIRCUIT_PAIR", networkObjectives: [
+        { kind: "SOURCE_CURRENT", positive, reference },
+        { kind: "BRANCH_VOLTAGE_MAGNITUDE", branch: voltageBranch?.id },
+      ] }),
       classification: "UNIQUELY_SOLVABLE",
       graph,
       positive,
@@ -331,8 +438,13 @@ export function networkRequest(p: PhysicsProblem) {
       sourceRevision: "OpenStax College Physics 2e §21.3",
     },
     calculations: [
+      ...(supplyCurrent === undefined ? [] : [{
+        op: "supply_current", args: [...resistors.map(q => q.id), source[0].id],
+        value: supplyCurrent, unit: "A", text: supplyTitle,
+        formula: "G v = i", assumption: "Linear passive DC network.",
+      }]),
       {
-        op: "dc_nodal",
+        op: compound ? "branch_voltage" : "dc_nodal",
         args: [
           ...resistors.map((q) => q.id),
           ...(driven ? [source[0].id] : []),
