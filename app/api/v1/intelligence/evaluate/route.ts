@@ -1,3 +1,4 @@
+import { reviewFluidStandard } from "@/modules/mechanic-intelligence/application/review-fluid-standard";
 import { parallelInvestigationInput } from "@/modules/mechanic-intelligence/domain/control-investigation-strategy";
 import { hasOutstandingCalculation } from "@/modules/mechanic-intelligence/domain/engineering-perception";
 import { vehicleResolutionRequestSchema } from "@/modules/vehicle-resolution/domain/request-schema";
@@ -104,7 +105,10 @@ export async function POST(request: Request) {
     const conversation = input.mode === "ENGINEERING_INQUIRY" ? prepareEngineeringConversation(input, identity) : undefined;
     const turns = conversation?.turns ?? [];
     const needsKnowledge = input.mode === "ENGINEERING_INQUIRY" && !conversation?.urgent && !conversation?.electricalPath;
-    const passage = needsKnowledge
+    const standard = needsKnowledge && access.principal.environment === "test" &&
+      input.mode === "ENGINEERING_INQUIRY" && !input.reference && !input.followUp
+      ? await reviewFluidStandard(input.inquiry, access.principal.tenantId) : undefined;
+    const passage = needsKnowledge && !standard
       ? await lookupAgentKnowledge(conversation?.pairedInquiry ?? turns.at(-1)!, {
         channel: "B2B_API", tenant: access.principal.tenantId, modelId: resolution.candidate.modelId,
         observations: turns.slice(0, -1),
@@ -112,8 +116,8 @@ export async function POST(request: Request) {
     const deterministic = parsed.data.input.mode === "ENGINEERING_INQUIRY"
       ? reviewEngineeringInquiry(parsed.data.input, identity, () => passage, conversation)
       : reviewActuatorInput(parsed.data.input);
-    let data: unknown = deterministic;
-    if (needsKnowledge && "disposition" in deterministic.result && !input.reference &&
+    let data: unknown = standard ?? deterministic;
+    if (!standard && needsKnowledge && "disposition" in deterministic.result && !input.reference &&
       (deterministic.result.disposition === "ABSTAIN" || parallelInvestigationInput(turns) || hasOutstandingCalculation([conversation?.pairedInquiry ?? turns.at(-1)!],deterministic.result.answer ?? ""))) {
       try {
         const run=await runShopEngineeringInquiry(access.principal,turns,resolution.candidate.modelId,key ?? crypto.randomUUID());

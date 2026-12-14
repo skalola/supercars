@@ -1,4 +1,6 @@
 import "server-only";
+import { scopeSinglePathControlThread } from "@/modules/mechanic-intelligence/domain/control-investigation-strategy";
+import { advanceDiagnosticInvestigation } from "@/modules/mechanic-intelligence/domain/diagnostic-investigation";
 import { retrieveObjectiveEvidence } from "@/modules/mechanic-intelligence/infrastructure/knowledge/objective-evidence";
 import { prepareVehicleReasoning } from "@/modules/intelligence-orchestration/application/reason-about-vehicle";
 import { MECHANIC_GENERAL_PROFILES } from "@/modules/mechanic-intelligence/domain/assistant-profiles";
@@ -17,13 +19,15 @@ export async function prepareSharedInquiry(
   modelId?: string,
 ) {
   // Static review approvals authorize development evaluation only. Published graph grants govern user inquiries.
-  const trial = prepareVehicleReasoning(
-    turns,
-    { profile: MECHANIC_GENERAL_PROFILES[audience], intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] },
-    [],
-    new Date(),
-    true,
+  const profile = MECHANIC_GENERAL_PROFILES[audience];
+  const prepare = (observations: readonly string[]) => prepareVehicleReasoning(
+    observations, { profile, intent: "DIAGNOSIS", grants: ["ASSESS_SYMPTOM"] }, [], new Date(), true,
   );
+  const original = prepare(turns);
+  const scoped = process.env.MECHANIC_PROCEDURAL_REUSE === "1" ? scopeSinglePathControlThread(turns) : undefined;
+  const trial = scoped && original.guidance.urgency !== "IMMEDIATE" &&
+    !turns.some(turn => advanceDiagnosticInvestigation(turn, {}).guidance.urgency === "IMMEDIATE")
+    ? { ...prepare([scoped]), safetyObservations: [...turns] } : original;
   if (!trial.input) return trial;
   const telemetry = { queries: 0 };
   const context = {

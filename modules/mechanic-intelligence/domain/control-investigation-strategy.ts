@@ -107,19 +107,65 @@ function controlObjective(turn: string) {
     /^(?:which|what) (?:measurement|reading|signal) (?:should (?:I|we) (?:check|take|measure) next|would (?:help )?(?:isolate|localize) the (?:interruption|discrepancy))\?$/i.test(clause);
 }
 
+const controlArchitecture = /\b(?:active[- ]high|non[- ]inverting)\b/i;
+const controlTopology = /\bsingle[- ]path\b/i;
+const controlTiming = /\b(?:same test|same operating point|same activation)\b/i;
+const activeCommand = /\b(?:command(?:ed)? (?:is |was )?(?:on|active)|activation command (?:is |was )?present)\b/i;
+const controlTerms: Record<Stage, string> = {
+  drive: "(?:measured drive|drive at the actuator)",
+  response: "(?:independently measured response|independently observed response)",
+  feedback: "(?:reported feedback|feedback signal)",
+};
+const controlReading = (term: string) => term + " (?:is |was )?(present|absent|unchanged|changed|unknown|unmeasured)";
+const controlReadingSentence = new RegExp("^(?:" + Object.values(controlTerms).map(controlReading).join("|") + ")[.!]$", "i");
+const controlCommandSentence = new RegExp("^(?:the )?" + activeCommand.source + "[.!]$", "i");
+const setupIntroduction = /^(?:during|in|for|at|this|the)\b/i;
+
+// Reduce only contemporaneous single-path reports to one evidence packet. A
+// prior turn may repeat the active question, but cannot introduce a second
+// objective, unbound prose, another setup or alternative physical conditions.
+export function scopeSinglePathControlThread(turns: readonly string[]) {
+  if (turns.length < 2 || turns.length > 8 || turns.join(" ").length > 1000) return;
+  const objective = (turn: string) => /(?:^|[.!]\s+)([^.?!]+\?)$/.exec(turn)?.[1];
+  const final = objective(turns.at(-1)!.trim());
+  if (!final || !controlObjective(final)) return;
+  const objectiveKey = (value: string) => value.trim().toLowerCase().replace(/\s+/g, " ");
+  const statements: string[] = [];
+  let setupCount = 0;
+  let readingSeen = false;
+  for (const raw of turns) {
+    const turn = raw.trim();
+    const question = objective(turn);
+    if (question && objectiveKey(question) !== objectiveKey(final)) return;
+    const body = question ? turn.slice(0, turn.lastIndexOf(question)).trim() : turn;
+    if (!body) return;
+    for (const statement of body.split(/(?<=[.!])\s+/)) {
+      if (controlReadingSentence.test(statement)) readingSeen = true;
+      else {
+        if (readingSeen) return;
+        const setup = setupIntroduction.test(statement) && controlArchitecture.test(statement) && controlTopology.test(statement) && controlTiming.test(statement);
+        if (setup ? ++setupCount > 1 : !controlCommandSentence.test(statement)) return;
+      }
+      statements.push(statement);
+    }
+  }
+  if (setupCount !== 1 || !readingSeen) return;
+  const scoped = [...statements, final].join(" ");
+  return controlInvestigationInput([scoped]) ? scoped : undefined;
+}
+
 export function controlInvestigationInput(turns:readonly string[]) {
   const text = turns.join(" ");
   if (!controlObjective(turns.at(-1) ?? "") || text.indexOf("?") !== text.lastIndexOf("?")) return;
   // Require the stated architecture and test. A vehicle symptom alone cannot
   // establish an active-high direct single-path actuator or its evidence roles.
   if(/\b(?:not (?:an? )?(?:active[- ]high|non[- ]inverting|single[- ]path)|not commanded|no activation command|command (?:is |was )?(?:off|inactive)|not (?:during )?the same|different (?:tests?|operating points?)|suppose|hypothetically|instead of|rather than|correction|previously|yesterday)\b/i.test(text))return;
-  if(text.length>1500 || !/\b(?:active[- ]high|non[- ]inverting)\b/i.test(text) || !/\bsingle[- ]path\b/i.test(text) || !/\b(?:same test|same operating point|same activation)\b/i.test(text) ||
-     !/\b(?:command(?:ed)? (?:is |was )?(?:on|active)|activation command (?:is |was )?present)\b/i.test(text) ||
+  if(text.length>1500 || !controlArchitecture.test(text) || !controlTopology.test(text) || !controlTiming.test(text) ||
+     !activeCommand.test(text) ||
      /\b(?:intermittent|inverted|latched|parallel|multiple actuators|shared control|PWM|active.low|may|might|hypothetical|not sure)\b/i.test(text))return;
   const signals:Signals={};
-  const terms:Record<Stage,string>={drive:"(?:measured drive|drive at the actuator)",response:"(?:independently measured response|independently observed response)",feedback:"(?:reported feedback|feedback signal)"};
   for(const stage of stages){
-    const re=new RegExp("\\b"+terms[stage]+" (?:is |was )?(present|absent|unchanged|changed|unknown|unmeasured)\\b","ig");
+    const re=new RegExp("\\b" + controlReading(controlTerms[stage]) + "\\b", "ig");
     const matches=[...text.matchAll(re)];
     if(matches.length>1)return;
     const value=matches[0]?.[1].toLowerCase();

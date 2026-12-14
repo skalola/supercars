@@ -120,7 +120,8 @@ function composeEngineeringInquiry(input: Inquiry, vehicle?: ConfigurationVehicl
   // typed results. This path needs neither a provider key nor a prose nomination.
   if (!initial.choices && !references.length) {
     const network = networkRequest(describeProblem(scoped.map(turn => turn.stem)));
-    if (network && "objectiveKind" in network.request && network.request.objectiveKind === "BOUND_CIRCUIT_PAIR") {
+    if (network && (("objectiveKind" in network.request && network.request.objectiveKind === "BOUND_CIRCUIT_PAIR") ||
+        ("voltageEndpoints" in network.request && network.request.voltageEndpoints))) {
       return {
         mode: input.mode, providerRequests: 0,
         result: network.status === "VALIDATED"

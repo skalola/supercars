@@ -179,7 +179,11 @@ async function evaluateGuardedMechanicReasoningTrial(trial: ReturnType<typeof pr
         turns:input.observations, audience:input.cognitive, stage, relationships:registry,
         allowMeasurementTools:!guidance.nextTest && !guidance.equivalentAnswers?.length,
       }) : undefined;
-      const deferredPrerequisite = resolvedRequest?.status === "MISSING_EVIDENCE" &&
+      // A comparison with an identified unmatched retest or confounded intervention
+      // has a determinate evidentiary limit even when a provider is unavailable.
+      const comparisonBound = resolvedRequest && "kind" in resolvedRequest.request &&
+        ["REPAIR_VERIFICATION", "OPERATING_CONDITION_COMPARISON", "INTERVENTION_COMPARISON"].includes(String(resolvedRequest.request.kind));
+      const deferredPrerequisite = !comparisonBound && resolvedRequest?.status === "MISSING_EVIDENCE" &&
         !resolvedRequest.calculations.length && !("outcomeHypothesis" in resolvedRequest && resolvedRequest.outcomeHypothesis)
         ? resolvedRequest : undefined;
       if (resolvedRequest && !deferredPrerequisite) {

@@ -1,3 +1,4 @@
+import { reviewDiagnosticEvidence, type DiagnosticEvidenceReviewInput } from "./diagnostic-evidence-review";
 import { referencesEngineeringHistory } from "./engineering-perception";
 import { continuedWorkshopComparison } from "./workshop-comparison-pair";
 import { roadNoiseComparison } from "./road-noise-comparison";
@@ -103,4 +104,25 @@ export function getInvestigationCatalogCodes(report: string, urgency: ConsumerGu
   if (urgency === "IMMEDIATE") return [];
   return extractDiagnosticCodes(report).filter((code) => !getDiagnosticCodeReference(code) && !isModuleScopedCode(code)
     && !(code === "P2560" && omitPairedCoolantCodeFromLookup(report)));
+}
+
+/** Re-evaluate the current investigation against server-reviewed records only.
+ * A reported observation can raise a conflict but cannot eliminate a candidate.
+ */
+export function reviewInvestigationTests(
+  investigation: DiagnosticInvestigation,
+  records: Omit<DiagnosticEvidenceReviewInput, "state"> & {
+    vehicle: DiagnosticVehicleIdentity;
+    configurationRevision: number;
+  },
+  currentRevision: number,
+) {
+  const { state } = investigation;
+  const vehicle = state.vehicle;
+  if (!Number.isSafeInteger(currentRevision) || currentRevision < 1 ||
+      records.configurationRevision !== currentRevision || !vehicle.vin?.trim() ||
+      (["vin", "makeSlug", "modelSlug", "year"] as const).some(key => records.vehicle[key] !== vehicle[key])) {
+    return { status: "CONFIGURATION_UNCONFIRMED" as const };
+  }
+  return reviewDiagnosticEvidence({ ...records, state });
 }

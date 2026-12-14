@@ -42,11 +42,15 @@ function eligibleMethods(turns: readonly string[], readings: ReturnType<typeof p
     shared_dependency: branches.some(b => b.method === "shared_dependency"),
     loaded_supply: readings.some(q => calculateEngineering("convert", [q], "V").ok),
     command_feedback: /command|request|feedback/i.test(text),
-    identify_layout: /layout|option|diagram|configuration|which|variant/i.test(text),
+    identify_layout: /\b(?:layouts?|diagrams?|configurations?|variants?|equipment options?|build codes?)\b/i.test(text) &&
+      /\b(?:identify|determine|verify|which|unknown|uncertain|distinguish|confirm|different)\b/i.test(text),
     release_travel: /clutch/i.test(text) && /disengag|release|pedal|dragging/i.test(text),
     compare_axes: /axis|axes|bore|diameter|out.of.round/i.test(text),
-    relative_motion: /motion|mov(e|ing)|play|revers|backlash/i.test(text),
-    isolate_force: /force|imbalance/i.test(text),
+    relative_motion: /\b(?:backlash|lost motion|relative (?:motion|movement)|free play)\b/i.test(text) ||
+      (/\b(?:moves?|moving|rotates?|turns?)\b/i.test(text) &&
+        /\b(?:before|lags?|delayed|stationary|adjacent|remains? still)\b/i.test(text)),
+    isolate_force: /\b(?:forces?|imbalance)\b/i.test(text) &&
+      readings.filter(q => calculateEngineering("convert", [q], "N").ok).length >= 2,
     delivery: hasDeliveryContext(turns),
   };
   return (Object.keys(matches) as (keyof typeof matches)[]).filter(id => matches[id]);
