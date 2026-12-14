@@ -18,6 +18,17 @@ const shorthand = new RegExp(
 );
 const endpoints = (s: string) => pair.exec(s) ?? shorthand.exec(s);
 
+const point = "(?:(?:node|terminal|pin|point) +)?" + label;
+const endpointVoltage = new RegExp(
+  "\\b(?:(?:voltage|potential difference) (?:(between) " + point + " and " + point +
+    "|(from) " + point + " to " + point + "|(?:at )?" + point + " (?:relative to|with respect to|referenced to) " + point + "))[?.]?$",
+);
+function requestedVoltageEndpoints(ask: string) {
+  const match = endpointVoltage.exec(ask.trim());
+  if (!match) return undefined;
+  return { first: match[2] ?? match[5] ?? match[7], second: match[3] ?? match[6] ?? match[8], mode: match[1] ? "magnitude" : "signed" };
+}
+
 // Admit only one boundary current and one named branch voltage on a common
 // graph. Both may use one physical solve, but each retains its own result.
 const sourceCurrent = "(?:the )?(?:total|source|supply) current";
@@ -90,6 +101,7 @@ export function networkRequest(p: PhysicsProblem) {
   if (seriesResidual) return seriesResidual;
   const compound = pairedGoal.test(p.ask.trim());
   const target = compound ? "voltage" : p.target;
+  const requestedEndpoints = target === "voltage" ? requestedVoltageEndpoints(p.ask) : undefined;
   const resistors = p.active.filter((q) => q.dimension === "resistance");
   const text = p.turns.join(" ");
   const aggregate = target === "resistance" &&
@@ -100,7 +112,7 @@ export function networkRequest(p: PhysicsProblem) {
   if (!topologyEvidence || !["resistance", "power", "current", "voltage"].includes(target ?? "")) return;
   if (!aggregate && (!resistors.length ||
     (!namedTopology && !describedNetwork) ||
-    !/\b(?:equivalent|network|total|terminals?|nodes?|branches|branch|posts|supply|input resistance|end.to.end|across|between|R\d+)\b/i.test(p.ask))) return;
+    !requestedEndpoints && !/\b(?:equivalent|network|total|terminals?|nodes?|branches|branch|posts|supply|input resistance|end.to.end|across|between|R\d+)\b/i.test(p.ask))) return;
   // A question about one resistor carrying its own measured current is
   // a branch calculation. Its external node names are immaterial to V = IR.
   const branchCurrent = p.active.find(q => q.dimension === "current");
@@ -115,6 +127,7 @@ export function networkRequest(p: PhysicsProblem) {
     calculations: [],
     request: {
       target,
+      ...(requestedEndpoints && { voltageEndpoints: requestedEndpoints }),
       ...(compound && { objectiveKind: "BOUND_CIRCUIT_PAIR" }),
       classification: "UNDERDETERMINED",
       unresolvedDependency: {kind: "NETWORK_PREREQUISITE", detail: reason},
@@ -358,12 +371,20 @@ export function networkRequest(p: PhysicsProblem) {
     terminals[1] === voltageBranch.from && terminals[2] === voltageBranch.to ||
     terminals[2] === voltageBranch.from && terminals[1] === voltageBranch.to))
     return missing("The requested measurement terminals do not match the named branch.");
-  if (voltageBranch && !["MEASUREMENT", "REPORTED"].includes(source[0].role))
+  if ((voltageBranch || requestedEndpoints) && !["MEASUREMENT", "REPORTED"].includes(source[0].role))
     return missing("Supply the applied DC voltage under the reported condition, rather than a rating or limit.");
+  if (target === "voltage" && node && !voltageBranch && !requestedEndpoints &&
+      /\b(?:relative to|with respect to|referenced to|versus)\b/i.test(p.ask)) {
+    return missing("Identify the target and reference nodes explicitly.");
+  }
+  if (requestedEndpoints && (!explicitGraph || requestedEndpoints.first === requestedEndpoints.second ||
+    ![requestedEndpoints.first, requestedEndpoints.second].every(endpoint => Object.hasOwn(solved.driven!.nodes, endpoint)))) {
+    return missing("Identify two distinct measurement nodes on the verified driven circuit.");
+  }
   if (
     driven &&
     target === "voltage" &&
-    !voltageBranch && (!node || !Object.hasOwn(solved.driven!.nodes, node))
+    !voltageBranch && !requestedEndpoints && (!node || !Object.hasOwn(solved.driven!.nodes, node))
   )
     return missing(
       "Identify the node whose voltage is requested relative to the reference node.",
@@ -378,6 +399,8 @@ export function networkRequest(p: PhysicsProblem) {
         : target === "power"
           ? "W"
           : "V";
+  const endpointDelta = requestedEndpoints
+    ? solved.driven!.nodes[requestedEndpoints.first] - solved.driven!.nodes[requestedEndpoints.second] : undefined;
   const value =
     target === "resistance"
       ? solved.ohms
@@ -389,11 +412,13 @@ export function networkRequest(p: PhysicsProblem) {
             ? terminals
               ? solved.driven!.nodes[terminals[1]] - solved.driven!.nodes[terminals[2]]
               : Math.abs(solved.driven!.nodes[voltageBranch.from] - solved.driven!.nodes[voltageBranch.to])
-            : solved.driven!.nodes[node!];
+            : endpointDelta !== undefined
+              ? requestedEndpoints?.mode === "magnitude" ? Math.abs(endpointDelta) : endpointDelta
+              : solved.driven!.nodes[node!];
   if (compound && !voltageBranch) return missing("Identify the named resistor and source terminals on the same DC graph.");
   const displayUnit = compound ? unit : p.targetUnit ?? unit;
   const displayed = convertPhysicalUnit(value, unit, displayUnit);
-  const title = `${target === "resistance" ? "Equivalent resistance" : (branchId ?? node ?? "Network input")}: ${Number(displayed.toPrecision(9))} ${displayUnit}`;
+  const title = `${target === "resistance" ? "Equivalent resistance" : (branchId ?? (requestedEndpoints ? requestedEndpoints.first + "–" + requestedEndpoints.second : node ?? "Network input"))}: ${Number(displayed.toPrecision(9))} ${displayUnit}`;
   const nodes = new Set(graph.flatMap((e) => [e.from, e.to]));
   const endDegree = (node: string) =>
     graph.filter((e) => e.from === node || e.to === node).length;
@@ -418,7 +443,10 @@ export function networkRequest(p: PhysicsProblem) {
   const branchPolarity = voltageBranch
     ? terminals ? ` The requested polarity is ${terminals[1]} relative to ${terminals[2]}.`
       : " The voltage is the drop magnitude across the named resistor."
-    : "";
+    : requestedEndpoints
+      ? requestedEndpoints.mode === "signed" ? ` The requested polarity is ${requestedEndpoints.first} relative to ${requestedEndpoints.second}.`
+        : " This is the magnitude of the potential difference between the requested terminals."
+      : "";
   const detail = `${evidence}${equalBranchCurrent} Between ${positive} and ${reference}, solving the branch conductance equations gives ${title}. Node currents and power balance agree within the numerical tolerance. This assumes ideal linear DC resistors.${branchPolarity}`;
   return {
     title: supplyTitle ? `${supplyTitle} · ${title}` : title,
@@ -426,6 +454,7 @@ export function networkRequest(p: PhysicsProblem) {
     status: "VALIDATED" as const,
     request: {
       target,
+      ...(requestedEndpoints && { voltageEndpoints: requestedEndpoints }),
       ...(compound && { objectiveKind: "BOUND_CIRCUIT_PAIR", networkObjectives: [
         { kind: "SOURCE_CURRENT", positive, reference },
         { kind: "BRANCH_VOLTAGE_MAGNITUDE", branch: voltageBranch?.id },

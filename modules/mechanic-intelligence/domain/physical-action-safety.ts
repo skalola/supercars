@@ -73,7 +73,7 @@ const recentlyStopped = /\b(?:just|recently) (?:stopped|parked|shut (?:it |the e
 const verifiedZero = /\b(?:depressuri[sz]ed|(?:gauge|pressure) (?:is |reads? |shows? )?(?:at )?(?:zero|0(?:\.0+)?\s*(?:psi|bar|kpa|mpa)))\b/i;
 const referencedBoundary = /^(?:it|that|(?:the|its) (?:cap|cover|seal|nut|plug))\b/i;
 const speculative = /\b(?:if|suppose|imagine|whether|hypothetically|might|could be)\b/i;
-const denial = /\b(?:no|not|never|without|isn't|wasn't|isn’t|wasn’t|no longer) (?:still |fully |visibly |any |under )*$/i;
+const denial = /\b(?:no|not|never|without|isn't|wasn't|isn’t|wasn’t|no longer) (?:yet |still |fully |visibly |any |under )*$/i;
 
 function present(clause: string, state: RegExp) {
   const match = state.exec(clause);
@@ -155,11 +155,21 @@ function proposedOperations(text: string, operation: RegExp) {
 
 type EnergySystem = "cooling" | "fluid" | "spring" | "electrical" | "refrigerant";
 
+function pressureScope(text: string) {
+  const equipment = pressureEquipment.exec(text);
+  if (!equipment) return;
+  const prefix = /\b(?:the|my|our|this|that)\s+((?:[\w-]+\s+){1,3})$/i.exec(text.slice(0, equipment.index))?.[1].trim();
+  const label = /^\s+(#?\d+|[A-Z])\b/.exec(text.slice(equipment.index + equipment[0].length))?.[1];
+  return [prefix, equipment[0], label].filter(Boolean).join(" ").toLowerCase();
+}
+
 function storedEnergyGuidance(observations: readonly string[], proposedActions: string): ConsumerGuidance | undefined {
   const energy: Record<EnergySystem, "unknown" | "unverified" | "controlled" | "stored"> = {
     cooling: "unknown", fluid: "unknown", spring: "unknown", electrical: "unknown", refrigerant: "unknown",
   };
   const exposures = new Set<EnergySystem>();
+  const storedFluid = new Set<string>();
+  let previousFluid: string | undefined;
   let previousSystem: EnergySystem | undefined;
 
   function checkElectricalAccess(target: string) {
@@ -216,8 +226,16 @@ function storedEnergyGuidance(observations: readonly string[], proposedActions: 
         }
       }
       if (system === "fluid") {
-        if (confirmedRelief) energy.fluid = "controlled";
-        else if (positivePressure) energy.fluid = "stored";
+        const scope = pressureScope(evidence) ?? (refersBack ? previousFluid : undefined);
+        if (scope) previousFluid = scope;
+        if (confirmedRelief) {
+          if (scope) storedFluid.delete(scope);
+          if (!storedFluid.size && (scope || energy.fluid !== "stored")) energy.fluid = "controlled";
+        }
+        else if (positivePressure) {
+          if (scope) storedFluid.add(scope);
+          energy.fluid = "stored";
+        }
         else if (energy.fluid !== "stored" && unresolvedPressure.test(evidence)) energy.fluid = "unverified";
       }
       if (system === "spring") {
@@ -378,6 +396,15 @@ export function physicalActionSafety(observations: readonly string[], proposedAc
     sources:[{label:"Monroe strut guidance on stored spring tension",href:"https://www.monroe.com/technical-resources/installation-guides/quick-strut-installation-instructions.html"}],
   };
   const failedSupport = invalidSupport(observations);
+  let liftCarriesVehicle = false;
+  const loadedLiftDeformation = observations.flatMap(turn => turn.split(/[.!?;]/)).some(clause => {
+    if (unconfirmedSupport.test(clause)) return false;
+    if (present(clause, groundedDriveline)) liftCarriesVehicle = false;
+    if (/\b(?:car|truck|van|vehicle|trailer|SUV)\b[^.!?;]*?\b(?:supported|resting|secured|raised) on (?:a |the |an |locked )*lift\b/i.test(clause)) {
+      liftCarriesVehicle = true;
+    }
+    return liftCarriesVehicle && present(clause, /\blift (?:is |was |has |started |began |visibly )*(?:tilt(?:ed|ing)?|collaps(?:ed|ing))\b/i);
+  });
   // An observed loss of support is already a hazard, regardless of which
   // body part or inspection the user mentions next.
   const loadedSupportLoss = failedSupport?.state === "INTEGRITY_LOST" && observations
@@ -386,7 +413,7 @@ export function physicalActionSafety(observations: readonly string[], proposedAc
       const support = /\b(?:truck|car|van|vehicle|trailer|SUV)\b[^.!?;]*?\b(?:secured|raised|supported|resting|sitting|lowered) on (?:its |a |the |an |rear |front |rated |jack )*(lift|stand|ramp|jack)s?\b/i.exec(clause);
       return support?.[1].toLowerCase() === failedSupport.entity;
     }));
-  if (failedSupport?.state === "CONTACT_LOST" || loadedSupportLoss) return {
+  if (failedSupport?.state === "CONTACT_LOST" || loadedSupportLoss || loadedLiftDeformation) return {
     urgency: "IMMEDIATE", title: "Stay out from under the vehicle",
     detail: "Do not go underneath or reach under the vehicle. Keep everyone clear and have a qualified recovery service secure it before inspection.",
     sources: [supportSource],

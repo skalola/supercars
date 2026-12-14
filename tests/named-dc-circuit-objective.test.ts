@@ -116,3 +116,36 @@ test("never substitutes another drop, rating, changed condition, or unknown topo
     assert.equal(result?.calculations.length ?? 0, 0);
   }
 });
+
+test("a requested node pair is independent of the solver reference and preserves polarity", () => {
+  for (const [volts, first, middle, last] of [[18, 2, 4, 6], [12, 1, 2, 3], [54, 2, 3, 4]]) {
+    const report = `The DC source applies ${volts} V between A and D. R1 is ${first} ohms from A to B. R2 is ${middle} ohms from B to C. R3 is ${last} ohms from C to D.`;
+    const drop = volts * middle / (first + middle + last);
+    for (const [ask, expected] of [
+      ["What is the voltage between C and B?", drop],
+      ["What is the voltage from C to B?", -drop],
+      ["What is the voltage at node C relative to node B?", -drop],
+      ["What is the voltage at node B with respect to node C?", drop],
+    ] as const) {
+      for (const audience of ["OWNER", "SHOP"] as const) {
+        const result = investigateEngineeringObjectives({ turns: [report + " " + ask], audience, stage: "G", allowMeasurementTools: true });
+        assert.equal(result?.status, "VALIDATED");
+        const step = result.calculations[0];
+        assert.ok("value" in step && typeof step.value === "number" && Math.abs(step.value - expected) < 1e-9);
+        assert.match(JSON.stringify(result.request), /voltageEndpoints/);
+      }
+    }
+  }
+});
+
+test("a requested reference cannot be silently replaced by a default node", () => {
+  for (const result of [
+    evaluate("What is the voltage at node B relative to node Z?"),
+    evaluate("What is the voltage between B and B?"),
+    evaluate("What is the voltage at node B versus ground?"),
+    evaluate("What is the voltage from B to C?", "The supply is rated 12 V between A and C. " + branches),
+  ]) {
+    assert.equal(result?.status, "MISSING_EVIDENCE");
+    assert.deepEqual(result.calculations, []);
+  }
+});
