@@ -47,7 +47,6 @@ test("keeps simultaneous changes and conflicting or incomplete symptom evidence 
     "The misfire stayed on cylinder 1 at idle. The misfire was present at cylinders 1 and 3 at idle.",
     "The noise moved to cylinder 3 at idle.",
     "The misfire moved to cylinder 4 at idle.",
-    "The misfire was absent on cylinder 1 at idle. The misfire was absent on cylinder 3 at idle.",
   ]) assert.equal(substitutionComparison([prefix +
     "We swapped coils between cylinders 1 and 3. " + retest + " What does that show?",
   ])?.title, "The substitution outcome is inconclusive");
@@ -59,4 +58,35 @@ test("avoids prospective instructions, unconnected questions, and changes outsid
     "The noise was at front left at 30 mph. We moved a wheel from front left to rear right. The noise moved to rear right at 30 mph. What does that show?",
     "The misfire was on cylinder 1 at idle. We swapped coils between cylinders 1 and 3. At idle it moved to cylinder 3. What torque should we use?",
   ]) assert.equal(substitutionComparison([prompt]), undefined);
+});
+
+test("binds joined reports, numbered recipients, directional shorthand and an exchanged article", () => {
+  for (const turns of [
+    ["A vibration came from LF at 62 mph, we swapped the wheel assemblies between LF and RF, and the vibration shifted to RF at 62 mph. What does that mean?"],
+    ["Originally the rattle was at station 3 at idle, then we swapped the bushings between stations 3 and 6, after the swap the rattle moved to the new location at idle. What does this indicate?"],
+    ["The whine came from the rear left at 42 mph. We swapped the hub modules side to side.", "It moved to the opposite side at 42 mph. What does this show?"],
+    ["The fault was on channel 4 under load. We swapped probes between channels 4 and 7.", "Under the same operating conditions the fault followed the probe. What does this mean?"],
+  ]) assert.equal(substitutionComparison(turns)?.title, "The symptom followed the moved component", turns.join(" "));
+});
+
+test("separates continued localization from an attested absence at retest", () => {
+  const setup = "The rattle came from the front left at 44 mph. We swapped wheel assemblies between left and right front. ";
+  assert.match(substitutionComparison([setup +
+    "At 44 mph the rattle stayed at the old location. What does that tell us?",
+  ])?.title ?? "", /stayed/);
+  for (const outcome of [
+    "At 44 mph the rattle disappeared.",
+    "At 44 mph the rattle was absent on the front left. The rattle was absent on the front right.",
+  ]) assert.match(substitutionComparison([setup + outcome + " What does that tell us?"])?.title ?? "", /was not reproduced/);
+  assert.match(substitutionComparison([setup + "The rattle was absent at 25 mph. What does this indicate?"])?.title ?? "", /conditions/);
+});
+
+test("a separate vehicle or wrong scope is not a transferable retest", () => {
+  const setup = "The noise was on the left front at 32 mph, then we moved a wheel from left front to right front. ";
+  assert.match(substitutionComparison([setup +
+    "On another vehicle at 32 mph the noise moved to the right front. What does this indicate?",
+  ])?.title ?? "", /does not link/);
+  assert.match(substitutionComparison([setup +
+    "The noise moved to the rear right at 32 mph. What does this indicate?",
+  ])?.title ?? "", /inconclusive/);
 });
