@@ -166,3 +166,48 @@ test("reported acceptance and missing measured angle leave physical response unr
   assert.match(result?.detail ?? "", /accepted command.*cannot establish true position or movement/);
   assert.match(result?.nextChecks.join(" ") ?? "", /measured angle.*actual-position feedback/);
 });
+
+test("an in-event readout and reference marks distinguish a reported state from physical motion", () => {
+  const report = "During one command to lower the cover, the scan readout changed to shut. Reference marks in the video show the same cover never left its initial position.";
+  const objective = "What does that say about actual movement and the sensing path?";
+  assert.match(commandEvidenceComparison([report, objective])?.detail ?? "", /readout changes.*mechanism stays still/);
+  assert.match(commandEvidenceComparison([report.replace("the same cover", "an unrelated cover"), objective])?.detail ?? "",
+    /without an independent observation tied to that event/i);
+});
+
+test("an accepted instruction with empty measured travel and no visual evidence cannot prove motion", () => {
+  const result = commandEvidenceComparison([
+    "The roof mechanism's instruction changed to 35%. The screen says accepted, but the measured-travel field is empty and there is no camera record.",
+    "What evidence should we record before we can say this mechanism moved?",
+  ]);
+  assert.match(result?.detail ?? "", /accepted command.*cannot establish true position or movement/);
+  assert.match(result?.nextChecks[0] ?? "", /physical travel.*actual-position feedback/);
+});
+
+test("time-linked marker evidence can disagree with advancing position telemetry", () => {
+  const baseline = "The shop commanded the guarded sliding gate to extend. Its position telemetry advanced during the command.";
+  const witness = "On the same clock, the paint line in the recording remained aligned with its starting line.";
+  const objective = "What can we infer about actual movement and the sensor?";
+  assert.match(commandEvidenceComparison([baseline, witness, objective])?.detail ?? "", /changes.*mechanism stays still/);
+  assert.doesNotMatch(commandEvidenceComparison([baseline, witness.replace("same clock", "different run"), objective])?.detail ?? "",
+    /mechanism stays still/);
+});
+
+test("explicitly absent measurement and witness records can be separate entries of one event", () => {
+  const report = "The indexing bar was commanded to extend. Actual travel was not captured by the logger. There is no video record.";
+  const result = commandEvidenceComparison([report, "Can we say the bar moved?"]);
+  assert.match(result?.nextChecks.join(" ") ?? "", /independent physical travel/);
+});
+
+test("a full-cycle stationary witness can contradict a screen state without isolating a part", () => {
+  const report = "The bench command changed to extended. A witness mark showed the mechanism stayed retracted throughout the entire command, but the screen position field went to extended.";
+  const result = commandEvidenceComparison([report, "Does this establish the sensor is faulty?"]);
+  assert.match(result?.detail ?? "", /stayed retracted.*display went to extended.*sensor is faulty/i);
+  assert.match(result?.nextChecks.join(" ") ?? "", /delivered actuation/);
+});
+
+test("delivered command with neither actual angle nor video cannot verify movement", () => {
+  const report = "The sliding panel was commanded open. The log confirms delivered input but records neither actual angle nor an independent visual observation.";
+  const result = commandEvidenceComparison([report, "How can we tell whether the panel moved?"]);
+  assert.match(result?.detail ?? "", /confirmed delivery does not measure actual travel/i);
+});

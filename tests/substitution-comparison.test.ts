@@ -276,3 +276,52 @@ test("matched cross-channel operation needs two explicit sites and a completed r
   ]);
   assert.match(anonymous?.detail ?? "", /other site/);
 });
+
+test("an explicit reciprocal exchange on the same axle can bind a reported exclusive site", () => {
+  const setup = "Extra pulses were recorded on the front right at 15 mph. The technician exchanged both pickup units on that axle.";
+  const retest = "At 15 mph the trace recorded extra pulses at the front left only. What does that show?";
+  assert.match(substitutionComparison([setup, retest])?.title ?? "", /followed the moved component/);
+  assert.doesNotMatch(substitutionComparison([setup, retest.replace("front left only", "rear left only")])?.title ?? "", /followed/);
+  const oneSite = "At 15 mph the trace recorded the pulses at the front left. The technician only checked that side. What does that show?";
+  assert.match(substitutionComparison([setup, oneSite])?.title ?? "", /inconclusive/);
+});
+
+test("a passive paired swap and a continued symptom without a labeled retest site do not narrow the fault", () => {
+  const result = substitutionComparison([
+    "The rig recorded a dropout under load. Both removable detector modules were swapped without any other intervention.",
+    "The load was repeated and the clip recorded a dropout again, but the module identity is missing. Has the exchange narrowed the cause?",
+  ]);
+  assert.match(result?.title ?? "", /inconclusive/);
+  assert.match(result?.nextChecks[0] ?? "", /both labeled sites/);
+});
+
+test("lettered and abbreviated endpoints bind only when their roles identify the same pair", () => {
+  const baseline = "At 40 Hz the recorder logged a click on ch. B. The technician moved the pickup from B to D.";
+  const retest = "At 40 Hz the click was present on channel D and ch B recorded none. What does this show?";
+  assert.match(substitutionComparison([baseline, retest])?.title ?? "", /followed the moved component/);
+  assert.doesNotMatch(substitutionComparison([baseline, retest.replace("channel D", "socket D")])?.title ?? "", /followed/);
+  assert.doesNotMatch(substitutionComparison([baseline, retest.replace("ch B recorded none", "the reading at ch B was not recorded")])?.title ?? "", /followed/);
+});
+
+test("a typed lettered pair can be exchanged without promoting lowercase prose to an endpoint", () => {
+  const baseline = "At steady 60 Hz the trace recorded interruptions on station H. The shop swapped modules between stations H and K.";
+  const retest = "At steady 60 Hz station K recorded interruptions and station H stayed clear. What does this show?";
+  assert.match(substitutionComparison([baseline, retest])?.title ?? "", /followed/);
+  assert.doesNotMatch(substitutionComparison([baseline.replace("H and K", "H and a sample"), retest])?.title ?? "", /followed/);
+});
+
+test("a return leg and relative side can identify a reciprocal test on one known axle", () => {
+  const initial = "At 28 mph the front right probe logged a pulse. The mechanic moved that probe to the left and returned the left probe back.";
+  const repeat = "At the same 28 mph, the right gave a pulse and the left ran normally. What does the exchange show?";
+  assert.match(substitutionComparison([initial, repeat])?.title ?? "", /stayed at the original location/);
+  assert.doesNotMatch(substitutionComparison([initial, repeat.replace("the left ran normally", "the left had no reading")])?.title ?? "", /stayed/);
+});
+
+test("an unlabeled completed swap cannot overcome changed operating conditions", () => {
+  const result = substitutionComparison([
+    "At room temperature the stand recorded the vibration. We swapped the drive pads.",
+    "A repeat recorded the vibration with a cold fixture and lower supply voltage. Does this identify a cause?",
+  ]);
+  assert.match(result?.detail ?? "", /changed conditions: temperature, voltage/i);
+  assert.doesNotMatch(result?.title ?? "", /followed|stayed/);
+});

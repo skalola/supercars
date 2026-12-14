@@ -152,3 +152,65 @@ test("different flow states and missing references block subtraction in either r
     assert.doesNotMatch(result!.detail, /2 bar/);
   }
 });
+
+test("a reading followed by its endpoint preserves polarity and requires a shared reference", () => {
+  const setup = "Static taps immediately before and after the baffle were read at the same instant with both gauges zeroed to room air.";
+  for (const [after, before, expected] of [
+    ["0.82", "1.03", /0.21 kPa/],
+    ["1.03", "0.82", /pressure rise of 0.21 kPa/],
+    ["1.03", "1.03", /readings are equal/],
+  ] as const) {
+    const report = "The technician recorded " + after + " kPa after the baffle and " + before + " kPa before the baffle.";
+    assert.match(spatialPressure([setup, report, "What difference does that support?"])?.detail ?? "", expected);
+    assert.doesNotMatch(spatialPressure([setup.replace("with both gauges zeroed to room air", ""), report, "What difference does that support?"])?.detail ?? "", /0.21 kPa|readings are equal/);
+  }
+});
+
+test("matched load alone does not isolate one component inside a larger sampled span", () => {
+  const result = spatialPressure([
+    "One pressure gauge is near the source and one is beyond two fittings and a check valve. The readings span all components between those points under the same load.",
+    "Can the pressure drop be attributed to the check valve alone?",
+  ]);
+  assert.match(result?.detail ?? "", /cannot assign its loss to one component/);
+  assert.match(result?.nextChecks.join(" ") ?? "", /immediately upstream and downstream/);
+});
+
+test("tabular and narrative pressure notation are equivalent after unit normalization", () => {
+  for (const readings of [
+    "UPSTREAM: 3.10 kilopascals; DOWNSTREAM = 26 hectopascals.",
+    "2.60 kPa at the downstream port and 31 mbar at the upstream tap.",
+    "31 millibars at the upstream gauge; 2600 Pascals at the downstream gauge.",
+  ]) {
+    const setup = "The two static-pressure taps are immediately before and after a screen. They were read at the same instant and both gauges were zeroed to room air.";
+    const result = spatialPressure([setup, readings, "What is the pressure drop?"]);
+    assert.match(result?.detail ?? "", /500 Pa/);
+  }
+});
+
+test("an identified bracket without a common event or zero returns specific missing evidence", () => {
+  const setup = "The two pressure taps are immediately before and after the baffle. Upstream: 330 Pa. Downstream: 190 Pa.";
+  const unbound = spatialPressure([setup, "What is the pressure drop?"]);
+  assert.match(unbound?.detail ?? "", /same operating event.*common gauge zero/);
+  assert.doesNotMatch(unbound?.detail ?? "", /140 Pa/);
+  const timedOnly = spatialPressure([setup + " Both readings were taken at the same instant.", "What is the pressure drop?"]);
+  assert.match(timedOnly?.detail ?? "", /common gauge zero/);
+  assert.doesNotMatch(timedOnly?.detail ?? "", /same operating event/);
+});
+
+test("pressure readings followed by bare roles need explicit local and reference evidence", () => {
+  const placement = "Synchronized, common-reference taps directly bracketed a screen at steady flow.";
+  const readings = "The gauges read 73 kPa downstream and 84 kPa upstream.";
+  const ask = "What pressure difference is supported across the screen?";
+  assert.match(spatialPressure([placement, readings, ask])?.detail ?? "", /11 kPa/);
+  assert.doesNotMatch(spatialPressure([placement.replace("common-reference", "independent"), readings, ask])?.detail ?? "", /11 kPa/);
+  assert.doesNotMatch(spatialPressure([placement.replace("directly bracketed a screen", "were recorded at different points in the system"), readings, ask])?.detail ?? "", /11 kPa/);
+});
+
+test("a stopped-flow capture and restarted-flow capture with no zero log do not form a drop pair", () => {
+  const result = spatialPressure([
+    "The upstream static tap was recorded with the pump already stopped. The downstream gauge was read after the pump restarted. There is no gauge-zero record.",
+    "Can these readings establish a pressure drop across that section?",
+  ]);
+  assert.match(result?.detail ?? "", /flow states.*common gauge zero/);
+  assert.match(result?.nextChecks.join(" ") ?? "", /simultaneous.*same applied load, flow or command/);
+});

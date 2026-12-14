@@ -2,11 +2,11 @@ import { operatingConditions } from "./physics/operating-conditions";
 
 const uncertain = /\b(?:suppose|possibly|perhaps|hypothetical|might|could|never|if|planned|proposed|suspect|probably|uncertain|unsure)\b/i;
 const attribution = /\b(?:what|why|can|does|evidence|support|implicate|explain|mean|suggest|justify|cause|caused|causal|attribute|prove|establish|conclude|responsible|isolate|fix(?:es|ed|ing)?|solv(?:e|es|ed|ing)|faulty|confirm|credit|distinguish|inference|infer|implicate|responsibility|explain|identify|which|separate)\b/i;
-const change = /\b(?:chang(?:ed|ing)|replac(?:ed|ing)|adjust(?:ed|ing)|clean(?:ed|ing)|renew(?:ed|ing)|install(?:ed|ing)|tighten(?:ed|ing)|reconnect(?:ed|ing)|reseat(?:ed|ing)|swapp(?:ed|ing)|repair(?:ed|ing)|(?:second|next|additional) (?:change|adjustment) was made|flushed|secured|removed|chilled|heated|dried|reset|serviced|renewed|recalibrated|(?:ran|performed|completed|carried out) (?:a |an |the )?(?:[a-z-]+ ){0,3}(?:calibration|adjustment|alignment|reset|relearn)|relearned|bled|(?:re)?aligned|rotated|serviced|exchanged|interchanged|moved|switched|transferred|relocated|rotated|corrected|repositioned|lubricated|refitted|repaired)\b/gi;
+const change = /\b(?:chang(?:ed|ing)|replac(?:ed|ing)|adjust(?:ed|ing)|clean(?:ed|ing)|renew(?:ed|ing)|install(?:ed|ing)|tighten(?:ed|ing)|reconnect(?:ed|ing)|reseat(?:ed|ing)|swapp(?:ed|ing)|repair(?:ed|ing)|(?:second|next|additional) (?:change|adjustment) was made|flushed|secured|removed|chilled|heated|dried|centered|centred|reset|serviced|renewed|recalibrated|(?:ran|performed|completed|carried out) (?:a |an |the )?(?:[a-z-]+ ){0,3}(?:calibration|adjustment|alignment|reset|relearn)|relearned|bled|(?:re)?aligned|rotated|serviced|exchanged|interchanged|moved|switched|transferred|relocated|rotated|corrected|repositioned|lubricated|refitted|repaired)\b/gi;
 const improved = /\b(?:disappeared|cleared|stopped|resolved|ceased|vanished|gone|improved|eliminated|went away|no longer|did not (?:return|recur)|no (?:longer|recurrence|symptom)|back to normal|returned to normal|now normal|absent|quiet|silent|smooth(?:ly)?|fixed)\b/i;
 
 const missingObservation = /\b(?:no (?:symptom )?(?:results?|outcomes?|observations?|readings?) (?:were |was )?(?:taken|recorded|captured|available)|(?:results?|outcomes?|observations?|readings?) (?:is|was|were|are) (?:missing|unrecorded|not recorded|unknown)|(?:did not|didn't|never) (?:log|record|document|capture|observe) (?:a |the |any )?(?:post[- ](?:change|repair|service) )?(?:retests?|repeats?|results?|outcomes?|observations?|readings?))\b/i;
-const explicitAbsence = /\b(?:absent|gone|disappeared|vanished|did not (?:return|recur)|no (?:further |repeat )?(?:symptom|noise|sound|vibration|recurrence)|no longer (?:produced?|reproduced?|showed?|observed|heard)|(?:stayed|was|remained|ran) (?:quiet|silent))\b/i;
+const explicitAbsence = /\b(?:absent|gone|disappeared|vanished|did not (?:return|recur)|no (?:further |repeat )?(?:symptom|noise|sound|vibration|recurrence)|no longer (?:produced?|reproduced?|showed?|observed|heard)|(?:stayed|was|remained|ran) (?:quiet|silent)|(?:repeat|retest|check|run|operation|response|travel|motion) (?:was|remained|returned to) normal)\b/i;
 const missingIntermediate = /\b(?:without (?:running|testing|repeating|measuring|recording|checking)[^.;]{0,35}\bbetween|no (?:run|test|repeat|reading|measurement|observation)s? (?:was |were )?(?:(?:taken|recorded|performed|made) )?between)\b/i;
 const mixedRuns = /\b(?:some|several|certain) (?:repetitions|repeats|runs|checks|trials|cycles)\b[^.;]*\b(?:others|other (?:repetitions|repeats|runs|checks|trials|cycles))\b/i;
 const explicitPresence = /\b(?:persisted|remained (?:present|audible)|still (?:present|audible|occurring|bound|binds?|stuck|sticks?|jammed|jams?|rattled|rattles?|vibrated|vibrates?|hesitated|hesitates?)|continued|(?:symptom|sound|noise|vibration|fault|hesitation|shudder) (?:was |remained |stayed )?unchanged|recurred|returned|(?:was|is) (?:present|audible))\b/i;
@@ -50,15 +50,18 @@ function countedMixedRuns(segment: string) {
 }
 
 function splitEvidence(turns: readonly string[], allowMissingObservation = false) {
-  const text = turns.join(" ").trim();
+  // A report can occupy a separate chat message without a final period.
+  const text = turns.map(turn => turn.trim()).filter(Boolean)
+    .map((turn, i, list) => i < list.length - 1 && !/[.!?;]$/.test(turn) ? turn + "." : turn).join(" ");
   if (text.length > 1600 || !text.endsWith("?")) return;
-  const firstQuestion = text.search(/(?:^|[.!;]\s+)[^.!?]*\?/);
-  if (firstQuestion < 1) return;
-  const facts = text.slice(0, firstQuestion);
+  const sentences = text.split(/(?<=[.!?;])\s+/);
+  const firstQuestion = sentences.findIndex(sentence => sentence.endsWith("?"));
+  if (firstQuestion < 1 || sentences.slice(firstQuestion).some(sentence => !sentence.endsWith("?"))) return;
+  const facts = sentences.slice(0, firstQuestion).join(" ").replace(/[.;!]$/, "");
   if (uncertain.test(allowMissingObservation
     ? facts.replace(/\bnever (?:watched|viewed|covered|monitored|saw|observed|recorded|filmed)\b/gi, "unobserved")
     : facts)) return;
-  return { facts, objective: text.slice(firstQuestion + 1) };
+  return { facts, objective: sentences.slice(firstQuestion).join(" ") };
 }
 
 export function coupledChangeComparison(turns: readonly string[]) {
@@ -79,7 +82,11 @@ export function coupledChangeComparison(turns: readonly string[]) {
   const packet = splitEvidence(turns);
   if (!packet || !attribution.test(packet.objective)) return;
   const { facts } = packet;
-  const reportedActions = [...facts.matchAll(change)];
+  // Intransitive motion describes a response. It does not constitute
+  // a person relocating a component between observations.
+  const reportedActions = [...facts.matchAll(change)].filter(action =>
+    !/^moved$/i.test(action[0]) ||
+    !/^\s+(?:slowly|quickly|freely|smoothly|erratically|normally|intermittently|sluggishly|unevenly|only (?:when|under)|at \d|through\b|\d)/i.test(facts.slice(action.index + action[0].length)));
   const actions = reportedActions.filter(action => {
     const prefix = facts.slice(0, action.index).split(/[.;,]|\b(?:and|but|then)\b/i).at(-1) ?? "";
     const suffix = facts.slice(action.index! + action[0].length).split(/[.;,]|\b(?:and|but|then)\b/i)[0];
@@ -141,9 +148,10 @@ export function coupledChangeComparison(turns: readonly string[]) {
   if (actions.length === 2) {
     const between = facts.slice(actions[0].index! + actions[0][0].length, actions[1].index);
     const absentOnRetest = afterAction[1] === "ABSENT";
-    const earlierRetest = /\b(?:before (?:any|the next|another|touching|the second)|(?:first|initial|earlier|next) (?:repeat|retest|check|run))\b/i.test(between);
-    const laterAction = /\b(?:later|then|after (?:that|the (?:first|initial) (?:repeat|retest|check|run)))\b/i.test(
-      facts.slice(Math.max(0, actions[1].index! - 35), actions[1].index! + actions[1][0].length + 75),
+    const repeatedTrial = /\b(?:ran|tried|checked|tested|operated|cycled|drove|exercised) (?:[\w-]+ ){0,5}again\b|\brepeated (?:the |that )?(?:test|trial|cycle|run|check)\b/i;
+    const earlierRetest = repeatedTrial.test(between) || /\b(?:(?:test|check|trial|run|retest) (?:immediately )?(?:after|following)|before (?:any|the next|another|touching|the second)|(?:first|initial|earlier|next) (?:repeat|retest|check|run))\b/i.test(between);
+    const laterAction = /\b(?:later|then|afterwards?|subsequently|next step|after (?:that|the (?:first|initial) (?:repeat|retest|check|run)))\b/i.test(
+      between + " " + finalRetest.split(/[.;]/)[0],
     );
     if (afterAction[0] === "ABSENT" && earlierRetest && laterAction) {
       return {
@@ -189,7 +197,12 @@ export function coupledChangeComparison(turns: readonly string[]) {
   const inIntervention = (action: RegExpMatchArray) => action.index! >= sentenceStart && action.index! < interventionEnd;
   const separateActions = actions.filter(inIntervention).length > 1;
   if (reportedActions.some(action => inIntervention(action) && !actions.includes(action))) return;
-  if (!coordinated || (!simultaneous && !separateActions && !missingIntermediate.test(facts))) return;
+  // Separate sentences can document one intervention window. Do not merge
+  // stages if an outcome was observed between them or the scope changed.
+  const sameWindow = actions.length > 1 && afterAction.slice(0,-1).every(state => state === "MISSING") &&
+    (missingIntermediate.test(facts) || /\b(?:before (?:any|the next) (?:check|test|run|observation)|both (?:changes|operations|jobs|steps) (?:were )?(?:complete|done|made)|(?:all|both) (?:in|during) (?:one|the same) (?:visit|session|pass))\b/i.test(facts)) &&
+    !/\b(?:different (?:vehicle|complaint|job)|reversed|reverted|undone|unrelated|cancelled)\b/i.test(facts);
+  if (!sameWindow && (!coordinated || (!simultaneous && !separateActions && !missingIntermediate.test(facts)))) return;
   if (/\b(?:left and right|right and left|front and rear|rear and front)\b/i.test(article) &&
       !separateActions && !/\b(?:together|simultaneously)\b/i.test(article)) return;
   if (finalOutcome === "MIXED") return {
@@ -230,7 +243,7 @@ export function coupledChangeComparison(turns: readonly string[]) {
 }
 
 const trace = /\b(?:traces?|marker|wet(?:ness)?|damp(?:ness)?|fluid|dye|tracer|seepage|leak(?:age)?|oil|coolant|drips?|drops?|droplets?|beads?|bubbles?|stain|smoke|mist|residue|moisture|humidity|condens\w*|fog(?:ged|ging)?|water|vapo[u]?r|fluorescen\w*)\b/i;
-const emergence = /\b(?:first|earliest|originat\w*|emerg\w*|appear\w*|form(?:s|ed)?|start(?:s|ed)?|coming from|escap\w*|bead\w*|seep\w*|became wet|turned wet)\b/i;
+const emergence = /\b(?:first|earliest|showed up|showing up|initial(?:ly)?|surfaced|originat\w*|emerg\w*|appear\w*|form(?:s|ed)?|start(?:s|ed)?|coming from|escap\w*|bead\w*|seep\w*|became wet|turned wet)\b/i;
 // Use the same vocabulary for a reported trace and its explicit absence.
 const noTrace = new RegExp("\\b(?:no|without|free of|clear of|absence of|no sign of|no evidence of|no trace of) (?:any |fresh |visible |new )?(?:" + trace.source + ")\\b", "i");
 function isClearSite(clause: string, traceUnderObservation: boolean) {
@@ -247,32 +260,47 @@ const siteMarker = /\b(?:at|from|near|around|along|on|under|above|below|between|
 
 export function traceOriginComparison(turns: readonly string[]) {
   const packet = splitEvidence(turns, true);
-  if (!packet || !/\b(?:source|entry|origin|locali[sz]\w*|where|which|leak|infer|conclude|establish|implicate|point|prove|suspect|focus|support)\b/i.test(packet.objective)) return;
+  if (!packet || !/\b(?:region|area|source|entry|origin|locali[sz]\w*|where|which|leak|infer|conclude|establish|implicate|point|prove|suspect|focus|support)\b/i.test(packet.objective)) return;
+  // Distinguish first observation from the first place material was
+  // found after the run. A final inspection cannot establish the onset.
+  const retrospective = /\b(?:only (?:after|once)|after (?:the )?(?:run|test|cycle) (?:ended|finished|was over)|by the time|already (?:wet|present)|found afterward|after the fact|no (?:earlier|prior) (?:image|frame|view|record)|missed the (?:start|onset))\b/i.test(packet.facts);
   const clauses = packet.facts.split(/[.;,]|\b(?:but|while|whereas|and|then)\b/i).map(value => value.trim()).filter(Boolean);
   // Missing visibility is a property of the observation, never a dry control.
   const visible = clauses.filter(c => !observationGap.test(c));
-  const observingTrace = visible.some(c => trace.test(c) && emergence.test(c));
+  // A shape inherits the observed medium only from an explicit trace context.
+  const hasTrace = (c: string) => trace.test(c) || (trace.test(packet.facts) &&
+    /\b(?:fresh|new|visible) (?:line|patch|streak|spot|trail|film|ring|pool)\b/i.test(c));
+  const observingTrace = visible.some(c => hasTrace(c) && emergence.test(c));
   const negatives = visible.filter(c => isClearSite(c, observingTrace));
-  const positives = visible.filter(c => trace.test(c) && emergence.test(c) &&
+  const positives = visible.filter(c => hasTrace(c) && emergence.test(c) &&
     !isClearSite(c, observingTrace) && !/\b(?:not|no|without|neither|didn't|before cleaning|nobody)\b/i.test(c));
   // Rank only explicit onset observations. A later deposit does not compete
   // with the first appearance, and a viewing window is not an entry site.
-  const located = positives.filter(c => siteMarker.test(c) &&
+  const located = positives.filter(c => (siteMarker.test(c) ||
+    /\b(?:turned|became|was|showed|developed|began|started)\b[^.;]+\b(?:wet|damp|leaking|seeping|stain|droplets?|bubbles?|dye|tracer)\b/i.test(c)) &&
     !/\b(?:later|eventually|subsequently|afterwards?|minutes? after|spread to|ran down)\b/i.test(c));
   const places = located.filter(c => !/\b(?:seen|observed|viewed|visible|appeared?) through\b/i.test(c));
   const coverageIncomplete = observationGap.test(packet.facts);
   const directComparison = places.length === 1 && negatives.length > 0 &&
     /\b(?:first|earliest)\b/i.test(places[0]);
-  const asksOrigin = /\b(?:origin|source|leak|where|opening|entry|locali[sz]\w*)\b/i.test(packet.objective);
-  const tied = /\b(?:simultaneous(?:ly)?|at once|same (?:recorded |observed )?(?:instant|frame|time|timestamp|moment)|indistinguishable times?|cannot (?:order|resolve the order))\b/i.test(packet.facts);
+  const asksOrigin = /\b(?:origin|source|leak(?:ed|s|ing)?|where|opening|entry|escape point|first (?:site|point|location)|which (?:joint|site|region|interface|area|path)|locali[sz]\w*)\b/i.test(packet.objective);
+  const tied = /\b(?:simultaneous(?:ly)?|at once|(?:same|one|single) (?:recorded |observed )?(?:instant|frame|time|timestamp|moment)|indistinguishable times?|cannot (?:order|resolve the order))\b/i.test(packet.facts);
   const multiple = /\b(?:both|multiple|two|and|either|each)\b/i.test(packet.facts);
+  const lostWindow = /\b(?:(?:missed|dropped|missing|skipped|lost) (?:\w+ )?(?:frames?|samples?|interval|onset)|(?:camera|recording|video|logging|capture) (?:resumed|paused|stopped|cut out)|gap in (?:the )?(?:recording|footage|video|log))\b/i;
+  const sharedDetection = clauses.some(c => trace.test(c) && /\b(?:both|each|multiple|two)\b/i.test(c) &&
+    !/\b(?:not|never|neither|no|without|absent|missing|uncertain|unknown)\b/i.test(c) && !isClearSite(c, true));
+  if (asksOrigin && lostWindow.test(packet.facts) && sharedDetection && !places.length) return {
+    title: "The missing time interval prevents ordering the observations",
+    detail: "Both sites show a trace when observed. Neither is established as first. Material could have spread during the gap, so this does not establish simultaneous onset or two failed parts.",
+    nextChecks: ["Compare continuous, synchronized observations of both sites from a clear baseline through first appearance at higher time resolution under the same conditions."],
+  };
   if (asksOrigin && tied && multiple && trace.test(packet.facts) && !negatives.length &&
       !/\b(?:not simultaneous|not at the same|different (?:times|frames|runs)|before the other)\b/i.test(packet.facts)) return {
     title: "The observed timing cannot distinguish the first source",
     detail: "The candidate sites are tied at the available time resolution. Neither can be ranked first. A shared path or spread between sites remains possible, and simultaneous detection does not prove simultaneous onset or two defects.",
     nextChecks: ["Obtain a dry baseline and a synchronized, higher time-resolution record covering both sites from before onset. Compare the first fresh emergence at each site under the same conditions."],
   };
-  if (asksOrigin && !directComparison && trace.test(packet.facts) && coverageIncomplete) return {
+  if (asksOrigin && trace.test(packet.facts) && (retrospective || (!directComparison && coverageIncomplete))) return {
     title: "The starting point is unobserved",
     detail: "A deposit alone can show where material collected. Fluid or smoke can travel from an obscured interface before becoming visible. The record cannot distinguish the candidate sources or prove a failed part.",
     nextChecks: ["Ask a technician for a dry baseline and continuous, time-aligned observations of each candidate interface, including hidden and upstream areas. Record the first fresh emergence and which comparison sites remained clear under the same conditions."],

@@ -24,7 +24,7 @@ export function pressureBalance(turns: readonly string[]): { title: string; deta
   const evidence = clauses.join(" ");
   if (turns.length > 8 || text.length > 1800 || !question.endsWith("?") ||
       !/\b(?:piston|actuator|cylinder|hydraulic)\b/i.test(text) ||
-      !/\b(?:force|overcome|shortfall|margin|enough|sufficient)\b/i.test(question) ||
+      !/\b(?:shortfall|surplus|margin|force balance|how much (?:actual |ideal |hydraulic )?force|what (?:actual |ideal |hydraulic |net )?force|(?:calculate|compute|quantify) [^.!?]{0,30}force|overcome (?:the |this |that )?(?:(?:resisting|opposing) )?(?:load|spring|resistance)|(?:enough|sufficient) [^.!?]{0,35}against (?:the |this )?(?:load|spring|resistance))\b/i.test(question) ||
       !/\b(?:load|spring|resistance|overcome|shortfall|margin)\b/i.test(question) ||
       /\b(?:safe to|how (?:do|can|should) (?:i|we) (?:apply|pressuri[sz]e|test|repair)|bypass)\b/i.test(question)) return;
 

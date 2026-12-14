@@ -80,14 +80,28 @@ export function hydraulicDiagnosticComparison(turns: readonly string[]):
   const crossScope = locations(inquiry.toLowerCase()).size > 1 || specimenIds.size > 1 ||
     events.size > 1 || mismatched.test(report);
 
-  const isolatedSupply = /\b(?:deadhead\w*|blocked[- ]outlet|outlet (?:was |is )?capped|capped (?:test|bench) (?:block|stand|fixture)|closed (?:direction |control )?valve)\b/i.test(report) &&
-    /\b(?:upstream|supply|inlet pressure)\b/i.test(report);
+  const isolatedSupply = /\b(?:deadhead\w*|blocked[- ]outlet|outlet (?:was |is )?capped|capped (?:test|bench) (?:block|stand|fixture)|plug (?:blanking|blocking|sealing) (?:its |the )?(?:hydraulic )?outlet|(?:blanked|plugged|sealed) (?:hydraulic )?outlet|(?:supply|outlet)[ -]port (?:was |is )?(?:plugged|blocked|blanked|sealed)|closed (?:direction |control )?valve)\b/i.test(report) &&
+    /\b(?:upstream|supply|inlet pressure|pressure (?:recorded |measured |listed )?with (?:an? |the )?(?:(?:supply|outlet) )?port (?:sealed|plugged|blanked|blocked))\b/i.test(report);
   if (isolatedSupply && /\b(?:force|bind\w*|stall\w*|availability|available|pressure)\b/i.test(question)) return {
     title: "Deadheaded upstream pressure does not establish loaded actuator force",
     detail: "The upstream reading describes the blocked circuit state. It does not establish pressure at the actuator during the commanded stroke under load, or distinguish inadequate delivered force from mechanical resistance. An installed observation of no movement does not fill that pressure or load gap.",
     nextChecks: [
       "Use the approved procedure to obtain local actuator-port pressure on the driven and opposing sides, or a valid differential reading, during the same loaded command and actual response.",
       "Bind that pressure to the applicable piston areas and opposing load before drawing a conclusion about mechanical binding.",
+    ],
+    sources: [forceSource, actuatorSource],
+  };
+
+  const remotePressure = /\b(?:supply (?:line |manifold )?pressure|upstream (?:reading|pressure|gauge)|pressure at the (?:supply|pump))\b/i.test(report);
+  const loadedResponse = /\b(?:under load|loaded (?:command|stroke|test)|commanded (?:stroke|lift|motion|extension))\b/i.test(report) &&
+    /\b(?:did not move|no (?:movement|motion|travel)|stall\w*|stayed (?:still|stationary))\b/i.test(report);
+  const localPressureMissing = /\b(?:no (?:pressure readings? at (?:the )?(?:cylinder|actuator|chamber|ports?)|(?:local|cylinder[- ]port|actuator[- ]port|chamber) pressure (?:readings?|measurements?))|(?:local|cylinder[- ]port|actuator[- ]port|chamber) pressure (?:was |is )?not (?:measured|recorded))\b/i.test(report);
+  if (remotePressure && loadedResponse && localPressureMissing &&
+      /\b(?:force|bind\w*|stall\w*|available|resist\w*)\b/i.test(question)) return {
+    title: "Supply pressure is not the force-producing chamber reading",
+    detail: "The report gives upstream pressure and a loaded motion outcome, but no pressure across the piston during that command. A remote reading and the stalled response cannot distinguish a delivery shortfall from mechanical resistance.",
+    nextChecks: [
+      "Obtain comparable working- and opposing-port pressures or a direct differential during the same loaded command. Record the matching response, effective area and opposing load.",
     ],
     sources: [forceSource, actuatorSource],
   };

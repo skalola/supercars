@@ -47,3 +47,10 @@ test("does not borrow a vent condition from a different operating phase", () => 
   assert.match(result!.nextChecks.join(" "), /differential pressure/);
   assert.doesNotMatch(result!.detail, /\b\d+ N\b/);
 });
+
+test("a diagnostic request to distinguish binding from inadequate force is not a quantitative margin objective", () => {
+  assert.equal(pressureBalance([
+    "The supply pressure was recorded with the outlet sealed. The installed hydraulic actuator did not move. No local pressure was recorded during that command.",
+    "Does that evidence prove binding, or what would distinguish resistance from insufficient delivered force?",
+  ]), undefined);
+});

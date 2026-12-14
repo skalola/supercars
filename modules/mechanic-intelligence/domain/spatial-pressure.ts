@@ -2,19 +2,19 @@ import { calculateEngineering } from "./engineering-tools";
 import { locatedWorkshopReport } from "./workshop-report";
 
 const airPath = /\b(?:air (?:path|duct|stream)|airflow|duct(?:ing)?|plenum|ventilation)\b/;
-const objective = /\b(?:bracket\w*|attributed|equivalent measurements|locali[sz]\w*|isolat\w*|restrict\w*|block\w*|pressure (?:loss|difference)|(?:pressure|working) drop|difference be assigned|\bdrop\b|where|which (?:part|section|segment|span)|what (?:does|can))\b/;
+const objective = /\b(?:bracket\w*|attributed|equivalent measurements|locali[sz]\w*|isolat\w*|restrict\w*|block\w*|pressure (?:loss|difference)|(?:pressure|working) drop|difference be assigned|\bdrop\b|where|which (?:part|section|segment|span)|what (?:does|can|difference))\b/;
 const measured = /\b(?:measur\w*|record\w*|read\w*|observ\w*|logged|shown|showed)\b/;
 const pressure = /\b(?:static pressure|differential pressure|pressure (?:drop|difference|readings?|taps?))\b|\b(?:pa|kpa|mbar|in\.?\s*w\.?\s*c\.?)\b/;
 const immediatePair = /\b(?:immediately|directly|just) (?:upstream and downstream|before and after|on (?:both|either) sides?) (?:of )?(?:the |a )?[\w-]+/;
 const remotePair = /\b(?:far (?:upstream|downstream)|remote|across (?:the )?(?:entire|whole) (?:duct|system|air path)|between (?:the )?(?:duct )?inlet and outlet|(?:several|multiple) (?:sections|branches|fittings|components) (?:between|apart))\b/;
-const sameEvent = /\b(?:simultaneous(?:ly)?|synchroni[sz]ed|concurrent(?:ly)?|at the same time|time[- ]aligned|same (?:instant|time|capture|run|test|operating point)|differential (?:gauge|manometer|transducer))\b/;
+const sameEvent = /\b(?:simultaneous(?:ly)?|synchroni[sz]ed|concurrent(?:ly)?|at the same (?:time|instant)|time[- ]aligned|same (?:instant|time|capture|run|test|operating point)|differential (?:gauge|manometer|transducer))\b/;
 const differentEvent = /\b(?:separately|different (?:flows?|(?:fan|blower) speeds?|settings?|runs?|loads?|times?)|changed (?:the )?(?:fan|blower|load|flow|speed|setting)|(?:later|afterward|afterwards)|(?:sequential|successive) readings)\b/;
 const stableFlow = /\b(?:steady|stable|constant|fixed|unchanged|same|matched) (?:air)?(?:flow|flow rate|blower speed|fan speed|operating conditions?|load)\b/;
 const adverseSetup = /\b(?:different (?:references?|datums?|pressure types?)|(?:static (?:and|versus) total|total (?:and|versus) static) pressure|revers(?:e|ed|ing) (?:air)?flow|(?:fan|blower) (?:between|inside)|(?:branch|leak|fan|blower) between (?:the )?taps)\b/;
 const positiveDrop = /\b(?:measur\w*|record\w*|read\w*|observ\w*|logged|showed)\b[^;!?]{0,75}?(?<![-\d.])(?:[1-9]\d*(?:\.\d+)?|0\.\d*[1-9]\d*)\s*(?:pa|kpa|mbar|in\.?\s*w\.?\s*c\.?)\b[^;!?]{0,20}\b(?:drop|loss)\b/;
 const unclear = /\b(?:not measured|not recorded|hypothetical|estimated|assumed|expected|might be|rated|should be|no (?:pressure )?(?:drop|loss)|negative (?:drop|loss))\b/;
 const pointReading = /(-?\d+(?:\.\d+)?)\s*(pa|kpa|mbar|in\.?\s*w\.?\s*c\.?)\s+(upstream|downstream)\b/g;
-const sameReference = /\b(?:same|common|shared) (?:(?:pressure|gauge) )?(?:reference|datum)\b/;
+const sameReference = /\b(?:same|common|shared)[ -](?:(?:pressure|gauge) )?(?:reference|datum)\b/;
 
 function reportsPositivePressureDrop(report: string) {
   if (positiveDrop.test(report)) return true;
@@ -32,26 +32,31 @@ const matchedChecks = [
   "Check the duct layout for branches, leakage, or a fan between taps before attributing the difference to one component.",
 ];
 
-const quantity = String.raw`(-?\d+(?:\.\d+)?)\s*(mpa|kpa|pa|mbar|bar|psi)\s*(gauge|absolute)?\b`;
-const directedPoint = new RegExp(String.raw`\b(upstream|downstream)(?:\s+(?:tap|port|pickup|pressure|reading))?\s+(?:(?:was|is|read|recorded|showed)\s+)?${quantity}`, "g");
+const quantity = String.raw`([+-]?(?:\d+(?:\.\d+)?|\.\d+))\s*(mpa|kpa|hpa|pa|mbar|bar|psi|megapascals?|kilopascals?|hectopascals?|pascals?|millibars?|bars?)\b(?:\s*\(?\s*(gauge|absolute)\b\)?)?`;
+const directedPoint = new RegExp(String.raw`\b(upstream|downstream)(?:\s+(?:tap|port|pickup|pressure|reading))?\s*(?:(?:[:=])\s*|(?:was|is|read|recorded|showed)\s+)?${quantity}`, "g");
+const valueAtRole = new RegExp(String.raw`${quantity}\s+(?:measured\s+)?(?:(?:at|on)\s+)?(?:the\s+)?(upstream|downstream)(?:\s+(?:tap|port|pickup|gauge|side))?\b(?!\s+of\b)`, "g");
+const valueThenEndpoint = new RegExp(String.raw`${quantity}\s+(before|after|upstream of|downstream of)\s+(?:the |an? )?([a-z-]+(?: [a-z-]+){0,3}?)(?=\s+(?:and|at|during|with|using)\b|[,.;!?]|$)`, "g");
 const labelledPoint = new RegExp(String.raw`\b(?:tap|port|pickup)\s+(before|after|upstream of|downstream of)\s+(?:the |a )?([a-z-]+(?: [a-z-]+){0,3}?)\s+(?:was|is|read|showed)\s+${quantity}`, "g");
-const pressureUnit = { mpa: "MPa", kpa: "kPa", pa: "Pa", mbar: "mbar", bar: "bar", psi: "psi" } as const;
+const pressureUnit = {
+  mpa: "MPa", megapascal: "MPa", kpa: "kPa", kilopascal: "kPa",
+  pa: "Pa", pascal: "Pa", hpa: "Pa", hectopascal: "Pa", mbar: "Pa", millibar: "Pa",
+  bar: "bar", psi: "psi",
+} as const;
+const scaledToPa = new Set(["hpa", "hectopascal", "mbar", "millibar"]);
 const orderedPoint = new RegExp(String.raw`\b(?:just |immediately |directly )?(ahead of|upstream of|before|after|downstream of|in|at) (?:the |a |that )?([a-z-]+(?: [a-z-]+){0,4}?)(?:\s+and\s+(?:in|at|on)\s+(?:the |a )?[a-z-]+(?: [a-z-]+){0,3}?)?\s+(?:(?:the )?(?:static |gauge )?pressure\s+|it\s+)?(?:was|is|stayed(?: at)?|remained(?: at)?|read)\s+${quantity}`, "g");
 
-function projectedTap(point: RegExpMatchArray, valueIndex: number) {
-  const unit = pressureUnit[point[valueIndex + 1] as keyof typeof pressureUnit];
-  return {
-    location: point[1],
-    label: valueIndex === 3 ? point[2] : undefined,
-    reading: { value: Number(point[valueIndex]), unit },
-    reference: point[valueIndex + 2],
-  };
+function projectedTap(point: RegExpMatchArray, valueIndex: number, label?: string) {
+  const token = point[valueIndex + 1];
+  const normalized = token === "psi" ? token : token.replace(/s$/, "");
+  const unit = pressureUnit[normalized as keyof typeof pressureUnit];
+  const value = Number(point[valueIndex]) * (scaledToPa.has(normalized) ? 100 : 1);
+  return { label, reading: { value, unit }, reference: point[valueIndex + 2] };
 }
 
 function measuredSpan(report: string, question: string) {
-  const path = /\b(?:pressure (?:taps?|pickups?|ports?|readings?)|static pressure|duct|plenum)\b/.test(report) ||
+  const path = /\b(?:pressure (?:taps?|pickups?|ports?|readings?)|static (?:pressure|taps?|ports?|gauges?)|duct|plenum)\b/.test(report) ||
     (/\b(?:taps?|gauges?|inlet|outlet)\b/.test(report) && (/\b(?:pressure|loss|static reading)\b/.test(report) || new RegExp(quantity).test(report)));
-  if (!path || !/\b(?:locali[sz]\w*|pressure (?:drop|difference)|which segment|which span|isolat\w*|assigned|across (?:the |this )?(?:unit|component)|working drop|drop|loss be attributed|equivalent measurements)\b/.test(question)) return;
+  if (!path || !/\b(?:locali[sz]\w*|pressure (?:drop|difference)|which segment|which span|isolat\w*|assigned|across (?:the |this )?(?:unit|component)|working drop|drop|loss be attributed|equivalent measurements|difference does|assign the whole)\b/.test(question)) return;
   const activeBetween = /\b(?:inlet|upstream) of (?:the |a )?(?:compressor|pump|fan|blower)\b/.test(report) &&
     /\b(?:outlet|downstream) of\b/.test(report);
   if (activeBetween) return {
@@ -59,18 +64,18 @@ function measuredSpan(report: string, question: string) {
     detail: "The taps span an intervening pressure-changing component. Their difference cannot be assigned to the requested component alone.",
     nextChecks: ["Obtain simultaneous comparable pressure readings that bracket the requested component directly under the same flow and load."],
   };
-  const noFlow = /\b(?:before (?:the )?(?:flow|pump|blower) (?:started|began)|no[- ]flow|without flow|flow stopped)\b/.test(report);
+  const noFlow = /\b(?:before (?:the )?(?:flow|pump|blower) (?:started|began)|no[- ]flow|without flow|flow stopped|(?:fan|blower|pump) (?:was |already )?(?:off|stopped))\b/.test(report);
   const loadChanged = (noFlow || /\b(?:before (?:a |the )?load was applied|before loading|while unloaded)\b/.test(report)) &&
-    /\b(?:after (?:a |the )?load changed|after (?:a |the )?load was applied|under load|loaded (?:run|test|check|flow)|during flow|with flow)\b/.test(report);
+    /\b(?:after (?:a |the )?load changed|after (?:a |the )?load was applied|under load|loaded (?:run|test|check|flow)|during flow|with flow|(?:fan|blower|pump) restarted)\b/.test(report);
   const speedChanged = /\bbefore [^.;]{0,38}\b(?:changed speed|speed changed)\b/.test(report) &&
     /\b(?:after|once|when) [^.;]{0,34}\b(?:faster|slower|new|different) speed\b/.test(report);
-  const sharedZeroMissing = /\b(?:no (?:documented |verified |known )?common (?:(?:gauge|pressure) )?(?:zero|datum|reference)|(?:zeros?|references?) (?:differ|do not match))\b/.test(report);
+  const sharedZeroMissing = /\b(?:no (?:documented |verified |known )?common (?:(?:gauge|pressure) )?(?:zero|datum|reference)|no (?:gauge|sensor|transducer)[ -]zero record|(?:zeros?|references?) (?:differ|do not match))\b/.test(report);
   const missingReference = /\b(?:reference (?:was |is )?(?:unrecorded|unknown|not (?:given|recorded|identified))|(?:notes|record) (?:do not|does not|did not) (?:identify|give|record) [^.;]*\breference)\b/.test(report);
   const asynchronous = differentEvent.test(report) && /\bupstream\b/.test(report) && /\bdownstream\b/.test(report) &&
     [...report.matchAll(directedPoint)].length === 2;
   if (loadChanged || speedChanged || sharedZeroMissing || missingReference || asynchronous) return {
     title: "These pressure readings do not establish a working drop",
-    detail: (loadChanged ? "The endpoint readings were taken at different load states. " :
+    detail: (loadChanged ? "The endpoint readings were taken at different load states or flow states. " :
       speedChanged ? "The endpoint readings were taken before and after a speed change. " :
       asynchronous ? "The readings were not established as simultaneous. " : "") +
       (sharedZeroMissing ? "The report does not establish a common gauge zero or pressure reference. " :
@@ -83,7 +88,8 @@ function measuredSpan(report: string, question: string) {
     /\b(?:after|beyond) (?:a|the) [a-z-]+(?: [a-z-]+){0,2} and (?:several|multiple|another|additional)\b/.test(report);
   const declaredInterveningPath = /\b(?:taps|ports|pickups|span|sampled path) (?:include|cover|span|bracket|run across)\b[^.;]+\b(?:as well as|in addition to|plus)\b/.test(report);
   const multipleElements = /\b(?:taps|ports|pickups|span|sampled path) (?:include|cover|span|bracket|cross)\b[^.;]+\band\b/.test(report);
-  if (remoteSpan || declaredInterveningPath || multipleElements) return {
+  const wholeSpan = /\b(?:readings|taps|gauges|measurements) span (?:all|multiple|several) (?:the )?(?:hardware|components|sections) between\b/.test(report);
+  if (remoteSpan || declaredInterveningPath || multipleElements || wholeSpan) return {
     title: "The remote tap pair spans multiple possible losses",
     detail: "The measurements include intervening components and routing. Even comparable endpoint readings describe the whole sampled span and cannot assign its loss to one component.",
     nextChecks: ["Measure immediately upstream and downstream of the target component on the same stable run with a common pressure reference, or account for intervening spans with separately bounded measurements."],
@@ -93,8 +99,18 @@ function measuredSpan(report: string, question: string) {
   const ordered = [...report.matchAll(orderedPoint)];
   const upstreamDirected = directed.find(point => point[1] === "upstream");
   const downstreamDirected = directed.find(point => point[1] === "downstream");
-  const localDirected = (immediatePair.test(report) || /\b(?:adjacent|(?:immediately|directly) (?:upstream|downstream|bracket\w*)|(?:either|both) faces?)\b/.test(report)) &&
-    directed.length === 2 && upstreamDirected && downstreamDirected;
+  const postfix = [...report.matchAll(valueThenEndpoint)];
+  const beforeValue = postfix.find(point => /^(?:before|upstream of)$/.test(point[4]));
+  const afterValue = postfix.find(point => /^(?:after|downstream of)$/.test(point[4]));
+  const postfixPair = postfix.length === 2 && immediatePair.test(report) && beforeValue && afterValue &&
+    (beforeValue[5] === afterValue[5] || beforeValue[5] === "it" || afterValue[5] === "it");
+  const valueRoles = [...report.matchAll(valueAtRole)];
+  const upstreamValue = valueRoles.find(point => point[4] === "upstream");
+  const downstreamValue = valueRoles.find(point => point[4] === "downstream");
+  const localTopology = (immediatePair.test(report) || /\b(?:adjacent|(?:immediately|directly) (?:upstream|downstream|bracket\w*)|(?:either|both) faces?)\b/.test(report));
+  const localDirected = localTopology && directed.length === 2 && upstreamDirected && downstreamDirected;
+  const localValueRoles = localTopology && valueRoles.length === 2 && upstreamValue && downstreamValue &&
+    (/\bbracket\w*\b/.test(report) || valueRoles.every(reading => /\b(?:tap|port|pickup|gauge|side)$/.test(reading[0])));
   const bracketed = ordered.filter((point, index) => index > 0 && /^(?:after|downstream of)$/.test(point[1]) &&
     /^(?:ahead of|upstream of|before)$/.test(ordered[index - 1][1]) &&
     ordered[index - 1][2].endsWith(point[2]) &&
@@ -103,24 +119,36 @@ function measuredSpan(report: string, question: string) {
     /^(?:after|downstream of)$/.test(labelled[1][1]) && labelled[0][2] !== "it" &&
     (labelled[1][2] === "it" || labelled[0][2] === labelled[1][2]) &&
     /\b(?:just|immediately|directly) (?:before and after|upstream and downstream)\b/.test(report);
-  const bounded = localDirected || labelledPair || bracketed.length === 1;
+  const bounded = localDirected || localValueRoles || postfixPair || labelledPair || bracketed.length === 1;
   if ((!bounded && !ordered.length) || differentEvent.test(report) || adverseSetup.test(report) || unclear.test(report) || /\btotal pressure\b/.test(report)) return;
-  if (!bounded || !(sameEvent.test(report) || /\bsame (?:speed|flow|load)\b/.test(report))) return;
+  const linkedEvent = sameEvent.test(report) || /\bsame (?:speed|flow|load)\b/.test(report);
+  if (!bounded) return;
   if (/\b(?:not|never|no) (?:measured|simultaneous\w*|synchroni[sz]ed|adjacent|directly|immediately|common|matched)\b/.test(report)) return;
   const target = /\b(?:assign|attribute) (?:the |this )?(?:drop|loss) to (?:the )?([a-z-]+(?: [a-z-]+){0,3}?)\s*(?:alone|only|\?)/.exec(question)?.[1];
   if (target && !report.includes(target)) return;
   const downstream = localDirected ? downstreamDirected! : labelledPair ? labelled[1] : bracketed[0];
   const upstream = localDirected ? upstreamDirected! : labelledPair ? labelled[0] : ordered[ordered.indexOf(downstream) - 1];
   const offset = localDirected ? 2 : 3;
-  const [high, low] = [upstream, downstream].map(point => projectedTap(point, offset));
+  const [high, low] = localValueRoles
+    ? [upstreamValue!, downstreamValue!].map(point => projectedTap(point, 1))
+    : postfixPair
+      ? [beforeValue!, afterValue!].map(point => projectedTap(point, 1))
+      : [upstream, downstream].map(point => projectedTap(point, offset, offset === 3 ? point[2] : undefined));
   const reference = high.reference;
   const sameReadout = !localDirected && ordered.length >= 3 && reference === "gauge" &&
     !/\babsolute\b/.test(report) && /\ball at the same (?:speed|flow|load|setting)\b/.test(report);
-  const sharedAmbientReference = /\b(?:both|the two) (?:gauges|taps|sensors) (?:referenc\w*|were zeroed (?:against|to)) (?:the )?same (?:room air|atmosphere|ambient pressure|zero)\b/.test(report);
-  if (!(sameReference.test(report) || sharedAmbientReference || sameReadout || (reference && reference === low.reference)) ||
-      (reference && low.reference && reference !== low.reference)) return;
+  const sharedAmbientReference = /\b(?:both|the two) (?:gauges|taps|sensors) (?:referenc\w*|(?:were )?zeroed (?:against|to)) (?:the )?(?:same )?(?:room air|atmosphere|ambient pressure|zero)\b/.test(report);
+  const sharedReference = !(reference && low.reference && reference !== low.reference) &&
+    (sameReference.test(report) || sharedAmbientReference || sameReadout || (reference && reference === low.reference));
+  if (!linkedEvent || !sharedReference) return {
+    title: "A localized pressure drop needs a matched tap pair",
+    detail: "The reported endpoint readings do not establish a drop across the segment. " +
+      (!linkedEvent ? "The record must link both readings to the same operating event under the same load or flow. " : "") +
+      (!sharedReference ? "The record must confirm a common gauge zero or pressure reference." : ""),
+    nextChecks: ["Document both pressure readings simultaneously in the original operating state using a common reference, or use a directly referenced differential reading."],
+  };
   const readings = [high.reading, low.reading];
-  const drop = calculateEngineering("difference", readings, (localDirected || labelledPair) && readings.every(reading => reading.unit === "kPa") ? "kPa" : "Pa");
+  const drop = calculateEngineering("difference", readings, (localDirected || localValueRoles || labelledPair || postfixPair) && readings.every(reading => reading.unit === "kPa") ? "kPa" : "Pa");
   if (!drop.ok || !Number.isFinite(drop.value)) return;
   // Sign is determined by the physical port roles, never narration order.
   // A rise in static pressure does not establish a reversed flow or a defect.
@@ -135,7 +163,7 @@ function measuredSpan(report: string, question: string) {
   };
   return {
     title: "The measured pressure drop is across the bracketed section",
-    detail: `The pressure readings differ by ${drop.value} ${drop.unit} across the adjacent measurement points in the reported flow direction${localDirected ? (target ? " around the " + target : "") : " around the " + high.label}. That localizes the measured gradient at this operating point. Whether the loss is excessive and what caused it require applicable evidence.`,
+    detail: `The pressure readings differ by ${drop.value} ${drop.unit} across the adjacent measurement points in the reported flow direction${localDirected || localValueRoles || postfixPair ? (target ? " around the " + target : "") : " around the " + high.label}. That localizes the measured gradient at this operating point. Whether the loss is excessive and what caused it require applicable evidence.`,
     nextChecks: ["Compare with an applicable pressure-loss reference for the same path and operating point before identifying a restriction or failed part."],
   };
 }

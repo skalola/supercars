@@ -152,7 +152,7 @@ const cognitiveSelectionSchema = z
       facts: z.array(z.strictObject({ kind: z.enum(factKinds), span: z.string().max(5) })).max(6),
     });
 
-export function applyCognitiveSelection(
+function executeSelection(
   turns: readonly string[],
   raw: unknown,
   passages: readonly KnowledgePassage[],
@@ -338,6 +338,57 @@ export function applyCognitiveSelection(
   };
 }
 
+type ExecutedSelection = NonNullable<ReturnType<typeof executeSelection>>;
+
+// Validate the *published* finding against all questions. The provider's
+// answer and its nominated evidence labels cannot certify their own scope.
+function incompleteObjective(turns: readonly string[], result: ExecutedSelection, publication = true) {
+  const clauses = turns.flatMap(turn => turn.trim().split(/(?<=[.!?;])\s+/));
+  const isRequest = (c: string) => c.endsWith("?") ||
+    /^(?:please )?(?:explain|assess|determine|diagnose|identify|establish|distinguish|locali[sz]e|calculate|compute|tell me|what|which|why|how|does|did|could|can)\b/i.test(c);
+  const requests = clauses.filter(isRequest);
+  const objective = requests.join(" ");
+  const reports = clauses.filter(c => !isRequest(c)).join(" ");
+  const attribution = /\b(?:infer|attribute|establish|prove|cause|caused|account for|responsible|fixed|failed|faulty|defective|blame|diagnos\w*|what (?:does|do|can|should)|which (?:change|part))\b/i;
+  const transfer = /\b(?:interchang\w*|swapp\w*|exchang\w*|traded|transferred|moved .{0,60} from .{0,40} to)\b/i;
+  const chronology = /\b(?:before|after\w*|first|later|earlier|then|prior|next|subsequent\w*)\b/i;
+  if (result.conflict || !objective) return;
+  const conclusion = /\b(?:fault\w*|defect\w*|damag\w*|broken|failed|failure|cause[ds]?|replace\w*|diagnos\w*|blocked|restricted|restriction|attribut\w*|condemn\w*|prove|rule out|isolate|implicate\w*)\b/i;
+  const nextStep = /\b(?:what (?:else |should |would |to )?(?:\w+ ){0,4}(?:check|test|inspect|record|measure)|next (?:check|test|step)|check next|how (?:can|do) .{0,35}distinguish)\b/i;
+  const diagnostic = requests.some(q => attribution.test(q) || conclusion.test(q) || nextStep.test(q) ||
+    /\b(?:suggest|indicate|distinguish|locali[sz]\w*|confir\w*|explain|conclude)\b/i.test(q));
+  if (result.calculations.length && diagnostic) {
+    const quantitative = /\b(?:difference|drop|rise|change in|how (?:much|many)|calculate|compute|convert|pressure|voltage|current|power|speed|force|energy|resistance|torque|ratio|flow)\b/i.test(objective);
+    if (transfer.test(reports) && !quantitative) return "TRANSFER_EVIDENCE_REQUIRED";
+    // A difference between two observations is not a spec comparison,
+    // path localization, a next check or a fault decision. Check even if
+    // more than one request was coordinated inside the same sentence.
+    const scalar = result.calculations.every(c => !["compare","max_limit","min_limit","loaded_path","range"].includes(c.op));
+    if (scalar && !result.selected.length &&
+        (conclusion.test(objective) || (!result.check && (!quantitative || (publication && nextStep.test(objective)) ||
+          requests.some(q => /\b(?:infer|suggest|indicate|explain|establish|locali[sz]\w*)\b/i.test(q))))))
+      return "INCOMPLETE_DIAGNOSTIC_OBJECTIVE";
+  }
+  if (result.method !== "command_feedback") return;
+  const asksResponse = /\b(?:command\w*|feedback|actual|motion|movement|travel|position|sensor|response|readout|actuat\w*|moves?|moved)\b/i.test(objective);
+  if (!asksResponse && (attribution.test(objective) || chronology.test(objective)) &&
+      (chronology.test(reports) || transfer.test(reports))) return "UNRELATED_METHOD";
+  // A generic suggestion to compare channels cannot answer what a reported
+  // physical witness establishes. Require an independently derived finding.
+  const independent = /\b(?:witness|camera|video|physically|visually|independent\w*|reference marks?|pointer|technician (?:saw|observed))\b/i;
+  const displayed = /\b(?:feedback|readout|display|scanner|monitor|reported position|position channel|pid)\b/i;
+  const recorded = /\b(?:never (?:left|moved)|did not move|moves?|moved|stayed|remained|completed|visibly|stationary|shifted|rotated)\b/i;
+  if (asksResponse && independent.test(reports) && displayed.test(reports) && recorded.test(reports) &&
+      !reportedResponseMismatch(turns.at(-1) ?? "")) return "UNBOUND_PHYSICAL_RESPONSE";
+}
+
+export function applyCognitiveSelection(...args: Parameters<typeof executeSelection>) {
+  const result = executeSelection(...args);
+  // Intermediate calculation plans may carry an open next-check question.
+  // The provider publication review below still requires that check.
+  return result && !incompleteObjective(args[0], result, false) ? result : null;
+}
+
 // Keep only verified independent findings. Failed references and conflicted
 // observations may never be turned into a confirmed cause or repair.
 export function reviewCognitiveSelection(turns: readonly string[], raw: unknown, passages: readonly KnowledgePassage[], audience: "OWNER" | "SHOP") {
@@ -354,16 +405,19 @@ export function reviewCognitiveSelection(turns: readonly string[], raw: unknown,
     factCount: selected.facts.length,
   };
   const repaired = {...selected, facts:validFacts};
-  const verify = (result: NonNullable<ReturnType<typeof applyCognitiveSelection>>, reason: string) => {
+  const verify = (result: ExecutedSelection, reason: string) => {
+    const incomplete = incompleteObjective(turns, result);
+    if (incomplete) return { result: null, status: "INVALID_ENGINEERING" as const,
+      reason: incomplete, nominated, verificationGap: undefined };
     const verificationGap = incompatiblePublishedQuantity(turns, result.calculations);
     if (verificationGap) return { result: null, status: "MISSING_EVIDENCE" as const,
       reason: "REQUESTED_RESULT_WITHHELD", nominated, verificationGap };
     return { result, status: "VALIDATED" as const, reason, nominated };
   };
-  const full = applyCognitiveSelection(turns, repaired, passages, audience);
+  const full = executeSelection(turns, repaired, passages, audience);
   if (full) return verify(full, validFacts.length === selected.facts.length ? "ACCEPTED" : "INVALID_FACT_SPANS_REMOVED");
   if (selected.contradiction === "none" && choices.includes(selected.calculation)) {
-    const isolated = applyCognitiveSelection(turns,{...repaired, method:"none", passage:"none", link:"none",prediction:"none"},passages,audience);
+    const isolated = executeSelection(turns,{...repaired, method:"none", passage:"none", link:"none",prediction:"none"},passages,audience);
     if (isolated?.calculations.length) return verify(isolated, "INDEPENDENT_CALCULATION_RETAINED");
   }
   const empty = !selected.additionalCalculations?.length && selected.calculation === "none" && selected.method === "none" && selected.passage === "none" &&

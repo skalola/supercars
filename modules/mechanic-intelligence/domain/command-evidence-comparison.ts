@@ -1,11 +1,11 @@
 import { comparableActuationEvidence } from "./physics/actuation-evidence";
 
-const stationary = /\b(?:did not (?:move|turn|spin|rotate|open|close)|never (?:moved|turned|spun|rotated|opened|closed|left (?:its |the )?(?:starting |initial )?position)|(?:stayed|remained) (?:still|stationary|unmoved)|was stationary|was not (?:moving|spinning|rotating))\b/;
+const stationary = /\b(?:did(?: not|n't|n’t) (?:move|shift|turn|spin|rotate|open|close)|never (?:moved|shifted|turned|spun|rotated|opened|closed|left (?:its |the )?(?:starting |initial )?position)|(?:stayed|remained) (?:still|stationary|unmoved|retracted|extended|open|closed|shut|aligned (?:with|to) (?:its |the )?(?:starting|initial) (?:mark|line))|was stationary|was not (?:moving|spinning|rotating))\b/;
 const moving = /\b(?:moved|moves? to|turned|spun|rotated|opened|closed|(?:full|complete) lift|complete(?:d|s)? (?:its |the )?(?:normal |full )?(?:travel|stroke))\b/;
 const uncertain = /\b(?:might|could have|may have|assumed|seemed|appeared|expected|whether)\b/;
 const heldFeedback = /\b(?:fixed|unchanged|flat|stationary|constant|stayed at|continues? to report|still reports?)\b/;
 const noFeedbackChange = /\b(?:(?:did not|didn't) (?:change|rise|fall|increase|decrease|vary)|(?:never|has not|had not) (?:changed|risen|fallen|increased|decreased|varied))\b/;
-const changingFeedback = /\b(?:changed|rose|fell|climb(?:ed|s)?|increased|decreased|varied|tracked)\b/;
+const changingFeedback = /\b(?:changed|rose|fell|climb(?:ed|s)?|increased|decreased|varied|tracked|advanced|jumped|went to)\b/;
 const readingPair = /\bfrom\s+(-?\d+(?:\.\d+)?)\s*(rpm|mm|deg(?:rees?)?|°|%)\s+to\s+(-?\d+(?:\.\d+)?)\s*(rpm|mm|deg(?:rees?)?|°|%)(?![\w%°])/g;
 
 function pairedReadingChanged(text: string): boolean | undefined {
@@ -24,7 +24,7 @@ function uniquePercentage(text: string) {
 }
 
 function namedPosition(text: string) {
-  const states = [...new Set([...text.matchAll(/\b(?:(?:half|partly|fully) (?:open|closed|shut)|(?:open|closed|shut) position)\b/g)]
+  const states = [...new Set([...text.matchAll(/\b(?:(?:half|partly|fully) (?:open|closed|shut)|(?:open|closed|shut) position|retracted|extended)\b/g)]
     .map(match => match[0]))];
   return states.length === 1 ? states[0] : undefined;
 }
@@ -33,7 +33,7 @@ function namedPosition(text: string) {
 export function commandEvidenceComparison(turns: readonly string[]) {
   const evidence = comparableActuationEvidence(turns);
   if (!evidence) return;
-  const positionObjective = /\b(?:actual|true|physical|measured) (?:position|travel|movement|speed)\b|\b(?:actually|really) (?:mov\w*|open\w*|clos\w*|spin\w*|rotat\w*|turn\w*)\b|\b(?:did|does) (?:it|the [\w-]+(?: [\w-]+)?) (?:move|open|close|spin|rotate|turn|respond)\b/.test(evidence.question);
+  const positionObjective = /\b(?:actual|true|physical|measured) (?:position|travel|movement|speed)\b|\b(?:actually|really) (?:mov\w*|open\w*|clos\w*|spin\w*|rotat\w*|turn\w*)\b|\b(?:did|does) (?:it|the [\w-]+(?: [\w-]+)?) (?:move|open|close|spin|rotate|turn|respond)\b|\b(?:tell whether|say|confirm|establish|show|prove) (?:that )?(?:[a-z-]+ ){0,4}(?:moved|opened|closed|rotated|responded)\b/.test(evidence.question);
   if (!positionObjective && !/\b(?:feedback|sensor|fault|fail(?:ed|ure)?|defective|mismatch|contradict\w*|disagree\w*|cause|at fault|working|response)\b/.test(evidence.question)) return;
   const motion = evidence.motion.filter(text => !uncertain.test(text) && !/\b(?:did not|never) (?:see|observe|show|record)\b/.test(text));
   const feedback = evidence.feedback.filter(text => !uncertain.test(text) &&
@@ -62,7 +62,7 @@ export function commandEvidenceComparison(turns: readonly string[]) {
   };
   if (positionObjective && !evidence.motion.length && (feedback.length || evidence.missingIndependentObservation)) return {
     title: "Verify actual position or movement independently",
-    detail: "The command is a request. Without an independent observation tied to that event, an accepted command or displayed target cannot establish true position or movement.",
+    detail: "The command is a request. Without an independent observation tied to that event, an accepted command or displayed target cannot establish true position or movement. Even confirmed delivery does not measure actual travel.",
     nextChecks: ["Have a qualified technician record independent physical travel or measured angle, and the applicable actual-position feedback against the command during the same documented run."],
   };
   if (moved === stayedStill || signalHeld === signalChanged) return;
@@ -85,7 +85,9 @@ export function commandEvidenceComparison(turns: readonly string[]) {
           ? `The physical witness reached ${observedState}, while reported feedback stayed at ${indicatedState}. This supports investigating the feedback path, but does not identify a failed component or justify replacing the actuator.`
           : "Independent observation shows movement during the test while reported feedback stays fixed. This supports investigating the feedback path, but does not identify a failed component.")
         : "Independent readings show movement during the command, while the reported feedback has equal start and end values. Check whether the readings are time-aligned before interpreting this difference. Two equal readings do not show what happened in between.")
-      : (genericReadout ? "The readout" : "Reported feedback") +
+      : observedState && indicatedState && observedState !== indicatedState
+        ? `The physical witness stayed ${observedState} while the display went to ${indicatedState}. Determine whether the field shows the requested state or actual feedback. The display does not establish that the mechanism moved or that the sensor is faulty.`
+        : (genericReadout ? "The readout" : "Reported feedback") +
         " changes during the command while independent observation shows the mechanism stays still. Verify whether the displayed value is a requested target or actual-position feedback. The readout does not verify movement or identify a failed component.",
     nextChecks: [
       "Have a qualified technician confirm that the feedback measures the same moving part and is time-aligned with the independent observation.",

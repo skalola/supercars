@@ -110,3 +110,30 @@ test("a capped-outlet bench recording cannot establish why the installed mechani
   assert.match(answer?.detail ?? "", /installed observation of no movement does not fill/);
   assert.match(answer?.nextChecks.join(" ") ?? "", /local actuator-port pressure.*opposing load/);
 });
+
+test("an earlier blanked-outlet reading cannot resolve a later nonmoving loaded actuator", () => {
+  const result = hydraulicDiagnosticComparison([
+    "An earlier report shows supply pressure with a plug sealing the hydraulic outlet. A later loaded inspection found no actuator movement, and no pressure readings at its ports during the command.",
+    "Does that pressure prove binding, or what evidence would distinguish binding from insufficient delivered force?",
+  ]);
+  assert.match(result?.detail ?? "", /blocked circuit state.*does not establish pressure at the actuator during the commanded stroke under load/);
+  assert.match(result?.nextChecks.join(" ") ?? "", /local actuator-port pressure.*same loaded command.*opposing load/);
+});
+
+test("a supply-line reading cannot replace missing local pressures during a documented loaded stroke", () => {
+  const result = hydraulicDiagnosticComparison([
+    "A shop recorded hydraulic supply line pressure. During the loaded stroke the actuator did not move, and no chamber pressure readings were taken.",
+    "What evidence distinguishes a hydraulic delivery issue from binding?",
+  ]);
+  assert.match(result?.detail ?? "", /no pressure across the piston during that command/);
+  assert.match(result?.nextChecks.join(" ") ?? "", /working- and opposing-port pressures.*same loaded command.*opposing load/);
+});
+
+test("a plugged supply port cannot substitute for a local pressure comparison during later motion failure", () => {
+  const result = hydraulicDiagnosticComparison([
+    "A hydraulic test record lists pressure with an outlet port sealed. Later the installed device did not move under the loaded command. No local pressure measurement was available.",
+    "Does the earlier pressure prove mechanical binding?",
+  ]);
+  assert.match(result?.detail ?? "", /blocked circuit state.*does not establish pressure at the actuator/);
+  assert.match(result?.nextChecks.join(" ") ?? "", /same loaded command.*opposing load/);
+});

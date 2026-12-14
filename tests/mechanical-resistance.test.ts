@@ -6,7 +6,7 @@ test("a repeated manual effort change with a disconnected drive localizes mechan
   const question = "What does this localize and does it establish a failed motor?";
   const report = "On the guarded fixture the motor was disconnected throughout repeated runs. Manual input measured 8 N·m through most travel and 21 N·m through the same region. The motor rating is 14 N·m.";
   const actual = mechanicalResistance([report, question]);
-  assert.match(actual?.detail ?? "", /localizes resistance to the tested mechanical path.*does not.*prove a failed motor/);
+  assert.match(actual?.detail ?? "", /localizes resistance to the tested mechanical path.*does not.*prove a failure in the powered drive/);
   assert.match(actual?.detail ?? "", /rating is not a measurement/);
   assert.equal(mechanicalResistance([report.replace("was disconnected", "remained connected"), question]), undefined);
   assert.equal(mechanicalResistance([report.replace("21 N·m", "8 N·m"), question]), undefined);
@@ -17,7 +17,7 @@ test("local relative hand effort qualifies without a numeric active-drive measur
     "On the test fixture with the drive uncoupled, repeated checks took greater hand effort in one small part of travel than elsewhere.",
     "Its label lists a torque rating. What finding does this support about the mechanical path?",
   ]);
-  assert.match(result?.detail ?? "", /motor disconnected/);
+  assert.match(result?.detail ?? "", /powered drive disconnected/);
   assert.match(result?.detail ?? "", /rating is not a measurement/);
 });
 
@@ -49,5 +49,33 @@ test("detachment and tactile resistance project across phrasing and mechanism va
       "Which physical path is resisting movement and does the label prove a motor fault?",
     ]);
     assert.match(result?.detail ?? "", /localizes resistance to the tested mechanical path/);
+  }
+});
+
+test("removed load and guide differ from installed movement at the affected travel position", () => {
+  const report = "In an off-vehicle test the removed positioning actuator moved through its full travel without payload or its installed rails. In service, the actuator slows at mid travel under installed load.";
+  const objective = "Does the unloaded run rule out a fault on the vehicle? What needs to be matched?";
+  const result = mechanicalResistance([report, objective]);
+  assert.match(result?.detail ?? "", /does not rule out/);
+  assert.match(result?.nextChecks.join(" ") ?? "", /installed load.*affected travel position.*guides/);
+  assert.equal(mechanicalResistance([report.replace("without payload or its installed rails", "with the complete installed load and calibration"), objective]), undefined);
+});
+
+test("an isolated record with unmeasured installed travel names the missing observation", () => {
+  const result = mechanicalResistance([
+    "The actuator ran on a fixture without installed load. Under loaded operation in the vehicle, actual travel was not recorded.",
+    "What does the missing evidence mean and can it establish a drive fault?",
+  ]);
+  assert.match(result?.title ?? "", /does not establish the loaded response/);
+  assert.match(result?.nextChecks.join(" ") ?? "", /travel position.*same command.*independently documented movement/);
+});
+
+test("a named drive separated from its linkage supplies passive evidence only when bound to the hand check", () => {
+  for (const name of ["linear cassette", "positioning spindle"]) {
+    const noun = name.split(" ").at(-1)!;
+    const facts = "The technician detached the " + name + " from its mounting linkage. In repeated runs the linkage needed more hand effort near one end of travel with the " + noun + " removed.";
+    const ask = "What mechanical path is resisting, and is the rated output evidence of a drive fault?";
+    assert.match(mechanicalResistance([facts, ask])?.detail ?? "", /localizes resistance.*rating is not a measurement/);
+    assert.equal(mechanicalResistance([facts.replace("with the " + noun + " removed", "with the drive coupled"), ask]), undefined);
   }
 });
