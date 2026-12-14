@@ -23,7 +23,7 @@ test("developer subdomain URLs remove the redundant developers prefix", () => {
   assert.equal(getCanonicalDeveloperPath("/developers/"), "/");
   assert.equal(getCanonicalDeveloperPath("/developers/docs"), "/docs");
   assert.equal(getCanonicalDeveloperPath("/developers/setup"), "/setup");
-  assert.match(readFileSync(resolve("proxy.ts"), "utf8"), /matcher: \[.*?"\/setup"/s);
+  assert.match(readFileSync(resolve("proxy.ts"), "utf8"), /matcher: \[[\s\S]*?"\/setup"/);
   assert.equal(getCanonicalDeveloperPath("/playground"), "/playground");
 });
 

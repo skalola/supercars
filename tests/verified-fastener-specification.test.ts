@@ -109,3 +109,16 @@ test("customer-private permissions distinguish customers inside the same tenant"
   assert.equal(select(question, rows, sources, grant).status, "VERIFIED");
   assert.equal(select(question, rows, sources, { ...grant, customerId: "two" }).status, "NO_VERIFIED_SPECIFICATION");
 });
+
+test("rejects malformed matching grants and nonboolean approval from imported records", () => {
+  for (const context of [
+    { use: "UNREVIEWED" }, { use: "PUBLIC_ASSISTANT", tenantId: "private" },
+    { use: "TENANT_AUTHORIZED", tenantId: "shop", customerId: "other" },
+  ] as unknown as SpecificationGrant[]) {
+    const grants = [context];
+    assert.equal(select(question, [{ ...assertion, grants }], [{ ...source, grants }], context).status,
+      "NO_VERIFIED_SPECIFICATION");
+  }
+  const imported = JSON.parse('{"independentlyVerified":"false"}');
+  assert.equal(select(question, [{ ...assertion, ...imported }]).status, "NO_VERIFIED_SPECIFICATION");
+});

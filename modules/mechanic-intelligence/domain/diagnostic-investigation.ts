@@ -66,7 +66,7 @@ export function advanceDiagnosticInvestigation(message: string, identity: Diagno
   const before = continuing?.state.reports ?? [];
   const clarified = continuing?.guidance.question ? clarifyOwnerObservation(continuing.guidance.ownerPrompt, message) : undefined;
   const latest = recordInvestigationReport(message, (before.at(-1)?.ordinal ?? 0) + 1, reportedCheck ? previous?.guidance.pendingCheck : undefined, clarified, inquiry.references.length ? submitted : undefined);
-  const reports = appendInvestigationReport(before, latest);
+  const reports = appendInvestigationReport(before, latest, continuing?.guidance.pendingCheck);
   const scoped = continuing && referencesEngineeringHistory(message, before.map(report => report.text))
     ? reports : scopeInvestigationReports(reports, continuing?.guidance.pendingCheck);
   const observations = scoped.map(({ text }) => text);

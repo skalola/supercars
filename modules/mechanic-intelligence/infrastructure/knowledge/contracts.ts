@@ -24,6 +24,8 @@ const https = z
   .url()
   .refine((s) => new URL(s).protocol === "https:" && !new URL(s).username && !new URL(s).password);
 const restrictedEvaluationGrants = new Set<string>(["PROVIDER_CONTEXT", "CONSUMER_DISPLAY", "B2B_API", "TRAINING", "SHARED_LEARNING"]);
+const conflictingEvaluationGrants = (uses: readonly string[]) =>
+  uses.includes("NONCOMMERCIAL_EVALUATION") && uses.some(grant => restrictedEvaluationGrants.has(grant));
 
 export const sourceContract = z.strictObject({
   code: key,
@@ -35,7 +37,7 @@ export const sourceContract = z.strictObject({
   organizationId: key.nullable(),
   approvedUses: z.array(use).min(1).max(grants.length),
 }).refine(
-  ({ approvedUses }) => !approvedUses.includes("NONCOMMERCIAL_EVALUATION") || !approvedUses.some(g => restrictedEvaluationGrants.has(g)),
+  ({ approvedUses }) => !conflictingEvaluationGrants(approvedUses),
   { path: ["approvedUses"], message: "Noncommercial evaluation sources cannot receive serving, provider, training or shared learning grants" },
 );
 export const relations = {
@@ -75,6 +77,13 @@ const base = z.strictObject({
   uses: z.array(use).min(1).max(grants.length),
 });
 export const assertionContract = base.superRefine((v, ctx) => {
+  if (conflictingEvaluationGrants(v.uses)) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["uses"],
+      message: "Noncommercial evaluation assertions cannot receive serving, provider, training or shared learning grants",
+    });
+  }
   const [left, right] = relations[v.predicate];
   if (
     !left.split("|").includes(v.subject.split(":")[0]) ||

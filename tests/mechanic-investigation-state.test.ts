@@ -210,3 +210,24 @@ test("keeps vehicle scopes separate, bounds the report window, and records scann
   assert.equal(history?.state.reports.at(-1)?.ordinal, 15);
   assert.equal(history?.state.safety, "IMMEDIATE");
 });
+
+test("matching pending-test observations survive routine notes without attributing a part from a symptom alone", () => {
+  const symptom = "I have P0302.";
+  const setup = "The shop moved only the ignition coil.";
+  const outcome = "The misfire moved to another cylinder.";
+  const notes = Array.from({ length: 16 }, (_, i) => `Shop note ${i}`);
+  const investigation = replayDiagnosticInvestigation([symptom, setup, outcome, ...notes], {});
+  assert.equal(investigation?.state.reports.length, 12);
+  assert.ok(investigation?.observations.includes(setup));
+  assert.ok(investigation?.observations.includes(outcome));
+  assert.match(investigation?.guidance.detail ?? "", /makes that coil a stronger suspect/);
+  assert.equal(investigation?.guidance.showParts, undefined);
+
+  const contradictory = replayDiagnosticInvestigation([symptom, setup, outcome, ...notes, "The misfire stayed on the same cylinder."], {});
+  assert.match(contradictory?.guidance.question ?? "", /latest test/);
+  assert.equal(contradictory?.guidance.showParts, undefined);
+
+  const separate = replayMechanicConversation([symptom, setup, outcome, ...notes, "Separate issue: The door lock won't open."], {});
+  assert.match(separate?.guidance.title ?? "", /door-lock command/);
+  assert.equal(separate?.observations.includes(setup), false);
+});

@@ -84,3 +84,25 @@ test("does not reuse another execution, stale procedure evidence or the same obs
     assert.deepEqual(verify({ evidence: receipts }), { status: "WITHHELD", reason: "INVALID_EXECUTION_EVIDENCE" });
   }
 });
+
+test("requires a condition named by a completion check to remain valid through that check", () => {
+  const definition = {
+    ...procedure,
+    steps: procedure.steps.map(step => step.id === "postcheck"
+      ? { ...step, dependsOn: [...step.dependsOn, "safe-state"] } : step),
+  };
+  const expiring = evidence.map(receipt => receipt.stepId === "safe-state"
+    ? { ...receipt, validUntil: 8 } : receipt);
+  assert.equal(verify({ evidence: expiring }).status, "VERIFIED_COMPLETE");
+  assert.deepEqual(verify({ definition, evidence: expiring }), {
+    status: "WITHHELD", reason: "PREREQUISITE_UNSATISFIED", stepId: "safe-state",
+  });
+  assert.equal(verify({ definition }).status, "VERIFIED_COMPLETE");
+});
+
+test("rejects a serialized false approval at every review boundary", () => {
+  const approval = JSON.parse('"false"');
+  assert.equal(verify({ currentConfiguration: { ...currentConfiguration, independentlyReviewed: approval } }).status, "WITHHELD");
+  assert.equal(verify({ definition: { ...procedure, separatelyReviewed: approval } }).status, "WITHHELD");
+  assert.equal(verify({ evidence: evidence.map(row => ({ ...row, independentlyReviewed: approval })) }).status, "WITHHELD");
+});

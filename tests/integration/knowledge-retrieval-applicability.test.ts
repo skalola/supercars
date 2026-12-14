@@ -90,6 +90,13 @@ test("published graph retrieves applicable workshop principles and rejects compe
     assert.equal(await matches({ ...shop, tenant: randomUUID(), variantId: id }), false);
     assert.equal(await matches({ ...consumer, tenant: id, variantId: id }), false);
     assert.equal(await matches(applicable, [query, "How does the alternator rotor create a magnetic field?"]), false);
+    const restrictedVariant = randomUUID();
+    const restricted = await prisma.mechanicAssertion.create({ data: {
+      ...edge, id: randomUUID(), digest: randomUUID(), scope: `variant:${restrictedVariant}`,
+      uses: [...grants, "NONCOMMERCIAL_EVALUATION"],
+    } });
+    const restrictedHits = await cognitivePassages([query], { ...applicable, variantId: restrictedVariant });
+    assert.equal(restrictedHits.some(hit => hit.assertionIds.includes(restricted.id)), false);
     // A conflicting imported rights row cannot reach provider context.
     await prisma.mechanicKnowledgeSource.update({ where: { id: source.id },
       data: { approvedUses: { push: "NONCOMMERCIAL_EVALUATION" } } });

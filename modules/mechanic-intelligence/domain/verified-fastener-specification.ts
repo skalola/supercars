@@ -88,9 +88,23 @@ function date(value: unknown): value is string {
   return Number.isFinite(timestamp) && new Date(timestamp).toISOString().slice(0, 10) === value;
 }
 
-function permits(grants: readonly SpecificationGrant[], context: SpecificationGrant) {
-  if ((context.use === "PRIVATE_CUSTOMER" || context.use === "TENANT_AUTHORIZED") && !nonempty(context.tenantId)) return false;
-  if (context.use === "PRIVATE_CUSTOMER" && !nonempty(context.customerId)) return false;
+export function permitsSpecification(grants: readonly SpecificationGrant[], context: SpecificationGrant) {
+  switch (context.use) {
+    case "PRIVATE_CUSTOMER":
+      if (!nonempty(context.tenantId) || !nonempty(context.customerId)) return false;
+      break;
+    case "TENANT_AUTHORIZED":
+      if (!nonempty(context.tenantId) || context.customerId !== undefined) return false;
+      break;
+    case "INTERNAL_RESEARCH":
+    case "NONCOMMERCIAL_EVALUATION":
+    case "PUBLIC_ASSISTANT":
+    case "COMMERCIAL_API":
+      if (context.tenantId !== undefined || context.customerId !== undefined) return false;
+      break;
+    default:
+      return false;
+  }
   return grants.some(grant => grant.use === context.use
     && grant.tenantId === context.tenantId && grant.customerId === context.customerId);
 }
@@ -136,7 +150,7 @@ export function selectVerifiedFastenerSpecification({
   if (!nonempty(vehicle.makeId)) missing.push("makeId");
   if (!nonempty(vehicle.modelId)) missing.push("modelId");
   if (!validYear(vehicle.year)) missing.push("year");
-  if (!installed?.verified || installed.vehicleRevision !== vehicle.revision) missing.push("reviewedInstalledConfiguration");
+  if (installed?.verified !== true || installed.vehicleRevision !== vehicle.revision) missing.push("reviewedInstalledConfiguration");
   for (const key of ["componentId", "componentPosition", "fastenerId", "installedPartId", "configuration", "fastenerCondition"] as const) {
     if (!nonempty(installed?.[key])) missing.push(key);
   }
@@ -158,10 +172,10 @@ export function selectVerifiedFastenerSpecification({
   const matches: FastenerSpecification[] = [];
   for (const row of assertions) {
     const source = allowed.get(row.source.id);
-    if (!row.independentlyVerified || row.state !== "PUBLISHED" || !source || ambiguous.has(source.id)
+    if (row.independentlyVerified !== true || row.state !== "PUBLISHED" || !source || ambiguous.has(source.id)
         || source.revision !== row.source.revision || disputed.has(JSON.stringify([source.id, source.revision]))
-        || !permits(source.grants, context)
-        || !permits(row.grants, context) || !validRecord(row)) continue;
+        || !permitsSpecification(source.grants, context)
+        || !permitsSpecification(row.grants, context) || !validRecord(row)) continue;
     const scope = row.applicability;
     if (scope.makeId !== vehicle.makeId || scope.modelId !== vehicle.modelId
       || vehicle.year! < scope.years.first || vehicle.year! > scope.years.last

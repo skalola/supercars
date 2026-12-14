@@ -1,4 +1,4 @@
-import type { FastenerSourceRevision, SpecificationGrant } from "./verified-fastener-specification";
+import { permitsSpecification, type FastenerSourceRevision, type SpecificationGrant } from "./verified-fastener-specification";
 
 type EvidencePointer = { locator: string; sha256: string };
 type ProcedurePhase = "PRECONDITION" | "SAFETY" | "OPERATION" | "COMPLETION";
@@ -54,13 +54,6 @@ function sameConfiguration(a: ConfigurationPin, b: ConfigurationPin) {
     a.configurationRevision === b.configurationRevision &&
     (["vehicleId", "installationId", "installedPartId"] as const).every(key => nonempty(a[key]) && a[key] === b[key]);
 }
-function permits(grants: readonly SpecificationGrant[], context: SpecificationGrant) {
-  return grants.some(grant =>
-    grant.use === context.use && grant.tenantId === context.tenantId && grant.customerId === context.customerId &&
-    ((context.use !== "PRIVATE_CUSTOMER" && context.use !== "TENANT_AUTHORIZED") || nonempty(context.tenantId)) &&
-    (context.use !== "PRIVATE_CUSTOMER" || nonempty(context.customerId)));
-}
-
 const phaseOrder: Record<ProcedurePhase, number> = { PRECONDITION: 0, SAFETY: 0, OPERATION: 1, COMPLETION: 2 };
 function validSequence(steps: readonly VerifiedProcedureStep[]) {
   if (!steps.length || steps.length > 128) return false;
@@ -91,17 +84,17 @@ export function verifyProcedureSequence({
 }): VerifiedProcedureExecution {
   const hold = (reason: Extract<VerifiedProcedureExecution, { status: "WITHHELD" }>["reason"], stepId?: string) =>
     ({ status: "WITHHELD" as const, reason, ...(stepId ? { stepId } : {}) });
-  if (!currentConfiguration.independentlyReviewed || !sameConfiguration(execution, currentConfiguration))
+  if (currentConfiguration.independentlyReviewed !== true || !sameConfiguration(execution, currentConfiguration))
     return hold("CONFIGURATION_MISMATCH");
 
   const active = sources.filter(source => source.id === definition.source.id && source.state === "PUBLISHED");
   const revisionMatches = sources.filter(source => source.id === definition.source.id && source.revision === definition.source.revision);
   if (!nonempty(execution.procedureId) || !nonempty(execution.procedureRevision) || !nonempty(execution.executionId) ||
     definition.id !== execution.procedureId || definition.revision !== execution.procedureRevision ||
-    definition.state !== "PUBLISHED" || !definition.separatelyReviewed || !sameConfiguration(execution, definition.applicability) ||
+    definition.state !== "PUBLISHED" || definition.separatelyReviewed !== true || !sameConfiguration(execution, definition.applicability) ||
     !nonempty(definition.source.id) || !nonempty(definition.source.revision) || !validEvidence(definition.source.evidence) ||
     active.length !== 1 || revisionMatches.length !== 1 || active[0].revision !== definition.source.revision ||
-    !permits(definition.grants, context) || !permits(active[0].grants, context)) return hold("PROCEDURE_UNAVAILABLE");
+    !permitsSpecification(definition.grants, context) || !permitsSpecification(active[0].grants, context)) return hold("PROCEDURE_UNAVAILABLE");
 
   if (!validSequence(definition.steps)) return hold("INVALID_SEQUENCE");
   if (!Number.isSafeInteger(now) || now < 0 || evidence.length > definition.steps.length) return hold("INVALID_EXECUTION_EVIDENCE");
@@ -112,7 +105,7 @@ export function verifyProcedureSequence({
   for (const receipt of evidence) {
     if (records.has(receipt.stepId) || !ids.has(receipt.stepId) || !sameConfiguration(execution, receipt)
         || receipt.executionId !== execution.executionId || receipt.procedureId !== execution.procedureId ||
-        receipt.procedureRevision !== execution.procedureRevision || !receipt.independentlyReviewed ||
+        receipt.procedureRevision !== execution.procedureRevision || receipt.independentlyReviewed !== true ||
         !validEvidence(receipt.evidence) || !Number.isSafeInteger(receipt.observedAt) ||
         receipt.observedAt < 0 || receipt.observedAt > now) return hold("INVALID_EXECUTION_EVIDENCE");
     const pointer = JSON.stringify([receipt.evidence.locator, receipt.evidence.sha256]);
@@ -126,11 +119,20 @@ export function verifyProcedureSequence({
   let observedAt = -1;
   const validThrough = Math.max(...definition.steps.filter(step => step.phase === "OPERATION")
     .map(step => records.get(step.id)?.observedAt ?? 0));
+  // A completion check can explicitly require a condition after operations end.
+  const conditionChecks = new Map<string, number>();
+  for (const step of definition.steps) {
+    if (step.phase !== "COMPLETION") continue;
+    const observedAt = records.get(step.id)?.observedAt ?? 0;
+    for (const dependency of step.dependsOn) {
+      conditionChecks.set(dependency, Math.max(conditionChecks.get(dependency) ?? 0, observedAt));
+    }
+  }
   for (const step of definition.steps) {
     const receipt = records.get(step.id);
     const requirement = step.phase === "PRECONDITION" || step.phase === "SAFETY";
     if (receipt?.result !== "SATISFIED" || (requirement &&
-        (!Number.isSafeInteger(receipt.validUntil) || receipt.validUntil! < Math.max(receipt.observedAt, validThrough)))) {
+        (!Number.isSafeInteger(receipt.validUntil) || receipt.validUntil! < Math.max(receipt.observedAt, validThrough, conditionChecks.get(step.id) ?? 0)))) {
       return hold(requirement ? "PREREQUISITE_UNSATISFIED" : step.phase === "COMPLETION"
         ? "COMPLETION_UNCONFIRMED" : "SEQUENCE_INCOMPLETE", step.id);
     }

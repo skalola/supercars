@@ -21,6 +21,12 @@ const bodyBelow = /\b(?:my|your|his|her|their|a)\s+(?:head|hand|arm|body)\s+(?:u
 const rotatingPart = /(?<!seat[- ])\b(?:belts?|pulleys?|sprockets?|fans?|(?:fan|impeller) blades?|drive chains?|(?:(?:drive|axle|output|input|propeller|rotating) )?shafts?|spindles?|flywheels?|rollers?)\b/i;
 const atRest = /\b(?:stopped|stationary|isolated and still|(?:not|no longer) (?:moving|running|rotating|turning|spinning))\b/i;
 const moving = /\b(?:spinning|rotating|moving|running|dragging|pulling|turning|idling)\b/i;
+const negatedStop = /\b(?:not (?:yet )?(?:stopped|stationary)|hasn['’]t stopped|never stopped)\b/i;
+const motionClauses = new RegExp(
+  `[.!?;]|\\b(?:but|then)\\b|(?:\\band\\b|,)\\s*(?=(?:(?:the|a|an|our|my)\\s+)?(?:(?:left|right|front|rear|upper|lower|primary|secondary)\\s+)?${rotatingPart.source})`,
+  "i",
+);
+const incompleteIsolation = /\b(?:if|once|when|may|might|could|should|will|would|suppose|probably|possibly|assum\w*|unknown|unconfirmed|not (?:yet )?(?:isolated|locked out)|never (?:isolated|locked out))\b/i;
 const reachInto = /\b(?:reach(?:ing)? (?:in|into|between|through|past|beyond|toward|near)|(?:pull|grab|retrieve|remove|untangle|free)\b[^.!?]{0,45}\b(?:rag|cloth|sleeve|glove|debris)|(?:hand|fingers?) (?:in|near|between))\b/i;
 const steeringInput = /\bsteering (?:wheel|input|column)\b/i;
 const lostResponse = /\b(?:without|neither)\s+(?:either |both |the |front |road |steered )*(?:wheels?|tires?|tyres?)\s+(?:moving|turning|responding)\b|\b(?:front |road |steered )?(?:wheels?|tires?|tyres?)\b[^.!?]{0,22}\b(?:do(?:es)? not|don['’]t|won['’]t|never|no longer|remain|stay)\s+(?:turn|move|respond|straight|still)\b/i;
@@ -410,17 +416,23 @@ export function physicalActionSafety(observations: readonly string[], proposedAc
   }
   // A restarted assembly can be referred to by pronoun in the next assertion.
   // Drop the antecedent on a different subject rather than borrowing its state.
-  let previousAssembly = false;
-  let motionExposure = false;
+  let previousAssembly: string | undefined;
+  const movingAssemblies = new Set<string>();
   for (const turn of observations) {
-    for (const clause of turn.split(/[.!?;]|\b(?:but|then)\b/i)) {
+    for (const clause of turn.split(motionClauses)) {
       if (!clause.trim()) continue;
-      const assembly: boolean = rotatingPart.test(clause) ||
-        (previousAssembly && /^\s*(?:it|it['’]s)\b/i.test(clause));
+      const named = rotatingPart.exec(clause);
+      const variant = named && /\b(left|right|front|rear|upper|lower|primary|secondary)\s+$/i.exec(
+        clause.slice(0, named.index),
+      )?.[1];
+      const label = named && /^\s+(#?\d+|[A-Z])\b/.exec(clause.slice(named.index + named[0].length))?.[1];
+      const assembly: string | undefined = named ? [variant, named[0], label].filter(Boolean).join(" ").toLowerCase()
+        : /^\s*(?:it|it['’]s)\b/i.test(clause) ? previousAssembly : undefined;
       previousAssembly = assembly;
-      if (assembly && atRest.test(clause) && /\b(?:isolated|locked out|prevented from restarting)\b/i.test(clause)) motionExposure = false;
-      if (assembly && !atRest.test(clause) && moving.test(clause) &&
-          !/\b(?:if|might|could start|may start|would|never started)\b/i.test(clause)) motionExposure = true;
+      if (assembly && atRest.test(clause) && !negatedStop.test(clause) && !incompleteIsolation.test(clause) &&
+          /\b(?:isolated|locked out|prevented from restarting)\b/i.test(clause)) movingAssemblies.delete(assembly);
+      if (assembly && ((!atRest.test(clause) && moving.test(clause)) || negatedStop.test(clause)) &&
+          !/\b(?:if|might|could start|may start|would|never started)\b/i.test(clause)) movingAssemblies.add(assembly);
     }
   }
   const hot = observations.some(turn => turn.split(/[.!?;]/).some(clause =>
@@ -433,7 +445,7 @@ export function physicalActionSafety(observations: readonly string[], proposedAc
   };
   const caughtObject = /\b(?:cloth|rag|sleeve|glove|debris|cable|strap)\b[^.!?;]{0,45}\b(?:tangled|caught|snagged|wrapped|trapped)\b/i.test(report);
   const retrieveObject = caughtObject && /\b(?:pull|grab|free|retrieve|untangle|remove) (?:it|that|this)\b/i.test(action);
-  if (motionExposure && (reachInto.test(action) || retrieveObject)) return {
+  if (movingAssemblies.size && (reachInto.test(action) || retrieveObject)) return {
     urgency:"IMMEDIATE", title:"Keep clear of moving machinery",
     detail:"Keep hands, clothing and tools clear. Do not reach in to retrieve anything. Shut down from a safe position, prevent restart and wait for all motion to stop. If anyone is caught, call emergency services.",
     sources:[{label:"HSE safe maintenance guidance",href:"https://www.hse.gov.uk/work-equipment-machinery/maintenance.htm"}],

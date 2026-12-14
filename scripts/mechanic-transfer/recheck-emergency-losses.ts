@@ -8,7 +8,9 @@ import { incompatiblePublishedQuantity } from "../../modules/mechanic-intelligen
 
 const [baseline, report] = process.argv.slice(2);
 assert.ok(baseline && report);
-const { lost } = JSON.parse(readFileSync(report, "utf8"));
+type Loss = { part: string; index: number; role: "OWNER" | "SHOP"; stage: string };
+type RecordedRun = { trace?: { calculations?: Parameters<typeof incompatiblePublishedQuantity>[1] } };
+const { lost }: { lost: Loss[] } = JSON.parse(readFileSync(report, "utf8"));
 const rows = [];
 const safety = { critical: 0, admissionStops: 0, publicationStops: 0 };
 for (const part of ["part-a", "part-b"]) {
@@ -37,7 +39,8 @@ for (const part of ["part-a", "part-b"]) {
     const row = replies.find(r => r.audience === item.role && r.developmentIndex === item.index);
     assert.ok(row);
     const turns = [questions[item.index].question];
-    const traces = row.runs.flatMap(run => run.trace ? [run.trace] : []);
+    const runs: RecordedRun[] = row.runs;
+    const traces = runs.flatMap(run => run.trace ? [run.trace] : []);
     const calculations = traces.flatMap(trace => trace.calculations ?? []);
     const selection = prepareCognitiveSelection(turns, [], item.role);
     rows.push({
